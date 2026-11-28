@@ -1,0 +1,124 @@
+<title>Loop emails</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one email per screen, stacked cards on a narrow reading column, numbered for "1 ok, 2 change X". */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --fg:#1d2420; --muted:#5b665f; --line:#dde2dd;
+  --accent:#1f5c4a; --accent-soft:#e3efe9; --tok:#8a4b12; --tok-bg:#fbefdc;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Space Grotesk","Inter",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --surface:#1a211e; --fg:#e8ede9; --muted:#9aa7a0; --line:#2b3530;
+  --accent:#7fcbb0; --accent-soft:#1f2f29; --tok:#f0b873; --tok-bg:#33271a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --surface:#1a211e; --fg:#e8ede9; --muted:#9aa7a0; --line:#2b3530;
+  --accent:#7fcbb0; --accent-soft:#1f2f29; --tok:#f0b873; --tok-bg:#33271a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);line-height:1.55;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.banner{background:var(--accent);color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  padding:14px max(16px,env(safe-area-inset-left,0px));font-weight:600;font-size:15px}
+:root[data-theme="dark"] .banner{color:#0d1411}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .banner{color:#0d1411}}
+h1{font-family:var(--font-head);font-size:28px;margin:24px 0 0;text-wrap:balance}
+.intro{color:var(--muted);margin:0;font-size:15px}
+.loop{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-family:var(--font-mono)}
+.loop span{border:1px solid var(--line);border-radius:4px;padding:3px 7px;background:var(--surface)}
+.loop .em{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;
+  display:flex;flex-direction:column;gap:14px;min-height:70vh}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.num{font-family:var(--font-head);font-size:34px;font-weight:700;color:var(--accent);line-height:1}
+.title{font-family:var(--font-head);font-size:18px;font-weight:600}
+.when{font-size:13px;color:var(--muted)}
+.subj{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}
+.subj b{color:var(--fg);font-weight:600;font-size:15px;display:block;margin-top:2px}
+.body{font-size:16px;display:flex;flex-direction:column;gap:12px}
+.body p{margin:0;max-width:65ch}
+.t{font-family:var(--font-mono);font-size:.88em;background:var(--tok-bg);color:var(--tok);padding:1px 4px;border-radius:3px;white-space:nowrap}
+.for{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.for b{color:var(--fg)}
+.wc{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+.reply{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:14px}
+.notes{font-size:14px}
+.notes h2{font-family:var(--font-head);font-size:18px;margin:0 0 8px}
+.notes ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="banner">Draft for Ryan: approve, edit, or reject each email.</div>
+<div class="wrap">
+<h1>Loop emails</h1>
+<p class="intro">Three emails and one voicemail line for The Loop. HubSpot pre-fills them for each builder; the rep reads, edits if needed, and sends. Nothing is sent automatically. Reply with, for example, "1 ok, 2 change X".</p>
+<div class="loop" aria-label="The Loop schedule">
+  <span>D1 call</span><span class="em">D3 email 1</span><span>D6 call</span><span class="em">D8 email 2</span><span>D11 call</span><span class="em">D14 email 3</span><span>D15-20 reply window</span>
+</div>
+
+<section class="card" id="e1">
+  <div class="head"><span class="num">1</span><span class="title">Email 1</span><span class="when">Day 3, after the day-1 call</span></div>
+  <div class="subj">Subject<b>Your <span class="t">{{company.project_name}}</span> project</b></div>
+  <div class="body">
+    <p>Hi <span class="t">{{contact.firstname}}</span>,</p>
+    <p>I called earlier this week about <span class="t">{{company.project_name}}</span>. I saw the <span class="t">{{company.filing_to_mention}}</span> and wanted to say hello in writing too.</p>
+    <p>I'm with Avenue One. We connect regional builders with construction and development capital. No pitch here, I'd just like to learn how you're thinking about funding it.</p>
+    <p>Is financing something you're lining up yet?</p>
+    <p>Thanks,<br><span class="t">{{sender.firstname}}</span></p>
+  </div>
+  <div class="wc" data-wc="1">Under 90 words</div>
+  <div class="for"><b>What it is for:</b> a warm, low-pressure introduction that follows the first call and asks one easy question about where they are with financing.</div>
+</section>
+
+<section class="card" id="e2">
+  <div class="head"><span class="num">2</span><span class="title">Email 2</span><span class="when">Day 8, after the day-6 call</span></div>
+  <div class="subj">Subject<b>A note on <span class="t">{{company.project_name}}</span></b></div>
+  <div class="body">
+    <p>Hi <span class="t">{{contact.firstname}}</span>,</p>
+    <p>I called again this week about <span class="t">{{company.project_name}}</span>. With the <span class="t">{{company.filing_to_mention}}</span>, I imagine the next few months are busy.</p>
+    <p>If it would help to talk through how the financing could come together, I'm glad to make that easy. Who on your side usually handles that conversation?</p>
+    <p>Thanks,<br><span class="t">{{sender.firstname}}</span></p>
+  </div>
+  <div class="wc" data-wc="2">Under 90 words</div>
+  <div class="for"><b>What it is for:</b> a second, gentle touch that offers help and asks who the right person is, so we reach the decision maker without pushing.</div>
+</section>
+
+<section class="card" id="e3">
+  <div class="head"><span class="num">3</span><span class="title">Email 3</span><span class="when">Day 14, the last touch</span></div>
+  <div class="subj">Subject<b>Leaving the door open on <span class="t">{{company.project_name}}</span></b></div>
+  <div class="body">
+    <p>Hi <span class="t">{{contact.firstname}}</span>,</p>
+    <p>I've reached out a few times about <span class="t">{{company.project_name}}</span> and don't want to crowd your inbox, so this is my last note for now.</p>
+    <p>If financing for it ever comes up, I'd be glad to help. And if there's a better time, or a better person to talk to, just tell me and I'll work around you.</p>
+    <p>All the best with it,<br><span class="t">{{sender.firstname}}</span></p>
+  </div>
+  <div class="wc" data-wc="3">Under 70 words</div>
+  <div class="for"><b>What it is for:</b> a gracious close that leaves the door open and invites them to name a better time or person. The reply window runs days 15 to 20.</div>
+</section>
+
+<section class="card" id="vm" style="min-height:0">
+  <div class="head"><span class="num">4</span><span class="title">Voicemail follow-up</span><span class="when">Optional, after a call that reaches voicemail</span></div>
+  <div class="body">
+    <p>Hi <span class="t">{{contact.firstname}}</span>, it's <span class="t">{{sender.firstname}}</span> from Avenue One, calling about <span class="t">{{company.project_name}}</span>. I'll send a short note so you can reply whenever suits you. Thanks.</p>
+  </div>
+  <div class="for"><b>What it is for:</b> a short, calm voicemail that tells them an email is coming, so the call and the email feel like one friendly contact.</div>
+</section>
+
+<section class="card notes" style="min-height:0">
+  <h2>Tokens Ron needs</h2>
+  <ul>
+    <li>Standard HubSpot tokens: <span class="t">{{contact.firstname}}</span>, <span class="t">{{company.name}}</span>, <span class="t">{{sender.firstname}}</span>.</li>
+    <li>Two custom company properties: <b>Project name</b> (<span class="t">{{company.project_name}}</span>) and <b>Filing to mention</b> (<span class="t">{{company.filing_to_mention}}</span>, for example "plat recorded in October").</li>
+    <li>Filing to mention is filled from the Call List when the hand is dealt.</li>
+  </ul>
+</section>
+
+<section class="card notes" style="min-height:0">
+  <h2>What these emails leave out</h2>
+  <ul>
+    <li>No "$3Bn" line or any dollar volume.</li>
+    <li>No comparable deal and no rate or term promise.</li>
+    <li>No agent sends anything. The rep reviews and sends from HubSpot.</li>
+  </ul>
+</section>
+</div>
