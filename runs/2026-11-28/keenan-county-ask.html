@@ -1,0 +1,84 @@
+<title>Keenan County Ask</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one narrow reading column; a short ask, then two ordered tables (fix first, then add). */
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --fg:#14202e; --muted:#5a6878; --line:#dde4ec;
+  --brand:#004080; --accent:#0073E6; --soft:#eef5fd; --draft-bg:#FFE666; --draft-fg:#3a3000;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --head:"Space Grotesk","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1520; --card:#132131; --fg:#e7eef6; --muted:#9fb0c2; --line:#24364a;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --draft-bg:#6b5c00; --draft-fg:#fff6c2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1520; --card:#132131; --fg:#e7eef6; --muted:#9fb0c2; --line:#24364a;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --draft-bg:#6b5c00; --draft-fg:#fff6c2; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);border-radius:6px;padding:8px 12px;font-size:14px}
+header{background:var(--brand);color:#fff;border-radius:10px;padding:18px 18px}
+header .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--head);font-size:26px;margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.95}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px;min-width:0}
+h2{font-family:var(--head);font-size:18px;margin:0;color:var(--accent)}
+ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.names{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin:0}
+</style>
+
+<div class="wrap">
+  <div class="draft"><b>Draft for Ryan:</b> forward to Keenan when it reads right.</div>
+
+  <header>
+    <div class="eyebrow">For Keenan · builders and projects sheet</div>
+    <h1>Where to pull filings next</h1>
+    <p>Keenan, here's the order, ranked by how many deals our warm builders have done in each county.</p>
+  </header>
+
+  <section>
+    <h2>The ask</h2>
+    <ul>
+      <li><b>First, fix matching in counties you already pull.</b> These builders work with us but don't match a builder on your sheet, so we can't see their projects.</li>
+      <li><b>Then add six new counties,</b> in the order below.</li>
+      <li>Same columns as today, so the morning run picks them up without changes.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>1. Fix matching in counties you already pull</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>County</th><th>Deals</th><th>Warm builders not matched</th></tr></thead>
+      <tbody>
+        <tr><td><b>Harris, TX</b> (Houston)</td><td class="n">10</td><td><div class="names">Alpa Investments (7), Elysium Builders (1), Wagyu 100 LLC (1), RDZ Holdings LLC (1), Academy Development, Grand Homes, Clay Residential, Coventry Homes, Rise Communities, Caldwell Homes, Caldwell Companies, Raymond Kurtis Holdings LLC, aplombrealestate.com</div></td></tr>
+        <tr><td><b>Mecklenburg, NC</b> (Charlotte)</td><td class="n">12</td><td><div class="names">Itani Development (3), Red Cedar Construction (2), Oak and Willow Builders (2), Charlotte Living Realty (2), Skanda Developers (1), Sutton Capital LLC (1), Taybilt Homes (1), Pappas Properties, Levine Properties, Beauxwright, Harland Building Group, Royster Commercial Real Estate, TDS Investment Group, Sturdi Bouche, Woodward Homes, Battle Capital, Bridge Homes, Red Cedar Homes, Saussy Burbank, Denciti Partners, Cornerstone III Properties, Austin Banks Real Estate, Waterstonemha, MCS of Charlotte LLC, Quarterra, Halme Holdings LLC, Hankin &amp; Pack, 9Yards Realty, Coack Properties Inc, Tai Chester C</div></td></tr>
+        <tr><td><b>Wake, NC</b> (Raleigh)</td><td class="n">2</td><td><div class="names">StrongLast Homes (2), Chanticleer Properties, Precipice Properties Group, L&amp;L Construction Group, The 220 Agents, BTR List, The Jim Allen Group, Prestige Home Solutions LLC</div></td></tr>
+        <tr><td><b>Williamson, TX</b> (Austin)</td><td class="n">5</td><td><div class="names">Jackson Becker Communities (4), HL Capital Partners (1)</div></td></tr>
+        <tr><td><b>Montgomery, TX</b> (Houston)</td><td class="n">1</td><td><div class="names">Hart Homes (1), Tricor Homes</div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Numbers in brackets are deals with us. Some names are brokers or investors, not builders: skip those.</p>
+  </section>
+
+  <section>
+    <h2>2. Add these counties, in this order</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>#</th><th>County</th><th>Metro</th><th>Deals</th><th>Warm builders</th><th>Top builders</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Fulton, GA</b></td><td>Atlanta</td><td class="n">10</td><td class="n">16</td><td class="names">Piedmont Residential, Trilogy, Cotter</td></tr>
+        <tr><td>2</td><td><b>Dallas, TX</b></td><td>Dallas–Fort Worth</td><td class="n">4</td><td class="n">10</td><td class="names">Bridgetower, UnionMain</td></tr>
+        <tr><td>3</td><td><b>Greenville, SC</b></td><td>Greenville–Spartanburg</td><td class="n">4</td><td class="n">3</td><td class="names">Kristopher Homes</td></tr>
+        <tr><td>4</td><td><b>Cherokee, GA</b></td><td>Atlanta</td><td class="n">4</td><td class="n">2</td><td class="names">DGL, Smith Douglas</td></tr>
+        <tr><td>5</td><td><b>Hillsborough, FL</b></td><td>Tampa</td><td class="n">3</td><td class="n">7</td><td class="names">Third Lake Development</td></tr>
+        <tr><td>6</td><td><b>Guilford, NC</b></td><td>Greensboro / Winston-Salem</td><td class="n">3</td><td class="n">6</td><td class="names">Windsor, Crosspointe, Edgehill</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Deals are Builder Deal Pipeline records at any stage, from HubSpot, for warm builders whose office is in the county (2026-11-28). Office county isn't always where they build, so treat the order as where to look first.</p>
+  </section>
+</div>
