@@ -1,0 +1,86 @@
+{
+ "name": "The Loop – Ben",
+ "rep": "ben",
+ "sender_email": null,
+ "settings": {
+  "unenrollOnReply": true,
+  "unenrollOnMeetingBooked": true,
+  "applyToAllContactsAtCompany": true,
+  "businessDaysOnly": true,
+  "taskQueue": "The Loop"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "type": "call_task",
+   "delay_business_days": 1,
+   "task_note": "Mention the filing: see the company field Filing to mention. Log the call with a disposition.",
+   "voicemail_followup": "Hi {{contact.firstname}}, it's {{sender.firstname}} from Avenue One, calling about {{company.project_name}}. I'll send a short note so you can reply whenever suits you. Thanks."
+  },
+  {
+   "step": 2,
+   "type": "manual_email_task",
+   "delay_business_days": 3,
+   "task_note": "Manual email, not automated: read the template, edit if needed, mention the filing, send from HubSpot.",
+   "templates": {
+    "plat recorded": {
+     "subject": "{{company.project_name}}",
+     "body": "Hi {{contact.firstname}},\n\nI noticed the {{company.filing_to_mention}} for {{company.project_name}}. Congrats. We just structured a deal with a project similar to yours: [Rep: one real Avenue One deal like theirs, and what's similar: lots, market, product. No real match? Delete this sentence.]\n\nAvenue One has originated over $3Bn of assets. We connect regional and local homebuilders directly with the institutional capital behind the lenders you know.\n\nWorth a quick call to compare notes on how you're funding the homes?\n\nThanks,\n{{sender.firstname}}"
+    },
+    "plan filed": {
+     "subject": "{{company.project_name}}",
+     "body": "Hi {{contact.firstname}},\n\nAs you develop {{company.project_name}}, we just structured a deal with a project similar to yours: [Rep: one real Avenue One deal like theirs, and what's similar: lots, market, product. No real match? Delete this sentence.]\n\nAvenue One has originated over $3Bn of assets. We connect regional and local homebuilders directly with the institutional capital behind the lenders you know.\n\nWorth a quick call to compare notes on how you're funding the roads, utilities and homes?\n\nThanks,\n{{sender.firstname}}"
+    }
+   },
+   "template_choice": "1A if Call List type is plat recorded, 1B if plan filed (company Project stage / row type)"
+  },
+  {
+   "step": 3,
+   "type": "call_task",
+   "delay_business_days": 6,
+   "task_note": "Mention the filing: see the company field Filing to mention. Log the call with a disposition.",
+   "voicemail_followup": "Hi {{contact.firstname}}, it's {{sender.firstname}} from Avenue One, calling about {{company.project_name}}. I'll send a short note so you can reply whenever suits you. Thanks."
+  },
+  {
+   "step": 4,
+   "type": "manual_email_task",
+   "delay_business_days": 8,
+   "task_note": "Manual email, not automated: read the template, edit if needed, mention the filing, send from HubSpot.",
+   "template": {
+    "subject": "A note on {{company.project_name}}",
+    "body": "Hi {{contact.firstname}},\n\nI called again this week about {{company.project_name}}. With the {{company.filing_to_mention}}, I imagine the next few months are busy.\n\nIf it would help to talk through how the financing could come together, I'm glad to make that easy. Who on your side usually handles that conversation?\n\nThanks,\n{{sender.firstname}}"
+   }
+  },
+  {
+   "step": 5,
+   "type": "call_task",
+   "delay_business_days": 11,
+   "task_note": "Mention the filing: see the company field Filing to mention. Log the call with a disposition.",
+   "voicemail_followup": "Hi {{contact.firstname}}, it's {{sender.firstname}} from Avenue One, calling about {{company.project_name}}. I'll send a short note so you can reply whenever suits you. Thanks."
+  },
+  {
+   "step": 6,
+   "type": "manual_email_task",
+   "delay_business_days": 14,
+   "task_note": "Manual email, not automated: read the template, edit if needed, mention the filing, send from HubSpot.",
+   "template": {
+    "subject": "Leaving the door open on {{company.project_name}}",
+    "body": "Hi {{contact.firstname}},\n\nI've reached out a few times about {{company.project_name}} and don't want to crowd your inbox, so this is my last note for now.\n\nIf financing for it ever comes up, I'd be glad to help. And if there's a better time, or a better person to talk to, just tell me and I'll work around you.\n\nAll the best with it,\n{{sender.firstname}}"
+   },
+   "closes_loop": true
+  }
+ ],
+ "reply_window_days": "15-20: no new tasks; a reply still unenrolls",
+ "messages_source": {
+  "source": "defaults (no saved messages)",
+  "rev": null,
+  "savedAt": null
+ },
+ "default_messages_used": [
+  "e1a",
+  "e1b",
+  "e2",
+  "e3",
+  "vm"
+ ]
+}

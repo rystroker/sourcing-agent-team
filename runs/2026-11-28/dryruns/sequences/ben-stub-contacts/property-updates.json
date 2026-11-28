@@ -1,0 +1,64 @@
+{
+ "inputs": [
+  {
+   "id": "28686608824",
+   "properties": {
+    "loop_arm": "Loop",
+    "loop_start_date": "2026-11-30",
+    "project_name": "Gardenlight City Place Sec 2",
+    "filing_to_mention": "plan filed in October"
+   },
+   "builder": "Robuck Homes"
+  },
+  {
+   "id": "18925512234",
+   "properties": {
+    "loop_arm": "Loop",
+    "loop_start_date": "2026-11-30",
+    "project_name": "Aldeana",
+    "filing_to_mention": "plat recorded in July"
+   },
+   "builder": "DSLD Homes"
+  },
+  {
+   "id": "29214346911",
+   "properties": {
+    "loop_arm": "Loop",
+    "loop_start_date": "2026-11-30",
+    "project_name": "Anderson Creek , Anderson Creek Club",
+    "filing_to_mention": "plat recorded in September"
+   },
+   "builder": "JSJ Builders"
+  },
+  {
+   "id": "20360293642",
+   "properties": {
+    "loop_arm": "Loop",
+    "loop_start_date": "2026-11-30",
+    "project_name": "Mountain Park Village",
+    "filing_to_mention": "plan filed in July"
+   },
+   "builder": "Hopper Communities"
+  },
+  {
+   "id": "19238114686",
+   "properties": {
+    "loop_arm": "Loop",
+    "loop_start_date": "2026-11-30",
+    "project_name": "Milton West",
+    "filing_to_mention": "plat recorded in July"
+   },
+   "builder": "NEW HOME INC LLC"
+  },
+  {
+   "id": "31357608234",
+   "properties": {
+    "loop_arm": "Loop",
+    "loop_start_date": "2026-11-30",
+    "project_name": "Bluffview",
+    "filing_to_mention": "plat recorded in February"
+   },
+   "builder": "Risewell Homes"
+  }
+ ]
+}

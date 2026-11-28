@@ -1,0 +1,102 @@
+{
+ "enroll": [
+  {
+   "builder": "Robuck Homes",
+   "company_id": "28686608824",
+   "site_code": "P-48201-00253",
+   "loop_start": "2026-11-30",
+   "contact_id": "C8824",
+   "sender_email": "STUB-ben@example.invalid",
+   "project": "Gardenlight City Place Sec 2",
+   "filing_to_mention": "plan filed in October",
+   "type": "plan filed"
+  },
+  {
+   "builder": "DSLD Homes",
+   "company_id": "18925512234",
+   "site_code": "S-48039-00094",
+   "loop_start": "2026-11-30",
+   "contact_id": "C2234",
+   "sender_email": "STUB-ben@example.invalid",
+   "project": "Aldeana",
+   "filing_to_mention": "plat recorded in July",
+   "type": "plat recorded"
+  },
+  {
+   "builder": "JSJ Builders",
+   "company_id": "29214346911",
+   "site_code": "S-37085-00003",
+   "loop_start": "2026-11-30",
+   "contact_id": "C6911",
+   "sender_email": "STUB-ben@example.invalid",
+   "project": "Anderson Creek , Anderson Creek Club",
+   "filing_to_mention": "plat recorded in September",
+   "type": "plat recorded"
+  },
+  {
+   "builder": "Hopper Communities",
+   "company_id": "20360293642",
+   "site_code": "P-37119-00281",
+   "loop_start": "2026-11-30",
+   "contact_id": "C3642",
+   "sender_email": "STUB-ben@example.invalid",
+   "project": "Mountain Park Village",
+   "filing_to_mention": "plan filed in July",
+   "type": "plan filed"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "company_id": "19238114686",
+   "site_code": "S-37085-00039",
+   "loop_start": "2026-11-30",
+   "contact_id": "C4686",
+   "sender_email": "STUB-ben@example.invalid",
+   "project": "Milton West",
+   "filing_to_mention": "plat recorded in July",
+   "type": "plat recorded"
+  },
+  {
+   "builder": "Risewell Homes",
+   "company_id": "31357608234",
+   "site_code": "S-48491-00258",
+   "loop_start": "2026-11-30",
+   "contact_id": "C8234",
+   "sender_email": "STUB-ben@example.invalid",
+   "project": "Bluffview",
+   "filing_to_mention": "plat recorded in February",
+   "type": "plat recorded"
+  }
+ ],
+ "blocked": [
+  {
+   "builder": "Suwanee Preserve",
+   "company_id": "",
+   "site_code": "S-13117-00185",
+   "loop_start": "2026-11-30",
+   "contact_id": null,
+   "sender_email": "STUB-ben@example.invalid",
+   "project": "Suwanee Preserves",
+   "filing_to_mention": "plat recorded in May",
+   "type": "plat recorded",
+   "blocked_because": [
+    "company id not on record",
+    "primary contact not on record (skip tracer / Ron's load)"
+   ]
+  },
+  {
+   "builder": "David Patterson Homes",
+   "company_id": "",
+   "site_code": "S-13117-00099",
+   "loop_start": "2026-11-30",
+   "contact_id": null,
+   "sender_email": "STUB-ben@example.invalid",
+   "project": "Creekside Overlook",
+   "filing_to_mention": "plat recorded in February",
+   "type": "plat recorded",
+   "blocked_because": [
+    "company id not on record",
+    "primary contact not on record (skip tracer / Ron's load)"
+   ]
+  }
+ ]
+}

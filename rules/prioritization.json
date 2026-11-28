@@ -213,7 +213,16 @@
   "properties": {
    "_about": "HubSpot company property internal names for callbacks (Ryan 2026-11-28). Ron creates 'Callback date' (date) and 'Call outcome' (dropdown: needs capital / has a lender / timing off / wrong person / dead). Names are ASSUMED until Ron confirms; change them here only (scripts/callbacks.py reads this block).",
    "callback_date": "callback_date",
-   "call_outcome": "call_outcome"
+   "call_outcome": "call_outcome",
+   "loop_arm": "loop_arm",
+   "loop_start_date": "loop_start_date",
+   "project_name": "project_name",
+   "filing_to_mention": "filing_to_mention"
+  },
+  "sequences_enabled": false,
+  "sequences": {
+   "_about": "scripts/hubspot_sequences.py. sequences_enabled must be true (Ryan, after Ron grants permissions) before --apply writes anything. Property names ASSUMED until Ron confirms (hubspot.properties above). sender_emails: each rep's connected HubSpot inbox, null = not on record (enrollment is blocked until filled).",
+   "sender_emails": {"ben": null, "mike": null}
   },
   "callbacks": {
    "coming_up_business_days": 5,

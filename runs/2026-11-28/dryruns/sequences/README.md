@@ -1,0 +1,1 @@
+Dry run, no network. `ben/` = Ben's Loop from the default messages and day1 rough-state.json: spec valid, but 0 builders enrollable (no contacts file, no sender inbox on record). `ben-stub-contacts/` = same run with STUB contact ids and a STUB sender to exercise the enrollment and property paths; the ids are not real HubSpot ids.

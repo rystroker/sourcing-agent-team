@@ -76,7 +76,7 @@ td:first-child{font-weight:600}
       <h2>Checklist, in order</h2>
       <ul class="chk">
         <li><b>Cleanup (Sunday):</b> apply the owner change list from the cleanup runbook.</li>
-        <li><b>API access:</b> create a HubSpot app the system can use, with permission to read and write sequences, enroll contacts in sequences, and read and write company properties. Ryan stores its key as a secret in the Claude cloud environment; never paste it in a chat or a file.</li>
+        <li><b>API access:</b> create a HubSpot app the system can use, with permission to read and write sequences, enroll contacts in sequences, and read and write company properties. Ryan stores its key as a secret in the Claude cloud environment; never paste it in a chat or a file. Secret name: <code>HUBSPOT_SEQUENCES_TOKEN</code>. Also tell us each rep's connected inbox email address.</li>
         <li><b>Network (Ryan):</b> allow <code>api.hubapi.com</code> and <code>developers.hubspot.com</code> in the cloud environment's Network access.</li>
         <li><b>Rep permissions:</b> Ben and Mike each have a Sales seat (Sales Hub Enterprise), can use and edit their own sequences, and have their own inbox connected (a sequence sends from the rep's connected email).</li>
         <li><b>Company properties</b> (below): Loop arm, Loop start date, Project name, Filing to mention, Project stage (rep), Current lender, Homes planned next 12 months, Call outcome, Callback date.</li>
