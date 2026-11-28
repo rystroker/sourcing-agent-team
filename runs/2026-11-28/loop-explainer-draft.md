@@ -8,7 +8,8 @@ Sources: dashboard rows B, B2, E (runs/2026-11-27/dashboard.md); ryan-principles
 Your HubSpot task queue tells you who to call or email each day.
 
 ## Your Rough
-- Your Rough is **25 builders**. They're on the Call List with your name. Find your diamonds.
+- Your Rough is **15 builders**. They're on the Call List with your name. Find your diamonds.
+- Your Rough grows by 5 when you finish one with every call logged and 90% of plays on time.
 - Each builder is marked **Loop** or **Control**. We're testing whether the loop beats how we work today.
 - No new Rough until this one is finished and logged.
 
