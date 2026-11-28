@@ -749,3 +749,8 @@ Became: Daniele is a departed owner. By the deal-owner = company-owner rule, Wat
 Said: "The company type and sub-type changes can be added to Ron's cleanup - it's not relevant for the GTM strategist."
 Prompted by: the lender check finding "Homebuilder" tagged on banks, investors, brokers and vendors (290 candidates: 9 lenders, 40 investors, 25 brokers, 25 vendors, 92 unsure).
 Became: the classification goes to Ron as tag fixes in his cleanup batch (runs/2026-11-28/cleanup-v2/tag-fixes.csv, unsure rows for Ron to confirm). The Strategist stops researching company types; it only applies the outcome (lenders owned by the Capital Team, non-builders never dealt).
+
+## 2026-11-28 · Hubler's deals go to Ben
+Said: "Move Hubler's deals to Ben"
+Prompted by: "Chris's 3 moving deals and their companies to Ben? (Piedmont LOI, Farrell Capital Review, Newcastle Document Gathering)".
+Became: all of Christopher Hubler's open deals (9) go to Ben, and each deal's builder company with it (deal owner = company owner); lender companies stay with the Capital Team. Moving a HOLD deal's owner does not decide whether it stays open (that waits for its HOLD reason). In Ron's batch: runs/2026-11-28/cleanup-v2/hubler-to-ben.csv.

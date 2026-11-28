@@ -1,10 +1,10 @@
 deal_id,deal_name,stage,in_stage_since,amount,company,company_id,company_type,company_owner_today,suggested_owner,ryan_decides_one_at_a_time
-65355070586,PiedmontResidential_Borrowing Base_ATL,LOI Issued,2026-10-26,375000,Piedmont Residential,17253890422,Homebuilder,Christopher Hubler,,
-63027810440,FarrellProperties_Aurora_BTV,Capital Review,2026-09-29,500000,Farrell Properties,56586556180,Homebuilder,Christopher Hubler,,
-64175470403,Newcastle Homes_Borrowing Base_BHM,Document Gathering,2026-11-09,500000,Newcastle Homes,26592600219,Homebuilder,Christopher Hubler,,
-61646341020,StanleyMartin_Darlington_ATL,Funded - Active,2026-07-01,53920,Stanley Martin,61434993301,Homebuilder,Ben Conte,,
-43657404421,Brighton Communities_Pinnacle Phase 2_BOI,HOLD,2026-07-01,79663.92,Brighton Communities,20622644258,Homebuilder,Christopher Hubler,,
-61640356409,BeachCompany_ParadiseIsland_CHS,HOLD,2026-09-29,109462.5,The Beach Company,55375878957,"Land Developer (not Homebuilder, outside the 1,949)",Christopher Hubler,,
-64986266737,Southvale_Canton Hwy_ATL,HOLD,2026-10-07,100000,SouthVale,55383804590,"Land Developer (not Homebuilder, outside the 1,949)",Christopher Hubler,,
-63436461750,Ashton Gray_Ashton Bend_AUS,HOLD,2026-10-25,130000,Ashton Gray Development,21136474181,Homebuilder,Christopher Hubler,,
-61916995991,HavennHomes_LocustGrove_ATL,HOLD,2026-08-04,13293,Havenn Homes,42043669030,Homebuilder,Christopher Hubler,,
+65355070586,PiedmontResidential_Borrowing Base_ATL,LOI Issued,2026-10-26,375000,Piedmont Residential,17253890422,Homebuilder,Christopher Hubler,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
+63027810440,FarrellProperties_Aurora_BTV,Capital Review,2026-09-29,500000,Farrell Properties,56586556180,Homebuilder,Christopher Hubler,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
+64175470403,Newcastle Homes_Borrowing Base_BHM,Document Gathering,2026-11-09,500000,Newcastle Homes,26592600219,Homebuilder,Christopher Hubler,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
+61646341020,StanleyMartin_Darlington_ATL,Funded - Active,2026-07-01,53920,Stanley Martin,61434993301,Homebuilder,Ben Conte,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
+43657404421,Brighton Communities_Pinnacle Phase 2_BOI,HOLD,2026-07-01,79663.92,Brighton Communities,20622644258,Homebuilder,Christopher Hubler,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
+61640356409,BeachCompany_ParadiseIsland_CHS,HOLD,2026-09-29,109462.5,The Beach Company,55375878957,"Land Developer (not Homebuilder, outside the 1,949)",Christopher Hubler,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
+64986266737,Southvale_Canton Hwy_ATL,HOLD,2026-10-07,100000,SouthVale,55383804590,"Land Developer (not Homebuilder, outside the 1,949)",Christopher Hubler,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
+63436461750,Ashton Gray_Ashton Bend_AUS,HOLD,2026-10-25,130000,Ashton Gray Development,21136474181,Homebuilder,Christopher Hubler,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
+61916995991,HavennHomes_LocustGrove_ATL,HOLD,2026-08-04,13293,Havenn Homes,42043669030,Homebuilder,Christopher Hubler,Ben Conte (404745642),decided 2026-11-28: 'Move Hubler's deals to Ben'
