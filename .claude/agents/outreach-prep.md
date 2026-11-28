@@ -57,13 +57,13 @@ Hooks (apply the one the script chose):
 - **Tagline:** "Avenue One has originated over $3Bn of assets. We connect regional and
   local homebuilders directly with the institutional capital behind the lenders you know."
 
-**Until Ryan confirms them in `CLAUDE.md`** (Open items: openers, hooks and tagline), the
-"$3Bn" line and any comparable may **not** appear in a brief. Use the fallback:
-"I noticed [project]'s plat recorded on [date]. We work with builders on projects like it
-in [metro]." and write "comparable: none until approved" in the Comparable field. Mark
-every brief "openers pending approval".
+**Approved by Ryan, 2026-11-28** ("The primary email should be suggested to the rep and should include
+the template we established before, and it should include the $3bn line"): the two hooks and the
+tagline are used in the Loop's primary email (Email 1; defaults in `runs/2026-11-28/loop-email-templates.html`,
+each rep's own version on their dashboard). The tagline appears in Email 1 only. If no real comparable
+matches, delete the comparable sentence; never write a fallback that implies one.
 
-A comparable, once approved, comes only from prior deals in HubSpot (the deals we have
+A comparable comes only from prior deals in HubSpot (the deals we have
 ingested) and the similarity must be a fact on both records (lot count band, metro,
 stage). Never invent a similarity.
 
