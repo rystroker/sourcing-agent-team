@@ -1,0 +1,83 @@
+{
+ "version": "v2",
+ "snapshot_at": "2026-11-28 12:10 ET",
+ "homebuilder_owned_before": {
+  "Ben Conte": 839,
+  "Michael Lipman": 756,
+  "Christopher Hubler": 354
+ },
+ "all_owned_before": {
+  "Ben Conte": 1015,
+  "Michael Lipman": 999,
+  "Christopher Hubler": 457
+ },
+ "before_export_rows": 2471,
+ "keep_rows": {
+  "Ben Conte": 14,
+  "Michael Lipman": 4,
+  "Christopher Hubler": 0
+ },
+ "needs_owner_rows": {
+  "Ben Conte": 0,
+  "Michael Lipman": 0,
+  "Christopher Hubler": 7
+ },
+ "return_rows": 1924,
+ "return_rows_by_owner": {
+  "Ben Conte": 825,
+  "Michael Lipman": 752,
+  "Christopher Hubler": 347
+ },
+ "unowned_homebuilder_before": 2317,
+ "unowned_homebuilder_after": 4241,
+ "pool_status_counts": {
+  "Disqualified": 272,
+  "Warm: engaged before": 421,
+  "Returned": 1229,
+  "Not a builder": 2
+ },
+ "all_owned_after": {
+  "Ben Conte": 190,
+  "Michael Lipman": 247,
+  "Christopher Hubler": 110
+ },
+ "engaged_lifecycle_before": {
+  "Ben Conte": 22,
+  "Michael Lipman": 12,
+  "Christopher Hubler": 7
+ },
+ "engaged_lifecycle_after": {
+  "Ben Conte": 7,
+  "Michael Lipman": 6,
+  "Christopher Hubler": 4
+ },
+ "keep_ids": [
+  "21134974356",
+  "21136410667",
+  "21468796524",
+  "29955999753",
+  "30306322500",
+  "31379989834",
+  "31413599824",
+  "31573496140",
+  "34467421586",
+  "35907423085",
+  "41298787344",
+  "50113555871",
+  "50631438935",
+  "53509263397",
+  "54596537861",
+  "57724690734",
+  "58661518219",
+  "61434993301"
+ ],
+ "needs_owner_ids": [
+  "17253890422",
+  "18003574052",
+  "20622644258",
+  "21136474181",
+  "26592600219",
+  "42043669030",
+  "56586556180"
+ ]
+}
