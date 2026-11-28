@@ -1,0 +1,2 @@
+SELECT COUNT(*) FROM EMAIL WHERE hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2025-05-01' AND hs_timestamp < '2026-11-29'
+The total count is 9260.
