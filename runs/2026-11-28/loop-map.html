@@ -1,0 +1,210 @@
+<title>The Loop: map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: same header band as The Loop page; two flow figures (the line, then after a reply) side by side on wide screens, stacked on phones */
+:root{
+  --bg:#ffffff; --fg:#1c2733; --muted:#56657a; --line:#d8e2ee;
+  --brand:#004080; --accent:#0073E6; --soft:#eef5fd; --hi:#FFE666; --onbrand:#ffffff; --onhi:#1c2733;
+  --draft-bg:#fff6d6; --draft-fg:#5a4500;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --onbrand:#ffffff;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --onbrand:#ffffff;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:400;font-size:15px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:10px 14px;border-radius:6px;margin-top:16px}
+.draft b{font-weight:700}
+header{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:20px 22px 18px;margin-top:14px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
+header h1{font-size:34px;font-weight:700;margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;font-size:17px;font-weight:300}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:12px;border-radius:3px;border:2px solid var(--accent)}
+.legend .c{background:var(--brand)} .legend .e{background:var(--soft)} .legend .w{border-style:dashed;background:var(--bg)} .legend .h{background:var(--hi);border-color:var(--hi)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+@media (max-width:700px){.figs{grid-template-columns:1fr}}
+figure{margin:0;border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:6px;padding:12px 12px 10px;min-width:0}
+h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto;font-family:var(--font)}
+.t{fill:var(--fg);font-size:13px;font-weight:700;text-anchor:middle}
+.s{fill:var(--muted);font-size:12px;font-weight:400;text-anchor:middle}
+.l{fill:var(--muted);font-size:12px;font-weight:600}
+.eb{fill:var(--accent);font-size:11px;font-weight:700;letter-spacing:.1em;text-anchor:middle}
+.on .t,.on .s{fill:var(--onbrand)}
+.hi .t,.hi .s{fill:var(--onhi)}
+.left .t,.left .s{text-anchor:start}
+.call{fill:var(--brand);stroke:var(--accent);stroke-width:2}
+.email{fill:var(--soft);stroke:var(--accent);stroke-width:2}
+.win{fill:var(--bg);stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+.dec{fill:var(--bg);stroke:var(--accent);stroke-width:3}
+.leaf{fill:var(--soft);stroke:var(--accent);stroke-width:2}
+.leaf.win1{fill:var(--hi);stroke:var(--hi)}
+.ln{stroke:var(--muted);stroke-width:2;fill:none}
+.ln.d{stroke-dasharray:5 4}
+.ah{fill:var(--muted)}
+.circ{fill:var(--accent);stroke:none}
+.circ + text{fill:var(--bg);font-size:14px;font-weight:700;text-anchor:middle}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media (max-width:700px){.notes{grid-template-columns:1fr}}
+.note{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:14px;min-width:0}
+.note b{font-weight:700}
+@media print{
+  body{font-size:11px}
+  .wrap{max-width:none;padding:0}
+  header{padding:10px 14px}
+  header h1{font-size:22px}
+  header p{font-size:13px}
+  .draft{margin-top:0;padding:6px 10px;font-size:11px}
+  .legend{margin-top:6px}
+  .figs{grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  figure{padding:6px 8px;break-inside:avoid}
+  figcaption{display:none}
+  h2{margin-bottom:4px}
+  svg{height:6.9in;width:auto;max-width:100%}
+  .notes{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .note{padding:6px 8px;font-size:11px}
+  @page{size:letter;margin:.4in}
+}
+</style>
+
+<div class="wrap">
+  <div class="draft"><b>Draft for Ryan.</b> One thing still needs your yes: call logging (every call logged with a disposition). Reps never see this banner.</div>
+
+  <header>
+    <div class="eyebrow">Business days · Ben and Mike</div>
+    <h1>The Loop: map</h1>
+    <p>Follow the line down. At any touch, a reply sends you right.</p>
+  </header>
+
+  <div class="legend" aria-label="Key">
+    <span><i class="c"></i>Call</span>
+    <span><i class="e"></i>Email</span>
+    <span><i class="w"></i>No new touches</span>
+    <span><i class="h"></i>The win</span>
+  </div>
+
+  <div class="figs">
+    <figure>
+      <h2>1. Work the line</h2>
+      <svg viewBox="0 0 360 862" role="img" aria-label="Flow: a hand of 25 builders is dealt. Control builders are worked as normal and every touch is logged. Loop builders get a call on day 1, email day 3, call day 6, email day 8, call day 11, email day 14, then a reply window on days 15 to 20, then the loop is finished and they return to the list after 14 quiet days. At every touch, a reply or connected call stops the loop.">
+        <defs><marker id="ahA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+
+        <!-- start -->
+        <g class="on"><rect class="call" x="10" y="8" width="180" height="40" rx="20"/>
+          <text class="t" x="100" y="26">Hand dealt</text><text class="s" x="100" y="41">25 builders per rep</text></g>
+        <line class="ln" x1="100" y1="48" x2="100" y2="70" marker-end="url(#ahA)"/>
+        <!-- loop or control -->
+        <polygon class="dec" points="100,72 190,112 100,152 10,112"/>
+        <text class="t" x="100" y="117">Loop or Control?</text>
+        <line class="ln" x1="190" y1="112" x2="220" y2="112" marker-end="url(#ahA)"/>
+        <rect class="email" x="222" y="82" width="130" height="60" rx="8"/>
+        <text class="t" x="287" y="100">Control builder</text>
+        <text class="s" x="287" y="116">Work as normal.</text>
+        <text class="s" x="287" y="132">Log every touch.</text>
+        <text class="s" x="287" y="160">Ends here.</text>
+        <line class="ln" x1="100" y1="152" x2="100" y2="174" marker-end="url(#ahA)"/>
+        <text class="l" x="108" y="168">Loop</text>
+
+        <!-- touches -->
+        <g class="on"><rect class="call" x="10" y="176" width="180" height="44" rx="8"/><text class="t" x="100" y="203">Day 1 · Call</text></g>
+        <line class="ln" x1="100" y1="220" x2="100" y2="238" marker-end="url(#ahA)"/>
+        <rect class="email" x="10" y="240" width="180" height="68" rx="8"/>
+        <text class="t" x="100" y="260">Day 3 · Email</text><text class="s" x="100" y="277">Drafted for you in HubSpot.</text><text class="s" x="100" y="293">Review, edit, send.</text>
+        <line class="ln" x1="100" y1="308" x2="100" y2="326" marker-end="url(#ahA)"/>
+        <g class="on"><rect class="call" x="10" y="328" width="180" height="44" rx="8"/><text class="t" x="100" y="355">Day 6 · Call</text></g>
+        <line class="ln" x1="100" y1="372" x2="100" y2="390" marker-end="url(#ahA)"/>
+        <rect class="email" x="10" y="392" width="180" height="68" rx="8"/>
+        <text class="t" x="100" y="412">Day 8 · Email</text><text class="s" x="100" y="429">Drafted for you in HubSpot.</text><text class="s" x="100" y="445">Review, edit, send.</text>
+        <line class="ln" x1="100" y1="460" x2="100" y2="478" marker-end="url(#ahA)"/>
+        <g class="on"><rect class="call" x="10" y="480" width="180" height="44" rx="8"/><text class="t" x="100" y="507">Day 11 · Call</text></g>
+        <line class="ln" x1="100" y1="524" x2="100" y2="542" marker-end="url(#ahA)"/>
+        <rect class="email" x="10" y="544" width="180" height="68" rx="8"/>
+        <text class="t" x="100" y="564">Day 14 · Email</text><text class="s" x="100" y="581">Drafted for you in HubSpot.</text><text class="s" x="100" y="597">Review, edit, send.</text>
+        <line class="ln" x1="100" y1="612" x2="100" y2="630" marker-end="url(#ahA)"/>
+        <rect class="win" x="10" y="632" width="180" height="74" rx="8"/>
+        <text class="t" x="100" y="651">Days 15–20</text><text class="t" x="100" y="667">Reply window</text>
+        <text class="s" x="100" y="684">No new touches.</text><text class="s" x="100" y="699">A reply still counts.</text>
+        <line class="ln" x1="100" y1="706" x2="100" y2="734" marker-end="url(#ahA)"/>
+        <text class="l" x="108" y="725">Still quiet on day 20</text>
+        <g class="on"><rect class="call" x="10" y="736" width="180" height="44" rx="22"/><text class="t" x="100" y="763">Loop finished</text></g>
+        <line class="ln" x1="100" y1="780" x2="100" y2="802" marker-end="url(#ahA)"/>
+        <rect class="email" x="10" y="804" width="180" height="48" rx="8"/>
+        <text class="t" x="100" y="823">Back on the list</text><text class="s" x="100" y="840">after 14 quiet days</text>
+
+        <!-- side rule: applies to every touch -->
+        <line class="ln d" x1="204" y1="198" x2="204" y2="669"/>
+        <g class="ln d"><line x1="190" y1="198" x2="204" y2="198"/><line x1="190" y1="274" x2="204" y2="274"/><line x1="190" y1="350" x2="204" y2="350"/><line x1="190" y1="426" x2="204" y2="426"/><line x1="190" y1="502" x2="204" y2="502"/><line x1="190" y1="578" x2="204" y2="578"/><line x1="190" y1="669" x2="204" y2="669"/></g>
+        <line class="ln d" x1="204" y1="300" x2="212" y2="300"/>
+        <text class="eb" x="282" y="238">AT EVERY TOUCH</text>
+        <polygon class="dec" points="282,248 352,300 282,352 212,300"/>
+        <text class="t" x="282" y="291">They reply</text><text class="t" x="282" y="307">or you</text><text class="t" x="282" y="323">connect?</text>
+        <line class="ln" x1="282" y1="352" x2="282" y2="390" marker-end="url(#ahA)"/>
+        <text class="l" x="291" y="376">Yes</text>
+        <rect class="leaf win1" x="222" y="392" width="130" height="62" rx="8"/>
+        <g class="hi"><text class="t" x="287" y="413">Stop the loop</text><text class="s" x="287" y="430">HubSpot takes</text><text class="s" x="287" y="445">them out.</text></g>
+        <line class="ln" x1="287" y1="454" x2="287" y2="480" marker-end="url(#ahA)"/>
+        <circle class="circ" cx="287" cy="496" r="15"/><text x="287" y="501">A</text>
+        <text class="s" x="287" y="528">Go to A: after the call</text>
+        <text class="t" x="287" y="572">No reply?</text><text class="s" x="287" y="589">Keep going down</text><text class="s" x="287" y="604">the left line.</text>
+      </svg>
+      <figcaption>The loop is six touches. One rule applies to all of them: a reply or connected call stops it.</figcaption>
+    </figure>
+
+    <figure>
+      <h2>2. After a reply</h2>
+      <svg viewBox="0 0 360 650" role="img" aria-label="Flow: after a connected call, ask Q1 always, and Q2 and Q3 if it fits. Fill five HubSpot fields: stage, current lender, homes planned next 12 months, outcome, callback date. Then the outcome decides: needs capital, work toward a Project submission; has a lender, log the lender and set a callback date; timing off, set a callback date and HubSpot gives you a task that day; wrong person, find the right contact; dead or not a fit, disqualify with a one-line reason.">
+        <defs><marker id="ahB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+
+        <circle class="circ" cx="180" cy="22" r="15"/><text x="180" y="27">A</text>
+        <line class="ln" x1="180" y1="37" x2="180" y2="56" marker-end="url(#ahB)"/>
+        <rect class="email" x="60" y="58" width="240" height="56" rx="8"/>
+        <text class="t" x="180" y="79">Ask Q1. Always.</text><text class="s" x="180" y="97">Q2 and Q3 if it fits.</text>
+        <line class="ln" x1="180" y1="114" x2="180" y2="134" marker-end="url(#ahB)"/>
+        <rect class="email" x="60" y="136" width="240" height="78" rx="8"/>
+        <text class="t" x="180" y="156">Fill 5 fields in HubSpot</text>
+        <text class="s" x="180" y="174">Stage · Current lender</text>
+        <text class="s" x="180" y="190">Homes planned, next 12 months</text>
+        <text class="s" x="180" y="206">Outcome · Callback date</text>
+        <line class="ln" x1="180" y1="214" x2="180" y2="234" marker-end="url(#ahB)"/>
+        <polygon class="dec" points="180,236 250,266 180,296 110,266"/>
+        <text class="t" x="180" y="271">Outcome?</text>
+
+        <!-- trunk to five leaves -->
+        <polyline class="ln" points="110,266 24,266 24,605"/>
+        <g>
+          <line class="ln" x1="24" y1="349" x2="38" y2="349" marker-end="url(#ahB)"/>
+          <line class="ln" x1="24" y1="413" x2="38" y2="413" marker-end="url(#ahB)"/>
+          <line class="ln" x1="24" y1="477" x2="38" y2="477" marker-end="url(#ahB)"/>
+          <line class="ln" x1="24" y1="541" x2="38" y2="541" marker-end="url(#ahB)"/>
+          <line class="ln" x1="24" y1="605" x2="38" y2="605" marker-end="url(#ahB)"/>
+        </g>
+        <rect class="leaf win1" x="40" y="322" width="312" height="54" rx="8"/>
+        <g class="hi left"><text class="t" x="54" y="344">Needs capital</text><text class="s" x="54" y="362">Work it toward a Project submission.</text></g>
+        <rect class="leaf" x="40" y="386" width="312" height="54" rx="8"/>
+        <g class="left"><text class="t" x="54" y="408">Has a lender</text><text class="s" x="54" y="426">Log the lender. Set a callback date.</text></g>
+        <rect class="leaf" x="40" y="450" width="312" height="54" rx="8"/>
+        <g class="left"><text class="t" x="54" y="472">Timing off</text><text class="s" x="54" y="490">Set a callback date. HubSpot tasks you that day.</text></g>
+        <rect class="leaf" x="40" y="514" width="312" height="54" rx="8"/>
+        <g class="left"><text class="t" x="54" y="536">Wrong person</text><text class="s" x="54" y="554">Find the right contact.</text></g>
+        <rect class="leaf" x="40" y="578" width="312" height="54" rx="8"/>
+        <g class="left"><text class="t" x="54" y="600">Dead / not a fit</text><text class="s" x="54" y="618">Disqualify. One-line reason.</text></g>
+      </svg>
+      <figcaption>Pick the outcome that fits. Each one ends in a single action.</figcaption>
+    </figure>
+  </div>
+
+  <div class="notes">
+    <div class="note"><b>Next hand:</b> after day 15.</div>
+    <div class="note"><b>Log every call with a disposition, same day.</b> If it isn't logged, it didn't happen.</div>
+    <div class="note"><b>Every touch mentions</b> their project and filing.</div>
+  </div>
+</div>
