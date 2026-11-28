@@ -632,3 +632,8 @@ Became: a sixth agent, User Experience Lead (.claude/agents/user-experience-lead
 Said: "Yes set up the improvements log.  Which agent own that?" (and earlier: "Update the source doc to v10.  It can evolve, and should.")
 Prompted by: "Set up the Improvement Log? 1 yes, with the Friday sort and check dates (recommended); 2 a plain list; 3 no."
 Became: improvements/ (README, log.csv, one inbox per agent). Any agent files ideas; the GTM Strategist owns the log, sorts it every Friday, proposes to Ryan one at a time, records his answers, sets check dates and records results. Every agent file has a "Suggest improvements" section. Seeded with five open proposals (S1-S3, comparables rule, call logging). This also serves as the Friday learning review.
+
+## 2026-11-28 · The group is called "The Rough"
+Said: "I want this list to have value and appeal, 25 new diamonds in the rough" then "Let's call it "The Rough" - Find your diamonds"
+Prompted by: name options for the finite group of 25 builders a rep works at once (Tranche, then Claim / Gems / The Rough / Strike / Finds).
+Became: "The Rough" is the user-facing name; tagline "Find your diamonds". It replaces "hand" and "tranche" on every rep- and manager-facing surface; code keeps hand_* names. Each builder's row should say why it is a diamond (filing recency, lots, no construction loan on record).

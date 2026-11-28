@@ -133,6 +133,7 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **Engaged, for the builder-book cleanup (Ryan, 2026-11-28):** a builder has engaged if it has
   a logged reply or meeting, OR any Builder Deal Pipeline record, OR lifecycle 4 - Engaged or
   later. Only builders with none of the three return to a blank owner.
+- **The Rough (Ryan, 2026-11-28):** the group of 25 builders a rep works at one time, dealt by the sales manager via the Strategist; a new Rough comes after day 15 of the current one. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
 - **Allocation (Ryan, 2026-11-28):** only the GTM Strategist approves an allocation of builders
   to reps, via the Sales Manager. No hands are dealt until the owned-accounts cleanup is done and
   the Strategist has set the loop size.
