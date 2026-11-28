@@ -814,3 +814,8 @@ Became: plan-first replaces the "before proposing" rule in the Strategist's agen
 Said: "companies owned by people who have zero effort can all be adjusted to BLANK.  If there are open deals, do not move ownership." then "Keep Gavin's and move the 1,395 companies to blank"
 Prompted by: the zero-effort check (1,421 of 2,958 owned companies with no logged effort by their owner) and the plan to blank them, excluding 10 with open deals and 5 whose owner changed today.
 Became: 1,395 companies set to a blank owner through Ryan's access, in batches of 10 with a re-check before and a read-back after each, logged with each previous owner for rollback (runs/2026-11-28/hubspot-writes/). Gavin's 11 capital-side companies keep Gavin. Companies with open deals keep their owner.
+
+## 2026-11-28 · The rest of the owner clearing goes to Ron
+Said: "just give to Ron to handle, let's move on"
+Prompted by: the list creation failing (the HubSpot connection lacks the list permission) and three ways to finish clearing 1,284 owners.
+Became: Ron's checklist now holds the 1,284 owner clears (import by Record ID with "create a list", then bulk edit to no owner), with the file and the rollback list; the done items are marked done. Innovatus was taken off the list (Ryan: leave Innovatus). The Strategist checks after Ron reports.
