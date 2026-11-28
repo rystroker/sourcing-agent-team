@@ -1,0 +1,150 @@
+<title>The Loop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: one printable sheet; dark-blue header band, then stacked sections, two-up on wide screens */
+:root{
+  --bg:#ffffff; --fg:#1c2733; --muted:#56657a; --line:#d8e2ee;
+  --brand:#004080; --accent:#0073E6; --soft:#eef5fd; --hi:#FFE666; --onbrand:#ffffff;
+  --draft-bg:#fff6d6; --draft-fg:#5a4500;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --onbrand:#ffffff;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --onbrand:#ffffff;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:400;font-size:15px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:10px 14px;border-radius:6px;margin-top:16px}
+.draft b{font-weight:700}
+header{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:22px 22px 20px;margin-top:14px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
+header h1{font-size:34px;font-weight:700;margin:4px 0 8px;text-wrap:balance}
+header p{margin:0;font-size:17px;font-weight:300;max-width:60ch}
+header p strong{font-weight:600;background:var(--hi);color:#1c2733;padding:0 4px;border-radius:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+section{border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:6px;padding:14px 16px;min-width:0}
+section.full{grid-column:1/-1}
+h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+ul{margin:0;padding-left:18px;display:grid;gap:4px}
+li::marker{color:var(--accent)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.day{background:var(--soft);border-radius:5px;padding:8px 6px;text-align:center;font-size:13px}
+.day b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+.big{font-weight:700;color:var(--accent)}
+.opt{border-style:dashed;border-top-style:solid}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--draft-bg);color:var(--draft-fg);padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.rule{font-weight:700}
+@media print{
+  body{font-size:11.5px}
+  .wrap{max-width:none;padding:0}
+  header{padding:14px 16px}
+  header h1{font-size:24px}
+  .grid{grid-template-columns:1fr 1fr;gap:8px}
+  section{padding:8px 10px;break-inside:avoid}
+  @page{size:letter;margin:.4in}
+}
+</style>
+
+<div class="wrap">
+  <div class="draft"><b>Draft for Ryan, not approved yet.</b> Two things still need your yes: call logging (row E) and the optional call-note line. Reps never see this banner.</div>
+
+  <header>
+    <div class="eyebrow">Starting Monday · Ben and Mike</div>
+    <h1>The Loop</h1>
+    <p>Every builder you're dealt gets worked to a finish in <strong>10 business days</strong>, and every touch gets logged.</p>
+  </header>
+
+  <div class="grid">
+    <section>
+      <h2>Your hand</h2>
+      <ul>
+        <li>You get <span class="big">25 builders</span> per loop, on the Call List with your name.</li>
+        <li>Each builder is marked <b>Loop</b> or <b>Control</b>. We're testing whether the loop beats how we work today.</li>
+        <li>No new hand until this one is finished and logged.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Control builders</h2>
+      <ul>
+        <li>Work them the way you normally would.</li>
+        <li>Log everything the same way you log Loop builders.</li>
+      </ul>
+    </section>
+
+    <section class="full">
+      <h2>Loop builders: 4 touches in 10 business days</h2>
+      <ul>
+        <li>At least <b>2 are phone calls</b>. The rest can be email or text.</li>
+        <li>Space them <b>2 to 4 days apart</b>.</li>
+        <li>Every touch mentions <b>their filing</b>: the project, the plat or plan, the date. It's on the Call List row.</li>
+      </ul>
+      <div class="days" aria-label="Example loop">
+        <div class="day"><b>Day 1</b>Call</div>
+        <div class="day"><b>Day 3</b>Email</div>
+        <div class="day"><b>Day 6</b>Call</div>
+        <div class="day"><b>Day 9</b>Email</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Log every touch, same day</h2>
+      <ul>
+        <li><b>Calls:</b> log on the company with a disposition: Connected, Verified Contact, Left voicemail, No answer, or Texted.</li>
+        <li><b>Texts:</b> log as a call with "Texted". Otherwise there's no record.</li>
+        <li><b>Emails:</b> sent emails count. Bounces don't.</li>
+        <li class="rule">If it isn't logged, it didn't happen.</li>
+      </ul>
+    </section>
+
+    <section class="opt">
+      <h2>After a connected call <span class="tag">Optional · Ryan to decide</span></h2>
+      <p style="margin:0 0 6px">Answer three questions in the HubSpot call note:</p>
+      <ul>
+        <li>Where is the project now?</li>
+        <li>Is the money for this project arranged, and what kind?</li>
+        <li>When do they need it, and how much?</li>
+      </ul>
+    </section>
+
+    <section class="full">
+      <h2>Every builder ends one of three ways</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>They...</th><th>You...</th></tr></thead>
+        <tbody>
+          <tr><td>Reply, or you connect</td><td>Stop the loop. Work the conversation.</td></tr>
+          <tr><td>Aren't a fit</td><td>Disqualify, with a one-line reason in HubSpot.</td></tr>
+          <tr><td>Stay quiet after 4 touches</td><td>Loop finished. They come back after 14 quiet days.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Each morning</h2>
+      <ul>
+        <li>Open the Call List: who's due today, who's overdue, who's new.</li>
+        <li>Overdue touches show on the Scoreboard.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Why we're doing this</h2>
+      <ul>
+        <li>44% of builders who didn't answer our first touch never got a second one.</li>
+        <li>About 23% of new builders reply today. Builders who got 4 touches replied about 40%.</li>
+        <li>That 40% may be luck. Loop vs Control tells us for real.</li>
+      </ul>
+    </section>
+  </div>
+</div>
