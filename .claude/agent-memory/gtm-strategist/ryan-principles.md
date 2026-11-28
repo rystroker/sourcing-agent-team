@@ -789,3 +789,8 @@ Became: JWB Real Estate Capital returned to Ben (Ryan treats it as not a lender 
 Said: "first identify those who are "covered" but have zero effort shown by the current owner"
 Prompted by: the next proposed step, the three owner fixes, then clearing the owner on the 1,924 companies with no deal.
 Became: before more owner changes, a read-only count, per owner, of companies that have an owner but no logged effort (email, call, meeting, note) by that owner, with the last effort by anyone (research/zero-effort/).
+
+## 2026-11-28 · No owner changes on HOLD deals before the HOLD reason is known
+Said: "why are you suggesting the change ownership of reps with deals that are on hold?"
+Prompted by: the proposed owner fixes (Watermark HOLD deal to Ben; Taybilt/Bellhaven company to Ben for Ben's HOLD deal; Shopoff company to Gavin), proposed by applying deal owner = company owner mechanically.
+Became: withdrawn. A deal on HOLD has no ownership change until its HOLD reason is known and the deal is kept or closed; the owner mismatch waits with it. (Hubler's 5 HOLD deals were moved earlier on Ryan's explicit instruction.)
