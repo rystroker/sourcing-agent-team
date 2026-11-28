@@ -702,3 +702,8 @@ Became: relationship weight 0, the rest renormalized (rules/CHANGELOG.md, dry ru
 Said: "I only want to see a template for all reps, not specific to Mike or Ben.  Run all 4"
 Prompted by: "Start the four parallel jobs (Mike's dashboard and the manager view, the HubSpot sequence writer, the ready-to-submit check, spec v10.1)?" and "What is Mike's Dashboard?"
 Became: the rep dashboard is one template (rep name and ids as parameters); the system creates each rep's copy from it; Ryan reviews the template only. The four jobs started: dashboard template + manager view, sequence writer, ready-to-submit check, spec v10.1.
+
+## 2026-11-28 · Keenan's county order, by deal count
+Said: "prioritize the county order by virtue of deal count for those builders associated in those counties and show me the list." then "1"
+Prompted by: the county ranking of warm builders not on Keenan's sheet; then "Send Keenan this order? 1 fix matching in Harris, Mecklenburg, Wake, Williamson, Montgomery, then add Fulton, Dallas, Greenville, Cherokee, Hillsborough, Guilford (recommended)".
+Became: Keenan's ask, in that order, ranked by Builder Deal Pipeline deals (any stage) of warm builders by office county (research/warm/county/). A one-page ask for Ryan to forward.
