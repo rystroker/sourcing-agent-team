@@ -70,3 +70,10 @@ Ryan: "LOI Issued" (entry in ryan-principles.md). For CLAUDE.md Definitions: "De
 LOI Issued (`1158225589`), where a capital partner has issued terms. Before that it is a Project (Project submission at New Submission,
 Project in Capital Review)." This settles the open stage question in the previous note. The Scoreboard may want an LOI Issued count
 (`hs_v2_date_entered_1158225589`) as its first true "deals" line.
+
+## From the Strategist session (2026-11-28): Christopher Hubler's builders
+Ryan: "Hubler's non-engaged buiders go to blank.  His engaged Builders need to be part of the clean up process" (entry in
+ryan-principles.md). For TASKS.md (the reset item says "His 87 engaged builders and 30 builders with deals need a named new rep, not
+the pool" and "name who takes Chris's engaged builders"): replace with "his never-engaged builders go to a blank owner; his engaged
+builders are reviewed in the cleanup". Open, not covered by his words: his never-engaged builders that have a deal, and the
+StanleyMartin_Darlington_ATL deal owner. Ron's list lines 11 to 15 are updated; the cleanup-plan session was told directly.
