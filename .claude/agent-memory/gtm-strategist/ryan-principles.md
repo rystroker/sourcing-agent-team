@@ -551,3 +551,8 @@ Became: three child threads started. The Strategist read "Re: 2 ... directed to 
 Said: "Add this decision to the clean up plan. Which should have its own thread"
 Prompted by: the question "Who takes over Chris's 9 open deals?" (Ben recommended), asked in the parent thread.
 Became: the cleanup plan (runs/2026-11-28/cleanup-plan.md, whose "Decision for Ryan" block already holds the deal-owner question) is owned by a child thread, "Builder-book cleanup (Ron applies Sunday)" (session_0126ACQhWs4rm7LEEUrNDHnB). It asks Ryan the cleanup's open decisions one at a time and runs the Sunday-evening checks. Read as a standing pattern: a decision that belongs to a project is asked in that project's thread.
+
+## 2026-11-28 · A thread only when the work needs Ryan
+Said (in the script-fixes child thread, from his phone): "This thread didn't need any of my input - why did a thread need to be created at all?" then "Tell it for me them archive this thread"
+Prompted by: the parent starting a child thread for the Call List script fixes, which ran start to finish without him.
+Became: a child thread is started only for a project that needs Ryan's input (decisions, approvals, content he reviews). Work that needs nothing from him runs as a background subagent of the parent, which checks it and reports the result on Ryan's note. The script-fixes thread was archived the same day at his request. Refines the 2026-11-28 "parent thread, one child thread per project" entry.
