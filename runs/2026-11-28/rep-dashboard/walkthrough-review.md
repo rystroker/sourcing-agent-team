@@ -66,3 +66,26 @@ All three render the same project file, so the card-level failures (must-fix 1 t
 - **Day Sheet, with Next Up's "Logged it / next" bolted on.** The Monday list holds callbacks that are due on certain days (Riverway, MTY), rows that cannot be called and pre-call clean-ups. A rep has to see and choose across the day; Next Up's fixed tunnel forces a false "Logged it" to get past any of them.
 - It keeps the full project file on screen beside the list at the lowest build cost. The Ready for Capital chips, which are the part of the page that actually moves a call toward a submission, are equally good in every framework.
 - Slot Board's value (Loop pips per slot) depends on step history that does not exist yet, and today it draws wrong pips and puts most of the Rough below the fold. Revisit it once the Loop has two weeks of logged steps.
+
+## Fixes, round 2 (UX Lead, 2026-11-28; self-check only, still "Draft, not yet reviewed", independent re-review owed)
+
+Playwright, chromium, 1440x900, screenshots `.../scratchpad/r2-*.png`; no page errors, no horizontal overflow. Not changed by instruction: Q1 opener text, daily cap and staging, rule numbers.
+
+| # | Must-fix | Round 2 |
+|---|---|---|
+| 1 | No path from "yes" to a Project submission | Fixed. Every card has "They need capital -> start the Project submission": create the deal in the Builder Deal Pipeline at New Submission, 9 fields pre-filled with source or marked "ask" (project and location, units, site stage, loan type, recourse, requested amount, requested close date, current lender, decision maker), each with its deal field, plus the package to request. After-call box points to it; "fields do not exist" wording replaced by "write them in the call note until Keenan's fields exist". |
+| 2 | 8 of 15 Rough cannot be called | Mitigated, Ryan's call pending. Kept in place, marked "Can't dial yet: no contact on record / no phone on record, next: Ron's skip trace", sorted after the 7 dialable Rough (Warm: Classica after the dialable Warm). Disposition buttons disabled on them. |
+| 3 | Hopper chip green for a Disqualified contact | Fixed. Chip now names Marcus Hughes (first callable) and says Bart Hopper is Disqualified: do not call. Rule applied to all rows. |
+| 4 | Cold Q1 for Warm | Not changed by instruction (warm variant pending Ryan). Still open. |
+| 5 | Warm cards never say why warm | Fixed. "Why warm" line: last reply or meeting date (callsheet last_contact), lifecycle in plain words, past deals with stages. |
+| 6 | Riverway and MTY fixed on Monday | Fixed. Moved out of Monday's order to a "Callbacks, Dec 1 or Dec 2" band at the end, with a banner and source. |
+| 7 | Pre-call lookups in flags | Not changed (belongs to Ryan's clean-up list). Still open. |
+| 8 | Daily cap contradiction | Not changed by instruction (Strategist). Still open. |
+| 9 | HubSpot opens a new tab each time | Fixed. One named tab "hubspot" (tested: two opens, one extra tab). |
+| 10 | Progress lost, tick means opened | Fixed. Tick = called and logged with disposition (Connected, Verified Contact, Left voicemail, No answer, Texted); "opened" is a separate mark; kept across reload (localStorage in try/catch, per-viewer only). Day Sheet row click selects only; rows show flag and no-phone markers. Next Up has Skip (with reason), Back, clickable Up next. Slot Board "Do this next" renamed "Next not opened". |
+| 11 | Cadence not shown | Fixed. Rough cards show Day 1 call, 3 email, 6 call, 8 email, 11 call, 14 email, 6 touches in 15 business days, at least 3 calls, next step Wed 2026-12-02. Slot Board pips driven from the step; no pips on Warm tiles. Email 1 template link not added. |
+| 12 | Engagement label | Fixed. "Replied or met, of cold builders attempted": Ben 25.2% (100 of 397), team 23%, source runs/2026-11-27/conversion.md. |
+| chips | Four Corners "have"; Garman lenders | Fixed. Every current-lender chip is amber unless a loan on the project is on record (none are): Four Corners, Stoneworks, Copper, McKinley, Spencer Lane. Garman names First National Bank in Pinckneyville (one $20M loan on 3 of 30 lots, 2026-07-21, type unsure) apart from First National Bank (PA) (a $20M line elsewhere), and says why it survives the screen (3 of 30 lots, under three quarters). Source: loan-status-c.csv, decisions-loan-v2c.csv. |
+| Slot Board | 15 Rough visible | Fixed. All 15 Rough tiles and the Warm tiles show in the left pane at 1440x900 with no scroll. |
+
+Still open for the Strategist or Ryan: item 4 (warm opener), 7, 8; nice-to-haves 1, 3, 5 not done (spoken project names, top-of-page space, undated plats).
