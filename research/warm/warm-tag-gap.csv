@@ -1,0 +1,4 @@
+company_id,name,sheet_builder,owner,lifecycle,deals,strict_projects,broad_projects,on_call_list
+21134433689,PRESPRO Homes & Neighborhoods,PresPro Homes & Neighborhoods,Michael Lipman,5 Pipeline,Prespro_Maverick45TH_CLT (Lost/Dead),4,5,unverified stage
+36267256757,City Choice Homes,City Choice Homes,Christopher Hubler,5 Pipeline,CityChoiceHomes_HOU_1 (Lost/Dead); CityChoiceHomes_Hou_2 (Lost/Dead),2,7,ranked
+29285186464,Northway Homes,Northway Homes,Michael Lipman,6 Customer,Northway_CLT_49 (Lost/Dead); Northway Homes_OZ_CLT (Lost/Dead); NorthwayHomes_PilotLoan_CLT (Funded - Closed); Northway_CenterCreek_69_CLT (HOLD),1,3,next up

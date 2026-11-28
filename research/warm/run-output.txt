@@ -1,0 +1,192 @@
+Homebuilder companies in the three books 1949 | other-owner/blank warm candidates 187
+warm total (before DQ) 658 Counter({'three books': 471, 'other owner / blank owner': 187})
+excluded DQ/Bad 53 Counter({'other owner / blank owner': 30, 'three books': 23})
+cleanup list warm/keep/DQ-engaged 471 | mine from raw pulls (3 books) 471 | only mine 0 | only cleanup 0
+live warm 605 matched confirmed 78 verify 31 unmatched 496
+conflicts: matched builder had a decided no-match 0
+strict builders on the Call List window: 113 | stale-lead builders 46 | stale lead with an in-window row 4
+builders with a broad project 246 | projects 546
+tag gap (not Homebuilder-tagged, engaged or with a builder deal, confirmed sheet match): 3 with a strict project 3 with a broad project 3
+score reproduction vs Call List 26 of 26 within 0.0015
+{
+ "homebuilder_companies_three_books": 1949,
+ "warm_total_before_dq": 658,
+ "warm_by_source": {
+  "three books": 471,
+  "other owner / blank owner": 187
+ },
+ "dq_excluded": 53,
+ "dq_by_source": {
+  "three books": 23,
+  "other owner / blank owner": 30
+ },
+ "dq_reason": {
+  "lifecycle Disqualified": 53
+ },
+ "warm_live": 605,
+ "warm_live_by_source": {
+  "three books": 448,
+  "other owner / blank owner": 157
+ },
+ "warm_why": {
+  "reply/meeting": 592,
+  "lifecycle only": 4,
+  "deal": 9
+ },
+ "open_deal": 10,
+ "hold_deal": 16,
+ "name_review": 74,
+ "match_confirmed": 78,
+ "match_verify": 31,
+ "unmatched": 496,
+ "unmatched_name_review": 73,
+ "unmatched_market_states": 164,
+ "A_builders": 26,
+ "A_builders_confirmed": 26,
+ "B_builders": 35,
+ "B_builders_confirmed": 31,
+ "A_projects": 68,
+ "B_projects": 141,
+ "A_open": 0,
+ "B_open": 0,
+ "A_hold": 1,
+ "B_hold": 1,
+ "A_by_prev": {
+  "Christopher Hubler": 6,
+  "Ben Conte": 17,
+  "Michael Lipman": 3
+ },
+ "B_by_prev": {
+  "Christopher Hubler": 7,
+  "Ben Conte": 22,
+  "Michael Lipman": 5,
+  "(blank owner)": 1
+ },
+ "A_name_review": 0,
+ "B_name_review": 1,
+ "sheet_builders_total": 1493,
+ "sheet_builders_warm_matched": 103,
+ "land_rows_blank_lots": 811,
+ "A_metro": {
+  "Houston": 9,
+  "Raleigh": 9,
+  "Charlotte": 6,
+  "Atlanta": 1,
+  "Austin": 1
+ },
+ "B_metro": {
+  "Houston": 11,
+  "Raleigh": 12,
+  "Charlotte": 9,
+  "Atlanta": 1,
+  "Austin": 2
+ },
+ "allocation": {
+  "A": {
+   "by_previous_owner": {
+    "Ben Conte": 17,
+    "Michael Lipman": 3,
+    "Christopher Hubler (left; no rep)": 6,
+    "blank / other owner (no rep)": 0
+   },
+   "even_serpentine": {
+    "Ben Conte": 13,
+    "Michael Lipman": 13
+   },
+   "rough10_prev": {
+    "Ben Conte": 2,
+    "Michael Lipman": 1,
+    "Christopher Hubler (left; no rep)": 1,
+    "blank / other owner (no rep)": 0
+   },
+   "rough10_even": {
+    "Ben Conte": 2,
+    "Michael Lipman": 2
+   },
+   "first_rough_prev_top10": {
+    "Ben Conte": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "Michael Lipman": [
+     5,
+     18,
+     21
+    ]
+   },
+   "prev_plus_rest_even": {
+    "Ben Conte": 20,
+    "Michael Lipman": 6
+   }
+  },
+  "B": {
+   "by_previous_owner": {
+    "Ben Conte": 22,
+    "Michael Lipman": 5,
+    "Christopher Hubler (left; no rep)": 7,
+    "blank / other owner (no rep)": 1
+   },
+   "even_serpentine": {
+    "Ben Conte": 17,
+    "Michael Lipman": 18
+   },
+   "rough10_prev": {
+    "Ben Conte": 3,
+    "Michael Lipman": 1,
+    "Christopher Hubler (left; no rep)": 1,
+    "blank / other owner (no rep)": 1
+   },
+   "rough10_even": {
+    "Ben Conte": 2,
+    "Michael Lipman": 2
+   },
+   "first_rough_prev_top10": {
+    "Ben Conte": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "Michael Lipman": [
+     5,
+     18,
+     21,
+     27,
+     33
+    ]
+   },
+   "prev_plus_rest_even": {
+    "Ben Conte": 26,
+    "Michael Lipman": 9
+   }
+  }
+ }
+}
+
+TOP 12
+1 Robuck Homes 28686608824 Christopher Hubler 4 Engaged 2026-06-09 0.845 Gardenlight City Place Sec 2 2026-10-05 51 confirmed  strict
+2 GARMAN HOMES LLC 19100250774 Ben Conte 3 Working 2025-02-13 0.822 Tupelo Junction South Ph3 2026-07-21 30 confirmed  strict
+3 Hopper Communities 20360293642 Ben Conte 3 Working 2025-08-12 0.801 Mountain Park Village 2026-07-20 14 confirmed  strict
+4 Stoneworks 21468796524 Ben Conte 6 Customer 2026-11-16 0.761 Walthall Manors 2026-07-25 12 confirmed  strict
+5 Newmark Homes 31380946806 Michael Lipman 2 Sales Ready 2025-07-17 0.684 Sienna 2026-05-20 30 confirmed  strict
+6 McKee Homes 19100356782 Ben Conte 3 Working 2025-06-09 0.675 The Walk @ East Village Ph 4A,4B,4C 2026-03-30 20 confirmed  strict
+7 JSJ Builders 29214346911 Ben Conte 4 Engaged 2026-09-17 0.648 Anderson Creek , Anderson Creek Club 2026-09-24 14 confirmed  strict
+8 ICG Homes, LLC 31195592889 Ben Conte 3 Working 2025-09-23 0.595 Summerlin Estates 2026-07-24 10 confirmed  strict
+9 DSLD Homes 18925512234 Ben Conte 4 Engaged 2026-05-06 0.552 Aldeana 2025-07-03 36 confirmed  strict
+10 Caruso Homes 21136298077 Ben Conte 3 Working 2026-09-08 0.515 Jones Crossing 2025-06-16 17 confirmed  strict
+11 Brookline Homes 22273101139 Ben Conte 3 Working 2025-09-30 0.498 Aberfoyle Village  68 confirmed  strict
+12 Copper Builders 22288524114 Ben Conte 4 Engaged 2026-07-02 0.488 The Grove At Gordon St/Ph01-04 2025-05-05 46 confirmed  strict
