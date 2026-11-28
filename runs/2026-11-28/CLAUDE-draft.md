@@ -98,7 +98,7 @@ only from real Avenue One deals).
 | Justin Martina | 2027 budget model | 98062500 |
 
 Left the company: Christopher Hubler (488628763; his deals moved to Ben 2026-11-28), Daniele Colbertaldo (85613306).
-Unmapped owner id 530798717 (Legacy Custom Homes).
+Owner id 530798717 is Deeba Goyal (active).
 
 ## Data and tools
 

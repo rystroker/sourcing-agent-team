@@ -115,8 +115,7 @@ Daniele Colbertaldo (HubSpot owner id `85613306`) has left the company (Ryan, 20
 Assumption to confirm with Ryan: "Mike" in the spec is Michael Lipman (the only Mike
 among active HubSpot owners).
 
-Unknown owner: HubSpot owner id `530798717` (Legacy Custom Homes, Raleigh) is not mapped; the
-Call List shows the raw id until Ryan says who it is.
+HubSpot owner id `530798717` is Deeba Goyal (active; found 2026-11-28 in the zero-effort check; holds 34 companies, none with logged effort).
 
 Owner `488628763` (Signorelli, Ravenna Homes, Mcgee Huntley, RES NC Restoration, Broadstreet
 Homes and others) resolves to Christopher Hubler in HubSpot's activity owner list.
