@@ -4,6 +4,14 @@ Built from **"Sourcing Agent Briefs v9"**, stamped Fri Nov 27 2026, 11:20 AM ET
 (Google Doc `1whykspS3j94VpTwyVuJ5aH9CcqAf-jpFGw94i3jO5BA`). That document is the spec.
 If this file and the doc disagree, the doc wins and this file needs updating.
 
+**Where the team runs (since 2026-11-28).** This folder is the private GitHub repo
+`rystroker/sourcing-agent-team`. The daily Strategist run happens in the cloud, weekdays
+6:02 am Eastern, from what is on GitHub (routine `trig_013sR4uCnLvy3KttHrSdJ53f`), and pushes
+its `runs/<date>/` back. On this Mac: pull before reading shared files
+(`git pull --ff-only origin main`), and every change must be pushed. A Stop hook in
+`.claude/settings.json` runs `scripts/git_sync.sh` at the end of each turn to commit and push;
+a session started before the hook existed runs `bash scripts/git_sync.sh` by hand.
+
 ## What this team does
 
 Avenue One connects regional and local homebuilders with institutional capital.
