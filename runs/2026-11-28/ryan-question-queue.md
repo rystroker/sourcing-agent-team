@@ -11,6 +11,9 @@ Ryan, 2026-11-28: all questions come to the parent Strategist thread, one at a t
 | 5 | Delivery: A Gmail drafts in Ryan's account, one per rep plus a headline; B private Artifact page; C Google Sheet | A | delivery thread report | open |
 | 6 | Rep emails for the draft "To" line | Ryan to give | CLAUDE.md open item | open |
 | 7 | Friday learning review + check date on every approved change | yes | parent, 2026-11-28 | open |
+| 8 | S1: deal the 50 undated buy-box builders last, flagged "plat date not on record: ask on the call", after a loan screen (63 to 113 dealable) | yes, as one pass of 50; needs a script/rules change to ship | research/supply/findings.md | open |
+| 9 | S2: fresh start = 90+ quiet days; order replied-before, then 90-364 days, then 365+ (never-replied re-touched at 3-5 months reply 18.1% vs 18.9% cold; 12+ months 9.7%) | yes, for ordering | research/supply/findings.md | open |
+| 10 | S3: hold the 1,495 no-filing returned builders as a reserve, opened only when the filing list runs dry | yes, as a reserve; not a daily source | research/supply/findings.md | open |
 | C1 | Owner of Chris's 9 open deals | Ben, all 9 | cleanup-plan.md "Decision for Ryan" | open; cleanup phase; Ron's step 6 waits |
 | C2 | Hold any of the 8 recent-reply rows / Chris's 17 | return by rule; hold Encore Finance (meeting 2026-12-01) and Piedmont (live deal) for Ryan's eyes | cleanup thread | open |
 | C3 | Broader "engaged" definition on Ben's and Mike's books | yes (moves 6 of Ben's to Warm) | cleanup-plan.md | open |
