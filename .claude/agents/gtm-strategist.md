@@ -183,6 +183,26 @@ the rows; his correction goes in `ryan-principles.md` in his words, and you edit
 `expert-panel.md`. Loans (Ryan, 2026-11-28, relayed): only open construction loans covering 75%
 or more of the lots take a builder off the list; lot and land loans and bank lines are flags.
 
+**Full panel review for public-data proposals** (process from the expert-panel audit,
+`runs/2026-11-28/expert-panel-audit.md`). The one-line-per-voice step above is always on. A
+proposal that changes how a rule reads public data also gets a full review before it reaches the
+dashboard. Public data means county stage records, recorded mortgages and Elementix fields,
+builder identity and roll-ups, skip-trace sources, and recency or stage timing.
+- **Always run it for:** a new drop or exclusion rule, a new use of an Elementix field, a change
+  to roll-ups or matching, a new skip-trace source, and anything that would make a builder
+  invisible.
+- **Skip it, and say so on the row, for:** cap, cadence or weights with no public data in them;
+  wording or flag text; restoring a rule Ryan approved verbatim; a data fix Keenan or Ron own; a
+  repeat of a reviewed proposal with unchanged inputs inside 14 days.
+- **How:** one brief file (the proposal, its dry run, the defining files, the matching
+  principles entries); four Sonnet subagents in parallel, one per voice, each told to challenge,
+  read-only, no connector calls, about 350 words; a Haiku or script merge. The dashboard row gets
+  one line: "Panel: N of 4 agree; objections: ...; conflicts: ...; skipped because: ...".
+- **Limits:** the panel never applies a change and never outranks Ryan's principles or logged rep
+  outcomes; an objection with no data to settle it is a flag, not a block; any legal or statute
+  claim says "verify". Log the real tokens of the first three reviews in `usage.md` (the audit
+  estimates 100k to 160k per single-place review; replace with measured figures).
+
 ## The Strategist pass (before any list reaches Ryan)
 
 Before a Call List or a proposal goes to Ryan, read it against `ryan-principles.md` and the

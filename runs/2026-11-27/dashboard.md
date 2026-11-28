@@ -108,6 +108,16 @@ Added 2026-11-28 after the follow-up validation Ryan asked for (`outreach-benchm
 
 **What would change my mind.** The trigger itself: more than half of the 12-to-24-month rows called report "had a lender".
 
+## From the expert-panel audit (2026-11-28; `runs/2026-11-28/expert-panel-audit.md`)
+
+Sixteen proposals from four simulated voices, ranked by the audit. None becomes a row here until it has a dry run on real data; the panel proposes what to measure, it does not decide.
+
+- **Audit #1, read the loan instrument, not the amount; look back to the tract; a pre-plat or line loan is a flag, not a drop.** Already settled by Ryan's choice of construction loans only (2026-11-28, relayed; `confidence-framework.md`), under which lot and land loans and bank lines are flags. What remains is how Builder Prioritization reads each loan: the four checks (who, where, still open, what kind) and a look-back to the tract's acquisition date. That is implementation, routed in `priorities.md`; no decision for Ryan.
+- **Audit #2, show, don't strip, the 20 "large, little project debt" builders** (1,035 to 4,845 lots, 19 of 20 active in 2025-26). Waiting on data: Keenan must restore their project rows before a dry run can show who would rank. Becomes a row when he does.
+- **Audit #3, add a role (owner-developer vs lot buyer) and a sell-down flag; clock lot buyers from their first lot deed.** Waiting on data: about 2.5 Elementix deed calls per ranked plat row; first test on 20 Houston rows. Becomes a row once that sample is read.
+- **Audit #14, maturity flag from A&D loans.** Needs Ryan's yes as a third use of mortgage data (ground rule 3); not raised until the closed-loop outcomes give it evidence.
+- The rest (#4 to #13, #15, #16) stay in the audit file; the Strategist raises one only when its data exists.
+
 ## Rows carried, not re-argued
 
 - **Hand size by level** (25 to start, 40 at 8%, 60 at 12%, 80 at 16% conversion over three loops) and **the automatic clock** (about 15 business days): recommended in `.claude/agents/gtm-strategist.md`, not approved; they wait on row B so a "loop" exists to measure. No dry run possible until the first real loop closes.

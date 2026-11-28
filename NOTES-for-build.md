@@ -131,3 +131,6 @@ are from memory and marked "verify"). The recency shadow (`scripts/panel_recency
 **Also for the dashboard (one decision at a time, in this order):** (1) the loan-instrument change that replaces P1 and P2 (Suwanee
 Preserve would otherwise drop on P2; three of four seats say it should not); (2) the exclusion band, which needs Keenan to restore the
 20 builders' project rows and Ryan's yes on "no exceptions".
+
+## From the Strategist session (2026-11-28): expert-panel audit taken in
+The suggested "Panel review of public-data proposals" wording is now in .claude/agents/gtm-strategist.md (inside "The expert panel"), condensed. Audit #1 is treated as settled by Ryan's construction-loans-only choice and routed to Builder Prioritization in priorities.md; #2 and #3 sit on the dashboard as waiting on data (Keenan restoring the 20 builders' rows; an Elementix deed sample of 20 Houston rows). No new decision for Ryan from the audit today.
