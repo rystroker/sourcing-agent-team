@@ -829,3 +829,8 @@ Became: the honest answer was "it passed its own check": the User Experience Lea
 Said: "the GTM Strategist and the User Experience agent need to get together and produce dashboard that will accomplish wht the  GTM needs - considering gamificaiton, user clarity, simplifcy and minimum clicks.  send them away to brainstorm and come back with 3 framework examples for me to choose from"
 Prompted by: the corrected Ben Monday preview and the question of approving Monday's plan.
 Became: the Strategist wrote the requirements (outcomes, daily order of work, behaviors worth rewarding, plain-number feedback, phone-first, one tap to HubSpot, no volume prizes, no diamond imagery for status); the UX Lead brainstorms and builds 3 frameworks with Ben's real data on one page for Ryan to choose by number, followed by an independent review.
+
+## 2026-11-28 · Reps work on computers: rep pages are desktop-first
+Said: "keep the same concepts but adjust assuming that the reps are using their computers, not their phones"
+Prompted by: the three phone-first rep dashboard frameworks (Next Up, Day Sheet, Slot Board).
+Became: rep-facing pages are designed for a desktop (wide layout, list beside detail, keyboard shortcuts, HubSpot opening in a new tab beside the dashboard); Ryan's own views stay phone-friendly. The three frameworks are being redone desktop-first with the same concepts and rules.
