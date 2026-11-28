@@ -724,3 +724,8 @@ Became:
 2. Operating rules that need Ryan's input are gathered into one list for a dedicated side chat; not asked piecemeal here.
 3. The Strategist plans to do all the work itself unless Ryan says an employee does it; it asks Ryan only when it cannot do something or needs permission.
 4. Decisions without data: allowed only with a specific follow-up and validation plan (metric, date, threshold), and Ryan makes them.
+
+## 2026-11-28 · Agents act within each user's own permissions; only Ron changes owners
+Said: "No you cannot apply the chances to HubSpot as I don't have the permissions to do so, only Ron does.  That is on purpose to avoid inverted changes.  You abilities are constrained by each users own permissions- which is why you are able to change a sequence for an individual"
+Prompted by: "May I apply the cleanup in HubSpot myself? (owner field only, test 5, batches, rollback)".
+Became: the cleanup's owner changes are prepared by the agents and applied by Ron (runbook for Ron in runs/2026-11-28/cleanup-v2/). Agents act only through a person's own access: each rep's sequence through that rep's permissions; nothing beyond the acting user's rights.

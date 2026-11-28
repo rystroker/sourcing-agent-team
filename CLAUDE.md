@@ -82,6 +82,10 @@ and escalation from the other agents comes through it. Slash commands:
 - **Who does the work:** "Unless specifically clarified, don't assume any work is being done by one of our
   employees - assume you plan to do it all." Agents plan to do every task themselves; when they cannot, or need
   permission, the Strategist brings it to Ryan to set the path.
+- **Permissions are each user's own (Ryan, 2026-11-28):** "You abilities are constrained by each users own
+  permissions- which is why you are able to change a sequence for an individual." Agents act through a person's
+  access, never beyond it. Ryan cannot change company owners in HubSpot; only Ron can, on purpose, "to avoid
+  inverted changes". So owner changes (the cleanup) are prepared by the agents and applied by Ron.
 - **Decisions without data:** allowed only with a specific plan to follow up and validate (metric, date,
   threshold), and Ryan makes them.
 - **Operating rules that need Ryan's input** are gathered into one list for a dedicated side chat.
