@@ -65,6 +65,9 @@ self-check. Run every script with `python3 -I`.
      searched <terms>" and the no match stands.
    A Jev match at the gate needs nothing from you. Paste the script's "Decisions" line
    (stderr) into your report.
+   **Seed (automatic):** if `runs/<today>/decisions-loan.csv` is missing, `loan_screen_input.py` and
+   `build_call_list.py` copy the most recent earlier run's file there and print one line saying so; they never
+   overwrite an existing file. `loan_screen_input.py` skips keys already decided in it, so only new rows need screening.
 4. **Judgment call (b): loan screen.** `scripts/loan_screen_input.py --date <today>
    --call-list runs/<today>/call-list.csv` (after a first build) lists every row that would
    rank or wait for a person and has no cached decision at the current method. Screen each

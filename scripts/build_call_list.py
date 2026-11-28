@@ -110,6 +110,17 @@ def priority(x, h, days, pf, rules, lots_in_play=0):
     comps["priority_score"] = round(score, 3)
     return comps
 
+def seed_loan_decisions(run_dir):
+    """If run_dir has no decisions-loan.csv, copy the most recent earlier run's (never overwrites). Prints one line."""
+    import shutil
+    dst = os.path.join(run_dir, "decisions-loan.csv")
+    if os.path.exists(dst): return
+    runs_ = os.path.dirname(os.path.normpath(run_dir)); this = os.path.basename(os.path.normpath(run_dir))
+    prev = sorted(d for d in os.listdir(runs_) if d < this and os.path.exists(os.path.join(runs_, d, "decisions-loan.csv")))
+    if prev:
+        shutil.copyfile(os.path.join(runs_, prev[-1], "decisions-loan.csv"), dst)
+        print(f"seeded {os.path.relpath(dst, ROOT)} from runs/{prev[-1]}/decisions-loan.csv (no decisions-loan.csv in today's run dir)")
+
 def md_table(cols, rows):
     out = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     for r in rows:
@@ -135,6 +146,7 @@ def main():
     outd = a.out_dir or run; os.makedirs(outd, exist_ok=True)
     known_action = hs.get("engaged_or_later_action", "drop")
     hold_policy = rules["judgment_calls"].get("below_min_action", "hold")  # "hold" = needs a person; "flag" = rank, list for clean-up
+    seed_loan_decisions(run)  # guard: a missing file would otherwise hold every unscreened row
     cands = rd(os.path.join(run, "candidates.csv"))
     hub = {r["builder"]: r for r in rd(os.path.join(run, "decisions-hubspot.csv"))}
     loan = {r["key"]: r for r in rd(os.path.join(run, "decisions-loan.csv"))}

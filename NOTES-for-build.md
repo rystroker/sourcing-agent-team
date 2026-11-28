@@ -16,7 +16,7 @@ Test: re-ran the 11-28 pipeline (`--markets Houston,Charlotte,Raleigh,Austin,Atl
    `runs/<date>/call-list.csv`: `no, was #N` / `no, was next up|unverified stage|stale filing|needs a person` / `new market (not on the MM-DD list)` / `yes`.
 3. DONE `loan_screen_input.py`: skips keys already in the previous run's `decisions-loan.csv` at the current method, unsure ones included
    (`--no-prev` turns it off). On 11-28 inputs: 7 rows listed before, 3 now; the 4 dropped are the unsure Robuck, Stoneworks, City Choice and Newmark from 11-27.
-   The agent still copies yesterday's file into today's run dir as the seed, because `build_call_list.py` reads only that dir.
+   Seeding is automatic: if `runs/<today>/decisions-loan.csv` is missing, `loan_screen_input.py` and `build_call_list.py` copy the latest earlier run's file and print a line (never overwrite). Proof: scratch dir seeded from 11-28 gives a call-list.csv and decisions.csv byte-identical to the 11-28 dry run.
 4. DONE `match_hubspot.py`: all tiers are the default (`--tier123-only` restores the old behaviour, `--all-tiers` is a no-op).
 5. DONE adjudicated flag: `decisions-hubspot.csv` has an `adjudicated` column; new `scripts/adjudicate_hubspot.py` records a hand-checked match
    and fills the company fields and the drop from the dumps (no blanking by hand); `match_hubspot.py` keeps `adjudicated=yes` rows (matched by builder) on a re-run.

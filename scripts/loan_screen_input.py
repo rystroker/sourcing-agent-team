@@ -6,6 +6,16 @@ in Elementix, minus keys already decided in data/decisions-cache.json.
 """
 import argparse, csv, datetime as dt, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def seed_loan_decisions(run_dir):
+    """If run_dir has no decisions-loan.csv, copy the most recent earlier run's (never overwrites). Prints one line."""
+    import shutil
+    dst = os.path.join(run_dir, "decisions-loan.csv")
+    if os.path.exists(dst): return
+    runs_ = os.path.dirname(os.path.normpath(run_dir)); this = os.path.basename(os.path.normpath(run_dir))
+    prev = sorted(d for d in os.listdir(runs_) if d < this and os.path.exists(os.path.join(runs_, d, "decisions-loan.csv")))
+    if prev:
+        shutil.copyfile(os.path.join(runs_, prev[-1], "decisions-loan.csv"), dst)
+        print(f"seeded {os.path.relpath(dst, ROOT)} from runs/{prev[-1]}/decisions-loan.csv (no decisions-loan.csv in today's run dir)")
 ap = argparse.ArgumentParser(); ap.add_argument("--date", default=dt.date.today().isoformat())
 ap.add_argument("--call-list", default="", help="call-list.csv: screen its ranked + needs-a-person rows instead of tiers 1-3")
 ap.add_argument("--run-dir", default=""); ap.add_argument("--out", default="")
@@ -29,6 +39,7 @@ sel = [x for x in sel if x["county"].strip() not in ls["counties_without_mortgag
 # keys already decided (any decision, unsure included) in the most recent earlier run's decisions-loan.csv at this method
 # (script fix 2026-11-28: unsure rows were re-listed every day because the cache holds only keep / drop)
 rd_ = a.run_dir or os.path.join(ROOT, "runs", a.date)
+seed_loan_decisions(rd_)
 prev_done, prev_name = set(), ""
 if not a.no_prev:
     runs_ = os.path.join(ROOT, "runs"); this = os.path.basename(os.path.normpath(rd_))
