@@ -292,8 +292,12 @@ Each agent flags these in its output until they are filled in here.
   Skip Tracing or `/contacts` until the process is in this file. Ryan asked Ron on 11/24
   and 11/26; no reply yet.
 - **Dial test:** how many of 10 verified contacts must reach the named person.
-- **Openers, hooks and tagline:** not yet approved. The "$3Bn" line and any comparable
-  may not be used until Ryan confirms them.
+- **Openers, hooks and tagline:** approved for the primary email by Ryan, 2026-11-28 ("The primary
+  email should be suggested to the rep and should include the template we established before, and it
+  should include the $3bn line"): the spec's finished-lots and land-development hooks plus the "$3Bn"
+  tagline, in Email 1 of the Loop (`runs/2026-11-28/loop-email-templates.html`). A comparable must be a
+  real Avenue One deal the rep names; never invented, never from mortgage data. Reps adapt the defaults
+  in their own HubSpot templates.
 - **Recycle rule:** does Engaged move to Recycle after 60 quiet days?
 - **Closed-loop capture (locked by Ryan, 2026-11-27):** Keenan builds it in Avenue OS or
   HubSpot: the money picture before the call, a one-tick outcome after it (needed capital /
