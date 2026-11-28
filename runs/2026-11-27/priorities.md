@@ -94,7 +94,7 @@ Ryan: "Yes, run the test" (`ryan-principles.md`). Standing instructions until th
 - **Hand size:** 25 cold builders per rep per 10-business-day loop, the start level for every rep and new hire; dealt 2 or 3 a day (2.5 on average). Next review: four weeks after the loop starts, from the measured submissions per 100 builders.
 - **Daily cap on the Call List:** 5 new builders a day for both reps (was 20; `rules/prioritization.json` still says 8 per rep, unapproved, until the build session writes the new value). Dry run: 15 of today's 20 move to Next up and are dealt on later days, none dropped.
 - **No hand is dealt yet** (Ryan, 2026-11-28, `TASKS.md`): the cleanup of owned accounts comes first, then the loop size, then an allocation the Strategist approves via Ryan. The 20-row deal in Ryan's note and `cadence-arms.csv` are a plan for that first allocation, not live.
-- **Target approved 2026-11-28:** 10 Project submissions a month per rep. "Deal" now means terms issued by a capital partner; HubSpot's deal object keeps its name.
+- **Target approved 2026-11-28:** 10 Project submissions a month per rep. "Deal" now means terms issued by a capital partner, which is the LOI Issued stage in HubSpot (Ryan, 2026-11-28); HubSpot's deal object keeps its name.
 - **Still Ryan's:** who takes Christopher Hubler's builders (decision 3) and the reset date.
 
 ## Ryan's morning note

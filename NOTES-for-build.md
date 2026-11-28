@@ -64,3 +64,9 @@ capital partner (lender or our own origination capital) who issues terms. Techni
   sizes "stay recommended, not approved" and loop size is "a dashboard row for Ryan". Earlier the same day Ryan delegated hand size and
   the daily cap to the Strategist ("Yes, delegate"). The Strategist reads both as: it sets the loop size (25) and approves allocations,
   via Ryan; nothing is allocated before the cleanup. Please align that entry's "Became" line, or ask Ryan which stands.
+
+## From the Strategist session (2026-11-28): "deal" starts at LOI Issued
+Ryan: "LOI Issued" (entry in ryan-principles.md). For CLAUDE.md Definitions: "Deal: a Builder Deal Pipeline record that has entered
+LOI Issued (`1158225589`), where a capital partner has issued terms. Before that it is a Project (Project submission at New Submission,
+Project in Capital Review)." This settles the open stage question in the previous note. The Scoreboard may want an LOI Issued count
+(`hs_v2_date_entered_1158225589`) as its first true "deals" line.

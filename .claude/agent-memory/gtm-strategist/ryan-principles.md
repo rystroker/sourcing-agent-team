@@ -502,3 +502,8 @@ nothing and say why. The hand sizes already in the playbook (25, 40, 60, 80) sta
 Said: "yes, but change the term to "Project" submisions, as nothing becomes a formal "deal" until there is a capital partner (lender or our own origination capital) who issues terms.  Technically, HubSpot calls any new submission a "deal""
 Prompted by: dashboard row A, "Set the target at 10 deal submissions a month per rep?", after the hand-size half had been delegated to the Strategist.
 Became: target approved: 10 Project submissions a month per rep (a Project submission = a HubSpot Builder Deal Pipeline record entering New Submission). The word "deal" is kept for a project after a capital partner (a lender or Avenue One's own origination capital) issues terms; HubSpot's "deal" object and stage names are unchanged. No rules/ change; wording for CLAUDE.md and the Scoreboard passed to the build session.
+
+## 2026-11-28 · A project becomes a "deal" at LOI Issued
+Said: "LOI Issued"
+Prompted by: the question "Which HubSpot stage marks terms issued, so "deal" starts there?", following his rule earlier the same day that nothing is a formal deal until a capital partner issues terms.
+Became: a "deal" is a Builder Deal Pipeline record that has entered LOI Issued (dealstage `1158225589`, date `hs_v2_date_entered_1158225589`). Before that it is a Project: a Project submission at New Submission, a Project in Capital Review. No rules/ change; wording for CLAUDE.md and the Scoreboard passed to the build session.

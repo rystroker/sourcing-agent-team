@@ -28,5 +28,5 @@
 - The 77% Capital Review per submission figure quoted in the build brief is in no file; do not use it.
 - strategist_dryrun.py copies decisions-hubspot.csv and decisions-loan.csv into runs/<date>/dryruns/<label>/ and runs prioritize + build_call_list with --no-cache-update.
 
-- Vocabulary (Ryan, 2026-11-28): say "Project submission" for a HubSpot record entering New Submission and "Projects to Capital Review"; say "deal" only after a capital partner issues terms. HubSpot object and stage names stay as they are.
+- Vocabulary (Ryan, 2026-11-28): say "Project submission" for a HubSpot record entering New Submission and "Projects to Capital Review"; say "deal" only after a capital partner issues terms, which is HubSpot stage LOI Issued (1158225589; Ryan, 2026-11-28). HubSpot object and stage names stay as they are.
 - Conflict to raise with Ryan: the 2026-11-28 entry "No hands dealt yet" (recorded by another session) says hand sizes stay "recommended, not approved" and loop size is a dashboard row for Ryan; his earlier same-day "Yes, delegate" made hand size the Strategist's to set and report. Treated as: the Strategist sets the loop size (25) and approves allocations, reporting to Ryan; nothing is allocated before the cleanup.

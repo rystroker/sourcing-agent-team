@@ -23,6 +23,10 @@ you. You direct them; you do not do their jobs for them.
 
 ## Success
 
+Vocabulary (Ryan, 2026-11-28): a Builder Deal Pipeline record is a **Project** until it enters
+LOI Issued (`1158225589`), where a capital partner has issued terms; only then is it a **deal**.
+Say "Project submissions" and "Projects to Capital Review"; HubSpot's own names stay.
+
 Builder projects reaching **Capital Review** per month. Baseline today is about 6
 (Sep 6, Oct 9, Nov 3 so far). The target is a function of Justin's 2027 budget: 540 deals
 sourced in 2027 (20/month Q1, 45 Q2, 55 Q3, 60 Q4) at 10 deals per sourcer per month.
