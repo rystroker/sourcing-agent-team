@@ -1,0 +1,647 @@
+#!/usr/bin/env python3 -I
+"""The Rough: rolling per-rep state, deterministic, no model. Stdlib only.
+
+Usage:  python3 -I scripts/rough.py --date 2026-11-30
+Reads:  runs/<date>/rough-approved.json     the Strategist writes it ONLY after Ryan approves an allocation
+                                            (CLAUDE.md, Allocation). Absent, for another date, or without
+                                            approved_by: print "allocation not approved: no slots filled" and
+                                            compute nothing else.
+        runs/<date>/call-list.csv           ranked candidates (sections ranked, then next up, in rank order)
+        --warm-list CSV (optional)          warm builders with a project, ranked; put first. Until it exists the
+                                            Call List order is used with rows flagged "known builder" first.
+        runs/<prev>/rough-state.json        the latest earlier APPROVED state (or --prev-state)
+        runs/<date>/scoreboard-raw/         K1 (emails), K2 (calls), CB1 (callbacks) TSVs the Scoreboard already pulled
+        runs/<date>/rough-events.csv        optional: company_id,builder,event,date,note   event = reply | engaged |
+                                            meeting | disqualified | callback (HubSpot facts the Strategist copies in)
+Writes: runs/<date>/rough-state.json, runs/<date>/rough-status.md   (--out-dir to redirect, for dry runs)
+
+RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth; README "The Rough")
+  * Slots: 15 per rep. A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
+    on or after its entry: it moves to the Corral), is DISQUALIFIED, gets a CALLBACK date (CB1), or FINISHES its 6
+    touches (Control arm also leaves when its 15-business-day window closes). Only activity dated BEFORE the run date
+    counts, so a slot vacated on day N is refilled on the morning of day N+1.
+  * Refill: next ranked candidate not already in any rep's slots and never allocated before. A candidate owned by a
+    rep goes to that rep only; unowned or departed-owner candidates go to the rep with the most open slots
+    (ties: fewer filled, then Ben, then Michael). Candidates are never re-dealt after leaving; the 14-quiet-day
+    re-queue goes through the Strategist's --requeue file, not through this script.
+  * Arm: alternates per rep by entry order (1st entry Loop, 2nd Control, ...), set at entry, never changed.
+  * Loop plan (CLAUDE.md Cadence, Option A): 6 plays on loop days 1,3,6,8,11,14 (business days from the entry day;
+    an entry on a weekend/holiday starts on the next business day): call, email, call, email, call, email.
+  * A PLAY ON TIME = the play is done (a logged outbound call WITH a disposition for a call play; a sent, not bounced,
+    email for an email play; texts are not counted, as on the Scoreboard) on or before its due business day.
+    Call plays match the builder's logged calls in date order, email plays its logged emails in date order.
+    Only Loop-arm plays are scheduled; Control builders add no plays (their touches are still logged).
+  * GROWTH (+5 slots): checked every run once the rep's Rough is 15 business days old (and 15 business days after any
+    earlier growth). Over the last 15 business days (the window ends the day before the run) every Loop call play that
+    fell due was logged (any date, with a disposition) AND at least 90% of all Loop plays that fell due were done on
+    time. At least one play must have fallen due. Never shrinks. Ceiling rules daily_cap.hand_ceiling, else 115
+    (assumptions A2: full-load capacity at 55% prospecting share), flagged when the default is used.
+  * Missing data is "not on record": no K1/K2 pull (or capped at 500 rows) means no slot leaves on activity and the
+    growth check reads "not on record".
+"""
+import argparse, csv, glob, json, os, re, sys
+from datetime import date, timedelta
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import callbacks as cbk          # business-day maths, CB1 classification
+import scoreboard_build as sb    # REPS, HOLIDAYS, TSV readers (no HubSpot calls)
+
+HOLIDAYS = set(sb.HOLIDAYS)
+REPS = sb.REPS                                   # tag -> (name, owner id); order = tie-break order
+LOOP_DAYS = [1, 3, 6, 8, 11, 14]                 # play offsets in business days (day 1 = entry/start day)
+LOOP_KINDS = ["call", "email", "call", "email", "call", "email"]
+WINDOW_BD = 15
+ON_TIME_NEEDED = 0.90
+GROWTH_STEP = 5
+DEFAULT_CEILING = 115
+TIE_ORDER = ["ben", "mike"]
+NOT_APPROVED = "allocation not approved: no slots filled"
+
+
+# ------------------------------------------------------------------ dates
+def parse_day(s):
+    s = (s or "").strip()[:10]
+    try:
+        return date.fromisoformat(s)
+    except ValueError:
+        return None
+
+
+def is_workday(d):
+    return cbk.workday(d, HOLIDAYS)
+
+
+def next_workday(d):
+    while not is_workday(d):
+        d += timedelta(days=1)
+    return d
+
+
+def add_bd(d, n):
+    return cbk.add_business_days(d, n, HOLIDAYS)
+
+
+def sub_bd(d, n):
+    while n > 0:
+        d -= timedelta(days=1)
+        if is_workday(d):
+            n -= 1
+    return d
+
+
+def bd_after(a, b):
+    return cbk.business_days_after(a, b, HOLIDAYS)
+
+
+def play_schedule(loop_start):
+    """-> [(step 1..6, kind, loop_day, due_date)]"""
+    return [(i + 1, LOOP_KINDS[i], LOOP_DAYS[i], add_bd(loop_start, LOOP_DAYS[i] - 1)) for i in range(6)]
+
+
+def play_label(step, kind, day):
+    return f"Step {step} of 6: Day {day} {kind}"
+
+
+# ------------------------------------------------------------------ activity (the Scoreboard's raw pulls)
+def load_activity(raw_dir):
+    """-> (list of events, status). Event: rep, company_id, name, kind (call|email), date, disposition (str|None),
+    texted, connected, duration_min (float|None), act_id. status: 'ok' | 'not on record: ...'.
+    Every rep's K1 (emails) and K2 (calls) must be present and under the 500-row cap, else not complete."""
+    if not raw_dir or not os.path.isdir(raw_dir):
+        return None, "not on record: no scoreboard-raw folder"
+    events, problems = {}, []
+    for tag in REPS:
+        k1, k2 = sb.find(raw_dir, "K1", tag), sb.find(raw_dir, "K2", tag)
+        if not k1 or not k2:
+            problems.append(f"{tag}: K1/K2 pull missing")
+            continue
+        if sb.capped(k1) or sb.capped(k2):
+            problems.append(f"{tag}: K1/K2 capped or errored")
+        for kind, parts in (("email", k1), ("call", k2)):
+            for p in parts:
+                h = p["header"]
+                i_co = sb.col(h, lambda x: x.startswith("Company [") or x.startswith("Company ID"))
+                i_nm = sb.col(h, lambda x: x.startswith("Company name"))
+                i_ts = sb.col(h, lambda x: x.startswith("Activity date"))
+                i_act = sb.col(h, lambda x: "hs_object_id" in x and not x.startswith("Company"))
+                i_dp = sb.col(h, lambda x: "disposition" in x.lower() or "Call outcome" in x)
+                i_du = sb.col(h, lambda x: "duration" in x.lower())
+                for r in p["rows"]:
+                    if None in (i_co, i_ts, i_act) or len(r) <= max(i_co, i_ts, i_act):
+                        continue
+                    if r[i_co] in ("Unassigned", ""):
+                        continue
+                    d = sb.parse_day(r[i_ts])
+                    if d is None:
+                        continue
+                    disp = r[i_dp].strip() if i_dp is not None and len(r) > i_dp else None
+                    if disp in ("Unassigned",):
+                        disp = ""
+                    dur = None
+                    if i_du is not None and len(r) > i_du:
+                        try:
+                            dur = float(r[i_du]) / 60000.0   # HubSpot hs_call_duration is milliseconds
+                        except ValueError:
+                            dur = None
+                    texted = kind == "call" and disp is not None and (sb.TEXTED in disp or "Texted" in disp)
+                    connected = kind == "call" and disp is not None and (any(c in disp for c in sb.CONNECTED) or "Connected" in disp or "Verified Contact" in disp)
+                    events[(kind, r[i_act], r[i_co])] = {
+                        "rep": tag, "company_id": r[i_co], "name": r[i_nm] if i_nm is not None and len(r) > i_nm else "",
+                        "kind": kind, "date": d, "disposition": disp, "texted": texted, "connected": connected,
+                        "duration_min": dur, "act_id": r[i_act]}
+    if problems:
+        return list(events.values()), "not on record: " + "; ".join(problems)
+    return list(events.values()), "ok"
+
+
+def load_events_csv(path):
+    out = []
+    if path and os.path.exists(path):
+        for r in csv.DictReader(open(path, newline="", encoding="utf-8")):
+            d = parse_day(r.get("date"))
+            ev = (r.get("event") or "").strip().lower()
+            if d and ev:
+                out.append({"company_id": (r.get("company_id") or "").strip(), "builder": (r.get("builder") or "").strip(),
+                            "event": ev, "date": d, "note": r.get("note", "")})
+    return out
+
+
+def load_callbacks(raw_dir):
+    """CB1 rows from the Scoreboard pull -> {tag: [ {company_id, builder, callback_date, outcome} ] | None}"""
+    out = {}
+    for tag in REPS:
+        parts = sb.find(raw_dir, "CB1", tag) if raw_dir and os.path.isdir(raw_dir) else []
+        if not parts or sb.capped(parts):
+            out[tag] = None
+            continue
+        cdp, cop, _ = cbk.config()
+        rows = []
+        bad = False
+        for p in parts:
+            if p["empty"]:
+                continue
+            h = p["header"]
+            i_id = sb.col(h, lambda x: "[hs_object_id]" in x)
+            i_nm = sb.col(h, lambda x: "[name]" in x)
+            i_cd = sb.col(h, lambda x: x.endswith("[" + cdp + "]"))
+            i_co = sb.col(h, lambda x: x.endswith("[" + cop + "]"))
+            if None in (i_id, i_nm, i_cd):
+                bad = True
+                break
+            for r in p["rows"]:
+                if len(r) <= max(i_id, i_nm, i_cd):
+                    continue
+                d = sb.parse_day(r[i_cd])
+                if d:
+                    rows.append({"company_id": r[i_id], "builder": r[i_nm], "callback_date": d,
+                                 "outcome": (r[i_co] if i_co is not None and len(r) > i_co else "") or ""})
+        out[tag] = None if bad else rows
+    return out
+
+
+# ------------------------------------------------------------------ candidates
+def norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def no_loan(row):
+    """noLoan only when the loan screen RAN and found no construction loan on record (p_financed_basis starts with
+    the 'prior' form, no per-lot loans, no 'screen unsure', no loan flag). Anything else: not asserted."""
+    basis = (row.get("p_financed_basis") or "").lower()
+    flag = (row.get("flag") or "").lower()
+    return bool(basis.startswith("prior") and "screen unsure" not in basis and "per-lot" not in basis
+                and "bank line" not in flag and "loan" not in flag)
+
+
+def owner_rep(owner):
+    o = (owner or "").strip()
+    for tag, (name, oid) in REPS.items():
+        if o in (name, oid):
+            return tag
+    return None
+
+
+def days_since(filed, today):
+    d = parse_day(filed)
+    return (today - d).days if d else None
+
+
+def candidate_from_call_list(r):
+    cid = (r.get("hubspot_company_id") or "").strip()
+    return {"builder": r["builder"], "key": r.get("key") or (r.get("site_code", "") + "|" + r["builder"]),
+            "company_id": cid if cid.isdigit() else "", "owner": r.get("owner", ""),
+            "project": r.get("project", ""), "site_code": r.get("site_code", ""), "metro": r.get("market", "") or r.get("metro", ""),
+            "type": r.get("type", ""), "filed": r.get("entered_stage_on", ""), "lots": r.get("lots", ""),
+            "flag": r.get("flag", ""), "noLoan": no_loan(r), "p_financed": r.get("p_financed", ""),
+            "known_builder": "known builder" in (r.get("flag", "").lower())}
+
+
+def candidate_from_warm(r):
+    cid = (r.get("hubspot_company_id") or "").strip()
+    return {"builder": r["builder"], "key": (r.get("lead_site_code") or "warm") + "|" + r["builder"],
+            "company_id": cid if cid.isdigit() else "", "owner": r.get("current_owner", ""),
+            "project": r.get("lead_project", ""), "site_code": r.get("lead_site_code", ""), "metro": r.get("lead_metro_county", ""),
+            "type": r.get("lead_type", ""), "filed": r.get("lead_filing_date", ""), "lots": r.get("lead_lots", ""),
+            "flag": r.get("call_list_flags", ""), "noLoan": False, "p_financed": r.get("p_financed", ""), "known_builder": True}
+
+
+def load_candidates(call_list_path, warm_list_path):
+    cands = []
+    if warm_list_path and os.path.exists(warm_list_path):
+        for r in csv.DictReader(open(warm_list_path, newline="", encoding="utf-8")):
+            if r.get("builder") and r.get("lead_project"):          # the gate: a project worth calling about
+                cands.append(candidate_from_warm(r))
+    rows = []
+    if os.path.exists(call_list_path):
+        for r in csv.DictReader(open(call_list_path, newline="", encoding="utf-8")):
+            if r.get("section") in ("ranked", "next up"):
+                rows.append(r)
+    sec = {"ranked": 0, "next up": 1}
+
+    def rk(r):
+        try:
+            return int(r.get("rank") or 10**6)
+        except ValueError:
+            return 10**6
+    rows.sort(key=lambda r: (sec[r["section"]], rk(r)))
+    cl = [candidate_from_call_list(r) for r in rows]
+    if not (warm_list_path and os.path.exists(warm_list_path)):
+        cl = [c for c in cl if c["known_builder"]] + [c for c in cl if not c["known_builder"]]   # stable
+    return cands + cl
+
+
+# ------------------------------------------------------------------ one slot's progress
+def slot_progress(slot, acts, today):
+    """acts: this builder's activity events dated on/after entry and before today. Adds the progress fields."""
+    start = parse_day(slot["loop_start"])
+    sched = play_schedule(start)
+    touches = [e for e in acts if not e["texted"]]
+    calls = sorted([e for e in touches if e["kind"] == "call"], key=lambda e: e["date"])
+    emails = sorted([e for e in touches if e["kind"] == "email"], key=lambda e: e["date"])
+    good_calls = [e for e in calls if e["disposition"]]          # logged WITH a disposition
+    slot["touches"] = len(touches)
+    slot["calls"] = len(calls)
+    slot["emails"] = len(emails)
+    slot["calls_without_disposition"] = len(calls) - len(good_calls)
+    slot["texts"] = sum(1 for e in acts if e["texted"])
+    slot["last_touch"] = max((e["date"] for e in touches), default=None)
+    slot["last_touch"] = slot["last_touch"].isoformat() if slot["last_touch"] else None
+    slot["day"] = bd_after(start, today) + 1 if today >= start else 0
+    plays, ci, ei = [], 0, 0
+    for step, kind, day, due in sched:
+        done = None
+        if kind == "call":
+            if ci < len(good_calls):
+                done = good_calls[ci]["date"]; ci += 1
+        else:
+            if ei < len(emails):
+                done = emails[ei]["date"]; ei += 1
+        if slot["arm"] != "loop":
+            status = "control"
+        elif done:
+            status = "done on time" if done <= due else "done late"
+        elif due == today:
+            status = "due"
+        elif due < today:
+            status = "overdue"
+        else:
+            status = "upcoming"
+        plays.append({"step": step, "kind": kind, "day": day, "label": play_label(step, kind, day), "due": due.isoformat(),
+                      "done": done.isoformat() if done else None, "status": status,
+                      "days_late": (bd_after(due, today) if status == "overdue" else (bd_after(due, done) if status == "done late" else 0))})
+    slot["plays"] = plays
+    done_steps = [p for p in plays if p["done"]]
+    slot["steps_done"] = len(done_steps)
+    return slot
+
+
+# ------------------------------------------------------------------ the run
+def find_prev_state(root, today, explicit):
+    if explicit:
+        return explicit if os.path.exists(explicit) else None
+    best = None
+    for p in glob.glob(os.path.join(root, "runs", "*", "rough-state.json")):
+        d = parse_day(os.path.basename(os.path.dirname(p)))
+        if d and d < today:
+            try:
+                st = json.load(open(p, encoding="utf-8"))
+            except ValueError:
+                continue
+            if st.get("approved") and (best is None or d > best[0]):
+                best = (d, p)
+    return best[1] if best else None
+
+
+def read_approval(path, today):
+    if not os.path.exists(path):
+        return None, "no rough-approved.json for " + today.isoformat()
+    try:
+        a = json.load(open(path, encoding="utf-8"))
+    except ValueError:
+        return None, "rough-approved.json is not valid JSON"
+    if a.get("date") != today.isoformat():
+        return None, f"rough-approved.json is dated {a.get('date')}, not {today.isoformat()}"
+    if not (a.get("approved_by") or "").strip():
+        return None, "rough-approved.json has no approved_by"
+    return a, ""
+
+
+def new_rep(tag, size):
+    return {"name": REPS[tag][0], "owner_id": REPS[tag][1], "allowed": size, "first_alloc": None, "last_growth": None,
+            "entry_seq": 0, "slots": [{"slot": i + 1, "status": "open"} for i in range(size)], "exited": [], "callbacks": None,
+            "growth_check": None}
+
+
+def growth_window(today):
+    """The 15 business days ending the day before the run: [start, end] inclusive."""
+    end = sub_bd(today, 1)
+    start = sub_bd(today, WINDOW_BD)
+    return start, end
+
+
+def plays_in_window(rep, start, end):
+    """All Loop plays of this rep (current slots and exited builders) whose due date is in [start, end]."""
+    out = []
+    pool = [s for s in rep["slots"] if s.get("status") == "filled"] + rep["exited"]
+    for s in pool:
+        if s.get("arm") != "loop":
+            continue
+        for p in s.get("plays", []):
+            d = parse_day(p["due"])
+            if d and start <= d <= end:
+                out.append(p)
+    return out
+
+
+def growth_check(rep, today, activity_ok, ceiling, ceiling_note):
+    start, end = growth_window(today)
+    g = {"window": [start.isoformat(), end.isoformat()], "ceiling": ceiling, "ceiling_note": ceiling_note,
+         "calls_due": None, "calls_logged": None, "plays_due": None, "plays_on_time": None,
+         "calls_logged_pct": None, "on_time_pct": None, "grew": False, "verdict": ""}
+    fa = parse_day(rep["first_alloc"]) if rep["first_alloc"] else None
+    if fa is None:
+        g["verdict"] = "no Rough set yet"
+        return g
+    if not activity_ok:
+        g["verdict"] = "not on record: K1/K2 activity pull missing or capped"
+        return g
+    earliest = fa if not rep["last_growth"] else parse_day(rep["last_growth"])
+    if start < earliest:
+        g["verdict"] = (f"not measurable yet: needs 15 business days since {'the first Rough' if not rep['last_growth'] else 'the last growth'} "
+                        f"({earliest.isoformat()}); first check on {add_bd(earliest, WINDOW_BD).isoformat()}")
+        return g
+    pl = plays_in_window(rep, start, end)
+    g["plays_due"] = len(pl)
+    if not pl:
+        g["verdict"] = "no Loop plays fell due in the window: not measurable"
+        return g
+    calls = [p for p in pl if p["kind"] == "call"]
+    g["calls_due"] = len(calls)
+    g["calls_logged"] = sum(1 for p in calls if p["done"])
+    g["plays_on_time"] = sum(1 for p in pl if p["done"] and parse_day(p["done"]) <= parse_day(p["due"]))
+    g["calls_logged_pct"] = round(100.0 * g["calls_logged"] / g["calls_due"]) if g["calls_due"] else None
+    g["on_time_pct"] = round(100.0 * g["plays_on_time"] / g["plays_due"])
+    calls_ok = g["calls_logged"] == g["calls_due"]
+    time_ok = g["plays_on_time"] >= ON_TIME_NEEDED * g["plays_due"]
+    if calls_ok and time_ok:
+        if rep["allowed"] >= ceiling:
+            g["verdict"] = f"earned, but already at the ceiling ({ceiling})"
+        else:
+            new = min(ceiling, rep["allowed"] + GROWTH_STEP)
+            g["verdict"] = f"grows by {new - rep['allowed']}: {rep['allowed']} to {new} slots (applied today)"
+            g["grew"] = True
+            g["new_allowed"] = new
+    else:
+        miss = []
+        if not calls_ok:
+            miss.append(f"calls logged {g['calls_logged']} of {g['calls_due']} (every call needed)")
+        if not time_ok:
+            miss.append(f"plays on time {g['plays_on_time']} of {g['plays_due']} = {g['on_time_pct']}% (90% needed)")
+        g["verdict"] = f"stays at {rep['allowed']}: " + "; ".join(miss)
+    return g
+
+
+def run(a):
+    today = date.fromisoformat(a.date)
+    run_dir = a.run_dir or os.path.join(ROOT, "runs", a.date)
+    out_dir = a.out_dir or run_dir
+    os.makedirs(out_dir, exist_ok=True)
+    approval, why = read_approval(a.approval or os.path.join(run_dir, "rough-approved.json"), today)
+    if approval is None:
+        state = {"date": a.date, "approved": False, "message": NOT_APPROVED, "reason": why}
+        json.dump(state, open(os.path.join(out_dir, "rough-state.json"), "w", encoding="utf-8"), indent=1)
+        open(os.path.join(out_dir, "rough-status.md"), "w", encoding="utf-8").write(
+            f"## Rough status per rep, {a.date}\n\n{NOT_APPROVED}. ({why}.) The Strategist writes `rough-approved.json` only after Ryan approves an allocation.\n")
+        print(NOT_APPROVED)
+        return 0
+
+    rules = json.load(open(a.rules, encoding="utf-8"))["daily_cap"]
+    size = int(rules.get("hand_per_rep_per_loop", 15))
+    ceiling = rules.get("hand_ceiling")
+    ceiling_note = "rules daily_cap.hand_ceiling"
+    if ceiling is None:
+        ceiling, ceiling_note = DEFAULT_CEILING, "default 115 from assumptions A2 (no hand_ceiling in rules)"
+    flags = []
+
+    prev_path = find_prev_state(ROOT, today, a.prev_state)
+    prev = json.load(open(prev_path, encoding="utf-8")) if prev_path else None
+    reps = {}
+    for tag in REPS:
+        if prev and tag in prev.get("reps", {}):
+            reps[tag] = prev["reps"][tag]
+        else:
+            reps[tag] = new_rep(tag, size)
+    if prev is None:
+        flags.append("first approved run: no previous rough-state.json, slots start empty")
+    only = approval.get("reps")
+    active_tags = [t for t in REPS if not only or t in only]
+
+    raw = a.raw or os.path.join(run_dir, "scoreboard-raw")
+    activity, astatus = load_activity(raw)
+    activity_ok = astatus == "ok"
+    if not activity_ok:
+        flags.append("activity " + astatus)
+    events = load_events_csv(a.events or os.path.join(run_dir, "rough-events.csv"))
+    cbs = load_callbacks(raw)
+    for tag in REPS:
+        reps[tag]["callbacks"] = [dict(c, callback_date=c["callback_date"].isoformat()) for c in cbs[tag]] if cbs[tag] is not None else None
+        if cbs[tag] is None:
+            flags.append(f"{tag}: callbacks not on record (CB1 pull missing or capped)")
+
+    # ---- 1. progress and leaves
+    by_co = {}
+    for e in activity or []:
+        if e["date"] < today:
+            by_co.setdefault((e["rep"], e["company_id"]), []).append(e)
+    refill_log = {t: [] for t in REPS}
+    left_today = {t: [] for t in REPS}
+    for tag in REPS:
+        rep = reps[tag]
+        cb_map = {c["company_id"]: c for c in (cbs[tag] or []) if c["company_id"]}
+        for s in rep["slots"]:
+            if s.get("status") != "filled":
+                continue
+            entered = parse_day(s["entered"])
+            acts = [e for e in by_co.get((tag, s["company_id"]), []) if s["company_id"] and e["date"] >= entered]
+            slot_progress(s, acts, today)
+            reason, ev_date = None, None
+            ev = [x for x in events if x["date"] < today and x["date"] >= entered and
+                  ((s["company_id"] and x["company_id"] == s["company_id"]) or (not x["company_id"] and norm(x["builder"]) == norm(s["builder"])))]
+            dq = [x for x in ev if x["event"] == "disqualified"]
+            eng = [x for x in ev if x["event"] in ("reply", "engaged", "meeting")]
+            conn = [e for e in acts if e["connected"]]
+            cb = cb_map.get(s["company_id"]) if s["company_id"] else None
+            if dq:
+                reason, ev_date = "disqualified" + (": " + dq[0]["note"] if dq[0]["note"] else ""), dq[0]["date"]
+            elif eng or conn:
+                first = min([x["date"] for x in eng] + [e["date"] for e in conn])
+                reason, ev_date = "engaged: moves to the Corral", first
+            elif cb:
+                reason, ev_date = "callback " + cb["callback_date"].isoformat(), cb["callback_date"]
+            elif s["touches"] >= 6:
+                reason = "finished its 6 touches"
+                ev_date = max(e["date"] for e in acts if not e["texted"])
+            elif s["arm"] == "control" and bd_after(parse_day(s["loop_start"]), today) + 1 > WINDOW_BD:
+                reason, ev_date = "Control window closed (15 business days)", add_bd(parse_day(s["loop_start"]), WINDOW_BD)
+            if reason:
+                rec = {k: v for k, v in s.items() if k not in ("status",)}
+                rec.update({"left_on": today.isoformat(), "reason": reason, "event_date": ev_date.isoformat() if ev_date else None})
+                rep["exited"].append(rec)
+                left_today[tag].append(rec)
+                s.clear(); s.update({"slot": rec["slot"], "status": "open", "vacated_on": today.isoformat()})
+            else:
+                if s["arm"] == "loop" and s["day"] > WINDOW_BD and s["touches"] < 6:
+                    flags.append(f"{tag}: {s['builder']} is past day 15 with {s['touches']} of 6 touches (still in its slot)")
+
+    # ---- 2. growth check (before refilling, so new slots fill today)
+    for tag in REPS:
+        rep = reps[tag]
+        g = growth_check(rep, today, activity_ok, ceiling, ceiling_note)
+        rep["growth_check"] = g
+        if g["grew"]:
+            for i in range(rep["allowed"], g["new_allowed"]):
+                rep["slots"].append({"slot": i + 1, "status": "open", "vacated_on": today.isoformat(), "new_capacity": True})
+            rep["allowed"] = g["new_allowed"]
+            rep["last_growth"] = today.isoformat()
+
+    # ---- 3. refill in rank order
+    cands = load_candidates(a.call_list or os.path.join(run_dir, "call-list.csv"), a.warm_list)
+    if not cands:
+        flags.append("no ranked candidates (call-list.csv missing or empty): nothing to fill")
+    taken_ids, taken_names = set(), set()
+    for tag in REPS:
+        for s in reps[tag]["slots"] + reps[tag]["exited"]:
+            if s.get("builder"):
+                taken_names.add(norm(s["builder"]))
+                if s.get("company_id"):
+                    taken_ids.add(s["company_id"])
+    for c in cands:
+        open_by = {t: [s for s in reps[t]["slots"] if s["status"] == "open"] for t in active_tags}
+        if not any(open_by.values()):
+            break
+        if norm(c["builder"]) in taken_names or (c["company_id"] and c["company_id"] in taken_ids):
+            continue
+        own = owner_rep(c["owner"])
+        if own:
+            tgt = own if own in active_tags and open_by.get(own) else None
+        else:
+            opts = [t for t in active_tags if open_by[t]]
+            tgt = sorted(opts, key=lambda t: (-len(open_by[t]), len([x for x in reps[t]["slots"] if x["status"] == "filled"]), TIE_ORDER.index(t)))[0] if opts else None
+        if not tgt:
+            continue
+        rep = reps[tgt]
+        slot = open_by[tgt][0]
+        rep["entry_seq"] += 1
+        rep["first_alloc"] = rep["first_alloc"] or today.isoformat()
+        is_refill = bool(slot.get("vacated_on")) and not slot.get("new_capacity")
+        n = slot["slot"]
+        d_ = days_since(c["filed"], today)
+        why_bits = []
+        t_ = c["type"]
+        if t_ and c["filed"]:
+            why_bits.append(f"{t_} {c['filed']} ({d_} days ago)")
+        if c["lots"]:
+            why_bits.append(f"{c['lots']} lots")
+        if c["noLoan"]:
+            why_bits.append("no construction loan on record")
+        slot.clear()
+        slot.update({"slot": n, "status": "filled", "builder": c["builder"], "key": c["key"], "company_id": c["company_id"],
+                     "owner": c["owner"], "entered": today.isoformat(), "loop_start": next_workday(today).isoformat(),
+                     "arm": "loop" if rep["entry_seq"] % 2 == 1 else "control", "seq": rep["entry_seq"],
+                     "project": c["project"], "site_code": c["site_code"], "metro": c["metro"], "type": c["type"],
+                     "filed": c["filed"], "lots": c["lots"], "flag": c["flag"], "noLoan": c["noLoan"], "p_financed": c["p_financed"],
+                     "why": ", ".join(why_bits), "refill": is_refill,
+                     "from_warm_list": bool(a.warm_list and c["known_builder"])})
+        slot_progress(slot, [], today)
+        taken_names.add(norm(c["builder"]))
+        if c["company_id"]:
+            taken_ids.add(c["company_id"])
+        refill_log[tgt].append(slot["builder"])
+    for tag in REPS:
+        for s in reps[tag]["slots"]:
+            if s["status"] == "filled" and s.get("entered") == today.isoformat() and "plays" not in s:
+                slot_progress(s, [], today)
+        reps[tag]["slots"].sort(key=lambda s: s["slot"])
+
+    state = {"date": a.date, "approved": True, "approval": approval, "previous_state": os.path.relpath(prev_path, ROOT) if prev_path else None,
+             "rules": {"size": size, "ceiling": ceiling, "ceiling_note": ceiling_note, "loop_days": LOOP_DAYS, "loop_kinds": LOOP_KINDS},
+             "activity_status": astatus, "flags": flags,
+             "today": {t: {"left": [{"builder": r["builder"], "reason": r["reason"], "slot": r["slot"]} for r in left_today[t]],
+                           "filled": refill_log[t]} for t in REPS},
+             "reps": reps}
+    json.dump(state, open(os.path.join(out_dir, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+    write_status(os.path.join(out_dir, "rough-status.md"), state, today)
+    print(f"rough-state.json and rough-status.md written to {out_dir}")
+    for t in REPS:
+        used = sum(1 for s in reps[t]["slots"] if s["status"] == "filled")
+        print(f"  {t}: {used}/{reps[t]['allowed']} slots, left {len(left_today[t])}, filled {len(refill_log[t])}")
+    return 0
+
+
+def write_status(path, state, today):
+    L = [f"## Rough status per rep, {state['date']}", "",
+         f"Approved by {state['approval'].get('approved_by')} ({state['approval'].get('approved_on', 'date not on record')}). "
+         f"Activity: {state['activity_status']}. Only activity dated before {state['date']} counts; a slot vacated on day N refills on day N+1.", "",
+         "| Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |",
+         "|---|---|---|---|---|---|---|"]
+    for t, rep in state["reps"].items():
+        used = sum(1 for s in rep["slots"] if s["status"] == "filled")
+        filled = [s for s in rep["slots"] if s["status"] == "filled" and s["entered"] == state["date"]]
+        ref = sum(1 for s in filled if s.get("refill"))
+        g = rep["growth_check"] or {}
+        cl = f"{g['calls_logged']} of {g['calls_due']}" if g.get("calls_due") else "not on record"
+        ot = f"{g['plays_on_time']} of {g['plays_due']} ({g['on_time_pct']}%)" if g.get("plays_due") else "not on record"
+        left = ", ".join(f"{x['builder']} ({x['reason']})" for x in state["today"][t]["left"]) or "none"
+        L.append(f"| {rep['name']} | {used} / {rep['allowed']} | {left} | {len(filled)} ({len(filled) - ref} / {ref}) | {cl} | {ot} | {g.get('verdict', 'not on record')} |")
+    L += ["", "Window for the growth check: " + (list(state["reps"].values())[0]["growth_check"] or {}).get("window", ["", ""])[0] + " to " +
+          (list(state["reps"].values())[0]["growth_check"] or {}).get("window", ["", ""])[1] +
+          f". Ceiling {state['rules']['ceiling']} ({state['rules']['ceiling_note']}).",
+          "Definitions: a play is on time when its Loop step is done on or before its due business day; every call must be logged with a disposition.", ""]
+    if state["flags"]:
+        L += ["**Flags:**"] + [f"- {f}" for f in state["flags"]] + [""]
+    for t, rep in state["reps"].items():
+        L += [f"### {rep['name']}: refills today", ""]
+        L += [f"- slot {s['slot']}: {s['builder']} ({s['arm']}; {s['project']}; {s['metro']})" for s in rep["slots"]
+              if s["status"] == "filled" and s["entered"] == state["date"]] or ["- none"]
+        L.append("")
+    open(path, "w", encoding="utf-8").write("\n".join(L))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--run-dir", default=None, help="default runs/<date>")
+    ap.add_argument("--out-dir", default=None, help="default = run dir (use a dry-run folder to test)")
+    ap.add_argument("--approval", default=None, help="default <run-dir>/rough-approved.json")
+    ap.add_argument("--call-list", default=None)
+    ap.add_argument("--warm-list", default=None, help="ranked warm builders with a project (research/warm/warm-ranked.csv shape); put first")
+    ap.add_argument("--prev-state", default=None)
+    ap.add_argument("--raw", default=None, help="folder with the K1/K2/CB1 TSVs (default <run-dir>/scoreboard-raw)")
+    ap.add_argument("--events", default=None)
+    ap.add_argument("--rules", default=os.path.join(ROOT, "rules", "prioritization.json"))
+    sys.exit(run(ap.parse_args()))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,65 @@
+{
+ "activity_status": "not on record: no scoreboard-raw folder",
+ "date": "2026-11-28",
+ "reps": {
+  "ben": {
+   "counts": {
+    "corral": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 0,
+     "minutes": 0.0
+    },
+    "other": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 0,
+     "minutes": 0.0
+    },
+    "rough": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 0,
+     "minutes": 0.0
+    }
+   },
+   "gap_points": null,
+   "name": "Ben Conte",
+   "note": "activity not on record: not on record: no scoreboard-raw folder",
+   "rough_share_pct": null,
+   "total_activities": 0
+  },
+  "mike": {
+   "counts": {
+    "corral": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 0,
+     "minutes": 0.0
+    },
+    "other": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 0,
+     "minutes": 0.0
+    },
+    "rough": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 0,
+     "minutes": 0.0
+    }
+   },
+   "gap_points": null,
+   "name": "Michael Lipman",
+   "note": "activity not on record: not on record: no scoreboard-raw folder",
+   "rough_share_pct": null,
+   "total_activities": 0
+  }
+ },
+ "target": "55% (assumptions A14)",
+ "window": [
+  "2026-11-20",
+  "2026-11-27"
+ ]
+}

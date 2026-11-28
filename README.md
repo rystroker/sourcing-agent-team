@@ -46,6 +46,14 @@ schemas/decisions.json        the typed judgment calls (choice + confidence)
 lib/jev_decide.py             the live Jev (TypeSafe) client for those calls; dry-runs without a key
 rules/prioritization.json     ranking rules as data; rules/CHANGELOG.md beside it
 scripts/                      prioritize.py, eval.py (python3 -I, stdlib only)
+scripts/rough.py              the rolling Rough per rep: 15 slots, leaves, next-morning refill, Loop/Control arm,
+                              growth +5 check; runs only when runs/<date>/rough-approved.json exists. Writes
+                              rough-state.json and rough-status.md. "Play on time" = the Loop step is done on or
+                              before its due business day (loop days 1,3,6,8,11,14; calls need a disposition)
+scripts/rep_dashboard_feed.py per-rep today/hand/comparables/corral JSON in runs/<date>/rep-dashboard/<rep>/ plus
+                              manifest.json (shapes: runs/2026-11-28/rep-dashboard/README.md)
+scripts/time_split.py         Rough vs Corral share of each rep's logged calls and emails, last 5 business days,
+                              against assumptions A14; writes time-split.md / .json
 evals/                        Ryan's labeled rows and the scores
 data/                         dated sheet snapshots, decisions cache
 .claude/agents/               the five agents (gtm-strategist is the lead, on Fable; the rest on Sonnet)

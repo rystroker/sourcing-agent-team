@@ -1,0 +1,85 @@
+{
+ "rows": [
+  {
+   "builder": "GARMAN HOMES LLC",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 13-lot finished-lot single-family project in Raleigh, terms issued in March.",
+     "source": "HubSpot deal 43157168303, Builder Deal Pipeline, Underwriting entered 2026-03-09 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: an 80-lot finished-lot project in Greensboro, terms issued this fall.",
+     "source": "HubSpot deal 65162429248, Builder Deal Pipeline, LOI Issued entered 2026-11-04 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "Tupelo Junction South Ph3"
+  },
+  {
+   "builder": "Four Corners of Charlotte",
+   "items": [
+    {
+     "flags": "now on HOLD; lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 91-lot finished-lot townhome project in Raleigh, terms issued this summer.",
+     "source": "HubSpot deal 61633480028, Builder Deal Pipeline, LOI Issued entered 2026-08-13 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 45-lot finished-lot townhome project in Charlotte, terms issued in fall 2025.",
+     "source": "HubSpot deal 44789052499, Builder Deal Pipeline, LOI Issued entered 2025-09-29 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "LONG CREEK"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 13-lot finished-lot single-family project in Raleigh, terms issued in March.",
+     "source": "HubSpot deal 43157168303, Builder Deal Pipeline, Underwriting entered 2026-03-09 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 45-lot finished-lot townhome project in Charlotte, terms issued in fall 2025.",
+     "source": "HubSpot deal 44789052499, Builder Deal Pipeline, LOI Issued entered 2025-09-29 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "Milton West"
+  },
+  {
+   "builder": "HOMES BY DICKERSON INC",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 13-lot finished-lot single-family project in Raleigh, terms issued in March.",
+     "source": "HubSpot deal 43157168303, Builder Deal Pipeline, Underwriting entered 2026-03-09 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "lot count from Unit Count",
+     "sentence": "We just structured a deal with a project similar to yours: a 4-lot finished-lot single-family project in Charlotte, terms issued in March.",
+     "source": "HubSpot deal 58136029460, Builder Deal Pipeline, Funded - Closed entered 2026-03-18 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "Parkland Dr"
+  },
+  {
+   "builder": "Risewell Homes",
+   "items": [
+    {
+     "flags": "lot count from Unit Count",
+     "sentence": "We just structured a deal with a project similar to yours: a 37-lot finished-lot single-family project in Houston, terms issued this summer.",
+     "source": "HubSpot deal 63513982495, Builder Deal Pipeline, Funded - Closed entered 2026-08-19 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); LOI date not recorded; earliest later-stage date used; lot count from Unit Count; older (>12 months)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 24-lot finished-lot townhome project in Austin, terms issued in fall 2025.",
+     "source": "HubSpot deal 43500698491, Builder Deal Pipeline, Underwriting entered 2025-09-12 (pull: later-stage-no-loi-pull.tsv)"
+    }
+   ],
+   "project": "Bluffview"
+  }
+ ],
+ "sample": false
+}

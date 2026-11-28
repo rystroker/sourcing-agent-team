@@ -1,0 +1,58 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-01",
+ "due": [],
+ "overdue": [
+  {
+   "builder": "Robuck Homes",
+   "filing": "plan filed 2026-10-05 (57 days ago)",
+   "kind": "call",
+   "project": "Gardenlight City Place Sec 2",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "JSJ Builders",
+   "filing": "plat recorded 2026-09-24 (68 days ago)",
+   "kind": "call",
+   "project": "Anderson Creek , Anderson Creek Club",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Hopper Communities",
+   "filing": "plan filed 2026-07-20 (134 days ago)",
+   "kind": "call",
+   "project": "Mountain Park Village",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (138 days ago)",
+   "kind": "call",
+   "project": "Milton West",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Risewell Homes",
+   "filing": "plat recorded 2026-02-04 (300 days ago)",
+   "kind": "call",
+   "project": "Bluffview",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Suwanee Preserve",
+   "filing": "plat recorded 2026-05-08 (207 days ago)",
+   "kind": "call",
+   "project": "Suwanee Preserves",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "David Patterson Homes",
+   "filing": "plat recorded 2026-02-19 (285 days ago)",
+   "kind": "call",
+   "project": "Creekside Overlook",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  }
+ ],
+ "sample": false
+}

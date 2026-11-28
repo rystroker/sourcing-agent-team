@@ -47,6 +47,9 @@ and Ryan's note. Each prints or writes markdown you paste; none of them calls a 
 | `scripts/strategist_dryrun.py --date <today> --label <name> --set <dot.path>=<json> [--cap N]` | re-ranks today's Call List under a proposed rule (prioritize + build_call_list, cache untouched), prints which ranked rows move and the eval before and after | `runs/<today>/dryruns/<name>/` and a markdown block for the dashboard row |
 | `scripts/refute.py --date <today> --findings runs/<today>/refute-findings.jsonl` | Jev `refute` vote on every research finding; shadow today | `runs/<today>/refutations.csv` |
 | `scripts/eval_decisions.py --kind refute --seed --date <today>` | appends the day's refute decisions to `evals/refute-labels.csv` for labeling | label file |
+| `scripts/rough.py --date <today>` | the rolling Rough per rep (15 slots, leaves, refill, arms, growth check). Allocates only when `runs/<today>/rough-approved.json` exists, which you write after Ryan approves an allocation | `rough-state.json`, `rough-status.md` |
+| `scripts/rep_dashboard_feed.py --date <today>` | per-rep today / hand / comparables / corral JSON | `runs/<today>/rep-dashboard/<rep>/`, `manifest.json` |
+| `scripts/time_split.py --date <today>` | Rough vs Corral share of logged calls and emails, last 5 business days, vs assumptions A14 | `time-split.md` |
 | `scripts/strategist_usage.py --date <today> --tokens runs/<today>/usage-tokens.json` | tokens per agent and step (unmetered rows say so) plus the Jev table from `merge_decisions.py` | `runs/<today>/usage.md` |
 
 Write `usage-tokens.json` yourself from the subagent notifications (each reports its tokens) and
@@ -96,7 +99,10 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
    `runs/<today>/refute-findings.jsonl` and run `refute.py`, then `eval_decisions.py --seed`.
 8. **Dry runs** with `strategist_dryrun.py` for every row that changes a ranking rule,
    weight, threshold or cap. No dry run, no row.
-9. **Dashboard** (`dashboard.md`): see below. Paste the script's ranking-logic, approvals
+8b. **The Rough**: after the Call List and Scoreboard, run `rough.py`, then `rep_dashboard_feed.py`, then `time_split.py`
+   (all before the dashboard). `rough-approved.json` is yours to write, only after Ryan approves an allocation; without it
+   nothing is allocated and Ryan's note says "Rep dashboards not updated: allocation not approved."
+9. **Dashboard** (`dashboard.md`): see below, including the "Assumptions in force" and "Rough status per rep" blocks. Paste the script's ranking-logic, approvals
    and closed-loop blocks under the rows.
 10. **Priorities** (`priorities.md`): the pass, the script's blocked / moved / overdue /
     next-touch blocks, Ryan's note (under half a page: what moved, who is overdue, the
@@ -104,6 +110,11 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
     change your mind, then today's deal of the ranked rows to the reps within their level),
     then one section per specialist with what it should do differently tomorrow.
 11. **Usage** (`usage.md`) via `strategist_usage.py`.
+12. **Push the rep dashboards (last step; only when `rough-approved.json` exists).** For each rep dashboard in
+    `.claude/agent-memory/user-experience-lead/surfaces.md`: `ArtifactData` `get` the rep's today / hand / comparables /
+    corral docs (to read `version`), then one `batch` of `set` writes with `file_path` = the feed file, collection = the file
+    name, doc_id = the rep tag, `if_version` pinned for docs that exist. Never touch `messages/` or `live/`. No approval file:
+    skip and say so on Ryan's note.
 
 ## The daily dashboard (last step of `/daily`)
 
@@ -388,5 +399,5 @@ Every day the dashboard shows two blocks, after the ranking logic:
 1. **Assumptions in force**: the table from `rules/assumptions.md` (value, type, source, set, revisit), with any line
    whose revisit date has passed marked "due". Change an assumption only by a dated History line, and only with
    Ryan's yes where its type is "Ryan".
-2. **Rough status per rep**: slots in use / slots allowed, open slots refilled today, and the growth check (calls
+2. **Rough status per rep** (paste `rough-status.md`; add `time-split.md`): slots in use / slots allowed, open slots refilled today, and the growth check (calls
    logged %, plays on time % over the last 15 business days, "grows by 5 at the next check" or what is missing).

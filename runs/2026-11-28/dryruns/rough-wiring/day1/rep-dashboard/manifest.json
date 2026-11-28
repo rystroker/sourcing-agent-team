@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-28",
+ "files": [
+  {
+   "rep": "ben",
+   "file": "runs/2026-11-28/dryruns/rough-wiring/day1/rep-dashboard/ben/today.json",
+   "collection": "today",
+   "doc_id": "ben"
+  },
+  {
+   "rep": "ben",
+   "file": "runs/2026-11-28/dryruns/rough-wiring/day1/rep-dashboard/ben/hand.json",
+   "collection": "hand",
+   "doc_id": "ben"
+  },
+  {
+   "rep": "ben",
+   "file": "runs/2026-11-28/dryruns/rough-wiring/day1/rep-dashboard/ben/comparables.json",
+   "collection": "comparables",
+   "doc_id": "ben"
+  },
+  {
+   "rep": "ben",
+   "file": "runs/2026-11-28/dryruns/rough-wiring/day1/rep-dashboard/ben/corral.json",
+   "collection": "corral",
+   "doc_id": "ben"
+  },
+  {
+   "rep": "mike",
+   "file": "runs/2026-11-28/dryruns/rough-wiring/day1/rep-dashboard/mike/today.json",
+   "collection": "today",
+   "doc_id": "mike"
+  },
+  {
+   "rep": "mike",
+   "file": "runs/2026-11-28/dryruns/rough-wiring/day1/rep-dashboard/mike/hand.json",
+   "collection": "hand",
+   "doc_id": "mike"
+  },
+  {
+   "rep": "mike",
+   "file": "runs/2026-11-28/dryruns/rough-wiring/day1/rep-dashboard/mike/comparables.json",
+   "collection": "comparables",
+   "doc_id": "mike"
+  },
+  {
+   "rep": "mike",
+   "file": "runs/2026-11-28/dryruns/rough-wiring/day1/rep-dashboard/mike/corral.json",
+   "collection": "corral",
+   "doc_id": "mike"
+  }
+ ],
+ "skipped": []
+}

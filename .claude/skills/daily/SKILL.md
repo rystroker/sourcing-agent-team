@@ -18,6 +18,20 @@ specialists, run your scripts first (`scripts/strategist_status.py`,
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
+The Rough and the rep dashboards (after the Scoreboard and the Call List, in this order):
+1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless `runs/<today>/rough-approved.json`
+   exists (you write it only after Ryan approves an allocation; schema `{"date","approved_by","approved_on"}`). Without it
+   the script prints "allocation not approved: no slots filled" and the rest of this block is skipped.
+2. `python3 -I scripts/rep_dashboard_feed.py --date <today>` (feed files under `runs/<today>/rep-dashboard/<rep>/`).
+3. `python3 -I scripts/time_split.py --date <today>`.
+4. Dashboard: add "Assumptions in force" (`rules/assumptions.md`, revisit dates passed marked "due") and "Rough status per
+   rep" (paste `rough-status.md`, plus `time-split.md`).
+5. Last step, only when `rough-approved.json` exists: for each rep dashboard listed in
+   `.claude/agent-memory/user-experience-lead/surfaces.md`, `ArtifactData` `get` each of today / hand / comparables / corral
+   for the rep to read its `version`, then one `batch` with a `set` write per file (`file_path` =
+   the feed file, collection = file name, doc_id = rep tag, `if_version` pinned when the doc exists). Never write `messages/`
+   or `live/`. If the approval file is missing, skip the push and say on Ryan's note: "Rep dashboards not updated: allocation not approved."
+
 Notes from Ryan for this run (may be empty): $ARGUMENTS
 
 When finished, reply with: the path of today's run folder, the Blocked / flagged items

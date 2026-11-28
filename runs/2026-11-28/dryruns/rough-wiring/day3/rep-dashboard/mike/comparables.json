@@ -1,0 +1,117 @@
+{
+ "rows": [
+  {
+   "builder": "GFO Home",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 6-lot finished-lot townhome project in Houston, terms issued this summer.",
+     "source": "HubSpot deal 64175211884, Builder Deal Pipeline, Clear to Close entered 2026-08-27 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); LOI date not recorded; earliest later-stage date used; lot count from Unit Count; older (>12 months)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 24-lot finished-lot townhome project in Austin, terms issued in fall 2025.",
+     "source": "HubSpot deal 43500698491, Builder Deal Pipeline, Underwriting entered 2025-09-12 (pull: later-stage-no-loi-pull.tsv)"
+    }
+   ],
+   "project": "Lariat Secs"
+  },
+  {
+   "builder": "McVaugh Custom Homes",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 6-lot finished-lot townhome project in Houston, terms issued this summer.",
+     "source": "HubSpot deal 64175211884, Builder Deal Pipeline, Clear to Close entered 2026-08-27 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 4-lot finished-lot single-family project in Houston, terms issued in February.",
+     "source": "HubSpot deal 55389445700, Builder Deal Pipeline, Document Gathering entered 2026-02-04 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "Royal Oaks Landing"
+  },
+  {
+   "builder": "Windstone Crossing Inc",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 45-lot finished-lot townhome project in Charlotte, terms issued in fall 2025.",
+     "source": "HubSpot deal 44789052499, Builder Deal Pipeline, LOI Issued entered 2025-09-29 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 13-lot finished-lot single-family project in Raleigh, terms issued in March.",
+     "source": "HubSpot deal 43157168303, Builder Deal Pipeline, Underwriting entered 2026-03-09 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "Windstone At Weathers Creek"
+  },
+  {
+   "builder": "EHT OF TEXAS",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 6-lot finished-lot townhome project in Houston, terms issued this summer.",
+     "source": "HubSpot deal 64175211884, Builder Deal Pipeline, Clear to Close entered 2026-08-27 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 4-lot finished-lot single-family project in Houston, terms issued in February.",
+     "source": "HubSpot deal 55389445700, Builder Deal Pipeline, Document Gathering entered 2026-02-04 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "Bridgeland Creekland Village"
+  },
+  {
+   "builder": "Accent Homes",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 13-lot finished-lot single-family project in Raleigh, terms issued in March.",
+     "source": "HubSpot deal 43157168303, Builder Deal Pipeline, Underwriting entered 2026-03-09 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 45-lot finished-lot townhome project in Charlotte, terms issued in fall 2025.",
+     "source": "HubSpot deal 44789052499, Builder Deal Pipeline, LOI Issued entered 2025-09-29 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "TUCKASEEGEE TOWNS"
+  },
+  {
+   "builder": "Ascot Homes",
+   "items": [
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 13-lot finished-lot single-family project in Raleigh, terms issued in March.",
+     "source": "HubSpot deal 43157168303, Builder Deal Pipeline, Underwriting entered 2026-03-09 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "lot count from Unit Count",
+     "sentence": "We just structured a deal with a project similar to yours: a 4-lot finished-lot single-family project in Charlotte, terms issued in March.",
+     "source": "HubSpot deal 58136029460, Builder Deal Pipeline, Funded - Closed entered 2026-03-18 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "The Haven"
+  },
+  {
+   "builder": "Newmark Homes",
+   "items": [
+    {
+     "flags": "lot count from Unit Count",
+     "sentence": "We just structured a deal with a project similar to yours: a 37-lot finished-lot single-family project in Houston, terms issued this summer.",
+     "source": "HubSpot deal 63513982495, Builder Deal Pipeline, Funded - Closed entered 2026-08-19 (pull: loi-deals-pull.tsv)"
+    },
+    {
+     "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)",
+     "sentence": "We recently got terms in front of a builder on a project similar to yours: a 40-lot finished-lot single-family project in Houston, terms issued in fall 2025.",
+     "source": "HubSpot deal 44206847672, Builder Deal Pipeline, LOI Issued entered 2025-10-16 (pull: loi-deals-pull.tsv)"
+    }
+   ],
+   "project": "Sienna"
+  }
+ ],
+ "sample": false
+}

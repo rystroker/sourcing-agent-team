@@ -1,0 +1,65 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-01",
+ "due": [],
+ "overdue": [
+  {
+   "builder": "City Choice Homes",
+   "filing": "plan filed 2026-02-06 (298 days ago)",
+   "kind": "call",
+   "project": "Tanglewood Manor",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Northway Homes",
+   "filing": "plan filed 2025-07-15 (504 days ago)",
+   "kind": "call",
+   "project": "Northway at Kentberry",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "McVaugh Custom Homes",
+   "filing": "plat recorded 2026-07-29 (125 days ago)",
+   "kind": "call",
+   "project": "Royal Oaks Landing",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "EHT OF TEXAS",
+   "filing": "plat recorded 2026-06-17 (167 days ago)",
+   "kind": "call",
+   "project": "Bridgeland Creekland Village",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Ascot Homes",
+   "filing": "plat recorded 2026-07-22 (132 days ago)",
+   "kind": "call",
+   "project": "The Haven",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "North State Development (with Madison Simmons Homes & Communities)",
+   "filing": "plat recorded 2025-12-22 (344 days ago)",
+   "kind": "call",
+   "project": "Meadow Springs",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Sanders Custom Builder",
+   "filing": "plat recorded 2026-04-09 (236 days ago)",
+   "kind": "call",
+   "project": "Kresston",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Homes by Christopher",
+   "filing": "plat recorded 2025-12-16 (350 days ago)",
+   "kind": "call",
+   "project": "Stonecrest Meadows",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  }
+ ],
+ "sample": false
+}
