@@ -652,3 +652,8 @@ Became: a goal of above 80% for New Submission to Capital Review, per rep, shown
 Said: "23% is incredibly high.  Let's make 33% the expectation, and 40% the gold standard.  Assuming we hit 33%, how does that extrapolate to match our 2027 Budget?    Before you can calc that , we need to determine how much work a rep can handle before needing to add another rep to the team"
 Prompted by: the goal engagement rate question (40% recommended; today 23% of attempted builders engaged, May 2025 to Nov 2026).
 Became: engagement rate expectation 33%, gold standard 40%, both shown on the Rough panel and the Scoreboard. Next: a rep capacity model (how much work one rep can carry), then the 2027 budget extrapolation at 33%.
+
+## 2026-11-28 · Prospecting share ramp: 55% now, 65% from Apr 1, 75% from Jul 1 (the ceiling)
+Said: "Our reps will do less and deal work over the course of the year - so in 3 months (April 1) and 6 months, they should have more bandwidth." then "I think 75% is realistically the highest it will be able to get to - so assume 75% happens starting July 1.  Start at 55% and meet in the middle for April 1"
+Prompted by: the rep capacity first cut (60% prospecting share: ~50 attempts a day, ~125 builders in the Loop, ~175 new builders a month, ~10 Project submissions a month at 33% engagement) and a proposed 60/75/85 ramp.
+Became: capacity model uses a prospecting share of 55% until 2027-03-31, 65% from 2027-04-01, 75% from 2027-07-01 (75% is the ceiling). Per rep at 33% engagement: ~9.2, ~10.8, ~12.5 Project submissions a month. Used for the 2027 budget headcount.
