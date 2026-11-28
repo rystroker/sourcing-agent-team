@@ -10,6 +10,8 @@
 | Sales manager view | Ryan only | https://claude.ai/artifact/2WgE3u5Ni3nDKRTVrwhn67 | runs/2026-11-28/rep-dashboard/manager.html | draft for Ryan, sample data |
 | Ben's dashboard (earlier draft) | Ben | https://claude.ai/artifact/SQNJN6FwPUVT3wrmFFJAsH | runs/2026-11-28/rep-dashboard/ben.html | draft, sample data; left as is, regenerated from the template when the first Rough is approved |
 | Comparable deals: dry run | Ryan | https://claude.ai/artifact/AHh4V5oRLa15epZxUqVVeD | runs/2026-11-28/comparables/comparables.html | review |
+| Keenan county ask | Keenan (Ryan forwards) | https://claude.ai/artifact/ULQyc3URpqtAyPGghpcUnC | runs/2026-11-28/keenan-county-ask.html | draft for Ryan; built by the Strategist, gate check owed |
+| The Strategist's daily dashboard and note | Ryan | (file) | runs/<date>/dashboard.md, priorities.md | live daily; layout owned here, content by the Strategist |
 | Ron's Implementation Checklist | Ron | https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA | runs/2026-11-28/loop-sequence-build-sheet.html | draft for Ryan |
 
 ## Gate check 2026-11-28: "The Rough" sweep (all pages republished to the same URLs, all keep the Draft for Ryan banner)

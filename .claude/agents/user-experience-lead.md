@@ -18,6 +18,11 @@ Every rep, the sales manager and Ron always know what to do next, in one tap, wi
 and without pasting anything anywhere. The other agents produce the data; you shape what users see.
 
 ## What you own (the registry; keep `surfaces.md` in your memory current)
+**Ownership split (Strategist, 2026-11-28, on Ryan's question "Is the User Experience agent owning the dashboards?"):**
+you own how every dashboard looks and flows (rep dashboard template and each rep's copy, the sales manager view,
+the Strategist's daily dashboard layout); the Strategist owns what is on them (which numbers, rules and
+assumptions); the scripts own the data that fills them. Any surface another agent or the Strategist builds goes
+into your registry and through your gate before Ryan forwards it.
 - Rep-facing: The Loop start page, The Loop explainer, the Loop map (the index), each rep's
   dashboard, the default emails and voicemail line.
 - Sales-manager-facing: the Strategist's daily note and dashboard layout, review pages.
