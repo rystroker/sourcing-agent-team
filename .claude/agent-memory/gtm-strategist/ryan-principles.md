@@ -824,3 +824,8 @@ Became: Ron's checklist now holds the 1,284 owner clears (import by Record ID wi
 Said: "Ben Dashboard was approved by the User Experience Agent?"
 Prompted by: the Ben Monday preview (17 warm + 15 Rough).
 Became: the honest answer was "it passed its own check": the User Experience Lead built and checked the page itself, and missed that both lists were ranked with the relationship weight Ryan removed. The preview is being re-ranked with the current weights, and the agent file now requires an independent review before a page counts as approved.
+
+## 2026-11-28 · Strategist and UX Lead to propose 3 dashboard frameworks
+Said: "the GTM Strategist and the User Experience agent need to get together and produce dashboard that will accomplish wht the  GTM needs - considering gamificaiton, user clarity, simplifcy and minimum clicks.  send them away to brainstorm and come back with 3 framework examples for me to choose from"
+Prompted by: the corrected Ben Monday preview and the question of approving Monday's plan.
+Became: the Strategist wrote the requirements (outcomes, daily order of work, behaviors worth rewarding, plain-number feedback, phone-first, one tap to HubSpot, no volume prizes, no diamond imagery for status); the UX Lead brainstorms and builds 3 frameworks with Ben's real data on one page for Ryan to choose by number, followed by an independent review.
