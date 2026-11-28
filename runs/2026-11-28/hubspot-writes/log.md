@@ -19,7 +19,14 @@
 | 2026-11-28 21:26 | Company Ashton Gray Development | 21136474181 | Company owner | Christopher Hubler (488628763) | Ben Conte (404745642) | "1" to "apply the rest of Hubler's deals the same way" | read back: Ben Conte |
 | 2026-11-28 21:26 | Deal HavennHomes_LocustGrove_ATL | 61916995991 | Deal owner | Christopher Hubler (488628763) | Ben Conte (404745642) | "1" to "apply the rest of Hubler's deals the same way" | read back: Ben Conte |
 | 2026-11-28 21:26 | Company Havenn Homes | 42043669030 | Company owner | Christopher Hubler (488628763) | Ben Conte (404745642) | "1" to "apply the rest of Hubler's deals the same way" | read back: Ben Conte |
+| 2026-11-28 21:28 | Company Encore Finance (lender) | 18003574052 | Company owner | Christopher Hubler (488628763) | Gavin O'Hara (80449183) | "next move all of the lenders to Gavin" | read back: Gavin OHara |
+| 2026-11-28 21:28 | Company JWB Real Estate Capital (lender) | 29263973687 | Company owner | Ben Conte (404745642) | Gavin O'Hara (80449183) | "next move all of the lenders to Gavin" | read back: Gavin OHara |
+| 2026-11-28 21:28 | Company Romano Capital (lender) | 61434993174 | Company owner | Ben Conte (404745642) | Gavin O'Hara (80449183) | "next move all of the lenders to Gavin" | read back: Gavin OHara |
+| 2026-11-28 21:28 | Company CMG Financial (lender) | 34941057148 | Company owner | Christopher Hubler (488628763) | Gavin O'Hara (80449183) | "next move all of the lenders to Gavin" | read back: Gavin OHara |
+| 2026-11-28 21:28 | Company Premier Bank (lender) | 18926166362 | Company owner | Michael Lipman (81820750) | Gavin O'Hara (80449183) | "next move all of the lenders to Gavin" | read back: Gavin OHara |
+| 2026-11-28 21:28 | Company Asteris Lending (lender) | 34489880727 | Company owner | Michael Lipman (81820750) | Gavin O'Hara (80449183) | "next move all of the lenders to Gavin" | read back: Gavin OHara |
+| 2026-11-28 21:28 | Company Bank of America (lender) | 23943013488 | Company owner | Michael Lipman (81820750) | Gavin O'Hara (80449183) | "next move all of the lenders to Gavin" | read back: Gavin OHara |
 
 After: open Builder Deal Pipeline deals owned by Christopher Hubler = 0 (query 2026-11-28 21:27 UTC).
 
-Rollback: set hubspot_owner_id back to 488628763 on the rows above.
+Rollback: set hubspot_owner_id back to the "Before" owner id on each row above.

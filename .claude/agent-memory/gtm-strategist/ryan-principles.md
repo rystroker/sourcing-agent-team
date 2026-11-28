@@ -774,3 +774,8 @@ Became: the test worked: the StanleyMartin_Darlington_ATL deal owner changed fro
 Said: "1 then let's look closer at the next proposed steps" (after an interrupted "2")
 Prompted by: "May I apply the rest of Hubler's deals the same way? 1 the Hubler moves only (recommended); 2 the whole cleanup through your access; 3 Ron does the rest."
 Became: 8 deals and 8 companies moved from Christopher Hubler to Ben Conte through Ryan's HubSpot access, each read back; Chris now owns 0 open Builder Deal Pipeline deals (log: runs/2026-11-28/hubspot-writes/log.md). The rest of the cleanup is not applied; Ryan wants to look closer at the next proposed steps first.
+
+## 2026-11-28 · Lenders moved to Gavin
+Said: "next move all of the lenders to Gavin"
+Prompted by: the next-steps list (owner fixes, lenders to Gavin, return to the pool, type fixes, HOLD reason field, HOLD reasons, snapshot, checks, allocation).
+Became: the 7 high-confidence lenders (Encore Finance, JWB Real Estate Capital, Romano Capital, CMG Financial, Premier Bank, Asteris Lending, Bank of America) now owned by Gavin O'Hara through Ryan's access, read back and logged. DLP Capital and Innovatus Capital Partners (medium confidence) were not moved.
