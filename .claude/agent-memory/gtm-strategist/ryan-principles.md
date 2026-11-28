@@ -739,3 +739,8 @@ Became: R1 rewritten: a deal's owner and its company's owner are always the same
 Said: "Encore Finance is a lender. Reps do not cover lenders , Gavin or the Capital team cover lenders"
 Prompted by: the Strategist treating Encore Finance (Chris's company carrying Ben's Underwriting deal on Jackson Becker) as a builder company under the deal-owner = company-owner rule.
 Became: R3 refined: lender companies are owned by the Capital Team (Gavin), not a rep and not blank; brokers, investors and vendors stay "Not a target" with no owner. The deal-owner = company-owner rule applies to the builder company on a deal (Jackson Becker for that deal), not to an associated lender. The cleanup's non-builder rows must be split into lenders (to the Capital Team) and others (no owner).
+
+## 2026-11-28 · Daniele Colbertaldo has left
+Said: "Daniele is no longer with the company."
+Prompted by: "Who owns Watermark, company and deal? (company Ben's, HOLD deal Daniele's)".
+Became: Daniele is a departed owner. By the deal-owner = company-owner rule, Watermark's deal goes to Ben with the company; whether the HOLD deal stays open waits for its HOLD context. Everything else Daniele owns in HubSpot is listed for Ron's batch.

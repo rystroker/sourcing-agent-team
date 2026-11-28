@@ -110,6 +110,8 @@ and escalation from the other agents comes through it. Slash commands:
 | Justin Martina | owns the 2027 budget model | 98062500 |
 | Christopher (Chris) Hubler | former rep, has left. Ryan 2026-11-28: his never-engaged builders go to a blank owner (265); his engaged builders (89) go through the cleanup; his 9 open deals need an owner (Ryan's call, Ben suggested). Earlier note: still owns 87 Engaged builders and 30 with deals in HubSpot, which need a named new rep (see `TASKS.md`) | 488628763 |
 
+Daniele Colbertaldo has left the company (Ryan, 2026-11-28). Anything he still owns in HubSpot needs a new owner under the deal-owner = company-owner rule; Watermark (company Ben's, HOLD deal Daniele's) goes to Ben, both, while its HOLD context is gathered.
+
 Assumption to confirm with Ryan: "Mike" in the spec is Michael Lipman (the only Mike
 among active HubSpot owners).
 
