@@ -1,0 +1,75 @@
+Deal Name [dealname]	Deal Stage [dealstage]	Create Date [createdate]	Company name [name]	Deal [hs_object_id]	Deal owner [hubspot_owner_id]	Company [hs_object_id]
+PiedmontResidential_Meadowyn_ATL	Funded - Closed (1158225593)	2026-01-23	Piedmont Residential	54394608534	Christopher Hubler (488628763)	17253890422
+Piedmont Residential_Completed Bulk Sale_ATL	Lost/Dead (1158225664)	2026-08-18	Piedmont Residential	64133895943	Christopher Hubler (488628763)	17253890422
+Piedmont Residential_Hampton Ridge_ATL	Lost/Dead (1158225664)	2026-08-18	Piedmont Residential	64133338495	Christopher Hubler (488628763)	17253890422
+PiedmontResidential_Borrowing Base_ATL	LOI Issued (1158225589)	2026-09-29	Piedmont Residential	65355070586	Christopher Hubler (488628763)	17253890422
+A-1 Home Builders_ Opelika_AD&C	Lost/Dead (1158225664)	2025-09-09	A1 Home Builders	43498774316	Christopher Hubler (488628763)	17703713297
+ValleyPlace_A1_Roots_56_ATL	Funded - Closed (1158225593)	2025-09-11	A1 Home Builders	43595301269	Michael Lipman (81820750)	17703713297
+A1 Home Builders_McCoy St_AUB	Lost/Dead (1158225664)	2025-09-23	A1 Home Builders	44206599190	Christopher Hubler (488628763)	17703713297
+A1 Home Builders_West Harpeth Ranch phase II_BNA	Lost/Dead (1158225664)	2025-11-20	A1 Home Builders	49758958903	Christopher Hubler (488628763)	17703713297
+A1 Home Builders_Edgewood_ATL	Lost/Dead (1158225664)	2026-01-20	A1 Home Builders	54263861017	Christopher Hubler (488628763)	17703713297
+Encore_PortfolioRefi_ORL	Funded - Closed (1158225593)	2026-08-07	Encore Finance	63513985192	Christopher Hubler (488628763)	18003574052
+JacksonBecker_GraniteHeights_AUS	Underwriting (1158225592)	2026-08-07	Encore Finance	63434206005	Ben Conte (404745642)	18003574052
+UniqueProperties_BNA	Lost/Dead (1158225664)	2025-09-09	UNIQUE PROPERTIES LLC	43502090148	Audley Clarke (551358022)	18926197297
+AW_Multi_8	Lost/Dead (1158225664)	2025-09-09	Ashton Woods Homes	43517272923	Max Weaver (547098688)	19652950583
+Starlight_Multi_Aug25	Lost/Dead (1158225664)	2025-09-09	Ashton Woods Homes	43500087475	Max Weaver (547098688)	19652950583
+Starlight_Scattered_Multi_Aug25	Lost/Dead (1158225664)	2025-09-09	Ashton Woods Homes	43502978217	Max Weaver (547098688)	19652950583
+Brighton Communities_Pinnacle Phase 2_BOI	HOLD (1387982883)	2025-09-12	Brighton Communities	43657404421	Christopher Hubler (488628763)	20622644258
+Ashton Gray_Ashton Bend_AUS	HOLD (1387982883)	2026-08-05	Ashton Gray Development	63436461750	Christopher Hubler (488628763)	21136474181
+Newcastle Homes_Borrowing Base_BHM	Document Gathering (1158225591)	2026-08-20	Newcastle Homes	64175470403	Christopher Hubler (488628763)	26592600219
+ChristopherAlanHomes_Brightshore_RSW	Lost/Dead (1158225664)	2026-03-11	Christopher Alan Homes	57856063103	Christopher Hubler (488628763)	27667486744
+ChristopherAlan_Facility	Lost/Dead (1158225664)	2026-06-25	Christopher Alan Homes	61628602028	Christopher Hubler (488628763)	27667486744
+CentralBlock_Lawrenceville_ATL	Lost/Dead (1158225664)	2025-09-09	Kittle Homes	43487854401	Gavin OHara (80449183)	28268337775
+Robuck Homes_Switchyard_RDU	Lost/Dead (1158225664)	2026-03-13	Robuck Homes	57980037763	Christopher Hubler (488628763)	28686608824
+Robuck Homes_The Collection_RDU	Lost/Dead (1158225664)	2026-03-13	Robuck Homes	57980037715	Christopher Hubler (488628763)	28686608824
+RobuckHomes_Facility_RDU	Lost/Dead (1158225664)	2026-06-25	Robuck Homes	61645721620	Christopher Hubler (488628763)	28686608824
+UnionMainHomes_A&D_DFW	Lost/Dead (1158225664)	2025-09-09	UnionMain Homes	43504680814	Audley Clarke (551358022)	29248721223
+KM Homes_Campbell Rd_ATL	Lost/Dead (1158225664)	2026-08-27	KM Homes	64410982001	Christopher Hubler (488628763)	29263974914
+StrongLast_OldeLiberty_RDU	Lost/Dead (1158225664)	2025-08-29	StrongLast Homes	43157168303	Christopher Hubler (488628763)	30622812007
+Stronglast_145VastViewWay_RDU	Funded - Closed (1158225593)	2026-06-25	StrongLast Homes	61630643506	Christopher Hubler (488628763)	30622812007
+Oracle City Homes_470 Loch Lomond_HOU	Lost/Dead (1158225664)	2025-10-19	Oracle City Homes	46407520152	Christopher Hubler (488628763)	31343557890
+Oracle City Homes_2402 Southgate Blvd_HOU	Lost/Dead (1158225664)	2025-12-05	Oracle City Homes	51298228515	Christopher Hubler (488628763)	31343557890
+Oracle City Homes_5242 Grape Street_HOU	Lost/Dead (1158225664)	2025-12-05	Oracle City Homes	51244687160	Christopher Hubler (488628763)	31343557890
+Oracle City Homes_5325 Schumacher Ln_HOU	Lost/Dead (1158225664)	2025-12-05	Oracle City Homes	51244067341	Christopher Hubler (488628763)	31343557890
+Oracle City Homes_5514 Pagewood Ln_HOU	Lost/Dead (1158225664)	2025-12-05	Oracle City Homes	51294908567	Christopher Hubler (488628763)	31343557890
+Oracle City Homes_Multi_HOU_OZ	Lost/Dead (1158225664)	2025-12-19	Oracle City Homes	52207194726	Christopher Hubler (488628763)	31343557890
+Oracle City Homes_Indigo & Birdwood_HOU	Lost/Dead (1158225664)	2025-12-22	Oracle City Homes	52332123187	Christopher Hubler (488628763)	31343557890
+OracleCityHomes_963West41_HOU	Funded - Closed (1158225593)	2026-07-14	Oracle City Homes	62638136862	Christopher Hubler (488628763)	31343557890
+OracleCityHomes_6UnitDSCR_HOU	Lost/Dead (1158225664)	2026-08-07	Oracle City Homes	63513985383	Christopher Hubler (488628763)	31343557890
+Encore_PortfolioRefi_ORL	Funded - Closed (1158225593)	2026-08-07	Holliman Capital	63513985192	Christopher Hubler (488628763)	31504544575
+CabotCreek_121 Head St_ATL	Lost/Dead (1158225664)	2025-09-09	Cabot Creek Consulting	43498307497	Christopher Hubler (488628763)	32305232534
+My Home Communities_Breakwater Way_ATL	Lost/Dead (1158225664)	2025-10-05	My Home Communities (MHC)	45144631126	Christopher Hubler (488628763)	33255081624
+My Home Communities_Champions Walk_ATH	Lost/Dead (1158225664)	2025-10-05	My Home Communities (MHC)	45285864834	Christopher Hubler (488628763)	33255081624
+My Home Communities_Jodeco Road_ATL	Lost/Dead (1158225664)	2025-11-17	My Home Communities (MHC)	49260414602	Christopher Hubler (488628763)	33255081624
+Indus Oak Homes_6516 Wilburforce_HOU	Lost/Dead (1158225664)	2025-09-15	Indus Oak Homes	43719819696	Christopher Hubler (488628763)	37656362813
+Indus Oak Homes_Independence HeightsHome_HOU	Lost/Dead (1158225664)	2025-09-23	Indus Oak Homes	44206847672	Christopher Hubler (488628763)	37656362813
+Indus Oak Homes_West 4 Project_HOU	Lost/Dead (1158225664)	2025-10-06	Indus Oak Homes	45324952738	Christopher Hubler (488628763)	37656362813
+Indus Oak Homes_6514 Bayou View Drive_HOU	Funded - Closed (1158225593)	2025-11-12	Indus Oak Homes	48945861675	Christopher Hubler (488628763)	37656362813
+Indus Oak Homes_Noah Street_HOU	Funded - Closed (1158225593)	2025-11-13	Indus Oak Homes	48988203539	Christopher Hubler (488628763)	37656362813
+Indus Oak Homes_3811 Noah Street_HOU_OZ	Lost/Dead (1158225664)	2025-12-29	Indus Oak Homes	52854634240	Christopher Hubler (488628763)	37656362813
+Indus Oak Homes_880 Paul Quin_HOU_OZ	Lost/Dead (1158225664)	2025-12-29	Indus Oak Homes	52824203339	Christopher Hubler (488628763)	37656362813
+Indus Oak Homes_6515 Bayou View Drive_HOU	Lost/Dead (1158225664)	2026-02-02	Indus Oak Homes	55389445700	Christopher Hubler (488628763)	37656362813
+Indus Oak Homes_880 Paul Quinn_HOU	Funded - Closed (1158225593)	2026-02-02	Indus Oak Homes	55200047203	Christopher Hubler (488628763)	37656362813
+ IndusOak_3711CanyonShore_HOU	Lost/Dead (1158225664)	2026-08-07	Indus Oak Homes	63513986142	Christopher Hubler (488628763)	37656362813
+IndusOak_4010Markham_HOU	Lost/Dead (1158225664)	2026-08-07	Indus Oak Homes	63514027398	Christopher Hubler (488628763)	37656362813
+Hart Homes_Multi_Hou	Lost/Dead (1158225664)	2025-10-05	Hart Homes	45197651529	Christopher Hubler (488628763)	39253442719
+Hillwood Homes_Benloch Ranch_SLC	Lost/Dead (1158225664)	2025-10-15	Hillwood Homes	45968826464	Christopher Hubler (488628763)	41618850580
+Hillwood Homes_Heritage Farms_SLC	Lost/Dead (1158225664)	2025-10-15	Hillwood Homes	45968579126	Christopher Hubler (488628763)	41618850580
+Hillwood Homes_Oak Hollow_SLC	Lost/Dead (1158225664)	2025-10-15	Hillwood Homes	46041357218	Christopher Hubler (488628763)	41618850580
+HavennHomes_LocustGrove_ATL	HOLD (1387982883)	2026-06-30	Havenn Homes	61916995991	Christopher Hubler (488628763)	42043669030
+DGL_108 Marks Way_ATL	Funded - Closed (1158225593)	2025-11-13	DGL	48988385072	Christopher Hubler (488628763)	44534030769
+DGL_Kraft Trail_ATL	Funded - Closed (1158225593)	2025-11-17	DGL	49134774876	Christopher Hubler (488628763)	44534030769
+DGL_235Jack Page Dr_ATL	Funded - Closed (1158225593)	2026-07-21	DGL	62939072529	Christopher Hubler (488628763)	44534030769
+PineNeedleOZ_5UnitDSCR_ECP	Lost/Dead (1158225664)	2026-08-07	Cypress Community Development Corp	63513986144	Christopher Hubler (488628763)	52185280931
+Alpa Investment_11721 Joan of Arc Drive_HOU	Lost/Dead (1158225664)	2026-03-31	Alpa Investments	58630697067	Christopher Hubler (488628763)	53359686689
+Alpa_2103 Swift_HOU	Funded - Closed (1158225593)	2026-07-16	Alpa Investments	62706600470	Christopher Hubler (488628763)	53359686689
+Alpa_3215 Drexel_HOU	Funded - Closed (1158225593)	2026-07-16	Alpa Investments	62704495379	Christopher Hubler (488628763)	53359686689
+Alpa_506 TimberTerr_HOU	Funded - Closed (1158225593)	2026-07-16	Alpa Investments	62704680293	Christopher Hubler (488628763)	53359686689
+Alpa_7506 Creekwood_HOU	Funded - Closed (1158225593)	2026-07-16	Alpa Investments	62706600874	Christopher Hubler (488628763)	53359686689
+Alpa Investments_402 Adams Phase 2_HOU	Lost/Dead (1158225664)	2026-08-19	Alpa Investments	64175211884	Christopher Hubler (488628763)	53359686689
+Alpa_6249PipingRock_HOU	Lost/Dead (1158225664)	2026-09-30	Alpa Investments	65571970954	Christopher Hubler (488628763)	53359686689
+Parrish Building Company_Cove of Woodstock_BHM	Lost/Dead (1158225664)	2026-08-19	Parrish Building Company	64175201072	Christopher Hubler (488628763)	55933285981
+MillionDollarMansion_Magnolia_DFW	Lost/Dead (1158225664)	2026-08-07	Wagyu 100 LLC	63576526882	Christopher Hubler (488628763)	56468312340
+FarrellProperties_Aurora_BTV	Capital Review (1322133851)	2026-07-23	Farrell Properties	63027810440	Christopher Hubler (488628763)	56586556180
+Austin Richmond Homes_Borrowing Base_DFW	Lost/Dead (1158225664)	2026-08-27	Austin Richmond Homes	64338411805	Christopher Hubler (488628763)	57765194351
+RDZ Holdings LLC_The Estates at Wheatley_HOU	Lost/Dead (1158225664)	2026-10-01	RDZ Holdings LLC	65428788586	Christopher Hubler (488628763)	58895458453

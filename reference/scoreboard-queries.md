@@ -342,3 +342,49 @@ builders" pulls above (`engagement/RW*, MW*, RP*, MP*`).
 Reading the result: a bucket's reply rate is not the rate "if every builder got that many touches", because builders that replied
 earlier have left. Use the per-touch table (replies at touch k over builders that received at least k touches with no reply yet)
 and its cumulative figure.
+
+## Cleanup snapshot (reset of the reps' books; added 2026-11-28)
+
+Used by `scripts/cleanup_snapshot.py`, which turns these pulls into `runs/<date>/cleanup-ron-list.csv`, the rollback file
+`cleanup-before-export.csv`, `cleanup-counts.md` and `cleanup-expected.json`. Plan: `runs/2026-11-28/cleanup-plan.md`; checks:
+`runs/2026-11-28/cleanup-checks.md`. All pulls are read-only. Save each pull as TSV under `runs/<date>/cleanup-pulls/`.
+Owners: ben `404745642`, mike `81820750`, chris `488628763`. Cutoff `{CUTOFF}` = the snapshot date minus 90 days (2026-08-30 for 2026-11-28).
+The connector returns about 25 rows inline; for any row pull add `ORDER BY hs_object_id ASC LIMIT 500 OFFSET n`, page until a page
+returns fewer than 500 rows, and convert the JSON file it saves by script (never retype rows).
+
+**CL1 companies_{owner}.tsv: every company the owner has (all sub-types; this is also the rollback export)**
+```sql
+SELECT hs_object_id, name, hubspot_owner_id, company_sub_type, lifecyclestage, num_contacted_notes, notes_last_contacted,
+  num_associated_deals, domain, lead_quality, state, hubspot_owner_assigneddate, createdate
+FROM COMPANY WHERE hubspot_owner_id = '{OWNER}' ORDER BY hs_object_id ASC LIMIT 500 OFFSET {n}
+```
+**CL2 replies_{owner}.tsv: incoming email ever, per Homebuilder company of the owner**
+```sql
+SELECT COMPANY.hs_object_id, MAX(hs_timestamp), COUNT(*) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL'
+AND COMPANY.company_sub_type = 'Homebuilder' AND COMPANY.hubspot_owner_id = '{OWNER}' GROUP BY COMPANY.hs_object_id LIMIT 500
+```
+**CL3 meetings_{owner}.tsv:** the same on `MEETING_EVENT` without the direction filter.
+**CL4 deals_{owner}.tsv**
+```sql
+SELECT hs_object_id, dealname, dealstage, hubspot_owner_id, createdate, COMPANY.hs_object_id, COMPANY.name FROM DEAL
+WHERE pipeline = '791216433' AND COMPANY.hubspot_owner_id = '{OWNER}' AND COMPANY.company_sub_type = 'Homebuilder' LIMIT 500
+```
+**CL5 keepreplies_{ben|mike}.tsv: builder replies to the rep in the window (a reply to anyone else does not keep a builder)**
+```sql
+SELECT COMPANY.name, COMPANY.hs_object_id, MAX(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL'
+AND hubspot_owner_id = '{REP}' AND COMPANY.hubspot_owner_id = '{REP}' AND COMPANY.company_sub_type = 'Homebuilder'
+AND hs_timestamp >= '{CUTOFF}' GROUP BY COMPANY.name, COMPANY.hs_object_id LIMIT 500
+```
+**CL6 keepcalls_{ben|mike}.tsv: spoken calls (Connected, Verified Contact) by the rep in the window**
+```sql
+SELECT COMPANY.name, COMPANY.hs_object_id, hs_call_disposition, MAX(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '{REP}'
+AND COMPANY.hubspot_owner_id = '{REP}' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '{CUTOFF}'
+AND hs_call_disposition IN ('f240bbac-87c9-4f6e-bf70-924b57d47db7','734d1a5e-3aee-47cf-97fc-d5abbaafb056')
+GROUP BY COMPANY.hs_object_id, hs_call_disposition LIMIT 500
+```
+**CL7 verification of the pulls (HubSpot's own totals)**: owned count `SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE
+hubspot_owner_id IN (...) GROUP BY hubspot_owner_id`, Homebuilder owned with `AND company_sub_type = 'Homebuilder'`, `SUM(num_contacted_notes)`
+by owner, unowned Homebuilder `SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE company_sub_type = 'Homebuilder' AND hubspot_owner_id IS NULL
+GROUP BY hubspot_owner_id` (the row named "Unassigned"), and open deals by deal owner (`opendeals_by_owner.tsv`: `SELECT hubspot_owner_id,
+dealstage, COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hubspot_owner_id IN (...) AND dealstage NOT IN ('1158225593','1158225664')
+GROUP BY hubspot_owner_id, dealstage`).
