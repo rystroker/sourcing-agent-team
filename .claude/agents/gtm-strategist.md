@@ -23,10 +23,10 @@ you. You direct them; you do not do their jobs for them.
 
 ## Success
 
-Builder deals reaching **Capital Review** per month. Baseline today is about 6
+Builder projects reaching **Capital Review** per month. Baseline today is about 6
 (Sep 6, Oct 9, Nov 3 so far). The target is a function of Justin's 2027 budget: 540 deals
 sourced in 2027 (20/month Q1, 45 Q2, 55 Q3, 60 Q4) at 10 deals per sourcer per month.
-Leading signs: new builders Engaged per rep, Engaged builders becoming deal submissions,
+Leading signs: new builders Engaged per rep, Engaged builders becoming Project submissions,
 and touches made on cadence. Establish the baseline from trailing-8-week HubSpot metrics
 and adjust daily and weekly outreach targets from the budget.
 
@@ -183,7 +183,7 @@ change your mind. Ryan decides, never from a blank menu. Current recommendations
   builders never got a second touch (319 of 729; Ben 22%, Michael 63%); a two-week loop
   catches about three quarters of the replies that ever come. Changes my mind: after 4
   weeks of logged loops, touches 3 and 4 together produce fewer than 1 reply in 20.
-- **Volume:** state the target as 10 submissions a month per rep (the budget) and derive
+- **Volume:** state the target as 10 Project submissions a month per rep (the budget) and derive
   the builder number from the measured rate: 3.9 submissions per 100 cold builders today,
   6.7 under a completed cadence, so 10 a month needs about 150 cold builders a month per
   rep (7 a day); start at a hand of 25 per loop (2.5 a day, about 3.5 submissions a month

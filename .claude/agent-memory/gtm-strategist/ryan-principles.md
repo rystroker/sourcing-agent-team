@@ -497,3 +497,8 @@ Became: no rules/ change. Order of work: (1) the cleanup of currently owned acco
 determines how many prospects belong in one loop (a dashboard row for Ryan), (3) only then any allocation, and only the
 Strategist approves it, via the Sales Manager. The split test therefore cannot start on 2026-11-29; the Sunday run was changed to deal
 nothing and say why. The hand sizes already in the playbook (25, 40, 60, 80) stay "recommended, not approved".
+
+## 2026-11-28 · The target is 10 Project submissions a month per rep; "deal" means terms issued
+Said: "yes, but change the term to "Project" submisions, as nothing becomes a formal "deal" until there is a capital partner (lender or our own origination capital) who issues terms.  Technically, HubSpot calls any new submission a "deal""
+Prompted by: dashboard row A, "Set the target at 10 deal submissions a month per rep?", after the hand-size half had been delegated to the Strategist.
+Became: target approved: 10 Project submissions a month per rep (a Project submission = a HubSpot Builder Deal Pipeline record entering New Submission). The word "deal" is kept for a project after a capital partner (a lender or Avenue One's own origination capital) issues terms; HubSpot's "deal" object and stage names are unchanged. No rules/ change; wording for CLAUDE.md and the Scoreboard passed to the build session.

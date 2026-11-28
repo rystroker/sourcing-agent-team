@@ -48,3 +48,19 @@ cycle but deals nothing and writes a dashboard row on loop size. `cadence-arms.c
 not allocated; the Scoreboard scores arms from that file only once a later run folder carries an approved one, so the 2026-11-28 file would be
 scored if it is left in place: please mark it draft or remove it before the test starts. For CLAUDE.md: Definitions could say "Allocation: only
 the GTM Strategist approves it, via the sales manager".
+
+## From the Strategist session (2026-11-28): "Project submissions"; target approved
+Ryan approved the target and renamed it: "change the term to "Project" submisions, as nothing becomes a formal "deal" until there is a
+capital partner (lender or our own origination capital) who issues terms. Technically, HubSpot calls any new submission a "deal""
+(entry in ryan-principles.md).
+- **CLAUDE.md, Open items, Volume target:** approved 2026-11-28: 10 Project submissions a month per rep. Hand size and cap are the
+  Strategist's (delegated the same day).
+- **CLAUDE.md, Definitions:** add "Project submission: a Builder Deal Pipeline record entering New Submission" and "Deal: a project
+  after a capital partner (a lender or Avenue One's own origination capital) issues terms". Which HubSpot stage marks terms issued is
+  Ryan's to confirm; LOI Issued (`1158225589`) looks like the match. HubSpot's object and stage names stay unchanged.
+- **Scoreboard and every agent's prose:** "Deals delivered to the Capital Team" -> "Projects delivered to the Capital Team";
+  "submissions" -> "Project submissions"; the Strategist's own files are already renamed.
+- **ryan-principles.md conflict to settle:** the entry "No hands dealt yet" (recorded 2026-11-28 by another session) says the hand
+  sizes "stay recommended, not approved" and loop size is "a dashboard row for Ryan". Earlier the same day Ryan delegated hand size and
+  the daily cap to the Strategist ("Yes, delegate"). The Strategist reads both as: it sets the loop size (25) and approves allocations,
+  via Ryan; nothing is allocated before the cleanup. Please align that entry's "Became" line, or ask Ryan which stands.
