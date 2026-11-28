@@ -11,7 +11,7 @@
 | Ben's dashboard (earlier draft) | Ben | https://claude.ai/artifact/SQNJN6FwPUVT3wrmFFJAsH | runs/2026-11-28/rep-dashboard/ben.html | draft, sample data; left as is, regenerated from the template when the first Rough is approved |
 | Comparable deals: dry run | Ryan | https://claude.ai/artifact/AHh4V5oRLa15epZxUqVVeD | runs/2026-11-28/comparables/comparables.html | review |
 | Keenan county ask | Keenan (Ryan forwards) | https://claude.ai/artifact/ULQyc3URpqtAyPGghpcUnC | runs/2026-11-28/keenan-county-ask.html | draft for Ryan; built by the Strategist, gate check owed |
-| Operating rules for Ryan (side-chat agenda, 17 cards) | Ryan only | https://claude.ai/artifact/DYD83JL1WVRb7UcQnAZM9g | runs/2026-11-28/operating-rules.html | draft for Ryan |
+| Operating rules for Ryan (side-chat agenda, 13 rules, one card at a time, ADHD layout 2026-11-28) | Ryan only | https://claude.ai/artifact/DYD83JL1WVRb7UcQnAZM9g | runs/2026-11-28/operating-rules.html | draft for Ryan |
 | The Strategist's daily dashboard and note | Ryan | (file) | runs/<date>/dashboard.md, priorities.md | live daily; layout owned here, content by the Strategist |
 | Ron's Implementation Checklist | Ron | https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA | runs/2026-11-28/loop-sequence-build-sheet.html | draft for Ryan |
 
@@ -67,3 +67,10 @@ Check: vocabulary pass (Rough, Corral, Project submission, attempt; no hand/tran
 | Sales manager | Pass: jump list, one card per rule, recommended choice in bold, validate-by line on each. |
 | Admin (Ron) | Pass: nothing to paste; cards 3 and 15 flag what Ron waits on. |
 | Systems coordination | Flag: dates assume Loop start 2026-11-30 (card 17); thresholds marked proposed are the Strategist's to confirm. |
+
+## Gate check 2026-11-28: Operating rules for Ryan, ADHD rebuild (Ryan's standing rules)
+Check: one card at a time, "Rule N of 13", Back/Next + arrow keys, All rules collapsed; per card question, My pick, 3 big choices, Validate by only where data is missing, rest under Why; marks in localStorage (try/catch), summary at end; same tokens; Playwright 390 and 1100, light and dark, all 13 cards plus summary, no overflow, no page errors; nothing sent; no screenshots. Fixes: old nav listed 17 cards but only 13 existed; "card 17" now Rule 13 (start dates). Numbers unchanged; "proposed" kept.
+| Voice | Line |
+|---|---|
+| Sales manager (Ryan) | Pass: one decision per screen, pick first, choices 8 words or fewer, Why collapsed. |
+| Admin / systems | Pass: no paste, no data written; thresholds marked proposed remain the Strategist's. |

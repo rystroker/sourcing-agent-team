@@ -1,125 +1,180 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="color-scheme" content="light dark">
 <title>Operating rules for Ryan</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
 <style>
-:root{--bg:#ffffff;--fg:#1c2733;--muted:#56657a;--line:#d8e2ee;--brand:#004080;--accent:#0073E6;--soft:#eef5fd;--hi:#FFE666;--onbrand:#ffffff;--draft-bg:#fff6d6;--draft-fg:#5a4500;--ok:#0b6b3a;--font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--fg:#e6edf5;--muted:#9fb0c4;--line:#263547;--brand:#0b2f57;--accent:#80C0FF;--soft:#16263a;--draft-bg:#3a3110;--draft-fg:#ffe9a3;--ok:#6fdc9c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1722;--fg:#e6edf5;--muted:#9fb0c4;--line:#263547;--brand:#0b2f57;--accent:#80C0FF;--soft:#16263a;--draft-bg:#3a3110;--draft-fg:#ffe9a3;--ok:#6fdc9c;color-scheme:dark}
+/* Layout: one card on screen at a time; progress line, pick, big choice rows, collapsed Why, big Back/Next. */
+:root{--bg:#ffffff;--fg:#1c2733;--muted:#56657a;--line:#d8e2ee;--brand:#004080;--accent:#0073E6;--soft:#eef5fd;--hi:#FFE666;--hifg:#1c2733;--onbrand:#ffffff;--draft-bg:#fff6d6;--draft-fg:#5a4500;--ok:#0b6b3a;--font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--fg:#e6edf5;--muted:#9fb0c4;--line:#263547;--brand:#0b2f57;--accent:#80C0FF;--soft:#16263a;--hi:#5a4a00;--hifg:#fff3b0;--draft-bg:#3a3110;--draft-fg:#ffe9a3;--ok:#6fdc9c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1722;--fg:#e6edf5;--muted:#9fb0c4;--line:#263547;--brand:#0b2f57;--accent:#80C0FF;--soft:#16263a;--hi:#5a4a00;--hifg:#fff3b0;--draft-bg:#3a3110;--draft-fg:#ffe9a3;--ok:#6fdc9c;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5}
-.wrap{max-width:820px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 40px}
-.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:10px 14px;border-radius:6px;margin-top:16px}
-header{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:20px 22px 18px;margin-top:14px}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
-h1{font-size:30px;font-weight:700;margin:4px 0 6px;text-wrap:balance}
-header p{margin:0;font-size:16px;font-weight:300}
-.how{margin:16px 0;color:var(--muted);font-size:14px}
-nav ol{columns:2;column-gap:24px;padding-left:22px;margin:8px 0 20px;font-size:14px}
-nav li{break-inside:avoid;margin-bottom:4px}
-a{color:var(--accent)}
-h3.sec{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 4px}
-.card{position:relative;border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px 56px;margin:14px 0;scroll-margin-top:12px}
-.num{position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--onbrand);font-weight:700;display:grid;place-items:center;font-size:14px}
-.card h2{font-size:18px;margin:0 0 4px;text-wrap:balance}
-.q{margin:0 0 10px;font-weight:600}
-.blk{margin:10px 0}.blk p{margin:2px 0 0}
-.lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.ch{margin:4px 0 0;padding-left:20px}.ch li{margin-bottom:3px}
-.ch li.rec{font-weight:600}
-.validate{background:var(--soft);border-left:4px solid var(--accent);padding:8px 12px;border-radius:4px;margin:10px 0;font-size:14px}
-.validate b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.validate.none{border-left-color:var(--line);color:var(--muted)}.validate.none b{color:var(--muted)}
-.ev{margin:6px 0 0;font-size:13px;color:var(--muted)}
-.excl{border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin-top:24px;font-size:14px;color:var(--muted)}
-.excl ul{margin:6px 0 0;padding-left:20px}
-@media (max-width:560px){nav ol{columns:1}.card{padding:14px 14px 12px 14px;padding-top:50px}h1{font-size:26px}}
-@media print{.card{break-inside:avoid}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 40px max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:8px 12px;border-radius:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 8px}
+.prog{font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lnk{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+h1{font-size:15px;margin:0;font-weight:700}
+h2{font-size:22px;line-height:1.3;margin:0 0 14px;font-weight:700;text-wrap:balance}
+.t{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.pick{background:var(--hi);color:var(--hifg);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:16px}
+.pick b{font-weight:700}
+.ch{display:grid;gap:10px;margin:0 0 14px;padding:0;list-style:none}
+.opt{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px;min-height:58px;font-size:16px;font-weight:600;cursor:pointer}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--accent)}
+.opt .x{flex:1;min-width:0}
+.opt .rc{flex:none;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);font-weight:700}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.opt[aria-pressed="true"] .l{background:var(--accent);color:var(--bg)}
+.val{border-left:4px solid var(--accent);background:var(--soft);padding:10px 12px;border-radius:4px;margin:0 0 14px;font-size:15px}
+.val b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-right:6px}
+details.why{margin:0 0 18px;border:1px solid var(--line);border-radius:10px;padding:2px 14px}
+details.why summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15px;min-height:44px}
+details.why ul{margin:0 0 12px;padding-left:20px;font-size:14px;color:var(--muted)}
+details.why li{margin-bottom:6px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{min-height:60px;border-radius:12px;font-size:18px;font-weight:700;border:2px solid var(--brand);cursor:pointer;background:var(--bg)}
+.big.p{background:var(--brand);color:var(--onbrand)}
+.big:disabled{opacity:.35;cursor:default}
+.all{margin:14px 0 0;border:1px solid var(--line);border-radius:10px;padding:2px 14px}
+.all summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.all ol{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:2px}
+.all button{width:100%;text-align:left;background:none;border:0;padding:10px 4px;font-size:15px;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:44px;border-radius:6px}
+.all button:hover{background:var(--soft)}
+.all .n{flex:none;width:28px;font-weight:700;color:var(--muted)}
+.all .m{margin-left:auto;flex:none;font-weight:700;color:var(--accent)}
+.sum ul{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+.sum li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;display:grid;gap:2px}
+.sum li button{background:none;border:0;padding:0;text-align:left;cursor:pointer;font-weight:700;font-size:15px}
+.sum .a{color:var(--muted);font-size:14px}
+.sum .a.set{color:var(--fg)}
+.sum .d{color:var(--ok);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
 </style></head><body><div class="wrap">
-<div class="draft"><b>Draft for Ryan.</b> Agenda for the side chat on operating rules. Nothing here is in force until you decide. No rep has seen it.</div>
-<header><div class="eyebrow">Side chat agenda</div><h1>Operating rules for Ryan</h1><p>13 open rules. Each has a recommendation, choices and, where data is missing, a plan to check it.</p></header>
-<p class="how">Per your rule: decisions without data are allowed only with a follow-up plan (metric, date, threshold), and you make them. Dates assume the Loop starts 2026-11-30; they move with the start date (card 17). Thresholds marked "proposed" are the Strategist's, for you to change.</p>
-<nav aria-label="Cards"><ol><li><a href="#c1">Comparables in the opener</a></li><li><a href="#c2">Ready-to-submit check (5 items)</a></li><li><a href="#c3">Pool status labels</a></li><li><a href="#c4">How we track Rough vs Corral time</a></li><li><a href="#c5">S1: the 50 undated builders</a></li><li><a href="#c6">S2: fresh start at 90 quiet days</a></li><li><a href="#c7">S3: the 1,495 no-filing builders</a></li><li><a href="#c8">Rough growth rule</a></li><li><a href="#c9">Hiring plan for 2027</a></li><li><a href="#c10">Goals pull against each other</a></li><li><a href="#c11">Lot band</a></li><li><a href="#c12">Recycle rule</a></li><li><a href="#c13">The call-note line</a></li><li><a href="#c14">Friday learning review</a></li><li><a href="#c15">How the daily list reaches reps</a></li><li><a href="#c16">Owner of Chris&#x27;s 9 open deals</a></li><li><a href="#c17">Loop and split-test start dates</a></li></ol></nav>
-<article class="card" id="c1"><div class="num">1</div><h2>Comparables in the opener</h2>
-<p class="q">Which past deals may a rep&#x27;s email name as &quot;a deal like yours&quot;?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Use funded or active deals first. Use a deal that was lost after terms only with softer wording. Name no deal to more than 3 builders a week. (Comparables are not approved for any message yet, so nothing goes out until you say so.)</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): funded or active first; lost-after-terms only with softer wording; max 3 builders a week per deal.</li><li>B: funded or active only; if none matches, the sentence is deleted.</li><li>C: keep as the dry run has it (any deal that reached terms).</li></ul></div>
-<div class="validate"><b>Validate by</b> Share of comparables from funded or active deals. Today 23 of 55 matches are not later-lost deals. Check 2026-12-28. Proposed threshold: 70% or more, and no deal named to more than 3 builders in any week.</div>
-<p class="ev"><span class="lab">Evidence</span> 32 of 55 lead matches are later-lost deals; two deals serve 20 builders each. Source: runs/2026-11-28/comparables/comparables.md; IMP-004.</p></article>
-<article class="card" id="c2"><div class="num">2</div><h2>Ready-to-submit check (5 items)</h2>
-<p class="q">Before a rep creates a Project submission, must five yes/no items pass?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Approve all five. Item 3 is reworded to &quot;would consider another lender for this project&quot; (it no longer asks the builder to criticise their bank). Item 5 (Capital Team has not passed on this sponsor, place or product) has no list today: until Gavin keeps a pass list, the rep asks him per project.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): approve all five; item 5 is &quot;ask Gavin&quot; until a pass list exists.</li><li>B: approve items 1 to 4 now; add item 5 when Gavin owns a pass list.</li><li>C: decline; keep today&#x27;s process.</li></ul></div>
-<div class="validate"><b>Validate by</b> Share of Project submissions reaching Capital Review. Today 47 of 74 (64%) since 2026-03-01. After about 30 submissions that passed the check (about 4 weeks), check 2026-12-28 if the Loop starts 2026-11-30. Threshold: 70% or more; under 70% means drop the check and look at Capital Team capacity and pricing. If it holds back more than 25% of submissions with no lift, you choose between volume and quality (card 10).</div>
-<p class="ev"><span class="lab">Evidence</span> 8 to 9 of 19 losses were knowable beforehand (equity not our product, sponsor or conflict, rural). Upper bound 81%; honest range 70 to 80%. Cost: submissions fall about 15%. Needs: who owns the pass list (Gavin?). Source: research/ready-to-submit/proposal.md; IMP-008.</p></article>
-<article class="card" id="c3"><div class="num">3</div><h2>Pool status labels</h2>
-<p class="q">What are the four labels on a builder returned to the pool?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Approve as is: Returned (1,229), Warm: engaged before (409), Disqualified (272), Not a builder (tagged by Ron). Ron creates the property before the Sunday cleanup, so the labels are needed first.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): approve the four labels as written.</li><li>B: change the wording (tell me which).</li><li>C: fewer labels: merge Disqualified and Not a builder.</li></ul></div>
-<div class="validate none"><b>Validate by</b> Not needed: a wording or process choice, no number to test.</div>
-<p class="ev"><span class="lab">Evidence</span> Counts are the cleanup plan&#x27;s expected totals (1,910 returned). Source: runs/2026-11-28/cleanup-plan.md; cleanup-checks.md K4.</p></article>
-<article class="card" id="c4"><div class="num">4</div><h2>How we track Rough vs Corral time</h2>
-<p class="q">How do we measure each rep&#x27;s time on new builders (the Rough) versus builders they know (the Corral)?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>HubSpot activity split, plus call minutes, plus a one-tap weekly check from each rep. Compare with the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01). Flag a rep more than 10 points off for two weeks running. Reported on your Friday note.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): HubSpot activity + call minutes + weekly one-tap check.</li><li>B: HubSpot activity and call minutes only, no rep input.</li><li>C: a daily time log by the rep (most accurate, most work for reps).</li></ul></div>
-<div class="validate"><b>Validate by</b> Metric: measured split against the prospecting share. Check 2026-12-28 (4 weeks of data). Proposed threshold: if the one-tap and HubSpot differ by more than 15 points on average, drop the one-tap and use HubSpot alone.</div>
-<p class="ev"><span class="lab">Evidence</span> Calls are barely logged today (no outbound call logged since 2026-09-21 for Michael and 2026-10-14 for Ben), so call minutes depend on call logging starting. Source: spec-v10.1.md; IMP-005.</p></article>
-<article class="card" id="c5"><div class="num">5</div><h2>S1: the 50 undated builders</h2>
-<p class="q">Do we deal the 50 buy-box builders whose plat date is not on record?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Yes, last, as one pass of 50, after a loan screen, flagged &quot;plat date not on record: ask on the call&quot;. Dealable builders go from 63 to 113. Needs a script or rules change to ship.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): deal them after every dated row, once loan-screened.</li><li>B: wait until Keenan loads the county plat dates.</li><li>C: never deal rows with no plat date.</li></ul></div>
-<div class="validate"><b>Validate by</b> First 20 outcomes on these rows. Check when 20 are logged. Threshold: if most say &quot;already financed&quot; or the plat is older than 24 months, drop them back.</div>
-<p class="ev"><span class="lab">Evidence</span> Expected 1.0 to 3.4 Project submissions per pass of 50 (inference). 87 of 115 plats in Houston and Charlotte are undated: a county coverage gap, not the builder&#x27;s. Source: research/supply/findings.md (S1); IMP-001.</p></article>
-<article class="card" id="c6"><div class="num">6</div><h2>S2: fresh start at 90 quiet days</h2>
-<p class="q">When does a quiet builder count as a new prospect again?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>At 90 or more quiet days with no open deal. Order: replied before first, then 90 to 364 days, then 365+ last. &quot;Fresh start&quot; is for ordering only; the call names a new filing.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): 90 quiet days; order by replied-before, then 90-364, then 365+.</li><li>B: 180 quiet days.</li><li>C: no fresh start; a builder returns only on a new filing.</li></ul></div>
-<div class="validate"><b>Validate by</b> Reply rate on re-touched builders. First loop. Threshold: the 12+ month group under 5%, or a 3 to 11 month rate under 12% on 50 calls, means move the line.</div>
-<p class="ev"><span class="lab">Evidence</span> Never-replied builders re-touched after 3 to 5 quiet months replied 18.1% (26 of 144) against 18.9% cold; 6 to 11 months 13.2%; 12+ months 9.7%. Builders who had replied before: 43.9% (144 of 328). Observational. Source: research/supply/findings.md (S2); IMP-002.</p></article>
-<article class="card" id="c7"><div class="num">7</div><h2>S3: the 1,495 no-filing builders</h2>
-<p class="q">Do the 1,495 returned builders with no filing on record become a reserve?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Yes, as a reserve only. Open it when the filing-ranked list runs dry, Texas, North Carolina and Georgia first (346). Not a daily source; counted apart from the 10-a-month target.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): hold as a reserve; open when the filing list runs dry.</li><li>B: mix them into the Rough now.</li><li>C: leave them in the pool, no plan.</li></ul></div>
-<div class="validate"><b>Validate by</b> Reply rate on the first 20 reserve calls. If no reply rate above 10%, close the reserve.</div>
-<p class="ev"><span class="lab">Evidence</span> About 100 expected replies from the first 425 (inference); no project on record, so no submission estimate. Source: research/supply/findings.md (S3); IMP-003.</p></article>
-<article class="card" id="c8"><div class="num">8</div><h2>Rough growth rule</h2>
-<p class="q">Is the rule for growing a rep&#x27;s Rough right?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Keep it: the Rough starts at 15 and grows by 5 when, over the last 15 business days (3 weeks), every call was logged and 90% or more of plays were on time. It never shrinks except by you; ceiling about 115. Tune after the first two checks. Note: no rep can earn growth until call logging starts.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): keep +5 at 90%, tune after two checks.</li><li>B: +5 at 80% on time.</li><li>C: grow by 5 at most once every 4 weeks.</li></ul></div>
-<div class="validate"><b>Validate by</b> First two growth checks. The first is about 2026-12-21 if the Loop starts 2026-11-30. Proposed thresholds: every rep earns +5 at the first check means the bar is too low; no rep earns it in two checks while logging 80%+ of calls means it is too high.</div>
-<p class="ev"><span class="lab">Evidence</span> Rule is the Strategist&#x27;s delegated call (assumption A2). Source: rules/assumptions.md; rules/prioritization.json.</p></article>
-<article class="card" id="c9"><div class="num">9</div><h2>Hiring plan for 2027</h2>
-<p class="q">How many reps do we add, and when? (A decision without data, so it carries a follow-up plan.)</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Stay at 2 reps in Q1. Hire 2 to start by 2027-04-01. A 5th by 2027-07-01 only if engagement is under 40%.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): stay at 2 in Q1; hire 2 for 2027-04-01; 5th only if engagement under 40%.</li><li>B: hire a 3rd now (the budget needs 3 reps in Q1 at 33% engagement).</li><li>C: hire 2 now, start in Q1.</li></ul></div>
-<div class="validate"><b>Validate by</b> Measured engagement after 4 weeks of logged loops (about 2026-12-28 if the Loop starts 2026-11-30), re-read 2027-03-15 before the April hires and 2027-07-01 before a 5th. Thresholds: 40% or more engagement means no 5th rep (4 reps cover the budget at 40%); under 40% means hire the 5th; under 9 Project submissions per rep a month at the March read means revisit the April hires.</div>
-<p class="ev"><span class="lab">Evidence</span> Justin&#x27;s budget: 20 / 45 / 55 / 60 Project submissions a month by quarter. Per rep at 33%: about 9.2 / 10.8 / 12.5. Two reps give about 18 in Q1. Inputs are estimates; re-read the budget model before relying on it. Source: runs/2026-11-28/spec-v10.1.md; rules/assumptions.md A13-A16.</p></article>
-<article class="card" id="c10"><div class="num">10</div><h2>Goals pull against each other</h2>
-<p class="q">Engagement 33% (gold standard 40%) and Capital Review above 80% are goals; so is 10 Project submissions a month per rep. If the check lowers volume, which gives?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Hold all three for four weeks, then decide with the measured numbers. Do not choose between them without data.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): hold all three; decide at the 4-week read.</li><li>B: keep 10 a month; accept a lower Capital Review share.</li><li>C: keep above 80%; accept about 15% fewer submissions.</li></ul></div>
-<div class="validate"><b>Validate by</b> After about 30 check-passing submissions. Check 2026-12-28. Compare submissions per rep per month and the Capital Review share against 10 and 80%.</div>
-<p class="ev"><span class="lab">Evidence</span> Today 64% (47 of 74) reach Capital Review; the check may hold back about 13 of 74. Source: research/ready-to-submit/proposal.md; CLAUDE.md goals.</p></article>
-<article class="card" id="c11"><div class="num">11</div><h2>Lot band</h2>
-<p class="q">Is a buy-box project 10 to 70 lots, or 10 to 75?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Keep 10 to 70 for now. Pull-through did not separate by lot count in the 74 submissions, so the data does not settle it.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): 10 to 70.</li><li>B: 10 to 75 (the Ellington buy box artifact).</li><li>C: 10 to 70, with 71 to 75 flagged &quot;edge of band&quot;.</li></ul></div>
-<div class="validate"><b>Validate by</b> Count of Call List rows with 71 to 75 lots in the next dry run, so you see what the choice moves. Not on record yet.</div>
-<p class="ev"><span class="lab">Evidence</span> CLAUDE.md says 10 to 70; the Ellington artifact says 10 to 75. Source: CLAUDE.md open items; proposal.md (lot count did not separate).</p></article>
-<article class="card" id="c12"><div class="num">12</div><h2>Recycle rule</h2>
-<p class="q">After 60 quiet days, does an Engaged builder move to Recycle?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Yes, as a label only. The builder stays eligible as &quot;Warm: engaged before&quot; and is still worked.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): yes at 60 quiet days, label only.</li><li>B: yes at 90 quiet days, to match fresh start.</li><li>C: no; Engaged stays Engaged.</li></ul></div>
-<div class="validate"><b>Validate by</b> Reply rate of Recycle builders when re-touched against 43.9% for replied-before. Check 2027-01-31.</div>
-<p class="ev"><span class="lab">Evidence</span> Source: CLAUDE.md open items (Recycle rule); research/supply/findings.md.</p></article>
-<article class="card" id="c13"><div class="num">13</div><h2>Loop and split-test start dates</h2>
-<p class="q">When does the Loop start, and when does the split test begin?</p>
-<div class="blk"><span class="lab">Strategist recommends</span><p>Loop start: Monday 2026-11-30, as suggested, only if the cleanup is done; otherwise the first Monday after the cleanup checks pass. The split test begins when the first Rough is filled.</p></div>
-<div class="blk"><span class="lab">Choices</span><ul class="ch"><li class=rec>A (recommended): first Monday after the cleanup checks pass (2026-11-30 if ready).</li><li>B: fixed 2026-12-07.</li><li>C: wait for Keenan&#x27;s county refresh.</li></ul></div>
-<div class="validate"><b>Validate by</b> Date drives every check on this page (first growth check, 4-week read). Not a data question.</div>
-<p class="ev"><span class="lab">Evidence</span> Start date not set. No Rough is filled before the cleanup and the Rough size. Source: CLAUDE.md Cadence; spec-v10.1.md.</p></article>
-
-<div class="excl"><b>Already decided, not on this agenda</b><ul><li>Loop length: 6 touches in 15 business days, 3+ logged calls</li><li>Loop explainer, final; every call logged with a disposition</li><li>Rough: 15, rolling; urgency weights (relationship 0)</li><li>Engagement 33% / 40%; Capital Review above 80%</li><li>10 Project submissions a month per rep; prospecting share 55 / 65 / 75%</li><li>Ownership: a rep owns a builder only with a specific project</li><li>&quot;Engaged&quot; for the cleanup; the loan screen (construction loans only)</li></ul></div>
-</div></body></html>
+<div class="draft"><b>Draft for Ryan.</b> Nothing here is in force until you decide.</div>
+<div class="top"><h1>Operating rules for Ryan</h1><span class="prog" id="prog" aria-live="polite"></span></div>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<main id="main" tabindex="-1"></main>
+<div class="nav" style="margin-top:6px"><button class="big" id="back" type="button">Back</button><button class="big p" id="next" type="button">Next</button></div>
+<details class="all" id="alld"><summary>All rules</summary><ol id="alll"></ol></details>
+<p class="note">Marks stay in this browser only. Nothing is sent. Dates assume the Loop starts 2026-11-30. "Proposed" figures are the Strategist's, for you to change.</p>
+</div>
+<script>
+var R=[
+{t:"Comparables in the opener",q:"Which past deals may an email call “a deal like yours”?",
+ pick:"A. Funded or active first; max 3 builders a week.",
+ c:["Funded or active first; softer wording if lost; max 3 a week","Funded or active only; else delete the sentence","Keep the dry run (any deal that reached terms)"],
+ v:"Share from funded or active deals, 2026-12-28. Proposed: 70% or more, no deal named to over 3 builders a week.",
+ w:["Today 23 of 55 matches are not later-lost deals.","32 of 55 lead matches are later-lost; two deals serve 20 builders each.","No comparable is approved for any message yet; nothing goes out until you say so.","Source: runs/2026-11-28/comparables/comparables.md; IMP-004."]},
+{t:"Ready-to-submit check (5 items)",q:"Must five yes/no items pass before a Project submission?",
+ pick:"A. Approve all five; item 5 is “ask Gavin” for now.",
+ c:["Approve all five; item 5 asks Gavin","Approve items 1 to 4 now; item 5 later","Decline; keep today’s process"],
+ v:"Share reaching Capital Review, about 4 weeks of submissions (2026-12-28). Proposed: 70% or more. Under 70%: drop the check.",
+ w:["Today 47 of 74 (64%) reach Capital Review since 2026-03-01.","Item 3 is reworded: “would consider another lender for this project”.","Item 5: Capital Team has not passed on this sponsor, place or product. No pass list exists; the rep asks Gavin per project.","8 to 9 of 19 losses were knowable beforehand. Upper bound 81%; honest range 70 to 80%.","Cost: submissions fall about 15%. If it holds back over 25% with no lift, see Rule 10.","Source: research/ready-to-submit/proposal.md; IMP-008."]},
+{t:"Pool status labels",q:"What are the four labels on a builder returned to the pool?",
+ pick:"A. Approve the four as written.",
+ c:["Approve the four labels as written","Change the wording (tell me which)","Fewer labels: merge two"],
+ v:null,
+ w:["Returned (1,229); Warm: engaged before (409); Disqualified (272); Not a builder (tagged by Ron).","Merge option: Disqualified and Not a builder.","Ron creates the property before the Sunday cleanup, so the labels are needed first.","Counts are the cleanup plan’s expected totals (1,910 returned).","Source: runs/2026-11-28/cleanup-plan.md; cleanup-checks.md K4."]},
+{t:"Rough vs Corral time",q:"How do we measure rep time on new builders versus known ones?",
+ pick:"A. HubSpot activity, call minutes, weekly one-tap.",
+ c:["HubSpot activity + call minutes + weekly one-tap","HubSpot and call minutes only","Daily time log by the rep"],
+ v:"Measured split vs prospecting share, 2026-12-28. Proposed: one-tap and HubSpot differ over 15 points: drop the one-tap.",
+ w:["Prospecting share: 55% now, 65% from 2027-04-01, 75% from 2027-07-01.","Flag a rep more than 10 points off for two weeks running. Reported on your Friday note.","Calls are barely logged: none outbound since 2026-09-21 (Michael) and 2026-10-14 (Ben). Call minutes need logging to start.","Source: spec-v10.1.md; IMP-005."]},
+{t:"S1: the 50 undated builders",q:"Do we deal the 50 buy-box builders with no plat date on record?",
+ pick:"A. Yes, last, after the loan screen.",
+ c:["Deal them after every dated row","Wait for Keenan’s county plat dates","Never deal rows with no plat date"],
+ v:"First 20 outcomes logged. Drop them back if most say “already financed” or the plat is older than 24 months.",
+ w:["One pass of 50, flagged “plat date not on record: ask on the call”. Dealable builders go from 63 to 113.","Needs a script or rules change to ship.","Expected 1.0 to 3.4 Project submissions per pass of 50 (inference).","87 of 115 plats in Houston and Charlotte are undated: a county coverage gap, not the builder’s.","Source: research/supply/findings.md (S1); IMP-001."]},
+{t:"S2: fresh start at 90 quiet days",q:"When does a quiet builder count as a new prospect again?",
+ pick:"A. At 90 quiet days, no open deal.",
+ c:["90 days; replied-before first, then 90-364, then 365+","180 quiet days","No fresh start; only a new filing"],
+ v:"Reply rate on re-touched builders, first loop. Move the line if 12+ months is under 5%, or 3 to 11 months is under 12% on 50 calls.",
+ w:["“Fresh start” is for ordering only; the call names a new filing.","Never-replied builders re-touched after 3 to 5 months replied 18.1% (26 of 144) vs 18.9% cold.","6 to 11 months: 13.2%. 12+ months: 9.7%.","Replied before: 43.9% (144 of 328). Observational.","Source: research/supply/findings.md (S2); IMP-002."]},
+{t:"S3: the 1,495 no-filing builders",q:"Do the 1,495 returned builders with no filing become a reserve?",
+ pick:"A. Yes, as a reserve only.",
+ c:["Hold as a reserve; open when the list runs dry","Mix them into the Rough now","Leave in the pool, no plan"],
+ v:"Reply rate on the first 20 reserve calls. No rate above 10%: close the reserve.",
+ w:["Open it when the filing-ranked list runs dry; Texas, North Carolina and Georgia first (346).","Not a daily source; counted apart from the 10-a-month target.","About 100 expected replies from the first 425 (inference). No project on record, so no submission estimate.","Source: research/supply/findings.md (S3); IMP-003."]},
+{t:"Rough growth rule",q:"Is the rule for growing a rep’s Rough right?",
+ pick:"A. Keep +5 at 90%; tune after two checks.",
+ c:["Keep +5 at 90% on time","+5 at 80% on time","+5 at most once every 4 weeks"],
+ v:"First two growth checks (first about 2026-12-21). Proposed: every rep earns +5 at check one: bar too low. None in two checks at 80%+ logged: too high.",
+ w:["Rough starts at 15; +5 when, over 15 business days (3 weeks), every call was logged and 90% or more of plays were on time.","It never shrinks except by you. Ceiling about 115.","No rep can earn growth until call logging starts.","Rule is the Strategist’s delegated call (assumption A2). Source: rules/assumptions.md; rules/prioritization.json."]},
+{t:"Hiring plan for 2027",q:"How many reps do we add, and when?",
+ pick:"A. Stay at 2 in Q1; hire 2 by 2027-04-01.",
+ c:["Stay at 2 in Q1; hire 2 for April","Hire a 3rd now","Hire 2 now, start in Q1"],
+ v:"Engagement after 4 weeks of logged loops (about 2026-12-28); re-read 2027-03-15 and 2027-07-01. Proposed: 40%+ means no 5th rep; under 40% means hire; under 9 submissions per rep a month in March: revisit April.",
+ w:["A 5th rep by 2027-07-01 only if engagement is under 40%.","Option B: the budget needs 3 reps in Q1 at 33% engagement.","Justin’s budget: 20 / 45 / 55 / 60 Project submissions a month by quarter.","Per rep at 33%: about 9.2 / 10.8 / 12.5. Two reps give about 18 in Q1.","Inputs are estimates; re-read the budget model first. Source: runs/2026-11-28/spec-v10.1.md; rules/assumptions.md A13-A16."]},
+{t:"Goals pull against each other",q:"If the check lowers volume, which goal gives?",
+ pick:"A. Hold all three four weeks, then decide.",
+ c:["Hold all three; decide at the 4-week read","Keep 10 a month; accept lower Capital Review","Keep above 80%; accept about 15% fewer submissions"],
+ v:"After about 30 check-passing submissions (2026-12-28). Compare submissions per rep per month and Capital Review share against 10 and 80%.",
+ w:["Goals: engagement 33% (gold standard 40%), Capital Review above 80%, 10 Project submissions a month per rep.","Today 64% (47 of 74) reach Capital Review; the check may hold back about 13 of 74.","Source: research/ready-to-submit/proposal.md; CLAUDE.md goals."]},
+{t:"Lot band",q:"Is a buy-box project 10 to 70 lots, or 10 to 75?",
+ pick:"A. Keep 10 to 70 for now.",
+ c:["10 to 70","10 to 75 (Ellington buy box)","10 to 70, flag 71 to 75 “edge of band”"],
+ v:"Count of Call List rows with 71 to 75 lots in the next dry run. Not on record yet.",
+ w:["Pull-through did not separate by lot count in the 74 submissions.","CLAUDE.md says 10 to 70; the Ellington artifact says 10 to 75.","Source: CLAUDE.md open items; proposal.md."]},
+{t:"Recycle rule",q:"After 60 quiet days, does an Engaged builder move to Recycle?",
+ pick:"A. Yes at 60 days, label only.",
+ c:["Yes at 60 quiet days, label only","Yes at 90 days, to match fresh start","No; Engaged stays Engaged"],
+ v:"Reply rate of Recycle builders when re-touched vs 43.9% for replied-before, 2027-01-31.",
+ w:["The builder stays eligible as “Warm: engaged before” and is still worked.","Source: CLAUDE.md open items (Recycle rule); research/supply/findings.md."]},
+{t:"Loop and split-test start dates",q:"When does the Loop start, and when does the split test begin?",
+ pick:"A. First Monday after cleanup checks pass.",
+ c:["First Monday after cleanup passes (2026-11-30 if ready)","Fixed 2026-12-07","Wait for Keenan’s county refresh"],
+ v:null,
+ w:["The split test begins when the first Rough is filled.","The date drives every check here (first growth check, 4-week read). Not a data question.","No start date is set. No Rough is filled before the cleanup and the Rough size.","Source: CLAUDE.md Cadence; spec-v10.1.md."]}
+];
+var N=R.length,i=0,marks={},KEY="opsrules-marks-2026-11-28",L="ABC";
+try{var s=localStorage.getItem(KEY);if(s)marks=JSON.parse(s)||{}}catch(e){}
+try{var p=parseInt(localStorage.getItem(KEY+"-pos"),10);if(p>=0&&p<=N)i=p}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(marks));localStorage.setItem(KEY+"-pos",String(i))}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var m=document.getElementById("main"),h="";
+ document.getElementById("bar").style.width=(Math.min(i+1,N)/N*100)+"%";
+ if(i<N){var r=R[i];
+  document.getElementById("prog").textContent="Rule "+(i+1)+" of "+N;
+  h+='<p class="t">'+esc(r.t)+'</p><h2>'+esc(r.q)+'</h2><div class="pick"><b>My pick:</b> '+esc(r.pick)+'</div><ul class="ch">';
+  r.c.forEach(function(c,k){h+='<li><button type="button" class="opt" data-k="'+k+'" aria-pressed="'+(marks[i]===k)+'"><span class="l">'+L[k]+'</span><span class="x">'+esc(c)+'</span>'+(k===0?'<span class="rc">Pick</span>':'')+'</button></li>'});
+  h+='</ul>';
+  if(r.v)h+='<div class="val"><b>Validate by</b>'+esc(r.v)+'</div>';
+  h+='<details class="why"><summary>Why</summary><ul>'+r.w.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul></details>';
+ }else{
+  document.getElementById("prog").textContent="Summary";
+  h+='<div class="sum"><p class="t">Your marks</p><h2>Bring these to the side chat</h2><ul>';
+  var d=0;R.forEach(function(r,k){var a=marks[k]!==undefined;if(a)d++;h+='<li><button type="button" data-go="'+k+'">Rule '+(k+1)+': '+esc(r.t)+'</button><span class="a'+(a?' set':'')+'">'+(a?L[marks[k]]+'. '+esc(r.c[marks[k]]):'Not marked')+'</span></li>'});
+  h+='</ul><p class="d">'+d+' of '+N+' marked</p></div>';
+ }
+ m.innerHTML=h;
+ document.getElementById("back").disabled=i===0;
+ var nx=document.getElementById("next");nx.disabled=i>=N;nx.textContent=i===N-1?"Summary":"Next";
+ var al="";R.forEach(function(r,k){al+='<li><button type="button" data-go="'+k+'"><span class="n">'+(k+1)+'</span><span>'+esc(r.t)+'</span>'+(marks[k]!==undefined?'<span class="m">'+L[marks[k]]+'</span>':'')+'</button></li>'});
+ al+='<li><button type="button" data-go="'+N+'"><span class="n"></span><span>Summary</span></button></li>';
+ document.getElementById("alll").innerHTML=al;
+ save();
+}
+function go(k){i=Math.max(0,Math.min(N,k));render();window.scrollTo(0,0);try{document.getElementById("main").focus({preventScroll:true})}catch(e){}}
+document.addEventListener("click",function(e){
+ var o=e.target.closest(".opt");
+ if(o){var k=parseInt(o.getAttribute("data-k"),10);if(marks[i]===k)delete marks[i];else marks[i]=k;render();return}
+ var g=e.target.closest("[data-go]");
+ if(g){document.getElementById("alld").open=false;go(parseInt(g.getAttribute("data-go"),10))}
+});
+document.getElementById("back").onclick=function(){go(i-1)};
+document.getElementById("next").onclick=function(){go(i+1)};
+document.addEventListener("keydown",function(e){
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==="ArrowRight")go(i+1);else if(e.key==="ArrowLeft")go(i-1);
+});
+render();
+</script></body></html>
