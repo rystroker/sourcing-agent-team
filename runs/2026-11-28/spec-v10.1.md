@@ -139,14 +139,14 @@ Then five HubSpot company fields (Ron creates them): Project stage (rep), Curren
 
 **2027 headcount.** Justin's budget (via v9): 540 Project submissions, 20 / 45 / 55 / 60 a month by quarter. The table is arithmetic on that and the estimates above, not a recorded answer.
 
-| Quarter | Budget a month | Share | Per rep (est.) | Reps needed (est.) |
-|---|---|---|---|---|
-| Q1 | 20 | 55% | 9.2 | 2.2 |
-| Q2 | 45 | 65% | 10.8 | 4.2 |
-| Q3 | 55 | 75% | 12.5 | 4.4 |
-| Q4 | 60 | 75% | 12.5 | 4.8 |
+| Quarter | Budget a month | Share | Per rep at 33% / 40% (est.) | Reps needed at 33% | Reps at 40% |
+|---|---|---|---|---|---|
+| Q1 | 20 | 55% | 9.2 / 11.1 | 3 (2 give about 18) | 2 |
+| Q2 | 45 | 65% | 10.8 / 13.1 | 5 (4 give about 43) | 4 |
+| Q3 | 55 | 75% | 12.5 / 15.2 | 5 | 4 |
+| Q4 | 60 | 75% | 12.5 / 15.2 | 5 | 4 |
 
-Two reps today. Re-read Justin's model before relying on the budget row.
+New builders attempted a month at 33%: about 360, 810, 990, 1,080 by quarter (about 9,700 in 2027) against 113 ready today: supply, not reps, is the limit. Hiring plan: pending Ryan (Strategist recommends staying at 2 in Q1 and pushing for 40%, hiring 2 to start by 2027-04-01, a 5th by 2027-07-01 only if engagement is under 40% after Q2). Two reps today. Re-read Justin's model before relying on the budget row.
 
 ## Dashboards
 
@@ -156,7 +156,7 @@ Two reps today. Re-read Justin's model before relying on the budget row.
 
 **The Strategist's dashboard** adds two daily blocks: **Assumptions in force** (past-due revisits marked "due") and **Rough status per rep**: slots in use of allowed, slots refilled today, the growth check (calls logged %, plays on time %, "grows by 5 at the next check" or what is missing) and the Rough vs Corral split.
 
-**Sales manager view.** Started 2026-11-28 with the template; no design is recorded yet. It must show who is behind and what to decide in under a minute.
+**Sales manager view** (draft, https://claude.ai/artifact/2WgE3u5Ni3nDKRTVrwhn67). Every rep side by side plus a team column: the Rough status, the plain-number panel and Rough vs Corral time, with a link to each rep's dashboard. It must show who is behind and what to decide in under a minute. Rep dashboard template (draft): https://claude.ai/artifact/44SpXJ7DrC427UbHXQFa7T.
 
 ## The Improvement Log
 

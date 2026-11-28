@@ -19,7 +19,7 @@ pass, the dashboard rows and Ryan's note. Every rule or target row on the dashbo
 dry run and the eval score; nothing in `rules/` is edited by you.
 
 The Rough and the rep dashboards (after the Scoreboard and the Call List, in this order):
-1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless `runs/<today>/rough-approved.json`
+1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless the standing `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`)
    exists (you write it only after Ryan approves an allocation; schema `{"date","approved_by","approved_on"}`). Without it
    the script prints "allocation not approved: no slots filled" and the rest of this block is skipped.
 2. `python3 -I scripts/rep_dashboard_feed.py --date <today>` (feed files under `runs/<today>/rep-dashboard/<rep>/`).
