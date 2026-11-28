@@ -75,7 +75,8 @@ td:first-child{font-weight:600}
     <section class="full">
       <h2>Checklist, in order</h2>
       <ul class="chk">
-        <li><b>Cleanup (Sunday):</b> apply the owner change list from the cleanup runbook.</li>
+        <li><b>Cleanup batch:</b> one dated batch from <code>runs/2026-11-28/cleanup-v2/</code>: company owner changes (change-list.csv), Hubler's 9 deals and their companies to Ben (hubler-to-ben.csv), lenders to the Capital Team (lender-moves.csv), company type fixes (tag-fixes.csv; confirm the unsure rows), and owner mismatches fixed so every deal's owner matches its company's owner. Rollback file kept; the Strategist checks afterwards.</li>
+        <li><b>HOLD reason (new deal property):</b> a required "HOLD reason" field, filled whenever a deal moves to HOLD in the Builder Deal Pipeline (make it required on entering HOLD).</li>
         <li><b>API access:</b> create a HubSpot app the system can use, with permission to read and write sequences, enroll contacts in sequences, and read and write company properties. Ryan stores its key as a secret in the Claude cloud environment; never paste it in a chat or a file. Secret name: <code>HUBSPOT_SEQUENCES_TOKEN</code>. Also tell us each rep's connected inbox email address.</li>
         <li><b>Network (Ryan):</b> allow <code>api.hubapi.com</code> and <code>developers.hubspot.com</code> in the cloud environment's Network access.</li>
         <li><b>Rep permissions:</b> Ben and Mike each have a Sales seat (Sales Hub Enterprise), can use and edit their own sequences, and have their own inbox connected (a sequence sends from the rep's connected email).</li>

@@ -754,3 +754,8 @@ Became: the classification goes to Ron as tag fixes in his cleanup batch (runs/2
 Said: "Move Hubler's deals to Ben"
 Prompted by: "Chris's 3 moving deals and their companies to Ben? (Piedmont LOI, Farrell Capital Review, Newcastle Document Gathering)".
 Became: all of Christopher Hubler's open deals (9) go to Ben, and each deal's builder company with it (deal owner = company owner); lender companies stay with the Capital Team. Moving a HOLD deal's owner does not decide whether it stays open (that waits for its HOLD reason). In Ron's batch: runs/2026-11-28/cleanup-v2/hubler-to-ben.csv.
+
+## 2026-11-28 · HOLD reasons: a required field going forward and a one-time catch-up
+Said: "1 -"
+Prompted by: "Fix the missing HOLD reasons? 1 both: Ron adds a required HOLD reason field and the Strategist makes a one-page catch-up list grouped by owner (recommended); 2 only the list; 3 only the field."
+Became: Ron's checklist gains a required "HOLD reason" deal property (required on entering HOLD) and a single cleanup batch line; a "HOLD reasons" page lists the 21 HOLD deals without a reason, grouped by owner after the moves, with each deal's last note, for Ryan to collect reasons.
