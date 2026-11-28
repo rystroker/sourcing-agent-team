@@ -707,3 +707,8 @@ Became: the rep dashboard is one template (rep name and ids as parameters); the 
 Said: "prioritize the county order by virtue of deal count for those builders associated in those counties and show me the list." then "1"
 Prompted by: the county ranking of warm builders not on Keenan's sheet; then "Send Keenan this order? 1 fix matching in Harris, Mecklenburg, Wake, Williamson, Montgomery, then add Fulton, Dallas, Greenville, Cherokee, Hillsborough, Guilford (recommended)".
 Became: Keenan's ask, in that order, ranked by Builder Deal Pipeline deals (any stage) of warm builders by office county (research/warm/county/). A one-page ask for Ryan to forward.
+
+## 2026-11-28 · Cleanup and one-time launch efforts come before the first allocation
+Said: "Approval of the first allocation cannot be done until the cleanup.  There are a handful Of 1 time efforts which are a part of the launch and cleanup first.  Let me know when we're ready to start working on the cleanup"
+Prompted by: "Approve the first allocation? (warm with a project by relationship, Ben 17 / Mike 9, plus a rolling Rough of 15 each)".
+Became: no allocation until the cleanup and the one-time launch efforts are done. The Strategist tells Ryan when the system is ready to start the cleanup, then takes the cleanup decisions one at a time.
