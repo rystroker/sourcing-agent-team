@@ -1,8 +1,10 @@
 # Avenue One Sourcing Agent Team
 
-Built from **"Sourcing Agent Briefs v9"**, stamped Fri Nov 27 2026, 11:20 AM ET
-(Google Doc `1whykspS3j94VpTwyVuJ5aH9CcqAf-jpFGw94i3jO5BA`). That document is the spec.
-If this file and the doc disagree, the doc wins and this file needs updating.
+Built from **"Sourcing Agent Briefs v10"**, 2026-11-28 (Google Doc `1NIbIYVlqWgRFZioWew6pUhs4iUa5Wx4gIioPmiQ3idU`;
+source `runs/2026-11-28/spec-v10.md`), which supersedes v9 (Google Doc `1whykspS3j94VpTwyVuJ5aH9CcqAf-jpFGw94i3jO5BA`,
+2026-11-27, kept as the frozen record). Ryan, 2026-11-28: "Update the source doc to v10. It can evolve, and
+should." The doc is the spec; when this file and the doc disagree, raise it with Ryan and update whichever is
+behind. Each new version is a new dated doc with a change log entry.
 
 **Where the team runs (since 2026-11-28).** This folder is the private GitHub repo
 `rystroker/sourcing-agent-team`. The daily Strategist run happens in the cloud, weekdays
