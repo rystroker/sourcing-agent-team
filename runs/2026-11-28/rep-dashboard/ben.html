@@ -1,0 +1,354 @@
+<title>Ben's Loop Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: phone-first single column of five stacked sections under a dark-blue header; two-up lists on wide screens. Same look as The Loop page. */
+:root{
+  --bg:#ffffff; --fg:#1c2733; --muted:#56657a; --line:#d8e2ee;
+  --brand:#004080; --accent:#0073E6; --soft:#eef5fd; --onbrand:#ffffff;
+  --draft-bg:#fff6d6; --draft-fg:#5a4500;
+  --tok-bg:#fbefdc; --tok-fg:#8a4b12;
+  --ok:#14703f; --ok-bg:#e0f3e8; --warn:#8a4b12; --warn-bg:#fbefdc; --bad:#a3262a; --bad-bg:#fde8e8;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --tok-bg:#33271a; --tok-fg:#f0b873;
+  --ok:#7fd9a6; --ok-bg:#163423; --warn:#f0b873; --warn-bg:#33271a; --bad:#ff9a9d; --bad-bg:#3c1b1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --tok-bg:#33271a; --tok-fg:#f0b873;
+  --ok:#7fd9a6; --ok-bg:#163423; --warn:#f0b873; --warn-bg:#33271a; --bad:#ff9a9d; --bad-bg:#3c1b1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;display:flex;flex-direction:column;gap:16px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:10px 14px;border-radius:6px;margin-top:16px}
+header{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:20px 20px 18px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
+header h1{font-size:30px;font-weight:700;margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;font-size:15px;font-weight:300}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+section.card{border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:6px;padding:14px 16px 16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+h2{font-size:15px;font-weight:700;color:var(--accent);margin:0;text-transform:uppercase;letter-spacing:.06em}
+h3{font-size:15px;font-weight:700;margin:6px 0 0}
+p{margin:0}
+.muted{color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--draft-bg);color:var(--draft-fg);padding:2px 6px;border-radius:4px;vertical-align:2px}
+.sample{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:6px 10px;border-radius:6px}
+.list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 12px;background:var(--soft);border-radius:6px;align-items:start}
+.row .main{min-width:0}
+.row b{font-weight:700}
+.row .sub{font-size:13px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:3px 7px;background:var(--brand);color:var(--onbrand);white-space:nowrap}
+.pill.email{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .pill.email{color:#0b1a2b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill.email{color:#0b1a2b}}
+.pill.over{background:var(--bad-bg);color:var(--bad)}
+.pill.cb{background:var(--ok-bg);color:var(--ok)}
+.pill.ctl{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.hand{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:700px){.hand{grid-template-columns:1fr 1fr}}
+.h{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.h .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.h .top b{overflow-wrap:anywhere}
+.h dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0 0;font-size:13px}
+.h dt{color:var(--muted)} .h dd{margin:0;min-width:0;overflow-wrap:anywhere}
+details.msg{border:1px solid var(--line);border-radius:6px}
+details.msg>summary{cursor:pointer;padding:10px 12px;display:grid;grid-template-columns:1em 1fr;gap:0 8px;align-items:start;font-weight:700;list-style:none}
+.sm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-width:0}
+details.msg>summary::-webkit-details-marker{display:none}
+details.msg>summary::before{content:"+";color:var(--accent);font-weight:700;width:1em}
+details.msg[open]>summary::before{content:"\2212"}
+.st{font-size:12px;font-weight:600;border-radius:4px;padding:2px 7px}
+.st.live{background:var(--ok-bg);color:var(--ok)}
+.st.saved{background:var(--soft);color:var(--accent)}
+.st.edit{background:var(--warn-bg);color:var(--warn)}
+.msgbody{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.5;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical;min-height:11em}
+textarea.short{min-height:6em}
+.toks{display:flex;flex-wrap:wrap;gap:4px;font-size:12px}
+.t{font-family:var(--mono);background:var(--tok-bg);color:var(--tok-fg);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.t.miss{background:var(--bad-bg);color:var(--bad)}
+.errs{font-size:13px;color:var(--bad);display:flex;flex-direction:column;gap:2px}
+.warns{font-size:13px;color:var(--warn);display:flex;flex-direction:column;gap:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:14px;font-weight:700;border-radius:6px;padding:9px 16px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-height:40px}
+:root[data-theme="dark"] button.primary{color:#0b1a2b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary{color:#0b1a2b}}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.fixed{background:var(--soft);border-radius:6px;padding:12px 14px}
+.fixed ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.fixed li::marker{color:var(--accent)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media (max-width:640px){.days{grid-template-columns:repeat(3,1fr)}}
+.day{background:var(--bg);border-radius:5px;padding:6px 4px;text-align:center;font-size:13px}
+.day b{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.how{display:flex;flex-wrap:wrap;gap:8px}
+.how a{color:var(--accent);font-weight:600}
+.comp{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.comp .src{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.save-note{font-size:13px}
+.live-line{font-size:13px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <div class="draft"><b>Draft for Ryan.</b> Sample data. Ben does not see this yet.</div>
+
+  <header>
+    <div class="eyebrow">Ben Conte · Sourcing</div>
+    <h1>Your morning</h1>
+    <p>Who to call or email today, your 25 builders, and your own messages.</p>
+  </header>
+
+  <nav aria-label="Sections">
+    <a href="#today">Today</a><a href="#hand">My hand</a><a href="#messages">My messages</a><a href="#comps">Comparables</a><a href="#how">How the loop works</a>
+  </nav>
+
+  <section class="card" id="today">
+    <h2>Today</h2>
+    <div class="sample" id="today-sample"><span class="tag">Sample</span> until the first hand is dealt. Shown: your Loop builders on day 1 (Mon 2026-11-30), from the 2026-11-28 Call List.</div>
+    <h3>Due today</h3>
+    <ul class="list" id="due"></ul>
+    <h3>Overdue</h3>
+    <ul class="list" id="over"></ul>
+    <h3>Callbacks due</h3>
+    <ul class="list" id="cbs"></ul>
+    <p class="muted" id="ctl-note">Control builders: work them the way you normally would, and log every touch.</p>
+  </section>
+
+  <section class="card" id="hand">
+    <h2>My hand</h2>
+    <div class="sample" id="hand-sample"><span class="tag">Sample</span> The 2026-11-28 Call List gives 10 builders in this sample. A full hand is 25. Odd positions are Loop, even are Control.</div>
+    <div class="hand" id="handlist"></div>
+  </section>
+
+  <section class="card" id="messages">
+    <h2>My messages</h2>
+    <p class="muted">These start as the defaults. Edit the wording, keep the tokens, then Save. Nothing is ever sent for you: you read each one and send it from HubSpot.</p>
+    <p class="save-note"><b>Saved changes go into your HubSpot sequence the next morning (after Ron turns on permissions).</b></p>
+    <p class="live-line" id="live-line"></p>
+    <div id="msgs"></div>
+    <div class="btns">
+      <button class="primary" id="save" type="button">Save my messages</button>
+      <span id="savemsg" class="muted" role="status" aria-live="polite"></span>
+    </div>
+    <div class="fixed">
+      <b>Fixed for every rep</b>
+      <ul>
+        <li>The 6 steps and their days: call day 1, email 1 day 3, call day 6, email 2 day 8, call day 11, email 3 day 14.</li>
+        <li>The project and filing tokens stay in every email, so each touch names the builder's own filing.</li>
+        <li>The "$3Bn" tagline stays in Email 1 and appears nowhere else.</li>
+        <li>A comparable must be a real Avenue One deal. Never invent one. If there is no real match, delete that sentence.</li>
+        <li>No rate or term promises.</li>
+      </ul>
+        <div class="days" aria-label="Loop steps" style="margin:10px 0 0">
+          <div class="day"><b>Day 1</b>Call</div><div class="day"><b>Day 3</b>Email 1</div><div class="day"><b>Day 6</b>Call</div>
+          <div class="day"><b>Day 8</b>Email 2</div><div class="day"><b>Day 11</b>Call</div><div class="day"><b>Day 14</b>Email 3</div>
+        </div>
+    </div>
+  </section>
+
+  <section class="card" id="comps">
+    <h2>Comparable suggestions</h2>
+    <p class="muted" id="comp-empty">Suggested comparable deals appear here per builder.</p>
+    <div class="sample" id="comp-sample"><span class="tag">Sample</span> Real Avenue One deals matched to your sample builders (HubSpot Builder Deal Pipeline). Paste one into Email 1 only when it is a fair match.</div>
+    <div id="complist" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+
+  <section class="card" id="how">
+    <h2>How the loop works</h2>
+    <p>Six touches in 15 business days, at least 3 of them calls, every touch logged the same day. Days 15 to 20 are a reply window.</p>
+    <div class="how">
+      <a href="https://claude.ai/artifact/P3kByiFnYRdfVLvrgdVuym" target="_blank" rel="noopener">The Loop</a>
+      <a href="https://claude.ai/artifact/79eJhp6utDWzT6EJMtpGZ7" target="_blank" rel="noopener">The map</a>
+    </div>
+  </section>
+</div>
+
+<script>
+const SAMPLE = {"hand": [{"pos": 1, "builder": "Robuck Homes", "project": "Gardenlight City Place Sec 2", "type": "plan filed", "lots": "51", "metro": "Houston / Harris", "days": 54, "filed": "2026-10-05", "arm": "loop", "lastTouch": "2026-06-10", "flag": "lost a deal before (disposition: Lost deal): ask why; known builder: 4 - Engaged; Elementix entity not found; 3 qualifying plats on the sheet"}, {"pos": 2, "builder": "McVaugh Custom Homes", "project": "Royal Oaks Landing", "type": "plat recorded", "lots": "10", "metro": "Houston / Harris", "days": 122, "filed": "2026-07-29", "arm": "control", "lastTouch": null, "flag": "new name (create in HubSpot)"}, {"pos": 3, "builder": "Stoneworks", "project": "Walthall Manors", "type": "plan filed", "lots": "12", "metro": "Houston / Harris", "days": 126, "filed": "2026-07-25", "arm": "loop", "lastTouch": "2026-11-16", "flag": "known builder: 6 - Customer; open deal: Stoneworks_718Curtin_HOU (stage 1387982883); Elementix entity not found"}, {"pos": 4, "builder": "Hopper Communities", "project": "Mountain Park Village", "type": "plan filed", "lots": "14", "metro": "Charlotte / Mecklenburg", "days": 131, "filed": "2026-07-20", "arm": "control", "lastTouch": "2026-05-08", "flag": "9 qualifying plats on the sheet, most of any Charlotte builder on this list"}, {"pos": 5, "builder": "Four Corners of Charlotte", "project": "LONG CREEK", "type": "plat recorded", "lots": "53", "metro": "Charlotte / Mecklenburg", "days": 108, "filed": "2026-08-12", "arm": "loop", "lastTouch": "2025-07-29", "flag": ""}, {"pos": 6, "builder": "City Choice Homes", "project": "Tanglewood Manor", "type": "plan filed", "lots": "55", "metro": "Houston / Harris", "days": 295, "filed": "2026-02-06", "arm": "control", "lastTouch": "2026-11-24", "flag": "lost a deal before (disposition: Lost deal): ask why; known builder: 5 - Pipeline; Elementix entity not found; 4 qualifying plats on the sheet, most of any Houston builder on this list"}, {"pos": 7, "builder": "Gracepoint Homes", "project": "Kresston", "type": "plat recorded", "lots": "24", "metro": "Houston / Montgomery", "days": 327, "filed": "2026-01-05", "arm": "loop", "lastTouch": "2026-04-01", "flag": "building one loan at a time: 1 of 24 lots financed (Citizens State Bank, Frost Bank, The MINT National Bank); bank line in metro: 2026-07-29 Frost Bank $6,000,000 Montgomery: ask about the line"}, {"pos": 8, "builder": "Homes by Christopher", "project": "Stonecrest Meadows", "type": "plat recorded", "lots": "24", "metro": "Charlotte / York", "days": 347, "filed": "2025-12-16", "arm": "control", "lastTouch": null, "flag": "building one loan at a time: 4 of 24 lots financed (ARTHUR STATE BANK, Bank of York)"}, {"pos": 9, "builder": "DSLD Homes", "project": "Aldeana", "type": "plat recorded", "lots": "36", "metro": "Houston / Brazoria", "days": 513, "filed": "2025-07-03", "arm": "loop", "lastTouch": "2026-10-28", "flag": "lost a deal before (disposition: Lost deal): ask why; known builder: 4 - Engaged"}, {"pos": 10, "builder": "First America Homes", "project": "Granger Pines", "type": "plat recorded", "lots": "50", "metro": "Houston / Montgomery", "days": 436, "filed": "2025-09-18", "arm": "control", "lastTouch": "2026-04-02", "flag": "DQ in HubSpot (Not a target / disqualified): confirm the status with the rep"}], "comps": [{"builder": "Robuck Homes", "project": "Gardenlight City Place Sec 2", "items": []}, {"builder": "McVaugh Custom Homes", "project": "Royal Oaks Landing", "items": [{"sentence": "We recently got terms in front of a builder on a project similar to yours: a 6-lot finished-lot townhome project in Houston, terms issued this summer.", "source": "HubSpot deal 64175211884, Builder Deal Pipeline, Clear to Close entered 2026-08-27 (pull: loi-deals-pull.tsv)", "flags": "later lost (reached LOI Issued)"}, {"sentence": "We recently got terms in front of a builder on a project similar to yours: a 4-lot finished-lot single-family project in Houston, terms issued in February.", "source": "HubSpot deal 55389445700, Builder Deal Pipeline, Document Gathering entered 2026-02-04 (pull: loi-deals-pull.tsv)", "flags": "later lost (reached LOI Issued); lot count from Unit Count"}]}, {"builder": "Stoneworks", "project": "Walthall Manors", "items": []}, {"builder": "Hopper Communities", "project": "Mountain Park Village", "items": []}, {"builder": "Four Corners of Charlotte", "project": "LONG CREEK", "items": [{"sentence": "We recently got terms in front of a builder on a project similar to yours: a 91-lot finished-lot townhome project in Raleigh, terms issued this summer.", "source": "HubSpot deal 61633480028, Builder Deal Pipeline, LOI Issued entered 2026-08-13 (pull: loi-deals-pull.tsv)", "flags": "now on HOLD; lot count from Unit Count"}, {"sentence": "We recently got terms in front of a builder on a project similar to yours: a 45-lot finished-lot townhome project in Charlotte, terms issued in fall 2025.", "source": "HubSpot deal 44789052499, Builder Deal Pipeline, LOI Issued entered 2025-09-29 (pull: loi-deals-pull.tsv)", "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)"}]}, {"builder": "City Choice Homes", "project": "Tanglewood Manor", "items": []}, {"builder": "Gracepoint Homes", "project": "Kresston", "items": [{"sentence": "We just structured a deal with a project similar to yours: a 37-lot finished-lot single-family project in Houston, terms issued this summer.", "source": "HubSpot deal 63513982495, Builder Deal Pipeline, Funded - Closed entered 2026-08-19 (pull: loi-deals-pull.tsv)", "flags": "lot count from Unit Count"}, {"sentence": "We recently got terms in front of a builder on a project similar to yours: a 40-lot finished-lot single-family project in Houston, terms issued in fall 2025.", "source": "HubSpot deal 44206847672, Builder Deal Pipeline, LOI Issued entered 2025-10-16 (pull: loi-deals-pull.tsv)", "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)"}]}, {"builder": "Homes by Christopher", "project": "Stonecrest Meadows", "items": [{"sentence": "We recently got terms in front of a builder on a project similar to yours: a 45-lot finished-lot townhome project in Charlotte, terms issued in fall 2025.", "source": "HubSpot deal 44789052499, Builder Deal Pipeline, LOI Issued entered 2025-09-29 (pull: loi-deals-pull.tsv)", "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)"}, {"sentence": "We recently got terms in front of a builder on a project similar to yours: a 13-lot finished-lot single-family project in Raleigh, terms issued in March.", "source": "HubSpot deal 43157168303, Builder Deal Pipeline, Underwriting entered 2026-03-09 (pull: loi-deals-pull.tsv)", "flags": "later lost (reached LOI Issued); lot count from Unit Count"}]}, {"builder": "DSLD Homes", "project": "Aldeana", "items": [{"sentence": "We just structured a deal with a project similar to yours: a 37-lot finished-lot single-family project in Houston, terms issued this summer.", "source": "HubSpot deal 63513982495, Builder Deal Pipeline, Funded - Closed entered 2026-08-19 (pull: loi-deals-pull.tsv)", "flags": "lot count from Unit Count"}, {"sentence": "We recently got terms in front of a builder on a project similar to yours: a 40-lot finished-lot single-family project in Houston, terms issued in fall 2025.", "source": "HubSpot deal 44206847672, Builder Deal Pipeline, LOI Issued entered 2025-10-16 (pull: loi-deals-pull.tsv)", "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)"}]}, {"builder": "First America Homes", "project": "Granger Pines", "items": [{"sentence": "We just structured a deal with a project similar to yours: a 37-lot finished-lot single-family project in Houston, terms issued this summer.", "source": "HubSpot deal 63513982495, Builder Deal Pipeline, Funded - Closed entered 2026-08-19 (pull: loi-deals-pull.tsv)", "flags": "lot count from Unit Count"}, {"sentence": "We recently got terms in front of a builder on a project similar to yours: a 40-lot finished-lot single-family project in Houston, terms issued in fall 2025.", "source": "HubSpot deal 44206847672, Builder Deal Pipeline, LOI Issued entered 2025-10-16 (pull: loi-deals-pull.tsv)", "flags": "later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)"}]}]};
+const REP = "ben";
+const KEYS = [
+  {k:"e1a", title:"Email 1A: finished lots (plat recorded)", when:"Day 3", short:false},
+  {k:"e1b", title:"Email 1B: land development (plan filed)", when:"Day 3", short:false},
+  {k:"e2", title:"Email 2", when:"Day 8", short:false},
+  {k:"e3", title:"Email 3", when:"Day 14", short:false},
+  {k:"vm", title:"Voicemail line", when:"After a call that reaches voicemail", short:true}
+];
+const SUBJ = {e1a:"{{company.project_name}}", e1b:"{{company.project_name}}", e2:"A note on {{company.project_name}}", e3:"Leaving the door open on {{company.project_name}}"};
+const CMP = "[Rep: one real Avenue One deal like theirs, and what's similar: lots, market, product. No real match? Delete this sentence.]";
+const DEFAULTS = {
+e1a:"Hi {{contact.firstname}},\n\nI noticed the {{company.filing_to_mention}} for {{company.project_name}}. Congrats. We just structured a deal with a project similar to yours: "+CMP+"\n\nAvenue One has originated over $3Bn of assets. We connect regional and local homebuilders directly with the institutional capital behind the lenders you know.\n\nWorth a quick call to compare notes on how you're funding the homes?\n\nThanks,\n{{sender.firstname}}",
+e1b:"Hi {{contact.firstname}},\n\nAs you develop {{company.project_name}}, we just structured a deal with a project similar to yours: "+CMP+"\n\nAvenue One has originated over $3Bn of assets. We connect regional and local homebuilders directly with the institutional capital behind the lenders you know.\n\nWorth a quick call to compare notes on how you're funding the roads, utilities and homes?\n\nThanks,\n{{sender.firstname}}",
+e2:"Hi {{contact.firstname}},\n\nI called again this week about {{company.project_name}}. With the {{company.filing_to_mention}}, I imagine the next few months are busy.\n\nIf it would help to talk through how the financing could come together, I'm glad to make that easy. Who on your side usually handles that conversation?\n\nThanks,\n{{sender.firstname}}",
+e3:"Hi {{contact.firstname}},\n\nI've reached out a few times about {{company.project_name}} and don't want to crowd your inbox, so this is my last note for now.\n\nIf financing for it ever comes up, I'd be glad to help. And if there's a better time, or a better person to talk to, just tell me and I'll work around you.\n\nAll the best with it,\n{{sender.firstname}}",
+vm:"Hi {{contact.firstname}}, it's {{sender.firstname}} from Avenue One, calling about {{company.project_name}}. I'll send a short note so you can reply whenever suits you. Thanks."
+};
+const REQUIRED = {e1a:["{{contact.firstname}}","{{company.project_name}}","{{company.filing_to_mention}}","{{sender.firstname}}"],
+  e1b:["{{contact.firstname}}","{{company.project_name}}","{{sender.firstname}}"],
+  e2:["{{contact.firstname}}","{{company.project_name}}","{{company.filing_to_mention}}","{{sender.firstname}}"],
+  e3:["{{contact.firstname}}","{{company.project_name}}","{{sender.firstname}}"],
+  vm:["{{contact.firstname}}","{{company.project_name}}","{{sender.firstname}}"]};
+const ALLTOK = ["{{contact.firstname}}","{{company.project_name}}","{{company.filing_to_mention}}","{{sender.firstname}}"];
+
+const st = {saved:{...DEFAULTS}, drafts:{...DEFAULTS}, live:{...DEFAULTS}, liveIsDefault:true, liveAsOf:null, db:null, rev:0, savedAt:null};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STEPS = ["Day 1 call","Day 3 email 1","Day 6 call","Day 8 email 2","Day 11 call","Day 14 email 3"];
+
+/* ---------- Today, hand, comparables (sample until the daily run writes real docs) ---------- */
+function emailKind(r){ return r.type === "plat recorded" ? "1A" : "1B"; }
+function filingText(r){ return (r.type === "plat recorded" ? "plat recorded " : "plan filed ") + r.filed + " (" + r.days + " days ago)"; }
+function renderToday(doc){
+  const sample = !doc || doc.sample !== false;
+  $("today-sample").hidden = !sample;
+  $("ctl-note").hidden = false;
+  let due, over, cbs;
+  if (doc && doc.sample === false){ due = doc.due||[]; over = doc.overdue||[]; cbs = doc.callbacks||[]; }
+  else {
+    due = SAMPLE.hand.filter(r=>r.arm==="loop").map(r=>({kind:"call", builder:r.builder, project:r.project, filing:filingText(r), step:"Step 1 of 6: Day 1 call"}));
+    over = [{kind:"email", builder:"Example Builder", project:"Example Project", filing:"plat recorded (example)", step:"Step 2 of 6: Day 3 email 1 (1A), 2 days late", example:true}];
+    cbs = [{builder:"Example Builder", project:"Example Project", note:"Said \"call me after the 15th\" (example)", due:"today", example:true}];
+  }
+  fillList($("due"), due, false);
+  fillList($("over"), over, true);
+  const c = $("cbs"); c.innerHTML = "";
+  if (!cbs.length) c.innerHTML = '<li class="muted">No callbacks today.</li>';
+  cbs.forEach(x=>{ const li=document.createElement("li"); li.className="row";
+    li.innerHTML = '<span class="pill cb">Callback</span><div class="main"><b>'+esc(x.builder)+'</b> '+(x.example?'<span class="tag">Example</span>':'')+'<div class="sub">'+esc(x.project||"")+' · '+esc(x.note||"")+'</div></div>'; c.appendChild(li); });
+}
+function fillList(ul, items, isOver){
+  ul.innerHTML = "";
+  if (!items.length){ ul.innerHTML = '<li class="muted">Nothing '+(isOver?"overdue":"due")+'.</li>'; return; }
+  items.forEach(x=>{ const li=document.createElement("li"); li.className="row";
+    li.innerHTML = '<span class="pill '+(isOver?"over":(x.kind==="email"?"email":""))+'">'+(isOver?"Overdue ":"")+esc(x.kind==="email"?"Email":"Call")+'</span>'+
+      '<div class="main"><b>'+esc(x.builder)+'</b> '+(x.example?'<span class="tag">Example</span>':'')+'<div class="sub">'+esc(x.project)+' · '+esc(x.filing)+'</div><div class="sub">'+esc(x.step)+'</div></div>'; ul.appendChild(li); });
+}
+function renderHand(doc){
+  const rows = (doc && doc.sample===false) ? doc.rows : SAMPLE.hand;
+  $("hand-sample").hidden = !(doc==null || doc.sample!==false);
+  const box = $("handlist"); box.innerHTML = "";
+  rows.forEach(r=>{
+    const el = document.createElement("div"); el.className="h";
+    const step = r.step || (r.arm==="loop" ? "Not started. Next: Day 1 call" : "Not started (Control)");
+    const last = r.lastTouch ? r.lastTouch + " (HubSpot)" : "not logged";
+    el.innerHTML = '<div class="top"><b>'+esc(r.builder)+'</b><span class="pill '+(r.arm==="loop"?"":"ctl")+'">'+(r.arm==="loop"?"Loop":"Control")+'</span></div>'+
+      '<div class="sub">'+esc(r.project)+' · '+esc(r.metro)+'</div>'+
+      '<dl><dt>Filing</dt><dd>'+esc(filingText(r))+', '+esc(r.lots)+' lots</dd><dt>Step reached</dt><dd>'+esc(step)+'</dd><dt>Last touch</dt><dd>'+esc(last)+'</dd><dt>Outcome</dt><dd>'+esc(r.outcome||"none yet")+'</dd></dl>';
+    box.appendChild(el);
+  });
+}
+function renderComps(doc){
+  const rows = (doc && doc.sample===false) ? doc.rows : SAMPLE.comps;
+  $("comp-sample").hidden = !(doc==null || doc.sample!==false);
+  $("comp-empty").hidden = !!(rows && rows.length);
+  const box = $("complist"); box.innerHTML = "";
+  (rows||[]).forEach(r=>{
+    const el = document.createElement("div"); el.className="comp";
+    let h = '<b>'+esc(r.builder)+'</b><div class="sub">'+esc(r.project)+'</div>';
+    if (!r.items.length) h += '<div class="muted">No real match. Delete the comparable sentence in Email 1.</div>';
+    r.items.forEach(i=>{ h += '<div>'+esc(i.sentence)+'</div><div class="src">'+esc(i.source)+(i.flags?' · '+esc(i.flags):'')+'</div>'; });
+    el.innerHTML = h; box.appendChild(el);
+  });
+}
+
+/* ---------- Messages ---------- */
+function tokensIn(t){ return ALLTOK.filter(k=>t.includes(k)); }
+function check(k, t){
+  const errs=[], warns=[];
+  REQUIRED[k].forEach(x=>{ if(!t.includes(x)) errs.push("Missing "+x); });
+  if ((k==="e1a"||k==="e1b") && !t.includes("$3Bn")) errs.push("Email 1 must keep the $3Bn line.");
+  if (k!=="e1a" && k!=="e1b" && t.includes("$3Bn")) errs.push("The $3Bn line belongs in Email 1 only.");
+  if (/\b\d+(\.\d+)?\s?%|\brates?\b|\bAPR\b|\bpoints\b/i.test(t)) warns.push("This looks like it mentions a rate or term. No rate or term promises.");
+  if ((k==="e1a"||k==="e1b") && t.includes("[Rep:")) warns.push("Fill in a real comparable, or delete the bracketed sentence, before you send.");
+  return {errs,warns};
+}
+function status(k){
+  if (st.drafts[k] !== st.saved[k]) return ["edit","Unsaved edits"];
+  if (st.saved[k] !== st.live[k]) return ["saved","Saved, goes live tomorrow morning"];
+  return ["live", st.liveIsDefault ? "Live: the default" : "Live"];
+}
+function buildMsgs(){
+  const box = $("msgs"); box.innerHTML = "";
+  KEYS.forEach((m,i)=>{
+    const d = document.createElement("details"); d.className="msg"; if(i===0) d.open = true; d.id="m-"+m.k;
+    d.innerHTML = '<summary><span class="sm"><span>'+esc(m.title)+'</span><span class="muted" style="font-weight:400">'+esc(m.when)+'</span><span class="st" id="st-'+m.k+'"></span></span></summary>'+
+      '<div class="msgbody">'+(SUBJ[m.k]?'<div class="muted">Subject: <span class="t">'+esc(SUBJ[m.k])+'</span></div>':'')+
+      '<textarea id="ta-'+m.k+'" class="'+(m.short?'short':'')+'" spellcheck="true" aria-label="'+esc(m.title)+'"></textarea>'+
+      '<div class="toks" id="tk-'+m.k+'"></div><div class="errs" id="er-'+m.k+'"></div><div class="warns" id="wr-'+m.k+'"></div>'+
+      '<div class="btns"><button type="button" class="ghost" id="rs-'+m.k+'">Reset to default</button></div></div>';
+    box.appendChild(d);
+    const ta = d.querySelector("textarea"); ta.value = st.drafts[m.k];
+    ta.addEventListener("input", ()=>{ st.drafts[m.k]=ta.value; refresh(); });
+    d.querySelector("#rs-"+m.k).addEventListener("click", ()=>{ st.drafts[m.k]=DEFAULTS[m.k]; ta.value=DEFAULTS[m.k]; refresh(); });
+  });
+  refresh();
+}
+function refresh(){
+  let bad=false, anyDirty=false;
+  KEYS.forEach(m=>{
+    const t = st.drafts[m.k], c = check(m.k,t);
+    if (c.errs.length) bad = true;
+    if (t !== st.saved[m.k]) anyDirty = true;
+    const [cls,txt] = status(m.k); const s=$("st-"+m.k); s.className="st "+cls; s.textContent=txt;
+    const present = tokensIn(t);
+    $("tk-"+m.k).innerHTML = REQUIRED[m.k].map(x=>'<span class="t'+(present.includes(x)?'':' miss')+'">'+esc(x)+'</span>').join("");
+    $("er-"+m.k).innerHTML = c.errs.map(e=>'<div>'+esc(e)+'</div>').join("");
+    $("wr-"+m.k).innerHTML = c.warns.map(e=>'<div>'+esc(e)+'</div>').join("");
+  });
+  const b=$("save"); b.disabled = !st.db || bad || !anyDirty;
+  if (!st.db) $("savemsg").textContent = "Saving is not available in this view.";
+  else if (bad) $("savemsg").textContent = "Fix the red items to save.";
+  else if (!anyDirty && !st.justSaved) $("savemsg").textContent = st.savedAt ? "Last saved "+new Date(st.savedAt).toLocaleString() : "No changes yet.";
+}
+function liveLine(){
+  $("live-line").textContent = st.liveIsDefault
+    ? "Live in your HubSpot sequence: the defaults. Nothing from this page is in HubSpot yet."
+    : "Live in your HubSpot sequence as of " + (st.liveAsOf ? new Date(st.liveAsOf).toLocaleString() : "the last morning run") + ".";
+}
+async function save(){
+  if (!st.db) return;
+  const b=$("save"); b.disabled=true; $("savemsg").textContent="Saving...";
+  try{
+    const texts = {...st.drafts};
+    const now = new Date().toISOString();
+    await st.db.doc("messages/"+REP).set({rep:"Ben Conte", ownerId:"404745642", texts, savedAt:now, rev:(st.rev||0)+1});
+    st.saved = texts; st.savedAt = now; st.rev=(st.rev||0)+1; st.justSaved=true;
+    $("savemsg").textContent = "Saved. It goes into your HubSpot sequence tomorrow morning.";
+  }catch(e){ $("savemsg").textContent = "Could not save ("+(e && e.code ? e.code : "error")+"). Your edits are still here. Try again."; }
+  refresh();
+}
+
+/* ---------- Boot ---------- */
+renderToday(null); renderHand(null); renderComps(null); buildMsgs(); liveLine();
+$("save").addEventListener("click", save);
+(async function(){
+  let db=null;
+  try{ db = await (window.claude && window.claude.use ? window.claude.use("db") : null); }catch(e){ db=null; }
+  if (!db){ refresh(); return; }
+  st.db = db; refresh();
+  const timer = setTimeout(()=>{}, 10000);
+  const sub = (path, fn)=>{ try{ db.doc(path).onSnapshot(s=>{ clearTimeout(timer); fn(s.exists ? s.data() : null); }, ()=>{}); }catch(e){} };
+  sub("messages/"+REP, d=>{
+    if (!d || !d.texts) return;
+    const clean = {...st.saved};
+    KEYS.forEach(m=>{ if (typeof d.texts[m.k]==="string") clean[m.k]=d.texts[m.k]; });
+    KEYS.forEach(m=>{ if (st.drafts[m.k]===st.saved[m.k]) { st.drafts[m.k]=clean[m.k]; const ta=$("ta-"+m.k); if(ta) ta.value=clean[m.k]; } });
+    st.saved = clean; st.rev = d.rev||0; st.savedAt = d.savedAt||null; refresh();
+  });
+  sub("live/"+REP, d=>{
+    if (d && d.texts){ const l={...DEFAULTS}; KEYS.forEach(m=>{ if(typeof d.texts[m.k]==="string") l[m.k]=d.texts[m.k]; }); st.live=l; st.liveIsDefault=false; st.liveAsOf=d.asOf||null; }
+    else { st.live={...DEFAULTS}; st.liveIsDefault=true; }
+    liveLine(); refresh();
+  });
+  sub("today/"+REP, renderToday);
+  sub("hand/"+REP, renderHand);
+  sub("comparables/"+REP, renderComps);
+})();
+</script>
