@@ -39,6 +39,7 @@ trailing week) beside its daily numbers.
 | Skip Tracing | `.claude/agents/skip-tracing.md` | right after the Call List | Contacts tab + Fixes list |
 | Outreach Prep | `.claude/agents/outreach-prep.md` | before calls start | one brief per new builder, as Gmail drafts |
 | Scoreboard | `.claude/agents/scoreboard.md` | every morning | one screen, same layout every day |
+| User Experience Lead | `.claude/agents/user-experience-lead.md` | on every user-facing change | one vocabulary, look and path across rep, manager and admin surfaces; the gate before anything user-facing ships |
 
 Ryan talks to the **GTM Strategist**. It directs the four specialists. Every approval
 and escalation from the other agents comes through it. Slash commands:
