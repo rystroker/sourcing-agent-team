@@ -102,3 +102,6 @@ Check: vocabulary (Rough, Warm, Loop step, attempt, Project submissions; no diam
 | Sales manager | 2 best (ladder per rep ties to the +5 rule). |
 | Admin (Ron) | 7 of 32 builders have no HubSpot company; shown as "No record". |
 | Systems coordination | The page cannot see HubSpot live: Opened/Logged marks are the rep's own; the morning run confirms. 3 needs per-builder step history not produced yet. |
+
+## Independent review 2026-11-28: Rep dashboard: 3 frameworks (by the GTM Strategist)
+Checked against CLAUDE.md and rules: rewards only logged calls, on-time plays and earned slots (no volume, no rankings, no points); diamond imagery appears only in "never rewards" text; rows come from the re-ranked ben-monday-plan.csv (relationship weight 0); HubSpot record links use the account 20687613 company URL built per row. Flags kept on the page: rep marks ("Opened", "Logged it") are self-reported until the morning run confirms; 7 of 32 builders have no HubSpot company; Monday's 32 day-1 calls await the staging decision. Status: reviewed, draft for Ryan.
