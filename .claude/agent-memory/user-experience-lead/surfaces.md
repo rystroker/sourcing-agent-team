@@ -30,3 +30,14 @@ Panel: New rep pass (one line says the size and how it grows); Seasoned rep pass
 Changed (same URLs; banners unchanged; explainer live, no banner): start page band ("You always have 15 builders in your Rough... a new one arrives the next morning"), explainer + loop-explainer-draft.md (slot refill + who leaves), every path (note "A new builder fills the slot next morning"), Ben's dashboard (15 numbered slots, day in loop, empty slots shown as Open slot, line "Open slots refill tomorrow morning."), Ron's checklist (next builder enrolled the next morning). Growth rule reworded: last 15 business days, every call logged, 90% of plays on time. 6-touch track unchanged. Retired wording removed everywhere (grep clean).
 Check: vocabulary pass; look unchanged; 390 and 1100px, light and dark, no overflow, no page errors; 15 slots render; no pasting; no data written; no screenshots committed.
 Panel: New rep pass; Seasoned rep pass (no extra clicks); Sales manager pass (steady flow, one rule on every page); Ron pass (wording only); Systems flag: the daily run must write `day` per row in `hand/ben`, refill vacated slots each morning, and compute the 15-business-day on-time and logged-call measure.
+
+## Gate check 2026-11-28: the rep one-pager is now six tabs (Ryan: "different tabs for each section")
+Changed: start page (same URL, source runs/2026-11-28/loop-start.html), Draft for Ryan banner kept. Tabs: The Rough, The Loop, On the call, Log it, How you're doing (sample numbers, labeled), Every path (links to map and details). Tap and arrow keys work; last tab remembered in localStorage (try/catch); print shows all tabs in order.
+Check: vocabulary pass; look unchanged; 390 and 1100px, light and dark, every tab, no overflow, no page errors (Playwright with system Chrome); approved Q1-Q3 wording copied from the explainer; no pasting; no data written; no screenshots committed.
+| Voice | Line |
+|---|---|
+| New rep | Pass: one idea per tab, action first. |
+| Seasoned rep | Pass: one tap to any section. |
+| Sales manager | Pass: How you're doing shows goals (33%, 40%, 80%) beside each number; values are sample. |
+| Admin (Ron) | Pass: nothing to paste. |
+| Systems coordination | Flag: How you're doing needs the daily run to write attempted, on-time, engagement, submissions, Capital Review and delivered per rep; "last 3 weeks" wording (Ryan) replaces "15 business days" on this page only, reconcile on the explainer and map. |
