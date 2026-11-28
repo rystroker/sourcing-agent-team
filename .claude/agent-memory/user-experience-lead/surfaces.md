@@ -79,3 +79,15 @@ Check: one card at a time, "Rule N of 13", Back/Next + arrow keys, All rules col
 
 ## Gate check 2026-11-28: HOLD reasons
 Pass: vocabulary; Loop look; 390 and 1100px, light and dark, no overflow, no page errors; chips remembered in localStorage (try/catch), nothing sent; Draft for Ryan banner; chips marked proposed; Skanda shown as known; no screenshots committed. Panel: Ryan pass (21 asks, one tap per deal, copyable summary); systems flag: static snapshot of 2026-11-28 HubSpot pull, not live; cleanup moves assumed applied.
+
+## Gate check 2026-11-28: Ben: Monday preview (draft for Ryan, not allocated)
+Surface: `runs/2026-11-28/rep-dashboard/ben-monday-preview.html` (+ `ben-monday-plan.csv`, generator `scripts/make_ben_monday_preview.py`), https://claude.ai/artifact/DGX9Qx9Hqg4PVPPbLmgx9d, private, status draft for Ryan. Static real data, no database, no HubSpot writes. Tabs: Monday plan, Warm, The Rough (deals, Corral, numbers marked "later").
+Content: 17 Warm (previous owner Ben, strict project, ranked by relationship-1.0 score) then 15 Rough (non-warm, Ben-owned 7 first, then unowned odd positions 8; Disqualified, Recycle and lifecycle 4+ non-warm skipped) = 32 calls. Last contact kind is "not on record" because HubSpot does not say reply vs meeting and the Call List holds the date only.
+Check: vocabulary (Rough, Warm, Loop step, attempt); look from the template; Playwright 390 and 1100, light and dark, three tabs, no overflow, no page errors; no pasting; no screenshots committed.
+| Voice | Line |
+|---|---|
+| New rep | Pass: one ordered list, count and "Done = every call logged with a disposition" first. |
+| Seasoned rep | Flag: 32 Day 1 calls in one day exceeds the daily cap of 1 new builder per rep; Strategist to decide staging. |
+| Sales manager | Pass: routing shown on each Rough line; footer "Proposed routing; Ryan approves the allocation." |
+| Admin (Ron) | Pass: nothing to set up or paste. |
+| Systems coordination | Flag: static snapshot of 2026-11-28; not fed by the daily run. |
