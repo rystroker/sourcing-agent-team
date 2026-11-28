@@ -7,3 +7,5 @@
 - Callback date: the date a builder asked to be called back.
 - Project submission / Deal: per CLAUDE.md Definitions.
 - Every path: the label for the map page (the index). "Rough set" replaces "hand dealt" in admin text.
+- **Attempt** (Ryan, 2026-11-28: "So a "first contact" is really a "first attempt"?"): any logged outbound call or sent email, whether or not it reached anyone; same as a touch. "First attempt" = the rep's earliest logged attempt on a builder. Never say "contacted" for an attempt.
+- **Engaged / engagement rate**: replied (inbound email on the company) or had a logged meeting; a connected call counts once calls are logged. Engagement rate = engaged builders / attempted builders.

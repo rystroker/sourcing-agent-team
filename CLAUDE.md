@@ -98,7 +98,7 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 
 ## Definitions
 
-- **Touch:** a logged call or a sent email. Bounces don't count. *Measured as:* a `CALL`
+- **Touch (also "attempt"; Ryan, 2026-11-28):** a logged call or a sent email, whether or not it reached anyone. "First attempt" is the rep's earliest one on a builder; never call it "first contact". Bounces don't count. *Measured as:* a `CALL`
   with outbound direction or an `EMAIL` with direction EMAIL and status not bounced, counted
   per logged record (HubSpot holds some duplicates on the same day; a touch-day count would
   be stricter). Texts
