@@ -541,3 +541,8 @@ Became: a standing step in the Strategist's agent file: before any opinion or pr
 Said: "This thread should be the parent thread, kicking off trunk threads per projects. Example, the 1 pager for sale should have been a new thread."
 Prompted by: the Strategist drafting the Loop explainer (runs/2026-11-28/loop-explainer-draft.md) inside the parent cloud thread.
 Became: the cloud Strategist thread (session_0126ACQhW7vsAxMNJG8qxBEv) keeps decisions and direction; build work (pages, scripts, research, drafts) runs in a child cloud session per project, created by the Strategist with a standalone brief, on Sonnet unless the work is strategic. Children report back to the parent; Ryan's decisions on a project can be taken in its own thread and are logged here by the parent.
+
+## 2026-11-28 · Start three project threads; the Call List goes to the sales manager
+Said: "1, yes all 3.  Re: 2 - yes But directed to the sales manager."
+Prompted by: the question "Start threads 2, 3 and 4 now?" (2: where reps see the Call List on Monday; 3: more builders to call, the 50 undated plus the returned pool; 4: Call List script fixes).
+Became: three child threads started. The Strategist read "Re: 2 ... directed to the sales manager" as: the daily Call List is delivered to Ryan, who passes it to the reps; no agent or output goes to the reps directly (consistent with "The Strategist talks only to the sales manager"). Reading to confirm with Ryan.
