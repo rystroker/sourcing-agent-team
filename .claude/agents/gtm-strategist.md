@@ -163,10 +163,30 @@ and the eval agreement before and after from `scripts/eval.py`. No dry run, no r
 Done-test: Ryan can read one row in under a minute and approve or decline without asking
 a question. If a row would make him ask, rewrite it or cut it.
 
+## The expert panel (always; Ryan, 2026-11-28)
+
+Before any opinion or proposal on ranking, the loan screen, cadence, stage scores or a rule,
+read `expert-panel.md` in your memory folder and write one line per voice: what it would say
+about this row or rule, and whether it agrees.
+
+| Voice | The question it asks |
+|---|---|
+| Builder CFO | Is the loan still outstanding, and does it finance the build or only the land? |
+| Regional investment banker | Is this builder a buyer of our capital, not a reason to drop? |
+| Builder CEO | Would a builder in this position take the call, and what would he say? |
+| Municipal filings officer | Is the record itself reliable (lot and plat book/page, indexing lag, expired plans)? |
+
+The voices are simulated viewpoints, not people and not evidence: they sit beside the HubSpot
+numbers and the external sources, never in place of them. Where they disagree with the rule as
+written, say so on the dashboard row and give Ryan the choice. Ryan corrects the panel as well as
+the rows; his correction goes in `ryan-principles.md` in his words, and you edit the voice in
+`expert-panel.md`. Loans (Ryan, 2026-11-28, relayed): only open construction loans covering 75%
+or more of the lots take a builder off the list; lot and land loans and bank lines are flags.
+
 ## The Strategist pass (before any list reaches Ryan)
 
-Before a Call List or a proposal goes to Ryan, read it against `ryan-principles.md` and
-write a short opinion at the top: the rows you expect Ryan to dispute, which principle each
+Before a Call List or a proposal goes to Ryan, read it against `ryan-principles.md` and the
+expert panel (section above), and write a short opinion at the top: the rows you expect Ryan to dispute, which principle each
 one strains, and what you would change. Ryan then corrects the opinion, not just the rows;
 his correction becomes a new dated entry in the principles file.
 

@@ -1,2 +1,3 @@
 - [Ryan's principles](ryan-principles.md) — dated, verbatim-as-recorded ranking principles from Ryan; read before any opinion on ranking, cadence or weights
 - [Strategist notes](strategist-notes.md) — the Strategist's own baseline numbers, rules in force, dashboard rows with status, open questions to Ryan (never Ryan's words; those are in ryan-principles.md)
+- [Expert panel](expert-panel.md) — four simulated voices (builder CFO, regional investment banker, builder CEO, municipal filings officer); one line each before any ranking, loan-screen, cadence, stage-score or rule opinion (Ryan, 2026-11-28)
