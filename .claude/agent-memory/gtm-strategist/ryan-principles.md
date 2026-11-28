@@ -769,3 +769,8 @@ Became: the cleanup assigns no new owner except Hubler's 9 deals (and each deal'
 Said: "I think i'm able to change ownership via my HubSpot permisisons.  can you check?" then "1"
 Prompted by: "May I make one change as the test? (Stanley Martin deal owner, Chris to Ben)".
 Became: the test worked: the StanleyMartin_Darlington_ATL deal owner changed from Christopher Hubler to Ben Conte through Ryan's HubSpot access (read back and logged in runs/2026-11-28/hubspot-writes/log.md). Ryan's access can change deal owners, at least on a departed rep's deal. Ground rule 2 is unchanged until Ryan says otherwise: any further HubSpot write needs his yes.
+
+## 2026-11-28 · Hubler's deals moved to Ben through Ryan's access
+Said: "1 then let's look closer at the next proposed steps" (after an interrupted "2")
+Prompted by: "May I apply the rest of Hubler's deals the same way? 1 the Hubler moves only (recommended); 2 the whole cleanup through your access; 3 Ron does the rest."
+Became: 8 deals and 8 companies moved from Christopher Hubler to Ben Conte through Ryan's HubSpot access, each read back; Chris now owns 0 open Builder Deal Pipeline deals (log: runs/2026-11-28/hubspot-writes/log.md). The rest of the cleanup is not applied; Ryan wants to look closer at the next proposed steps first.
