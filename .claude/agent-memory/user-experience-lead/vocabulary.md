@@ -6,3 +6,4 @@
 - Reply window: business days 15-20.
 - Callback date: the date a builder asked to be called back.
 - Project submission / Deal: per CLAUDE.md Definitions.
+- Every path: the label for the map page (the index). "Rough set" replaces "hand dealt" in admin text.

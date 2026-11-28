@@ -1,16 +1,16 @@
 # The Loop: how we work builders, starting Monday
 
-DRAFT for Ryan. One thing still needs his yes: call logging (every call logged with a disposition). Call-note questions approved 2026-11-28. Updated 2026-11-28 for Loop Option A. Content only; the designed page is built after Ryan approves.
+DRAFT for Ryan. One thing still needs his yes: call logging (every call logged with a disposition). Call-note questions approved 2026-11-28. Updated 2026-11-28 for Loop Option A. [Start page](https://claude.ai/artifact/22z3hY2dA6NEjmNj8jDfwV) comes first. Content only; the designed page is built after Ryan approves.
 Sources: dashboard rows B, B2, E (runs/2026-11-27/dashboard.md); ryan-principles.md 2026-11-28; reply-rate-by-touches.md.
 
-**In one line:** every builder you're dealt gets worked to a finish in 15 business days (3 weeks), and every touch gets logged.
+**In one line:** every builder in your Rough gets worked to a finish in 15 business days (3 weeks), and every touch gets logged.
 
 Your HubSpot task queue tells you who to call or email each day.
 
-## Your hand
-- You get **25 builders** per loop. They're on the Call List with your name.
+## Your Rough
+- Your Rough is **25 builders**. They're on the Call List with your name. Find your diamonds.
 - Each builder is marked **Loop** or **Control**. We're testing whether the loop beats how we work today.
-- No new hand until this one is finished and logged.
+- No new Rough until this one is finished and logged.
 
 ## Loop builders: 6 touches in 15 business days
 - At least **3 are phone calls**. The rest are emails.

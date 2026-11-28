@@ -56,7 +56,7 @@ p{margin:0}
 .h .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .h .top b{overflow-wrap:anywhere}
 .h dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0 0;font-size:13px}
-.h dt{color:var(--muted)} .h dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.h .why{font-size:13px;margin-top:2px} .h dt{color:var(--muted)} .h dd{margin:0;min-width:0;overflow-wrap:anywhere}
 details.msg{border:1px solid var(--line);border-radius:6px}
 details.msg>summary{cursor:pointer;padding:10px 12px;display:grid;grid-template-columns:1em 1fr;gap:0 8px;align-items:start;font-weight:700;list-style:none}
 .sm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-width:0}
@@ -107,12 +107,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </header>
 
   <nav aria-label="Sections">
-    <a href="#today">Today</a><a href="#hand">My hand</a><a href="#messages">My messages</a><a href="#comps">Comparables</a><a href="#how">How the loop works</a>
+    <a href="#today">Today</a><a href="#hand">My Rough</a><a href="#messages">My messages</a><a href="#comps">Comparables</a><a href="#how">How the loop works</a>
   </nav>
 
   <section class="card" id="today">
     <h2>Today</h2>
-    <div class="sample" id="today-sample"><span class="tag">Sample</span> until the first hand is dealt. Shown: your Loop builders on day 1 (Mon 2026-11-30), from the 2026-11-28 Call List.</div>
+    <div class="sample" id="today-sample"><span class="tag">Sample</span> until the first Rough is set. Shown: your Loop builders on day 1 (Mon 2026-11-30), from the 2026-11-28 Call List.</div>
     <h3>Due today</h3>
     <ul class="list" id="due"></ul>
     <h3>Overdue</h3>
@@ -123,8 +123,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </section>
 
   <section class="card" id="hand">
-    <h2>My hand</h2>
-    <div class="sample" id="hand-sample"><span class="tag">Sample</span> The 2026-11-28 Call List gives 10 builders in this sample. A full hand is 25. Odd positions are Loop, even are Control.</div>
+    <h2>My Rough</h2>
+    <div class="sample" id="hand-sample"><span class="tag">Sample</span> The 2026-11-28 Call List gives 10 builders in this sample. A full Rough is 25. Find your diamonds. Odd positions are Loop, even are Control.</div>
     <div class="hand" id="handlist"></div>
   </section>
 
@@ -205,6 +205,7 @@ const STEPS = ["Day 1 call","Day 3 email 1","Day 6 call","Day 8 email 2","Day 11
 /* ---------- Today, hand, comparables (sample until the daily run writes real docs) ---------- */
 function emailKind(r){ return r.type === "plat recorded" ? "1A" : "1B"; }
 function filingText(r){ return (r.type === "plat recorded" ? "plat recorded " : "plan filed ") + r.filed + " (" + r.days + " days ago)"; }
+function whyText(r){ var p=[filingText(r)]; if(r.lots) p.push(r.lots+" lots"); if(r.noLoan===true) p.push("no construction loan on record"); return p.join(", "); }
 function renderToday(doc){
   const sample = !doc || doc.sample !== false;
   $("today-sample").hidden = !sample;
@@ -240,6 +241,7 @@ function renderHand(doc){
     const last = r.lastTouch ? r.lastTouch + " (HubSpot)" : "not logged";
     el.innerHTML = '<div class="top"><b>'+esc(r.builder)+'</b><span class="pill '+(r.arm==="loop"?"":"ctl")+'">'+(r.arm==="loop"?"Loop":"Control")+'</span></div>'+
       '<div class="sub">'+esc(r.project)+' · '+esc(r.metro)+'</div>'+
+      '<div class="why"><b>Why it\'s a diamond:</b> '+esc(whyText(r))+'</div>'+
       '<dl><dt>Filing</dt><dd>'+esc(filingText(r))+', '+esc(r.lots)+' lots</dd><dt>Step reached</dt><dd>'+esc(step)+'</dd><dt>Last touch</dt><dd>'+esc(last)+'</dd><dt>Outcome</dt><dd>'+esc(r.outcome||"none yet")+'</dd></dl>';
     box.appendChild(el);
   });

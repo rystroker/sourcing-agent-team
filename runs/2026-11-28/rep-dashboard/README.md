@@ -1,6 +1,6 @@
 # Rep dashboard (Ben, draft)
 
-Page: https://claude.ai/artifact/SQNJN6FwPUVT3wrmFFJAsH (private, source `ben.html`). Sample data until the first hand is dealt.
+Page: https://claude.ai/artifact/SQNJN6FwPUVT3wrmFFJAsH (private, source `ben.html`). Sample data until the first Rough is set.
 
 ## How Ben's saved messages are stored
 The page uses the artifact `db` capability, not browser storage. Save writes one document, `messages/ben`:
