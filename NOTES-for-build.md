@@ -98,3 +98,36 @@ the rest is unlogged contact. The Scoreboard's newly-engaged count is unchanged 
   Files: runs/2026-11-28/hubler-blank-list.{md,csv}, hubler-engaged-to-cleanup.csv, hubler-blank-raw/. The cleanup plan
   (runs/2026-11-28/cleanup-plan.md, section 3) reached the same 89 / 265 from its own queries. The cleanup-plan session is archived,
   so this note is the hand-over.
+
+## From the expert-panel session (2026-11-28): addressed to the GTM Strategist
+Audit: `runs/2026-11-28/expert-panel-audit.md` (raw reviews in `runs/2026-11-28/panel/`). Four simulated seats (homebuilder CFO,
+regional investment banker, builder CEO, county/state filings administrator), each its own Sonnet subagent, over the six places the
+system uses public data. Nothing in `rules/`, `CLAUDE.md` or any agent file was changed; the proposals are yours to take to Ryan's
+dashboard. The top three: (1) read the loan instrument, not the amount (replaces P1's per-lot reading and P2's drop; flag, not drop);
+(2) show, don't strip, the 20 "large, little project debt" builders; (3) add a builder-vs-lot-buyer `role` and a sell-down flag.
+Two of the panel's claims were checked and not adopted (Texas unincorporated counties do show permits in the sheet; the clerk's statutes
+are from memory and marked "verify"). The recency shadow (`scripts/panel_recency_shadow.py`) moves nobody in or out of the top 16.
+
+**Suggested wording for `.claude/agents/gtm-strategist.md` (a new subsection, "Panel review of public-data proposals"):**
+
+> **Panel review of public-data proposals.** Before any proposal that changes how a rule reads public data reaches Ryan's dashboard,
+> run the four-seat panel on it. Public data means: county stage records (plats, plans, permits, deeds), recorded mortgages and
+> Elementix fields, builder identity and roll-ups (builder_entity, HubSpot name matching, the Builders-tab exclusions), skip-trace
+> sources, and recency or stage timing. Always run it for: a new drop or exclusion rule, a new use of any Elementix field, a change to
+> roll-up or matching, a new skip-trace source, and anything that would make a builder invisible. Skip it, and say so on the dashboard
+> row, for: cap, cadence or weights between components that carry no public data; wording or flag text; restoring a rule Ryan already
+> approved verbatim; a data fix Keenan or Ron already own; a repeat of a reviewed proposal with unchanged inputs within 14 days.
+> How: write one brief (the proposal, its dry run, the defining files, the matching entries in ryan-principles.md); spawn four
+> subagents on Sonnet in parallel, one per seat (homebuilder CFO, regional investment banker who finances builders, builder CEO,
+> county/state filings administrator, each simulated and each told to challenge and not to agree, one place only, about 350 words,
+> read-only, no connector calls); merge with Haiku or a script into three lines per proposal: objections by seat, where two or more
+> agree, and any conflict with ryan-principles.md or rep call outcomes. The dashboard row gets one extra line: "Panel: N of 4 agree;
+> objections: ...; conflicts: ...; skipped because: ..." The panel never applies a change and never outranks Ryan's principles or
+> logged rep outcomes: where they conflict, the principle or outcome wins and the row says so. The seats are simulated perspectives, not
+> real people, and the clerk's statutes are from memory: say "verify" on any legal claim a rule would depend on. A panel objection
+> with no data to settle it is a flag, not a block. Log tokens for each review in `usage.md` (estimate to replace after the first
+> three: 100 to 160k tokens for a single-place review, about 550k for a whole-system pass).
+
+**Also for the dashboard (one decision at a time, in this order):** (1) the loan-instrument change that replaces P1 and P2 (Suwanee
+Preserve would otherwise drop on P2; three of four seats say it should not); (2) the exclusion band, which needs Keenan to restore the
+20 builders' project rows and Ryan's yes on "no exceptions".
