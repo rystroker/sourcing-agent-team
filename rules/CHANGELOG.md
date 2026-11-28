@@ -16,3 +16,6 @@ One line per change to `rules/prioritization.json`: date, what changed, why, eva
 
 ## 2026-11-28 · The Rough starts at 15 (Ryan)
 Ryan: "I think we start even at 15 and keep the focus high." Hand size (`daily_cap.hand_per_rep_per_loop`) 25 -> 15; `new_builders_per_rep` 2.5 -> 1 (15 per 15 business days); growth rule added (`hand_growth`). No ranking effect: the size sets how many ranked builders are dealt, not their order. Eval: not labeled yet.
+
+## 2026-11-28 · The Rough is rolling (Ryan)
+Ryan: "This should be steady - why "Batching" vs giving a new builder each time they engage from their Rough list?" 15 active slots per rep; a leaving builder is replaced the next morning; growth +5 checked over the last 15 business days; split-test arm assigned per builder at entry (alternating). Replaces "a new Rough after day 15". No ranking effect. Eval: not labeled yet.

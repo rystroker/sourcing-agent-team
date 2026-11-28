@@ -677,3 +677,8 @@ Became: supersedes the 2026-11-27 rule that known builders are "never promoted a
 Said: "Remember, that we're first focusing on calling builders that we have data that they have a project worth calling about - regardless of whether they are warm or cold"
 Prompted by: the warm-first rule and the plan to give reps 10 warm builders per Rough.
 Became: the first filter for every bucket is a project worth calling about, on record (Keenan's sheet, dated). Warm vs cold only orders builders that pass it: warm with a project first, then cold with a project (the Rough). A warm builder with no such project is not dealt; it stays in the rep's Corral for relationship work. The warm re-engagement batch draws only from warm builders with a project.
+
+## 2026-11-28 · The Rough is rolling, not batched
+Said: "This should be steady - why "Batching" vs giving a new builder each time they engage from their Rough list?"
+Prompted by: "Should each rep keep 15 builders going at all times, adding a new one the next morning whenever one finishes? 1 yes (recommended); 2 all 15 at once, a new batch every 3 weeks."
+Became: rolling Rough. 15 active slots per rep; a builder that engages (moves to the Corral), is disqualified, gets a callback date or finishes its 6 touches is replaced by the next ranked builder the next morning. Growth by 5 is checked over the rep's last 15 business days. Split-test arms are set per builder at entry. "Next Rough after day 15" and "no new hand until the loop is finished" are retired. Batching had no reason beyond the original "hand" design.
