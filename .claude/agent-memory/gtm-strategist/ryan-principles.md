@@ -779,3 +779,8 @@ Became: 8 deals and 8 companies moved from Christopher Hubler to Ben Conte throu
 Said: "next move all of the lenders to Gavin"
 Prompted by: the next-steps list (owner fixes, lenders to Gavin, return to the pool, type fixes, HOLD reason field, HOLD reasons, snapshot, checks, allocation).
 Became: the 7 high-confidence lenders (Encore Finance, JWB Real Estate Capital, Romano Capital, CMG Financial, Premier Bank, Asteris Lending, Bank of America) now owned by Gavin O'Hara through Ryan's access, read back and logged. DLP Capital and Innovatus Capital Partners (medium confidence) were not moved.
+
+## 2026-11-28 · JWB back to Ben, DLP to Gavin, Innovatus stays
+Said: "Move JWB back to Ben.  Move DLP to Gavin and leave Innovatus.  what's next?"
+Prompted by: the lender moves (7 to Gavin) and the two medium-confidence lenders (DLP Capital, Innovatus).
+Became: JWB Real Estate Capital returned to Ben (Ryan treats it as not a lender for coverage); DLP Capital to Gavin; Innovatus Capital Partners left with Ben. Read back and logged. Lesson for the lender classification: a name or web evidence is not enough; Ryan's call settles it.
