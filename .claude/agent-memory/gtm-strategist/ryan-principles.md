@@ -759,3 +759,8 @@ Became: all of Christopher Hubler's open deals (9) go to Ben, and each deal's bu
 Said: "1 -"
 Prompted by: "Fix the missing HOLD reasons? 1 both: Ron adds a required HOLD reason field and the Strategist makes a one-page catch-up list grouped by owner (recommended); 2 only the list; 3 only the field."
 Became: Ron's checklist gains a required "HOLD reason" deal property (required on entering HOLD) and a single cleanup batch line; a "HOLD reasons" page lists the 21 HOLD deals without a reason, grouped by owner after the moves, with each deal's last note, for Ryan to collect reasons.
+
+## 2026-11-28 · In the cleanup, only Hubler's deals get a new owner
+Said: "Only Hubler's deals go to Ben, the rest don't need an owner until there is a reason to address them (via a project) and decide"
+Prompted by: the full cleanup list being built (kept 18, Hubler's deals to Ben, lenders to Gavin, three owner fixes, type fixes, 1,924 back to the pool, 26 warm builders with a project noted as returning at the first allocation).
+Became: the cleanup assigns no new owner except Hubler's 9 deals (and each deal's company) to Ben. Builders without a deal, including the 26 warm builders with a project, sit in the pool with no owner until a project gives a reason to address them, decided one at a time. The lender moves and the three owner-mismatch fixes are held for Ryan's confirmation.
