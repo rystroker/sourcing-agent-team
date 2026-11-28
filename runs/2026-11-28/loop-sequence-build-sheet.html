@@ -1,4 +1,4 @@
-<title>Loop Sequence Build Sheet</title>
+<title>Ron's Implementation Checklist</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
 <style>
@@ -67,17 +67,31 @@ td:first-child{font-weight:600}
 <div class="wrap">
   <div class="draft"><b>Draft for Ryan: approve, then forward to Ron.</b></div>
   <header>
-    <div class="eyebrow">For Ron Kolias · HubSpot build</div>
-    <h1>The Loop (A)</h1>
-    <p>One HubSpot sequence. <strong>6 steps, 15 business days.</strong> Reps get a task queue. No agent writes to HubSpot.</p>
+    <div class="eyebrow">For Ron Kolias · HubSpot setup</div>
+    <h1>Ron's Implementation Checklist</h1>
+    <p>Set up HubSpot once. After that, the system writes each rep's own Loop sequence from their dashboard, so <strong>nothing is ever pasted in by hand</strong>.</p>
   </header>
   <div class="grid">
+    <section class="full">
+      <h2>Checklist, in order</h2>
+      <ul class="chk">
+        <li><b>Cleanup (Sunday):</b> apply the owner change list from the cleanup runbook.</li>
+        <li><b>API access:</b> create a HubSpot app the system can use, with permission to read and write sequences, enroll contacts in sequences, and read and write company properties. Ryan stores its key as a secret in the Claude cloud environment; never paste it in a chat or a file.</li>
+        <li><b>Network (Ryan):</b> allow <code>api.hubapi.com</code> and <code>developers.hubspot.com</code> in the cloud environment's Network access.</li>
+        <li><b>Rep permissions:</b> Ben and Mike each have a Sales seat (Sales Hub Enterprise), can use and edit their own sequences, and have their own inbox connected (a sequence sends from the rep's connected email).</li>
+        <li><b>Company properties</b> (below): Loop arm, Loop start date, Project name, Filing to mention, Project stage (rep), Current lender, Homes planned next 12 months, Call outcome, Callback date.</li>
+        <li><b>Callback workflow</b> (below): a call task for the owner on the callback date.</li>
+        <li><b>Contacts:</b> load the skip tracer's results for the top 2,000 builders, no duplicates, one primary contact per builder.</li>
+        <li><b>Test with one rep first:</b> the system writes Ben's sequence and enrolls one builder; Ron confirms it looks right in HubSpot before Mike is turned on.</li>
+        <li><b>Answer the two checks</b> at the bottom of this page.</li>
+      </ul>
+    </section>
     <section class="full">
       <h2>Sequence</h2>
       <ul>
         <li>Name: <b>The Loop (A)</b>.</li>
-        <li>Ron builds one <b>default</b>: The Loop (A) plus its 3 email templates.</li>
-        <li>Each rep clones it into their own sequence and templates (e.g. "The Loop – Ben"), adjusts the wording, and saves it to their profile. The rep enrolls their own builders.</li>
+        <li>The system creates one sequence per rep (e.g. "The Loop – Ben") from the default emails, then updates it whenever the rep saves changes on their dashboard.</li>
+        <li>The system enrolls the rep's Loop builders when a hand is dealt. Ron does not build or clone sequences by hand.</li>
         <li>Fixed for every rep: the 6 steps and days, the project and filing tokens, the "$3Bn" tagline in Email 1, comparables only from real Avenue One deals, and no rate promises.</li>
       </ul>
     </section>
@@ -125,6 +139,7 @@ td:first-child{font-weight:600}
           <tr><td>Loop arm</td><td>Dropdown: Loop / Control</td><td>When the hand is dealt</td></tr>
           <tr><td>Loop start date</td><td>Date</td><td>When the hand is dealt</td></tr>
           <tr><td>Filing to mention</td><td>Single-line text</td><td>From the Call List when the hand is dealt</td></tr>
+          <tr><td>Project name</td><td>Single-line text</td><td>From the Call List when the hand is dealt</td></tr>
         </tbody>
       </table></div>
     </section>

@@ -617,3 +617,8 @@ Became: option 1, widened: Outreach Prep checks current and historic Builder Dea
 Said: "Yes let the system write sequences for each individual user.  The user will have their own dashboard (which this system will create) and Ron will approved permissioning to allow each user to adjust their own sequences"
 Prompted by: "Let the system write to HubSpot for sequences, enrollments and the Loop fields only? 1 yes, scoped to those three (recommended); 2 yes, Ryan approves each change; 3 no."
 Became: ground rule 2 in CLAUDE.md changed: agents write to HubSpot only for each rep's own Loop sequence (steps and messages from the rep's dashboard), enrolling that rep's Loop builders, and the Loop company fields the sequence reads; everything else stays on Ron's list. The system builds one dashboard per rep. Ron grants the HubSpot permissions; nothing is written before that. Strategist's reading: option 1 as scoped.
+
+## 2026-11-28 · One implementation checklist for Ron
+Said: "Add those HubSpot infrastructure needs to Ron's Implementation Checklist."
+Prompted by: the HubSpot setup the system-written sequences need (an app with sequence and company-property access, the network allowance, rep seats and connected inboxes).
+Became: the Loop build sheet (https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA, runs/2026-11-28/loop-sequence-build-sheet.html) is now "Ron's Implementation Checklist", opening with the ordered list: cleanup, API access, network (Ryan), rep permissions, company properties, callback workflow, contacts from the skip tracer, a one-rep test, the two open checks. Future HubSpot needs are added there.
