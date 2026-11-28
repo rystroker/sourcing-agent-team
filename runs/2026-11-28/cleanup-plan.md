@@ -14,15 +14,15 @@ Everything regenerates with `python3 -I scripts/cleanup_snapshot.py` from the pu
 - **Connected** = the builder's reply or a logged call with outcome Connected or Verified Contact; outgoing email, voicemail and no-answer do not count.
 - **Itani Development** stays with Ben while its two Clear to Close deals are open.
 - **The 11 open deals with no connection** are treated as not live until each is decided or closed.
-- **Christopher Hubler's builders (2026-11-28):** the ones that never engaged get a blank owner (not Ryan, not a rep). His engaged builders are not handed to a named rep; they go through the cleanup with Ben's and Mike's. Applied as: his engaged builders fall under the same keep rule (no rep connected with them, so they return, tagged `Warm: replied before`).
+- **Christopher Hubler's builders (2026-11-28):** the ones that never engaged get a blank owner (not Ryan, not a rep). His engaged builders are not handed to a named rep; they go through the cleanup with Ben's and Mike's, so they return too, tagged `Warm: engaged before`. **Engaged for the cleanup = a logged reply or meeting, OR any Builder Deal Pipeline deal, OR lifecycle stage 4 (Engaged) or later** (a deal with no logged reply is a logging gap).
 - **Only the Strategist approves an allocation, via Ryan;** no hand is dealt and no loop size is set in this cleanup.
 
 ### Still open (do not assume)
 - **The owner of Chris's 9 open deals**, including StanleyMartin_Darlington_ATL (named in the runbook). Ryan's Chris rule does not cover deal owners.
-- **Two Chris builders with a deal that never engaged** (UNIQUE PROPERTIES LLC, Holliman Capital): his rule does not cover them; they are `HOLD_RYAN_DECIDES` and keep their owner until he decides.
 - **Whether Chris's 7 builders with a live or HOLD deal and 17 with a reply or meeting in the last 90 days** should really return under the same rule; the file returns them and flags them (`OPEN_OR_HOLD_DEAL`, `CHRIS_REPLY_OR_MEETING_IN_90D`).
+- **Whether the broader definition of engaged also applies to Ben's and Mike's books.** The script applies it to every book (it moves 6 of Ben's builders, with a deal or at Pipeline, into "engaged before, now cold"); Ryan's wording was about Chris's builders.
 - **The loop size** (the Strategist sets it after the cleanup, on the dashboard).
-- **The Pool status wording** (Returned / Warm: replied before / Disqualified / Not a builder is my proposal; Ryan has not approved the labels).
+- **The Pool status wording** (Returned / Warm: engaged before / Disqualified / Not a builder is my proposal; Ryan has not approved the labels).
 Population: HubSpot companies with `company_sub_type = 'Homebuilder'` owned by Ben Conte (404745642), Michael Lipman (81820750) or Christopher Hubler (488628763).
 Window: "connected" since 2026-08-30 (90 days before 2026-11-28). Every number below comes from HubSpot; the query is under it or in the Queries section at the end.
 
@@ -43,8 +43,8 @@ Window: "connected" since 2026-08-30 (90 days before 2026-11-28). Every number b
 |---|---|---|---|---|
 | Ben Conte | 839 | **24** | **815** | 23 builders that replied to Ben since 2026-08-30 + Itani (exception) |
 | Michael Lipman | 756 | **15** | **741** | 15 builders that replied to Mike (one, Flintrock, also a spoken call 2026-09-21) |
-| Christopher Hubler | 354 | 0 | **352** (+2 held) | departed; the 2 held are not covered by Ryan's rule |
-| **Total** | **1,949** | **39** | **1,908** (+2 held) | |
+| Christopher Hubler | 354 | 0 | **354** | departed |
+| **Total** | **1,949** | **39** | **1,910** | |
 
 Names and company ids: `runs/2026-11-27/reset-keep-list.md` (unchanged) and the `KEEP` rows of the CSV. Ben logged no spoken call on his own builders in the window; Mike logged one (Q4).
 
@@ -52,37 +52,37 @@ Two Mike keeps are not builders: Google and Roofstock (CSV flag `FIX_TAG_NOT_A_B
 
 The 11 open deals with no connection are treated as not live (TASKS.md second item): 8 builders return (Watermark, Oak and Willow, Kristopher Homes, Owais, Stiles, Skanda, Stanley Martin for Ben; HDI for Mike) and Itani stays. Q7.
 
-## 2. What the 1,910 returned and held builders are
+## 2. What the 1,910 returned builders are
 
-Each returned builder is in exactly one row (first match wins: Disqualified, then replied or met, then logged-contact count). "Replied or met" = any incoming email or logged meeting on the company, ever, from anyone (Q5, Q6); "contacts" = HubSpot `num_contacted_notes` (Q8, any logged call, email or meeting). Counts check out against the 2026-11-27 research (242, 134 and 87 builders replied or met at some time; Q5+Q6).
+Each returned builder is in exactly one row (first match wins: Disqualified, then engaged, then logged-contact count). "Engaged" (Ryan, 2026-11-28) = an incoming email or logged meeting on the company, ever, from anyone (Q5, Q6), OR any Builder Deal Pipeline deal (Q7), OR lifecycle stage 4 (Engaged) or later (Q8); "contacts" = HubSpot `num_contacted_notes` (Q8, any logged call, email or meeting). Counts check out against the 2026-11-27 research (242, 134 and 87 builders replied or met at some time; Q5+Q6).
 
 | Category | Ben | Mike | Chris | Total | What it means |
 |---|---|---|---|---|---|
-| Never contacted (0 contacts) | 122 | 155 | 118 | **395** | given and never touched |
-| Started, unfinished (1 to 3), no reply | 185 | 265 | 85 | **535** | a loop that was never finished |
-| Finished, no reply (4 to 9) | 120 | 85 | 25 | **230** | a full loop, nothing back |
-| Over-worked, no reply (10+) | 54 | 22 | 1 | **77** | more effort than the cadence allows, nothing back |
-| Replied or met once, now cold | 208 | 110 | 83 | **401** | the valuable group; see below |
+| Never contacted (0 contacts) | 118 | 155 | 118 | **391** | given and never touched |
+| Started, unfinished (1 to 3), no reply | 185 | 265 | 84 | **534** | a loop that was never finished |
+| Finished, no reply (4 to 9) | 119 | 85 | 24 | **228** | a full loop, nothing back |
+| Over-worked, no reply (10+) | 53 | 22 | 1 | **76** | more effort than the cadence allows, nothing back |
+| Engaged before, now cold | 214 | 110 | 85 | **409** | the valuable group; see below |
 | Disqualified (lifecycle stage) | 126 | 104 | 42 | **272** | |
-| **Returned or held** | **815** | **741** | **354** | **1,910** (1,908 returned, 2 held) | |
+| **Returned** | **815** | **741** | **354** | **1,910** | |
 
-Of the 401 cold-replied, Chris's 83 also return (Section 3). The 318 that were Ben's and Mike's go back to the pool, aged by their last reply or meeting (today minus date): 84 within 91 to 180 days, 87 within 181 to 365, 147 older than a year. 35 of the 318 have a deal on record. Their HubSpot stage is not a guide: 222 sit at "Working", 34 at "Sales Ready", 25 at "Known" (only 34 are at Engaged, Pipeline or Customer). 23 of the 272 Disqualified builders also replied once.
+Of the 409 engaged-before, Chris's 85 are included (Section 3). Ben's and Mike's 324 go back to the pool; 318 of them engaged by a reply or meeting, aged by their last reply or meeting (today minus date): 84 within 91 to 180 days, 87 within 181 to 365, 147 older than a year; the other 6 (Ben's) are engaged by a deal or by stage (Stiles, Skanda and four more). 35 of the 318 have a deal on record. Their HubSpot stage is not a guide: 222 sit at "Working", 34 at "Sales Ready", 25 at "Known" (only 34 are at Engaged, Pipeline or Customer). 23 of the 272 Disqualified builders also engaged before.
 
-**How to handle the cold-replied 401 (318 from Ben and Mike, 83 from Chris; recommendation, not a rule change).** They are the best prospects in the pool (reply rate of cold builders is 23%; a builder that has replied once is warm). Leaving them undifferentiated would put them behind 395 never-contacted builders in the deal order by accident. Proposal:
-1. Ron tags them on the way back (a "Pool status" value `Warm: replied before`, plus the date of the last reply), so the Call List can read it. They are not a separate pool owner.
+**How to handle the engaged-before 409 (324 from Ben and Mike, 85 from Chris; recommendation, not a rule change).** They are the best prospects in the pool (reply rate of cold builders is 23%; a builder that has replied once is warm). Leaving them undifferentiated would put them behind 395 never-contacted builders in the deal order by accident. Proposal:
+1. Ron tags them on the way back (a "Pool status" value `Warm: engaged before`, plus the date of the last reply where there is one), so the Call List can read it. They are not a separate pool owner.
 2. The Strategist puts one dashboard row to Ryan: dealt in their own lane, 91 to 180 day group first (84 builders), with the call opening on the earlier reply, scored by the existing urgency-first score (relationship is already a 0.10 component of it; I propose no weight change here). The older two groups wait for the loop-size result.
 3. Nothing is dealt until Ryan approves the allocation (Section 5).
 
 Overlays on the 1,910 (flags in the CSV; none changes the action): 72 names that look like non-builders (lenders, brokers, law, banks; a keyword check, includes some real builders such as Capital Homes, so Ron or Keenan confirms, not me); 6 builders share a website domain with another in the three books (duplicate check, `SHARED_DOMAIN_DUPLICATE_CHECK`; Keenan's builder-name join, not HubSpot, is the proper duplicate test); 25 have a deal in open or HOLD status; 17 of Ben's and Mike's returned builders had a reply or logged meeting in the last 90 days that was not a reply to their owner (Q11 shows who else received replies: Ryan, Gavin and others).
 
-## 3. Christopher Hubler's book (Ryan's rule, 2026-11-28)
+## 3. Christopher Hubler's book (Ryan's rules, 2026-11-28)
 
-Ryan: "Hubler's non-engaged builders go to blank. His engaged builders need to be part of the clean up process." Chris owns 354 builders; 87 have replied or met at some time (Q5, Q6) and 30 have a deal on record (Q9); 28 are in both.
-How the file applies it:
-- **Never engaged: blank owner.** 267 builders (354 minus 87): 265 return; 2 have a deal but never engaged, which the rule does not cover, so they are held (`HOLD_RYAN_DECIDES`: UNIQUE PROPERTIES LLC, Holliman Capital) and keep their owner until Ryan decides.
-- **Engaged: through the cleanup with everyone else's.** The same keep rule applies: no rep connected with them (Chris has left), so all 87 return, 83 tagged `Warm: replied before` and 4 `Disqualified`. The earlier suggestion to name Ben and Mike for them is withdrawn. No builder goes to a named rep.
-- What that returns (all Q5, Q6, Q9, Q10): 17 replied or met in the last 90 days, 19 between 91 and 180 days ago, 13 between 181 and 365, 38 more than a year ago. 74 deals on 30 builders: 51 Lost/Dead, 16 Funded - Closed, 3 HOLD, 4 moving (1 LOI Issued, 1 Underwriting, 1 Document Gathering, 1 Capital Review); 7 builders have a deal that is not closed or lost. Where they are: 20 Texas, 14 Georgia, 10 North Carolina, 8 Tennessee, 6 Florida, 14 no state on record.
-- Replies on Chris's builders since 2026-08-30 went to Chris 209 times and to others 69 (Ben 36, Ryan 17, Gavin 15, Mike 1; Q11): Chris's own mail is now with a departed user, so the pool tag is the only trace of who replied. The 17 recent repliers and 7 live-deal builders return like the rest; they are flagged `CHRIS_REPLY_OR_MEETING_IN_90D` and `OPEN_OR_HOLD_DEAL` so Ryan can see them (an open item in the decided block).
+Ryan: "Hubler's non-engaged builders go to blank. His engaged builders need to be part of the clean up process", and a builder with a deal counts as engaged ("It doesn't make sense that never-engaged builders have a deal"). Engaged = a logged reply or meeting, or any Builder Deal Pipeline deal, or lifecycle stage 4 or later.
+Chris owns 354 builders: 87 replied or met (Q5, Q6), 2 more have a deal and no reply (Q7), none more by stage; **89 engaged, 265 never engaged**. How the file applies it:
+- **Never engaged (265): blank owner**, Pool status `Returned` (227) or `Disqualified` (38).
+- **Engaged (89): through the cleanup with everyone else's.** The same keep rule applies: no rep connected with them (Chris has left), so all return, 85 tagged `Warm: engaged before` and 4 `Disqualified`. The earlier suggestion to name Ben and Mike for them is withdrawn. No builder goes to a named rep, and nothing is held.
+- What the 89 are (Q5, Q6, Q7): 17 replied or met in the last 90 days, 19 between 91 and 180 days ago, 13 between 181 and 365, 38 more than a year ago, 2 with a deal and no logged reply. 74 deals on 30 builders: 51 Lost/Dead, 16 Funded - Closed, 3 HOLD, 4 moving (1 LOI Issued, 1 Underwriting, 1 Document Gathering, 1 Capital Review); 7 builders have a deal that is not closed or lost. Where they are: 20 Texas, 14 Georgia, 10 North Carolina, 8 Tennessee, 6 Florida, 14 no state on record.
+- Replies on Chris's builders since 2026-08-30 went to Chris 209 times and to others 69 (Ben 36, Ryan 17, Gavin 15, Mike 1; Q11): Chris's own mail is now with a departed user, so the pool tag is the only trace of who replied. The 17 recent repliers and 7 live-deal builders return like the rest, flagged `CHRIS_REPLY_OR_MEETING_IN_90D` and `OPEN_OR_HOLD_DEAL` so Ryan can see them (an open item in the decided block).
 
 **Chris is also the deal owner on 9 deals in the Builder Deal Pipeline that are not closed** (1 Capital Review, 1 LOI Issued, 1 Document Gathering, 1 Funded - Active, 5 HOLD; Q12). A departed owner on a live deal needs a new deal owner; Ryan's rule does not name one, so it is an open item and Ron's step 6 waits for it.
 
@@ -91,17 +91,17 @@ How the file applies it:
 Agents cannot write to HubSpot; this is the instruction set. Every change is the CSV, nothing else.
 
 **What a returned builder's owner is: blank (no owner). Decided by Ryan 2026-11-28.**
-- Why: 2,317 Homebuilder companies are already unowned (Q13); the returned ones join the same pool, so the Call List and any later hand read one pool. It adds no record to Ryan's name (1,908 would otherwise land on his "my companies" views and could trigger owner-assignment notifications), and it needs no extra HubSpot seat.
+- Why: 2,317 Homebuilder companies are already unowned (Q13); the returned ones join the same pool, so the Call List and any later hand read one pool. It adds no record to Ryan's name (1,910 would otherwise land on his "my companies" views and could trigger owner-assignment notifications), and it needs no extra HubSpot seat.
 - What HubSpot allows (checked 2026-11-28; the official pages give no number for the bulk-edit limit, so treat both as to be tested): the records list can be bulk-edited to a new owner; clearing an owner is reported to work from the list view but a CSV import with a blank owner is reported to either clear it or to be refused, depending on who you ask (HubSpot community threads). Ron tests five records first.
 - Alternatives considered and not chosen: Ryan as owner (floods his views), a pool user (costs a seat; none exists in the owner list I read).
-- Because blank is anonymous, Ron adds two properties so the pool is not undifferentiated: `Pool status` (dropdown: Returned, Warm: replied before, Disqualified, Not a builder; the labels are my wording, not yet approved) and `Previous owner` (text). HubSpot's property history also keeps the old owner, but a file is the rollback.
+- Because blank is anonymous, Ron adds two properties so the pool is not undifferentiated: `Pool status` (dropdown: Returned, Warm: engaged before, Disqualified, Not a builder; the labels are my wording, not yet approved) and `Previous owner` (text). HubSpot's property history also keeps the old owner, but a file is the rollback.
 
 **The file.** `cleanup-ron-list.csv`, one row per company: `company_id, name, current_owner_id, current_owner, action, pool_status, previous_owner, category, reason, flags, lifecycle_stage, logged_contacts, last_reply_or_meeting, snapshot_at, cutoff_90d`.
-Actions: `KEEP` 39 (no change), `RETURN_TO_POOL` 1,908 (clear the owner; Pool status 1,235 Returned, 401 Warm: replied before, 272 Disqualified), `HOLD_RYAN_DECIDES` 2 (Chris builders with a deal that never engaged; no change).
+Actions: `KEEP` 39 (no change) and `RETURN_TO_POOL` 1,910 (clear the owner; Pool status 1,229 Returned, 409 Warm: engaged before, 272 Disqualified).
 
 **Order of steps and the exact instructions** are in `cleanup-ron-runbook.md` (create the two properties; five-record test; apply returns in batches by previous owner and Pool status, preferred by Record ID filter and bulk edit, fallback an import; the two non-builder tags; the 9 deal owners after Ryan names them).
 **Rollback:** `cleanup-before-export.csv` (2,471 rows, verified against HubSpot's owned counts 1,015 / 999 / 457 and the contact-count sums 8,591 / 7,248 / 4,545): re-import matched on Record ID with only Company owner mapped; the owner-assigned date will show the rollback day, which is why the file carries the old one.
-**Checks:** `cleanup-checks.md`, K1 to K8, run by the Strategist after Ron reports done: Homebuilder owners (Ben 24, Mike 15, Chris 2 held), pool 4,225, 39 keeps unchanged, every returned row owner-empty with a Pool status, owned counts, Scoreboard Engaged-by-owner, Chris's open deals, rollback file.
+**Checks:** `cleanup-checks.md`, K1 to K8, run by the Strategist after Ron reports done: Homebuilder owners (Ben 24, Mike 15, Chris 0), pool 4,227, 39 keeps unchanged, every returned row owner-empty with a Pool status, owned counts, Scoreboard Engaged-by-owner, Chris's open deals, rollback file.
 
 ## 5. Date and sequence (weekend schedule, Ryan 2026-11-28)
 
