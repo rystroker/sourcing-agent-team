@@ -1,0 +1,68 @@
+# Walkthrough review: frameworks.html (Next Up, Day Sheet, Slot Board)
+
+Independent reviewer, 2026-11-28. Walkthrough as Ben Conte, Monday 2026-11-30 9:00am, HubSpot in another tab.
+Playwright, chromium, 1440x900, dsf 1. Screenshots: `/tmp/claude-0/-home-user-sourcing-agent-team/46f9640a-16a9-5aef-b30e-7ff348e665f4/scratchpad/review-*.png`
+(1 Next Up, 1b bottom, 1c card 2, 1d card 18, 1e full page, 2 Day Sheet, 2b to 2d rows, 3 Slot Board, 3b after N, 4 Compare).
+Job tested: "enable the rep to turn this outreach into a project that gets presented to capital."
+
+## Data check against `ben-callsheet.json`
+
+All 32 cards compared by script (project, filed date, lots, bucket, HubSpot id, every contact name and phone, last note date, gist and source). **No value mismatches.**
+Five read in full: Garman (1), Hopper (2), Stoneworks (3), Four Corners (20), Gracepoint (23). Problems are in how the data is presented, not in the copy:
+- **Hopper (2):** the "Decision maker" chip shows a green check for **Bart Hopper, President**, the contact the red flag directly above it says is **marked Disqualified**. The card puts Marcus Hughes first; the chip was not changed to match.
+- **Hopper (2):** "Last time" is an internal research note ("Note · Research note. Research note: ...", with the words repeated), not a touch. The VP's real ask, Aug 2025, appears only inside that note.
+- **Garman (1):** "Financing on record" names two different banks, "First National Bank in Pinckneyville" (on the project) and "First National Bank (PA)" (the $20M line). The lender chip just says "First National Bank (on record; confirm)". Also, the callsheet's own `financing_line` reads "screen says drop (0.95) ... the project already has a lender". The card softens this to a talking point and gives no reason the #1 call survived the screen. It does survive under the "construction loans only" rule, because lot loans are on 3 of 30 lots, but the card never says so.
+- **Four Corners (20):** the lender chip shows a green check (have it) for "Kiavi, Anchor", yet the financing line says "No loan on record on the project itself". It should be amber (partial). The phone shows unformatted ("+17047132602").
+- **Gracepoint (23):** matches; the office line and mobile are split correctly.
+
+## Verdict per framework
+
+All three render the same project file, so the card-level failures (must-fix 1 to 7) fail all three. Results per framework:
+
+### 1 Next Up: FAIL
+- Call 1 from the screen: the phone (tel: link) is on the card with 0 clicks to find it. Dialing takes 1 click on a softphone, or 2 (O, then Call in HubSpot) to place the call where the cadence can count it. Still to look up: why Garman is Warm (the 2025-02-13 reply or meeting is not on the card) and which First National Bank finances the site.
+- "Yes, we need money": the chips show 4 have, 1 partial and 3 to get (type, amount, timing), which makes it clear what to ask. Nothing says what to do next: no "create the New Submission deal" step, no list of deal fields.
+- Call 2: 1 click or key (L), but you first come back from the new HubSpot tab. There is no Back, no Skip and no undo. The "Up next" rows cannot be clicked. A reload resets you to card 1.
+- Must-fix specific to Next Up: add Skip (with a reason) separate from "Logged it", so an undialable card (8 of the 15 Rough) is not marked as logged. Make "Up next" clickable. Persist the position.
+
+### 2 Day Sheet: FAIL
+- Call 1: the same card is selected on load, so dialing takes 0 to 1 clicks. The lookups are the same as Next Up.
+- "Yes": same as Next Up.
+- Call 2: 1 click on the row, but **that click also opens a new HubSpot tab and takes focus**. You cannot preview a builder with the mouse without spawning a tab (only J/K previews). The tick means "opened", not "called or logged", so by the afternoon you cannot tell done from looked-at. A reload clears every tick.
+- The list shows about 9 of 32 rows at 1440x900. Rows carry no flag marker (the five "Before you call" warnings are invisible from the list) and no "no phone" marker.
+- Must-fix specific to Day Sheet: a row click selects only (opening HubSpot is a separate button or key). Add a called/logged mark kept apart from "opened". Show a flag and no-phone marker on each row.
+
+### 3 Slot Board: FAIL
+- Call 1: same card on load, 0 to 1 clicks.
+- Call 2: N then Enter. "Do this next (N)" really means "go to the next one not opened"; the label reads as if it acts on the current card.
+- The Loop pips are hard-coded: the first pip is always the "due" one (`n===0` in the code), whatever the step. The six Loop pips also appear on the 17 Warm tiles, which are not in the Loop. At load only 3 of the 15 Rough tiles are visible, so the "15 slots" idea is below the fold. The file pane scrolls (728 vs 638px), which puts the after-call fields out of sight.
+- Must-fix specific to Slot Board: drive the pips from the real step. Remove the pips from Warm tiles. Rename "Do this next" to "Next not opened".
+
+## Ranked must-fix list (most severe first)
+
+1. **The card gives no path from "yes" to a Project submission.** No step says "create the Builder Deal Pipeline record at New Submission". The deal fields to fill are not named (`requested_loan_amount`, `requested_close_date`, `product_name`, `recourse`, `number_of_units`), and nothing links to or prefills them. The package to request (site plan, sources and uses, pro forma, track record; `submission-facts.md`) is missing. The "After the call: set these 5" box asks for stage, lender, homes planned, outcome and callback, **not** amount, timing or structure, and its footnote admits those 5 fields do not exist yet. The rep is told to set fields that are not in HubSpot.
+2. **8 of the 15 Rough slots cannot be called on Monday.** Seven have no contact and no HubSpot company (skip tracing is on hold), and Risewell has two contacts with no phone. Every card still says "Day 1: call". This breaks the Rough rule (15 workable prospects) and the cadence (at least 3 logged calls); without a HubSpot company the calls cannot be logged at all. Fill those slots only with builders that have a dialable decision maker, or show them as "not yet callable" outside the 15.
+3. **The Hopper decision-maker chip contradicts its own flag.** It shows a green check for the contact marked Disqualified. Derive the chip from the first callable, non-flagged contact.
+4. **The opener is the cold Q1 for every Warm builder.** Stoneworks is a customer with 2 funded deals and a meeting on 2026-11-16. Riverway's CEO asked for terms on 2026-11-23. Both get "Congrats on [project]. I saw it moving through the county." For Warm rows, lead with the last conversation and keep Q1 for the Rough. The Q1 text itself matches the approved wording exactly.
+5. **Warm cards never say why they are warm.** The last reply or meeting (callsheet `last_contact`, e.g. Garman 2025-02-13) and the past deals are missing, and "Last time" shows only the latest outbound touch, which usually reads "no reply logged". The rep has to open HubSpot before call 1 to know the relationship. That is the "look up elsewhere" failure.
+6. **The date conflicts with the plan.** Riverway ("this is that call") and MTY are flagged as calls Ben offered for **Dec 1 or Dec 2**, yet both sit in Monday 2026-11-30's fixed order at 15 and 16. Next Up forces them on Monday. Schedule them as callbacks on the offered day.
+7. **Some "Before you call" flags need a pre-call lookup the page cannot do.** Clarity: "Confirm before you call" who builds the project. Caruso: "Agree who calls before Monday" (Mike vs Ben). Stoneworks: HOLD reason "not on record". These belong in a pre-Monday clean-up for Ryan, not in Ben's 9am order, or should sit at the bottom.
+8. **The rules on the page contradict each other on the daily cap.** Monday shows 15 new Rough builders at Day 1. `rules/prioritization.json` `daily_cap.new_builders_per_rep` is 1 (and `new_builders_per_day_team` is 5 in the same block). The page notes this as a "risk" and does not resolve it. The Strategist must set one number and the page must show it.
+9. **Every "Open in HubSpot" opens a new tab and takes focus** (`window.open(...,'_blank')`). By the afternoon that is up to 32 HubSpot tabs, and every click loses the dashboard. Reuse one named window (`window.open(url,'hubspot')`), which is what "beside HubSpot" needs.
+10. **Progress is lost.** No state survives a reload in any framework (no storage), and there is no done/called mark separate from "opened". Persist the position and marks per day in localStorage, wrapped in try/catch.
+11. **The cadence is not shown beyond "Day 1: call".** The page never shows day 3, 6, 8, 11 and 14, the 15 business days, the minimum of 3 logged calls, or the next step's date (Day 3 email on Wed 2026-12-02). The approved Email 1 template with the "$3Bn" line is not linked from the email address, which is a blank mailto. The Warm rows carry Loop steps ("Day 1: call") even though Warm builders are not in the Loop.
+12. **The labels and numbers in the outcomes strip are off.** "Engagement 25.2% (100 of 397)" is Ben's blended **reply** rate (`runs/2026-11-27/conversion.md`), not engaged/attempted by lifecycle, and the label omits "Ben" while the Capital Review gauge says it. CLAUDE.md's 23% is the pooled figure. Rename it "Ben's reply rate (cold builders)" and cite the run file. Capital Review 77% (20 of 26) vs above 80%, 10 submissions a month and the gate for +5 slots all match the rules.
+
+## Nice-to-haves (max 5)
+
+1. Say county project names in spoken form inside the opener ("LONG CREEK", "DSLC- POWELL COTTAGE COURT", "Plat 11149 (Goodnight)", "Anderson Creek , Anderson Creek Club" are read aloud as written). Drop "Are roads and utilities in yet?" for projects already building homes (e.g. Scott Felder, 10 of 24 permitted).
+2. Fix the name casing: "Eht of Texas", "Hch Santa Fe LLC", "Build Raleigh, LLC". Format the phone numbers consistently.
+3. Reclaim the top 250px (draft banner, h1, tabs, idea bar, preview bar, four gauges), which repeats on every tab. Collapse the gauges to one line during calls. The design-review notes below each workspace ("User panel", "Risks") are for reviewers, not reps.
+4. Show chip sources inline (today they are on hover only), and drop the two-line truncation on the partial chips (Hopper's and Caruso's loan-type text is cut off).
+5. Show the five dated plats with no date ("Plat recorded (date not on record)": Brookline, RiverWILD, McKinley, Classica, Peachtree) as a weaker "why now", or rank them below the dated rows.
+
+## Which framework best serves the job
+
+- **Day Sheet, with Next Up's "Logged it / next" bolted on.** The Monday list holds callbacks that are due on certain days (Riverway, MTY), rows that cannot be called and pre-call clean-ups. A rep has to see and choose across the day; Next Up's fixed tunnel forces a false "Logged it" to get past any of them.
+- It keeps the full project file on screen beside the list at the lowest build cost. The Ready for Capital chips, which are the part of the page that actually moves a call toward a submission, are equally good in every framework.
+- Slot Board's value (Loop pips per slot) depends on step history that does not exist yet, and today it draws wrong pips and puts most of the Rough below the fold. Revisit it once the Loop has two weeks of logged steps.
