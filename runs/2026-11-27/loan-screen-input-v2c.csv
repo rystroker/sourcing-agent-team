@@ -1,0 +1,7 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+P-48201-00259|Robuck Homes,3,Robuck Homes,Robuck Homes,Houston,Harris,TX,Midline Sec 14,P-48201-00259,Project (plan filed),2026-10-16,54,,,,
+P-48201-00206|Stoneworks,3,Stoneworks,Stoneworks,Houston,Harris,TX,Walthall Manors,P-48201-00206,Project (plan filed),2026-07-25,12,,,,
+P-48201-00141|City Choice Homes,3,City Choice Homes,City Choice Homes,Houston,Harris,TX,Tanglewood Manor,P-48201-00141,Project (plan filed),2026-02-06,55,,,,
+S-48039-00168|HOWARD STREET CONDOS LP,4,HOWARD STREET CONDOS LP,HOWARD STREET CONDOS LP,Houston,Brazoria,TX,Palm Point Sd,S-48039-00168,Project (subdivided),2025-12-15,10,,502 PALM POINT DR,28.9573652,-95.2811048
+S-37119-00194|Kinger Development Group (Kinger Homes),4,Kinger Development Group (Kinger Homes),Kinger Homes,Charlotte,Mecklenburg,NC,WILLIAMSON WOODS,S-37119-00194,Project (subdivided),2025-11-24,35,,,35.1488841,-80.6953925
+S-48339-00381|HCH SANTA FE LLC,4,HCH SANTA FE LLC,HCH SANTA FE LLC,Houston,Montgomery,TX,The Enclave At Spring Branch,S-48339-00381,Project (subdivided),2025-09-12,31,,"12805 NAVAL DR, CONROE TX 77306",30.2639274,-95.2729936

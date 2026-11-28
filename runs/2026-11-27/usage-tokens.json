@@ -1,0 +1,45 @@
+{
+ "entries": [
+  {
+   "agent": "gtm-strategist (Fable)",
+   "step": "reading the run folder, Strategist pass, dashboard reasoning, Ryan's note, Ron's list, scripts",
+   "tokens": "not metered",
+   "how_measured": "the session meter is not exposed to the agent; no estimate is written"
+  },
+  {
+   "agent": "research subagent haiku-A (general-purpose, haiku)",
+   "step": "external sources for and against dashboard rows A, B, E",
+   "tokens": 96579,
+   "how_measured": "subagent_tokens in the task notification"
+  },
+  {
+   "agent": "research subagent haiku-B (general-purpose, haiku)",
+   "step": "external sources for and against dashboard rows C, D",
+   "tokens": 91543,
+   "how_measured": "subagent_tokens in the task notification"
+  },
+  {
+   "agent": "Jev (TypeSafe) refute, shadow",
+   "step": "12 findings judged (scripts/refute.py; 10 on 2026-11-27, 2 for row B2 on 2026-11-28, the first 10 served from cache on the re-run)",
+   "tokens": 8014,
+   "how_measured": "input tokens reported by lib/jev_decide.py on stderr"
+  },
+  {
+   "agent": "scripts/strategist_conversion.py, strategist_status.py, strategist_dryrun.py x4, strategist_usage.py, refute.py, eval_decisions.py --seed",
+   "step": "conversion.md, status blocks, four dry runs, usage.md, refutations.csv, label seeding",
+   "tokens": 0,
+   "how_measured": "no model"
+  },
+  {
+   "agent": "builder-prioritization, scoreboard (other sessions, earlier today)",
+   "step": "call-list.md, scoreboard.md, scoreboard-engagement.md, reply-rate-by-touches.md",
+   "tokens": "not metered",
+   "how_measured": "ran in sibling sessions; their usage is not in this folder"
+  }
+ ],
+ "notes": [
+  "Skip Tracing and Outreach Prep did not run today (on hold; no deal yet), so 0 tokens.",
+  "Jev doctor at 18:59 (ok, jev-1.14.0) cost 274 input tokens, counted separately by merge_decisions.py.",
+  "2026-11-28: row B2 added after the follow-up validation; refute.py re-run (2 new Jev decisions, 1,509 input tokens); the validation itself ran in the Scoreboard session and is not metered here."
+ ]
+}

@@ -1,0 +1,16 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+P-48201-00253|Robuck Homes,3,Robuck Homes,Robuck Homes,Houston,Harris,TX,Gardenlight City Place Sec 2,P-48201-00253,Project (plan filed),2026-10-05,51,,,,
+P-48201-00206|Stoneworks,3,Stoneworks,Stoneworks,Houston,Harris,TX,Walthall Manors,P-48201-00206,Project (plan filed),2026-07-25,12,,,,
+P-48201-00141|City Choice Homes,3,City Choice Homes,City Choice Homes,Houston,Harris,TX,Tanglewood Manor,P-48201-00141,Project (plan filed),2026-02-06,55,,,,
+S-37101-05310|McKee Homes,4,McKee Homes,MCKEE HOMES LLC,Raleigh,Johnston,NC,"The Walk @ East Village Ph 4A,4B,4C",S-37101-05310,Project (subdivided),2026-03-30,20,,,35.646344,-78.4451203
+S-48157-00132|Newmark Homes,4,Newmark Homes,NEWMARK HOMES HOUSTON,Houston,Fort Bend,TX,Sienna,S-48157-00132,Project (subdivided),2026-05-20,30,,"12006 Blossom Grove DR, Missouri City, TX  77459",29.4865103,-95.4884282
+S-13117-00185|Suwanee Preserve,4,Suwanee Preserve,SUWANEE PRESERVE LLC,Atlanta,Forsyth,GA,Suwanee Preserves,S-13117-00185,Project (subdivided),2026-05-08,21,,3555 SKY LN,34.1481261,-84.099454
+S-48491-00134|GFO Home,1,GFO Home,GFO Home,Austin,Williamson,TX,Lariat Secs,S-48491-00134,Project (subdivided),2026-09-29,11,,"108 UPHILL DR, LIBERTY HILL, TX  78642",30.7028603,-97.8917619
+S-37085-05091|Ascot Homes,1,Ascot Homes,ASCOT CORP LLC,Raleigh,Harnett,NC,The Haven,S-37085-05091,Project (subdivided),2026-07-22,11,,"18 SANCTUARY DR FUQUAY-VARINA, NC 27526",35.5430035,-78.8301107
+S-37135-00029|GARMAN HOMES LLC,1,GARMAN HOMES LLC,GARMAN HOMES LLC,Raleigh,Orange,NC,Tupelo Junction South Ph3,S-37135-00029,Project (subdivided),2026-07-21,30,,1005 PINHOOK LN,36.1155854,-79.2526785
+S-37085-00039|NEW HOME INC LLC,1,NEW HOME INC LLC,NEW HOME INC LLC,Raleigh,Harnett,NC,Milton West,S-37085-00039,Project (subdivided),2026-07-16,24,,"108 KNOTTS LOOP LILLINGTON, NC 27546",35.3880428,-78.82272
+S-48491-00258|Risewell Homes,1,Risewell Homes,Tnhc Austin LLC,Austin,Williamson,TX,Bluffview,S-48491-00258,Project (subdivided),2026-02-04,20,,"112 CRESTHAVEN LN, GEORGETOWN, TX  78628",30.6146209,-97.7120572
+S-37101-00036|Scott Lee Homes,1,Scott Lee Homes,SCOTT LEE HOMES INC,Raleigh,Johnston,NC,Big Pine 2,S-37101-00036,Project (subdivided),2025-05-20,12,,,35.5948783,-78.4868013
+P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS,3,PRECISION CUSTOM HOMES & RENOVATIONS,PRECISION CUSTOM HOMES & RENOVATIONS,Raleigh,Harnett,NC,Summit Springs,P-37085-10015,Project (plan filed),2025-05-05,35,,,,
+S-37085-00003|JSJ Builders,4,JSJ Builders,JSJ Builders Inc,Raleigh,Harnett,NC,"Anderson Creek , Anderson Creek Club",S-37085-00003,Project (subdivided),2026-09-24,14,,"15 GRAND VALLEY DR SPRING LAKE, NC 28390",35.2796439,-78.9670903
+S-37037-00054|HOMES BY DICKERSON INC,4,HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,Raleigh,Chatham,NC,Parkland Dr,S-37037-00054,Project (subdivided),2026-07-30,10,,106 North Village PKWY,35.737489,-79.1442207

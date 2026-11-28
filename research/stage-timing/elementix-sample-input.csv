@@ -1,0 +1,87 @@
+stage_key,metro,county,state,project,builder,builder_entity,entered_stage_on,lots,homes_permitted,homes_sold,site_code,lat,lon
+plan_review,Charlotte,Mecklenburg,NC,"Brigman Crossing;\nCentury Communities Southeast, LLC",Niblock Homes,Niblock Homes,2022-06-21,24,,,P-37119-00040,,
+plan_review,Charlotte,Mecklenburg,NC,Hollis Road Site,Hopper Communities,Hopper Communities,2026-02-26,15,,,P-37119-00123,,
+plan_review,Charlotte,Mecklenburg,NC,Northway at Kentberry,Northway Homes,Northway Homes,2025-07-15,11,,,P-37119-00097,,
+plan_review,Charlotte,Mecklenburg,NC,Sam Newell PCO Concept Plan,Hopper Communities,Hopper Communities,2026-09-30,20,,,P-37119-00420,,
+plan_review,Houston,Harris,TX,Midline Sec 14,Robuck Homes,Robuck Homes,2026-10-16,54,,,P-48201-00259,,
+plan_sitework,Charlotte,Mecklenburg,NC,BUCKLEY TERRACES,Hopper Communities,Hopper Communities,2026-07-07,32,,,P-37119-00253,,
+plan_sitework,Charlotte,Mecklenburg,NC,Mountain Park Village,Hopper Communities,Hopper Communities,2026-07-20,14,,,P-37119-00281,,
+plan_sitework,Charlotte,Mecklenburg,NC,Northway at Grier Meadows,Northway Homes,Northway Homes,2025-06-01,72,,,P-37119-00091,,
+plan_bonding,Houston,Harris,TX,Gardenlight City Place Sec 2,Robuck Homes,Robuck Homes,2026-10-05,51,,,P-48201-00253,,
+plan_bonding,Houston,Harris,TX,Midline Sec 9,Robuck Homes,Robuck Homes,2026-07-24,37,,,P-48201-00202,,
+plan_bonding,Houston,Harris,TX,Tanglewood Manor,City Choice Homes,City Choice Homes,2026-02-06,55,,,P-48201-00141,,
+plan_bonding,Houston,Harris,TX,Timbergrove Pines,City Choice Homes,City Choice Homes,2025-08-22,42,,,P-48201-00133,,
+plan_bonding,Houston,Harris,TX,Walthall Manors,Stoneworks,Stoneworks,2026-07-25,12,,,P-48201-00206,,
+plat,Charlotte,Iredell,NC,Dogwood,Nest Homes,Helmsman Homes,2022-09-28,24,0,0,S-37097-00199,35.5877032,-80.7929334
+plat,Charlotte,Iredell,NC,Kennerly,Nest Homes,Helmsman Homes,2022-05-24,39,0,0,S-37097-00196,35.5907752,-80.7885763
+plat,Charlotte,Iredell,NC,Meadow Springs,North State Development (with Madison Simmons Homes & Communities),Madison Simmons Homes & Communities,2025-12-22,17,0,0,S-37097-00179,35.8066763,-80.8298189
+plat,Charlotte,Lancaster,SC,Prestwick,Nest Homes,DHG RP LLC,2013-08-02,28,0,0,S-45057-00012,35.0685619,-80.9004762
+plat,Charlotte,Lancaster,SC,Springview,Essex Homes,C/O ESSEX HOMES SOUTHEAST INC,2015-04-30,18,0,0,S-45057-00037,34.9959953,-80.8683647
+plat,Charlotte,Union,NC,Poplin Glen,H & H Homes,H & H CONSTRUCTORS FAYETTEVILLE LLC,2021-06-17,37,0,0,S-37179-00171,35.0830046,-80.611417
+plat,Charlotte,Union,NC,Poplin Trace,H & H Homes,H & H CONSTRUCTORS FAYETTEVILLE LLC,2022-07-01,47,0,0,S-37179-00187,35.0840916,-80.6087869
+plat,Charlotte,York,SC,Ebenezer Village,Wjh LLC,Wjh LLC,2018-09-04,24,0,0,S-45091-00042,34.9630509,-81.0566522
+plat,Charlotte,York,SC,Mclean-South Shore,NW Lake Wylie,NW LAKE WYLIE LLC,2013-08-13,16,0,0,S-45091-00056,35.1488391,-81.0507347
+plat,Charlotte,York,SC,Plat 171-269-271 (Court),Hopper Communities,HC FERGUS CROSSING LLC,2022-03-28,13,0,0,S-45091-00107,34.9972049,-81.2024116
+plat,Houston,Brazoria,TX,Aldeana,DSLD Homes,"Dsld Homes (Southwest), LLC",2025-07-03,36,0,0,S-48039-00094,29.2871694,-95.4401053
+plat,Houston,Brazoria,TX,Braebend Estates,Terrenos Houston,Colony Ridge,2004-04-17,23,0,0,S-48039-00052,29.4922554,-95.4461854
+plat,Houston,Brazoria,TX,Lincoln Park,Savannah Plantation Homes,SAVANNAH PLANTATION HOMES,2019-07-05,10,0,0,S-48039-00063,29.3925222,-95.4269373
+plat,Houston,Fort Bend,TX,Charleston Heights,Charleston CMI Ltd,Charleston CMI Ltd,2021-03-23,26,0,0,S-48157-00121,29.5061566,-95.4493324
+plat,Houston,Fort Bend,TX,Deer Run Estates,Partners in Building,Town & Country Ventures LLC,2025-08-12,19,0,0,S-48157-00221,29.649526,-95.9421523
+plat,Houston,Galveston,TX,Salt & Stone,BHD HOMES LLC,BHD HOMES LLC,2024-10-22,12,0,0,S-48167-00226,29.2579135,-94.8469557
+plat,Houston,Galveston,TX,Townharbour Estates,EHT OF TEXAS,EHT OF TEXAS,2026-02-10,11,0,0,S-48167-00124,29.5522183,-95.0610215
+plat,Houston,Harris,TX,Bridgeland Creekland Village,EHT OF TEXAS,EHT OF TEXAS,2026-06-17,12,0,0,S-48201-00459,29.966956,-95.7913729
+plat,Houston,Harris,TX,Kolbe Farms,America Intownhomes,America Intownhomes LLC,2024-12-18,23,0,0,S-48201-00564,29.8155431,-95.5077362
+plat,Houston,Harris,TX,Palmi,Contempo Builder,Rl Del Papa LLC,2025-09-10,72,0,0,S-48201-00673,29.6002194,-95.40795
+plat,Houston,Harris,TX,Park At Pinemont Annex East,City Choice Homes,CEDAR PARK HOMES LP,2024-09-11,25,0,0,S-48201-01071,29.8409604,-95.4853799
+plat,Houston,Harris,TX,Park At Pinemont Annex West,City Choice Homes,CEDAR PARK HOMES LP,2024-09-11,13,0,0,S-48201-01267,29.8411577,-95.4864625
+plat,Houston,Harris,TX,Royal Oaks Landing,McVaugh Custom Homes,McVaugh Custom Homes,2026-07-29,10,0,0,S-48201-00630,29.7258003,-95.5908974
+plat,Houston,Montgomery,TX,Granger Pines,First America Homes,First America Homes,2025-09-18,50,0,0,S-48339-00277,30.2341367,-95.3257816
+plat,Houston,Montgomery,TX,Lake Conroe Hills,FURLONG INC,FURLONG INC,1994-04-11,10,0,0,S-48339-00076,30.4212994,-95.5615826
+plat,Houston,Montgomery,TX,Two Step Farm,Partners in Building,Partners in Building,2025-10-13,28,0,0,S-48339-00092,30.2683705,-95.6172537
+plat,Houston,Montgomery,TX,Walden,GICOR INC,GICOR INC,1993-06-22,11,0,0,S-48339-00016,30.4028137,-95.631506
+plat,Houston,Montgomery,TX,Walden,LOOMIS HOMES INC,LOOMIS HOMES INC,2002-09-02,12,0,0,S-48339-00016,30.4028137,-95.631506
+plat,Houston,Montgomery,TX,Wildtree,Newmark Homes,NEWMARK HOMES HOUSTON,2025-06-30,18,0,0,S-48339-00213,30.2973513,-95.7736887
+plat_started,Charlotte,Iredell,NC,Jones Crossing,Caruso Homes,CARUSO BUILDER ROLLING MEADOWS LLC,2025-06-16,17,0,4,S-37097-00111,35.6550637,-80.8876628
+plat_started,Charlotte,Iredell,NC,Windstone At Weathers Creek,Windstone Crossing Inc,"Windstone Crossing, Inc.",2026-10-08,23,0,1,S-37097-00097,35.6798428,-80.8128095
+plat_started,Charlotte,Mecklenburg,NC,LONG CREEK,Four Corners of Charlotte,FOUR CORNERS CHARLOTTE LLC,2026-08-12,53,2,0,S-37119-00746,35.3076818,-80.908483
+plat_started,Charlotte,Mecklenburg,NC,TUCKASEEGEE TOWNS,Accent Homes,Accent Homes,2026-07-27,19,3,0,S-37119-00635,35.2432615,-80.881845
+plat_started,Charlotte,Mecklenburg,NC,WILLIAMSON WOODS,Kinger Development Group (Kinger Homes),Kinger Homes,2025-11-24,35,2,0,S-37119-00194,35.1488841,-80.6953925
+plat_started,Charlotte,Union,NC,Piper Meadows,Mcgee Huntley,MHC AT PIPER MEADOWS LLC,2024-12-14,72,0,11,S-37179-00126,34.9792444,-80.6569718
+plat_started,Charlotte,Union,NC,Twin Lakes - Non-Lake Front,Linnane Homes,LINNANE CONSTRUCTION,2024-11-23,17,0,4,S-37179-00044,35.0215315,-80.6977705
+plat_started,Charlotte,York,SC,Stonecrest Meadows,Homes by Christopher,HOMES BY CHRISTOPHER,2025-12-16,24,0,3,S-45091-00059,35.0560632,-81.2647793
+plat_started,Houston,Brazoria,TX,Creekhaven,CW-Audubon LLC,CW-Audubon LLC,2026-02-09,20,5,3,S-48039-00043,29.3923081,-95.4319538
+plat_started,Houston,Brazoria,TX,Palm Point Sd,HOWARD STREET CONDOS LP,HOWARD STREET CONDOS LP,2025-12-15,10,1,1,S-48039-00168,28.9573652,-95.2811048
+plat_started,Houston,Brazoria,TX,Pearland Row Houses & Bungalows,Sullivan Brothers Family of Companies,SULLIVAN BROTHERS BUILDERS,2024-10-15,51,3,8,S-48039-00151,29.5623181,-95.2819614
+plat_started,Houston,Brazoria,TX,Woodshore,Peltier Builders,Peltier Builders,2016-07-08,32,6,6,S-48039-00051,29.0356054,-95.4192697
+plat_started,Houston,Fort Bend,TX,Fulshear Lakes Hillside,CW-Audubon LLC,CW-Audubon LLC,2025-08-04,14,2,2,S-48157-00134,29.6990757,-95.9332573
+plat_started,Houston,Fort Bend,TX,Sienna,Newmark Homes,NEWMARK HOMES HOUSTON,2026-05-20,30,4,0,S-48157-00132,29.4865103,-95.4884282
+plat_started,Houston,Galveston,TX,Legacy,Partners in Building,Partners in Building,2026-02-23,22,0,3,S-48167-00029,29.474412,-95.1799049
+plat_started,Houston,Harris,TX,Anderson Lake,Liberty Home Builders,"Liberty Ds Hiram Clarke, LLC",2024-10-04,18,1,1,S-48201-00402,29.5990629,-95.4427126
+plat_started,Houston,Harris,TX,Bauman Landing,ZOOM HOMES LLC,ZOOM HOMES LLC,2024-04-16,27,6,3,S-48201-01209,29.8429371,-95.3721431
+plat_started,Houston,Harris,TX,Jubilee,J. Patrick Homes,J Patrick Homes,2025-07-22,24,4,1,S-48201-00119,30.0127217,-95.829836
+plat_started,Houston,Harris,TX,Rh Eleventh Street,America Intownhomes,America Intownhomes LLC,2025-06-09,37,5,1,S-48201-00929,29.7883416,-95.4360678
+plat_started,Houston,Harris,TX,Thornton Oaks,Riverway Homes,CITYSIDE HOMES,2025-02-21,24,6,2,S-48201-01201,29.831959,-95.413139
+plat_started,Houston,Montgomery,TX,Audubon Heron Run,Ravenna Homes,Ravenna Homes,2025-07-08,35,6,0,S-48339-00089,30.2002024,-95.7239748
+plat_started,Houston,Montgomery,TX,Audubon Heron Run,EHT OF TEXAS,EHT OF TEXAS,2025-09-29,43,6,1,S-48339-00089,30.2002024,-95.7239748
+plat_started,Houston,Montgomery,TX,Cielo,First America Homes,First America Homes,2025-05-09,53,4,0,S-48339-00160,30.3647316,-95.4072408
+plat_started,Houston,Montgomery,TX,Colton,J. Patrick Homes,J Patrick Homes,2025-01-23,12,3,3,S-48339-00088,30.2471372,-95.7767956
+plat_started,Houston,Montgomery,TX,Colton,Partners in Building,Partners in Building,2025-02-10,22,5,4,S-48339-00088,30.2471372,-95.7767956
+plat_started,Houston,Montgomery,TX,Kresston,Gracepoint Homes,Cox Communities LLC,2026-01-05,24,5,0,S-48339-00082,30.2808781,-95.7844183
+plat_started,Houston,Montgomery,TX,Kresston,Sanders Custom Builder,Sanders Custom Builder Houston LLC,2026-04-09,12,1,0,S-48339-00082,30.2808781,-95.7844183
+plat_started,Houston,Montgomery,TX,Redbird Meadows,J. Patrick Homes,J Patrick Homes,2026-04-23,16,0,1,S-48339-00232,30.3794325,-95.7166561
+plat_started,Houston,Montgomery,TX,The Enclave At Spring Branch,HCH SANTA FE LLC,HCH SANTA FE LLC,2025-09-12,31,6,0,S-48339-00381,30.2639274,-95.2729936
+building,Charlotte,Mecklenburg,NC,ALBAROSE HEIGHTS,Four Corners of Charlotte,FOUR CORNERS CHARLOTTE LLC,2026-07-21,21,20,0,S-37119-00932,35.2954276,-80.7914547
+building,Houston,Harris,TX,Cay Landing,Contempo Builder,Contempo Builder,2023-03-09,21,21,17,S-48201-00666,29.6136261,-95.3775787
+building,Charlotte,Mecklenburg,NC,VERMILLION TOWNHOUSES,Brookline Homes,Brookline Homes,2025-05-21,30,24,10,S-37119-00313,35.4130896,-80.8372871
+building,Houston,Harris,TX,Sunterra,Clarity Homes,Anglia Homes,2024-01-23,43,27,1,S-48201-00027,29.8624378,-95.8504804
+building,Charlotte,Rowan,NC,Liberty Grove,PLATINUM NC LLC,PLATINUM NC LLC,2024-09-23,33,18,18,S-37159-00809,35.5659556,-80.5672865
+building,Houston,Galveston,TX,Peacock Isles Sub,Bayway Homes,SEABROOK MIJA LLC,2023-04-14,52,0,29,S-48167-00138,29.4576124,-95.0592486
+building,Houston,Harris,TX,White Oak Station,City Choice Homes,WHITE OAK STATION HEIGHTS LP,2023-01-26,64,28,24,S-48201-00860,29.7713333,-95.3940398
+building,Charlotte,Mecklenburg,NC,JOELLS LANDING DRIVE TOWNHOMES,Four Corners of Charlotte,FOUR CORNERS CHARLOTTE LLC,2026-02-18,11,11,0,S-37119-00978,35.2937504,-80.8250461
+building,Charlotte,Mecklenburg,NC,MOUNTAIN ISLAND,Knotts Builders,Knotts Development Resources,2025-01-10,12,12,11,S-37119-00209,35.3414215,-80.9407426
+building,Charlotte,Mecklenburg,NC,W Rocky River Rd infill,Kinger Development Group (Kinger Homes),Kinger Homes,2025-01-02,35,35,6,S-37119-01859,35.2798367,-80.7377456
+building,Charlotte,York,SC,Edmunds Farm,Greybrook Homes,GreyBrook Homes,2024-02-28,14,0,10,S-45091-00029,35.08995,-81.2442007
+building,Charlotte,Mecklenburg,NC,THE GREENS AT AYRSLEY,Meeting Street Homes & Communities,Meeting Street Towns V LLC,2025-10-20,18,14,8,S-37119-00583,35.131462,-80.9348746
+building,Houston,Montgomery,TX,Meadow Park,First America Homes,First America Homes,2024-01-09,30,25,25,S-48339-00312,30.3263224,-95.3449064
+building,Houston,Montgomery,TX,Lexington Heights,HCH SANTA FE LLC,HCH SANTA FE LLC,2023-09-18,62,33,35,S-48339-00162,30.4188683,-95.5381015
+building,Charlotte,Mecklenburg,NC,VILLAGE AT REEDY CREEK,Hopper Communities,Williams Land Development Inc,2025-09-19,25,23,19,S-37119-00359,35.2587066,-80.6747388

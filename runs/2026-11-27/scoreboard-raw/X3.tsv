@@ -1,0 +1,5 @@
+# query: SELECT hubspot_owner_id, MAX(sourcing_pipeline_outreach_attempted_date) FROM COMPANY WHERE hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id
+# footer: none
+Company owner	max outreach attempted date
+Ben Conte (404745642)	2026-11-04
+Michael Lipman (81820750)	2026-08-06

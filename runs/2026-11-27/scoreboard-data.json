@@ -1,0 +1,1795 @@
+{
+ "notes": {
+  "blocked": "**Ryan: first run of the Scoreboard. Every number below comes from HubSpot with its query in `reference/scoreboard-queries.md`. No target is approved, so nothing is scored; the three biggest logging gaps are:**\n\n1. **Calls are not in HubSpot.** Michael has no outbound call logged since 2026-09-21 and 0 in the 8 weeks to date; Ben has 2 (week of 10-12), last on 2026-10-14. Against that, Michael logged 83 sent emails and Ben 100 this month. So 25 of Michael's and 28 of Ben's builders touched since 11-16 have zero logged calls, and \"at least 2 calls\" cannot be met by any builder on record. HubSpot cannot tell us whether calls are not made or not logged.\n2. **The sourcing-status properties are stale.** `sourcing_pipeline_outreach_attempted_date` is set on 250 of Michael's and 354 of Ben's companies, but Michael's latest date is 2026-08-06 and Ben's 2026-11-04, while both emailed new builders every week since. 8 of Michael's and 2 of Ben's flagged companies have no call, email or meeting logged against them at all.\n3. **The Engaged list is not a clean builder list.** 22 of the 34 Engaged builders the two reps own (Michael 9 of 12, Ben 13 of 22) have no Engaged date, 23 have no outreach date (Michael 9, Ben 14), Ben has 2 Engaged builders with nothing logged (Glenwood Homes, Broadtail Homes), and the list includes Google, BBE Law, Roofstock, Asteris Lending and BUILDI. 3 of this month's 6 submissions come from builders that never entered Engaged.\n\n**Not measurable as `CLAUDE.md` words it:** texts (HubSpot has no text object; none carry the Texted call disposition); \"reply from the builder's contact\" (incoming email cannot be tied to a builder contact, so replies are incoming emails on sourcing-flagged companies, which may miss new builders); \"met\" (meeting outcome is blank everywhere, so meetings count as logged, not held); cadence \"tied to the builder's own filing\" (a touch has no link to a filing); \"Engaged builders that became submissions\" (lifecycle is a current state, so it is measured with the Engaged date). Suggested wording is in `NOTES-for-build.md`.\n\n**Also worth a look:** two of the three deals dated into Capital Review this month are dated 2026-11-01 and are now Lost/Dead and HOLD; Capital Review has 0 entries in January, February and May.\n\n**One decision for you:** approve the recommended targets (8 new builders a day per rep; 4 touches in 10 business days with at least 2 calls) so the screen can score against them? The 8-week average is 2.2 new builders a week for Michael and 3.4 for Ben.",
+  "flags": [
+   "Michael Lipman: sent emails continue (33 this week) while the outreach-attempted property is last set 2026-08-06; the Call List's \"outreach attempted\" is therefore wrong for his builders touched since August.",
+   "Both reps: incoming emails on all companies are 43 to 133 a week each; only 1 to 28 a week are on sourcing-flagged companies, so reply counts will lag whenever a builder is contacted before its flag is set."
+  ],
+  "gaps": [
+   "New builders can include non-builders (Anchor Loans, Avenue One appear in the touched-company lists); HubSpot has no builder flag on an activity, so none are removed and none are guessed.",
+   "Row-level company ids in the B and K sets were copied by Haiku subagents and their row counts were verified against HubSpot's footers; ids themselves were not independently re-verified."
+  ],
+  "check": "Row counts of every saved raw file were compared with HubSpot's footer (the builder refuses a file that is short; two of Ben's pre-window sets, B2 emails and B5 calls, came back 1 and 3 rows short from the hand-copy, so his 32 candidate new builders were verified directly with V2 and V5, each with a positive control). Weekly sent-email counts for both reps matched ad-hoc aggregates run before the pull (Ben 10, 20, 27, 35, 36, 33, 21, 28, 18; Michael 22, 37, 19, 31, 34, 16, 19, 15, 33). Capital Review this month (3) and submissions this month (6) match both the aggregate (D1, D2) and the row-level deals (D3, D4, de-duplicated). Nothing is estimated; every blank is 'not logged' with a name. First run, so there is no previous file to compare layout or deltas with."
+ },
+ "queries": {
+  "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B1 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B2 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2025-09-01' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B2 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2025-09-01' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B3 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B3a (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-02-01' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B3b (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-02-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B4 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B4 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B5 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B5 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B5a (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-01-01' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "B5b (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-01-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "C1 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction",
+  "C1 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction",
+  "C2 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition",
+  "C2 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition",
+  "C3 (Ben Conte)": "SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' ORDER BY hs_timestamp DESC LIMIT 3",
+  "C3 (Michael Lipman)": "SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3",
+  "D1": "SELECT DATE_TRUNC(hs_v2_date_entered_1322133851, 'MONTH'), COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-01-01' GROUP BY DATE_TRUNC(hs_v2_date_entered_1322133851, 'MONTH')",
+  "D2": "SELECT DATE_TRUNC(hs_v2_date_entered_1158225588, 'MONTH'), COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '2026-01-01' GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225588, 'MONTH')",
+  "D3": "SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1322133851, hs_v2_date_entered_1158225588, COMPANY.name, COMPANY.lifecyclestage FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-10-01'",
+  "D4": "SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1158225588, COMPANY.name, COMPANY.lifecyclestage, COMPANY.hs_v2_date_entered_salesqualifiedlead FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '2026-11-01'",
+  "D5": "SELECT DATE_TRUNC(hs_v2_date_entered_1158225588, 'WEEK'), hubspot_owner_id, COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '2026-09-28' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225588, 'WEEK'), hubspot_owner_id",
+  "D6": "SELECT DATE_TRUNC(hs_v2_date_entered_1322133851, 'WEEK'), hubspot_owner_id, COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-09-28' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_1322133851, 'WEEK'), hubspot_owner_id",
+  "E1 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status",
+  "E1 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status",
+  "E2 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-09-28' AND COMPANY.sourcing_pipeline_outreach_attempted_date IS NOT NULL GROUP BY DATE_TRUNC(hs_timestamp, 'DAY')",
+  "E2 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-09-28' AND COMPANY.sourcing_pipeline_outreach_attempted_date IS NOT NULL GROUP BY DATE_TRUNC(hs_timestamp, 'DAY')",
+  "E3 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK')",
+  "E3 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK')",
+  "G1": "SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' GROUP BY hubspot_owner_id",
+  "G2": "SELECT DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'WEEK'), hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '2026-09-28' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'WEEK'), hubspot_owner_id",
+  "G2d": "SELECT DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '2026-11-01' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'DAY'), hubspot_owner_id",
+  "K1 (Ben Conte)": "SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'",
+  "K1 (Michael Lipman)": "SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'",
+  "K2 (Ben Conte)": "SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16'",
+  "K2 (Michael Lipman)": "SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16'",
+  "M1 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome",
+  "M1 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-09-28' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome",
+  "V2 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-09-28' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31441044760','31544989261','35376042924','36311530405','39089917359','39505265202','43251208863','45165131032','45366948725','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "V5 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-09-28' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31441044760','31544989261','35376042924','36311530405','39089917359','39505265202','43251208863','45165131032','45366948725','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "X1": "SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE sourcing_pipeline_outreach_attempted_date IS NOT NULL AND notes_last_contacted IS NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id",
+  "X2": "SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE sourcing_pipeline_outreach_attempted_date IS NOT NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id",
+  "X3": "SELECT hubspot_owner_id, MAX(sourcing_pipeline_outreach_attempted_date) FROM COMPANY WHERE hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id",
+  "X4": "SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND sourcing_pipeline_outreach_attempted_date IS NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id",
+  "X5": "SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND engaged_date IS NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id",
+  "X6": "SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND notes_last_contacted IS NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id",
+  "X7": "SELECT name, hubspot_owner_id, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id IN ('81820750', '404745642') AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL)"
+ },
+ "run_date": "2026-11-27",
+ "generated_at": "2026-11-27T16:07:21-05:00",
+ "previous_run": null,
+ "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
+ "periods": {
+  "yesterday": [
+   "2026-11-26",
+   "2026-11-26"
+  ],
+  "week_to_date": [
+   "2026-11-23",
+   "2026-11-27"
+  ],
+  "trailing_week": [
+   "2026-11-16",
+   "2026-11-22"
+  ],
+  "month_to_date": [
+   "2026-11-01",
+   "2026-11-27"
+  ],
+  "last_month": [
+   "2026-10-01",
+   "2026-10-31"
+  ]
+ },
+ "week_window_start": "2026-09-28",
+ "cadence_window_start": "2026-11-16",
+ "targets": {
+  "approved": false,
+  "text": "target: not approved (recommended: 8 new builders/day/rep; cadence 4 touches in 10 business days, at least 2 calls)",
+  "per_day_recommended": 8,
+  "cadence_touches": 4,
+  "cadence_calls": 2,
+  "cadence_business_days": 10,
+  "capital_review_month": null
+ },
+ "holiday_yesterday": "Thanksgiving",
+ "headline": {
+  "capital_review_this_month": 3,
+  "capital_review_last_month": 9,
+  "capital_review_by_month": {
+   "2026-01": 0,
+   "2026-02": 0,
+   "2026-03": 9,
+   "2026-04": 4,
+   "2026-05": 0,
+   "2026-06": 11,
+   "2026-07": 4,
+   "2026-08": 15,
+   "2026-09": 6,
+   "2026-10": 9,
+   "2026-11": 3
+  },
+  "months_with_zero_capital_review": [
+   "2026-01",
+   "2026-02",
+   "2026-05"
+  ],
+  "deals_this_month": [
+   {
+    "deal_id": "67307277183",
+    "deal": "ModaHomes_ConservancyGilbert_CHI",
+    "stage": "Lost/Dead",
+    "owner": "Michael Lipman",
+    "entered": "2026-11-01",
+    "companies": [
+     "Moda Homes"
+    ]
+   },
+   {
+    "deal_id": "67307161436",
+    "deal": "WickendenPartners_Facility_CLT",
+    "stage": "HOLD",
+    "owner": "Michael Lipman",
+    "entered": "2026-11-01",
+    "companies": [
+     "Wickenden Partners"
+    ]
+   },
+   {
+    "deal_id": "67504490333",
+    "deal": "Banner/CenterPark_Langtree_CLT",
+    "stage": "Capital Review",
+    "owner": "Ben Conte",
+    "entered": "2026-11-23",
+    "companies": [
+     "Banner Residential",
+     "Center Park Homes"
+    ]
+   }
+  ],
+  "deals_dated_first_of_month": [
+   "ModaHomes_ConservancyGilbert_CHI",
+   "WickendenPartners_Facility_CLT"
+  ],
+  "submissions_this_month": 6,
+  "submissions_last_month": 8,
+  "submissions_by_month": {
+   "2026-01": 10,
+   "2026-02": 9,
+   "2026-03": 17,
+   "2026-04": 0,
+   "2026-05": 0,
+   "2026-06": 6,
+   "2026-07": 10,
+   "2026-08": 19,
+   "2026-09": 8,
+   "2026-10": 8,
+   "2026-11": 6
+  }
+ },
+ "engaged_to_submissions": {
+  "submissions_this_month_deals": [
+   {
+    "deal": "ModaHomes_ConservancyGilbert_CHI",
+    "stage": "Lost/Dead",
+    "owner": "Michael Lipman",
+    "entered": "2026-11-01",
+    "companies": [
+     "Moda Homes"
+    ],
+    "company_engaged_dates": [],
+    "ever_engaged": false
+   },
+   {
+    "deal": "BearHomes_DSCR14_BOIS",
+    "stage": "Lost/Dead",
+    "owner": "Michael Lipman",
+    "entered": "2026-11-01",
+    "companies": [
+     "Bear Homes"
+    ],
+    "company_engaged_dates": [],
+    "ever_engaged": false
+   },
+   {
+    "deal": "MikeHolman_PalmEstates_BOIS",
+    "stage": "Lost/Dead",
+    "owner": "Michael Lipman",
+    "entered": "2026-11-01",
+    "companies": [
+     "National Land Realty"
+    ],
+    "company_engaged_dates": [
+     "2025-09-10"
+    ],
+    "ever_engaged": true
+   },
+   {
+    "deal": "WickendenPartners_Facility_CLT",
+    "stage": "HOLD",
+    "owner": "Michael Lipman",
+    "entered": "2026-11-01",
+    "companies": [
+     "Wickenden Partners"
+    ],
+    "company_engaged_dates": [
+     "2025-09-10"
+    ],
+    "ever_engaged": true
+   },
+   {
+    "deal": "Banner/CenterPark_Langtree_CLT",
+    "stage": "Capital Review",
+    "owner": "Ben Conte",
+    "entered": "2026-11-05",
+    "companies": [
+     "Banner Residential",
+     "Center Park Homes"
+    ],
+    "company_engaged_dates": [
+     "2025-09-10",
+     "2025-09-15"
+    ],
+    "ever_engaged": true
+   },
+   {
+    "deal": "ECH_OldfieldTHPhases2&3_COLA",
+    "stage": "New Submission",
+    "owner": "Michael Lipman",
+    "entered": "2026-11-12",
+    "companies": [
+     "Executive Construction Homes"
+    ],
+    "company_engaged_dates": [],
+    "ever_engaged": false
+   }
+  ],
+  "from_builders_ever_engaged": 3,
+  "submissions_total": 6,
+  "engaged_now_total": 76,
+  "engaged_now_by_owner": {
+   "Ben Conte": 22,
+   "Ryan Stroker": 17,
+   "Michael Lipman": 12,
+   "Unassigned": 8,
+   "Christopher Hubler": 7,
+   "Jeremy King": 3,
+   "Kyle Beyer": 2,
+   "Gavin OHara": 2,
+   "Trevor Barran": 1,
+   "Justin Martina": 1,
+   "Jason Savage": 1
+  }
+ },
+ "reps": {
+  "mike": {
+   "name": "Michael Lipman",
+   "owner_id": "81820750",
+   "periods": {
+    "yesterday": {
+     "emails_sent": 0,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 0,
+     "touches": 0,
+     "email_replies": 0,
+     "call_replies_connected": 0,
+     "new_builders": 0,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 0,
+     "replies": 0
+    },
+    "week_to_date": {
+     "emails_sent": 33,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 33,
+     "email_replies": 1,
+     "call_replies_connected": 0,
+     "new_builders": 3,
+     "engaged_entered": 3,
+     "submissions": 0,
+     "capital_review": 0,
+     "replies": 2
+    },
+    "trailing_week": {
+     "emails_sent": 15,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 15,
+     "email_replies": 0,
+     "call_replies_connected": 0,
+     "new_builders": 0,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 0,
+     "replies": 1
+    },
+    "month_to_date": {
+     "emails_sent": 83,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 4,
+     "touches": 83,
+     "email_replies": 12,
+     "call_replies_connected": 0,
+     "new_builders": 5,
+     "engaged_entered": 7,
+     "submissions": 5,
+     "capital_review": 2,
+     "replies": 16
+    },
+    "last_month": {
+     "emails_sent": 134,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 4,
+     "touches": 134,
+     "email_replies": 40,
+     "call_replies_connected": 0,
+     "new_builders": 15,
+     "engaged_entered": null,
+     "submissions": 6,
+     "capital_review": 4,
+     "replies": 44
+    }
+   },
+   "last_working_day": {
+    "date": "2026-11-25",
+    "emails_sent": 6,
+    "calls_outbound": 0,
+    "meetings": 1,
+    "touches": 6
+   },
+   "weeks": [
+    {
+     "week_start": "2026-09-28",
+     "week_end": "2026-10-04",
+     "partial": false,
+     "emails_sent": 22,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 22,
+     "email_replies": 6,
+     "call_replies_connected": 0,
+     "new_builders": 2,
+     "replies": 7,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-10-05",
+     "week_end": "2026-10-11",
+     "partial": false,
+     "emails_sent": 37,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 37,
+     "email_replies": 5,
+     "call_replies_connected": 0,
+     "new_builders": 4,
+     "replies": 6,
+     "engaged_entered": 1,
+     "submissions": 1,
+     "capital_review": 1
+    },
+    {
+     "week_start": "2026-10-12",
+     "week_end": "2026-10-18",
+     "partial": false,
+     "emails_sent": 19,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 19,
+     "email_replies": 4,
+     "call_replies_connected": 0,
+     "new_builders": 2,
+     "replies": 5,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 1
+    },
+    {
+     "week_start": "2026-10-19",
+     "week_end": "2026-10-25",
+     "partial": false,
+     "emails_sent": 31,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 0,
+     "touches": 31,
+     "email_replies": 14,
+     "call_replies_connected": 0,
+     "new_builders": 4,
+     "replies": 14,
+     "engaged_entered": 0,
+     "submissions": 1,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-10-26",
+     "week_end": "2026-11-01",
+     "partial": false,
+     "emails_sent": 34,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 2,
+     "touches": 34,
+     "email_replies": 15,
+     "call_replies_connected": 0,
+     "new_builders": 4,
+     "replies": 17,
+     "engaged_entered": 0,
+     "submissions": 4,
+     "capital_review": 2
+    },
+    {
+     "week_start": "2026-11-02",
+     "week_end": "2026-11-08",
+     "partial": false,
+     "emails_sent": 16,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 0,
+     "touches": 16,
+     "email_replies": 10,
+     "call_replies_connected": 0,
+     "new_builders": 0,
+     "replies": 10,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-11-09",
+     "week_end": "2026-11-15",
+     "partial": false,
+     "emails_sent": 19,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 2,
+     "touches": 19,
+     "email_replies": 1,
+     "call_replies_connected": 0,
+     "new_builders": 2,
+     "replies": 3,
+     "engaged_entered": 4,
+     "submissions": 1,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-11-16",
+     "week_end": "2026-11-22",
+     "partial": false,
+     "emails_sent": 15,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 15,
+     "email_replies": 0,
+     "call_replies_connected": 0,
+     "new_builders": 0,
+     "replies": 1,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-11-23",
+     "week_end": "2026-11-27",
+     "partial": true,
+     "emails_sent": 33,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 33,
+     "email_replies": 1,
+     "call_replies_connected": 0,
+     "new_builders": 3,
+     "replies": 2,
+     "engaged_entered": 3,
+     "submissions": 0,
+     "capital_review": 0
+    }
+   ],
+   "cadence_summary": {
+    "window": [
+     "2026-11-16",
+     "2026-11-27"
+    ],
+    "builders_touched": 25,
+    "meets": 0,
+    "calls_short": 7,
+    "touches_short": 18,
+    "with_zero_calls": 25,
+    "complete": true
+   },
+   "cadence_rows": [
+    {
+     "builder": "Avencia",
+     "company_id": "31441194403",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-09",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "BBE Law",
+     "company_id": "60944228676",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-17",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Bayway Homes",
+     "company_id": "31360553086",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "City Choice Homes",
+     "company_id": "36267256757",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Colina Homes",
+     "company_id": "30553691650",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-09",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Doug Parr Homes",
+     "company_id": "30640776511",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-09",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "GFO Home",
+     "company_id": "42424830531",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Group Three Builders",
+     "company_id": "38579804465",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Gulfwind Homes",
+     "company_id": "35137761106",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Jubilee Homes",
+     "company_id": "35660878451",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Option One",
+     "company_id": "53941782843",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-17",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Our Country Homes",
+     "company_id": "35985916593",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "PrimeHaven Homes",
+     "company_id": "35629594439",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Sumeer Homes",
+     "company_id": "55829078567",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Sutton Capital LLC",
+     "company_id": "29955999753",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Urrly",
+     "company_id": "55519988613",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-18",
+     "last_touch": "2026-11-18",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "BUILDI",
+     "company_id": "59298490243",
+     "touches": 2,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-25",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "now (2 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "LeoTerra Development",
+     "company_id": "17703985219",
+     "touches": 3,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (1 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "GEM Venture Partners",
+     "company_id": "57026417563",
+     "touches": 4,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Merino & Associates",
+     "company_id": "59076166691",
+     "touches": 6,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Avenue One",
+     "company_id": "60370376830",
+     "touches": 7,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Unassigned",
+     "company_id": "60790990962",
+     "touches": 7,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-27",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Anchor Loans",
+     "company_id": "17682212985",
+     "touches": 8,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-27",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Executive Construction Homes",
+     "company_id": "53509263397",
+     "touches": 9,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-27",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Sylvan Road",
+     "company_id": "57101812655",
+     "touches": 13,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    }
+   ],
+   "new_builder_names_window": [
+    "avencia",
+    "colina homes",
+    "doug parr homes"
+   ],
+   "last_call_logged": "2026-09-21",
+   "incoming_emails_all_companies_by_week": {
+    "2026-09-28": 37,
+    "2026-10-05": 42,
+    "2026-10-12": 38,
+    "2026-10-19": 48,
+    "2026-10-26": 55,
+    "2026-11-02": 74,
+    "2026-11-09": 78,
+    "2026-11-16": 80,
+    "2026-11-23": 43
+   },
+   "meeting_outcomes_seen": [
+    "Unassigned"
+   ],
+   "b_set": {
+    "pre_window_companies": 611,
+    "window_companies": 51,
+    "pre_complete": true,
+    "window_complete": true,
+    "pre_sets_short_but_verified_directly": []
+   },
+   "query_files": [
+    "B1_mike.tsv",
+    "B2_mike.tsv",
+    "B3a_mike.tsv",
+    "B3b_mike.tsv",
+    "B4_mike.tsv",
+    "B5_mike.tsv",
+    "C1_mike.tsv",
+    "C2_mike.tsv",
+    "C3_mike.tsv",
+    "E1_mike.tsv",
+    "E2_mike.tsv",
+    "E3_mike.tsv",
+    "K1_mike.tsv",
+    "K2_mike.tsv",
+    "M1_mike.tsv"
+   ]
+  },
+  "ben": {
+   "name": "Ben Conte",
+   "owner_id": "404745642",
+   "periods": {
+    "yesterday": {
+     "emails_sent": 0,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 0,
+     "touches": 0,
+     "email_replies": 0,
+     "call_replies_connected": 0,
+     "new_builders": 0,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 0,
+     "replies": 0
+    },
+    "week_to_date": {
+     "emails_sent": 18,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 0,
+     "touches": 18,
+     "email_replies": 10,
+     "call_replies_connected": 0,
+     "new_builders": 5,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 1,
+     "replies": 10
+    },
+    "trailing_week": {
+     "emails_sent": 28,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 6,
+     "touches": 28,
+     "email_replies": 16,
+     "call_replies_connected": 0,
+     "new_builders": 8,
+     "engaged_entered": 1,
+     "submissions": 0,
+     "capital_review": 0,
+     "replies": 22
+    },
+    "month_to_date": {
+     "emails_sent": 100,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 13,
+     "touches": 100,
+     "email_replies": 59,
+     "call_replies_connected": 0,
+     "new_builders": 24,
+     "engaged_entered": 8,
+     "submissions": 1,
+     "capital_review": 1,
+     "replies": 72
+    },
+    "last_month": {
+     "emails_sent": 120,
+     "emails_bounced": 0,
+     "calls_outbound": 2,
+     "calls_inbound": 0,
+     "calls_texted": null,
+     "meetings": 7,
+     "touches": 122,
+     "email_replies": 89,
+     "call_replies_connected": null,
+     "new_builders": 8,
+     "engaged_entered": null,
+     "submissions": 5,
+     "capital_review": 5,
+     "replies": null
+    }
+   },
+   "last_working_day": {
+    "date": "2026-11-25",
+    "emails_sent": 3,
+    "calls_outbound": 0,
+    "meetings": 0,
+    "touches": 3
+   },
+   "weeks": [
+    {
+     "week_start": "2026-09-28",
+     "week_end": "2026-10-04",
+     "partial": false,
+     "emails_sent": 10,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 3,
+     "touches": 10,
+     "email_replies": 15,
+     "call_replies_connected": 0,
+     "new_builders": 0,
+     "replies": 18,
+     "engaged_entered": 1,
+     "submissions": 2,
+     "capital_review": 1
+    },
+    {
+     "week_start": "2026-10-05",
+     "week_end": "2026-10-11",
+     "partial": false,
+     "emails_sent": 20,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 3,
+     "touches": 20,
+     "email_replies": 25,
+     "call_replies_connected": 0,
+     "new_builders": 2,
+     "replies": 28,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 2
+    },
+    {
+     "week_start": "2026-10-12",
+     "week_end": "2026-10-18",
+     "partial": false,
+     "emails_sent": 27,
+     "emails_bounced": 0,
+     "calls_outbound": 2,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 29,
+     "email_replies": 29,
+     "call_replies_connected": 0,
+     "new_builders": 0,
+     "replies": 30,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-10-19",
+     "week_end": "2026-10-25",
+     "partial": false,
+     "emails_sent": 35,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 1,
+     "touches": 35,
+     "email_replies": 17,
+     "call_replies_connected": 0,
+     "new_builders": 1,
+     "replies": 18,
+     "engaged_entered": 0,
+     "submissions": 1,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-10-26",
+     "week_end": "2026-11-01",
+     "partial": false,
+     "emails_sent": 36,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 2,
+     "touches": 36,
+     "email_replies": 12,
+     "call_replies_connected": 0,
+     "new_builders": 5,
+     "replies": 14,
+     "engaged_entered": 1,
+     "submissions": 4,
+     "capital_review": 3
+    },
+    {
+     "week_start": "2026-11-02",
+     "week_end": "2026-11-08",
+     "partial": false,
+     "emails_sent": 33,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 4,
+     "touches": 33,
+     "email_replies": 24,
+     "call_replies_connected": 0,
+     "new_builders": 6,
+     "replies": 28,
+     "engaged_entered": 3,
+     "submissions": 1,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-11-09",
+     "week_end": "2026-11-15",
+     "partial": false,
+     "emails_sent": 21,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 3,
+     "touches": 21,
+     "email_replies": 9,
+     "call_replies_connected": 0,
+     "new_builders": 5,
+     "replies": 12,
+     "engaged_entered": 4,
+     "submissions": 0,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-11-16",
+     "week_end": "2026-11-22",
+     "partial": false,
+     "emails_sent": 28,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 6,
+     "touches": 28,
+     "email_replies": 16,
+     "call_replies_connected": 0,
+     "new_builders": 8,
+     "replies": 22,
+     "engaged_entered": 1,
+     "submissions": 0,
+     "capital_review": 0
+    },
+    {
+     "week_start": "2026-11-23",
+     "week_end": "2026-11-27",
+     "partial": true,
+     "emails_sent": 18,
+     "emails_bounced": 0,
+     "calls_outbound": 0,
+     "calls_inbound": 0,
+     "calls_texted": 0,
+     "meetings": 0,
+     "touches": 18,
+     "email_replies": 10,
+     "call_replies_connected": 0,
+     "new_builders": 5,
+     "replies": 10,
+     "engaged_entered": 0,
+     "submissions": 0,
+     "capital_review": 1
+    }
+   ],
+   "cadence_summary": {
+    "window": [
+     "2026-11-16",
+     "2026-11-27"
+    ],
+    "builders_touched": 28,
+    "meets": 0,
+    "calls_short": 6,
+    "touches_short": 22,
+    "with_zero_calls": 28,
+    "complete": true
+   },
+   "cadence_rows": [
+    {
+     "builder": "Anchor Homes Construction",
+     "company_id": "61120003642",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-17",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-02",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "BluScape Homes",
+     "company_id": "42616664170",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-17",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Brookridge Capital",
+     "company_id": "60949285233",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-16",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Cornerstone Homes",
+     "company_id": "61081585029",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-17",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-02",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Deluxeton Homes",
+     "company_id": "31441044760",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-17",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-02",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Growth Homes",
+     "company_id": "57671414032",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-17",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-02",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Heatherland Homes LLC",
+     "company_id": "59044727186",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-18",
+     "last_touch": "2026-11-18",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-03",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Hughston homes",
+     "company_id": "39101599317",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-18",
+     "last_touch": "2026-11-18",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Loudermilk Homes",
+     "company_id": "43251208863",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-18",
+     "last_touch": "2026-11-18",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-03",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Oakwood Strategic Capital LLC",
+     "company_id": "45366948725",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-16",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Park Street Homes",
+     "company_id": "53700863348",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-09",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Skyline Homes",
+     "company_id": "39089917359",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-23",
+     "last_touch": "2026-11-23",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-08",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Southwyck Homes",
+     "company_id": "35376042924",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-18",
+     "last_touch": "2026-11-18",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-03",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Urrly",
+     "company_id": "55519988613",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-18",
+     "last_touch": "2026-11-18",
+     "next_touch_due": "now (3 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Dacasa Homes",
+     "company_id": "53548401427",
+     "touches": 2,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (2 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-09",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "MTY Builders",
+     "company_id": "19797255012",
+     "touches": 2,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-24",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (2 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-09",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Riverway Homes",
+     "company_id": "36311530405",
+     "touches": 2,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-23",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "now (2 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-08",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Roots",
+     "company_id": "39089917510",
+     "touches": 2,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-23",
+     "next_touch_due": "now (2 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Roots Real Estate",
+     "company_id": "39505265202",
+     "touches": 2,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-23",
+     "next_touch_due": "now (2 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Your Business",
+     "company_id": "41413477293",
+     "touches": 2,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-16",
+     "next_touch_due": "now (2 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Dalamar Homes",
+     "company_id": "22831272813",
+     "touches": 3,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "now (1 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Harpeth Valley Homes",
+     "company_id": "25107117655",
+     "touches": 3,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-23",
+     "next_touch_due": "now (1 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "L&L Construction Group",
+     "company_id": "59071986784",
+     "touches": 5,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Nova Casa",
+     "company_id": "60516665646",
+     "touches": 5,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Sylvan Road",
+     "company_id": "57101812655",
+     "touches": 5,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "cmllcs.com",
+     "company_id": "61126327732",
+     "touches": 5,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-17",
+     "last_touch": "2026-11-19",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": true,
+     "window_closes": "2026-12-02",
+     "fell_behind_yesterday": false
+    },
+    {
+     "builder": "i Fund Cities",
+     "company_id": "27098610571",
+     "touches": 5,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-18",
+     "last_touch": "2026-11-24",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "Avenue One",
+     "company_id": "60370376830",
+     "touches": 8,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-11-16",
+     "last_touch": "2026-11-25",
+     "next_touch_due": "call now (2 more call(s))",
+     "status": "calls short",
+     "new_builder_in_window": false
+    }
+   ],
+   "new_builder_names_window": [
+    "dacasa homes",
+    "mty builders",
+    "park street homes",
+    "riverway homes",
+    "skyline homes"
+   ],
+   "last_call_logged": "2026-10-14",
+   "incoming_emails_all_companies_by_week": {
+    "2026-09-28": 39,
+    "2026-10-05": 50,
+    "2026-10-12": 65,
+    "2026-10-19": 58,
+    "2026-10-26": 62,
+    "2026-11-02": 133,
+    "2026-11-09": 81,
+    "2026-11-16": 72,
+    "2026-11-23": 25
+   },
+   "meeting_outcomes_seen": [
+    "Unassigned"
+   ],
+   "b_set": {
+    "pre_window_companies": 754,
+    "window_companies": 66,
+    "pre_complete": true,
+    "window_complete": true,
+    "pre_sets_short_but_verified_directly": [
+     "emails (V2)",
+     "calls (V5)"
+    ]
+   },
+   "query_files": [
+    "B1_ben.tsv",
+    "B2_ben.tsv",
+    "B3_ben.tsv",
+    "B4_ben.tsv",
+    "B5_ben.tsv",
+    "B5a_ben.tsv",
+    "B5b_ben.tsv",
+    "C1_ben.tsv",
+    "C2_ben.tsv",
+    "C3_ben.tsv",
+    "E1_ben.tsv",
+    "E2_ben.tsv",
+    "E3_ben.tsv",
+    "K1_ben.tsv",
+    "K2_ben.tsv",
+    "M1_ben.tsv"
+   ]
+  }
+ },
+ "cross_checks": {
+  "mike": {
+   "owner": "Michael Lipman",
+   "outreach_date_set_total": 250,
+   "outreach_date_set_nothing_logged": 8,
+   "latest_outreach_attempted_date": "2026-08-06",
+   "engaged_total_now": 12,
+   "engaged_no_outreach_date": 9,
+   "engaged_no_engaged_date": 9,
+   "engaged_nothing_logged": 0,
+   "engaged_no_outreach_date_names": [
+    "Roofstock",
+    "Google",
+    "Maymont Homes",
+    "Asteris Lending",
+    "Flint Development",
+    "GEM Venture Partners",
+    "Merino & Associates",
+    "BUILDI",
+    "BBE Law"
+   ]
+  },
+  "ben": {
+   "owner": "Ben Conte",
+   "outreach_date_set_total": 354,
+   "outreach_date_set_nothing_logged": 2,
+   "latest_outreach_attempted_date": "2026-11-04",
+   "engaged_total_now": 22,
+   "engaged_no_outreach_date": 14,
+   "engaged_no_engaged_date": 13,
+   "engaged_nothing_logged": 2,
+   "engaged_no_outreach_date_names": [
+    "Davis Homes",
+    "Widewaters",
+    "Glenwood Homes",
+    "Broadtail Homes",
+    "NHK Capital Partners",
+    "Invest 5S",
+    "Renovo",
+    "Fairland Frontier",
+    "Equilibrium Advisory Partners, LLC",
+    "DLP Capital",
+    "L&L Construction Group",
+    "Nova Casa",
+    "(no name; drwinvestorscapital.com)",
+    "cmllcs.com"
+   ]
+  }
+ },
+ "cross_check_names": [
+  {
+   "company": "Roofstock",
+   "owner": "Michael Lipman",
+   "engaged_date": "2025-07-21",
+   "last_logged": "2026-07-15"
+  },
+  {
+   "company": "Google",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-11-17"
+  },
+  {
+   "company": "Maymont Homes",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-08-28"
+  },
+  {
+   "company": "Asteris Lending",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-11-16"
+  },
+  {
+   "company": "Flint Development",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-10-16"
+  },
+  {
+   "company": "GEM Venture Partners",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-11-25"
+  },
+  {
+   "company": "Merino & Associates",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-11-25"
+  },
+  {
+   "company": "BUILDI",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-11-25"
+  },
+  {
+   "company": "BBE Law",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-11-17"
+  },
+  {
+   "company": "Davis Homes",
+   "owner": "Ben Conte",
+   "engaged_date": "2025-09-10",
+   "last_logged": "2026-05-18"
+  },
+  {
+   "company": "Widewaters",
+   "owner": "Ben Conte",
+   "engaged_date": "2025-09-03",
+   "last_logged": "2026-02-24"
+  },
+  {
+   "company": "Glenwood Homes",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": ""
+  },
+  {
+   "company": "Broadtail Homes",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": ""
+  },
+  {
+   "company": "NHK Capital Partners",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-05-11"
+  },
+  {
+   "company": "Invest 5S",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-03-23"
+  },
+  {
+   "company": "Renovo",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-11-16"
+  },
+  {
+   "company": "Fairland Frontier",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-06-30"
+  },
+  {
+   "company": "Equilibrium Advisory Partners, LLC",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-11-18"
+  },
+  {
+   "company": "DLP Capital",
+   "owner": "Ben Conte",
+   "engaged_date": "2025-08-12",
+   "last_logged": "2026-11-18"
+  },
+  {
+   "company": "L&L Construction Group",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-11-25"
+  },
+  {
+   "company": "Nova Casa",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-11-25"
+  },
+  {
+   "company": "(no name; drwinvestorscapital.com)",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-11-05"
+  },
+  {
+   "company": "cmllcs.com",
+   "owner": "Ben Conte",
+   "engaged_date": "",
+   "last_logged": "2026-11-19"
+  }
+ ],
+ "gaps": [],
+ "query_refs": {
+  "capital_review_month": [
+   "D1",
+   "D3"
+  ],
+  "engaged_to_submissions": [
+   "D4",
+   "G1"
+  ]
+ }
+}

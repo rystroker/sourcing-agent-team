@@ -1,0 +1,68 @@
+{
+ "_about": "Typed judgment calls made through Jev (lib/jev_decide.py). One entry per decision kind: the gate, the mode and what happens below the gate. Change only with Ryan's yes; log every change in rules/CHANGELOG.md with the eval score before and after. reference/decisions.md explains the design; this file is the only place thresholds live.",
+ "version": "2026-11-27.2",
+ "modes": {
+  "live": "the agent acts on the choice when p_choice >= threshold (gated auto); below it the row goes to a person",
+  "shadow": "the decision is made, cached and logged but NOT acted on; the agent keeps its current rule and shows Jev's answer beside it. Leave shadow once the kind's label file has enough rows and the agreement is recorded in the changelog"
+ },
+ "kinds": {
+  "hubspot_match": {
+   "threshold": 0.8,
+   "mode": "live",
+   "used_by": "builder-prioritization (scripts/match_hubspot.py)",
+   "below": "needs a person table on the Call List; Ron confirms",
+   "labels": "evals/hubspot-match-labels.csv",
+   "note_labels": "evals/call-list-labels.csv labels the whole row (call/skip/wait); this file labels only Jev's choice"
+  },
+  "loan_screen": {
+   "threshold": 0.85,
+   "mode": "live",
+   "used_by": "builder-prioritization (scripts/loan_screen_input.py, build_call_list.py)",
+   "below": "keep the row, flag 'loan screen unsure'; Ron or Keenan checks. A drop is the costly error, so dropping needs the higher bar",
+   "labels": "evals/loan-screen-labels.csv",
+   "note_labels": "evals/call-list-labels.csv labels the whole row (call/skip/wait); this file labels only Jev's choice"
+  },
+  "contact_role": {
+   "threshold": 0.75,
+   "mode": "shadow",
+   "used_by": "skip-tracing (scripts/contacts_input.py)",
+   "below": "role shown as 'unsure' in Contacts; person listed under 'needs a person'",
+   "labels": "evals/contacts-labels.csv",
+   "leave_shadow_when": "20 or more labeled rows and agreement recorded in rules/CHANGELOG.md"
+  },
+  "source_independence": {
+   "threshold": 0.75,
+   "mode": "shadow",
+   "used_by": "skip-tracing (scripts/contacts_input.py)",
+   "below": "the two sources count as one; the detail is 'likely', not 'verified'",
+   "labels": "evals/contacts-labels.csv",
+   "note": "The verified / likely / unverified label itself is a rule in code (two independent sources or a reply = verified). Jev only answers whether two sources are independent of each other.",
+   "leave_shadow_when": "20 or more labeled rows and agreement recorded in rules/CHANGELOG.md"
+  },
+  "hook_choice": {
+   "threshold": 0.9,
+   "mode": "shadow",
+   "used_by": "outreach-prep (scripts/hooks.py)",
+   "below": "neutral opener, brief flagged 'hook unsure'",
+   "labels": "evals/hooks-labels.csv",
+   "note": "Code sets the hook from the row's type and stage. Jev is asked only for ambiguous rows (homes already permitted, unverified stage, or no matching type).",
+   "leave_shadow_when": "20 or more labeled rows and agreement recorded in rules/CHANGELOG.md"
+  },
+  "refute": {
+   "threshold": 0.7,
+   "mode": "shadow",
+   "used_by": "gtm-strategist (scripts/refute.py)",
+   "votes_needed": 2,
+   "votes_of": 3,
+   "below": "the finding does not count as a refutation",
+   "empty_finding": "unchecked: an empty or missing finding is never a refutation; the row shows 'unchecked' and stays on the dashboard",
+   "labels": "evals/refute-labels.csv",
+   "leave_shadow_when": "20 or more labeled rows and agreement recorded in rules/CHANGELOG.md"
+  }
+ },
+ "logging": {
+  "per_kind": "runs/<date>/decisions-<kind>.csv, one row per decision, appended with a single write so parallel agents do not interleave rows",
+  "merged": "scripts/merge_decisions.py joins them into runs/<date>/decisions.csv and prints Jev input tokens per kind for usage.md"
+ },
+ "doctor": "python3 -I lib/jev_decide.py --doctor --date <date> is step zero of every run; it writes runs/<date>/jev-doctor.json. If ok is false every agent puts the error under Blocked / flagged and every decision dry-runs to a person."
+}

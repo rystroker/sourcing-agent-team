@@ -1,0 +1,1 @@
+SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND COMPANY.hs_object_id IN ('38842182154') AND hs_timestamp >= '2025-05-01' AND hs_timestamp < '2025-09-09'

@@ -1,0 +1,23 @@
+# Notes for the build session (from Builder Prioritization, 2026-11-28)
+
+Appended by the five-market Call List run. Nothing in `rules/`, `lib/`, `schemas/`, `CLAUDE.md`, `README.md` or the other agent files was changed.
+
+## Script behavior worth a fix (not changed; `scripts/build_call_list.py`)
+1. **Cap gate runs on date order, the final rank on score.** `would_rank` (the "loan screen not run" gate) is decided while rows are in date order; the list is then re-sorted by score and cut to `cap`. At the rules' cap of 16 every ranked row is screened (checked), but a larger `--cap` can promote a row from Next up that was never screened (seen in `runs/2026-11-28/dryruns/cap-25/`: David Patterson Homes, "not loan-screened (tier 4)"). The check in the agent file ("no ranked row lacks a decision") needs a script-level assertion after the score sort.
+2. **`match_hubspot.py` skips tier 4 unless `--all-tiers`.** The agent file does not say to pass it; without it Building-homes rows show "not checked" in HubSpot and miss the known-builder flag. Today's run used `--all-tiers` (118 builders). Suggest making it the default, or stating it in the agent file.
+3. **`loan_screen_input.py` lists unsure rows every day** (the cache only keeps keep/drop at or above the floor), so yesterday's unsure rows (Robuck, Stoneworks, City Choice, Newmark) look "not screened" each morning. They are already in `decisions-loan.csv`. Suggest it skip keys that have a row at the current method in the previous day's `decisions-loan.csv`.
+4. **New-since-yesterday has no column.** `prioritize.py` diffs only against an earlier sheet snapshot; with one snapshot nothing is flagged new. I added a `new_since_2026-11-27` column to `call-list.csv` and the Ranked / Next up tables by comparing against yesterday's Call List (post-processing in my scratchpad, not in a script). Worth moving into `build_call_list.py` (compare against the previous run's `call-list.csv`).
+5. **Cap override undocumented.** Yesterday's list used `--cap 20`; the rules say 8 x 2 = 16 (`approved: false`). Today used 16. The Strategist's hand of 25 per loop is not in the rules file.
+6. **HubSpot `drop` column survives adjudication.** When an agent flips a below-floor `match` to `no match`, `drop` and company fields must be blanked by hand (I did, in the adjudication). A script flag for "adjudicated" would avoid that.
+
+## Data and process
+- HubSpot exports for 2026-11-28 are copies of 11-27 after live count checks (see `data/hubspot/export-2026-11-28.md`). `hs_lastmodifieddate` is bulk-touched nightly (every company shows 06:0x on the run day), so it cannot serve as an incremental filter in `query_crm_data`; the Strategist's or Scoreboard's export recipe should not rely on it. A change filter would need `notes_last_contacted` or a lifecycle-date property.
+- `company-status-2026-11-28.csv` carries the 11-27 rows (91) plus 27 read live; the 48 carried rows were not re-read.
+- Owner id **530798717** (Legacy Custom Homes, Raleigh) is not in `rules/prioritization.json` `hubspot.owners` nor in CLAUDE.md People; the Call List shows the raw id until it is mapped.
+- The Strategist's instruction to try the plat's grantor name as the Elementix entity (Robuck, Stoneworks, City Choice) cannot be followed: Keenan's sheet has no grantor field in `data/sheet-2026-11-27/`. Ask Keenan for the plat grantor name per site.
+- Elementix: Harnett and Chatham mortgages often have no coordinates or address, so the bounds box misses them (a Chatham loan was found only through `get_address_transactions`); recorded amounts of $20M to $40M on one to three lots repeat across counties and are not loan sizes. Feeds `reference/decisions.md` and the P1 proposal in `runs/2026-11-28/dryruns/proposals.md`.
+- Ron lines from this run (names to create in HubSpot are on the Call List flags): RiverWild has two company records in Clayton NC (Working, Ben; Recycle, no owner); "Legacy Custom Homes" has two records; Windstone Crossing Inc may be Windstone Construction (Troutman NC); Victory Builders of America matches none of three Victory Builders records.
+- Keenan lines: `NEW HOME INC LLC` and `New Home Inc` are one builder under two spellings; Johnston County plats undated (20 of 25 project rows in the new markets); the Suwanee Preserve plat date vs a Feb 2026 lot loan on 17 of 21 lots.
+
+## Proposals for Ryan (all in `runs/2026-11-28/dryruns/proposals.md`)
+P1 facility drops need an amount that fits the lots (Garman, McKee, Scott Lee); P2 an unsatisfied pre-filing loan on most lots counts as site-tied (Suwanee Preserve); P3 which cap (16 per rules, 20 yesterday, 25 or 50 as a hand).

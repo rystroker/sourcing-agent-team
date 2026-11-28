@@ -1,0 +1,21 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+S-48039-00094|DSLD Homes,1,DSLD Homes,"Dsld Homes (Southwest), LLC",Houston,Brazoria,TX,Aldeana,S-48039-00094,Project (subdivided),2025-07-03,36,,21103 AUTUMN HEIGHTS DR,29.2871694,-95.4401053
+S-48201-00630|McVaugh Custom Homes,1,McVaugh Custom Homes,McVaugh Custom Homes,Houston,Harris,TX,Royal Oaks Landing,S-48201-00630,Project (subdivided),2026-07-29,10,,"12016 ROYAL OAKS RUN DR, HOUSTON, TX 77082",29.7258003,-95.5908974
+S-48201-00459|EHT OF TEXAS,1,EHT OF TEXAS,EHT OF TEXAS,Houston,Harris,TX,Bridgeland Creekland Village,S-48201-00459,Project (subdivided),2026-06-17,12,,"21803 SCOOBER CREEK DR, HOCKLEY, TX 77447",29.966956,-95.7913729
+S-48339-00092|Partners in Building,1,Partners in Building,Partners in Building,Houston,Montgomery,TX,Two Step Farm,S-48339-00092,Project (subdivided),2025-10-13,28,,"11931 BRAIDED MANE ST, MONTGOMERY TX 77316",30.2683705,-95.6172537
+S-48339-00277|First America Homes,1,First America Homes,First America Homes,Houston,Montgomery,TX,Granger Pines,S-48339-00277,Project (subdivided),2025-09-18,50,,"15502 GRANGER GREEN WAY, CONROE TX 77302",30.2341367,-95.3257816
+S-48339-00213|Newmark Homes,1,Newmark Homes,NEWMARK HOMES HOUSTON,Houston,Montgomery,TX,Wildtree,S-48339-00213,Project (subdivided),2025-06-30,18,,"4907 PINESTRAW VALLEY WAY, MONTGOMERY TX 77316",30.2973513,-95.7736887
+S-37097-00179|North State Development (with Madison Simmons Homes & Communities),1,North State Development (with Madison Simmons Homes & Communities),Madison Simmons Homes & Communities,Charlotte,Iredell,NC,Meadow Springs,S-37097-00179,Project (subdivided),2025-12-22,17,,105 HONEYCOMB CT,35.8066763,-80.8298189
+P-48201-00259|Robuck Homes,3,Robuck Homes,Robuck Homes,Houston,Harris,TX,Midline Sec 14,P-48201-00259,Project (plan filed),2026-10-16,54,,,,
+P-48201-00206|Stoneworks,3,Stoneworks,Stoneworks,Houston,Harris,TX,Walthall Manors,P-48201-00206,Project (plan filed),2026-07-25,12,,,,
+P-48201-00141|City Choice Homes,3,City Choice Homes,City Choice Homes,Houston,Harris,TX,Tanglewood Manor,P-48201-00141,Project (plan filed),2026-02-06,55,,,,
+P-37119-00420|Hopper Communities,3,Hopper Communities,Hopper Communities,Charlotte,Mecklenburg,NC,Sam Newell PCO Concept Plan,P-37119-00420,Project (plan filed),2026-09-30,20,,,,
+P-37119-00097|Northway Homes,3,Northway Homes,Northway Homes,Charlotte,Mecklenburg,NC,Northway at Kentberry,P-37119-00097,Project (plan filed),2025-07-15,11,,,,
+S-48339-00232|J. Patrick Homes,4,J. Patrick Homes,J Patrick Homes,Houston,Montgomery,TX,Redbird Meadows,S-48339-00232,Project (subdivided),2026-04-23,16,,"1003 BOYKIN CT, MONTGOMERY TX 77316",30.3794325,-95.7166561
+S-48339-00082|Sanders Custom Builder,4,Sanders Custom Builder,Sanders Custom Builder Houston LLC,Houston,Montgomery,TX,Kresston,S-48339-00082,Project (subdivided),2026-04-09,12,,"26603 GOLDEN CELLARS LN, MONTGOMERY TX 77316",30.2808781,-95.7844183
+S-48039-00043|CW-Audubon LLC,4,CW-Audubon LLC,CW-Audubon LLC,Houston,Brazoria,TX,Creekhaven,S-48039-00043,Project (subdivided),2026-02-09,20,,13226 HAYDEN PEAK DR,29.3923081,-95.4319538
+S-48339-00082|Gracepoint Homes,4,Gracepoint Homes,Cox Communities LLC,Houston,Montgomery,TX,Kresston,S-48339-00082,Project (subdivided),2026-01-05,24,,"26707 ALDERBROOK AVE, MONTGOMERY TX 77316",30.2808781,-95.7844183
+S-48039-00168|HOWARD STREET CONDOS LP,4,HOWARD STREET CONDOS LP,HOWARD STREET CONDOS LP,Houston,Brazoria,TX,Palm Point Sd,S-48039-00168,Project (subdivided),2025-12-15,10,,502 PALM POINT DR,28.9573652,-95.2811048
+S-48157-00277|Psalms Fine Homes,4,Psalms Fine Homes,Psalms Fine Homes,Houston,Fort Bend,TX,Monet Estates,S-48157-00277,Project (subdivided),2025-09-29,35,,"4602 Sunset CIR, Sugar Land, TX  77479",29.5509613,-95.5815422
+S-48339-00381|HCH SANTA FE LLC,4,HCH SANTA FE LLC,HCH SANTA FE LLC,Houston,Montgomery,TX,The Enclave At Spring Branch,S-48339-00381,Project (subdivided),2025-09-12,31,,"12805 NAVAL DR, CONROE TX 77306",30.2639274,-95.2729936
+S-48339-00089|Ravenna Homes,4,Ravenna Homes,Ravenna Homes,Houston,Montgomery,TX,Audubon Heron Run,S-48339-00089,Project (subdivided),2025-07-08,35,,"16902 FEATHER PREEN CT, MAGNOLIA TX 77354",30.2002024,-95.7239748

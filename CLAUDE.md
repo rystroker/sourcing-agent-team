@@ -1,0 +1,352 @@
+# Avenue One Sourcing Agent Team
+
+Built from **"Sourcing Agent Briefs v9"**, stamped Fri Nov 27 2026, 11:20 AM ET
+(Google Doc `1whykspS3j94VpTwyVuJ5aH9CcqAf-jpFGw94i3jO5BA`). That document is the spec.
+If this file and the doc disagree, the doc wins and this file needs updating.
+
+## What this team does
+
+Avenue One connects regional and local homebuilders with institutional capital.
+This team gets more live builder projects that match the capital buy box to the
+Capital Team by giving the sourcing reps, every morning, a current call list,
+current contacts and current briefs, and by giving the Sales Manager a scoreboard
+and a weekly dashboard of suggested changes.
+
+A builder needs a loan when:
+- **Finished lots (first priority):** the county recorded the final plat, so roads and
+  utilities are in. The builder needs a construction loan now.
+- **Land development (second priority):** the builder filed a plan and is about to put
+  in roads and utilities. They need a loan soon.
+
+The system runs **daily**, including the Strategist's dashboard of suggested changes.
+There is no weekly run. Only the Scoreboard carries a weekly view (week to date and the
+trailing week) beside its daily numbers.
+
+## The team
+
+| Agent | File | Runs | Produces |
+|---|---|---|---|
+| GTM Strategist (lead) | `.claude/agents/gtm-strategist.md` | every morning | day's priorities per agent, Ron's HubSpot instruction list, conversion read, daily approval dashboard |
+| Builder Prioritization | `.claude/agents/builder-prioritization.md` | every morning, first | the Call List |
+| Skip Tracing | `.claude/agents/skip-tracing.md` | right after the Call List | Contacts tab + Fixes list |
+| Outreach Prep | `.claude/agents/outreach-prep.md` | before calls start | one brief per new builder, as Gmail drafts |
+| Scoreboard | `.claude/agents/scoreboard.md` | every morning | one screen, same layout every day |
+
+Ryan talks to the **GTM Strategist**. It directs the four specialists. Every approval
+and escalation from the other agents comes through it. Slash commands:
+`/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
+
+## Ground rules (every agent, no exceptions)
+
+1. **No agent contacts a builder, lender or rep.** Never send an email, never place a
+   call, never post. Gmail *drafts* are allowed only where an agent's brief says so,
+   and a draft is never sent.
+2. **HubSpot is the record.** Agents cannot write to HubSpot yet. Every HubSpot change
+   becomes one line for Ron Kolias: builder, what to change, why.
+3. **Mortgage data has two uses, and only two (Ryan, 2026-11-27):** (a) `p_financed`, the
+   graded probability that a project is already financed, from the three-part Elementix
+   screen (entity, site box, related LLCs); it can only lower or drop a row (a site-tied loan
+   at or above 0.85 drops it). (b) **Outreach intel for the rep**, with its confidence: how the
+   builder finances today (per-lot loans, lender, bank line), carried as one summary line in
+   the brief and, where a bank line exists in the metro, made a subject of the call. Mortgage
+   data is never used to rank by amount, and never as a comparable in an opener.
+4. **Every fact names its source:** a dated county record (via Keenan's sheet), HubSpot,
+   or Elementix. Missing data is written as "not on record" or "not logged". Nothing is
+   estimated, smoothed or filled in.
+5. **Each agent checks its own work** (the Check section in its file) before anyone
+   sees it, and says in its output what the check found.
+6. **Rules change only with Ryan's approval**, through the Strategist. Until an item in
+   "Open items" below is filled, use the stated default and flag it in the output.
+7. **No number that isn't in HubSpot** appears on the Scoreboard or the dashboard.
+
+## People
+
+| Person | Role | HubSpot owner id |
+|---|---|---|
+| Ryan Stroker | Sales Manager; decides; the Strategist's single point of contact | 522778524 |
+| Michael (Mike) Lipman | sourcing rep | 81820750 |
+| Ben Conte | sourcing rep | 404745642 |
+| Ron Kolias | loads contacts and makes every HubSpot change | 552148675 |
+| Gavin O'Hara | Capital Team; "Capital Review" is where a deal reaches his team | 80449183 |
+| Keenan Meyer | owns the builders and projects sheet | 95560318 |
+| Justin Martina | owns the 2027 budget model | 98062500 |
+| Christopher (Chris) Hubler | former rep, has left; still owns 87 Engaged builders and 30 with deals in HubSpot, which need a named new rep (see `TASKS.md`) | 488628763 |
+
+Assumption to confirm with Ryan: "Mike" in the spec is Michael Lipman (the only Mike
+among active HubSpot owners).
+
+Owner `488628763` (Signorelli, Ravenna Homes, Mcgee Huntley, RES NC Restoration, Broadstreet
+Homes and others) resolves to Christopher Hubler in HubSpot's activity owner list.
+
+## Definitions
+
+- **Touch:** a logged call or a sent email. Bounces don't count. *Measured as:* a `CALL`
+  with outbound direction or an `EMAIL` with direction EMAIL and status not bounced, counted
+  per logged record (HubSpot holds some duplicates on the same day; a touch-day count would
+  be stricter). Texts
+  have no HubSpot object; the only trace is a call logged with the "Texted" disposition,
+  which counts as a touch when present. *Finding 2026-11-27:* both reps log emails and
+  almost no calls; HubSpot cannot say whether calls are unmade or unlogged.
+- **Reply:** an inbound email, or a connected call, from the builder's contact. *Measured
+  as:* an incoming email on a company the sourcing team has contacted (HubSpot cannot tie an
+  inbound email to a builder contact), a call with the Connected disposition, or a logged
+  meeting (meeting outcome is blank everywhere, so "met" means logged, not held).
+- **Working:** HubSpot lifecycle stage. We reached out; no reply yet.
+- **Engaged:** HubSpot lifecycle stage, set on a reply, call or meeting. *Measured as:*
+  `hs_v2_date_entered_salesqualifiedlead` (the custom `engaged_date` is empty for most).
+  Lifecycle is a current state, so "Engaged builders that became submissions" is measured
+  as submissions from a company that has an Engaged date. The Engaged list also holds
+  non-builders (lenders, law firms, vendors) until someone filters them.
+  *Open:* after 60 quiet days, does the builder move to Recycle?
+- **Contact confidence:** *verified* (two sources, or they responded), *likely* (one
+  public record), *unverified* (inferred).
+- **Buy box project:** 10 to 70 lots, on a recorded plat or filed plan, no homes started.
+  *Open:* the Ellington Builder Buy Box artifact says 10 to 75; Ryan to settle.
+- **Known builder, new filing (Ryan's final rule, 2026-11-27):** a builder at Engaged or
+  later, or with an open builder deal, is ranked like any other by the urgency-first score
+  (relationship is a 0.10 component) and flagged "known builder: <stage>", plus "lost a
+  deal before" when the disposition says so. Never dropped, never promoted above a newer
+  filing. Earlier "to the top" wording is superseded.
+- **Every ranked row shows the builder's specific projects (Ryan, 2026-11-27):** the full
+  set of qualifying projects with name, type, stage, days since filed and lots, not only
+  the lead project. Ranking is judged on that set.
+- **Cadence (APPROVED PROVISIONALLY by Ryan, 2026-11-28; may be adjusted after the
+  follow-up validation running in the Scoreboard build session):** 4 touches in 10 business
+  days, at least 2 of them phone calls logged in HubSpot with a disposition, each tied to
+  the builder's own filing. After the 4th touch or a reply the builder is closed (replied,
+  disqualified with a reason, or loop finished); no reply means re-queue after 14 quiet
+  days. This is the "loop" in the reset plan: no new hand until the loop is finished and
+  logged. Exit conditions after four weeks of logged loops: touches 3 and 4 under 1 reply
+  in 20 means a 3-touch loop; logged calls connecting under 1 in 10 means a 1-call floor.
+  Start date not yet set (Strategist suggested Monday 2026-11-30).
+  *Measured as:* 4 touches with at least 2 calls in 10 calendar-business days; "tied to
+  the filing" cannot be measured (a HubSpot touch carries no link to a filing).
+- **New builder worked:** a company, not tagged `lead_quality` Bad, with its first logged
+  outbound touch by that rep in the period. HubSpot has no builder flag on activity, so
+  lenders and internal records can leak in until tagged.
+- **Fresh start (to be tested):** about 90 days with no contact, the builder re-enters as
+  a new prospect.
+
+## Data sources
+
+Full field definitions are in `reference/keenan-sheet.md` and `reference/hubspot.md`.
+Read those before querying.
+
+| Source | Where | Used by |
+|---|---|---|
+| Keenan's sheet "builders and projects for Ellington" | Google Sheet `1p0shdxbhwXp3C0J3iBIAMRSGACQuoVLor8Ja3DzmN6o`, tabs `Projects & land`, `Builders`, `Definitions` | Prioritization, Skip Tracing, Outreach Prep |
+| Justin's "Avenue One Firm Budget Model - 2027" | Google Sheet `1ofQUlUdwnIyitpYTs2a4tUqB228GUfuh3u7kMqQ4iZ0`, tabs `Sourcing`, `Pipeline Inputs`, `Funnel`, `Deals` | Strategist |
+| HubSpot | companies (lifecycle stage, owner), contacts, deals in the Builder Deal Pipeline, logged calls and emails | all |
+| Ryan's builder data folder on Drive | folder `1m_i57auqfnrtAZF0-CYPE4mvO4hs5g0-` on shared drive `0AKOp0OC7ujhHUk9PVA`; see `reference/drive-folder.md`. Files are too large for the Drive connector; place them locally under `data/drive/` or re-export as CSV | Prioritization (parcel-level loan screen for plan rows), Skip Tracing (parent roll-ups) |
+| Elementix | recorded mortgages per project entity; officer data for skip tracing. The `countyName` filter on `get_entity_mortgages` returned nothing for entities that do have loans in that county (seen 2026-11-27); page unfiltered with `dateStart` instead and filter by county in code | Prioritization (loan screen only), Skip Tracing |
+| Gmail | drafts only | Outreach Prep |
+| Fireflies / Claude Meetings | call and meeting transcripts, if the rep records | Strategist, Outreach Prep (history) |
+
+Keenan's sheet is a **snapshot dated 24 Nov 2026**. There is no daily filings feed yet.
+Until there is, "new filings" means "rows that were not on the sheet at the last run".
+Agents keep the previous run's row keys in their project memory to tell new rows apart.
+
+### Connector map
+
+Connector tool names in this workspace are opaque ids. Use these prefixes:
+
+| System | Tool prefix |
+|---|---|
+| HubSpot | `mcp__45c57313-754c-4932-8827-be49a084e80e__` (call `tool_guidance` before the first `query_crm_data`) |
+| Google Sheets | `mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__` |
+| Google Drive | `mcp__6aa9423a-9399-4a62-9913-5ca796dbcd80__` |
+| Gmail | `mcp__123a550e-d600-4a05-9569-4c3a055ed50d__` (drafts only: `create_draft`, `update_draft`, `list_drafts`) |
+| Elementix | `mcp__b135d343-d360-45fb-a005-5515b7ae9438__` |
+| Fireflies | `mcp__ddf45539-405a-4eb3-99e5-ffb51a2e890c__` |
+| Claude Meetings | `mcp__7a9fad4d-da65-586f-98d6-b143a5d6d9f8__` |
+
+If a prefix stops resolving, the connector was reconnected; update this table.
+The `plugin:small-business:hubspot` server fails to connect; use the HubSpot prefix above.
+
+## Where outputs go
+
+Every run writes to `runs/YYYY-MM-DD/` in this folder (create it if missing):
+
+```
+runs/2026-11-27/
+  priorities.md        Strategist: the day's priorities, one section per agent
+  ron-hubspot.md       Strategist: Ron's instruction list, one line per change
+  conversion.md        Strategist: touch → reply → Engaged → submitted → Capital Review
+  call-list.md         Builder Prioritization: the Call List (also as call-list.csv)
+  contacts.md          Skip Tracing: Contacts tab (also contacts.csv) + Fixes list
+  briefs/<builder>.md  Outreach Prep: one brief per builder (mirrored as a Gmail draft)
+  scoreboard.md        Scoreboard: the one screen
+  dashboard.md         Strategist: the approval dashboard (daily)
+  jev-doctor.json      step zero: is Jev reachable; every kind's mode
+  decisions-<kind>.csv every typed judgment call, one log per kind (parallel-safe)
+  decisions.csv        the merged log (scripts/merge_decisions.py)
+  refute-findings.jsonl research findings behind dashboard rows (in)
+  usage-tokens.json    token record the usage script reads
+  dryruns/<label>/     rule dry runs behind dashboard rows
+  hooks.csv            Outreach Prep: hook per Call List row, how it was chosen
+  refutations.csv      Strategist: refuted count and status per dashboard suggestion
+  usage.md             tokens spent per agent this run
+```
+
+Yesterday's files are never overwritten; the trend has to be real. Agents read the
+most recent earlier run to compute "new since yesterday".
+
+Default until Ryan decides otherwise: outputs live here as files. Once Ryan picks a
+home (a tab on Keenan's sheet, a new "Sourcing daily" sheet, or OM), the agents also
+write there.
+
+## Open items (Ryan to fill)
+
+Each agent flags these in its output until they are filled in here.
+
+- **Spec deviations to write back into the spec doc** (all decided by Ryan on 2026-11-27):
+  (1) the dashboard is daily, not Monday; (2) ranking is by an urgency-first priority score
+  with a 24-month recency window (`rules/priority-framework.md`), not tier-then-date;
+  (3) the loan screen is a graded `p_financed`, not a binary drop; (4) Building homes
+  counts only while under half the lots are permitted; (5) known builders are flagged,
+  never dropped and never promoted; (6) judgment-call uncertainty is a flag plus a Clean-up
+  entry, not a hold.
+
+- **Reps and markets:** which reps the Strategist manages (Mike and Ben?) and their
+  metros. Default market order: Houston, Charlotte, then Raleigh, Williamson (Austin),
+  Forsyth (Atlanta).
+- **Rep emails** for the briefs' Gmail drafts. Until filled, drafts are created with no
+  recipient in the connected account. (Drafts cannot be created *in the rep's own
+  account* from here; they are created in Ryan's.)
+- **Cadence:** approved provisionally 2026-11-28 (see Definitions); revisit when the
+  Scoreboard session's follow-up validation reports. Start date to set.
+- **Volume target (measured 2026-11-27, `runs/2026-11-27/reply-rate-by-touches.md`):**
+  Justin's budget sets 10 deals sourced (New Submission) a month per rep. On cold builders,
+  May 2025 to Nov 2026, three reps pooled: 23% replied, 3.9 submissions and 1.7 Capital
+  Review per 100 builders touched. Chaining the per-touch reply rates, a completed 4-touch
+  cadence gives about 40% replied, 6.7 submissions and 2.9 Capital Review per 100: a lift
+  over today's blended rate of about 1.5x (Ben) to 1.7x (pooled), not the 2 to 3x assumed
+  earlier. (From touch 1 alone the pooled lift is 2.4x, the ratio vendors publish: 1.4x to
+  2.5x; `runs/2026-11-27/outreach-benchmark-check.md`.) So 10 submissions
+  a month needs about 150 cold builders a month per rep (about 7 a day); Ben's own history
+  says 168. These rates cover cold builders only; builders already in a relationship produce
+  many deals and are excluded. Capital Review share of submissions: 44% pooled on cold
+  builders; 77% for all of Ben's deals since the stage existed (20 of 26, March to Nov
+  2026, HubSpot query by owner); 66% company-wide in 2026. The Strategist's dashboard row A
+  carries the proposal (start at a hand of 25 per loop, re-derive after four weeks). Needs
+  approval.
+- **Where the Call List and dashboard live.**
+- **County data refresh:** who refreshes Keenan's sheet and how often.
+- **Keenan's sheet gaps (for Keenan):** builders with a non-blank `excluded` have no rows
+  on the Projects tab at all, so the exclusion join never fires; nine project builders are
+  missing from the Builders tab (flagged on the Call List).
+  **Undated plats (Ryan to send to Keenan):** 87 of 115 plats in Houston + Charlotte have no
+  date, a county coverage gap in the plat index (Cabarrus 33/33, Gaston 29/29, Mecklenburg
+  6/6, Johnston 20/21, Harris 11/17, Montgomery 7/13 undated; Iredell, Union, York,
+  Galveston, Williamson fully dated). Ask: load the Register of Deeds plat index for those
+  counties and explain the Harris / Montgomery half coverage. Stopgap and detail in
+  `research/stage-timing/undated-plats.md`. Four Houston rows (Chapel Run, Magnolia Springs,
+  The Village Sd, Reynolds Landing) look past "no homes started": Keenan to re-stage.
+- **Per-project loan column:** Keenan to add lender, date and amount per project. Until
+  then Prioritization screens each candidate project through Elementix itself.
+  Wake County has no mortgage records; its projects cannot be screened and are flagged.
+- **Skip tracing: ON HOLD (Ryan, 2026-11-27).** The agent will be built, but the process
+  (sources, tools, verified-contact target) is Ron's or Zak's to define first. Do not run
+  Skip Tracing or `/contacts` until the process is in this file. Ryan asked Ron on 11/24
+  and 11/26; no reply yet.
+- **Dial test:** how many of 10 verified contacts must reach the named person.
+- **Openers, hooks and tagline:** not yet approved. The "$3Bn" line and any comparable
+  may not be used until Ryan confirms them.
+- **Recycle rule:** does Engaged move to Recycle after 60 quiet days?
+- **Closed-loop capture (locked by Ryan, 2026-11-27):** Keenan builds it in Avenue OS or
+  HubSpot: the money picture before the call, a one-tick outcome after it (needed capital /
+  had a lender / timing off / wrong person / dead) plus stage at first touch, filing date and
+  a required lost reason. Agents build no interim columns; `evals/rep-feedback.csv` is only
+  the field shape `scripts/eval.py` will read. The three questions stay as the rep's call
+  goals at the end of every brief. Spec: `research/stage-timing/build-plan.md`. *Still open:*
+  the reset cutoff, the loop definition and the clock length.
+- **Lot band:** 10–70 (this file) or 10–75 (Ellington buy box artifact)?
+- **Maturity-window flag:** Elementix mortgages carry `maturityDate` / `loanTermMonths`; using
+  a loan nearing maturity as a signal is a change to ground rule 3 and needs Ryan's yes.
+- **For Ron (HubSpot data model, from the Scoreboard and stage research):** three deal
+  properties (county stage at first touch, county filing date, loan-need or closing date); a
+  true first-touch timestamp; a required Lost reason (142 of 155 lost deals have none);
+  22 open deals sit in HOLD; a call-note template with the rep-feedback fields if HubSpot
+  becomes the feedback home. Also: reps must log calls, or the cadence rule is unmeasurable.
+- **For Gavin:** confirm Capital Review stage dates are real before the count is a target
+  (two of this month's three are dated the 1st and are now Lost/Dead or HOLD).
+- **Recency window:** stays 24 months. Revisit after the first two weeks of calls on 12-to-
+  24-month rows; shorten if the capital is found already placed; re-run once Keenan dates the
+  undated plats.
+- **Bank facilities in the loan screen:** a recorded bank facility of $5M+ in the metro within
+  12 months of the filing, with no site-level tie, is `unsure` today. Ryan to decide whether
+  a builder with recorded bank lines counts as financed.
+
+## Models, cost and typed decisions
+
+Ryan's rule: **Fable only for strategic decisioning; every other job uses a smaller model.**
+
+| Job | Model | Why |
+|---|---|---|
+| GTM Strategist: priorities, conversion read, dashboard ranking, Ryan's note | `fable` | strategic judgment |
+| Skip Tracing, Outreach Prep, Scoreboard | `sonnet` | writing and tool-heavy work |
+| Typed judgment calls (see below) | Jev via `lib/jev_decide.py`; `haiku` fallback | cheapest, calibrated, typed |
+| Formatting, merging, refutation research | `haiku`, low effort | mechanical |
+| Routine filtering, diffs, caps, counts | Python scripts, no model | deterministic and free |
+
+Five levers keep cost down, in order of impact:
+
+1. **Code before models.** Keenan's sheet is filtered by `scripts/prioritize.py` from a CSV
+   snapshot in `data/`; it never enters a model's context. Rules live in
+   `rules/prioritization.json`, not in prose.
+2. **Typed decisions with confidence.** Where a rule would be brittle (does this HubSpot
+   company match this sheet builder; does this recorded mortgage finance this project; is
+   this person the principal; which hook applies), an agent makes one decision at a time
+   against a fixed schema in `schemas/decisions.json` and returns a choice plus a
+   confidence. Below the threshold in `rules/decisions.json` the row still ranks, with a flag,
+   and goes on the Clean-up list as intel for Ron, Keenan or the rep; it is never silently
+   clean and never held. Only "loan screen not run" holds a row (Ryan, 2026-11-27). Decisions are cached by key in
+   `data/decisions-cache.json` so the same input is never re-decided. These calls go to
+   TypeSafe's Jev through `lib/jev_decide.py` when `TYPESAFE_API_KEY` is set (never put the
+   key in this folder); without a key, or with a bad one, they dry-run to "needs a person".
+   Contact details are scrubbed before any call; builder and document facts do leave the
+   machine. **Step zero of every run** is `python3 -I lib/jev_decide.py --doctor --date
+   <today>`; if it fails, it leads Blocked / flagged everywhere. A kind in **shadow** mode
+   (new kinds until Ryan labels ~20 rows) is decided and logged but changes nothing a rep or
+   Ron sees. Code answers what a rule can answer; Jev gets only the brittle questions
+   (`reference/decisions.md`).
+3. **Incremental.** Only builders new to the list get skip tracing and a brief. Agent
+   memory holds what was found, dropped and dead.
+4. **Small contexts.** Agents return short structured results, not file dumps; Elementix
+   calls use `scope='count'` first; HubSpot is one query per metric, never per record.
+5. **A ceiling and a meter.** The daily workflow has a token budget and writes
+   `runs/<date>/usage.md` per agent.
+
+Every rule or wording change is scored against the labeled set in `evals/` before it goes
+live, and logged in `rules/CHANGELOG.md` with the score before and after.
+
+## Project layout
+
+```
+CLAUDE.md, README.md          this file; how to run it
+reference/                    sheet columns, HubSpot ids, decision thresholds
+.claude/agents/               the five agents
+.claude/agent-memory/gtm-strategist/ryan-principles.md   Ryan's dated ranking principles; the Strategist's inherited judgment
+.claude/skills/               slash commands
+.claude/workflows/daily.js    the morning run as a deterministic workflow script
+schemas/decisions.json        the typed judgment calls
+rules/prioritization.json     ranking rules as data; CHANGELOG.md beside it
+rules/decisions.json          every typed decision's gate and mode (live / shadow)
+lib/jev_decide.py             the Jev client: doctor, decide, batch, per-kind logs
+scripts/                      prioritize.py, match_hubspot.py, contacts_input.py, hooks.py,
+                              refute.py, merge_decisions.py, eval.py, eval_decisions.py
+                              (python3 -I, stdlib only)
+evals/                        Ryan's labeled rows and the scores; one label file per Jev kind
+data/                         dated sheet snapshots, decisions cache (not committed)
+runs/YYYY-MM-DD/              every day's outputs, never overwritten
+```
+
+## Conventions
+
+- Dates are written `2026-11-27`. "Today" is the run date, in US Eastern time.
+- A builder is identified by the `builder` column on Keenan's sheet; a project by
+  `site_code` + `builder`. Carry both on every row so rows can be joined across agents.
+- Markdown tables for anything a human reads; CSV mirrors for anything that will be
+  loaded into a sheet or HubSpot.
+- When something cannot be done (connector down, data missing, approval missing), say
+  so at the top of the output under **Blocked / flagged**, then deliver everything else.

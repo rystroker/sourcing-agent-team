@@ -1,0 +1,465 @@
+# Ryan's principles for ranking builders (the Strategist's inherited judgment)
+
+Rules of this file:
+- Only what Ryan said, with the date and the rows or situation that prompted it. No
+  paraphrased agent ideas, no inferred preferences. A proposal that Ryan has not approved
+  goes in the dashboard, never here.
+- One entry per principle. If Ryan corrects an earlier principle, add a new dated entry and
+  mark the old one "superseded by <date>"; never delete.
+- Each entry names the rule change it produced (rules version in `rules/CHANGELOG.md`) or
+  "no rule change yet".
+- The Strategist reads this file before forming any opinion on ranking, cadence or weights,
+  and cites the entry it is applying. An opinion that contradicts an entry must say so and
+  why.
+- "Said" is Ryan verbatim (typos kept). Where an agent's resolution of his words was then
+  approved by him ("Yes, apply"), it is recorded under "Became", not "Said".
+
+Format:
+
+```
+## YYYY-MM-DD · <short name>
+Said: <Ryan's words, as close to verbatim as recorded>
+Prompted by: <rows, run, or question>
+Became: <rule change and version, or "no rule change yet">
+```
+
+---
+
+## 2026-11-27 · Recency is capital need
+Said: "think about the WHY behind the amount of time between when a filiing is recorded and
+today. we are looking to help builders with capital, which need to be determined prior to
+vertical building or horizontal development. Something from 2018 has the lowest chance of
+NOT having a capital solution."
+Prompted by: the first Houston/Charlotte Call List, rows 8 to 10 were plats from 1993, 1994
+and 2004 with no homes started (Terrenos Houston, Furlong, Gicor).
+Became: rules v2026-11-27.2 (1): filings older than 24 months go to a "Stale filing" section
+at the bottom, flagged, not dropped (the 24-month window and "bottom, not off" were the
+agent's proposal, approved with "Yes, apply"); recency weight 0.40 in the priority score.
+
+## 2026-11-27 · The #1 signal is the filing date
+Said: "Why did you put Northway at the top if the date of the most recent stage is July of
+2025. That means they've had more than a year to find financing... the have almost certainly
+gotten a loan on that project" and, next dry run: "I still don't understand why the #1
+prospect's most recent project filiing was over a year ago. Your #1 signal is stage recently,
+triggered by a filiing. Is that clear?"
+Prompted by: dry runs that put Northway Homes (plan filed 2025-07-15, Customer) and then
+PresPro Homes (plat 2025-10-15, Pipeline) at #1 on a known-builder promotion.
+Became: rules v2026-11-27.2 (2): ranking is by an urgency-first score with recency and stage
+need carrying 0.65; filing-based rows always ahead of Building-homes rows.
+
+## 2026-11-27 · Known builders (first statement; superseded by the next entry's correction)
+Said: "re #2, if we already know the Builder (engaged or further along) those builders should
+actually go to the very top of the call list."
+Prompted by: the spec's rule that drops builders at HubSpot Engaged or later; the agent had
+asked whether Disqualified builders should drop too.
+Became: a dry run with Engaged-or-later builders promoted above the cap; corrected the same
+day (next entry). Disqualified was never addressed by Ryan; such rows rank with the flag
+"ruled out before? (HubSpot Disqualified)".
+
+## 2026-11-27 · Known builders: flagged, never dropped, never above a newer filing
+Said: (the two quotes in "The #1 signal is the filing date", given when the promoted known
+builders had year-old filings).
+Prompted by: Northway at #1, then PresPro at #1.
+Became: rules v2026-11-27.2 (4): a known builder (Engaged or later, or open builder deal) is
+flagged "known builder: <stage>" with any open deal named, never dropped, and ranked by the
+same score as every other row (relationship is a 0.10 component). The "never promoted above a
+newer filing" resolution was the agent's, approved with "Yes, apply". CLAUDE.md carries this
+corrected wording.
+
+## 2026-11-27 · A loan match is a confidence, not binary, and it is about THIS project
+Said: "were you able to check the mortgage loan data to determine if the project already has
+a loan on it? second are you confident in your answer? have you determined the way to use
+Elementix to triple check that you can or cannot find the loan?" Then: "don't conflate an
+elementix record with a loan specific to the project by with whcih we are focusing." Then:
+"what would be valuable is a confidence score of the determination of a loan match on a
+specific project. Incorporate that concept, it should not be binary."
+Prompted by: an entity-level screen (mortgages against the builder's record entity) that left
+multi-project builders "unsure" and had dropped builders for loans on other projects.
+Became: rules v2026-11-27.2 (3): three-part Elementix screen (entity, site box, related LLCs)
+producing `p_financed`, a graded probability per project; only a loan tied to the project
+site at or above 0.85 drops a row. Method in `.claude/agents/builder-prioritization.md`
+step 4 and `rules/priority-framework.md` section 3.
+
+## 2026-11-27 · Messy data is intel, not a hold
+Said: "Don't hold builders if they don't have correct contact info 'Four more recent filings
+are held for a person rather than ranked'. We need to bring those names to the top as it's
+great intel = giving us a reason to clean up the names."
+Prompted by: Robuck, Stoneworks, City Choice and Northway held in "Needs a person" because
+their record names had no Elementix entity or their loans could not be placed.
+Became: rules v2026-11-27.2 (5): judgment-call uncertainty is a flag on a ranked row plus a
+Clean-up list entry (for Ron, Keenan or the rep); only "loan screen not run" holds a row.
+Note: Ryan said "bring those names to the top"; the applied rule ranks them in normal order
+with the flag. If he meant literally the top, that is a correction to log.
+
+## 2026-11-27 · Show the stage, show days, one rank
+Said: "add to this table which stage the project is in, there by defining the name of unit
+count." "Instead of Filed, show days since filed." "add a column # of projects in play, after
+Lots in play. I don't know what Footprint means and I don't know why the # list on the left is
+different from teh Score Rank on the right."
+Prompted by: a dry-run table headed "Filed" with lot counts that meant different things by
+stage, and a later one with rank and score rank side by side.
+Became: rules v2026-11-27.2 (2) and (7): one visible rank (pure date order kept only in the CSV
+as date_rank); columns stage, days since filed, units ("N lots on plat / on plan, N permitted"),
+lots in play, projects in play; "footprint" renamed lots_in_play.
+
+## 2026-11-27 · Urgency of capital outranks amount of capital
+Said: "prioritize urgency of capital over amount of capital. If a builder has one small,
+specific project that urgently needs capital, that is a higher priority than one with many
+'lots in play'."
+Prompted by: the agent's proposal to weigh a builder's other qualifying projects as "lots in
+play" at 0.10 of the score.
+Became: rules v2026-11-27.2 (2): lots_in_play weight 0.05; recency 0.40 and stage_need 0.25.
+
+## 2026-11-27 · Planned vs platted: a framework the Strategist can use
+Said: "What is least likely to have financing on it, a lot that's been planned or a lot that's
+been platted, and why? Create a framework for incorporating the inforation you have, so that
+the GTM Strategist can help to determine the priority."
+Prompted by: the p_financed proposal.
+Became: `rules/priority-framework.md` (the answer: planned, because the work that needs
+capital has not started; platted first in the spec because the construction loan is our
+product). Framework components and weights in rules v2026-11-27.2.
+
+## 2026-11-27 · Fold in the other agent's table
+Said: "here's an example of how another agent created the top 20 list. Tell me what you like,
+would want to incorporate, and where it needs to improve" and then "Yes, fold them in".
+Prompted by: a screenshot of another agent's top-20 table (lead project, other qualifying
+plats, HubSpot status with owner, plain-English flags).
+Became: rules v2026-11-27.2 (7): columns market (metro / county), other qualifying plats,
+HubSpot status; flags written as instructions ("new name (create in HubSpot)", "ruled out
+before?", "lifecycle vs status conflict", "lost a deal before: ask why").
+
+## 2026-11-27 · Look at the builder's specific projects before ranking
+Said: "It is critical to look at the specific projects under consideration for a given builder
+to be able to determine how to rank." (said in the build session, relayed 2026-11-27)
+Prompted by: the question of whether the Strategist should form opinions during the by-hand
+tuning.
+Became: no rule change yet. Standing instruction to Builder Prioritization: every ranked row
+carries the builder's full set of qualifying projects (name, type, stage, days since filed,
+lots), not only the lead project.
+
+## 2026-11-27 · Whose opinion is it
+Said: "which agents job is it to consider and apply this kind of opinion 'Today it isn't
+weighed at all: the footprint is a column and a flag, and the ranking ignores it. Here's how I'd
+weigh it, with the dry-run numbers so you can judge it.'"
+Prompted by: the agent tuning weights by hand in the Prioritization session.
+Became: no rule change yet. The agents' answer, which Ryan has not corrected: the GTM
+Strategist proposes (rules diff, evidence, eval score, on the daily dashboard), Ryan approves,
+Builder Prioritization applies. `rules/priority-framework.md` section 5.
+
+## 2026-11-27 · Plan sub-stages score differently, but the scores need research
+Said: "score these differently - however in order to have an opinion on how they are scored,
+the Strategist will be need to do much more research. We have data that will help to determine
+that prioritiation in this folder: [Drive folder 1m_i57auqfnrtAZF0-CYPE4mvO4hs5g0-]. this may
+take a series of agents to analyze and parse. plus we have numerous artifact related builder
+'windows' that can help. run an artifact quert to determine all artifcats that might be of value."
+Prompted by: decision 1 of the stage-logic pass: plans in review / site work permitted /
+bonding-platting all scored 0.7 today; Stoneworks (bonding, 125 days) vs Hopper's Sam Newell
+(in review, 58 days).
+Became: no rule change yet. A research session ("stage-research") is measuring filing-to-loan
+timing per sub-stage from the Drive workbooks, the builder artifacts and an Elementix sample,
+and will return proposed stage_need scores with evidence. Placeholder scores in
+`runs/2026-11-27/rules-proposed-v3.json` are not approved.
+
+## 2026-11-27 · One decision at a time
+Said: "too much for me to consume at one time, I have ADHD. Take me through individual decisions
+that are needed to be determined"
+Prompted by: a long message with the whole v.3 stage-logic proposal, a 20-row table and two
+cautions.
+Became: no rule change. Working rule for every agent that talks to Ryan: one decision per
+message, two sentences of why, buttons, one or two example rows; the rest parked in
+`runs/<date>/decisions-pending.md`.
+
+## 2026-11-27 · Few-permit plats are finished lots; non-permitted plats first; one loan at a time
+Said: "this is critical and specific intel to communicate to the sales reps, particularly for
+their outreach and tact when approaching the builder. a loan check with a confidence qualifier
+will really help determine this answer. This is a question that does not have an obvious answer
+and is one that the GTM Strategist will need to refine as it learns. Let's start with
+prioritizing the 'non-permitted' plats assuming the builder will be getting one loan at a time,
+and / or selling some of those lots."
+Prompted by: decision 2: recorded plats with a quarter or fewer of their lots permitted or sold
+(Four Corners 53 lots / 2 permits, Accent 19 / 3, Windstone 23 / 0 permits, 1 sale) ranked after
+every filing as "Building homes".
+Became: rules v2026-11-27.3: a recorded plat with <=25% of lots started is stage `plat_started`,
+grouped with the filings, scored just below a zero-permit plat (1.0 vs 0.9, the 0.9 a placeholder
+until the stage-research session reports). Open, as decision 3: whether per-lot loans on the
+started homes should still drop the project or become rep intel ("building one loan at a time").
+Note for CLAUDE.md ground rule 3: Ryan wants the loan check and its confidence communicated to
+the reps as outreach intel, which the current "never used to write a brief" wording forbids.
+
+## 2026-11-27 · Per-lot loans are intel, not a drop
+Said: "Keep as intel" (button answer to: "Per-lot loans on a builder's started homes: drop the
+project, or keep it as rep intel?"), following his words in the previous entry: "assuming the
+builder will be getting one loan at a time, and / or selling some of those lots."
+Prompted by: decision 3: Psalms Fine Homes (35 lots, 9 permitted, 12 private-money loans) and
+Gracepoint (24 lots, 5 permitted, 1 loan) dropped for site-tied loans.
+Became: rules v2026-11-27.4: per-lot or lot-cluster loans rank the row with the flag "building
+one loan at a time: N of M lots financed (lenders)" and p_financed = 0.30 + 0.50 x share
+financed; a project-level facility, or per-lot loans covering 75%+ of the lots, still drops.
+
+## 2026-11-27 · Low-permit counties are treated like everyone else
+Said: "treat counties with little permit data the same way we'd treat lots in counties with
+permit data"
+Prompted by: decision 4: whether a lone lot sale in a county that publishes no permits (Windstone
+Crossing, Iredell: 0 permits on record, 1 sale) should count as "started".
+Became: no rule change. "Started" = lots permitted or sold, in every county; rows keep Keenan's
+"no permits on record; stage from sales" note but get no different treatment.
+
+## 2026-11-27 · The lead project is a function of capital urgency
+Said: "the answer is a function of capital urgency, how would you implement that concept in this
+situation?" then "Yes, implement" (to: lead project = the builder's most capital-urgent project,
+measured by recency and stage need, scored and loan-screened as the lead).
+Prompted by: decision 5: Robuck's newest filing (Midline Sec 14, plans in review, 42 days) led its
+row while its Gardenlight City Place plan (bonding / platting, 53 days) is closer to needing a loan.
+Became: rules v2026-11-27.5 (`lead_project.by = "urgency"`).
+
+## 2026-11-27 · Plats before plans is not a hard rule; the score decides
+Said: "Score decides" (button answer to: "Keep plats ahead of plans as a hard rule, or let the
+score decide?").
+Prompted by: decision 6: Hopper's 58-day plan in review at #1 above McVaugh's 121-day recorded
+plat at #4, with the spec saying finished lots are first priority.
+Became: no rule change. Stage need (plat 1.0 vs plan sub-stages) and recency set the order
+between plats and plans; the only hard group is filings before Building-homes rows.
+
+## 2026-11-27 · Stage scores are assumptions the Strategist refines; they live on the dashboard
+Said: "yes adopt and understand that these are the assumptions that the GTM strategist must
+continue to refine as we learn from specific outreach. These Scores are what the GTM Strategist
+Dashboard would contain along with the context for the current ranking and logic. You might want
+to weight the scores a bit differently as 'Building homes, more started' doesn't likely flag
+capital needed"
+Prompted by: decision 7: the stage-research session's proposed stage scores (review 0.5, site
+work 0.7, bonding 0.9, plat 1.0, few-permit plat 0.8, building 0.4).
+Became: rules v2026-11-27.6: the researched scores adopted, Building homes lowered to 0.25. The
+Strategist dashboard must carry the current stage scores and the ranking logic/context, and
+revise them from outreach outcomes (what reps learn on calls), through Ryan.
+
+## 2026-11-27 · A bank line is not "financed"; it is a question for the rep
+Said: "The question around a $5mm bank facility does not count as financed - in fact, it allows
+the rep to ask about the line. For the outreach agent, that will be a subject of focus to get
+direct feedback around, and implement for future reference"
+Prompted by: decision 8: Northway ($20M-$50M Regions/Ameris lines), HCH Santa Fe ($12M IBC),
+Newmark and Partners in Building (Trustmark, SouthState, Huntington lines) floored at p_financed
+0.60 for facilities in the metro.
+Became: rules v2026-11-27.7: no p_financed floor for a facility; flag "bank line in metro: ...:
+ask about the line". For Outreach Prep: the line is a subject to get direct feedback on, and
+the answer feeds back into the stage and loan assumptions.
+
+## 2026-11-27 · Bonding and platting: split the data, keep one score for now
+Said: "I just asked Keenan to split, them, in the meantime, keep them togetehr." (after asking
+"why are you combining Platting and Bonding? what's the logic behind that?" and hearing that the
+combined label comes from Keenan's sheet and the research could not measure the gap).
+Prompted by: the plan sub-stage label "Bonding / platting lots" scored as one stage (0.9).
+Became: no rule change yet. When Keenan's sheet carries a bond date and a plat date, the
+Strategist measures the gap and the loan timing and proposes separate scores.
+
+## 2026-11-27 · Disqualified builders stay on the list, flagged for the rep to confirm
+Said: "leave them in, but make sure to note to the rep that they are DQ in HubSpot, allowing them
+to confirm the status"
+Prompted by: decision 9: First America Homes (#18, Disqualified, disposition "Not a target /
+disqualified") and Sullivan Brothers ranking on fresh filings.
+Became: no ranking change; flag wording "DQ in HubSpot (<disposition>): confirm the status with
+the rep" (rules v.7 build; relationship score for Disqualified stays 0.2).
+
+## 2026-11-27 · Recency window stays at 24 months until outreach says otherwise
+Said: "agreed" (to the Strategist's answer: keep 24 months as a visibility cut, let the score do
+the ranking work, revisit after the first two weeks of calls on 12-to-24-month rows and once
+Keenan dates the 36 undated plats; shorten if those calls find the capital already placed).
+Prompted by: decision 10: the 24-month window was an agent default; a 12-month window would
+leave about 12 ranked rows in Houston and Charlotte.
+Became: no rule change. Dashboard open item: revisit the window with outreach outcomes.
+
+## 2026-11-27 · The reps' feedback is the label set
+Said: "no, I will not label them. given our rules, we need the reps to get us feedback, so it will
+be critical to get a feedback process specificly asking questions that will improve our strategy."
+Prompted by: decision 11: the 40-row eval set in evals/call-list-labels.csv waiting for Ryan's
+call / skip / wait labels.
+Became: the eval scores rule changes against rep call outcomes, not Ryan's labels: a fixed
+question set per called builder (evals/rep-feedback-questions.md), answers in
+evals/rep-feedback.csv (one row per builder per call), Outreach Prep puts the questions in every
+brief, the Strategist turns answers into principle entries and rules proposals.
+
+## 2026-11-27 · Three rep questions, highest return on effort; reps judge capital need, not rank
+Said: "these are too many questions for the rep - only ask the most critical that have the biggest
+ROE. Ask questions that can answer multiple unknowns. 'Anything that would have changed the rank?'
+is the wrong question bc each rep gets the 'next' call - so cannot opine on the rank - just whether
+they need capital or not."
+Prompted by: an eight-question rep feedback draft.
+Became: evals/rep-feedback-questions.md cut to three builder questions (where is the project now;
+how is it funded and is there room; when do you next need money and how much) plus the rep's
+reached/outcome fields; eval labels derive from Q3 and the outcome.
+
+## 2026-11-27 · Q1 multiple choice with "other"; Q2 is a goal the rep phrases
+Said: "1. good question but give multiple choice, and 'other' for them to fill in. 2. Be more
+precise with this question and realisitic - let the rep ask their own question but give them a
+goal for what they are trying to find out."
+Prompted by: the three-question rep feedback draft.
+Became: evals/rep-feedback-questions.md: Q1 five choices plus other; Q2 stated as a goal (is the
+money for this project already arranged, what kind, does it cover this project, room or appetite
+for another lender) with the fields to bring back; Q3 unchanged.
+
+## 2026-11-27 · The rep answers after each call; where is to be decided
+Said: "rep after each call, and we need to give them a place to answer, tbd"
+Prompted by: who captures the three feedback answers (rep vs Ron from HubSpot notes).
+Became: no rule change. Open item: the place the rep answers. Default until Ryan decides:
+evals/rep-feedback.csv in this folder (the eval reads it); candidates are a tab on the Call List
+sheet once it has a home, or a HubSpot call-note template Ron can load.
+
+## 2026-11-27 · A plat's financing clock is a year (relayed from the stage-research session)
+Said: "Yes, apply" (to: "Approve the 365-day age horizon for plat, few-permit plat and building
+rows?", asked in the stage-research session; relayed, not heard directly here).
+Prompted by: findings-v2: 32% of 10-70-lot Mecklenburg plats get a first permit within 6 months,
+10% in months 6-12, none of 37 after month 18.
+Became: rules v2026-11-27.8: p_financed age horizon 365 days for plat / plat_started / building,
+730 for plan stages.
+
+## 2026-11-27 · The manager gives builders; a rep gets more only after finishing a loop
+Said: "it doesn't make sense for a rep to 'own' a builder with so many unsuccessfully engaged."
+Then: "reps don't get anew builders until they've completed a 'loop' of follow ups. Plus we give
+them more to call as their conversion improves. 'Earned ownership. A rep owns a builder only after
+a reply or meeting' makes zero sesne bc the sales manager is the one who 'gives' the reps an
+prospect in the first place."
+Prompted by: HubSpot on 2026-11-27 (Homebuilder-tagged): Ben owned 839 builders and Mike 756, 8%
+and 7% contacted in 90 days; 295 and 238 were handed over on one day (2026-10-08) with 8 and 10
+contacted since. The agent had proposed "earned ownership"; Ryan rejected it.
+Became: no rules file yet. The assignment model is: the sales manager deals builders, a completed
+follow-up loop is the gate for more, and the number dealt rises with the rep's conversion. Never
+frame ownership as something a rep earns or claims. The loop definition and the amounts are
+recommendations, not approved (see the Strategist's agent file).
+
+## 2026-11-27 · A limit on how many builders a rep works at once; give back to get more
+Said: "Then we ask Ben / Mike to 'give back' builders if they want more. We only allow them to
+prospect or then engage with a limited amount of builders at any one time."
+Prompted by: the loop-gate design above.
+Became: no rules file yet. A rep works a limited number of builders at any one time and gives
+builders back to get more. Whether prospecting and engaged builders share one limit or have
+separate limits was asked and is not yet answered.
+
+## 2026-11-27 · Reset first, by last-connected date; a give-back has a cost; an automatic clock
+Said: "1. yes. lock that, it's a plan, as a function when they last connected with a builder. put
+that on my to do list. 2. Agree. Agree on the automatic clock and incoprortate that into the GTM
+Strategists playbook"
+Prompted by: three changes the agent proposed to the give-back idea: (1) a manager-led reset
+before relying on give-backs, because Ben had about 600 never-engaged builders and Mike about 625;
+(2) a give-back is allowed only when the loop is finished and logged or with a stated reason, and
+the returned builder still counts in the rep's conversion; (3) separate limits for prospecting
+and engaged builders. Plus an automatic clock: a loop not closed in time returns its builders to
+the manager without the rep offering. Ryan answered (1), (2) and the clock; (3) was not answered.
+Became: approved as plan: the reset comes first and is a function of when the rep last connected
+with the builder (cutoff not yet set; on Ryan's to-do list, TASKS.md); the give-back cost; the
+automatic clock (length not yet set; the agent suggested about 15 business days).
+
+## 2026-11-27 · Count newly Engaged builders from activity; Working is only effort
+Said: "working is only effort, I care less about that. Engaged (newly engaged prospects who we
+have not egnaged before) is what I want to count" and "historically there have been
+inconsistencies in how the engagement has been measured. As a result, you need to use the approach
+established by [the Monthly Builder Funnel artifact] - identifying unique builders, the emails
+sent to them, and the number that either replied or were attneded a meeting." Also: "whatever
+they've done in the past, we can do now, esp with our new approach and resources".
+Prompted by: the lifecycle stage field showed 96 organic Engaged entries over May 2025 to Oct 2026
+against about 300 first replies, plus 440 entries stamped on five batch days.
+Became: `scripts/scoreboard_engagement.py` and `reference/scoreboard-queries.md` ("Newly engaged
+builders"): a builder is newly engaged in the month of its first-ever reply or logged meeting,
+credited to the rep who received it. Rep history on that basis: best month Ben 15, Mike 7.
+
+## 2026-11-27 · The closed loop around a call is Keenan's to build; the Strategist is notified weekly (relayed from the stage-research session)
+Said: "agree and these capabilities need to be created by Keenan in either Avenue OS, HubSpot or
+elsewhere. Lock that." and "The Strategist is notified re: sales reps closed loop rates and
+timing." (said in the stage-research session; relayed here.)
+Prompted by: the research session's build plan, research/stage-timing/build-plan.md: (1) before
+the call the Call List shows the builder's money picture (inventory and pace, how they borrow
+now, bank line, note maturing); (2) after the call the rep ticks one outcome (needed capital /
+had a lender / timing off / wrong person / dead) plus county stage at first touch, filing date
+and a required lost reason; (3) weekly the Strategist is notified of each rep's closed-loop rate
+and timing, counts outcomes by stage, and proposes score changes through Ryan.
+Became: no rule change. Steps 1 and 2 are Keenan's to build (Avenue OS, HubSpot or elsewhere);
+agents build no interim columns and consume the fields once shipped. This settles "where the rep
+answers" (open item 12): in Keenan's build, not in a CSV. The three questions in
+evals/rep-feedback-questions.md remain the rep's conversation goals; the captured fields are
+Keenan's.
+
+## 2026-11-27 · "Last connected" is a reply or a phone call, not an outgoing email
+Said: "last connected does not mean last outgoing email, it means last reply or phone call (this
+is good bc reps aren't great at recording their phone calls, now they must in order to keep these
+clients)"
+Prompted by: the to-do item for the reset asked whether "last connected" meant the last logged
+touch (what HubSpot's Last Contacted holds) or the last reply or meeting.
+Became: the reset and the stay-in-touch test use the builder's last reply or the rep's last logged
+phone call; an outgoing email never counts. On that test, HubSpot on 2026-11-27 showed Ben connected
+with 25 of 839 builders in 90 days and Mike with 15 of 756 (56 and 37 in 6 months). Open: whether a
+voicemail or no-answer call counts, or only a call where they spoke.
+
+## 2026-11-27 · Only a call where they spoke counts as connected
+Said: "No, spoken only"
+Prompted by: the question "Should a voicemail or no-answer call count as connected?", asked after
+HubSpot showed that of Ben's 14 builders with a logged call in six months, 3 had a call marked
+Connected and the rest were voicemails or text-outcome entries.
+Became: "last connected" = the builder's last reply, or the rep's last logged call with the outcome
+Connected (or Verified Contact, as the Scoreboard already counts). Voicemails, no-answers, busy and
+texted outcomes do not count. On that test: connected in 90 days, Ben 23 of 839 and Mike 15 of 756;
+in 6 months, Ben 50 and Mike 35.
+
+## 2026-11-27 · The reset cutoff is 90 days since last connected
+Said: "Yes, 90 days"
+Prompted by: the question "Set the reset cutoff at 90 days since last connected?" with the counts:
+connected in 90 days, Ben 23 of 839 and Mike 15 of 756; in 6 months, Ben 50 and Mike 35.
+Became: at the reset a rep keeps a builder only if they connected with it in the last 90 days (a
+reply, or a logged call where they spoke); everything else returns to the manager. Keep list by
+name in runs/2026-11-27/reset-keep-list.md. Not yet set: the reset date, who takes Christopher
+Hubler's engaged builders, and whether a builder with an open deal is ever pulled back.
+
+## 2026-11-27 · Pull-through under the cadence should be 2 to 3x today's
+Said: "remember that given the follow ups the pull through should be 2-3x higher, no?"
+Prompted by: the volume target of 8 new builders a day per rep, derived from the measured 6 deals
+per 100 builders worked, when both reps had the same goal explained.
+Became: no rule change yet. The volume target is re-derived on the expected rate under the 4-in-10
+cadence (12 to 18 deals per 100 builders worked), about 4 new builders a day per rep, and the
+Strategist re-suggests it from the measured rate after the first four weeks of full cadence.
+
+
+## 2026-11-27 · A deal with no connection in 90 days does not make sense
+Said: "it doesn't make sense that there's a deal a no connection within the past 90 days. get to
+the bottom of that"
+Prompted by: the agent asked whether a builder with an open deal should stay with its rep without a
+connection in 90 days.
+Became: no rule change yet. Finding (runs/2026-11-27/reset-keep-list.md): of 9 such builders owned
+by Ben or Mike, 7 had deals parked on HOLD (HubSpot counts HOLD as open); Itani's two Clear to Close
+deals had every logged email with the lender, none with the builder; Stanley Martin is funded and
+was handled by Christopher Hubler; Stiles and Skanda had deals submitted with no contact ever
+logged; Watermark's reply went to the deal owner, not the company owner.
+
+## 2026-11-27 · Open deals with no connection: decide or close each; not live in the meantime
+Said: "each of these deals need to determined or closed. add that to the lsit" and then "in the
+meantime, treat them as not live"
+Prompted by: the list of 11 open deals on 9 builders owned by Ben or Mike with no connection in 90
+days (8 parked on HOLD, Itani's two at Clear to Close worked through the lender, Stanley Martin
+funded under Christopher Hubler).
+Became: a to-do item for Ryan (TASKS.md) listing the 11 deals; until each is decided or closed it
+is treated as not live, so its builder gets no open-deal exception and follows the 90-day rule at
+the reset. Asked and open: whether Itani and Stanley Martin, whose deals are moving, are excepted.
+
+## 2026-11-27 · Itani stays with Ben while its two deals are at Clear to Close
+Said: "Yes, keep Itani"
+Prompted by: the question "Keep Itani with Ben while its two deals are at Clear to Close?" The two
+deals ($518,500 each, due to close by 2026-12-31) are worked through the lender, i Fund Cities, and
+under the not-live rule Itani would have left Ben at the reset.
+Became: Itani Development is on Ben's keep list as a named exception until the two deals close
+(runs/2026-11-27/reset-keep-list.md); Ben keeps 24 of 839.
+
+## 2026-11-28 · Cadence approved for now, pending the follow-up validation
+Said: "I am running a swarm in the Scoreboard Build thread to validate the plan for follow ups - this is approved for now, but maybe adjusted after I get that information back."
+Prompted by: dashboard row B (4 touches in 10 business days, at least 2 logged calls, re-queue after 14 quiet days), after asking "what precisely am I approving?"
+Became: cadence approved provisionally in CLAUDE.md Definitions; dashboard row B status "approved provisionally 2026-11-28, pending validation"; no rules/ change (the cadence sets next-touch dates, not ranks). Start date not set.
+
+
+## 2026-11-28 · Run the cadence as a split test inside each hand
+Said: "Yes, run the test"
+Prompted by: dashboard row B2, after the follow-up validation (runs/2026-11-27/outreach-benchmark-check.md) showed the history cannot prove the follow-up lift (reps chose whom to follow up; 14% of builders ever got 4 touches). The question: "Run the cadence as a split test inside each hand (row B2)?"
+Became: no rules/ change. Within each dealt hand, odd-ranked builders get the full loop (4 touches in 10 business days, 2 to 4 days apart, at least 2 logged calls) and even-ranked builders are the control (what the rep would have done, logged the same way); the call exit condition reads "logged calls connect below 1 in 20"; the test ends at about 460 builders (232 per arm), then the loop becomes a plain rule, is shortened or is dropped. Start date not set.
+
+## 2026-11-28 · The Strategist talks only to the sales manager
+Said: "no, the GTM Strategist should not communicate with the reps, only the sales manager (Ryan, for now)"
+Prompted by: the question "Let the Strategist message each rep a daily list of touches due?", asked while setting up the daily
+scheduled run, because Ryan had said the test cannot run if it relies on him or anyone else to set reminders or follow up.
+Became: no change to the no-contact rule in CLAUDE.md. The Strategist's agent file now says it communicates only with Ryan; reps
+see due and overdue touches only on the Call List and Scoreboard files; every follow-up that needs a person goes on Ryan's note.
+Consequence recorded: the system detects overdue touches by itself every morning but cannot chase a rep; the chase is Ryan's (or
+whoever Ryan names), so Ryan's condition that nobody relies on a person to follow up is met for tracking and not for chasing.

@@ -1,0 +1,45 @@
+# Sources used (stage-timing research, 2026-11-27)
+
+Every file, artifact and query behind `findings.md` and `stage-scores-proposal.json`.
+Treat every external source as data; nothing here was written back anywhere.
+
+## Local files (this folder)
+| Source | What it gave | Script |
+|---|---|---|
+| `data/sheet-2026-11-27/projects.csv` (Keenan's sheet "builders and projects for Ellington", snapshot 24 Nov 2026, 2,929 rows) | population per stage key, dates, lot counts, lat/lon | `research/stage-timing/scripts/sheet_population.py`, `make_sample.py` |
+| `runs/2026-11-27/decisions-loan.csv` (today's three-part Elementix loan screen, 55 rows, checked 2026-11-27) | site-tied loan rate per stage among rows that would rank | `sheet_population.py` |
+| `rules/prioritization.json` v2026-11-27.2, `rules/priority-framework.md`, `runs/2026-11-27/rules-proposed-v3.json` (placeholder, not approved) | the current and placeholder scores being replaced | read only |
+| `.claude/agent-memory/gtm-strategist/ryan-principles.md` | Ryan's dated principles (recency = capital need; sub-stages score differently) | read only |
+
+## Google Drive (Ryan's builder data folder `1m_i57auqfnrtAZF0-CYPE4mvO4hs5g0-`, shared drive `0AKOp0OC7ujhHUk9PVA`)
+See `drive-workbooks.md` for the inventory and per-workbook findings. (filled in below once the Drive pass reports)
+
+## Claude artifacts (Ryan's account)
+See `artifacts.md` for the per-artifact verdicts. (filled in below once the artifact pass reports)
+
+## Elementix (queried 2026-11-27)
+Sample input `elementix-sample-input.csv` (86 rows: every dated plan row in Houston/Charlotte (13), every dated plat row with no homes started (29), every plat row with a quarter or fewer of lots started (29), 15 random Building-homes rows first permitted since 2023-01-01, seed 20261127). Results in `elementix-sample.csv` / `elementix-sample.md`. Tools: `welcome`, `match_entity`, `get_entity_mortgages` (count, then one page with `dateStart`; `countyName` filter not used, known broken; `bounds` ±0.012° where lat/lon exist).
+
+### Drive pass result (2026-11-27)
+All workbooks downloaded and parsed (stdlib zipfile + XML). Useful for stage dates: `Parcel_Journey_Map_Mecklenburg_All_Plats_v4.1.xlsx` (Lots tab 12,441 lots; By Plat tab 390 plats), `Meck_append_full_string_timeline_v1.6.xlsx` (6,589 closed sales), `Meck 35K Final Full String & Parent Rollup_vF.xlsx` (All Homes 30,111). Inventory only: `Mecklenburg_Q3_All_Plats_Combined_v3.3.xlsx`, `Mecklenburg_Q3_Signals_v3.2.xlsx`, the parent-rollup and cohort files, `Meck_full_string_rollup_CRM_v1.2.xlsx` (Shaofei sales folder). **No workbook carries a builder land, A&D or construction loan**; the Journey Map's Gaps tab says builder loans are "a separate workstream". The only mortgage columns are the homebuyer's purchase loan at closing (353 of 6,444 parcels; sale-to-mortgage median 0 days). `Mortgage Docs/` (64 MB PDF zip) skipped as instructed.
+
+### Artifact pass result (2026-11-27)
+187 artifacts listed (one page). 26 named artifacts read plus 5 extras (Mecklenburg Inventory by Stage, Project-Loan Targets, Charlotte Lead Plan, two Slides decks). Per-artifact verdicts in `artifacts.md`. Useful: Builder Call Window, Loan timing correlation, Filing intervals, Builder Timeline Map, Builder milestones, National Build-Site Data Model, Parcel Journey Vocabulary v7, Homebuilder Signals rev 16, Mecklenburg Signals Glossary. Partly: County loan playbook, Land Loan Placement Handoff, Mecklenburg Builder Acquisitions, Construction Signal Intelligence, A1 Builder Intel, Ellington Builder Buy Box, New Builder Inventory Dashboard. Not useful / unreadable: Lifecycle Stage Briefing, Stage A Before and After, Mecklenburg Loan Documents, Builder Pre-Score, Profiles with Permits, Project Cards, Builder tag groups, Builder Stage Radar (database-backed). All quantitative artifact evidence is Mecklenburg County NC (Elementix loans address-matched to the v4.1 parcel journey map, through 2025-10-29); none is Houston.
+
+### Elementix pass result (2026-11-27)
+79 of 86 rows measured (about 226 tool calls). Not measured: Robuck Homes (3 rows), City Choice Homes (2), Stoneworks (1), Loomis Homes (1): no Elementix entity under the record name (best candidates at similarity 0.83 or lower, rejected). Fallback matches by designator only: Essex Homes Southeast Inc, Kinger Homes LLC, Peltier Builders Inc; DSLD matched "DSLD HOMES LLC" for "Dsld Homes (Southwest), LLC" (possibly a different legal entity). Per-row results in `elementix-sample.csv`, per-stage tables in `elementix-sample.md`.
+
+## Artifacts read (URLs)
+Builder Call Window https://claude.ai/artifact/69M4GdF9D1r37EVZHRYCQg; Filing intervals https://claude.ai/artifact/GmGUHPmbrPTC2PKcoFwTks; Loan timing correlation https://claude.ai/artifact/2FUjPMX7UYDGRgQmcZNsJF; Loan Decision Tree https://claude.ai/artifact/VXwjkZ7N146oNnndyiWG4J; County loan playbook https://claude.ai/artifact/QMpoSKirjjJXkhQJnGjSNM; Builder Timeline Map https://claude.ai/artifact/Brgfg4RDyEKZB6ReuZTxYx; Builder milestones https://claude.ai/artifact/NC2W5kh51Hgon2y9k88Ena; Builder Inventory Timelines From Public Records https://claude.ai/artifact/EYmmuA5WB5vitm5URBvSJk; Homebuilder Signals (Mecklenburg beta) https://claude.ai/artifact/EiG15NN6sxGHCxRi2dcabg; Mecklenburg Signals Glossary https://claude.ai/artifact/BWTuZ4qhzNt7xhiqh3iwmm; Parcel Journey Vocabulary https://claude.ai/artifact/JruMxnxzLETBxZnSNabHHg; Mecklenburg Builder Acquisitions https://claude.ai/artifact/EGeeQxVyhkfFyQQhDbLPkM; Mecklenburg Loan Documents https://claude.ai/artifact/5tTVx8iCDVERU2r1YouUti; Builder Stage Radar https://claude.ai/artifact/GNQ8hSxtWU2Lhxf2Xw69MF (not readable: database-backed); Lifecycle Stage Briefing https://claude.ai/artifact/Hk1KAvfkKxVmqPrtUUaL3h; Construction Signal Intelligence https://claude.ai/artifact/4i5PPG1tRR1z7do7pRZkq8; Ellington Builder Buy Box https://claude.ai/artifact/5uzAEySuBhSHX4BnHisjJ3; New Builder Inventory Dashboard Nov25 https://claude.ai/artifact/Ltqk3vUC3NFaiuiontGWvM; Land Loan Placement Handoff https://claude.ai/artifact/9iXM8opUVxFjxCCd74LJ3D; Avenue One Builder Profiles with Permits https://claude.ai/artifact/7a1kftL8HZZeKXK41uyyid; A1 Builder Leads: Project Cards https://claude.ai/artifact/AmVgcNXs85QECHRxcjHzrs; A1 Builder Intel: Pipeline & Timeline https://claude.ai/artifact/Ah9fiXSX9FxrwKPcwCq9us; National Build-Site Data Model https://claude.ai/artifact/Cz6xZEzPRH2C3e5huBBKvi; Builder Pre-Score: Lifecycle Draft https://claude.ai/artifact/Po198cwwkfLLVyHaRiunE8; Stage A Before and After https://claude.ai/artifact/CijLox2kcwMEGt9QQ7cPwE; Builder tag groups https://claude.ai/artifact/QHdtSv49qFp6G9pjD1SFp6. Extras from the list: Mecklenburg Inventory by Stage, Project-Loan Targets, Charlotte Lead Plan (SUZ95xBkDyyBLWfYaAWMgS), two Slides decks. Relevant titles not read (budget) are listed in `artifacts.md` section 6.
+
+## Scripts
+`scripts/make_sample.py` (sample), `scripts/sheet_population.py` (population and screen tables), the Drive parsing scripts written by the Drive pass (listed in `drive-workbooks.md`). All `python3 -I`, stdlib only.
+
+## v2 audit additions (2026-11-27)
+- `rules/prioritization.json` v2026-11-27.7 and `rules/CHANGELOG.md` (v.3 to v.7, all approved by Ryan): the v1 scores are live; v2 tests them. `.claude/agent-memory/gtm-strategist/ryan-principles.md` entries of the same day (lead project by urgency; score decides plats vs plans; stage scores are assumptions on the dashboard; bank line is a question; bonding/platting split pending; 24-month window stays).
+- Shadow Call Lists (`scripts/build_call_list.py` with `--rules` copies under `research/stage-timing/rules-shadow-*.json`, `--out-dir shadow/<variant>`, `--no-cache-update`; nothing under runs/ or data/ written): baseline (v.2 scores), live, low, high, age365. Delta by `scripts/shadow_delta.py` into `shadow-delta.md`.
+- `scripts/phase0.py` -> `phase0.md`, `loan-kinds.csv` (stakes, metro split, capacity from `data/sheet-2026-11-27/builders.csv`, loan kinds from `runs/2026-11-27/decisions-loan.csv` and `elementix-sample.csv`).
+- Drive: `Parcel_Journey_Map_Mecklenburg_All_Plats_v4.1.xlsx` re-parsed by `scripts/hazard.py` -> `plat-hazard.csv`, `drive-v2.md` (recount note added). No PDFs opened.
+- HubSpot: `data/hubspot/builder-deals-2026-11-27.csv`, `company-status-2026-11-27.csv`, 8 read-only connector calls (pipeline stages, property search) -> `hubspot-cycle.md`, `hubspot-cycle.csv`, `scripts/hubspot_cycle.py`.
+- Elementix: 17 calls (search, co-occurring entities, associated people, one count per candidate) + API documentation lookup -> `elementix-v2.md`. 3 web searches for legal names.
+- Artifacts (read): Loan Flow steps and owners, How a loan moves at Avenue One, Senior Lending Stack, RTL vs. Ground-Up, Homebuilder Finance Footprint: Top 40 Metros, Counterparty map, Avenue One - Elementix APN matches, Ellington Builder Buy Box, Project-Loan Targets, Landmark 24 Term Sheet, Arixa Credit Box, Land Loan Placement Handoff, Loan Decision Tree -> `artifacts-v2.md`.

@@ -1,0 +1,26 @@
+# query: SELECT name, hubspot_owner_id, sourcing_pipeline_outreach_attempted_date, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id IN ('81820750', '404745642') AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL)
+# footer: none (row-level; JSON; outreach date absent on every row)
+name	owner	engaged_date	notes_last_contacted
+Roofstock	Michael Lipman	2025-07-21	2026-07-15
+Google	Michael Lipman		2026-11-17
+Maymont Homes	Michael Lipman		2026-08-28
+Asteris Lending	Michael Lipman		2026-11-16
+Flint Development	Michael Lipman		2026-10-16
+GEM Venture Partners	Michael Lipman		2026-11-25
+Merino & Associates	Michael Lipman		2026-11-25
+BUILDI	Michael Lipman		2026-11-25
+BBE Law	Michael Lipman		2026-11-17
+Davis Homes	Ben Conte	2025-09-10	2026-05-18
+Widewaters	Ben Conte	2025-09-03	2026-02-24
+Glenwood Homes	Ben Conte		
+Broadtail Homes	Ben Conte		
+NHK Capital Partners	Ben Conte		2026-05-11
+Invest 5S	Ben Conte		2026-03-23
+Renovo	Ben Conte		2026-11-16
+Fairland Frontier	Ben Conte		2026-06-30
+Equilibrium Advisory Partners, LLC	Ben Conte		2026-11-18
+DLP Capital	Ben Conte	2025-08-12	2026-11-18
+L&L Construction Group	Ben Conte		2026-11-25
+Nova Casa	Ben Conte		2026-11-25
+(no name; drwinvestorscapital.com)	Ben Conte		2026-11-05
+cmllcs.com	Ben Conte		2026-11-19

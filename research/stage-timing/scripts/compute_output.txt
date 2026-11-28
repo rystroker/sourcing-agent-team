@@ -1,0 +1,50 @@
+Lots rows 12441
+['Owner role (Developer / Builder / Land banker / Buyer)', 'Owner role basis'] ['Path (provisional)', 'Path basis'] ['Plat party']
+By Plat rows 391 with team lot count 380 with GIS count>0 361
+
+## E1 Journey Lots: lot-level plat -> first permit (permit >= plat)
+| cut | n lots | median d | p25 | p75 |
+|---|---|---|---|---|
+all: in-scope lots filtered with plat date=6441, permit date=1866, both=1647, permit before plat (excluded)=61
+| all in-scope lots with both dates | 1586 | 205 | 120 | 356 |
+10-70: in-scope lots filtered with plat date=2480, permit date=744, both=629, permit before plat (excluded)=4
+| plats 10-70 lots (By Plat team-read lot count) | 625 | 196 | 113 | 346 |
+<10: in-scope lots filtered with plat date=211, permit date=66, both=61, permit before plat (excluded)=1
+| plats <10 lots | 60 | 111 | 47 | 728 |
+>70: in-scope lots filtered with plat date=3750, permit date=1056, both=957, permit before plat (excluded)=56
+| plats >70 lots | 901 | 213 | 124 | 379 |
+
+## E2 Journey: plat-level, first permit among lots on plat
+| cut | n plats | median d | p25 | p75 |
+|---|---|---|---|---|
+| all plats with a dated plat and >=1 permit on/after plat | 106 | 99 | 50 | 336 |
+| same, 10-70 lots | 39 | 120 | 78 | 357 |
+plats with dated plat (in-scope lots): 198 ; of which 10-70: 72
+
+## E3 by Path (provisional)
+| path | n | median d | p25 | p75 |
+|---|---|---|---|---|
+| Builder-developed | 30 | 326 | 152 | 545 |
+| Developer-delivered | 138 | 138 | 46 | 393 |
+[(None, 7524), ('Developer-delivered', 3051), ('Land-banked', 1792), ('Builder-developed', 74)]
+
+## Timeline Full string (buyer mortgage view)
+rows 6589
+closings with mortgage date: 353
+| measure | n | median | p25 | p75 |
+|---|---|---|---|---|
+| Days: Sale to Mortgage (buyer loan, after closing) | 353 | 0 | 0 | 0 |
+negative sale->mortgage n= 7
+
+## E4 Timeline mapping: plat -> first permit per closed home (permit<=closing, per Method)
+| cut | n | median | p25 | p75 |
+|---|---|---|---|---|
+| all homes with Days Plat to Permit (>=0) | 4961 | 263 | 133 | 490 |
+negative n= 0
+| Chain Status FULL CHAIN - in order | 4021 | 239 | 125 | 441 |
+| Lots in Plat 10-70 | 3513 | 243 | 134 | 438 |
+| Lots in Plat <10 | 607 | 209 | 75 | 508 |
+| Lots in Plat >70 | 829 | 429 | 196 | 658 |
+| Land deed -> plat (all, >=0) | 5782 | 649 | 396 | 1001 |
+[('Not in the Elementix files', 5885), ('Purchase mortgage found', 353), ('No Elementix result (Rate-limited pending)', 76), ('Exact match, no mortgages recorded', 64), ('No Elementix result (Unmatched exact)', 30), ('No Elementix result (No exact match)', 20), ('Other mortgages only (none around closing)', 16)]
+[(None, 6091), ('purchase', 347), ('refinance', 3), ('extension', 3)]

@@ -1,0 +1,15 @@
+# Secrets never live in this folder. The TypeSafe key is an environment variable
+# (local shell profile, or the cloud environment's settings).
+.env
+.env.*
+*.key
+.claude/settings.local.json
+
+# Large raw Drive files (re-export as CSV if needed)
+data/drive/
+
+# Python and OS noise
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp

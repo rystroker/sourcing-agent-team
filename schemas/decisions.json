@@ -1,0 +1,86 @@
+{
+  "$comment": "Typed judgment calls. Each decision is one call with a fixed menu of answers, a confidence in [0,1] and the evidence used. Code acts on confident answers; low-confidence answers go to a person. See reference/decisions.md for thresholds and the cache key.",
+  "hubspot_match": {
+    "input": "a sheet builder name + builder_entity + metro, and up to 5 HubSpot company candidates (name, domain, city, id)",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "choice": {"type": "string", "enum": ["match", "no_match", "unsure"]},
+        "company_id": {"type": "string", "description": "HubSpot company id when choice is match, else empty"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string", "description": "one sentence: which fields agreed or disagreed"}
+      },
+      "required": ["choice", "company_id", "confidence", "evidence"]
+    },
+    "cache_key": "site_code|builder"
+  },
+  "loan_screen": {
+    "input": "a project (builder_entity, county, parcel_apn, entered_stage_on) and the Elementix mortgage rows found for the entity or parcel (lender, recording date, amount, property)",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "choice": {"type": "string", "enum": ["financed", "not_financed", "cannot_screen", "unsure"]},
+        "mortgage_ref": {"type": "string", "description": "Elementix document id or url when financed, else empty"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string"}
+      },
+      "required": ["choice", "mortgage_ref", "confidence", "evidence"]
+    },
+    "cache_key": "site_code|builder",
+    "rule": "A mortgage recorded on or after entered_stage_on against that entity or parcel means financed. Wake County is always cannot_screen. This is the ONLY use of mortgage data."
+  },
+  "contact_role": {
+    "input": "a person found for a builder (name, title, source records) and the builder's entities",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "choice": {"type": "string", "enum": ["principal", "finance", "other", "unsure"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string"}
+      },
+      "required": ["choice", "confidence", "evidence"]
+    },
+    "cache_key": "builder|person_name"
+  },
+  "contact_confidence": {
+    "input": "a contact's phone/email and the list of independent sources that produced it, plus whether the person has replied to us in HubSpot",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "choice": {"type": "string", "enum": ["verified", "likely", "unverified"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string"}
+      },
+      "required": ["choice", "confidence", "evidence"]
+    },
+    "cache_key": "builder|person_name|field",
+    "rule": "verified needs two independent sources or a reply; one public record is likely; inferred is unverified. Never verified on one source."
+  },
+  "hook_choice": {
+    "input": "a Call List row (type, stage, entered_stage_on)",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "choice": {"type": "string", "enum": ["finished_lots", "land_development", "none"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string"}
+      },
+      "required": ["choice", "confidence", "evidence"]
+    },
+    "cache_key": "site_code|builder",
+    "rule": "plat recorded = finished_lots; plan filed = land_development; anything else = none (use a neutral opener)."
+  },
+  "refute": {
+    "input": "a dashboard suggestion with its evidence, and one research finding",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "choice": {"type": "string", "enum": ["refuted", "supported", "unsure"]},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence": {"type": "string", "description": "the external source url and the number or claim that cuts for or against"}
+      },
+      "required": ["choice", "confidence", "evidence"]
+    },
+    "cache_key": "suggestion_id|source_url"
+  }
+}

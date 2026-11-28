@@ -1,0 +1,29 @@
+# Strategist's own notes (not Ryan's words; those live only in ryan-principles.md)
+
+## Baseline, computed 2026-11-27 (first run; sources in runs/2026-11-27/)
+- Capital Review: Nov 3 to date, Oct 9, Sep 6; 2026 to date 61 against 93 submissions (D1, D2).
+- Reps, month to date: Michael 83 touches (all email), 16 replies, 5 new builders, 5 submissions, 2 Capital Review; Ben 100 touches, 72 replies, 24 new builders, 1 submission, 1 Capital Review.
+- New builders a week, 8-week average: Michael 2.2, Ben 3.4. No call logged by Michael since 2026-09-21, by Ben since 2026-10-14.
+- Cold-builder rates since 2025-05-01, pooled: reply 23.2% blended, 39.8% cumulative by touch 4+; submissions 16.8% of engaged (34 of 202); Capital Review 44.1% of submissions (15 of 34); 3.9 submissions per 100 cold builders today, 6.7 under cadence.
+- Newly engaged (activity method), last 6 months: Ben 17 of 288 emailed, Michael 11 of 264.
+- Call List: 20 ranked, 14 next up (all older than 17 months), 36 unverified, 29 stale; Houston and Charlotte only.
+
+## Rules in force and approvals
+- rules/prioritization.json v2026-11-27.8; every changelog version .1 to .8 implemented the same day. Eval: not labeled yet; Ryan will not label, rep call outcomes are the label set (Keenan builds the capture).
+
+## Dashboard rows and status (2026-11-27)
+- A volume and deal targets (10 submissions a month per rep; start at a hand of 25 per loop): proposed, undecided.
+- B cadence 4 in 10, 2 logged calls, re-queue after 14 quiet days: **approved provisionally 2026-11-28** (Ryan, relayed by the build session; entry in ryan-principles.md), pending the Scoreboard session's follow-up validation. Start date not set (2026-11-30 proposed). Carry forward with that status; a change from the validation becomes a new row with a dry run, never an edit to this one.
+- B2 (added 2026-11-28 from outreach-benchmark-check.md): run the loop as a split test inside each hand (odd ranks loop, even ranks control), spacing 2 to 4 days, call exit condition 1 in 20 not 1 in 10 (Gong average connect 5.4%); cost of the control half 2.1 replies per hand of 25; test ends at about 460 builders. **Approved 2026-11-28** ("Yes, run the test"); arms for today in runs/2026-11-27/cadence-arms.csv; start date not set. Never quote the 1.72x-over-blended lift against vendor figures; the comparable ratio is 2.4x (touch 1 to cumulative through 4+), inside the published 1.4x to 2.5x.
+- C recency window 24 months, revisit trigger: proposed (keep), undecided.
+- D book reset on the 90-day connected rule (rule locked by Ryan; date, Christopher Hubler's successor and pool owner open): proposed, undecided.
+- E call logging from the next business day: proposed, undecided.
+- Carried, not argued: hand sizes by level, the automatic clock, markets beyond Houston and Charlotte.
+
+## Open questions put to Ryan, and answers
+- 2026-11-27: who takes Christopher Hubler's 87 Engaged and 30 deal builders; the reset date; approve the cadence; volume as a hand of 25; recency revisit trigger. Cadence answered 2026-11-28 (approved for now, then approved as a split test, B2); the rest open, Ryan takes them one at a time (A, C, D, E).
+
+## Things to remember about the tooling
+- Jev `refute` defaults to "refuted" for thin supporting sources (8 of 10 findings refuted on 2026-11-27, including the four FOR findings). Shadow mode; 10 rows seeded in evals/refute-labels.csv.
+- The 77% Capital Review per submission figure quoted in the build brief is in no file; do not use it.
+- strategist_dryrun.py copies decisions-hubspot.csv and decisions-loan.csv into runs/<date>/dryruns/<label>/ and runs prioritize + build_call_list with --no-cache-update.

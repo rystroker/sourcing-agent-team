@@ -1,0 +1,357 @@
+{
+  "_about": "Ranking rules for the Builder Prioritization agent. Seeded 2026-11-27, revised 2026-11-27 (v.2, approved by Ryan) from .claude/agents/builder-prioritization.md (Sourcing Agent Briefs v9). Every rule the Call List applies lives here; the agent file only says how to apply them. Changes need Ryan's yes and a line in rules/CHANGELOG.md.",
+  "version": "2026-11-27.3-proposed",
+  "lot_band": {
+    "min": 10,
+    "max": 70,
+    "column": "lots",
+    "blank_is_outside": true
+  },
+  "market_order": [
+    "Houston",
+    "Charlotte",
+    "Raleigh",
+    "Austin",
+    "Atlanta"
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "plat recorded, no homes started",
+      "label": "plat recorded",
+      "match": {
+        "type": [
+          "Project (subdivided)"
+        ],
+        "stage": [
+          "Lots planned or platted, no homes started"
+        ]
+      },
+      "order_within": [
+        "market_order",
+        "entered_stage_on desc",
+        "lots desc"
+      ]
+    },
+    {
+      "tier": 2,
+      "name": "re-queued by the Strategist, or touch due today",
+      "label": "re-queued / touch due",
+      "source": "strategist_list",
+      "note": "Builders named in the --requeue file (one builder per line, as spelled on the sheet). Empty for now. They keep their best project row and are placed in tier 2 regardless of type/stage, unless a drop rule removes them.",
+      "order_within": [
+        "market_order",
+        "entered_stage_on desc"
+      ]
+    },
+    {
+      "tier": 3,
+      "name": "plan filed, no homes started",
+      "label": "plan filed",
+      "match": {
+        "type": [
+          "Project (plan filed)"
+        ],
+        "stage": [
+          "Lots planned or platted, no homes started"
+        ]
+      },
+      "order_within": [
+        "market_order",
+        "entered_stage_on desc",
+        "lots desc"
+      ]
+    },
+    {
+      "tier": 4,
+      "name": "other good fits",
+      "label": "other fit",
+      "match_any": [
+        {
+          "type": [
+            "Project (subdivided)",
+            "Project (plan filed)"
+          ],
+          "stage": [
+            "Building homes"
+          ],
+          "max_permitted_share": 0.5,
+          "note": "A Building-homes project counts as a fit only while fewer than this share of its lots have a building permit; once most homes are permitted, the vertical capital is already in place."
+        },
+        {
+          "type": [
+            "Builder land (not subdivided)"
+          ],
+          "tract_of_site_is_buy_box_site": true
+        }
+      ],
+      "order_within": [
+        "market_order",
+        "entered_stage_on desc"
+      ]
+    }
+  ],
+  "drop_rules": [
+    {
+      "id": "excluded",
+      "where": "script",
+      "rule": "Builders tab `excluded` is non-blank for this builder (join on `builder`)."
+    },
+    {
+      "id": "outside_lot_band",
+      "where": "script",
+      "rule": "`lots` outside lot_band, or blank. Land rows that are a parent tract of a buy-box site are exempt (tier 4)."
+    },
+    {
+      "id": "stage_not_a_fit",
+      "where": "script",
+      "rule": "Row matched no tier: stages Sold out, Built out (inactive 3+ yrs), Stalled, and land rows with no buy-box child site."
+    },
+    {
+      "id": "hubspot_engaged_or_later",
+      "where": "agent",
+      "rule": "Matched HubSpot company lifecyclestage in engaged_or_later."
+    },
+    {
+      "id": "hubspot_open_deal",
+      "where": "agent",
+      "rule": "Matched HubSpot company has a deal in the Builder Deal Pipeline not in a closed stage."
+    },
+    {
+      "id": "recorded_loan",
+      "where": "agent",
+      "rule": "Elementix shows a mortgage recorded against `builder_entity` (or the parcel) on or after `entered_stage_on`. Wake County: flag, never drop."
+    }
+  ],
+  "hubspot": {
+    "engaged_or_later": [
+      "salesqualifiedlead",
+      "opportunity",
+      "customer"
+    ],
+    "builder_pipeline": "791216433",
+    "closed_deal_stages": [
+      "1158225593",
+      "1158225664"
+    ],
+    "closed_deal_stage_labels": {
+      "1158225593": "Funded - Closed",
+      "1158225664": "Lost/Dead"
+    },
+    "match_min_confidence": 0.8,
+    "owners": {
+      "522778524": "Ryan Stroker",
+      "81820750": "Michael Lipman",
+      "404745642": "Ben Conte",
+      "552148675": "Ron Kolias",
+      "80449183": "Gavin O'Hara",
+      "95560318": "Keenan Meyer",
+      "98062500": "Justin Martina"
+    },
+    "lifecycle_labels": {
+      "lead": "1 - Known",
+      "marketingqualifiedlead": "2 - Sales Ready",
+      "1191618385": "3 - Working",
+      "salesqualifiedlead": "4 - Engaged",
+      "opportunity": "5 - Pipeline",
+      "customer": "6 - Customer",
+      "1395504544": "Recycle",
+      "164524984": "Disqualified"
+    },
+    "name_match": {
+      "exact_normalized": 0.95,
+      "entity_name_exact": 0.9,
+      "core_words_equal": 0.7,
+      "one_contains_other": 0.6,
+      "no_candidate": 0.9,
+      "strip_suffixes": [
+        "llc",
+        "l l c",
+        "inc",
+        "incorporated",
+        "ltd",
+        "lp",
+        "l p",
+        "llp",
+        "corp",
+        "corporation",
+        "co",
+        "company",
+        "pllc",
+        "pc"
+      ],
+      "generic_words": [
+        "homes",
+        "home",
+        "builders",
+        "builder",
+        "building",
+        "construction",
+        "constructors",
+        "group",
+        "development",
+        "developments",
+        "communities",
+        "custom",
+        "the",
+        "of",
+        "and",
+        "properties",
+        "residential",
+        "partners",
+        "holdings",
+        "texas",
+        "houston",
+        "carolina",
+        "nc",
+        "sc",
+        "tx"
+      ]
+    },
+    "engaged_or_later_action": "flag",
+    "engaged_or_later_note": "\"flag\" (approved by Ryan 2026-11-27): a known builder (Engaged, Pipeline, Customer, or open builder deal) is ranked by the same score as every row and flagged \"known builder: <stage>\" with any open deal named; never dropped, never promoted above a newer filing. \"top\" and \"drop\" exist only for dry runs; neither is approved."
+  },
+  "loan_screen": {
+    "entity_filter": "entity",
+    "state_by_metro": {
+      "Houston": "TX",
+      "Austin": "TX",
+      "Charlotte": "NC",
+      "Raleigh": "NC",
+      "Atlanta": "GA"
+    },
+    "drop_if_recorded_on_or_after": "entered_stage_on",
+    "counties_without_mortgage_data": [
+      "Wake"
+    ],
+    "flag_text": "loan screen not possible (Wake)",
+    "match_min_confidence": 0.8,
+    "state_by_county": {
+      "York": "SC",
+      "Lancaster": "SC",
+      "Chester": "SC"
+    },
+    "_note": "state_by_county overrides state_by_metro (Charlotte metro spans NC and SC)."
+  },
+  "new_filing": {
+    "key": [
+      "site_code",
+      "builder"
+    ],
+    "rule": "Key absent from the previous snapshot. Flagged `new` and `call now`, placed at the top of its tier.",
+    "no_previous_snapshot": "Nothing is new on the first run; say so.",
+    "note": "site_code is not unique: several projects can share one. The diff is on the key set; decisions are cached per builder (HubSpot) and per key+builder_entity (loan screen)."
+  },
+  "unverified_stage": {
+    "when": "entered_stage_on is blank",
+    "placement": "bottom of the list, after every tier",
+    "flag": "unverified stage"
+  },
+  "daily_cap": {
+    "new_builders_per_rep": 8,
+    "reps": 2,
+    "plus": "every builder whose touch is due (tier 2)",
+    "overflow_table": "Next up",
+    "approved": false
+  },
+  "one_row_per_builder": {
+    "rule": "A builder with several qualifying projects gets one row for its best project (lowest tier, then order_within); the others are listed in `other_projects`."
+  },
+  "judgment_calls": {
+    "min_confidence": 0.8,
+    "below_min": "row is ranked in date order with the uncertainty as a flag, and listed in the Clean-up list (intel for Ron / Keenan / the rep). Only a loan tied to THIS project site at or above the floor drops a row; other Elementix records (loans elsewhere, bank facilities, a missing entity) are notes, never a hold.",
+    "cache": "data/decisions-cache.json keyed by site_code|builder",
+    "below_min_action": "flag"
+  },
+  "recency": {
+    "max_months": 24,
+    "applies_to_tiers": [
+      1,
+      3,
+      4
+    ],
+    "flag": "stale filing",
+    "why": "A builder needs capital right after the plat or plan is recorded. The older the filing with no homes started, the more likely it already has a capital solution we cannot see (balance sheet, another entity). Rows older than the window go to the bottom, flagged, not dropped."
+  },
+  "ranking": {
+    "date_first": true,
+    "filing_tiers": [
+      1,
+      2,
+      3
+    ],
+    "why": "The signal is the filing: a recorded plat or filed plan creates the capital need on that date. Rows are ordered newest filing first across tiers 1-3; tier (plat before plan) and market order only break ties. Tier 4 rows (Building homes) carry a permit date, not a filing date, so they follow every filing-based row.",
+    "by": "score"
+  },
+  "loan_match_probability": {
+    "_about": "p_financed: probability that THIS project already has its loan, from the three-part screen. Graded, not binary. Defaults are Ryan-reviewable priors, not calibrated yet; calibrate against evals/ once labels exist.",
+    "site_tied_loan": 0.95,
+    "not_screened": 0.5,
+    "entity_not_found": 0.5,
+    "prior": {
+      "plan": 0.1,
+      "plat": 0.15,
+      "building": 0.35,
+      "plan_bonding": 0.12,
+      "plan_sitework": 0.15,
+      "plan_review": 0.08,
+      "plat_started": 0.25
+    },
+    "age_weight": {
+      "plan": 0.3,
+      "plat": 0.5,
+      "building": 0.4,
+      "plan_bonding": 0.35,
+      "plan_sitework": 0.35,
+      "plan_review": 0.25,
+      "plat_started": 0.45
+    },
+    "age_horizon_days": 730,
+    "no_site_check": 0.35,
+    "bank_facility": 0.6,
+    "unsure_evidence": 0.6,
+    "cap_without_site_tie": 0.85,
+    "drop_at": 0.85,
+    "why": "A plan-filed project has not started the work that needs capital, so it starts low and ages slowly. A recorded plat means horizontal is paid for and the construction loan is next; those are typically recorded within months, so age counts faster. A Building-homes project already has permits, so it starts high. Without a site-level check, nothing above 0.85 can be claimed either way; a drop needs a site-tied loan."
+  },
+  "priority_score": {
+    "_about": "Priority components (0-1) and weights the Strategist can tune. Ranking order is still rules.ranking.by: 'date' (filing date first) or 'score'.",
+    "weights": {
+      "recency": 0.4,
+      "stage_need": 0.25,
+      "unfinanced": 0.2,
+      "relationship": 0.1,
+      "lots_in_play": 0.05
+    },
+    "recency_zero_days": 730,
+    "stage_need": {
+      "plat": 1.0,
+      "plan_bonding": 1.0,
+      "plan_sitework": 0.85,
+      "plan_review": 0.5,
+      "plan": 0.7,
+      "plat_started": 0.9,
+      "building": 0.4
+    },
+    "relationship": {
+      "customer": 1.0,
+      "opportunity": 1.0,
+      "salesqualifiedlead": 1.0,
+      "1191618385": 0.6,
+      "marketingqualifiedlead": 0.6,
+      "lead": 0.4,
+      "1395504544": 0.3,
+      "164524984": 0.2,
+      "not_in_hubspot": 0.5
+    },
+    "why": "Urgency first: recency (days since the filing) and stage_need (how soon the loan is needed, construction loan on finished lots = our product) carry 0.65 together. unfinanced = 1 - p_financed. relationship = HubSpot stage. lots_in_play is a small nudge for amount of capital. One rank: rows are ordered by this score; the date order is kept in the CSV as date_rank for checking.",
+    "lots_in_play": {
+      "lots_at_full_score": 150,
+      "window_days": 730,
+      "undated_weight": 0.5,
+      "why": "lots in play = lots on the lead filing + lots on the builder's other qualifying plats and plans filed inside the recency window (undated at half weight; Building-homes rows excluded). A small nudge (0.05): urgency of capital outranks amount of capital. The lot band is a gate, not a score."
+    },
+    "plat_started_max_share": 0.25,
+    "stage_need_why": "plat: finished lots, construction loan now. plan_bonding: improvements bonded, plat about to record, finished lots within months. plan_sitework: site work permitted, development underway, construction loan next. plan_review: plan not yet approved, capital need furthest out and uncertain. plat_started: recorded plat with a quarter or fewer of the lots permitted or sold: finished lots with building barely started; grouped with the filings although its date is the first permit or sale. building: more than a quarter started."
+  }
+}

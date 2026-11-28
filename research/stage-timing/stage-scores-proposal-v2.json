@@ -1,0 +1,178 @@
+{
+  "_about": "v2 proposal (2026-11-27) from research/stage-timing/findings-v2.md. Bands, not points: the live rules (v2026-11-27.7) already carry the v1 point scores; v2 states the evidence-supported range around each, what moves at each end (shadow Call Lists in shadow/), and the changes that are not stage scores at all (age horizon, capacity column, maturity intel). Nothing applied.",
+  "status": "proposal, not approved",
+  "live_rules_version": "2026-11-27.7",
+  "stage_need_bands": {
+    "plat": {
+      "live": 1.0,
+      "band": [
+        1.0,
+        1.0
+      ],
+      "evidence": "Our product; loan event 3-7 months after the plat (takedown median 31.7 wk n 1,909; first permit 120-196 d n 39/625). Anchor of the scale."
+    },
+    "plan_bonding": {
+      "live": 0.9,
+      "band": [
+        0.8,
+        1.0
+      ],
+      "evidence": "Plat weeks away (asserted steps), then the plat clock. Engaged-to-funded cycle ~300 d (n 15 + n 9, back-filled) argues for 1.0; Houston rows unmeasurable argue for caution. Top 10 and top 15 sets unchanged across the band; Stoneworks 5->4 at 1.0."
+    },
+    "plat_started": {
+      "live": 0.8,
+      "band": [
+        0.7,
+        0.9
+      ],
+      "evidence": "Financing rate equals a fresh plat (3 of 14 vs 4 of 22 site-tied; per-lot loans after the first permit). Windstone 4->2 at 0.9, otherwise top 10 / top 15 sets unchanged."
+    },
+    "plan_sitework": {
+      "live": 0.7,
+      "band": [
+        0.6,
+        0.8
+      ],
+      "evidence": "A&D money being spent; tract loan, if any, already recorded (25 of 54 dated tract loans before plat); construction loan 8-12 months out. Hopper 6->5 at 0.8."
+    },
+    "plan_review": {
+      "live": 0.5,
+      "band": [
+        0.4,
+        0.6
+      ],
+      "evidence": "Least likely financed (0 of 4 site-tied, 3 of 4 entities no mortgage after filing); construction loan 12-18 months out; entitlement kill risk unmeasured (intel 9). No rank change across the band."
+    },
+    "building": {
+      "live": 0.25,
+      "band": [
+        0.25,
+        0.4
+      ],
+      "evidence": "Ryan set 0.25 (decision 7). Research supports 0.4 (38% site-tied, 2% of loans at permit means money placed, but 62% of screened rows clean). Only Building-tier order changes."
+    }
+  },
+  "p_financed": {
+    "prior_bands": {
+      "plan_review": {
+        "live": 0.05,
+        "band": [
+          0.03,
+          0.1
+        ]
+      },
+      "plan_sitework": {
+        "live": 0.2,
+        "band": [
+          0.15,
+          0.3
+        ],
+        "note": "clean site box is weak evidence here: 563 of 694 tract loans carry no address"
+      },
+      "plan_bonding": {
+        "live": 0.15,
+        "band": [
+          0.1,
+          0.2
+        ]
+      },
+      "plat": {
+        "live": 0.15,
+        "band": [
+          0.1,
+          0.25
+        ]
+      },
+      "plat_started": {
+        "live": 0.25,
+        "band": [
+          0.2,
+          0.35
+        ]
+      },
+      "building": {
+        "live": 0.4,
+        "band": [
+          0.35,
+          0.5
+        ]
+      }
+    },
+    "age_horizon_days": {
+      "live": 730,
+      "proposed": {
+        "plat": 365,
+        "plat_started": 365,
+        "plan_review": 730,
+        "plan_sitework": 730,
+        "plan_bonding": 730,
+        "building": 365
+      },
+      "evidence": "Permit hazard, 10-70-lot Mecklenburg plats (n 72, recount from plat-hazard.csv): first permit within 6 months 32%, months 6-12 10%, months 12-24 8%, after 18 months 0 of 37; 57% still unpermitted at 12 months. Whatever a plat does, it does inside 12 months. Shadow run shadow/age365: same top 9; EHT 3->6, Stoneworks 5->3; DSLD, First America, HCH Santa Fe, Ravenna down 1-2 places; no row crosses drop_at 0.85.",
+      "note": "requires age_horizon_days to become per-stage in the rules file; today it is one number"
+    }
+  },
+  "not_scores": {
+    "capacity_column": {
+      "proposed": true,
+      "fields": [
+        "inventory_homes",
+        "lots_not_started",
+        "closings_per_year_crude",
+        "years_of_inventory"
+      ],
+      "source": "Builders tab (homes_inventory_total, homes_lots_planned_platted, homes_sold summed over projects, first_year..last_year)",
+      "use": "rep column and Outreach Prep hook; never a score (Ryan: urgency over amount)"
+    },
+    "maturity_intel": {
+      "proposed": true,
+      "rule": "flag a recorded loan on the builder or its project entity maturing within 90 days: 'note maturing <date>, <lender> $<amount>: ask about the refinance'",
+      "elementix_fields": [
+        "maturityDate",
+        "loanTermMonths",
+        "maturityStart",
+        "maturityEnd"
+      ],
+      "ground_rule_change": "widens CLAUDE.md rule 3 (mortgage data for p_financed only), as v.7 did for bank lines; needs Ryan's yes and one field test on Texas loans"
+    },
+    "loan_kind_column": {
+      "proposed": true,
+      "rule": "every loan found is labelled project facility / per-lot bank / per-lot private / unrelated (phase0.py rules: facility = $2M+ or multi-lot $1M+; lender kind by name list); v.4 already keeps per-lot borrowers; the label makes the hook explicit ('you are borrowing lot by lot from <private lender>')"
+    }
+  },
+  "decisions_for_ryan_one_at_a_time": [
+    {
+      "n": 1,
+      "decision": "Keep live stage scores; record the bands on the Strategist dashboard",
+      "moves": "nothing",
+      "status": "recorded as bands; no rule change needed"
+    },
+    {
+      "n": 2,
+      "decision": "age_horizon_days 365 for plat / plat_started / building (730 for plan stages)",
+      "moves": "EHT 3->6, Stoneworks 5->3, four 12-24-month plats down 1-2; no drops",
+      "status": "APPROVED by Ryan 2026-11-27 (\"Yes, apply\"); relayed to the Prioritization session to apply"
+    },
+    {
+      "n": 3,
+      "decision": "bonding 1.0 only once the engaged-to-funded cycle is confirmed near 300 days (intel 6)",
+      "moves": "Stoneworks 5->4",
+      "status": "Ryan 2026-11-27: \"Hold at 0.9\" until the engaged-to-funded cycle is measured (intel item 6); no rule change"
+    },
+    {
+      "n": 4,
+      "decision": "capacity column + hook for the rep",
+      "moves": "nothing in rank"
+    },
+    {
+      "n": 5,
+      "decision": "maturity window as rep intel (rule 3 change)",
+      "moves": "adds flags; no rank change"
+    },
+    {
+      "n": 6,
+      "decision": "send the Houston entity clean-up to Keenan and Ron (Robuck parent, City Choice LPs, Stoneworks)",
+      "moves": "Robuck (rank 1) from unsure to screened"
+    }
+  ]
+}

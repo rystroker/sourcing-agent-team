@@ -1,0 +1,5 @@
+# query: SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND sourcing_pipeline_outreach_attempted_date IS NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id
+# footer: none
+Company owner	count
+Ben Conte (404745642)	14
+Michael Lipman (81820750)	9

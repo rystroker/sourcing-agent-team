@@ -1,0 +1,38 @@
+# Pulling Keenan's sheet to a dated snapshot
+
+Python cannot call the Google Sheets connector, so the pull is done by the agent (or a
+subagent) and everything after it is done by scripts. The rows never go into prose.
+
+Sheet: `1p0shdxbhwXp3C0J3iBIAMRSGACQuoVLor8Ja3DzmN6o` ("builders and projects for Ellington").
+Tabs: `Projects & land` (A..W, 23 cols), `Builders` (A..Z, 26 cols), `Definitions` (A..C).
+Connector: Google Sheets, prefix `mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__`, tool `get_values`.
+
+## Steps
+
+1. Get the row counts: `get_spreadsheet` with
+   `fields: ["sheets.properties.title","sheets.properties.gridProperties"]`.
+2. Make `data/sheet-<YYYY-MM-DD>/raw/` (today's date, US Eastern). One folder per pull;
+   never overwrite an earlier day's folder.
+3. Pull each tab in ranges of 500 rows with `get_values`, e.g.
+   `'Projects & land'!A1:W500`, `A501:W1000`, ... and `Builders!A1:Z500`, ...
+   Write each result's `values` array verbatim (the JSON array of arrays, nothing else)
+   to `raw/projects-NN.json` / `raw/builders-NN.json` / `raw/definitions-00.json`.
+   Do this in a subagent so the rows stay out of the main context. The subagent must not
+   alter a single cell: the converter below checks counts and headers.
+4. Convert and check:
+
+   ```bash
+   python3 -I scripts/sheet_json_to_csv.py data/sheet-<YYYY-MM-DD>
+   ```
+
+   This writes `projects.csv`, `builders.csv`, `definitions.csv` beside `raw/`, pads short
+   rows to the header width, and prints row counts, the header check against
+   `reference/keenan-sheet.md`, and the set of `type` / `stage` values seen. Stop and
+   re-pull a part if any count or header is wrong.
+5. Spot-check three random rows: `get_values` on the single sheet row (e.g.
+   `'Projects & land'!A1234:W1234`) and compare with the CSV line (`sed -n 1234p`).
+
+## Why parts, not one call
+
+A 2,929-row range in one tool result is large and the writer has to re-emit it; 500-row
+parts keep each write small enough to be exact and let one bad part be re-pulled alone.

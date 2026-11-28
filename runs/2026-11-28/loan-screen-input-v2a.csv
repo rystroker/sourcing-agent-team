@@ -1,0 +1,5 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+S-37101-05310|McKee Homes,4,McKee Homes,MCKEE HOMES LLC,Raleigh,Johnston,NC,"The Walk @ East Village Ph 4A,4B,4C",S-37101-05310,Project (subdivided),2026-03-30,20,,,35.646344,-78.4451203
+S-13117-00185|Suwanee Preserve,4,Suwanee Preserve,SUWANEE PRESERVE LLC,Atlanta,Forsyth,GA,Suwanee Preserves,S-13117-00185,Project (subdivided),2026-05-08,21,,3555 SKY LN,34.1481261,-84.099454
+S-48491-00134|GFO Home,1,GFO Home,GFO Home,Austin,Williamson,TX,Lariat Secs,S-48491-00134,Project (subdivided),2026-09-29,11,,"108 UPHILL DR, LIBERTY HILL, TX  78642",30.7028603,-97.8917619
+S-48491-00258|Risewell Homes,1,Risewell Homes,Tnhc Austin LLC,Austin,Williamson,TX,Bluffview,S-48491-00258,Project (subdivided),2026-02-04,20,,"112 CRESTHAVEN LN, GEORGETOWN, TX  78628",30.6146209,-97.7120572

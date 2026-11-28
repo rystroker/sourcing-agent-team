@@ -1,0 +1,781 @@
+{
+ "run_date": "2026-11-27",
+ "window_start": "2025-05-01",
+ "problems": [],
+ "reps": {
+  "ben": {
+   "name": "Ben Conte",
+   "touched_total": 527,
+   "excluded": {
+    "engaged_before_window": 90,
+    "engaged_before_rep_first_touch": 40
+   },
+   "not_computed_stage2_missing": 0,
+   "all": {
+    "buckets": {
+     "1": {
+      "builders": 135,
+      "replied": 59,
+      "replied_pct": 43.7,
+      "submitted": 8,
+      "submitted_pct": 5.9,
+      "capital_review": 4,
+      "capital_review_pct": 3.0,
+      "median_days_to_reply": 0,
+      "small": false
+     },
+     "2": {
+      "builders": 92,
+      "replied": 11,
+      "replied_pct": 12.0,
+      "submitted": 1,
+      "submitted_pct": 1.1,
+      "capital_review": 0,
+      "capital_review_pct": 0.0,
+      "median_days_to_reply": 19,
+      "small": false
+     },
+     "3": {
+      "builders": 56,
+      "replied": 8,
+      "replied_pct": 14.3,
+      "submitted": 2,
+      "submitted_pct": 3.6,
+      "capital_review": 1,
+      "capital_review_pct": 1.8,
+      "median_days_to_reply": 90.5,
+      "small": false
+     },
+     "4+": {
+      "builders": 114,
+      "replied": 22,
+      "replied_pct": 19.3,
+      "submitted": 5,
+      "submitted_pct": 4.4,
+      "capital_review": 1,
+      "capital_review_pct": 0.9,
+      "median_days_to_reply": 60.5,
+      "small": false
+     }
+    },
+    "n": 397,
+    "replied": 100,
+    "blended_reply_pct": 25.2,
+    "hazard": [
+     {
+      "touch": 1,
+      "at_risk": 397,
+      "replies": 59,
+      "rate_pct": 14.9
+     },
+     {
+      "touch": 2,
+      "at_risk": 262,
+      "replies": 11,
+      "rate_pct": 4.2
+     },
+     {
+      "touch": 3,
+      "at_risk": 170,
+      "replies": 8,
+      "rate_pct": 4.7
+     },
+     {
+      "touch": "4+",
+      "at_risk": 114,
+      "replies": 22,
+      "rate_pct": 19.3
+     }
+    ],
+    "cumulative_reply_pct_through_4plus": 37.3,
+    "four_plus_bucket_reply_pct": 19.3,
+    "four_plus_bucket_builders": 114,
+    "second_touch_share_all_pct": 79.6,
+    "second_touch_share_after_no_reply_pct": 77.5,
+    "no_reply_to_first_touch": 338,
+    "single_touch_no_reply": 76,
+    "submitted_all": 16,
+    "capital_review_all": 6,
+    "submitted_of_replied": 16,
+    "submission_share_of_engaged_pct": 16.0,
+    "capital_review_share_of_submissions_pct": 37.5,
+    "lift_cumulative_over_blended": 1.48,
+    "lift_four_plus_bucket_over_blended": 0.77,
+    "builders_per_month_for_10_submissions_cumulative": 168,
+    "builders_per_month_for_10_submissions_four_plus_bucket": 324,
+    "builders_per_month_for_10_submissions_blended": 248,
+    "builders_per_month_for_10_capital_review_cumulative": 447
+   },
+   "last_90_days": {
+    "buckets": {
+     "1": {
+      "builders": 15,
+      "replied": 4,
+      "replied_pct": 26.7,
+      "submitted": 0,
+      "submitted_pct": 0.0,
+      "capital_review": 0,
+      "capital_review_pct": 0.0,
+      "median_days_to_reply": 0.0,
+      "small": true
+     },
+     "2": {
+      "builders": 4,
+      "replied": 0,
+      "replied_pct": 0.0,
+      "submitted": 0,
+      "submitted_pct": 0.0,
+      "capital_review": 0,
+      "capital_review_pct": 0.0,
+      "median_days_to_reply": null,
+      "small": true
+     },
+     "3": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     },
+     "4+": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     }
+    },
+    "n": 19,
+    "replied": 4,
+    "blended_reply_pct": 21.1,
+    "hazard": [
+     {
+      "touch": 1,
+      "at_risk": 19,
+      "replies": 4,
+      "rate_pct": 21.1
+     },
+     {
+      "touch": 2,
+      "at_risk": 4,
+      "replies": 0,
+      "rate_pct": 0.0
+     },
+     {
+      "touch": 3,
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     },
+     {
+      "touch": "4+",
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     }
+    ],
+    "cumulative_reply_pct_through_4plus": 21.1,
+    "four_plus_bucket_reply_pct": null,
+    "four_plus_bucket_builders": 0,
+    "second_touch_share_all_pct": 42.1,
+    "second_touch_share_after_no_reply_pct": 26.7,
+    "no_reply_to_first_touch": 15,
+    "single_touch_no_reply": 11,
+    "submitted_all": 0,
+    "capital_review_all": 0,
+    "submitted_of_replied": 0,
+    "submission_share_of_engaged_pct": 0.0,
+    "capital_review_share_of_submissions_pct": null,
+    "lift_cumulative_over_blended": 1.0
+   }
+  },
+  "mike": {
+   "name": "Michael Lipman",
+   "touched_total": 463,
+   "excluded": {
+    "engaged_before_window": 60,
+    "engaged_before_rep_first_touch": 32
+   },
+   "not_computed_stage2_missing": 0,
+   "all": {
+    "buckets": {
+     "1": {
+      "builders": 251,
+      "replied": 48,
+      "replied_pct": 19.1,
+      "submitted": 6,
+      "submitted_pct": 2.4,
+      "capital_review": 2,
+      "capital_review_pct": 0.8,
+      "median_days_to_reply": 0.5,
+      "small": false
+     },
+     "2": {
+      "builders": 85,
+      "replied": 9,
+      "replied_pct": 10.6,
+      "submitted": 3,
+      "submitted_pct": 3.5,
+      "capital_review": 1,
+      "capital_review_pct": 1.2,
+      "median_days_to_reply": 103,
+      "small": false
+     },
+     "3": {
+      "builders": 25,
+      "replied": 2,
+      "replied_pct": 8.0,
+      "submitted": 0,
+      "submitted_pct": 0.0,
+      "capital_review": 0,
+      "capital_review_pct": 0.0,
+      "median_days_to_reply": 253.5,
+      "small": true
+     },
+     "4+": {
+      "builders": 10,
+      "replied": 2,
+      "replied_pct": 20.0,
+      "submitted": 0,
+      "submitted_pct": 0.0,
+      "capital_review": 0,
+      "capital_review_pct": 0.0,
+      "median_days_to_reply": 288.0,
+      "small": true
+     }
+    },
+    "n": 371,
+    "replied": 61,
+    "blended_reply_pct": 16.4,
+    "hazard": [
+     {
+      "touch": 1,
+      "at_risk": 371,
+      "replies": 48,
+      "rate_pct": 12.9
+     },
+     {
+      "touch": 2,
+      "at_risk": 120,
+      "replies": 9,
+      "rate_pct": 7.5
+     },
+     {
+      "touch": 3,
+      "at_risk": 35,
+      "replies": 2,
+      "rate_pct": 5.7
+     },
+     {
+      "touch": "4+",
+      "at_risk": 10,
+      "replies": 2,
+      "rate_pct": 20.0
+     }
+    ],
+    "cumulative_reply_pct_through_4plus": 39.3,
+    "four_plus_bucket_reply_pct": 20.0,
+    "four_plus_bucket_builders": 10,
+    "second_touch_share_all_pct": 41.2,
+    "second_touch_share_after_no_reply_pct": 37.2,
+    "no_reply_to_first_touch": 323,
+    "single_touch_no_reply": 203,
+    "submitted_all": 9,
+    "capital_review_all": 3,
+    "submitted_of_replied": 9,
+    "submission_share_of_engaged_pct": 14.8,
+    "capital_review_share_of_submissions_pct": 33.3,
+    "lift_cumulative_over_blended": 2.4,
+    "lift_four_plus_bucket_over_blended": 1.22,
+    "builders_per_month_for_10_submissions_cumulative": 172,
+    "builders_per_month_for_10_submissions_four_plus_bucket": 338,
+    "builders_per_month_for_10_submissions_blended": 412,
+    "builders_per_month_for_10_capital_review_cumulative": 516
+   },
+   "last_90_days": {
+    "buckets": {
+     "1": {
+      "builders": 16,
+      "replied": 3,
+      "replied_pct": 18.8,
+      "submitted": 0,
+      "submitted_pct": 0.0,
+      "capital_review": 0,
+      "capital_review_pct": 0.0,
+      "median_days_to_reply": 1,
+      "small": true
+     },
+     "2": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     },
+     "3": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     },
+     "4+": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     }
+    },
+    "n": 16,
+    "replied": 3,
+    "blended_reply_pct": 18.8,
+    "hazard": [
+     {
+      "touch": 1,
+      "at_risk": 16,
+      "replies": 3,
+      "rate_pct": 18.8
+     },
+     {
+      "touch": 2,
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     },
+     {
+      "touch": 3,
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     },
+     {
+      "touch": "4+",
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     }
+    ],
+    "cumulative_reply_pct_through_4plus": 18.8,
+    "four_plus_bucket_reply_pct": null,
+    "four_plus_bucket_builders": 0,
+    "second_touch_share_all_pct": 18.8,
+    "second_touch_share_after_no_reply_pct": 0.0,
+    "no_reply_to_first_touch": 13,
+    "single_touch_no_reply": 13,
+    "submitted_all": 0,
+    "capital_review_all": 0,
+    "submitted_of_replied": 0,
+    "submission_share_of_engaged_pct": 0.0,
+    "capital_review_share_of_submissions_pct": null,
+    "lift_cumulative_over_blended": 1.0
+   }
+  },
+  "chris": {
+   "name": "Christopher Hubler",
+   "touched_total": 208,
+   "excluded": {
+    "engaged_before_window": 73,
+    "engaged_before_rep_first_touch": 32
+   },
+   "not_computed_stage2_missing": 0,
+   "all": {
+    "buckets": {
+     "1": {
+      "builders": 75,
+      "replied": 35,
+      "replied_pct": 46.7,
+      "submitted": 8,
+      "submitted_pct": 10.7,
+      "capital_review": 5,
+      "capital_review_pct": 6.7,
+      "median_days_to_reply": 1,
+      "small": false
+     },
+     "2": {
+      "builders": 26,
+      "replied": 6,
+      "replied_pct": 23.1,
+      "submitted": 1,
+      "submitted_pct": 3.8,
+      "capital_review": 1,
+      "capital_review_pct": 3.8,
+      "median_days_to_reply": 84.0,
+      "small": true
+     },
+     "3": {
+      "builders": 2,
+      "replied": 0,
+      "replied_pct": 0.0,
+      "submitted": 0,
+      "submitted_pct": 0.0,
+      "capital_review": 0,
+      "capital_review_pct": 0.0,
+      "median_days_to_reply": null,
+      "small": true
+     },
+     "4+": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     }
+    },
+    "n": 103,
+    "replied": 41,
+    "blended_reply_pct": 39.8,
+    "hazard": [
+     {
+      "touch": 1,
+      "at_risk": 103,
+      "replies": 35,
+      "rate_pct": 34.0
+     },
+     {
+      "touch": 2,
+      "at_risk": 28,
+      "replies": 6,
+      "rate_pct": 21.4
+     },
+     {
+      "touch": 3,
+      "at_risk": 2,
+      "replies": 0,
+      "rate_pct": 0.0
+     },
+     {
+      "touch": "4+",
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     }
+    ],
+    "cumulative_reply_pct_through_4plus": 48.1,
+    "four_plus_bucket_reply_pct": null,
+    "four_plus_bucket_builders": 0,
+    "second_touch_share_all_pct": 55.3,
+    "second_touch_share_after_no_reply_pct": 41.2,
+    "no_reply_to_first_touch": 68,
+    "single_touch_no_reply": 40,
+    "submitted_all": 9,
+    "capital_review_all": 6,
+    "submitted_of_replied": 9,
+    "submission_share_of_engaged_pct": 22.0,
+    "capital_review_share_of_submissions_pct": 66.7,
+    "lift_cumulative_over_blended": 1.21,
+    "builders_per_month_for_10_submissions_cumulative": 95,
+    "builders_per_month_for_10_submissions_blended": 114,
+    "builders_per_month_for_10_capital_review_cumulative": 142
+   },
+   "last_90_days": {
+    "buckets": {
+     "1": {
+      "builders": 1,
+      "replied": 1,
+      "replied_pct": 100.0,
+      "submitted": 1,
+      "submitted_pct": 100.0,
+      "capital_review": 1,
+      "capital_review_pct": 100.0,
+      "median_days_to_reply": 2,
+      "small": true
+     },
+     "2": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     },
+     "3": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     },
+     "4+": {
+      "builders": 0,
+      "replied": 0,
+      "replied_pct": null,
+      "submitted": 0,
+      "submitted_pct": null,
+      "capital_review": 0,
+      "capital_review_pct": null,
+      "median_days_to_reply": null,
+      "small": true
+     }
+    },
+    "n": 1,
+    "replied": 1,
+    "blended_reply_pct": 100.0,
+    "hazard": [
+     {
+      "touch": 1,
+      "at_risk": 1,
+      "replies": 1,
+      "rate_pct": 100.0
+     },
+     {
+      "touch": 2,
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     },
+     {
+      "touch": 3,
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     },
+     {
+      "touch": "4+",
+      "at_risk": 0,
+      "replies": 0,
+      "rate_pct": null
+     }
+    ],
+    "cumulative_reply_pct_through_4plus": 100.0,
+    "four_plus_bucket_reply_pct": null,
+    "four_plus_bucket_builders": 0,
+    "second_touch_share_all_pct": 100.0,
+    "second_touch_share_after_no_reply_pct": null,
+    "no_reply_to_first_touch": 0,
+    "single_touch_no_reply": 0,
+    "submitted_all": 1,
+    "capital_review_all": 1,
+    "submitted_of_replied": 1,
+    "submission_share_of_engaged_pct": 100.0,
+    "capital_review_share_of_submissions_pct": 100.0,
+    "lift_cumulative_over_blended": 1.0,
+    "builders_per_month_for_10_submissions_cumulative": 10,
+    "builders_per_month_for_10_submissions_blended": 10,
+    "builders_per_month_for_10_capital_review_cumulative": 10
+   }
+  }
+ },
+ "pooled": {
+  "all": {
+   "buckets": {
+    "1": {
+     "builders": 461,
+     "replied": 142,
+     "replied_pct": 30.8,
+     "submitted": 22,
+     "submitted_pct": 4.8,
+     "capital_review": 11,
+     "capital_review_pct": 2.4,
+     "median_days_to_reply": 0.0,
+     "small": false
+    },
+    "2": {
+     "builders": 203,
+     "replied": 26,
+     "replied_pct": 12.8,
+     "submitted": 5,
+     "submitted_pct": 2.5,
+     "capital_review": 2,
+     "capital_review_pct": 1.0,
+     "median_days_to_reply": 62.5,
+     "small": false
+    },
+    "3": {
+     "builders": 83,
+     "replied": 10,
+     "replied_pct": 12.0,
+     "submitted": 2,
+     "submitted_pct": 2.4,
+     "capital_review": 1,
+     "capital_review_pct": 1.2,
+     "median_days_to_reply": 104.0,
+     "small": false
+    },
+    "4+": {
+     "builders": 124,
+     "replied": 24,
+     "replied_pct": 19.4,
+     "submitted": 5,
+     "submitted_pct": 4.0,
+     "capital_review": 1,
+     "capital_review_pct": 0.8,
+     "median_days_to_reply": 63.5,
+     "small": false
+    }
+   },
+   "n": 871,
+   "replied": 202,
+   "blended_reply_pct": 23.2,
+   "hazard": [
+    {
+     "touch": 1,
+     "at_risk": 871,
+     "replies": 142,
+     "rate_pct": 16.3
+    },
+    {
+     "touch": 2,
+     "at_risk": 410,
+     "replies": 26,
+     "rate_pct": 6.3
+    },
+    {
+     "touch": 3,
+     "at_risk": 207,
+     "replies": 10,
+     "rate_pct": 4.8
+    },
+    {
+     "touch": "4+",
+     "at_risk": 124,
+     "replies": 24,
+     "rate_pct": 19.4
+    }
+   ],
+   "cumulative_reply_pct_through_4plus": 39.8,
+   "four_plus_bucket_reply_pct": 19.4,
+   "four_plus_bucket_builders": 124,
+   "second_touch_share_all_pct": 60.4,
+   "second_touch_share_after_no_reply_pct": 56.2,
+   "no_reply_to_first_touch": 729,
+   "single_touch_no_reply": 319,
+   "submitted_all": 34,
+   "capital_review_all": 15,
+   "submitted_of_replied": 34,
+   "submission_share_of_engaged_pct": 16.8,
+   "capital_review_share_of_submissions_pct": 44.1,
+   "lift_cumulative_over_blended": 1.72,
+   "lift_four_plus_bucket_over_blended": 0.84,
+   "builders_per_month_for_10_submissions_cumulative": 150,
+   "builders_per_month_for_10_submissions_four_plus_bucket": 307,
+   "builders_per_month_for_10_submissions_blended": 257,
+   "builders_per_month_for_10_capital_review_cumulative": 339
+  },
+  "last_90_days": {
+   "buckets": {
+    "1": {
+     "builders": 32,
+     "replied": 8,
+     "replied_pct": 25.0,
+     "submitted": 1,
+     "submitted_pct": 3.1,
+     "capital_review": 1,
+     "capital_review_pct": 3.1,
+     "median_days_to_reply": 0.5,
+     "small": false
+    },
+    "2": {
+     "builders": 4,
+     "replied": 0,
+     "replied_pct": 0.0,
+     "submitted": 0,
+     "submitted_pct": 0.0,
+     "capital_review": 0,
+     "capital_review_pct": 0.0,
+     "median_days_to_reply": null,
+     "small": true
+    },
+    "3": {
+     "builders": 0,
+     "replied": 0,
+     "replied_pct": null,
+     "submitted": 0,
+     "submitted_pct": null,
+     "capital_review": 0,
+     "capital_review_pct": null,
+     "median_days_to_reply": null,
+     "small": true
+    },
+    "4+": {
+     "builders": 0,
+     "replied": 0,
+     "replied_pct": null,
+     "submitted": 0,
+     "submitted_pct": null,
+     "capital_review": 0,
+     "capital_review_pct": null,
+     "median_days_to_reply": null,
+     "small": true
+    }
+   },
+   "n": 36,
+   "replied": 8,
+   "blended_reply_pct": 22.2,
+   "hazard": [
+    {
+     "touch": 1,
+     "at_risk": 36,
+     "replies": 8,
+     "rate_pct": 22.2
+    },
+    {
+     "touch": 2,
+     "at_risk": 4,
+     "replies": 0,
+     "rate_pct": 0.0
+    },
+    {
+     "touch": 3,
+     "at_risk": 0,
+     "replies": 0,
+     "rate_pct": null
+    },
+    {
+     "touch": "4+",
+     "at_risk": 0,
+     "replies": 0,
+     "rate_pct": null
+    }
+   ],
+   "cumulative_reply_pct_through_4plus": 22.2,
+   "four_plus_bucket_reply_pct": null,
+   "four_plus_bucket_builders": 0,
+   "second_touch_share_all_pct": 33.3,
+   "second_touch_share_after_no_reply_pct": 14.3,
+   "no_reply_to_first_touch": 28,
+   "single_touch_no_reply": 24,
+   "submitted_all": 1,
+   "capital_review_all": 1,
+   "submitted_of_replied": 1,
+   "submission_share_of_engaged_pct": 12.5,
+   "capital_review_share_of_submissions_pct": 100.0,
+   "lift_cumulative_over_blended": 1.0,
+   "builders_per_month_for_10_submissions_cumulative": 360,
+   "builders_per_month_for_10_submissions_blended": 360,
+   "builders_per_month_for_10_capital_review_cumulative": 360
+  },
+  "note": "pooled over rep-builder pairs; a builder touched by two reps appears once per rep"
+ }
+}

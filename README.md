@@ -1,0 +1,86 @@
+# Avenue One Sourcing Agent Team
+
+A Claude Code agent team that gives the sourcing reps a current call list, contacts and
+briefs every morning, and gives the Sales Manager a scoreboard and a daily dashboard of
+suggested changes. Built from "Sourcing Agent Briefs v9" (27 Nov 2026). The plain-English
+plan with mock-ups of every deliverable is the Claude doc "Sourcing Agent Team: Build Plan".
+
+## Status
+
+| Phase | What | Gate | Status |
+|---|---|---|---|
+| 1. Foundation | rules file, sheet filter script, Call List on real data | Ryan agrees with 10 of 10 Call List rows | in progress (tuning session) |
+| 2. Contacts, briefs | Skip Tracing live, briefs as Gmail drafts | dial test passed, openers approved | on hold: Ron or Zak to define the skip-tracing process first |
+| 3. Strategist | Scoreboard, Ryan's note, Ron's list, dashboard | every number traced to HubSpot in a minute | agents written, not run |
+| 4. Daily autopilot | full run each morning, cost meter, test set | two weeks of clean runs | workflow script drafted, not run |
+
+## Run it
+
+Open this folder in Claude Code, then:
+
+| Command | What happens |
+|---|---|
+| `/daily` | The GTM Strategist runs the whole morning cycle, ending with the daily dashboard, and writes `runs/<today>/` |
+| `/call-list` | Builder Prioritization only |
+| `/contacts` | Skip Tracing only |
+| `/briefs` | Outreach Prep only (files + unsent Gmail drafts) |
+| `/scoreboard` | Scoreboard only |
+
+Each command takes optional notes, e.g. `/daily Ryan approved the 4-in-10 cadence` or
+`/call-list Charlotte first, cap 10`. You can also just talk to the Strategist:
+"what should Mike do today" or "why is this builder on the list".
+
+The workflow script `.claude/workflows/daily.js` is a draft and is **not ready**: once it
+has run clean end to end, change this line and `/daily` will prefer it.
+
+## Layout
+
+```
+CLAUDE.md                     shared rules, people, definitions, data sources, models, open items
+reference/keenan-sheet.md     column and stage definitions for Keenan's sheet
+reference/hubspot.md          pipeline, stage and owner ids; query sketches
+reference/decisions.md        how typed judgment calls work; thresholds; caching
+schemas/decisions.json        the typed judgment calls (choice + confidence)
+lib/jev_decide.py             the live Jev (TypeSafe) client for those calls; dry-runs without a key
+rules/prioritization.json     ranking rules as data; rules/CHANGELOG.md beside it
+scripts/                      prioritize.py, eval.py (python3 -I, stdlib only)
+evals/                        Ryan's labeled rows and the scores
+data/                         dated sheet snapshots, decisions cache
+.claude/agents/               the five agents (gtm-strategist is the lead, on Fable; the rest on Sonnet)
+.claude/skills/               the slash commands above
+.claude/workflows/daily.js    the morning run as a deterministic workflow (draft)
+.claude/agent-memory/         what each agent remembers between runs (created on first run)
+runs/YYYY-MM-DD/              every day's outputs; never overwritten
+```
+
+## Models
+
+Fable only for the Strategist's strategic decisions. Sonnet for Skip Tracing, Outreach
+Prep and Scoreboard. Haiku at low effort for typed judgment calls, merges and refutation
+checks. Python for everything deterministic. Details in `CLAUDE.md`, "Models, cost and
+typed decisions".
+
+## What the agents never do
+
+Contact a builder, lender or rep. Write to HubSpot (Ron gets a one-line instruction per
+change). Use mortgage data for anything but dropping projects that already have a loan.
+Show a number that isn't in HubSpot. Change a rule without Ryan's approval.
+
+## Before the first unattended run
+
+Fill the **Open items** in `CLAUDE.md`. Until then every agent uses the stated default
+and flags it.
+
+## TypeSafe / Jev key
+
+Typed decisions call TypeSafe's Jev when `TYPESAFE_API_KEY` is set in your environment
+(`~/.claude/settings.json` `env` block or your shell profile). Never put it in this folder.
+Check with `python3 -I lib/jev_decide.py --doctor`. Without a key the decisions dry-run
+and every row goes to "needs a person".
+
+## Connectors
+
+The agents use the HubSpot, Google Sheets, Google Drive, Gmail, Elementix, Fireflies and
+Claude Meetings connectors already attached to this workspace. If a connector is
+reconnected its tool prefix changes; update the connector map in `CLAUDE.md`. Connectors
+may be absent in headless or scheduled runs, so the daily run starts from the app.
