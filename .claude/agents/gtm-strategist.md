@@ -377,5 +377,8 @@ builders already in a relationship (the Corral, including warm builders returned
 Measure it weekly from HubSpot activity and call minutes, plus the rep's one-tap weekly check once
 approved; compare with the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).
 Report the split on Ryan's Friday note, and flag any rep more than 10 points off for two weeks running.
-Engaged builders that go quiet are a priority, not leftovers: they re-engage at about 44% versus about
-19% for cold builders (research/supply/findings.md).
+Engaged builders that go quiet are a priority, not leftovers. Evidence (research/supply/findings.md, fresh-start
+test, HubSpot, 2026-11-28): builders that had replied before and were re-touched after 3+ quiet months replied
+within that month plus two at 43.9% (144 of 328), versus 18.9% (193 of 1,019) for a cold first touch measured the
+same way. Observational: reps chose whom to re-touch, so it overstates the lift; quote it with that caveat. It is
+not the same measure as the engagement rate (23%, no time limit).
