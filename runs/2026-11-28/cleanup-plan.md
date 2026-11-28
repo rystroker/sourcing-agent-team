@@ -1,0 +1,139 @@
+# Cleanup plan: return the reps' unconnected builders to the manager
+
+Run date 2026-11-28 (Saturday). Author: GTM Strategist. Status: **plan for Ryan; nothing has been changed in HubSpot.**
+Draft change list for Ron: `runs/2026-11-28/cleanup-ron-list.csv` (1,949 rows, a draft, not applied).
+Population: HubSpot companies with `company_sub_type = 'Homebuilder'` owned by Ben Conte (404745642), Michael Lipman (81820750) or Christopher Hubler (488628763).
+Window: "connected" since 2026-08-30 (90 days before 2026-11-28). Every number below comes from HubSpot; the query is under it or in the Queries section at the end.
+
+**Blocked / flagged**
+- The keep lists must be regenerated at the moment of the snapshot (step 1). The 90-day window moves one day per day, so Ron applies a frozen file, not a live query.
+- Not on record: the date the new hires start; how many records HubSpot lets Ron bulk-edit at once on this account; whether a blank-owner CSV import clears an owner here (Section 4 says how to test both).
+- Not measured: companies not tagged Homebuilder that the three own (Ben 176, Mike 243, Chris 103; Q2). They are outside this plan, except Chris's 103 which also need an owner (risk 6).
+
+---
+
+## 1. The keep rule and the refreshed keep lists
+
+**Rule (Ryan, 2026-11-27/28, not reopened).** A rep keeps a builder only if, in the last 90 days, the builder replied to that rep (an incoming email on an email the rep owns) or the rep logged a call where they spoke (outcome Connected or Verified Contact). Outgoing emails, voicemails and no-answer calls do not count. A deal does not keep a builder. Exception: Itani Development stays with Ben while its two Clear to Close deals are open. Chris has left: all his builders come back, and the ones with a relationship get a named rep (Section 3).
+
+**Refreshed 2026-11-28** (Q3 replies, Q4 calls): same lists as 2026-11-27, nothing moved.
+
+| Rep | Owns (Q1) | Keeps | Returns | How the keep is made up |
+|---|---|---|---|---|
+| Ben Conte | 839 | **24** | **815** | 23 builders that replied to Ben since 2026-08-30 + Itani (exception) |
+| Michael Lipman | 756 | **15** | **741** | 15 builders that replied to Mike (one, Flintrock, also a spoken call 2026-09-21) |
+| Christopher Hubler | 354 | 0 | **354** | departed |
+| **Total** | **1,949** | **39** | **1,910** | |
+
+Names and company ids: `runs/2026-11-27/reset-keep-list.md` (unchanged) and the `KEEP` rows of the CSV. Ben logged no spoken call on his own builders in the window; Mike logged one (Q4).
+
+Two Mike keeps are not builders: Google and Roofstock (CSV flag `FIX_TAG_NOT_A_BUILDER`; fix the tag, owner stays). Four more kept names look like capital firms, not builders (DLP Capital for Ben; Material Capital Partners, Sutton Capital, Edgehill Real Estate Capital for Mike), flagged `NAME_REVIEW_NOT_A_BUILDER` for Ron or Keenan to confirm; they are a name check only, not a finding.
+
+The 11 open deals with no connection are treated as not live (TASKS.md second item): 8 builders return (Watermark, Oak and Willow, Kristopher Homes, Owais, Stiles, Skanda, Stanley Martin for Ben; HDI for Mike) and Itani stays. Q7.
+
+## 2. What the 1,910 returned builders are
+
+Each returned builder is in exactly one row (first match wins: Disqualified, then replied or met, then logged-contact count). "Replied or met" = any incoming email or logged meeting on the company, ever, from anyone (Q5, Q6); "contacts" = HubSpot `num_contacted_notes` (Q8, any logged call, email or meeting). Counts check out against the 2026-11-27 research (242, 134 and 87 builders replied or met at some time; Q5+Q6).
+
+| Category | Ben | Mike | Chris | Total | What it means |
+|---|---|---|---|---|---|
+| Never contacted (0 contacts) | 122 | 155 | 118 | **395** | given and never touched |
+| Started, unfinished (1 to 3), no reply | 185 | 265 | 85 | **535** | a loop that was never finished |
+| Finished, no reply (4 to 9) | 120 | 85 | 25 | **230** | a full loop, nothing back |
+| Over-worked, no reply (10+) | 54 | 22 | 1 | **77** | more effort than the cadence allows, nothing back |
+| Replied or met once, now cold | 208 | 110 | 83 | **401** | the valuable group; see below |
+| Disqualified (lifecycle stage) | 126 | 104 | 42 | **272** | |
+| **Returned** | **815** | **741** | **354** | **1,910** | |
+
+Of the 401 cold-replied, Chris's 83 all go to a named rep (Section 3). The 318 that were Ben's and Mike's go back to the pool, aged by their last reply or meeting (today minus date): 84 within 91 to 180 days, 87 within 181 to 365, 147 older than a year. 35 of the 318 have a deal on record. Their HubSpot stage is not a guide: 222 sit at "Working", 34 at "Sales Ready", 25 at "Known" (only 34 are at Engaged, Pipeline or Customer). 23 of the 272 Disqualified builders also replied once.
+
+**How to handle the cold-replied 318 (recommendation, not a rule change).** They are the best prospects in the pool (reply rate of cold builders is 23%; a builder that has replied once is warm). Leaving them undifferentiated would put them behind 395 never-contacted builders in the deal order by accident. Proposal:
+1. Ron tags them on the way back (a "Pool status" value `Warm: replied before`, plus the date of the last reply), so the Call List can read it. They are not a separate pool owner.
+2. The Strategist puts one dashboard row to Ryan: dealt in their own lane, 91 to 180 day group first (84 builders), with the call opening on the earlier reply, scored by the existing urgency-first score (relationship is already a 0.10 component of it; I propose no weight change here). The older two groups wait for the loop-size result.
+3. Nothing is dealt until Ryan approves the allocation (Section 5).
+
+Overlays on the 1,910 (flags in the CSV; none changes the action): 72 names that look like non-builders (lenders, brokers, law, banks; a keyword check, includes some real builders such as Capital Homes, so Ron or Keenan confirms, not me); 6 builders share a website domain with another in the three books (duplicate check, `SHARED_DOMAIN_DUPLICATE_CHECK`; Keenan's builder-name join, not HubSpot, is the proper duplicate test); 25 have a deal in open or HOLD status; 17 of Ben's and Mike's returned builders replied to someone else (Ryan, Gavin, Mike or Ben) in the last 90 days.
+
+## 3. Christopher Hubler's book: who takes the relationships
+
+Chris owns 354 builders. 87 have replied or met at some time (Q5, Q6) and 30 have a deal on record (Q9); 28 are in both, so **89 builders** need a named rep. The other 265 return to the pool (118 never contacted, 85 started, 25 finished, 1 over-worked, 38 Disqualified or other with no reply: the CSV rows). Four of the 89 are Disqualified in HubSpot (flag `DQ_CONFIRM_BEFORE_NAMING`).
+
+The 89 split by what is live (all from Q5, Q6, Q9, Q10):
+- 17 replied or met in the last 90 days; 19 between 91 and 180 days ago; 13 between 181 and 365; 38 more than a year ago (and 2 have a deal but never replied).
+- 74 deals on 30 builders: 51 Lost/Dead, 16 Funded - Closed, 3 HOLD, and 4 moving (1 LOI Issued, 1 Underwriting, 1 Document Gathering, 1 Capital Review). 7 builders have a deal that is not closed or lost.
+- Where they are: 20 in Texas, 14 in Georgia, 10 in North Carolina, 8 in Tennessee, 6 in Florida, 14 with no state on record.
+- Who has been in contact since 2026-08-30 (incoming emails on Chris's builders by the email's owner, Q11): Chris 209, Ben 36, Ryan 17, Gavin 15, Mike 1.
+
+**Recommendation (Ryan names the rep).** Split by relationship, not by a guess about market:
+- **Ben Conte: 37 builders**, the 30 with a deal on record plus the 17 that replied or met in the last 90 days (overlap removed). Why: Ben is the rep already corresponding with Chris's builders (36 of the 78 non-Chris incoming emails, Q11), and he owns 38 builders with deals (Q9), the most of any rep. The 4 moving deals and all 7 not-closed deals sit in this set.
+- **Michael Lipman: 52 builders**, the remaining ones that replied or met earlier (the 91-day-and-older group, no deal). Why: it balances the load (Ben 24+37 = 61, Mike 15+52 = 67) and these are re-engagement jobs, not deal work.
+The CSV carries this as `suggested_new_owner_for_ryan` and leaves `new_owner` as "(Ryan names)" so Ron cannot apply it by accident.
+These are existing relationships, not new prospects, so they are not a "hand" and do not count toward the loop gate; if Ryan prefers that they do count, say so and I will change the plan. The alternative I considered and do not recommend: all 89 to one rep (Ben would hold 113).
+
+Related, outside the company-owner list: **9 deals in the Builder Deal Pipeline have Chris as deal owner and are not closed** (1 Capital Review, 1 LOI Issued, 1 Document Gathering, 1 Funded - Active, 5 HOLD; Q12). A departed owner on a live deal needs a new deal owner on the same day as the company change. Ron's list needs one more line per deal; the deal-owner names are Ryan's call, I suggest the rep who takes the company.
+
+## 4. Execution for Ron Kolias (552148675)
+
+Agents cannot write to HubSpot; this is the instruction set. Every change is the CSV, nothing else.
+
+**What a returned builder's owner should be: blank (no owner). Recommended.**
+- Why: 2,317 Homebuilder companies are already unowned (Q13); the returned ones join the same pool, so the Call List and any later hand read one pool. It adds no record to Ryan's name (1,821 would otherwise land on his "my companies" views and could trigger owner-assignment notifications), and it needs no extra HubSpot seat.
+- What HubSpot allows (checked 2026-11-28; the official pages give no number for the bulk-edit limit, so treat both as to be tested): the records list can be bulk-edited to a new owner; clearing an owner is reported to work from the list view but a CSV import with a blank owner is reported to either clear it or to be refused, depending on who you ask (HubSpot community threads). Ron tests five records first.
+- Alternatives: **Ryan as owner** (literal "returns to the manager"; keeps a trail of "from Ben to Ryan" but floods his views and he must reassign every hand again), or **a pool user** (a clean view, but costs a seat and no pool user exists in the owner list I read; the first 100 owners had none, the list has more).
+- Because blank is anonymous, Ron adds two properties so the pool is not undifferentiated: `Pool status` (dropdown: Returned 2026-12, Warm: replied before, Disqualified, Not a builder) and `Previous owner` (text). HubSpot's property history also keeps the old owner, but a file is the rollback.
+
+**The file.** `cleanup-ron-list.csv`, one row per company: `company_id, name, current_owner_id, current_owner, action, new_owner, suggested_new_owner_for_ryan, category, reason, flags, lifecycle_stage, logged_contacts, last_reply_or_meeting`.
+Actions: `KEEP` 39 (no change), `RETURN_TO_POOL` 1,821 (owner to blank), `ASSIGN_NAMED_REP` 89 (owner to the rep Ryan names). This is the 2026-11-28 version; the Strategist regenerates it at the snapshot (step 1) and Ron applies that file only.
+
+**Order of steps**
+1. **Snapshot (Day 0).** The Strategist regenerates the CSV from HubSpot at the same hour Ryan tells the reps. Nothing after that moment counts for keeping a builder, so a late call log cannot rescue a builder.
+2. **Before-export (Day 0).** Ron exports all companies owned by the three (including the non-Homebuilder ones) with: Record ID, Name, Company owner, Owner assigned date, Lifecycle stage, Last contacted, Number of times contacted, Create date. Save it unchanged as the rollback file (expect 1,949 Homebuilder + 176 + 243 + 103 other = 2,471 rows; Q1, Q2).
+3. **Create the two properties** and the pool-status values.
+4. **Test (Day 1).** Five RETURN rows: clear the owner by the route Ron will use; confirm the owner is blank, the assigned date and the property history are right, and no workflow re-assigns an owner (Ron checks workflows that trigger on a company with no owner).
+5. **Apply returns (Day 1).** 1,821 owner clears in batches. If HubSpot's limit is 500, that is 4 batches; if 100, 19. Method: saved static list per rep, or filter by Record ID from the file, then the bulk-edit owner action. Fallback: CSV import keyed on Record ID in update mode. Then set `Pool status` and `Previous owner` the same way.
+6. **Apply named reps (Day 1, after Ryan names them).** 89 owners.
+7. **Fix the 9 Chris deal owners** and the two non-builder tags (Google, Roofstock).
+8. **Checks (Day 2),** by the Strategist from HubSpot: (a) Homebuilder companies by owner: Ben 24 (+37 if Ryan accepts), Mike 15 (+52), Chris 0, unowned 2,317 + 1,821 = **4,138**; (b) none of the 39 KEEP rows changed owner; (c) every RETURN row has an empty owner; (d) before-export row count matches Q1 + Q2; (e) the Scoreboard owner counts still reconcile.
+9. **Rollback** if any check fails: re-import the before-export keyed on Record ID, `Company owner` and nothing else. The assigned date on rolled-back records will show the rollback day, which is why it is in the export.
+
+## 5. Date and sequence
+
+- **Sat 2026-11-28 (today):** plan and draft file. Ryan's decision below.
+- **Mon 2026-11-30 (Day 0):** Ryan tells Ben and Mike (the Strategist does not contact a rep, ground rule and Ryan's 2026-11-28 ruling). Snapshot, before-export, properties.
+- **Tue 2026-12-01 (Day 1):** test, apply returns, apply named reps.
+- **Wed 2026-12-02 (Day 2):** checks; the cleanup is closed when all five checks pass.
+- **After that, not before:** the Strategist determines the loop size and puts it on the dashboard (Ryan 2026-11-28); only then does the Strategist approve an allocation, via Ryan. I determine no loop size and deal nothing here; the cadence split test starts after, not on 2026-11-29. The new hires' start date is not on record; the cleanup must be done before they start, and ends two days after Ryan says go.
+
+## 6. Risks and the one decision
+
+**Risks**
+1. **A rep loses a builder mid-conversation.** 25 of Ben's and Mike's returned builders were touched in the last 14 days with no reply yet (13 Ben, 12 Mike; 12 are 1 to 3-touch loops, 8 finished). 8 returned builders replied to someone in the last 14 days or have a meeting on the calendar: Rocklyn Homes and A&R Communities (Ben's), Asteris Lending (Mike's), and five of Chris's (Piedmont Residential, Havenn Homes, Lord Abbett, Growth Homes, Encore Finance, which has a meeting logged 2026-12-01). The rule returns them; Ryan can read the 8 before Day 1 (flag `REPLY_OR_MEETING_LAST_14D`). I do not hold them back by myself.
+2. **Replies to someone else.** 17 of Ben's and Mike's returned builders replied to Ryan, Gavin, Mike, Ben or an ex-rep in the last 90 days (flag `REPLIED_TO_SOMEONE_ELSE_IN_90D`). Under the rule they return; Watermark (replied to Daniele Colbertaldo, inactive) is the known case.
+3. **Deals.** 8 returned builders have a parked or moving deal, and the 4 moving Chris deals sit in the 89. Returning the company does not touch the deal; the deal owner stays until Ryan decides each one (TASKS.md).
+4. **Gaming the snapshot.** A rep could log back-dated "Connected" calls to keep builders; hence the snapshot at the moment of the announcement.
+5. **Other markets.** Returned builders are in all markets (Texas 222, North Carolina 179, Florida 177, California 134, Georgia 127, Tennessee 90, 356 with no state on record, Q8), well beyond the default market order. The pool is not market-filtered by this plan; the Call List does that.
+6. **Chris's 103 companies that are not Homebuilder-tagged** (Q2) also have a departed owner and are not in this file. They need a decision (Ron or Ryan) separately.
+7. **Counts that move.** Reply and call data are logged activity only; a spoken call never logged does not count (Ryan's rule). The Homebuilder tag includes non-builders (above), so "returned" overstates real builders by up to the 72 name-flagged ones.
+8. **A mistake in bulk edit.** Covered by the before-export and the checks; the test on five records is the gate.
+
+**The one decision Ryan must make first: the go date.** Recommended: **Monday 2026-11-30** (snapshot and announcement), applied Tuesday 2026-12-01. The owner for returned builders (blank) and the split of Chris's 89 (Ben 37, Mike 52) come after; I will ask them one at a time.
+
+---
+
+## Queries (HubSpot connector, run 2026-11-28; `COUNT(*)`, at most two GROUP BY, 500-row cap)
+
+- **Q1** owned: `SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE company_sub_type = 'Homebuilder' AND hubspot_owner_id IN ('404745642','81820750','488628763') GROUP BY hubspot_owner_id` → 839 / 756 / 354.
+- **Q2** all owned (not only Homebuilder): same without the sub-type filter → 1,015 / 999 / 457 (so 176 / 243 / 103 not tagged Homebuilder). Unowned Homebuilder: `... WHERE company_sub_type = 'Homebuilder' AND hubspot_owner_id IS NULL GROUP BY hubspot_owner_id` → 2,317 (Q13).
+- **Q3** replies to the rep in 90 days: `SELECT COMPANY.name, COMPANY.hs_object_id, MAX(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND hubspot_owner_id = '{REP}' AND COMPANY.hubspot_owner_id = '{REP}' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-08-30' GROUP BY COMPANY.name, COMPANY.hs_object_id` → Ben 23 of 23, Mike 15 of 15 (footers).
+- **Q4** spoken calls in 90 days: `SELECT COMPANY.name, COMPANY.hs_object_id, hs_call_disposition, MAX(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '{REP}' AND COMPANY.hubspot_owner_id = '{REP}' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-08-30' AND hs_call_disposition IN ('f240bbac-87c9-4f6e-bf70-924b57d47db7','734d1a5e-3aee-47cf-97fc-d5abbaafb056') GROUP BY COMPANY.hs_object_id, hs_call_disposition` → Ben none, Mike 1 (Flintrock, already a reply keep).
+- **Q5** replied ever, per company: `SELECT COMPANY.hs_object_id, MAX(hs_timestamp), COUNT(*) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND COMPANY.hubspot_owner_id = '{OWNER}' GROUP BY COMPANY.hs_object_id` → Ben 236, Mike 131, Chris 86 rows (footers); saved `scratchpad/pull/replies_*.tsv`.
+- **Q6** meetings ever, per company: same on `MEETING_EVENT` → Ben 114, Mike 56, Chris 54. Replied or met (union) = 242 / 134 / 87, the same as the 2026-11-27 research.
+- **Q7** deals per owner's builders: `SELECT hs_object_id, dealname, dealstage, hubspot_owner_id, createdate, COMPANY.hs_object_id, COMPANY.name FROM DEAL WHERE pipeline = '791216433' AND COMPANY.hubspot_owner_id = '{OWNER}' AND COMPANY.company_sub_type = 'Homebuilder'` → Ben 62, Mike 31, Chris 74 deals (footers); builders with a deal 38 / 19 / 30.
+- **Q8** roster: `SELECT hs_object_id, name, hubspot_owner_id, lifecyclestage, num_contacted_notes, notes_last_contacted, num_associated_deals, domain, lead_quality, state, hubspot_owner_assigneddate FROM COMPANY WHERE company_sub_type = 'Homebuilder' AND hubspot_owner_id = '{OWNER}' AND lifecyclestage IN (...)` in 7 pulls by lifecycle stage. Verified: 839 / 756 / 354 rows, all ids unique; sum of `num_contacted_notes` 7,560 / 4,303 / 3,303, equal to `SELECT hubspot_owner_id, SUM(num_contacted_notes), SUM(num_associated_deals) FROM COMPANY WHERE company_sub_type = 'Homebuilder' AND hubspot_owner_id IN (...) GROUP BY hubspot_owner_id`. Never contacted per owner (`notes_last_contacted IS NULL`): 169 / 199 / 139 for the whole book (122 / 155 / 118 after keeps, Disqualified and replied-or-met builders are taken out).
+- **Q9** builders with a deal: `SUM(num_associated_deals)` as above = 62 / 31 / 74 deals; builders from Q7.
+- **Q10** Chris's replies and states: Q5, Q6 and Q8 grouped in code.
+- **Q11** who replied to Chris's builders: `SELECT COMPANY.hubspot_owner_id, hubspot_owner_id, COUNT(*) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND COMPANY.hubspot_owner_id IN ('404745642','81820750','488628763') AND hs_timestamp >= '2026-08-30' GROUP BY COMPANY.hubspot_owner_id, hubspot_owner_id` (21 rows).
+- **Q12** deals still open with the departed owner: `SELECT hubspot_owner_id, dealstage, COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hubspot_owner_id IN ('488628763','404745642','81820750') AND dealstage NOT IN ('1158225593','1158225664') GROUP BY hubspot_owner_id, dealstage` → Chris 9 (CR 1, LOI 1, DocG 1, Funded-Active 1, HOLD 5); Ben 16 (HOLD 10); Mike 9 (HOLD 5).
+- **Q13** unowned Homebuilder: see Q2.
+
+Category counts, flags and CSV: computed from the saved Q5 to Q8 files (`scratchpad/work/analyze.py`, not in the repo). Method limits: "replied or met" counts an incoming email on the company from any sender and a logged meeting (HubSpot has no meeting outcome; a scheduled meeting counts as met); 355 companies in the three books had a Connected or Verified Contact call at some time (`SELECT COMPANY.hs_object_id, MAX(hs_timestamp), COUNT(*) FROM CALL ... GROUP BY COMPANY.hs_object_id`); that history is not in the categories, so a builder spoken to long ago and never replying shows in a contact-count row, not the cold-replied row.
