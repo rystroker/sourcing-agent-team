@@ -687,3 +687,8 @@ Became: rolling Rough. 15 active slots per rep; a builder that engages (moves to
 Said: ""•	The Rough grows by 5 when, over the last 3 weeks, every call was logged and 90%+ of plays were on time." This should be a part of the GTM Strategists Dashboard, is it?  Is there a running log of what assumptions that dashboard entails?"
 Prompted by: the rolling-Rough rule. Answer: it was not on the dashboard, and assumptions were spread across five files.
 Became: rules/assumptions.md, an assumptions register (value, type, source, set, revisit, dated History) owned by the Strategist, shown daily on the dashboard with a per-rep Rough status block (slots, refills, growth check).
+
+## 2026-11-28 · Warm has no bearing on capital urgency; guide Keenan's filing pulls by county
+Said: ""Warm" has no bearing on capital urgency.  Keenan does need guidance for where to pull filings from, and he has to do it by country - so which counties represent the highest count of warm builders?"
+Prompted by: the warm dry run (26 warm builders with a strict project; 496 of 605 warm builders not on Keenan's sheet) and the allocation question.
+Became: urgency comes from the project, never from the relationship; warm only sets the bucket. A county ranking of warm builders (esp. those not on the sheet) is being built to tell Keenan where to pull filings next. Open question for Ryan later: the 0.10 "relationship" weight inside the urgency score.
