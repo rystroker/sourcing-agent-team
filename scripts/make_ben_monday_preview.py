@@ -1,19 +1,24 @@
 #!/usr/bin/env python3 -I
 """Ben Conte's Monday 2026-11-30 preview (static, no database, no HubSpot). Stdlib only.
-Reads research/warm/warm-ranked.csv and runs/2026-11-28/call-list.csv; head/CSS from the rep dashboard template.
+Reads research/warm/warm-ranked.csv and the no-relationship-weight dry-run call-list.csv (current weights); head/CSS from the rep dashboard template.
 Writes runs/2026-11-28/rep-dashboard/ben-monday-preview.html and ben-monday-plan.csv."""
 import csv, html, os, re, json
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(R, "runs/2026-11-28/rep-dashboard")
 e = html.escape
 W = list(csv.DictReader(open(os.path.join(R, "research/warm/warm-ranked.csv"), encoding="utf-8")))
-C = [r for r in csv.DictReader(open(os.path.join(R, "runs/2026-11-28/call-list.csv"), encoding="utf-8")) if r["section"] in ("ranked", "next up")]
+# Current weights (relationship 0, Ryan 2026-11-28): the no-relationship-weight dry run's call list
+CA = list(csv.DictReader(open(os.path.join(R, "runs/2026-11-28/dryruns/no-relationship-weight/call-list.csv"), encoding="utf-8")))
+C = sorted([r for r in CA if r["section"] in ("ranked", "next up")], key=lambda r: -float(r["priority_score"]))  # stable: ties keep file order
+lead = {}
+for r in CA: lead.setdefault(r["builder"], r)  # builder's lead row
 wn = {r["builder"].lower() for r in W}; wid = {r["hubspot_company_id"] for r in W if r["hubspot_company_id"]}
 iswarm = lambda r: r["builder"].lower() in wn or (r["hubspot_company_id"] and r["hubspot_company_id"] in wid)
 
 # 1. Warm for Ben
 warm = [r for r in W if r["previous_owner"] == "Ben Conte" and int(r["strict_projects_n"] or 0) > 0]
-warm.sort(key=lambda r: -float(r["score_1.0_relationship"]))
+def cur(r): return lead[r["builder"]]["priority_score"]
+warm.sort(key=lambda r: -float(cur(r)))
 def split(s): return [x.strip() for x in s.split(" || ") if x.strip()] if s else []
 def fmt_proj(p):
     f = [x.strip() for x in p.split("|")]
@@ -49,7 +54,7 @@ rows = []
 for r in warm:
     rows.append(dict(bucket="Warm", builder=r["builder"], project=r["lead_project"], type=r["lead_type"], filed=r["lead_filing_date"], days=r["lead_days_since_filed"], lots=r["lead_lots"],
         market=r["lead_metro_county"], why=r["why_worth_a_call"].replace(" (sources: Keenan's sheet 2026-11-27, HubSpot 2026-11-28)", "") + (" ; open deal in HubSpot" if r["open_deal_flag"] else ""),
-        last=last_warm(r), step="Day 1: call", company_id=r["hubspot_company_id"], owner="Ben Conte", score=r["score_1.0_relationship"], route="previous owner Ben Conte, strict project",
+        last=last_warm(r), step="Day 1: call", company_id=r["hubspot_company_id"], owner="Ben Conte", score=cur(r), route="previous owner Ben Conte, strict project",
         deal="open deal" if r["open_deal_flag"] else "", others=[fmt_proj(p) for p in split(r["other_projects"]) if "not a Call List fit" not in p],
         nfit=sum("not a Call List fit" in p for p in split(r["other_projects"])), lc=r["lifecycle"], lastd=r["last_reply_or_meeting"], strict=r["strict_projects_n"]))
 for r in rough:
@@ -111,7 +116,7 @@ body = f"""
   </section>
   <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden>
     <h2>Warm: relationships with a project now</h2>
-    <p class="muted">{len(wr)} builders Ben owned before, each with a qualifying project on record. Ranked by urgency score (relationship counted as 1.0).</p>
+    <p class="muted">{len(wr)} builders Ben owned before, each with a qualifying project on record. Ranked by urgency: filing recency, stage, financing, lots.</p>
     <ul class="list grid2" style="list-style:none;padding:0;margin:0">{"".join(line(x, mode="warm") for x in wr)}</ul>
   </section>
   <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0" hidden>
