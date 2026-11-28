@@ -34,6 +34,24 @@ def stage_key(x):
 def filing_group(x):
     return 0 if stage_key(x) != "building" else 1
 
+def loan_kind(l):
+    """Kind of the site-tied loans (rules loan_screen.loan_kinds). Rows written before 2026-11-28 have no
+    loan_kind column: per-lot / lot-cluster read as construction, anything else as unsure."""
+    k = (l.get("loan_kind") or "").strip().lower()
+    if k: return k
+    return "construction" if l.get("loan_pattern") in ("per-lot", "lot-cluster") else "unsure"
+
+def kind_blocks_drop(l, rules, minc):
+    """Ryan 2026-11-28, option 1: only open construction loans can take a project off the list. Returns a reason
+    string when a 'drop' decision must be read as intel instead, else ''."""
+    if not l or l["decision"] != "drop" or float(l["confidence"]) < minc: return ""
+    kinds = rules.get("loan_screen", {}).get("drop_kinds")
+    if not kinds: return ""
+    k = loan_kind(l)
+    if k not in kinds: return k
+    if (l.get("still_open") or "").strip().lower() == "no": return "repaid"
+    return ""
+
 def p_financed(x, l, days, rules, minc):
     """Probability this project already has its loan, from the screen evidence. Graded, not binary.
     Returns (p, basis). Every number comes from rules['loan_match_probability']."""
@@ -41,6 +59,12 @@ def p_financed(x, l, days, rules, minc):
     if not t: return "", ""
     k = stage_key(x)
     pl = rules.get("loan_screen", {}).get("per_lot_loans", {})
+    blocked = kind_blocks_drop(l, rules, minc)
+    if blocked:
+        lots = int(x["lots_n"] or 0); cov = (int(l.get("lots_financed") or 0) / lots) if lots else 0.0
+        pp = t.get("per_lot", {"base": 0.3, "per_coverage": 0.5})
+        return round(min(pp["base"] + pp["per_coverage"] * min(cov, 1.0), t["cap_without_site_tie"]), 2), \
+            f"{blocked.replace('_', ' ')} loan on {l.get('lots_financed') or '?'} of {lots} lots: not counted as financed (Ryan 2026-11-28)"
     if l and l["decision"] == "drop" and float(l["confidence"]) >= minc and pl.get("action") == "intel" \
        and l.get("loan_pattern") in ("per-lot", "lot-cluster"):
         lots = int(x["lots_n"] or 0); cov = (int(l.get("lots_financed") or 0) / lots) if lots else 1.0
@@ -114,7 +138,8 @@ def main():
     cands = rd(os.path.join(run, "candidates.csv"))
     hub = {r["builder"]: r for r in rd(os.path.join(run, "decisions-hubspot.csv"))}
     loan = {r["key"]: r for r in rd(os.path.join(run, "decisions-loan.csv"))}
-    cap = a.cap or rules["daily_cap"]["new_builders_per_rep"] * rules["daily_cap"]["reps"]
+    dc_ = rules["daily_cap"]
+    cap = a.cap or int(round(dc_.get("new_builders_per_day_team") or dc_["new_builders_per_rep"] * dc_["reps"]))
 
     status = {}
     sp = os.path.join(ROOT, "data", "hubspot", f"company-status-{a.date}.csv")
@@ -260,7 +285,12 @@ def main():
             lots_ = int(x["lots_n"] or 0); cov_ = (int(l.get("lots_financed") or 0) / lots_) if lots_ else 1.0
             per_lot_intel = (l["decision"] == "drop" and float(l["confidence"]) >= minc and pl_.get("action") == "intel"
                              and l.get("loan_pattern") in ("per-lot", "lot-cluster") and cov_ < float(pl_.get("drop_at_coverage", 0.75)))
-            if per_lot_intel:
+            blocked_ = kind_blocks_drop(l, rules, minc)
+            if blocked_:
+                lenders_ = sorted({seg.split(";")[1].strip() for seg in l["mortgage_detail"].split("||") if seg.count(";") >= 1})
+                flags.append(f"loan intel: {blocked_.replace('_', ' ')} loan on {l.get('lots_financed') or '?'} of {lots_} lots"
+                             + (f" ({', '.join(lenders_[:3])})" if lenders_ else "") + ": ask how the homes will be financed")
+            elif per_lot_intel:
                 lenders_ = sorted({seg.split(";")[1].strip() for seg in l["mortgage_detail"].split("||") if seg.count(";") >= 1})
                 flags.append(f"building one loan at a time: {l.get('lots_financed')} of {lots_} lots financed ({', '.join(lenders_[:3])})")
             elif l["decision"] == "drop" and float(l["confidence"]) >= minc: drop_reason = drop_reason or "recorded_loan"
@@ -360,7 +390,7 @@ def main():
     script_drops = Counter(x["drop_reason"] for x in cands if x["status"] == "dropped")
     agent_drops = Counter(r["drop_reason"] for r in dropped)
     open_items = [
-        f"Daily cap {cap} ranked rows used ({rules['daily_cap']['new_builders_per_rep']} per rep x {rules['daily_cap']['reps']} reps{' + cap override' if a.cap else ''}); volume target not yet approved by Ryan.",
+        f"Daily cap {cap} ranked rows used ({dc_.get('new_builders_per_day_team') or dc_['new_builders_per_rep']} a day for the team{' + cap override' if a.cap else ''}; set by the GTM Strategist under Ryan's 2026-11-28 delegation).",
         "Cadence (4 touches in 10 business days) not approved: next-touch dates are shown as last touch only.",
         "Tier 2 (re-queued / touch due) is empty: the Strategist has passed no list yet.",
         "No previous snapshot: nothing can be flagged new; the first diff is possible after the next pull." if len(snaps) < 2 else f"New filings are rows absent from snapshot {snaps[-2][6:]}.",

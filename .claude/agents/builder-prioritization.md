@@ -79,19 +79,25 @@ self-check. Run every script with `python3 -I`.
      project name as an address and check up to two hits. Record which method was possible.
    - **C. Related entities.** `get_entity_co_occurring_entities`; repeat A with the bounds
      box for up to three sister LLCs named for the builder or the project.
-   A loan tied to the site by any part = `drop`, with one classification first (Ryan,
-   2026-11-27): say in `loan_pattern` whether the site-tied loans are `per-lot` (one loan per
-   house, typically $100k-$1.2M each), `lot-cluster` (one loan on a handful of lots),
-   `project-facility` (A&D, site development, a tract loan, a multi-million facility) or
-   `unsure`, and in `lots_financed` how many lots they cover. Per-lot and cluster loans
-   covering under three quarters of the lots do not drop the row: the builder is building one
-   loan at a time and the rest of the lots still need capital; the row carries the flag
-   "building one loan at a time: N of M lots financed (lenders)", which is rep intel. Entity found, all three parts clean and a
+   **The four checks and the drop rule (Ryan, 2026-11-28, option 1: construction loans only;
+   `rules/prioritization.json` `loan_screen.option_1`).** For every loan tied to the site, record:
+   **A who** (builder or sister LLC; lender type), **B where** (the record names this project's
+   lots or address, not only the map box), **C still open** (`still_open`: yes / no / unknown;
+   no satisfaction on record; Elementix has no status field) and **D kind** (`loan_kind`:
+   `construction` = open per-house construction loans or construction bundles; `lot_or_land` =
+   lot, land, A&D or tract loan; `bank_line` = a line or master facility not tied to these lots;
+   `unsure`). Also `loan_pattern` (`per-lot`, `lot-cluster`, `project-facility`, `unsure`) and
+   `lots_financed`. Write `drop` only when loans that pass A, B and C are `construction` and
+   cover three quarters or more of the lots. Everything else is `keep`: a lot loan, land loan,
+   bank line or facility ranks with a "loan intel" flag telling the rep what we found, and
+   construction loans under three quarters carry "building one loan at a time: N of M lots
+   financed (lenders)". `scripts/build_call_list.py` enforces this: a `drop` whose `loan_kind`
+   is not construction, or whose loan is repaid, is read as intel, never as a drop. Entity found, all three parts clean and a
    site-level check possible = `keep` at 0.9; without a site-level check, `keep` at 0.8 (the
    floor). No entity, unplaceable same-county loans, or a bank facility in the metro inside
    12 months with no site check = `unsure`, with what would settle it. Write one row per
    candidate to `runs/<today>/decisions-loan.csv` (columns as in
-   `scripts/build_call_list.py`, `method` = v2). Wake County rows are flagged, never
+   `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows are flagged, never
    screened. Mortgage data is used for this decision and nothing else: never in a
    why-sentence, never to order rows. The daily `countyName` filter on Elementix mortgage
    calls returns nothing even when loans exist; filter by date and bounds instead.

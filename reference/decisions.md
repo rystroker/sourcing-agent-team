@@ -99,3 +99,17 @@ made / cached / auto / escalated / shadow / dry-run / input tokens per kind and 
 the Strategist pastes it into `usage.md`. Every script that calls Jev ends with the same
 one-line "Decisions:" summary on stderr, which the agent pastes into its output; a dry-run
 count above zero is a Blocked / flagged line.
+
+## Loan screen: construction loans only (Ryan, 2026-11-28)
+
+Only open construction loans on this project's lots, covering three quarters or more of them,
+take a project off the Call List. The agent records four checks per loan (A who, B where,
+C still open, D kind) in `decisions-loan.csv` (`loan_kind`, `still_open`); the build script reads
+any other kind, or a repaid loan, as a "loan intel" flag instead of a drop. Rules:
+`rules/prioritization.json` `loan_screen.drop_kinds`, `loan_kinds`, `four_checks`, `option_1`.
+Evidence and dry run: `runs/2026-11-28/dryruns/confidence-framework.md` (option 1 removes one
+builder, Kinger; GFO Home, Garman, McKee and Scott Lee rank with a flag). Elementix caveats:
+Harnett and Chatham mortgages often carry no coordinates or address (the site box misses them;
+use `get_address_transactions`), and recorded amounts of $20M to $40M on one to three lots are
+not loan sizes.
+

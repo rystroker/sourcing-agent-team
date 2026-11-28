@@ -85,8 +85,8 @@ QUESTIONS = {
             "A deed out of the site to another party after `entered_stage_on` with `financed: true` means the loan may sit with the buyer: choose `unsure`, not `not_financed`. "
             "`bank_facilities` alone (no site-level tie) is `unsure`. Mortgage data is used for this and nothing else."),
         "criteria": {
-            "financed": "At least one mortgage on or after entered_stage_on is against this entity, parcel or site.",
-            "not_financed": "No mortgage on or after entered_stage_on is against this entity, parcel or site.",
+            "financed": "Open construction loans (per-house or construction bundles) on or after entered_stage_on, on this project's lots, cover three quarters or more of the lots.",
+            "not_financed": "No open construction loan covers three quarters of the lots; lot, land, A&D or tract loans and bank lines do NOT count as financed (Ryan, 2026-11-28).",
             "cannot_screen": "The county has no mortgage records (for example Wake) or the rows are unusable.",
             "unsure": "A mortgage might be this project's but the property or date cannot be tied to it.",
         },

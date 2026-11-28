@@ -78,10 +78,13 @@ and escalation from the other agents comes through it. Slash commands:
 | Gavin O'Hara | Capital Team; "Capital Review" is where a deal reaches his team | 80449183 |
 | Keenan Meyer | owns the builders and projects sheet | 95560318 |
 | Justin Martina | owns the 2027 budget model | 98062500 |
-| Christopher (Chris) Hubler | former rep, has left; still owns 87 Engaged builders and 30 with deals in HubSpot, which need a named new rep (see `TASKS.md`) | 488628763 |
+| Christopher (Chris) Hubler | former rep, has left. Ryan 2026-11-28: his never-engaged builders go to a blank owner (265); his engaged builders (89) go through the cleanup; his 9 open deals need an owner (Ryan's call, Ben suggested). Earlier note: still owns 87 Engaged builders and 30 with deals in HubSpot, which need a named new rep (see `TASKS.md`) | 488628763 |
 
 Assumption to confirm with Ryan: "Mike" in the spec is Michael Lipman (the only Mike
 among active HubSpot owners).
+
+Unknown owner: HubSpot owner id `530798717` (Legacy Custom Homes, Raleigh) is not mapped; the
+Call List shows the raw id until Ryan says who it is.
 
 Owner `488628763` (Signorelli, Ravenna Homes, Mcgee Huntley, RES NC Restoration, Broadstreet
 Homes and others) resolves to Christopher Hubler in HubSpot's activity owner list.
@@ -115,6 +118,21 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   (relationship is a 0.10 component) and flagged "known builder: <stage>", plus "lost a
   deal before" when the disposition says so. Never dropped, never promoted above a newer
   filing. Earlier "to the top" wording is superseded.
+- **Project submission and Deal (Ryan, 2026-11-28):** a *Project submission* is a Builder Deal
+  Pipeline record entering New Submission; it is a *Project* in Capital Review. It becomes a
+  *Deal* only when a capital partner (a lender or Avenue One's own origination capital) issues
+  terms, which is the LOI Issued stage (`1158225589`). HubSpot's object and stage names stay as
+  they are; agents say "Project submissions" and "Projects delivered to the Capital Team".
+- **Engaged, for the builder-book cleanup (Ryan, 2026-11-28):** a builder has engaged if it has
+  a logged reply or meeting, OR any Builder Deal Pipeline record, OR lifecycle 4 - Engaged or
+  later. Only builders with none of the three return to a blank owner.
+- **Allocation (Ryan, 2026-11-28):** only the GTM Strategist approves an allocation of builders
+  to reps, via the Sales Manager. No hands are dealt until the owned-accounts cleanup is done and
+  the Strategist has set the loop size.
+- **Loan screen (Ryan, 2026-11-28, "construction loans only"):** a project leaves the Call List
+  only when open construction loans on its own lots cover three quarters or more of them; lot,
+  land, A&D and tract loans and bank lines rank with a "loan intel" flag. Four checks per loan:
+  who, where, still open, kind (`reference/decisions.md`).
 - **Every ranked row shows the builder's specific projects (Ryan, 2026-11-27):** the full
   set of qualifying projects with name, type, stage, days since filed and lots, not only
   the lead project. Ranking is judged on that set.
@@ -242,8 +260,11 @@ Each agent flags these in its output until they are filled in here.
   many deals and are excluded. Capital Review share of submissions: 44% pooled on cold
   builders; 77% for all of Ben's deals since the stage existed (20 of 26, March to Nov
   2026, HubSpot query by owner); 66% company-wide in 2026. The Strategist's dashboard row A
-  carries the proposal (start at a hand of 25 per loop, re-derive after four weeks). Needs
-  approval.
+  carries the proposal (start at a hand of 25 per loop, re-derive after four weeks).
+  **Approved 2026-11-28: 10 Project submissions a month per rep** (Ryan's term; see
+  Definitions). Hand size and the daily cap are delegated to the GTM Strategist (Ryan, "Yes,
+  delegate", 2026-11-28): today a hand of 25 per rep per loop and 5 new builders a day for
+  the team, in `rules/prioritization.json` `daily_cap`.
 - **Where the Call List and dashboard live.**
 - **County data refresh:** who refreshes Keenan's sheet and how often.
 - **Keenan's sheet gaps (for Keenan):** builders with a non-blank `excluded` have no rows
@@ -287,9 +308,8 @@ Each agent flags these in its output until they are filled in here.
 - **Recency window:** stays 24 months. Revisit after the first two weeks of calls on 12-to-
   24-month rows; shorten if the capital is found already placed; re-run once Keenan dates the
   undated plats.
-- **Bank facilities in the loan screen:** a recorded bank facility of $5M+ in the metro within
-  12 months of the filing, with no site-level tie, is `unsure` today. Ryan to decide whether
-  a builder with recorded bank lines counts as financed.
+- **Bank facilities in the loan screen:** settled 2026-11-28 by "construction loans only": a
+  bank line never counts as financed; it is a "loan intel" talking point.
 
 ## Models, cost and typed decisions
 
