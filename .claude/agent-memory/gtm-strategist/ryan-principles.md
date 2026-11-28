@@ -556,3 +556,8 @@ Became: the cleanup plan (runs/2026-11-28/cleanup-plan.md, whose "Decision for R
 Said (in the script-fixes child thread, from his phone): "This thread didn't need any of my input - why did a thread need to be created at all?" then "Tell it for me them archive this thread"
 Prompted by: the parent starting a child thread for the Call List script fixes, which ran start to finish without him.
 Became: a child thread is started only for a project that needs Ryan's input (decisions, approvals, content he reviews). Work that needs nothing from him runs as a background subagent of the parent, which checks it and reports the result on Ryan's note. The script-fixes thread was archived the same day at his request. Refines the 2026-11-28 "parent thread, one child thread per project" entry.
+
+## 2026-11-28 · Ryan works only with the GTM Strategist
+Said: "I want to try working with only the GTM Strategist.  Bring any questions to this thread and make sure to add your two sense each time, recommending an answer.    I will need to focus on the clean up once we set the rest of the agents in place."
+Prompted by: four child threads open (Loop explainer, Call List delivery, builder supply, cleanup), three of them waiting on Ryan.
+Became: every question for Ryan is asked in the parent Strategist thread, one at a time, always with the Strategist's recommendation. Child threads stop talking to Ryan and report to the parent; the parent finishes or archives them. Order: set the rest of the agents in place first (explainer, Call List delivery, supply), then the cleanup decisions. Supersedes the "decision asked in that project's thread" reading of the earlier 2026-11-28 entry.
