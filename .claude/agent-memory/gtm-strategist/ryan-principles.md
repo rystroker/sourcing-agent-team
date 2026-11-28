@@ -804,3 +804,8 @@ Became: a HOLD deal is not a candidate for an owner change, with or without its 
 Said: "creating this rule is the same as creating a list of "what not to do" I don't understand why the agent wasted its time even coming up with that"
 Prompted by: the Strategist recording a rule that HOLD deals are not candidates for owner changes, after proposing owner changes on three HOLD deals for data tidiness.
 Became: a positive pre-check in the Strategist's agent file: no change is the default; a proposal needs one line naming the goal it moves and why now; tidiness alone is not a reason; failed ideas are dropped, not turned into "do not" rules.
+
+## 2026-11-28 · Plan first; keep the instructions lean
+Said: "do you really think that is the solution?  step back... what would Boris advise?" then "1"
+Prompted by: the Strategist adding a "before proposing any change" rule; the reply compared the team with Boris Cherny's published practice (plan first, build in verification, keep CLAUDE.md near 2,500 tokens; ours was about 7,000, the agent file about 7,000, the principles log about 19,000).
+Became: plan-first replaces the "before proposing" rule in the Strategist's agent file: every multi-step job starts with a one-screen plan (goal, steps, check) and Ryan's OK. A trimmed CLAUDE.md is drafted at runs/2026-11-28/CLAUDE-draft.md for Ryan; the full current file is kept at reference/claude-md-full-2026-11-28.md so nothing is lost. The live CLAUDE.md changes only after Ryan approves the draft.
