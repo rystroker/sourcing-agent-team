@@ -4,7 +4,7 @@ for the reset of the reps' builder books (Ryan, 2026-11-27/28; plan: runs/2026-1
 
 Reads HubSpot pull files (read-only pulls; nothing here writes to HubSpot) and writes, under --out:
   cleanup-ron-list.csv        one row per Homebuilder company owned by Ben, Michael or Chris: action
-                              KEEP / RETURN_TO_POOL (clear the owner) / ASSIGN_NAMED_REP (Ryan names the rep)
+                              KEEP / RETURN_TO_POOL (clear the owner) / HOLD_RYAN_DECIDES (not covered by his rules)
   cleanup-before-export.csv   the rollback file: EVERY company the three own (all sub-types)
   cleanup-counts.md           the counts the plan quotes, by category and owner
   cleanup-expected.json       the numbers the Sunday checks compare against
@@ -13,11 +13,12 @@ Reads HubSpot pull files (read-only pulls; nothing here writes to HubSpot) and w
 Rule (Ryan): a rep keeps a builder only if, in the last 90 days, the builder replied to that rep (an incoming
 email on an email the rep owns) or the rep logged a call where they spoke (Connected or Verified Contact).
 Outgoing email, voicemail and no-answer do not count. A deal does not keep a builder. Itani is an exception
-while its two Clear to Close deals are open. Christopher Hubler has left: all his builders come back, and
-those with a relationship (replied or met ever, or any deal) are ASSIGN_NAMED_REP with the owner left as
-"(Ryan names)"; the suggested split in the file is a suggestion only. Returned builders get a BLANK owner
-(Ryan, 2026-11-28). The snapshot is taken when Ryan tells the reps; a call logged after that moment does not
-rescue a builder (re-run this script at that moment from fresh pulls).
+while its two Clear to Close deals are open. Christopher Hubler has left; Ryan (2026-11-28): his builders that never
+engaged get a blank owner, and his engaged builders go through the same rule as Ben's and Mike's (no rep connected with
+them, so they return too, tagged Warm). No builder is handed to a named rep. Two Chris builders have a deal but never
+engaged, which his words do not cover: they are HOLD_RYAN_DECIDES and keep their owner until he decides.
+Returned builders get a BLANK owner (Ryan, 2026-11-28). The snapshot is taken when Ryan tells the reps; a call logged
+after that moment does not rescue a builder (re-run this script at that moment from fresh pulls).
 
 Pull files needed in --pulls (HubSpot connector `query_crm_data`; page with `ORDER BY hs_object_id ASC LIMIT 500
 OFFSET n`; the connector returns ~25 rows inline, so save the JSON it writes to a tool-results file and convert
@@ -240,24 +241,18 @@ def main():
             else:
                 ev = sorted(kept_evidence, key=lambda x: x[1] or dt.date.min)[-1]
                 reason = f'kept: {ev[0]} to the rep on {ev[1]} (cutoff {cutoff})'
-        elif o == OWNERS['chris'][0] and (engaged or alld):
-            action, new_owner = 'ASSIGN_NAMED_REP', '(Ryan names)'
-            hot = bool(lastrm and lastrm >= cutoff)
-            sugg = 'Ben Conte' if (alld or hot) else 'Michael Lipman'
-            why = []
-            if alld:
-                why.append('has a deal on record')
-            if engaged:
-                why.append(f'replied or met before (last {lastrm})')
-            reason = 'departed owner; relationship to keep: ' + ' and '.join(why)
-            if lc == 'Disqualified':
-                flags.append('DQ_CONFIRM_BEFORE_NAMING')
+        elif o == OWNERS['chris'][0] and alld and not engaged:
+            action = 'HOLD_RYAN_DECIDES'
+            reason = ('departed owner; has a deal on record but never engaged, which Ryan\'s 2026-11-28 rule for '
+                      'Chris\'s builders does not cover; owner unchanged until he decides')
         else:
             action = 'RETURN_TO_POOL'
             reason = ('departed owner; ' if o == OWNERS['chris'][0] else
                       'no spoken call or reply to the rep in 90 days; ') + CAT_TEXT[cat]
             if opend:
                 reason += '; open/HOLD deal treated as not live until decided or closed'
+            if o == OWNERS['chris'][0] and lastrm and lastrm >= cutoff:
+                flags.append('CHRIS_REPLY_OR_MEETING_IN_90D')
             pool = ('Warm: replied before' if cat == 'Replied or met, cold' else
                     'Disqualified' if cat == 'Disqualified' else 'Returned')
         cat_count[(o, action if action != 'RETURN_TO_POOL' and cat == 'Kept' else cat)] += 1
@@ -268,13 +263,12 @@ def main():
     rows_out.sort(key=lambda x: (x[4], x[3], x[9], x[1].lower()))
 
     os.makedirs(a.out, exist_ok=True)
-    hdr = ['company_id', 'name', 'current_owner_id', 'current_owner', 'action', 'new_owner',
-           'suggested_new_owner_for_ryan', 'pool_status', 'previous_owner', 'category', 'reason', 'flags', 'lifecycle_stage', 'logged_contacts',
+    hdr = ['company_id', 'name', 'current_owner_id', 'current_owner', 'action', 'pool_status', 'previous_owner', 'category', 'reason', 'flags', 'lifecycle_stage', 'logged_contacts',
            'last_reply_or_meeting', 'snapshot_at', 'cutoff_90d']
     with open(os.path.join(a.out, 'cleanup-ron-list.csv'), 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(hdr)
-        w.writerows(rows_out)
+        w.writerows([x[:5] + x[7:] for x in rows_out])
 
     # rollback export: every company the three own, all sub-types
     with open(os.path.join(a.out, 'cleanup-before-export.csv'), 'w', newline='') as f:
@@ -294,9 +288,8 @@ def main():
     by_owner_hb = collections.Counter(r['hubspot_owner_id'] for r in hb)
     act = collections.Counter((x[2], x[4]) for x in rows_out)
     returns = sum(v for (o, ac), v in act.items() if ac == 'RETURN_TO_POOL')
-    named = sum(v for (o, ac), v in act.items() if ac == 'ASSIGN_NAMED_REP')
+    held = sum(v for (o, ac), v in act.items() if ac == 'HOLD_RYAN_DECIDES')
     keeps = {o: act[(o, 'KEEP')] for o in OWNER_NAME}
-    sugg_c = collections.Counter(x[6] for x in rows_out if x[4] == 'ASSIGN_NAMED_REP')
     pool_c = collections.Counter(x[7] for x in rows_out if x[4] == 'RETURN_TO_POOL')
     eng_before = collections.Counter(r['hubspot_owner_id'] for r in allco if r['lifecyclestage'] == 'salesqualifiedlead')
     ret_ids = {x[0] for x in rows_out if x[4] == 'RETURN_TO_POOL'}
@@ -308,18 +301,17 @@ def main():
         'all_owned_before': {OWNER_NAME[o]: by_owner_all[o] for o in OWNER_NAME},
         'before_export_rows': len(allco),
         'keep_rows': {OWNER_NAME[o]: keeps[o] for o in OWNER_NAME},
-        'return_rows': returns, 'named_rep_rows': named,
-        'suggested_split': dict(sugg_c),
+        'return_rows': returns, 'held_rows': held,
         'homebuilder_owned_after_ben': keeps[OWNERS['ben'][0]], 'homebuilder_owned_after_mike': keeps[OWNERS['mike'][0]],
-        'homebuilder_owned_after_chris': 0 if named == 0 else 'ASSIGN_NAMED_REP rows move to the named rep(s); 0 left with Chris',
+        'homebuilder_owned_after_chris': held,
         'unowned_homebuilder_before': a.unowned_before,
         'unowned_homebuilder_after': (a.unowned_before + returns) if a.unowned_before is not None else None,
         'pool_status_counts': dict(pool_c),
-        'all_owned_after_before_naming': {OWNER_NAME[o]: other_after[o] for o in OWNER_NAME},
+        'all_owned_after': {OWNER_NAME[o]: other_after[o] for o in OWNER_NAME},
         'engaged_lifecycle_before': {OWNER_NAME[o]: eng_before[o] for o in OWNER_NAME},
-        'engaged_lifecycle_after_before_naming': {OWNER_NAME[o]: eng_after[o] for o in OWNER_NAME},
+        'engaged_lifecycle_after': {OWNER_NAME[o]: eng_after[o] for o in OWNER_NAME},
         'keep_ids': sorted(x[0] for x in rows_out if x[4] == 'KEEP'),
-        'return_ids_count': returns, 'named_ids_count': named,
+        'return_ids_count': returns, 'held_ids_count': held,
     }
     with open(os.path.join(a.out, 'cleanup-expected.json'), 'w') as f:
         json.dump(expected, f, indent=1)
@@ -327,17 +319,16 @@ def main():
     with open(os.path.join(a.out, 'cleanup-counts.md'), 'w') as f:
         f.write(f'# Cleanup snapshot counts\n\nSnapshot {snap}; as-of {asof}; 90-day cutoff {cutoff} (connected on or after it).\n'
                 f'Generated by `scripts/cleanup_snapshot.py` from `{a.pulls}`.\n\n')
-        f.write('| Owner | All companies owned | Homebuilder owned | Keep | Return | Named rep (Ryan names) |\n|---|---|---|---|---|---|\n')
+        f.write('| Owner | All companies owned | Homebuilder owned | Keep | Return | Held (Ryan decides) |\n|---|---|---|---|---|---|\n')
         for o, nm in OWNER_NAME.items():
-            f.write(f'| {nm} | {by_owner_all[o]} | {by_owner_hb[o]} | {act[(o, "KEEP")]} | {act[(o, "RETURN_TO_POOL")]} | {act[(o, "ASSIGN_NAMED_REP")]} |\n')
-        f.write(f'| **Total** | {len(allco)} | {len(hb)} | {sum(keeps.values())} | {returns} | {named} |\n\n')
-        f.write('Returned (RETURN_TO_POOL) plus named (ASSIGN_NAMED_REP) builders by category:\n\n')
+            f.write(f'| {nm} | {by_owner_all[o]} | {by_owner_hb[o]} | {act[(o, "KEEP")]} | {act[(o, "RETURN_TO_POOL")]} | {act[(o, "HOLD_RYAN_DECIDES")]} |\n')
+        f.write(f'| **Total** | {len(allco)} | {len(hb)} | {sum(keeps.values())} | {returns} | {held} |\n\n')
+        f.write('Returned (RETURN_TO_POOL) plus held (HOLD_RYAN_DECIDES) builders by category:\n\n')
         f.write('| Category | ' + ' | '.join(OWNER_NAME.values()) + ' | Total |\n|---|---|---|---|---|\n')
         cc = collections.Counter((x[2], x[9]) for x in rows_out if x[4] != 'KEEP')
         for c in CAT_ORDER:
             vals = [cc[(o, c)] for o in OWNER_NAME]
             f.write(f'| {c} | ' + ' | '.join(map(str, vals)) + f' | {sum(vals)} |\n')
-        f.write(f'\nSuggested split of the named rep set (a suggestion, Ryan names): {dict(sugg_c)}\n')
         f.write('\nFlags (overlays, none changes the action): ' + ', '.join(f'{k} {v}' for k, v in sorted(flag_count.items())) + '\n')
         f.write('\nNot a finding: NAME_REVIEW_NOT_A_BUILDER is a keyword check; Ron or Keenan confirms.\n')
     keep_ids = ', '.join(f"'{i}'" for i in expected['keep_ids'])
@@ -347,13 +338,12 @@ def main():
 
 Snapshot {snap}; cutoff {cutoff}. Generated by `scripts/cleanup_snapshot.py`; the numbers are expected values from that snapshot.
 Run each query with the HubSpot connector (`query_crm_data`, call `tool_guidance` first; `COUNT(*)`; two GROUP BY at most).
-Owners: Ben 404745642, Mike 81820750, Chris 488628763. "Before naming" = Ryan has not yet named the rep(s) for the {named} ASSIGN_NAMED_REP rows;
-once he has, those rows count under the named rep(s) (the file's suggested split is Ben {sugg_c.get('Ben Conte', 0)} / Mike {sugg_c.get('Michael Lipman', 0)}, not decided).
+Owners: Ben 404745642, Mike 81820750, Chris 488628763. {held} Chris builders are HOLD_RYAN_DECIDES (a deal on record, never engaged) and keep their owner until Ryan decides.
 A check passes only when every number matches; any difference stops the work and goes on Ryan's note.
 
 **K1 Homebuilder companies by owner**
 `SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE company_sub_type = 'Homebuilder' AND hubspot_owner_id IN ('404745642','81820750','488628763') GROUP BY hubspot_owner_id`
-Expected: Ben {keeps[OWNERS['ben'][0]]} (plus his named share), Mike {keeps[OWNERS['mike'][0]]} (plus his named share), Chris 0 once the {named} named rows are assigned ({named} still with Chris before that).
+Expected: Ben {keeps[OWNERS['ben'][0]]}, Mike {keeps[OWNERS['mike'][0]]}, Chris {held} (the held rows).
 
 **K2 Homebuilder companies with no owner (the pool)**
 `SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE company_sub_type = 'Homebuilder' AND hubspot_owner_id IS NULL GROUP BY hubspot_owner_id`
@@ -370,13 +360,13 @@ Expected: {', '.join(f'{k} {v}' for k, v in sorted(pool_c.items()))} (total {ret
 
 **K5 before-export count against HubSpot, and what the three own now**
 Before-export file: {len(allco)} rows (Ben {by_owner_all[OWNERS['ben'][0]]}, Mike {by_owner_all[OWNERS['mike'][0]]}, Chris {by_owner_all[OWNERS['chris'][0]]}), taken from HubSpot's own owned counts `SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hubspot_owner_id IN ('404745642','81820750','488628763') GROUP BY hubspot_owner_id`.
-After: the same query, expected Ben {expected['all_owned_after_before_naming']['Ben Conte']}, Mike {expected['all_owned_after_before_naming']['Michael Lipman']}, Chris {expected['all_owned_after_before_naming']['Christopher Hubler']} before naming (Chris's {named} named rows still with him); after naming, Chris falls by {named} and Ben and Mike rise by their shares.
+After: the same query, expected Ben {expected['all_owned_after']['Ben Conte']}, Mike {expected['all_owned_after']['Michael Lipman']}, Chris {expected['all_owned_after']['Christopher Hubler']} (Chris keeps his {held} held builders and his non-Homebuilder companies).
 
 **K6 Scoreboard owner counts (Engaged by company owner, query G1 in `reference/scoreboard-queries.md`)**
 `SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' GROUP BY hubspot_owner_id`
-Expected for the three owners (all sub-types): before Ben {expected['engaged_lifecycle_before']['Ben Conte']}, Mike {expected['engaged_lifecycle_before']['Michael Lipman']}, Chris {expected['engaged_lifecycle_before']['Christopher Hubler']}; after (before naming) Ben {expected['engaged_lifecycle_after_before_naming']['Ben Conte']}, Mike {expected['engaged_lifecycle_after_before_naming']['Michael Lipman']}, Chris {expected['engaged_lifecycle_after_before_naming']['Christopher Hubler']}. Returned builders move to "no owner", so the Scoreboard's per-rep Engaged counts fall by exactly that difference; flag it on the Scoreboard note.
+Expected for the three owners (all sub-types): before Ben {expected['engaged_lifecycle_before']['Ben Conte']}, Mike {expected['engaged_lifecycle_before']['Michael Lipman']}, Chris {expected['engaged_lifecycle_before']['Christopher Hubler']}; after Ben {expected['engaged_lifecycle_after']['Ben Conte']}, Mike {expected['engaged_lifecycle_after']['Michael Lipman']}, Chris {expected['engaged_lifecycle_after']['Christopher Hubler']}. Returned builders move to "no owner", so the Scoreboard's per-rep Engaged counts fall by exactly that difference; flag it on the Scoreboard note.
 
-**K7 Chris's open deals have a new owner (only after Ryan names them)**
+**K7 Chris's open deals have a new owner (only after Ryan names the owner; open)**
 `SELECT hubspot_owner_id, dealstage, COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hubspot_owner_id = '488628763' AND dealstage NOT IN ('1158225593','1158225664') GROUP BY hubspot_owner_id, dealstage`
 Expected: 9 before, no rows after.
 
