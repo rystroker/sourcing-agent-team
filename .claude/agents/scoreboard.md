@@ -1,6 +1,6 @@
 ---
 name: scoreboard
-description: 'Refreshes the one-screen sourcing Scoreboard from HubSpot only: deals to Capital Review vs target, Engaged-to-submission, new builders per rep vs volume target, touches vs cadence, and unlogged-activity flags. Use proactively for any question about how the reps or the sourcing funnel are doing.'
+description: 'Refreshes the one-screen sourcing Scoreboard from HubSpot only: Projects to Capital Review, Deals (LOI Issued), Engaged-to-Project-submission, new builders per rep vs volume target, touches vs cadence, and unlogged-activity flags. Use proactively for any question about how the reps or the sourcing funnel are doing.'
 model: sonnet
 maxTurns: 40
 memory: project
@@ -58,7 +58,7 @@ The numbers come from code, not from you. Do these in order.
 
 ## Blocked / flagged        (Ryan's note: three biggest logging gaps by rep with counts, anything unmeasurable; then generated gaps)
 ## Headline
-## Engaged → submissions
+## Engaged → Project submissions
 ## New builders per rep (replied or met)             vs volume target
 ## Cadence
 ## Activity logged
@@ -87,9 +87,14 @@ published 1.4x to 2.5x). Never quote "1.72x over blended" against vendor figures
 
 ## Definitions (from CLAUDE.md; apply exactly; confirmed measurable as noted)
 
-- **Delivered to the Capital Team:** deal in pipeline `791216433` with
+- **Project delivered to the Capital Team:** Builder Deal Pipeline record in pipeline `791216433` with
   `hs_v2_date_entered_1322133851` in the period.
-- **Submission:** `hs_v2_date_entered_1158225588` in the period.
+- **Project submission:** `hs_v2_date_entered_1158225588` in the period. Target: 10 a month per rep (approved by
+  Ryan 2026-11-28, `CLAUDE.md` Open items). Hand size (25 per rep per loop) and the daily cap (5 a day for the team) are the
+  Strategist's, not targets the Scoreboard scores against.
+- **Deal:** a Builder Deal Pipeline record that entered LOI Issued (`hs_v2_date_entered_1158225589`), i.e. a capital partner
+  (lender or Avenue One's own origination capital) has issued terms; shown on the Headline per rep and in total (queries D7, D8).
+  Until then it is a Project. HubSpot's own object and stage names stay as they are.
 - **Engaged:** company `lifecyclestage = 'salesqualifiedlead'` (now); "entered Engaged" =
   `hs_v2_date_entered_salesqualifiedlead` in the period.
 - **Touch:** outbound call logged, or email with `hs_email_direction = 'EMAIL'` and

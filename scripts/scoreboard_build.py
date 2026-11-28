@@ -29,6 +29,7 @@ TARGETS = {
     "text": "target: not approved (recommended: 8 new builders/day/rep; cadence 4 touches in 10 business days, at least 2 calls)",
     "per_day_recommended": 8, "cadence_touches": 4, "cadence_calls": 2, "cadence_business_days": 10,
     "capital_review_month": None,
+    "project_submissions_month_per_rep": 10,   # approved by Ryan 2026-11-28 (CLAUDE.md Open items)
 }
 CONNECTED = {"f240bbac-87c9-4f6e-bf70-924b57d47db7", "734d1a5e-3aee-47cf-97fc-d5abbaafb056"}  # Connected, Verified Contact
 TEXTED = "96643d3f-e3ca-4ffb-803f-adbbfe5731fb"
@@ -439,6 +440,19 @@ def main():
     engaged_now_total = sum(engaged_now.values())
     ref("engaged_to_submissions", ["D4", "G1"])
 
+    # Deals = Builder Deal Pipeline records that entered LOI Issued (terms issued by a capital partner; Ryan, 2026-11-28)
+    d7, d8 = find(raw, "D7"), find(raw, "D8")
+    loi_by_month = month_counts(d7) if d7 else None
+    loi_deals = deals_from(d8, lambda x: x.startswith("Date entered") and "LOI" in x) if d8 else {}
+    loi_list = sorted(({k: v for k, v in d.items() if not k.startswith("_")} for d in loi_deals.values()
+                       if d["entered"] and d["entered"] >= P["last_month"][0].isoformat()), key=lambda d: d["entered"])
+    loi_this = [d for d in loi_list if d["entered"] >= P["month_to_date"][0].isoformat()]
+    loi_by_rep = {name: sum(1 for d in loi_this if d["owner"] == name) for name in (v[0] for v in REPS.values())}
+    loi_by_rep["other owners"] = len(loi_this) - sum(loi_by_rep.values())
+    if not d7 or not d8:
+        gaps.append("Deals (records entering LOI Issued) not logged: pull D7 and D8 missing")
+    ref("deals_loi_issued", ["D7", "D8"])
+
     d5, d6 = owner_series(find(raw, "D5")), owner_series(find(raw, "D6"))
     g2 = owner_series(find(raw, "G2"))
     g2d = owner_series(find(raw, "G2d"))
@@ -782,6 +796,10 @@ def main():
             "deals_this_month": [{k: v for k, v in d.items() if not k.startswith("_")} for d in cr_list],
             "deals_dated_first_of_month": cr_first_of_month,
             "submissions_this_month": sub_by_month.get(this_m), "submissions_last_month": sub_by_month.get(last_m),
+            "deals_loi_this_month": loi_by_month.get(this_m) if loi_by_month is not None else None,
+            "deals_loi_last_month": loi_by_month.get(last_m) if loi_by_month is not None else None,
+            "deals_loi_by_month": loi_by_month, "deals_loi_by_rep_this_month": loi_by_rep if d8 else None,
+            "deals_loi_this_month_rows": loi_this if d8 else None,
             "submissions_by_month": sub_by_month,
         },
         "engaged_to_submissions": {

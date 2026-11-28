@@ -79,20 +79,29 @@ def main():
     H = D["headline"]
     ph = prev["headline"] if prev else None
     L.append("## Headline")
-    L.append(f"Deals delivered to the Capital Team this month:  **{nl(H['capital_review_this_month'])}**{delta(H['capital_review_this_month'], ph and ph['capital_review_this_month'])}  | target: not approved (Ryan has not set a monthly figure) | last month: {nl(H['capital_review_last_month'])}")
+    L.append(f"Projects delivered to the Capital Team this month:  **{nl(H['capital_review_this_month'])}**{delta(H['capital_review_this_month'], ph and ph['capital_review_this_month'])}  | target: not approved (Ryan has not set a monthly figure) | last month: {nl(H['capital_review_last_month'])}")
     L.append("  (entered \"Capital Review\", Builder Deal Pipeline `791216433`; queries D1, D3)")
     for d in H["deals_this_month"]:
         L.append(f"  - {d['deal']}: owner {d['owner']}, entered Capital Review {d['entered']}, now **{d['stage']}**")
     if H["deals_dated_first_of_month"]:
         L.append(f"  - {len(H['deals_dated_first_of_month'])} of these are dated the 1st of the month and are now Lost/Dead or HOLD: {', '.join(H['deals_dated_first_of_month'])}. Shown as HubSpot has them.")
+    if H.get("deals_loi_this_month") is None:
+        L.append("  **Deals** (records entering LOI Issued, terms issued by a capital partner): not logged (queries D7, D8 not pulled).")
+    else:
+        byrep = H.get("deals_loi_by_rep_this_month") or {}
+        L.append(f"  **Deals** (records entering LOI Issued this month, `hs_v2_date_entered_1158225589`; terms issued by a capital partner): **{H['deals_loi_this_month']}** "
+                 f"| by rep: " + (", ".join(f"{k.title() if k == 'other owners' else first(k)} {v}" for k, v in byrep.items()) if byrep else "not logged") +
+                 f" | last month: {nl(H['deals_loi_last_month'])} (queries D7, D8)")
+        for d in H.get("deals_loi_this_month_rows") or []:
+            L.append(f"    - {d['deal']}: owner {d['owner']}, entered LOI Issued {d['entered']}, now {d['stage']}")
     L.append(f"  Capital Review by month (D1): " + ", ".join(f"{m}: {n}" for m, n in sorted(H["capital_review_by_month"].items())))
     L.append("")
 
-    # ---------------- Engaged -> submissions
+    # ---------------- Engaged -> Project submissions
     E = D["engaged_to_submissions"]
-    L.append("## Engaged → submissions")
-    L.append(f"Engaged builders that became deal submissions this month: **{E['from_builders_ever_engaged']} of {E['engaged_now_total']} Engaged**  "
-             f"(submissions this month: {E['submissions_total']} deals, {E['from_builders_ever_engaged']} from a builder that had entered Engaged at some point; "
+    L.append("## Engaged → Project submissions")
+    L.append(f"Engaged builders that became Project submissions this month: **{E['from_builders_ever_engaged']} of {E['engaged_now_total']} Engaged**  "
+             f"(Project submissions this month: {E['submissions_total']} Projects, {E['from_builders_ever_engaged']} from a builder that had entered Engaged at some point; "
              f"{E['engaged_now_total']} = companies at lifecycle Engaged right now, all owners; queries D4, G1)")
     for d in E["submissions_this_month_deals"]:
         L.append(f"  - {d['deal']}: owner {d['owner']}, submitted {d['entered']}, now {d['stage']}; "
@@ -111,12 +120,17 @@ def main():
                      nl(p["month_to_date"]["new_builders"], who) + delta(p["month_to_date"]["new_builders"], pp and pp["month_to_date"]["new_builders"]),
                      "not approved*", "not approved*",
                      nl(p["month_to_date"]["replies"], who), nl(p["month_to_date"]["engaged_entered"], who), nl(p["month_to_date"]["submissions"], who)])
-    L.append(table(["Rep", "yesterday", "this week", "this month", "target/day", "target/month", "replies (MTD)", "Engaged (MTD)", "submissions (MTD)"], rows))
+    L.append(table(["Rep", "yesterday", "this week", "this month", "target/day", "target/month", "replies (MTD)", "Engaged (MTD)", "Project submissions (MTD)"], rows))
     L.append("")
     L.append(f"\\* {T}.")
+    tp = D["targets"].get("project_submissions_month_per_rep")
+    if tp:
+        L.append("Project submissions target: " + str(tp) + " a month per rep (approved by Ryan 2026-11-28, `CLAUDE.md` Open items). Month to date: " +
+                 ", ".join(f"{reps[t]['name']} {nl(reps[t]['periods']['month_to_date']['submissions'], first(reps[t]['name']))}" for t in order) +
+                 ". Hand size and the daily cap are the Strategist's, not targets the Scoreboard scores against.")
     L.append("New builders = companies whose first logged outbound touch (call or sent email, rep's whole history) falls in the period (B1 to B5). "
              "Replies = incoming emails on sourcing-flagged companies + connected calls + logged meetings (E2, C2, M1). "
-             "Engaged = companies entering lifecycle Engaged, by company owner (G2d). Submissions = deals entering New Submission, by deal owner (D4). "
+             "Engaged = companies entering lifecycle Engaged, by company owner (G2d). Project submissions = Builder Deal Pipeline records entering New Submission, by owner (D4). "
              "Yesterday = " + D["periods"]["yesterday"][0] + (f" ({D['holiday_yesterday']}, US holiday)" if D["holiday_yesterday"] else "") + ".")
     L.append("")
 
@@ -164,7 +178,7 @@ def main():
             rows.append([name, a["builders"], nl_(a["touches"], "emails", "calls"), nl_(a["calls_logged"], "calls"),
                          nl_(a["replied"], "replies"), nl_(a["met"], "meetings"), nl_(a["replied_or_met"], "replies", "meetings"),
                          nl_(a["submitted"], "submissions")])
-        L.append(table(["Arm", "builders", "touches", "logged calls", "replied", "met", "replied or met", "submitted"], rows))
+        L.append(table(["Arm", "builders", "touches", "logged calls", "replied", "met", "replied or met", "Project submissions"], rows))
         lo = A["loop"]
         if lo["builders"]:
             L.append(f"Loop adherence: {lo['loop_complete']} of {lo['builders']} loop builders have had 4 touches including 2 logged calls inside 10 business days; "
@@ -221,7 +235,7 @@ def main():
                      nl(w["week_to_date"]["replies"], who), nl(w["trailing_week"]["replies"], who),
                      nl(w["week_to_date"]["engaged_entered"], who), nl(w["trailing_week"]["engaged_entered"], who),
                      nl(w["week_to_date"]["submissions"], who), nl(w["trailing_week"]["submissions"], who)])
-    L.append(table(["Rep", "new builders week to date", "trailing full week", "replies WTD", "trailing", "Engaged WTD", "trailing", "submissions WTD", "trailing"], rows))
+    L.append(table(["Rep", "new builders week to date", "trailing full week", "replies WTD", "trailing", "Engaged WTD", "trailing", "Project submissions WTD", "trailing"], rows))
     wtd, tw = D["periods"]["week_to_date"], D["periods"]["trailing_week"]
     L.append(f"(Monday to today: {wtd[0]} to {wtd[1]}; previous Monday to Sunday: {tw[0]} to {tw[1]}. Same definitions as above.)")
     L.append("")
@@ -247,7 +261,7 @@ def main():
     for qid in sorted(qr):
         L.append(f"- **{qid}**: `{qr[qid]}`")
     L.append("")
-    L.append("Number to query: Capital Review (D1, D3) · submissions (D2, D4, D5) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · "
+    L.append("Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · "
              "calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · cross-checks (X1 to X7).")
     L.append("")
 
@@ -272,12 +286,12 @@ def main():
                      avg("meetings"), avg("engaged_entered"), avg("submissions"), avg("capital_review")])
         L.append("")
         L.append(f"**{r['name']}**")
-        L.append(table(["week of", "emails sent", "calls out", "touches", "new builders", "replies", "meetings", "Engaged", "submissions", "Capital Review"], rows))
+        L.append(table(["week of", "emails sent", "calls out", "touches", "new builders", "replies", "meetings", "Engaged", "Project submissions", "Capital Review"], rows))
         inc = r["incoming_emails_all_companies_by_week"]
         L.append(f"(Incoming emails on all companies, for scale, per week: " + ", ".join(f"{k[5:]}: {v}" for k, v in sorted(inc.items())) + " (E3); only those on sourcing-flagged companies count as replies.)")
     L.append("")
     L.append("Company-wide, builder pipeline: Capital Review by month " + ", ".join(f"{m}: {n}" for m, n in sorted(H["capital_review_by_month"].items())) +
-             " (D1); submissions by month " + ", ".join(f"{m}: {n}" for m, n in sorted(H["submissions_by_month"].items())) + " (D2).")
+             " (D1); Project submissions by month " + ", ".join(f"{m}: {n}" for m, n in sorted(H["submissions_by_month"].items())) + " (D2).")
     L.append("")
     L.append(f"_Generated {D['generated_at']} from scoreboard-data.json by scripts/scoreboard_render.py. {T}._")
     with open(out_path, "w", encoding="utf-8") as f:

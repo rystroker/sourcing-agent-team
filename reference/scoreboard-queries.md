@@ -46,17 +46,18 @@ Placeholders: `{REP}` = `81820750` (Michael Lipman) or `404745642` (Ben Conte);
 | Reply | Incoming email (`INCOMING_EMAIL`) owned by the rep and associated to a company that has `sourcing_pipeline_outreach_attempted_date` set (E2), plus a call with disposition Connected or Verified Contact (C2), plus a meeting with outcome COMPLETED (M1). Incoming emails on companies outside the sourcing list are excluded: they are 5 to 40 times larger and are not builder replies. |
 | New builder worked | A company whose earliest logged outbound touch by that rep (call or sent email, all history) falls in the period (B queries). Attribution is to the rep who made the touch. |
 | Engaged (entered) | Company `hs_v2_date_entered_salesqualifiedlead` in the period, company owner = rep. |
-| Submission / Capital Review | Deal in pipeline 791216433 with the stage-entry date in the period; deal owner = rep. |
+| Project submission / Capital Review | Builder Deal Pipeline record (pipeline 791216433) with the New Submission or Capital Review stage-entry date in the period; owner = rep. HubSpot calls every such record a "deal"; the team says "Project" until terms are issued (Ryan, 2026-11-28). |
+| Deal | A Builder Deal Pipeline record that entered LOI Issued (`hs_v2_date_entered_1158225589`): a capital partner (lender or Avenue One's own origination capital) has issued terms (Ryan, 2026-11-28). D7, D8. |
 
 ## Global queries (not per rep)
 
-**D1: deals delivered to the Capital Team by month**
+**D1: Projects delivered to the Capital Team by month** (records entering Capital Review)
 ```sql
 SELECT DATE_TRUNC(hs_v2_date_entered_1322133851, 'MONTH'), COUNT(*) FROM DEAL
 WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-01-01'
 GROUP BY DATE_TRUNC(hs_v2_date_entered_1322133851, 'MONTH')
 ```
-**D2: submissions by month**
+**D2: Project submissions by month**
 ```sql
 SELECT DATE_TRUNC(hs_v2_date_entered_1158225588, 'MONTH'), COUNT(*) FROM DEAL
 WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '2026-01-01'
@@ -67,19 +68,31 @@ GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225588, 'MONTH')
 SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1322133851, hs_v2_date_entered_1158225588, COMPANY.name, COMPANY.lifecyclestage
 FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '{MONTH_START_LAST}'
 ```
-**D4: submissions this month with the company's Engaged date (Engaged to submission)**
+**D4: Project submissions this month with the company's Engaged date (Engaged to Project submission)**
 ```sql
 SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1158225588, COMPANY.name, COMPANY.lifecyclestage, COMPANY.hs_v2_date_entered_salesqualifiedlead
 FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '{MONTH_START}'
 ```
 (dedupe on deal id; a deal with two companies is one submission).
-**D5: submissions per rep per week**
+**D5: Project submissions per rep per week**
 ```sql
 SELECT DATE_TRUNC(hs_v2_date_entered_1158225588, 'WEEK'), hubspot_owner_id, COUNT(*) FROM DEAL
 WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225588 >= '{WSTART}' AND hubspot_owner_id IN ('81820750', '404745642')
 GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225588, 'WEEK'), hubspot_owner_id
 ```
 **D6: Capital Review per rep per week**: D5 with `1322133851`.
+**D7: Deals (records entering LOI Issued) by month**
+```sql
+SELECT DATE_TRUNC(hs_v2_date_entered_1158225589, 'MONTH'), COUNT(*) FROM DEAL
+WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 >= '2026-01-01'
+GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225589, 'MONTH')
+```
+**D8: Deals entering LOI Issued since last month's first day (names, owner, stage now)**
+```sql
+SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1158225589, COMPANY.name FROM DEAL
+WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 >= '{LAST_MONTH_START}'
+```
+(dedupe on deal id; a deal on two companies is one Deal. The Scoreboard shows this month's total from D7, per rep from D8 by deal owner. Checked 2026-11-28: October 6 and November 3, both matching the row list.)
 **G1: Engaged right now, by company owner**
 ```sql
 SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' GROUP BY hubspot_owner_id
