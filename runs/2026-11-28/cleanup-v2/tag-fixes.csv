@@ -1,0 +1,192 @@
+company_id,name,current_owner,class,confidence,suggested_type,evidence
+29955999753,Sutton Capital LLC,Michael Lipman,unsure,low,Ron to confirm,"Elementix has lender record ""Sutton Capital"" (8 mortgages, $2.8m exposure) but no domain to tie it to HubSpot domain suttoncapitalgroup.com; web search found no match; HubSpot has no description"
+18003574052,Encore Finance,Christopher Hubler,lender,high,Lender (owner: Capital Team),"Elementix lender record ""Encore Finance"" (Private Money, domain encorefinance.com matches, 361 mortgages, $2.5bn exposure); HubSpot description ""fast, reliable lending solutions to real estate""; Ryan 2026-11-28 confirmed lender"
+56586556180,Farrell Properties,Christopher Hubler,vendor or other,medium,Not a target: vendor or other,"HubSpot: apartments, Vermont"
+20622550324,Advanced Real Estate Services,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21136664505,Advenir Oakley Capital,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+23941372474,Arden Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+42404530796,Beck Properties Inc.,Ben Conte,broker or agent,medium,Not a target: broker or agent,HubSpot: comprehensive real estate services
+17254214447,BROADMOOR PROPERTIES LLC,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+22773008756,Capital Development Group,Ben Conte,unsure,low,Ron to confirm,HubSpot: CAMCRE commercial real estate asset management (domain thecapitalcos.com); name Capital Development Group
+35627269942,Equilibrium Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+23327216220,Farrer Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621780291,Floit Properties,Ben Conte,investor,medium,Not a target: investor,"HubSpot: family office real estate investment, development and management; no lending evidence found"
+20622666098,FSO Capital Partners,Ben Conte,investor,medium,Not a target: investor,HubSpot: real estate private equity firm; no lending evidence found
+20621712410,Hill Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17254111415,JACOBSON PROPERTIES LLC,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21134891136,John F Long Properties LLLP,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+43388252479,JTECC Investments LLC,Ben Conte,investor,medium,Not a target: investor,"HubSpot: real estate, private equity and venture capital investments; no lending evidence found"
+20622565456,Miller Family Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621908804,Mission Peak Capital,Ben Conte,unsure,low,Ron to confirm,"HubSpot: credit advisory and asset analytics firm. Web: Mission Peak Capital (founder Wit Solberg) spans CRE debt, equity, servicing. No Elementix lender record. Lender or investor not settled"
+20621793440,Monitor Finance,Ben Conte,unsure,low,Ron to confirm,"HubSpot: ""real estate investment company that specializes i...""; Elementix has Monitor Finance LC with 0 recorded mortgages; web found nothing. Name says Finance"
+21134996809,Pacific Rim Property Investment LTD,Ben Conte,investor,medium,Not a target: investor,HubSpot: real estate investment (Pacific Rim Property Investments); no lending evidence found
+35624954981,Pearlstone Partners,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20622544051,Prism Real Estate Services,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621732875,Resmark Equity Partners,Ben Conte,investor,medium,Not a target: investor,HubSpot: real estate investment advisor; no lending evidence found
+21136397202,Shelton McNally Real Estate Partners,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+23943007895,Signature Realty,Ben Conte,broker or agent,high,Not a target: broker or agent,"HubSpot: Signature Realty, leading real estate company Northern Ohio"
+20622728523,Tulsa Property Group,Ben Conte,investor,medium,Not a target: investor,HubSpot: vertically integrated real estate investment; no lending evidence found
+20621694821,Virtua Partners,Ben Conte,investor,medium,Not a target: investor,HubSpot: global private equity firm (CAPITAL_MARKETS); no lending evidence found
+20622550321,West End Real Estate Partners,Ben Conte,investor,medium,Not a target: investor,HubSpot: real estate investment firm; no lending evidence found
+59033801060,AlphaX RE Capital,Ben Conte,investor,medium,Not a target: investor,HubSpot: real estate investment group that focuses on acquisitions; no lending evidence found
+30770205551,Battle Capital,Ben Conte,investor,medium,Not a target: investor,HubSpot: private equity and alternative investment company (industry CAPITAL_MARKETS); no lending evidence found
+35446959882,CONTEMPO PROPERTIES INC,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+59033800810,DLP Capital,Ben Conte,lender,medium,Lender (owner: Capital Team),"Web: DLP Capital (St. Augustine FL) says it is approved to lend in 37 states, senior and mezz loans plus funds (businesswire 2026-02-10, third-party profiles). Not run through Elementix. Mixed lender and fund manager"
+22369823030,Gordon Road Capital,Ben Conte,investor,medium,Not a target: investor,HubSpot: real estate private equity firm; no lending evidence found
+19193353996,GREA - Global Real Estate Advisors,Ben Conte,broker or agent,medium,Not a target: broker or agent,HubSpot: real estate advisory firm (GREA)
+31374533479,Gumenick Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21134788438,"Harvard Investments, Inc.",Ben Conte,investor,medium,Not a target: investor,"HubSpot: investments company, Scottsdale AZ; no lending evidence found"
+44374626072,Homes In Partnership,Ben Conte,vendor or other,medium,Not a target: vendor or other,HubSpot: nonprofit affordable housing and financing (homesip.org)
+25308911623,Investing,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+29263973687,JWB Real Estate Capital,Ben Conte,lender,high,Lender (owner: Capital Team),"Elementix lender ""JWB Real Estate Capital"" (Private Money, 2,162 mortgages, $58m exposure, domain jwbrealestatecapital.com); HubSpot domain jwbcompanies.com is the same group"
+59071986784,L&L Construction Group,Ben Conte,vendor or other,medium,Not a target: vendor or other,HubSpot: concrete and civil construction
+21136251686,Levine Properties,Ben Conte,investor,low,Not a target: investor,Name suggests investor; HubSpot has little or no description
+22673492890,National Land Realty,Ben Conte,broker or agent,high,Not a target: broker or agent,HubSpot: full service real estate brokerage (national land)
+21136486264,North American Development Group,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21136228400,Pappas Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+26884699806,Precipice Properties Group,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+35984110394,Quartz Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+28279916299,Royster Commercial Real Estate,Ben Conte,broker or agent,medium,Not a target: broker or agent,HubSpot: commercial real estate advisory
+28854911290,TDS Investment Group,Ben Conte,investor,medium,Not a target: investor,"HubSpot: real estate investment company, Charlotte; no lending evidence found"
+28270328913,thejustusgroups.com,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+38548354919,VanRock Holdings,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+56468582182,Vitae Capital,Ben Conte,investor,medium,Not a target: investor,HubSpot: strategic real estate investing; no lending evidence found
+59033801342,Catalyst Capital Partners,Ben Conte,investor,medium,Not a target: investor,"Web: catalystcp.com is a Charlotte multifamily development and investment firm (accredited investors, PPM); no lending evidence found"
+17254244620,MCDERMOTT PROPERTIES LLC,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+19238054689,RIVERWOOD PROPERTIES LLC,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+34488739385,Thomas Group Communities,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+38593892489,Canyon Creek Real Estate,Ben Conte,investor,medium,Not a target: investor,HubSpot: value-add commercial real estate investing (FINANCIAL_SERVICES); no lending evidence found
+23939885235,Coldwell Banker George Realty,Ben Conte,broker or agent,high,Not a target: broker or agent,HubSpot: Coldwell Banker real estate agency
+43381135287,Faring Capital,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17252979116,GMI PROPERTIES INC,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21134840094,Starboard Realty,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21136558132,Cowboy Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20722923395,33Holdings,Ben Conte,investor,medium,Not a target: investor,HubSpot: real estate private equity firm; no lending evidence found
+59033859900,Alcoa Properties LLC,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+19246026041,Alpha Omega Construction Group,Ben Conte,vendor or other,medium,Not a target: vendor or other,"HubSpot: roofing, siding, solar general contractor"
+50947811091,BHHS Beazley Real Estate,Ben Conte,broker or agent,high,Not a target: broker or agent,"HubSpot: BHHS Beazley Real Estate, buy/sell homes"
+21134974361,Brand Properties Development,Ben Conte,broker or agent,medium,Not a target: broker or agent,HubSpot: commercial real estate services
+21136314684,Charter Properties,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+30756041840,Columnar Holdings,Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+53968119699,Conaway's Home Group,Ben Conte,vendor or other,high,Not a target: vendor or other,HubSpot: home services provider
+20360236103,DRAPAC CAPITAL PARTNERS,Ben Conte,investor,medium,Not a target: investor,Web: Drapac Capital Partners is an Atlanta/Australia property investment group with US funds; no lending evidence found
+23941893269,Eagle Creek Properties,Ben Conte,vendor or other,medium,Not a target: vendor or other,"HubSpot: HOA management, Idaho"
+21136269842,HPI Real Estate Services & Investments,Ben Conte,broker or agent,medium,Not a target: broker or agent,HubSpot: full service commercial real estate services and investments
+23943007913,Innovatus Capital Partners,Ben Conte,lender,medium,Lender (owner: Capital Team),"Web: Innovatus Capital Partners runs structured credit real estate funds and private credit (preqin, aum13f). HubSpot: long-term capital investments. No Elementix lender record found"
+23943057288,Keller Williams Realty,Ben Conte,broker or agent,high,Not a target: broker or agent,"HubSpot: Keller Williams Realty, domain is an agent team site"
+25626335245,Madison Capital Group,Ben Conte,investor,medium,Not a target: investor,"HubSpot: vertically integrated real estate investment firm; Elementix lender ""Madison Capital Group"" has only 2 mortgages; no lending evidence found"
+28564078359,Moss Realty,Ben Conte,broker or agent,medium,Not a target: broker or agent,HubSpot: real estate company in Gastonia NC
+30752627852,Mountain West Commercial Real Estate,Ben Conte,broker or agent,high,Not a target: broker or agent,HubSpot: full service commercial real estate brokerage
+23904731718,Pegasus Properties,Ben Conte,vendor or other,medium,Not a target: vendor or other,HubSpot: third-party property management
+61434993174,Romano Capital,Ben Conte,lender,high,Lender (owner: Capital Team),"Elementix lender ""Romano Capital"" (Private Money, 352 mortgages, $177m exposure, domain romanocapital.com matches HubSpot); HubSpot: alternative investment firm in real estate"
+21136517034,"Symphony Commercial Real Estate/Andante Development, Inc.",Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21136262687,"Voyager Properties, LLC",Ben Conte,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+28562036235,White group,Ben Conte,broker or agent,high,Not a target: broker or agent,"HubSpot: Jay White Group, Keller Williams team"
+20621799582,Security Properties,Christopher Hubler,vendor or other,medium,Not a target: vendor or other,HubSpot: property management
+20621694820,TMG Properties,Christopher Hubler,vendor or other,medium,Not a target: vendor or other,HubSpot: property management (TMG Northwest)
+20621857706,Zimmerman Properties,Christopher Hubler,unsure,low,Ron to confirm,HubSpot description is Dan.com domain marketplace (bad enrichment)
+53359686689,Alpa Investments,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+34941057148,CMG Financial,Christopher Hubler,lender,high,Lender (owner: Capital Team),"Elementix lender CMG Financial, domain cmgfi.com matches HubSpot domain (Mortgage Banker, 468,744 mortgages). HubSpot description (""CMG Midwest general contractor"") is a wrong auto-enrichment"
+28252913489,Good Buy Properties USA,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+18926203530,HND Realty,Christopher Hubler,broker or agent,medium,Not a target: broker or agent,"HubSpot: residential, commercial and property management services"
+31504544575,Holliman Capital,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17254202491,Pfotzer Properties LLC,Christopher Hubler,investor,medium,Not a target: investor,HubSpot: real estate investments to generate passive income; no lending evidence found
+42788826243,Prim Properties,Christopher Hubler,vendor or other,medium,Not a target: vendor or other,HubSpot: property management
+58895458453,RDZ Holdings LLC,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+31217432980,The Steinbridge Group,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+18926197297,UNIQUE PROPERTIES LLC,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20622510687,American Real Estate Partners,Christopher Hubler,investor,medium,Not a target: investor,HubSpot: US institutional fund; no lending evidence found
+21134996802,GB Capital LLC,Christopher Hubler,unsure,low,Ron to confirm,HubSpot description is LoopNet (bad enrichment); name GB Capital
+20621943648,JWH Real Estate,Christopher Hubler,broker or agent,medium,Not a target: broker or agent,"HubSpot: John W. Hansen & Associates, real estate"
+35907417619,Raven Residential Group,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+43246565126,Distinct Development Partners,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+44491259495,Dlight Properties,Christopher Hubler,vendor or other,high,Not a target: vendor or other,HubSpot: d.light solar products
+44487836788,Fulcrum Capital,Christopher Hubler,investor,medium,Not a target: investor,"HubSpot: research, trading and investment boutique (CAPITAL_MARKETS); no lending evidence found"
+44379743745,Goldstar Group,Christopher Hubler,investor,medium,Not a target: investor,HubSpot: real estate investment management; no lending evidence found
+21136251682,Schwartz Family Partnership LLC,Christopher Hubler,vendor or other,high,Not a target: vendor or other,"HubSpot: Schwartz, Fox & Saltzman family law firm"
+43216881317,Sterling Group,Christopher Hubler,investor,medium,Not a target: investor,"HubSpot: partners with management teams (private equity, industrial); no lending evidence found"
+21136494870,"T-Rex Capital Group, LLC",Christopher Hubler,investor,medium,Not a target: investor,HubSpot: real estate ventures; no lending evidence found
+31697207616,Urban Arc Properties,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+60370446936,Arabella Capital,Christopher Hubler,investor,medium,Not a target: investor,HubSpot: real estate investing via diversified offerings; no lending evidence found
+20589430421,BBC INVESTMENT GROUP LLC,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621965829,Foremost Pacific Group,Christopher Hubler,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21136417917,United Development Group,Christopher Hubler,investor,medium,Not a target: investor,HubSpot: real estate investment company; no lending evidence found
+20622531126,Baron Properties,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621851440,Bascom Group,Michael Lipman,investor,medium,Not a target: investor,"HubSpot: private equity firm, value-add; no lending evidence found"
+20622728516,Bell Properties,Michael Lipman,vendor or other,medium,Not a target: vendor or other,"HubSpot: property management, Arcadia CA"
+20360367028,BRIGHT REALTY,Michael Lipman,broker or agent,medium,Not a target: broker or agent,HubSpot: Dallas real estate company
+21136363799,Community Development Group,Michael Lipman,vendor or other,medium,Not a target: vendor or other,HubSpot: rehab provider (Ability Building Community)
+43399917056,CTH Investments LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+19238101576,DELUXE PROPERTIES LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20360339749,EMBREY PARTNERS,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621908801,Fulton Property Group,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621929342,Griffin Riley Property Group,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17254055945,IRVING PROPERTIES LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17254149746,K & D PROPERTIES LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20622537625,Mason Properties,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+43246411595,Nova Construction Group,Michael Lipman,vendor or other,medium,Not a target: vendor or other,"HubSpot: general engineering contractor, waterfront"
+17253039892,PEPPER HILL PROPERTIES LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621726352,Pine Grove Partners,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+18926166362,Premier Bank,Michael Lipman,lender,high,Lender (owner: Capital Team),"Name is a bank; Elementix shows many Premier Bank lenders (Bank type, thousands of mortgages). HubSpot has no domain or description, so which Premier Bank is not known, but class is bank either way"
+20621965834,Properties Plus,Michael Lipman,broker or agent,medium,Not a target: broker or agent,"HubSpot: full service real estate company, Tulsa"
+21136501879,RangeWater Real Estate LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621972357,Reed Properties,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20359471231,REPUBLIC PROPERTY GROUP,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+19238199195,SPYGLASS PROPERTIES LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+20621959801,Stirling Properties,Michael Lipman,broker or agent,medium,Not a target: broker or agent,HubSpot: full service commercial real estate company
+20622675537,Sunquest Properties,Michael Lipman,vendor or other,medium,Not a target: vendor or other,HubSpot: apartment management company
+20360430439,TWO CAPITAL PARTNERS,Michael Lipman,investor,medium,Not a target: investor,HubSpot: real estate investments (industry leader); no lending evidence found
+21136524450,Addison Properties,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+34489880727,Asteris Lending,Michael Lipman,lender,high,Lender (owner: Capital Team),"Elementix lender ""Asteris Lending"" (Private Money, 52 mortgages, $21.4m exposure); name is Lending; HubSpot has no description"
+21134913653,Coastal Ridge Real Estate,Michael Lipman,investor,medium,Not a target: investor,"HubSpot: vertically integrated real estate investment, property management and development; no lending evidence found"
+19109846538,Cross Lake Partners,Michael Lipman,investor,high,Not a target: investor,"HubSpot: independent real estate investment firm, ~$1bn AUM (CAPITAL_MARKETS); no lending evidence found"
+37758747136,Denciti Partners,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21960431173,Fraser Forbes Real Estate Services,Michael Lipman,broker or agent,high,Not a target: broker or agent,HubSpot: full-service brokerage and consulting
+19109070614,Google,Michael Lipman,vendor or other,high,Not a target: vendor or other,HubSpot: Google (COMPUTER_SOFTWARE)
+31818240845,Keller Williams,Michael Lipman,broker or agent,high,Not a target: broker or agent,HubSpot: Keller Williams (kw.com)
+20621951355,Material Capital Partners,Michael Lipman,investor,medium,Not a target: investor,"HubSpot: development and investment management firm, Charleston; no lending evidence found"
+36663783468,Nowell Investment RE,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17703998248,Petrosian Realty,Michael Lipman,broker or agent,low,Not a target: broker or agent,"name Realty, domain petrosianrealty.com, no description"
+36990700805,Renu Property Investments,Michael Lipman,investor,low,Not a target: investor,Name suggests investor; HubSpot has little or no description
+9127659191,Roofstock,Michael Lipman,vendor or other,medium,Not a target: vendor or other,"HubSpot: Roofstock, online marketplace for single-family rentals; not a lender or builder"
+21136459148,Soltura Development Group,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+28268649591,The Flip Secrets Mentorship Group,Michael Lipman,vendor or other,high,Not a target: vendor or other,HubSpot: house-flipping mentorship
+18926166355,WASATCH HOLDINGS LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17254142246,CITY VIEW PROPERTIES INC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+35907401066,Alva Stone Group,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+35410010888,Avignon Realty,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+23943013488,Bank of America,Michael Lipman,lender,high,Lender (owner: Capital Team),"HubSpot industry BANKING, domain bankofamerica.com; Elementix lender Bank of America (Bank, 1.7m mortgages)"
+43240371470,Biscayne Realty LLC,Michael Lipman,broker or agent,high,Not a target: broker or agent,HubSpot: full service residential and commercial real estate (Biscayne)
+21136276629,Blue River Development LLC/Alderwood Capital LLC,Michael Lipman,unsure,low,Ron to confirm,HubSpot description is for an unrelated office-suites company (bad enrichment); name has Alderwood Capital
+19246142360,City of Oaks Law,Michael Lipman,vendor or other,high,Not a target: vendor or other,HubSpot: law firm (LEGAL_SERVICES)
+29913083253,Emerald Pointe Realty and Construction,Michael Lipman,broker or agent,medium,Not a target: broker or agent,"HubSpot: Emerald Pointe Realty, team of brokers (also names Construction)"
+35666326317,Fana Group of Companies,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+43395584519,Interforum Holdings,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+22737060494,Kingdom Development Partners,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+43392814754,Kipling Group,Michael Lipman,vendor or other,medium,Not a target: vendor or other,"HubSpot: property management, Canada"
+35634702885,Melo Group,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+18466284802,Olive Tree Holdings,Michael Lipman,investor,medium,Not a target: investor,"HubSpot: private investment company, multifamily owner; no lending evidence found"
+31414020634,Onyx Land Partners LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+44401345404,Pacific Crest Insurance,Michael Lipman,vendor or other,high,Not a target: vendor or other,HubSpot: insurance agency
+23941851511,Real Estate Investor,Michael Lipman,investor,low,Not a target: investor,Name suggests investor; HubSpot has little or no description
+35669314181,Rezide Properties,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+43385882652,Silva Group Construction,Michael Lipman,vendor or other,medium,Not a target: vendor or other,HubSpot: home remodeling contractor
+23943002394,Tower Real Estate Investments,Michael Lipman,investor,medium,Not a target: investor,"HubSpot: real estate investment and development, NY multifamily; no lending evidence found"
+39090536720,Universal Services Group LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17254090407,DRAKESTONE PROPERTIES LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+17254225747,MIDTOWN REALTY LLC,Michael Lipman,broker or agent,low,Not a target: broker or agent,"name Realty, domain midtownrealty.net, no description"
+35666479742,Windsong Properties,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+37760605235,4th Time Partners,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+23942914741,Evans Properties LLC,Michael Lipman,vendor or other,medium,Not a target: vendor or other,"HubSpot: apartment/house rental management, Wisconsin"
+20621922377,First Pacific Group,Michael Lipman,vendor or other,medium,Not a target: vendor or other,"HubSpot: property management company, San Francisco"
+18925780771,HOME ADVANTAGE PROPERTIES LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+35141107385,HP Capital,Michael Lipman,unsure,low,Ron to confirm,"HubSpot no description. Elementix lender ""HP Capital"" (6 mortgages, no domain). Web: HP Capital Group (St. Petersburg FL) invests in developments, distressed notes, PE; other firms share the name"
+21136307528,Landmark Property Holdings,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+43345118609,Mattoni Group,Michael Lipman,investor,medium,Not a target: investor,"HubSpot: private equity investing, multifamily/commercial; no lending evidence found"
+59033727262,ORIGIN INVESTMENTS,Michael Lipman,investor,high,Not a target: investor,HubSpot: private real estate investments for individuals; no lending evidence found
+55324541062,Rincon Real Estate Group,Michael Lipman,broker or agent,medium,Not a target: broker or agent,"HubSpot: property management, sales, investment services"
+19099872422,SEVILLA PROPERTIES LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+37426648151,SHOREHAM CAPITAL,Michael Lipman,unsure,low,Ron to confirm,"Name Shoreham Capital, no description; Elementix lender ""Shoham Capital"" is a different name with 0 mortgages; web found nothing"
+35135159042,The Statesman Group,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+21135052678,TPA Group LLC,Michael Lipman,unsure,low,Ron to confirm,"HubSpot has no usable description (company_type Supply / sub-type Homebuilder is on every row, uninformative)"
+37730791319,Vollmer Real Estate Investments,Michael Lipman,investor,low,Not a target: investor,Name suggests investor; HubSpot has little or no description

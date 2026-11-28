@@ -744,3 +744,8 @@ Became: R3 refined: lender companies are owned by the Capital Team (Gavin), not 
 Said: "Daniele is no longer with the company."
 Prompted by: "Who owns Watermark, company and deal? (company Ben's, HOLD deal Daniele's)".
 Became: Daniele is a departed owner. By the deal-owner = company-owner rule, Watermark's deal goes to Ben with the company; whether the HOLD deal stays open waits for its HOLD context. Everything else Daniele owns in HubSpot is listed for Ron's batch.
+
+## 2026-11-28 · Company type and sub-type fixes are Ron's cleanup, not the Strategist's work
+Said: "The company type and sub-type changes can be added to Ron's cleanup - it's not relevant for the GTM strategist."
+Prompted by: the lender check finding "Homebuilder" tagged on banks, investors, brokers and vendors (290 candidates: 9 lenders, 40 investors, 25 brokers, 25 vendors, 92 unsure).
+Became: the classification goes to Ron as tag fixes in his cleanup batch (runs/2026-11-28/cleanup-v2/tag-fixes.csv, unsure rows for Ron to confirm). The Strategist stops researching company types; it only applies the outcome (lenders owned by the Capital Team, non-builders never dealt).
