@@ -784,3 +784,8 @@ Became: the 7 high-confidence lenders (Encore Finance, JWB Real Estate Capital, 
 Said: "Move JWB back to Ben.  Move DLP to Gavin and leave Innovatus.  what's next?"
 Prompted by: the lender moves (7 to Gavin) and the two medium-confidence lenders (DLP Capital, Innovatus).
 Became: JWB Real Estate Capital returned to Ben (Ryan treats it as not a lender for coverage); DLP Capital to Gavin; Innovatus Capital Partners left with Ben. Read back and logged. Lesson for the lender classification: a name or web evidence is not enough; Ryan's call settles it.
+
+## 2026-11-28 · First find covered builders with zero effort by their owner
+Said: "first identify those who are "covered" but have zero effort shown by the current owner"
+Prompted by: the next proposed step, the three owner fixes, then clearing the owner on the 1,924 companies with no deal.
+Became: before more owner changes, a read-only count, per owner, of companies that have an owner but no logged effort (email, call, meeting, note) by that owner, with the last effort by anyone (research/zero-effort/).
