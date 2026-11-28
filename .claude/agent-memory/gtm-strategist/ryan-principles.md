@@ -507,3 +507,12 @@ Became: target approved: 10 Project submissions a month per rep (a Project submi
 Said: "LOI Issued"
 Prompted by: the question "Which HubSpot stage marks terms issued, so "deal" starts there?", following his rule earlier the same day that nothing is a formal deal until a capital partner issues terms.
 Became: a "deal" is a Builder Deal Pipeline record that has entered LOI Issued (dealstage `1158225589`, date `hs_v2_date_entered_1158225589`). Before that it is a Project: a Project submission at New Submission, a Project in Capital Review. No rules/ change; wording for CLAUDE.md and the Scoreboard passed to the build session.
+
+## 2026-11-28 · Start the cleanup now; returned builders get a blank owner
+Said: "no, start the cleanup ASAP, in prep for Monday's launch" (to "Set the cleanup go date for Monday 30 November?") and then "Yes, blank"
+(to "Set returned builders' owner to blank?").
+Prompted by: the cleanup plan (runs/2026-11-28/cleanup-plan.md), which recommended a Monday 2026-11-30 snapshot and announcement, applied
+Tuesday 2026-12-01, and a blank owner for the 1,821 builders that return to the pool (2,317 Homebuilder companies are already unowned).
+Became: no rules/ change. The cleanup is brought forward to the weekend of 2026-11-28/29 (snapshot and prep Saturday, Ron applies Sunday,
+checks Sunday evening, ready for Monday); returned builders get no owner. Still to decide: who takes Chris Hubler's 89 relationship builders
+(suggested Ben 37, Mike 52) and the deal owners for his 9 open deals.
