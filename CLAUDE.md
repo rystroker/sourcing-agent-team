@@ -126,6 +126,9 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   before: a reply or meeting, any builder deal, or lifecycle Engaged or later) with a project that may need
   capital is worked ahead of the Rough. Rep dashboards show two buckets: Warm (relationships with projects worth
   calling about), then the Rough (prospects). Ranking inside the Warm bucket uses the same urgency score.
+  **The gate comes first (Ryan, 2026-11-28):** "we're first focusing on calling builders that we have data that
+  they have a project worth calling about - regardless of whether they are warm or cold". No builder enters
+  either bucket without a project worth calling about on record; warm only orders builders inside that set.
 - **Project submission and Deal (Ryan, 2026-11-28):** a *Project submission* is a Builder Deal
   Pipeline record entering New Submission; it is a *Project* in Capital Review. It becomes a
   *Deal* only when a capital partner (a lender or Avenue One's own origination capital) issues
