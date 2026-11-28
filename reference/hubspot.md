@@ -1,5 +1,7 @@
 # HubSpot reference (as discovered 2026-11-27)
 
+Portal (account) id: **20687613** ("Avenue One", US/Eastern; confirmed via get_organization_details 2026-11-28). Record links: https://app.hubspot.com/contacts/20687613/company/<id>.
+
 Connector prefix: `mcp__45c57313-754c-4932-8827-be49a084e80e__`.
 Call `tool_guidance` once before the first `query_crm_data` in a session. Confirm internal
 property names with `search_properties` / `get_properties` before new queries.
