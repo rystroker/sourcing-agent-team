@@ -582,3 +582,8 @@ Became: option 1 with Ryan's amendment. After every connected call the rep answe
 Said: "Good improvements from the panel, but you are missing one lens from a sales manager who is focused on improving the intelligence of his data as well as sensitive to how the prospect responds to the specific question, and the utmost importance of tact and building a long term relationship"
 Prompted by: the expert panel's rewrite of the three call-note questions (four voices: builder CFO, regional investment banker, builder CEO, municipal filings officer).
 Became: the panel has a fifth voice, the Sales manager: does this make our data smarter, and how will the builder feel hearing it; tact and the long-term relationship come first. Added to expert-panel.md and the agent file's panel table; applies to every panel review, not only call questions.
+
+## 2026-11-28 · Final call-note questions; callbacks come back on their date
+Said: "Great input, we need the ability to determine a callback and a way for the system to re-circulate that prospect when that time comes.  Yes, use the version"
+Prompted by: the sales-manager-lens rewrite of the three call questions with five quick fields (stage, current lender, homes planned next 12 months, outcome tick, follow-up date).
+Became: the rewrite is the approved call note (evals/rep-feedback-questions.md). Callbacks: the rep sets a Callback date on the company; a HubSpot workflow (Ron) creates a call task for the owner that day (Ryan if no owner) and takes the builder out of the Loop sequence; the Call List shows callbacks due in its "due today" section and the Scoreboard flags missed callbacks. A callback is a next touch due, not a rank change.

@@ -1,11 +1,10 @@
 # Rep feedback: three things to find out (Ryan, 2026-11-27)
 
-> **Call-note version approved by Ryan, 2026-11-28** (expert-panel rewrite, amended by Ryan to cover land not yet developed).
-> Asked after every connected call and answered in the HubSpot call note:
-> 1. Where is [project] today? We saw [plan filed / plat recorded] on [date]. Are the roads and utilities in yet, and when do you start homes?
-> 2. Who funds the land work and the homes today, and what's not working with them?
-> 3. How many homes do you want to start in the next 12 months, and what's holding you back?
-> Then one tick: needs capital / has a lender / timing off / wrong person / dead.
+> **Call-note version approved by Ryan, 2026-11-28 (final, with the sales manager lens).** Rep asks Q1 always, Q2 and Q3 if the conversation allows:
+> 1. "Congrats on [project]. I saw it moving through the county. How's it coming along? Are roads and utilities in yet?"
+> 2. "How do you usually fund the land work and the homes? If you could change one thing about it, what would it be?"
+> 3. "What would it take for you to start more homes next year?"
+> Then five HubSpot company fields (Ron creates them): Project stage (rep), Current lender, Homes planned next 12 months, Call outcome (needs capital / has a lender / timing off / wrong person / dead), Callback date. A callback date creates a call task for the owner on that day (HubSpot workflow) and puts the builder in the Call List's "due today" section.
 > The sections below are the earlier design; the label fields still apply.
 
 

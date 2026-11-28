@@ -128,13 +128,29 @@ td:first-child{font-weight:600}
     </section>
 
     <section class="full opt">
-      <h2>Call-note template <span class="tag">Approved by Ryan 2026-11-28</span></h2>
+      <h2>After a connected call <span class="tag">Approved by Ryan 2026-11-28</span></h2>
+      <p style="margin:0 0 6px">Call-note template (rep asks Q1 always, Q2 and Q3 if the conversation allows):</p>
       <ul>
-        <li>Where is [project] today? We saw [plan filed / plat recorded] on [date]. Are the roads and utilities in yet, and when do you start homes?</li>
-        <li>Who funds the land work and the homes today, and what's not working with them?</li>
-        <li>How many homes do you want to start in the next 12 months, and what's holding you back?</li>
+        <li>"Congrats on [project]. I saw it moving through the county. How's it coming along? Are roads and utilities in yet?"</li>
+        <li>"How do you usually fund the land work and the homes? If you could change one thing about it, what would it be?"</li>
+        <li>"What would it take for you to start more homes next year?"</li>
       </ul>
-      <p style="margin:6px 0 0">Then tick one: needs capital / has a lender / timing off / wrong person / dead.</p>
+      <p style="margin:8px 0 4px"><b>Five company properties for the rep to fill after the call:</b></p>
+      <div class="tbl"><table>
+        <tr><th>Name</th><th>Type</th></tr>
+        <tr><td>Project stage (rep)</td><td>Dropdown: plan in review / approved, not developed / roads and utilities going in / finished lots, no homes / building homes / other</td></tr>
+        <tr><td>Current lender</td><td>Single-line text</td></tr>
+        <tr><td>Homes planned next 12 months</td><td>Number</td></tr>
+        <tr><td>Call outcome</td><td>Dropdown: needs capital / has a lender / timing off / wrong person / dead</td></tr>
+        <tr><td>Callback date</td><td>Date</td></tr>
+      </table></div>
+      <p style="margin:8px 0 4px"><b>Callback workflow:</b></p>
+      <ul>
+        <li>Trigger: Callback date is today.</li>
+        <li>Action: create a call task for the company owner: "Callback: they asked us to call today. See the last call note."</li>
+        <li>No owner on the company: the task goes to Ryan to assign.</li>
+        <li>Setting a callback date takes the builder out of The Loop sequence.</li>
+      </ul>
     </section>
 
     <section>

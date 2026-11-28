@@ -32,6 +32,7 @@ Your HubSpot task queue tells you who to call or email each day.
 | They... | You... |
 |---|---|
 | Reply, or you connect | Stop the loop. Work the conversation. |
+| Say "not now" | Set a callback date. HubSpot gives you a task that day. |
 | Aren't a fit | Disqualify, with a one-line reason in HubSpot. |
 | Stay quiet after 6 touches | Loop finished. They come back after 14 quiet days. |
 
@@ -46,9 +47,10 @@ Your HubSpot task queue tells you who to call or email each day.
 
 
 ## After a connected call
-Three questions in the HubSpot call note:
-- Where is [project] today? We saw [plan filed / plat recorded] on [date]. Are the roads and utilities in yet, and when do you start homes?
-- Who funds the land work and the homes today, and what's not working with them?
-- How many homes do you want to start in the next 12 months, and what's holding you back?
+Ask Q1 always. Q2 and Q3 only if the conversation allows.
+- "Congrats on [project]. I saw it moving through the county. How's it coming along? Are roads and utilities in yet?"
+- "How do you usually fund the land work and the homes? If you could change one thing about it, what would it be?"
+- "What would it take for you to start more homes next year?"
 
-Then tick one: needs capital / has a lender / timing off / wrong person / dead.
+Then fill 5 quick fields in HubSpot: stage, current lender, homes planned next 12 months, outcome (needs capital / has a lender / timing off / wrong person / dead), callback date.
+"Not now, call me in March" is a win. Set the callback date and HubSpot brings them back to you that day.
