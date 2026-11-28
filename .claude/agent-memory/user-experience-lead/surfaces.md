@@ -14,7 +14,7 @@
 | Operating rules for Ryan (side-chat agenda, 13 rules, one card at a time, ADHD layout 2026-11-28) | Ryan only | https://claude.ai/artifact/DYD83JL1WVRb7UcQnAZM9g | runs/2026-11-28/operating-rules.html | draft for Ryan |
 | HOLD reasons (21 HOLD deals with no reason, by owner after cleanup, quick-pick chips) | Ryan only | https://claude.ai/artifact/2uWmuXxvTokwc7uxAJnXqE | runs/2026-11-28/hold-reasons.html | draft for Ryan; data from research/hold-deals/context.csv |
 | Cleanup list (7 tabs: kept 18, Hubler deals to Ben 9, lenders 7+2, owner fixes 3, type fixes 191, back to pool 1,924, changes 44) | Ryan only | https://claude.ai/artifact/JKdBmXQv7GP5hRf3WxDbWg | runs/2026-11-28/cleanup-v2/cleanup-list.html + data-*.json | draft for Ryan; gate 2026-11-28: vocabulary, look, 390/1100 light/dark, every tab and a search pass; no pasting; lenders and owner fixes labeled pending Ryan's confirmation; 25 of 26 warm-with-project builders in pool tab (Stoneworks is kept) |
-| Rep dashboard: 3 frameworks (Next Up, Day Sheet, Slot Board, Compare; Ben's real Monday plan, preview, not allocated) | Ryan only | https://claude.ai/artifact/4LwH8SN9oFBWuD4X564KfC | runs/2026-11-28/rep-dashboard/frameworks.html | draft for Ryan, not yet reviewed; independent review owed; built with the Strategist's brief |
+| Rep dashboard: 3 frameworks, desktop-first (Next Up, Day Sheet, Slot Board, Compare; list or board beside a detail panel, J/K, Enter, L, N keys; Ben's real Monday plan, preview, not allocated) | Ryan only | https://claude.ai/artifact/4LwH8SN9oFBWuD4X564KfC | runs/2026-11-28/rep-dashboard/frameworks.html | draft for Ryan, not yet reviewed (desktop version, 2026-11-28, Ryan: reps use computers); independent review owed; built with the Strategist's brief |
 | The Strategist's daily dashboard and note | Ryan | (file) | runs/<date>/dashboard.md, priorities.md | live daily; layout owned here, content by the Strategist |
 | Ron's Implementation Checklist | Ron | https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA | runs/2026-11-28/loop-sequence-build-sheet.html | draft for Ryan |
 
@@ -105,3 +105,17 @@ Check: vocabulary (Rough, Warm, Loop step, attempt, Project submissions; no diam
 
 ## Independent review 2026-11-28: Rep dashboard: 3 frameworks (by the GTM Strategist)
 Checked against CLAUDE.md and rules: rewards only logged calls, on-time plays and earned slots (no volume, no rankings, no points); diamond imagery appears only in "never rewards" text; rows come from the re-ranked ben-monday-plan.csv (relationship weight 0); HubSpot record links use the account 20687613 company URL built per row. Flags kept on the page: rep marks ("Opened", "Logged it") are self-reported until the morning run confirms; 7 of 32 builders have no HubSpot company; Monday's 32 day-1 calls await the staging decision. Status: reviewed, draft for Ryan.
+
+## Standing design rule 2026-11-28 (Ryan: "assuming that the reps are using their computers, not their phones")
+Rep-facing pages are desktop-first (1280 to 1920px, mouse and keyboard, HubSpot open in another tab): list or board beside a detail panel, goals and clean-day ladder in a fixed top strip, keyboard shortcuts shown on the page, HubSpot links open in a new tab, side-by-side window tip once. They stack on a narrow window but phone is not the target. Ryan's own views (manager view, operating rules, cleanup list, HOLD reasons, review pages) stay phone-friendly. "Taps per call" is now "clicks per call (and keys)". Earlier rep pages (start page, template dashboard) were built phone-first and are not yet reworked; reconcile when Ryan picks a framework.
+
+## Gate check 2026-11-28: frameworks page, desktop rework (same URL; banner "Draft for Ryan, not yet reviewed (desktop version; an independent review follows)")
+Changed: all three frameworks rebuilt for desktop; concepts, gamification rules and data unchanged. Next Up: big card (project, filing, last contact, why today, 3 call questions) beside the next five; keys O, L, S. Day Sheet: ordered list beside detail panel; click or Enter opens HubSpot; J/K move. Slot Board: tile grid beside detail; arrows, Enter, N. Compare and recommendation re-checked (Day Sheet stays). Why-call-today text and last-contact kind now shown from ben-monday-plan.csv (display cleanup only: "filed filed" and "(Noned)" removed; source text has those generator bugs).
+Check: Playwright (system Chrome) at 1280, 1440, 1920 light and dark and 900 light, all four tabs, no horizontal overflow, no page errors; keys and clicks exercised (O, L, J, Enter, N, arrows, row and tile clicks); no screenshots committed; no HubSpot or database writes; vocabulary pass (Rough, Corral, attempt not used wrongly).
+| Voice | Line |
+|---|---|
+| New rep | Pass: the next action and the call questions are on one screen. |
+| Seasoned rep | Pass: Day Sheet 1 click or 1 key per call; Next Up forces order (flag kept). |
+| Sales manager | Pass: unchanged data and goals; ladder per rep still the glance. |
+| Admin (Ron) | Pass: nothing to paste; 7 of 32 builders without a HubSpot record show a dashed line. |
+| Systems coordination | Flag: needs company id, filing and a clean why-call-today reason per row from the run; at 1280x720 the detail panel scrolls inside its column. |
