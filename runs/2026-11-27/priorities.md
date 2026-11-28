@@ -83,10 +83,10 @@ Due now (touches short, inside the window): 40 builders (Ben Conte: 22; Michael 
 
 Ryan: "Yes, run the test" (`ryan-principles.md`). Standing instructions until the test ends at about 460 builders (232 per arm):
 - **The rule.** Within each hand dealt, odd positions get the loop (4 touches in 10 business days, 2 to 4 days apart, at least 2 logged calls, re-queue after 14 quiet days); even positions are the control (what the rep would have done, every touch logged). Exit condition on calls: logged calls connect below 1 in 20. Start date not set; Monday 2026-11-30 proposed.
-- **Today's arms:** `cadence-arms.csv` (10 loop, 10 control, 5 and 5 per rep), built on the proposed deal in Ryan's note; if Ryan changes the deal, the same rule re-assigns them.
+- **Today's arms:** `cadence-arms-draft.csv` (draft, never allocated; renamed 2026-11-28 so the Scoreboard does not score it) (10 loop, 10 control, 5 and 5 per rep), built on the proposed deal in Ryan's note; if Ryan changes the deal, the same rule re-assigns them.
 - **Builder Prioritization, added 2026-11-28 (loan screen under Ryan's construction-loans-only choice).** Read every loan near a project with the four checks in `runs/2026-11-28/dryruns/confidence-framework.md` (who, where by named lots not the map box, still open = no satisfaction found, what kind), and look back to the tract's acquisition date, not only forward from the filing (expert-panel audit #1). Only open construction loans covering 75% or more of the lots drop a row; lot and land loans and bank lines carry a flag the rep can use. The rules/ change and its CHANGELOG line are yours and the build session's.
 
-**Scoreboard.** Score the cadence table per arm (builders, touches, logged calls, replies, meetings, submissions) from `cadence-arms.csv` until Ron's `cadence_arm` property exists. Do not report a difference between arms until each has 120 builders.
+**Scoreboard.** Score the cadence table per arm (builders, touches, logged calls, replies, meetings, submissions) from `cadence-arms-draft.csv` until Ron's `cadence_arm` property exists. Do not report a difference between arms until each has 120 builders.
 - **Outreach Prep.** Every dealt builder gets a brief. Loop-arm briefs carry the four-touch schedule with dates; control briefs carry no schedule.
 - **Builder Prioritization.** No ranking change. The 14-day re-queue applies to loop-arm builders only.
 - **Strategist.** Assign arms on every deal; check twice a week that control builders are not getting the loop by habit, which would merge the arms (row B2, what would change my mind).
@@ -95,7 +95,7 @@ Ryan: "Yes, run the test" (`ryan-principles.md`). Standing instructions until th
 
 - **Hand size:** 25 cold builders per rep per 10-business-day loop, the start level for every rep and new hire; dealt 2 or 3 a day (2.5 on average). Next review: four weeks after the loop starts, from the measured submissions per 100 builders.
 - **Daily cap on the Call List:** 5 new builders a day for both reps (was 20; `rules/prioritization.json` still says 8 per rep, unapproved, until the build session writes the new value). Dry run: 15 of today's 20 move to Next up and are dealt on later days, none dropped.
-- **No hand is dealt yet** (Ryan, 2026-11-28, `TASKS.md`): the cleanup of owned accounts comes first, then the loop size, then an allocation the Strategist approves via Ryan. The 20-row deal in Ryan's note and `cadence-arms.csv` are a plan for that first allocation, not live.
+- **No hand is dealt yet** (Ryan, 2026-11-28, `TASKS.md`): the cleanup of owned accounts comes first, then the loop size, then an allocation the Strategist approves via Ryan. The 20-row deal in Ryan's note and `cadence-arms-draft.csv` are a plan for that first allocation, not live.
 - **Target approved 2026-11-28:** 10 Project submissions a month per rep. "Deal" now means terms issued by a capital partner, which is the LOI Issued stage in HubSpot (Ryan, 2026-11-28); HubSpot's deal object keeps its name.
 - **Christopher Hubler's builders (decided 2026-11-28):** non-engaged to blank; engaged into the cleanup.
 - **Still Ryan's:** the reset date.

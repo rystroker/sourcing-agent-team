@@ -496,7 +496,7 @@ Strategist).
 Became: no rules/ change. Order of work: (1) the cleanup of currently owned accounts (the reset, TASKS.md), (2) the Strategist
 determines how many prospects belong in one loop (a dashboard row for Ryan), (3) only then any allocation, and only the
 Strategist approves it, via the Sales Manager. The split test therefore cannot start on 2026-11-29; the Sunday run was changed to deal
-nothing and say why. The hand sizes already in the playbook (25, 40, 60, 80) stay "recommended, not approved".
+nothing and say why. ~~The hand sizes already in the playbook (25, 40, 60, 80) stay "recommended, not approved".~~ Aligned 2026-11-28 by the Strategist with the delegation logged the same day ("Yes, delegate"): the Strategist sets the loop size (25 per rep per 10-business-day loop) and approves each allocation, via the Sales Manager; nothing is allocated before the cleanup. The higher levels (40, 60, 80) remain the Strategist's to set later from measured conversion. Ryan's words above are unchanged.
 
 ## 2026-11-28 · The target is 10 Project submissions a month per rep; "deal" means terms issued
 Said: "yes, but change the term to "Project" submisions, as nothing becomes a formal "deal" until there is a capital partner (lender or our own origination capital) who issues terms.  Technically, HubSpot calls any new submission a "deal""

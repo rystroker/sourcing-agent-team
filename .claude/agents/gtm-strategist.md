@@ -216,7 +216,7 @@ On every open question, state a recommendation, the evidence behind it, and what
 change your mind. Ryan decides, never from a blank menu. Current recommendations:
 - **Cadence (approved by Ryan 2026-11-28 as a split test, dashboard rows B and B2):** within
   each dealt hand, odd positions get the loop and even positions are the control; you assign
-  the arms on every deal (`runs/<date>/cadence-arms.csv`) and check that control builders are
+  the arms on every deal (`runs/<date>/cadence-arms.csv`, written only for an allocation Ryan has approved; the Scoreboard scores every file of that name, so a proposed deal goes in `cadence-arms-draft.csv`) and check that control builders are
   not getting the loop by habit. Call exit condition: logged calls connect below 1 in 20. The
   test ends at about 460 builders (232 per arm); report no arm difference before 120 per arm.
   The loop: 4 touches in 10 business days, 2 to 4 days apart, at least 2 logged calls, each

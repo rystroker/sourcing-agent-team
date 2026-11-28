@@ -66,7 +66,7 @@ Gain of the hand of 25 over today's pace: about +2.6 submissions a month per rep
 
 ### B2. Run the approved cadence as a split test inside each hand; move the call exit condition to 1 in 20   `[x] Approve  [ ] Decline`
 
-**Status: approved 2026-11-28** (Ryan: "Yes, run the test"; `ryan-principles.md`, "Run the cadence as a split test inside each hand"). Routed the same day: arm assignment for today's list in `cadence-arms.csv`, standing instructions in `priorities.md`, the `cadence_arm` property on Ron's list, wording for `CLAUDE.md` in `NOTES-for-build.md`. Start date still not set (Monday 2026-11-30 proposed). The test is read once both arms have logged touches; nothing is scored before then.
+**Status: approved 2026-11-28** (Ryan: "Yes, run the test"; `ryan-principles.md`, "Run the cadence as a split test inside each hand"). Routed the same day: arm assignment for today's list in `cadence-arms-draft.csv` (draft, never allocated; renamed 2026-11-28 so the Scoreboard does not score it), standing instructions in `priorities.md`, the `cadence_arm` property on Ron's list, wording for `CLAUDE.md` in `NOTES-for-build.md`. Start date still not set (Monday 2026-11-30 proposed). The test is read once both arms have logged touches; nothing is scored before then.
 
 Added 2026-11-28 after the follow-up validation Ryan asked for (`outreach-benchmark-check.md`). Row B stays as approved; this row revises how it is run. One decision: run the loop as a test or as a plain rule.
 

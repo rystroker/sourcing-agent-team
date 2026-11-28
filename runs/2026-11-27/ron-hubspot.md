@@ -63,7 +63,7 @@ One line per change: builder, what to change, why. Agents cannot write to HubSpo
 | 30 | A required Lost reason on the Builder Deal Pipeline | 142 of 155 lost deals have none; the closed loop needs it |
 | 31 | A call-note template with the rep's outcome fields (reached: yes / voicemail / wrong person / bad number; outcome: needed capital / had a lender / timing off / wrong person / dead), ready for the day Ryan mandates call logging | Dashboard row E; no rep has logged a call since 2026-10-14, and the cadence's "at least 2 calls" and the 90-day "connected" rule are unmeasurable without logged calls |
 | 32 | A bulk method for about 1,900 owner changes (import, workflow or list action) before Ryan sets the reset date | `TASKS.md`: Ben keeps 24 of 839, Michael 15 of 756, all 354 of Christopher Hubler's return (`reset-keep-list.md`) |
-| 33 | Company property `cadence_arm` (loop / control), set by Ron when a hand is dealt, from the Strategist's `cadence-arms.csv` | Approved 2026-11-28 (dashboard row B2): the cadence runs as a split test and the Scoreboard must score it per arm; added 2026-11-28 |
+| 33 | Company property `cadence_arm` (loop / control), set by Ron when a hand is dealt, from the Strategist's `cadence-arms-draft.csv` (draft, never allocated; renamed 2026-11-28 so the Scoreboard does not score it) | Approved 2026-11-28 (dashboard row B2): the cadence runs as a split test and the Scoreboard must score it per arm; added 2026-11-28 |
 
 ## Not for Ron (routed elsewhere)
 
