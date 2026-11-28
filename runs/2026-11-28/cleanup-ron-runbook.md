@@ -26,7 +26,7 @@ Snapshot: **2026-11-28 12:10 ET**. Rule: a rep keeps a builder only if, on or af
 Stop. Re-import `cleanup-before-export.csv` as an update to existing companies, matched on **Record ID**, mapping only **Company owner** (use the owner name column). The owner-assigned date on rolled-back records will show the rollback day; the date is in the file. Tell Ryan.
 
 ## After Ron (the Strategist, Sunday evening)
-Eight read-only HubSpot checks in `cleanup-checks.md`: Homebuilder owners (Ben 24, Mike 15, Chris 0 after naming), the pool total 4,138, the 39 keeps unchanged, every returned row has an empty owner and a Pool status (1,235 Returned, 318 Warm, 268 Disqualified), the owned counts, the Scoreboard's Engaged-by-owner counts, Chris's open deals, and the rollback file. A mismatch stops the work and goes to Ryan.
+Eight read-only HubSpot checks in `cleanup-checks.md`: Homebuilder owners (Ben 24, Mike 15, Chris 2 held), the pool total 4,225, the 39 keeps unchanged, every returned row has an empty owner and a Pool status (1,235 Returned, 401 Warm, 272 Disqualified), the owned counts, the Scoreboard's Engaged-by-owner counts, Chris's open deals, and the rollback file. A mismatch stops the work and goes to Ryan.
 
 ## Timing (estimates, not measured)
 Properties 15 min, test 30 min, returns 1 to 2 hours, owner changes and deals 30 min, checks 15 min: about half a day.
