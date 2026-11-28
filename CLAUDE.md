@@ -92,7 +92,9 @@ and escalation from the other agents comes through it. Slash commands:
 
 - **Deal owner = company owner (Ryan, 2026-11-28):** "the deal owner and the company owner should always be the same."
 - **HOLD deals:** no decision until the reason it is on hold is known ("otherwise you're making a decision without info").
-- **Not a builder:** lenders, brokers, investors and vendors are tagged "Not a target" and have no owner.
+- **Lenders belong to the Capital Team (Ryan, 2026-11-28):** "Reps do not cover lenders, Gavin or the Capital team cover
+  lenders." A lender company is owned by the Capital Team (Gavin), never a rep. Brokers, investors and vendors are
+  tagged "Not a target" and have no owner. A deal's owner and company owner rule applies to the builder company on the deal.
 - **Ron's changes come as one dated batch a week**, with a rollback file and the Strategist's checks afterwards; urgent items flagged.
 
 ## People

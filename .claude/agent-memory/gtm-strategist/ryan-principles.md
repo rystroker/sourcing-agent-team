@@ -734,3 +734,8 @@ Became: the cleanup's owner changes are prepared by the agents and applied by Ro
 Said: "R1 - the deal owner and the company owner should always be the same.  R2 - before you can determine this, you need the context for why it's on hold - otherwise you're making a decision without info. R3 - correct. R4 - correct. R5 - why does this question exist?"
 Prompted by: five proposed rules for Ron's to-dos (R1 company owner vs deal owner may differ; R2 a 90+14-day clock on HOLD deals; R3 non-builders tagged, no owner; R4 one dated batch for Ron a week with rollback and checks; R5 a HubSpot field exists only if a rep fills it or a report reads it).
 Became: R1 rewritten: a deal's owner and its company's owner are always the same person. R2 withdrawn: no decision on a HOLD deal until the reason it is on hold is known (the Strategist gathers that context first). R3 and R4 adopted. R5 is not a question for Ryan: it is the Strategist's own design check, applied without asking.
+
+## 2026-11-28 · Lenders are the Capital Team's, never a rep's
+Said: "Encore Finance is a lender. Reps do not cover lenders , Gavin or the Capital team cover lenders"
+Prompted by: the Strategist treating Encore Finance (Chris's company carrying Ben's Underwriting deal on Jackson Becker) as a builder company under the deal-owner = company-owner rule.
+Became: R3 refined: lender companies are owned by the Capital Team (Gavin), not a rep and not blank; brokers, investors and vendors stay "Not a target" with no owner. The deal-owner = company-owner rule applies to the builder company on a deal (Jackson Becker for that deal), not to an associated lender. The cleanup's non-builder rows must be split into lenders (to the Capital Team) and others (no owner).
