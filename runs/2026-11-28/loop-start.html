@@ -1,0 +1,98 @@
+<title>The Loop</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: banner, blue header band, one six-step track with a dashed tail, three big cards, one line, two links */
+:root{
+  --bg:#ffffff; --fg:#1c2733; --muted:#56657a; --line:#d8e2ee;
+  --brand:#004080; --accent:#0073E6; --soft:#eef5fd; --hi:#FFE666; --onbrand:#ffffff;
+  --draft-bg:#fff6d6; --draft-fg:#5a4500;
+  --call-bg:#004080; --call-fg:#ffffff; --mail-bg:#eef5fd; --mail-fg:#004080; --mail-ring:#0073E6;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --onbrand:#ffffff;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3;
+  --call-bg:#80C0FF; --call-fg:#0f1722; --mail-bg:#16263a; --mail-fg:#80C0FF; --mail-ring:#80C0FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --onbrand:#ffffff;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3;
+  --call-bg:#80C0FF; --call-fg:#0f1722; --mail-bg:#16263a; --mail-fg:#80C0FF; --mail-ring:#80C0FF; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:400;font-size:16px;line-height:1.45}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 28px;display:grid;gap:18px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:12px;font-weight:700;padding:6px 12px;border-radius:6px;margin-top:14px;justify-self:start}
+header{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:24px 22px}
+header h1{font-size:40px;font-weight:700;line-height:1.05;margin:0 0 8px}
+header p{margin:0;font-size:19px;font-weight:300;text-wrap:balance}
+/* track */
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.track::before{content:"";position:absolute;left:8.33%;right:8.33%;top:27px;height:4px;background:var(--line);border-radius:2px}
+.step{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;min-width:0}
+.dot{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--bg);box-sizing:content-box;margin-top:-3px}
+.dot svg{width:26px;height:26px}
+.call .dot{background:var(--call-bg);color:var(--call-fg)}
+.mail .dot{background:var(--mail-bg);color:var(--mail-fg);box-shadow:inset 0 0 0 3px var(--mail-ring)}
+.step b{font-size:15px;font-weight:700;line-height:1.1}
+.step span{font-size:13px;font-weight:600;color:var(--muted);line-height:1}
+.tail{margin-top:14px;border:2px dashed var(--line);border-radius:30px;padding:10px 14px;text-align:center;color:var(--muted);font-size:15px;font-weight:600}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:700px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:8px;padding:16px;min-width:0;display:grid;gap:8px;align-content:start}
+.card svg{width:30px;height:30px;color:var(--accent)}
+.card h2{margin:0;font-size:21px;line-height:1.15;font-weight:700;text-wrap:balance}
+.card p{margin:0;font-size:16px;color:var(--fg)}
+.foot{margin:0;text-align:center;font-size:17px;font-weight:600;text-wrap:balance}
+.links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--accent);font-weight:600}
+@media (max-width:420px){header h1{font-size:34px}.dot{width:44px;height:44px}.dot svg{width:22px;height:22px}.track::before{top:22px}.step b{font-size:13px}.step span{font-size:12px}}
+@media print{
+  body{font-size:13px}
+  .wrap{max-width:none;padding:0;gap:12px}
+  .card{break-inside:avoid;padding:10px}
+  header{padding:14px 16px}
+  @page{size:letter;margin:.4in}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="draft">Draft for Ryan</div>
+  <header>
+    <h1>The Loop</h1>
+    <p>3 weeks. 6 touches. Then let them answer.</p>
+  </header>
+
+  <figure style="margin:0">
+    <ol class="track" aria-label="Call day 1, email day 3, call day 6, email day 8, call day 11, email day 14, then days 15 to 20 let them answer">
+      <li class="step call"><div class="dot"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><b>Call</b><span>Day 1</span></li>
+      <li class="step mail"><div class="dot"><svg aria-hidden="true"><use href="#i-mail"/></svg></div><b>Email</b><span>Day 3</span></li>
+      <li class="step call"><div class="dot"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><b>Call</b><span>Day 6</span></li>
+      <li class="step mail"><div class="dot"><svg aria-hidden="true"><use href="#i-mail"/></svg></div><b>Email</b><span>Day 8</span></li>
+      <li class="step call"><div class="dot"><svg aria-hidden="true"><use href="#i-phone"/></svg></div><b>Call</b><span>Day 11</span></li>
+      <li class="step mail"><div class="dot"><svg aria-hidden="true"><use href="#i-mail"/></svg></div><b>Email</b><span>Day 14</span></li>
+    </ol>
+    <div class="tail">Days 15-20: let them answer</div>
+  </figure>
+
+  <div class="cards">
+    <section class="card"><svg aria-hidden="true"><use href="#i-mail"/></svg><h2>Work your queue</h2><p>HubSpot shows who to call or email today. Emails are drafted for you: review, send.</p></section>
+    <section class="card"><svg aria-hidden="true"><use href="#i-phone"/></svg><h2>They answer? Stop and talk.</h2><p>Ask how the project's coming along. Fill the 5 quick fields. Not now? Set a callback date.</p></section>
+    <section class="card"><svg aria-hidden="true"><use href="#i-check"/></svg><h2>Log it</h2><p>Every call, same day. If it isn't logged, it didn't happen.</p></section>
+  </div>
+
+  <p class="foot">Quiet by day 20? They come back later. Your next hand comes after day 15.</p>
+  <div class="links">
+    <a href="https://claude.ai/artifact/P3kByiFnYRdfVLvrgdVuym">The details</a>
+    <a href="https://claude.ai/artifact/79eJhp6utDWzT6EJMtpGZ7">Every path</a>
+  </div>
+</div>
