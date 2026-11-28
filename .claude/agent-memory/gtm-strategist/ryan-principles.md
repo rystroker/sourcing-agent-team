@@ -809,3 +809,8 @@ Became: a positive pre-check in the Strategist's agent file: no change is the de
 Said: "do you really think that is the solution?  step back... what would Boris advise?" then "1"
 Prompted by: the Strategist adding a "before proposing any change" rule; the reply compared the team with Boris Cherny's published practice (plan first, build in verification, keep CLAUDE.md near 2,500 tokens; ours was about 7,000, the agent file about 7,000, the principles log about 19,000).
 Became: plan-first replaces the "before proposing" rule in the Strategist's agent file: every multi-step job starts with a one-screen plan (goal, steps, check) and Ryan's OK. A trimmed CLAUDE.md is drafted at runs/2026-11-28/CLAUDE-draft.md for Ryan; the full current file is kept at reference/claude-md-full-2026-11-28.md so nothing is lost. The live CLAUDE.md changes only after Ryan approves the draft.
+
+## 2026-11-28 · Zero-effort companies to blank owner; open deals stay
+Said: "companies owned by people who have zero effort can all be adjusted to BLANK.  If there are open deals, do not move ownership." then "Keep Gavin's and move the 1,395 companies to blank"
+Prompted by: the zero-effort check (1,421 of 2,958 owned companies with no logged effort by their owner) and the plan to blank them, excluding 10 with open deals and 5 whose owner changed today.
+Became: 1,395 companies set to a blank owner through Ryan's access, in batches of 10 with a re-check before and a read-back after each, logged with each previous owner for rollback (runs/2026-11-28/hubspot-writes/). Gavin's 11 capital-side companies keep Gavin. Companies with open deals keep their owner.
