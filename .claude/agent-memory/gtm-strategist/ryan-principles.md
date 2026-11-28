@@ -682,3 +682,8 @@ Became: the first filter for every bucket is a project worth calling about, on r
 Said: "This should be steady - why "Batching" vs giving a new builder each time they engage from their Rough list?"
 Prompted by: "Should each rep keep 15 builders going at all times, adding a new one the next morning whenever one finishes? 1 yes (recommended); 2 all 15 at once, a new batch every 3 weeks."
 Became: rolling Rough. 15 active slots per rep; a builder that engages (moves to the Corral), is disqualified, gets a callback date or finishes its 6 touches is replaced by the next ranked builder the next morning. Growth by 5 is checked over the rep's last 15 business days. Split-test arms are set per builder at entry. "Next Rough after day 15" and "no new hand until the loop is finished" are retired. Batching had no reason beyond the original "hand" design.
+
+## 2026-11-28 · The dashboard shows the Rough growth rule and a running log of assumptions
+Said: ""•	The Rough grows by 5 when, over the last 3 weeks, every call was logged and 90%+ of plays were on time." This should be a part of the GTM Strategists Dashboard, is it?  Is there a running log of what assumptions that dashboard entails?"
+Prompted by: the rolling-Rough rule. Answer: it was not on the dashboard, and assumptions were spread across five files.
+Became: rules/assumptions.md, an assumptions register (value, type, source, set, revisit, dated History) owned by the Strategist, shown daily on the dashboard with a per-rep Rough status block (slots, refills, growth check).

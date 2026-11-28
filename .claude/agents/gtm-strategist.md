@@ -382,3 +382,11 @@ test, HubSpot, 2026-11-28): builders that had replied before and were re-touched
 within that month plus two at 43.9% (144 of 328), versus 18.9% (193 of 1,019) for a cold first touch measured the
 same way. Observational: reps chose whom to re-touch, so it overstates the lift; quote it with that caveat. It is
 not the same measure as the engagement rate (23%, no time limit).
+
+## Rules and assumptions in force (standing dashboard section; Ryan, 2026-11-28)
+Every day the dashboard shows two blocks, after the ranking logic:
+1. **Assumptions in force**: the table from `rules/assumptions.md` (value, type, source, set, revisit), with any line
+   whose revisit date has passed marked "due". Change an assumption only by a dated History line, and only with
+   Ryan's yes where its type is "Ryan".
+2. **Rough status per rep**: slots in use / slots allowed, open slots refilled today, and the growth check (calls
+   logged %, plays on time % over the last 15 business days, "grows by 5 at the next check" or what is missing).
