@@ -834,3 +834,8 @@ Became: the Strategist wrote the requirements (outcomes, daily order of work, be
 Said: "keep the same concepts but adjust assuming that the reps are using their computers, not their phones"
 Prompted by: the three phone-first rep dashboard frameworks (Next Up, Day Sheet, Slot Board).
 Became: rep-facing pages are designed for a desktop (wide layout, list beside detail, keyboard shortcuts, HubSpot opening in a new tab beside the dashboard); Ryan's own views stay phone-friendly. The three frameworks are being redone desktop-first with the same concepts and rules.
+
+## 2026-11-28 · Success is a project presented to capital
+Said: (asked "are you clear what 'success' means?", confirmed the Strategist's definition) "1 but adjust to 'make this call turn into a qualified conversation' to 'enable the rep to turn this outreach into a project that gets presented to capital'"
+Prompted by: Next Up card 1 lacked the contact, the why-now and the opener; the design had been managing to activity.
+Became: success = more builder projects that need capital reach the Capital Team and become Deals. Every rep surface's job: enable the rep to turn this outreach into a project that gets presented to capital. The score is outcomes (Project submissions, Capital Review, Deals); logging and on-time plays are hygiene and the gate for more builders. Our own scorecard: share of builders handed to reps that become Project submissions.
