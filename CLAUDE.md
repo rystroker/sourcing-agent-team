@@ -136,6 +136,7 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **The Rough (Ryan, 2026-11-28):** the group of 25 builders a rep works at one time, dealt by the sales manager via the Strategist; a new Rough comes after day 15 of the current one. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
 - **Engagement rate goals (Ryan, 2026-11-28):** engaged builders / attempted builders: **33% is the expectation, 40% the gold standard** (today 23%, May 2025 to Nov 2026).
 - **Submission quality goal (Ryan, 2026-11-28):** above 80% of Project submissions reach Capital Review ("New Submission to Capital pull through should be above 80%"), per rep, shown against history: 44% pooled on cold builders, 66% company-wide in 2026, 77% for Ben's deals.
+- **The Corral (2026-11-28):** the builders a rep already has a relationship with and keeps working, beside their Rough. Time split is tracked: share of each rep's activity on the Rough (new diamonds) vs the Corral, against the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).
 - **Allocation (Ryan, 2026-11-28):** only the GTM Strategist approves an allocation of builders
   to reps, via the Sales Manager. No hands are dealt until the owned-accounts cleanup is done and
   the Strategist has set the loop size.
@@ -157,7 +158,7 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   The split test is unchanged in design (odd ranks in a hand = Loop, even = Control); the loop
   arm uses these terms. Exit conditions after four weeks of logged loops: touches 4 to 6
   together under 1 reply in 20 means a 4-touch loop; logged calls connecting under 1 in 20
-  means a 2-call floor. Hand size stays 25 per rep per loop (the Strategist's delegated call);
+  means a 2-call floor. The Rough starts at 15 builders per rep (Ryan, 2026-11-28) and grows by 5 when earned;
   with a 15-business-day loop that is about 35 new builders a month per rep, and the split test
   takes about 6 months to read at 2 reps. The loop will be run in HubSpot as a Sequence built by
   Ron Kolias (Ryan approved "Yes to building a HubSpot sequence", 2026-11-28); agents still
@@ -284,7 +285,7 @@ Each agent flags these in its output until they are filled in here.
   carries the proposal (start at a hand of 25 per loop, re-derive after four weeks).
   **Approved 2026-11-28: 10 Project submissions a month per rep** (Ryan's term; see
   Definitions). Hand size and the daily cap are delegated to the GTM Strategist (Ryan, "Yes,
-  delegate", 2026-11-28): today a hand of 25 per rep per loop and 5 new builders a day for
+  delegate", 2026-11-28): today a Rough of 15 per rep (Ryan, 2026-11-28; grows by 5 when earned) and 1 new builder a day per rep for
   the team, in `rules/prioritization.json` `daily_cap`.
 - **Where the Call List and dashboard live.**
 - **County data refresh:** who refreshes Keenan's sheet and how often.

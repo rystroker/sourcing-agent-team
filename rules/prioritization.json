@@ -283,13 +283,14 @@
   "flag": "unverified stage"
  },
  "daily_cap": {
-  "new_builders_per_rep": 2.5,
+  "new_builders_per_rep": 1,
   "reps": 2,
   "plus": "every builder whose touch is due (tier 2)",
   "overflow_table": "Next up",
   "approved": "delegated to the GTM Strategist by Ryan, 2026-11-28 ('Yes, delegate'); the Strategist sets hand size and cap and reports changes on the morning note",
   "new_builders_per_day_team": 5,
-  "hand_per_rep_per_loop": 25
+  "hand_per_rep_per_loop": 15,
+  "hand_growth": "The Rough (Ryan, 2026-11-28): starts at 15 builders per rep; the next Rough grows by 5 when the rep finished the current one with every call logged and 90%+ of plays on time; never shrinks except by Ryan; ceiling = the rep's full-load capacity (about 115 at 55% prospecting share)"
  },
  "one_row_per_builder": {
   "rule": "A builder with several qualifying projects gets one row for its most capital-urgent project (rules.lead_project); the others are listed in the project view."
