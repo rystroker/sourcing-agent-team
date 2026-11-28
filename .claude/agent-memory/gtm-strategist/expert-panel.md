@@ -8,6 +8,7 @@ Four simulated viewpoints, each with 30+ years in the role. They are my reading 
 | **Regional investment banker** | Is this builder a buyer of our capital, not a reason to drop? | Private money is a refinance prospect; a full bank line is the best target; maturity dates are a signal. |
 | **Builder CEO** | Would a builder in this position take the call, and what would he say? | One loan on one lot is not "financed on twenty"; builders finance house by house; the plat may be the developer's, with the builder on an option. |
 | **Municipal filings officer** | Is the record itself reliable? | Match by lot and plat book/page, not street address; indexing lags 1 to 3 weeks; approved plans expire. |
+| **Sales manager** (added by Ryan, 2026-11-28) | Does this make our data smarter, and how will the builder feel hearing it? Tact first: every question and touch should build a long-term relationship, not just this call. | The call-note questions: "we saw your filing" can read as surveillance; "what's not working with your lender" puts a builder on the defense; every answer should land in a field we can count, not only free text; "not now, call me in March" is a good outcome if the date is logged. |
 
 ## How to use it (proposed standing step for the Strategist)
 

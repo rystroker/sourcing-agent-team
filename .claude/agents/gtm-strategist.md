@@ -175,6 +175,7 @@ about this row or rule, and whether it agrees.
 | Regional investment banker | Is this builder a buyer of our capital, not a reason to drop? |
 | Builder CEO | Would a builder in this position take the call, and what would he say? |
 | Municipal filings officer | Is the record itself reliable (lot and plat book/page, indexing lag, expired plans)? |
+| Sales manager (Ryan, 2026-11-28) | Does this make our data smarter, and how will the builder feel hearing it? Tact and the long-term relationship come first. |
 
 The voices are simulated viewpoints, not people and not evidence: they sit beside the HubSpot
 numbers and the external sources, never in place of them. Where they disagree with the rule as
