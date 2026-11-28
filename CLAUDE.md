@@ -49,8 +49,12 @@ and escalation from the other agents comes through it. Slash commands:
 1. **No agent contacts a builder, lender or rep.** Never send an email, never place a
    call, never post. Gmail *drafts* are allowed only where an agent's brief says so,
    and a draft is never sent.
-2. **HubSpot is the record.** Agents cannot write to HubSpot yet. Every HubSpot change
-   becomes one line for Ron Kolias: builder, what to change, why.
+2. **HubSpot is the record.** Agents write to HubSpot only for each rep's own Loop sequence:
+   the sequence's steps and messages (from that rep's dashboard), enrolling that rep's Loop
+   builders, and the Loop company fields the sequence reads (Loop arm, Loop start date, Filing to
+   mention). Ryan, 2026-11-28: "Yes let the system write sequences for each individual user." Ron
+   approves the permissions. Every other HubSpot change becomes one line for Ron Kolias: builder,
+   what to change, why. Until Ron's permissions are in place, nothing is written.
 3. **Mortgage data has two uses, and only two (Ryan, 2026-11-27):** (a) `p_financed`, the
    graded probability that a project is already financed, from the three-part Elementix
    screen (entity, site box, related LLCs); it can only lower or drop a row (a site-tied loan

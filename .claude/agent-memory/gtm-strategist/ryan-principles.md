@@ -612,3 +612,8 @@ Became (pending the rule change below): one dashboard per rep holding that rep's
 Said: "The outreach agents needs to check current and historic deals in order to suggest deals"
 Prompted by: "Who picks the comparable deal? 1 the system suggests one real Avenue One deal per builder from HubSpot, the rep confirms (recommended); 2 the rep picks; 3 skip comparables."
 Became: option 1, widened: Outreach Prep checks current and historic Builder Deal Pipeline deals and suggests up to two real comparables per builder (deals that reached LOI Issued or later; matched on product, market, lot count and recency; source cited). The email sentence describes the similarity without naming the other builder, an amount or a rate (Strategist's tact default, from the sales-manager lens); the rep keeps or deletes it on their dashboard.
+
+## 2026-11-28 · The system writes each rep's sequence; reps edit via their dashboard; Ron grants permissions
+Said: "Yes let the system write sequences for each individual user.  The user will have their own dashboard (which this system will create) and Ron will approved permissioning to allow each user to adjust their own sequences"
+Prompted by: "Let the system write to HubSpot for sequences, enrollments and the Loop fields only? 1 yes, scoped to those three (recommended); 2 yes, Ryan approves each change; 3 no."
+Became: ground rule 2 in CLAUDE.md changed: agents write to HubSpot only for each rep's own Loop sequence (steps and messages from the rep's dashboard), enrolling that rep's Loop builders, and the Loop company fields the sequence reads; everything else stays on Ron's list. The system builds one dashboard per rep. Ron grants the HubSpot permissions; nothing is written before that. Strategist's reading: option 1 as scoped.
