@@ -1,65 +1,52 @@
-# When do we remove a builder because of a bank loan? (decision aid for Ryan)
+# Which loans take a builder off the list? (decision aid for Ryan, version 2)
 
-Nothing here is applied. Today's official list is unchanged. Rules stay at v2026-11-27.8 until you choose.
+Nothing here is applied. Today's official list is unchanged; rules stay at v2026-11-27.8 until you choose.
+Version 2 replaces the first draft, rebuilt on the four checks below after the CFO / banker / CEO / filings-officer read. Every loan was re-read in Elementix on 2026-11-28 (`loan-status-a/b/c.csv`).
 
-## The question
+## The four checks (asked of every loan found near a project)
 
-A builder comes off the Call List when we are sure its project already has a loan. Being wrong costs different amounts:
-
-| If we are wrong | What it costs |
-|---|---|
-| We **remove** a builder that still needs capital | The builder is never called. A lost deal we cannot see. |
-| We **keep** a builder that is already financed | One rep call, and the rep learns who the lender is. |
-
-Removing is the expensive mistake, so the bar to remove should be higher than the bar to keep.
-
-## Two dials
-
-**Dial 1: how sure are we the loan is on THIS project?** Four yes/no checks, each from a record we looked at:
-
-| Check | Yes means |
-|---|---|
-| A. Borrower | The loan is to this builder or its sister LLC |
-| B. Place | The loan sits on this project's own lots (address, street or site box) |
-| C. Timing | Recorded after the filing, and not the same-day cash land purchase |
-| D. Size | The amount fits the lots it covers (not a $20M ceiling repeated on every lot) |
-
-Checks passed: 4 = certain, 3 = probable, 2 or less = a lead for the rep, not proof.
-
-**Dial 2: how much of the project does it finance?** Share of the lots covered. Today's rule: 75% or more (your 2026-11-27 call: loans on a few lots are rep intel, "building one loan at a time").
-
-A builder is removed only when **both** dials pass. Everything else ranks with a flag.
-
-## Where the cutoff could sit
-
-| Option | Remove when | Today's effect |
+| Check | Question | Why |
 |---|---|---|
-| **1. Strict** | 4 of 4 checks and 75%+ of lots | Removes 3: GFO Home, Kinger, Brookline. Garman, McKee, Scott Lee, America Intownhomes return. |
-| **2. Middle (recommended)** | 3 or 4 of 4 checks and 75%+ of lots | Removes 4: GFO Home, Kinger, Brookline, Suwanee Preserve. Same four return as in option 1. |
-| **3. Loose (what ran today)** | any loan we judged project-level | Removed 9, including Garman, McKee, Scott Lee on 2 or 3 checks and 8% to 35% of lots. |
+| **A. Who** | Is the loan to this builder or its sister LLC? Which lender type: private money, bank, bank line? | Private money is a refinance prospect; a bank line is "ask about the line" (your 2026-11-27 call). |
+| **B. Where** | Does the record name this project's lots (address, lot, plat)? Or only sit inside the map box? | Box-only is weak; named lots are strong. |
+| **C. Still open** | Is there a satisfaction (repaid) on record? | A repaid loan is not financing. Elementix has no status field: "open" means "no satisfaction found". |
+| **D. What kind** | Per-house construction loan, lot or land loan, or bank line / master facility? | Only a construction loan finances the build, which is our product. |
 
-Options 1 and 2 differ on one row today (Suwanee Preserve). Both fix the three drops you were asked about.
+## The one decision: which loan kinds count as "financed"?
 
-## The rows that decide it
+A builder comes off the list when the loans that pass A, B and C are of a kind you count, AND they cover 75% or more of the lots (your existing rule). Everything else ranks with a flag telling the rep what we found.
 
-| Builder (market) | A | B | C | D | Checks | Lots covered | Removed today? | Option 1 | Option 2 |
-|---|---|---|---|---|---|---|---|---|---|
-| GFO Home (Austin) | yes | yes | yes | yes | 4 | 10 of 11 | yes | removed | removed |
-| Kinger (Charlotte) | yes | yes | yes | yes | 4 | 31 of 35 | yes | removed | removed |
-| Brookline (Charlotte) | yes | yes | yes | yes | 4 | whole tract (39) | yes | removed | removed |
-| Suwanee Preserve (Atlanta) | yes | yes | **no**: loan is 10 weeks before the plat | yes | 3 | 17 of 21 | no (Next up #1, unsure) | Next up #3, flagged | **removed** |
-| McKee (Raleigh) | yes | yes | yes | **no**: $20M repeats per lot | 3 | 7 of 20 | yes | rank #14, flagged | rank #14, flagged |
-| Garman (Raleigh) | yes | yes | **no**: filing-day loan | **no**: $20M repeats | 2 | 3 of 30 | yes | **rank #2**, flagged | **rank #2**, flagged |
-| Scott Lee (Raleigh) | yes | yes | **no**: land-purchase day | **no**: $2.7M vs a $560k lot | 2 | 1 of 12 | yes | Next up #13, flagged | Next up #12, flagged |
-| Homes by Dickerson (Raleigh) | yes | yes | yes | **no**: $40M on one lot | 3 | 1 of 10 | no (rank #12, unsure) | rank #13, flagged | rank #13, flagged |
-| America Intownhomes (Houston) | yes | yes | yes | not on record | 3 | 1 lot | yes | Next up #21 | Next up #20 |
+| Option | Counts as financed | Removes today |
+|---|---|---|
+| **1. Construction only (recommended)** | open per-house construction loans (and construction bundles) | Kinger only |
+| **2. Construction + lot loans** | the above plus open lot or land loans | Kinger, GFO Home, Suwanee Preserve |
+| **3. Any recorded loan (roughly what ran today)** | construction, lot, land and bank lines | Kinger, GFO, McKee, Garman, Scott Lee (plus America Intownhomes and Brookline, which sit outside today's ranked list) |
 
-Two more removed rows, BHD Homes and Hopper's 2022 York plat, are stale filings (outside 24 months) and sit at the bottom either way: no effect on today's list.
+Why option 1: a lot loan funds the land, not the house; a bank line is a talking point, not proof the project is funded. Removing a builder that still needs capital is the expensive mistake; keeping a financed one costs a call and teaches us the lender.
 
-## What I recommend and why
+## What we found, row by row
 
-**Option 2.** It removes only builders where we found the loan on the project, covering most of its lots. It follows your two earlier calls (*A loan match is a confidence, not binary*; *Per-lot loans are intel, not a drop*). The cost: Garman at #2 may turn out to be financed; the rep finds out in one call and reports the lender.
+| Builder (market) | A: who | B: where | C: open? | D: kind | Lots covered | Option 1 | Option 2 | Today |
+|---|---|---|---|---|---|---|---|---|
+| Kinger (Charlotte) | builder; private money (Lima One, Renovo, Builders Capital) + mortgage banker | named lots | 22 of 24 open | per-house construction + bundles | 31 of 35 | **removed** | removed | removed |
+| GFO Home (Austin) | builder; bank (Prosperity) | named, incl. site address | open (recorded 2026-10-16) | **lot loans** (bought the lots the same day) | 10 of 11 | **rank #2**, flagged | removed | removed |
+| Suwanee Preserve (Atlanta) | builder; lender type blank | named, 17 lots | $2.1M open (matures 2029); 4 construction loans repaid | **lot loan**, recorded before the plat | 17 of 21 | Next up #4, flagged | removed | Next up #1, flagged |
+| McKee (Raleigh) | builder; bank | named single lots | open | **bank line** ($20M repeated per lot) | 1 to 7 of 20 | Next up #3, flagged | Next up #2 | removed |
+| Garman (Raleigh) | builder; bank | named street, 3 lots | open | **unsure** ($20M on 3 lots: line or error) | 3 of 30 | **rank #3**, flagged | rank #2 | removed |
+| Scott Lee (Raleigh) | builder; bank | one address | open; 12-month term matured 2026-05-15, no satisfaction | land or lot loan (unsure) | 1 of 12 | Next up #23 | Next up #21 | removed |
+| Homes by Dickerson (Raleigh) | builder; bank (Regions) | one address, other street | open | **bank line** ($40M on 126 loans) | 1 of 10 | rank #14, flagged | rank #13 | rank #12, flagged |
+| Brookline (Charlotte), America Intownhomes (Houston) | builder; bank | named / box-only | open | bank line / land, unsure | 1 to 3 lots named | kept, flagged | kept, flagged | removed |
+
+Brookline (unverified stage) and America Intownhomes (stale) are outside today's ranked list, so they change nothing today. Hopper's 2022 York plat and BHD Homes are stale filings and were not re-read.
+
+## Caveats the checks surfaced
+
+- **Elementix has no loan-status field** and no maturity on most loans. "Open" means "no satisfaction recorded". Suwanee's four repaid HomeTrust loans show what a repaid loan looks like (satisfaction dates 2026-05 to 2026-09).
+- **A recorded $20M to $40M is a bank line**, not a loan sized to the lots. Dickerson shows the same $40M on 126 Regions loans in four counties.
+- **Where the box fails:** GFO's lots are geocoded 0.04 degrees from the site, Kinger's loans carry no coordinates, Dickerson's loan was found only by address. B should be judged by named lots, not the box.
+- **Scott Lee's loan is past its 12-month maturity with no repayment recorded:** a refinance conversation, per the banker.
+- Lender type is blank for Suwanee's $2.1M loan.
 
 ## Files
 
-Dry runs of options 1 and 2 on today's inputs: `dryruns/confidence-opt1/`, `dryruns/confidence-opt2/` (same format as `call-list.md`). Scores come from `decisions-loan.csv` reasons; where a check is judged (Garman's "ceiling", America's "size not on record") the reason text is there to read.
+Dry runs on today's inputs: `dryruns/confidence-option1/`, `dryruns/confidence-option2/` (same format as `call-list.md`; the dry runs do not carry the "bank line: ask about the line" flag text).

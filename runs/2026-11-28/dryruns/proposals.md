@@ -1,5 +1,7 @@
 # Rule proposals from the 2026-11-28 five-market run (for Ryan; nothing in `rules/` changed)
 
+**Update:** P1 and P2 are superseded by `confidence-framework.md` (version 2), which asks one question: which loan kinds count as financed.
+
 Rules version applied: 2026-11-27.8. Each item shows a dry run. One decision per message when this goes to Ryan; the order below is my order.
 
 ## P1. A "project-facility" drop needs evidence the amount fits the lots
