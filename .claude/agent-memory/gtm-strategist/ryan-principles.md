@@ -697,3 +697,8 @@ Became: urgency comes from the project, never from the relationship; warm only s
 Said: "Remove the 10% weight for the urgency score.  Ok.  What else can we kick off parallel at this point?  Show me the latest 1 pager for the reps.  Make the 1-pager have different tabes for each section"
 Prompted by: the Strategist's note that the urgency score still weighted "relationship" at 10% after Ryan said warm has no bearing on urgency.
 Became: relationship weight 0, the rest renormalized (rules/CHANGELOG.md, dry run no-relationship-weight). The rep one-pager is rebuilt with one tab per section.
+
+## 2026-11-28 · One rep dashboard template, not per-rep pages for Ryan; run the four parallel jobs
+Said: "I only want to see a template for all reps, not specific to Mike or Ben.  Run all 4"
+Prompted by: "Start the four parallel jobs (Mike's dashboard and the manager view, the HubSpot sequence writer, the ready-to-submit check, spec v10.1)?" and "What is Mike's Dashboard?"
+Became: the rep dashboard is one template (rep name and ids as parameters); the system creates each rep's copy from it; Ryan reviews the template only. The four jobs started: dashboard template + manager view, sequence writer, ready-to-submit check, spec v10.1.
