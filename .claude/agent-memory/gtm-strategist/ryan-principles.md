@@ -712,3 +712,15 @@ Became: Keenan's ask, in that order, ranked by Builder Deal Pipeline deals (any 
 Said: "Approval of the first allocation cannot be done until the cleanup.  There are a handful Of 1 time efforts which are a part of the launch and cleanup first.  Let me know when we're ready to start working on the cleanup"
 Prompted by: "Approve the first allocation? (warm with a project by relationship, Ben 17 / Mike 9, plus a rolling Rough of 15 each)".
 Became: no allocation until the cleanup and the one-time launch efforts are done. The Strategist tells Ryan when the system is ready to start the cleanup, then takes the cleanup decisions one at a time.
+
+## 2026-11-28 · Four standing principles: ownership, operating rules, who does the work, decisions without data
+Said: "No relationships needs to be "owned" unless there is a specific deal or project identified.  When and if a project is identified for a relationship that Chris used to have, we can tackle that one at a time.
+For operating rules that could use my input - i will need to have a side chat with you specific to all of them.
+Unless specifically clarified, don't assume any work is being done by one of our employees - assume you plan to do it all. Once determined you cannot, or need permission, I can help determine the path forward.
+Decisions without data can happen, but with a specific plan to follow up and validate.  I need to be the one to determine those decisions."
+Prompted by: the Strategist's four patterns (ownership; operating rules within limits; one weekly ask per outside person; defaults without data).
+Became:
+1. Ownership: a builder is owned by a rep only when a specific deal or project is identified; otherwise it sits in the pool. Chris's former relationships get an owner one at a time, when a project appears. (Supersedes the 90-day connection keep rule of 2026-11-27 for the cleanup; open deals still need an owner.)
+2. Operating rules that need Ryan's input are gathered into one list for a dedicated side chat; not asked piecemeal here.
+3. The Strategist plans to do all the work itself unless Ryan says an employee does it; it asks Ryan only when it cannot do something or needs permission.
+4. Decisions without data: allowed only with a specific follow-up and validation plan (metric, date, threshold), and Ryan makes them.

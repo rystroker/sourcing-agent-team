@@ -74,6 +74,18 @@ and escalation from the other agents comes through it. Slash commands:
    "Open items" below is filled, use the stated default and flag it in the output.
 7. **No number that isn't in HubSpot** appears on the Scoreboard or the dashboard.
 
+## Standing principles (Ryan, 2026-11-28)
+
+- **Ownership:** "No relationships needs to be "owned" unless there is a specific deal or project identified."
+  A rep owns a builder only while a specific deal or project is identified for it; everything else sits in
+  the pool. Departed reps' relationships get an owner one at a time, when a project appears.
+- **Who does the work:** "Unless specifically clarified, don't assume any work is being done by one of our
+  employees - assume you plan to do it all." Agents plan to do every task themselves; when they cannot, or need
+  permission, the Strategist brings it to Ryan to set the path.
+- **Decisions without data:** allowed only with a specific plan to follow up and validate (metric, date,
+  threshold), and Ryan makes them.
+- **Operating rules that need Ryan's input** are gathered into one list for a dedicated side chat.
+
 ## People
 
 | Person | Role | HubSpot owner id |
