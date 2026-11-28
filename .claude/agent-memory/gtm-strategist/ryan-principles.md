@@ -764,3 +764,8 @@ Became: Ron's checklist gains a required "HOLD reason" deal property (required o
 Said: "Only Hubler's deals go to Ben, the rest don't need an owner until there is a reason to address them (via a project) and decide"
 Prompted by: the full cleanup list being built (kept 18, Hubler's deals to Ben, lenders to Gavin, three owner fixes, type fixes, 1,924 back to the pool, 26 warm builders with a project noted as returning at the first allocation).
 Became: the cleanup assigns no new owner except Hubler's 9 deals (and each deal's company) to Ben. Builders without a deal, including the 26 warm builders with a project, sit in the pool with no owner until a project gives a reason to address them, decided one at a time. The lender moves and the three owner-mismatch fixes are held for Ryan's confirmation.
+
+## 2026-11-28 · Ryan can change owners; one test change made
+Said: "I think i'm able to change ownership via my HubSpot permisisons.  can you check?" then "1"
+Prompted by: "May I make one change as the test? (Stanley Martin deal owner, Chris to Ben)".
+Became: the test worked: the StanleyMartin_Darlington_ATL deal owner changed from Christopher Hubler to Ben Conte through Ryan's HubSpot access (read back and logged in runs/2026-11-28/hubspot-writes/log.md). Ryan's access can change deal owners, at least on a departed rep's deal. Ground rule 2 is unchanged until Ryan says otherwise: any further HubSpot write needs his yes.
