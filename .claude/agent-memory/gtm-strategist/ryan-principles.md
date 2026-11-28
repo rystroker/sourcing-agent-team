@@ -637,3 +637,8 @@ Became: improvements/ (README, log.csv, one inbox per agent). Any agent files id
 Said: "I want this list to have value and appeal, 25 new diamonds in the rough" then "Let's call it "The Rough" - Find your diamonds"
 Prompted by: name options for the finite group of 25 builders a rep works at once (Tranche, then Claim / Gems / The Rough / Strike / Finds).
 Became: "The Rough" is the user-facing name; tagline "Find your diamonds". It replaces "hand" and "tranche" on every rep- and manager-facing surface; code keeps hand_* names. Each builder's row should say why it is a diamond (filing recency, lots, no construction loan on record).
+
+## 2026-11-28 · The Loop explainer is final, so call logging is a rule; the one-pager becomes a gamified Rough
+Said: "You can approve the loop explainer process at final, but I want to work on the 1 pager visual.    The visual needs to show a pile of Diamonds in the Rough bucket, showing a status of those 25 prospects, gamifying the concept"
+Prompted by: "Approve the Loop explainer as final? (also makes call logging, dashboard row E, a rule)".
+Became: the explainer (https://claude.ai/artifact/P3kByiFnYRdfVLvrgdVuym) is live, draft banner removed; row E approved: every call logged in HubSpot with a disposition, the same day (IMP-005 adopted, check 2026-12-14). Next: the one-pager visual shows The Rough as a pile of 25 diamonds in the rough with each prospect's status, gamified; concept to Ryan before it is built.
