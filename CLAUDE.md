@@ -22,6 +22,12 @@ Capital Team by giving the sourcing reps, every morning, a current call list,
 current contacts and current briefs, and by giving the Sales Manager a scoreboard
 and a weekly dashboard of suggested changes.
 
+**Success (Ryan, 2026-11-28):** more builder projects that need capital reach the Capital Team and become
+Deals. Every rep surface has one job: "enable the rep to turn this outreach into a project that gets presented to
+capital." The score is outcomes (Project submissions, Capital Review, Deals); call logging and on-time plays are
+hygiene and the gate for more builders, never the score. The agents' own scorecard: the share of builders handed
+to reps that become Project submissions; if it is low, the list is wrong, not the rep.
+
 A builder needs a loan when:
 - **Finished lots (first priority):** the county recorded the final plat, so roads and
   utilities are in. The builder needs a construction loan now.

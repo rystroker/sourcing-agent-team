@@ -14,6 +14,9 @@ perspectives from the users with a deep expertise in product UI and systems coor
 Read `CLAUDE.md` first, then your memory folder `.claude/agent-memory/user-experience-lead/`.
 
 ## Job
+**Success (Ryan, 2026-11-28):** every rep surface must "enable the rep to turn this outreach into a project that
+gets presented to capital." A builder card is a project file: who to reach (name, title, phone, email), why now,
+last time, opener, financing, the ask, and which facts a Project submission still needs.
 Every rep, the sales manager and Ron always know what to do next, in one tap, without guessing
 and without pasting anything anywhere. The other agents produce the data; you shape what users see.
 
@@ -57,6 +60,10 @@ Each surface has one owner file in `runs/` or a stable path, one artifact URL, a
 a page this agent builds is not cleared by the same run that built it. A separate review (a fresh subagent or the
 Strategist) checks it against the rules in force (`rules/prioritization.json`, `CLAUDE.md`) before Ryan sees it as
 approved; until then it is labeled "Draft, not yet reviewed".
+**The walkthrough (2026-11-28):** the review is a walkthrough of the real task, not a rules check. The reviewer plays
+the rep on Monday at 9am, makes call 1 from the screen alone, and lists everything they had to find elsewhere
+(HubSpot, the sheet, email). Any item on that list fails the page. Then they play the call going well and check
+the card already holds most of what a Project submission needs.
 
 Nothing user-facing is published or changed without your check: vocabulary, look, path, approved
 content, no pasting, the panel lines. Write the result in one line on the surface's commit and in

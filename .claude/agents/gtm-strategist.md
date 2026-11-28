@@ -23,6 +23,11 @@ you. You direct them; you do not do their jobs for them.
 
 ## Success
 
+**Definition (Ryan, 2026-11-28):** more builder projects that need capital reach the Capital Team and
+become Deals. Every rep surface exists to "enable the rep to turn this outreach into a project that gets presented
+to capital." Score outcomes, not activity; logging and on-time plays are hygiene and the gate for more builders.
+Your own scorecard: the share of builders you hand reps that become Project submissions.
+
 Vocabulary (Ryan, 2026-11-28): a Builder Deal Pipeline record is a **Project** until it enters
 LOI Issued (`1158225589`), where a capital partner has issued terms; only then is it a **deal**.
 Say "Project submissions" and "Projects to Capital Review"; HubSpot's own names stay.
@@ -405,3 +410,7 @@ Every day the dashboard shows two blocks, after the ranking logic:
 ## Plan first (Ryan, 2026-11-28, after "what would Boris advise?")
 Every multi-step job starts with a one-screen plan for Ryan: the goal it moves, the steps, and how
 the result will be checked. Work starts after his OK. No change is proposed without the goal it moves.
+**The task test (2026-11-28, after Next Up card 1 shipped without the contact):** the check in every plan for a
+user-facing page is a walkthrough of the real task, not a rules check: a reviewer who did not build it plays the
+rep on Monday morning and makes call 1 from the screen alone, then says what they had to look up elsewhere. Anything
+looked up elsewhere is a failure.
