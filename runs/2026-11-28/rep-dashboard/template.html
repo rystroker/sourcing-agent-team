@@ -1,0 +1,494 @@
+<title><!--TITLE-->Rep dashboard (template)<!--/TITLE--></title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: banner, blue header band, six tabs (one screen each) in the same pattern as The Loop one-pager. One template for every rep; scripts/make_rep_dashboard.py fills the config block, title and banner. */
+:root{
+  --bg:#ffffff; --fg:#1c2733; --muted:#56657a; --line:#d8e2ee;
+  --brand:#004080; --brandtext:#004080; --accent:#0073E6; --onaccent:#ffffff; --soft:#eef5fd; --onbrand:#ffffff;
+  --draft-bg:#fff6d6; --draft-fg:#5a4500;
+  --call-bg:#004080; --call-fg:#ffffff;
+  --tok-bg:#fbefdc; --tok-fg:#8a4b12;
+  --ok:#14703f; --ok-bg:#e0f3e8; --warn:#8a4b12; --warn-bg:#fbefdc; --bad:#a3262a; --bad-bg:#fde8e8;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --brandtext:#80C0FF; --accent:#80C0FF; --onaccent:#0b1a2b; --soft:#16263a;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --call-bg:#80C0FF; --call-fg:#0f1722;
+  --tok-bg:#33271a; --tok-fg:#f0b873;
+  --ok:#7fd9a6; --ok-bg:#163423; --warn:#f0b873; --warn-bg:#33271a; --bad:#ff9a9d; --bad-bg:#3c1b1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --brandtext:#80C0FF; --accent:#80C0FF; --onaccent:#0b1a2b; --soft:#16263a;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --call-bg:#80C0FF; --call-fg:#0f1722;
+  --tok-bg:#33271a; --tok-fg:#f0b873;
+  --ok:#7fd9a6; --ok-bg:#163423; --warn:#f0b873; --warn-bg:#33271a; --bad:#ff9a9d; --bad-bg:#3c1b1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:400;font-size:16px;line-height:1.45}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 28px;display:grid;gap:18px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px;margin-top:14px}
+header{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:22px 20px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:600}
+header h1{font-size:34px;font-weight:700;line-height:1.05;margin:4px 0 6px}
+header p{margin:0;font-size:17px;font-weight:300;text-wrap:balance}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;border-bottom:2px solid var(--line);scrollbar-width:thin}
+.tab{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;color:var(--brandtext);background:var(--soft);border:2px solid transparent;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--call-bg);color:var(--call-fg)}
+.tab:focus-visible,.btn:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{display:grid;gap:14px;align-content:start;min-height:320px;min-width:0}
+.panel[hidden]{display:none!important}
+.panel>h2{margin:0;font-size:24px;line-height:1.1;font-weight:700;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:6px 0 0}
+p{margin:0}
+.muted{color:var(--muted);font-size:14px}
+.big{background:var(--soft);border-left:5px solid var(--accent);border-radius:8px;padding:14px 16px;display:grid;gap:6px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--draft-bg);color:var(--draft-fg);padding:2px 6px;border-radius:4px;vertical-align:2px}
+.sample{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--draft-bg);color:var(--draft-fg);padding:6px 10px;border-radius:6px;justify-self:start}
+.list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 12px;background:var(--soft);border-radius:8px;align-items:start}
+.row .main{min-width:0}
+.row .sub{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:3px 7px;background:var(--call-bg);color:var(--call-fg);white-space:nowrap}
+.pill.email{background:transparent;color:var(--brandtext);border:1px solid var(--accent)}
+.pill.over,.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.cb,.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.ctl{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.pill.warm{background:var(--warn-bg);color:var(--warn)}
+.hand{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:700px){.hand{grid-template-columns:1fr 1fr}}
+.h{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:3px;min-width:0;align-content:start}
+.h .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.h .top b{overflow-wrap:anywhere}
+.h .pills{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.h .sub{font-size:14px;color:var(--muted)}
+.h .why{font-size:14px}
+.h dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0 0;font-size:14px}
+.h dt{color:var(--muted)} .h dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n{font-size:20px;font-weight:700;white-space:nowrap}
+td .pill{margin-top:4px}
+details.msg{border:1px solid var(--line);border-radius:8px}
+details.msg>summary{cursor:pointer;padding:10px 12px;display:grid;grid-template-columns:1em 1fr;gap:0 8px;align-items:start;font-weight:700;list-style:none}
+.sm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-width:0}
+details.msg>summary::-webkit-details-marker{display:none}
+details.msg>summary::before{content:"+";color:var(--brandtext);font-weight:700;width:1em}
+details.msg[open]>summary::before{content:"\2212"}
+.st{font-size:12px;font-weight:600;border-radius:4px;padding:2px 7px}
+.st.live{background:var(--ok-bg);color:var(--ok)}
+.st.saved{background:var(--soft);color:var(--brandtext)}
+.st.edit{background:var(--warn-bg);color:var(--warn)}
+.msgbody{padding:0 12px 12px;display:grid;gap:8px}
+textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.5;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;resize:vertical;min-height:11em}
+textarea.short{min-height:6em}
+.toks{display:flex;flex-wrap:wrap;gap:4px;font-size:12px}
+.t{font-family:var(--mono);background:var(--tok-bg);color:var(--tok-fg);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.t.miss{background:var(--bad-bg);color:var(--bad)}
+.errs{font-size:14px;color:var(--bad);display:grid;gap:2px}
+.warns{font-size:14px;color:var(--warn);display:grid;gap:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-size:15px;font-weight:700;border-radius:8px;padding:9px 16px;border:2px solid var(--accent);background:var(--accent);color:var(--onaccent);cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--brandtext)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.fixed{background:var(--soft);border-radius:8px;padding:12px 14px}
+.fixed ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.fixed li::marker{color:var(--accent)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+@media (max-width:640px){.days{grid-template-columns:repeat(3,1fr)}}
+.day{background:var(--bg);border-radius:5px;padding:6px 4px;text-align:center;font-size:14px}
+.day b{display:block;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.comp{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:4px}
+.comp .src{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.links{display:grid;gap:10px}
+.links a{display:block;border:2px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:18px;font-weight:700;color:var(--brandtext);text-decoration:none}
+.links a small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.rule{font-weight:700;font-size:17px}
+@media (max-width:420px){header h1{font-size:28px}.panel>h2{font-size:22px}}
+</style>
+
+<div class="wrap">
+  <!--BANNER--><div class="draft" id="banner">Draft for Ryan: one template for every rep. Sample data. The rep's name, HubSpot owner id and data paths are filled in when a copy is made.</div><!--/BANNER-->
+
+  <header>
+    <div class="eyebrow" id="eyebrow">Sourcing</div>
+    <h1>Your morning</h1>
+    <p>Who to call or email today, your Rough, your Corral, and your own messages.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Today</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">My Rough</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">My Corral</button>
+    <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">My messages</button>
+    <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">How I'm doing</button>
+    <button class="tab" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">How the loop works</button>
+  </div>
+
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
+    <h2>Today</h2>
+    <div class="sample" id="today-sample">Sample data</div>
+    <div class="big"><p id="today-sum"></p></div>
+    <h3>Due today</h3>
+    <ul class="list" id="due"></ul>
+    <h3>Overdue</h3>
+    <ul class="list" id="over"></ul>
+    <h3>Callbacks due</h3>
+    <ul class="list" id="cbs"></ul>
+    <p class="muted" id="ctl-note">Control builders: work them the way you normally would, and log every touch.</p>
+  </section>
+
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden>
+    <h2>My Rough: find your diamonds</h2>
+    <div class="sample" id="hand-sample">Sample data</div>
+    <div class="big">
+      <p id="hand-sum"></p>
+      <p class="muted">Warm builders (we know them, and they have a project worth calling about) come first. Open slots refill tomorrow morning. Your Rough grows by 5 when, over the last 3 weeks, every call was logged and 90% of plays were on time.</p>
+    </div>
+    <div class="hand" id="handlist"></div>
+  </section>
+
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0" hidden>
+    <h2>My Corral</h2>
+    <div class="sample" id="corral-sample">Sample data</div>
+    <p>Builders you already know. Keep the relationship going. Separate from your Rough.</p>
+    <h3>Warm, with a project worth calling about</h3>
+    <ul class="list" id="corral-warm"></ul>
+    <h3>Your relationships</h3>
+    <ul class="list" id="corral-rel"></ul>
+  </section>
+
+  <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" tabindex="0" hidden>
+    <h2>My messages</h2>
+    <p>These start as the defaults. Edit the wording, keep the tokens, then Save. Nothing is ever sent for you: you read each one and send it from HubSpot.</p>
+    <p><b>Saved changes go into your HubSpot sequence the next morning (after Ron turns on permissions).</b></p>
+    <p class="muted" id="live-line"></p>
+    <div id="msgs" style="display:grid;gap:8px"></div>
+    <div class="btns">
+      <button class="btn" id="save" type="button">Save my messages</button>
+      <span id="savemsg" class="muted" role="status" aria-live="polite"></span>
+    </div>
+    <div class="fixed">
+      <b>Fixed for every rep</b>
+      <ul>
+        <li>The 6 steps and their days: call day 1, email 1 day 3, call day 6, email 2 day 8, call day 11, email 3 day 14.</li>
+        <li>The project and filing tokens stay in every email, so each touch names the builder's own filing.</li>
+        <li>The "$3Bn" tagline stays in Email 1 and appears nowhere else.</li>
+        <li>A comparable must be a real Avenue One deal. Never invent one. If there is no real match, delete that sentence.</li>
+        <li>No rate or term promises.</li>
+      </ul>
+      <div class="days" aria-label="Loop steps">
+        <div class="day"><b>Day 1</b>Call</div><div class="day"><b>Day 3</b>Email 1</div><div class="day"><b>Day 6</b>Call</div>
+        <div class="day"><b>Day 8</b>Email 2</div><div class="day"><b>Day 11</b>Call</div><div class="day"><b>Day 14</b>Email 3</div>
+      </div>
+    </div>
+    <h3>Comparable deals for your Rough</h3>
+    <div class="sample" id="comp-sample">Sample data</div>
+    <p class="muted" id="comp-empty">Suggested comparable deals appear here per builder.</p>
+    <div id="complist" style="display:grid;gap:10px"></div>
+  </section>
+
+  <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" tabindex="0" hidden>
+    <h2>How I'm doing</h2>
+    <div class="sample" id="stats-sample">Sample numbers</div>
+    <div class="tbl"><table>
+      <thead><tr><th>Measure</th><th>You</th><th>Compare</th></tr></thead>
+      <tbody id="stats"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel" id="p6" role="tabpanel" aria-labelledby="t6" tabindex="0" hidden>
+    <h2>How the loop works</h2>
+    <p>Six touches in 15 business days, at least 3 of them calls, every touch logged the same day. Days 15 to 20 are a reply window.</p>
+    <p class="rule">If it isn't logged, it didn't happen.</p>
+    <div class="links">
+      <a href="https://claude.ai/artifact/22z3hY2dA6NEjmNj8jDfwV" target="_blank" rel="noopener">The Loop: start here<small>The one-pager: your Rough, the 6 steps, the call, logging</small></a>
+      <a href="https://claude.ai/artifact/P3kByiFnYRdfVLvrgdVuym" target="_blank" rel="noopener">The details<small>The full Loop explainer</small></a>
+      <a href="https://claude.ai/artifact/79eJhp6utDWzT6EJMtpGZ7" target="_blank" rel="noopener">Every path<small>The map of every page</small></a>
+    </div>
+  </section>
+</div>
+
+<script>
+/* One config block per copy. scripts/make_rep_dashboard.py rewrites everything between the two markers; nothing else differs between reps. */
+/*REP_CONFIG*/
+const CONFIG = {"template":true,"repKey":"rep","repName":"[Rep name]","ownerId":"[owner id]","sampleData":true,"paths":{"messages":"messages/rep","live":"live/rep","today":"today/rep","hand":"hand/rep","comparables":"comparables/rep","corral":"corral/rep","stats":"stats/rep"}};
+/*END_REP_CONFIG*/
+
+const SAMPLE = {"hand":[{"builder":"Robuck Homes","project":"Gardenlight City Place Sec 2","type":"plan filed","lots":"51","metro":"Houston / Harris","days":54,"filed":"2026-10-05","arm":"loop","lastTouch":"2026-06-10","warm":true},{"builder":"McVaugh Custom Homes","project":"Royal Oaks Landing","type":"plat recorded","lots":"10","metro":"Houston / Harris","days":122,"filed":"2026-07-29","arm":"control","lastTouch":null,"warm":false},{"builder":"Stoneworks","project":"Walthall Manors","type":"plan filed","lots":"12","metro":"Houston / Harris","days":126,"filed":"2026-07-25","arm":"loop","lastTouch":"2026-11-16","warm":true},{"builder":"Hopper Communities","project":"Mountain Park Village","type":"plan filed","lots":"14","metro":"Charlotte / Mecklenburg","days":131,"filed":"2026-07-20","arm":"control","lastTouch":"2026-05-08","warm":false},{"builder":"Four Corners of Charlotte","project":"LONG CREEK","type":"plat recorded","lots":"53","metro":"Charlotte / Mecklenburg","days":108,"filed":"2026-08-12","arm":"loop","lastTouch":"2025-07-29","warm":false},{"builder":"City Choice Homes","project":"Tanglewood Manor","type":"plan filed","lots":"55","metro":"Houston / Harris","days":295,"filed":"2026-02-06","arm":"control","lastTouch":"2026-11-24","warm":true},{"builder":"Gracepoint Homes","project":"Kresston","type":"plat recorded","lots":"24","metro":"Houston / Montgomery","days":327,"filed":"2026-01-05","arm":"loop","lastTouch":"2026-04-01","warm":false},{"builder":"Homes by Christopher","project":"Stonecrest Meadows","type":"plat recorded","lots":"24","metro":"Charlotte / York","days":347,"filed":"2025-12-16","arm":"control","lastTouch":null,"warm":false},{"builder":"DSLD Homes","project":"Aldeana","type":"plat recorded","lots":"36","metro":"Houston / Brazoria","days":513,"filed":"2025-07-03","arm":"loop","lastTouch":"2026-10-28","warm":true},{"builder":"First America Homes","project":"Granger Pines","type":"plat recorded","lots":"50","metro":"Houston / Montgomery","days":436,"filed":"2025-09-18","arm":"control","lastTouch":"2026-04-02","warm":false},{"builder":"GARMAN HOMES LLC","project":"Tupelo Junction South Ph3","type":"plat recorded","lots":"30","metro":"Raleigh / Orange","days":130,"filed":"2026-07-21","arm":"loop","lastTouch":null,"warm":false},{"builder":"NEW HOME INC LLC","project":"Milton West","type":"plat recorded","lots":"24","metro":"Raleigh / Harnett","days":135,"filed":"2026-07-16","arm":"control","lastTouch":null,"warm":false},{"builder":"Risewell Homes","project":"Bluffview","type":"plat recorded","lots":"20","metro":"Austin / Williamson","days":297,"filed":"2026-02-04","arm":"loop","lastTouch":null,"warm":false},{"builder":"McKee Homes","project":"The Walk @ East Village Ph 4A,4B,4C","type":"plat recorded","lots":"20","metro":"Raleigh / Johnston","days":243,"filed":"2026-03-30","arm":"control","lastTouch":null,"warm":false},{"builder":"Copper Builders","project":"The Grove At Gordon St/Ph01-04","type":"plat recorded","lots":"46","metro":"Raleigh / Durham","days":572,"filed":"2025-05-05","arm":"loop","lastTouch":null,"warm":true}],"comps":[{"builder":"McVaugh Custom Homes","project":"Royal Oaks Landing","items":[{"sentence":"We recently got terms in front of a builder on a project similar to yours: a 6-lot finished-lot townhome project in Houston, terms issued this summer.","source":"HubSpot deal 64175211884, Builder Deal Pipeline, Clear to Close entered 2026-08-27 (pull: loi-deals-pull.tsv)","flags":"later lost (reached LOI Issued)"},{"sentence":"We recently got terms in front of a builder on a project similar to yours: a 4-lot finished-lot single-family project in Houston, terms issued in February.","source":"HubSpot deal 55389445700, Builder Deal Pipeline, Document Gathering entered 2026-02-04 (pull: loi-deals-pull.tsv)","flags":"later lost (reached LOI Issued); lot count from Unit Count"}]},{"builder":"Four Corners of Charlotte","project":"LONG CREEK","items":[{"sentence":"We recently got terms in front of a builder on a project similar to yours: a 91-lot finished-lot townhome project in Raleigh, terms issued this summer.","source":"HubSpot deal 61633480028, Builder Deal Pipeline, LOI Issued entered 2026-08-13 (pull: loi-deals-pull.tsv)","flags":"now on HOLD; lot count from Unit Count"},{"sentence":"We recently got terms in front of a builder on a project similar to yours: a 45-lot finished-lot townhome project in Charlotte, terms issued in fall 2025.","source":"HubSpot deal 44789052499, Builder Deal Pipeline, LOI Issued entered 2025-09-29 (pull: loi-deals-pull.tsv)","flags":"later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)"}]},{"builder":"Gracepoint Homes","project":"Kresston","items":[{"sentence":"We just structured a deal with a project similar to yours: a 37-lot finished-lot single-family project in Houston, terms issued this summer.","source":"HubSpot deal 63513982495, Builder Deal Pipeline, Funded - Closed entered 2026-08-19 (pull: loi-deals-pull.tsv)","flags":"lot count from Unit Count"},{"sentence":"We recently got terms in front of a builder on a project similar to yours: a 40-lot finished-lot single-family project in Houston, terms issued in fall 2025.","source":"HubSpot deal 44206847672, Builder Deal Pipeline, LOI Issued entered 2025-10-16 (pull: loi-deals-pull.tsv)","flags":"later lost (reached LOI Issued); lot count from Unit Count; older (>12 months)"}]}]};
+SAMPLE.corral = {warm:[
+  {builder:"Example Warm Builder A", project:"Example Project A", lifecycle:"4 - Engaged", lastReplyOrMeeting:"2026-10-14", why:"plat recorded 2026-09-02 (87 days ago), 32 lots"},
+  {builder:"Example Warm Builder B", project:"Example Project B", lifecycle:"6 - Customer", lastReplyOrMeeting:"2026-11-03", why:"plan filed 2026-10-12 (47 days ago), 24 lots"}],
+  relationships:[
+  {builder:"Example Relationship C", lifecycle:"4 - Engaged", lastReplyOrMeeting:"2026-08-20"},
+  {builder:"Example Relationship D", lifecycle:"5 - Pipeline", lastReplyOrMeeting:"2026-09-30"}]};
+SAMPLE.stats = {period:"this week", attempted:{n:9,of:15}, plays:{done:12,due:14,overdue:2},
+  engagement:{engaged:2,attempted:7,prior8Rate:24}, submissions:{n:3,prior8PerWeek:2},
+  capitalReview:{reached:6,of:8,window:"trailing 8 weeks"}, delivered4w:5, split:{rough:52,corral:36,other:12,target:55}};
+const KEYS = [
+  {k:"e1a", title:"Email 1A: finished lots (plat recorded)", when:"Day 3", short:false},
+  {k:"e1b", title:"Email 1B: land development (plan filed)", when:"Day 3", short:false},
+  {k:"e2", title:"Email 2", when:"Day 8", short:false},
+  {k:"e3", title:"Email 3", when:"Day 14", short:false},
+  {k:"vm", title:"Voicemail line", when:"After a call that reaches voicemail", short:true}
+];
+const SUBJ = {e1a:"{{company.project_name}}", e1b:"{{company.project_name}}", e2:"A note on {{company.project_name}}", e3:"Leaving the door open on {{company.project_name}}"};
+const CMP = "[Rep: one real Avenue One deal like theirs, and what's similar: lots, market, product. No real match? Delete this sentence.]";
+const DEFAULTS = {
+e1a:"Hi {{contact.firstname}},\n\nI noticed the {{company.filing_to_mention}} for {{company.project_name}}. Congrats. We just structured a deal with a project similar to yours: "+CMP+"\n\nAvenue One has originated over $3Bn of assets. We connect regional and local homebuilders directly with the institutional capital behind the lenders you know.\n\nWorth a quick call to compare notes on how you're funding the homes?\n\nThanks,\n{{sender.firstname}}",
+e1b:"Hi {{contact.firstname}},\n\nAs you develop {{company.project_name}}, we just structured a deal with a project similar to yours: "+CMP+"\n\nAvenue One has originated over $3Bn of assets. We connect regional and local homebuilders directly with the institutional capital behind the lenders you know.\n\nWorth a quick call to compare notes on how you're funding the roads, utilities and homes?\n\nThanks,\n{{sender.firstname}}",
+e2:"Hi {{contact.firstname}},\n\nI called again this week about {{company.project_name}}. With the {{company.filing_to_mention}}, I imagine the next few months are busy.\n\nIf it would help to talk through how the financing could come together, I'm glad to make that easy. Who on your side usually handles that conversation?\n\nThanks,\n{{sender.firstname}}",
+e3:"Hi {{contact.firstname}},\n\nI've reached out a few times about {{company.project_name}} and don't want to crowd your inbox, so this is my last note for now.\n\nIf financing for it ever comes up, I'd be glad to help. And if there's a better time, or a better person to talk to, just tell me and I'll work around you.\n\nAll the best with it,\n{{sender.firstname}}",
+vm:"Hi {{contact.firstname}}, it's {{sender.firstname}} from Avenue One, calling about {{company.project_name}}. I'll send a short note so you can reply whenever suits you. Thanks."
+};
+const REQUIRED = {e1a:["{{contact.firstname}}","{{company.project_name}}","{{company.filing_to_mention}}","{{sender.firstname}}"],
+  e1b:["{{contact.firstname}}","{{company.project_name}}","{{sender.firstname}}"],
+  e2:["{{contact.firstname}}","{{company.project_name}}","{{company.filing_to_mention}}","{{sender.firstname}}"],
+  e3:["{{contact.firstname}}","{{company.project_name}}","{{sender.firstname}}"],
+  vm:["{{contact.firstname}}","{{company.project_name}}","{{sender.firstname}}"]};
+const ALLTOK = ["{{contact.firstname}}","{{company.project_name}}","{{company.filing_to_mention}}","{{sender.firstname}}"];
+const ROUGH_SLOTS = 15;
+
+const st = {saved:{...DEFAULTS}, drafts:{...DEFAULTS}, live:{...DEFAULTS}, liveIsDefault:true, liveAsOf:null, db:null, rev:0, savedAt:null};
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isSample = doc => !doc || doc.sample !== false;
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+
+/* ---------- Today ---------- */
+function filingText(r){ return (r.type === "plat recorded" ? "plat recorded " : "plan filed ") + r.filed + " (" + r.days + " days ago)"; }
+function whyText(r){ if (r.why) return r.why; var p=[filingText(r)]; if(r.lots) p.push(r.lots+" lots"); if(r.noLoan===true) p.push("no construction loan on record"); return p.join(", "); }
+function isWarm(r){ return r.warm===true || /known builder/i.test(r.flag||""); }
+function renderToday(doc){
+  const sample = isSample(doc);
+  $("today-sample").hidden = !sample;
+  let due, over, cbs;
+  if (!sample){ due = doc.due||[]; over = doc.overdue||[]; cbs = doc.callbacks||[]; }
+  else {
+    due = SAMPLE.hand.filter(r=>r.arm==="loop").map(r=>({kind:"call", builder:r.builder, project:r.project, filing:filingText(r), step:"Step 1 of 6: Day 1 call"}));
+    over = [{kind:"email", builder:"Example Builder", project:"Example Project", filing:"plat recorded (example)", step:"Step 2 of 6: Day 3 email 1 (1A), 2 days late", example:true}];
+    cbs = [{builder:"Example Builder", project:"Example Project", note:"Said \"call me after the 15th\" (example)", due:"today", example:true}];
+  }
+  $("today-sum").innerHTML = "<b>" + plural(due.length,"play") + " due, " + over.length + " overdue, " + plural(cbs.length,"callback") + ".</b> Do the overdue ones first, then today's.";
+  fillList($("due"), due, false);
+  fillList($("over"), over, true);
+  const c = $("cbs"); c.innerHTML = "";
+  if (!cbs.length) c.innerHTML = '<li class="muted">No callbacks today.</li>';
+  cbs.forEach(x=>{ const li=document.createElement("li"); li.className="row";
+    li.innerHTML = '<span class="pill cb">Callback</span><div class="main"><b>'+esc(x.builder)+'</b> '+(x.example?'<span class="tag">Example</span>':'')+'<div class="sub">'+esc(x.project||"")+' · '+esc(x.note||"")+(x.due?' · '+esc(x.due):'')+'</div></div>'; c.appendChild(li); });
+}
+function fillList(ul, items, isOver){
+  ul.innerHTML = "";
+  if (!items.length){ ul.innerHTML = '<li class="muted">Nothing '+(isOver?"overdue":"due")+'.</li>'; return; }
+  items.forEach(x=>{ const li=document.createElement("li"); li.className="row";
+    li.innerHTML = '<span class="pill '+(isOver?"over":(x.kind==="email"?"email":""))+'">'+(isOver?"Overdue ":"")+esc(x.kind==="email"?"Email":"Call")+'</span>'+
+      '<div class="main"><b>'+esc(x.builder)+'</b> '+(x.example?'<span class="tag">Example</span>':'')+'<div class="sub">'+esc(x.project)+' · '+esc(x.filing)+'</div><div class="sub">'+esc(x.step)+'</div></div>'; ul.appendChild(li); });
+}
+
+/* ---------- My Rough ---------- */
+function renderHand(doc){
+  const sample = isSample(doc);
+  const rows0 = !sample ? (doc.rows||[]) : SAMPLE.hand;
+  const allowed = (!sample && doc.allowed) || ROUGH_SLOTS;
+  $("hand-sample").hidden = !sample;
+  const rows = rows0.map((r,i)=>({r,i})).sort((a,b)=>(isWarm(b.r)-isWarm(a.r))||(a.i-b.i)).map(x=>x.r);
+  const warmN = rows.filter(isWarm).length;
+  $("hand-sum").innerHTML = "<b>" + rows.length + " of " + allowed + " slots in use</b>" + (warmN ? ", " + warmN + " warm." : ".");
+  const box = $("handlist"); box.innerHTML = "";
+  rows.forEach((r,i)=>{
+    const el = document.createElement("div"); el.className="h";
+    const step = r.step || (r.arm==="loop" ? "Not started. Next: Day 1 call" : "Not started (Control)");
+    const last = r.lastTouch ? r.lastTouch + " (HubSpot)" : "not logged";
+    el.innerHTML = '<div class="top"><b>'+(i+1)+". "+esc(r.builder)+'</b><span class="pills">'+(isWarm(r)?'<span class="pill warm">Warm</span>':'')+'<span class="pill '+(r.arm==="loop"?"":"ctl")+'">'+(r.arm==="loop"?"Loop":"Control")+'</span></span></div>'+
+      '<div class="sub">'+esc(r.project)+' · '+esc(r.metro)+'</div>'+
+      '<div class="why"><b>Why it\'s a diamond:</b> '+esc(whyText(r))+'</div>'+
+      '<dl><dt>Day in loop</dt><dd>'+esc(r.day!=null?'Day '+r.day+' of 15':'Not started')+'</dd><dt>Step reached</dt><dd>'+esc(step)+'</dd><dt>Last touch</dt><dd>'+esc(last)+'</dd><dt>Outcome</dt><dd>'+esc(r.outcome||"none yet")+'</dd></dl>';
+    box.appendChild(el);
+  });
+  for(let i=rows.length;i<allowed;i++){ const el=document.createElement("div"); el.className="h"; el.innerHTML='<div class="top"><b>'+(i+1)+'. Open slot</b></div><div class="sub">A new builder arrives tomorrow morning.</div>'; box.appendChild(el); }
+}
+
+/* ---------- My Corral ---------- */
+function renderCorral(doc){
+  const sample = isSample(doc);
+  $("corral-sample").hidden = !sample;
+  const warm = !sample ? (doc.warm || doc.rows || []) : SAMPLE.corral.warm;
+  const rel = !sample ? (doc.relationships || []) : SAMPLE.corral.relationships;
+  const w = $("corral-warm"); w.innerHTML = "";
+  if (!warm.length) w.innerHTML = '<li class="muted">None right now.</li>';
+  warm.forEach(x=>{ const li=document.createElement("li"); li.className="row";
+    li.innerHTML = '<span class="pill warm">Warm</span><div class="main"><b>'+esc(x.builder)+'</b><div class="sub">'+esc(x.project||"")+(x.why?' · '+esc(x.why):'')+'</div><div class="sub">'+esc(x.lifecycle||"")+' · last reply or meeting: '+esc(x.lastReplyOrMeeting||"not on record")+'</div></div>'; w.appendChild(li); });
+  const r = $("corral-rel"); r.innerHTML = "";
+  if (!rel.length) r.innerHTML = '<li class="muted">Not loaded yet.</li>';
+  rel.forEach(x=>{ const li=document.createElement("li"); li.className="row";
+    li.innerHTML = '<span class="pill ctl">Known</span><div class="main"><b>'+esc(x.builder)+'</b><div class="sub">'+esc(x.lifecycle||"")+' · last reply or meeting: '+esc(x.lastReplyOrMeeting||"not on record")+'</div></div>'; r.appendChild(li); });
+}
+
+/* ---------- Comparables ---------- */
+function renderComps(doc){
+  const sample = isSample(doc);
+  const rows = !sample ? doc.rows : SAMPLE.comps;
+  $("comp-sample").hidden = !sample;
+  $("comp-empty").hidden = !!(rows && rows.length);
+  const box = $("complist"); box.innerHTML = "";
+  (rows||[]).forEach(r=>{
+    const el = document.createElement("div"); el.className="comp";
+    let h = '<b>'+esc(r.builder)+'</b><div class="muted">'+esc(r.project)+'</div>';
+    if (!r.items.length) h += '<div class="muted">No real match. Delete the comparable sentence in Email 1.</div>';
+    r.items.forEach(i=>{ h += '<div>'+esc(i.sentence)+'</div><div class="src">'+esc(i.source)+(i.flags?' · '+esc(i.flags):'')+'</div>'; });
+    el.innerHTML = h; box.appendChild(el);
+  });
+}
+
+/* ---------- How I'm doing ---------- */
+function pct(a,b){ return b>0 ? Math.round(100*a/b) : null; }
+function renderStats(doc){
+  const sample = isSample(doc);
+  $("stats-sample").hidden = !sample;
+  const s = sample ? SAMPLE.stats : doc;
+  const NR = "not on record";
+  const rows = [];
+  rows.push(["Attempted", s.attempted ? s.attempted.n+" of "+s.attempted.of : NR, "builders in your Rough"]);
+  rows.push(["Attempts vs due", s.plays ? s.plays.done+" of "+s.plays.due : NR, "plays done that were due"]);
+  const er = s.engagement ? (s.engagement.rate!=null ? s.engagement.rate : pct(s.engagement.engaged, s.engagement.attempted)) : null;
+  let erPill = "";
+  if (er!=null) erPill = er>=40 ? '<br><span class="pill ok">Gold standard</span>' : er>=33 ? '<br><span class="pill ok">Meets expectation</span>' : '<br><span class="pill warn">Below expectation</span>';
+  rows.push(["Engagement rate", er!=null ? er+"%"+erPill : NR, "33% expectation<br>40% gold standard<br>Your prior 8 weeks: "+(s.engagement && s.engagement.prior8Rate!=null ? s.engagement.prior8Rate+"%" : NR)]);
+  rows.push(["Project submissions", s.submissions ? String(s.submissions.n) : NR, (s.period||"this period")+"<br>Your prior 8 weeks: "+(s.submissions && s.submissions.prior8PerWeek!=null ? s.submissions.prior8PerWeek+" a week" : NR)]);
+  const cr = s.capitalReview ? pct(s.capitalReview.reached, s.capitalReview.of) : null;
+  rows.push(["Submission to Capital Review", cr!=null ? cr+"%"+(cr>80?'<br><span class="pill ok">Above goal</span>':'<br><span class="pill warn">Below goal</span>') : NR, "80% goal"+(s.capitalReview ? "<br>"+s.capitalReview.reached+" of "+s.capitalReview.of+" Project submissions, "+esc(s.capitalReview.window||"") : "")]);
+  rows.push(["Projects delivered", s.delivered4w!=null ? String(s.delivered4w) : NR, "to the Capital Team, trailing 4 weeks"]);
+  const sp = s.split;
+  rows.push(["Rough vs Corral time", sp && sp.rough!=null ? "Rough "+sp.rough+"%<br>Corral "+sp.corral+"%" : NR, sp ? "Target: "+sp.target+"% on the Rough<br>Other activity: "+(sp.other!=null?sp.other+"%":NR) : "Target: not on record"]);
+  $("stats").innerHTML = rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="n">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join("");
+}
+
+/* ---------- Messages ---------- */
+function tokensIn(t){ return ALLTOK.filter(k=>t.includes(k)); }
+function check(k, t){
+  const errs=[], warns=[];
+  REQUIRED[k].forEach(x=>{ if(!t.includes(x)) errs.push("Missing "+x); });
+  if ((k==="e1a"||k==="e1b") && !t.includes("$3Bn")) errs.push("Email 1 must keep the $3Bn line.");
+  if (k!=="e1a" && k!=="e1b" && t.includes("$3Bn")) errs.push("The $3Bn line belongs in Email 1 only.");
+  if (/\b\d+(\.\d+)?\s?%|\brates?\b|\bAPR\b|\bpoints\b/i.test(t)) warns.push("This looks like it mentions a rate or term. No rate or term promises.");
+  if ((k==="e1a"||k==="e1b") && t.includes("[Rep:")) warns.push("Fill in a real comparable, or delete the bracketed sentence, before you send.");
+  return {errs,warns};
+}
+function status(k){
+  if (st.drafts[k] !== st.saved[k]) return ["edit","Unsaved edits"];
+  if (st.saved[k] !== st.live[k]) return ["saved","Saved, goes live tomorrow morning"];
+  return ["live", st.liveIsDefault ? "Live: the default" : "Live"];
+}
+function buildMsgs(){
+  const box = $("msgs"); box.innerHTML = "";
+  KEYS.forEach((m,i)=>{
+    const d = document.createElement("details"); d.className="msg"; if(i===0) d.open = true; d.id="m-"+m.k;
+    d.innerHTML = '<summary><span class="sm"><span>'+esc(m.title)+'</span><span class="muted" style="font-weight:400">'+esc(m.when)+'</span><span class="st" id="st-'+m.k+'"></span></span></summary>'+
+      '<div class="msgbody">'+(SUBJ[m.k]?'<div class="muted">Subject: <span class="t">'+esc(SUBJ[m.k])+'</span></div>':'')+
+      '<textarea id="ta-'+m.k+'" class="'+(m.short?'short':'')+'" spellcheck="true" aria-label="'+esc(m.title)+'"></textarea>'+
+      '<div class="toks" id="tk-'+m.k+'"></div><div class="errs" id="er-'+m.k+'"></div><div class="warns" id="wr-'+m.k+'"></div>'+
+      '<div class="btns"><button type="button" class="btn ghost" id="rs-'+m.k+'">Reset to default</button></div></div>';
+    box.appendChild(d);
+    const ta = d.querySelector("textarea"); ta.value = st.drafts[m.k];
+    ta.addEventListener("input", ()=>{ st.drafts[m.k]=ta.value; refresh(); });
+    d.querySelector("#rs-"+m.k).addEventListener("click", ()=>{ st.drafts[m.k]=DEFAULTS[m.k]; ta.value=DEFAULTS[m.k]; refresh(); });
+  });
+  refresh();
+}
+function refresh(){
+  let bad=false, anyDirty=false;
+  KEYS.forEach(m=>{
+    const t = st.drafts[m.k], c = check(m.k,t);
+    if (c.errs.length) bad = true;
+    if (t !== st.saved[m.k]) anyDirty = true;
+    const [cls,txt] = status(m.k); const s=$("st-"+m.k); s.className="st "+cls; s.textContent=txt;
+    const present = tokensIn(t);
+    $("tk-"+m.k).innerHTML = REQUIRED[m.k].map(x=>'<span class="t'+(present.includes(x)?'':' miss')+'">'+esc(x)+'</span>').join("");
+    $("er-"+m.k).innerHTML = c.errs.map(e=>'<div>'+esc(e)+'</div>').join("");
+    $("wr-"+m.k).innerHTML = c.warns.map(e=>'<div>'+esc(e)+'</div>').join("");
+  });
+  const b=$("save"); b.disabled = CONFIG.template || !st.db || bad || !anyDirty;
+  if (CONFIG.template) $("savemsg").textContent = "Template: saving is off. A copy made for a rep saves to its own messages.";
+  else if (!st.db) $("savemsg").textContent = "Saving is not available in this view.";
+  else if (bad) $("savemsg").textContent = "Fix the red items to save.";
+  else if (!anyDirty && !st.justSaved) $("savemsg").textContent = st.savedAt ? "Last saved "+new Date(st.savedAt).toLocaleString() : "No changes yet.";
+}
+function liveLine(){
+  $("live-line").textContent = st.liveIsDefault
+    ? "Live in your HubSpot sequence: the defaults. Nothing from this page is in HubSpot yet."
+    : "Live in your HubSpot sequence as of " + (st.liveAsOf ? new Date(st.liveAsOf).toLocaleString() : "the last morning run") + ".";
+}
+async function save(){
+  if (CONFIG.template || !st.db) return;
+  const b=$("save"); b.disabled=true; $("savemsg").textContent="Saving...";
+  try{
+    const texts = {...st.drafts};
+    const now = new Date().toISOString();
+    await st.db.doc(CONFIG.paths.messages).set({rep:CONFIG.repName, ownerId:CONFIG.ownerId, texts, savedAt:now, rev:(st.rev||0)+1});
+    st.saved = texts; st.savedAt = now; st.rev=(st.rev||0)+1; st.justSaved=true;
+    $("savemsg").textContent = "Saved. It goes into your HubSpot sequence tomorrow morning.";
+  }catch(e){ $("savemsg").textContent = "Could not save ("+(e && e.code ? e.code : "error")+"). Your edits are still here. Try again."; }
+  refresh();
+}
+
+/* ---------- Tabs ---------- */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(i,focus){
+    tabs.forEach(function(t,j){
+      var on=i===j;
+      t.setAttribute('aria-selected',on?'true':'false');
+      t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)tabs[i].focus();
+    try{localStorage.setItem('repDashTab',String(i))}catch(e){}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i,false)});
+    t.addEventListener('keydown',function(e){
+      var n=i;
+      if(e.key==='ArrowRight')n=(i+1)%tabs.length;
+      else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;
+      else if(e.key==='Home')n=0;
+      else if(e.key==='End')n=tabs.length-1;
+      else return;
+      e.preventDefault();show(n,true);
+    });
+  });
+  try{var s=parseInt(localStorage.getItem('repDashTab'),10);if(s>=0&&s<tabs.length)show(s,false)}catch(e){}
+})();
+
+/* ---------- Boot ---------- */
+$("eyebrow").textContent = CONFIG.repName + " · Sourcing";
+renderToday(null); renderHand(null); renderCorral(null); renderComps(null); renderStats(null); buildMsgs(); liveLine();
+$("save").addEventListener("click", save);
+(async function(){
+  if (CONFIG.template) return;
+  let db=null;
+  try{ db = await (window.claude && window.claude.use ? window.claude.use("db") : null); }catch(e){ db=null; }
+  if (!db){ refresh(); return; }
+  st.db = db; refresh();
+  const sub = (path, fn)=>{ try{ db.doc(path).onSnapshot(s=>{ fn(s.exists ? s.data() : null); }, ()=>{}); }catch(e){} };
+  sub(CONFIG.paths.messages, d=>{
+    if (!d || !d.texts) return;
+    const clean = {...st.saved};
+    KEYS.forEach(m=>{ if (typeof d.texts[m.k]==="string") clean[m.k]=d.texts[m.k]; });
+    KEYS.forEach(m=>{ if (st.drafts[m.k]===st.saved[m.k]) { st.drafts[m.k]=clean[m.k]; const ta=$("ta-"+m.k); if(ta) ta.value=clean[m.k]; } });
+    st.saved = clean; st.rev = d.rev||0; st.savedAt = d.savedAt||null; refresh();
+  });
+  sub(CONFIG.paths.live, d=>{
+    if (d && d.texts){ const l={...DEFAULTS}; KEYS.forEach(m=>{ if(typeof d.texts[m.k]==="string") l[m.k]=d.texts[m.k]; }); st.live=l; st.liveIsDefault=false; st.liveAsOf=d.asOf||null; }
+    else { st.live={...DEFAULTS}; st.liveIsDefault=true; }
+    liveLine(); refresh();
+  });
+  sub(CONFIG.paths.today, renderToday);
+  sub(CONFIG.paths.hand, renderHand);
+  sub(CONFIG.paths.comparables, renderComps);
+  sub(CONFIG.paths.corral, renderCorral);
+  sub(CONFIG.paths.stats, renderStats);
+})();
+</script>

@@ -27,10 +27,11 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
 4. Dashboard: add "Assumptions in force" (`rules/assumptions.md`, revisit dates passed marked "due") and "Rough status per
    rep" (paste `rough-status.md`, plus `time-split.md`).
 5. Last step, only when `rough-approved.json` exists: for each rep dashboard listed in
-   `.claude/agent-memory/user-experience-lead/surfaces.md`, `ArtifactData` `get` each of today / hand / comparables / corral
+   `.claude/agent-memory/user-experience-lead/surfaces.md`, `ArtifactData` `get` each of today / hand / comparables / corral (and stats, when the feed writes it)
    for the rep to read its `version`, then one `batch` with a `set` write per file (`file_path` =
    the feed file, collection = file name, doc_id = rep tag, `if_version` pinned when the doc exists). Never write `messages/`
-   or `live/`. If the approval file is missing, skip the push and say on Ryan's note: "Rep dashboards not updated: allocation not approved."
+   or `live/`. A rep's page is a copy of the one template made by `scripts/make_rep_dashboard.py` (see
+   `runs/2026-11-28/rep-dashboard/README.md`); the manager view reads `team/summary` in its own database (not yet wired). If the approval file is missing, skip the push and say on Ryan's note: "Rep dashboards not updated: allocation not approved."
 
 Notes from Ryan for this run (may be empty): $ARGUMENTS
 

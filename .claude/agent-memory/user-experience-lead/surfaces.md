@@ -6,7 +6,9 @@
 | The Loop (explainer) | reps | https://claude.ai/artifact/P3kByiFnYRdfVLvrgdVuym | runs/2026-11-28/loop-page.html | live: approved final by Ryan 2026-11-28 |
 | The Loop: every path (the map, the index) | reps | https://claude.ai/artifact/79eJhp6utDWzT6EJMtpGZ7 | runs/2026-11-28/loop-map.html | draft for Ryan |
 | Loop emails (defaults) | reps | https://claude.ai/artifact/5cTTpHWve51cP6koESj4Aq | runs/2026-11-28/loop-email-templates.html | draft for Ryan |
-| Ben's dashboard | Ben | https://claude.ai/artifact/SQNJN6FwPUVT3wrmFFJAsH | runs/2026-11-28/rep-dashboard/ben.html | draft, sample data (My Rough, Why it's a diamond) |
+| Rep dashboard (template), one for every rep | Ryan (template); every rep via copies | https://claude.ai/artifact/44SpXJ7DrC427UbHXQFa7T | runs/2026-11-28/rep-dashboard/template.html; copies by scripts/make_rep_dashboard.py | draft for Ryan, sample data; no per-rep copy published |
+| Sales manager view | Ryan only | https://claude.ai/artifact/2WgE3u5Ni3nDKRTVrwhn67 | runs/2026-11-28/rep-dashboard/manager.html | draft for Ryan, sample data |
+| Ben's dashboard (earlier draft) | Ben | https://claude.ai/artifact/SQNJN6FwPUVT3wrmFFJAsH | runs/2026-11-28/rep-dashboard/ben.html | draft, sample data; left as is, regenerated from the template when the first Rough is approved |
 | Comparable deals: dry run | Ryan | https://claude.ai/artifact/AHh4V5oRLa15epZxUqVVeD | runs/2026-11-28/comparables/comparables.html | review |
 | Ron's Implementation Checklist | Ron | https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA | runs/2026-11-28/loop-sequence-build-sheet.html | draft for Ryan |
 
@@ -41,3 +43,14 @@ Check: vocabulary pass; look unchanged; 390 and 1100px, light and dark, every ta
 | Sales manager | Pass: How you're doing shows goals (33%, 40%, 80%) beside each number; values are sample. |
 | Admin (Ron) | Pass: nothing to paste. |
 | Systems coordination | Flag: How you're doing needs the daily run to write attempted, on-time, engagement, submissions, Capital Review and delivered per rep; "last 3 weeks" wording (Ryan) replaces "15 business days" on this page only, reconcile on the explainer and map. |
+
+## Gate check 2026-11-28: one rep dashboard template and the sales manager view (Ryan: "I only want to see a template for all reps")
+Changed: new template (tabs Today, My Rough, My Corral, My messages, How I'm doing, How the loop works; same tab pattern and look as the one-pager), new generator scripts/make_rep_dashboard.py (config block, title, banner only), new manager view (reps are columns from team/summary, Team column, Rough status, numbers, Rough vs Corral time, links). README rewritten. db rules identical to Ben's (root admin write, messages interact); template has saving off.
+Check: vocabulary pass (Rough, Corral, attempt, Project submissions; no hand/tranche); look pass; 390 and 1100px, light and dark, every tab, no overflow, no page errors; sample labeled, rep shown as [Rep name]; no pasting; no data written; no screenshots committed.
+| Voice | Line |
+|---|---|
+| New rep | Pass: Today opens with one count line (due, overdue, callbacks) and does overdue first. |
+| Seasoned rep | Pass: same messages editor, comparables moved under it, one tap per section. |
+| Sales manager | Pass: Who is behind first, team totals beside every rep; goals 33/40/80 shown with each number. |
+| Admin (Ron) | Pass: copies are generated, nothing to paste. |
+| Systems coordination | Flag: stats/<rep> and team/summary are not produced yet (feed has no stats writer); corral relationships not produced; "last 3 weeks" growth wording on the Rough tab matches the one-pager, explainer still says 15 business days. db rule `messages` is interact for any messages/* doc; safe because each copy is its own private artifact. |

@@ -1,0 +1,245 @@
+<title>Sales manager view</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: banner, blue header band, five tabs. Reps are columns generated from one rep list, plus a Team column. Same look as the rep dashboard template. */
+:root{
+  --bg:#ffffff; --fg:#1c2733; --muted:#56657a; --line:#d8e2ee;
+  --brand:#004080; --brandtext:#004080; --accent:#0073E6; --onaccent:#ffffff; --soft:#eef5fd; --onbrand:#ffffff;
+  --draft-bg:#fff6d6; --draft-fg:#5a4500; --call-bg:#004080; --call-fg:#ffffff;
+  --ok:#14703f; --ok-bg:#e0f3e8; --warn:#8a4b12; --warn-bg:#fbefdc; --bad:#a3262a; --bad-bg:#fde8e8;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --brandtext:#80C0FF; --accent:#80C0FF; --onaccent:#0b1a2b; --soft:#16263a;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --call-bg:#80C0FF; --call-fg:#0f1722;
+  --ok:#7fd9a6; --ok-bg:#163423; --warn:#f0b873; --warn-bg:#33271a; --bad:#ff9a9d; --bad-bg:#3c1b1d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --brandtext:#80C0FF; --accent:#80C0FF; --onaccent:#0b1a2b; --soft:#16263a;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --call-bg:#80C0FF; --call-fg:#0f1722;
+  --ok:#7fd9a6; --ok-bg:#163423; --warn:#f0b873; --warn-bg:#33271a; --bad:#ff9a9d; --bad-bg:#3c1b1d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:400;font-size:16px;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 28px;display:grid;gap:18px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;font-weight:700;padding:8px 12px;border-radius:6px;margin-top:14px}
+header{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:22px 20px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:600}
+header h1{font-size:34px;font-weight:700;line-height:1.05;margin:4px 0 6px}
+header p{margin:0;font-size:17px;font-weight:300;text-wrap:balance}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;border-bottom:2px solid var(--line);scrollbar-width:thin}
+.tab{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;color:var(--brandtext);background:var(--soft);border:2px solid transparent;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--call-bg);color:var(--call-fg)}
+.tab:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{display:grid;gap:14px;align-content:start;min-height:300px;min-width:0}
+.panel[hidden]{display:none!important}
+.panel>h2{margin:0;font-size:24px;line-height:1.1;font-weight:700;text-wrap:balance}
+h3{font-size:16px;font-weight:700;margin:6px 0 0}
+p{margin:0}
+.muted{color:var(--muted);font-size:14px}
+.sample{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--draft-bg);color:var(--draft-fg);padding:6px 10px;border-radius:6px;justify-self:start}
+.big{background:var(--soft);border-left:5px solid var(--accent);border-radius:8px;padding:14px 16px;display:grid;gap:6px}
+.list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 12px;background:var(--soft);border-radius:8px;align-items:start}
+.row .main{min-width:0}
+.row .sub{font-size:14px;color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:3px 7px;background:var(--call-bg);color:var(--call-fg);white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;min-width:120px}
+th:first-child,td:first-child{min-width:150px;position:sticky;left:0;background:var(--bg)}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+th.team,td.team{background:var(--soft)}
+td.n{font-size:19px;font-weight:700;white-space:nowrap}
+td.n small{display:block;font-size:13px;font-weight:400;color:var(--muted);white-space:normal}
+td .pill{margin-top:4px}
+.links{display:grid;gap:10px}
+.links a,.links .off{display:block;border:2px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:18px;font-weight:700;color:var(--brandtext);text-decoration:none}
+.links .off{border-color:var(--line);color:var(--muted)}
+.links small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+@media (max-width:420px){header h1{font-size:28px}.panel>h2{font-size:22px}}
+</style>
+
+<div class="wrap">
+  <div class="draft">Draft for Ryan. For Ryan only. Sample data until the morning run writes the team summary.</div>
+
+  <header>
+    <div class="eyebrow">Sales manager view</div>
+    <h1>The team this morning</h1>
+    <p>Who is behind, where the Rough stands, and the numbers, rep by rep.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Who is behind</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">The Rough</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">The numbers</button>
+    <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Rough vs Corral</button>
+    <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Rep dashboards</button>
+  </div>
+
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
+    <h2>Who is behind</h2>
+    <div class="sample" id="s1">Sample data</div>
+    <div class="big"><p id="behind-sum"></p></div>
+    <ul class="list" id="behind"></ul>
+  </section>
+
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden>
+    <h2>The Rough, rep by rep</h2>
+    <div class="sample" id="s2">Sample data</div>
+    <div class="tbl"><table id="tbl-rough"></table></div>
+    <p class="muted">A slot a rep vacates today is refilled tomorrow morning. The growth check looks at the last 15 business days: every call logged, 90% of plays on time.</p>
+  </section>
+
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0" hidden>
+    <h2>The numbers</h2>
+    <div class="sample" id="s3">Sample numbers</div>
+    <div class="tbl"><table id="tbl-stats"></table></div>
+    <p class="muted">Team column: totals, with rates worked out from the team totals. Goals: engagement 33% expected, 40% gold standard; Capital Review above 80%.</p>
+  </section>
+
+  <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" tabindex="0" hidden>
+    <h2>Rough vs Corral time</h2>
+    <div class="sample" id="s4">Sample numbers</div>
+    <div class="tbl"><table id="tbl-split"></table></div>
+    <p class="muted">Share of each rep's logged calls and emails over the last 5 business days. Target for the Rough is the prospecting share in the assumptions register (55% now, 65% from 2027-04-01, 75% from 2027-07-01).</p>
+  </section>
+
+  <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" tabindex="0" hidden>
+    <h2>Rep dashboards</h2>
+    <div class="links" id="links"></div>
+  </section>
+</div>
+
+<script>
+/* The rep list is data. The morning run writes team/summary; until then this sample (rep names are placeholders). */
+const CONFIG = {"summaryPath":"team/summary","goals":{"engagement":33,"gold":40,"capitalReview":80,"onTime":90}};
+const SAMPLE_TEAM = {sample:true, date:"2026-11-30", reps:[
+ {key:"rep_a", name:"[Rep A]", url:null,
+  rough:{used:15, allowed:15, refilledToday:1, leftToday:1, growth:{verdict:"not yet checked: Rough under 15 business days old", callsLogged:null, onTime:null}},
+  stats:{period:"this week", attempted:{n:9,of:15}, plays:{done:12,due:14,overdue:2}, engagement:{engaged:2,attempted:7,prior8Rate:24}, submissions:{n:3,prior8PerWeek:2}, capitalReview:{reached:6,of:8}, delivered4w:5, split:{rough:52,corral:36,other:12,target:55}}},
+ {key:"rep_b", name:"[Rep B]", url:null,
+  rough:{used:14, allowed:15, refilledToday:0, leftToday:1, growth:{verdict:"not yet checked: Rough under 15 business days old", callsLogged:null, onTime:null}},
+  stats:{period:"this week", attempted:{n:6,of:14}, plays:{done:8,due:13,overdue:5}, engagement:{engaged:1,attempted:5,prior8Rate:20}, submissions:{n:1,prior8PerWeek:2}, capitalReview:{reached:5,of:8}, delivered4w:3, split:{rough:41,corral:44,other:15,target:55}}},
+ {key:"rep_c", name:"[Rep C]", url:null,
+  rough:{used:20, allowed:20, refilledToday:2, leftToday:2, growth:{verdict:"earned: +5 slots", callsLogged:{n:18,of:18}, onTime:{n:34,of:36}}},
+  stats:{period:"this week", attempted:{n:19,of:20}, plays:{done:26,due:26,overdue:0}, engagement:{engaged:7,attempted:18,prior8Rate:36}, submissions:{n:4,prior8PerWeek:3}, capitalReview:{reached:7,of:8}, delivered4w:9, split:{rough:58,corral:33,other:9,target:55}}}
+]};
+let TEAM = SAMPLE_TEAM;
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NR = "not on record";
+const pct = (a,b) => b>0 ? Math.round(100*a/b) : null;
+const sum = (xs,f) => xs.reduce((t,x)=>t+(f(x)||0),0);
+const G = CONFIG.goals;
+
+function table(el, firstHead, rows, reps, withTeam){
+  let h = '<thead><tr><th>'+esc(firstHead)+'</th>'+reps.map(r=>'<th>'+esc(r.name)+'</th>').join('')+(withTeam?'<th class="team">Team</th>':'')+'</tr></thead><tbody>';
+  rows.forEach(row=>{
+    h += '<tr><td>'+esc(row.label)+'</td>'+row.cells.map(c=>'<td class="n">'+c+'</td>').join('')+(withTeam?'<td class="n team">'+(row.team==null?'':row.team)+'</td>':'')+'</tr>';
+  });
+  el.innerHTML = h + '</tbody>';
+}
+const cell = (main, small) => esc(main)+(small?'<small>'+small+'</small>':'');
+const rate = s => s.engagement ? pct(s.engagement.engaged, s.engagement.attempted) : null;
+const crRate = s => s.capitalReview ? pct(s.capitalReview.reached, s.capitalReview.of) : null;
+function engPill(v){ return v==null ? '' : v>=G.gold ? '<br><span class="pill ok">Gold standard</span>' : v>=G.engagement ? '<br><span class="pill ok">Meets expectation</span>' : '<br><span class="pill warn">Below expectation</span>'; }
+function crPill(v){ return v==null ? '' : v>G.capitalReview ? '<br><span class="pill ok">Above goal</span>' : '<br><span class="pill warn">Below goal</span>'; }
+
+function render(){
+  const reps = TEAM.reps || [];
+  const sample = TEAM.sample !== false;
+  ["s1","s2","s3","s4"].forEach(id=>$(id).hidden = !sample);
+  /* Who is behind */
+  const flags = reps.map(r=>{
+    const s = r.stats||{}, f=[];
+    const over = s.plays && s.plays.overdue;
+    if (over) f.push({t:"bad", x:over+" overdue "+(over===1?"play":"plays")});
+    if (s.plays && s.plays.due && pct(s.plays.done,s.plays.due) < G.onTime) f.push({t:"warn", x:"plays on time "+pct(s.plays.done,s.plays.due)+"%, goal "+G.onTime+"%"});
+    const er = rate(s); if (er!=null && er < G.engagement) f.push({t:"warn", x:"engagement "+er+"%, expectation "+G.engagement+"%"});
+    const open = r.rough ? r.rough.allowed - r.rough.used : 0; if (open>0) f.push({t:"warn", x:open+" open "+(open===1?"slot":"slots")+", refills tomorrow"});
+    if (r.rough && /^earned/.test((r.rough.growth||{}).verdict||"")) f.push({t:"ok", x:"Rough growth earned: +5 slots"});
+    return {r, f};
+  });
+  const behind = flags.filter(x=>x.f.some(y=>y.t==="bad"||y.x.indexOf("plays on time")===0));
+  $("behind-sum").innerHTML = reps.length ? "<b>"+(behind.length ? behind.map(x=>esc(x.r.name)).join(", ")+" behind." : "Nobody is behind on plays.")+"</b> "+reps.length+" "+(reps.length===1?"rep":"reps")+" listed." : "<b>No reps listed yet.</b>";
+  const ul = $("behind"); ul.innerHTML = "";
+  flags.forEach(({r,f})=>{ const li=document.createElement("li"); li.className="row";
+    const lead = f.some(y=>y.t==="bad") ? '<span class="pill bad">Behind</span>' : f.some(y=>y.t==="warn") ? '<span class="pill warn">Watch</span>' : '<span class="pill ok">On track</span>';
+    li.innerHTML = lead+'<div class="main"><b>'+esc(r.name)+'</b><div class="sub">'+(f.length?f.map(y=>esc(y.x)).join(" · "):"Nothing to flag.")+'</div></div>'; ul.appendChild(li); });
+  /* Rough */
+  table($("tbl-rough"), "Rough status", [
+    {label:"Slots used / allowed", cells:reps.map(r=>cell(r.rough.used+" / "+r.rough.allowed)), team:esc(sum(reps,r=>r.rough.used)+" / "+sum(reps,r=>r.rough.allowed))},
+    {label:"Refilled today", cells:reps.map(r=>cell(String(r.rough.refilledToday))), team:esc(String(sum(reps,r=>r.rough.refilledToday)))},
+    {label:"Left today", cells:reps.map(r=>cell(String(r.rough.leftToday))), team:esc(String(sum(reps,r=>r.rough.leftToday)))},
+    {label:"Growth check", cells:reps.map(r=>{ const g=r.rough.growth||{}; return cell(g.verdict||NR, g.callsLogged?"calls logged "+g.callsLogged.n+" of "+g.callsLogged.of+"<br>on time "+g.onTime.n+" of "+g.onTime.of:""); }), team:""}
+  ], reps, true);
+  /* Numbers */
+  const S = reps.map(r=>r.stats||{});
+  const T = {
+    att:{n:sum(S,s=>s.attempted&&s.attempted.n), of:sum(S,s=>s.attempted&&s.attempted.of)},
+    pl:{done:sum(S,s=>s.plays&&s.plays.done), due:sum(S,s=>s.plays&&s.plays.due)},
+    en:{engaged:sum(S,s=>s.engagement&&s.engagement.engaged), attempted:sum(S,s=>s.engagement&&s.engagement.attempted)},
+    sub:sum(S,s=>s.submissions&&s.submissions.n), subPrior:sum(S,s=>s.submissions&&s.submissions.prior8PerWeek),
+    cr:{reached:sum(S,s=>s.capitalReview&&s.capitalReview.reached), of:sum(S,s=>s.capitalReview&&s.capitalReview.of)},
+    del:sum(S,s=>s.delivered4w)
+  };
+  const teamEr = pct(T.en.engaged,T.en.attempted), teamCr = pct(T.cr.reached,T.cr.of);
+  table($("tbl-stats"), "Measure", [
+    {label:"Attempted", cells:S.map(s=>cell(s.attempted?s.attempted.n+" of "+s.attempted.of:NR,"builders in the Rough")), team:cell(T.att.n+" of "+T.att.of)},
+    {label:"Attempts vs due", cells:S.map(s=>cell(s.plays?s.plays.done+" of "+s.plays.due:NR,"plays done that were due")), team:cell(T.pl.done+" of "+T.pl.due)},
+    {label:"Engagement rate", cells:S.map(s=>{const v=rate(s);return (v!=null?v+"%":NR)+engPill(v)+'<small>prior 8 weeks: '+(s.engagement&&s.engagement.prior8Rate!=null?s.engagement.prior8Rate+"%":NR)+'</small>';}), team:(teamEr!=null?teamEr+"%":NR)+engPill(teamEr)},
+    {label:"Project submissions", cells:S.map(s=>cell(s.submissions?String(s.submissions.n):NR,(s.period||"this period")+"; prior 8 weeks: "+(s.submissions&&s.submissions.prior8PerWeek!=null?s.submissions.prior8PerWeek+" a week":NR))), team:cell(String(T.sub),"prior 8 weeks: "+T.subPrior+" a week")},
+    {label:"Submission to Capital Review", cells:S.map(s=>{const v=crRate(s);return (v!=null?v+"%":NR)+crPill(v)+'<small>goal above '+G.capitalReview+'%</small>';}), team:(teamCr!=null?teamCr+"%":NR)+crPill(teamCr)},
+    {label:"Projects delivered", cells:S.map(s=>cell(s.delivered4w!=null?String(s.delivered4w):NR,"trailing 4 weeks")), team:cell(String(T.del),"trailing 4 weeks")}
+  ], reps, true);
+  /* Split */
+  const rs = sum(S,s=>s.split&&s.split.rough), cs = sum(S,s=>s.split&&s.split.corral), n = S.filter(s=>s.split).length;
+  table($("tbl-split"), "Share of logged activity", [
+    {label:"Rough", cells:S.map(s=>cell(s.split?s.split.rough+"%":NR,s.split?"target "+s.split.target+"%":"")), team:n?cell(Math.round(rs/n)+"%","average of reps"):NR},
+    {label:"Corral", cells:S.map(s=>cell(s.split?s.split.corral+"%":NR)), team:n?cell(Math.round(cs/n)+"%","average of reps"):NR},
+    {label:"Other", cells:S.map(s=>cell(s.split&&s.split.other!=null?s.split.other+"%":NR)), team:""},
+    {label:"Against target", cells:S.map(s=>{ if(!s.split) return NR; const d=s.split.rough-s.split.target; return (d>=0?'<span class="pill ok">At or above</span>':'<span class="pill warn">'+Math.abs(d)+' points under</span>'); }), team:""}
+  ], reps, true);
+  /* Links */
+  const l = $("links"); l.innerHTML = "";
+  reps.forEach(r=>{
+    const ok = typeof r.url==="string" && r.url.indexOf("https://")===0;
+    const el = document.createElement(ok?"a":"div"); if(ok){ el.href=r.url; el.target="_blank"; el.rel="noopener"; } else el.className="off";
+    el.innerHTML = esc(r.name)+"'s dashboard<small>"+(ok?"Opens their dashboard":"Not published yet")+"</small>"; l.appendChild(el);
+  });
+  if (!reps.length) l.innerHTML = '<p class="muted">No reps listed yet.</p>';
+}
+render();
+
+/* Live data: the morning run writes team/summary into this page's database (admin write). */
+(async function(){
+  let db=null;
+  try{ db = await (window.claude && window.claude.use ? window.claude.use("db") : null); }catch(e){ db=null; }
+  if (!db) return;
+  try{ db.doc(CONFIG.summaryPath).onSnapshot(s=>{ if (s.exists){ const d=s.data(); if (d && Array.isArray(d.reps)){ TEAM=d; render(); } } else { TEAM=SAMPLE_TEAM; render(); } }, ()=>{}); }catch(e){}
+})();
+
+/* Tabs */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(i,focus){
+    tabs.forEach(function(t,j){ var on=i===j; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; document.getElementById(t.getAttribute('aria-controls')).hidden=!on; });
+    if(focus)tabs[i].focus();
+    try{localStorage.setItem('mgrTab',String(i))}catch(e){}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i,false)});
+    t.addEventListener('keydown',function(e){
+      var n=i;
+      if(e.key==='ArrowRight')n=(i+1)%tabs.length; else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;
+      else if(e.key==='Home')n=0; else if(e.key==='End')n=tabs.length-1; else return;
+      e.preventDefault();show(n,true);
+    });
+  });
+  try{var s=parseInt(localStorage.getItem('mgrTab'),10);if(s>=0&&s<tabs.length)show(s,false)}catch(e){}
+})();
+</script>
