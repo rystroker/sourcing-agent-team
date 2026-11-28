@@ -119,3 +119,6 @@ Check: Playwright (system Chrome) at 1280, 1440, 1920 light and dark and 900 lig
 | Sales manager | Pass: unchanged data and goals; ladder per rep still the glance. |
 | Admin (Ron) | Pass: nothing to paste; 7 of 32 builders without a HubSpot record show a dashed line. |
 | Systems coordination | Flag: needs company id, filing and a clean why-call-today reason per row from the run; at 1280x720 the detail panel scrolls inside its column. |
+
+## Independent review 2026-11-28: 3 frameworks, desktop version (by the GTM Strategist)
+Rendered the Day Sheet at 1440x900 and looked: list beside detail, next action dominant, call questions on screen, keys legend, HubSpot opens in a new tab (6 _blank links). Rules: no volume rewards, no rankings, diamond imagery only in "never" text, current ranking order. Follow-ups: Ben's engagement shows "not on record" although his blended rate (25%, runs/2026-11-27/reply-rate-by-touches.md) exists; the "filing" line reads "subdivided" where the sheet means plat recorded; the generator's "why" text slips need a source fix. Status: reviewed, draft for Ryan.
