@@ -86,10 +86,13 @@ for x in out:
     x['lane']=lane
     # within-lane order: warm replies, engaged-before, never contacted, started, finished, over-worked
     order={'Engaged before, now cold':1,'Never contacted':2,'Started, unfinished (1-3)':3,'Finished, no reply (4-9)':4,'Over-worked, no reply (10+)':5}
-    x['_o']=(0 if x['warm_90d'] else 1, order.get(cat,9), -(int(x['quiet_days']) if str(x['quiet_days']).isdigit() else 0))
+    qd=int(x['quiet_days']) if str(x['quiet_days']).isdigit() else None
+    qb=0 if (qd is None or 90<=qd<365) else (1 if qd>=365 else 2)   # fresh-start test: 3-11 months about cold rate, 12+ about half, under 90 days is not a fresh start
+    x['quiet_bucket']={0:'never touched or 90-364 days',1:'365+ days',2:'under 90 days: not a fresh start'}[qb]
+    x['_o']=(0 if x['warm_90d'] else 1, order.get(cat,9), qb, -(qd or 0) if qb==0 else (qd or 0))
 out.sort(key=lambda x:(x['lane'],x['_o']))
 for i,x in enumerate(out,1): x['pool_rank']=i
-fnames=['pool_rank','lane']+[k for k in out[0] if k not in('pool_rank','lane','_o')]
+fnames=['pool_rank','lane','quiet_bucket']+[k for k in out[0] if k not in('pool_rank','lane','_o','quiet_bucket')]
 
 w=csv.DictWriter(open(P('research/supply/returned-pool-ranked.csv'),'w',newline='',encoding='utf-8'),fieldnames=fnames,extrasaction='ignore');w.writeheader();w.writerows(out)
 C=collections.Counter
