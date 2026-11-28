@@ -67,6 +67,35 @@ A comparable, once approved, comes only from prior deals in HubSpot (the deals w
 ingested) and the similarity must be a fact on both records (lot count band, metro,
 stage). Never invent a similarity.
 
+## Comparables (Ryan, 2026-11-28: "check current and historic deals in order to suggest deals")
+
+A comparable is a real Avenue One deal in HubSpot's Builder Deal Pipeline (`791216433`) that
+reached LOI Issued or later (a capital partner issued terms), current or historic. A deal
+later lost counts only because it reached LOI, and is flagged; a deal now on HOLD is
+flagged. Never mortgage or Elementix data (ground rule 3), never invented.
+
+Rule, in `scripts/comparables.py` (`python3 -I`, stdlib only, works from the saved pulls in
+`runs/<date>/comparables/raw/`, no per-record calls): product (plat recorded = finished
+lots / construction loan; plan filed = land development / A&D), metro (deal name suffix
+and Market; same state is a weaker match), lot count (within 0.5x to 2x of the lead
+project's lots is "in band", 1/3x to 3x "near", else no match), and recency (newer scores
+higher; over 12 months is flagged "older" and the sentence says "we've structured", not "just
+structured"). Up to 2 per builder, or "no real match: delete the comparable sentence".
+A deal of the builder's own is never used.
+
+Tact: the email sentence describes the similarity ("a 30-lot finished-lot project in
+Charlotte, terms issued this fall") and never names the other builder, an amount or a
+rate. The deal id, name, stage and date go in the rep-facing detail and the brief's
+Comparable field, with source "HubSpot deal <id>".
+
+Run it each morning for new builders, after the Call List: refresh the two HubSpot pulls
+(`reference/hubspot.md`, "Comparable deals query"), then
+`python3 -I scripts/comparables.py --date <today> --pull <raw>/loi-deals-pull.tsv --pull <raw>/later-stage-no-loi-pull.tsv`.
+Output: `runs/<today>/comparables/comparables.csv` and `.md` (coverage by market).
+Still bound by the approval gate above: until Ryan confirms comparables, a suggestion is
+shown to him, not put in a brief or an email. AveOS Pitch (read-only) may fill a missing
+lot count or product type for a matched deal; cite it.
+
 ## Our history
 
 Query HubSpot for the company: logged calls, emails, meetings, notes, lifecycle stage,

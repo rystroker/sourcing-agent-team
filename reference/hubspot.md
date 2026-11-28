@@ -69,6 +69,31 @@ are **not** builder sourcing and are excluded from every sourcing metric.
 "Delivered to the Capital Team" = a deal whose `hs_v2_date_entered_1322133851` falls in the
 period, regardless of where it is now. "Submission" = entered New Submission in the period.
 
+## Comparable deals query (Outreach Prep; saved under `runs/<date>/comparables/raw/`)
+
+Deal properties that exist: `number_of_lots`, `number_of_units`, `product_name` (Requested
+Product Type), `product_category`, `collateral_type` (Finished Lots / Entitled Land /
+Finished Homes), `property_type`, `market`, `city`, `state`, `zip_code`, `amount`,
+`date_term_sheet_approved` (LOI Sent Date), `former_deal_stage`, and `hs_v2_date_entered_<stageid>`
+per stage. `number_of_lots` is mostly blank (the script falls back to `number_of_units`).
+Not present: a metro code (use the `_HOU`, `_CLT`, `_ATL`, `_RDU`, `_AUS` suffix of `dealname`
+and `market`) and a lender-side deal type. A deal's associated companies include the lender,
+so rows repeat per company; the script de-duplicates by deal id. Stage HOLD is `1387982883`.
+
+```
+-- pull 1: every deal that entered LOI Issued (134 rows, 76 deals on 2026-11-28)
+SELECT hs_object_id, dealname, dealstage, amount, number_of_lots, number_of_units, product_name,
+ product_category, collateral_type, property_type, market, city, state, zip_code,
+ date_term_sheet_approved, hs_v2_date_entered_1158225588, hs_v2_date_entered_1322133851,
+ hs_v2_date_entered_1158225589, hs_v2_date_entered_1158225591, hs_v2_date_entered_1158225592,
+ hs_v2_date_entered_1319909426, hs_v2_date_entered_1319909427, hs_v2_date_entered_1158225593,
+ hs_v2_date_entered_1158225664, former_deal_stage, COMPANY.name, COMPANY.city, COMPANY.state
+FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 IS NOT NULL
+-- pull 2: deals with a later stage but no LOI date (5 deals on 2026-11-28); same columns,
+-- WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 IS NULL
+--   AND hs_v2_date_entered_1158225591 IS NOT NULL
+```
+
 ## Owners
 
 | Person | hubspot_owner_id |
