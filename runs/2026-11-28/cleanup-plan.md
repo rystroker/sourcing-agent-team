@@ -1,13 +1,33 @@
 # Cleanup plan: return the reps' unconnected builders to the manager
 
-Run date 2026-11-28 (Saturday). Author: GTM Strategist. Status: **plan for Ryan; nothing has been changed in HubSpot.**
-Draft change list for Ron: `runs/2026-11-28/cleanup-ron-list.csv` (1,949 rows, a draft, not applied).
+Run date 2026-11-28 (Saturday). Author: GTM Strategist. Status: **ready for Ron; nothing has been changed in HubSpot.**
+Snapshot taken **2026-11-28 12:10 ET** from fresh HubSpot pulls; 90-day cutoff **2026-08-30** (connected on or after it).
+Files, all in `runs/2026-11-28/`: `cleanup-ron-list.csv` (1,949 rows, the snapshot change list, not applied), `cleanup-before-export.csv` (2,471 rows, the rollback file),
+`cleanup-ron-runbook.md` (one page for Ron, for Ryan to forward), `cleanup-checks.md` (the Sunday-evening checks), `cleanup-counts.md`, `cleanup-expected.json`.
+Everything regenerates with `python3 -I scripts/cleanup_snapshot.py` from the pulls in `cleanup-pulls/` (queries CL1 to CL7 in `reference/scoreboard-queries.md`).
+**Tell Ben and Mike at the snapshot moment: their lists are fixed as of 12:10 ET Saturday and calls logged after it do not bring a builder back.** If that is long after 12:10, re-run the snapshot first (about 10 minutes).
+
+### Decided by Ryan (2026-11-27/28)
+- **Start now.** Snapshot and prep Saturday 2026-11-28, Ron applies Sunday 2026-11-29, checks Sunday evening, ready for Monday 2026-11-30, the launch of the new sales effort (replaces the earlier Monday go date).
+- **Returned builders get a blank owner** (no owner), with the Pool status and Previous owner properties.
+- **Keep rule:** a rep keeps a builder only if, in the last 90 days, the builder replied to that rep or the rep logged a call where they spoke; everything else returns to the manager.
+- **Connected** = the builder's reply or a logged call with outcome Connected or Verified Contact; outgoing email, voicemail and no-answer do not count.
+- **Itani Development** stays with Ben while its two Clear to Close deals are open.
+- **The 11 open deals with no connection** are treated as not live until each is decided or closed.
+- **Christopher Hubler's** builders all come back; his relationship builders and deal builders get a named rep, not the pool.
+- **Only the Strategist approves an allocation, via Ryan;** no hand is dealt and no loop size is set in this cleanup.
+
+### Still open (do not assume)
+- **Who takes Chris's 89 relationship builders.** The file carries a suggested split (Ben 37 / Mike 52) in `suggested_new_owner_for_ryan`; it is not approved, and `new_owner` stays "(Ryan names)".
+- **The deal owners for Chris's 9 open deals** (named in the runbook).
+- **The loop size** (the Strategist sets it after the cleanup, on the dashboard).
+- **The Pool status wording** (Returned / Warm: replied before / Disqualified / Not a builder is my proposal; Ryan has not approved the labels).
 Population: HubSpot companies with `company_sub_type = 'Homebuilder'` owned by Ben Conte (404745642), Michael Lipman (81820750) or Christopher Hubler (488628763).
 Window: "connected" since 2026-08-30 (90 days before 2026-11-28). Every number below comes from HubSpot; the query is under it or in the Queries section at the end.
 
 **Blocked / flagged**
-- The keep lists must be regenerated at the moment of the snapshot (step 1). The 90-day window moves one day per day, so Ron applies a frozen file, not a live query.
-- Not on record: the date the new hires start; how many records HubSpot lets Ron bulk-edit at once on this account; whether a blank-owner CSV import clears an owner here (Section 4 says how to test both).
+- The 90-day window moves one day per day, so Ron applies the frozen snapshot file, not a live query; re-run the script if the reps are told long after 12:10 ET Saturday.
+- Not on record: the date the new hires start; how many records HubSpot lets Ron bulk-edit at once on this account; whether a blank-owner CSV import clears an owner here (the runbook's five-record test finds out).
 - Not measured: companies not tagged Homebuilder that the three own (Ben 176, Mike 243, Chris 103; Q2). They are outside this plan, except Chris's 103 which also need an owner (risk 6).
 
 ---
@@ -76,47 +96,47 @@ Related, outside the company-owner list: **9 deals in the Builder Deal Pipeline 
 
 Agents cannot write to HubSpot; this is the instruction set. Every change is the CSV, nothing else.
 
-**What a returned builder's owner should be: blank (no owner). Recommended.**
+**What a returned builder's owner is: blank (no owner). Decided by Ryan 2026-11-28.**
 - Why: 2,317 Homebuilder companies are already unowned (Q13); the returned ones join the same pool, so the Call List and any later hand read one pool. It adds no record to Ryan's name (1,821 would otherwise land on his "my companies" views and could trigger owner-assignment notifications), and it needs no extra HubSpot seat.
 - What HubSpot allows (checked 2026-11-28; the official pages give no number for the bulk-edit limit, so treat both as to be tested): the records list can be bulk-edited to a new owner; clearing an owner is reported to work from the list view but a CSV import with a blank owner is reported to either clear it or to be refused, depending on who you ask (HubSpot community threads). Ron tests five records first.
-- Alternatives: **Ryan as owner** (literal "returns to the manager"; keeps a trail of "from Ben to Ryan" but floods his views and he must reassign every hand again), or **a pool user** (a clean view, but costs a seat and no pool user exists in the owner list I read; the first 100 owners had none, the list has more).
-- Because blank is anonymous, Ron adds two properties so the pool is not undifferentiated: `Pool status` (dropdown: Returned 2026-12, Warm: replied before, Disqualified, Not a builder) and `Previous owner` (text). HubSpot's property history also keeps the old owner, but a file is the rollback.
+- Alternatives considered and not chosen: Ryan as owner (floods his views), a pool user (costs a seat; none exists in the owner list I read).
+- Because blank is anonymous, Ron adds two properties so the pool is not undifferentiated: `Pool status` (dropdown: Returned, Warm: replied before, Disqualified, Not a builder; the labels are my wording, not yet approved) and `Previous owner` (text). HubSpot's property history also keeps the old owner, but a file is the rollback.
 
-**The file.** `cleanup-ron-list.csv`, one row per company: `company_id, name, current_owner_id, current_owner, action, new_owner, suggested_new_owner_for_ryan, category, reason, flags, lifecycle_stage, logged_contacts, last_reply_or_meeting`.
-Actions: `KEEP` 39 (no change), `RETURN_TO_POOL` 1,821 (owner to blank), `ASSIGN_NAMED_REP` 89 (owner to the rep Ryan names). This is the 2026-11-28 version; the Strategist regenerates it at the snapshot (step 1) and Ron applies that file only.
+**The file.** `cleanup-ron-list.csv`, one row per company: `company_id, name, current_owner_id, current_owner, action, new_owner, suggested_new_owner_for_ryan, pool_status, previous_owner, category, reason, flags, lifecycle_stage, logged_contacts, last_reply_or_meeting, snapshot_at, cutoff_90d`.
+Actions: `KEEP` 39 (no change), `RETURN_TO_POOL` 1,821 (clear the owner; Pool status 1,235 Returned, 318 Warm: replied before, 268 Disqualified), `ASSIGN_NAMED_REP` 89 (owner to the rep Ryan names; open).
 
-**Order of steps**
-1. **Snapshot (Day 0).** The Strategist regenerates the CSV from HubSpot at the same hour Ryan tells the reps. Nothing after that moment counts for keeping a builder, so a late call log cannot rescue a builder.
-2. **Before-export (Day 0).** Ron exports all companies owned by the three (including the non-Homebuilder ones) with: Record ID, Name, Company owner, Owner assigned date, Lifecycle stage, Last contacted, Number of times contacted, Create date. Save it unchanged as the rollback file (expect 1,949 Homebuilder + 176 + 243 + 103 other = 2,471 rows; Q1, Q2).
-3. **Create the two properties** and the pool-status values.
-4. **Test (Day 1).** Five RETURN rows: clear the owner by the route Ron will use; confirm the owner is blank, the assigned date and the property history are right, and no workflow re-assigns an owner (Ron checks workflows that trigger on a company with no owner).
-5. **Apply returns (Day 1).** 1,821 owner clears in batches. If HubSpot's limit is 500, that is 4 batches; if 100, 19. Method: saved static list per rep, or filter by Record ID from the file, then the bulk-edit owner action. Fallback: CSV import keyed on Record ID in update mode. Then set `Pool status` and `Previous owner` the same way.
-6. **Apply named reps (Day 1, after Ryan names them).** 89 owners.
-7. **Fix the 9 Chris deal owners** and the two non-builder tags (Google, Roofstock).
-8. **Checks (Day 2),** by the Strategist from HubSpot: (a) Homebuilder companies by owner: Ben 24 (+37 if Ryan accepts), Mike 15 (+52), Chris 0, unowned 2,317 + 1,821 = **4,138**; (b) none of the 39 KEEP rows changed owner; (c) every RETURN row has an empty owner; (d) before-export row count matches Q1 + Q2; (e) the Scoreboard owner counts still reconcile.
-9. **Rollback** if any check fails: re-import the before-export keyed on Record ID, `Company owner` and nothing else. The assigned date on rolled-back records will show the rollback day, which is why it is in the export.
+**Order of steps and the exact instructions** are in `cleanup-ron-runbook.md` (create the two properties; five-record test; apply returns in batches by previous owner and Pool status, preferred by Record ID filter and bulk edit, fallback an import; the two non-builder tags; the 89 and the 9 deals after Ryan names them).
+**Rollback:** `cleanup-before-export.csv` (2,471 rows, verified against HubSpot's owned counts 1,015 / 999 / 457 and the contact-count sums 8,591 / 7,248 / 4,545): re-import matched on Record ID with only Company owner mapped; the owner-assigned date will show the rollback day, which is why the file carries the old one.
+**Checks:** `cleanup-checks.md`, K1 to K8, run by the Strategist after Ron reports done: Homebuilder owners (Ben 24, Mike 15, Chris 0 after naming), pool 4,138, 39 keeps unchanged, every returned row owner-empty with a Pool status, owned counts, Scoreboard Engaged-by-owner, Chris's open deals, rollback file.
 
-## 5. Date and sequence
+## 5. Date and sequence (weekend schedule, Ryan 2026-11-28)
 
-- **Sat 2026-11-28 (today):** plan and draft file. Ryan's decision below.
-- **Mon 2026-11-30 (Day 0):** Ryan tells Ben and Mike (the Strategist does not contact a rep, ground rule and Ryan's 2026-11-28 ruling). Snapshot, before-export, properties.
-- **Tue 2026-12-01 (Day 1):** test, apply returns, apply named reps.
-- **Wed 2026-12-02 (Day 2):** checks; the cleanup is closed when all five checks pass.
-- **After that, not before:** the Strategist determines the loop size and puts it on the dashboard (Ryan 2026-11-28); only then does the Strategist approve an allocation, via Ryan. I determine no loop size and deal nothing here; the cadence split test starts after, not on 2026-11-29. The new hires' start date is not on record; the cleanup must be done before they start, and ends two days after Ryan says go.
+| When | Who | What |
+|---|---|---|
+| **Sat 2026-11-28, done** | Strategist | Fresh pulls, snapshot stamped 12:10 ET, the Ron list, the rollback file, the runbook and the checks, left for the project's sync to commit |
+| **Sat, now** | Ryan | Look at the 8 rows flagged `REPLY_OR_MEETING_LAST_14D`; tell Ben and Mike (his own message; the Strategist contacts no rep); forward the runbook and the three files to Ron; name who takes Chris's 89 and the 9 deals |
+| **Sat evening or Sun morning** | Ryan, the Strategist | If the reps were told long after 12:10, the Strategist re-runs the snapshot first |
+| **Sun 2026-11-29, morning** | Ron | Properties, five-record test, returns (runbook steps 1 to 5) |
+| **Sun, midday** | Ron | The two tags; the 89 and the 9 deals as soon as Ryan has named them |
+| **Sun evening** | Strategist | The eight checks (`cleanup-checks.md`); the cleanup is closed when all pass, a mismatch goes to Ryan |
+| **Mon 2026-11-30** | | Launch of the new sales effort |
+| **After the cleanup, not before** | Strategist, then Ryan | The Strategist determines the loop size and puts it on the dashboard; only then does it approve an allocation, via Ryan. No hand is dealt and no loop size is set here; the cadence split test starts after that. |
+
+The new hires' start date is not on record; the cleanup finishes before they start either way.
 
 ## 6. Risks and the one decision
 
 **Risks**
-1. **A rep loses a builder mid-conversation.** 25 of Ben's and Mike's returned builders were touched in the last 14 days with no reply yet (13 Ben, 12 Mike; 12 are 1 to 3-touch loops, 8 finished). 8 returned builders replied to someone in the last 14 days or have a meeting on the calendar: Rocklyn Homes and A&R Communities (Ben's), Asteris Lending (Mike's), and five of Chris's (Piedmont Residential, Havenn Homes, Lord Abbett, Growth Homes, Encore Finance, which has a meeting logged 2026-12-01). The rule returns them; Ryan can read the 8 before Day 1 (flag `REPLY_OR_MEETING_LAST_14D`). I do not hold them back by myself.
+1. **A rep loses a builder mid-conversation.** 25 of Ben's and Mike's returned builders were touched in the last 14 days with no reply yet (13 Ben, 12 Mike; 12 are 1 to 3-touch loops, 8 finished). 8 returned builders replied to someone in the last 14 days or have a meeting on the calendar: Rocklyn Homes and A&R Communities (Ben's), Asteris Lending (Mike's), and five of Chris's (Piedmont Residential, Havenn Homes, Lord Abbett, Growth Homes, Encore Finance, which has a meeting logged 2026-12-01). The rule returns them; Ryan can read the 8 before Ron starts (Sunday morning) (flag `REPLY_OR_MEETING_LAST_14D`). I do not hold them back by myself.
 2. **Contact that was not with the owner.** 17 of Ben's and Mike's returned builders had a reply or logged meeting in the last 90 days that was not a reply to their owner (flag `REPLIED_TO_SOMEONE_ELSE_IN_90D`; the recipient per builder is not in the file). Under the rule they return; Watermark (replied to Daniele Colbertaldo, inactive) is the known case.
 3. **Deals.** 8 returned builders have a parked or moving deal, and the 4 moving Chris deals sit in the 89. Returning the company does not touch the deal; the deal owner stays until Ryan decides each one (TASKS.md).
-4. **Gaming the snapshot.** A rep could log back-dated "Connected" calls to keep builders; hence the snapshot at the moment of the announcement.
+4. **Gaming the snapshot.** A rep could log back-dated "Connected" calls to keep builders; hence the snapshot is fixed before the reps are told, and a call logged after 12:10 ET Saturday does not count.
 5. **Other markets.** Returned builders are in all markets (Texas 222, North Carolina 179, Florida 177, California 134, Georgia 127, Tennessee 90, 356 with no state on record, Q8), well beyond the default market order. The pool is not market-filtered by this plan; the Call List does that.
 6. **Chris's 103 companies that are not Homebuilder-tagged** (Q2) also have a departed owner and are not in this file. They need a decision (Ron or Ryan) separately.
 7. **Counts that move.** Reply and call data are logged activity only; a spoken call never logged does not count (Ryan's rule). The Homebuilder tag includes non-builders (above), so "returned" overstates real builders by up to the 72 name-flagged ones.
 8. **A mistake in bulk edit.** Covered by the before-export and the checks; the test on five records is the gate.
 
-**The one decision Ryan must make first: the go date.** Recommended: **Monday 2026-11-30** (snapshot and announcement), applied Tuesday 2026-12-01. The owner for returned builders (blank) and the split of Chris's 89 (Ben 37, Mike 52) come after; I will ask them one at a time.
+**The one decision Ryan must make next: who takes Chris's 89 relationship builders.** Recommended: Ben 37 (the 30 with a deal plus those that replied in the last 90 days) and Mike 52 (the older replies, no deal). Ron's steps 1 to 5 do not wait for it; steps 6 and 7 (the 89 and the 9 deals) do.
 
 ---
 
