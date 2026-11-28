@@ -1,0 +1,193 @@
+# pulled 2026-11-28 via mcp__HubSpot__query_crm_data (names come back lower-cased from the aggregate API)
+# QUERY (2 batches of 95 ids): SELECT hs_object_id, name FROM COMPANY WHERE hs_object_id IN (<the 190 zero-effort ids of the small owners>) GROUP BY hs_object_id, name
+# FOOTER: none (both returned full lists, 95 and 95 rows). 50639010984 and 60857892470 returned name "Unassigned" (blank name).
+9071872621	monarch alternative capital
+9127605316	fairstead
+9127605319	crosby capital usa
+9127684624	partners group
+9127750536	bungalow
+9127803175	blueprint title
+9127813188	towerbrook capital partners
+17187435073	jen partners
+17187455810	pritzker private capital
+17187459634	southern waters capital
+17187490674	decisive capital management
+17187537193	aj capital partners
+17188132435	lubert-adler
+17188140379	hq capital
+17188140380	imt capital
+17188163328	contrarian capital management
+17188167491	conversant capital
+17188180489	mantucket capital
+17188195243	infrared capital partners
+17188201898	peak rock capital
+17188210257	daher capital
+17188210260	mai capital management
+17188211857	hackman capital partners
+17188227401	rethink capital partners
+17236638578	silverpeak
+17422183500	allianz capital partners
+17423184292	churchill asset management
+17450660657	santander bank
+17457432335	pretium partners, llc
+17572228229	delinian
+17596286070	cushman & wakefield
+17681389825	archwest capital, llc
+17681407903	rcn capital
+17681408850	newpoint real estate capital
+17681428318	nexpoint
+17681428324	blueprint capital reit
+17682133847	pm capital fund
+17682149425	tpg capital
+17682149440	sound capital
+17682181725	alpha capital funds
+17682185312	mcb capital
+17682187890	two tree capital
+17682196878	voyager pacific capital
+17682208417	pontifex capital
+18227487571	blaze capital
+22397469328	harvest capital
+22413385093	trez capital
+22413889582	inca capital
+22413889884	artes capital
+23334058308	middleburg communities
+28252140826	bluerock
+28266903340	btr list
+39630348323	grandview communities
+41914771038	4tro development & capital company
+41952806519	kastelo development
+42266594377	third coast bank
+43834258353	rhodes builders, llc
+43834258354	benton construction services llc
+43834258356	guthmann construction
+43834258359	lifestyle homes
+43834258360	gibson custom construction
+43834723930	triten residential
+43834723931	pike properties, llc
+43834723932	avid
+43837937847	dreamkey partners
+43840568706	hanley investment
+43844032873	zar custom homes
+43844032874	graycor
+43844032875	dreamkey partners
+43844032876	integrated construction group, llc
+43844032877	mcadams
+43844032878	avery hall
+43844032879	jencon builders
+43844032880	image custom homes, llc
+43845642866	triten
+43849824302	image homes
+43850346847	rencher, llc
+43850346848	william trotter company
+43850346849	heartland contracting, llc
+43855147590	avid studios
+43860886914	saari cohen
+43865389579	heartland contracting, llc
+43865700392	acres capital
+45148727932	peak capital partners
+46098272306	elitex
+50132900683	copper nail
+50639010984	(blank name)
+50700494640	certifid
+53953548684	the dominion group
+53969882022	global atlantic distributors llc
+56565433238	decelera
+60587617968	recon property group
+60847978118	ventura
+60848442912	santander us capital markets
+60877051267	black jays
+9126799646	ontra
+9127636591	svn international corp
+9127684631	walton street capital
+9127707229	global atlantic financial group
+17187455813	libremax capital
+17187498388	pictet group
+17188132429	banner oak capital partners
+17188210254	round hill capital
+17188210256	broadvail capital partners
+17236507014	hines
+17236583836	haven investment management
+17237295966	covenant capital
+17237307019	ejf capital
+17237382728	avanath capital management
+17413132856	qic european investment services limited
+17413181296	institutional real estate,
+17413244489	stanford university
+17457172085	lone star global acquisitions, ltd.
+17457290010	manulife financial corporation
+17459032865	7dials.com
+18003574052	encore finance
+18767625780	axonic insurance
+18768261803	matthewstm
+18926166362	premier bank
+19250867334	national private lenders association
+20621922374	clarity development
+20621943644	eyc companies
+20622531133	mbp capital
+21136486268	sparrow partners
+22532988267	rausch coleman homes
+23943013488	bank of america
+28234484894	showcase realty
+28248235324	carbinecompany.com
+28687090180	jporleans
+32982999929	arrived
+34489880727	asteris lending
+34939012258	chartwell residential
+34941057148	cmg financial
+36255223367	bellevue capital group
+36298822943	aguilar luis antonio
+36304791117	gunn properties of tampa inc trustee
+37652802160	sinacori builders llc
+38576625018	rentstl llc
+38584314130	holmes trust
+38963688330	wang michael c
+39089979275	hsbc
+39089979413	northern trust corp.
+39357562743	figueroa fernando
+39895825165	bits
+40184922174	westpoint group llc
+43296477986	a&r homes and communities
+48600342310	insignia capital corp
+49894508097	redbud group
+50173094325	new heritage homes, inc.
+50675469667	home pros
+53801591093	shameka small realty
+54044827744	tigerbridge capital
+55518038629	zhihua qu
+59033894783	mark spain real estate
+60135588195	tng communities
+60770748177	code and theory
+60774309495	main street renewal
+60776787811	legacy custom homes
+60845810688	the credit card pros
+60845811212	russell construction
+60846117798	joshua clark
+60846740235	stronghold im
+60847356674	coronado west
+60848285781	sungaitoto
+60852937869	onsite resources
+60854024244	pt. flash net international
+60854640494	hfi
+60857121655	stellar blu
+60857892470	(blank name)
+60858049887	woodmen of the world life insurance society
+60858356921	schedule install
+60858666872	real estate investing training
+60858826254	cmn
+60860527424	fannie mae
+60860836629	se multimedia
+60861298752	lenovo
+60862384814	mainspring partners
+60866367502	r&h construction
+60866673744	grandview builders teas
+60868535077	sharper impressions painting
+60870860819	bluemarlin financial group
+60871325208	cando rail & terminals ltd.
+60872405768	hermitage capital
+60875814405	georgia tech foundation
+60876276918	autozone
+60877360523	policemen's annuity and benefit fund
+61041139998	green oak (formerly slc management)
+61041140141	willis towers watson
+61434993174	romano capital
+61435057158	harrison street asset management

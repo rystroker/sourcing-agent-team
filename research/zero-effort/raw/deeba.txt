@@ -1,0 +1,4 @@
+# pulled 2026-11-28 via mcp__HubSpot__query_crm_data. Owner 530798717. Each line: type (E=sent email via EMAIL/ENGAGEMENT direction EMAIL, C=CALL, M=MEETING_EVENT, N=NOTE) then company ids.
+# QUERY (per type): SELECT COMPANY.hs_object_id, COUNT(*) FROM <TYPE> WHERE [hs_email_direction = 'EMAIL' AND] hubspot_owner_id = '530798717' AND COMPANY.hubspot_owner_id = '530798717' GROUP BY COMPANY.hs_object_id
+# FOOTER: E empty; C empty; M empty; N empty
+# no effort of any type by this owner on own companies

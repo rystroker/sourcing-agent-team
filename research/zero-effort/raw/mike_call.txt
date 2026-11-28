@@ -1,0 +1,17 @@
+# pulled 2026-11-28 via mcp__HubSpot__query_crm_data. Stored as company_id only (the date column was not requested for this owner; Ben files carry max date).
+# QUERY: SELECT COMPANY.hs_object_id, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND COMPANY.hubspot_owner_id = '81820750' GROUP BY COMPANY.hs_object_id
+# FOOTER: "Showing 14 of 14 total results."
+19400164942
+20622669075
+21136524448
+22740024412
+22746587043
+31379989834
+35592628756
+38842182154
+39089917510
+39300039832
+48255940121
+50113555871
+50526864518
+60502219407
