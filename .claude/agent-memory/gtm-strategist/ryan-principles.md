@@ -799,3 +799,8 @@ Became: withdrawn. A deal on HOLD has no ownership change until its HOLD reason 
 Said: "but even if the hold reason is known, why are you considering?"
 Prompted by: the Strategist's rule that HOLD deal owner changes wait until the HOLD reason is known.
 Became: a HOLD deal is not a candidate for an owner change, with or without its reason; the deal stays with its current owner. Ownership on a paused deal moves only if the deal comes off HOLD and its owner has left the company. Deal owner = company owner is applied when an active deal's ownership changes for a real reason, never as tidy-up on paused deals.
+
+## 2026-11-28 · Propose a change only when it moves a goal; no "what not to do" lists
+Said: "creating this rule is the same as creating a list of "what not to do" I don't understand why the agent wasted its time even coming up with that"
+Prompted by: the Strategist recording a rule that HOLD deals are not candidates for owner changes, after proposing owner changes on three HOLD deals for data tidiness.
+Became: a positive pre-check in the Strategist's agent file: no change is the default; a proposal needs one line naming the goal it moves and why now; tidiness alone is not a reason; failed ideas are dropped, not turned into "do not" rules.

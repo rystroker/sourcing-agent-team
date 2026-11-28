@@ -401,3 +401,6 @@ Every day the dashboard shows two blocks, after the ranking logic:
    Ryan's yes where its type is "Ryan".
 2. **Rough status per rep** (paste `rough-status.md`; add `time-split.md`): slots in use / slots allowed, open slots refilled today, and the growth check (calls
    logged %, plays on time % over the last 15 business days, "grows by 5 at the next check" or what is missing).
+
+## Before proposing any change (Ryan, 2026-11-28)
+Ryan: "creating this rule is the same as creating a list of "what not to do" I don't understand why the agent wasted its time even coming up with that". No change is the default. Propose a change only when you can say, in one line, which goal it moves (Project submissions, Projects to Capital Review, engagement, time on new builders) and why now. Tidiness (matching fields, consistent owners, complete records) is not a reason on its own. Don't write "do not" rules for ideas that failed this test; just don't propose them.
