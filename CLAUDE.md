@@ -148,17 +148,23 @@ Agents keep the previous run's row keys in their project memory to tell new rows
 
 ### Connector map
 
-Connector tool names in this workspace are opaque ids. Use these prefixes:
+The same connectors carry different tool names on this Mac and in the cloud. Use the
+column for where you are running (a cloud run's working folder is
+`/home/user/sourcing-agent-team`). Cloud names were confirmed by the smoke test on
+2026-11-28 (`runs/cloud-smoke-test-2026-11-28.md`).
 
-| System | Tool prefix |
-|---|---|
-| HubSpot | `mcp__45c57313-754c-4932-8827-be49a084e80e__` (call `tool_guidance` before the first `query_crm_data`) |
-| Google Sheets | `mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__` |
-| Google Drive | `mcp__6aa9423a-9399-4a62-9913-5ca796dbcd80__` |
-| Gmail | `mcp__123a550e-d600-4a05-9569-4c3a055ed50d__` (drafts only: `create_draft`, `update_draft`, `list_drafts`) |
-| Elementix | `mcp__b135d343-d360-45fb-a005-5515b7ae9438__` |
-| Fireflies | `mcp__ddf45539-405a-4eb3-99e5-ffb51a2e890c__` |
-| Claude Meetings | `mcp__7a9fad4d-da65-586f-98d6-b143a5d6d9f8__` |
+| System | Tool prefix on this Mac | Tool prefix in the cloud |
+|---|---|---|
+| HubSpot | `mcp__45c57313-754c-4932-8827-be49a084e80e__` | `mcp__HubSpot__` |
+| Google Sheets | `mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__` | `mcp__Google_Sheets__` |
+| Google Drive | `mcp__6aa9423a-9399-4a62-9913-5ca796dbcd80__` | `mcp__Google_Drive__` |
+| Gmail | `mcp__123a550e-d600-4a05-9569-4c3a055ed50d__` | `mcp__Gmail__` |
+| Elementix | `mcp__b135d343-d360-45fb-a005-5515b7ae9438__` | `mcp__Elementrix__` (spelled this way) |
+| Fireflies | `mcp__ddf45539-405a-4eb3-99e5-ffb51a2e890c__` | `mcp__Fireflies__` |
+| Claude Meetings | `mcp__7a9fad4d-da65-586f-98d6-b143a5d6d9f8__` | `mcp__Meetings__` |
+
+HubSpot: call `tool_guidance` before the first `query_crm_data`. Gmail: drafts only
+(`create_draft`, `update_draft`, `list_drafts`).
 
 If a prefix stops resolving, the connector was reconnected; update this table.
 The `plugin:small-business:hubspot` server fails to connect; use the HubSpot prefix above.
