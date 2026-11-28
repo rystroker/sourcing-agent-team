@@ -692,3 +692,8 @@ Became: rules/assumptions.md, an assumptions register (value, type, source, set,
 Said: ""Warm" has no bearing on capital urgency.  Keenan does need guidance for where to pull filings from, and he has to do it by country - so which counties represent the highest count of warm builders?"
 Prompted by: the warm dry run (26 warm builders with a strict project; 496 of 605 warm builders not on Keenan's sheet) and the allocation question.
 Became: urgency comes from the project, never from the relationship; warm only sets the bucket. A county ranking of warm builders (esp. those not on the sheet) is being built to tell Keenan where to pull filings next. Open question for Ryan later: the 0.10 "relationship" weight inside the urgency score.
+
+## 2026-11-28 · Remove the relationship weight from the urgency score; tabbed rep one-pager
+Said: "Remove the 10% weight for the urgency score.  Ok.  What else can we kick off parallel at this point?  Show me the latest 1 pager for the reps.  Make the 1-pager have different tabes for each section"
+Prompted by: the Strategist's note that the urgency score still weighted "relationship" at 10% after Ryan said warm has no bearing on urgency.
+Became: relationship weight 0, the rest renormalized (rules/CHANGELOG.md, dry run no-relationship-weight). The rep one-pager is rebuilt with one tab per section.

@@ -290,6 +290,7 @@
   "approved": "delegated to the GTM Strategist by Ryan, 2026-11-28 ('Yes, delegate'); the Strategist sets hand size and cap and reports changes on the morning note",
   "new_builders_per_day_team": 5,
   "hand_per_rep_per_loop": 15,
+  "hand_ceiling": 115,
   "hand_growth": "The Rough is rolling (Ryan, 2026-11-28): each rep keeps 15 builders active; when one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches) the next ranked builder fills the slot the next morning. Slots grow by 5 when, over the rep's last 15 business days, every call was logged and 90%+ of plays were on time; never shrink except by Ryan; ceiling = full-load capacity (about 115 at 55% prospecting share). Split-test arm is set per builder at entry, alternating Loop / Control by entry order per rep."
  },
  "one_row_per_builder": {
@@ -370,11 +371,11 @@
  "priority_score": {
   "_about": "Priority components (0-1) and weights the Strategist can tune. Ranking order is still rules.ranking.by: 'date' (filing date first) or 'score'.",
   "weights": {
-   "recency": 0.4,
-   "stage_need": 0.25,
-   "unfinanced": 0.2,
-   "relationship": 0.1,
-   "lots_in_play": 0.05
+   "recency": 0.444,
+   "stage_need": 0.278,
+   "unfinanced": 0.222,
+   "relationship": 0,
+   "lots_in_play": 0.056
   },
   "recency_zero_days": 730,
   "stage_need": {

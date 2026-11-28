@@ -333,14 +333,25 @@ def find_prev_state(root, today, explicit):
     return best[1] if best else None
 
 
+STANDING_APPROVAL = os.path.join(ROOT, "rules", "rough-approved.json")
+
+
 def read_approval(path, today):
+    """A standing approval in rules/rough-approved.json ({"standing": true, "approved_by", "approved_on",
+    "date": first run date}) covers every run from its date on: the rolling refill is the approved rule (Ryan,
+    2026-11-28); a per-day runs/<date>/rough-approved.json still works for a one-off."""
+    if not os.path.exists(path) and os.path.exists(STANDING_APPROVAL):
+        path = STANDING_APPROVAL
     if not os.path.exists(path):
         return None, "no rough-approved.json for " + today.isoformat()
     try:
         a = json.load(open(path, encoding="utf-8"))
     except ValueError:
         return None, "rough-approved.json is not valid JSON"
-    if a.get("date") != today.isoformat():
+    if a.get("standing") is True:
+        if not a.get("date") or a["date"] > today.isoformat():
+            return None, f"standing approval starts {a.get('date')}, after {today.isoformat()}"
+    elif a.get("date") != today.isoformat():
         return None, f"rough-approved.json is dated {a.get('date')}, not {today.isoformat()}"
     if not (a.get("approved_by") or "").strip():
         return None, "rough-approved.json has no approved_by"

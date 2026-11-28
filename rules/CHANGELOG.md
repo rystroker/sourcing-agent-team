@@ -19,3 +19,6 @@ Ryan: "I think we start even at 15 and keep the focus high." Hand size (`daily_c
 
 ## 2026-11-28 · The Rough is rolling (Ryan)
 Ryan: "This should be steady - why "Batching" vs giving a new builder each time they engage from their Rough list?" 15 active slots per rep; a leaving builder is replaced the next morning; growth +5 checked over the last 15 business days; split-test arm assigned per builder at entry (alternating). Replaces "a new Rough after day 15". No ranking effect. Eval: not labeled yet.
+
+## 2026-11-28 · Relationship weight removed from the urgency score (Ryan)
+Ryan: ""Warm" has no bearing on capital urgency." then "Remove the 10% weight for the urgency score." `priority_score.weights`: relationship 0.10 -> 0; the other four renormalized in proportion (recency 0.444, stage_need 0.278, unfinanced 0.222, lots_in_play 0.056). Dry run (runs/2026-11-28/dryruns/no-relationship-weight/, five markets, cap 16): same 16 ranked builders; 10 change order (GFO Home #2->#1, Robuck #1->#2, Stoneworks #5->#11, City Choice #11->#14, New Home Inc #13->#8). Eval: not labeled yet. Also `daily_cap.hand_ceiling` 115 (Strategist, delegated) and a standing Rough approval file (rules/rough-approved.json) replaces a per-day one.
