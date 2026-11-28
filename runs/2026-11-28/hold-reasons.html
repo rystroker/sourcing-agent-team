@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="light dark">
+<title>HOLD reasons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#1c2733;--muted:#56657a;--line:#d8e2ee;--brand:#004080;--accent:#0073E6;--soft:#eef5fd;--hi:#FFE666;--hifg:#1c2733;--onbrand:#ffffff;--draft-bg:#fff6d6;--draft-fg:#5a4500;--ok:#0b6b3a;--font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--fg:#e6edf5;--muted:#9fb0c4;--line:#263547;--brand:#0b2f57;--accent:#80C0FF;--soft:#16263a;--hi:#5a4a00;--hifg:#fff3b0;--draft-bg:#3a3110;--draft-fg:#ffe9a3;--ok:#6fdc9c}}
+:root[data-theme="dark"]{--bg:#0f1722;--fg:#e6edf5;--muted:#9fb0c4;--line:#263547;--brand:#0b2f57;--accent:#80C0FF;--soft:#16263a;--hi:#5a4a00;--hifg:#fff3b0;--draft-bg:#3a3110;--draft-fg:#ffe9a3;--ok:#6fdc9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding:12px 16px 48px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:8px 12px;border-radius:6px}
+h1{font-size:15px;margin:14px 0 8px;font-weight:700}
+.ask{background:var(--hi);color:var(--hifg);border-radius:10px;padding:12px 14px;margin:0 0 8px;font-size:18px;font-weight:700;text-wrap:balance}
+.cnt{font-size:14px;color:var(--muted);margin:0 0 14px}
+.cnt b{color:var(--fg)}
+h2{font-size:20px;margin:24px 0 4px;font-weight:700;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;border-bottom:2px solid var(--brand)}
+h2 span{font-size:14px;color:var(--muted);font-weight:600;margin-left:6px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;display:grid;gap:6px}
+.card.done{border-color:var(--accent);background:var(--soft)}
+.nm{font-weight:700;font-size:16px;word-break:break-word}
+.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;background:var(--soft);color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.meta{font-size:14px;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:600}
+.last{border-left:4px solid var(--line);padding:2px 0 2px 10px;font-size:14px;color:var(--fg)}
+.last b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.reason{font-size:15px;font-weight:700;border-bottom:2px dashed var(--line);padding-bottom:4px;min-height:26px}
+.reason span{font-weight:600;color:var(--accent)}
+.reason.empty span{color:var(--muted);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:8px 12px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;color:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.known{border-left:4px solid var(--ok);background:var(--soft);padding:8px 10px;border-radius:4px;font-size:14px}
+.known b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);display:block}
+.prop{font-size:13px;color:var(--muted);margin:4px 0 0}
+.sum{margin-top:28px;border:2px solid var(--brand);border-radius:12px;padding:12px 14px}
+.sum h2{position:static;border:0;margin:0 0 8px;padding:0;font-size:18px}
+.sum textarea{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{min-height:48px;border-radius:10px;border:2px solid var(--brand);background:var(--bg);font-weight:700;font-size:15px;padding:0 16px;cursor:pointer;font-family:inherit;color:inherit}
+.btn.p{background:var(--brand);color:var(--onbrand)}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+</style></head><body><div class="wrap">
+<div class="draft"><b>Draft for Ryan.</b> Nothing is sent. Quick picks are proposed, not approved.</div>
+<h1>HOLD reasons</h1>
+<p class="ask">Why is each of these on hold? One line each.</p>
+<p class="cnt"><b id="need"></b> deals need a reason. <b id="marked">0</b> marked so far. 1 more already has one (Skanda).</p>
+<div id="app"></div>
+<section class="sum" aria-labelledby="sh">
+<h2 id="sh">Your marks</h2>
+<textarea id="out" readonly aria-label="Your marks"></textarea>
+<div class="btns"><button class="btn p" id="copy" type="button">Copy</button><button class="btn" id="clr" type="button">Clear all marks</button></div>
+</section>
+<p class="note">Groups are by owner after the cleanup moves: Chris's 5 deals and Daniele's Watermark go to Ben; Shopoff goes to Gavin. "Last note" is the nearest logged text, not a reason. Source: HubSpot, Builder Deal Pipeline, stage HOLD, pulled 2026-11-28. Marks stay in this browser only. Nothing is sent.</p>
+</div>
+<script>
+var D=[{"id": "61626573097", "name": "Stoneworks_718Curtin_HOU", "group": "Ben Conte", "was": "", "amt": "$0", "since": "2026-06-25", "days": 156, "last": "2026-11-16 (12 days ago), meeting, Ben", "note": "2026-11-16 Ben set a call with Stoneworks and Ryan (invites accepted)", "known": false, "kr": ""}, {"id": "61633633372", "name": "Watermark_CanvasFrisco_DFW", "group": "Ben Conte", "was": "was Daniele's", "amt": "$0", "since": "2026-06-25", "days": 156, "last": "2026-09-04 (85 days ago), email, builder", "note": "Builder thread \"Austin NNN x Watermark: North District THs\" 2026-09-03/04: scheduling a call; a different project from CanvasFrisco DFW", "known": false, "kr": ""}, {"id": "43743167015", "name": "Oak&Willow_KingCrowder_CLT", "group": "Ben Conte", "was": "", "amt": "$11,553", "since": "2026-06-30", "days": 151, "last": "2026-09-01 (88 days ago), call (voicemail), Ben", "note": "Ben voicemails 2026-04-14 and 2026-09-01 (\"catch up\"); 2026-02-18 brief call about King Crowder", "known": false, "kr": ""}, {"id": "45968366347", "name": "Owais_LakePointe_HOU", "group": "Ben Conte", "was": "", "amt": "$0", "since": "2026-06-30", "days": 151, "last": "2026-06-03 (178 days ago), email, builder", "note": "LOI sent 2026-05-20 ($4.2M, 9.5%, 24 mo, 70% LTV); builder 2026-06-03: \"Keep us posted. We're ready when you are.\" Nothing after", "known": false, "kr": ""}, {"id": "53695368787", "name": "SouthernImpression_CrystalPark_MCO", "group": "Ben Conte", "was": "", "amt": "not on record", "since": "2026-06-30", "days": 151, "last": "2026-11-05 (23 days ago), email, Ben reply", "note": "2026-11-05 builder: partner cannot invest equity in for-sale model deals now, only BTR (written 4 months after the HOLD)", "known": false, "kr": ""}, {"id": "43657404421", "name": "Brighton Communities_Pinnacle Phase 2_BOI", "group": "Ben Conte", "was": "was Chris's", "amt": "$79,664", "since": "2026-07-01", "days": 150, "last": "2026-06-23 (158 days ago), calendar invite logged (Daniele)", "note": "2026-04-27 email: equity group Impex passed (\"small check size and long hold period\"); 2026-04-13 builder wants 3-5 yr hold, to discuss with partners. HOLD set 2026-07-01, 2 months later", "known": false, "kr": ""}, {"id": "61916995991", "name": "HavennHomes_LocustGrove_ATL", "group": "Ben Conte", "was": "was Chris's", "amt": "$13,293", "since": "2026-08-05", "days": 115, "last": "2026-11-19 (9 days ago), email, builder reply", "note": "2026-07-23 builder: sewer permit hiccup, must update drawings and re-record plat, about 3 months", "known": false, "kr": ""}, {"id": "64519356023", "name": "Bellhaven TH", "group": "Ben Conte", "was": "", "amt": "not on record", "since": "2026-09-28", "days": 61, "last": "nothing logged", "note": "Only item on the company is a 2024-11-19 internal note (\"worked 3 deals with them in Feb 24\")", "known": false, "kr": ""}, {"id": "61640356409", "name": "BeachCompany_ParadiseIsland_CHS", "group": "Ben Conte", "was": "was Chris's", "amt": "$109,462", "since": "2026-09-29", "days": 60, "last": "2026-08-14 (106 days ago), email, Chris (outbound)", "note": "2026-07-23 meeting note: waiting on contact to finish work with landowner and give builder vs retail lot mix; 2026-08-05 email says contact left the company", "known": false, "kr": ""}, {"id": "61644637469", "name": "Cotter_GainesvilleTownship_ATL", "group": "Ben Conte", "was": "", "amt": "$157,198", "since": "2026-10-05", "days": 54, "last": "2026-11-18 (10 days ago), meeting, Ben", "note": "2026-11-10 meeting note: Gainesville site in negotiation with Meritage; Aveone \"being selective\"; Stanley Martin moved on", "known": false, "kr": ""}, {"id": "61654486528", "name": "KristopherHomes_IveyHollowCt_GSP", "group": "Ben Conte", "was": "", "amt": "$3,921", "since": "2026-10-06", "days": 53, "last": "2026-05-11 (201 days ago), email, lender", "note": "Last thread is with the lender (i Fund Cities): 2026-05-11 term sheet sent; 2026-05-06 spec-model inputs", "known": false, "kr": ""}, {"id": "64986266737", "name": "Southvale_Canton Hwy_ATL", "group": "Ben Conte", "was": "was Chris's", "amt": "$100,000", "since": "2026-10-07", "days": 52, "last": "2026-11-19 (9 days ago), email, Ryan (outbound) and builder reply", "note": "2026-10-09 builder email: \"Timing on Canton Hwy is fluid, as we are working through a few things with the county\"", "known": false, "kr": ""}, {"id": "64288647450", "name": "StilesDevelopment_31004&31084ForestShadowTrail_DEN", "group": "Ben Conte", "was": "", "amt": "not on record", "since": "2026-10-15", "days": 44, "last": "nothing logged", "note": "No emails, calls, notes or meetings found", "known": false, "kr": ""}, {"id": "63436461750", "name": "Ashton Gray_Ashton Bend_AUS", "group": "Ben Conte", "was": "was Chris's", "amt": "$130,000", "since": "2026-10-25", "days": 34, "last": "2026-08-06 (114 days ago), email, Chris (outbound)", "note": "2026-08-06 Chris to builder: \"continue working with our on-platform capital partners for the debt financing for Ashton Bend given we have time there\"", "known": false, "kr": ""}, {"id": "65354860118", "name": "SkandaDevelopers_Dogwood&SharonAmity_CLT", "group": "Ben Conte", "was": "", "amt": "not on record", "since": "2026-11-16", "days": 12, "last": "nothing logged", "note": "Roots (capital partner, company owner Mike) is the associated company", "known": true, "kr": "too small for roots to spend time on with $80mm in other deals under contract - scott doesn't have the capacity to run it right now"}, {"id": "61633633371", "name": "Landmark24_Facility_SAV", "group": "Ben Conte", "was": "", "amt": "$142,000", "since": "2026-11-23", "days": 5, "last": "2026-11-04 (24 days ago), email, builder", "note": "2026-11-04 builder: \"We haven't made any decision on the facility yet\"; Ben had said the lender (Anchor) would hold terms to 11/9", "known": false, "kr": ""}, {"id": "58479696786", "name": "HDI_LakesideVillage_KNX", "group": "Mike Lipman", "was": "", "amt": "$0", "since": "2026-06-25", "days": 156, "last": "2026-08-26 (94 days ago), email, builder", "note": "Aug 2026 emails schedule a call with Ryan; last: \"looking forward to catching up with y'all\"", "known": false, "kr": ""}, {"id": "58474887231", "name": "HDI_TheAnnex_TN", "group": "Mike Lipman", "was": "", "amt": "$0", "since": "2026-07-01", "days": 150, "last": "2026-08-26 (94 days ago), email, builder", "note": "same HDI thread as Lakeside Village", "known": false, "kr": ""}, {"id": "61650237042", "name": "Northway_CenterCreek_69_CLT", "group": "Mike Lipman", "was": "", "amt": "not on record", "since": "2026-07-01", "days": 150, "last": "2026-10-27 (32 days ago), email thread, builder side", "note": "Signing-authority emails on the Kendrick (CLT) thread 2026-10-26/27 sit on the company; no text about the hold", "known": false, "kr": ""}, {"id": "61633480028", "name": "SuttonCapital_ManningForest_GSP", "group": "Mike Lipman", "was": "", "amt": "$58,250", "since": "2026-10-05", "days": 54, "last": "2026-11-24 (4 days ago), email, Mike (outbound)", "note": "2026-11-24 outbound to builder: asks status of Manning Forest, says new capital partner onboarded for $8-15M loans; no reply logged", "known": false, "kr": ""}, {"id": "67307161436", "name": "WickendenPartners_Facility_CLT", "group": "Mike Lipman", "was": "", "amt": "not on record", "since": "2026-11-01", "days": 27, "last": "2026-10-27 (32 days ago), email, builder side", "note": "Deal description is the facility request ($75mm back leverage); it is not a hold reason. Kendrick signing-authority thread 2026-10-26/27", "known": false, "kr": ""}, {"id": "55679671407", "name": "Shopoff Realty Investments - New Deal", "group": "Gavin O'Hara", "was": "", "amt": "$741,000", "since": "2026-07-01", "days": 150, "last": "2026-02-03 (298 days ago), meeting invite", "note": "Only Zoom invites Jan-Feb 2026 on the deal", "known": false, "kr": ""}];
+var CH=["Builder paused the project","Waiting on builder documents","Capital partner passed","Pricing or terms didn't work","Timing pushed out","Lost touch with the builder","Other"];
+var KEY="hold-reasons-v1",M={};
+try{M=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){M={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(M));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var need=D.filter(function(d){return !d.known}).length;
+document.getElementById("need").textContent=need;
+function render(){
+ var app=document.getElementById("app"),h="",g="";
+ var groups=[];D.forEach(function(d){if(groups.indexOf(d.group)<0)groups.push(d.group)});
+ groups.forEach(function(G){
+  var L=D.filter(function(d){return d.group===G});
+  var n=L.filter(function(d){return !d.known}).length;
+  h+='<h2>'+esc(G)+'<span>'+n+' to answer</span></h2>';
+  L.forEach(function(d){
+   var m=M[d.id];
+   h+='<div class="card'+(m?' done':'')+'"><div class="nm">'+esc(d.name)+(d.was?'<span class="tag">'+esc(d.was)+'</span>':'')+'</div>';
+   h+='<div class="meta"><b>'+esc(d.amt)+'</b> &middot; on HOLD since <b>'+d.since+'</b> ('+d.days+' days)</div>';
+   h+='<div class="meta">Last activity: '+esc(d.last)+'</div>';
+   h+='<div class="last"><b>Last note (not a reason)</b>'+esc(d.note)+'</div>';
+   if(d.known){h+='<div class="known"><b>Reason already known</b>'+esc(d.kr)+'</div>';}
+   else{
+    h+='<div class="reason'+(m?'':' empty')+'">Reason: <span>'+(m?esc(m):'tap a pick below')+'</span></div>';
+    h+='<div class="chips" role="group" aria-label="Quick picks for '+esc(d.name)+'">';
+    CH.forEach(function(c,i){h+='<button type="button" class="chip" data-d="'+d.id+'" data-c="'+i+'" aria-pressed="'+(m===c)+'">'+esc(c)+'</button>'});
+    h+='</div>';
+   }
+   h+='</div>';
+  });
+ });
+ app.innerHTML=h;
+ var n=0,t="";
+ D.forEach(function(d){if(M[d.id]){n++;t+=d.group+" | "+d.name+" | "+M[d.id]+"\n"}});
+ document.getElementById("marked").textContent=n;
+ document.getElementById("out").value=t||"No marks yet.";
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest(".chip");
+ if(b){var id=b.getAttribute("data-d"),c=CH[+b.getAttribute("data-c")];
+  if(M[id]===c)delete M[id];else M[id]=c;save();
+  var y=window.scrollY;render();
+  var nb=document.querySelector('.chip[data-d="'+id+'"][data-c="'+b.getAttribute("data-c")+'"]');if(nb)nb.focus({preventScroll:true});window.scrollTo(0,y);return;}
+ if(e.target.id==="copy"){var o=document.getElementById("out");o.select();
+  try{navigator.clipboard.writeText(o.value).then(function(){e.target.textContent="Copied"},function(){document.execCommand("copy");e.target.textContent="Copied"})}catch(x){try{document.execCommand("copy");e.target.textContent="Copied"}catch(y){}}
+  setTimeout(function(){e.target.textContent="Copy"},1500);}
+ if(e.target.id==="clr"){M={};save();render();}
+});
+render();
+</script></body></html>

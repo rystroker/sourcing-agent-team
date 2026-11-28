@@ -12,6 +12,7 @@
 | Comparable deals: dry run | Ryan | https://claude.ai/artifact/AHh4V5oRLa15epZxUqVVeD | runs/2026-11-28/comparables/comparables.html | review |
 | Keenan county ask | Keenan (Ryan forwards) | https://claude.ai/artifact/ULQyc3URpqtAyPGghpcUnC | runs/2026-11-28/keenan-county-ask.html | draft for Ryan; built by the Strategist, gate check owed |
 | Operating rules for Ryan (side-chat agenda, 13 rules, one card at a time, ADHD layout 2026-11-28) | Ryan only | https://claude.ai/artifact/DYD83JL1WVRb7UcQnAZM9g | runs/2026-11-28/operating-rules.html | draft for Ryan |
+| HOLD reasons (21 HOLD deals with no reason, by owner after cleanup, quick-pick chips) | Ryan only | https://claude.ai/artifact/2uWmuXxvTokwc7uxAJnXqE | runs/2026-11-28/hold-reasons.html | draft for Ryan; data from research/hold-deals/context.csv |
 | The Strategist's daily dashboard and note | Ryan | (file) | runs/<date>/dashboard.md, priorities.md | live daily; layout owned here, content by the Strategist |
 | Ron's Implementation Checklist | Ron | https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA | runs/2026-11-28/loop-sequence-build-sheet.html | draft for Ryan |
 
@@ -74,3 +75,6 @@ Check: one card at a time, "Rule N of 13", Back/Next + arrow keys, All rules col
 |---|---|
 | Sales manager (Ryan) | Pass: one decision per screen, pick first, choices 8 words or fewer, Why collapsed. |
 | Admin / systems | Pass: no paste, no data written; thresholds marked proposed remain the Strategist's. |
+
+## Gate check 2026-11-28: HOLD reasons
+Pass: vocabulary; Loop look; 390 and 1100px, light and dark, no overflow, no page errors; chips remembered in localStorage (try/catch), nothing sent; Draft for Ryan banner; chips marked proposed; Skanda shown as known; no screenshots committed. Panel: Ryan pass (21 asks, one tap per deal, copyable summary); systems flag: static snapshot of 2026-11-28 HubSpot pull, not live; cleanup moves assumed applied.
