@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rep dashboard: 3 frameworks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --fg:#1c2733; --muted:#56657a; --line:#d8e2ee;
+  --brand:#004080; --brandtext:#004080; --accent:#0073E6; --soft:#eef5fd; --onbrand:#ffffff;
+  --draft-bg:#fff6d6; --draft-fg:#5a4500;
+  --call-bg:#004080; --call-fg:#ffffff; --ok:#1d6b3a; --okbg:#e5f4ea; --warm:#a14a00; --warmbg:#fff0e0;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --brandtext:#80C0FF; --accent:#80C0FF; --soft:#16263a;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --call-bg:#80C0FF; --call-fg:#0f1722;
+  --ok:#7ddc9a; --okbg:#143222; --warm:#ffb870; --warmbg:#3a2a14; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --brandtext:#80C0FF; --accent:#80C0FF; --soft:#16263a;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --call-bg:#80C0FF; --call-fg:#0f1722;
+  --ok:#7ddc9a; --okbg:#143222; --warm:#ffb870; --warmbg:#3a2a14; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:400;font-size:16px;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 36px;display:grid;gap:16px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:12px;font-weight:700;padding:6px 12px;border-radius:6px;margin-top:14px;justify-self:start}
+header.hd{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:22px 20px}
+header.hd h1{font-size:34px;font-weight:700;line-height:1.05;margin:0 0 8px}
+header.hd p{margin:0;font-size:17px;font-weight:300;text-wrap:balance}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;border-bottom:2px solid var(--line)}
+.tab{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;color:var(--brandtext);background:var(--soft);border:2px solid transparent;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--call-bg);color:var(--call-fg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel[hidden]{display:none!important}
+.panel{display:grid;gap:16px}
+.panel h2{margin:0;font-size:26px;line-height:1.1;font-weight:700;text-wrap:balance}
+.panel h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.idea{background:var(--soft);border-left:5px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:18px;font-weight:600;text-wrap:balance}
+.cols{display:grid;gap:18px;align-items:start}
+@media (min-width:900px){.cols{grid-template-columns:400px 1fr}}
+.notes{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.card p{margin:0}
+.tapline{font-size:20px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tbl{overflow-x:auto}
+.best{font-weight:700;color:var(--ok)}
+.rec{border:2px solid var(--accent);border-radius:8px;padding:14px 16px;font-size:18px;font-weight:600}
+/* phone */
+.phone{width:100%;max-width:390px;margin:0 auto;border:2px solid var(--line);border-radius:28px;overflow:hidden;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;min-height:640px}
+@media (max-width:430px){.phone{border-radius:10px;border-width:1px}}
+.ph-top{background:var(--brand);color:var(--onbrand);padding:12px 14px;display:grid;gap:2px}
+.ph-top b{font-size:17px}
+.ph-top small{font-size:12px;font-weight:600;opacity:.9}
+.prev{background:var(--draft-bg);color:var(--draft-fg);font-size:11px;font-weight:700;padding:4px 14px;letter-spacing:.04em;text-transform:uppercase}
+.ph-body{padding:12px 14px;display:grid;gap:12px;align-content:start;max-height:640px;overflow:auto}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.meter{display:grid;gap:4px;font-size:14px;font-weight:600}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--brandtext)}
+.tag.warm{background:var(--warmbg);color:var(--warm)}
+.btn{display:block;width:100%;text-align:center;font:inherit;font-size:18px;font-weight:700;border:2px solid var(--accent);background:var(--call-bg);color:var(--call-fg);border-radius:10px;padding:14px;min-height:52px;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--bg);color:var(--brandtext)}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.big{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}
+.big h4{margin:0;font-size:22px;line-height:1.15}
+.big p{margin:0;font-size:15px}
+.mut{color:var(--muted);font-size:13px}
+.nav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.nav button{font:inherit;font-size:14px;font-weight:700;background:var(--bg);color:var(--muted);border:0;padding:12px;min-height:48px;cursor:pointer}
+.nav button[aria-pressed="true"]{color:var(--brandtext);box-shadow:inset 0 3px 0 var(--accent)}
+.band{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;padding:9px 12px;min-height:56px}
+.row b{display:block;font-size:15px;line-height:1.2}
+.row span{display:block;font-size:12.5px;color:var(--muted);line-height:1.25}
+.row .st{font-size:12px;font-weight:700;color:var(--brandtext);white-space:nowrap}
+.row.done{opacity:.55;background:var(--okbg)}
+.row.done b{text-decoration:line-through}
+.row.done .st{color:var(--ok)}
+.row.nohs{border-style:dashed}
+.ladder{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}
+.ladder i{height:14px;border-radius:3px;border:2px solid var(--line);background:transparent}
+.gauge{display:grid;gap:3px;font-size:13px}
+.gauge .g{position:relative;height:12px;border-radius:6px;background:var(--line)}
+.gauge .g i{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--fg)}
+.gauge .g em{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:6px}
+.gauge b{font-size:14px}
+.nums{display:grid;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{font:inherit;text-align:left;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:5px;min-height:84px;cursor:pointer;align-content:space-between}
+.tile.warm{border-color:var(--warm)}
+.tile .nm{font-size:12px;font-weight:700;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile .sl{font-size:10.5px;font-weight:700;color:var(--muted)}
+.pips{display:flex;gap:3px}
+.pips i{flex:1;height:7px;border-radius:2px;background:var(--line)}
+.pips i.due{background:var(--accent)}
+.tile.done{background:var(--okbg);border-color:var(--ok)}
+.tile.done .pips i.due{background:var(--ok)}
+.sheet{border:2px solid var(--accent);border-radius:12px;padding:12px;display:grid;gap:8px;background:var(--bg)}
+.sheet h4{margin:0;font-size:18px}
+.sheet p{margin:0;font-size:14px}
+.sheet .x{justify-self:end;font:inherit;font-size:13px;font-weight:700;color:var(--brandtext);background:none;border:0;padding:6px;cursor:pointer;min-height:36px}
+.done-screen{text-align:center;display:grid;gap:8px;padding:30px 8px}
+.done-screen h4{margin:0;font-size:24px}
+@media print{.tabs{display:none}.panel[hidden]{display:grid!important}.phone{break-inside:avoid}}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="draft">Draft for Ryan, not yet reviewed (an independent review follows)</div>
+  <header class="hd"><h1>Rep dashboard: 3 frameworks</h1><p>Pick by number. Each phone below is live: tap it. Data is Ben's real Monday plan, preview, not allocated.</p></header>
+  <div class="tabs" role="tablist" aria-label="Frameworks">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">1 Next Up</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">2 Day Sheet</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">3 Slot Board</button>
+    <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false">Compare</button>
+  </div>
+
+  <!-- 1 -->
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <h2>1. Next Up</h2>
+    <div class="idea">One builder on the screen at a time. Tap, call, log, next.</div>
+    <div class="cols">
+      <div class="phone" id="phA"></div>
+      <div class="notes">
+        <div class="card"><h3>How it works</h3><ul>
+          <li>Order is fixed: replies and callbacks, then Warm, then today's Rough plays by Loop step.</li>
+          <li>The card shows who, the project, and why today. One big button opens the HubSpot company.</li>
+          <li>Back on the page, one tap says "Logged it" and the next card appears. Numbers tab is one tap away.</li>
+        </ul></div>
+        <div class="card"><h3>Gamification</h3><ul>
+          <li><b>Earns progress:</b> the day bar fills only to the plays that are due, and closes as "Day closed" when every due play is logged. Clean days count toward the +5 Rough slots (15 business days, 90% on time).</li>
+          <li><b>Never rewards:</b> extra calls past due, speed, streak length past the goal, rankings between reps, diamond images.</li>
+        </ul></div>
+        <div class="card"><h3>Taps to complete one call</h3>
+          <p class="tapline">2 on the page, plus HubSpot's own log-a-call steps</p>
+          <p class="mut">Open in HubSpot (1), Logged it (2). The call and its disposition are logged in HubSpot, the same steps in all three frameworks.</p></div>
+        <div class="card"><h3>What Ryan sees from it</h3><p>Per rep: due, logged, clean days of the last 15. Who is behind is the rep whose bar did not close yesterday. Same manager view, one extra column.</p></div>
+        <div class="card"><h3>Risks</h3><ul>
+          <li>No overview: a rep cannot see the whole day at a glance, and seasoned reps may feel forced into the order.</li>
+          <li>32 cards on a first Monday is a long tunnel (the daily cap of 1 new builder is the Strategist's to settle).</li>
+          <li>"Logged it" is a tap of trust; the morning run checks it against HubSpot.</li>
+        </ul></div>
+        <div class="card"><h3>User panel</h3><div class="tbl"><table>
+          <tr><th>Voice</th><th>Line</th></tr>
+          <tr><td>New rep</td><td>Pass: exactly one thing on screen; nothing to decide.</td></tr>
+          <tr><td>Seasoned rep</td><td>Flag: cannot pick a different builder first, and cannot scan the day.</td></tr>
+          <tr><td>Sales manager</td><td>Pass: clean days per rep are one number; builds the logging habit; no view of the pipeline.</td></tr>
+          <tr><td>Admin (Ron)</td><td>Pass: nothing to set up; a company with no HubSpot record needs Ron (7 of 32 today).</td></tr>
+          <tr><td>Systems</td><td>Pass: reads the same ordered list the run already writes; needs the HubSpot company id on every row.</td></tr>
+        </table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <h2>2. Day Sheet</h2>
+    <div class="idea">The whole day as one ordered list. Tap a line, it opens in HubSpot. Done is the day's only number.</div>
+    <div class="cols">
+      <div class="phone" id="phB"></div>
+      <div class="notes">
+        <div class="card"><h3>How it works</h3><ul>
+          <li>Three bands in order: 1 Replies and callbacks, 2 Warm, 3 Rough plays by Loop step.</li>
+          <li>Each line is one link to the HubSpot company. The line marks itself "Opened" when tapped. No separate tick.</li>
+          <li>The top meter says "Opened" now; "Logged" fills each morning from HubSpot, so the page never claims what it cannot see.</li>
+          <li>A 15-box ladder shows clean days toward the next +5 slots.</li>
+        </ul></div>
+        <div class="card"><h3>Gamification</h3><ul>
+          <li><b>Earns progress:</b> a clean day (every due call logged with a disposition, plays on the day due) fills one box of the 15-day ladder. A full ladder at 90% on time earns +5 slots, shown as "Slot earned".</li>
+          <li><b>Never rewards:</b> volume above the day's due plays, rankings, points, diamond imagery. The bar stops at "due".</li>
+        </ul></div>
+        <div class="card"><h3>Taps to complete one call</h3>
+          <p class="tapline">1 on the page, plus HubSpot's own log-a-call steps</p>
+          <p class="mut">Tap the line (1). It opens the company in HubSpot and marks itself Opened.</p></div>
+        <div class="card"><h3>What Ryan sees from it</h3><p>Same sheet as the rep, read-only, with every rep's ladder side by side: 15 boxes per rep, scanned in one glance. Fewest taps, least to build.</p></div>
+        <div class="card"><h3>Risks</h3><ul>
+          <li>A long list on a heavy day (32 lines Monday); the bands and "Opened" state help, nothing hides it.</li>
+          <li>Order is advised, not enforced; a rep can skip down the list.</li>
+          <li>Less game feel than a board; the ladder is the only visual reward.</li>
+        </ul></div>
+        <div class="card"><h3>User panel</h3><div class="tbl"><table>
+          <tr><th>Voice</th><th>Line</th></tr>
+          <tr><td>New rep</td><td>Pass: the order is printed on the page; top line says what done means.</td></tr>
+          <tr><td>Seasoned rep</td><td>Pass: one tap per call, sees everything, any order. Fewest clicks of the three.</td></tr>
+          <tr><td>Sales manager</td><td>Pass: ladder per rep shows who is behind in under a minute and ties to the +5 rule.</td></tr>
+          <tr><td>Admin (Ron)</td><td>Pass: same one-time setup as today; nothing pasted.</td></tr>
+          <tr><td>Systems</td><td>Pass: reuses the existing Today and My Rough data; adds a 15-day clean-day series and a callbacks feed.</td></tr>
+        </table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <h2>3. Slot Board</h2>
+    <div class="idea">Your Rough as 15 tiles, each with its six Loop steps. Warm first, then the Rough. Fill the board.</div>
+    <div class="cols">
+      <div class="phone" id="phC"></div>
+      <div class="notes">
+        <div class="card"><h3>How it works</h3><ul>
+          <li>Top: three goal gauges (engagement, submissions, Capital Review) and one "Do this next" button.</li>
+          <li>Below: Warm tiles first, then the 15 Rough slots. A blue pip is the step due today; the six pips are the Loop.</li>
+          <li>Tap a tile: a card opens with the project, why today, and Open in HubSpot.</li>
+        </ul></div>
+        <div class="card"><h3>Gamification</h3><ul>
+          <li><b>Earns progress:</b> a tile's pips fill as steps are done on time, and the tile turns solid when its loop closes (replied, not a fit, or finished). Slot gauge shows the clean days toward +5.</li>
+          <li><b>Never rewards:</b> closing a loop fast or by disqualifying (every closing fills the same), calls past due, rankings. No diamonds.</li>
+        </ul></div>
+        <div class="card"><h3>Taps to complete one call</h3>
+          <p class="tapline">2 on the page, plus HubSpot's own log-a-call steps</p>
+          <p class="mut">Tap the tile (1), Open in HubSpot (2). "Do this next" is 1 tap and skips the tile.</p></div>
+        <div class="card"><h3>What Ryan sees from it</h3><p>Each rep's board health in one picture: tiles stuck with an overdue step, loops closed, slots open. Best feel for the Rough as a living thing.</p></div>
+        <div class="card"><h3>Risks</h3><ul>
+          <li>Most to build: needs each builder's touch history from HubSpot for the pips.</li>
+          <li>Tiles hide the project; more taps than a list; small targets at 390px.</li>
+          <li>Closing-loop game risk; guarded by the equal fill rule, but a rep may still feel pushed to clear tiles.</li>
+        </ul></div>
+        <div class="card"><h3>User panel</h3><div class="tbl"><table>
+          <tr><th>Voice</th><th>Line</th></tr>
+          <tr><td>New rep</td><td>Flag: pretty, but the first five minutes need "Do this next"; pips take a minute to learn.</td></tr>
+          <tr><td>Seasoned rep</td><td>Flag: an extra tap to see the project; likes the overview.</td></tr>
+          <tr><td>Sales manager</td><td>Pass: board health per rep in one picture; sees stuck loops, not only counts.</td></tr>
+          <tr><td>Admin (Ron)</td><td>Pass: nothing to paste; a company with no record shows a dashed tile.</td></tr>
+          <tr><td>Systems</td><td>Flag: needs per-builder step history and loop outcome that the run does not write yet.</td></tr>
+        </table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- compare -->
+  <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+    <h2>Compare</h2>
+    <div class="tbl"><table>
+      <tr><th></th><th>1 Next Up</th><th>2 Day Sheet</th><th>3 Slot Board</th></tr>
+      <tr><td>Clarity (what next)</td><td class="best">Best: one card</td><td>Good: ordered bands</td><td>Fair: needs "Do this next"</td></tr>
+      <tr><td>Simplicity</td><td class="best">Best</td><td class="best">Best</td><td>Fair: pips to learn</td></tr>
+      <tr><td>Taps per call (page)</td><td>2</td><td class="best">1</td><td>2</td></tr>
+      <tr><td>Overview of the day</td><td>None</td><td class="best">Full list</td><td>Board</td></tr>
+      <tr><td>Gamification fit</td><td>Fair: day closes</td><td class="best">Best: ladder is the +5 rule</td><td>Good: tiles, pips</td></tr>
+      <tr><td>Build effort</td><td>Low</td><td class="best">Lowest</td><td>Highest</td></tr>
+      <tr><td>Needs from the daily run</td><td>Ordered list with company id, step, one-line reason</td><td>Same, plus callbacks feed and a 15-day clean-day series</td><td>Per-builder step history, loop outcome, slot list incl. open slots</td></tr>
+      <tr><td>Ryan's glance</td><td>Clean days per rep</td><td class="best">Ladder per rep side by side</td><td>Board health per rep</td></tr>
+      <tr><td>Main risk</td><td>No overview, tunnel on 32</td><td>Long list, less game feel</td><td>Build size, extra taps</td></tr>
+    </table></div>
+    <div class="card"><h3>Facts that apply to all three</h3><ul>
+      <li>The page cannot see HubSpot live. "Opened" and "Logged it" are the rep's own marks on the page; "logged" is confirmed each morning by the run. The page says so.</li>
+      <li>Monday's plan has 32 Day 1 calls (17 Warm, 15 Rough) against a daily cap of 1 new builder. The Strategist decides staging; the frameworks work at any count.</li>
+      <li>7 of 32 builders have no HubSpot company on record. Each shows a dashed "No HubSpot record" line for Ron.</li>
+      <li>Engagement 33% expected and 40% gold, Capital Review above 80%, 10 Project submissions a month. Ben's own engagement and submission counts are not on record in this preview; his Capital Review history is 77% (20 of 26, March to Nov 2026, HubSpot).</li>
+      <li>Replies and callbacks band reads "none on record": the run has no feed for it in this preview. Deals and the Corral come later.</li>
+    </ul></div>
+    <div class="rec">Recommendation: 2 Day Sheet. Fewest taps, least to build, and its ladder is the +5 slot rule. Add 1's "Next up" button on top later.</div>
+  </section>
+</div>
+
+<script>
+const PLAN=[{"o":1,"b":"Warm","n":"GARMAN HOMES LLC","p":"Tupelo Junction South Ph3","t":"subdivided","f":"2026-07-21","d":"130","l":"30","m":"Raleigh / Orange","s":"Day 1: call","id":"19100250774","lc":"2025-02-13"},{"o":2,"b":"Warm","n":"Hopper Communities","p":"Mountain Park Village","t":"plan filed","f":"2026-07-20","d":"131","l":"14","m":"Charlotte / Mecklenburg","s":"Day 1: call","id":"20360293642","lc":"2025-08-12"},{"o":3,"b":"Warm","n":"Stoneworks","p":"Walthall Manors","t":"plan filed","f":"2026-07-25","d":"126","l":"12","m":"Houston / Harris","s":"Day 1: call","id":"21468796524","lc":"2026-11-16"},{"o":4,"b":"Warm","n":"McKee Homes","p":"The Walk @ East Village Ph 4A,4B,4C","t":"subdivided","f":"2026-03-30","d":"243","l":"20","m":"Raleigh / Johnston","s":"Day 1: call","id":"19100356782","lc":"2025-06-09"},{"o":5,"b":"Warm","n":"JSJ Builders","p":"Anderson Creek , Anderson Creek Club","t":"subdivided","f":"2026-09-24","d":"65","l":"14","m":"Raleigh / Harnett","s":"Day 1: call","id":"29214346911","lc":"2026-09-17"},{"o":6,"b":"Warm","n":"ICG Homes, LLC","p":"Summerlin Estates","t":"subdivided","f":"2026-07-24","d":"127","l":"10","m":"Raleigh / Wake","s":"Day 1: call","id":"31195592889","lc":"2025-09-23"},{"o":7,"b":"Warm","n":"DSLD Homes","p":"Aldeana","t":"subdivided","f":"2025-07-03","d":"513","l":"36","m":"Houston / Brazoria","s":"Day 1: call","id":"18925512234","lc":"2026-05-06"},{"o":8,"b":"Warm","n":"Caruso Homes","p":"Jones Crossing","t":"subdivided","f":"2025-06-16","d":"530","l":"17","m":"Charlotte / Iredell","s":"Day 1: call","id":"21136298077","lc":"2026-09-08"},{"o":9,"b":"Warm","n":"Brookline Homes","p":"Aberfoyle Village","t":"subdivided","f":"not on record","d":"","l":"68","m":"Charlotte / Gaston","s":"Day 1: call","id":"22273101139","lc":"2025-09-30"},{"o":10,"b":"Warm","n":"Copper Builders","p":"The Grove At Gordon St/Ph01-04","t":"subdivided","f":"2025-05-05","d":"572","l":"46","m":"Raleigh / Durham","s":"Day 1: call","id":"22288524114","lc":"2026-07-02"},{"o":11,"b":"Warm","n":"RiverWILD","p":"Longleaf Village","t":"subdivided","f":"not on record","d":"","l":"34","m":"Raleigh / Johnston","s":"Day 1: call","id":"31952098156","lc":"2025-06-11"},{"o":12,"b":"Warm","n":"McKinley Homes","p":"Wilmington Courtyard","t":"subdivided","f":"not on record","d":"","l":"67","m":"Raleigh / Wake","s":"Day 1: call","id":"60369826655","lc":"2026-07-07"},{"o":13,"b":"Warm","n":"Classica Homes","p":"Granary Oaks","t":"subdivided","f":"not on record","d":"","l":"48","m":"Charlotte / Cabarrus","s":"Day 1: call","id":"56025948970","lc":"2026-09-14"},{"o":14,"b":"Warm","n":"Peachtree Residential","p":"South Shores","t":"subdivided","f":"not on record","d":"","l":"17","m":"Charlotte / Gaston","s":"Day 1: call","id":"36239636764","lc":"2025-07-14"},{"o":15,"b":"Warm","n":"Riverway Homes","p":"Thornton Oaks","t":"subdivided","f":"2025-02-21","d":"645","l":"24","m":"Houston / Harris","s":"Day 1: call","id":"36311530405","lc":"2026-11-23"},{"o":16,"b":"Warm","n":"MTY Builders","p":"Scranton Estates","t":"subdivided","f":"2025-04-22","d":"585","l":"29","m":"Houston / Harris","s":"Day 1: call","id":"19797255012","lc":"2025-07-07"},{"o":17,"b":"Warm","n":"Clarity Homes","p":"Audubon Creekside North","t":"subdivided","f":"2025-02-28","d":"638","l":"32","m":"Houston / Montgomery","s":"Day 1: call","id":"36614341250","lc":"2025-08-20"},{"o":18,"b":"Rough","n":"McVaugh Custom Homes","p":"Royal Oaks Landing","t":"plat recorded","f":"2026-07-29","d":"122","l":"10","m":"Houston / Harris","s":"Day 1: call","id":"","lc":""},{"o":19,"b":"Rough","n":"EHT OF TEXAS","p":"Bridgeland Creekland Village","t":"plat recorded","f":"2026-06-17","d":"164","l":"12","m":"Houston / Harris","s":"Day 1: call","id":"","lc":""},{"o":20,"b":"Rough","n":"Four Corners of Charlotte","p":"LONG CREEK","t":"plat recorded","f":"2026-08-12","d":"108","l":"53","m":"Charlotte / Mecklenburg","s":"Day 1: call","id":"17254256248","lc":"2025-07-29"},{"o":21,"b":"Rough","n":"Risewell Homes","p":"Bluffview","t":"plat recorded","f":"2026-02-04","d":"297","l":"20","m":"Austin / Williamson","s":"Day 1: call","id":"31357608234","lc":"2026-06-29"},{"o":22,"b":"Rough","n":"Suwanee Preserve","p":"Suwanee Preserves","t":"plat recorded","f":"2026-05-08","d":"204","l":"21","m":"Atlanta / Forsyth","s":"Day 1: call","id":"","lc":""},{"o":23,"b":"Rough","n":"Gracepoint Homes","p":"Kresston","t":"plat recorded","f":"2026-01-05","d":"327","l":"24","m":"Houston / Montgomery","s":"Day 1: call","id":"35147584072","lc":"2026-04-01"},{"o":24,"b":"Rough","n":"David Patterson Homes","p":"Creekside Overlook","t":"plat recorded","f":"2026-02-19","d":"282","l":"32","m":"Atlanta / Forsyth","s":"Day 1: call","id":"","lc":""},{"o":25,"b":"Rough","n":"Ben Stout Construction","p":"Margot Manor Sec 1","t":"plat recorded","f":"2025-12-16","d":"347","l":"12","m":"Raleigh / Johnston","s":"Day 1: call","id":"","lc":""},{"o":26,"b":"Rough","n":"BUILD RALEIGH, LLC","p":"DSLC- POWELL COTTAGE COURT","t":"plan filed","f":"2025-12-18","d":"345","l":"19","m":"Raleigh / Wake","s":"Day 1: call","id":"","lc":""},{"o":27,"b":"Rough","n":"PRECISION CUSTOM HOMES & RENOVATIONS","p":"Summit Springs","t":"plan filed","f":"2025-05-05","d":"572","l":"35","m":"Raleigh / Harnett","s":"Day 1: call","id":"31197305698","lc":""},{"o":28,"b":"Rough","n":"HCH SANTA FE LLC","p":"The Enclave At Spring Branch","t":"plat recorded","f":"2025-09-12","d":"442","l":"31","m":"Houston / Montgomery","s":"Day 1: call","id":"","lc":""},{"o":29,"b":"Rough","n":"Pacesetter Homes","p":"Saddlecreek Condo","t":"plat recorded","f":"2025-05-02","d":"575","l":"62","m":"Austin / Williamson","s":"Day 1: call","id":"39337849150","lc":"2025-09-15"},{"o":30,"b":"Rough","n":"Grand living Homes","p":"The Bluffs At Wesley Chapel","t":"plat recorded","f":"2025-03-15","d":"623","l":"16","m":"Charlotte / Union","s":"Day 1: call","id":"22290319017","lc":"2026-07-13"},{"o":31,"b":"Rough","n":"Spencer Lane Construction","p":"Plat 11149 (Goodnight)","t":"plat recorded","f":"2025-07-15","d":"501","l":"11","m":"Charlotte / Rowan","s":"Day 1: call","id":"22290318925","lc":"2025-07-28"},{"o":32,"b":"Rough","n":"Scott Felder Homes","p":"Leander Estates","t":"plat recorded","f":"2025-01-23","d":"674","l":"24","m":"Austin / Williamson","s":"Day 1: call","id":"38285809731","lc":"2026-04-28"}];
+const HS='https://app.hubspot.com/contacts/20687613/record/0-2/';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const url=r=>r.id?HS+r.id:'';
+const nice=s=>s.replace(/ LLC\.?$/i,'').replace(/,? LLC$/i,'');
+const proj=r=>esc(r.p)+' · '+esc(r.t)+(r.f?', filed '+r.f+(r.d?' ('+r.d+'d)':''):'')+', '+esc(r.l)+' lots';
+const last=r=>r.lc?'Last reply or meeting '+r.lc:'Last reply or meeting: not on record';
+const bucketTag=r=>'<span class="tag '+(r.b==='Warm'?'warm':'')+'">'+r.b+'</span>';
+const N=PLAN.length;
+const topbar=(t,s)=>'<div class="ph-top"><b>'+t+'</b><small>'+s+'</small></div><div class="prev">Preview, not allocated · Ben, Monday 2026-11-30</div>';
+const REPLIES='<div class="band">1 Replies and callbacks</div><div class="mut">None on record: the run has no reply or callback feed in this preview.</div>';
+
+/* numbers */
+function gauge(label,pct,mark,note){
+  return '<div class="gauge"><div><b>'+label+'</b> '+note+'</div><div class="g">'+(pct!=null?'<em style="width:'+pct+'%"></em>':'')+mark.map(m=>'<i style="left:'+m+'%"></i>').join('')+'</div></div>';
+}
+const NUMS='<div class="nums">'+
+ gauge('Engagement rate',null,[33,40],'not on record for Ben yet. Goal 33%, gold 40%. Team 23% today.')+
+ gauge('Submission to Capital Review',77,[80],'77% (20 of 26, Ben, Mar to Nov 2026). Goal above 80%.')+
+ gauge('Project submissions',null,[100],'not on record this month. Goal 10 a month.')+
+ '<div class="mut">Attempted and attempts vs due fill each morning from HubSpot. Sources: HubSpot, CLAUDE.md goals.</div></div>';
+
+/* 1 Next Up */
+(function(){
+  let i=0,opened=false,view='q';const el=$('#phA');
+  function draw(){
+    let body='',nav='';
+    if(view==='n'){body='<div class="big"><h4>Numbers</h4>'+NUMS+'</div>';}
+    else if(i>=N){body='<div class="done-screen"><h4>Day closed</h4><p>Every due play is marked. HubSpot confirms the logged calls tomorrow morning.</p></div>';}
+    else{
+      const r=PLAN[i];
+      body='<div class="meter"><span>'+i+' of '+N+' plays done</span><div class="bar"><i style="width:'+(100*i/N)+'%"></i></div></div>'+
+      '<div class="big">'+bucketTag(r)+' <span class="mut">'+r.s+'</span><h4>'+esc(nice(r.n))+'</h4><p>'+proj(r)+'</p><p class="mut">'+esc(r.m)+'. '+last(r)+'</p></div>'+
+      (r.id?(!opened?'<a class="btn" href="'+url(r)+'" target="_blank" rel="noopener" id="go">Open in HubSpot</a>':'<button class="btn" id="log">Logged it. Next</button><div class="mut" style="text-align:center">Log the call with a disposition in HubSpot first.</div>')
+        :'<div class="big" style="border-style:dashed"><p>No HubSpot record on file. Ron adds it.</p></div><button class="btn alt" id="skip">Skip. Next</button>')+
+      '<div class="band">Then</div>'+PLAN.slice(i+1,i+3).map(x=>'<div class="row"><div><b>'+esc(nice(x.n))+'</b><span>'+esc(x.s)+'</span></div></div>').join('');
+    }
+    el.innerHTML=topbar('Today','Next up')+'<div class="ph-body">'+body+'</div><div class="nav"><button data-v="q" aria-pressed="'+(view==='q')+'">Next up</button><button data-v="n" aria-pressed="'+(view==='n')+'">Numbers</button></div>';
+    el.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+    const g=$('#phA #go');if(g)g.onclick=()=>{opened=true;setTimeout(draw,0)};
+    const l=$('#phA #log');if(l)l.onclick=()=>{i++;opened=false;draw()};
+    const s=$('#phA #skip');if(s)s.onclick=()=>{i++;draw()};
+  }
+  draw();
+})();
+
+/* 2 Day Sheet */
+(function(){
+  const el=$('#phB'),done=new Set();
+  function row(r){
+    const d=done.has(r.o),u=url(r);
+    const inner='<div><b>'+esc(nice(r.n))+'</b><span>'+esc(r.p)+' · '+esc(r.l)+' lots · '+esc(r.m)+'</span></div><div class="st">'+(d?'Opened':(u?r.s.replace(': ',' '):'No record'))+'</div>';
+    return u?'<a class="row'+(d?' done':'')+'" data-o="'+r.o+'" href="'+u+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="row nohs">'+inner+'</div>';
+  }
+  function draw(){
+    const n=done.size;
+    const w=PLAN.filter(r=>r.b==='Warm'),h=PLAN.filter(r=>r.b==='Rough');
+    el.innerHTML=topbar('Today','Done = every due call logged with a disposition')+'<div class="ph-body">'+
+      '<div class="meter"><span>Opened '+n+' of '+N+' due. Logged: confirmed by HubSpot each morning.</span><div class="bar"><i style="width:'+(100*n/N)+'%"></i></div></div>'+
+      REPLIES+
+      '<div class="band">2 Warm: relationships with a project ('+w.length+')</div>'+w.map(row).join('')+
+      '<div class="band">3 Rough: today\'s plays by Loop step ('+h.length+')</div>'+h.map(row).join('')+
+      '<div class="band">Clean days, last 15 business days</div><div class="ladder">'+'<i></i>'.repeat(15)+'</div><div class="mut">0 of 15. Starts the day the Rough is allocated. A full ladder with 90% on time earns +5 slots.</div>'+
+      '<div class="band">How I\'m doing</div>'+NUMS+'</div>'+
+      '<div class="nav" style="grid-template-columns:1fr"><button aria-pressed="true">Today</button></div>';
+    el.querySelectorAll('a.row').forEach(a=>a.addEventListener('click',()=>{const o=+a.dataset.o;setTimeout(()=>{done.add(o);const y=el.querySelector('.ph-body').scrollTop;draw();el.querySelector('.ph-body').scrollTop=y},0)}));
+  }
+  draw();
+})();
+
+/* 3 Slot Board */
+(function(){
+  const el=$('#phC'),done=new Set();let sel=null;
+  const pips='<div class="pips"><i class="due"></i><i></i><i></i><i></i><i></i><i></i></div>';
+  function tile(r){
+    const k=r.b==='Warm'?'W'+r.o:'S'+(r.o-17);
+    const lab=r.b==='Warm'?'Warm':'Slot '+(r.o-17);
+    return '<button class="tile '+(r.b==='Warm'?'warm ':'')+(done.has(r.o)?'done':'')+'" data-o="'+r.o+'"><span class="sl">'+lab+'</span><span class="nm">'+esc(nice(r.n))+'</span>'+pips+'</button>';
+  }
+  function draw(){
+    const w=PLAN.filter(r=>r.b==='Warm'),h=PLAN.filter(r=>r.b==='Rough');
+    const nxt=PLAN.find(r=>!done.has(r.o)&&r.id);
+    let sheet='';
+    if(sel){const r=PLAN.find(x=>x.o===sel);sheet='<div class="sheet">'+'<button class="x" id="cl">Close</button>'+bucketTag(r)+'<h4>'+esc(nice(r.n))+'</h4><p>'+proj(r)+'</p><p class="mut">'+esc(r.m)+'. '+last(r)+'. '+esc(r.s)+'</p>'+
+      (r.id?'<a class="btn" id="go" href="'+url(r)+'" target="_blank" rel="noopener">Open in HubSpot</a>':'<p>No HubSpot record on file. Ron adds it.</p>')+'</div>';}
+    el.innerHTML=topbar('Today','Fill the board')+'<div class="ph-body">'+NUMS+
+      (nxt?'<a class="btn" id="nx" href="'+url(nxt)+'" target="_blank" rel="noopener">Do this next: '+esc(nice(nxt.n))+'</a>':'<div class="done-screen"><h4>Board done for today</h4></div>')+
+      sheet+
+      '<div class="band">Warm: '+w.length+' with a project</div><div class="grid3">'+w.map(tile).join('')+'</div>'+
+      '<div class="band">Your Rough: '+h.length+' of 15 slots</div><div class="grid3">'+h.map(tile).join('')+'</div>'+
+      '<div class="mut">Blue pip = the step due today. Six pips = the six Loop steps. Tiles turn solid when a loop closes. Slots earned: 0 of 15 clean days, starts at allocation.</div></div>'+
+      '<div class="nav" style="grid-template-columns:1fr"><button aria-pressed="true">Board</button></div>';
+    el.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{sel=+t.dataset.o;draw();el.querySelector('.sheet').scrollIntoView({block:'nearest'})});
+    const c=el.querySelector('#cl');if(c)c.onclick=()=>{sel=null;draw()};
+    const g=el.querySelector('#go');if(g)g.addEventListener('click',()=>{const o=sel;setTimeout(()=>{done.add(o);sel=null;draw()},0)});
+    const x=el.querySelector('#nx');if(x)x.addEventListener('click',()=>{const o=nxt.o;setTimeout(()=>{done.add(o);draw()},0)});
+  }
+  draw();
+})();
+
+/* tabs */
+const tabs=[...document.querySelectorAll('.tab')];
+function show(i){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);$('#'+t.getAttribute('aria-controls')).hidden=j!==i});try{localStorage.setItem('fw-tab',i)}catch(e){}}
+tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{if(e.key==='ArrowRight')show((i+1)%4),tabs[(i+1)%4].focus();if(e.key==='ArrowLeft')show((i+3)%4),tabs[(i+3)%4].focus()}});
+try{const s=+localStorage.getItem('fw-tab');if(s>=0&&s<4)show(s)}catch(e){}
+</script>
+</body></html>

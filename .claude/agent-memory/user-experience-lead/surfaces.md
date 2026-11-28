@@ -14,6 +14,7 @@
 | Operating rules for Ryan (side-chat agenda, 13 rules, one card at a time, ADHD layout 2026-11-28) | Ryan only | https://claude.ai/artifact/DYD83JL1WVRb7UcQnAZM9g | runs/2026-11-28/operating-rules.html | draft for Ryan |
 | HOLD reasons (21 HOLD deals with no reason, by owner after cleanup, quick-pick chips) | Ryan only | https://claude.ai/artifact/2uWmuXxvTokwc7uxAJnXqE | runs/2026-11-28/hold-reasons.html | draft for Ryan; data from research/hold-deals/context.csv |
 | Cleanup list (7 tabs: kept 18, Hubler deals to Ben 9, lenders 7+2, owner fixes 3, type fixes 191, back to pool 1,924, changes 44) | Ryan only | https://claude.ai/artifact/JKdBmXQv7GP5hRf3WxDbWg | runs/2026-11-28/cleanup-v2/cleanup-list.html + data-*.json | draft for Ryan; gate 2026-11-28: vocabulary, look, 390/1100 light/dark, every tab and a search pass; no pasting; lenders and owner fixes labeled pending Ryan's confirmation; 25 of 26 warm-with-project builders in pool tab (Stoneworks is kept) |
+| Rep dashboard: 3 frameworks (Next Up, Day Sheet, Slot Board, Compare; Ben's real Monday plan, preview, not allocated) | Ryan only | https://claude.ai/artifact/4LwH8SN9oFBWuD4X564KfC | runs/2026-11-28/rep-dashboard/frameworks.html | draft for Ryan, not yet reviewed; independent review owed; built with the Strategist's brief |
 | The Strategist's daily dashboard and note | Ryan | (file) | runs/<date>/dashboard.md, priorities.md | live daily; layout owned here, content by the Strategist |
 | Ron's Implementation Checklist | Ron | https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA | runs/2026-11-28/loop-sequence-build-sheet.html | draft for Ryan |
 
@@ -91,3 +92,13 @@ Check: vocabulary (Rough, Warm, Loop step, attempt); look from the template; Pla
 | Sales manager | Pass: routing shown on each Rough line; footer "Proposed routing; Ryan approves the allocation." |
 | Admin (Ron) | Pass: nothing to set up or paste. |
 | Systems coordination | Flag: static snapshot of 2026-11-28; not fed by the daily run. |
+
+## Gate check 2026-11-28: Rep dashboard: 3 frameworks (self-check only; independent review owed)
+Check: vocabulary (Rough, Warm, Loop step, attempt, Project submissions; no diamond imagery, no hand); look from the Loop pages; Playwright 390 and 1100, light and dark, all four tabs and each phone's taps, no overflow, no page errors; no pasting; no HubSpot or database writes; no screenshots committed. Ben's rows are real (ben-monday-plan.csv); stats not on record are labeled so.
+| Voice | Line |
+|---|---|
+| New rep | 1 pass, 2 pass, 3 flag (needs "Do this next"). |
+| Seasoned rep | 1 flag (forced order), 2 pass (1 tap), 3 flag (extra tap). |
+| Sales manager | 2 best (ladder per rep ties to the +5 rule). |
+| Admin (Ron) | 7 of 32 builders have no HubSpot company; shown as "No record". |
+| Systems coordination | The page cannot see HubSpot live: Opened/Logged marks are the rep's own; the morning run confirms. 3 needs per-builder step history not produced yet. |
