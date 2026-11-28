@@ -1,0 +1,2 @@
+# query: SELECT COMPANY.hs_object_id, MIN(hs_timestamp), MAX(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp < '2020-01-01' GROUP BY COMPANY.hs_object_id
+# footer: none. The tool returned an empty dataset ("the dataset is empty"), with no Showing line and no header. 0 data rows.

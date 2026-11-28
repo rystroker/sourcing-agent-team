@@ -1,0 +1,8 @@
+# query: SELECT COMPANY.hs_object_id, DATE_TRUNC(hs_timestamp, 'MONTH'), COUNT(*) FROM CALL WHERE hs_call_direction = 'OUTBOUND' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-09-01' AND hs_timestamp < '2026-11-29' GROUP BY COMPANY.hs_object_id, DATE_TRUNC(hs_timestamp, 'MONTH')
+# footer: Showing 5 of 5 total results.
+Activity date [hs_timestamp]	Company [hs_object_id]	(Count) Calls [count]
+2026-09-01	30629169545	1
+2026-09-01	31379989834	1
+2026-09-01	31413599824	1
+2026-09-01	53392422028	1
+2026-10-01	54150679342	1
