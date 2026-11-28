@@ -13,6 +13,7 @@
 | Keenan county ask | Keenan (Ryan forwards) | https://claude.ai/artifact/ULQyc3URpqtAyPGghpcUnC | runs/2026-11-28/keenan-county-ask.html | draft for Ryan; built by the Strategist, gate check owed |
 | Operating rules for Ryan (side-chat agenda, 13 rules, one card at a time, ADHD layout 2026-11-28) | Ryan only | https://claude.ai/artifact/DYD83JL1WVRb7UcQnAZM9g | runs/2026-11-28/operating-rules.html | draft for Ryan |
 | HOLD reasons (21 HOLD deals with no reason, by owner after cleanup, quick-pick chips) | Ryan only | https://claude.ai/artifact/2uWmuXxvTokwc7uxAJnXqE | runs/2026-11-28/hold-reasons.html | draft for Ryan; data from research/hold-deals/context.csv |
+| Cleanup list (7 tabs: kept 18, Hubler deals to Ben 9, lenders 7+2, owner fixes 3, type fixes 191, back to pool 1,924, changes 44) | Ryan only | https://claude.ai/artifact/JKdBmXQv7GP5hRf3WxDbWg | runs/2026-11-28/cleanup-v2/cleanup-list.html + data-*.json | draft for Ryan; gate 2026-11-28: vocabulary, look, 390/1100 light/dark, every tab and a search pass; no pasting; lenders and owner fixes labeled pending Ryan's confirmation; 25 of 26 warm-with-project builders in pool tab (Stoneworks is kept) |
 | The Strategist's daily dashboard and note | Ryan | (file) | runs/<date>/dashboard.md, priorities.md | live daily; layout owned here, content by the Strategist |
 | Ron's Implementation Checklist | Ron | https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA | runs/2026-11-28/loop-sequence-build-sheet.html | draft for Ryan |
 

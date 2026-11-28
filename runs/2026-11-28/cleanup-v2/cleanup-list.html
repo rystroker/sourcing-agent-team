@@ -1,0 +1,130 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cleanup list</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#1c2733;--muted:#56657a;--line:#d8e2ee;--brand:#004080;--accent:#0073E6;--soft:#eef5fd;--hi:#FFE666;--hifg:#1c2733;--draft-bg:#fff6d6;--draft-fg:#5a4500;--ok:#0b6b3a;--warn:#8a4b00;--tabsel:#004080;--tabselfg:#fff;color-scheme:light;--font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1722;--fg:#e6edf5;--muted:#9fb0c4;--line:#263547;--brand:#0b2f57;--accent:#80C0FF;--soft:#16263a;--hi:#5a4a00;--hifg:#fff3b0;--draft-bg:#3a3110;--draft-fg:#ffe9a3;--ok:#6fdc9c;--warn:#ffc27a;--tabsel:#80C0FF;--tabselfg:#0f1722;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1722;--fg:#e6edf5;--muted:#9fb0c4;--line:#263547;--brand:#0b2f57;--accent:#80C0FF;--soft:#16263a;--hi:#5a4a00;--hifg:#fff3b0;--draft-bg:#3a3110;--draft-fg:#ffe9a3;--ok:#6fdc9c;--warn:#ffc27a;--tabsel:#80C0FF;--tabselfg:#0f1722;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding-block:12px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:8px 12px;border-radius:6px}
+h1{font-size:24px;margin:14px 0 4px}
+.rule{background:var(--hi);color:var(--hifg);border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-weight:700;font-size:16px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:0 0 12px}
+.num{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}
+.num b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.num span{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin:0 0 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;border-bottom:2px solid var(--line)}
+.tab{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:var(--soft);border:2px solid transparent;border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--tabsel);color:var(--tabselfg)}
+.tab:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tab small{opacity:.8;margin-left:4px}
+.panel{padding-top:12px}
+.panel[hidden]{display:none}
+.panel h2{font-size:18px;margin:0 0 2px}
+.panel .why{font-size:14px;color:var(--muted);margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+input[type=search],select{font:inherit;font-size:15px;color:var(--fg);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+input[type=search]{flex:1 1 180px;min-width:0}
+.count{font-size:14px;color:var(--muted);white-space:nowrap}
+.count b{color:var(--fg)}
+.scroll{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--soft);font-size:13px;white-space:nowrap;z-index:1}
+td.nw{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--hi);color:var(--hifg);white-space:nowrap}
+.badge.ok{background:var(--ok);color:var(--bg)}
+.badge.warn{background:var(--warn);color:var(--bg)}
+.empty{padding:16px;color:var(--muted)}
+.mini{font-size:13px;color:var(--muted)}
+.err{padding:12px;color:var(--warn)}
+@media print{.tabs,.bar{display:none}.panel[hidden]{display:block}.scroll{max-height:none;overflow:visible}}
+</style>
+<div class="wrap">
+<div class="draft">Draft for Ryan. Nothing here is applied. Ron applies it only after you approve.</div>
+<h1>Cleanup list</h1>
+<div class="rule">Ron changes only owners and company types. Nothing is changed until Ron applies it. Lenders and owner fixes are pending Ryan's confirmation.</div>
+<div class="nums" aria-label="Totals">
+<div class="num"><b>18</b><span>Keep with their rep</span></div>
+<div class="num"><b>9</b><span>Hubler deals to Ben</span></div>
+<div class="num"><b>7</b><span>Lenders to Gavin (pending, +2 to confirm)</span></div>
+<div class="num"><b>3</b><span>Owner fixes (pending)</span></div>
+<div class="num"><b>191</b><span>Type fixes</span></div>
+<div class="num"><b>1,924</b><span>Return to pool</span></div>
+</div>
+<p class="note">26 warm builders with a project were flagged. 25 go back to the pool with no owner and are decided one at a time when a project is addressed (badge in tab 6). The 26th, Stoneworks, has an open HOLD deal and is kept with Ben (tab 1).</p>
+
+<div class="tabs" role="tablist" aria-label="Change groups" id="tabs"></div>
+<div id="panels"></div>
+</div>
+<script>
+(function(){
+var H=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var T=[
+{id:'keep',label:'1 Kept',file:'data-keep.json',title:'Kept with their rep',why:'Each has an open or HOLD deal, so the rep keeps the company. No change.',
+ cols:[['n','Builder'],['o','Rep (keeps)'],['d','Deal'],['s','Stage'],['w','Deal owner'],['l','Last reply or meeting']],filter:['o','Rep']},
+{id:'hubler',label:'2 Hubler to Ben',file:'data-hubler.json',title:"Hubler's deals to Ben",why:'Only these deals move. Deal owner = company owner, so each deal\'s company goes with it.',
+ cols:[['n','Deal'],['s','Stage'],['co','Company'],['f','Deal from'],['to','Deal to'],['cc','Company']],filter:['s','Stage']},
+{id:'lenders',label:'3 Lenders',file:'data-lenders.json',title:'Lenders to the Capital Team',why:'Pending Ryan\'s confirmation. Reps do not cover lenders. Seven are ready to confirm; two need more evidence.',
+ cols:[['n','Company'],['f','From'],['to','To'],['c','Status',1],['e','Evidence']],filter:['c','Status']},
+{id:'owners',label:'4 Owner fixes',inline:1,title:'Owner fixes',why:'Pending Ryan\'s confirmation. Three companies whose owner does not match their deal.',
+ cols:[['n','Company'],['d','Deal'],['a','Now'],['b','Change to']],
+ rows:[
+ {n:'Watermark',d:'Watermark_CanvasFrisco_DFW (HOLD)',a:'Deal: Daniele Colbertaldo. Company: Ben Conte',b:'Deal and company to Ben Conte'},
+ {n:'Taybilt Homes',d:'Bellhaven TH (New Submission, HOLD)',a:'Deal: Ben Conte. Company: not set',b:'Company to Ben Conte'},
+ {n:'Shopoff Realty Investments',d:'Shopoff Realty Investments - New Deal (LOI Issued, HOLD)',a:"Deal: Gavin O'Hara. Company: not set",b:"Company to Gavin O'Hara"}]},
+{id:'types',label:'5 Type fixes',file:'data-types.json',title:'Company type fixes',why:'Non-builders get a type tag and no owner. "Ron to confirm" means we could not tell.',
+ cols:[['n','Company'],['o','Owner now'],['c','Class'],['t','Suggested type'],['f','Confidence'],['e','Evidence']],filter:['c','Class'],filter2:['f','Confidence']},
+{id:'pool',label:'6 Back to pool',file:'data-pool.json',title:'Back to the pool',why:'No deal or project, so no owner. Each is decided one at a time when a project is addressed.',
+ cols:[['n','Builder'],['o','Previous owner'],['s','Pool status'],['c','Category'],['l','Last reply or meeting'],['p','Warm with project']],filter:['o','Previous owner'],filter2:['s','Pool status'],warm:1},
+{id:'changes',label:'7 Changed',file:'data-changes.json',title:'What changed from the first list',why:'44 builders moved from the first list to this one.',
+ cols:[['n','Builder'],['o','Owner'],['a','First list'],['b','Now'],['s','Pool status'],['r','Why']],filter:['o','Owner']}
+];
+var tabs=document.getElementById('tabs'),panels=document.getElementById('panels');
+function cell(t,c,r){var v=r[c[0]];
+ if(t.id==='lenders'&&c[0]==='c')return '<td class="nw"><span class="badge '+(v==='Ready'?'ok':'warn')+'">'+H(v)+'</span></td>';
+ if(t.id==='pool'&&c[0]==='p')return '<td>'+(v?'<span class="badge">Warm</span> '+H(v):'')+'</td>';
+ if(t.id==='types'&&c[0]==='t'&&v==='Ron to confirm')return '<td><span class="badge warn">Ron to confirm</span></td>';
+ var nw=(c[0]==='l'||c[0]==='o'||c[0]==='f'&&t.id!=='types'||c[0]==='t'&&t.id==='hubler')?' class="nw"':'';
+ return '<td'+nw+'>'+H(v||(c[0]==='l'?'not on record':''))+'</td>'}
+function build(t,i){
+ var b=document.createElement('button');b.className='tab';b.id='t-'+t.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','p-'+t.id);b.setAttribute('aria-selected','false');b.tabIndex=-1;b.innerHTML=H(t.label)+'<small id="n-'+t.id+'"></small>';tabs.appendChild(b);
+ var p=document.createElement('section');p.className='panel';p.id='p-'+t.id;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t-'+t.id);p.hidden=true;
+ p.innerHTML='<h2>'+H(t.title)+'</h2><p class="why">'+H(t.why)+'</p>'+(t.id==='pool'?'<p class="why"><span class="badge">Warm</span> = warm builder with a project. Goes back to the pool with no owner; decided one at a time when its project is addressed.</p>':'')+
+  '<div class="bar"><input type="search" placeholder="Search" aria-label="Search '+H(t.title)+'">'+
+  (t.filter?'<select data-f="1" aria-label="Filter by '+H(t.filter[1])+'"></select>':'')+(t.filter2?'<select data-f="2" aria-label="Filter by '+H(t.filter2[1])+'"></select>':'')+
+  (t.warm?'<label class="mini"><input type="checkbox" data-w="1"> Warm with project only</label>':'')+
+  '<span class="count" aria-live="polite"></span></div><div class="scroll"><table><thead><tr>'+t.cols.map(function(c){return '<th>'+H(c[1])+'</th>'}).join('')+'</tr></thead><tbody></tbody></table></div>';
+ panels.appendChild(p);
+ function init(rows){
+  t.rows=rows;document.getElementById('n-'+t.id).textContent=rows.length.toLocaleString();
+  [['1',t.filter],['2',t.filter2]].forEach(function(f){if(!f[1])return;var s=p.querySelector('[data-f="'+f[0]+'"]');var vals={};rows.forEach(function(r){vals[r[f[1][0]]||'(blank)']=1});
+   s.innerHTML='<option value="">All: '+H(f[1][1])+'</option>'+Object.keys(vals).sort().map(function(v){return '<option>'+H(v)+'</option>'}).join('')});
+  render()}
+ function render(){
+  var q=p.querySelector('input[type=search]').value.toLowerCase().trim(),f1=p.querySelector('[data-f="1"]'),f2=p.querySelector('[data-f="2"]'),w=p.querySelector('[data-w]');
+  var out=t.rows.filter(function(r){
+   if(f1&&f1.value&&(r[t.filter[0]]||'(blank)')!==f1.value)return false;
+   if(f2&&f2.value&&(r[t.filter2[0]]||'(blank)')!==f2.value)return false;
+   if(w&&w.checked&&!r.p)return false;
+   if(q){var s=t.cols.map(function(c){return r[c[0]]||''}).join(' ').toLowerCase();if(s.indexOf(q)<0)return false}
+   return true});
+  var shown=out.slice(0,300);
+  p.querySelector('tbody').innerHTML=shown.length?shown.map(function(r){return '<tr>'+t.cols.map(function(c){return cell(t,c,r)}).join('')+'</tr>'}).join(''):'<tr><td colspan="'+t.cols.length+'" class="empty">No matches.</td></tr>';
+  p.querySelector('.count').innerHTML='<b>'+out.length.toLocaleString()+'</b> of '+t.rows.length.toLocaleString()+(out.length>shown.length?' (first 300 shown, search to narrow)':'')}
+ p.addEventListener('input',render);p.addEventListener('change',render);
+ if(t.inline)init(t.rows);else fetch(t.file).then(function(r){if(!r.ok)throw 0;return r.json()}).then(init).catch(function(){p.querySelector('tbody').innerHTML='<tr><td colspan="'+t.cols.length+'" class="err">Could not load '+H(t.file)+'.</td></tr>'});
+}
+T.forEach(build);
+function show(id){T.forEach(function(t){var on=t.id===id;var b=document.getElementById('t-'+t.id);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById('p-'+t.id).hidden=!on});
+ try{localStorage.setItem('cleanupTab',id)}catch(e){}}
+tabs.addEventListener('click',function(e){var b=e.target.closest('.tab');if(b){show(b.id.slice(2));}});
+tabs.addEventListener('keydown',function(e){var k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft')return;var i=T.findIndex(function(t){return document.getElementById('t-'+t.id).getAttribute('aria-selected')==='true'});i=(i+(k==='ArrowRight'?1:T.length-1))%T.length;show(T[i].id);document.getElementById('t-'+T[i].id).focus()});
+var s='keep';try{s=localStorage.getItem('cleanupTab')||'keep'}catch(e){}
+show(T.some(function(t){return t.id===s})?s:'keep');
+})();
+</script>
