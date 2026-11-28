@@ -18,22 +18,22 @@
   "Michael Lipman": 15,
   "Christopher Hubler": 0
  },
- "return_rows": 1908,
- "held_rows": 2,
+ "return_rows": 1910,
+ "held_rows": 0,
  "homebuilder_owned_after_ben": 24,
  "homebuilder_owned_after_mike": 15,
- "homebuilder_owned_after_chris": 2,
+ "homebuilder_owned_after_chris": 0,
  "unowned_homebuilder_before": 2317,
- "unowned_homebuilder_after": 4225,
+ "unowned_homebuilder_after": 4227,
  "pool_status_counts": {
   "Disqualified": 272,
-  "Returned": 1235,
-  "Warm: replied before": 401
+  "Warm: engaged before": 409,
+  "Returned": 1229
  },
  "all_owned_after": {
   "Ben Conte": 200,
   "Michael Lipman": 258,
-  "Christopher Hubler": 105
+  "Christopher Hubler": 103
  },
  "engaged_lifecycle_before": {
   "Ben Conte": 22,
@@ -86,6 +86,6 @@
   "60516665646",
   "9127659191"
  ],
- "return_ids_count": 1908,
- "held_ids_count": 2
+ "return_ids_count": 1910,
+ "held_ids_count": 0
 }
