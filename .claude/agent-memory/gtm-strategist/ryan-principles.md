@@ -794,3 +794,8 @@ Became: before more owner changes, a read-only count, per owner, of companies th
 Said: "why are you suggesting the change ownership of reps with deals that are on hold?"
 Prompted by: the proposed owner fixes (Watermark HOLD deal to Ben; Taybilt/Bellhaven company to Ben for Ben's HOLD deal; Shopoff company to Gavin), proposed by applying deal owner = company owner mechanically.
 Became: withdrawn. A deal on HOLD has no ownership change until its HOLD reason is known and the deal is kept or closed; the owner mismatch waits with it. (Hubler's 5 HOLD deals were moved earlier on Ryan's explicit instruction.)
+
+## 2026-11-28 · HOLD deals are not candidates for owner changes at all
+Said: "but even if the hold reason is known, why are you considering?"
+Prompted by: the Strategist's rule that HOLD deal owner changes wait until the HOLD reason is known.
+Became: a HOLD deal is not a candidate for an owner change, with or without its reason; the deal stays with its current owner. Ownership on a paused deal moves only if the deal comes off HOLD and its owner has left the company. Deal owner = company owner is applied when an active deal's ownership changes for a real reason, never as tidy-up on paused deals.
