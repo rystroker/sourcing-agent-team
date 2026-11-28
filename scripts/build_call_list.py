@@ -277,7 +277,7 @@ def main():
                     flags.append("lifecycle vs status conflict: 3 - Working but no outreach date or logged touch")
                 if h["lifecyclestage"] in ("lead",) and st_.get("engagement_status"):
                     flags.append("lifecycle vs status conflict: 1 - Known but status " + st_["engagement_status"])
-                row["next-touch date"] = "no touch logged" if not h["notes_last_contacted"] else f"last touch {h['notes_last_contacted'][:10]}; cadence not approved"
+                row["next-touch date"] = "no touch logged" if not h["notes_last_contacted"] else f"last touch {h['notes_last_contacted'][:10]}; cadence approved (6 touches in 15 business days), dates start when hands are dealt"
                 if h["drop"] and known_action == "top":  # not approved by Ryan (2026-11-27); kept only so the option can be dry-run
                     row["tier"] = "0"; row["why it ranks here"] = f"Tier 0 (known builder, {h['lifecycle_label']}): {x['why']}"
                     if h["open_deals"]: flags.append("open deal: " + h["open_deals"])
@@ -433,7 +433,7 @@ def main():
     agent_drops = Counter(r["drop_reason"] for r in dropped)
     open_items = [
         f"Daily cap {cap} ranked rows used ({dc_.get('new_builders_per_day_team') or dc_['new_builders_per_rep']} a day for the team{' + cap override' if a.cap else ''}; set by the GTM Strategist under Ryan's 2026-11-28 delegation).",
-        "Cadence (4 touches in 10 business days) not approved: next-touch dates are shown as last touch only.",
+        "Cadence approved 2026-11-28 (Option A: 6 touches in 15 business days, at least 3 calls) but no hands are dealt yet: next-touch dates are shown as last touch only.",
         "Tier 2 (re-queued / touch due) is empty: the Strategist has passed no list yet.",
         "No previous snapshot: nothing can be flagged new; the first diff is possible after the next pull." if len(snaps) < 2 else f"New filings are rows absent from snapshot {snaps[-2][6:]}.",
         f"Eval against Ryan's labels: {agreement}.",

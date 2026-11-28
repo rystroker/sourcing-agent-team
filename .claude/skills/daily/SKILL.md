@@ -1,7 +1,7 @@
 ---
 name: daily
 description: 'Morning run of the sourcing team. The GTM Strategist reads yesterday''s results, runs Builder Prioritization, Scoreboard, Skip Tracing and Outreach Prep, and writes today''s priorities, Ron''s HubSpot list, the conversion read and the daily approval dashboard to runs/<today>/.'
-argument-hint: '[notes for the Strategist, e.g. "Ryan approved 4-in-10 cadence"]'
+argument-hint: '[notes for the Strategist, e.g. "Ryan approved 6-in-15 cadence"]'
 context: fork
 agent: gtm-strategist
 background: false

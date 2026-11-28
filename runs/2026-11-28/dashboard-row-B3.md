@@ -1,0 +1,13 @@
+### B3. Loop length: 6 touches in 15 business days, at least 3 logged calls (Option A)   `[x] Approve  [ ] Decline`
+
+**Status: Approved 2026-11-28 by Ryan (Option A)** ("Re: Decision on Loop Length, go with A"). Replaces the provisionally approved 4-in-10 cadence of rows B and B2; those rows are not edited (dated records). Recorded in `CLAUDE.md` (Definitions, Open items), `rules/CHANGELOG.md` ("2026-11-28 cadence Option A") and `scripts/scoreboard_build.py` `TARGETS` (6 / 3 / 15).
+
+**What changes.** Loop builders get 6 touches in 15 business days, at least 3 of them phone calls logged in HubSpot with a disposition, spaced 2 to 3 business days apart, each tied to the builder's own filing. Suggested pattern (a suggestion, not a rule): Day 1 call, Day 3 email, Day 6 call, Day 8 email, Day 11 call, Day 14 email. After the 6th touch or a reply the builder is closed (replied, disqualified with a reason, or loop finished); no reply means re-queue after 14 quiet days (unchanged). The split test keeps its design (odd ranks in a hand = Loop, even = Control); the loop arm uses these terms. Ron Kolias builds the loop as a HubSpot Sequence (Ryan: "Yes to building a HubSpot sequence", 2026-11-28); agents still never write to HubSpot.
+
+**Evidence.** Own HubSpot (`runs/2026-11-27/builder-assignment-strategy.md`): replies arrive within 14 days of first outreach for 71 to 78% of repliers, within 30 days for 76 to 78%, and only about 15% come after 90 days, so a loop of about three weeks covers the window in which replies happen. Gong Labs (`runs/2026-11-27/outreach-benchmark-check.md`): 5.4% of dials connect and about 19 dials are needed per conversation, so a 3-call floor gives each builder a fair number of call attempts without pretending a call is likely to connect.
+
+**Cost and pace.** Hand size stays 25 per rep per loop (the Strategist's delegated call). With a 15-business-day loop that is about 35 new builders a month per rep (it was about 52 at 10 days). The split test (about 460 builders, 232 per arm) now takes about 6 months to read at 2 reps. The daily cap (5 new builders a day for the team) is unchanged and is above the new pace; the Strategist may revisit it.
+
+**Dry run.** The cadence sets next-touch dates, not ranks, so no row moves. `runs/2026-11-28/dryruns/cadence-A/` holds the rebuilt Call List and a re-rendered Scoreboard (cadence section reads 6 touches, 3 calls, 15 business days). Eval: not labeled yet.
+
+**What would change my mind (exit conditions, after four weeks of logged loops).** If touches 4 to 6 together produce fewer than 1 reply in 20 (5%), shorten to a 4-touch loop. If logged calls connect below 1 in 20, lower the call floor to 2.

@@ -14,8 +14,10 @@ dashboard reasoning and Ryan's note). Sections:
   closed-loop    the standing closed-loop section (fields not shipped -> "not available")
 Stdlib only.
 """
-import argparse, csv, datetime as dt, glob, json, os, re
+import argparse, csv, datetime as dt, glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scoreboard_build import TARGETS as TG
 
 
 def load(p):
@@ -99,9 +101,9 @@ def sec_overdue(date, run):
             days_late = (today - dt.date.fromisoformat(closes)).days if closes else None
             if c.get("fell_behind_yesterday") or (days_late is not None and days_late >= 2 and c.get("status") != "meets"):
                 late.append((r["name"], c["builder"], c["touches"], c["calls"], c["last_touch"], closes, days_late))
-    out.append(f"Window {sd['cadence_window_start']} to {date}; " + "; ".join(f"{r['name']}: {r['cadence_summary']['builders_touched']} builders touched, {r['cadence_summary']['meets']} meet 4 touches + 2 calls, {r['cadence_summary']['with_zero_calls']} with no logged call" for r in sd["reps"].values()) + ".")
+    out.append(f"Window {sd['cadence_window_start']} to {date}; " + "; ".join(f"{r['name']}: {r['cadence_summary']['builders_touched']} builders touched, {r['cadence_summary']['meets']} meet {TG['cadence_touches']} touches + {TG['cadence_calls']} calls, {r['cadence_summary']['with_zero_calls']} with no logged call" for r in sd["reps"].values()) + ".")
     if not late:
-        out.append("Two or more days late: **none** by the Scoreboard's test (no builder's 10-business-day window has closed yet; the earliest closes " + min((c.get("window_closes") or "9999") for r in sd["reps"].values() for c in r.get("cadence_rows", [])) + ").")
+        out.append(f"Two or more days late: **none** by the Scoreboard's test (no builder's {TG['cadence_business_days']}-business-day window has closed yet; the earliest closes " + min((c.get("window_closes") or "9999") for r in sd["reps"].values() for c in r.get("cadence_rows", [])) + ").")
     else:
         out += ["", "| Rep | Builder | touches | calls | last touch | window closed | days late |", "|---|---|---|---|---|---|---|"]
         out += [f"| {a} | {b} | {t} | {c} | {lt} | {w} | {d} |" for a, b, t, c, lt, w, d in late]
@@ -113,19 +115,19 @@ def sec_overdue(date, run):
 def sec_next_touch(date, run):
     cl = [x for x in rows(os.path.join(run, "call-list.csv")) if x["section"] == "ranked"]
     today = dt.date.fromisoformat(date)
-    out = ["### Next touch for every ranked builder (recommended cadence 4 in 10 business days, 2 calls; not approved)", "",
+    out = ["### Next touch for every ranked builder (approved cadence, Ryan 2026-11-28, Option A: 6 touches in 15 business days, 3 calls)", "",
            "| # | Builder | Rep today | Last logged touch | Touch due | Note |", "|---|---|---|---|---|---|"]
     for x in cl:
         lt = re.search(r"last touch (\d{4}-\d{2}-\d{2})", x["next-touch date"])
         owner = x["owner"] or "unassigned"
         if lt:
-            d = dt.date.fromisoformat(lt.group(1)); close = business_days_after(d, 10)
+            d = dt.date.fromisoformat(lt.group(1)); close = business_days_after(d, TG['cadence_business_days'])
             if close >= today:
-                due, note = f"today (touch 2 of 4; window closes {close})", "inside a 10-day window"
+                due, note = f"today (next touch of {TG['cadence_touches']}; window closes {close})", f"inside a {TG['cadence_business_days']}-business-day window"
             else:
                 due, note = "today (touch 1 of a new loop)", f"last touch {d}, {(today - d).days} days ago; quiet > 14 days, re-queued"
         else:
-            due, note = "today (touch 1 of 4)", "no touch logged" if "not logged" in x["next-touch date"] or "no touch" in x["next-touch date"] else x["next-touch date"]
+            due, note = f"today (touch 1 of {TG['cadence_touches']})", "no touch logged" if "not logged" in x["next-touch date"] or "no touch" in x["next-touch date"] else x["next-touch date"]
         out.append(f"| {x['rank']} | {x['builder']} | {owner} | {lt.group(1) if lt else 'none'} | {due} | {note} |")
     return out
 

@@ -75,8 +75,8 @@ the output; "Check" and "Trailing 8 weeks" follow "Queries". Section order is th
 ## The cadence split test (Ryan approved 2026-11-28, dashboard row B2)
 
 The Cadence section scores two arms per dealt builder, read from `runs/<date>/cadence-arms.csv` (the Strategist writes it;
-prefer HubSpot's `cadence_arm` company property once it exists): **loop** = 4 touches in 10 business days, 2 to 4 days apart,
-at least 2 logged calls; **control** = what the rep would have done, logged the same way. Per arm the screen shows builders,
+prefer HubSpot's `cadence_arm` company property once it exists): **loop** = 6 touches in 15 business days, 2 to 3 business days apart,
+at least 3 logged calls; **control** = what the rep would have done, logged the same way. Per arm the screen shows builders,
 touches, logged calls, replied, met, replied or met, submitted, and loop adherence. **Report no arm difference until each arm
 has 120 builders**: below that, show the counts and say "too early to compare". The call exit condition is "logged calls
 connect below 1 in 20" (Gong's average connect rate is 5.4%); the Scoreboard flags it only after 20 logged calls. You measure
@@ -107,8 +107,8 @@ published 1.4x to 2.5x). Never quote "1.72x over blended" against vendor figures
   count as logged, not as held.
 - **Target:** the volume and deal targets the Strategist has recorded as approved in
   `runs/<today>/priorities.md` or its memory. If none is approved, the screen shows "target: not
-  approved (recommended: 8 new builders/day/rep; cadence 4 touches in 10 business days, at least
-  2 calls)". You measure against the target; you never set it. If the Strategist records an
+  approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least
+  3 calls; approved by Ryan 2026-11-28)". You measure against the target; you never set it. If the Strategist records an
   approved target, put it in `scripts/scoreboard_build.py` `TARGETS` only when the Strategist
   hands it to you through the Strategist; never from your own judgment.
 

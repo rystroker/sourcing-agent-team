@@ -136,16 +136,23 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **Every ranked row shows the builder's specific projects (Ryan, 2026-11-27):** the full
   set of qualifying projects with name, type, stage, days since filed and lots, not only
   the lead project. Ranking is judged on that set.
-- **Cadence (APPROVED PROVISIONALLY by Ryan, 2026-11-28; may be adjusted after the
-  follow-up validation running in the Scoreboard build session):** 4 touches in 10 business
-  days, at least 2 of them phone calls logged in HubSpot with a disposition, each tied to
-  the builder's own filing. After the 4th touch or a reply the builder is closed (replied,
-  disqualified with a reason, or loop finished); no reply means re-queue after 14 quiet
-  days. This is the "loop" in the reset plan: no new hand until the loop is finished and
-  logged. Exit conditions after four weeks of logged loops: touches 3 and 4 under 1 reply
-  in 20 means a 3-touch loop; logged calls connecting under 1 in 10 means a 1-call floor.
-  Start date not yet set (Strategist suggested Monday 2026-11-30).
-  *Measured as:* 4 touches with at least 2 calls in 10 calendar-business days; "tied to
+- **Cadence (APPROVED by Ryan, 2026-11-28, Option A; supersedes the provisionally approved
+  4-in-10 cadence, dashboard rows B and B2; "Re: Decision on Loop Length, go with A"):** 6 touches
+  in 15 business days, at least 3 of them phone calls logged in HubSpot with a disposition,
+  spaced 2 to 3 business days apart, each tied to the builder's own filing. Suggested pattern
+  (a suggestion, not a rule): Day 1 call, Day 3 email, Day 6 call, Day 8 email, Day 11 call,
+  Day 14 email. After the 6th touch or a reply the builder is closed (replied, disqualified
+  with a reason, or loop finished); no reply means re-queue after 14 quiet days (unchanged).
+  This is the "loop" in the reset plan: no new hand until the loop is finished and logged.
+  The split test is unchanged in design (odd ranks in a hand = Loop, even = Control); the loop
+  arm uses these terms. Exit conditions after four weeks of logged loops: touches 4 to 6
+  together under 1 reply in 20 means a 4-touch loop; logged calls connecting under 1 in 20
+  means a 2-call floor. Hand size stays 25 per rep per loop (the Strategist's delegated call);
+  with a 15-business-day loop that is about 35 new builders a month per rep, and the split test
+  takes about 6 months to read at 2 reps. The loop will be run in HubSpot as a Sequence built by
+  Ron Kolias (Ryan approved "Yes to building a HubSpot sequence", 2026-11-28); agents still
+  never write to HubSpot. Start date not yet set (Strategist suggested Monday 2026-11-30).
+  *Measured as:* 6 touches with at least 3 calls in 15 calendar-business days; "tied to
   the filing" cannot be measured (a HubSpot touch carries no link to a filing).
 - **New builder worked:** a company, not tagged `lead_quality` Bad, with its first logged
   outbound touch by that rep in the period. HubSpot has no builder flag on activity, so
@@ -245,8 +252,8 @@ Each agent flags these in its output until they are filled in here.
 - **Rep emails** for the briefs' Gmail drafts. Until filled, drafts are created with no
   recipient in the connected account. (Drafts cannot be created *in the rep's own
   account* from here; they are created in Ryan's.)
-- **Cadence:** approved provisionally 2026-11-28 (see Definitions); revisit when the
-  Scoreboard session's follow-up validation reports. Start date to set.
+- **Cadence:** approved 2026-11-28 (Option A, 6 touches in 15 business days, at least 3 calls;
+  supersedes 4-in-10; see Definitions). Ron builds it as a HubSpot Sequence. Start date to set.
 - **Volume target (measured 2026-11-27, `runs/2026-11-27/reply-rate-by-touches.md`):**
   Justin's budget sets 10 deals sourced (New Submission) a month per rep. On cold builders,
   May 2025 to Nov 2026, three reps pooled: 23% replied, 3.9 submissions and 1.7 Capital

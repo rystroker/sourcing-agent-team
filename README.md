@@ -26,7 +26,7 @@ Open this folder in Claude Code, then:
 | `/briefs` | Outreach Prep only (files + unsent Gmail drafts) |
 | `/scoreboard` | Scoreboard only |
 
-Each command takes optional notes, e.g. `/daily Ryan approved the 4-in-10 cadence` or
+Each command takes optional notes, e.g. `/daily Ryan approved the 6-in-15 cadence` or
 `/call-list Charlotte first, cap 10`. You can also just talk to the Strategist:
 "what should Mike do today" or "why is this builder on the list".
 

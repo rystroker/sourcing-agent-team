@@ -26,8 +26,9 @@ HOLIDAYS = {date(2026, 11, 26): "Thanksgiving", date(2026, 12, 25): "Christmas",
             date(2027, 1, 1): "New Year's Day", date(2027, 1, 18): "MLK Day"}
 TARGETS = {
     "approved": False,
-    "text": "target: not approved (recommended: 8 new builders/day/rep; cadence 4 touches in 10 business days, at least 2 calls)",
-    "per_day_recommended": 8, "cadence_touches": 4, "cadence_calls": 2, "cadence_business_days": 10,
+    "text": "target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)",
+    "per_day_recommended": 8, "cadence_touches": 6, "cadence_calls": 3, "cadence_business_days": 15,   # Ryan 2026-11-28, Option A (was 4 / 2 / 10)
+   
     "capital_review_month": None,
     "project_submissions_month_per_rep": 10,   # approved by Ryan 2026-11-28 (CLAUDE.md Open items)
 }
@@ -352,7 +353,7 @@ def split_test(root, raw, today, arms_glob=None):
             "call_exit": exit_flag, "call_exit_rule": "logged calls connect below 1 in 20 (spoken = Connected or Verified Contact); flag needs at least %d logged calls" % CALL_EXIT_MIN_CALLS,
             "pulls_missing": missing, "pulls_incomplete": incomplete,
             "first_assigned": min(b["assigned"] for b in builders.values()).isoformat(),
-            "loop_terms": "4 touches in 10 business days, 2 to 4 days apart, at least 2 logged calls"}
+            "loop_terms": "%d touches in %d business days, 2 to 3 business days apart, at least %d logged calls" % (TARGETS["cadence_touches"], TARGETS["cadence_business_days"], TARGETS["cadence_calls"])}
 
 # ---------------------------------------------------------------- main
 def main():
@@ -605,7 +606,7 @@ def main():
             is_new = new_first is not None and cid in new_first and new_first[cid] >= cstart
             meets = c["touches"] >= need_t and c["calls"] >= need_c
             if meets:
-                status, nxt = "meets 4 touches and 2 calls", f"stop; re-queue on {(c['last'] + timedelta(days=14)).isoformat()} (14 quiet days)"
+                status, nxt = "meets %d touches and %d calls" % (need_t, need_c), f"stop; re-queue on {(c['last'] + timedelta(days=14)).isoformat()} (14 quiet days)"
             elif c["touches"] >= need_t:
                 status, nxt = "calls short", f"call now ({need_c - c['calls']} more call(s))"
             else:

@@ -219,14 +219,14 @@ change your mind. Ryan decides, never from a blank menu. Current recommendations
   the arms on every deal (`runs/<date>/cadence-arms.csv`, written only for an allocation Ryan has approved; the Scoreboard scores every file of that name, so a proposed deal goes in `cadence-arms-draft.csv`) and check that control builders are
   not getting the loop by habit. Call exit condition: logged calls connect below 1 in 20. The
   test ends at about 460 builders (232 per arm); report no arm difference before 120 per arm.
-  The loop: 4 touches in 10 business days, 2 to 4 days apart, at least 2 logged calls, each
-  tied to the builder's own filing; then stop and re-queue after 14 quiet days. Evidence (measured
+  The loop (Ryan approved Option A, 2026-11-28): 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls, each
+  tied to the builder's own filing; then stop and re-queue after 14 quiet days. Suggested pattern: Day 1 call, Day 3 email, Day 6 call, Day 8 email, Day 11 call, Day 14 email. Evidence (measured
   2026-11-27, `runs/2026-11-27/reply-rate-by-touches.md`): reply at touch 1 16.3%, touch 2
   6.3%, touch 3 4.8%, touch 4 or later 19.4% (pooled cold builders); a builder with no reply
   at touch 1 has a 28% chance of replying by touch 4 if the follow-ups happen; 44% of such
   builders never got a second touch (319 of 729; Ben 22%, Michael 63%); a two-week loop
   catches about three quarters of the replies that ever come. Changes my mind: after 4
-  weeks of logged loops, touches 3 and 4 together produce fewer than 1 reply in 20.
+  weeks of logged loops, touches 4 to 6 together produce fewer than 1 reply in 20 (then a 4-touch loop), or logged calls connect under 1 in 20 (then a 2-call floor).
 - **Volume:** state the target as 10 Project submissions a month per rep (the budget) and derive
   the builder number from the measured rate: 3.9 submissions per 100 cold builders today,
   6.7 under a completed cadence, so 10 a month needs about 150 cold builders a month per
@@ -281,7 +281,7 @@ Approved by Ryan:
   deal no hand. The split test cannot start before both steps above are done.
 
 Recommended, not approved (state them as such until Ryan decides; one decision at a time):
-- Loop = the cadence: 4 touches in 10 business days, at least 2 calls.
+- Loop = the cadence (approved 2026-11-28, Option A, no longer "recommended"): 6 touches in 15 business days, at least 3 calls.
 - Clock = about 15 business days from the deal date.
 - Amount dealt by level: 25 builders to start and for every new hire, then 40, 60 and 80 as
   conversion over the last three loops passes 8%, 12% and 16%; reset after two real loops.
@@ -314,7 +314,7 @@ the same morning (old value, new value, the numbers behind it, the dry run). You
 `rules/` yourself: the cap goes to Builder Prioritization as `--cap` in `priorities.md` and to
 the build session in `NOTES-for-build.md` to write into `rules/prioritization.json`, logged in
 `rules/CHANGELOG.md` as set under the delegation. Current values: a hand of 25 cold builders per
-rep per 10-business-day loop (2.5 a day); cap 5 new builders a day for both reps. Still Ryan's:
+rep per 15-business-day loop (about 35 a month per rep; the 2026-11-28 figure of 2.5 a day was for the 10-day loop); cap 5 new builders a day for both reps. Still Ryan's:
 the monthly submissions target, the cadence, every ranking rule and weight.
 
 ## Rules you own (the other agents apply them)

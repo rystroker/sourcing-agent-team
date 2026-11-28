@@ -9,6 +9,8 @@ Hand-written parts (Blocked / flagged note, flags, the check) live in data["note
 import argparse, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scoreboard_build import TARGETS
 NL = "\n"
 
 
@@ -58,6 +60,7 @@ def main():
     reps = D["reps"]
     order = [t for t in ("mike", "ben") if t in reps]
     T = D["targets"]["text"]
+    TG = TARGETS   # cadence numbers come from scoreboard_build.TARGETS (Ryan 2026-11-28, Option A), not from older data files
     notes = D.get("notes", {})
     L = []
     prevtxt = D["previous_run"] or "none, first run"
@@ -136,7 +139,7 @@ def main():
 
     # ---------------- Cadence
     L.append("## Cadence")
-    L.append(f"Touches per builder vs cadence (recommended, not approved: 4 touches in 10 business days, at least 2 calls, each tied to the builder's own filing; then stop, re-queue after 14 quiet days). "
+    L.append(f"Touches per builder vs cadence (approved by Ryan 2026-11-28, Option A: {TG['cadence_touches']} touches in {TG['cadence_business_days']} business days, at least {TG['cadence_calls']} calls, each tied to the builder's own filing; then stop, re-queue after 14 quiet days). "
              f"Window: {D['cadence_window_start']} to {D['run_date']} (queries K1, K2).")
     fell = []
     for t in order:
@@ -144,8 +147,8 @@ def main():
         if cs is None:
             L.append(f"- **{r['name']}**: cadence not logged ({who}): K1/K2 pull incomplete.")
             continue
-        L.append(f"- **{r['name']}**: {cs['builders_touched']} builders touched in the window; {cs['meets']} meet 4 touches + 2 calls; "
-                 f"{cs['calls_short']} have 4+ touches but fewer than 2 calls; {cs['touches_short']} have fewer than 4 touches; "
+        L.append(f"- **{r['name']}**: {cs['builders_touched']} builders touched in the window; {cs['meets']} meet {TG['cadence_touches']} touches + {TG['cadence_calls']} calls; "
+                 f"{cs['calls_short']} have {TG['cadence_touches']}+ touches but fewer than {TG['cadence_calls']} calls; {cs['touches_short']} have fewer than {TG['cadence_touches']} touches; "
                  f"**{cs['with_zero_calls']} have no logged call at all** (last call logged by {who}: {nl(r['last_call_logged'], who)}).")
         fell += [f"{x['builder']} ({r['name']})" for x in r["cadence_rows"] if x.get("fell_behind_yesterday")]
     L.append("")
@@ -157,7 +160,7 @@ def main():
             crow.append([x["builder"], r["name"], x["touches"], x["calls"], nl(x["last_touch"]), x["next_touch_due"], x["status"] + f" (window closes {x['window_closes']})"])
     L.append("New builders in the window, worst first (up to 8 per rep; every builder is in scoreboard-data.json):")
     L.append(table(["Builder", "rep", "touches in window", "calls", "last touch", "next touch due", "status"], crow) if crow else "(no new builder first touched inside the cadence window)")
-    L.append(f"Fell behind yesterday: " + (", ".join(fell) if fell else "none whose 10-business-day window closed yesterday (the earliest new-builder window in this pull closes later)"))
+    L.append(f"Fell behind yesterday: " + (", ".join(fell) if fell else f"none whose {TG['cadence_business_days']}-business-day window closed yesterday (the earliest new-builder window in this pull closes later)"))
     L.append("")
     st = D.get("split_test")
     L.append("**Split test: cadence loop vs control** (approved by Ryan 2026-11-28, dashboard row B2; queries ARM-E, ARM-C, ARM-R, ARM-M, ARM-D)")
@@ -181,12 +184,12 @@ def main():
         L.append(table(["Arm", "builders", "touches", "logged calls", "replied", "met", "replied or met", "Project submissions"], rows))
         lo = A["loop"]
         if lo["builders"]:
-            L.append(f"Loop adherence: {lo['loop_complete']} of {lo['builders']} loop builders have had 4 touches including 2 logged calls inside 10 business days; "
-                     f"{lo['window_open']} of them are still inside their 10 business days.")
+            L.append(f"Loop adherence: {lo['loop_complete']} of {lo['builders']} loop builders have had {TG['cadence_touches']} touches including {TG['cadence_calls']} logged calls inside {TG['cadence_business_days']} business days; "
+                     f"{lo['window_open']} of them are still inside their {TG['cadence_business_days']} business days.")
         ce = st["call_exit"]
         if ce:
             L.append(f"Call exit condition (logged calls connect below 1 in 20): loop calls spoken {lo['calls_spoken']} of {ce['calls_logged']} logged = {ce['connect_rate']*100:.1f}%"
-                     + (" **below 1 in 20: the 2-call floor is due for review**" if ce["below_exit"] else ", above the exit line") + ".")
+                     + (" **below 1 in 20: the call floor ({TG['cadence_calls']} calls) is due for review**" if ce["below_exit"] else ", above the exit line") + ".")
         else:
             L.append(f"Call exit condition (logged calls connect below 1 in 20): too few logged calls to read ({lo['calls_logged']}; the flag needs {st['call_exit_rule'].split('at least ')[1].split(' ')[0]}).")
         cmpd = st["comparison"]
