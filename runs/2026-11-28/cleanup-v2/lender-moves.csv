@@ -1,0 +1,8 @@
+company_id,name,from_owner,to_owner,evidence
+18003574052,Encore Finance,Christopher Hubler,Gavin O'Hara (Capital Team),"Elementix lender record ""Encore Finance"" (Private Money, domain encorefinance.com matches, 361 mortgages, $2.5bn exposure); HubSpot description ""fast, reliable lending solutions to real estate""; Ryan 2026-11-28 confirmed lender"
+29263973687,JWB Real Estate Capital,Ben Conte,Gavin O'Hara (Capital Team),"Elementix lender ""JWB Real Estate Capital"" (Private Money, 2,162 mortgages, $58m exposure, domain jwbrealestatecapital.com); HubSpot domain jwbcompanies.com is the same group"
+61434993174,Romano Capital,Ben Conte,Gavin O'Hara (Capital Team),"Elementix lender ""Romano Capital"" (Private Money, 352 mortgages, $177m exposure, domain romanocapital.com matches HubSpot); HubSpot: alternative investment firm in real estate"
+34941057148,CMG Financial,Christopher Hubler,Gavin O'Hara (Capital Team),"Elementix lender CMG Financial, domain cmgfi.com matches HubSpot domain (Mortgage Banker, 468,744 mortgages). HubSpot description (""CMG Midwest general contractor"") is a wrong auto-enrichment"
+18926166362,Premier Bank,Michael Lipman,Gavin O'Hara (Capital Team),"Name is a bank; Elementix shows many Premier Bank lenders (Bank type, thousands of mortgages). HubSpot has no domain or description, so which Premier Bank is not known, but class is bank either way"
+34489880727,Asteris Lending,Michael Lipman,Gavin O'Hara (Capital Team),"Elementix lender ""Asteris Lending"" (Private Money, 52 mortgages, $21.4m exposure); name is Lending; HubSpot has no description"
+23943013488,Bank of America,Michael Lipman,Gavin O'Hara (Capital Team),"HubSpot industry BANKING, domain bankofamerica.com; Elementix lender Bank of America (Bank, 1.7m mortgages)"
