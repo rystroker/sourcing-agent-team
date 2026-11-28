@@ -27,3 +27,11 @@ Elementix caveats are now in `rules/`, the agent files, `reference/decisions.md`
   name per site would let the loan screen find entities for Robuck, Stoneworks and City Choice.
 - Proposals still with Ryan via the Strategist: P2 (pre-filing loans) is superseded by the loan-instrument
   reading; P3 (cap) is settled by the delegation (5 a day for the team).
+
+## From the Scoreboard session (2026-11-28): Project / Deal wording and the Deals line
+Done at the Strategist's request (Ryan, 2026-11-28): the Scoreboard says "Project submissions" and "Projects delivered to the Capital Team"; a new
+**Deals** line on the Headline counts Builder Deal Pipeline records entering LOI Issued (`hs_v2_date_entered_1158225589`) this month, per rep and in total,
+queries D7 and D8 in `reference/scoreboard-queries.md`; the 10 Project submissions a month per rep target is shown under the new-builders table. Tested on
+real HubSpot data (October 6 and November 3, both matching the row list). Not yet run on a full Scoreboard run: D7 and D8 must be pulled with the other
+queries in the next run, or the Deals line shows "not logged". For CLAUDE.md: the sentence about the Scoreboard target ("target: not approved") still
+applies only to the volume target and the Capital Review count, not to Project submissions.

@@ -90,7 +90,7 @@ def main():
     else:
         byrep = H.get("deals_loi_by_rep_this_month") or {}
         L.append(f"  **Deals** (records entering LOI Issued this month, `hs_v2_date_entered_1158225589`; terms issued by a capital partner): **{H['deals_loi_this_month']}** "
-                 f"| by rep: " + (", ".join(f"{k.title() if k == 'other owners' else first(k)} {v}" for k, v in byrep.items()) if byrep else "not logged") +
+                 f"| by rep: " + (", ".join(f"{'other owners' if k == 'other owners' else first(k)} {v}" for k, v in byrep.items()) if byrep else "not logged") +
                  f" | last month: {nl(H['deals_loi_last_month'])} (queries D7, D8)")
         for d in H.get("deals_loi_this_month_rows") or []:
             L.append(f"    - {d['deal']}: owner {d['owner']}, entered LOI Issued {d['entered']}, now {d['stage']}")
