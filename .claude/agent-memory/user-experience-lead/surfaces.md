@@ -11,6 +11,7 @@
 | Ben's dashboard (earlier draft) | Ben | https://claude.ai/artifact/SQNJN6FwPUVT3wrmFFJAsH | runs/2026-11-28/rep-dashboard/ben.html | draft, sample data; left as is, regenerated from the template when the first Rough is approved |
 | Comparable deals: dry run | Ryan | https://claude.ai/artifact/AHh4V5oRLa15epZxUqVVeD | runs/2026-11-28/comparables/comparables.html | review |
 | Keenan county ask | Keenan (Ryan forwards) | https://claude.ai/artifact/ULQyc3URpqtAyPGghpcUnC | runs/2026-11-28/keenan-county-ask.html | draft for Ryan; built by the Strategist, gate check owed |
+| Operating rules for Ryan (side-chat agenda, 17 cards) | Ryan only | https://claude.ai/artifact/DYD83JL1WVRb7UcQnAZM9g | runs/2026-11-28/operating-rules.html | draft for Ryan |
 | The Strategist's daily dashboard and note | Ryan | (file) | runs/<date>/dashboard.md, priorities.md | live daily; layout owned here, content by the Strategist |
 | Ron's Implementation Checklist | Ron | https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA | runs/2026-11-28/loop-sequence-build-sheet.html | draft for Ryan |
 
@@ -56,3 +57,13 @@ Check: vocabulary pass (Rough, Corral, attempt, Project submissions; no hand/tra
 | Sales manager | Pass: Who is behind first, team totals beside every rep; goals 33/40/80 shown with each number. |
 | Admin (Ron) | Pass: copies are generated, nothing to paste. |
 | Systems coordination | Flag: stats/<rep> and team/summary are not produced yet (feed has no stats writer); corral relationships not produced; "last 3 weeks" growth wording on the Rough tab matches the one-pager, explainer still says 15 business days. db rule `messages` is interact for any messages/* doc; safe because each copy is its own private artifact. |
+
+## Gate check 2026-11-28: Operating rules for Ryan (new page, Draft for Ryan banner)
+Check: vocabulary pass (Rough, Corral, Project submission, attempt; no hand/tranche); look same tokens as the Loop pages; 390 and 1100px, light and dark, no overflow, no page errors; no pasting; no data written; no screenshots committed. Every card has question, recommendation, choices; Validate by where data is missing (thresholds marked proposed). Approved rules not shown as open.
+| Voice | Line |
+|---|---|
+| New rep | n/a: manager-only page. |
+| Seasoned rep | n/a. |
+| Sales manager | Pass: jump list, one card per rule, recommended choice in bold, validate-by line on each. |
+| Admin (Ron) | Pass: nothing to paste; cards 3 and 15 flag what Ron waits on. |
+| Systems coordination | Flag: dates assume Loop start 2026-11-30 (card 17); thresholds marked proposed are the Strategist's to confirm. |
