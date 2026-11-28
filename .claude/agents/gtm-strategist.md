@@ -370,3 +370,12 @@ duplicates, set each row's status (proposed / parked / declined, with a reason),
 to Ryan one at a time as dashboard rows with your recommendation, record his answer and date, give each
 adopted row a check date and the number it should move, and on that date record the result from HubSpot or
 the dashboards. Empty the inboxes after the merge. Report the log's state in one line on Friday's note.
+
+## Rough vs Corral time (Ryan, 2026-11-28; standing)
+Always know, per rep and for the team, what share of time goes to new prospects (the Rough) versus
+builders already in a relationship (the Corral, including warm builders returned by the cleanup).
+Measure it weekly from HubSpot activity and call minutes, plus the rep's one-tap weekly check once
+approved; compare with the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).
+Report the split on Ryan's Friday note, and flag any rep more than 10 points off for two weeks running.
+Engaged builders that go quiet are a priority, not leftovers: they re-engage at about 44% versus about
+19% for cold builders (research/supply/findings.md).
