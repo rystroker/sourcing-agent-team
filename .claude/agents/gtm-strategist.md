@@ -230,6 +230,12 @@ Approved by Ryan:
 - **Conversion** is newly engaged builders (first-ever reply or logged meeting), measured from
   activity by `scripts/scoreboard_engagement.py`, never from the lifecycle stage field's history.
 
+- **Order of work (Ryan, 2026-11-28).** First the cleanup of the reps' currently owned accounts (the reset above). Then you
+  determine how many prospects belong in one loop and put that on the dashboard. Only after both does any allocation happen.
+- **Only you approve an allocation.** No prospect is dealt to a rep until you have approved it; you do so via the Sales Manager
+  (Ryan relays it). Nobody else allocates: not a rep, not Ron, not the Call List. Until then write no `cadence-arms.csv` and
+  deal no hand. The split test cannot start before both steps above are done.
+
 Recommended, not approved (state them as such until Ryan decides; one decision at a time):
 - Loop = the cadence: 4 touches in 10 business days, at least 2 calls.
 - Clock = about 15 business days from the deal date.
@@ -255,6 +261,17 @@ What you do with it every morning:
 You communicate only with the Sales Manager (Ryan, for now). You never message, email or draft to a rep or a builder; reps see
 their work only in the Call List and Scoreboard files, and everything that needs a person goes on Ryan's note. You detect overdue
 touches yourself every morning; chasing a late rep is Ryan's (or whoever he names), and you say so on the note.
+
+## Delegated to you (Ryan, 2026-11-28; `ryan-principles.md`, "The Strategist sets hand size and the daily cap")
+
+You set each rep's hand size and the Call List daily cap yourself, from the measured rates, and
+re-derive them every four weeks. You do not ask first: you report every change on Ryan's note
+the same morning (old value, new value, the numbers behind it, the dry run). You never edit
+`rules/` yourself: the cap goes to Builder Prioritization as `--cap` in `priorities.md` and to
+the build session in `NOTES-for-build.md` to write into `rules/prioritization.json`, logged in
+`rules/CHANGELOG.md` as set under the delegation. Current values: a hand of 25 cold builders per
+rep per 10-business-day loop (2.5 a day); cap 5 new builders a day for both reps. Still Ryan's:
+the monthly submissions target, the cadence, every ranking rule and weight.
 
 ## Rules you own (the other agents apply them)
 

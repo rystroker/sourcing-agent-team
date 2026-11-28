@@ -222,7 +222,7 @@ WHERE hubspot_owner_id = '{REP}' AND hs_call_direction = 'OUTBOUND' AND hs_times
 
 Arms come from `runs/<date>/cadence-arms.csv` (columns `date_assigned, rep, position_in_hand, call_list_rank, builder, key,
 hubspot_company_id, arm, loop_terms, deal_status`; written by the Strategist; rows whose id is not numeric are left out and
-counted). Once Ron adds the `cadence_arm` company property, pull `ARM-prop` and the build prefers it. The build keeps each
+counted; rows whose `deal_status` says proposed, pending or draft are not allocations and are skipped). Once Ron adds the `cadence_arm` company property, pull `ARM-prop` and the build prefers it. The build keeps each
 builder's earliest assignment across all run folders up to the run date. `scripts/scoreboard_build.py` scores each arm
 (`split_test` in `scoreboard-data.json`); `scoreboard_render.py` prints it under Cadence.
 

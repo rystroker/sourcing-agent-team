@@ -21,3 +21,30 @@ Appended by the five-market Call List run. Nothing in `rules/`, `lib/`, `schemas
 
 ## Proposals for Ryan (all in `runs/2026-11-28/dryruns/proposals.md`)
 P1 facility drops need an amount that fits the lots (Garman, McKee, Scott Lee); P2 an unsatisfied pre-filing loan on most lots counts as site-tied (Suwanee Preserve); P3 which cap (16 per rules, 20 yesterday, 25 or 50 as a hand).
+
+## From the Strategist session (2026-11-28): hand size and daily cap delegated
+Ryan: "Yes, delegate" (entry in ryan-principles.md): the Strategist sets each rep's hand size and the daily cap and reports changes on
+the morning note; the monthly submissions target stays Ryan's.
+- **rules/prioritization.json, daily_cap:** set by the Strategist under the delegation: 5 new builders a day for both reps (a hand of
+  25 per rep per 10-business-day loop, 2.5 a day each). `new_builders_per_rep` is an integer, so suggest a team-level field (e.g.
+  `"new_builders_per_day_team": 5`) or `new_builders_per_rep: 2.5` with rounding in build_call_list.py; `approved` -> "delegated to
+  the Strategist 2026-11-28". CHANGELOG line: "set by the Strategist under Ryan's 2026-11-28 delegation"; dry run
+  `runs/2026-11-27/dryruns/cap-5-team/` (15 of 20 move to Next up, none dropped); eval not labeled yet before and after.
+- **CLAUDE.md, Open items, Volume target:** hand size and cap are now the Strategist's (delegated 2026-11-28); the open item is only
+  the 10 submissions a month per rep target.
+
+## From the Scoreboard session (2026-11-28): split test start date
+Ryan set the cadence split test to start Sunday 2026-11-29 (the dashboard still says "start date not set"; Monday 2026-11-30 was the
+proposal). Scheduled tasks now: `strategist-daily-run` (weekdays 06:02), `strategist-smoke-test` (one-off 2026-11-28 18:00, writes
+`runs/schedule-check-2026-11-28.md`), `strategist-daily-run-sunday-start` (one-off 2026-11-29 06:00; it deals hands only if the deal is
+approved). `cadence-arms.csv` rows dated 2026-11-28 are marked "proposed deal, pending Ryan"; if the Sunday run finds that still true it
+will not deal and will say so first on Ryan's note.
+
+## From the Scoreboard session (2026-11-28): allocation gate
+Ryan: no hands dealt until (1) the owned-accounts cleanup is done and (2) the Strategist has determined the loop size; only the Strategist
+approves an allocation, via the sales manager. The split test cannot start 2026-11-29. Changes: the Strategist's agent file ("Order of work",
+"Only you approve an allocation"), `TASKS.md`, `ryan-principles.md`; the one-off task `strategist-daily-run-sunday-start` now runs the daily
+cycle but deals nothing and writes a dashboard row on loop size. `cadence-arms.csv` rows dated 2026-11-28 should be treated as a draft that is
+not allocated; the Scoreboard scores arms from that file only once a later run folder carries an approved one, so the 2026-11-28 file would be
+scored if it is left in place: please mark it draft or remove it before the test starts. For CLAUDE.md: Definitions could say "Allocation: only
+the GTM Strategist approves it, via the sales manager".

@@ -463,3 +463,37 @@ Became: no change to the no-contact rule in CLAUDE.md. The Strategist's agent fi
 see due and overdue touches only on the Call List and Scoreboard files; every follow-up that needs a person goes on Ryan's note.
 Consequence recorded: the system detects overdue touches by itself every morning but cannot chase a rep; the chase is Ryan's (or
 whoever Ryan names), so Ryan's condition that nobody relies on a person to follow up is met for tracking and not for chasing.
+
+## 2026-11-28 · The Call List plus Ryan's daily note is enough follow-up for the split test
+Said: "Yes, enough"
+Prompted by: the question "Is the Call List plus your daily note enough follow-up for the test?", asked after Ryan ruled that the
+Strategist talks only to him. Ryan's earlier condition (2026-11-28): the test cannot run if anyone relies on him or anyone else to set
+reminders or follow up.
+Became: the follow-up design for the split test is settled: the Strategist tracks overdue touches itself each morning (scheduled run
+from 2026-11-30), reps see them on the Call List and Scoreboard, and anything needing a person goes on Ryan's note; nobody sets
+reminders. No rules/ change. Still open: the start date (Monday 2026-11-30 is the Strategist's proposal), and whether the first
+scheduled run works.
+
+## 2026-11-28 · The Strategist sets hand size and the daily cap; it reports, it does not ask
+Said: "why do you need my persmission here?" then "Yes, delegate"
+Prompted by: dashboard row A (state the target as 10 submissions a month per rep; start at a hand of 25 builders per loop). The agent answered that CLAUDE.md makes targets Ryan's and offered a standing delegation: the Strategist sets each rep's hand size and the daily cap from the measured rates, re-derives them every four weeks, and reports each change on the morning note without asking first; the 10 submissions a month target stays Ryan's because it comes from Justin's budget. Button question: "Delegate hand size and the daily cap to the Strategist, reported on the note, not asked?"
+Became: hand size and the Call List daily cap are the Strategist's to set and change, reported on Ryan's note the same morning. The monthly submissions target, the cadence and every ranking rule still need Ryan's yes. The cap's value in rules/prioritization.json is written by the build session on the Strategist's instruction, logged in rules/CHANGELOG.md as "set by the Strategist under Ryan's 2026-11-28 delegation".
+
+## 2026-11-28 · The split test starts Sunday 2026-11-29; a check of the scheduled run at 6pm today
+Said: "start tomorow on Sunday, Nov 29th. at the end of the day today 6pm, I want you to run that test."
+Prompted by: the open start date for the cadence split test (the Strategist had proposed Monday 2026-11-30) and the unproven
+scheduled run.
+Became: start date 2026-11-29. The agent read "that test" as the check that a scheduled session can reach HubSpot, Sheets, Elementix and
+Gmail drafts and write to the project folder, and set it as a one-off task for 18:00 on 2026-11-28 (result file
+runs/schedule-check-2026-11-28.md). Because the weekday schedule skips Sunday, a one-off run of the daily Strategist cycle is set for
+06:00 on 2026-11-29 (task strategist-daily-run-sunday-start); it deals the hands only if Ryan's approval of the deal is on file.
+
+## 2026-11-28 · No hands dealt yet: cleanup first, then the loop size, and only the Strategist approves an allocation
+Said: "no, first there needs to be a cleanup of current 'owned' accounts, then the GTM Specialist needs to determine how many
+prospects should fall into one loop. only the GTM Specialist approves (via the sales manager) when prospects are allocated"
+Prompted by: the question "Approve dealing the first hands to Ben and Mike now?" (the agent took "GTM Specialist" to mean the GTM
+Strategist).
+Became: no rules/ change. Order of work: (1) the cleanup of currently owned accounts (the reset, TASKS.md), (2) the Strategist
+determines how many prospects belong in one loop (a dashboard row for Ryan), (3) only then any allocation, and only the
+Strategist approves it, via the Sales Manager. The split test therefore cannot start on 2026-11-29; the Sunday run was changed to deal
+nothing and say why. The hand sizes already in the playbook (25, 40, 60, 80) stay "recommended, not approved".

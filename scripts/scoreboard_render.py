@@ -148,7 +148,7 @@ def main():
     st = D.get("split_test")
     L.append("**Split test: cadence loop vs control** (approved by Ryan 2026-11-28, dashboard row B2; queries ARM-E, ARM-C, ARM-R, ARM-M, ARM-D)")
     if not st:
-        L.append("No arm is scored yet: no `cadence-arms.csv` exists in any run folder, so no builder has been dealt to the test (not logged).")
+        L.append("No arm is scored yet: no builder has been allocated to the test (no `cadence-arms.csv` with an approved deal; allocation needs the owned-accounts cleanup, the loop size, and the Strategist's approval via Ryan).")
     else:
         A = st["arms"]
         L.append(f"Loop arm = {st['loop_terms']}. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned {st['first_assigned']}); "

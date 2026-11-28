@@ -232,6 +232,9 @@ def split_test(root, raw, today, arms_glob=None):
             for r in csv.DictReader(fh):
                 arm = _norm_arm(r.get("arm"))
                 cid = (r.get("hubspot_company_id") or "").strip()
+                st_ = (r.get("deal_status") or "").lower()
+                if "proposed" in st_ or "pending" in st_ or "draft" in st_:
+                    continue          # a draft or proposed deal is not an allocation (Ryan, 2026-11-28)
                 if arm is None:
                     continue
                 if not cid.isdigit():
@@ -764,7 +767,7 @@ def main():
 
     split = split_test(ROOT, raw, today, a.arms_glob)
     if split is None:
-        gaps.append("split test: no cadence-arms.csv found yet, so no arm is scored")
+        gaps.append("split test: no allocated builders yet (no cadence-arms.csv, or every row is still a proposed deal), so no arm is scored")
     data = {
         "notes": notes, "queries": queries,
         "run_date": a.date, "generated_at": datetime.now(ET).isoformat(timespec="seconds"),
