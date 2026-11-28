@@ -1,0 +1,356 @@
+"# query: SELECT hs_object_id, name, lifecyclestage, num_associated_deals, notes_last_contacted FROM COMPANY WHERE hubspot_owner_id = '488628763' AND company_sub_type = 'Homebuilder' LIMIT 500"
+hs_object_id,name,lifecyclestage,num_associated_deals,notes_last_contacted
+17253890422,Piedmont Residential,customer,4,2026-11-19
+17254142097,CASTLE HOME BUILDER LLC,164524984,0,2023-07-19
+17254202491,Pfotzer Properties LLC,1191618385,0,2025-09-09
+17254208291,DICKERSON HOMES LLC,164524984,0,2026-07-13
+17254275469,FLEMING HOMES LLC,marketingqualifiedlead,0,2024-08-27
+17703713297,A1 Home Builders,customer,5,2026-07-09
+18003574052,Encore Finance,customer,2,2026-10-21
+18079452850,The BTR Group,1191618385,0,2025-09-16
+18106333190,Parcl Labs,marketingqualifiedlead,0,2026-05-11
+18159662974,"Veritas Homes, Inc.",1191618385,0,2025-08-11
+18159762224,"Journey Construction, LLC",marketingqualifiedlead,0,2024-08-14
+18926161245,SCHELL BROTHERS NASHVILLE LLC,marketingqualifiedlead,0,2025-08-13
+18926168741,NASON HOMES LLC,marketingqualifiedlead,0,
+18926197297,UNIQUE PROPERTIES LLC,opportunity,1,2026-03-26
+18926203530,HND Realty,1191618385,0,2025-08-11
+19062555274,Ryan Homes,1191618385,0,2025-03-26
+19100000128,RES-NC RESTORATION LLC,1191618385,0,2024-08-14
+19100683648,CG2 HOMES INC,marketingqualifiedlead,0,2025-07-25
+19109790000,Sell2Rent,marketingqualifiedlead,0,2026-10-25
+19171205906,Matthew Winslow,164524984,0,2025-09-11
+19179868163,Appreciation Homes,marketingqualifiedlead,0,2024-10-17
+19195918504,MCI,164524984,0,2024-10-17
+19401602409,PULTE HOMES,164524984,0,2024-10-24
+19652950583,Ashton Woods Homes,164524984,3,2026-07-16
+20115476610,Main Street Buyers,1191618385,0,2026-01-22
+20360236108,NEXT SPACE DEVELOPMENT,164524984,0,
+20360486457,CRESCENT COMMUNITIES,1191618385,0,2025-11-24
+20360529279,HIGHPOINT DEVELOPMENT,164524984,0,2024-06-04
+20589430421,BBC INVESTMENT GROUP LLC,marketingqualifiedlead,0,2024-11-18
+20621694820,TMG Properties,164524984,0,
+20621712411,Hillcrest Construction,164524984,0,
+20621740073,DAI,164524984,0,
+20621780295,Standard Enterprises,164524984,0,
+20621799582,Security Properties,164524984,0,
+20621817860,Mid-Ohio Development,164524984,0,
+20621824932,Elm Street Development,164524984,0,2024-07-23
+20621857706,Zimmerman Properties,164524984,0,
+20621879935,Kennedy Wilson,164524984,0,2024-07-23
+20621886846,Ravello Holdings,164524984,0,2024-07-10
+20621943642,Bright Design Homes,164524984,0,
+20621943648,JWH Real Estate,marketingqualifiedlead,0,2025-08-28
+20621965829,Foremost Pacific Group,marketingqualifiedlead,0,2026-07-20
+20622510687,American Real Estate Partners,1191618385,0,2025-08-13
+20622537624,Cunat,marketingqualifiedlead,0,2024-07-25
+20622544053,Rush Companies,164524984,0,
+20622565455,Norpoint Communities,164524984,0,
+20622607397,Capstone Communities,marketingqualifiedlead,0,2024-12-03
+20622607400,Stonehaven Custom Homes,164524984,0,
+20622621323,Decron Properties,164524984,0,
+20622644258,Brighton Communities,opportunity,1,2026-07-02
+20622652219,Harbor Custom Development Inc.,164524984,0,
+20622672557,Universal Development &amp; Construction,marketingqualifiedlead,0,
+21134846869,Harrison Homes,1191618385,0,2024-07-18
+21134891135,Blue Road LLC,164524984,0,2024-06-05
+21134913652,Bozzuto,164524984,0,2024-09-09
+21134927749,Hoboken Brownstone Company,marketingqualifiedlead,0,
+21134996802,GB Capital LLC,marketingqualifiedlead,0,2024-07-18
+21135020892,Centerra Homes,164524984,0,2024-07-11
+21135096605,WestStone Group,marketingqualifiedlead,0,
+21136218380,Chartered Development Corp.,marketingqualifiedlead,0,
+21136251682,Schwartz Family Partnership LLC,marketingqualifiedlead,0,
+21136298074,Atlantic Development &amp; Investments Inc.,marketingqualifiedlead,0,
+21136328075,Foulger Pratt Development LLC,marketingqualifiedlead,0,2025-03-11
+21136339238,Legacy South Communities,1191618385,0,2026-06-25
+21136417917,United Development Group,lead,0,2024-06-26
+21136433591,McArthur Homes,1191618385,0,2024-07-09
+21136459147,Elrod Development LLC,marketingqualifiedlead,0,2024-11-07
+21136474181,Ashton Gray Development,salesqualifiedlead,1,2026-08-06
+21136494865,Classic Homes,lead,0,
+21136494867,Greenbuild Development,1191618385,0,2024-07-17
+21136494870,"T-Rex Capital Group, LLC",marketingqualifiedlead,0,
+21136508970,Caldwell Communities,1191618385,0,2026-06-25
+21136517026,"Crescent Communities, LLC",1191618385,0,2024-06-26
+21136536482,360 Communities,marketingqualifiedlead,0,2024-11-07
+21136576376,Madison Development Corporation,164524984,0,
+21136581753,Rise Communities,marketingqualifiedlead,0,2024-07-18
+21136589357,Fein Communities,marketingqualifiedlead,0,2024-12-11
+21594351400,Thayer Homes,1191618385,0,2025-07-29
+21976836244,Cornerstone III Properties,1191618385,0,2025-11-06
+22164230312,"Broadstreet Homes, Inc.",marketingqualifiedlead,0,2026-06-30
+22165568788,"Freedom Home Services, LLC",marketingqualifiedlead,0,2024-07-31
+22397861161,Flight Builders,1191618385,0,2026-05-12
+22415274608,GreyBrook Homes,164524984,0,2025-07-22
+22534623147,Lovett Commercial,164524984,0,2025-09-16
+22642431816,Brickless,1191618385,0,2025-11-17
+22798340701,WOODRIDGE HOMES LLC (TN),marketingqualifiedlead,0,2024-09-12
+22801392788,LJ Custom Homes,marketingqualifiedlead,0,2024-09-23
+22801545650,Horizons Homes of Tennessee LLC,marketingqualifiedlead,0,2024-09-12
+22830720871,Celebration Homes LLC (TN),marketingqualifiedlead,0,2024-09-18
+22834998157,"Venture Properties, Inc",164524984,0,
+22835019895,JC Builders LLC (TN),lead,0,2024-09-23
+22835023655,Platinum Builders Inc,marketingqualifiedlead,0,2024-09-25
+22835023656,Homeward Custom Homes,marketingqualifiedlead,0,2024-09-10
+22835187324,Monarch Homes LLC (TN),marketingqualifiedlead,0,2025-01-08
+22836300622,Tennessee Valley Homes Inc,lead,0,2025-08-06
+22836302153,Eastland Construction Inc,lead,0,2025-04-15
+22958597923,Toledo Builders,lead,0,2024-09-12
+23694761273,Morgan &amp; Parker Builders,marketingqualifiedlead,0,2024-11-08
+23939885196,Bright Side Homes,marketingqualifiedlead,0,2025-08-07
+23941851512,REI,marketingqualifiedlead,0,2025-08-13
+23942969005,Hamilton,1191618385,0,2025-08-06
+23943013513,MCR,164524984,0,2025-08-04
+25181479544,Burge Builders Inc,marketingqualifiedlead,0,
+25181492060,"Walker Homes, LLC",lead,0,
+26592600219,Newcastle Homes,opportunity,1,2026-07-29
+27539671128,NorthStar Luxury Homes,164524984,0,2025-09-12
+27667486744,Christopher Alan Homes,opportunity,2,2026-08-20
+28241535104,Austin Banks Real Estate,lead,0,2025-07-01
+28246835892,Wind and Water Homes,1191618385,0,2026-09-15
+28252913489,Good Buy Properties USA,lead,0,2024-11-21
+28268337775,Kittle Homes,opportunity,1,2026-11-19
+28533902613,Ash Creek Homes,1191618385,0,2026-08-27
+28686608824,Robuck Homes,salesqualifiedlead,3,2026-06-10
+28693938584,HH Hunt,1191618385,0,2025-07-31
+29213116252,Homes By Christopher Llc,lead,0,
+29214346910,Dynamic Development Company (Nc),marketingqualifiedlead,0,
+29248721223,UnionMain Homes,opportunity,1,2026-06-30
+29263326797,Riverbrooke Custom Homes,lead,0,
+29263974691,Rockwood Homes,1191618385,0,2026-03-04
+29263974914,KM Homes,1395504544,1,2026-09-10
+29267694909,Sumner Construction (Ak),marketingqualifiedlead,0,
+29283450201,Touchstone Builders Inc,lead,0,
+29284727982,Signature Home Builders Inc,marketingqualifiedlead,0,
+29285847191,Cypress Homes Tn Llc,marketingqualifiedlead,0,
+29286754627,GulfStar Homes,marketingqualifiedlead,0,2025-02-03
+29846112515,Veritas Builders Inc,1191618385,0,2026-07-17
+29846884614,Terrata Homes,marketingqualifiedlead,0,
+29861083812,W.R. Thompson Homes LLC,marketingqualifiedlead,0,
+29864191783,Wynn Homes,164524984,0,
+29903436122,"Dawkins Contracting, LLC",marketingqualifiedlead,0,
+29916363872,Victory Builders,lead,0,
+29943028592,RDG Design Build,marketingqualifiedlead,0,
+29948911204,Alamance Construction,marketingqualifiedlead,0,
+29948915298,McGee-Huntley,lead,0,
+29948920126,Rick Warren Construction,marketingqualifiedlead,0,
+29954319536,Pine State Construction Group,marketingqualifiedlead,0,
+29955689475,Fitch Creations,lead,0,
+29963107253,Key Builders LLC,marketingqualifiedlead,0,
+29964942703,Willowbrook Builders,marketingqualifiedlead,0,
+29966798196,Jancuska Construction,marketingqualifiedlead,0,
+29988148903,Hall Company,marketingqualifiedlead,0,
+29996392760,Heritage Homes,lead,0,
+30371400504,HOUSTON HOMES LLC,lead,0,2025-02-25
+30543115900,CB Jeni Homes,lead,0,
+30622064049,Scott Ellis Homes,1191618385,0,2025-07-29
+30622812007,StrongLast Homes,customer,2,2026-07-13
+30623722333,Cates Building,lead,0,
+30625144755,Cambridge Homes,marketingqualifiedlead,0,2025-06-25
+30626604922,Comstock Homebuilding,marketingqualifiedlead,0,
+30628857956,Black Mountain Builders,lead,0,
+30630710646,Harmony Homes,marketingqualifiedlead,0,2025-08-29
+30631293249,Staghorn Homes,lead,0,
+30631757861,Robert Massengill,lead,0,
+30632688195,Bates Construction,lead,0,
+30637509730,Shaddock Homes,1191618385,0,2025-09-11
+30639561324,Woodall Construction Company,lead,0,
+30639738271,Cheldan Homes,1191618385,0,2025-12-08
+30645017495,2HM Homes,1191618385,0,2025-06-25
+30779000225,E Ward Construction,1191618385,0,2025-09-19
+30902090541,Landmark Custom Homes,marketingqualifiedlead,0,
+31217432980,The Steinbridge Group,lead,0,2026-04-14
+31336385871,Finer Homes,marketingqualifiedlead,0,2025-08-20
+31336386306,"Disama Building Group, LLC",marketingqualifiedlead,0,
+31343557890,Oracle City Homes,1395504544,9,2026-07-27
+31360553090,Silverstone Communities,164524984,0,2025-07-09
+31362263453,Domain.com,lead,0,
+31367822616,Rockhaven Homes,1191618385,0,2026-07-17
+31369032304,Elite Homes,marketingqualifiedlead,0,
+31373893173,Cervelle Homes,marketingqualifiedlead,0,2026-06-25
+31373894006,Bigelow Homes,1191618385,0,2025-09-19
+31375000459,Tricoast Homes,1191618385,0,2026-06-25
+31378996828,CitySide Homes,1191618385,0,2026-07-07
+31380595820,Sullivan Brothers Builders,1191618385,0,2025-08-12
+31380595825,Venture Communities,164524984,0,
+31382239638,"Sanctuary Companies, Inc.",lead,0,
+31384832184,Trademark Quality Homes,marketingqualifiedlead,0,
+31385145988,remingtonhomes.net,1191618385,0,2026-07-30
+31399409190,Enterra Homes LLC,lead,0,2025-09-02
+31402953216,Roca Builders,lead,0,
+31403698585,NCRC LLC,marketingqualifiedlead,0,
+31403698721,Olsen Custom Homes,lead,0,2025-08-29
+31403861125,J.G. Hollins Builders,marketingqualifiedlead,0,
+31411383411,Corp Custom Homes,lead,0,
+31411696738,Calais Custom Homes,1191618385,0,2025-08-11
+31414327639,AGC Custom Homes,marketingqualifiedlead,0,2025-07-03
+31416203173,Novin Construction LLC,1191618385,0,2026-07-30
+31419644002,Superior Homes Custom,marketingqualifiedlead,0,
+31433096549,Starter Homes of TX LLC,lead,0,2025-07-09
+31433406373,Texas Concept,lead,0,2025-09-02
+31441510756,Built Right Homes,lead,0,
+31441663815,jghollinsbuilders.com,marketingqualifiedlead,0,2025-08-19
+31504544575,Holliman Capital,customer,1,2025-12-15
+31535221790,leftmainrei.com,164524984,0,2025-04-29
+31650766452,Cozy Homes,marketingqualifiedlead,0,
+31654933587,MarDon Construction,marketingqualifiedlead,0,2026-07-02
+31667884036,INB Homes,1191618385,0,2026-09-09
+31695534669,Create Homes LLC,1191618385,0,2026-07-30
+31697207616,Urban Arc Properties,marketingqualifiedlead,0,
+32134982278,Artisan Homes LLC,lead,0,
+32305232534,Cabot Creek Consulting,opportunity,1,2026-07-17
+32399319041,Castlerock Construction Co.,marketingqualifiedlead,0,
+33065207414,M/IHOMES,1191618385,0,2025-08-11
+33255081624,My Home Communities (MHC),opportunity,3,2026-05-21
+34027272850,Suncrest,marketingqualifiedlead,0,
+34483830428,Haven Homes,1191618385,0,2026-07-22
+34939008821,Bill Mace Homes,customer,0,2026-03-09
+34939635874,Richmond American Homes,1191618385,0,2024-11-14
+34940842318,Blue River,1191618385,0,2025-03-17
+34941057148,CMG Financial,lead,0,2026-04-14
+35009371567,Aerofirma Corporation,1191618385,0,2025-08-27
+35131795782,VIP Homes,marketingqualifiedlead,0,
+35134384746,Identity Development Group,1191618385,0,2025-07-24
+35138227115,Vistas of Scottsdale LLC,marketingqualifiedlead,0,
+35138691080,Robson Resort Communities,marketingqualifiedlead,0,
+35139310505,Replay Destinations,marketingqualifiedlead,0,
+35147583288,Hartland Homes,lead,0,2025-08-12
+35157425809,Blue Sky Homes,1191618385,0,2025-07-29
+35222723250,Templar Development,1191618385,0,2025-09-09
+35226411944,Templar Development,marketingqualifiedlead,0,2025-08-14
+35376049558,Boone Homes,marketingqualifiedlead,0,2025-06-24
+35411894432,Craftmark Towns LLC,marketingqualifiedlead,0,2025-08-04
+35431890542,Mak Construction Ents Inc,1191618385,0,2025-07-24
+35623744060,Farb Homes,marketingqualifiedlead,0,2025-07-14
+35624510468,Cantegra Developments,1191618385,0,2026-05-28
+35626810519,Cozort Custom Homes,marketingqualifiedlead,0,
+35634071312,BDR Homes,marketingqualifiedlead,0,
+35639479690,First Stone Development,marketingqualifiedlead,0,
+35656760394,47 North Development,marketingqualifiedlead,0,2025-07-14
+35660072624,Capital Homes,1191618385,0,2026-06-22
+35662425488,Redfish Builders,marketingqualifiedlead,0,2025-07-08
+35662426118,Embassy Homes,marketingqualifiedlead,0,2025-08-07
+35666634245,Wright Homes,1191618385,0,2025-07-10
+35667515143,Burnsteads,marketingqualifiedlead,0,2026-07-20
+35678611865,"R.E.W. Homes, LLC",1191618385,0,2026-06-24
+35845248166,Community Development Network (CDN),marketingqualifiedlead,0,2025-07-08
+35907417619,Raven Residential Group,marketingqualifiedlead,0,2025-07-09
+35932861347,Veristone Homes,marketingqualifiedlead,0,2025-07-10
+36000598844,barrientosRYAN,marketingqualifiedlead,0,
+36258544131,CMA,1191618385,0,2025-12-09
+36613338014,Caldwell Homes,1191618385,0,2025-07-29
+36898578691,Icon Residential,marketingqualifiedlead,0,2024-07-15
+36901759004,Meadowbrook Builders,marketingqualifiedlead,0,
+36956606800,Shoveler Development,1191618385,0,2025-08-19
+36998649453,Steuart-Kret Homes,marketingqualifiedlead,0,2025-09-02
+37015437334,"City of Columbia, TN",1191618385,0,2025-08-13
+37324948646,Royal Oaks Building Group,marketingqualifiedlead,0,
+37656362813,Indus Oak Homes,customer,11,2026-10-02
+37885686117,Lovett Homes,marketingqualifiedlead,0,2025-08-14
+37916029102,Ameri-Star Homes,marketingqualifiedlead,0,2025-08-13
+38548613132,Cope Equities,1191618385,0,2025-09-23
+38842495136,Chrismill Homes,marketingqualifiedlead,0,2025-08-28
+38846206500,Hillstone Homes,1191618385,0,2025-07-16
+39089794099,Brock Built,1191618385,0,2026-11-19
+39089979274,CreekStone Homes,lead,0,
+39090412957,riz-communities.com,164524984,0,2025-08-12
+39090412980,Shaw Home Builders,marketingqualifiedlead,0,2025-08-13
+39090536746,Chesapeake Homes,1191618385,0,2025-09-18
+39090598680,Titan Homes,lead,0,
+39253442719,Hart Homes,opportunity,1,2026-07-15
+39353308781,Christopher Todd Communities,marketingqualifiedlead,0,2025-09-26
+39614842400,Stephen Elliott Homes,marketingqualifiedlead,0,2026-07-17
+39895552846,BNL Homes,marketingqualifiedlead,0,2025-08-21
+41618850580,Hillwood Homes,opportunity,3,2026-06-30
+42043669030,Havenn Homes,opportunity,1,2026-11-19
+42402544311,Augustine Homes,marketingqualifiedlead,0,
+42404684623,Timberlake Homes,marketingqualifiedlead,0,
+42405586980,Dragas Companies,marketingqualifiedlead,0,2026-06-23
+42410387589,JBG Smith,marketingqualifiedlead,0,
+42410725506,Williamsburg Homes LLC,lead,0,
+42411034700,DeLuca Homes,marketingqualifiedlead,0,
+42411499789,Greenland Joint Venture,marketingqualifiedlead,0,
+42415539340,General Homes,marketingqualifiedlead,0,
+42417058860,Stylecraft,lead,0,
+42421549594,EYA,marketingqualifiedlead,0,
+42421577331,Marrick Homes,marketingqualifiedlead,0,
+42422817299,Turnberry Homes,marketingqualifiedlead,0,
+42423872680,Miller &amp; Smith Homes,marketingqualifiedlead,0,
+42425885340,Van Metre Homes,lead,0,
+42425913988,Brown Family Communities,lead,0,
+42426725472,Seattle Pacific Homes Inc,marketingqualifiedlead,0,
+42426880406,Ichijo USA Co LTD,164524984,0,
+42427034989,Kettler,marketingqualifiedlead,0,
+42427935891,Rob Rice Homes LLC,marketingqualifiedlead,0,2026-06-25
+42428245854,Home Creations,164524984,0,
+42435855136,Willis John Homes,marketingqualifiedlead,0,
+42484808086,Bob Ward Co,1191618385,0,2026-06-23
+42484962942,Basheer Edgemoore,marketingqualifiedlead,0,
+42485580325,THP Homes,lead,0,
+42485580326,John F Buchan Homes,marketingqualifiedlead,0,
+42496247087,Koch Homes,marketingqualifiedlead,0,
+42500750914,Vantage Homes Inc.,lead,0,
+42500904969,Craftmark Homes,1191618385,0,2026-06-23
+42514122303,Wormald Companies,marketingqualifiedlead,0,
+42514122304,Hylton Group,lead,0,
+42514122305,Panhandle Homes of Berkeley County,lead,0,
+42514586447,Regis Homes,marketingqualifiedlead,0,2026-05-06
+42517372999,Westfield Homes,marketingqualifiedlead,0,2026-04-14
+42698957936,HARRISON HOMES,lead,0,
+42788826243,Prim Properties,1191618385,0,2026-08-20
+43216881317,Sterling Group,marketingqualifiedlead,0,
+43217343815,Tellepsen Construction,marketingqualifiedlead,0,
+43246565126,Distinct Development Partners,marketingqualifiedlead,0,
+43248733060,Harbor M Custom Homes,marketingqualifiedlead,0,
+43254176316,"Tom Williams Residential, Inc.",lead,0,2025-10-30
+43298316700,Beacon Home Design,164524984,0,
+43321775698,Olson Kundig,marketingqualifiedlead,0,
+43394512303,Magnum Construction of S W Florida Inc,marketingqualifiedlead,0,
+43400534363,Highmark Construction,marketingqualifiedlead,0,
+43400687915,Vantage,lead,0,
+44379743745,Goldstar Group,marketingqualifiedlead,0,
+44384850820,Burns Construction,marketingqualifiedlead,0,
+44394689144,Gelcorp,marketingqualifiedlead,0,
+44396084115,Fox Homes,marketingqualifiedlead,0,
+44424006514,CJM Construction,marketingqualifiedlead,0,
+44487836788,Fulcrum Capital,marketingqualifiedlead,0,
+44491259495,Dlight Properties,marketingqualifiedlead,0,
+44491877717,Diamond Edge Builders,marketingqualifiedlead,0,
+44534030769,DGL,customer,3,2026-08-27
+44952575881,Fairfield Homes,marketingqualifiedlead,0,2025-07-06
+44983335720,Liberty Home Builders,marketingqualifiedlead,0,2025-07-09
+45185654134,PulteGroup,1191618385,0,2026-09-08
+45220696323,STARLIGHT HOMES NORTH CAROLINA LLC,164524984,0,2024-06-05
+48157662639,Southern Home Builders,marketingqualifiedlead,0,
+48510668593,Precision Construction Group Inc,lead,0,
+49300617760,Alair Homes,lead,0,2026-01-20
+49306303786,National Association of Home Builders,lead,0,2026-01-20
+49779705942,Bourn Companies,1191618385,0,2026-01-26
+50128067435,Bishard Homes,lead,0,2026-01-28
+51981470564,Saddlebrook Properties,lead,0,2026-03-26
+52185280931,Cypress Community Development Corp,1395504544,1,2026-04-24
+52913680759,Bridge Tower Homes,lead,0,2026-05-09
+53359686689,Alpa Investments,customer,7,2026-11-12
+53632295260,8th &amp; Main,lead,0,2026-04-03
+53705296220,Herzog Homes,lead,0,2026-04-03
+53964821546,,lead,0,2026-04-13
+55895723671,Nova Triad Homes,lead,0,
+55895857210,NK Homes,1191618385,0,2025-09-05
+55933285981,Parrish Building Company,1395504544,1,2026-09-11
+56468312340,Wagyu 100 LLC,1395504544,1,2026-07-21
+56468516261,Signature Hoomes,lead,0,
+56468516370,Signature Homes,lead,0,2026-07-16
+56577470060,Lord Abbett,1191618385,0,2026-11-21
+56586556180,Farrell Properties,opportunity,1,2026-11-10
+56658365328,Mumford Homes,lead,0,2026-07-16
+57671414032,Growth Homes,salesqualifiedlead,0,2026-11-25
+57765194351,Austin Richmond Homes,salesqualifiedlead,1,2026-09-09
+58895458453,RDZ Holdings LLC,1395504544,1,2026-10-12
+59033727263,STONE MARTIN BUILDERS LLC,marketingqualifiedlead,0,2026-06-25
+60369826890,Signorelli Company,1191618385,0,2026-07-07
+60370385575,Ford Custom Classic Homes,1191618385,0,2025-08-11
+60370446896,Invent Communties,1191618385,0,2025-08-04
+60370446936,Arabella Capital,lead,0,2026-04-03
+60498016410,Related,marketingqualifiedlead,0,
+60498016432,Belgravia Group Ltd,lead,0,

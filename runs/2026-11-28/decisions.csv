@@ -1,206 +1,177 @@
-kind,key,choice,p_choice,jev_confidence,gated,mode,act,threshold,cached,dry_run,model,input_tokens,agent,evidence
-,P-48201-00253|Robuck Homes,,,,,,,,,,,,,
-,P-48201-00253|Robuck Homes,,,,,,,,,,,,,
-,S-48491-00134|GFO Home,,,,,,,,,,,,,
-,S-48491-00134|GFO Home,,,,,,,,,,,,,
-,S-48201-00630|McVaugh Custom Homes,,,,,,,,,,,,,
-,S-48201-00630|McVaugh Custom Homes,,,,,,,,,,,,,
-,P-48201-00206|Stoneworks,,,,,,,,,,,,,
-,P-48201-00206|Stoneworks,,,,,,,,,,,,,
-,S-37085-05091|Ascot Homes,,,,,,,,,,,,,
-,S-37085-05091|Ascot Homes,,,,,,,,,,,,,
-,S-37135-00029|GARMAN HOMES LLC,,,,,,,,,,,,,
-,S-37135-00029|GARMAN HOMES LLC,,,,,,,,,,,,,
-,P-37119-00281|Hopper Communities,,,,,,,,,,,,,
-,P-37119-00281|Hopper Communities,,,,,,,,,,,,,
-,S-37085-00039|NEW HOME INC LLC,,,,,,,,,,,,,
-,S-37085-00039|NEW HOME INC LLC,,,,,,,,,,,,,
-,S-48201-00459|EHT OF TEXAS,,,,,,,,,,,,,
-,S-48201-00459|EHT OF TEXAS,,,,,,,,,,,,,
-,P-48201-00141|City Choice Homes,,,,,,,,,,,,,
-,P-48201-00141|City Choice Homes,,,,,,,,,,,,,
-,S-48491-00258|Risewell Homes,,,,,,,,,,,,,
-,S-48491-00258|Risewell Homes,,,,,,,,,,,,,
-,S-37097-00179|North State Development (with Madison Simmons Homes & Communities),,,,,,,,,,,,,
-,S-37097-00179|North State Development (with Madison Simmons Homes & Communities),,,,,,,,,,,,,
-,"P-37183-30017|BUILD RALEIGH, LLC",,,,,,,,,,,,,
-,S-48339-00277|First America Homes,,,,,,,,,,,,,
-,S-48339-00277|First America Homes,,,,,,,,,,,,,
-,P-37119-00097|Northway Homes,,,,,,,,,,,,,
-,P-37119-00097|Northway Homes,,,,,,,,,,,,,
-,S-48039-00094|DSLD Homes,,,,,,,,,,,,,
-,S-48039-00094|DSLD Homes,,,,,,,,,,,,,
-,S-37101-00036|Scott Lee Homes,,,,,,,,,,,,,
-,S-37101-00036|Scott Lee Homes,,,,,,,,,,,,,
-,P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS,,,,,,,,,,,,,
-,P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS,,,,,,,,,,,,,
-,S-37097-00097|Windstone Crossing Inc,,,,,,,,,,,,,
-,S-37097-00097|Windstone Crossing Inc,,,,,,,,,,,,,
-,S-37085-00003|JSJ Builders,,,,,,,,,,,,,
-,S-37085-00003|JSJ Builders,,,,,,,,,,,,,
-,S-37119-00746|Four Corners of Charlotte,,,,,,,,,,,,,
-,S-37119-00746|Four Corners of Charlotte,,,,,,,,,,,,,
-,S-37037-00054|HOMES BY DICKERSON INC,,,,,,,,,,,,,
-,S-37037-00054|HOMES BY DICKERSON INC,,,,,,,,,,,,,
-,S-37119-00635|Accent Homes,,,,,,,,,,,,,
-,S-37119-00635|Accent Homes,,,,,,,,,,,,,
-,"S-37183-05082|ICG Homes, LLC",,,,,,,,,,,,,
-,S-37183-70058|CATES BUILDING INC,,,,,,,,,,,,,
-,S-45091-00103|CANNON VILLAGE TMT LP,,,,,,,,,,,,,
-,S-45091-00103|CANNON VILLAGE TMT LP,,,,,,,,,,,,,
-,S-48157-00132|Newmark Homes,,,,,,,,,,,,,
-,S-48157-00132|Newmark Homes,,,,,,,,,,,,,
-,S-13117-00185|Suwanee Preserve,,,,,,,,,,,,,
-,S-13117-00185|Suwanee Preserve,,,,,,,,,,,,,
-,S-48339-00232|J. Patrick Homes,,,,,,,,,,,,,
-,S-48339-00232|J. Patrick Homes,,,,,,,,,,,,,
-,S-48339-00082|Sanders Custom Builder,,,,,,,,,,,,,
-,S-48339-00082|Sanders Custom Builder,,,,,,,,,,,,,
-,S-37101-05310|McKee Homes,,,,,,,,,,,,,
-,S-37101-05310|McKee Homes,,,,,,,,,,,,,
-,S-48167-00029|Partners in Building,,,,,,,,,,,,,
-,S-48167-00029|Partners in Building,,,,,,,,,,,,,
-,S-48491-00328|Blackburn Group Llc,,,,,,,,,,,,,
-,S-13117-00099|David Patterson Homes,,,,,,,,,,,,,
-,S-48039-00043|CW-Audubon LLC,,,,,,,,,,,,,
-,S-48039-00043|CW-Audubon LLC,,,,,,,,,,,,,
-,S-37159-00084|Prespro Homes,,,,,,,,,,,,,
-,S-37159-00084|Prespro Homes,,,,,,,,,,,,,
-,S-48339-00082|Gracepoint Homes,,,,,,,,,,,,,
-,S-48339-00082|Gracepoint Homes,,,,,,,,,,,,,
-,S-37183-35022|LEGACY CUSTOM HOMES INC,,,,,,,,,,,,,
-,S-45091-00059|Homes by Christopher,,,,,,,,,,,,,
-,S-45091-00059|Homes by Christopher,,,,,,,,,,,,,
-,S-37101-00161|Ben Stout Construction,,,,,,,,,,,,,
-,S-48039-00168|HOWARD STREET CONDOS LP,,,,,,,,,,,,,
-,S-48039-00168|HOWARD STREET CONDOS LP,,,,,,,,,,,,,
-,S-37183-70043|Exeter Building Company,,,,,,,,,,,,,
-,S-37119-00194|Kinger Development Group (Kinger Homes),,,,,,,,,,,,,
-,S-37119-00194|Kinger Development Group (Kinger Homes),,,,,,,,,,,,,
-,S-48157-00277|Psalms Fine Homes,,,,,,,,,,,,,
-,S-48157-00277|Psalms Fine Homes,,,,,,,,,,,,,
-,S-48339-00381|HCH SANTA FE LLC,,,,,,,,,,,,,
-,S-48339-00381|HCH SANTA FE LLC,,,,,,,,,,,,,
-,S-37183-65083|GRAND TRADITION LLC,,,,,,,,,,,,,
-,S-37037-00067|HHHunt,,,,,,,,,,,,,
-,S-48491-00191|Giddens Homes,,,,,,,,,,,,,
-,S-37159-00978|Spencer Lane Construction,,,,,,,,,,,,,
-,S-37159-00978|Spencer Lane Construction,,,,,,,,,,,,,
-,S-48339-00089|Ravenna Homes,,,,,,,,,,,,,
-,S-48339-00089|Ravenna Homes,,,,,,,,,,,,,
-,S-13117-00213|United Family Homes,,,,,,,,,,,,,
-,S-37097-00111|Caruso Homes,,,,,,,,,,,,,
-,S-37097-00111|Caruso Homes,,,,,,,,,,,,,
-,S-48201-00929|America Intownhomes,,,,,,,,,,,,,
-,S-37069-05013|LILIUM HOMES INC,,,,,,,,,,,,,
-,S-37063-10013|Copper Builders,,,,,,,,,,,,,
-,S-48491-00334|Pacesetter Homes,,,,,,,,,,,,,
-,S-13117-00062|Waterford Homes,,,,,,,,,,,,,
-,S-48201-00966|MTY Builders,,,,,,,,,,,,,
-,S-48201-00966|MTY Builders,,,,,,,,,,,,,
-,S-37179-00118|Grand living Homes,,,,,,,,,,,,,
-,S-37179-00118|Grand living Homes,,,,,,,,,,,,,
-,S-48491-00313|Sitterle Homes,,,,,,,,,,,,,
-,S-37179-00034|Victory Builders of America,,,,,,,,,,,,,
-,S-37179-00034|Victory Builders of America,,,,,,,,,,,,,
-,S-48339-00366|Clarity Homes,,,,,,,,,,,,,
-,S-48339-00366|Clarity Homes,,,,,,,,,,,,,
-,S-48201-01201|Riverway Homes,,,,,,,,,,,,,
-,S-48201-01201|Riverway Homes,,,,,,,,,,,,,
-,S-48491-00062|Scott Felder Homes,,,,,,,,,,,,,
-,S-48157-00134|Sullivan Brothers Family of Companies,,,,,,,,,,,,,
-,S-48201-01143|Arcada Homes LLC,,,,,,,,,,,,,
-,S-48339-00277|Signorelli Company,,,,,,,,,,,,,
-,S-48201-00951|Houston Habitat for Humanity,,,,,,,,,,,,,
-,S-48201-01103|ZOOM HOMES LLC,,,,,,,,,,,,,
-,S-48201-01313|Marbella Homes LLC,,,,,,,,,,,,,
-,S-48201-00174|highland homes,,,,,,,,,,,,,
-,S-48201-01581|EUROPA HOMES,,,,,,,,,,,,,
-,S-37071-00114|Brookline Homes,,,,,,,,,,,,,
-,S-37071-00084|NewStyle Communities,,,,,,,,,,,,,
-,S-37025-00129|Meeting Street Homes & Communities,,,,,,,,,,,,,
-,S-37071-00127|Profile Homes,,,,,,,,,,,,,
-,S-37025-00091|Niblock Homes,,,,,,,,,,,,,
-,S-37025-00015|Mcgee Huntley,,,,,,,,,,,,,
-,S-37025-00064|Classica Homes,,,,,,,,,,,,,
-,S-37119-00513|KD RAYNA CHARLOTTE LLC,,,,,,,,,,,,,
-,S-37071-00024|Evans Coghill Homes  II,,,,,,,,,,,,,
-,S-37071-00123|BELMONT RESERVE LLC,,,,,,,,,,,,,
-,S-37025-00101|OAKLAWN PROJECT I LLC,,,,,,,,,,,,,
-,S-37071-00072|SPC PHASE TWO LLC,,,,,,,,,,,,,
-,S-37025-00151|Orleans Homes,,,,,,,,,,,,,
-,S-37025-00130|PresPro Homes & Neighborhoods,,,,,,,,,,,,,
-,S-37071-00046|JR Homes,,,,,,,,,,,,,
-,S-37071-00002|Peachtree Residential,,,,,,,,,,,,,
-,S-37025-00166|RES NC RESTORATION LLC,,,,,,,,,,,,,
-,S-37071-00074|Thomas Construction & Restoration,,,,,,,,,,,,,
-,S-37071-00006|Wilson Family Builders,,,,,,,,,,,,,
-,S-37025-00090|Graywood Companies,,,,,,,,,,,,,
-,S-37025-00085|Pinnacle Homes USA,,,,,,,,,,,,,
-,S-37025-00081|RIVER ROCK CONSTRUCTION LLC,,,,,,,,,,,,,
-,S-37071-00072|JWC MH LLC,,,,,,,,,,,,,
-,S-37119-00957|Dorton Street Towns LLC,,,,,,,,,,,,,
-,S-37025-00003|Broadstreet Homes,,,,,,,,,,,,,
-,S-37071-00036|EL & TAYLORS LLC,,,,,,,,,,,,,
-,S-37071-00070|Marley Homes Construction,,,,,,,,,,,,,
-,S-37183-50045|McKinley Homes,,,,,,,,,,,,,
-,S-37085-05070|New Home Inc,,,,,,,,,,,,,
-,S-37101-10133|RiverWILD,,,,,,,,,,,,,
-,S-37101-10149|MAGGIE WAY LLC,,,,,,,,,,,,,
-,S-37183-15049|Baker Residential,,,,,,,,,,,,,
-,S-37101-00198|TLE Homes,,,,,,,,,,,,,
-,S-37101-05138|Chesapeake Homes,,,,,,,,,,,,,
-,S-37101-05015|CARROLL CONSTRUCTION HOMES,,,,,,,,,,,,,
-,S-37101-00093|Fleming Homes,,,,,,,,,,,,,
-,S-37069-05006|Bounty Construction,,,,,,,,,,,,,
-,S-37183-15026|GEMSTONE HOMES LLC,,,,,,,,,,,,,
-,S-13117-00206|JW Collection,,,,,,,,,,,,,
-,S-13117-00181|Patrick Malloy Communities,,,,,,,,,,,,,
-,S-13117-00140|KM Homes,,,,,,,,,,,,,
-,S-13117-00223|Streetman Homes,,,,,,,,,,,,,
-,S-48167-00226|BHD HOMES LLC,,,,,,,,,,,,,
-,S-37097-00199|Nest Homes,,,,,,,,,,,,,
-,S-37179-00187|H & H Homes,,,,,,,,,,,,,
-,S-37179-00187|H & H Homes,,,,,,,,,,,,,
-,S-48157-00121|Charleston CMI Ltd,,,,,,,,,,,,,
-,S-48039-00063|Savannah Plantation Homes,,,,,,,,,,,,,
-,S-45091-00042|Wjh LLC,,,,,,,,,,,,,
-,S-45091-00042|Wjh LLC,,,,,,,,,,,,,
-,S-45057-00037|Essex Homes,,,,,,,,,,,,,
-,S-45057-00037|Essex Homes,,,,,,,,,,,,,
-,S-45091-00056|NW Lake Wylie,,,,,,,,,,,,,
-,S-45091-00056|NW Lake Wylie,,,,,,,,,,,,,
-,S-48039-00052|Terrenos Houston,,,,,,,,,,,,,
-,S-48339-00016|LOOMIS HOMES INC,,,,,,,,,,,,,
-,S-48339-00076|FURLONG INC,,,,,,,,,,,,,
-,S-48339-00016|GICOR INC,,,,,,,,,,,,,
-hubspot_match,S-37085-00039|NEW HOME INC LLC|19238114686,match,0.76,0.64,escalate,live,False,0.8,False,False,jev-1.14.0,533,builder-prioritization,Jev jev-1.14.0: match at p=0.76 (threshold 0.8)
-hubspot_match,"P-37183-30017|BUILD RALEIGH, LLC|17254262139",no_match,0.89,0.83,auto,live,True,0.8,False,False,jev-1.14.0,551,builder-prioritization,Jev jev-1.14.0: no_match at p=0.89 (threshold 0.8)
-hubspot_match,P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS|31197305698,match,0.61,0.42,escalate,live,False,0.8,False,False,jev-1.14.0,556,builder-prioritization,Jev jev-1.14.0: match at p=0.61 (threshold 0.8)
-hubspot_match,S-37025-00129|Meeting Street Homes & Communities|56024413615,match,0.76,0.64,escalate,live,False,0.8,False,False,jev-1.14.0,535,builder-prioritization,Jev jev-1.14.0: match at p=0.76 (threshold 0.8)
-hubspot_match,S-37085-05070|New Home Inc|19238114686,match,0.65,0.48,escalate,live,False,0.8,False,False,jev-1.14.0,545,builder-prioritization,Jev jev-1.14.0: match at p=0.65 (threshold 0.8)
-hubspot_match,S-37101-10133|RiverWILD|31952098156,unsure,0.43,0.14,escalate,live,False,0.8,False,False,jev-1.14.0,533,builder-prioritization,Jev jev-1.14.0: unsure at p=0.43 (threshold 0.8)
-hubspot_match,S-37101-05138|Chesapeake Homes|39090536746,match,0.8,0.7,auto,live,True,0.8,False,False,jev-1.14.0,545,builder-prioritization,Jev jev-1.14.0: match at p=0.80 (threshold 0.8)
-hubspot_match,S-13117-00181|Patrick Malloy Communities|31646004056,match,0.6,0.4,escalate,live,False,0.8,False,False,jev-1.14.0,529,builder-prioritization,Jev jev-1.14.0: match at p=0.60 (threshold 0.8)
-hubspot_match,S-13117-00140|KM Homes|29263974914,match,0.86,0.79,auto,live,True,0.8,False,False,jev-1.14.0,531,builder-prioritization,Jev jev-1.14.0: match at p=0.86 (threshold 0.8)
-hubspot_match,S-37085-00039|NEW HOME INC LLC|19238114686,match,0.76,0.64,escalate,live,False,0.8,True,False,jev-1.14.0,533,builder-prioritization,Jev jev-1.14.0: match at p=0.76 (threshold 0.8)
-hubspot_match,"P-37183-30017|BUILD RALEIGH, LLC|17254262139",no_match,0.89,0.83,auto,live,True,0.8,True,False,jev-1.14.0,551,builder-prioritization,Jev jev-1.14.0: no_match at p=0.89 (threshold 0.8)
-hubspot_match,P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS|31197305698,match,0.61,0.42,escalate,live,False,0.8,True,False,jev-1.14.0,556,builder-prioritization,Jev jev-1.14.0: match at p=0.61 (threshold 0.8)
-hubspot_match,S-37097-00097|Windstone Crossing Inc|28698614529,unsure,0.42,0.13,escalate,live,False,0.8,False,False,jev-1.14.0,535,builder-prioritization,Jev jev-1.14.0: unsure at p=0.42 (threshold 0.8)
-hubspot_match,S-45091-00103|CANNON VILLAGE TMT LP|50130427994,unsure,0.6,0.4,escalate,live,False,0.8,False,False,jev-1.14.0,536,builder-prioritization,Jev jev-1.14.0: unsure at p=0.60 (threshold 0.8)
-hubspot_match,S-13117-00099|David Patterson Homes|19238178627,no_match,0.7,0.55,escalate,live,False,0.8,False,False,jev-1.14.0,546,builder-prioritization,Jev jev-1.14.0: no_match at p=0.70 (threshold 0.8)
-hubspot_match,S-48039-00043|CW-Audubon LLC|20360332371,no_match,0.71,0.56,escalate,live,False,0.8,False,False,jev-1.14.0,532,builder-prioritization,Jev jev-1.14.0: no_match at p=0.71 (threshold 0.8)
-hubspot_match,S-37159-00084|Prespro Homes|56006000259,match,0.86,0.79,auto,live,True,0.8,False,False,jev-1.14.0,536,builder-prioritization,Jev jev-1.14.0: match at p=0.86 (threshold 0.8)
-hubspot_match,S-37183-35022|LEGACY CUSTOM HOMES INC|56006155853,match,0.52,0.28,escalate,live,False,0.8,False,False,jev-1.14.0,531,builder-prioritization,Jev jev-1.14.0: match at p=0.52 (threshold 0.8)
-hubspot_match,S-37183-70043|Exeter Building Company|17187531586,no_match,0.78,0.67,escalate,live,False,0.8,False,False,jev-1.14.0,532,builder-prioritization,Jev jev-1.14.0: no_match at p=0.78 (threshold 0.8)
-hubspot_match,S-37119-00194|Kinger Development Group (Kinger Homes)|20360324871,match,0.86,0.79,auto,live,True,0.8,False,False,jev-1.14.0,550,builder-prioritization,Jev jev-1.14.0: match at p=0.86 (threshold 0.8)
-hubspot_match,S-37183-65083|GRAND TRADITION LLC|17253870194,no_match,0.74,0.61,escalate,live,False,0.8,False,False,jev-1.14.0,546,builder-prioritization,Jev jev-1.14.0: no_match at p=0.74 (threshold 0.8)
-hubspot_match,S-13117-00213|United Family Homes|18926241450,no_match,0.87,0.8,auto,live,True,0.8,False,False,jev-1.14.0,531,builder-prioritization,Jev jev-1.14.0: no_match at p=0.87 (threshold 0.8)
-hubspot_match,S-48491-00334|Pacesetter Homes|39337849150,match,0.79,0.68,escalate,live,False,0.8,False,False,jev-1.14.0,541,builder-prioritization,Jev jev-1.14.0: match at p=0.79 (threshold 0.8)
-hubspot_match,S-37179-00034|Victory Builders of America|26963481626,no_match,0.72,0.58,escalate,live,False,0.8,False,False,jev-1.14.0,551,builder-prioritization,Jev jev-1.14.0: no_match at p=0.72 (threshold 0.8)
-hubspot_match,S-37025-00129|Meeting Street Homes & Communities|56024413615,match,0.76,0.64,escalate,live,False,0.8,True,False,jev-1.14.0,535,builder-prioritization,Jev jev-1.14.0: match at p=0.76 (threshold 0.8)
-hubspot_match,S-37085-05070|New Home Inc|19238114686,match,0.65,0.48,escalate,live,False,0.8,True,False,jev-1.14.0,545,builder-prioritization,Jev jev-1.14.0: match at p=0.65 (threshold 0.8)
-hubspot_match,S-37101-10133|RiverWILD|31952098156,unsure,0.43,0.14,escalate,live,False,0.8,True,False,jev-1.14.0,533,builder-prioritization,Jev jev-1.14.0: unsure at p=0.43 (threshold 0.8)
-hubspot_match,S-37101-05138|Chesapeake Homes|39090536746,match,0.8,0.7,auto,live,True,0.8,True,False,jev-1.14.0,545,builder-prioritization,Jev jev-1.14.0: match at p=0.80 (threshold 0.8)
-hubspot_match,S-13117-00181|Patrick Malloy Communities|31646004056,match,0.6,0.4,escalate,live,False,0.8,True,False,jev-1.14.0,529,builder-prioritization,Jev jev-1.14.0: match at p=0.60 (threshold 0.8)
-hubspot_match,S-13117-00140|KM Homes|29263974914,match,0.86,0.79,auto,live,True,0.8,True,False,jev-1.14.0,531,builder-prioritization,Jev jev-1.14.0: match at p=0.86 (threshold 0.8)
+key,builder,call,decision,confidence,detail,source
+P-48201-00253|Robuck Homes,Robuck Homes,hubspot_match,match,0.95,Robuck Homes (28686608824) 4 - Engaged; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+P-48201-00253|Robuck Homes,Robuck Homes,loan_screen,unsure,0.5,"entity none (none (match_entity none for Robuck Homes / Robuck Homes Houston LLC; search best candidate ROBUST HOMES LLC at 0.83 is a different name)); mortgages since 2026-10-05: ; Carried over from the builder's Midline Sec 14 screen (same builder, no Elementix entity in TX for the record name, so no screen can run on any of its projects). No Elementix entity in TX for the builder name; the only near-match differs by one letter (ROBUST vs ROBUCK) and is not the same company, so the loan screen could not run. Settled by: the applicant/owner entity name on the Harris County plan filing (or HubSpot), then re-run.","Elementix, checked 2026-11-27"
+S-48491-00134|GFO Home,GFO Home,hubspot_match,match,0.95,GFO Home (42424830531) 2 - Sales Ready; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-48491-00134|GFO Home,GFO Home,loan_screen,keep,0.8,"entity GFO HOME LLC (match_entity); mortgages since 2026-09-29: 10; The builder took two Prosperity Bank loans of $660,275 each on 2026-10-16, covering 10 lots on Uphill Dr and S Hemingway Loop in Liberty Hill, including the site address 108 Uphill Dr; the lots were bought the same day from 2023 Lariat Development LLC and Drees Custom Homes LP, so the project already has a lender on 10 of 11 lots.","Elementix, checked 2026-11-28"
+S-48201-00630|McVaugh Custom Homes,McVaugh Custom Homes,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48201-00630|McVaugh Custom Homes,McVaugh Custom Homes,loan_screen,keep,0.9,entity MCVAUGH CUSTOM HOMES (match_entity); mortgages since 2026-07-29: 0; Entity found; no mortgage since the plat date; no related entities; site-level bounds check clean.,"Elementix, checked 2026-11-27"
+P-48201-00206|Stoneworks,Stoneworks,hubspot_match,match,0.85,"Stoneworks Building Group, (21468796524) 6 - Customer; open deals: Stoneworks_718Curtin_HOU (stage 1387982883); adjudicated by agent: Stoneworks Building Group is in Houston, same city as the Walthall Manors plan [from cache] [from cache]","HubSpot, checked 2026-11-27"
+P-48201-00206|Stoneworks,Stoneworks,loan_screen,unsure,0.6,"entity none (none (match_entity none for Stoneworks / Stoneworks Homes; search: no candidate at 0.9, closest STONEWORKS CUSTOM HOMES LLC 0.48)); mortgages since 2026-07-25: ; No Elementix entity for the record name. The closest candidate, Stoneworks Custom Homes LLC (0.48 similarity, below threshold), has no mortgage since the plan date, so if it is the builder the answer is keep. Settled by: the builder's legal entity name or the plan parcel APN.","Elementix, checked 2026-11-27"
+S-37085-05091|Ascot Homes,Ascot Homes,hubspot_match,match,0.95,Ascot Homes (33759721627) 1 - Known; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37085-05091|Ascot Homes,Ascot Homes,loan_screen,unsure,0.55,"entity ASCOT CORP LLC (match_entity); mortgages since 2026-07-22: 2; Entity found and the site-level bounds check is clean, but the builder has a $2.43M First Bank loan recorded in Harnett on 2026-10-23, after the filing, with no address or coordinates, so it cannot be placed on or off The Haven. Settled by: the Harnett Register of Deeds deed of trust for doc 37085-20261023-2026.21661 (parcel or subdivision), compared with the plat.","Elementix, checked 2026-11-28"
+S-37135-00029|GARMAN HOMES LLC,GARMAN HOMES LLC,hubspot_match,match,0.95,Garman Homes (19100250774) 3 - Working; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37135-00029|GARMAN HOMES LLC,GARMAN HOMES LLC,loan_screen,keep,0.8,"entity GARMAN HOMES LLC (match_entity); mortgages since 2026-07-21: 14; Builder loan recorded on the filing date (2026-07-21) on three lots of the site street (Pinhook Ln, 0.002 deg from the site) after buying the land the same day; the project already has a lender. Builder is also already selling homes in the area (Pollinator Pl, 2026-09 to 2026-11).","Elementix, checked 2026-11-28"
+P-37119-00281|Hopper Communities,Hopper Communities,hubspot_match,match,0.95,HOPPER COMMUNITIES (20360293642) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+P-37119-00281|Hopper Communities,Hopper Communities,loan_screen,keep,0.8,"entity HOPPER COMMUNITIES INC (match_entity exact (designator differs: INC)); mortgages since 2026-07-20: 0; No mortgage recorded against Hopper Communities Inc or its land entity JBH Development LLC since the 2026-07-20 plan filing; no project-named LLC exists; site could not be located by address so no parcel-level check ran. Only builder loans on record are a 2018 Iredell refinance ($1.75M, Bank OZK) and a 2022 Mecklenburg loan ($14.465M, Techo Funding, satisfied 2026-05-26) on another site, both unrelated to this project.","Elementix, checked 2026-11-27"
+S-37085-00039|NEW HOME INC LLC,NEW HOME INC LLC,hubspot_match,match,0.9,"NEW HOME INC LLC (19238114686) Disqualified; open deals: none; adjudicated by agent: exact name, one HubSpot company by that name (Raleigh NC, DQ, Ben)","HubSpot, checked 2026-11-28"
+S-37085-00039|NEW HOME INC LLC,NEW HOME INC LLC,loan_screen,unsure,0.55,"entity NEW HOME INC LLC (match_entity); mortgages since 2026-07-16: 7; Entity found and the site-level bounds check is clean, and the builder's placed Harnett loans sit about 0.07 deg or more from the Knotts Loop site. But two same-county loans cannot be placed: a 5-lot, $575,000 loan on Wading Trl in Lillington (no coordinates or subdivision) and a $9,000,000 Harnett loan recorded 2026-07-31 with no address. Either could be this site. Settled by: the Milton West plat or parcel list compared with Wading Trl and with Harnett doc 37085-20260731-2026.15781.","Elementix, checked 2026-11-28"
+S-48201-00459|EHT OF TEXAS,EHT OF TEXAS,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48201-00459|EHT OF TEXAS,EHT OF TEXAS,loan_screen,keep,0.9,entity EHT OF TEXAS (match_entity); mortgages since 2026-06-17: 0; Entity found; no mortgage since the plat date; no related entities; site-level bounds check clean.,"Elementix, checked 2026-11-27"
+P-48201-00141|City Choice Homes,City Choice Homes,hubspot_match,match,0.95,City Choice Homes (36267256757) 5 - Pipeline; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+P-48201-00141|City Choice Homes,City Choice Homes,loan_screen,unsure,0.6,"entity none (none (match_entity none for City Choice Homes / City Choice Homes LLC; search: no candidate at 0.9, closest CITY CHOICE GROUP LLC 0.67)); mortgages since 2026-02-06: ; No Elementix entity for the record name. The closest candidate, City Choice Group LLC (0.67 similarity, below threshold), has no mortgages on record at all, so if it is the builder the answer is keep. Settled by: the builder's legal entity name or the plan parcel APN.","Elementix, checked 2026-11-27"
+S-48491-00258|Risewell Homes,Risewell Homes,hubspot_match,match,0.95,Risewell Homes (31357608234) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48491-00258|Risewell Homes,Risewell Homes,loan_screen,keep,0.9,"entity TNHC AUSTIN LLC (match_entity); mortgages since 2026-02-04: 0; Entity found (the sheet's builder entity, Tnhc Austin LLC); no mortgage by the builder or two related entities since the 2026-02-04 filing, none in the site box and nothing recorded at the site address; site-level bounds and address checks done.","Elementix, checked 2026-11-28"
+S-37097-00179|North State Development (with Madison Simmons Homes & Communities),North State Development (with Madison Simmons Homes & Communities),hubspot_match,match,0.85,"North State Development, LLC (56463451251) 2 - Sales Ready; open deals: none; adjudicated by agent: HubSpot has North State Development, LLC in Cornelius NC, next to the Iredell County project [from cache] [from cache]","HubSpot, checked 2026-11-27"
+S-37097-00179|North State Development (with Madison Simmons Homes & Communities),North State Development (with Madison Simmons Homes & Communities),loan_screen,drop,0.95,"entity MADISON SIMMONS HOMES & COMMUNITIES LLC (match_entity); mortgages since 2025-12-22: 27; Lot and construction loans by the builder recorded on the site street after the plat date (5 in bounds, 2026-03 to 2026-09); the project already has a lender.","Elementix, checked 2026-11-27"
+"P-37183-30017|BUILD RALEIGH, LLC","BUILD RALEIGH, LLC",hubspot_match,no match,0.9," () ; open deals: none; adjudicated by agent: searched ""Build Raleigh"" on COMPANY, 0 results; name-rule candidate rejected","HubSpot, checked 2026-11-28"
+S-48339-00277|First America Homes,First America Homes,hubspot_match,match,0.95,First America Homes (31375308352) Disqualified; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48339-00277|First America Homes,First America Homes,loan_screen,keep,0.9,entity FIRST AMERICA HOMES (match_entity); mortgages since 2025-09-18: 0; Entity found; no mortgage since the plat date; no related entities; site-level bounds check clean.,"Elementix, checked 2026-11-27"
+P-37119-00097|Northway Homes,Northway Homes,hubspot_match,match,0.95,Northway Homes (29285186464) 6 - Customer; open deals: Northway_CenterCreek_69_CLT (stage 1387982883); company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+P-37119-00097|Northway Homes,Northway Homes,loan_screen,unsure,0.55,"entity NORTHWAY HOMES LLC (match_entity); mortgages since 2025-07-15: 16; Builder and its 2025/2026 LLCs run revolving Regions and Ameris facilities ($20M-$50M) in Mecklenburg within 12 months of the plan, and one Regions $20M facility sits in the Kentberry Dr ZIP; the plan lots could not be tied to an address. Settled by: the plan parcel APN or lot addresses, then an address-level mortgage check.","Elementix, checked 2026-11-27"
+S-48039-00094|DSLD Homes,DSLD Homes,hubspot_match,match,0.95,DSLD Homes (18925512234) 4 - Engaged; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48039-00094|DSLD Homes,DSLD Homes,loan_screen,keep,0.9,"entity DSLD HOMES LLC (match_entity); mortgages since 2025-07-03: 0; Entity found (record name '(Southwest)' folds to DSLD HOMES LLC in Elementix); no mortgage by the builder or its related entity since the plat date, none at the site; site-level bounds check done.","Elementix, checked 2026-11-27"
+S-37101-00036|Scott Lee Homes,Scott Lee Homes,hubspot_match,match,0.95,Scott Lee Homes (56015122979) 1 - Known; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37101-00036|Scott Lee Homes,Scott Lee Homes,loan_screen,keep,0.8,"entity SCOTT LEE HOMES INC (match_entity); mortgages since 2025-05-20: 13; Builder loan recorded the day the land was bought cash (2025-05-20), on 181 Big Pine Rd, 0.001 deg from the site; a house there sold 2026-05-18, so construction has started and the loan is likely repaid but no satisfaction is on record. The builder finances every project with United Community Bank 12-month loans.","Elementix, checked 2026-11-28"
+P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS,PRECISION CUSTOM HOMES & RENOVATIONS,hubspot_match,match,0.85,"Precision Custom Homes (31197305698) 2 - Sales Ready; open deals: none; adjudicated by agent: Precision Custom Homes, domain precisioncustomhomesnc.com, project in Harnett NC; other Precision companies are other states or not builders","HubSpot, checked 2026-11-28"
+P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS,PRECISION CUSTOM HOMES & RENOVATIONS,loan_screen,keep,0.8,"entity PRECISION CUSTOM HOMES & RENOVATIONS (match_entity); mortgages since 2025-05-05: 0; Entity found; no mortgage and no deed by the builder since the plan filing date, and no related entities on record. No site-level check was possible (plan row without coordinates or address), so this is the floor confidence. Harnett coverage: other Harnett mortgages are present in Elementix, but a loan recorded under another borrower name could not be searched.","Elementix, checked 2026-11-28"
+S-37097-00097|Windstone Crossing Inc,Windstone Crossing Inc,hubspot_match,unsure,0.6,Windstone Construction (28698614529) 2 - Sales Ready; open deals: none; name overlaps Windstone Construction; Jev unsure p=0.42 below gate,"HubSpot, checked 2026-11-28"
+S-37097-00097|Windstone Crossing Inc,Windstone Crossing Inc,loan_screen,keep,0.9,"entity WINDSTONE CROSSING INC (match_entity); mortgages since 2026-10-08: 0; Entity found; no mortgage by the developer since the plat date and none in the site box. One lot was sold to another LLC with a purchase mortgage on 2026-10-08; that loan sits with the lot buyer, not the project. The entity appears to be selling lots rather than building, which Prioritization should weigh.","Elementix, checked 2026-11-27"
+S-37085-00003|JSJ Builders,JSJ Builders,hubspot_match,match,0.95,Jsj Builders (29214346911) 4 - Engaged; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37085-00003|JSJ Builders,JSJ Builders,loan_screen,keep,0.9,"entity JSJ BUILDERS INC (match_entity); mortgages since 2026-09-24: 2; Entity found; no mortgage by the builder within the site box since the filing date, and the one deed in the box is a cash lot purchase with no loan. The two builder loans since the filing are off the site (one about 0.06 deg south, one in another county); JSJ Development Co LLC has no mortgage since 2026-09-24; site-level bounds and address checks done.","Elementix, checked 2026-11-28"
+S-37119-00746|Four Corners of Charlotte,Four Corners of Charlotte,hubspot_match,match,0.95,FOUR CORNERS OF CHARLOTTE LLC (17254256248) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37119-00746|Four Corners of Charlotte,Four Corners of Charlotte,loan_screen,keep,0.9,"entity FOUR CORNERS CHARLOTTE LLC (match_entity); mortgages since 2026-08-12: 0; Entity found; no mortgage since the plat date, none in the site box, no related entities. The entity shows no deeds at the site in the last 24 months, so the land may sit in another name; nothing is recorded against the matched entity.","Elementix, checked 2026-11-27"
+S-37037-00054|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,hubspot_match,match,0.95,Homes by Dickerson (56009678410) 1 - Known; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37037-00054|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,loan_screen,unsure,0.6,"entity HOMES BY DICKERSON INC (match_entity); mortgages since 2026-07-30: 4; Site-tied purchase loan found only through get_address_transactions (not in the entity list or bounds query); amount recorded as $40M on one lot is unreliable; cannot tell per-lot from facility. A Regions Bank purchase loan to the builder was recorded 2026-09-02 on 75 Wandering Way, 0.0003 deg from the site, the same day the builder bought the lot from Chatham Park Investors; it was found only by the address-level check. The builder is also already selling finished homes on Parkland Dr. Confidence 0.9 not 0.95: the loan street differs from the filing street and the amount and scope are not clear.","Elementix, checked 2026-11-28"
+S-37119-00635|Accent Homes,Accent Homes,hubspot_match,match,0.95,Accent Homes (42473555539) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37119-00635|Accent Homes,Accent Homes,loan_screen,keep,0.9,"entity ACCENT HOMES INC (match_entity (designator differs)); mortgages since 2026-07-27: 0; Entity found; no mortgage since the plat date, none in the site box, no related entities. The entity shows no deeds at the site in the last 24 months, so the land may sit in another name; nothing is recorded against the matched entity.","Elementix, checked 2026-11-27"
+"S-37183-05082|ICG Homes, LLC","ICG Homes, LLC",hubspot_match,match,0.95,ICG Homes (31195592889) 3 - Working; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37183-70058|CATES BUILDING INC,CATES BUILDING INC,hubspot_match,match,0.95,Cates Building (30623722333) 1 - Known; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-45091-00103|CANNON VILLAGE TMT LP,CANNON VILLAGE TMT LP,hubspot_match,no match,0.8," () ; open deals: none; adjudicated by agent: candidates ""The Village"" / ""Village Homes"" share only a generic word","HubSpot, checked 2026-11-28"
+S-45091-00103|CANNON VILLAGE TMT LP,CANNON VILLAGE TMT LP,loan_screen,keep,0.9,"entity CANNON VILLAGE TMT LP (match_entity); mortgages since 2026-05-28: 0; Entity found; no mortgage since the plat date, none in the site box. The lots are being sold one by one to a national builder (Lennar) from 2026-06, so any construction loan would sit with the buyer. The loan screen passes, but this is a lot sale to Lennar, which Prioritization should weigh.","Elementix, checked 2026-11-27"
+S-48157-00132|Newmark Homes,Newmark Homes,hubspot_match,match,0.9,Newmark Homes Houston (31380946806) 2 - Sales Ready; open deals: none; company name equals builder_entity [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48157-00132|Newmark Homes,Newmark Homes,loan_screen,unsure,0.6,"entity NEWMARK HOMES HOUSTON (shell, 1 mortgage ever); operating entity NEWMARK HOMES HOUSTON LLC c8c6b110-8ff3-50a4-98fd-b6fdb988470d (821 mortgages) (match_entity exact on builder_entity; operating LLC found via search entityFilter=entity (identifiersMatch, same Katy HQ address on documents)); mortgages since 2026-05-20: 0 (matched shell); 20 (operating LLC); Site-bounds check is clean, but a Sienna lot takedown from the master developer and two Trustmark instruments (incl. a $13.5M line) were recorded in Fort Bend four months after this plat with no address or legal on record, so they may be this section. Settle it by reading the legal description (Sienna section/block/lots) on Fort Bend docs 2026099745, 2026099747, 2026099447 and 2026097650.","Elementix, checked 2026-11-27"
+S-13117-00185|Suwanee Preserve,Suwanee Preserve,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name,"HubSpot, checked 2026-11-28"
+S-13117-00185|Suwanee Preserve,Suwanee Preserve,loan_screen,unsure,0.55,"entity SUWANEE PRESERVE LLC (match_entity); mortgages since 2026-05-08: 0; No builder mortgage is recorded on or after the 2026-05-08 filing date, so the dated screen is clean, but a $2.1M 36-month loan recorded 2026-02-28 (ten weeks before the filing) still sits on 17 of the project's Sky Ln lots, and the builder has already sold finished homes there (3 deeds since the filing) after per-lot HomeTrust Bank loans of about $1.1M each. The capital may already be placed on this site; Forsyth County mortgage and satisfaction records are present in Elementix, so this is not a coverage gap. Settled by: Ryan or Keenan deciding whether a pre-filing land/lot loan on the same lots counts as financed (under the literal rule this row is keep 0.9).","Elementix, checked 2026-11-28"
+S-48339-00232|J. Patrick Homes,J. Patrick Homes,hubspot_match,match,0.95,J Patrick Homes (39314243106) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48339-00232|J. Patrick Homes,J. Patrick Homes,loan_screen,keep,0.9,entity J PATRICK HOMES (match_entity); mortgages since 2026-04-23: 0; Entity found; no mortgage since the plat date; no related entities; site-level bounds check clean.,"Elementix, checked 2026-11-27"
+S-48339-00082|Sanders Custom Builder,Sanders Custom Builder,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48339-00082|Sanders Custom Builder,Sanders Custom Builder,loan_screen,keep,0.9,entity SANDERS CUSTOM BUILDER HOUSTON LLC (match_entity); mortgages since 2026-04-09: 0; Entity found; no mortgage by the builder or its Sanders affiliates since the plat date or at the site; the only site record is a home sale to a homeowner.,"Elementix, checked 2026-11-27"
+S-37101-05310|McKee Homes,McKee Homes,hubspot_match,match,0.95,MCKEE HOMES LLC (19100356782) 3 - Working; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37101-05310|McKee Homes,McKee Homes,loan_screen,keep,0.8,"entity MCKEE HOMES LLC (match_entity); mortgages since 2026-03-30: 36; The builder has bank loans recorded on the project's own lots after the filing date (Regions Bank $20M master facility recorded against lots on 2026-04-22 and 2026-07-30; First National Bank $4M on 5 lots 2026-06-30), all in Johnston County within 0.002 deg of the site; the project already has a lender and homes are closing.","Elementix, checked 2026-11-28"
+S-48167-00029|Partners in Building,Partners in Building,hubspot_match,match,0.95,Partners in Building (35134229784) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48167-00029|Partners in Building,Partners in Building,loan_screen,keep,0.8,"entity PARTNERS IN BUILDING (shell, 0 mortgages ever); operating entity PARTNERS IN BUILDING LP c9a1f302-f79f-5ea0-b3d7-38278361df28 (411 mortgages) (match_entity exact on builder_entity; operating LP found via search entityFilter=entity (nameSimilarity 1.0) and confirmed by co_occurring (shared principal) at minSharedPrincipals 1); mortgages since 2026-02-23: 0 (matched shell); 21 (operating LP); Site-level check ran clean for the builder and its operating LP on the geocoded site and on the input coordinates. Confidence held at 0.8 rather than 0.9 because the input lat/lon was 0.037 deg off the address and the builder is already building one-loan-at-a-time on Stable Sands Way in the same APN subdivision (4564), which Keenan should confirm is not the Legacy section.","Elementix, checked 2026-11-27"
+S-48491-00328|Blackburn Group Llc,Blackburn Group Llc,hubspot_match,match,0.95,BLACKBURN GROUP (20360486456) Disqualified; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-13117-00099|David Patterson Homes,David Patterson Homes,hubspot_match,no match,0.8," () ; open deals: none; adjudicated by agent: only candidates are Patterson Homes (Highland UT) and Patterson Company LLC, other builders","HubSpot, checked 2026-11-28"
+S-48039-00043|CW-Audubon LLC,CW-Audubon LLC,hubspot_match,no match,0.8, () ; open deals: none; adjudicated by agent: project LLC (Fort Bend / Brazoria TX); Audubon Communities and Audubon are Atlanta companies,"HubSpot, checked 2026-11-28"
+S-48039-00043|CW-Audubon LLC,CW-Audubon LLC,loan_screen,keep,0.9,entity CW AUDUBON LLC (match_entity); mortgages since 2026-02-09: 0; Entity found; no mortgage by the builder or its CW affiliates since the plat date; site-level bounds check clean.,"Elementix, checked 2026-11-27"
+S-37159-00084|Prespro Homes,Prespro Homes,hubspot_match,match,0.86,PresPro Custom Homes (56006000259) 1 - Known; open deals: none; same core words as PresPro Custom Homes; Jev match p=0.86,"HubSpot, checked 2026-11-28"
+S-37159-00084|Prespro Homes,Prespro Homes,loan_screen,keep,0.9,"entity PRESPRO LLC (match_entity); mortgages since 2026-01-06: 0; Entity found; no mortgage since the plat date, none in the site box, no related entities; no deeds by the entity at the site in the last 24 months, so the land may sit in another name.","Elementix, checked 2026-11-27"
+S-48339-00082|Gracepoint Homes,Gracepoint Homes,hubspot_match,match,0.95,Gracepoint Homes (35147584072) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48339-00082|Gracepoint Homes,Gracepoint Homes,loan_screen,drop,0.95,"entity COX COMMUNITIES LLC (match_entity); mortgages since 2026-01-05: 31; A builder loan recorded 2026-10-07 on the site street (two doors from the site address), after the plat date; lots on the same street are already selling.","Elementix, checked 2026-11-27"
+S-37183-35022|LEGACY CUSTOM HOMES INC,LEGACY CUSTOM HOMES INC,hubspot_match,match,0.85,"Legacy Custom Homes (56006155853) 1 - Known; open deals: none; adjudicated by agent: Legacy Custom Homes, legacycustomhomes.com, Raleigh NC (lead; owner id 530798717 is not in the owner map); the second Legacy Custom Homes (legacyhomesoc.com) has no city","HubSpot, checked 2026-11-28"
+S-45091-00059|Homes by Christopher,Homes by Christopher,hubspot_match,match,0.95,Homes By Christopher Llc (29213116252) 1 - Known; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-45091-00059|Homes by Christopher,Homes by Christopher,loan_screen,drop,0.95,"entity HOMES BY CHRISTOPHER LLC (match_entity (designator differs)); mortgages since 2025-12-16: 4; Four purchase/construction loans recorded 2026-02-26 to 2026-05-20 on Meadowcrest Dr lots (the project street) bought from the LLCs named for the project, all after the plat date. The builder is financing this project with Arthur State Bank and Bank of York.","Elementix, checked 2026-11-27"
+S-37101-00161|Ben Stout Construction,Ben Stout Construction,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name,"HubSpot, checked 2026-11-28"
+S-48039-00168|HOWARD STREET CONDOS LP,HOWARD STREET CONDOS LP,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48039-00168|HOWARD STREET CONDOS LP,HOWARD STREET CONDOS LP,loan_screen,keep,0.8,"entity HOWARD STREET CONDOS LP (match_entity); mortgages since 2025-12-15: 0; Entity found; no mortgage by the builder since the plat date, none in the site box, no related entities. The only nearby loan after the plat belongs to an unrelated LLC that bought a parcel from the builder on 2026-04-13, so it is the buyer's loan, not the project's. The builder is selling lots rather than borrowing, which is why confidence is 0.8 and not 0.9.","Elementix, checked 2026-11-27"
+S-37183-70043|Exeter Building Company,Exeter Building Company,hubspot_match,no match,0.85, () ; open deals: none; adjudicated by agent: EQT Exeter is a Pennsylvania investor; no HubSpot company for Exeter Building Co (Wake NC),"HubSpot, checked 2026-11-28"
+S-37119-00194|Kinger Development Group (Kinger Homes),Kinger Development Group (Kinger Homes),hubspot_match,match,0.86,KINGER DEVELOPMENT & INVESTMENTS LLC (20360324871) 3 - Working; open deals: none; name overlaps KINGER DEVELOPMENT & INVESTMENTS LLC; Jev match p=0.86,"HubSpot, checked 2026-11-28"
+S-37119-00194|Kinger Development Group (Kinger Homes),Kinger Development Group (Kinger Homes),loan_screen,drop,0.95,"entity KINGER HOMES LLC (search (match_entity none because KINGER HOMES INC also exists; KINGER HOMES LLC carries 156 mortgages and is the builder)); mortgages since 2025-11-24: 38; 23 lot and construction loans by the builder recorded 2025-12-12 to 2026-06-23 on Williamson Woods lots (Dolly Way, Alena Dr, Goldie Ln, Torga Trl), all after the plat date, covering 31 of 35 lots. Lenders: Renovo Financial (two multi-lot loans), Lima One Capital, Builders Capital, George Mason Mortgage, Conquest Funds. The project is already financed.","Elementix, checked 2026-11-27"
+S-48157-00277|Psalms Fine Homes,Psalms Fine Homes,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48157-00277|Psalms Fine Homes,Psalms Fine Homes,loan_screen,drop,0.95,entity PSALMS FINE HOMES LLC (match_entity); mortgages since 2025-09-29: 13; Twelve private-money construction loans by the builder on the site street after the plat date; the project is already financed lot by lot.,"Elementix, checked 2026-11-27"
+S-48339-00381|HCH SANTA FE LLC,HCH SANTA FE LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48339-00381|HCH SANTA FE LLC,HCH SANTA FE LLC,loan_screen,unsure,0.65,"entity HCH SANTA FE LLC (match_entity); mortgages since 2025-09-12: 2; A $12M International Bank of Commerce loan was recorded in the same county 13 days after the plat with no property address, so it cannot be placed on or off the site; a second $12M IBC loan six months later is on another site in Splendora. Homes are already closing on the site street with no per-lot loan, which fits a facility-funded project. Settled by: the legal description on Montgomery County document 2025098525, or Ryan's rule on recorded bank facilities.","Elementix, checked 2026-11-27"
+S-37183-65083|GRAND TRADITION LLC,GRAND TRADITION LLC,hubspot_match,no match,0.8," () ; open deals: none; adjudicated by agent: candidates are Tradition Homes (TX), Tradition Homes (NC, Kernersville), Grand Traditions (Fallbrook CA, DQ): none is Grand Tradition LLC of Wake / Orange","HubSpot, checked 2026-11-28"
+S-37037-00067|HHHunt,HHHunt,hubspot_match,match,0.95,HHHunt (21134891134) 3 - Working; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-48491-00191|Giddens Homes,Giddens Homes,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name,"HubSpot, checked 2026-11-28"
+S-37159-00978|Spencer Lane Construction,Spencer Lane Construction,hubspot_match,match,0.95,Spencer Lane Construction (22290318925) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37159-00978|Spencer Lane Construction,Spencer Lane Construction,loan_screen,keep,0.9,"entity SPENCER LANE CONSTRUCTION LLC (match_entity (designator differs)); mortgages since 2025-07-15: 0; Entity found; no mortgage since the plat date, none in the site box; the spelling-variant affiliate and the other related LLC have no mortgages at all. The builder is selling finished homes on the project road for cash.","Elementix, checked 2026-11-27"
+S-48339-00089|Ravenna Homes,Ravenna Homes,hubspot_match,match,0.95,Ravenna Homes (35137607299) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48339-00089|Ravenna Homes,Ravenna Homes,loan_screen,keep,0.9,entity RAVENNA HOMES (match_entity); mortgages since 2025-07-08: 0; Entity found; no mortgage since the plat date; no related entities; site-level bounds check clean.,"Elementix, checked 2026-11-27"
+S-13117-00213|United Family Homes,United Family Homes,hubspot_match,no match,0.9," () ; open deals: none; adjudicated by agent: searched ""United Family Homes"" on COMPANY, 0 results; name-rule candidate rejected","HubSpot, checked 2026-11-28"
+S-37097-00111|Caruso Homes,Caruso Homes,hubspot_match,match,0.95,Caruso Homes (21136298077) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37097-00111|Caruso Homes,Caruso Homes,loan_screen,drop,0.95,"entity CARUSO BUILDER ROLLING MEADOWS LLC (match_entity); mortgages since 2025-06-16: 8; Eight lot loans from George Mason Mortgage / United Bank recorded 2025-07-29 and 2026-01-30 on Rolling Meadows Dr, one on the site address itself, all after the plat date. Homes on the street are already closing.","Elementix, checked 2026-11-27"
+S-48201-00929|America Intownhomes,America Intownhomes,hubspot_match,match,0.85,InTown Homes (59044887659) 3 - Working; open deals: none; adjudicated by agent: Kolbe Farms is an InTown Homes community in Houston; record entity America Intownhomes LLC is its project LLC [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37069-05013|LILIUM HOMES INC,LILIUM HOMES INC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name,"HubSpot, checked 2026-11-28"
+S-37063-10013|Copper Builders,Copper Builders,hubspot_match,match,0.95,Copper Builders (22288524114) 4 - Engaged; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48491-00334|Pacesetter Homes,Pacesetter Homes,hubspot_match,match,0.9,"Pacesetter Homes Texas (39337849150) 3 - Working; open deals: none; adjudicated by agent: Pacesetter Homes Texas, Pflugerville TX; project in Williamson TX","HubSpot, checked 2026-11-28"
+S-13117-00062|Waterford Homes,Waterford Homes,hubspot_match,match,0.95,Waterford Homes Inc. (42470000000) 2 - Sales Ready; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-48201-00966|MTY Builders,MTY Builders,hubspot_match,match,0.95,MTY Builders (19797255012) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48201-00966|MTY Builders,MTY Builders,loan_screen,drop,0.95,"entity MTY BUILDERS INC (match_entity); mortgages since 2025-04-22: 20; Guaranty Bank & Trust loan recorded 2026-09-29 against 8 Scranton Oaks lots (the project street, 0.0005 deg from the site centre) plus 9 Brick City Capital lot loans recorded 2025-09-09 inside the site box, all after the plat date. The project is already financed.","Elementix, checked 2026-11-27"
+S-37179-00118|Grand living Homes,Grand living Homes,hubspot_match,match,0.95,Grand Living Homes (22290319017) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37179-00118|Grand living Homes,Grand living Homes,loan_screen,drop,0.9,"entity GRAND LIVING HOMES LLC (match_entity (designator differs)); mortgages since 2025-03-15: 15; Two Builders Capital construction loans (2025-04-29, 2026-02-24) on Courtney Ln lots within 0.002 deg of the site centre; the builder's 2025-12-19 deed to Toll Southeast lists Courtney Ln, Sophie Ln and Kendall Dr lots together, which places Courtney Ln inside the plat. Also 12 of the 16 lots went to Toll Brothers on 2025-12-19 and several Kendall Dr homes have already closed. Would be 0.95 if the plat's street list confirms Courtney Ln.","Elementix, checked 2026-11-27"
+S-48491-00313|Sitterle Homes,Sitterle Homes,hubspot_match,match,0.95,Sitterle Homes (31375001207) 5 - Pipeline; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37179-00034|Victory Builders of America,Victory Builders of America,hubspot_match,unsure,0.6,Victory Builders LLC (26963481626) 2 - Sales Ready; open deals: none; name overlaps Victory Builders LLC / Victory Builders / Victory Builders; Jev no_match p=0.72 below gate,"HubSpot, checked 2026-11-28"
+S-37179-00034|Victory Builders of America,Victory Builders of America,loan_screen,drop,0.95,"entity VICTORY BUILDERS OF AMERICA INC (match_entity (builder name; record name misspelt)); mortgages since 2025-03-11: 6; The builder's name-variant entity (same three principals) has five construction loans recorded 2025-04-30 to 2026-01-28 on Plyler Mill Rd lots, including the site address itself (Lima One, 2026-01-28, open), all after the plat date. The lots were bought with an American Bank NC purchase loan in 2024-06 and homes have been closing since 2025-03.","Elementix, checked 2026-11-27"
+S-48339-00366|Clarity Homes,Clarity Homes,hubspot_match,match,0.95,Clarity Homes (30644139795) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48339-00366|Clarity Homes,Clarity Homes,loan_screen,keep,0.9,"entity ANGLIA HOMES (match_entity); mortgages since 2025-02-28: 0; Entity found; no mortgage since the plat date by the matched entity, and the operating affiliate ANGLIA HOMES LP (1,046 mortgages statewide) has none in the site box since the date. The call-list builder is Clarity Homes while the county record names Anglia Homes and the matched entity shows no deeds at the site, so confirm which company holds the lots; nothing is recorded against either.","Elementix, checked 2026-11-27"
+S-48201-01201|Riverway Homes,Riverway Homes,hubspot_match,match,0.95,Riverway Homes (36311530405) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48201-01201|Riverway Homes,Riverway Homes,loan_screen,keep,0.9,"entity CITYSIDE HOMES (match_entity); mortgages since 2025-02-21: 0; Entity found; no mortgage since the plat date, none in the site box, no related entities. The matched entity has no recorded deeds at the site, so the holding entity for Riverway Homes may differ; nothing is recorded against the record name.","Elementix, checked 2026-11-27"
+S-48491-00062|Scott Felder Homes,Scott Felder Homes,hubspot_match,match,0.95,Scott Felder Homes (38285809731) 3 - Working; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-48157-00134|Sullivan Brothers Family of Companies,Sullivan Brothers Family of Companies,hubspot_match,match,0.9,SULLIVAN BROTHERS BUILDERS LTD (17252979227) Disqualified; open deals: none; company name equals builder_entity [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48201-01143|Arcada Homes LLC,Arcada Homes LLC,hubspot_match,match,0.95,Arcada Homes (31377376517) 2 - Sales Ready; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48339-00277|Signorelli Company,Signorelli Company,hubspot_match,match,0.95,Signorelli Company (60369826890) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48201-00951|Houston Habitat for Humanity,Houston Habitat for Humanity,hubspot_match,no match,0.85, () ; open deals: none; adjudicated by agent: the HubSpot Habitat for Humanity record is the Atlanta affiliate [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48201-01103|ZOOM HOMES LLC,ZOOM HOMES LLC,hubspot_match,match,0.95,"Zoom Homes, LLC (35902387518) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache]","HubSpot, checked 2026-11-27"
+S-48201-01313|Marbella Homes LLC,Marbella Homes LLC,hubspot_match,match,0.95,"Marbella Homes
+ (35140590456) 2 - Sales Ready; open deals: none; company name equals builder name [from cache] [from cache]","HubSpot, checked 2026-11-27"
+S-48201-00174|highland homes,highland homes,hubspot_match,match,0.95,Highland Homes (20621674291) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48201-01581|EUROPA HOMES,EUROPA HOMES,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00114|Brookline Homes,Brookline Homes,hubspot_match,match,0.95,Brookline Homes (22273101139) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00084|NewStyle Communities,NewStyle Communities,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00129|Meeting Street Homes & Communities,Meeting Street Homes & Communities,hubspot_match,match,0.9,"Meeting Street Homes (56024413615) 1 - Known; open deals: none; adjudicated by agent: Meeting Street Homes, Cornelius NC, meetingstreet.net; the sheet entities are Meeting Street Towns LLCs (same domain on the Towns III record)","HubSpot, checked 2026-11-28"
+S-37071-00127|Profile Homes,Profile Homes,hubspot_match,match,0.95,Profile Homes (25182674963) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00091|Niblock Homes,Niblock Homes,hubspot_match,match,0.95,Niblock Homes (55605177865) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00015|Mcgee Huntley,Mcgee Huntley,hubspot_match,match,0.95,McGee-Huntley (29948915298) 1 - Known; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00064|Classica Homes,Classica Homes,hubspot_match,match,0.95,Classica Homes (56025948970) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37119-00513|KD RAYNA CHARLOTTE LLC,KD RAYNA CHARLOTTE LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00024|Evans Coghill Homes  II,Evans Coghill Homes  II,hubspot_match,no match,0.9, () ; open deals: none; adjudicated by agent: no Evans Coghill in HubSpot; Evans Properties is a different company [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00123|BELMONT RESERVE LLC,BELMONT RESERVE LLC,hubspot_match,no match,0.9, () ; open deals: none; adjudicated by agent: no Belmont company in HubSpot; Reserve Builders is a different name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00101|OAKLAWN PROJECT I LLC,OAKLAWN PROJECT I LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00072|SPC PHASE TWO LLC,SPC PHASE TWO LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00151|Orleans Homes,Orleans Homes,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00130|PresPro Homes & Neighborhoods,PresPro Homes & Neighborhoods,hubspot_match,match,0.95,PRESPRO Homes & Neighborhoods (21134433689) 5 - Pipeline; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00046|JR Homes,JR Homes,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00002|Peachtree Residential,Peachtree Residential,hubspot_match,match,0.95,Peachtree Residential (36239636764) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00166|RES NC RESTORATION LLC,RES NC RESTORATION LLC,hubspot_match,match,0.95,RES-NC RESTORATION LLC (19100000128) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00074|Thomas Construction & Restoration,Thomas Construction & Restoration,hubspot_match,match,0.8,Thomas Construction and Rennovation (29958317668) 2 - Sales Ready; open deals: none; adjudicated by agent: Thomas Construction and Rennovation in Gastonia NC (Charlotte metro); likely the same small builder with a spelling difference [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00006|Wilson Family Builders,Wilson Family Builders,hubspot_match,no match,0.85, () ; open deals: none; adjudicated by agent: HubSpot Wilson records are individuals or other states [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00090|Graywood Companies,Graywood Companies,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00085|Pinnacle Homes USA,Pinnacle Homes USA,hubspot_match,match,0.95,PINNACLE HOMES USA  (39090660132) 3 - Working; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00081|RIVER ROCK CONSTRUCTION LLC,RIVER ROCK CONSTRUCTION LLC,hubspot_match,match,0.8,River Rock Communities (21136558148) 3 - Working; open deals: none; adjudicated by agent: River Rock Communities is in Mooresville NC and the project is in Cabarrus County [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00072|JWC MH LLC,JWC MH LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37119-00957|Dorton Street Towns LLC,Dorton Street Towns LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37025-00003|Broadstreet Homes,Broadstreet Homes,hubspot_match,match,0.95,"Broadstreet Homes, Inc. (22164230312) 2 - Sales Ready; open deals: none; company name equals builder name [from cache] [from cache]","HubSpot, checked 2026-11-27"
+S-37071-00036|EL & TAYLORS LLC,EL & TAYLORS LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37071-00070|Marley Homes Construction,Marley Homes Construction,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37183-50045|McKinley Homes,McKinley Homes,hubspot_match,match,0.95,McKinley Homes (60369826655) 3 - Working; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37085-05070|New Home Inc,New Home Inc,hubspot_match,match,0.85,"NEW HOME INC LLC (19238114686) Disqualified; open deals: none; adjudicated by agent: same name as NEW HOME INC LLC (Raleigh NC, newhomeinc.com); sheet carries two spellings, a line for Keenan","HubSpot, checked 2026-11-28"
+S-37101-10133|RiverWILD,RiverWILD,hubspot_match,match,0.8,"RiverWild (31952098156) 3 - Working; open deals: none; adjudicated by agent: two RiverWild companies in Clayton NC (Working, Ben; and Recycle, no owner): matched to the Working one; the duplicate is a line for Ron","HubSpot, checked 2026-11-28"
+S-37101-10149|MAGGIE WAY LLC,MAGGIE WAY LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name,"HubSpot, checked 2026-11-28"
+S-37183-15049|Baker Residential,Baker Residential,hubspot_match,match,0.9,Baker Residential of the Carolinas (60502219407) 3 - Working; open deals: none; company name equals builder_entity,"HubSpot, checked 2026-11-28"
+S-37101-00198|TLE Homes,TLE Homes,hubspot_match,match,0.95,TLE Homes (29942562820) 3 - Working; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37101-05138|Chesapeake Homes,Chesapeake Homes,hubspot_match,match,0.8,Chesapeake Homes (39090536746) 3 - Working; open deals: none; 2 HubSpot companies share this name; Jev match p=0.8,"HubSpot, checked 2026-11-28"
+S-37101-05015|CARROLL CONSTRUCTION HOMES,CARROLL CONSTRUCTION HOMES,hubspot_match,match,0.95,Carroll Construction Homes Inc (56017910869) 1 - Known; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37101-00093|Fleming Homes,Fleming Homes,hubspot_match,match,0.95,FLEMING HOMES LLC (17254275469) 2 - Sales Ready; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-37069-05006|Bounty Construction,Bounty Construction,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name,"HubSpot, checked 2026-11-28"
+S-37183-15026|GEMSTONE HOMES LLC,GEMSTONE HOMES LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name,"HubSpot, checked 2026-11-28"
+S-13117-00206|JW Collection,JW Collection,hubspot_match,match,0.95,JW Collection (56468437158) 1 - Known; open deals: none; company name equals builder name,"HubSpot, checked 2026-11-28"
+S-13117-00181|Patrick Malloy Communities,Patrick Malloy Communities,hubspot_match,match,0.9,"Malloy Patrick Communities (31646004056) 2 - Sales Ready; open deals: none; adjudicated by agent: Malloy Patrick Communities (pmcommunities.com), word order swapped, same builder","HubSpot, checked 2026-11-28"
+S-13117-00140|KM Homes,KM Homes,hubspot_match,match,0.86,KM Homes (29263974914) Recycle; open deals: none; 2 HubSpot companies share this name; Jev match p=0.86,"HubSpot, checked 2026-11-28"
+S-13117-00223|Streetman Homes,Streetman Homes,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-48167-00226|BHD HOMES LLC,BHD HOMES LLC,loan_screen,drop,0.85,"entity BHD HOMES LLC (match_entity); mortgages since 2024-10-22: 3; all three mortgages since the plat date are business-purpose loans in Galveston County, the first recorded 10 days after the plat and all within 12 months, on a cluster of adjacent lots (81st St / Stewart Rd) with no other project of this entity to explain them; the plat legal description vs these parcels would confirm","Elementix, checked 2026-11-27"
+S-37097-00199|Nest Homes,Nest Homes,loan_screen,unsure,0.5,"entity HELMSMAN HOMES LLC (match_entity); mortgages since 2022-09-28: 358; 358 mortgages recorded against this entity since the plat date, mostly per-house private-money loans across many NC counties; one page of 5 cannot show whether any secures a lot in the Dogwood plat (the one Iredell loan on this page is a single house on Sugar Hill Rd, Troutman); settle with a county- and date-filtered pull of this entity's Iredell loans or an APN lookup of the Dogwood parcels","Elementix, checked 2026-11-27"
+S-37179-00187|H & H Homes,H & H Homes,hubspot_match,match,0.95,H & H Homes Inc (30625519133) 1 - Known; open deals: none; company name equals builder name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-37179-00187|H & H Homes,H & H Homes,loan_screen,keep,0.95,entity H & H CONSTRUCTORS FAYETTEVILLE LLC (match_entity); mortgages since 2022-07-01: 0; no mortgage recorded against the entity since 2022-07-01,"Elementix, checked 2026-11-27"
+S-48157-00121|Charleston CMI Ltd,Charleston CMI Ltd,loan_screen,keep,0.95,entity CHARLESTON CMI LTD (match_entity); mortgages since 2021-03-23: 0; no mortgage recorded against the entity since 2021-03-23,"Elementix, checked 2026-11-27"
+S-48039-00063|Savannah Plantation Homes,Savannah Plantation Homes,loan_screen,keep,0.95,entity SAVANNAH PLANTATION HOMES (match_entity); mortgages since 2019-07-05: 0; no mortgage recorded against the entity since 2019-07-05,"Elementix, checked 2026-11-27"
+S-45091-00042|Wjh LLC,Wjh LLC,hubspot_match,no match,0.9, () ; open deals: none; no HubSpot company with this name or entity name [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-45091-00042|Wjh LLC,Wjh LLC,loan_screen,keep,0.8,"entity WJH LLC (match_entity); mortgages since 2018-09-04: 2; both mortgages since the plat date are in other counties (Laurens, Spartanburg), one a single house and one a small commercial lot; nothing recorded in York County","Elementix, checked 2026-11-27"
+S-45057-00037|Essex Homes,Essex Homes,hubspot_match,no match,0.9, () ; open deals: none; adjudicated by agent: only HubSpot candidates are a California REIT and a college [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-45057-00037|Essex Homes,Essex Homes,loan_screen,unsure,0.6,"entity ESSEX HOMES SOUTHEAST INC (search); mortgages since 2015-04-30: 62; match_entity found nothing for the C/O-prefixed record name; search returned an exact-name entity (nameSimilarity 1.0) plus three spelling variants with 0-1 records, so the exact one was used. 62 mortgages since the plat date; the 5 most recent (all Feb 2020) are large blanket builder facilities in Anderson, York and Lexington counties, none in Lancaster; the 2015-2016 window and any Lancaster lots under those blanket lines are not visible on one page. Settle with a Lancaster-county-filtered pull of this entity's mortgages from 2015-04-30","Elementix, checked 2026-11-27"
+S-45091-00056|NW Lake Wylie,NW Lake Wylie,hubspot_match,no match,0.9, () ; open deals: none; adjudicated by agent: no HubSpot company with this name; Wylie Holdings is in Pittsburgh [from cache] [from cache],"HubSpot, checked 2026-11-27"
+S-45091-00056|NW Lake Wylie,NW Lake Wylie,loan_screen,keep,0.95,entity NW LAKE WYLIE LLC (match_entity); mortgages since 2013-08-13: 0; no mortgage recorded against the entity since 2013-08-13,"Elementix, checked 2026-11-27"
+S-48039-00052|Terrenos Houston,Terrenos Houston,loan_screen,keep,0.95,entity COLONY RIDGE (match_entity); mortgages since 2004-04-17: 0; no mortgage recorded against the entity since 2004-04-17,"Elementix, checked 2026-11-27"
+S-48339-00016|LOOMIS HOMES INC,LOOMIS HOMES INC,loan_screen,keep,0.7,"entity none (none); mortgages since 2002-09-02: ; no entity found in Elementix for the record name; cannot confirm either way (match_entity: none; search: best nameSimilarity 0.58, below threshold)","Elementix, checked 2026-11-27"
+S-48339-00076|FURLONG INC,FURLONG INC,loan_screen,keep,0.95,entity FURLONG INC (match_entity); mortgages since 1994-04-11: 0; no mortgage recorded against the entity since 1994-04-11,"Elementix, checked 2026-11-27"
+S-48339-00016|GICOR INC,GICOR INC,loan_screen,keep,0.8,"entity GICOR INC (match_entity); mortgages since 1993-06-22: 1; the only mortgage since the plat date is a $6,000 seller-financed purchase note from an individual recorded 25 years after the plat; not a construction or development loan on this project","Elementix, checked 2026-11-27"

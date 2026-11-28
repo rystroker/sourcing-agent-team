@@ -28,7 +28,7 @@ The fourth, GFO Home (10 of 11 lots under two $660k Prosperity loans), is a clea
 
 ## P3. Which cap
 
-Rules `daily_cap` is 8 per rep x 2 reps = 16 (`approved: false`); yesterday's list used 20 as an override. Today's official list uses 16. Dry runs of the same inputs at 20, 25 and 50 are in `dryruns/cap-20/`, `cap-25/`, `cap-50/`. New-market rows in the ranked list: 4 of 16, 5 of 20, 8 of 25, 13 of 46. At cap 50, 13 rows have no loan screen yet (screen them before they are dealt); 6 more Wake rows cannot be screened at all. This is the Strategist's dashboard row A (hand of 25 per loop), not a Builder Prioritization rule.
+Rules `daily_cap` is 8 per rep x 2 reps = 16 (`approved: false`); yesterday's list used 20 as an override. Today's official list uses 16. Dry runs of the same inputs at 20, 25 and 50 are in `dryruns/cap-20/`, `cap-25/`, `cap-50/`. New-market rows in the ranked list, before option 1 was applied: 4 of 16, 5 of 20, 8 of 25, 13 of 46 (today's list with option 1: 6 of 16). At cap 50, 13 rows have no loan screen yet (screen them before they are dealt); 6 more Wake rows cannot be screened at all. This is the Strategist's dashboard row A (hand of 25 per loop), not a Builder Prioritization rule.
 
 ## Not proposals, noted
 
