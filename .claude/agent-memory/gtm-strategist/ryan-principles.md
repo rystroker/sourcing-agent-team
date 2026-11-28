@@ -819,3 +819,8 @@ Became: 1,395 companies set to a blank owner through Ryan's access, in batches o
 Said: "just give to Ron to handle, let's move on"
 Prompted by: the list creation failing (the HubSpot connection lacks the list permission) and three ways to finish clearing 1,284 owners.
 Became: Ron's checklist now holds the 1,284 owner clears (import by Record ID with "create a list", then bulk edit to no owner), with the file and the rollback list; the done items are marked done. Innovatus was taken off the list (Ryan: leave Innovatus). The Strategist checks after Ron reports.
+
+## 2026-11-28 · Was Ben's dashboard approved by the User Experience agent?
+Said: "Ben Dashboard was approved by the User Experience Agent?"
+Prompted by: the Ben Monday preview (17 warm + 15 Rough).
+Became: the honest answer was "it passed its own check": the User Experience Lead built and checked the page itself, and missed that both lists were ranked with the relationship weight Ryan removed. The preview is being re-ranked with the current weights, and the agent file now requires an independent review before a page counts as approved.

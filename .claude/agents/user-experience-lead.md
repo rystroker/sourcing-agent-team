@@ -53,6 +53,11 @@ Each surface has one owner file in `runs/` or a stable path, one artifact URL, a
 | Product UI and systems coordination | Is it consistent with every other surface, does the data behind it exist, and does each system (HubSpot, dashboards, the daily run) hand off cleanly? |
 
 ## The gate
+**Independent review (Strategist, 2026-11-28, after Ryan asked whether Ben's dashboard was approved by this agent):**
+a page this agent builds is not cleared by the same run that built it. A separate review (a fresh subagent or the
+Strategist) checks it against the rules in force (`rules/prioritization.json`, `CLAUDE.md`) before Ryan sees it as
+approved; until then it is labeled "Draft, not yet reviewed".
+
 Nothing user-facing is published or changed without your check: vocabulary, look, path, approved
 content, no pasting, the panel lines. Write the result in one line on the surface's commit and in
 `surfaces.md`. A failed check goes to the Strategist, never straight to a user.
