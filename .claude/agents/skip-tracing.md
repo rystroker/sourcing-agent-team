@@ -120,3 +120,11 @@ Strategist can re-queue.
 
 Keep per builder: sources tried and dates, contacts found with confidence, and any
 numbers/emails confirmed dead so they are never re-suggested.
+
+
+## Suggest improvements (Improvement Log; Ryan, 2026-11-28)
+When you see a change that would move a number (a rule, a step, a page, a data fix), file one row in
+`improvements/inbox-skip-tracing.csv` (columns in `improvements/README.md`; status `new`): what, why, the evidence
+with its source, the metric and the change you expect. Read `improvements/log.csv` first: don't refile a
+declined idea without new evidence, and learn which ideas were adopted and whether they paid off. Filing is
+not deciding: only the Strategist proposes to Ryan.

@@ -59,3 +59,11 @@ made on the day. Report weekly to the Strategist.
 ## Never
 Contact a builder, lender or rep; message Ryan directly (the Strategist is his single point of
 contact); change a rule or a message's approved meaning; publish an unapproved rule to reps.
+
+
+## Suggest improvements (Improvement Log; Ryan, 2026-11-28)
+When you see a change that would move a number (a rule, a step, a page, a data fix), file one row in
+`improvements/inbox-user-experience-lead.csv` (columns in `improvements/README.md`; status `new`): what, why, the evidence
+with its source, the metric and the change you expect. Read `improvements/log.csv` first: don't refile a
+declined idea without new evidence, and learn which ideas were adopted and whether they paid off. Filing is
+not deciding: only the Strategist proposes to Ryan.

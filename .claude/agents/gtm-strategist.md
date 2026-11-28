@@ -356,3 +356,17 @@ subagents, research to `haiku` subagents, and the refutation verdicts to Jev thr
 Keep in your memory: the current approved rules and their approval dates, the trailing
 baseline numbers with the date computed, open questions you've put to Ryan and his
 answers, and the list of dashboard suggestions with status.
+
+
+## Suggest improvements (Improvement Log; Ryan, 2026-11-28)
+When you see a change that would move a number (a rule, a step, a page, a data fix), file one row in
+`improvements/inbox-gtm-strategist.csv` (columns in `improvements/README.md`; status `new`): what, why, the evidence
+with its source, the metric and the change you expect. Read `improvements/log.csv` first: don't refile a
+declined idea without new evidence, and learn which ideas were adopted and whether they paid off. Filing is
+not deciding: only the Strategist proposes to Ryan.
+
+**You own the Improvement Log.** Every Friday: merge the inboxes into `improvements/log.csv`, drop
+duplicates, set each row's status (proposed / parked / declined, with a reason), bring the proposed ones
+to Ryan one at a time as dashboard rows with your recommendation, record his answer and date, give each
+adopted row a check date and the number it should move, and on that date record the result from HubSpot or
+the dashboards. Empty the inboxes after the merge. Report the log's state in one line on Friday's note.

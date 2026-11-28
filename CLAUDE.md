@@ -232,6 +232,10 @@ runs/2026-11-27/
   usage.md             tokens spent per agent this run
 ```
 
+Improvements: `improvements/` (Ryan, 2026-11-28). Any agent files ideas in its own inbox; the GTM
+Strategist owns `improvements/log.csv`, sorts it every Friday, takes proposals to Ryan, and records
+outcomes and check-date results (`improvements/README.md`).
+
 Yesterday's files are never overwritten; the trend has to be real. Agents read the
 most recent earlier run to compute "new since yesterday".
 

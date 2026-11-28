@@ -202,3 +202,11 @@ Builders tab is flagged (a line for Keenan). Say what you could not check and wh
 new-filing diff reads the previous one). `data/decisions-cache.json` holds HubSpot matches
 per builder and loan decisions per `site_code|builder`, so repeat runs skip them; a cached
 decision is re-done when the project's `entered_stage_on` changes or Ryan asks.
+
+
+## Suggest improvements (Improvement Log; Ryan, 2026-11-28)
+When you see a change that would move a number (a rule, a step, a page, a data fix), file one row in
+`improvements/inbox-builder-prioritization.csv` (columns in `improvements/README.md`; status `new`): what, why, the evidence
+with its source, the metric and the change you expect. Read `improvements/log.csv` first: don't refile a
+declined idea without new evidence, and learn which ideas were adopted and whether they paid off. Filing is
+not deciding: only the Strategist proposes to Ryan.

@@ -151,3 +151,11 @@ Show the gap as "not logged" with the rep's name. That is itself a finding and g
 
 Keep the previous run's date and the query text that worked in `.claude/agent-memory/scoreboard/`
 (`queries-that-worked.md`, `last-run.md`).
+
+
+## Suggest improvements (Improvement Log; Ryan, 2026-11-28)
+When you see a change that would move a number (a rule, a step, a page, a data fix), file one row in
+`improvements/inbox-scoreboard.csv` (columns in `improvements/README.md`; status `new`): what, why, the evidence
+with its source, the metric and the change you expect. Read `improvements/log.csv` first: don't refile a
+declined idea without new evidence, and learn which ideas were adopted and whether they paid off. Filing is
+not deciding: only the Strategist proposes to Ryan.
