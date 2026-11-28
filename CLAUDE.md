@@ -90,6 +90,11 @@ and escalation from the other agents comes through it. Slash commands:
   threshold), and Ryan makes them.
 - **Operating rules that need Ryan's input** are gathered into one list for a dedicated side chat.
 
+- **Deal owner = company owner (Ryan, 2026-11-28):** "the deal owner and the company owner should always be the same."
+- **HOLD deals:** no decision until the reason it is on hold is known ("otherwise you're making a decision without info").
+- **Not a builder:** lenders, brokers, investors and vendors are tagged "Not a target" and have no owner.
+- **Ron's changes come as one dated batch a week**, with a rollback file and the Strategist's checks afterwards; urgent items flagged.
+
 ## People
 
 | Person | Role | HubSpot owner id |

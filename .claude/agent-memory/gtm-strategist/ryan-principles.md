@@ -729,3 +729,8 @@ Became:
 Said: "No you cannot apply the chances to HubSpot as I don't have the permissions to do so, only Ron does.  That is on purpose to avoid inverted changes.  You abilities are constrained by each users own permissions- which is why you are able to change a sequence for an individual"
 Prompted by: "May I apply the cleanup in HubSpot myself? (owner field only, test 5, batches, rollback)".
 Became: the cleanup's owner changes are prepared by the agents and applied by Ron (runbook for Ron in runs/2026-11-28/cleanup-v2/). Agents act only through a person's own access: each rep's sequence through that rep's permissions; nothing beyond the acting user's rights.
+
+## 2026-11-28 · Rules for Ron's to-dos: deal owner = company owner; HOLD needs its reason first; non-builders tagged; one weekly batch
+Said: "R1 - the deal owner and the company owner should always be the same.  R2 - before you can determine this, you need the context for why it's on hold - otherwise you're making a decision without info. R3 - correct. R4 - correct. R5 - why does this question exist?"
+Prompted by: five proposed rules for Ron's to-dos (R1 company owner vs deal owner may differ; R2 a 90+14-day clock on HOLD deals; R3 non-builders tagged, no owner; R4 one dated batch for Ron a week with rollback and checks; R5 a HubSpot field exists only if a rep fills it or a report reads it).
+Became: R1 rewritten: a deal's owner and its company's owner are always the same person. R2 withdrawn: no decision on a HOLD deal until the reason it is on hold is known (the Strategist gathers that context first). R3 and R4 adopted. R5 is not a question for Ryan: it is the Strategist's own design check, applied without asking.
