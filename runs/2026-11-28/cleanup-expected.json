@@ -1,0 +1,95 @@
+{
+ "snapshot_at": "2026-11-28 12:20 ET",
+ "as_of": "2026-11-28",
+ "cutoff_90d": "2026-08-30",
+ "homebuilder_owned_before": {
+  "Ben Conte": 839,
+  "Michael Lipman": 756,
+  "Christopher Hubler": 354
+ },
+ "all_owned_before": {
+  "Ben Conte": 1015,
+  "Michael Lipman": 999,
+  "Christopher Hubler": 457
+ },
+ "before_export_rows": 2471,
+ "keep_rows": {
+  "Ben Conte": 24,
+  "Michael Lipman": 15,
+  "Christopher Hubler": 0
+ },
+ "return_rows": 1821,
+ "named_rep_rows": 89,
+ "suggested_split": {
+  "Ben Conte": 37,
+  "Michael Lipman": 52
+ },
+ "homebuilder_owned_after_ben": 24,
+ "homebuilder_owned_after_mike": 15,
+ "homebuilder_owned_after_chris": "ASSIGN_NAMED_REP rows move to the named rep(s); 0 left with Chris",
+ "unowned_homebuilder_before": 2317,
+ "unowned_homebuilder_after": 4138,
+ "pool_status_counts": {
+  "Disqualified": 268,
+  "Returned": 1235,
+  "Warm: replied before": 318
+ },
+ "all_owned_after_before_naming": {
+  "Ben Conte": 200,
+  "Michael Lipman": 258,
+  "Christopher Hubler": 192
+ },
+ "engaged_lifecycle_before": {
+  "Ben Conte": 22,
+  "Michael Lipman": 12,
+  "Christopher Hubler": 7
+ },
+ "engaged_lifecycle_after_before_naming": {
+  "Ben Conte": 12,
+  "Michael Lipman": 8,
+  "Christopher Hubler": 7
+ },
+ "keep_ids": [
+  "17682205445",
+  "19109070614",
+  "19206407948",
+  "20621951355",
+  "20622669075",
+  "21134974356",
+  "21136363804",
+  "21468796524",
+  "22270950982",
+  "22831272813",
+  "25107117655",
+  "28279916299",
+  "29214346911",
+  "29284564405",
+  "29955999753",
+  "30306322500",
+  "31379989834",
+  "31573496140",
+  "33065207908",
+  "34478689710",
+  "34488274744",
+  "34939675561",
+  "35668576055",
+  "35907423085",
+  "36311530405",
+  "39089794081",
+  "50631438935",
+  "53392422028",
+  "53509263397",
+  "54150679342",
+  "54596537861",
+  "56025948970",
+  "56243294524",
+  "56632046600",
+  "58504815397",
+  "59033800810",
+  "59071986784",
+  "60516665646",
+  "9127659191"
+ ],
+ "return_ids_count": 1821,
+ "named_ids_count": 89
+}

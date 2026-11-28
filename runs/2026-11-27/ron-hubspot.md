@@ -22,15 +22,15 @@ One line per change: builder, what to change, why. Agents cannot write to HubSpo
 | 9 | Prespro Homes | Confirm vs "PresPro Custom Homes" (same core words, 0.70) | Next up; a known builder (6 - Customer under Michael Lipman) if it is the same company |
 | 10 | Victory Builders of America | Confirm vs "Victory Builders LLC" (0.60) | Next up |
 
-## C. Owner changes (Christopher Hubler has left; owner id 488628763)
+## C. Owner changes (Christopher Hubler has left; owner id 488628763; updated 2026-11-28 with Ryan's rule)
 
 | # | Builder | What | Why |
 |---|---|---|---|
-| 11 | Robuck Homes (28686608824) | Owner 488628763 -> the rep Ryan names today (`priorities.md`, Ryan's note, decision 3) | Call List #1; 4 - Engaged, disposition Lost deal; a departed rep owns it, so no one is accountable for the call |
-| 12 | City Choice Homes (36267256757) | Owner 488628763 -> the rep Ryan names | Call List #9; 5 - Pipeline, Lost deal before; last touch 2026-11-24 was logged under the departed rep's id |
-| 13 | Homes by Christopher (29213116252) | Owner 488628763 -> the rep Ryan names | Call List #16; 1 - Known, no touch logged |
-| 14 | Christopher Hubler's 87 Engaged builders and 30 builders with deals | Bulk owner change to the rep Ryan names (not the pool) | `TASKS.md`: they need a named new rep; Ryan to name the rep (decision 3 on today's note) |
-| 15 | Christopher Hubler's remaining 237 Homebuilder-tagged companies (354 owned in all) | Owner -> the manager's pool owner (Ryan Stroker 522778524, unless Ryan names a holding owner) | `builder-assignment-strategy.md`: all 354 return at the reset; 139 were never contacted |
+| 11 | Robuck Homes (28686608824) | No owner change yet: reviewed in the cleanup of owned accounts (engaged builder of a departed rep) | Ryan, 2026-11-28: Christopher Hubler's engaged builders go through the cleanup; Call List #1, 4 - Engaged, Lost deal before |
+| 12 | City Choice Homes (36267256757) | No owner change yet: reviewed in the cleanup (engaged builder of a departed rep) | Same rule; Call List #9, 5 - Pipeline, Lost deal before |
+| 13 | Homes by Christopher (29213116252) | Owner 488628763 -> blank (no owner) | Ryan, 2026-11-28: Christopher Hubler's non-engaged builders go to blank; Call List #16, 1 - Known, no touch logged |
+| 14 | Christopher Hubler's engaged builders (87 engaged at some point, `builder-assignment-strategy.md`) | No owner change yet: they go into the cleanup of owned accounts with everyone else's | Ryan, 2026-11-28; replaces "bulk change to a named rep" |
+| 15 | Christopher Hubler's builders that never engaged (354 owned minus 87 engaged = 267) | Owner 488628763 -> blank (no owner; not Ryan, not a rep) | Ryan, 2026-11-28: "Hubler's non-engaged buiders go to blank"; 139 of the 354 were never contacted. Open: any of his 30 builders with a deal that never engaged (Ryan to say) |
 | 16 | Deal StanleyMartin_Darlington_ATL (Funded - Active since 2026-07-01) | Deal owner 488628763 -> a named owner (Ryan to say who) | `TASKS.md`: deal owner has left; builder (Stanley Martin) owned by Ben |
 
 ## D. Lifecycle and status conflicts to resolve (from the Scoreboard cross-checks and Call List flags)

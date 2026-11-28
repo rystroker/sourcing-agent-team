@@ -516,3 +516,8 @@ Tuesday 2026-12-01, and a blank owner for the 1,821 builders that return to the 
 Became: no rules/ change. The cleanup is brought forward to the weekend of 2026-11-28/29 (snapshot and prep Saturday, Ron applies Sunday,
 checks Sunday evening, ready for Monday); returned builders get no owner. Still to decide: who takes Chris Hubler's 89 relationship builders
 (suggested Ben 37, Mike 52) and the deal owners for his 9 open deals.
+
+## 2026-11-28 · Christopher Hubler's builders: non-engaged to no owner; engaged ones go through the cleanup
+Said: "Hubler's non-engaged buiders go to blank.  His engaged Builders need to be part of the clean up process"
+Prompted by: the open item "who takes Christopher Hubler's builders" (354 Homebuilder-tagged companies under owner 488628763; 87 engaged at some point, 30 with deals; `builder-assignment-strategy.md`, `TASKS.md`). The Strategist had recommended Ben take the 87 engaged and 30 deal builders.
+Became: his builders that never engaged get a blank owner (no owner, not the manager and not a rep). His engaged builders are not handed to a named rep now; they are reviewed in the cleanup of owned accounts with everyone else's. The Strategist's recommendation (Ben) is withdrawn. Not addressed: his builders with deals that never engaged, and the StanleyMartin_Darlington_ATL deal owner.
