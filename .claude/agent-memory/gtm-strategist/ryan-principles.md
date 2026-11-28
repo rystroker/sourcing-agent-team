@@ -546,3 +546,8 @@ Became: the cloud Strategist thread (session_0126ACQhW7vsAxMNJG8qxBEv) keeps dec
 Said: "1, yes all 3.  Re: 2 - yes But directed to the sales manager."
 Prompted by: the question "Start threads 2, 3 and 4 now?" (2: where reps see the Call List on Monday; 3: more builders to call, the 50 undated plus the returned pool; 4: Call List script fixes).
 Became: three child threads started. The Strategist read "Re: 2 ... directed to the sales manager" as: the daily Call List is delivered to Ryan, who passes it to the reps; no agent or output goes to the reps directly (consistent with "The Strategist talks only to the sales manager"). Reading to confirm with Ryan.
+
+## 2026-11-28 · The cleanup gets its own thread, holding the deal-owner decision
+Said: "Add this decision to the clean up plan. Which should have its own thread"
+Prompted by: the question "Who takes over Chris's 9 open deals?" (Ben recommended), asked in the parent thread.
+Became: the cleanup plan (runs/2026-11-28/cleanup-plan.md, whose "Decision for Ryan" block already holds the deal-owner question) is owned by a child thread, "Builder-book cleanup (Ron applies Sunday)" (session_0126ACQhWs4rm7LEEUrNDHnB). It asks Ryan the cleanup's open decisions one at a time and runs the Sunday-evening checks. Read as a standing pattern: a decision that belongs to a project is asked in that project's thread.

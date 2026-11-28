@@ -7,6 +7,8 @@ Files, all in `runs/2026-11-28/`: `cleanup-ron-list.csv` (1,949 rows, the snapsh
 Everything regenerates with `python3 -I scripts/cleanup_snapshot.py` from the pulls in `cleanup-pulls/` (queries CL1 to CL7 in `reference/scoreboard-queries.md`).
 **Tell Ben and Mike at the snapshot moment: their lists are fixed as of 12:10 ET Saturday and calls logged after it do not bring a builder back.** If that is long after 12:10, re-run the snapshot first (about 10 minutes).
 
+**Thread (Ryan, 2026-11-28):** this plan and its open decisions, including who owns Chris's 9 open deals, are owned by the child thread "Builder-book cleanup (Ron applies Sunday)", cloud session session_0126ACQhWs4rm7LEEUrNDHnB, reporting to the Strategist parent thread.
+
 ### Decided by Ryan (2026-11-27/28)
 - **Start now.** Snapshot and prep Saturday 2026-11-28, Ron applies Sunday 2026-11-29, checks Sunday evening, ready for Monday 2026-11-30, the launch of the new sales effort (replaces the earlier Monday go date).
 - **Returned builders get a blank owner** (no owner), with the Pool status and Previous owner properties.
