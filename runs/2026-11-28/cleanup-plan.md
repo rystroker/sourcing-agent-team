@@ -18,10 +18,36 @@ Everything regenerates with `python3 -I scripts/cleanup_snapshot.py` from the pu
 - **Only the Strategist approves an allocation, via Ryan;** no hand is dealt and no loop size is set in this cleanup.
 
 ### Still open (do not assume)
-- **The owner of Chris's 9 open deals**, including StanleyMartin_Darlington_ATL (named in the runbook). Ryan's Chris rule does not cover deal owners.
+- **The owner of Chris's 9 open deals**, including StanleyMartin_Darlington_ATL: Ryan decides it in the block below ("Decision for Ryan"). Ryan's Chris rule does not cover deal owners.
 - **Whether Chris's 7 builders with a live or HOLD deal and 17 with a reply or meeting in the last 90 days** should really return under the same rule; the file returns them and flags them (`OPEN_OR_HOLD_DEAL`, `CHRIS_REPLY_OR_MEETING_IN_90D`).
 - **Whether the broader definition of engaged also applies to Ben's and Mike's books.** The script applies it to every book (it moves 6 of Ben's builders, with a deal or at Pipeline, into "engaged before, now cold"); Ryan's wording was about Chris's builders.
 - **The loop size** (the Strategist sets it after the cleanup, on the dashboard).
+
+### Decision for Ryan: who owns Chris's 9 open deals (Ryan decides here; fill in the last column)
+
+Christopher Hubler has left and owns 9 Builder Deal Pipeline deals that are not closed or lost (HubSpot, 2026-11-28; query Q12 and
+`SELECT hs_object_id, dealname, dealstage, amount, createdate, hs_v2_date_entered_current_stage, COMPANY.name FROM DEAL WHERE pipeline = '791216433' AND hubspot_owner_id = '488628763' AND dealstage NOT IN ('1158225593','1158225664')`, 17 rows because a deal on several companies repeats; 9 distinct deals).
+A departed owner on a live deal needs a new deal owner on the same day the company owners change. Only the deal owner changes; the deal stage and
+the company are untouched. Ron's runbook step 6 waits for this.
+
+| Deal | HubSpot deal id | Stage (since) | Amount | Builder's owner today | Suggested | Ryan's choice |
+|---|---|---|---|---|---|---|
+| PiedmontResidential_Borrowing Base_ATL | 65355070586 | LOI Issued (2026-10-26) | $375,000 | Chris | Ben | |
+| FarrellProperties_Aurora_BTV | 63027810440 | Capital Review (2026-09-29) | $500,000 | Chris | Ben | |
+| Newcastle Homes_Borrowing Base_BHM | 64175470403 | Document Gathering (2026-11-09) | $500,000 | Chris | Ben | |
+| StanleyMartin_Darlington_ATL | 61646341020 | Funded - Active (2026-07-01) | $53,920 | Ben (Stanley Martin) | Ben | |
+| Brighton Communities_Pinnacle Phase 2_BOI | 43657404421 | HOLD (2026-07-01) | $79,664 | Chris | Ben | |
+| BeachCompany_ParadiseIsland_CHS | 61640356409 | HOLD (2026-09-29) | $109,463 | Chris | Ben | |
+| Southvale_Canton Hwy_ATL | 64986266737 | HOLD (2026-10-07) | $100,000 | Chris | Ben | |
+| Ashton Gray_Ashton Bend_AUS | 63436461750 | HOLD (2026-10-25) | $130,000 | Chris | Ben | |
+| HavennHomes_LocustGrove_ATL | 61916995991 | HOLD (2026-08-04) | $13,293 | Chris | Ben | |
+
+**Recommendation: Ben for all nine.** He already corresponds with Chris's builders (36 of the 69 replies on Chris's builders that went to someone
+other than Chris, Q11), he owns the most builders with deals (38, Q9), and he already owns Stanley Martin. The three moving deals (Piedmont, Farrell,
+Newcastle, $1.375M together) are the ones where a gap in ownership costs the most. The five HOLD deals are also on the "decide or close" list in
+`TASKS.md`; their owner can change now without deciding whether they stay open. Alternatives: split by market (not recommended: it adds a reason to
+hand a deal to a rep with no relationship), or Ryan as owner of the HOLD deals until each is closed or decided.
+
 - **The Pool status wording** (Returned / Warm: engaged before / Disqualified / Not a builder is my proposal; Ryan has not approved the labels).
 Population: HubSpot companies with `company_sub_type = 'Homebuilder'` owned by Ben Conte (404745642), Michael Lipman (81820750) or Christopher Hubler (488628763).
 Window: "connected" since 2026-08-30 (90 days before 2026-11-28). Every number below comes from HubSpot; the query is under it or in the Queries section at the end.
