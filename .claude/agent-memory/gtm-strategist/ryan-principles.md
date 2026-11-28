@@ -647,3 +647,8 @@ Became: the explainer (https://claude.ai/artifact/P3kByiFnYRdfVLvrgdVuym) is liv
 Said: "New Submission to Capital pull through should be above 80%" (earlier: "Clarify what % of the Rough has been attempted, how many attempts, and most importantly, calculate the pull through versus the prior 8 weeks" and "Also show the pull through (engagement rate) vs. their goal engagement rate as well as the # of new projects (deals) delivered over the trailing 4 weeks.")
 Prompted by: the Rough status panel (attempted, attempts, engagement rate vs prior 8 weeks and vs goal, Project submissions vs prior 8 weeks, Projects delivered over the trailing 4 weeks).
 Became: a goal of above 80% for New Submission to Capital Review, per rep, shown on the Rough panel and the Scoreboard against measured history (cold builders 44% pooled; company 2026 66%; Ben's deals 77%, CLAUDE.md volume target notes). The status panel uses plain numbers, no diamond imagery. Goal engagement rate still to set (Strategist recommended 40%).
+
+## 2026-11-28 · Engagement rate: 33% expected, 40% gold standard
+Said: "23% is incredibly high.  Let's make 33% the expectation, and 40% the gold standard.  Assuming we hit 33%, how does that extrapolate to match our 2027 Budget?    Before you can calc that , we need to determine how much work a rep can handle before needing to add another rep to the team"
+Prompted by: the goal engagement rate question (40% recommended; today 23% of attempted builders engaged, May 2025 to Nov 2026).
+Became: engagement rate expectation 33%, gold standard 40%, both shown on the Rough panel and the Scoreboard. Next: a rep capacity model (how much work one rep can carry), then the 2027 budget extrapolation at 33%.
