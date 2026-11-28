@@ -15,6 +15,8 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import callbacks as cbk   # property names live in rules/prioritization.json (hubspot.properties)
 ET = ZoneInfo("America/New_York")
 
 REPS = {  # tag -> (name, owner id)
@@ -632,6 +634,50 @@ def main():
         if not k_complete:
             gaps.append(f"{rname}: cadence not logged (K1/K2 pull missing or capped at 500 rows)")
 
+        # ---- callbacks (CB1; a next touch due, never a rank change). Absent/errored/capped pull -> None = "not on record"
+        cb_out = None
+        cb1 = find(raw, "CB1", tag)
+        if cb1 and not capped(cb1):
+            cdp, cop, ccfg = cbk.config()
+            cbs = []
+            wk0 = monday(today); wk1 = wk0 + timedelta(days=6)
+            touches_by_co = defaultdict(list)
+            for (kind_, aid_, cid_), (d_, nm_, tx_) in touch_rows.items():
+                touches_by_co[cid_].append(d_)
+            for p_ in cb1:
+                if p_["empty"]:
+                    continue
+                h_ = p_["header"]
+                i_id = col(h_, lambda x: "[hs_object_id]" in x); i_nm = col(h_, lambda x: "[name]" in x)
+                i_cd = col(h_, lambda x: x.endswith("[" + cdp + "]")); i_co = col(h_, lambda x: x.endswith("[" + cop + "]"))
+                if None in (i_id, i_nm, i_cd):
+                    cb_out = None; cbs = None; break
+                for r in p_["rows"]:
+                    if len(r) <= max(i_id, i_nm, i_cd):
+                        continue
+                    d_ = parse_day(r[i_cd])
+                    if d_:
+                        cbs.append({"company_id": r[i_id], "builder": r[i_nm], "callback_date": d_, "outcome": (r[i_co] if i_co is not None and len(r) > i_co else "") or ""})
+            if cbs is not None:
+                due_wk = [c for c in cbs if wk0 <= c["callback_date"] <= wk1]
+                made, missed = [], []
+                for c in cbs:
+                    if c["callback_date"] > today:
+                        continue
+                    if any(t >= c["callback_date"] for t in touches_by_co.get(c["company_id"], [])):
+                        made.append(c)
+                    elif cbk.business_days_after(c["callback_date"], today, HOLIDAYS) >= ccfg["missed_after_business_days"]:
+                        missed.append(c)
+                f_ = lambda c: {"builder": c["builder"], "company_id": c["company_id"], "callback_date": c["callback_date"].isoformat(), "call_outcome": c["outcome"] or None}
+                cb_out = {"window": [cstart.isoformat(), wk1.isoformat()], "due_this_week": len(due_wk),
+                          "due_this_week_made": sum(1 for c in due_wk if c in made),
+                          "made": len(made) if k_complete else None, "missed": len(missed) if k_complete else None,
+                          "missed_rows": [f_(c) for c in missed] if k_complete else None,
+                          "missed_after_business_days": ccfg["missed_after_business_days"],
+                          "touches_complete": k_complete}
+        if cb_out is None:
+            gaps.append(f"{rname}: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)")
+
         # ---- period roll-ups
         def roll(a_, b_):
             return {
@@ -716,6 +762,7 @@ def main():
             "weeks": weeks,
             "cadence_summary": cad_summary,
             "cadence_rows": cad_rows,
+            "callbacks": cb_out,
             "new_builder_names_window": sorted(names[c] for c in (new_first or {}) if new_first[c] >= monday(today)),
             "last_call_logged": last_call,
             "incoming_emails_all_companies_by_week": incoming_all,
@@ -723,7 +770,7 @@ def main():
             "b_set": {"pre_window_companies": len(pre_ids), "window_companies": len(win_first),
                       "pre_complete": pre_complete, "window_complete": win_complete,
                       "pre_sets_short_but_verified_directly": verified_call_gap},
-            "query_files": sorted(os.path.basename(p["path"]) for qid in ("E1", "E2", "E3", "C1", "C2", "C3", "M1", "B1", "B2", "B3", "B4", "B5", "K1", "K2") for p in find(raw, qid, tag)),
+            "query_files": sorted(os.path.basename(p["path"]) for qid in ("E1", "E2", "E3", "C1", "C2", "C3", "M1", "B1", "B2", "B3", "B4", "B5", "K1", "K2", "CB1") for p in find(raw, qid, tag)),
         }
         # last working day roll-up
         lwd = today - timedelta(days=1)

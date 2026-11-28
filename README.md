@@ -26,6 +26,8 @@ Open this folder in Claude Code, then:
 | `/briefs` | Outreach Prep only (files + unsent Gmail drafts) |
 | `/scoreboard` | Scoreboard only |
 
+Callbacks (Ryan, 2026-11-28): the Call List has a "Callbacks due" section and the Scoreboard a per-rep "Callbacks" line, both read from the HubSpot company properties named in `rules/prioritization.json` -> `hubspot.properties` (assumed `callback_date`, `call_outcome`); a callback is a next touch due, not a rank change.
+
 Each command takes optional notes, e.g. `/daily Ryan approved the 6-in-15 cadence` or
 `/call-list Charlotte first, cap 10`. You can also just talk to the Strategist:
 "what should Mike do today" or "why is this builder on the list".

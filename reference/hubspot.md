@@ -24,6 +24,16 @@ Associated fields via `COMPANY.name` style; `associations.OBJECT` only in WHERE 
 Other useful company properties: `hubspot_owner_id`, `notes_last_contacted` (last logged
 call/email/meeting), `num_contacted_notes`, `hs_last_sales_activity_timestamp`, `name`, `domain`.
 
+**Callbacks (Ryan, 2026-11-28).** Ron creates the company properties "Callback date" (date) and "Call outcome"
+(dropdown: needs capital / has a lender / timing off / wrong person / dead); a HubSpot workflow gives the owner a call
+task on the day. Internal names are ASSUMED `callback_date` and `call_outcome` until Ron confirms; they live in one
+place, `rules/prioritization.json` -> `hubspot.properties`. The Call List's "Callbacks due" section reads one query
+(not per record), saved as `runs/<date>/callbacks.csv` with these columns (`<today + 7 days>` is the date plus 7):
+`SELECT hs_object_id, name, hubspot_owner_id, callback_date, call_outcome FROM COMPANY WHERE callback_date <= '<today + 7 days>' AND callback_date IS NOT NULL`
+(`scripts/callbacks.py query` text; overdue ones are included because there is no lower bound). If the file is absent
+or lacks the callback column (property not created yet), the section prints "Callbacks due: not on record (property
+not created yet)". A callback is a next touch due and never changes a score or rank.
+
 Sourcing-status properties (found 2026-11-27; confirm labels with `get_properties` before use):
 `engagement_status`, `engaged_date` ("Engaged (Pipeline Status) Date"),
 `time_between_engagement_date_and_today`, `sourcing_pipeline_outreach_attempted_date`,

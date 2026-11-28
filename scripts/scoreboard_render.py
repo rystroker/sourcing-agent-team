@@ -162,6 +162,17 @@ def main():
     L.append(table(["Builder", "rep", "touches in window", "calls", "last touch", "next touch due", "status"], crow) if crow else "(no new builder first touched inside the cadence window)")
     L.append(f"Fell behind yesterday: " + (", ".join(fell) if fell else f"none whose {TG['cadence_business_days']}-business-day window closed yesterday (the earliest new-builder window in this pull closes later)"))
     L.append("")
+    L.append("**Callbacks** (a callback is a next touch due, not a rank change; CB1; made = a logged call or email by the rep on the company on or after the callback date; "
+             "missed = callback date passed by 2+ business days with no logged touch since; window = callbacks dated from the cadence window start to the end of this week):")
+    for t in order:
+        r = reps[t]; who = first(r["name"]); cb = r.get("callbacks")
+        if cb is None:
+            L.append(f"- **{r['name']}**: Callbacks: not on record (property not created yet, or CB1 not pulled) ({who}).")
+            continue
+        miss = ", ".join(f"{m['builder']} ({m['callback_date']})" for m in cb["missed_rows"]) if cb["missed_rows"] is not None else ""
+        L.append(f"- **{r['name']}**: {cb['due_this_week']} due this week ({cb['due_this_week_made']} made so far); window: made {nl(cb['made'], who)}, missed {nl(cb['missed'], who)}"
+                 + (f" ({miss})" if miss else "") + ("" if cb["touches_complete"] else "; made/missed not logged: K1/K2 pull incomplete") + ".")
+    L.append("")
     st = D.get("split_test")
     L.append("**Split test: cadence loop vs control** (approved by Ryan 2026-11-28, dashboard row B2; queries ARM-E, ARM-C, ARM-R, ARM-M, ARM-D)")
     if not st:
@@ -265,7 +276,7 @@ def main():
         L.append(f"- **{qid}**: `{qr[qid]}`")
     L.append("")
     L.append("Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · "
-             "calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · cross-checks (X1 to X7).")
+             "calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).")
     L.append("")
 
     # ---------------- Check

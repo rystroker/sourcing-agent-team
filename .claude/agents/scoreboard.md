@@ -26,7 +26,8 @@ The numbers come from code, not from you. Do these in order.
    query notes. Compute the dates: today (US Eastern), `WSTART` = the Monday 8 weeks before this
    week's Monday, `CSTART` = Monday of last week.
 2. **Pull** every query in `reference/scoreboard-queries.md` once, with the dates substituted
-   (and, when any `runs/*/cadence-arms.csv` exists, the split-test pulls ARM-E, ARM-C, ARM-R, ARM-M, ARM-D for the arm
+   (and the callbacks pull CB1 per rep, saved as `CB1_<rep>.tsv`; the Cadence section prints a "Callbacks" line per rep:
+   due this week, made, missed with names, or "not on record" if the property does not exist yet; when any `runs/*/cadence-arms.csv` exists, the split-test pulls ARM-E, ARM-C, ARM-R, ARM-M, ARM-D for the arm
    builders' company ids, plus ARM-prop once Ron has added the `cadence_arm` property),
    and save each raw result unchanged to `runs/<today>/scoreboard-raw/<ID>[_mike|_ben].tsv`
    (line 1 `# query: <sql>`, line 2 `# footer: <Showing N of M ...>`, then the TSV block, or

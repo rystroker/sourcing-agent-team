@@ -224,6 +224,17 @@ SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL
 WHERE hubspot_owner_id = '{REP}' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '{CSTART}'
 ```
 (Split by date if the footer exceeds 500 rows; the pull files K1a, K1b, ... are concatenated.)
+
+**CB1: callbacks per rep (added 2026-11-28; Ryan: a callback is a next touch due, not a rank change)** Property names are assumed
+`callback_date` / `call_outcome` (config: `rules/prioritization.json` -> `hubspot.properties`). `{WEND}` = the Sunday of this week.
+```sql
+SELECT hs_object_id, name, hubspot_owner_id, callback_date, call_outcome FROM COMPANY
+WHERE hubspot_owner_id = '{REP}' AND callback_date >= '{CSTART}' AND callback_date <= '{WEND}'
+```
+Saved as `CB1_mike.tsv` / `CB1_ben.tsv` (an empty result is saved with `# empty`; if HubSpot rejects the property, save `# error` and the
+Scoreboard prints "Callbacks: not on record"). *Due this week* = callback date Monday to Sunday of this week. *Made* = a logged outbound call or sent email
+by the rep on that company (K1/K2) on or after the callback date. *Missed* = callback date passed by 2+ business days with no such touch. Callbacks
+dated before `{CSTART}` are outside this pull (K1/K2 only reach back that far); the Call List's "Callbacks due" section has no lower bound.
 **K2: outbound calls since `{CSTART}`**
 ```sql
 SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL

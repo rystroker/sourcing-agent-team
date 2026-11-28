@@ -209,7 +209,17 @@
    ]
   },
   "engaged_or_later_action": "flag",
-  "engaged_or_later_note": "\"flag\" (approved by Ryan 2026-11-27): a known builder (Engaged, Pipeline, Customer, or open builder deal) is ranked by the same score as every row and flagged \"known builder: <stage>\" with any open deal named; never dropped, never promoted above a newer filing. \"top\" and \"drop\" exist only for dry runs; neither is approved."
+  "engaged_or_later_note": "\"flag\" (approved by Ryan 2026-11-27): a known builder (Engaged, Pipeline, Customer, or open builder deal) is ranked by the same score as every row and flagged \"known builder: <stage>\" with any open deal named; never dropped, never promoted above a newer filing. \"top\" and \"drop\" exist only for dry runs; neither is approved.",
+  "properties": {
+   "_about": "HubSpot company property internal names for callbacks (Ryan 2026-11-28). Ron creates 'Callback date' (date) and 'Call outcome' (dropdown: needs capital / has a lender / timing off / wrong person / dead). Names are ASSUMED until Ron confirms; change them here only (scripts/callbacks.py reads this block).",
+   "callback_date": "callback_date",
+   "call_outcome": "call_outcome"
+  },
+  "callbacks": {
+   "coming_up_business_days": 5,
+   "missed_after_business_days": 2,
+   "query_lookahead_calendar_days": 7
+  }
  },
  "loan_screen": {
   "entity_filter": "entity",

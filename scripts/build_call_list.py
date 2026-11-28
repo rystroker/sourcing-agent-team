@@ -13,6 +13,8 @@ Stdlib only; no connector calls.
 import argparse, csv, datetime as dt, glob, json, os, random, subprocess, sys
 from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import callbacks as cbk
 
 def rd(p):
     return list(csv.DictReader(open(p, newline="", encoding="utf-8"))) if os.path.exists(p) else []
@@ -137,6 +139,7 @@ def main():
     ap.add_argument("--rules", default=os.path.join(ROOT, "rules", "prioritization.json"))
     ap.add_argument("--run-dir", default="", help="where candidates/decisions are read (default runs/<date>)")
     ap.add_argument("--out-dir", default="", help="where call-list files are written (default run-dir)")
+    ap.add_argument("--callbacks", default="", help="callbacks pull CSV (default <run-dir>/callbacks.csv; see reference/hubspot.md)")
     a = ap.parse_args()
     rules = json.load(open(a.rules, encoding="utf-8"))
     _RULES.update(rules)
@@ -443,6 +446,31 @@ def main():
     missing_b = sum(1 for r in ranked + nextup + unverified if "builder not on Builders tab" in r["flag"])
     if missing_b: open_items.append(f"{missing_b} builders are on the Projects tab but not on the Builders tab (exclusion cannot be checked; line for Keenan).")
 
+    # ---- Callbacks due: a next touch due, listed independently of the ranking; never changes a score or rank
+    today_d = dt.date.fromisoformat(a.date)
+    from scoreboard_build import HOLIDAYS
+    cb_pull = cbk.read_pull(a.callbacks or os.path.join(run, "callbacks.csv"), a.rules)
+    cb_rows = cbk.classify(cb_pull, today_d, a.rules, HOLIDAYS) if cb_pull is not None else None
+    owners_map = hs.get("owners", {})
+    cb_by_id = {r["id"]: r for r in (cb_rows or [])}
+    for r in ranked + nextup + needs + unverified + stale:
+        c_ = cb_by_id.get(r.get("hubspot_company_id", ""))
+        r["callback_due"] = (f"{c_['status']} ({c_['callback_date'].isoformat()}" + (f", {c_['days_overdue']}d overdue" if c_["status"] == "overdue" else "") + ")") if c_ else ""
+    if cb_rows is None:
+        cb_md = [cbk.FALLBACK]
+    elif not cb_rows:
+        cb_md = ["none due, overdue, or coming up in the next %d business days (source: HubSpot, checked %s)." % (cbk.config(a.rules)[2]["coming_up_business_days"], a.date)]
+    else:
+        ranked_ids = {r.get("hubspot_company_id", "") for r in ranked + nextup}
+        cb_md = ["A callback is a next touch due, not a rank change; scores and ranks above are unchanged. Source: HubSpot company property `%s`, checked %s." % (cbk.config(a.rules)[0], a.date), "",
+                 md_table(["status", "builder", "owner", "callback date", "days overdue", "last call outcome", "on today's list"],
+                          [{"status": c["status"], "builder": c["name"], "owner": owners_map.get(c["owner"], c["owner"] or "not on record"),
+                            "callback date": c["callback_date"].isoformat(), "days overdue": c["days_overdue"] if c["status"] == "overdue" else "",
+                            "last call outcome": c["outcome"] or "not logged", "on today's list": "yes" if c["id"] in ranked_ids else "no"} for c in cb_rows])]
+        with open(os.path.join(outd, "callbacks-due.csv"), "w", newline="", encoding="utf-8") as f_:
+            w_ = csv.writer(f_); w_.writerow(["hubspot_company_id", "builder", "owner", "callback_date", "status", "days_overdue", "call_outcome"])
+            for c in cb_rows: w_.writerow([c["id"], c["name"], owners_map.get(c["owner"], c["owner"]), c["callback_date"].isoformat(), c["status"], c["days_overdue"], c["outcome"]])
+
     cols = ["rank","builder","market","stage","entered_stage_on","days since filed","project","units","other qualifying plats",
             "lots in play","projects in play","projects","p_financed","priority_score","HubSpot stage","HubSpot status","owner","next-touch date",
             "flag","why it ranks here","site_code","type","lots","homes_permitted","builder_entity"]
@@ -450,6 +478,7 @@ def main():
     L = [f"# Call List, {a.date} ({a.markets})", "",
          f"Source: Keenan's sheet snapshot {snaps[-1][6:] if snaps else '?'}; HubSpot and Elementix checked {a.date}; rules {rules['version']}.", "",
          "## Blocked / flagged", ""] + [f"- {o}" for o in open_items] + ["",
+         "## Callbacks due", ""] + cb_md + ["",
          "## Counts", "",
          f"- Ranked rows: {len(ranked)} (cap {cap}" + (f" + {len(top)} known builders on top" if top else "") + f"); Next up: {len(nextup)}; Needs a person: {len(needs)}; Clean-up list: {len(cleanup)}; Unverified stage: {len(unverified)}; Stale filing: {len(stale)}.",
          "- By tier (ranked + next up): " + ", ".join(f"tier {t} {tier_label.get(t, t)}: {n}" for t, n in sorted(tiers.items())) + ".",
@@ -474,7 +503,7 @@ def main():
     with open(os.path.join(outd, "call-list.md"), "w", encoding="utf-8") as f: f.write("\n".join(L))
     with open(os.path.join(outd, "call-list.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols + ["tier", "key", "metro", "hubspot_company_id", "section", "judgment detail", "other_projects", "date_rank", "qualifying_plats_n",
-                                                   "p_financed_basis", "recency", "stage_need", "unfinanced", "relationship", "lots_in_play", "substage", "stage key", "started_share"] + ([new_col] if new_col else []), extrasaction="ignore"); w.writeheader()
+                                                   "callback_due", "p_financed_basis", "recency", "stage_need", "unfinanced", "relationship", "lots_in_play", "substage", "stage key", "started_share"] + ([new_col] if new_col else []), extrasaction="ignore"); w.writeheader()
         for sec, rows in (("ranked", ranked), ("next up", nextup), ("needs a person", needs), ("unverified stage", unverified), ("stale filing", stale)):
             for r in rows: r["section"] = sec; w.writerow(r)
     with open(os.path.join(outd, "decisions.csv"), "w", newline="", encoding="utf-8") as f:

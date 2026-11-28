@@ -111,6 +111,10 @@ self-check. Run every script with `python3 -I`.
    merges the decisions, sends anything below the confidence floor to "Needs a person",
    applies the cap, writes `call-list.md`, `call-list.csv`, `decisions.csv`, updates
    `data/decisions-cache.json`, and runs the eval against `evals/call-list-labels.csv`.
+   **Callbacks (Ryan, 2026-11-28):** before building, run the one callbacks query in `reference/hubspot.md` and save
+   it as `runs/<today>/callbacks.csv` (if HubSpot has no such property yet, skip the file); the build adds a
+   "Callbacks due" section and a `callback_due` CSV column, listing overdue, due-today and next-5-business-day
+   callbacks even for builders not on the ranked list. A callback is a next touch due, never a rank or score change.
 6. **Check** (below), then report.
 
 ## Output
