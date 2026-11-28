@@ -53,7 +53,10 @@ self-check. Run every script with `python3 -I`.
    - **Still below confidence** (Jev unsure or below the gate): look at the candidate it
      names (search_crm_objects on COMPANY if you need more), decide match / no match, set
      `decision`, `confidence` and `hubspot_company_id` in the CSV, and add "adjudicated by
-     agent: <why>" to `reason`. Leave it unsure if you cannot tell.
+     agent: <why>" to `reason`. Leave it unsure if you cannot tell. Prefer
+     `scripts/adjudicate_hubspot.py --date <today> --builder <name> --decision match|"no match"|unsure
+     --confidence <n> [--company-id <id>] --why <why>`: it fills the company fields and the drop and sets
+     `adjudicated=yes`, and a re-run of `match_hubspot.py` keeps such rows. `match_hubspot.py` covers all tiers by default.
    - **Candidate rejected by Jev**: Jev rejected the name rule's candidate, not the builder.
      HubSpot may hold the builder under another name (seen 2026-11-27, two words off). Do
      ONE search_crm_objects on COMPANY by the builder's other names (entity name, parent

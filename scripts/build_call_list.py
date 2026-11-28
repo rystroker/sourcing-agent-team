@@ -327,6 +327,7 @@ def main():
         screened = bool(l) and float(l["confidence"]) >= minc and (l["decision"] == "keep" or any(t.startswith("building one loan at a time") for t in flags))
         wake_row = x["county"].strip() in ls["counties_without_mortgage_data"]
         would_rank = row["tier"] == "0" or len(ranked) < cap
+        row["_gate"] = (not screened) and (not wake_row) and (not person)  # re-checked in score order after the sort
         if would_rank and not screened and not wake_row and not person:
             person.append(("loan screen not run", "no Elementix decision for this row yet"))
             row["judgment detail"] = "loan screen not run: no Elementix decision for this row yet"
@@ -348,7 +349,20 @@ def main():
     if rules.get("ranking", {}).get("by") == "score":
         # filing-based rows (plat recorded / plan filed) before every Building-homes row; score within each group
         pool.sort(key=lambda r: (r.get("_group", 0), -float(r.get("priority_score") or 0), r["date_rank"]))
-        ranked, nextup = pool[:cap + len(top)], pool[cap + len(top):]
+        # The "loan screen not run" gate above ran on date order; the final rank is by score. Apply the gate again
+        # in score order: an unscreened row never takes a ranked slot, it goes to Needs a person (script fix 2026-11-28).
+        ranked, nextup = [], []
+        for r in pool:
+            if len(ranked) < cap + len(top):
+                if r.get("_gate") and r["tier"] != "0":
+                    r["judgment detail"] = r["judgment detail"] or "loan screen not run: no Elementix decision for this row yet"
+                    r["needs a person"] = r["judgment detail"]
+                    r["flag"] = "; ".join(f for f in (r["flag"], "loan screen not run") if f and f not in r["flag"].split("; "))
+                    needs.append(r); continue
+                ranked.append(r)
+            else:
+                nextup.append(r)
+    assert not any(r.get("_gate") and r["tier"] != "0" for r in ranked), "unscreened row in the ranked list"
     for r in pool:
         if r.get("priority_score") not in ("", None):
             parts = [f"{c} {r[c]}" for c in ("recency", "stage_need", "unfinanced", "relationship", "lots_in_play") if c in r]
@@ -363,6 +377,22 @@ def main():
             r["flag"] = "; ".join([f for f in [r["flag"], f"{n} qualifying plats on the sheet{most}"] if f])
     for i, r in enumerate(ranked, 1): r["rank"] = i
     for i, r in enumerate(nextup, 1): r["rank"] = f"next {i}"
+
+    # "new since yesterday": compare with the most recent earlier run's call-list.csv
+    prev_dates = sorted(d for d in os.listdir(os.path.join(ROOT, "runs")) if d < a.date and os.path.exists(os.path.join(ROOT, "runs", d, "call-list.csv")))
+    new_col = None
+    if prev_dates:
+        pd_ = prev_dates[-1]; new_col = f"new_since_{pd_}"
+        prev = {r["key"]: r for r in rd(os.path.join(ROOT, "runs", pd_, "call-list.csv"))}
+        prev_metros = {r["metro"] for r in prev.values()}
+        for r in ranked + nextup + needs + unverified + stale:
+            q = prev.get(r["key"])
+            if q:
+                r[new_col] = f"no, was #{q['rank']}" if q["section"] == "ranked" else f"no, was {q['section']}"
+            elif r["metro"] not in prev_metros:
+                r[new_col] = f"new market (not on the {pd_[5:]} list)"
+            else:
+                r[new_col] = "yes"
 
     # eval agreement
     try:
@@ -404,6 +434,7 @@ def main():
     cols = ["rank","builder","market","stage","entered_stage_on","days since filed","project","units","other qualifying plats",
             "lots in play","projects in play","projects","p_financed","priority_score","HubSpot stage","HubSpot status","owner","next-touch date",
             "flag","why it ranks here","site_code","type","lots","homes_permitted","builder_entity"]
+    if new_col: cols.append(new_col)
     L = [f"# Call List, {a.date} ({a.markets})", "",
          f"Source: Keenan's sheet snapshot {snaps[-1][6:] if snaps else '?'}; HubSpot and Elementix checked {a.date}; rules {rules['version']}.", "",
          "## Blocked / flagged", ""] + [f"- {o}" for o in open_items] + ["",
@@ -431,7 +462,7 @@ def main():
     with open(os.path.join(outd, "call-list.md"), "w", encoding="utf-8") as f: f.write("\n".join(L))
     with open(os.path.join(outd, "call-list.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols + ["tier", "key", "metro", "hubspot_company_id", "section", "judgment detail", "other_projects", "date_rank", "qualifying_plats_n",
-                                                   "p_financed_basis", "recency", "stage_need", "unfinanced", "relationship", "lots_in_play", "substage", "stage key", "started_share"], extrasaction="ignore"); w.writeheader()
+                                                   "p_financed_basis", "recency", "stage_need", "unfinanced", "relationship", "lots_in_play", "substage", "stage key", "started_share"] + ([new_col] if new_col else []), extrasaction="ignore"); w.writeheader()
         for sec, rows in (("ranked", ranked), ("next up", nextup), ("needs a person", needs), ("unverified stage", unverified), ("stale filing", stale)):
             for r in rows: r["section"] = sec; w.writerow(r)
     with open(os.path.join(outd, "decisions.csv"), "w", newline="", encoding="utf-8") as f:

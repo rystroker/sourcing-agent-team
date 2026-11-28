@@ -5,17 +5,22 @@ Project / Deal terms, the engaged rule, allocation, Hubler's builders, the unmap
 Elementix caveats are now in `rules/`, the agent files, `reference/decisions.md`, `CLAUDE.md` and
 `TASKS.md`. Scoreboard and Strategist items were sent to those sessions. Still open:
 
-## Script fixes (not yet made; `scripts/`)
-1. `build_call_list.py`: the "loan screen not run" gate runs on date order, the final rank on score; with
-   a larger `--cap` an unscreened row can be promoted. Add an assertion after the score sort.
-2. `match_hubspot.py` skips tier 4 unless `--all-tiers`; make it the default or say so in the agent file.
-3. `loan_screen_input.py` re-lists yesterday's unsure rows every day; skip keys already in the previous
-   day's `decisions-loan.csv` at the current method.
-4. A "new since yesterday" column belongs in `build_call_list.py` (compare with the previous run's
-   `call-list.csv`); the 2026-11-28 run added it by hand.
-5. Adjudicated HubSpot matches need `drop` and company fields blanked by hand; add an "adjudicated" flag.
-6. The generic "bank line in metro: ...: ask about the line" label is reused for other loan intel; the new
-   "loan intel:" flag covers kinds the guard blocks.
+## Script fixes (made 2026-11-28; proof in `runs/2026-11-28/dryruns/script-fixes/`)
+Test: re-ran the 11-28 pipeline (`--markets Houston,Charlotte,Raleigh,Austin,Atlanta --cap 16`, run-dir `runs/2026-11-28`) with the old and new
+`build_call_list.py` into scratch folders: 0 cells differ except the new column, which equals the hand-made `new_since_2026-11-27` column in every row.
+(The rules' cap is now 5, so the 11-28 list needs `--cap 16` to reproduce.)
+1. DONE `build_call_list.py`: the "loan screen not run" gate is re-applied in score order after the sort; an unscreened row goes to Needs a person and
+   the next screened row backfills; an assertion fails the run if one is ranked. Case the old code got wrong: `--cap 25`, David Patterson Homes
+   (no loan decision, date rank 34) was ranked #24 on score; the new code holds him and Blackburn Group in Needs a person (`cap25-old/` vs `cap25-new/`).
+2. DONE `build_call_list.py`: `new_since_<previous run date>` column in the csv and the md table, from the most recent earlier
+   `runs/<date>/call-list.csv`: `no, was #N` / `no, was next up|unverified stage|stale filing|needs a person` / `new market (not on the MM-DD list)` / `yes`.
+3. DONE `loan_screen_input.py`: skips keys already in the previous run's `decisions-loan.csv` at the current method, unsure ones included
+   (`--no-prev` turns it off). On 11-28 inputs: 7 rows listed before, 3 now; the 4 dropped are the unsure Robuck, Stoneworks, City Choice and Newmark from 11-27.
+   The agent still copies yesterday's file into today's run dir as the seed, because `build_call_list.py` reads only that dir.
+4. DONE `match_hubspot.py`: all tiers are the default (`--tier123-only` restores the old behaviour, `--all-tiers` is a no-op).
+5. DONE adjudicated flag: `decisions-hubspot.csv` has an `adjudicated` column; new `scripts/adjudicate_hubspot.py` records a hand-checked match
+   and fills the company fields and the drop from the dumps (no blanking by hand); `match_hubspot.py` keeps `adjudicated=yes` rows (matched by builder) on a re-run.
+6. NOT DONE (wording only, no effect on ranks): the generic "bank line in metro: ...: ask about the line" label reused for other loan intel.
 
 ## Data and process
 - `hs_lastmodifieddate` is bulk-touched nightly; never use it as an incremental filter.

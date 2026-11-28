@@ -4,11 +4,11 @@ Result at cap 16: 16 ranked (Houston 7, Charlotte 5, Raleigh 3, Austin 1, Atlant
 Window = 59 builders (41 filings, 18 Building-homes); 19 have no loan screen (13 not run, 6 Wake).
 
 ## How to run it again (what worked)
-- `match_hubspot.py --all-tiers` (default skips tier 4). Adjudication script: re-apply your edits after any re-run, the script rewrites decisions-hubspot.csv.
-- Loop `build_call_list.py` -> `loan_screen_input.py --call-list` until it lists only rows already in decisions-loan.csv (unsure rows always re-list). Score re-sort can promote unscreened next-up rows; re-run until stable.
+- `match_hubspot.py` now matches all tiers by default; record hand checks with `scripts/adjudicate_hubspot.py` (adjudicated rows survive a re-run).
+- Loop `build_call_list.py` -> `loan_screen_input.py --call-list` until it lists only rows already in decisions-loan.csv (unsure rows always re-list). The unscreened gate is now re-applied after the score sort (unscreened rows go to Needs a person).
 - Loan screen: split new rows into batches of 3 to 4 for Sonnet subagents, write `decisions-loan-v2<letter>.csv`, merge into `decisions-loan.csv`. Keep yesterday's file as the seed for unchanged keys.
 - HubSpot: totals and lifecycle / deal-stage counts equal yesterday means yesterday's export can be copied; `hs_lastmodifieddate` is useless as a filter (bulk-touched nightly).
-- Post-processing to mark "new since yesterday" is not in the scripts (see NOTES-for-build.md).
+- `build_call_list.py` now writes the `new_since_<prev date>` column itself.
 
 ## Judgment calls to remember
 - Dickerson (Chatham): subagent said drop 0.9; downgraded to unsure 0.6 (purchase loan on another street, $40M on one lot is not credible). Logged in loan_pattern_note.

@@ -9,7 +9,10 @@ the HubSpot company and builder-deal dumps, the rules file and data/decisions-ca
 Writes runs/<date>/decisions-hubspot.csv: one row per builder with decision match / no match /
 unsure and a confidence from rules.hubspot.name_match. Rows below min confidence are printed
 for the agent to adjudicate (edit decision/confidence/hubspot_company_id in the CSV, add
-"adjudicated by agent" to reason). Only tiers 1-3 by default; --all-tiers includes tier 4.
+"adjudicated by agent" to reason), or better run scripts/adjudicate_hubspot.py, which fills the company
+fields and the drop from the dumps and sets adjudicated=yes. A row with adjudicated=yes survives a re-run
+of this script. All tiers are matched by default (script fix 2026-11-28; --tier123-only restores the old
+default; --all-tiers is accepted and does nothing).
 No HubSpot calls here; stdlib only.
 """
 import argparse, csv, datetime as dt, glob, json, os, re, sys
@@ -39,7 +42,8 @@ def main():
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--companies", default="")
     ap.add_argument("--deals", default="")
-    ap.add_argument("--all-tiers", action="store_true")
+    ap.add_argument("--all-tiers", action="store_true", help="no-op: all tiers are the default")
+    ap.add_argument("--tier123-only", action="store_true", help="match tiers 1-3 only (the pre-2026-11-28 default)")
     ap.add_argument("--rules", default=os.path.join(ROOT, "rules", "prioritization.json"))
     ap.add_argument("--no-jev", action="store_true", help="skip the Jev pass; every below-floor row goes to the agent")
     ap.add_argument("--no-cache", action="store_true", help="ignore the agent's earlier adjudications in data/decisions-cache.json and re-match every row")
@@ -67,7 +71,7 @@ def main():
 
     cands = list(csv.DictReader(open(os.path.join(ROOT, "runs", a.date, "candidates.csv"), newline="", encoding="utf-8")))
     rows = [x for x in cands if x["is_builder_best"] == "1" and x["section"] in ("ranked", "unverified stage")
-            and (a.all_tiers or x["tier"] in ("1", "2", "3"))]
+            and (not a.tier123_only or x["tier"] in ("1", "2", "3"))]
 
     out, unsure, cached = [], [], 0
     for x in rows:
@@ -160,13 +164,21 @@ def main():
 
     outp = os.path.join(ROOT, "runs", a.date, "decisions-hubspot.csv")
     cols = ["key","builder","tier","hubspot_company_id","hubspot_name","lifecyclestage","lifecycle_label","owner",
-            "notes_last_contacted","open_deals","decision","confidence","drop","reason","source"]
+            "notes_last_contacted","open_deals","decision","confidence","drop","reason","source","adjudicated"]
+    # hand-checked rows (adjudicated=yes) in an earlier version of this file are kept as they are
+    kept = 0
+    if os.path.exists(outp):
+        old_adj = {r["builder"]: r for r in csv.DictReader(open(outp, newline="", encoding="utf-8")) if (r.get("adjudicated") or "").strip().lower() == "yes"}
+        for i, r in enumerate(out):
+            if r["builder"] in old_adj: out[i] = dict(old_adj[r["builder"]], key=r["key"]); kept += 1
+        unsure = [r for r in unsure if r["builder"] not in old_adj]
+        rejected = [r for r in rejected if r["builder"] not in old_adj]
     with open(outp, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore"); w.writeheader(); w.writerows(out)
     print(f"companies: {len(companies)} from {os.path.relpath(comp_path, ROOT)}; builder deals: {len(deals)}; open-deal companies: {len(open_deals)}")
     print(f"builders checked: {len(out)} (cached {cached}); match {sum(1 for r in out if r['decision']=='match')}, "
           f"no match {sum(1 for r in out if r['decision']=='no match')}, unsure {sum(1 for r in out if r['decision']=='unsure')}; "
-          f"drops: {sum(1 for r in out if r['drop'])}")
+          f"drops: {sum(1 for r in out if r['drop'])}; adjudicated rows kept: {kept}")
     if jev_outs:
         settled = sum(1 for j in jev_outs if j["act"] and j["choice"] != "unsure")
         print(f"Jev pass: {len(jev_outs)} below-floor rows sent, {settled} settled, {len(jev_outs) - settled} left for the agent")

@@ -10,6 +10,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("--date", default=dt.date.today(
 ap.add_argument("--call-list", default="", help="call-list.csv: screen its ranked + needs-a-person rows instead of tiers 1-3")
 ap.add_argument("--run-dir", default=""); ap.add_argument("--out", default="")
 ap.add_argument("--method", default="v2", help="cache entries with a lower method version are re-screened")
+ap.add_argument("--no-prev", action="store_true", help="do not skip keys already decided in the previous run's decisions-loan.csv")
 a = ap.parse_args()
 rules = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
 ls = rules["loan_screen"]
@@ -25,9 +26,19 @@ if a.call_list:
 else:
     sel = [x for x in rows if x["section"] == "ranked" and x["tier"] in ("1", "2", "3")]
 sel = [x for x in sel if x["county"].strip() not in ls["counties_without_mortgage_data"]]
+# keys already decided (any decision, unsure included) in the most recent earlier run's decisions-loan.csv at this method
+# (script fix 2026-11-28: unsure rows were re-listed every day because the cache holds only keep / drop)
+rd_ = a.run_dir or os.path.join(ROOT, "runs", a.date)
+prev_done, prev_name = set(), ""
+if not a.no_prev:
+    runs_ = os.path.join(ROOT, "runs"); this = os.path.basename(os.path.normpath(rd_))
+    for d in sorted((d for d in os.listdir(runs_) if d < this and os.path.exists(os.path.join(runs_, d, "decisions-loan.csv"))), reverse=True)[:1]:
+        prev_name = d
+        for r in csv.DictReader(open(os.path.join(runs_, d, "decisions-loan.csv"), newline="", encoding="utf-8")):
+            if (r.get("method") or "v1") >= a.method: prev_done.add(r["key"])
 def cached(x):
     c = cache.get(x["key"], {}).get("loan")
-    return bool(c) and c.get("method", "v1") >= a.method
+    return (bool(c) and c.get("method", "v1") >= a.method) or x["key"] in prev_done
 skipped = [x for x in sel if cached(x)]
 sel = [x for x in sel if not cached(x)]
 cols = ["key","tier","builder","builder_entity","metro","county","state","project","site_code","type","entered_date_iso","lots_n","parcel_apn","address","lat","lon"]
@@ -37,4 +48,4 @@ with open(out, "w", newline="", encoding="utf-8") as f:
     for x in sel:
         x["state"] = ls.get("state_by_county", {}).get(x["county"].strip(), ls["state_by_metro"][x["metro"].strip()])
         w.writerow(x)
-print(f"{len(sel)} rows to screen ({len(skipped)} already in cache) -> {os.path.relpath(out, ROOT)}")
+print(f"{len(sel)} rows to screen ({len(skipped)} already decided: cache or {prev_name or 'no previous'} decisions-loan.csv) -> {os.path.relpath(out, ROOT)}")
