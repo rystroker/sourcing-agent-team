@@ -1,7 +1,7 @@
 # Avenue One Sourcing Agent Team
 
-Built from **"Sourcing Agent Briefs v10"**, 2026-11-28 (Google Doc `1NIbIYVlqWgRFZioWew6pUhs4iUa5Wx4gIioPmiQ3idU`;
-source `runs/2026-11-28/spec-v10.md`), which supersedes v9 (Google Doc `1whykspS3j94VpTwyVuJ5aH9CcqAf-jpFGw94i3jO5BA`,
+Built from **"Sourcing Agent Briefs v10.1"**, 2026-11-28 (Google Doc `1Dd3pTkfEXMP8H-Cv3r9GVNR7c_MBAw0DQqK7aDmy97I`;
+source `runs/2026-11-28/spec-v10.1.md`; v10 is Doc `1NIbIYVlqWgRFZioWew6pUhs4iUa5Wx4gIioPmiQ3idU`), which supersedes v9 (Google Doc `1whykspS3j94VpTwyVuJ5aH9CcqAf-jpFGw94i3jO5BA`,
 2026-11-27, kept as the frozen record). Ryan, 2026-11-28: "Update the source doc to v10. It can evolve, and
 should." The doc is the spec; when this file and the doc disagree, raise it with Ryan and update whichever is
 behind. Each new version is a new dated doc with a change log entry.
