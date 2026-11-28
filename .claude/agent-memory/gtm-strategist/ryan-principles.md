@@ -536,3 +536,8 @@ Became: a builder comes off the list only when open per-house construction loans
 Said: "make sure the GTM Strategist is always considering the expert panel." (relayed by the Builder Prioritization session, not heard directly here)
 Prompted by: the four simulated voices (builder CFO, regional investment banker, builder CEO, municipal filings officer) that shaped the loan confidence framework; panel in .claude/agent-memory/gtm-strategist/expert-panel.md (copied from builder-prioritization's memory).
 Became: a standing step in the Strategist's agent file: before any opinion or proposal on ranking, the loan screen, cadence, stage scores or a rule, one line per voice saying what it would say and whether it agrees; disagreements with the rule as written go to Ryan as a choice. No rules/ change.
+
+## 2026-11-28 · The Strategist thread is the parent; each project gets its own thread
+Said: "This thread should be the parent thread, kicking off trunk threads per projects. Example, the 1 pager for sale should have been a new thread."
+Prompted by: the Strategist drafting the Loop explainer (runs/2026-11-28/loop-explainer-draft.md) inside the parent cloud thread.
+Became: the cloud Strategist thread (session_0126ACQhW7vsAxMNJG8qxBEv) keeps decisions and direction; build work (pages, scripts, research, drafts) runs in a child cloud session per project, created by the Strategist with a standalone brief, on Sonnet unless the work is strategic. Children report back to the parent; Ryan's decisions on a project can be taken in its own thread and are logged here by the parent.
