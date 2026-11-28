@@ -1,0 +1,61 @@
+metro,warm_all,warm_not_on_sheet,metro_on_keenan_sheet,counties_with_warm_builders
+Charlotte,49,35,yes,Gaston NC; Iredell NC; Lincoln NC; Mecklenburg NC; Rowan NC; Union NC; York SC
+Atlanta,40,29,yes,Cherokee GA; Clayton GA; Cobb GA; DeKalb GA; Fayette GA; Fulton GA; Gwinnett GA; Hall GA
+Houston,26,17,yes,Brazoria TX; Fort Bend TX; Harris TX; Montgomery TX
+Dallas-Fort Worth,25,23,no,Collin TX; Dallas TX; Denton TX; Ellis TX; Tarrant TX
+Raleigh,19,9,yes,Durham NC; Johnston NC; Wake NC
+Nashville,17,17,no,Cheatham TN; Davidson TN; Rutherford TN; Sumner TN; Williamson TN; Wilson TN
+Other (NY),16,15,no,Erie NY; Nassau NY; New York NY; Ontario NY
+Denver,16,13,no,Arapahoe CO; Boulder CO; Denver CO; Douglas CO; El Paso CO; Jefferson CO
+Tampa,13,11,no,Hillsborough FL; Manatee FL; Pasco FL; Polk FL; Sarasota FL
+Los Angeles,13,12,no,Los Angeles CA; Orange CA; Riverside CA
+Phoenix,11,8,no,Maricopa AZ
+Other (CA),11,11,no,Alameda CA; Contra Costa CA; San Diego CA; San Francisco CA; Santa Clara CA; Sonoma CA
+Triad (Greensboro / Winston-Salem),10,9,no,Forsyth NC; Guilford NC
+Austin,10,8,yes,Hays TX; Travis TX; Williamson TX
+Orlando,8,6,no,Orange FL; Seminole FL
+Other (MO),8,8,no,Jackson MO; Platte MO; St. Louis MO; Stone MO
+South Florida,7,6,no,Miami-Dade FL; Palm Beach FL
+Other (MD),7,6,no,Anne Arundel MD; Howard MD; Montgomery MD
+Other (TN),7,7,no,Hamilton TN; Montgomery TN; Shelby TN
+Other (TX),7,7,no,Bell TX; Lubbock TX; Matagorda TX; McLennan TX; Smith TX; Wise TX
+Southwest Florida,6,5,no,Charlotte FL; Collier FL; Lee FL
+Indianapolis,6,6,no,Hamilton IN; Hancock IN; Marion IN
+Other (UT),6,5,no,Davis UT; Salt Lake UT; Utah UT
+Other (GA),6,5,no,Clarke GA; Columbia GA; Houston GA; Oconee GA; Union GA
+Other (OH),6,5,no,Cuyahoga OH; Delaware OH; Franklin OH; Hamilton OH
+Jacksonville,5,4,no,Duval FL
+Charleston,5,5,no,Charleston SC; Dorchester SC
+Other (OR),5,5,no,Deschutes OR; Jackson OR; Lane OR
+Other (VA),5,2,no,Chesterfield VA; Fairfax VA; Fredericksburg city VA; Virginia Beach city VA
+Other (NC),4,2,no,Cumberland NC
+Birmingham,4,4,no,Jefferson AL; Shelby AL
+Other (IL),4,4,no,Cook IL; Lake IL
+Greenville-Spartanburg,4,3,no,Greenville SC; Spartanburg SC
+San Antonio,4,3,no,Bexar TX; Comal TX
+Other (AL),4,4,no,Lee AL; Madison AL; Tuscaloosa AL
+Other (IN),4,2,no,Lake IN; Madison IN
+Other (MA),4,4,no,Hampden MA; Norfolk MA; Suffolk MA
+Other (MI),4,4,no,Kent MI; Oakland MI; Wayne MI
+Columbia SC,4,3,no,Kershaw SC; Lexington SC; Richland SC
+Other (NJ),4,2,no,Bergen NJ; Essex NJ; Monmouth NJ; Ocean NJ
+Other (MN),3,3,no,Anoka MN; Hennepin MN
+Other (FL),3,2,no,Brevard FL; Escambia FL; Okaloosa FL
+Other (CT),2,2,no,New Haven CT
+Boise,2,1,no,Ada ID
+Wilmington NC,2,2,no,Brunswick NC
+Other (AZ),2,2,no,Pima AZ; Yavapai AZ
+Other (NM),2,2,no,Dona Ana NM; Sandoval NM
+Other (PA),2,1,no,Lehigh PA; Montgomery PA
+Other (WA),2,2,no,King WA; Pierce WA
+Other (CO),1,0,no,Larimer CO
+Other (DC),1,1,no,District of Columbia DC
+Savannah,1,1,no,Chatham GA
+Other (HI),1,1,no,Honolulu HI
+Other (ID),1,1,no,Teton ID
+Other (KS),1,1,no,Johnson KS
+Other (LA),1,0,no,East Baton Rouge Parish LA
+Other (NV),1,0,no,Clark NV
+Knoxville,1,1,no,Blount TN
+Other (VT),1,1,no,Chittenden VT
+Other (WI),1,1,no,Milwaukee WI

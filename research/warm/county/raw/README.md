@@ -1,0 +1,1 @@
+Raw HubSpot reads 2026-11-28 via query_crm_data, read-only. homebuilder_company_location.tsv: all 4310 Homebuilder companies (city,state,zip,address; 9 pages of 500). deals_builder_pipeline_location.tsv: 341 company-deal rows in the Builder Deal Pipeline (791216433).

@@ -1,0 +1,166 @@
+rank_all,rank_not_on_sheet,state,county,metro,on_keenan_sheet,warm_all,warm_not_on_sheet,warm_not_on_sheet_name_review_flag,warm_on_sheet,of_which_zip_or_city_office,of_which_deal_only,build_signal_all,build_signal_not_on_sheet,top_builders_not_on_sheet,top_builders_all
+1,1,NC,Mecklenburg,Charlotte,yes,41,30,5,11,38,3,6,4,Itani Development; Charlotte Living Realty; Skanda Developers; Taybilt Homes; Sutton Capital LLC,Itani Development; Charlotte Living Realty; Skanda Developers; Taybilt Homes; Better Path Homes
+2,2,TX,Harris,Houston,yes,20,13,1,7,15,5,7,4,Alpa Investments; RDZ Holdings LLC; Wagyu 100 LLC; Clay Residential; Elysium Builders,"Riverway Homes; Stoneworks Building Group,; Alpa Investments; RDZ Holdings LLC; Indus Oak Homes"
+3,8,NC,Wake,Raleigh,yes,17,8,0,9,17,0,1,0,L&amp;L Construction Group; BTR List; Chanticleer Properties; StrongLast Homes; Precipice Properties Group,L&amp;L Construction Group; Blue Heel Development; BTR List; Chanticleer Properties; StrongLast Homes
+4,3,GA,Fulton,Atlanta,no,16,11,1,5,16,0,0,0,"Piedmont Residential; Cotter Properties and Development, LLC; Trilogy Investment Group; Quinn Residences; Mark Spain Real Estate","Piedmont Residential; Cotter Properties and Development, LLC; Trilogy Investment Group; KM Homes; PulteGroup"
+5,6,AZ,Maricopa,Phoenix,no,11,8,1,3,10,1,1,1,"ISOLA COMMUNITIES; Del Pueblo Homes; Harvard Investments, Inc.; Hancock Communities; Lifestyle Homes LLC","ISOLA COMMUNITIES; Del Pueblo Homes; Harvard Investments, Inc.; Meritage Homes; Hancock Communities"
+6,4,NY,New York,Other (NY),no,11,10,5,1,11,0,0,0,Parcl Labs; Cross Lake Partners; Gordon Road Capital; Mavik; GREA - Global Real Estate Advisors,Glenwood Homes; Parcl Labs; Cross Lake Partners; Gordon Road Capital; Mavik
+7,5,TX,Dallas,Dallas-Fort Worth,no,10,9,2,1,9,1,1,1,Austin Richmond Homes; Bridgetower; Bridge Tower Homes; Hudson Homes; Camden Homes,Austin Richmond Homes; Bridgetower; Bridge Tower Homes; UnionMain Homes; Hudson Homes
+8,7,CO,Denver,Denver,no,9,8,2,1,9,0,0,0,Zocalo Single Family Rental LLC; Delwest; Oakwood Homes; Van Horn Development; First Integrity Title,Zocalo Single Family Rental LLC; Delwest; Oakwood Homes; Van Horn Development; First Integrity Title
+9,9,TN,Davidson,Nashville,no,8,8,3,0,8,0,2,2,HAROLD PROPERTIES LLC; UNIQUE PROPERTIES LLC; Dalamar Homes; Legacy South Communities; Providence Builder Group,HAROLD PROPERTIES LLC; UNIQUE PROPERTIES LLC; Dalamar Homes; Legacy South Communities; Providence Builder Group
+10,12,FL,Hillsborough,Tampa,no,7,6,0,1,6,1,1,1,Third Lake Development; Sunlife Homes; Sight Development; Mobley Homes; Inland Homes,Third Lake Development; Sunlife Homes; Sight Development; Spire Homes; Mobley Homes
+11,17,FL,Orange,Orlando,no,7,5,0,2,7,0,0,0,Homes In Partnership; Hartizen Homes; Green Slate Land &amp; Development; Luxer Development; Brite Homes,Homes In Partnership; Hartizen Homes; Jones Homes USA; Mattamy Homes; Green Slate Land &amp; Development
+12,13,GA,Cobb,Atlanta,no,7,6,3,1,7,0,0,0,FirstKey Homes; Brock Built; Pfotzer Properties LLC; PEGASUS CAPITAL GROUP LLC; Georgia Capital,FirstKey Homes; Brock Built; Kerley Family Homes; Pfotzer Properties LLC; PEGASUS CAPITAL GROUP LLC
+13,10,TX,Collin,Dallas-Fort Worth,no,7,7,0,0,7,0,0,0,Wind and Water Homes; SLX Development; Olympia &amp; Wright Homes; Cope Equities; Landon Custom Homes,Wind and Water Homes; SLX Development; Olympia &amp; Wright Homes; Cope Equities; Landon Custom Homes
+14,11,CA,Orange,Los Angeles,no,6,6,0,0,6,0,0,0,AHV COMMUNITIES; Melia Homes; Bright Sky Residential; AvalonBay Communities; Richland Communities,AHV COMMUNITIES; Melia Homes; Bright Sky Residential; AvalonBay Communities; Richland Communities
+15,28,GA,Gwinnett,Atlanta,no,6,3,0,3,6,0,2,1,Rocklyn Homes; Kittle Homes; Blue River,Rocklyn Homes; McKinley Homes; Kittle Homes; Paran Homes; Peachtree Residential
+16,14,NC,Guilford,Triad (Greensboro / Winston-Salem),no,6,6,2,0,5,1,2,2,Edgehill Real Estate Capital; Windsor Companies; Crosspointe Homes; Royalcrest Builders; Royal Homes of North Carolina,Edgehill Real Estate Capital; Windsor Companies; Crosspointe Homes; Royalcrest Builders; Royal Homes of North Carolina
+17,15,TX,Tarrant,Dallas-Fort Worth,no,6,6,0,0,6,0,0,0,Graham Hart; Sandlin Homes; Bloomfield Homes; 2HM Homes; Kindred Homes,Graham Hart; Sandlin Homes; Bloomfield Homes; 2HM Homes; Kindred Homes
+18,16,CA,Los Angeles,Los Angeles,no,5,5,2,0,5,0,0,0,Institutional Property Advisors (IPA); iBorrow; AEGIS Security & Investigations Inc.; MatthewsTM; CEI - Cypress Equity Investments,Institutional Property Advisors (IPA); iBorrow; AEGIS Security & Investigations Inc.; MatthewsTM; CEI - Cypress Equity Investments
+19,19,FL,Duval,Jacksonville,no,5,4,1,1,5,0,0,0,SOUTHERN IMPRESSION HOMES; JWB Real Estate Capital; Flight Builders; Corner Lot Development Group,SOUTHERN IMPRESSION HOMES; JWB Real Estate Capital; Flight Builders; Corner Lot Development Group; Crescent Homes
+20,20,FL,Miami-Dade,South Florida,no,5,4,0,1,5,0,0,0,Sell2Rent; Triton North; Brickless; Link Real Estate NYC,Sell2Rent; Triton North; Lennar Corporation; Brickless; Link Real Estate NYC
+21,18,MD,Montgomery,Other (MD),no,5,5,0,0,5,0,0,0,Fraser Forbes Real Estate Services; EVOLV; Mid-Atlantic Builders; DRB Group; Foulger Pratt Development LLC,Fraser Forbes Real Estate Services; EVOLV; Mid-Atlantic Builders; DRB Group; Foulger Pratt Development LLC
+22,27,GA,DeKalb,Atlanta,no,4,3,1,1,4,0,0,0,PEACHCREST MANAGEMENT LLC; Aramis Realty; AFFORDABLE HOUSING USA LLC,Beazer Homes; PEACHCREST MANAGEMENT LLC; Aramis Realty; AFFORDABLE HOUSING USA LLC
+23,55,NC,Cumberland,Other (NC),no,4,2,0,2,4,0,0,0,Benjamin Stout Construction; CAVINESS &amp; CATES BUILDING AND DEVELOPMENT COM,Jsj Builders; Benjamin Stout Construction; CAVINESS &amp; CATES BUILDING AND DEVELOPMENT COM; MCKEE HOMES LLC
+24,33,NC,Forsyth,Triad (Greensboro / Winston-Salem),no,4,3,0,1,4,0,2,1,LND Homes; Windsor Homes LLC (NC); Sagamore Homes,LND Homes; Windsor Homes LLC (NC); Sagamore Homes; Tradition Homes (NC)
+25,21,SC,Charleston,Charleston,no,4,4,2,0,4,0,0,0,Material Capital Partners; Hunter Quinn Homes; Greystar; Blaze Capital Partners,Material Capital Partners; Hunter Quinn Homes; Greystar; Blaze Capital Partners
+26,64,TX,Montgomery,Houston,yes,4,2,0,2,4,0,0,0,Hart Homes; Tricor Homes,LGI HOMES; Hart Homes; Tricor Homes; Signorelli Company
+27,22,TX,Travis,Austin,no,4,4,1,0,4,0,1,1,Triple Crown Homes; Urban Moment; Vitae Capital; Homeward Inc,Triple Crown Homes; Urban Moment; Vitae Capital; Homeward Inc
+28,66,TX,Williamson,Austin,yes,4,2,1,2,4,0,2,2,Jackson Becker Communities; HL Capital Partners,Jackson Becker Communities; HL Capital Partners; Novak Brothers; Ash Creek Homes
+29,23,AL,Jefferson,Birmingham,no,3,3,0,0,3,0,0,0,"Mike McMullen & Associates; McGriff; Spain & Gillon,","Mike McMullen & Associates; McGriff; Spain & Gillon,"
+30,24,CA,Contra Costa,Other (CA),no,3,3,0,0,3,0,0,0,Lenox Homes; DeNova Home Inc; Trumark Homes,Lenox Homes; DeNova Home Inc; Trumark Homes
+31,25,CA,Santa Clara,Other (CA),no,3,3,2,0,3,0,0,0,Google; AlphaX RE Capital; Solomon Home Builders,Google; AlphaX RE Capital; Solomon Home Builders
+32,26,CO,Boulder,Denver,no,3,3,0,0,3,0,0,0,Zeal For Living; Boulder Creek Neighborhoods LLC; Trinity Family Builders,Zeal For Living; Boulder Creek Neighborhoods LLC; Trinity Family Builders
+33,43,FL,Lee,Southwest Florida,no,3,2,0,1,3,0,0,0,Christopher Alan Homes; Soltura Development Group,Christopher Alan Homes; Dalton Communities; Soltura Development Group
+34,29,GA,Hall,Atlanta,no,3,3,0,0,3,0,1,1,A&amp;R Communities; Cook Residential; WASATCH HOLDINGS LLC,A&amp;R Communities; Cook Residential; WASATCH HOLDINGS LLC
+35,30,IL,Cook,Other (IL),no,3,3,0,0,2,1,1,1,West Point Builders; William Ryan Homes; Core Spaces,West Point Builders; William Ryan Homes; Core Spaces
+36,31,IN,Hamilton,Indianapolis,no,3,3,0,0,3,0,1,0,Estridge Homes; Old Town Design Group; D.B. Klain Construction,Estridge Homes; Old Town Design Group; D.B. Klain Construction
+37,32,MO,Jackson,Other (MO),no,3,3,0,0,3,0,0,0,Ashlar Homes; Sallee Development; Clifton Homes,Ashlar Homes; Sallee Development; Clifton Homes
+38,34,OR,Deschutes,Other (OR),no,3,3,0,0,3,0,0,0,Pahlisch; Pahlisch Homes Inc; Hayden Homes,Pahlisch; Pahlisch Homes Inc; Hayden Homes
+39,59,SC,Greenville,Greenville-Spartanburg,no,3,2,1,1,3,0,1,1,National Land Realty; Kristopher Homes,National Land Realty; Fairview Custom Homes; Kristopher Homes
+40,35,TN,Montgomery,Other (TN),no,3,3,0,0,3,0,0,0,Rockwood Homes; Bill Mace Homes; Blick Home,Rockwood Homes; Bill Mace Homes; Blick Home
+41,36,TN,Rutherford,Nashville,no,3,3,0,0,3,0,0,0,Harpeth Valley Homes; Ole South; Harney Homes,Harpeth Valley Homes; Ole South; Harney Homes
+42,37,TN,Shelby,Other (TN),no,3,3,1,0,3,0,0,0,Memphis Investment Properties; ORCHARD GROVE HOLDINGS LLC DUPLEX SERIES; Sell Your House Fast,Memphis Investment Properties; ORCHARD GROVE HOLDINGS LLC DUPLEX SERIES; Sell Your House Fast
+43,38,TX,Bexar,San Antonio,no,3,3,0,0,2,1,3,3,Maymont Homes; Two Ten Communities; Rosehaven Homes,Maymont Homes; Two Ten Communities; Rosehaven Homes
+44,67,UT,Davis,Other (UT),no,3,2,0,1,3,0,0,0,J. Thomas Homes; Cole West,J. Thomas Homes; Cole West; Brighton Homes
+45,39,AL,Madison,Other (AL),no,2,2,0,0,2,0,1,1,Valor Communities; Mercedes Homes,Valor Communities; Mercedes Homes
+46,40,CA,Alameda,Other (CA),no,2,2,1,0,2,0,0,0,Roofstock; Ponderosa Homes,Roofstock; Ponderosa Homes
+47,74,CA,Riverside,Los Angeles,no,2,1,0,1,2,0,0,0,P Joseph Development,P Joseph Development; Family Development
+48,41,CT,New Haven,Other (CT),no,2,2,0,0,2,0,0,0,Kibur Properties; Hi-Key Home Buyers,Kibur Properties; Hi-Key Home Buyers
+49,42,FL,Collier,Southwest Florida,no,2,2,0,0,2,0,1,1,Stock Develepment; 16 CH LLC,Stock Develepment; 16 CH LLC
+50,44,FL,Manatee,Tampa,no,2,2,0,0,2,0,0,0,"Mize &amp; Sefair Development; Schroeder-Manatee Ranch, Inc.","Mize &amp; Sefair Development; Schroeder-Manatee Ranch, Inc."
+51,45,FL,Palm Beach,South Florida,no,2,2,1,0,2,0,0,0,Kenco Communities; Golden Lion Capital Investments,Kenco Communities; Golden Lion Capital Investments
+52,46,FL,Polk,Tampa,no,2,2,1,0,2,0,2,2,Holliman Capital; Highland Cassidy,Holliman Capital; Highland Cassidy
+53,87,GA,Cherokee,Atlanta,no,2,1,0,1,1,1,2,2,DGL,DGL; Smith Douglas Homes
+54,47,GA,Clarke,Other (GA),no,2,2,0,0,2,0,2,2,Cabot Creek Consulting; The BTR Group,Cabot Creek Consulting; The BTR Group
+55,94,ID,Ada,Boise,no,2,1,0,1,2,0,2,1,Tresidio Homes,Tresidio Homes; Brighton Communities
+56,98,IN,Lake,Other (IN),no,2,1,0,1,2,0,0,0,Olthof Homes,The Cape Companies; Olthof Homes
+57,99,IN,Madison,Other (IN),no,2,1,0,1,2,0,0,0,CREativefund,Hallmark Home Builders; CREativefund
+58,48,IN,Marion,Indianapolis,no,2,2,0,0,2,0,2,1,Onyx+East; Neu Real Estate Group,Onyx+East; Neu Real Estate Group
+59,49,MA,Suffolk,Other (MA),no,2,2,0,0,2,0,0,0,Berkshire Residential; Fidelity,Berkshire Residential; Fidelity
+60,50,MI,Oakland,Other (MI),no,2,2,1,0,2,0,0,0,S.R. Jacobson Development Corporation; Flagstar Bank,S.R. Jacobson Development Corporation; Flagstar Bank
+61,51,MN,Hennepin,Other (MN),no,2,2,0,0,2,0,0,0,Doran Companies; Ironwood Townhomes,Doran Companies; Ironwood Townhomes
+62,52,MO,Platte,Other (MO),no,2,2,0,0,2,0,0,0,PC HOMES LLC; 8 BALL REAL ESTATE LLC,PC HOMES LLC; 8 BALL REAL ESTATE LLC
+63,53,MO,St. Louis,Other (MO),no,2,2,1,0,2,0,0,0,McBride Builders; RJGJR 8 PROPERTIES LLC,McBride Builders; RJGJR 8 PROPERTIES LLC
+64,54,NC,Brunswick,Wilmington NC,no,2,2,0,0,2,0,0,0,Logan Developers Inc.; Logan Homes,Logan Developers Inc.; Logan Homes
+65,109,NC,Gaston,Charlotte,yes,2,1,1,1,2,0,3,2,GREEN CREEK PROPERTIES LLC,Brookline Homes; GREEN CREEK PROPERTIES LLC
+66,56,NY,Erie,Other (NY),no,2,2,0,0,1,1,1,1,"Harding Homes; Dasa Properties,","Harding Homes; Dasa Properties,"
+67,57,NY,Nassau,Other (NY),no,2,2,0,0,2,0,0,0,JK Equities; North American Development Group,JK Equities; North American Development Group
+68,119,OH,Franklin,Other (OH),no,2,1,0,1,2,0,1,1,Coastal Ridge Real Estate,Epcon Communities; Coastal Ridge Real Estate
+69,58,OH,Hamilton,Other (OH),no,2,2,0,0,2,0,0,0,"Schmidt Builders, LLC.; Cristo Homes","Schmidt Builders, LLC.; Cristo Homes"
+70,126,SC,Richland,Columbia SC,no,2,1,0,1,2,0,1,1,Harvey & Vallini,Mungo Homes; Harvey & Vallini
+71,60,SC,York,Charlotte,yes,2,2,0,0,2,0,0,0,LiveWell Homes; SPROUSE JOSEPH,LiveWell Homes; SPROUSE JOSEPH
+72,61,TN,Sumner,Nashville,no,2,2,0,0,2,0,0,0,Goodall Homes; Southeastern Building,Goodall Homes; Southeastern Building
+73,62,TN,Williamson,Nashville,no,2,2,0,0,2,0,0,0,Tennessee Valley Homes Inc; Ford Custom Classic Homes,Tennessee Valley Homes Inc; Ford Custom Classic Homes
+74,63,TX,Hays,Austin,no,2,2,0,0,2,0,0,0,Urban Range/Ranchland Homes; Iron Horse Residential,Urban Range/Ranchland Homes; Iron Horse Residential
+75,65,TX,Smith,Other (TX),no,2,2,0,0,2,0,0,0,Pratt Homes; Pratt Homes,Pratt Homes; Pratt Homes
+76,68,UT,Utah,Other (UT),no,2,2,0,0,2,0,0,0,Northpoint Asset Management; Hillwood Homes,Northpoint Asset Management; Hillwood Homes
+77,164,VA,Fairfax,Other (VA),no,2,0,0,2,2,0,0,0,,Stanley Martin; Ryan Homes
+78,69,AL,Lee,Other (AL),no,1,1,0,0,1,0,1,1,STONE MARTIN BUILDERS LLC,STONE MARTIN BUILDERS LLC
+79,70,AL,Shelby,Birmingham,no,1,1,0,0,1,0,1,1,Newcastle Homes,Newcastle Homes
+80,71,AL,Tuscaloosa,Other (AL),no,1,1,0,0,0,1,1,1,Parrish Building Company,Parrish Building Company
+81,72,AZ,Pima,Other (AZ),no,1,1,0,0,1,0,0,0,Fairfield Homes,Fairfield Homes
+82,73,AZ,Yavapai,Other (AZ),no,1,1,0,0,1,0,0,0,Huffman Group,Huffman Group
+83,75,CA,San Diego,Other (CA),no,1,1,0,0,1,0,0,0,McKellar McGowan,McKellar McGowan
+84,76,CA,San Francisco,Other (CA),no,1,1,0,0,1,0,0,0,"Salesforce, Inc.","Salesforce, Inc."
+85,77,CA,Sonoma,Other (CA),no,1,1,0,0,1,0,0,0,Christopherson Builders,Christopherson Builders
+86,147,CO,Arapahoe,Denver,no,1,0,0,1,1,0,0,0,,CENTURY COMMUNITIES
+87,148,CO,Douglas,Denver,no,1,0,0,1,1,0,1,0,,Watermark
+88,78,CO,El Paso,Denver,no,1,1,0,0,1,0,0,0,Goodwin Knight,Goodwin Knight
+89,79,CO,Jefferson,Denver,no,1,1,0,0,0,1,1,1,Stiles Development,Stiles Development
+90,149,CO,Larimer,Other (CO),no,1,0,0,1,1,0,0,0,,Landmark Homes
+91,80,DC,District of Columbia,Other (DC),no,1,1,0,0,1,0,0,0,Lock 7 Development,Lock 7 Development
+92,81,FL,Brevard,Other (FL),no,1,1,0,0,1,0,0,0,Holiday Builders,Holiday Builders
+93,82,FL,Charlotte,Southwest Florida,no,1,1,0,0,1,0,0,0,Explorer Homes,Explorer Homes
+94,150,FL,Escambia,Other (FL),no,1,0,0,1,1,0,0,0,,Adams Homes
+95,83,FL,Okaloosa,Other (FL),no,1,1,0,0,1,0,1,1,Tidwell Homes,Tidwell Homes
+96,151,FL,Pasco,Tampa,no,1,0,0,1,1,0,0,0,,D R Horton Homes
+97,84,FL,Sarasota,Tampa,no,1,1,0,0,1,0,1,1,Lee Wetherington Homes,Lee Wetherington Homes
+98,85,FL,Seminole,Orlando,no,1,1,0,0,1,0,0,0,Jordan Homes,Jordan Homes
+99,86,GA,Chatham,Savannah,no,1,1,0,0,1,0,1,1,Landmark 24 Homes,Landmark 24 Homes
+100,88,GA,Clayton,Atlanta,no,1,1,0,0,1,0,0,0,"Sunrise Builders, Inc.","Sunrise Builders, Inc."
+101,89,GA,Columbia,Other (GA),no,1,1,0,0,1,0,0,0,Next Chapter Neighborhoods LLC,Next Chapter Neighborhoods LLC
+102,90,GA,Fayette,Atlanta,no,1,1,0,0,1,0,0,0,DLS,DLS
+103,152,GA,Houston,Other (GA),no,1,0,0,1,0,1,2,1,,Peachtree Building Group
+104,91,GA,Oconee,Other (GA),no,1,1,0,0,1,0,0,0,My Home Communities (MHC),My Home Communities (MHC)
+105,92,GA,Union,Other (GA),no,1,1,0,0,1,0,0,0,Brown Haven Homes,Brown Haven Homes
+106,93,HI,Honolulu,Other (HI),no,1,1,0,0,1,0,0,0,Gentry Homes,Gentry Homes
+107,95,ID,Teton,Other (ID),no,1,1,0,0,0,1,1,1,New Peak Construction,New Peak Construction
+108,96,IL,Lake,Other (IL),no,1,1,0,0,1,0,0,0,Moda Homes,Moda Homes
+109,97,IN,Hancock,Indianapolis,no,1,1,0,0,1,0,0,0,BridgeNorth Homes,BridgeNorth Homes
+110,100,KS,Johnson,Other (KS),no,1,1,1,0,1,0,0,0,CMG Financial,CMG Financial
+111,153,LA,East Baton Rouge Parish,Other (LA),no,1,0,0,1,1,0,0,0,,DSLD Homes
+112,101,MA,Hampden,Other (MA),no,1,1,0,0,1,0,0,0,Trendsetter Homes,Trendsetter Homes
+113,102,MA,Norfolk,Other (MA),no,1,1,0,0,1,0,0,0,Waterstone Properties,Waterstone Properties
+114,154,MD,Anne Arundel,Other (MD),no,1,0,0,1,1,0,0,0,,Caruso Homes
+115,103,MD,Howard,Other (MD),no,1,1,0,0,1,0,0,0,Enterprise Community Partners,Enterprise Community Partners
+116,104,MI,Kent,Other (MI),no,1,1,0,0,1,0,0,0,Eastbrook Homes,Eastbrook Homes
+117,105,MI,Wayne,Other (MI),no,1,1,0,0,1,0,0,0,Marketplace Homes,Marketplace Homes
+118,106,MN,Anoka,Other (MN),no,1,1,0,0,1,0,0,0,Capstone Homes Inc,Capstone Homes Inc
+119,107,MO,Stone,Other (MO),no,1,1,0,0,1,0,0,0,Elevate Design + Build,Elevate Design + Build
+120,108,NC,Durham,Raleigh,yes,1,1,0,0,1,0,0,0,Acre Homes,Acre Homes
+121,110,NC,Iredell,Charlotte,yes,1,1,0,0,0,1,1,1,Widewaters,Widewaters
+122,155,NC,Johnston,Raleigh,yes,1,0,0,1,1,0,1,1,,RiverWild
+123,156,NC,Lincoln,Charlotte,yes,1,0,0,1,1,0,0,0,,Carolina Elite Builders
+124,111,NC,Rowan,Charlotte,yes,1,1,0,0,1,0,0,0,PCL & G LLC,PCL & G LLC
+125,157,NC,Union,Charlotte,yes,1,0,0,1,1,0,0,0,,True Homes
+126,112,NJ,Bergen,Other (NJ),no,1,1,0,0,1,0,0,0,Accolend,Accolend
+127,113,NJ,Essex,Other (NJ),no,1,1,1,0,1,0,0,0,Brick City Capital,Brick City Capital
+128,158,NJ,Monmouth,Other (NJ),no,1,0,0,1,1,0,0,0,,K. Hovnanian Homes
+129,159,NJ,Ocean,Other (NJ),no,1,0,0,1,1,0,0,0,,Traton Homes
+130,114,NM,Dona Ana,Other (NM),no,1,1,0,0,1,0,0,0,Hakes Brothers,Hakes Brothers
+131,115,NM,Sandoval,Other (NM),no,1,1,0,0,1,0,0,0,Amreston Homes,Amreston Homes
+132,160,NV,Clark,Other (NV),no,1,0,0,1,0,1,1,0,,BLUE HERON LLC
+133,116,NY,Ontario,Other (NY),no,1,1,0,0,1,0,0,0,Blueground,Blueground
+134,117,OH,Cuyahoga,Other (OH),no,1,1,0,0,1,0,0,0,Addison Properties,Addison Properties
+135,118,OH,Delaware,Other (OH),no,1,1,0,0,1,0,0,0,Cuby,Cuby
+136,120,OR,Jackson,Other (OR),no,1,1,0,0,1,0,0,0,Holt Homes,Holt Homes
+137,121,OR,Lane,Other (OR),no,1,1,1,0,1,0,0,0,Gorilla Capital,Gorilla Capital
+138,122,PA,Lehigh,Other (PA),no,1,1,0,0,1,0,0,0,Good Buy Properties USA,Good Buy Properties USA
+139,161,PA,Montgomery,Other (PA),no,1,0,0,1,1,0,0,0,,Toll Brothers
+140,123,SC,Dorchester,Charleston,no,1,1,0,0,1,0,0,0,GCI Homes Inc,GCI Homes Inc
+141,124,SC,Kershaw,Columbia SC,no,1,1,0,0,1,0,1,1,Executive Construction Homes,Executive Construction Homes
+142,125,SC,Lexington,Columbia SC,no,1,1,0,0,1,0,0,0,MCGUINN HOMES,MCGUINN HOMES
+143,127,SC,Spartanburg,Greenville-Spartanburg,no,1,1,0,0,1,0,1,1,VanRock Holdings,VanRock Holdings
+144,128,TN,Blount,Knoxville,no,1,1,0,0,1,0,1,1,HDI,HDI
+145,129,TN,Cheatham,Nashville,no,1,1,0,0,1,0,0,0,Regal Homes,Regal Homes
+146,130,TN,Hamilton,Other (TN),no,1,1,0,0,1,0,0,0,RP Homes,RP Homes
+147,131,TN,Wilson,Nashville,no,1,1,0,0,1,0,0,0,Blue Sky Builders LLC,Blue Sky Builders LLC
+148,132,TX,Bell,Other (TX),no,1,1,0,0,0,1,1,1,Flintrock Builders,Flintrock Builders
+149,133,TX,Brazoria,Houston,yes,1,1,0,0,1,0,0,0,"BALCARA GROUP, LLC","BALCARA GROUP, LLC"
+150,162,TX,Comal,San Antonio,no,1,0,0,1,1,0,0,0,,Brightland Homes
+151,134,TX,Denton,Dallas-Fort Worth,no,1,1,0,0,1,0,0,0,iList Tech,iList Tech
+152,163,TX,Ellis,Dallas-Fort Worth,no,1,0,0,1,1,0,0,0,,Value Builders
+153,135,TX,Fort Bend,Houston,yes,1,1,0,0,1,0,1,0,Ashton Gray Development,Ashton Gray Development
+154,136,TX,Lubbock,Other (TX),no,1,1,0,0,1,0,0,0,Betenbough Homes,Betenbough Homes
+155,137,TX,Matagorda,Other (TX),no,1,1,0,0,0,1,1,1,Fairland Frontier,Fairland Frontier
+156,138,TX,McLennan,Other (TX),no,1,1,0,0,1,0,0,0,Jim Bland Construction,Jim Bland Construction
+157,139,TX,Wise,Other (TX),no,1,1,0,0,1,0,0,0,Doug Parr Homes,Doug Parr Homes
+158,140,UT,Salt Lake,Other (UT),no,1,1,0,0,1,0,0,0,Mark 25 Homes,Mark 25 Homes
+159,141,VA,Chesterfield,Other (VA),no,1,1,0,0,1,0,0,0,Life Style Builders,Life Style Builders
+160,165,VA,Fredericksburg city,Other (VA),no,1,0,0,1,1,0,0,0,,Atlantic Builders
+161,142,VA,Virginia Beach city,Other (VA),no,1,1,0,0,1,0,0,0,Wakefield Residential,Wakefield Residential
+162,143,VT,Chittenden,Other (VT),no,1,1,0,0,1,0,0,0,Farrell Properties,Farrell Properties
+163,144,WA,King,Other (WA),no,1,1,1,0,1,0,0,0,EXP Realty,EXP Realty
+164,145,WA,Pierce,Other (WA),no,1,1,1,0,1,0,0,0,Builders Capital,Builders Capital
+165,146,WI,Milwaukee,Other (WI),no,1,1,0,0,1,0,0,0,SpotHopper,SpotHopper

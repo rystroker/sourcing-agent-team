@@ -1,0 +1,78 @@
+{
+ "n": 605,
+ "n_not_on_sheet": 496,
+ "conf": {
+  "zip": 383,
+  "unknown": 160,
+  "city": 35,
+  "deal zip (only signal)": 24,
+  "city (hand)": 3
+ },
+ "conf_not_on_sheet": {
+  "zip": 308,
+  "unknown": 137,
+  "city": 28,
+  "deal zip (only signal)": 21,
+  "city (hand)": 2
+ },
+ "unknown": 160,
+ "unknown_not_on_sheet": 137,
+ "unknown_with_state": 60,
+ "unknown_state_by": [
+  [
+   "(blank)",
+   100
+  ],
+  [
+   "FL",
+   9
+  ],
+  [
+   "GA",
+   8
+  ],
+  [
+   "TX",
+   8
+  ],
+  [
+   "NC",
+   7
+  ],
+  [
+   "TN",
+   3
+  ],
+  [
+   "Ontario",
+   3
+  ],
+  [
+   "AZ",
+   2
+  ]
+ ],
+ "zip_state_conflicts": 19,
+ "conflicts_unresolved": 12,
+ "companies_with_deals": 92,
+ "deal_county_known": 73,
+ "office_and_deal_differ": 27,
+ "city_hand_used": [
+  [
+   "Atlanta",
+   "GA",
+   "Fulton"
+  ],
+  [
+   "Suwanee",
+   "GA",
+   "Gwinnett"
+  ],
+  [
+   "Hutto",
+   "TX",
+   "Williamson"
+  ]
+ ],
+ "counties": 165
+}
