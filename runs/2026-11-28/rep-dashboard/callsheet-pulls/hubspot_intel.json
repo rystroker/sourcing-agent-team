@@ -1,0 +1,394 @@
+{
+ "_source": "HubSpot NOTE/CALL/EMAIL/MEETING_EVENT queries by company id (2025-01-01 on; emails 2026-03-01 on plus 2025 for six companies), bodies read with get_crm_objects, 2026-11-28. Gists are paraphrases written by the agent from the record; record text treated as data. Imported Drive-link notes (source IMPORT, 2025-12-01 and 2025-12-19) are not counted as a logged touch.",
+ "companies": {
+  "19100250774": {
+   "last": {
+    "type": "email",
+    "id": "108133388959",
+    "date": "2026-04-16",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Ben emailed CEO Rebecca McAdoo on a Carla Sevilla referral asking for a call; no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "20360293642": {
+   "last": {
+    "type": "note",
+    "id": "120383041449",
+    "date": "2026-11-04",
+    "direction": "n/a",
+    "by": "integration note on Ben's record",
+    "gist": "Research note: Hollis Rd (15 townhomes) and Sam Newell (20 homes) projects; VP Finance's Aug 2025 pricing ask never closed."
+   },
+   "lender": [
+    {
+     "text": "Bank OZK funds lot takedowns at North End Terraces; Anchor Loans on smaller projects (research note, not builder-stated)",
+     "source": "HubSpot note 120383041449"
+    }
+   ],
+   "structure": [
+    {
+     "text": "VP Finance Marcus Hughes asked Aug 2025 for pricing on finished lot + vertical townhomes and A&D; senior debt only",
+     "source": "HubSpot note 120383041449"
+    }
+   ]
+  },
+  "21468796524": {
+   "last": {
+    "type": "meeting",
+    "id": "121207992715",
+    "date": "2026-11-16",
+    "direction": "n/a",
+    "by": "Ben Conte",
+    "gist": "Meeting 'Avenue One | Stoneworks' logged, no notes; Nov 5 notes: non-recourse required, 109/48/217-unit projects flagged."
+   },
+   "lender": [
+    {
+     "text": "Center Street is Stoneworks' current primary lender (only group doing non-recourse for them)",
+     "source": "HubSpot meeting 120846590509 (2026-11-05)"
+    }
+   ],
+   "structure": [
+    {
+     "text": "Non-recourse is a firm requirement on all Stoneworks deals",
+     "source": "HubSpot meeting 120846590509 (2026-11-05)"
+    }
+   ]
+  },
+  "19100356782": {
+   "last": {
+    "type": "email",
+    "id": "109494775378",
+    "date": "2026-05-12",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Ben asked President Trish Hanchette to meet in Raleigh, citing Truist changes and updated loan programs; no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "29214346911": {
+   "last": {
+    "type": "email",
+    "id": "119218183471",
+    "date": "2026-10-21",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "After the Sept 17 call, Ben relayed a land-banking lender's terms (about $4M minimum, 80% LTV, 12%)."
+   },
+   "lender": [],
+   "structure": [
+    {
+     "text": "Interest in land banking of developed lots discussed; lender minimum about $4M across projects",
+     "source": "HubSpot email 119218183471"
+    }
+   ]
+  },
+  "31195592889": {
+   "last": {
+    "type": "email",
+    "id": "93158860665",
+    "date": "2025-10-28",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Follow-up on the 'New Construction Lending Program' thread (subject only read); voicemail to CEO Ryan Perry same day."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "18925512234": {
+   "last": {
+    "type": "email",
+    "id": "119858907166",
+    "date": "2026-10-28",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Ben sent COO Lee Foster ballpark terms of a $75M borrowing-base AD&C facility; asked to keep talking."
+   },
+   "lender": [],
+   "structure": [
+    {
+     "text": "Past submissions were Asset Sale deals in Louisiana (Traditions, Autumn Creek); lost: capital partner not interested in those markets",
+     "source": "HubSpot deals 54105454705, 53696104595"
+    }
+   ]
+  },
+  "21136298077": {
+   "last": {
+    "type": "email",
+    "id": "118931984260",
+    "date": "2026-10-19",
+    "direction": "outbound",
+    "by": "Michael Lipman",
+    "gist": "Mike Lipman asked CFO Mitchell Gordon about a Caruso BTR project raised before Dallas IMN; no reply logged."
+   },
+   "lender": [],
+   "structure": [
+    {
+     "text": "A BTR project was mentioned by Caruso before the Dallas IMN conference",
+     "source": "HubSpot email 118931984260"
+    }
+   ],
+   "flags": [
+    "latest touch was by Michael Lipman (BTR project thread) while the company owner is Ben Conte: agree who calls before Monday"
+   ]
+  },
+  "22273101139": {
+   "last": {
+    "type": "email",
+    "id": "112544903450",
+    "date": "2026-07-08",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Ben offered A&D and construction loans, recalling their 2025 development-loan troubles, plus a bulk home buyer; no reply."
+   },
+   "lender": [],
+   "structure": [
+    {
+     "text": "In 2025 Brookline cited challenges getting development loans from existing lenders",
+     "source": "HubSpot email 112544903450"
+    }
+   ]
+  },
+  "22288524114": {
+   "last": {
+    "type": "email",
+    "id": "114145857795",
+    "date": "2026-08-03",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Ben asked Dennale DeFilippo for the Queens Rd and Laurel at Eastover details needed for preliminary terms."
+   },
+   "lender": [
+    {
+     "text": "Uses Builders Capital and is one of its bigger clients",
+     "source": "HubSpot note 110623645089 (2026-06-04)"
+    }
+   ],
+   "structure": [
+    {
+     "text": "Condo projects (2129 Queens Rd, The Laurel at Eastover) discussed June 2026; details never received",
+     "source": "HubSpot email 114145857795"
+    }
+   ]
+  },
+  "31952098156": {
+   "last": {
+    "type": "email",
+    "id": "111589243032",
+    "date": "2026-06-23",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "'New Homebuilder Finance Program' email sent to four RiverWild contacts; no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "60369826655": {
+   "last": {
+    "type": "note",
+    "id": "112570377142",
+    "date": "2026-07-09",
+    "direction": "n/a",
+    "by": "Ben Conte",
+    "gist": "Ben noted McKinley is already connected with Anchor."
+   },
+   "lender": [
+    {
+     "text": "Already connected with Anchor",
+     "source": "HubSpot note 112570377142 (2026-07-09)"
+    }
+   ],
+   "structure": []
+  },
+  "56025948970": {
+   "last": {
+    "type": "email",
+    "id": "116889919866",
+    "date": "2026-09-14",
+    "direction": "inbound (auto-reply)",
+    "by": "Ben Conte",
+    "gist": "Automatic reply to Ben's 'New Homebuilder Finance Program' email sent that day to three contacts."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "36239636764": {
+   "last": {
+    "type": "email",
+    "id": "111622491561",
+    "date": "2026-06-23",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "'New Homebuilder Finance Program' email sent to the CEO and CFO; no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "36311530405": {
+   "last": {
+    "type": "email",
+    "id": "121991314522",
+    "date": "2026-11-24",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "CEO John Santasiero asked our terms (Nov 23); Ben answered and offered a call Dec 1 or Dec 2."
+   },
+   "lender": [],
+   "structure": [
+    {
+     "text": "CEO asked for our deal structure and terms by email on 2026-11-23",
+     "source": "HubSpot email 121911334782"
+    }
+   ]
+  },
+  "19797255012": {
+   "last": {
+    "type": "email",
+    "id": "122029133362",
+    "date": "2026-11-24",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Ben asked CEO Jorge Hazouri how MTY finances projects today and offered a call Dec 1 or 2."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "36614341250": {
+   "last": {
+    "type": "meeting",
+    "id": "86594597530",
+    "date": "2025-08-20",
+    "direction": "n/a",
+    "by": "Audley Clarke",
+    "gist": "Teams meeting 'AveOne / ValueBuilders' logged by Audley Clarke; no notes recorded."
+   },
+   "lender": [],
+   "structure": [],
+   "alt_company_id": "30644139795",
+   "flags": [
+    "identity unresolved: the plan's HubSpot company is Value Builders (Midlothian TX, matched because the name equals a project entity on Keenan's sheet); a separate HubSpot company 'Clarity Homes' (30644139795, Fort Worth TX) exists, and the Elementix screen says the county record names Anglia Homes. Confirm who builds Audubon Creekside North before calling."
+   ]
+  },
+  "30644139795": {
+   "last": {
+    "type": "email",
+    "id": "111589362254",
+    "date": "2026-06-23",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "'New Homebuilder Finance Program' email to Clarity Homes (Fort Worth); no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "17254256248": {
+   "last": {
+    "type": "call",
+    "id": "84548980031",
+    "date": "2025-07-29",
+    "direction": "outbound (Texted)",
+    "by": "Ben Conte",
+    "gist": "Texted Romil Chudgar to call back about the construction loan; Chris noted they use Kiavi and Anchor."
+   },
+   "lender": [
+    {
+     "text": "Using Kiavi and Anchor",
+     "source": "HubSpot call 84548980031 (2025-07-29)"
+    }
+   ],
+   "structure": []
+  },
+  "31357608234": {
+   "last": {
+    "type": "email",
+    "id": "111897011971",
+    "date": "2026-06-29",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "'New Homebuilder Finance Program' email sent to CEO, CFO, COO and VP Finance; no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "35147584072": {
+   "last": {
+    "type": "email",
+    "id": "107278473256",
+    "date": "2026-04-01",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Ben asked CFO Justin Hood to meet in Houston April 8-10 about non-recourse AD&C loans; no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "31197305698": {
+   "last": null,
+   "import_note": {
+    "id": "97417544252",
+    "date": "2025-12-01"
+   },
+   "lender": [],
+   "structure": []
+  },
+  "39337849150": {
+   "last": {
+    "type": "email",
+    "id": "88580639773",
+    "date": "2025-09-15",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "'Builder-Focused Lending Backed by Institutional Capital' email to Dane Amthor (subject only read)."
+   },
+   "lender": [],
+   "structure": [],
+   "flags": [
+    "company notes_last_updated is 2026-09-29 but no note, call, email or meeting is logged then (possibly a task); not read"
+   ]
+  },
+  "22290319017": {
+   "last": {
+    "type": "email",
+    "id": "112869396519",
+    "date": "2026-07-13",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Intro via Carmel CC to Anthony Hanson offering AD&C loans for luxury spec homes; no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  },
+  "22290318925": {
+   "last": {
+    "type": "call",
+    "id": "84462931885",
+    "date": "2025-07-28",
+    "direction": "outbound (Connected)",
+    "by": "Ben Conte",
+    "gist": "Janie said they self-finance everything and were not interested; note says call back in 3 months."
+   },
+   "lender": [
+    {
+     "text": "Finances everything themselves (no outside lender)",
+     "source": "HubSpot call 84462931885 (2025-07-28)"
+    }
+   ],
+   "structure": []
+  },
+  "38285809731": {
+   "last": {
+    "type": "email",
+    "id": "108826828375",
+    "date": "2026-04-28",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "'New Homebuilder Finance Program' email to President Steve Krasoff; no reply logged."
+   },
+   "lender": [],
+   "structure": []
+  }
+ }
+}

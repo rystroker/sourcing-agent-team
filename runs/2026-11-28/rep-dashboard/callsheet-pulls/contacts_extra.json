@@ -1,0 +1,5 @@
+{"_source": "HubSpot search_crm_objects CONTACT associated with company 30644139795 (Clarity Homes), pulled 2026-11-28", "results": [
+{"id": 150299157784, "company_id": "30644139795", "properties": {"firstname": "Leslie", "lastname": "Bannister", "jobtitle": "Partner", "phone": "+1 817-271-1070", "email": "leslie@clarityhomes.com", "notes_last_contacted": "2026-06-23T18:11:21.976Z", "lifecyclestage": "1191618385"}},
+{"id": 121703084569, "company_id": "30644139795", "properties": {"firstname": "Bleu", "lastname": "", "jobtitle": "/Builder", "phone": "+1 817-569-8448", "email": "bleu@clarityhomes.com", "notes_last_contacted": "2025-08-05T18:33:07.571Z", "lifecyclestage": "1191618385"}},
+{"id": 121711790088, "company_id": "30644139795", "properties": {"firstname": "Karsten", "lastname": "Landers", "jobtitle": "/Design Manager", "phone": "+1 817-569-8448", "email": "karsten@clarityhomes.com", "lifecyclestage": "lead"}}
+]}

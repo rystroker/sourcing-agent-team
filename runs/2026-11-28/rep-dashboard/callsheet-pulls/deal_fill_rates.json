@@ -1,0 +1,48 @@
+{
+ "_source": "HubSpot query_crm_data, DEAL WHERE pipeline='791216433' AND createdate>='2026-01-01', one COUNT per property (IS NOT NULL), 2026-11-28",
+ "total": 127,
+ "by_stage_now": {
+  "New Submission": 3,
+  "Capital Review": 2,
+  "LOI Issued": 3,
+  "Document Gathering": 1,
+  "Underwriting": 1,
+  "Clear to Close": 3,
+  "Funded - Active": 1,
+  "Funded - Closed": 22,
+  "Lost/Dead": 72,
+  "HOLD": 19
+ },
+ "filled": {
+  "product_name": 126,
+  "market": 125,
+  "number_of_units": 121,
+  "num_associated_contacts>0": 108,
+  "property_type": 114,
+  "collateral_type": 112,
+  "requested_loan_amount": 111,
+  "zip_code": 109,
+  "recourse": 103,
+  "state": 99,
+  "city": 97,
+  "street": 77,
+  "arv": 36,
+  "number_of_lots": 35,
+  "total_cost": 30,
+  "requested_close_date": 21,
+  "description": 10
+ },
+ "product_name_values": {
+  "Construction Loan": 47,
+  "Asset Sale": 30,
+  "Acquisition, Development, and Construction Loan (AD&C)": 13,
+  "Land Development Loan (A&D)": 11,
+  "DSCR Term Loan": 8,
+  "Borrowing Base": 7,
+  "Bridge Loan": 5,
+  "JV/Pref Equity": 4,
+  "Equity Acquisitions": 1,
+  "Fix and Flip": 1,
+  "not set": 1
+ }
+}
