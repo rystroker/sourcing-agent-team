@@ -120,11 +120,12 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   public record), *unverified* (inferred).
 - **Buy box project:** 10 to 70 lots, on a recorded plat or filed plan, no homes started.
   *Open:* the Ellington Builder Buy Box artifact says 10 to 75; Ryan to settle.
-- **Known builder, new filing (Ryan's final rule, 2026-11-27):** a builder at Engaged or
-  later, or with an open builder deal, is ranked like any other by the urgency-first score
-  (relationship is a 0.10 component) and flagged "known builder: <stage>", plus "lost a
-  deal before" when the disposition says so. Never dropped, never promoted above a newer
-  filing. Earlier "to the top" wording is superseded.
+- **Warm builders first (Ryan, 2026-11-28; supersedes the 2026-11-27 "known builder" rule):** "Warm
+  Engagement is then the Primary focus for the reps, combined with the Rough. In fact, the GTM Strategist
+  should prioritize warm engagement, when there are projects that may need capital." A warm builder (engaged
+  before: a reply or meeting, any builder deal, or lifecycle Engaged or later) with a project that may need
+  capital is worked ahead of the Rough. Rep dashboards show two buckets: Warm (relationships with projects worth
+  calling about), then the Rough (prospects). Ranking inside the Warm bucket uses the same urgency score.
 - **Project submission and Deal (Ryan, 2026-11-28):** a *Project submission* is a Builder Deal
   Pipeline record entering New Submission; it is a *Project* in Capital Review. It becomes a
   *Deal* only when a capital partner (a lender or Avenue One's own origination capital) issues
