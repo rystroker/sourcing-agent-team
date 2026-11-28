@@ -77,3 +77,10 @@ ryan-principles.md). For TASKS.md (the reset item says "His 87 engaged builders 
 the pool" and "name who takes Chris's engaged builders"): replace with "his never-engaged builders go to a blank owner; his engaged
 builders are reviewed in the cleanup". Open, not covered by his words: his never-engaged builders that have a deal, and the
 StanleyMartin_Darlington_ATL deal owner. Ron's list lines 11 to 15 are updated; the cleanup-plan session was told directly.
+
+## From the Strategist session (2026-11-28): a builder with a deal has engaged
+Ryan: "It doesn't make sense that never-engaged builders have a deal" (entry in ryan-principles.md). For the cleanup and TASKS.md:
+engaged = a logged reply or meeting, OR any Builder Deal Pipeline deal, OR lifecycle 4 - Engaged or later; only builders with none of
+the three go to a blank owner. Finding behind it: 28 of Christopher Hubler's 39 deal builders have no reply or meeting logged in the
+Homebuilder-tagged activity pulls (6 with funded deals). Part of that may be companies not tagged Homebuilder, which those pulls skip;
+the rest is unlogged contact. The Scoreboard's newly-engaged count is unchanged (first reply or meeting).

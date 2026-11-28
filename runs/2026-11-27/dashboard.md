@@ -90,6 +90,8 @@ Added 2026-11-28 after the follow-up validation Ryan asked for (`outreach-benchm
 
 **Evidence.** HubSpot: above. For: Forrester Consulting for Gong (2025), 62% of 213 sales leaders report at least one CRM data challenge (stale, distorted, limited data) (https://www.gong.io/press/revenue-intelligence-drives-better-business-results-finds-new-research-study); vendor-commissioned, weak. Against: Salesforce State of Sales 2023, reps spend about 28% of the week selling, the rest on deal management and data entry (https://www.salesforce.com/news/stories/sales-research-2023/); logging must cost under a minute a call or it will not happen. **Refuted (shadow): 2 of 2, "shadow: would be held"** (`refutations.csv`, E; the supporting source is thin, which the question treats as refuted).
 
+**Added 2026-11-28.** Of Christopher Hubler's 39 builders with a Builder Deal Pipeline deal, 28 have no reply or meeting logged in the Homebuilder-tagged activity pulls, 6 of them with a funded deal (local exports `data/hubspot/*-2026-11-27.csv` against `scoreboard-raw/engagement/`). Contact that leads to a deal is happening off the record.
+
 **Dry run.** Not a ranking rule. Eval: not labeled yet.
 
 **What would change my mind.** If after two weeks the reps log calls but the Connected disposition is under 5% of them, the problem is contact data, not logging, and Skip Tracing (on hold) becomes the row.
