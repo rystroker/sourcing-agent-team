@@ -29,7 +29,7 @@ HOLIDAYS = {date(2026, 11, 26): "Thanksgiving", date(2026, 12, 25): "Christmas",
 TARGETS = {
     "approved": False,
     "text": "target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)",
-    "per_day_recommended": 8, "cadence_touches": 6, "cadence_calls": 3, "cadence_business_days": 15,   # Ryan 2026-11-28, Option A (was 4 / 2 / 10)
+    "per_day_recommended": 8, "cadence_touches": 6, "cadence_calls": 3, "cadence_business_days": 15, "reply_window_business_days": 5,   # Ryan 2026-11-28, Option A (was 4 / 2 / 10)
    
     "capital_review_month": None,
     "project_submissions_month_per_rep": 10,   # approved by Ryan 2026-11-28 (CLAUDE.md Open items)
@@ -306,7 +306,7 @@ def split_test(root, raw, today, arms_glob=None):
         return any(c in k for c in CONNECTED) or "Connected" in k or "Verified Contact" in k
 
     arms = {a: {"builders": 0, "touches": 0, "emails_sent": 0, "calls_logged": 0, "calls_spoken": 0, "replied": 0, "met": 0,
-                "replied_or_met": 0, "submitted": 0, "loop_complete": 0, "window_open": 0} for a in ("loop", "control")}
+                "replied_or_met": 0, "submitted": 0, "loop_complete": 0, "window_open": 0, "in_reply_window": 0} for a in ("loop", "control")}
     for cid, b in builders.items():
         a = arms[b["arm"]]
         d0 = b["assigned"]
@@ -330,6 +330,8 @@ def split_test(root, raw, today, arms_glob=None):
             a["loop_complete"] += 1
         if end10 >= today:
             a["window_open"] += 1
+        elif add_business_days(end10, TARGETS["reply_window_business_days"]) >= today:
+            a["in_reply_window"] += 1   # touches done, days 16-20: a reply still counts (Ryan 2026-11-28)
     n_loop, n_ctl = arms["loop"]["builders"], arms["control"]["builders"]
     comparison = None
     note = f"too early to compare: loop {n_loop}, control {n_ctl} builders; needs {ARM_MIN_PER_ARM} in each arm"
