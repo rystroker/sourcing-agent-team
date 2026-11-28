@@ -17,6 +17,7 @@
   - An open deal does not keep a builder with its rep: the 11 deals with no connection in 90 days are treated as not live until decided or closed (next item).
   - Open deals checked 2026-11-27: 9 builders have an open deal and no connection in 90 days; 7 are parked on HOLD, Itani's contact is all with the lender, Stanley Martin is funded and was Chris's, and Stiles and Skanda have no contact logged at all. Detail in the keep list.
   - Still to do: pick the reset date; name who takes Chris's engaged builders; Ron needs a bulk method for about 1,900 owner changes.
+  - Plan written 2026-11-28 by the Strategist thread: `runs/2026-11-28/cleanup-plan.md` and the draft change list for Ron `runs/2026-11-28/cleanup-ron-list.csv` (1,949 rows: 39 keep, 1,821 return to the pool, 89 for Chris's relationships; nothing applied). Waiting on Ryan: the go date (recommended Monday 2026-11-30 snapshot and announcement, applied Tuesday 2026-12-01), then who takes Chris's 89 (suggested Ben 37, Mike 52) and what owner returned builders get (recommended blank).
   - This comes first: no prospects are dealt to any rep, and the cadence split test cannot start, until the cleanup is done and the Strategist has determined the loop size and approved the allocation, via Ryan (Ryan, 2026-11-28). The 2026-11-29 start is therefore not possible.
   - Detail: `runs/2026-11-27/builder-assignment-strategy.md`
 
