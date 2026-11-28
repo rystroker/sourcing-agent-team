@@ -9,7 +9,7 @@ Confirmed 2026-11-27. Raw results are saved as TSV in `runs/<date>/scoreboard-ra
 
 Placeholders: `{REP}` = `81820750` (Michael Lipman) or `404745642` (Ben Conte);
 `{WSTART}` = Monday 8 full weeks before this week (2026-09-28 for the 2026-11-27 run);
-`{CSTART}` = Monday of last week, the start of the 10-business-day cadence window (2026-11-16 for 2026-11-27; a holiday inside it is not subtracted).
+`{CSTART}` = Monday two weeks back, the start of the cadence window for the Option A loop of 15 business days (Ryan, 2026-11-28; 2026-11-16 for a run on 2026-11-30; a holiday inside it is not subtracted). Before 2026-11-28 it was Monday of last week (10 business days).
 
 ## What HubSpot actually has (confirmed 2026-11-27)
 
@@ -216,7 +216,7 @@ GROUP BY COMPANY.hs_object_id, COMPANY.name
 (`V5`: same on `CALL` with `hs_call_direction = 'OUTBOUND'`.) Run a positive control with one id known to have a
 touch; the `IN` filter works on associated ids (confirmed 2026-11-27). Empty means none of the candidates had an earlier touch.
 
-### Cadence window (10 business days)
+### Cadence window (15 business days, Option A)
 
 **K1: outbound emails, one row per email per company, since `{CSTART}`**
 ```sql

@@ -369,7 +369,7 @@ def main():
     out_path = a.out or os.path.join(run, "scoreboard-data.json")
     P = periods(today)
     wstart = monday(today) - timedelta(days=56)           # 8 full weeks before this week
-    cstart = monday(today) - timedelta(days=7)            # Monday of last week: 10 business days when no holiday falls in it (Thanksgiving is not subtracted)
+    cstart = monday(today) - timedelta(days=14)           # Monday two weeks back: up to 15 business days, the Option A loop (Ryan 2026-11-28); a holiday is not subtracted
     gaps, qrefs = [], {}
 
     def ref(metric, qids):

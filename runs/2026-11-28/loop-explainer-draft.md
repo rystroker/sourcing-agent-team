@@ -1,6 +1,6 @@
 # The Loop: how we work builders, starting Monday
 
-DRAFT for Ryan. Two things still need his yes: call logging (every call logged with a disposition) and the optional call-note line. Updated 2026-11-28 for Loop Option A. Content only; the designed page is built after Ryan approves.
+DRAFT for Ryan. One thing still needs his yes: call logging (every call logged with a disposition). Call-note questions approved 2026-11-28. Updated 2026-11-28 for Loop Option A. Content only; the designed page is built after Ryan approves.
 Sources: dashboard rows B, B2, E (runs/2026-11-27/dashboard.md); ryan-principles.md 2026-11-28; reply-rate-by-touches.md.
 
 **In one line:** every builder you're dealt gets worked to a finish in 15 business days (3 weeks), and every touch gets logged.
@@ -45,8 +45,10 @@ Your HubSpot task queue tells you who to call or email each day.
 - That 40% may be luck of who got followed up. The Loop vs Control split tells us for real.
 
 
-## After a connected call (optional, Ryan to decide)
+## After a connected call
 Three questions in the HubSpot call note:
-- Where is the project now?
-- Is the money for this project arranged, and what kind?
-- When do they need it, and how much?
+- Where is [project] today? We saw [plan filed / plat recorded] on [date]. Are the roads and utilities in yet, and when do you start homes?
+- Who funds the land work and the homes today, and what's not working with them?
+- How many homes do you want to start in the next 12 months, and what's holding you back?
+
+Then tick one: needs capital / has a lender / timing off / wrong person / dead.
