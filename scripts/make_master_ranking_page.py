@@ -50,7 +50,8 @@ def num(s):
 def land_type_fn():
     """County land-use code to a plain type. Only codes whose own text says what they are are translated
     (reference/land-use-types.csv); every other code is "Unknown" until Keenan confirms it."""
-    rules = rd(os.path.join(ROOT, "reference", "land-use-types.csv"))
+    # codes that spell out their meaning, then codes defined by the county's own published list (each with its source)
+    rules = rd(os.path.join(ROOT, "reference", "land-use-types.csv")) + rd(os.path.join(ROOT, "reference", "land-use-types-additions.csv"))
     def f(county, code):
         code = (code or "").strip()
         if not code:
