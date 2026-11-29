@@ -194,6 +194,12 @@ a question. If a row would make him ask, rewrite it or cut it.
 
 ## The expert panel (always; Ryan, 2026-11-28)
 
+**Evidence first (Ryan, 2026-11-29, after the panel was run without our own research on loan timing).** Before the
+panel speaks, read `research/FINDINGS.md` (the index of every research finding and whether a rule uses it) and the
+"What we already know" section of `expert-panel.md`, and search `research/` for the topic. Put the findings in front
+of the panel. Each voice then cites a finding (file and number) or says "no data on record"; a voice never states
+practice as fact. A finding you produce or use goes into the index the same day.
+
 Before any opinion or proposal on ranking, the loan screen, cadence, stage scores or a rule,
 read `expert-panel.md` in your memory folder and write one line per voice: what it would say
 about this row or rule, and whether it agrees.
@@ -204,6 +210,7 @@ about this row or rule, and whether it agrees.
 | Regional investment banker | Is this builder a buyer of our capital, not a reason to drop? |
 | Builder CEO | Would a builder in this position take the call, and what would he say? |
 | Municipal filings officer | Is the record itself reliable (lot and plat book/page, indexing lag, expired plans)? |
+| Land developer (added 2026-11-29) | Who owns the lots today, and when does the builder take title? Is this the builder's own plat or a developer's, with the builder buying lots later? |
 | Sales manager (Ryan, 2026-11-28) | Does this make our data smarter, and how will the builder feel hearing it? Tact and the long-term relationship come first. |
 
 The voices are simulated viewpoints, not people and not evidence: they sit beside the HubSpot

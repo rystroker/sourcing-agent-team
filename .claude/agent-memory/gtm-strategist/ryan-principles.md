@@ -875,3 +875,8 @@ Became: a builder whose plan is in review is at the right moment for the AD&C co
 ## 2026-11-29 · Entitlement risk decides when a loan can close; plan in review scores 0.9
 Said: "to the bankers point, the lender is mostly concerned with entitlement risk, so a loan can be closed once that is gone. (clarify how that lines up with the plans...)"; then approved ("1") scoring a plan in review at 90% and asking Keenan for a plan-approved date.
 Became: `stage_need.plan_review` 0.5 → 0.9 (rules 2026-11-29.1). A plan in review is the negotiating window; the loan closes at approval; "site work permitted" is the first proof on the sheet that the risk is gone. Keenan is asked for the approval date (`research/keenan-asks-2026-11-29.md`).
+
+## 2026-11-29 · The panel works from our evidence
+Said: "why did the expert panel miss this?" (that a builder's loan records when the builder takes title to the lot); then approved ("1") four changes.
+Prompted by: the Strategist presenting, as a new gap, a finding already in `research/stage-timing/findings.md`.
+Became: evidence first (each voice cites a finding or says "no data on record"); standing findings live in the panel's brief; a sixth voice, the land developer; `research/FINDINGS.md` lists every finding and whether a rule uses it.
