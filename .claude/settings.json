@@ -1,5 +1,81 @@
 {
+  "permissions": {
+    "deny": [
+      "mcp__Gmail__send_message",
+      "mcp__Gmail__reply",
+      "mcp__Gmail__forward",
+      "mcp__Gmail__trash_message",
+      "mcp__Gmail__trash_thread",
+      "mcp__Gmail__mark_message_spam",
+      "mcp__Gmail__mark_thread_spam",
+      "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__send_message",
+      "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__reply",
+      "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__forward",
+      "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__trash_message",
+      "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__trash_thread",
+      "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__mark_message_spam",
+      "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__mark_thread_spam",
+      "mcp__HubSpot__manage_crm_objects",
+      "mcp__HubSpot__manage_marketing_email",
+      "mcp__HubSpot__manage_landing_page",
+      "mcp__HubSpot__manage_blog_post",
+      "mcp__HubSpot__manage_website_page",
+      "mcp__HubSpot__manage_social_posts",
+      "mcp__HubSpot__manage_campaign_objects",
+      "mcp__HubSpot__manage_segment",
+      "mcp__HubSpot__manage_saved_reports",
+      "mcp__HubSpot__manage_aeo_prompts",
+      "mcp__HubSpot__manage_aeo_recommendations",
+      "mcp__HubSpot__manage_onboarding",
+      "mcp__HubSpot__import-claude-design-from-url",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_crm_objects",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_marketing_email",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_landing_page",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_blog_post",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_website_page",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_social_posts",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_campaign_objects",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_segment",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_saved_reports",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_aeo_prompts",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_aeo_recommendations",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__manage_onboarding",
+      "mcp__45c57313-754c-4932-8827-be49a084e80e__import-claude-design-from-url",
+      "mcp__Google_Sheets__update_values",
+      "mcp__Google_Sheets__append_values",
+      "mcp__Google_Sheets__batch_clear_values",
+      "mcp__Google_Sheets__update_formulas",
+      "mcp__Google_Sheets__update_spreadsheet",
+      "mcp__Google_Sheets__insert_dimension",
+      "mcp__Google_Sheets__copy_sheet_to_another_spreadsheet",
+      "mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__update_values",
+      "mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__append_values",
+      "mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__batch_clear_values",
+      "mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__update_formulas",
+      "mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__update_spreadsheet",
+      "mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__insert_dimension",
+      "mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__copy_sheet_to_another_spreadsheet",
+      "mcp__Google_Drive__update_file",
+      "mcp__Google_Drive__trash_file",
+      "mcp__Google_Drive__share_file",
+      "mcp__6aa9423a-9399-4a62-9913-5ca796dbcd80__update_file",
+      "mcp__6aa9423a-9399-4a62-9913-5ca796dbcd80__trash_file",
+      "mcp__6aa9423a-9399-4a62-9913-5ca796dbcd80__share_file"
+    ]
+  },
   "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*|Agent|Task|Workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR/scripts/tool_guard.py\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [

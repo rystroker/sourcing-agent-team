@@ -64,6 +64,14 @@ and escalation from the other agents comes through it. Slash commands:
    mention). Ryan, 2026-11-28: "Yes let the system write sequences for each individual user." Ron
    approves the permissions. Every other HubSpot change becomes one line for Ron Kolias: builder,
    what to change, why. Until Ron's permissions are in place, nothing is written.
+   **Rules 1 and 2 are enforced, not only written (Ryan, 2026-11-29, "Do all 3"):**
+   `.claude/settings.json` denies Gmail send / reply / forward / trash, every HubSpot write tool,
+   Sheets writes and Drive update / trash / share, for both connector prefixes; Claude Code
+   enforces deny rules in every permission mode, the unattended cloud run included.
+   `scripts/tool_guard.py` (a PreToolUse hook) blocks the same tools under any connector prefix.
+   The policy is data in `.claude/guardrails.json`; after editing it or settings.json, run
+   `python3 -I scripts/tool_guard.py --check` and `--test`. When Ron approves the Loop sequence
+   writes, narrow the HubSpot list there to exactly what he approved.
 3. **Mortgage data has two uses, and only two (Ryan, 2026-11-27):** (a) `p_financed`, the
    graded probability that a project is already financed, from the three-part Elementix
    screen (entity, site box, related LLCs); it can only lower or drop a row (a site-tied loan
@@ -256,7 +264,10 @@ column for where you are running (a cloud run's working folder is
 HubSpot: call `tool_guidance` before the first `query_crm_data`. Gmail: drafts only
 (`create_draft`, `update_draft`, `list_drafts`).
 
-If a prefix stops resolving, the connector was reconnected; update this table.
+If a prefix stops resolving, the connector was reconnected; update this table, `known_prefixes`
+in `.claude/guardrails.json`, the deny list in `.claude/settings.json` and the `tools:` lists in
+`.claude/agents/*.md`, then run `python3 -I scripts/tool_guard.py --check`. (The hook still blocks
+the write tools under a new prefix; the agents' tool lists would silently lose the connector.)
 The `plugin:small-business:hubspot` server fails to connect; use the HubSpot prefix above.
 
 ## Where outputs go
@@ -392,7 +403,7 @@ Ryan's rule: **Fable only for strategic decisioning; every other job uses a smal
 | Job | Model | Why |
 |---|---|---|
 | GTM Strategist: priorities, conversion read, dashboard ranking, Ryan's note | `fable` | strategic judgment |
-| Skip Tracing, Outreach Prep, Scoreboard | `sonnet` | writing and tool-heavy work |
+| Builder Prioritization, Skip Tracing, Outreach Prep, Scoreboard, User Experience Lead | `sonnet` | writing and tool-heavy work (Builder Prioritization pinned 2026-11-29; it was `inherit`, so it ran on the session's model, Fable in the cloud run) |
 | Typed judgment calls (see below) | Jev via `lib/jev_decide.py`; `haiku` fallback | cheapest, calibrated, typed |
 | Formatting, merging, refutation research | `haiku`, low effort | mechanical |
 | Routine filtering, diffs, caps, counts | Python scripts, no model | deterministic and free |
@@ -422,8 +433,14 @@ Five levers keep cost down, in order of impact:
    memory holds what was found, dropped and dead.
 4. **Small contexts.** Agents return short structured results, not file dumps; Elementix
    calls use `scope='count'` first; HubSpot is one query per metric, never per record.
-5. **A ceiling and a meter.** The daily workflow has a token budget and writes
-   `runs/<date>/usage.md` per agent.
+5. **A ceiling and a meter (2026-11-29).** Meter: `scripts/session_usage.py` reads the session's
+   own transcript and counts every agent, the Strategist included; `strategist_usage.py` adds it
+   to `runs/<date>/usage.md`. "Fresh tokens" = input + cache-creation + output (cache reads shown
+   apart); it matched a subagent's reported count within 3%. Ceiling: in the unattended cloud run,
+   once the session passes 5M fresh tokens, `scripts/tool_guard.py` refuses new subagents and
+   workflows, and the Strategist finishes with what it has and flags it. 5M was set before any full
+   run was metered; on 2026-12-04, after five metered runs, reset it to 1.5x the largest (Ryan
+   decides). Each specialist has a `maxTurns` cap and a `tools:` allowlist in its agent file.
 
 Every rule or wording change is scored against the labeled set in `evals/` before it goes
 live, and logged in `rules/CHANGELOG.md` with the score before and after.
@@ -437,12 +454,15 @@ reference/                    sheet columns, HubSpot ids, decision thresholds
 .claude/agent-memory/gtm-strategist/ryan-principles.md   Ryan's dated ranking principles; the Strategist's inherited judgment
 .claude/skills/               slash commands
 .claude/workflows/daily.js    the morning run as a deterministic workflow script
+.claude/guardrails.json       blocked connector tools and the run's token ceiling, as data
+.claude/settings.json         deny list (from guardrails.json), the tool_guard hook, the git sync hook
 schemas/decisions.json        the typed judgment calls
 rules/prioritization.json     ranking rules as data; CHANGELOG.md beside it
 rules/decisions.json          every typed decision's gate and mode (live / shadow)
 lib/jev_decide.py             the Jev client: doctor, decide, batch, per-kind logs
 scripts/                      prioritize.py, match_hubspot.py, contacts_input.py, hooks.py,
-                              refute.py, merge_decisions.py, eval.py, eval_decisions.py
+                              refute.py, merge_decisions.py, eval.py, eval_decisions.py,
+                              tool_guard.py (the hook), session_usage.py (the meter)
                               (python3 -I, stdlib only)
 evals/                        Ryan's labeled rows and the scores; one label file per Jev kind
 data/                         dated sheet snapshots, decisions cache (not committed)

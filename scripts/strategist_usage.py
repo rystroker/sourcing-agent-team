@@ -16,6 +16,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--tokens", default="")
+    ap.add_argument("--transcript", default="", help="session transcript for the meter; default: this session")
     a = ap.parse_args()
     run = os.path.join(ROOT, "runs", a.date)
     tp = a.tokens or os.path.join(run, "usage-tokens.json")
@@ -32,6 +33,20 @@ def main():
     L += [f"| **metered total** | | **{total:,}** | sum of metered rows only |", ""]
     for n in t.get("notes", []):
         L.append(f"- {n}")
+    L += [""]
+    # Session meter: every agent in this session, the Strategist included, from the transcript.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import session_usage
+        m = session_usage.meter(a.transcript or session_usage.find_transcript())
+        L += ["## Session meter (this session's transcript, start to now)", ""] + session_usage.table(m)
+        if m["metered"]:
+            main_rows = [r for r in m["rows"] if r["agent"] == "main session"]
+            L += ["", f"- Session total: **{m['fresh']:,} fresh tokens** (input + cache-creation + output; cache reads apart). "
+                      f"Main session (the Strategist in the cloud run): {sum(r['fresh'] for r in main_rows):,}. "
+                      "Ceiling and review date: CLAUDE.md, lever 5."]
+    except Exception as e:  # the meter must never stop the usage file
+        L += ["## Session meter", "", f"Session meter: not metered ({e})."]
     L += [""]  # merge_decisions.py prints its own "## Jev (typed decisions)" heading
     r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "merge_decisions.py"), "--date", a.date], capture_output=True, text=True)
     L += [(r.stdout.strip() or "merge_decisions.py printed nothing"), ""]
