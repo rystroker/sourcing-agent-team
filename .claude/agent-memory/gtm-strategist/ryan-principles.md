@@ -853,3 +853,7 @@ Became: the dashboard layout is frozen on the Day Sheet; effort goes to content:
 ## 2026-11-29 · The modules that make reps successful, ranked
 Said: "rank the most critical modules for the success of the reps. For example, the primary focus is who to call next. what the rep says to the builder is below that"; then, after the expert panel's critique, chose "1" (adopt the revised ranking).
 Became, in order: (1) who to call: a project that needs capital now and that our capital can fund (capital fit gate; need timing); (2) the decision maker, reachable; (3) why now: facts right and fresh; (4) follow-through, logged; (5) the offer and what to say; (6) from yes to Project submission; (7) the score; (8) layout. Work is done top-down.
+
+## 2026-11-29 · The master ranking, and the "triage" format
+Said: "I want a priortization logic - a master ranking created dynamically on a daily basis as a function of new filings and statuses of projects builders are working on"; then, on its page: "improve the master ranking artifact to look more like the six metro artifact, minimizing headling boxes or summary info at the top, and minimizing row height for the output of the data, only showing one field per cell, increasing the number of columns. The goal is to analyze and triage the columns and rows - i'll nickname that format concept \"triage\" so it can be repeated"
+Became: one master ranking (`scripts/master_ranking.py`), rep lists are views of it; data pages for analysis are built in the triage format (rules in the User Experience Lead's `vocabulary.md`).

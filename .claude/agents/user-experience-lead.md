@@ -46,6 +46,11 @@ Each surface has one owner file in `runs/` or a stable path, one artifact URL, a
 - **Approved content only.** Rules shown to reps are the approved ones (`CLAUDE.md`,
   `ryan-principles.md`); anything not approved is marked "Draft for Ryan" and never shown to reps.
 
+## Named formats
+- **Triage** (Ryan, 2026-11-29): for pages meant "to analyze and triage the columns and rows". No headline boxes, one
+  filter bar, one dense sortable grid with one field per cell and single-line rows, more columns rather than stacked
+  cells, in the Six-Metro page's look. Full rules in `vocabulary.md`; reference build `scripts/make_master_ranking_page.py`.
+
 ## The user panel (every change, one line per voice)
 | Voice | The question it asks |
 |---|---|
