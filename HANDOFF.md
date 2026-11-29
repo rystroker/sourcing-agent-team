@@ -44,8 +44,8 @@ You are the GTM Strategist and Ryan Stroker's single point of contact.
 ## Open decisions for Ryan, in order
 | # | Decision | My recommendation | Detail |
 |---|---|---|---|
-| 1 | The Outreach brief: seven format changes after all three sample briefs failed a builder role-play | Yes, all seven; one more test round only | `runs/2026-11-29/briefs-recut/builder-roleplay-review.md`. The seven: a "Before you call" line; the builder's other projects named; what they asked in full; one opener, not three; the five standard recovery lines move to the rep's Loop card; each contact shows how to reach them; sources on one bottom line. |
-| 2 | Approve the draft recovery lines and the question-form opener | Approve as written | In `outreach-prep.md`, marked DRAFT. Nothing reaches a rep until he signs off. |
+| 1 | PARKED 2026-11-29 (Ryan: past where it's a priority). The Outreach brief: seven format changes after all three sample briefs failed a builder role-play | Yes, all seven; one more test round only | `runs/2026-11-29/briefs-recut/builder-roleplay-review.md`. The seven: a "Before you call" line; the builder's other projects named; what they asked in full; one opener, not three; the five standard recovery lines move to the rep's Loop card; each contact shows how to reach them; sources on one bottom line. |
+| 2 | PARKED 2026-11-29 with 1. Approve the draft recovery lines and the question-form opener | Approve as written | In `outreach-prep.md`, marked DRAFT. Nothing reaches a rep until he signs off. |
 | 3 | Robuck Homes: three Houston plans are very likely Brookfield's, not Robuck's | Flag them "builder unverified", keep off rep lists; Robuck ranks on its North Carolina projects | `research/robuck/findings.md`; Robuck sits at #3 on one of them. |
 | 4 | Doubt marks on his triage page: shaded cell, corner notch, or both | Both | Sample: https://claude.ai/artifact/BinX5RKkkxax3EvfVEWUxs |
 | 5 | Move the HubSpot doubt from Lifecycle to a new "HubSpot company" column | Yes | The doubt is the name match, not the lifecycle value. |

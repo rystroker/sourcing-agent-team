@@ -900,3 +900,8 @@ Became: reps see no confidence marks. Only the five facts a rep voices matter (w
 Said: "the Outreach Agent is responsible for empowering the sales rep with critical intelligence to improve their chances of establishing a relationship and getting the prospect to trust them, thereby offering a a live project to match with capital."
 Prompted by: writing the "when data could be off" rule into the Outreach Prep agent.
 Became: the first lines of the Outreach Prep agent's Job and its row in the team table. A brief field must help the rep build the relationship, earn trust or come away with a live project; otherwise it does not belong.
+
+## 2026-11-29 · Outreach brief improvements are parked
+Said: "the outreach agent improvements have drifted past where it's a priority"
+Prompted by: the Strategist bringing open decision 1 (seven format changes to the Outreach brief after the builder role-play).
+Became: open decisions 1 (brief format) and 2 (recovery lines and question-form opener) are parked, not declined. Work goes back to the top of the module ranking: who to call, then the decision maker reachable, then facts right. The briefs stay as they are, with the draft wording still unapproved.
