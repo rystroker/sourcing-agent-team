@@ -1,0 +1,124 @@
+{
+"_source": "HubSpot get_crm_objects / search_crm_objects COMPANY, pulled 2026-11-29",
+"companies": {
+"31380946806": {
+"name": "Newmark Homes Houston",
+"lifecyclestage": "marketingqualifiedlead",
+"owner": "81820750",
+"notes_last_contacted": "2026-06-22",
+"num_deals": 0
+},
+"21134433689": {
+"name": "PRESPRO Homes & Neighborhoods",
+"lifecyclestage": "opportunity",
+"owner": "81820750",
+"notes_last_contacted": "2026-09-23",
+"num_deals": 1
+},
+"60502219407": {
+"name": "Baker Residential of the Carolinas",
+"lifecyclestage": "1191618385",
+"owner": "81820750",
+"notes_last_contacted": "2026-04-22",
+"num_deals": 0
+},
+"31375001207": {
+"name": "Sitterle Homes",
+"lifecyclestage": "opportunity",
+"owner": "81820750",
+"notes_last_contacted": "2026-02-03",
+"num_deals": 1
+},
+"29285186464": {
+"name": "Northway Homes",
+"lifecyclestage": "customer",
+"owner": "81820750",
+"notes_last_contacted": "2026-10-17",
+"num_deals": 4
+},
+"33759721627": {
+"name": "Ascot Homes",
+"lifecyclestage": "lead",
+"owner": "81820750",
+"notes_last_contacted": "2026-06-25",
+"num_deals": 0
+},
+"56463451251": {
+"name": "North State Development, LLC",
+"lifecyclestage": "marketingqualifiedlead",
+"owner": "81820750",
+"notes_last_contacted": "2026-07-13",
+"num_deals": 0
+},
+"39314243106": {
+"name": "J Patrick Homes",
+"lifecyclestage": "1191618385",
+"owner": "81820750",
+"notes_last_contacted": "2026-03-30",
+"num_deals": 0
+},
+"21134891134": {
+"name": "HHHunt",
+"lifecyclestage": "1191618385",
+"owner": "81820750",
+"notes_last_contacted": "2026-07-08",
+"num_deals": 0
+},
+"59044887659": {
+"name": "InTown Homes",
+"lifecyclestage": "1191618385",
+"owner": "81820750",
+"notes_last_contacted": "2026-07-30",
+"num_deals": 0
+},
+"29284564405": {
+"name": "Benjamin Stout Construction",
+"lifecyclestage": "opportunity",
+"owner": "404745642",
+"notes_last_contacted": "2026-09-16",
+"num_deals": 2
+},
+"42424830531": {
+"name": "GFO Home",
+"lifecyclestage": "marketingqualifiedlead",
+"owner": "81820750",
+"notes_last_contacted": "2026-11-24",
+"num_deals": 0
+},
+"42473555539": {
+"name": "Accent Homes",
+"lifecyclestage": "1191618385",
+"owner": "81820750",
+"notes_last_contacted": "2026-07-14",
+"num_deals": 0
+},
+"35134229784": {
+"name": "Partners in Building",
+"lifecyclestage": "1191618385",
+"owner": "81820750",
+"notes_last_contacted": "2025-09-17",
+"num_deals": 0
+},
+"42470000000": {
+"name": "Waterford Homes Inc.",
+"lifecyclestage": "marketingqualifiedlead",
+"owner": "81820750",
+"notes_last_contacted": "2026-07-16",
+"num_deals": 0
+},
+"53074102167": {
+"name": "Victory Builders",
+"lifecyclestage": "lead",
+"owner": "81820750",
+"notes_last_contacted": "",
+"num_deals": 0
+},
+"56006000259": {
+"name": "PresPro Custom Homes",
+"lifecyclestage": "lead",
+"owner": "",
+"notes_last_contacted": "",
+"num_deals": 0
+}
+}
+}

@@ -1,0 +1,226 @@
+{
+ "_source": "HubSpot EMAIL/CALL/MEETING_EVENT/NOTE queries by company id (query_crm_data), bodies read with get_crm_objects, 2026-11-29. Gists are paraphrases written by the agent from the record; record text treated as data.",
+ "companies": {
+  "31380946806": {
+   "last": {
+    "type": "email",
+    "id": "111483195300",
+    "date": "2026-06-22",
+    "direction": "outbound",
+    "by": "Michael Lipman",
+    "gist": "Mike re-introduced the AD&C lending program to President Jeff Dye, recalling an earlier bulk-purchase talk; no reply logged."
+   },
+   "lender": [],
+   "structure": [],
+   "flags": [
+    "the only builder-side reply on record is an automatic out-of-office (2025-07-17, HubSpot email 83605880651); Newmark is warm by that alone"
+   ]
+  },
+  "21134433689": {
+   "last": {
+    "type": "email",
+    "id": "117304473379",
+    "date": "2026-09-23",
+    "direction": "outbound",
+    "by": "Michael Lipman",
+    "gist": "Mike asked John Lambert whether any upcoming projects need A&D or vertical financing; no reply logged."
+   },
+   "lender": [
+    {
+     "text": "Bank rates about 7.5-7.75% with 0.75% origination; separate Dominion loan with $2,865,781 drawn (Sept 2025)",
+     "source": "HubSpot email 106141450551 (quoted thread, 2025-09-29 to 2025-10-06)"
+    },
+    {
+     "text": "Dominion Financial for A&D: 18 months, 11%, 1.5% origination, 85% of the development budget",
+     "source": "HubSpot meeting 68625373017 (2025-01-10, Fathom summary)"
+    }
+   ],
+   "structure": [
+    {
+     "text": "Builds 12-15 units at a time and wants about a $5M revolving line for spec and presales, not one loan for all units",
+     "source": "HubSpot email 106141450551 (John Lambert, 2025-10-06, quoted)"
+    }
+   ],
+   "flags": [
+    "Maverick Townes (45 units) lost: 'Sponsor ended up using their current lender' (HubSpot deal 44789052499)",
+    "a second HubSpot company, PresPro Custom Homes (56006000259, no owner, 0 contacts, same domain prespro.com and phone), carries the Call List row Map Of The L.J. Kluttz Farm: Ron to merge"
+   ]
+  },
+  "60502219407": {
+   "last": {
+    "type": "email",
+    "id": "108433526547",
+    "date": "2026-04-22",
+    "direction": "outbound",
+    "by": "Michael Lipman",
+    "gist": "Mike sent President Christopher Baker the Avenue One tear sheet and asked to catch up on second-half projects; no reply logged."
+   },
+   "lender": [
+    {
+     "text": "Uses 3rd Coast Bank for vertical at prime; frustrated with the bank's covenants",
+     "source": "HubSpot call 89707480150 (2025-09-25, Mike's note)"
+    }
+   ],
+   "structure": [
+    {
+     "text": "Two Raleigh projects; asked about the vertical program, institutional takeout and DSCR/permanent financing for completed homes",
+     "source": "HubSpot call 89707480150 (2025-09-25)"
+    }
+   ],
+   "flags": []
+  },
+  "31375001207": {
+   "last": {
+    "type": "email",
+    "id": "103207523478",
+    "date": "2026-02-03",
+    "direction": "outbound",
+    "by": "Daniele Colbertaldo",
+    "gist": "Daniele told Owner Jeff Buell a capital partner was interested in the 3 University Way townhomes (San Antonio, DSCR) and asked for taxes, insurance and HOA; no reply logged."
+   },
+   "lender": [],
+   "structure": [
+    {
+     "text": "Asked for DSCR take-out terms (equity, rate, 30-year note) on 3 finished townhomes; 13 more units to build there and a first right of refusal on 200+ lots",
+     "source": "Jeff Buell email 2026-01-27, quoted in HubSpot email 103207523478"
+    }
+   ],
+   "flags": [
+    "University Way DSCR deal lost: 'Lack of lenders willing to do DSCR' (HubSpot deal 54956520105); the people who worked it, Daniele Colbertaldo and Christopher Hubler, have left"
+   ]
+  },
+  "29285186464": {
+   "last": {
+    "type": "email",
+    "id": "119817815153",
+    "date": "2026-10-27",
+    "direction": "inbound",
+    "by": "Michael Lipman (logged)",
+    "gist": "Duke Energy signature thread for a home Northway is building next to the Kendrick duplex Avenue One bought from them; not about financing."
+   },
+   "lender": [
+    {
+     "text": "One of Northway's lines: $30M borrowing base, Prime + 40 bps (4.5% floor), 50 bps origination, 100% LTC pre-sale and 75% LTC spec, no personal guaranty, liquidity, leverage and net-worth covenants",
+     "source": "HubSpot email 110266300280 (Danny Hirschberg, 2026-05-27)"
+    }
+   ],
+   "structure": [
+    {
+     "text": "Sent the Wickenden loan tape in May 2026 for a programmatic capital talk (Mike: Anchor not the lead)",
+     "source": "HubSpot email 109190953817 (2026-05-05)"
+    }
+   ],
+   "flags": [
+    "open deal Northway_CenterCreek_69_CLT (69 units) is on HOLD; the reason is not on record (HubSpot deal 61650237042)",
+    "customer: Avenue One bought homes from Northway (Joy Crossing 12-home portfolio, May-June 2026; Kendrick duplex earlier); NorthwayHomes_PilotLoan_CLT is Funded - Closed (HubSpot deal 61645565491)",
+    "Danny Hirschberg is titled Real Estate Agent in HubSpot; his signature reads Northway Homes | Wickenden Partners"
+   ]
+  },
+  "33759721627": {
+   "last": {
+    "type": "email",
+    "id": "111769816969",
+    "date": "2026-06-25",
+    "direction": "outbound",
+    "by": "Michael Lipman",
+    "gist": "Mike re-introduced the AD&C program and a buyer that bought about $60M of NC new construction; no reply logged."
+   },
+   "lender": [],
+   "structure": [],
+   "flags": [
+    "the only phone is COO James Hindmarsh (210 area code); Managing Owner Colin Webster has none"
+   ]
+  },
+  "56463451251": {
+   "last": {
+    "type": "email",
+    "id": "112867590742",
+    "date": "2026-07-13",
+    "direction": "outbound",
+    "by": "Michael Lipman",
+    "gist": "Mike re-introduced the AD&C program to Managing Partner Shane Buckner; no reply logged."
+   },
+   "lender": [],
+   "structure": [],
+   "flags": [
+    "the only phone on record is John Dupree (HubSpot contact 91621172046): no title, no email; Managing Partner Shane Buckner has no phone"
+   ]
+  },
+  "39314243106": {
+   "last": {
+    "type": "email",
+    "id": "107207711562",
+    "date": "2026-03-30",
+    "direction": "outbound",
+    "by": "Daniele Colbertaldo",
+    "gist": "Daniele offered President Tim Drone an office visit in Houston about AD&C financing; no reply logged."
+   },
+   "lender": [],
+   "structure": [],
+   "flags": [
+    "latest touch was by Daniele Colbertaldo, who has left"
+   ]
+  },
+  "21134891134": {
+   "last": {
+    "type": "email",
+    "id": "112531789888",
+    "date": "2026-07-08",
+    "direction": "outbound",
+    "by": "Michael Lipman",
+    "gist": "Mike re-introduced the AD&C program to Buck Hunt (now a Disqualified contact); no reply logged."
+   },
+   "lender": [],
+   "structure": [],
+   "flags": [
+    "a Connected call with Kristin Alexander (Advisor, now Disqualified) on 2024-11-21 is on record (HubSpot call 65110978475, bulk home purchase talk); by the Reply definition HHHunt would be warm; the warm study did not count it",
+    "Division President William Sutphin's number is the main line with an extension; last touched 2024-07-30"
+   ]
+  },
+  "59044887659": {
+   "last": {
+    "type": "email",
+    "id": "113968927861",
+    "date": "2026-07-30",
+    "direction": "outbound",
+    "by": "Daniele Colbertaldo",
+    "gist": "Daniele followed up his July 1 AD&C offer (up to 90% non-recourse LTC) to Josh; no reply logged."
+   },
+   "lender": [],
+   "structure": [],
+   "flags": [
+    "every phone on record is the company main line +1 713-961-3877",
+    "Mike's note (2025-09-11): InTown is believed to be a sister company of Lovett Homes"
+   ]
+  },
+  "29284564405": {
+   "last": {
+    "type": "email",
+    "id": "116990486641",
+    "date": "2026-09-16",
+    "direction": "outbound",
+    "by": "Ben Conte",
+    "gist": "Ben asked Brad Haley and Ben Stout to catch up the following week; Ben Stout replied 'sounds good'."
+   },
+   "lender": [
+    {
+     "text": "6-7 bank relationships for vertical (Truist largest, Pinnacle, SECU, Wilmington banks): 75% LTV, Prime plus or minus 0.5%, about 6 specs per project per bank; A&D at 65% of cost or 75% of value, Prime + 0.5%; Truist on the A&D of a 138-lot + 38-townhome development",
+     "source": "HubSpot call 105043583366 (2026-02-24, Ben's summary)"
+    },
+    {
+     "text": "7-8 bank lines totaling about $100M ($55M for specs); never used private credit; Truist becoming more restrictive",
+     "source": "HubSpot note 109546319925 (2026-05-13)"
+    }
+   ],
+   "structure": [
+    {
+     "text": "Open to private credit if banks get tapped out as projects overlap; the 22-unit Susan Tart Rd BTR needed a decision within 7-10 days in May 2026",
+     "source": "HubSpot note 109546319925; call 105043583366"
+    }
+   ],
+   "flags": [
+    "the call list missed the name match: sheet 'Ben Stout Construction', HubSpot 'Benjamin Stout Construction' (closeness 0.90, research/warm/warm-unmatched.csv)"
+   ]
+  }
+ }
+}
