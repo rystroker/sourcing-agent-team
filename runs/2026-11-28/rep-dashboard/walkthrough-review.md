@@ -196,3 +196,61 @@ Data: `callsheet-pulls/warm_last_reply.json`. Build: `build/build.py` (round-4 b
 - Top flag from the note for the call: Riverway, Hopper, ICG, Caruso, Stoneworks, Copper, Brookline, JSJ. Garman, McKee, RiverWILD, McKinley, DSLD say plainly "Past talks were about home sales, not lending" (Garman: they said not interested); MTY says its talks were about equity in MTY, not lending (that is what the reply says).
 - Classica and Peachtree: "Not confirmed warm: only an automatic reply". shinton@peachtreeres.com removed from Peachtree's card (shows "Email not on record"), noted in the source line.
 - Open: the Copper "about $29M, two luxury condo projects" line comes from the coordinator's message; it is not in the saved HubSpot pulls, so the card says "per the Strategist's note" and needs a HubSpot source.
+
+## Review, round 3 (independent)
+
+Third independent reviewer, 2026-11-29. I did not build the page or review it before, and I did not rely on the "Fixes, round 3/4" tables. Ben, Monday 2026-11-30 9:00am, HubSpot beside the page.
+Playwright, chromium, 1440x900 dsf 1, plus 390x844 (touch) and `colorScheme: 'dark'`. Screenshots: `/tmp/claude-0/-home-user-sourcing-agent-team/46f9640a-16a9-5aef-b30e-7ff348e665f4/scratchpad/rev3-*.png`
+(1 Next Up, 1b call 3, 1c skip menu, 1d can't-dial card, 2 and 2b Day Sheet, 3 and 3b Slot Board, 4 Compare, m1 to m4 and m2b at 390px, d1, d1b, d3, dm1 dark). No page errors.
+Not failed on (pending Ryan): Q1 opener on Warm cards, 15 Rough on Day 1 against `daily_cap`, no-phone builders kept in the Rough as "Can't dial yet".
+
+### What I tested and what held
+
+- **Calls 1 to 3 (Garman, Hopper, Stoneworks) from the screen alone:** phone, who, why now, last reply with gist, the flag on how to open and financing are all on the card. I needed no HubSpot lookup for who, why or what was said. One outside need: Hopper's flag says to answer Marcus Hughes' Aug 2025 pricing ask on three structures, and the page gives no answer (product knowledge, not HubSpot).
+- **"Yes, we need money":** every card has the New Submission steps, 9 facts with deal fields and sources, and the package list. Two of those pre-fills are wrong (must-fix 1 and 7).
+- **Log, skip, reload, Enter:** I logged Garman with Enter on "Left voicemail", clicked "No answer" on Hopper and "Connected" on Stoneworks. Each one advanced. I skipped McKee by keyboard (Skip, then a reason), jumped to Classica and reloaded. Next Up came back on card 15, and the 3 marks and 1 skip were kept. With Enter, Back, the tab switch, a Day Sheet row and a Slot Board tile each did what they say. "Open in HubSpot" opened 1 named tab over 2 opens. The Day Sheet moves on to the next dialable row after a log.
+- **Round-2 items A to F, H, the Enter bug and the MTY extension: verified fixed.** None of "tier", "strict", "subdivided", "(0.9x)", "drop/keep" or lifecycle numbers appears anywhere in the HTML. I checked all 32 cards by script against `ben-callsheet.json` (names and tel: links): no mismatches. I read 10 cards in full against the sources: Garman, Hopper, Stoneworks, McKee, Brookline, Copper, McKinley, Gracepoint, Grand Living and Suwanee. Garman, McKee and Suwanee match `loan-status-b/c.csv`.
+- **390px:** no horizontal scroll on any tab. Tapping a row scrolls the file to the top. On load the file starts about 720px down, under the banner, tabs and gauges, so only its header shows on the first screen. It is usable. Collapsing the gauges on a phone would bring it up. **Dark mode:** legible (d1, d1b, dm1).
+
+### Ranked must-fix list (card-level, so it fails all three)
+
+1. **Gracepoint (17): the Recourse chip states something the builder never said.** It reads "Non-recourse required (their words, Nov 5 meeting)", source "HubSpot meeting notes 2026-11-05". That is Stoneworks' meeting. The words matched Ben's own outbound email to Gracepoint ("non-recourse AD&C loans"). The callsheet has no recourse fact for Gracepoint. Cause: `build/build.py` lines 64 to 67 match "non-recourse" in any text and stamp Stoneworks' source. Fix: limit it to Stoneworks, or take it from `submission_facts`.
+2. **Brookline (8): the card contradicts itself on who to call.** "Who to reach" leads with Andi Bliss (big phone, flagged "marked Disqualified in HubSpot"). The Decision maker chip says "Magda Esola; Andi Bliss marked Disqualified: do not call". Andi is also the person from the 2025 meeting. Order the contacts the way the chip does. If Andi is the relationship, say so and send the Disqualified flag to Ron.
+3. **McKinley (11): "Past talks were about home sales, not lending" is wrong.** `warm_last_reply.json` has CFO Andrew Gagne, the first contact on the card, writing on 2025-08-11 about the land-banking facility he was presenting to lenders (HubSpot email 85528952442). The source's own note says "The last lending topic on record is the 2025 land-banking facility". This is what was last said to the person Ben is calling, and it is missing.
+4. **12 of 32 cards say "Financing: not on record" when the loan screen never ran.** These are ICG, McKinley and Build Raleigh (Wake), RiverWILD, Classica, Peachtree and Brookline's lead project (no stage date), and Copper, David Patterson, Ben Stout, Pacesetter and Scott Felder (not screened). Ben reads that as "checked, nothing found". Say "Loan screen not run (Wake County has no mortgage records / no filing date); ask who finances it". CLAUDE.md says "loan screen not run" holds a row, so the Strategist should also confirm these rows belong in Monday's order.
+5. **Classica (15) and Peachtree (12) carry the Warm tag, band and order while their card says "Not confirmed warm".** Under the CLAUDE.md definition (a reply or meeting, any builder deal, or lifecycle Engaged or later), neither is warm. Move them to the Rough. Peachtree has a phone, so it would get the Loop.
+6. **Grand Living (20) leaves out a fact from the callsheet.** On 2025-12-19 the builder deeded lots on Courtney Ln, Sophie Ln and Kendall Dr (the site address is 1003 Kendall Dr) to Toll Southeast (Elementix, decisions-loan.csv). The lots may already be sold. Put this on the card as "confirm what is still yours to build".
+7. **Six "Loan type" chips are pre-filled as "partly on record" with notes that are not a loan type for this project.** Stoneworks has a recourse fact in the Product name field. DSLD has its lost Louisiana asset-sale deals. Copper has condo projects, not The Grove. Caruso has "a BTR project was mentioned", Riverway has "CEO asked our terms", and Brookline has "challenges getting development loans". Mark them "ask" and show the note as context.
+8. **Clarity (14) needs a HubSpot lookup for "who" before dialing.** The card itself says "Open both in HubSpot and call only once you know whom to ask for". Caruso (13) needs Mike asked first. Settle both before Monday or take them out of the 9am order (round-2 G, still open).
+9. **Logging "Connected" moves straight to the next card** in Next Up and the Day Sheet. The submission block leaves the screen just when the builder has said yes. On Connected or Verified Contact, stay on the card and offer "Next".
+10. **JSJ (5) shows Ben "Ask Ben what was said on the 2026-09-17 call"**, a note meant for someone else. Reword: "Your 2026-09-17 call with Jay Johnson and Kevin Shortridge has no notes in HubSpot; log what was said."
+
+### Verdict per framework
+
+**1 Next Up: FAIL** (must-fix 1 to 10).
+- Calls 1 to 3 pass. "Yes" is clear apart from the wrong pre-fills.
+- Log, skip with reason, Back, jump, reload and Enter all work, and it works at 390px.
+- No must-fix of its own beyond 9.
+
+**2 Day Sheet: FAIL** (1 to 10, plus 2 minor ones).
+- At 1440x900 only 6 of 32 rows show.
+- Skips are not marked on the rows.
+- The header says "Enter opens HubSpot", but Enter on a focused row selects it (the behaviour is right, the hint is wrong).
+
+**3 Slot Board: FAIL** (1 to 10, plus these of its own):
+- (a) "Next not opened" picks a Rough builder first, the opposite of the warm-first rule (CLAUDE.md, Ryan 2026-11-28) and of the order in the other two frameworks.
+- (b) Pips do not move after a log: Four Corners, logged, still shows Day 1 as due.
+- (c) Logging does not advance.
+- (d) The file pane is 1,071px tall in a 622px pane, so the submission chips sit below the fold.
+
+### New problems (not in rounds 1 and 2)
+
+Must-fix 1, 2, 3, 6, 7, 9 and 10, and Slot Board (a) and (b). Minor:
+- Compare's user panel still says the seasoned rep "cannot pick a different builder first", which is out of date now that Up next is clickable.
+- The "Skip because: Can't dial yet" reason is offered on dialable cards.
+
+### Which framework best serves the job
+
+- **Day Sheet, narrowly.** It shows the whole Monday (Warm, Rough, callbacks, can't-dial and note markers) beside the full project file, and now advances after a log. Once must-fixes 1 to 10 are done, it is the one Ben can plan and run his day from beside HubSpot.
+- **Next Up is level on behaviour and better on a phone.** Skip with a reason, Back, the clickable Up next list and the saved place make the tunnel safe. Use it as the phone view, or as a focus mode inside the Day Sheet.
+- **Slot Board is third.** Its pips do not yet track steps, its "next" goes against the warm-first rule, and its narrow pane pushes the submission block, the part that turns a call into a Project submission, furthest out of sight.
