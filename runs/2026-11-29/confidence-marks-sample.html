@@ -1,0 +1,104 @@
+<title>Confidence Marks Sample</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the same eight real rows shown twice, once per treatment, so the two can be compared row for row. Triage look. */
+:root {
+  --bg: #161a18; --surface: #1e2320; --raised: #252b28; --line: #333b37; --fg: #e6ece8; --muted: #9aa6a0; --faint: #6f7a75;
+  --accent: #82d0aa; --plat: #82d0aa; --plan: #e8c15a; --build: #9aa6a0; --land: #6ea8ff;
+  --doubt1: rgba(232, 193, 90, .20); --doubt2: rgba(226, 112, 58, .38); --notch1: #e8c15a; --notch2: #f08a52;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #f4f6f4; --surface: #ffffff; --raised: #eef2ef; --line: #d6ddd8; --fg: #18201c; --muted: #56625c; --faint: #7f8a84;
+  --accent: #237a52; --plat: #237a52; --plan: #8a6200; --build: #56625c; --land: #2f63c8;
+  --doubt1: #fff0c2; --doubt2: #ffd0b8; --notch1: #c99700; --notch2: #d2561c; color-scheme: light } }
+:root[data-theme="light"] {
+  --bg: #f4f6f4; --surface: #ffffff; --raised: #eef2ef; --line: #d6ddd8; --fg: #18201c; --muted: #56625c; --faint: #7f8a84;
+  --accent: #237a52; --plat: #237a52; --plan: #8a6200; --build: #56625c; --land: #2f63c8;
+  --doubt1: #fff0c2; --doubt2: #ffd0b8; --notch1: #c99700; --notch2: #d2561c; color-scheme: light }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 13px/1.4 var(--body) }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 24px; max-width: 1280px; margin: 0 auto; display: grid; gap: 18px }
+h1 { font: 700 18px/1.2 var(--display); margin: 0 }
+h1 span { font: 400 12px var(--mono); color: var(--faint); margin-left: 8px }
+.lede { margin: 4px 0 0; color: var(--muted); max-width: 90ch }
+section { display: grid; gap: 6px; min-width: 0 }
+h2 { font: 600 14px var(--display); margin: 0 }
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--muted); align-items: center }
+.key span { display: inline-flex; align-items: center; gap: 6px }
+.sw { width: 26px; height: 14px; border: 1px solid var(--line); border-radius: 2px; position: relative; display: inline-block; background: var(--surface) }
+.grid { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1040px; font-size: 12.5px; font-variant-numeric: tabular-nums }
+th { background: var(--raised); border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; white-space: nowrap; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint) }
+th.num { text-align: center }
+td { padding: 3px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; position: relative }
+td.num { text-align: center; font-family: var(--mono); font-size: 12px }
+td.b { font-weight: 600 }
+td.z { color: var(--faint) }
+.s-plat { color: var(--plat); font-weight: 600 } .s-plan { color: var(--plan); font-weight: 600 } .s-build { color: var(--build) } .s-land { color: var(--land); font-weight: 600 }
+/* A: shaded cell */
+.shade td.d1, .shade .sw.d1 { background: var(--doubt1) }
+.shade td.d2, .shade .sw.d2 { background: var(--doubt2) }
+/* B: corner notch */
+.notch td.d1::after, .notch td.d2::after, .notch .sw.d1::after, .notch .sw.d2::after { content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 8px 8px 0; border-color: transparent var(--notch1) transparent transparent }
+.notch td.d2::after, .notch .sw.d2::after { border-right-color: var(--notch2) }
+td[title] { cursor: help }
+.foot { font-size: 11.5px; color: var(--faint); margin: 0; max-width: 110ch }
+</style>
+
+<div class="wrap">
+  <div>
+    <h1>Confidence marks<span>sample for a decision</span></h1>
+    <p class="lede">Eight real rows from the master ranking, shown twice. Only a cell we have a specific reason to doubt is marked; a cell we trust is left alone. Hover a marked cell for the reason.</p>
+  </div>
+
+  <section class="shade">
+    <h2>A. Shaded cell</h2>
+    <div class="key"><span><i class="sw d1"></i>Some doubt: a fallback or default was used</span><span><i class="sw d2"></i>Strong doubt: missing or contradicted</span><span><i class="sw"></i>No mark: nothing to flag</span></div>
+    <div class="grid"><table><thead id="head-a"></thead><tbody id="rows-a"></tbody></table></div>
+  </section>
+
+  <section class="notch">
+    <h2>B. Corner notch</h2>
+    <div class="key"><span><i class="sw d1"></i>Some doubt: a fallback or default was used</span><span><i class="sw d2"></i>Strong doubt: missing or contradicted</span><span><i class="sw"></i>No mark: nothing to flag</span></div>
+    <div class="grid"><table><thead id="head-b"></thead><tbody id="rows-b"></tbody></table></div>
+  </section>
+
+  <p class="foot">Rows and values are from the 2026-11-29 master ranking. The marks follow the proposed rules: light where a fallback or default was used (a lot count stated on a plan, a first filing date with no approval date, a stage read from sales, a financing default, a HubSpot match below 95%); strong where the fact is missing or contradicted (no filing date, a builder outside its own metros, an untranslated land code, an unsure HubSpot match).</p>
+</div>
+
+<script>
+// [value, doubt level 0/1/2, reason]
+const COLS = [['Rank', 1], ['Builder', 0], ['Project', 0], ['County', 0], ['Units', 1], ['Stage', 0], ['Land type', 0], ['Months since filing or deed', 1], ['Permitted', 1], ['Lifecycle', 0], ['Score', 1]];
+const ROWS = [
+  [[1], ['Hopper Communities'], ['Sam Newell PCO Concept Plan'], ['Mecklenburg'], [20, 1, 'Lot count as stated on the plan; it can change before the plat'], ['Plan: in review'], ['—'], [2, 1, 'Counted from the first filing; the approval date is not on record'], ['—'], ['Working'], ['92%']],
+  [[2], ['GFO Home'], ['Lariat Secs'], ['Williamson'], [11], ['Platted lots'], ['—'], [2], [0], ['Sales Ready'], ['87%']],
+  [[3], ['Robuck Homes', 2, 'Outside the builder\'s own metros (Raleigh only). The Houston Planning Commission agenda of 2026-10-29 names Brookfield Properties on this plan.'], ['Midline Sec 14'], ['Harris'], [54, 1, 'Lot count as stated on the plan; it can change before the plat'], ['Plan: in review'], ['—'], [1, 1, 'Counted from the first filing; the approval date is not on record'], ['—'], ['Engaged', 1, 'From the HubSpot record of the Raleigh builder, which may not be this plan\'s builder'], ['83%', 1, 'Financing was not checked; the score uses the 50% default']],
+  [[5], ['McVaugh Custom Homes'], ['Royal Oaks Landing'], ['Harris'], [10], ['Platted lots'], ['—'], [4], [0], ['Not in HubSpot', 1, 'No HubSpot company found; a match can be missed'], ['80%']],
+  [[6], ['Windstone Crossing Inc'], ['Windstone At Weathers Creek'], ['Iredell'], [23], ['Building homes', 1, 'No permits on record in this county; the stage is read from sales'], ['—'], [2], [0, 1, 'This county publishes few or no permits'], ['Not checked', 2, 'HubSpot match unsure (60%)'], ['79%']],
+  [[39], ['Precision Custom Homes'], ['Summit Springs'], ['Harnett'], [35, 1, 'Lot count as stated on the plan; it can change before the plat'], ['Plan: bonding / platting'], ['—'], [19, 1, 'Counted from the first filing; the approval date is not on record'], ['—'], ['Sales Ready', 1, 'HubSpot match at 85%'], ['48%']],
+  [[136], ['Peachtree Residential'], ['South Shores'], ['Gaston'], [17], ['Platted lots'], ['—'], ['—', 2, 'No filing date on record'], [0], ['Working'], ['40%', 2, 'No filing date, so recency scores zero; financing uses the 50% default']],
+  [[163], ['Karrus Design, LLC'], ['PLAT 176-26'], ['York'], ['—'], ['Land'], ['Unknown', 2, 'County code RV; no published definition found'], [3, 1, 'Counted from the latest deed on the parcel, which is not always a purchase'], ['—'], ['Not checked', 1, 'Not yet matched to HubSpot'], ['—']]
+];
+function build(hid, rid) {
+  const hr = document.createElement('tr');
+  for (const [label, num] of COLS) { const th = document.createElement('th'); th.textContent = label; if (num) th.className = 'num'; hr.appendChild(th); }
+  document.getElementById(hid).appendChild(hr);
+  const tb = document.getElementById(rid);
+  for (const row of ROWS) {
+    const tr = document.createElement('tr');
+    row.forEach(([v, lvl, why], i) => {
+      const td = document.createElement('td'); td.textContent = v; const cls = [];
+      if (COLS[i][1]) cls.push('num'); if (i === 1) cls.push('b'); if (v === '—') cls.push('z');
+      if (i === 5) cls.push(v === 'Platted lots' ? 's-plat' : String(v).startsWith('Plan') ? 's-plan' : v === 'Land' ? 's-land' : 's-build');
+      if (lvl) { cls.push('d' + lvl); td.title = why; }
+      td.className = cls.join(' '); tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  }
+}
+build('head-a', 'rows-a'); build('head-b', 'rows-b');
+</script>
