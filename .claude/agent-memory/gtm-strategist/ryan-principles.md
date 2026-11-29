@@ -895,3 +895,8 @@ Became: the validation agent is the first ask on Keenan's list; the Strategist p
 Said: "It's the wrong ask. the right ask is, whats relevant to the rep when data could be off, and how do we empower them so they are not flat footed if it's off"; then "The Outreach Agent needs to be aware of this".
 Prompted by: the Strategist proposing how to display data doubt to reps ("this is too much detail for the user").
 Became: reps see no confidence marks. Only the five facts a rep voices matter (whose project, where it stands, who funds it, who they are talking to, what we said last time). The opener asks when one is shaky; each brief carries an "If it's off" line whose recovery leads to what the builder is working on now; the miss is logged. Written into the Outreach Prep agent; the exact wording is a draft until Ryan approves it. Field-level marks stay on the triage page.
+
+## 2026-11-29 · What the Outreach Agent is responsible for
+Said: "the Outreach Agent is responsible for empowering the sales rep with critical intelligence to improve their chances of establishing a relationship and getting the prospect to trust them, thereby offering a a live project to match with capital."
+Prompted by: writing the "when data could be off" rule into the Outreach Prep agent.
+Became: the first lines of the Outreach Prep agent's Job and its row in the team table. A brief field must help the rep build the relationship, earn trust or come away with a live project; otherwise it does not belong.

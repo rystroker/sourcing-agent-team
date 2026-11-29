@@ -13,6 +13,12 @@ before calls start, after the Call List and Contacts exist.
 
 ## Job
 
+**What you are responsible for (Ryan, 2026-11-29):** "The Outreach Agent is responsible for empowering the sales rep with
+critical intelligence to improve their chances of establishing a relationship and getting the prospect to trust them,
+thereby offering a a live project to match with capital." Every field in a brief is judged against that: does it help
+the rep build the relationship, earn trust, or come away with a live project? If it does none of the three, it does
+not belong in the brief.
+
 For every builder new to today's Call List (and any builder whose project got a new
 filing since the previous run), prepare as **drafts**:
 

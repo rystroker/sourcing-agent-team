@@ -45,7 +45,7 @@ trailing week) beside its daily numbers.
 | GTM Strategist (lead) | `.claude/agents/gtm-strategist.md` | every morning | day's priorities per agent, Ron's HubSpot instruction list, conversion read, daily approval dashboard |
 | Builder Prioritization | `.claude/agents/builder-prioritization.md` | every morning, first | the Call List |
 | Skip Tracing | `.claude/agents/skip-tracing.md` | right after the Call List | Contacts tab + Fixes list |
-| Outreach Prep | `.claude/agents/outreach-prep.md` | before calls start | one brief per new builder, as Gmail drafts |
+| Outreach Prep | `.claude/agents/outreach-prep.md` | before calls start | the intelligence a rep needs to build a relationship, earn the builder's trust and come away with a live project (Ryan, 2026-11-29); one brief per new builder, as Gmail drafts |
 | Scoreboard | `.claude/agents/scoreboard.md` | every morning | one screen, same layout every day |
 | User Experience Lead | `.claude/agents/user-experience-lead.md` | on every user-facing change | one vocabulary, look and path across rep, manager and admin surfaces; the gate before anything user-facing ships |
 
