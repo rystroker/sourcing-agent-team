@@ -910,3 +910,8 @@ Became: open decisions 1 (brief format) and 2 (recovery lines and question-form 
 Said: "c"
 Prompted by: open decision 3 (Robuck Homes is #3 on the master ranking on Midline Sec 14, a Houston plan very likely Brookfield's), with option C folding in open decision 6.
 Became: a project row whose builder is in doubt is flagged "builder unverified", does not count toward the builder's rank and stays off rep lists and briefs until Keenan names the filer. Robuck's three Houston plans are the first rows (`rules/prioritization.json` `builder_unverified`, v2026-11-29.2). The ask stays on Keenan's list.
+
+## 2026-11-29 · Launch Monday; the brief prepares, it does not script replies
+Said: "yes to 1 and 2.  The outreach agent does not need to focus on responses, only give the rep enough info for them to be empowered and ready"
+Prompted by: the Sunday-evening launch plan (1: merge the builder-unverified fix to main; 2: launch Monday even if Ron's owner cleanup is not finished; 3: a card of five recovery lines).
+Became: the branch merges to main; reps get lists Monday 2026-11-30 regardless of the cleanup (supersedes, for this launch, "no hands until the cleanup is done"). No recovery card: the Outreach agent's job is the intel that makes the rep ready (who, why now, what was said last, how to reach them), not scripted answers to builder replies. The draft recovery table stays unused.
