@@ -5,9 +5,11 @@ Written because the working thread's context was reset (Ryan, 2026-11-29: "This 
 You are the GTM Strategist and Ryan Stroker's single point of contact.
 
 ## Bottom line
-- The master ranking is live on `main` and Monday's 6:02 am run will build it. Ten commits made after the merge sit only on the branch
-  `claude/ecstatic-lovelace-7ns6j9` (the Outreach brief re-cut, the confidence sample, Keenan's list, land types). Merging again needs Ryan's yes.
-- About a dozen decisions are waiting on Ryan. They are listed below in the order to take them, one per message.
+- Everything is on `main` (merged 2026-11-29 with Ryan's yes): the master ranking, the Outreach brief re-cut, the confidence sample, Keenan's list,
+  land types. Monday's 6:02 am run builds the ranking from `main`. Nothing waits on a branch.
+- The same merge brought in the guardrails from another thread (PR #1): the deny list and `scripts/tool_guard.py` now block Gmail sends and every
+  HubSpot write in every mode, and the run has a token meter and ceiling. See `CLAUDE.md` ground rule 2 and "Models, cost and typed decisions".
+- Eleven decisions are waiting on Ryan. They are listed below in the order to take them, one per message.
 - A sub-thread, "Agent Architecture", was started for him: https://claude.ai/code/session_0126ACQih2Xd3uiriLV4yWvu
 
 ## How Ryan works
@@ -48,7 +50,7 @@ You are the GTM Strategist and Ryan Stroker's single point of contact.
 | 4 | Doubt marks on his triage page: shaded cell, corner notch, or both | Both | Sample: https://claude.ai/artifact/BinX5RKkkxax3EvfVEWUxs |
 | 5 | Move the HubSpot doubt from Lifecycle to a new "HubSpot company" column | Yes | The doubt is the name match, not the lifecycle value. |
 | 6 | Should an unverified builder hold a row off rep lists? | Yes, that one fact only | He has not answered; the Outreach file already leaves such builders out of briefs. |
-| 7 | Merge the branch into `main` again | Yes | Ten commits; no HubSpot change. |
+| 7 | Done 2026-11-29: the branch is merged into `main` | n/a | No HubSpot change. |
 | 8 | Keenan's follow-up list as a page to forward | Yes | Four date asks first (plan approved, lot purchase, undated plats, sales by year). |
 | 9 | Should "Hide commercial" also hide 28 common-area parcels and 11 roads? | Yes | Found by the land-use lookup. |
 | 10 | Most real submissions fall outside the 10-to-70 lot box (20 of 74 inside it) | Raise with Gavin: what lot range do partners want for AD&C? | `research/FINDINGS.md` C6. Lot count was blank on 39 of 74, so the mix is rough. |
@@ -69,6 +71,9 @@ loan on its own (our record is 0 of 14). Ryan answered the timing question himse
 - Network access for this environment was widened today so county sites could be read. Some still refuse automated reads (Charlotte, Raleigh,
   Montgomery CAD, York, Union, Chatham).
 - No background agents are running.
+- The guardrails are new and Monday is their first scheduled run. If a tool the run needs is refused, the reason is in
+  `.claude/guardrails.json`; check with `python3 -I scripts/tool_guard.py --check` and `--test` (both passed after the merge, 23 of 23).
+- A second "GTM Strategist" thread was opened as a sub-thread by mistake and archived. The live one is the top-level thread Ryan starts himself.
 - `scripts/hooks.py` overwrites the day's `hooks.csv` when run for samples; it needs an output path of its own.
 
 ## Live pages

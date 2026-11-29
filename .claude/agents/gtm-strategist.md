@@ -74,7 +74,11 @@ and Ryan's note. Each prints or writes markdown you paste; none of them calls a 
 | `scripts/strategist_usage.py --date <today> --tokens runs/<today>/usage-tokens.json` | tokens per agent and step (unmetered rows say so) plus the Jev table from `merge_decisions.py` | `runs/<today>/usage.md` |
 
 Write `usage-tokens.json` yourself from the subagent notifications (each reports its tokens) and
-the "Decisions:" lines the scripts print; never estimate a token count.
+the "Decisions:" lines the scripts print; never estimate a token count. `strategist_usage.py` also
+adds the session meter (`scripts/session_usage.py`): every agent's fresh tokens from this
+session's transcript, your own included. Quote its total in Ryan's note. If a subagent call is
+refused with "Token ceiling reached", start no more subagents, finish the files yourself, and put
+it first under Blocked / flagged (the ceiling and its review date are in CLAUDE.md, lever 5).
 
 ## Every morning (`/daily`)
 
