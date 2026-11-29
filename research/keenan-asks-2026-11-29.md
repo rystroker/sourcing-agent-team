@@ -1,4 +1,4 @@
-# Asks for Keenan, checked against what his sheet already supplies (2026-11-29, revised)
+# Follow-up list for Keenan (2026-11-29, revised)
 
 Revised after Ryan asked what we are asking for versus what the sheet already gives. Each ask was re-read against the sheet's own
 Definitions tab (`data/sheet-2026-11-27/definitions.csv`) and its rows. Two asks came off; four got narrower.
@@ -13,6 +13,21 @@ Definitions tab (`data/sheet-2026-11-27/definitions.csv`) and its rows. Two asks
 | 6 | Who filed the three Houston plans listed under Robuck Homes? | The entity on each row: "Robuck Homes" on the three Harris County plans (P-48201-00253, -00259, -00202); "Robuck Homes Triangle, LLC" on every North Carolina row. Checked 2026-11-29 (`research/robuck/findings.md`): Elementix has no Texas entity named Robuck Homes; the North Carolina company is registered in Raleigh with no Texas registration; Midline is a Brookfield Residential master plan. | The applicant on those three plans. They are probably a different company. Robuck ranks #3 on one of them, Midline Sec 14. | **Yes, specific** |
 | 7 | Why permits are fewer than sales | Already explained: the Definitions tab lists it as a known gap, and 506 rows carry the note "no permits on record; stage from sales". | Only the 356 projects that show some permits but more sales than permits (Montgomery 73, Harris 66, Mecklenburg 48, Williamson 46). Is permit coverage partial there? | **Minor** |
 | 8 | Whether "homes sold" includes lots sold to another builder | Already answered: "Lots where the builder has sold the finished home to its first buyer." | Nothing. | **Dropped** |
+
+## Standing assumption (Ryan, 2026-11-29)
+"run this in the background as a check, but I want to continue assuming we can't find this info. add it to the list to follow up w Keenan on,
+including what we uncover." Every ask below stays an ask for Keenan. Our own lookups run in the background as a check; whatever they turn up
+is recorded here beside the ask, so Keenan sees what we already know and can confirm or correct it.
+
+## What we have uncovered ourselves so far
+
+| Ask | What our own check found | Source | Status |
+|---|---|---|---|
+| 1. Plan approvals | First pass 2026-11-29 could not open the county sites. Search snippets only, all unconfirmed: a Northway Homes rezoning petition 2025-088 exists at 227 and 277 Kentberry Dr (a rezoning, not the subdivision plan); "Sam Newell PCO Concept Plan" has no match under that name and may be a spelling of Sam Neely Road (petition 2022-051); no "Midline Sec 14" on the Houston Planning Commission pages, only "Midline Detention Reserve Sec 1" (2026-07-09 agenda). | `research/plan-approvals/2026-11-29.md` | Re-running in the background with the sites now reachable |
+| 5. Land-use codes | 326 of 811 parcels translated from codes that spell out their meaning. No county code list could be opened on the first pass. | `reference/land-use-types.csv`, `reference/land-use-research.md` | Re-running in the background |
+| 6. Robuck's Houston plans | Elementix has no Texas entity named Robuck Homes. The North Carolina builder is Robuck Homes Triangle LLC, Raleigh, formed 2004, no Texas registration. Midline is a Brookfield Residential master plan and does not name Robuck. The sheet's Builders tab lists Robuck as Raleigh only. Read: probably a different company; moderate confidence, since it rests on finding no link. | `research/robuck/findings.md` | Checked; needs Keenan to name the applicant |
+| 4. Homes sold by year | Deeba's Mecklenburg file gives it for two ranked builders by exact name: Northway Homes 75 / 122 / 50 and Copper Builders 1 / 16 / 20 (2024 / 2025 / 2026, closings through about Oct 2026). | `runs/2026-11-29/homes-sold-by-year.md` | Mecklenburg only |
+| 2. Date the builder took title | Not looked up. Our research gives the pattern only: 72 of 103 2024 Mecklenburg plats were recorded by the builder itself; for the other 31 the lot purchase came a median 31.7 weeks after the plat. | `research/stage-timing/findings.md` | Not started (the Elementix deed pull is on hold) |
 
 Why two of these were asked at all: they were written from our shortened copy of his definitions (`reference/keenan-sheet.md`), which
 had lost the words "finished home" and the known-gaps note. That copy is corrected.

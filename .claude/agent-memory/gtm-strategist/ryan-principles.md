@@ -880,3 +880,8 @@ Became: `stage_need.plan_review` 0.5 → 0.9 (rules 2026-11-29.1). A plan in rev
 Said: "why did the expert panel miss this?" (that a builder's loan records when the builder takes title to the lot); then approved ("1") four changes.
 Prompted by: the Strategist presenting, as a new gap, a finding already in `research/stage-timing/findings.md`.
 Became: evidence first (each voice cites a finding or says "no data on record"); standing findings live in the panel's brief; a sixth voice, the land developer; `research/FINDINGS.md` lists every finding and whether a rule uses it.
+
+## 2026-11-29 · Keep asking Keenan; our own lookups are a check
+Said: "run this in the background as a check, but I want to continue assuming we can't find this info. add it to the list to follow up w Keenan on , including what we uncover"
+Prompted by: the county-site lookups (plan approvals, land-use codes) being re-run after network access was widened.
+Became: an ask to Keenan stays on his list even when we look it up ourselves; what our lookup finds is recorded beside the ask (`research/keenan-asks-2026-11-29.md`) for him to confirm. Work does not wait on the lookups.
