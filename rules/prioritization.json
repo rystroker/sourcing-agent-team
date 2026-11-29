@@ -482,5 +482,27 @@
       "follow_up": "of land-only builders called, the share who say a plan is coming within 12 months; read 2026-12-31; under 1 in 5, land stays for triage only",
       "later_with_ryans_ok": "loan-at-purchase check (Elementix) on the recent-deed parcels, as call intel only"
     }
+  },
+  "capital_fit": {
+    "since": "2026-11-29",
+    "by": "Ryan",
+    "quote": "our capital has the ability to do an A, D & C loan.  However we only focus on single-family projects, not commercial.",
+    "funds": [
+      "construction loan",
+      "acquisition, development and construction loan (AD&C)"
+    ],
+    "single_family_only": true,
+    "not_a_fit": [
+      "commercial projects",
+      "equity, JV or pref equity",
+      "asset sale"
+    ],
+    "page_default": "commercial parcels (land type 'Commercial or industrial') are hidden on the master ranking page unless 'Hide commercial' is cleared",
+    "still_open_for_gavin": [
+      "a land development (A&D) loan on its own: 0 of 14 closed",
+      "the stage AD&C starts at: plan filed, plan approved or plat",
+      "non-recourse",
+      "size range"
+    ]
   }
 }

@@ -21,3 +21,7 @@ alone, and at what stage (plan filed, plan approved, or plat).
 Implication for the ranking (for Ryan, no rule changed): "Plan filed" rows score 50% to 90% on stage, yet the loan those builders
 need first is development money, which this record says we could not place. AD&C (one loan through to vertical) is the product that
 has worked on entitled land.
+
+## Ryan, 2026-11-29
+"our capital has the ability to do an A, D & C loan. However we only focus on single-family projects, not commercial."
+So a builder with a filed plan is fundable through AD&C, and the plan stages keep their scores. What the record still leaves open for Gavin: a development loan on its own (0 of 14 closed), and the stage at which AD&C can start.

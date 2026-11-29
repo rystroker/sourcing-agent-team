@@ -861,3 +861,8 @@ Became: one master ranking (`scripts/master_ranking.py`), rep lists are views of
 ## 2026-11-29 · Land belongs on the master ranking
 Said: "I don't see any owned land (without plans or plats on this) how come?"; then "then we need to adjust this to show land as well. add a toggle to remove land as well, but I want to show it. createa a thoughtful plan to include"; approved the panel-revised plan ("1").
 Became: land a builder owns with no plan yet is shown on the master ranking in two groups after the scored ones (recent deed; older or undated), with no score, and beneath ranked builders that own it. Triage only until a land opener is approved and the Capital Team confirms fit.
+
+## 2026-11-29 · What our capital funds
+Said: "our capital has the ability to do an A, D & C loan.  However we only focus on single-family projects, not commercial.  add a filer to remove Commercial Projects, and by default, filter them out"
+Prompted by: the record showing 0 of 14 stand-alone land development loans closed, and the question whether filed plans should score lower.
+Became: construction and AD&C loans on single-family projects are the fit; commercial is not. Plan-filed builders keep their stage scores (AD&C covers them). The master ranking page hides commercial parcels by default.

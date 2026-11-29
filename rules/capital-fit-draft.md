@@ -4,6 +4,9 @@ Ryan, 2026-11-29, module #1: "who to call" = a project that needs capital now **
 Applied as a **flag only** until Gavin confirms (no row is dropped on this gate). Follow-up: Submission → Capital Review
 share for December submissions, read 2027-01-15, against 64% today (47 of 74 since 2026-03-01); target 75%+.
 
+**Confirmed by Ryan, 2026-11-29:** "our capital has the ability to do an A, D & C loan. However we only focus on single-family projects, not commercial."
+Construction and AD&C pass; commercial fails.
+
 ## The gate (from our own record)
 
 | Check | Passes | Fails ("not a fit") | Source |

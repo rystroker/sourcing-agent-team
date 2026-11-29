@@ -224,6 +224,7 @@ td.bar { padding: 3px 6px }
     </span>
     <label class="tog"><input type="checkbox" id="f-nobuild"> Hide projects building homes</label>
     <label class="tog"><input type="checkbox" id="f-noland"> Hide land</label>
+    <label class="tog"><input type="checkbox" id="f-nocom" checked> Hide commercial</label>
   </div>
   <div class="filters" role="search">
     <span class="lbl">Metro</span>
@@ -242,7 +243,7 @@ td.bar { padding: 3px 6px }
     <thead><tr id="head"></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Land is a parcel a builder owns with no plan or plat yet; it has no score, its date is the latest deed on the parcel (not always a purchase) and its land type is read from the county's tax code only where the code's own words say what it is (hover for the code); "Unknown" codes await Keenan. Projects, addresses, units, acres, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
+  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Land is a parcel a builder owns with no plan or plat yet; it has no score, its date is the latest deed on the parcel (not always a purchase) and its land type is read from the county's tax code only where the code's own words say what it is (hover for the code); "Unknown" codes await Keenan. Commercial parcels are hidden unless "Hide commercial" is cleared; we fund single-family projects only. Projects, addresses, units, acres, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
 </div>
 
 <script>
@@ -301,7 +302,9 @@ function startDrag(e, k, th, b) { if (e.button) return; const x0 = e.clientX; le
     if (!dragging) { sortBy(k); return; }
     if (target && target !== th) { const tk = +target.dataset.k; const from = st.order.indexOf(k); st.order.splice(from, 1); let to = st.order.indexOf(tk) + (after ? 1 : 0); st.order.splice(to, 0, k); save(); buildHead(); render(); } };
   b.addEventListener('pointermove', mv); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); }
-function base() { const noland = $('f-noland').checked; return R.filter(r => st.groups.has(r[18]) && (!noland || !String(r[6]).startsWith('Land'))); }
+// commercial parcels are hidden unless the box is cleared (Ryan, 2026-11-29: single-family projects only, not commercial)
+function base() { const noland = $('f-noland').checked, nocom = $('f-nocom').checked;
+  return R.filter(r => st.groups.has(r[18]) && (!noland || !String(r[6]).startsWith('Land')) && (!nocom || r[24] !== 'Commercial or industrial')); }
 function metros() { const box = $('metros'); box.textContent = ''; const rows = base(); const all = [['', new Set(rows.map(r => r[1])).size]];
   const m = new Map(); for (const r of rows) { if (!m.has(r[2])) m.set(r[2], new Set()); m.get(r[2]).add(r[1]); }
   for (const [k, v] of [...m.entries()].sort((a, b) => b[1].size - a[1].size)) all.push([k, v.size]);
@@ -340,7 +343,7 @@ function render() {
   for (const [n, l] of [[nb, 'builders'], [rows.length, 'rows'], [units.toLocaleString('en-US'), 'units'], [multi, 'builders with 2+ shown']]) { const b = document.createElement('b'); b.textContent = n; s.appendChild(b); s.appendChild(document.createTextNode(' ' + l + '   ')); }
 }
 $('v-all').addEventListener('click', () => { st.lead = false; render(); }); $('v-lead').addEventListener('click', () => { st.lead = true; render(); });
-for (const id of ['f-stage', 'f-ltype', 'f-life', 'f-owner', 'f-phone', 'f-nobuild', 'f-noland']) $(id).addEventListener('change', render);
+for (const id of ['f-stage', 'f-ltype', 'f-life', 'f-owner', 'f-phone', 'f-nobuild', 'f-noland', 'f-nocom']) $(id).addEventListener('change', render);
 $('q').addEventListener('input', render);
 $('reset').addEventListener('click', () => { st.order = COLS.map((_, k) => k); st.w = COLS.map(c => c[3]); st.sort = 0; st.dir = 1; save(); buildHead(); render(); });
 buildHead(); render();
