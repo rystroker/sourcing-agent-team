@@ -268,6 +268,10 @@ If a prefix stops resolving, the connector was reconnected; update this table, `
 in `.claude/guardrails.json`, the deny list in `.claude/settings.json` and the `tools:` lists in
 `.claude/agents/*.md`, then run `python3 -I scripts/tool_guard.py --check`. (The hook still blocks
 the write tools under a new prefix; the agents' tool lists would silently lose the connector.)
+Found 2026-11-29: a cloud session started from another session also used the Mac-style ids, so a
+cloud run is not guaranteed the friendly names; the deny list and tool lists carry both forms.
+AveOS Pitch is listed only by its cloud name, so Outreach Prep has no AveOS where the ids are used
+(it is an optional source).
 The `plugin:small-business:hubspot` server fails to connect; use the HubSpot prefix above.
 
 ## Where outputs go
