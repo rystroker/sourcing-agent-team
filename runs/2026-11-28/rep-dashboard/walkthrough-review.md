@@ -168,3 +168,23 @@ All three render the same card, so the card-level must-fixes (A to F) fail all t
 - **Day Sheet, with Next Up's "log moves to the next" behaviour added and the Enter bug fixed.** Its row markers (note, no phone, callback, ticked, opened) let Ben plan the whole Monday beside HubSpot, which the tunnel cannot.
 - **Next Up is now a close second, and the one to use on a phone.** Skip with a reason, Back, the clickable Up next list and the saved position removed the round-1 objection that it forced a false "Logged it".
 - **Slot Board stays third.** Its pips carry no information until Loop step history exists (every dialable slot is Day 1 today), and its narrow file pane pushes the submission block, the part that turns a call into a Project submission, furthest out of sight.
+
+## Fixes, round 3 (UX Lead, 2026-11-29; self-check, still "Draft, not yet reviewed", re-review owed)
+
+Build kept in `runs/2026-11-28/rep-dashboard/build/` (`build.py`, `script.js`, `frameworks.round1.html`, `check.py`; run `python3 build/build.py`). Playwright at 1440x900 and 390x844, no page errors, no horizontal overflow. Q1 opener, daily cap and "Can't dial yet" unchanged.
+
+| Item | Round 3 |
+|---|---|
+| A Garman | Fixed. No "(0.95)" anywhere. The $20M Pinckneyville loan is "type not on record", not counted as a construction loan; the project stays because no open construction loan is confirmed on any of the 30 lots. |
+| B McKee | Fixed. "$4M recorded 2026-06-30 against one confirmed address (52 Watauga Way); an earlier screen read 5 lots, not confirmed" (card and hover). |
+| C Suwanee | Fixed. "Past lender HomeTrust Bank (loans satisfied)"; the open $2.1M loan has no named lender in Elementix. |
+| D Classica | Fixed. Why-warm now says "Not confirmed warm: the only reply on record is an automatic reply to Ben's mass email". **For Ryan: Classica should come off Warm and sit in the Rough (it has no phone either, so it would show "Can't dial yet" there). Other Warm dates may also be auto-replies; HubSpot's last reply date does not say, and I could not check bodies.** |
+| E Gracepoint | Fixed. Amber chip: builder loan on the site street, recorded 2026-10-07, lender not named; source decisions-loan.csv. |
+| F Jargon | Fixed. "subdivided" and "( days)" removed from every Site stage hover; chip also names the Collateral type option to pick (Finished Lots / Entitled Land). |
+| G Caruso, Clarity | Fixed. Each card has a "Check first" instruction with what to check; both sort after the clean Warm cards (positions 13 and 14), Classica last in Warm. |
+| H Why warm gist | Partly. Gist shown where HubSpot notes hold it (Stoneworks 2026-11-16 meeting, Riverway CEO asked for terms); every other card says "what was said: not on record" because no reply or meeting text is in the saved pulls (Garman 2025-02-13 included). Getting the text needs a HubSpot read of the reply bodies (Strategist). |
+| Email 1 | Link "Email 1 template" (artifact 5cTTpHWve51cP6koESj4Aq) beside the first contact's email on every card. |
+| Enter bug | Fixed. Enter or Space on a focused button, link, row or tab activates it; it never opens HubSpot (tested: log and tab switch, no new tab). |
+| Day Sheet | Fixed. Logging a call moves the selection to the next dialable row. |
+| 390px | Fixed. Day Sheet and Slot Board show the selected file right after the outcome strip, the list below ("Pick another builder"); tapping a row scrolls to the file. |
+| Also | MTY tel link keeps the extension; "Next not opened" tries Rough first; Slot Board left pane narrowed so the file pane can use two columns (file still about 1,250px tall, scrolls). |
