@@ -14,6 +14,8 @@ tools:  # allowlist (harness-paper check, Ryan 2026-11-29); connector writes are
   - Glob
   - Grep
   - ToolSearch
+  - WebSearch  # the local neighborhood name only (Ryan, 2026-11-29)
+  - WebFetch
   - mcp__HubSpot__*
   - mcp__45c57313-754c-4932-8827-be49a084e80e__*
   - mcp__Gmail__*
@@ -145,6 +147,27 @@ Output: `runs/<today>/comparables/comparables.csv` and `.md` (coverage by market
 Still bound by the approval gate above: until Ryan confirms comparables, a suggestion is
 shown to him, not put in a brief or an email. AveOS Pitch (read-only) may fill a missing
 lot count or product type for a matched deal; cite it.
+
+## The headline: the one sentence that is everything for the rep (Ryan, 2026-11-29)
+
+Ryan: "This sentence / intel is everything for the rep: 21 platted lots (in \"the local term for the specific area\"
+(example in Charlotte: NODA / North Davidson\") as of [DATE] / no identified building permits yet". Every brief and
+call-sheet row leads with two lines that say only what the record proves:
+
+- Plat recorded: "<N> platted lots in <local area>, plat recorded <Mon YYYY>" (or "plat date unknown"), then
+  "No identified building permits yet." or "Building permits identified on X of N lots." In Williamson, Franklin and
+  Iredell (`research/permits/permits-vs-sold.md`): "Building permits are not on record for this county."
+- Plan filed: "<N> lots planned in <local area>, plan filed <Mon YYYY>", then "Plan approval unknown."
+
+Never "ready to build" or "finished" (Ryan: "are not ready to build if they don't have permits"). A recorded plat is
+the moment to ask about construction financing, unless an AD&C loan is already in place on the project.
+
+**The local area name (Ryan, 2026-11-29):** "The Outreach Agent can look up names each time as there will be info
+online that speaks to the \"local\" neighborhood that the local community refers to where the address sits." For each
+new builder, search the web with the project name, street address, county and state (never a person's name) for the
+name locals use: a neighborhood inside a city, else the town it is in or beside, else the master-planned community.
+Record the name, its confidence and the source URL in `runs/<date>/areas-local.json`; a low-confidence name is not
+used (the town or county shows instead). Web search is used for this and nothing else.
 
 ## Our history
 

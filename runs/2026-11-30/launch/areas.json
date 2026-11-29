@@ -1,0 +1,659 @@
+{
+ "S-37135-00029|GARMAN HOMES LLC": {
+  "county": "Orange",
+  "homes_permitted": "0",
+  "lots": "30",
+  "area": "Orange County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": "Lakeview Acres",
+   "municipality": null,
+   "county": "Orange County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Orange County"
+  }
+ },
+ "P-37119-00281|Hopper Communities": {
+  "county": "Mecklenburg",
+  "homes_permitted": "",
+  "lots": "14",
+  "area": "Mecklenburg County",
+  "source": "county on Keenan's sheet (no town found)"
+ },
+ "P-48201-00206|Stoneworks": {
+  "county": "Harris",
+  "homes_permitted": "",
+  "lots": "12",
+  "area": "Harris County",
+  "source": "county on Keenan's sheet (no town found)"
+ },
+ "S-37101-05310|McKee Homes": {
+  "county": "Johnston",
+  "homes_permitted": "0",
+  "lots": "20",
+  "area": "Clayton",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": "Clayton",
+   "village": null,
+   "hamlet": "Walden",
+   "municipality": null,
+   "county": "Johnston County"
+  }
+ },
+ "S-37085-00003|JSJ Builders": {
+  "county": "Harnett",
+  "homes_permitted": "5",
+  "lots": "14",
+  "area": "Harnett County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": "Hairtown",
+   "municipality": null,
+   "county": "Harnett County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Harnett County"
+  }
+ },
+ "S-37101-00161|Ben Stout Construction": {
+  "county": "Johnston",
+  "homes_permitted": "0",
+  "lots": "12",
+  "area": "Johnston County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Johnston County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Johnston County"
+  }
+ },
+ "S-37183-05082|ICG Homes, LLC": {
+  "county": "Wake",
+  "homes_permitted": "3",
+  "lots": "10",
+  "area": "Wake County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Wake County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Wake County"
+  }
+ },
+ "S-48039-00094|DSLD Homes": {
+  "county": "Brazoria",
+  "homes_permitted": "0",
+  "lots": "36",
+  "area": "Bonney",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": "Bonney",
+   "hamlet": null,
+   "municipality": null,
+   "county": "Brazoria County"
+  }
+ },
+ "S-37097-00111|Caruso Homes": {
+  "county": "Iredell",
+  "homes_permitted": "0",
+  "lots": "17",
+  "area": "Iredell County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": "Bells Crossroads",
+   "municipality": null,
+   "county": "Iredell County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Iredell County"
+  }
+ },
+ "S-37071-00114|Brookline Homes": {
+  "county": "Gaston",
+  "homes_permitted": "0",
+  "lots": "68",
+  "area": "Belmont",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": "Belmont",
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Gaston County"
+  }
+ },
+ "S-37063-10013|Copper Builders": {
+  "county": "Durham",
+  "homes_permitted": "9",
+  "lots": "46",
+  "area": "Durham",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": "Durham",
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Durham County"
+  }
+ },
+ "S-37101-10133|RiverWILD": {
+  "county": "Johnston",
+  "homes_permitted": "0",
+  "lots": "34",
+  "area": "Johnston County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Johnston County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Johnston County"
+  }
+ },
+ "S-37183-50045|McKinley Homes": {
+  "county": "Wake",
+  "homes_permitted": "0",
+  "lots": "67",
+  "area": "Wake County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": "Walnut Creek",
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Wake County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Wake County"
+  }
+ },
+ "S-37071-00002|Peachtree Residential": {
+  "county": "Gaston",
+  "homes_permitted": "0",
+  "lots": "17",
+  "area": "Gaston County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Gaston County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Gaston County"
+  }
+ },
+ "S-48201-01201|Riverway Homes": {
+  "county": "Harris",
+  "homes_permitted": "6",
+  "lots": "24",
+  "area": "Central Northwest Houston, Houston",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": "Central Northwest Houston",
+   "neighbourhood": null,
+   "city": "Houston",
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Harris County"
+  }
+ },
+ "S-48201-00966|MTY Builders": {
+  "county": "Harris",
+  "homes_permitted": "8",
+  "lots": "29",
+  "area": "Edgebrook, Houston",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": "Edgebrook",
+   "neighbourhood": null,
+   "city": "Houston",
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Harris County"
+  }
+ },
+ "S-48339-00366|Clarity Homes": {
+  "county": "Montgomery",
+  "homes_permitted": "9",
+  "lots": "32",
+  "area": "Montgomery County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Montgomery County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Montgomery County"
+  }
+ },
+ "S-37119-00746|Four Corners of Charlotte": {
+  "county": "Mecklenburg",
+  "homes_permitted": "2",
+  "lots": "53",
+  "area": "Mecklenburg County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": "Westbourne",
+   "municipality": null,
+   "county": "Mecklenburg County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Mecklenburg County"
+  }
+ },
+ "S-48339-00082|Gracepoint Homes": {
+  "county": "Montgomery",
+  "homes_permitted": "5",
+  "lots": "24",
+  "area": "Montgomery County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Montgomery County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Montgomery County"
+  }
+ },
+ "P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS": {
+  "county": "Harnett",
+  "homes_permitted": "",
+  "lots": "35",
+  "area": "Harnett County",
+  "source": "county on Keenan's sheet (no town found)"
+ },
+ "S-48491-00334|Pacesetter Homes": {
+  "county": "Williamson",
+  "homes_permitted": "2",
+  "lots": "62",
+  "area": "Georgetown",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": "Georgetown",
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Williamson County"
+  }
+ },
+ "S-37179-00118|Grand living Homes": {
+  "county": "Union",
+  "homes_permitted": "0",
+  "lots": "16",
+  "area": "Union County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Union County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Union County"
+  }
+ },
+ "S-37159-00978|Spencer Lane Construction": {
+  "county": "Rowan",
+  "homes_permitted": "4",
+  "lots": "11",
+  "area": "Rowan County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": "Watson Village",
+   "municipality": null,
+   "county": "Rowan County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Rowan County"
+  }
+ },
+ "S-48491-00062|Scott Felder Homes": {
+  "county": "Williamson",
+  "homes_permitted": "10",
+  "lots": "24",
+  "area": "Leander",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": "Leander",
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Williamson County"
+  }
+ },
+ "S-48157-00132|Newmark Homes": {
+  "county": "Fort Bend",
+  "homes_permitted": "4",
+  "lots": "30",
+  "area": "Fort Bend County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": "Hawdon",
+   "municipality": null,
+   "county": "Fort Bend County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Fort Bend County"
+  }
+ },
+ "S-37025-00130|PresPro Homes & Neighborhoods": {
+  "county": "Cabarrus",
+  "homes_permitted": "0",
+  "lots": "21",
+  "area": "Concord",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": "Concord",
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Cabarrus County"
+  }
+ },
+ "S-37183-15049|Baker Residential": {
+  "county": "Wake",
+  "homes_permitted": "0",
+  "lots": "25",
+  "area": "Wake County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": "Claybourne",
+   "municipality": null,
+   "county": "Wake County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Wake County"
+  }
+ },
+ "S-48491-00313|Sitterle Homes": {
+  "county": "Williamson",
+  "homes_permitted": "3",
+  "lots": "56",
+  "area": "Georgetown",
+  "source": "mailing city on Keenan's sheet address",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Williamson County"
+  }
+ },
+ "P-37119-00097|Northway Homes": {
+  "county": "Mecklenburg",
+  "homes_permitted": "",
+  "lots": "11",
+  "area": "Mecklenburg County",
+  "source": "county on Keenan's sheet (no town found)"
+ },
+ "S-37085-05091|Ascot Homes": {
+  "county": "Harnett",
+  "homes_permitted": "0",
+  "lots": "11",
+  "area": "Harnett County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": "Rawls",
+   "municipality": null,
+   "county": "Harnett County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Harnett County"
+  }
+ },
+ "S-37097-00179|North State Development (with Madison Simmons Homes & Communities)": {
+  "county": "Iredell",
+  "homes_permitted": "0",
+  "lots": "17",
+  "area": "Statesville",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": "Statesville",
+   "town": null,
+   "village": null,
+   "hamlet": "Nelly Green Estates",
+   "municipality": null,
+   "county": "Iredell County"
+  }
+ },
+ "S-48339-00232|J. Patrick Homes": {
+  "county": "Montgomery",
+  "homes_permitted": "0",
+  "lots": "16",
+  "area": "Montgomery",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": "Montgomery",
+   "hamlet": "Peel Junction",
+   "municipality": null,
+   "county": "Montgomery County"
+  }
+ },
+ "S-37037-00067|HHHunt": {
+  "county": "Chatham",
+  "homes_permitted": "0",
+  "lots": "21",
+  "area": "Chatham County",
+  "source": "county on Keenan's sheet (no town found)",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": null,
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Chatham County"
+  },
+  "raw10": {
+   "city": null,
+   "town": null,
+   "village": null,
+   "municipality": null,
+   "county": "Chatham County"
+  }
+ },
+ "S-48201-00929|America Intownhomes": {
+  "county": "Harris",
+  "homes_permitted": "5",
+  "lots": "37",
+  "area": "Houston",
+  "source": "OpenStreetMap lookup of the sheet coordinates",
+  "raw": {
+   "suburb": null,
+   "neighbourhood": null,
+   "city": "Houston",
+   "town": null,
+   "village": null,
+   "hamlet": null,
+   "municipality": null,
+   "county": "Harris County"
+  }
+ }
+}

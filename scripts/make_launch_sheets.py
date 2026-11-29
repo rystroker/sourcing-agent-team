@@ -81,17 +81,32 @@ def projects(x):
     return lead, others
 
 
-def why_now(x, lead):
-    t = TYPE_PLAIN.get((x.get("type") or "").strip(), (x.get("type") or "").strip().capitalize())
-    f = (x.get("filed") or "").strip()
-    when = f if f and f != "not on record" else "date not on record"
-    bits = [f"{t} {when}", f"{x.get('lots')} lots"]
-    permitted = re.search(r"(\d+) permitted", (lead or {}).get("detail", ""))
-    if permitted and plain_stage(x.get("stage")) == "homes started":
-        bits.append(f"{permitted.group(1)} of {x.get('lots')} lots permitted")
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+NO_PERMIT_DATA = {"Williamson", "Franklin", "Iredell"}  # research/permits/permits-vs-sold.md: permit counts missing
+
+
+def mon(d):
+    d = (d or "").strip()
+    return f"{MONTHS[int(d[5:7]) - 1]} {d[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else ""
+
+
+def headline(x, area):
+    """Ryan, 2026-11-29: the one sentence that is everything for the rep. Says only what the record proves."""
+    lots, where = x.get("lots"), (area.get("area") or (x.get("market") or "").split("/")[-1].strip())
+    plan = (x.get("type") or "").strip() == "plan filed"
+    d = mon(x.get("filed"))
+    if plan:
+        l1 = f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown")
+        return l1, "Plan approval unknown.", "an AD&C loan (land, development and construction in one)"
+    l1 = f"{lots} platted lots in {where}, " + (f"plat recorded {d}" if d else "plat date unknown")
+    hp = (area.get("homes_permitted") or "").strip()
+    if area.get("county") in NO_PERMIT_DATA or hp == "":
+        l2 = "Building permits are not on record for this county." if area.get("county") in NO_PERMIT_DATA else "Building permits not on record."
+    elif hp in ("0", "0.0"):
+        l2 = "No identified building permits yet."
     else:
-        bits.append(plain_stage(x.get("stage")))
-    return ", ".join(bits) + "."
+        l2 = f"Building permits identified on {int(float(hp))} of {lots} lots."
+    return l1, l2, "construction financing"
 
 
 def last_spoke(x):
@@ -127,7 +142,7 @@ def must_get(x):
     return out
 
 
-def build(rep_key, rep_name, fname, fund, unverified):
+def build(rep_key, rep_name, fname, fund, unverified, areas):
     rows = json.load(open(os.path.join(SRC, fname), encoding="utf-8"))
     cards, left = [], []
     for x in rows:
@@ -136,11 +151,12 @@ def build(rep_key, rep_name, fname, fund, unverified):
             left.append((b, LEAVE_OUT.get(b, "builder unverified")))
             continue
         lead, others = projects(x)
+        h1, h2, ask = headline(x, areas.get(x.get("key")) or {})
         f = dict(fund.get(x.get("key")) or {})
         fl = (x.get("financing_line") or "")
         if ("loan screen not run" in fl or "not screened" in fl) and f.get("fund"):
             # never screened (Wake County or no stage date): "not on record" would overstate it
-            f["fund"] = re.sub(r"^No loan on record for this project[;.]?\s*", "Loans not checked for this project. ", f["fund"]).replace("project. ask", "project. Ask")
+            f["fund"] = re.sub(r"^No loan on record[^.;]*[;.]\s*", "Loans not checked for this project. ", f["fund"]).replace("project. ask", "project. Ask")
         contacts = [{"name": c.get("name", ""), "title": c.get("title") or "title not on record",
                      "phone": c.get("phone") or "", "email": c.get("email") or ""}
                     for c in (x.get("contacts") or []) if c.get("phone")
@@ -158,11 +174,12 @@ def build(rep_key, rep_name, fname, fund, unverified):
         att = last_attempt(x)
         if att:
             att["gist"], att["who"] = you(att["gist"]), you(att["who"])
-        note = you(note)
+        note = re.sub(r"\byou's\b", "your", you(note))
+        note = re.sub(r"(^|[.!?]\s+)(you)", lambda m: m.group(1) + m.group(2).capitalize(), note)
         cards.append({
             "bucket": OVERRIDE_BUCKET.get(b, "Warm" if x.get("bucket") == "Warm" else "Rough"),
             "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": x.get("project"), "market": x.get("market"),
-            "why": why_now(x, lead), "others": others[:4], "more": max(0, len(others) - 4),
+            "h1": h1, "h2": h2, "ask": ask, "others": others[:4], "more": max(0, len(others) - 4),
             "contacts": contacts, "spoke": spoke, "attempt": att, "note": note,
             "fund": f.get("fund") or "Not on record. Ask how they fund it.", "heads": " ".join(t for t in (("Condo in the name: confirm single-family before you pitch." if "condo" in (x.get("project") or "").lower() else ""),
                                           OVERRIDE_HEADS.get(b, f.get("heads_up") or "")) if t),
@@ -206,6 +223,8 @@ h1{font-size:22px}
 .item b{display:block;font-weight:600;overflow-wrap:anywhere}.item span{color:var(--muted);font-size:13px}
 .item.done b{text-decoration:line-through;color:var(--muted)}
 .file{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.hl{background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin:0 0 6px;font:600 17px/1.4 var(--f-head)}
+.hl small{display:block;font:500 13px var(--f-body);margin-top:6px}
 .file h2{font-size:20px}.sub{color:var(--muted);margin:2px 0 12px}
 .row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid var(--line)}
 @media (max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
@@ -219,12 +238,7 @@ h1{font-size:22px}
 .btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 small{color:var(--muted)}
 </style>
-<div class="top"><h1>__REP__ · this week's calls</h1><p>Monday 2026-11-30. Warm first, then the Rough. Click a builder to open the file.</p></div>
-<section class="goal" aria-label="The goal of every call">
-  <div><h3>The goal of every call</h3>A live project the Capital Team can fund: a construction loan, or an AD&amp;C loan (land, development and construction in one), single-family only.</div>
-  <div><h3>Find out</h3><ol><li>Where is the project now? Roads and utilities in?</li><li>How do they fund the land work and the homes? What would they change?</li><li>What would it take to start more homes next year?</li></ol></div>
-  <div><h3>After each call, in HubSpot</h3><ul><li>Log the call with its result (connected, left voicemail, no answer).</li><li>In the note, one word: <b>needs capital</b>, <b>has a lender</b>, <b>timing off</b>, <b>wrong person</b> or <b>dead</b>. Add a callback date if they gave one.</li><li>If a fact here was wrong, say what they told you.</li></ul></div>
-</section>
+<div class="top"><h1>__REP__ · this week's calls</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next year. <b>After:</b> log the call and one outcome word.</p></div>
 <div class="ws"><nav class="list" id="list" aria-label="Builders"></nav><article class="file" id="file" aria-live="polite"></article></div>
 <script>
 const D=__DATA__;
@@ -234,21 +248,28 @@ let cur=0;
 function list(){let h="",b="";D.forEach((r,i)=>{if(r.bucket!==b){b=r.bucket;h+=`<div class="band ${b}">${b==="Warm"?"Warm · we’ve been in touch":"The Rough · find your diamonds"}</div>`}
 h+=`<button class="item${done[i]?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}</b><span>${e(r.project)} · ${e(r.market)}</span></span></button>`});
 document.getElementById("list").innerHTML=h}
-function line(d){return d?`${e(d.date)} · ${e(d.kind)}${d.who?" · "+e(d.who):""}<br>${e(d.gist)}`:""}
-function file(){const r=D[cur];const ppl=r.contacts.length?r.contacts.map(c=>`<div><b>${e(c.name)}</b><span>${e(c.title)}</span><span class="ph">${e(c.phone)}</span>${c.email?`<small>${e(c.email)}</small>`:""}</div>`).join(""):"No phone on record.";
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mon=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
+let more=false;
+function file(){const r=D[cur];const c=r.contacts;
+const call=c.length?`<b>${e(c[0].name)}</b>, ${e(c[0].title)} · <span class="ph">${e(c[0].phone)}</span>${c[1]?`<br><small>Backup: ${e(c[1].name)} · <span class="ph">${e(c[1].phone)}</span></small>`:""}`:"No phone on record.";
+const last=(r.spoke?`${e(mon(r.spoke.date))}: ${e(r.spoke.gist)}`:"No conversation on record: treat as new.")+`<br><small>${r.attempt?`Our last attempt: ${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}.`:"No attempt on record."}</small>`;
+const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 document.getElementById("file").innerHTML=`<h2>${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}</div>
-${r.heads?`<div class="heads"><b>Before you dial:</b> ${e(r.heads)}</div>`:""}
-<div class="row"><div>Why now</div><div>${e(r.why)}</div></div>
-<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
-<div class="row"><div>Last time we spoke</div><div>${r.spoke?line(r.spoke):"No reply or meeting on record."}${r.note?`<div style="margin-top:6px"><b>${e(r.note)}</b></div>`:""}</div></div>
-<div class="row"><div>Our last attempt</div><div>${r.attempt?line(r.attempt):"None on record."}</div></div>
-<div class="row"><div>How they fund today</div><div>${e(r.fund)}</div></div>
+<div class="hl"><div>${e(r.h1)}</div><div>${e(r.h2)}</div><small>Ask about: ${e(r.ask)}</small></div>
+<div class="row"><div>Call</div><div>${call}</div></div>
+<div class="row"><div>Last time</div><div>${last}</div></div>
+${know?`<div class="row"><div>Know this</div><div>${e(know)}</div></div>`:""}
+<div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<div class="acts">${r.hs?`<a class="btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[cur]?"Undo called":"Mark called"}</button><button class="btn ghost" id="more" aria-expanded="${more}">${more?"Less":"More"}</button></div>
+<div id="morebox" ${more?"":"hidden"}>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="row"><div>Other contacts</div><div>${c.slice(2).map(k=>`<div>${e(k.name)}, ${e(k.title)} · <span class="ph">${e(k.phone)}</span></div>`).join("")||"None with a phone."}</div></div>
 <div class="row"><div>To submit, still get</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}</div></div>
-<div class="acts">${r.hs?`<a class="btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[cur]?"Undo called":"Mark called"}</button></div>
-<p><small>Facts come from the county records on Keenan's sheet (24 Nov), HubSpot and recorded loans. If one is wrong, the builder knows best: thank them, note it, move on.</small></p>`;
-document.getElementById("mark").onclick=()=>{done[cur]=!done[cur];try{localStorage.setItem("done",JSON.stringify(done))}catch(_){}list();file()}}
+<p><small>Facts come from county records (24 Nov), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p></div>`;
+document.getElementById("mark").onclick=()=>{done[cur]=!done[cur];try{localStorage.setItem("done",JSON.stringify(done))}catch(_){}list();file()};
+document.getElementById("more").onclick=()=>{more=!more;file()}}
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;list();file();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"||ev.key==="ArrowDown"&&ev.altKey){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"||ev.key==="ArrowUp"&&ev.altKey){cur=Math.max(0,cur-1)}else return;list();file()});
 list();file();
@@ -261,8 +282,14 @@ def main():
     unverified = {u["key"] for u in rules.get("builder_unverified", {}).get("rows", [])}
     fp = os.path.join(OUT, "fund-lines.json")
     fund = {r["key"]: r for r in json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+    ap = os.path.join(OUT, "areas.json")
+    areas = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else {}
+    lp = os.path.join(OUT, "areas-local.json")  # Outreach lookup of the local neighborhood name (Ryan, 2026-11-29)
+    for k, v in (json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}).items():
+        if k in areas and v.get("area") and v.get("confidence") != "low":
+            areas[k]["area"], areas[k]["source"] = v["area"], v.get("source", "")
     for key, name, fname in REPS:
-        cards, left = build(key, name, fname, fund, unverified)
+        cards, left = build(key, name, fname, fund, unverified, areas)
         w = sum(c["bucket"] == "Warm" for c in cards)
         print(f"{name}: {len(cards)} builders ({w} warm, {len(cards) - w} Rough); left out {len(left)}: " +
               "; ".join(f"{b} ({why})" for b, why in left))
