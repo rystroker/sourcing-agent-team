@@ -115,6 +115,17 @@ self-check. Run every script with `python3 -I`.
    it as `runs/<today>/callbacks.csv` (if HubSpot has no such property yet, skip the file); the build adds a
    "Callbacks due" section and a `callback_due` CSV column, listing overdue, due-today and next-5-business-day
    callbacks even for builders not on the ranked list. A callback is a next touch due, never a rank or score change.
+5b. **Master ranking (Ryan, 2026-11-29).** "a master ranking created dynamically on a daily basis as a function of new
+   filings and statuses of projects builders are working on." First save `runs/<today>/phones.csv`
+   (`hubspot_company_id,phone_on_record,contacts_with_phone,source`) from ONE HubSpot query over the matched company ids:
+   `SELECT COMPANY.hs_object_id, COUNT(*) FROM CONTACT WHERE (phone IS NOT NULL OR mobilephone IS NOT NULL) AND
+   lifecyclestage != '164524984' AND COMPANY.hs_object_id IN (...) GROUP BY COMPANY.hs_object_id` (ids absent from the
+   result are `no`). Then `python3 -I scripts/master_ranking.py --date <today> --phones runs/<today>/phones.csv`.
+   It ranks every builder with a qualifying project by the approved urgency score (dated filings in the window, then older
+   filings, then undated), compares today's project statuses with the last run's `candidates.csv` (new filing, plan → plat
+   recorded, homes started, sold out, filing date added), and writes `master-ranking.csv`, `master-ranking.md` and
+   `master-events.csv`. Warm, phone and owner are columns, never inputs to the rank. Rep lists are views of this file
+   (warm first, phone required, owner). If its check fails, that is your first Blocked / flagged line.
 6. **Check** (below), then report.
 
 ## Output

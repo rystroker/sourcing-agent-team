@@ -434,5 +434,31 @@
     "by": "Ryan",
     "quote": "no, they are not yet ready to be called",
     "rule": "A builder enters the Rough or the day's calls only with a phone on record (HubSpot contact, not Disqualified). Others wait for Ron's skip trace and re-enter ranking when a phone lands; the slot fills from the next ranked builder with a phone."
+  },
+  "master_ranking": {
+    "since": "2026-11-29",
+    "by": "Ryan",
+    "quote": "I want a priortization logic - a master ranking created dynamically on a daily basis as a function of new filings and statuses of projects builders are working on",
+    "script": "scripts/master_ranking.py",
+    "order": [
+      "dated filing inside the recency window, by priority_score",
+      "filing older than the window, by priority_score",
+      "no filing date on record, by priority_score"
+    ],
+    "events": [
+      "new filing",
+      "plan \u2192 plat recorded",
+      "land \u2192 plan filed",
+      "homes started",
+      "sold out / built out / stalled",
+      "filing date now on record",
+      "homes permitted"
+    ],
+    "columns_not_inputs": [
+      "warm",
+      "phone_on_record",
+      "owner"
+    ],
+    "mvp": "Unscreened rows stay on the ranking with their flag; rep views apply phone and warm."
   }
 }

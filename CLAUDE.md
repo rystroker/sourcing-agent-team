@@ -159,6 +159,11 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   **The gate comes first (Ryan, 2026-11-28):** "we're first focusing on calling builders that we have data that
   they have a project worth calling about - regardless of whether they are warm or cold". No builder enters
   either bucket without a project worth calling about on record; warm only orders builders inside that set.
+- **Master ranking (Ryan, 2026-11-29):** "a master ranking created dynamically on a daily basis as a function of new
+  filings and statuses of projects builders are working on." One ranked list of every builder with a qualifying project,
+  rebuilt each morning by `scripts/master_ranking.py` from the approved urgency score; new filings and status changes
+  (plan to plat recorded, homes started, sold out) move the rank. Warm, phone and owner are columns on it, never inputs.
+  Each rep's list is a view of it: warm first, a phone on record, their owned builders plus their share of the unowned.
 - **Project submission and Deal (Ryan, 2026-11-28):** a *Project submission* is a Builder Deal
   Pipeline record entering New Submission; it is a *Project* in Capital Review. It becomes a
   *Deal* only when a capital partner (a lender or Avenue One's own origination capital) issues
@@ -257,6 +262,8 @@ runs/2026-11-27/
   ron-hubspot.md       Strategist: Ron's instruction list, one line per change
   conversion.md        Strategist: touch → reply → Engaged → submitted → Capital Review
   call-list.md         Builder Prioritization: the Call List (also as call-list.csv)
+  master-ranking.md    Builder Prioritization: every builder with a qualifying project, ranked daily from filings
+                       and project status (also master-ranking.csv, master-events.csv, phones.csv)
   contacts.md          Skip Tracing: Contacts tab (also contacts.csv) + Fixes list
   briefs/<builder>.md  Outreach Prep: one brief per builder (mirrored as a Gmail draft)
   scoreboard.md        Scoreboard: the one screen

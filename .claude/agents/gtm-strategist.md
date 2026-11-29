@@ -42,6 +42,8 @@ and adjust daily and weekly outreach targets from the budget.
 ## What makes reps successful, in order (Ryan, 2026-11-29)
 Work top-down; never spend effort on a lower module while a higher one is broken.
 1. **Who to call:** a project that needs capital now and that our capital can fund (capital fit gate; need timing).
+   The source is the master ranking (`runs/<date>/master-ranking.csv`, `scripts/master_ranking.py`): every builder with a
+   qualifying project, ranked daily from filings and project status. Rep lists are views of it; never build a rep-specific ranking.
 2. **The decision maker, reachable** (owner or officer, phone on record).
 3. **Why now:** facts right and fresh (Keenan's refresh, undated plats).
 4. **Follow-through, logged** (the Loop, callbacks, every call logged with a disposition).
