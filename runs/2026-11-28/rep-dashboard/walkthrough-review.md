@@ -89,3 +89,82 @@ Playwright, chromium, 1440x900, screenshots `.../scratchpad/r2-*.png`; no page e
 | Slot Board | 15 Rough visible | Fixed. All 15 Rough tiles and the Warm tiles show in the left pane at 1440x900 with no scroll. |
 
 Still open for the Strategist or Ryan: item 4 (warm opener), 7, 8; nice-to-haves 1, 3, 5 not done (spoken project names, top-of-page space, undated plats).
+
+## Review, round 2 (independent)
+
+Second independent reviewer, 2026-11-29. I did not build the page and did not rely on the "Fixes, round 2" table. Ben, Monday 2026-11-30 9:00am, HubSpot beside the page.
+Playwright, chromium, 1440x900, dsf 1, plus 390x844 and `colorScheme: 'dark'`. Screenshots: `/tmp/claude-0/-home-user-sourcing-agent-team/46f9640a-16a9-5aef-b30e-7ff348e665f4/scratchpad/rev2-*.png`
+(1 Next Up, 1b bottom, 1c call 2, 1d undialable, 1e skip reasons, 2 and 2b Day Sheet, 3 and 3b Slot Board, 4 Compare, m1 to m4 at 390px, d1 to d4 dark). No page errors.
+Not failed on (open items pending Ryan): cold Q1 for warm builders, 15 Rough on Day 1 against `daily_cap`, no-phone builders kept in the Rough as "Can't dial yet".
+
+### Data check
+
+I checked all 32 cards by script against `ben-callsheet.json`: project, filed date, lots, every contact name and every phone (as tel: links). **No mismatches.** I read 9 cards in full against `loan-status-a/b/c.csv` and the callsheet `financing_line`: Garman, Hopper, Stoneworks, McKee, Classica, Four Corners, Gracepoint, Suwanee Preserve and MTY. I also scanned the visible text and hover titles of all 32 cards for jargon. Findings:
+- **Garman (card 1, the first call):** Financing shows "The screen alone said drop **(0.95)**", which is a probability on a rep surface. The same line says "open **construction** loans cover 3 of 30 lots", but `loan-status-c.csv` records that loan's type as "unsure", and the card says "Type unsure" one sentence earlier.
+- **McKee:** "First National Bank $4M **on 5 lots**". `loan-status-b.csv` says "1 address attached in Elementix (52 Watauga Way); earlier screen read 5 lots, **not confirmable** from Elementix record." The card states an unconfirmed fact as true.
+- **Suwanee Preserve:** the Current lender chip says "**HomeTrust Bank** (on record; confirm)". Every HomeTrust loan in `loan-status-b.csv` is **satisfied**. The open loan (the $2.1M on 17 lots) is from a lender Elementix does not name ("SUWANEE LENDER"). The chip names the wrong lender as current.
+- **Classica:** "Why warm: Last reply or meeting 2026-09-14". The card's own "Last time" shows that this was an **automatic reply** to Ben's mass email. An auto-reply is not a reply under the Definitions, so the warm reason is false.
+- **Gracepoint:** Financing names a builder loan recorded 2026-10-07 on the site street, yet the Current lender chip says "Ask who finances this project" (dashed, nothing on record). It should be partial: "loan on the site street 2026-10-07, lender not named".
+- **Jargon in hover text on 15 cards:** the Site stage chip title reads "**subdivided** filed 2026-07-21 ...". On the 5 undated plats it reads "subdivided filed not on record **( days)**". The visible text says "Plat recorded" and is fine. Nowhere did I find "tier", "strict" or lifecycle numbers. Lifecycle appears in plain words ("Working", "Customer").
+- Matches: Four Corners phone is now formatted and its lender chip is amber. Hopper's decision-maker chip names Marcus Hughes and says Bart Hopper is Disqualified. Garman names the two First National Banks apart. Every gauge number traces to a source: 25.2% (100 of 397) matches `runs/2026-11-27/conversion.md` line 41, and 77% (20 of 26) matches CLAUDE.md.
+
+### Round-1 must-fixes
+
+| # | Round-1 must-fix | Status |
+|---|---|---|
+| 1 | No path from "yes" to a Project submission | **Verified fixed.** Every card has the block: create the deal in the Builder Deal Pipeline at New Submission, 9 facts each marked have / partly / ask, each with its deal field and source, then the package to request. Small gap: "Site stage" maps to `collateral_type`, an option list (Finished Lots / Entitled Land / ..., `reference/hubspot.md`), but it is pre-filled with "Plat recorded 2026-07-21". The chip should name the option to pick. |
+| 2 | 8 of 15 Rough cannot be called | Open item (Ryan). The mitigation works: "Can't dial yet" banner, disposition buttons removed, sorted after the dialable builders. |
+| 3 | Hopper chip green for a Disqualified contact | **Verified fixed** (also McKee, Brookline, RiverWILD, Copper). |
+| 4 | Cold Q1 for Warm | Open item (Ryan). Not failed. |
+| 5 | Warm cards never say why warm | **Partly fixed.** The date, lifecycle in words and past deals now show. What was said in the reply or meeting does not, so for Garman (2025-02-13), McKee, Brookline, RiverWILD, Peachtree and MTY the rep still opens HubSpot to learn what the relationship is about. Classica's warm reason is an auto-reply (see above). |
+| 6 | Riverway and MTY fixed on Monday | **Verified fixed.** They sit in a callbacks band (Dec 1 or 2), last in every framework, with a banner and source. |
+| 7 | Pre-call lookups in flags | **Not fixed.** Caruso ("Agree who calls before Monday") and Clarity ("Confirm before you call" who builds) still sit in Ben's Monday order at 8 and 14 and need a lookup the page cannot do. Stoneworks is now workable ("Do not discuss it on this call"). |
+| 8 | Daily cap contradiction | Open item (Ryan). Not failed. |
+| 9 | New HubSpot tab every time | **Verified fixed.** Two opens created one extra tab. |
+| 10 | Progress lost; tick means opened | **Verified fixed.** Logged Garman as Left voicemail, jumped ahead, skipped Classica with a reason, then reloaded. Next Up came back at card 16, the Day Sheet kept both ticks, and "opened" is a separate mark. Day Sheet row click selects only (0 new tabs). Rows show note, no-phone and callback markers. |
+| 11 | Cadence not shown | **Mostly fixed.** Rough cards show Days 1/3/6/8/11/14, 6 touches in 15 business days, at least 3 calls, and next step Wed 2026-12-02 (correct). Warm cards have no Loop. The Email 1 template ($3Bn line) is still not linked; it is not needed until Day 3. |
+| 12 | Engagement label | **Verified fixed.** |
+| chips | Four Corners, Garman lenders | **Verified fixed**, but see the Garman (0.95), McKee, Suwanee and Gracepoint findings above. |
+
+### New problems
+
+1. **Enter is hijacked on Day Sheet and Slot Board.** The page-level key handler treats Enter as "open HubSpot" and cancels the default. Tested on Day Sheet: with "Connected" focused, Enter opened HubSpot and logged nothing; with the "1 Next Up" tab focused, Enter opened HubSpot and did not switch tabs. Keyboard users cannot log a call with Enter. Fix: skip the handler when the focus is on a button or link.
+2. **The Day Sheet does not move on after a log.** Picking a disposition ticks the row but stays on it, so each call needs an extra click or J. At 1440x900 only 7 of 32 rows are visible (rows are now 3 to 4 lines with markers).
+3. **At 390px:** no horizontal scroll on any tab, and Next Up stays usable. On the Day Sheet the project file starts about 3,300px down, below all 32 rows, and tapping a row does not scroll to it. On the Slot Board the file starts about 1,670px down, with the same problem. Both are unusable on a phone without scrolling back and forth.
+4. **On the Slot Board, the project file is 1,296px tall in a 622px pane.** The submission chips and the after-call fields are one to two screens below the phone number.
+5. **Minor:** the MTY tel: link drops "ext. 100" (the visible text keeps it). Dark mode renders legibly: no text pair below 4.5:1 in the Next Up workspace, and the chips, flags and buttons read well (rev2-d1 to d4).
+
+### Verdict per framework
+
+All three render the same card, so the card-level must-fixes (A to F) fail all three.
+
+**Card-level must-fixes (all frameworks):**
+- A. Remove "(0.95)" from Garman, and stop calling the unsure-type loan a "construction loan".
+- B. McKee: "$4M recorded on one lot (52 Watauga Way); 5 lots not confirmed".
+- C. Suwanee: the open lender is not named; HomeTrust loans are satisfied.
+- D. Classica: an auto-reply is not a reply. Fix the warm reason, and check every `last_contact` for auto-replies.
+- E. Gracepoint lender chip should be partial, not "ask".
+- F. Replace "subdivided" and "( days)" in the Site stage hover text.
+- G. Round-1 #7: take Caruso and Clarity out of the 9am order, or resolve them before Monday.
+- H. Give "Why warm" a one-line gist of the last reply or meeting. Today the rep has to look it up for call 1 (Garman 2025-02-13).
+
+**1 Next Up: FAIL** (A to H only).
+- Call 1: phone, opener, why now and the submission block are on the card; the one lookup left is what Garman said on 2025-02-13 (H).
+- "Yes": clear (what to create, 4 have, 1 partly, 4 ask, package to request).
+- Log, next, skip and reload all work. This is the only framework that works at 390px.
+
+**2 Day Sheet: FAIL** (A to H, plus must-fix new problems 1 and 3).
+- Call 1, "yes" and reload: same as Next Up.
+- Logging does not move on (new problem 2).
+- Must-fix specific to Day Sheet: let Enter act on the focused button, and on narrow screens scroll to the file on row tap (or put the file first).
+
+**3 Slot Board: FAIL** (A to H, plus must-fix new problems 1, 3 and 4).
+- All 15 Rough tiles and all Warm tiles now fit with no scroll, pips are due only on dialable Rough tiles, and Warm tiles have none (verified).
+- "Next not opened" jumps to Warm before Rough, while the board shows Rough first.
+- The file pane is two screens tall.
+
+### Which framework best serves the job
+
+- **Day Sheet, with Next Up's "log moves to the next" behaviour added and the Enter bug fixed.** Its row markers (note, no phone, callback, ticked, opened) let Ben plan the whole Monday beside HubSpot, which the tunnel cannot.
+- **Next Up is now a close second, and the one to use on a phone.** Skip with a reason, Back, the clickable Up next list and the saved position removed the round-1 objection that it forced a false "Logged it".
+- **Slot Board stays third.** Its pips carry no information until Loop step history exists (every dialable slot is Day 1 today), and its narrow file pane pushes the submission block, the part that turns a call into a Project submission, furthest out of sight.
