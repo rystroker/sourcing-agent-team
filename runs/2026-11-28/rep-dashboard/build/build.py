@@ -122,6 +122,43 @@ for r in (car,cla): r['check']=True
 
 for r_ in (g,mk):
     chipof(r_,'Current lender')['full']=r_['fin']
+
+# ---- round 4: what was said (callsheet-pulls/warm_last_reply.json) ----
+WL=json.load(open(RD+'callsheet-pulls/warm_last_reply.json'))
+byo={v['plan_order']:v for k,v in WL.items() if k!='_meta'}
+TOP={2:None,6:None}
+FLAG4={
+ 15:"Asked for structure and terms on 2026-11-23. Have the structure ready for the Dec 1 or Dec 2 call.",
+ 2:"He asked for pricing on three structures (vertical townhome loan, A&D on own lots, A&D delivering lots to D.R. Horton) and it never closed. Answer it on this call.",
+ 6:"The CEO asked how Avenue One structures spec and vertical deals; no answer on record (later calls are voicemails). Answer it on this call: lead with spec and vertical structure.",
+ 8:"The CFO's offer of a call on a BTR project was addressed to Mike Lipman, not Ben. Settle who calls.",
+ 3:"Active borrower: the Werner loan closed 2026-10-14 through Center Street. Non-recourse is a must. On 2026-11-05 they asked for equity or pre-sale partners, not a construction loan; Ben owed an intro to Ryan.",
+ 10:"Needs a second lender for two luxury condo projects (2129 Queens Rd W, about $29M; Laurel at Eastover; meeting 2026-06-23, HubSpot email 111589186066). Quiet since 2026-07-01, when he promised project info.",
+ 9:"Brookline owed us a project to price (their action item, Sep 2025); nothing later from them is on record.",
+ 5:"Ask Ben what was said on the 2026-09-17 call; it is not logged. The last stated need on record is from 2025 (takedowns, bank covenants).",
+}
+SALES={1:"Past talks were about home sales, not lending (they said not interested in that).",4:"Past talks were about home sales, not lending.",11:"Past talks were about home sales, not lending.",12:"Past talks were about home sales (a BTR sale to a third party), not lending.",7:"Past talks were about home sales or a \"will review\", not lending; no financing need has been stated.",16:"Past talks were about equity in MTY, not lending."}
+for r in B:
+    if r['b']=='Rough': continue
+    w=WL[[k for k,v in WL.items() if k!='_meta' and v['plan_order']==r['o']][0]]; lr=w['last_reply']; who=lr['from']['name']+(' ('+lr['from']['title']+')' if lr['from'].get('title') else '')
+    if lr['auto_reply']:
+        r['warm']['last']='Not confirmed warm: only an automatic reply (%s)'%lr['date']
+        r['warm']['said']=lr['gist']
+    else:
+        r['warm']['last']='Last real reply %s from %s'%(lr['date'],who)
+        r['warm']['said']=lr['gist']
+        if w['last_contact_on_sheet']!=lr['date']: r['warm']['said']+=' (The record on %s has no notes.)'%w['last_contact_on_sheet']
+    r['warm']['src']=lr['source']+'; HubSpot company, contacts and deals'
+    top=[]
+    o=r['o']
+    if o in FLAG4: top.append(FLAG4[o])
+    elif o in SALES: top.append(SALES[o])
+    if o in (13,14): top.append("Auto-reply only: treat as not yet engaged. Not confirmed warm: only an automatic reply.")
+    r['flags']=top+r['flags']
+pt=[r for r in B if r['o']==14][0]
+pt['contacts'][1]['em']=''
+pt['warm']['src']+='. Removed shinton@peachtreeres.com (Sammy Hinton): the 2025-07-14 reply said that address no longer exists.'
+
 # order: Warm dialable, Warm not, Rough dialable, Rough not, Callbacks
 def rank(r):
     base={'Warm':0,'Rough':3,'Callback':6}[r['b']]

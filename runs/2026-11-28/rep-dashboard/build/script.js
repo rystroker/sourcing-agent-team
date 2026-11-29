@@ -75,7 +75,7 @@ function cadence(r){
 function warmWhy(r){
   if(r.b==='Rough') return '';
   const w=r.warm; if(!w) return '';
-  return '<div class="whywarm"><b>Why warm:</b> '+esc(w.last)+' · '+esc(w.said)+' · '+esc(w.lc)+' · '+esc(w.deals)+' <span class="src">Source: '+esc(w.src)+'</span></div>';
+  return '<div class="whywarm"><b>Why warm:</b> '+esc(w.last)+': <i>'+esc(w.said)+'</i> · '+esc(w.lc)+' · '+esc(w.deals)+' <span class="src">Source: '+esc(w.src)+'</span></div>';
 }
 function banners(r){
   let h='';
