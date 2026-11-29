@@ -1,0 +1,5 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 2 of 2 total results.
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+kdm development	2026-10-14T16:58:06.911Z	50795994908
+lnd homes	2026-10-14T17:07:46.793Z	54150679342

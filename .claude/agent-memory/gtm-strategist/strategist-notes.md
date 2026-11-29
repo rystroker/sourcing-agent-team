@@ -35,3 +35,9 @@
 - 2026-11-28 query: of Hubler's 354 Homebuilder-tagged companies, 89 engaged (to the cleanup), 265 to blank (runs/2026-11-28/hubler-blank-list.md). Non-Homebuilder Hubler companies not covered.
 - 2026-11-28 expert-panel audit: #1 (loan instrument) settled by Ryan's construction-only choice, routed to Builder Prioritization; #2 (20 large builders) waits on Keenan restoring rows; #3 (role / sell-down) waits on an Elementix deed sample of 20 Houston rows; #14 (maturity flag) needs Ryan as a rule-3 change. Full panel review is now in the agent file.
 - 2026-11-28 correction: I told Ryan "only ~9 of the 63 ranked builders are warm, because the old rule never moved them up". Wrong on two counts: it is 8 of 63 (3 ranked, 5 Next up; 1 more in Unverified stage, runs/2026-11-28/call-list.csv flag "known builder"), and the old rule did not keep warm builders off the list (it ranked them by the same score and only barred promotion). The low count reflects how few warm builders have a qualifying, matched project. Never state a cause without checking it.
+
+## 2026-11-29 (Sunday unattended run)
+- Dashboard row F added: loop size 15 per rep rolling (Ryan's 2026-11-28 number), awaiting Ryan's tick; 15 slots = 21 new builders a month per rep = 1.4 Project submissions at 6.7 per 100; 107 slots needed for 10; +5 growth takes about 13 months (IMP-009). Split test about 11 months at 21 a month x 2 reps.
+- Cleanup not finished: Homebuilder-tagged owned Ben 746, Michael 753, Hubler 346 (live 2026-11-29); Ron's 1,284 clears pending. Open question: does that file cover the whole cleanup-v2 return list (1,924)?
+- Robuck Homes: HubSpot record is Raleigh NC, Call List project is Houston; same company not confirmed. Do not call it warm until Keenan confirms the filer.
+- strategist_dryrun.py defaults to Houston,Charlotte; pass all five markets or Austin and Raleigh rows read "not on list".

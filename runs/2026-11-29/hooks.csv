@@ -1,0 +1,6 @@
+rank,builder,site_code,key,hook,how,opener,flag,jev_choice,jev_p,jev_gated,jev_mode
+1,GFO Home,S-48491-00134,S-48491-00134|GFO Home,finished_lots,rule,hook,,,,,
+2,Robuck Homes,P-48201-00253,P-48201-00253|Robuck Homes,land_development,rule,hook,,,,,
+3,GARMAN HOMES LLC,S-37135-00029,S-37135-00029|GARMAN HOMES LLC,finished_lots,rule,hook,,,,,
+4,McVaugh Custom Homes,S-48201-00630,S-48201-00630|McVaugh Custom Homes,finished_lots,rule,hook,,,,,
+5,Windstone Crossing Inc,S-37097-00097,S-37097-00097|Windstone Crossing Inc,none,jev-shadow,neutral,ambiguous row; Jev in shadow,none,0.64,escalate,shadow

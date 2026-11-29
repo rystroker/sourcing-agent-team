@@ -1,0 +1,2 @@
+kind,key,choice,p_choice,jev_confidence,gated,mode,act,threshold,cached,dry_run,model,input_tokens,agent,evidence
+hook_choice,S-37097-00097|Windstone Crossing Inc|hook,none,0.64,0.46,escalate,shadow,False,0.9,False,False,jev-1.14.0,497,outreach-prep,Jev jev-1.14.0: none at p=0.64 (threshold 0.9) [shadow: not acted on]
