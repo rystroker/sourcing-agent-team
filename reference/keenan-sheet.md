@@ -29,7 +29,7 @@ building permits (Chatham, Franklin, York, Union), so stage there is read from s
 | acres | Project or parcel acres. |
 | lots | Lots the builder has in the project. Blank for land. |
 | homes_permitted | Lots with a building permit. |
-| homes_sold | Lots sold to a first buyer. |
+| homes_sold | Lots where the builder has sold the finished home to its first buyer (the sheet's own wording; not a lot sold to another builder). |
 | style | subdivision / infill / infill_area. |
 | site_code | Permanent site id `S-<county FIPS>-<n>`; plan rows `P-...`. Several projects can share one. |
 | parcel_apn | County parcel number (land rows only). |
@@ -72,6 +72,16 @@ pct_lots_planned_platted, pct_building, pct_stalled, projects_all, lots_all, fir
 - `belongs to <parent>, a <kind> (parent research)`
 
 Any non-blank `excluded` value drops the builder. No exceptions.
+
+## What the sheet's Definitions tab already says (read it before asking Keenan for anything)
+- **Known gaps:** Wake County has no recorded mortgage data. Some counties publish few or no building permits (Chatham, Franklin, York, Union named),
+  so stage there is read from sales; 506 rows carry the note `no permits on record; stage from sales`.
+- **Builder land** is parcels of 2.5 to 50 acres owned by a home builder, with no building and not subdivided. Common areas, HOA, exempt,
+  commercial and condo land uses are already left out.
+- **Dates:** platted rows use the plat recording date, else the first lot deed. Plan rows use the first filing. Land uses the latest deed on the
+  parcel, "usually when the builder bought it".
+- **Home builder** excludes land developers, land banks, build-to-rent owners and nonprofits. The size band on the sheet is 10 to 75 lots.
+- The Builders tab estimates homes on land at 4 homes per acre (`homes_land`).
 
 ## Gaps the agents must work around
 - `entered_stage_on` on Building-homes rows is the first permit or sale, so "days since the

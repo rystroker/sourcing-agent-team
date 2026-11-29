@@ -19,3 +19,6 @@ Read: the gap follows the county, not the builder. A home cannot close without a
 is a gap in the permit source for those counties (permits issued by cities or MUDs, or a short permit history), not a
 builder behaviour. Until Keenan confirms the permit source per county, treat `homes_permitted` as a floor and prefer
 `homes_sold` for progress. Open question for Keenan: which permit office feeds each county, and from what date.
+
+## Correction, 2026-11-29
+The sheet already explains most of this. Its Definitions tab lists missing permits as a known gap, and 506 of the 862 rows carry the note `no permits on record; stage from sales`. "Homes sold" is defined as the finished home sold to its first buyer, so lot sales to builders are not counted. What remains unexplained is 356 projects with some permits but more sales than permits (Montgomery 73, Harris 66, Mecklenburg 48, Williamson 46).

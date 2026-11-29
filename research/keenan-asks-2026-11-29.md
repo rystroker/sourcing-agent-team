@@ -1,13 +1,18 @@
-# Asks for Keenan, gathered 2026-11-29 (for Ryan to send)
+# Asks for Keenan, checked against what his sheet already supplies (2026-11-29, revised)
 
-Each one changes what the master ranking can do. Earlier asks (undated plats, the county list) are in `CLAUDE.md` Open items and
-`runs/2026-11-28/keenan-county-ask.html`.
+Revised after Ryan asked what we are asking for versus what the sheet already gives. Each ask was re-read against the sheet's own
+Definitions tab (`data/sheet-2026-11-27/definitions.csv`) and its rows. Two asks came off; four got narrower.
 
-| # | Ask | Why it matters |
-|---|---|---|
-| 1 | **A plan-approved date for every plan row** (and whether a plan row is filed or approved today). | Ryan, 2026-11-29: an AD&C loan closes once the plan is approved and is negotiated before that. The sheet shows a plan "in review" and next shows "site work permitted"; the approval in between is not recorded, and a plan row's date is its first filing. With the date, a plan nearing approval can rank above one just filed. |
-| 2 | **What each county land-use code means**: 77 codes across 14 counties (`reference/land-use-unknown.md`), led by Montgomery (87 parcels) and Williamson (69). 77 parcels have no code at all (Cabarrus 39, Rowan 21). | 408 of 811 land parcels read "Unknown", so commercial land cannot be removed there and farm-tax land cannot be told apart. |
-| 3 | **Which permit office feeds each county, and from what date.** | "Sold" exceeds "permitted" on 862 of 2,102 platted projects, by county: Williamson 132 of 139, Franklin 61 of 62, Iredell 51 of 54 (`research/permits/permits-vs-sold.md`). A home cannot close without a permit, so the permit count is missing there, and stage depends on it. |
-| 4 | **Does "homes sold" (lots sold to a first buyer) include a lot sold to another builder?** | It decides whether the Sold progress bar means homes closed. |
-| 5 | **Is Robuck Homes one builder or two?** It ranks on Houston plans (Harris County) and also holds four land parcels in North Carolina (Johnston, Wake, Union). | One name may be covering two companies. |
-| 6 | **Homes sold by year (2024, 2025, 2026) per builder**, if the sale dates behind the stage rules allow it. | Deeba's file has it for Mecklenburg County only (5 of the 63 current builders). |
+| # | What we need | What the sheet already supplies | What is actually missing | Ask? |
+|---|---|---|---|---|
+| 1 | When a plan was approved | Plan rows carry the first filing date and, in the note, the plan's current step (in review, site work permitted, bonding). The definition says a plan row is "filed or approved" without saying which. | The approval date. | **Yes** |
+| 2 | The date the builder took title to its lots | For platted rows the date is "the plat recording date (else the first lot deed)". So the lot deed is already in his data, used only as a fallback. | Both dates side by side: plat recorded, and the builder's first lot deed. | **Yes** |
+| 3 | Dates on undated plats | 121 of the 158 platted, no-homes rows have no date at all. | The plat date (or the lot deed) for those rows. Already asked on 2026-11-28. | **Yes, already sent** |
+| 4 | Homes sold by year | One total per project; first and last year of activity per builder. His stage rules use sale dates, so the dates exist. | Sales counted by year (2024, 2025, 2026). | **Yes** |
+| 5 | What the land-use codes mean | The raw county code on every land row. The definition says commercial, common-area, HOA, exempt and condo land is already left out, so he holds a mapping. | The mapping he used. And a check: 43 parcels still carry a code that reads commercial (Harris "C2 - Real, Vacant Commercial" 32) and 11 read as roads (Forsyth). | **Yes, narrower** |
+| 6 | Is Robuck Homes one builder? | The entity on each row: the three Harris County plans are under "Robuck Homes"; every North Carolina row is under "Robuck Homes Triangle, LLC" or a related LLC. | Whether the Houston "Robuck Homes" is the same company as the Raleigh one. It ranks #3 on the Houston plans. | **Yes, narrower** |
+| 7 | Why permits are fewer than sales | Already explained: the Definitions tab lists it as a known gap, and 506 rows carry the note "no permits on record; stage from sales". | Only the 356 projects that show some permits but more sales than permits (Montgomery 73, Harris 66, Mecklenburg 48, Williamson 46). Is permit coverage partial there? | **Minor** |
+| 8 | Whether "homes sold" includes lots sold to another builder | Already answered: "Lots where the builder has sold the finished home to its first buyer." | Nothing. | **Dropped** |
+
+Why two of these were asked at all: they were written from our shortened copy of his definitions (`reference/keenan-sheet.md`), which
+had lost the words "finished home" and the known-gaps note. That copy is corrected.
