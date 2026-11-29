@@ -844,3 +844,8 @@ Became: success = more builder projects that need capital reach the Capital Team
 Said: "no, they are not yet ready to be called"
 Prompted by: Strategist's question whether a builder with no phone on record should take a Rough slot (8 of Ben's 15 Rough builders had no contact or no phone; skip tracing is on hold until Ron defines it).
 Became: a builder enters the Rough (or the day's call list) only with a phone on record for a contact who is not Disqualified. The rest wait, ranked, for Ron's skip trace and come back into ranking once a phone lands. Empty slots fill from the next ranked builder with a phone.
+
+## 2026-11-29 · Content over workflow
+Said: "the content is much more important than the workflow." Earlier the same day: "are you spending too much time on the format and not focusing on. who's next to call?"
+Prompted by: seven review rounds on three dashboard layouts while Mike had no Monday list and Ben's Rough had empty slots.
+Became: the dashboard layout is frozen on the Day Sheet; effort goes to content: who to call, why now, what was last said, what to say, and that every fact is right. Reviews from here check facts, not layout.
