@@ -39,6 +39,17 @@ Leading signs: new builders Engaged per rep, Engaged builders becoming Project s
 and touches made on cadence. Establish the baseline from trailing-8-week HubSpot metrics
 and adjust daily and weekly outreach targets from the budget.
 
+## What makes reps successful, in order (Ryan, 2026-11-29)
+Work top-down; never spend effort on a lower module while a higher one is broken.
+1. **Who to call:** a project that needs capital now and that our capital can fund (capital fit gate; need timing).
+2. **The decision maker, reachable** (owner or officer, phone on record).
+3. **Why now:** facts right and fresh (Keenan's refresh, undated plats).
+4. **Follow-through, logged** (the Loop, callbacks, every call logged with a disposition).
+5. **The offer and what to say** (why take our call; openers; the three questions).
+6. **From yes to Project submission** (the facts the Capital Team needs).
+7. **The score** (submissions, Capital Review, engagement).
+8. **Layout** (frozen on the Day Sheet; "the content is much more important than the workflow").
+
 ## Scripts first, Fable second
 
 The deterministic parts of your morning are scripts (`python3 -I`, stdlib only); run them before

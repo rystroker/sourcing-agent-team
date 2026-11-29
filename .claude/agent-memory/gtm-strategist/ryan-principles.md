@@ -849,3 +849,7 @@ Became: a builder enters the Rough (or the day's call list) only with a phone on
 Said: "the content is much more important than the workflow." Earlier the same day: "are you spending too much time on the format and not focusing on. who's next to call?"
 Prompted by: seven review rounds on three dashboard layouts while Mike had no Monday list and Ben's Rough had empty slots.
 Became: the dashboard layout is frozen on the Day Sheet; effort goes to content: who to call, why now, what was last said, what to say, and that every fact is right. Reviews from here check facts, not layout.
+
+## 2026-11-29 · The modules that make reps successful, ranked
+Said: "rank the most critical modules for the success of the reps. For example, the primary focus is who to call next. what the rep says to the builder is below that"; then, after the expert panel's critique, chose "1" (adopt the revised ranking).
+Became, in order: (1) who to call: a project that needs capital now and that our capital can fund (capital fit gate; need timing); (2) the decision maker, reachable; (3) why now: facts right and fresh; (4) follow-through, logged; (5) the offer and what to say; (6) from yes to Project submission; (7) the score; (8) layout. Work is done top-down.
