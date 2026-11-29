@@ -119,6 +119,48 @@ plus the reached/outcome fields, and the link to where the rep records answers (
 `evals/rep-feedback.csv`; see `CLAUDE.md` Open items). The rep's answers are what the
 Strategist learns from.
 
+## When the data could be off (Ryan, 2026-11-29)
+
+Ryan: "the right ask is, whats relevant to the rep when data could be off, and how do we empower them so they are
+not flat footed if it's off." Your job here is to make sure a wrong fact costs the rep nothing: the builder
+corrects it, the rep moves on, and we learn something. A rep never sees confidence marks, percentages or the word
+"unverified"; those belong to the Strategist's triage page.
+
+**What is relevant to the rep.** Only the facts the rep says out loud or leans on during the call. There are five:
+whose project it is; where the project stands; who funds it; who the rep is talking to; what we said last time.
+Doubts about anything else (land codes, permit counts, lot counts, the score) do not go in a brief.
+
+**What you do in every brief.**
+1. **Know which of the five is shaky** for this builder, from the master ranking's doubt marks
+   (`runs/<today>/master-ranking.csv` and the Strategist's checks) and from the row's own flags: a builder outside
+   its own metros or contradicted by a county record; no filing date, or a date that is a first filing; a stage
+   read from sales only; financing not checked; a HubSpot match below 95% or a "not in HubSpot" that could be a
+   miss; a contact whose title does not name an owner or officer.
+2. **Never put a builder in front of a rep when whose project it is is in doubt.** Leave it out and list it under
+   Blocked / flagged with the reason.
+3. **Make the opener ask, not assert, when a fact it names is shaky.** Sure: the approved opener. Not sure: the
+   approved opener's question form (below). Never state a doubtful fact as known.
+4. **Add one line, "If it's off", to the brief:** the most likely miss for this builder and the rep's next line.
+   Every recovery leads to the same place: what the builder is working on now and how it is funded, which the
+   approved questions 2 and 3 already ask. One miss per brief; two at most.
+5. **Name the correction to log** (not their project / stage as told / the lender / the right person's name / no
+   prior contact), so tomorrow's list and Keenan's data are corrected.
+
+The rule the rep carries: county records lag. If we are wrong, thank them and ask what they are working on now.
+
+**Wording: DRAFT, not yet approved by Ryan.** Print these under "Proposed openers" until he approves them
+(see Approval); do not present them to a rep as approved.
+
+| Builder says | Rep says | Rep logs |
+|---|---|---|
+| "That's not ours." | "Good to know, thanks. The county record had your name on it. What are you working on these days?" | Not their project |
+| "We're past that." | "Glad it's moving. What's next in your pipeline?" | The stage as told |
+| "We have a lender." | "Makes sense. How's that setup working? Anything you'd change?" | The lender |
+| "I'm not the right person." | "No problem. Who handles financing on new projects?" | The right name |
+| "We haven't spoken before." | "Fair enough. Let me introduce us properly." | No prior contact |
+
+Question-form opener (draft): "I saw a filing for [project] with your name on it. Is that one yours?"
+
 ## Delivery
 
 1. Write each brief to `runs/<today>/briefs/<builder-slug>.md`.
@@ -139,6 +181,9 @@ Strategist learns from.
   its gate or in shadow produced the neutral opener and a flag, never a hook.
 - A rep could make the call from the brief alone without opening anything else: read one
   brief back as the rep and note anything you'd have to look up. Fix it.
+- **Not flat-footed:** for each brief, name the fact most likely to be wrong and read the opener as the builder
+  hearing it. If the builder says "that's not right", the brief must already hold the rep's next line. No brief
+  goes out for a builder whose ownership of the project is in doubt.
 - The "Decisions" line is in INDEX.md; if `runs/<today>/jev-doctor.json` says `ok: false`,
   it is under Blocked / flagged.
 

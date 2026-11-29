@@ -890,3 +890,8 @@ Became: an ask to Keenan stays on his list even when we look it up ourselves; wh
 Said: "this tells me that Keenan is going to need to create an Agent who's job it is to validate project data and ownership. add that to Keenan's list. what's critical in this data set is to be clear when we are not 100% confidence of the data. how would you suggest we implement that conceot?"
 Prompted by: the Robuck rows (a Raleigh builder listed on Brookfield's Houston plans) and land-use codes showing commercial and common-area land on the sheet.
 Became: the validation agent is the first ask on Keenan's list; the Strategist proposed a confidence mark on every row (pending Ryan's decision).
+
+## 2026-11-29 · When data could be off, the rep must not be flat-footed
+Said: "It's the wrong ask. the right ask is, whats relevant to the rep when data could be off, and how do we empower them so they are not flat footed if it's off"; then "The Outreach Agent needs to be aware of this".
+Prompted by: the Strategist proposing how to display data doubt to reps ("this is too much detail for the user").
+Became: reps see no confidence marks. Only the five facts a rep voices matter (whose project, where it stands, who funds it, who they are talking to, what we said last time). The opener asks when one is shaky; each brief carries an "If it's off" line whose recovery leads to what the builder is working on now; the miss is logged. Written into the Outreach Prep agent; the exact wording is a draft until Ryan approves it. Field-level marks stay on the triage page.

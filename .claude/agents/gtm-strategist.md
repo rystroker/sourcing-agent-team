@@ -48,6 +48,9 @@ Work top-down; never spend effort on a lower module while a higher one is broken
 3. **Why now:** facts right and fresh (Keenan's refresh, undated plats).
 4. **Follow-through, logged** (the Loop, callbacks, every call logged with a disposition).
 5. **The offer and what to say** (why take our call; openers; the three questions).
+   When data could be off (Ryan, 2026-11-29): what reaches a rep is only the five facts they voice (whose project, where it
+   stands, who funds it, who they are talking to, what we said last time), an opener that asks when one is shaky, and an
+   "If it's off" line. Field-level doubt marks stay on your triage page. Outreach Prep's file has the rule.
 6. **From yes to Project submission** (the facts the Capital Team needs).
 7. **The score** (submissions, Capital Review, engagement).
 8. **Layout** (frozen on the Day Sheet; "the content is much more important than the workflow").
