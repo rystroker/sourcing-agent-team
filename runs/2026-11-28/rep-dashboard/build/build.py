@@ -4,13 +4,18 @@
 import json,re,collections,os,csv
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 RD=HERE+'../'
+CALLSHEET='ben-callsheet.json'   # one constant: switch to ben-callsheet-v2.json when the refill lands
+WARM_REPLIES='callsheet-pulls/warm_last_reply.json'
 s=open(HERE+'frameworks.round1.html').read()
 B=json.loads(re.search(r'const B=(\[.*?\]);\nconst HS',s,re.S).group(1))   # layout base: market, why, also, last, hist, contacts
-C=json.load(open(RD+'ben-callsheet.json'))
-WL={v['plan_order']:v for k,v in json.load(open(RD+'callsheet-pulls/warm_last_reply.json')).items() if k!='_meta'}
+C=json.load(open(RD+CALLSHEET))
+WL={v['plan_order']:v for k,v in json.load(open(RD+WARM_REPLIES)).items() if k!='_meta'}
 LS=collections.defaultdict(list)
-for f in 'abc':
+for f in 'abcd':
     for row in list(csv.reader(open(RD+'../loan-status-%s.csv'%f)))[1:]: LS[row[0]].append(row)
+DEC={}
+for row in csv.reader(open(RD+'../decisions-loan.csv')):
+    if row and row[0] not in DEC: DEC[row[0]]=row[11] if len(row)>11 else ''
 def fmt(t):
     if re.search(r'ext|x\d',t,re.I): return t
     d=re.sub(r'\D','',t)
@@ -44,11 +49,14 @@ def records(c,w):
         for e in lr.get('earlier',[]): 
             if not e['auto_reply']: out.append((e['gist'],e['source']))
     return out
+ADDR={}
 def loan_rows(c):
     rows=[r for r in LS.get(c['key'],[]) if r[15].lower().startswith('yes')]
     g=collections.OrderedDict()
     for r in rows:
         lender=r[5].split(' (')[0]; done=r[9].lower().startswith('satisf')
+        am=re.search(r'LLC address [^,]*,\s*([A-Za-z ]+?)\s+([A-Z]{2})\)',r[5])
+        if am: ADDR[lender]=am.group(1)+', '+am.group(2)
         g.setdefault((lender,done,r[13]),[]).append(r)
     return g
 def money(x):
@@ -61,7 +69,12 @@ def fin_for(c,rows):
     if not key and fl.split(';')[0].find('not screened')>=0: key='no stage date'
     if key:
         why=[v for k,v in REASON.items() if k in key][0]
-        return 'Financing: not checked. '+why[0].upper()+why[1:]+'. Ask who finances it.', 'Source: not checked yet'
+        extra=''
+        om=re.search(r'other project ([^:(]+?):',fl); lr=[r for k_,v_ in LS.items() if k_.split('|')[1]==c['builder'] and k_!=c['key'] for r in v_]
+        if om and lr:
+            ls=[(r[5].split(' (')[0],money(r[4]),r[3]) for r in lr[:3]]
+            extra=' Talking point: on their other project, %s, loans are recorded: '%om.group(1).strip()+'; '.join('%s %s (%s)'%x for x in ls)+'.'
+        return 'Financing: not checked. '+why[0].upper()+why[1:]+'. Ask who finances it.'+extra, 'Source: not checked yet'
     txt=re.sub(r'screen says \w+ \(\d\.\d+\): ','',fl)
     txt=re.sub(r'; the project already has a lender( and homes are closing)?','',txt)
     txt=re.sub(r';?\s*other projects?[^;]*?(?:keep|drop|unsure) \(\d\.\d+\)','',txt)
@@ -91,12 +104,16 @@ def lender_chip(c,rows,fin,fsrc='Elementix'):
     parts=[];srcs=[]
     lm=c['lender_mentions_hubspot']
     if isinstance(lm,list):
-        for x in lm: parts.append(('Told us: ' if re.search(r'email|meeting|call',x['source'],re.I) else 'Our note (not stated by the builder): ')+x['text'].replace(' (research note, not builder-stated)','')); srcs.append(x['source'])
+        ln=c['last_note'] if isinstance(c['last_note'],dict) else {}
+        for x in lm:
+            sid=re.search(r'\d{6,}',x['source']); texted=bool(sid and sid.group(0) in str(ln.get('source','')) and re.search('text',ln.get('gist',''),re.I))
+            said=bool(re.search(r'email|meeting|call',x['source'],re.I)) and not texted and not re.search(r'note',x['source'],re.I)
+            parts.append(('Told us: ' if said else 'Our note (not stated by the builder on record): ')+x['text'].replace(' (research note, not builder-stated)','')); srcs.append(x['source'])
     op=[(l,t) for (l,d,t) in rows if not d]; pa=[l for (l,d,t) in rows if d]
-    nm=lambda l:('a lender Elementix does not name' if l.isupper() else l)
+    nm=lambda l:((l.title()+' LLC, a private lender ('+ADDR[l]+')') if l in ADDR else (l.title() if l.isupper() else l))
     if op:
-        parts.append('Recorded on this project: '+', '.join(dict.fromkeys(nm(l) for l,t in op))+(lambda ts:(' ('+', '.join(ts)+')') if ts else '')([t for t in dict.fromkeys(t for l,t in op) if t and t!='unsure'])); srcs.append('Elementix, checked 2026-11-28')
-    if any(t=='unsure' for l,t in op): parts[-1]+=': amount and type not confirmed'
+        parts.append('Recorded on this project: '+', '.join(dict.fromkeys(nm(l) for l,t in op))+(lambda ts:(' ('+', '.join(ts)+')') if ts else '')(list(dict.fromkeys(t.split(' (')[0] for l,t in op if t and not t.startswith('unsure'))))); srcs.append('Elementix, checked 2026-11-28')
+    if any((t or '').startswith('unsure') for l,t in op): parts[-1]+=': amount and type not confirmed'
     if pa: parts.append('Past lender '+', '.join(dict.fromkeys(nm(l) for l in pa))+' (loans satisfied)'); srcs.append('Elementix, checked 2026-11-28')
     if not parts and c['submission_facts']['current_lender']['status']=='partial' and not fin.startswith('Financing: not checked'):
         first=fin.split(';')[0].split('. ')[0]
@@ -128,6 +145,7 @@ for r in B:
             p['t']=fmt(p['t'])
         ct['phraw']=fmt(ct['phraw'])
     disq=lambda ct:any('Disqualified' in f for f in ct['fl'])
+    for ct in r['contacts']: ct['fl']=[(f+': do not call') if 'Disqualified' in f else f for f in ct['fl']]
     r['contacts']=sorted(r['contacts'],key=lambda ct:(disq(ct),not ct['ph']))
     note=None
     if w:
@@ -181,7 +199,7 @@ for r in B:
     st['v']+='; pick '+('Finished Lots' if st['v'].startswith('Plat') else 'Entitled Land' if st['v'].startswith('Plan') else 'the option that fits')
     loan,rec=rank_chip(c,r,w)
     chips+= [loan,rec,{'k':'Loan amount','s':'get','v':ASK,'full':'the call must get this (and total project cost / budget)','src':''},{'k':'Timing','s':'get','v':ASK,'full':'the call must get this (when the money is needed; target close)','src':''},lender_chip(c,rows,r['fin'],r['finsrc'])]
-    ROLE=re.compile(r'owner|president|ceo|chief executive|founder|principal|cfo|chief financial|\bvp\b|vice president|managing member|partner',re.I)
+    ROLE=re.compile(r'owner|president|ceo|chief executive|founder|principal|cfo|chief financial|\bvp\b|vice president|managing member|partner|\bcoo\b|chief operating',re.I)
     dmc=[x for x in call if ROLE.search(x.get('t') or '')]
     if dmc:
         ct=dmc[0]; v='%s, %s'%(ct['n'],ct['t'])
@@ -193,7 +211,10 @@ for r in B:
     for x in chips: x['fl'],x['fi']=FIELD[x['k']]
     r['chips']=chips
     # Grand Living style note: a deed of lots to another builder, from this builder's own financing_line
-    m=re.search(r"(\d{4}-\d\d-\d\d) deed to ([A-Z][\w ]+?) lists ([^;(]+?) lots",c['financing_line'])
+    dm_=DEC.get(c['key'],'')
+    sm=re.search(r'sold (\d+) lots \(([^)]*)\) to ([A-Z][A-Z ]+?) (?:LP|CO)[A-Z ]* on (\d{4}-\d\d-\d\d) for \$([\d,]+)',dm_)
+    if sm: r['flags']=['The builder sold %s of the project\'s 16 lots (%s) to %s on %s for $%s (Elementix, checked 2026-11-27). Confirm what is still yours to build before you pitch.'%(sm.group(1),sm.group(2),sm.group(3).title(),sm.group(4),sm.group(5))]+r['flags']
+    m=None if sm else re.search(r"(\d{4}-\d\d-\d\d) deed to ([A-Z][\w ]+?) lists ([^;(]+?) lots",c['financing_line'])
     if m: r['flags']=["The builder's %s deed to %s lists %s lots (Elementix, checked 2026-11-27). Some of these lots may already be sold to another builder: confirm what is still yours to build before you pitch."%(m.group(1),m.group(2),m.group(3))]+r['flags']
 BAN=re.compile(r'Entity found|site box|\bdeg\b|PRE-FILING|rule: 75|\bscreen\b|screen says|loan-status|\.csv|decisions-loan|unsure|callsheet|name as in Elementix|\(0\.\d+\)',re.I)
 for r in B:
@@ -254,9 +275,9 @@ details.sec[open]>summary.h5{margin-bottom:3px}
 .b-slot{grid-template-columns:minmax(300px,42%) minmax(0,1fr)}
 .b-slot .lft{padding:4px 8px}
 .b-slot .lft h5.band{margin:4px 0 3px}
-.tiles{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px}
 .tile{padding:3px 6px;font-size:11px;gap:0;border-width:1.5px;min-width:0}
-.tile b{font-size:11.5px}
+.tile b{font-size:11.5px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
 .tile span{font-size:10.5px}
 .tile.wm{padding:2px 6px}
 .tile.nd{border-style:dashed;opacity:.85}
@@ -274,7 +295,7 @@ s=s.replace('</style></head>',css+'</style></head>',1)
 rep=[
 ('<kbd>Enter</kbd> opens HubSpot.','<kbd>O</kbd> opens HubSpot; Enter works on whatever is focused.'),
 ('<tr><td>Seasoned rep</td><td>Flag: cannot pick a different builder first.</td></tr>','<tr><td>Seasoned rep</td><td>Flag: picks another builder only from the next five.</td></tr>'),
-('Warm builders and your Rough\'s 15 slots as tiles, with the six Loop steps as pips. Select a tile, its project file opens beside it.','Your Rough\'s 15 slots as tiles with the Loop pips, then Warm tiles (no pips, not in a Loop). Select a tile, its project file opens beside it.'),
+('Warm builders and your Rough\'s 15 slots as tiles, with the six Loop steps as pips. Select a tile, its project file opens beside it.','Warm builders first as tiles (no pips, not in a Loop), then your Rough\'s 15 slots with the Loop pips. Select a tile, its project file opens beside it.'),
 ('Put this page beside HubSpot; records open in a new tab. Keys <kbd>1</kbd> to <kbd>4</kbd> switch tabs.','Put this page beside HubSpot; every record opens in the same one HubSpot tab. Progress is remembered in this browser. Keys <kbd>1</kbd> to <kbd>4</kbd> switch tabs.'),
 ('Data is Ben\'s real Monday plan (32 builders: 17 Warm, then 15 Rough), embedded, preview, not allocated.','Data is Ben\'s real Monday plan (32 builders: 15 Warm, 15 Rough, 2 callbacks), embedded, preview, not allocated. Builders you can dial come first in each group.'),
 ('<li>Open in HubSpot (<kbd>O</kbd>) opens the company in a new tab. "Logged it" (<kbd>L</kbd>) brings up the next card. The next five are listed beside it.</li>','<li>Open in HubSpot (<kbd>O</kbd>) opens the company in the one HubSpot tab. After the call, pick how you logged it (Connected, Verified Contact, Left voicemail, No answer, Texted) and the next card comes up. Skip (<kbd>S</kbd>) asks why; Back (<kbd>K</kbd>) returns. Click any of the next five to jump.</li>'),
@@ -283,7 +304,7 @@ rep=[
 ('<li>No overview of the whole day: a seasoned rep cannot pick a different builder first.</li>','<li>No overview of the whole day; a seasoned rep jumps with the next-five list, not a full list.</li>'),
 ('<li>Click a line, or <kbd>J</kbd> / <kbd>K</kbd> then <kbd>Enter</kbd>: it opens the company in HubSpot in a new tab and marks the line with a tick (the rep\'s own mark).</li>','<li>Click a line (or <kbd>J</kbd> / <kbd>K</kbd>) to select it; <kbd>Enter</kbd> or Open in HubSpot opens the one HubSpot tab. The tick means called and logged, with the disposition you chose; "opened" is a separate grey mark. Marks stay after a reload.</li>'),
 ('<p class="tapline">1 click on the line, or <kbd>J</kbd> then <kbd>Enter</kbd></p>','<p class="tapline">1 click to select, 1 to open HubSpot (<kbd>Enter</kbd>)</p>'),
-('<li>Left: Warm tiles, then the 15 Rough slots. The blue pip is the step due today; the six pips are the Loop (call, email, call, email, call, email).</li>','<li>Left: the 15 Rough slots, then Warm tiles, then callbacks. The blue pip is the Loop day due today; the six pips are Day 1 call, 3 email, 6 call, 8 email, 11 call, 14 email. Warm builders are not in a Loop and have no pips.</li>'),
+('<li>Left: Warm tiles, then the 15 Rough slots. The blue pip is the step due today; the six pips are the Loop (call, email, call, email, call, email).</li>','<li>Left: Warm tiles, then not-confirmed, then the 15 Rough slots, then callbacks. The blue pip is the Loop day due today; the six pips are Day 1 call, 3 email, 6 call, 8 email, 11 call, 14 email. Warm builders are not in a Loop and have no pips.</li>'),
 ('<kbd>N</kbd> jumps to the next builder not yet opened.','<kbd>N</kbd> (Next not opened) jumps to the next dialable builder you have not opened.'),
 ('<p class="tapline">2 clicks (tile, Open in HubSpot), or <kbd>N</kbd> then <kbd>Enter</kbd></p>','<p class="tapline">2 clicks (tile, Open in HubSpot), or <kbd>N</kbd> then <kbd>Enter</kbd>; then pick the disposition</p>'),
 ('<li>Replies and callbacks band: no feed in this preview, so it is not shown.</li>','<li>Callbacks (Riverway, MTY) sit last, marked for Dec 1 or Dec 2, not in Monday\'s order. Builders with no phone sort after the dialable ones and say "Can\'t dial yet" (Ron\'s skip trace); Ryan is being asked whether they should be in the Rough at all.</li>'),

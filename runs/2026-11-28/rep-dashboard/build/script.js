@@ -75,7 +75,7 @@ function cadence(r){
   if(r.b==='Warm') return '<div class="cad"><b>Warm:</b> '+(r.dial?'call today, then log it. ':'waits until there is a phone number. ')+'Warm builders are not in a Loop.</div>';
   const cur=r.dayn||1;
   return '<div class="cad"><b>The Loop: 6 touches in 15 business days, at least 3 calls.</b> '+LOOP.map(x=>'<span class="d'+(x[0]===cur&&r.dial?' on':'')+'">Day '+x[0]+' '+x[1]+'</span>').join('')+
-    (r.dial?'<span class="mut">Today: Day 1 call. Next: Day 3 email, Wed 2026-12-02. Cadence source: CLAUDE.md, Option A.</span>':'<span class="mut">Day 1 waits until there is someone to call.</span>')+'</div>';
+    (r.dial?'<span class="mut" title="Cadence source: CLAUDE.md, Option A">Today: Day 1 call. Next: Day 3 email, Wed 2026-12-02.</span>':'<span class="mut">Day 1 waits until there is someone to call.</span>')+'</div>';
 }
 function warmWhy(r){
   if(r.b==='Rough') return '';
