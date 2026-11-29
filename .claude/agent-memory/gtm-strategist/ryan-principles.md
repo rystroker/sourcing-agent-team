@@ -857,3 +857,7 @@ Became, in order: (1) who to call: a project that needs capital now and that our
 ## 2026-11-29 · The master ranking, and the "triage" format
 Said: "I want a priortization logic - a master ranking created dynamically on a daily basis as a function of new filings and statuses of projects builders are working on"; then, on its page: "improve the master ranking artifact to look more like the six metro artifact, minimizing headling boxes or summary info at the top, and minimizing row height for the output of the data, only showing one field per cell, increasing the number of columns. The goal is to analyze and triage the columns and rows - i'll nickname that format concept \"triage\" so it can be repeated"
 Became: one master ranking (`scripts/master_ranking.py`), rep lists are views of it; data pages for analysis are built in the triage format (rules in the User Experience Lead's `vocabulary.md`).
+
+## 2026-11-29 · Land belongs on the master ranking
+Said: "I don't see any owned land (without plans or plats on this) how come?"; then "then we need to adjust this to show land as well. add a toggle to remove land as well, but I want to show it. createa a thoughtful plan to include"; approved the panel-revised plan ("1").
+Became: land a builder owns with no plan yet is shown on the master ranking in two groups after the scored ones (recent deed; older or undated), with no score, and beneath ranked builders that own it. Triage only until a land opener is approved and the Capital Team confirms fit.

@@ -264,7 +264,7 @@ def main():
             "site_code", "type", "stage", "entered_stage_on", "entered_date_iso", "lots", "lots_n",
             "homes_permitted", "homes_sold", "acres", "flags", "why", "other_projects", "is_builder_best",
             "status", "drop_reason", "drop_detail", "builder_entity", "parcel_apn", "tract_of_site",
-            "address", "lat", "lon", "note", "builder_projects_in_list", "substage", "started_share"]
+            "address", "lat", "lon", "note", "builder_projects_in_list", "substage", "started_share", "land_use"]
     ordered = cands + [x for x in rows if x["status"] == "dropped"]
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")

@@ -13,7 +13,8 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEFT = {"488628763": "Hubler", "85613306": "Colbertaldo"}
-GROUP = {"in window": "Current", "older filing": "Older filing", "no filing date": "No filing date"}
+GROUP = {"in window": "Current", "older filing": "Older filing", "no filing date": "No filing date",
+         "land, recent deed": "Land, recent deed", "land, older or undated": "Land, older or undated"}
 PLAN_STEP = {"plans in review": "Plan: in review", "site work permitted": "Plan: site work permitted",
              "bonding / platting lots": "Plan: bonding / platting"}
 
@@ -35,7 +36,7 @@ def stage_of(c):
     if t == "Project (plan filed)":
         return PLAN_STEP.get((c.get("substage") or "").strip().lower(), "Plan filed")
     if t.startswith("Builder land"):
-        return "Land"
+        return "Land: tract of a site" if (c.get("tract_of_site") or "").strip() else "Land"
     return t
 
 
@@ -62,9 +63,12 @@ def main():
     today = dt.date.fromisoformat(a.date)
     master = rd(os.path.join(run, "master-ranking.csv"))
     call = {r["builder"]: r for r in rd(os.path.join(run, "call-list.csv"))}
-    cand = defaultdict(list)
+    cand, land = defaultdict(list), defaultdict(list)
     for c in rd(os.path.join(run, "candidates.csv")):
-        if c["status"] == "candidate":
+        if c["type"].startswith("Builder land"):
+            c["key"] = f'L|{(c.get("parcel_apn") or "").strip()}|{c["builder"].strip()}'  # same key master_ranking.py uses
+            land[c["builder"]].append(c)
+        elif c["status"] == "candidate":
             cand[c["builder"]].append(c)
     sold = {}
     for r in rd(a.homes_sold or os.path.join(run, "homes-sold-by-year.csv")):
@@ -74,28 +78,34 @@ def main():
     rows = []
     for m in master:
         b = m["builder"]
-        life = (call.get(b, {}).get("HubSpot stage") or "").strip()
+        life = (call.get(b, {}).get("HubSpot stage") or m.get("lifecycle") or "").strip()
         life = {"not in HubSpot": "Not in HubSpot", "not checked": "Not checked"}.get(life, life.split(" - ", 1)[1] if " - " in life else life)
         owner = (m.get("owner") or "").strip()
         owner = LEFT.get(owner, owner.split()[-1] if owner else "")  # last name only (Ryan, 2026-11-29)
         metro = (m.get("market") or "").split(" / ")[0]
-        ps = cand.get(b, [])
+        # a land-group builder may have a project that was removed after the sheet step (e.g. financed); it is not shown as qualifying
+        ps = [] if m["group"].startswith("land") else cand.get(b, [])
         ordered = [c for c in ps if c["key"] == m["key"]] + sorted(
             [c for c in ps if c["key"] != m["key"]], key=lambda c: c.get("entered_date_iso") or "", reverse=True)
+        lp = land.get(b, [])  # land the builder owns with no plan yet: beneath its projects, latest deed first
+        ordered += [c for c in lp if c["key"] == m["key"]] + sorted(
+            [c for c in lp if c["key"] != m["key"]], key=lambda c: c.get("entered_date_iso") or "", reverse=True)
         s25, s26, s24 = sold.get(b, (None, None, None))
         for c in ordered:
+            is_land = c["type"].startswith("Builder land")
             d = (c.get("entered_date_iso") or "").strip()
             try:
                 months = round((today - dt.date.fromisoformat(d)).days / 30.4375)
             except ValueError:
                 months = None
             rows.append([
-                int(m["master_rank"]), b, metro, c["county"].strip(), c["project"].strip(), num(c["lots"]), stage_of(c), months,
+                int(m["master_rank"]), b, (c.get("metro") or "").strip() or metro, c["county"].strip(), c["project"].strip(), num(c["lots"]), stage_of(c), months,
                 num(c["homes_permitted"]), num(c["homes_sold"]), s25, s26, life, owner,
-                {"yes": "Yes", "no": "No", "no HubSpot company": "No company"}.get(m["phone_on_record"], m["phone_on_record"]),
-                len(ps), round(float(m["score"]) * 100) if m["score"] else None, 1 if c["key"] == m["key"] else 0, GROUP.get(m["group"], m["group"]),
+                {"yes": "Yes", "no": "No", "no HubSpot company": "No company", "not checked": "Not checked"}.get(m["phone_on_record"], m["phone_on_record"]),
+                len(ps) or None, round(float(m["score"]) * 100) if m["score"] and not is_land else None, 1 if c["key"] == m["key"] else 0, GROUP.get(m["group"], m["group"]),
                 " ".join((c.get("address") or "").split()).title().replace(" Tx ", " TX ").replace(" Nc ", " NC ").replace(" Sc ", " SC ").replace(" Ga ", " GA "),
                 progress(num(c["homes_sold"]), num(c["lots"])), s24,
+                round(float(c["acres"]), 1) if (c.get("acres") or "").strip() else None, (c.get("land_use") or "").strip() if is_land else "",
             ])
     data = json.dumps(rows, separators=(",", ":")).replace("</", "<\\/")
     html = PAGE.replace("__DATA__", data).replace("__DATE__", a.date)
@@ -113,17 +123,17 @@ PAGE = r'''<title>Master Ranking Projects</title>
 /* Layout ("triage"): one title line, one filter bar, one dense grid. One field per cell, single-line rows; columns sort on click, resize by their right edge, move by dragging the header. Dark-first, after the Six-Metro page. */
 :root {
   --bg: #161a18; --surface: #1e2320; --raised: #252b28; --line: #333b37; --fg: #e6ece8; --muted: #9aa6a0; --faint: #6f7a75;
-  --accent: #82d0aa; --accent-ink: #0f2a1d; --plat: #82d0aa; --plan: #e8c15a; --build: #9aa6a0; --bad: #e2703a;
+  --accent: #82d0aa; --accent-ink: #0f2a1d; --plat: #82d0aa; --plan: #e8c15a; --build: #9aa6a0; --bad: #e2703a; --land: #6ea8ff;
   --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; --body: "Inter", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
   --bg: #f4f6f4; --surface: #ffffff; --raised: #eef2ef; --line: #d6ddd8; --fg: #18201c; --muted: #56625c; --faint: #7f8a84;
-  --accent: #237a52; --accent-ink: #ffffff; --plat: #237a52; --plan: #8a6200; --build: #56625c; --bad: #c4541f; color-scheme: light } }
+  --accent: #237a52; --accent-ink: #ffffff; --plat: #237a52; --plan: #8a6200; --build: #56625c; --bad: #c4541f; --land: #2f63c8; color-scheme: light } }
 :root[data-theme="light"] {
   --bg: #f4f6f4; --surface: #ffffff; --raised: #eef2ef; --line: #d6ddd8; --fg: #18201c; --muted: #56625c; --faint: #7f8a84;
-  --accent: #237a52; --accent-ink: #ffffff; --plat: #237a52; --plan: #8a6200; --build: #56625c; --bad: #c4541f; color-scheme: light }
+  --accent: #237a52; --accent-ink: #ffffff; --plat: #237a52; --plan: #8a6200; --build: #56625c; --bad: #c4541f; --land: #2f63c8; color-scheme: light }
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--fg); font: 13px/1.4 var(--body) }
 .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 20px; max-width: 1760px; margin: 0 auto; display: grid; gap: 8px }
@@ -139,10 +149,15 @@ h1 span { font: 400 12px var(--mono); color: var(--faint); margin-left: 8px }
 select, input[type=search] { font: 12px var(--body); background: var(--raised); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px }
 input[type=search] { min-width: 0; flex: 1 1 150px; max-width: 260px }
 .sep { width: 1px; align-self: stretch; background: var(--line) }
+.lbl { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); white-space: nowrap }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden }
+.seg button { font: 500 12px var(--body); padding: 3px 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px }
 label.tog { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; color: var(--muted); cursor: pointer; white-space: nowrap }
 label.tog input { accent-color: var(--accent); margin: 0 }
 .chip:focus-visible, select:focus-visible, input:focus-visible, th .lab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
-.grid { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: calc(100vh - 118px); min-height: 320px }
+.grid { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: calc(100vh - 150px); min-height: 320px }
 table { border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 12.5px; font-variant-numeric: tabular-nums }
 th { position: sticky; top: 0; z-index: 2; background: var(--raised); border-bottom: 1px solid var(--line); padding: 0; text-align: left; white-space: nowrap; overflow: hidden; user-select: none }
 th .lab { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 5px 10px 5px 6px; cursor: grab; overflow: hidden; text-overflow: ellipsis; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); touch-action: none }
@@ -161,7 +176,7 @@ td.z { color: var(--faint) }
 tbody tr:hover td { background: var(--raised) }
 td.b { font-weight: 600 }
 tr.sub td.b, tr.sub td.rk { color: var(--faint); font-weight: 400 }
-.s-plat { color: var(--plat); font-weight: 600 } .s-plan { color: var(--plan); font-weight: 600 } .s-build { color: var(--build) }
+.s-plat { color: var(--plat); font-weight: 600 } .s-plan { color: var(--plan); font-weight: 600 } .s-build { color: var(--build) } .s-land { color: var(--land); font-weight: 600 }
 .bad { color: var(--bad); font-weight: 600 }
 td.bar { padding: 3px 6px }
 .bat { position: relative; display: block; height: 15px; border: 1px solid var(--muted); border-radius: 3px; background: var(--bg); overflow: hidden; margin-right: 3px }
@@ -178,16 +193,25 @@ td.bar { padding: 3px 6px }
     <h1>Master ranking<span>__DATE__</span></h1>
     <div class="stats" id="stats"></div>
   </div>
+  <div class="filters">
+    <span class="lbl">Builders shown</span>
+    <span id="groups" style="display:contents"></span>
+    <span class="sep"></span>
+    <span class="lbl">Rows per builder</span>
+    <span class="seg" role="group" aria-label="Rows per builder">
+      <button type="button" id="v-all" aria-pressed="true">Every project</button><button type="button" id="v-lead" aria-pressed="false">Top project only</button>
+    </span>
+    <label class="tog"><input type="checkbox" id="f-nobuild"> Hide projects building homes</label>
+    <label class="tog"><input type="checkbox" id="f-noland"> Hide land</label>
+  </div>
   <div class="filters" role="search">
+    <span class="lbl">Metro</span>
     <span id="metros" style="display:contents"></span>
     <span class="sep"></span>
-    <select id="f-group" aria-label="Filing group"></select>
-    <select id="f-rows" aria-label="Rows"><option value="all">All projects</option><option value="lead">Top project per builder</option></select>
     <select id="f-stage" aria-label="Stage"></select>
     <select id="f-life" aria-label="Lifecycle stage"></select>
     <select id="f-owner" aria-label="Owner"></select>
     <select id="f-phone" aria-label="Phone on record"></select>
-    <label class="tog"><input type="checkbox" id="f-nobuild"> Hide projects building homes</label>
     <input type="search" id="q" placeholder="Search builder or project" aria-label="Search">
     <button type="button" class="chip" id="reset">Reset columns</button>
   </div>
@@ -196,19 +220,21 @@ td.bar { padding: 3px 6px }
     <thead><tr id="head"></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Projects, addresses, units, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
+  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Land is a parcel a builder owns with no plan or plat yet; it has no score, its date is the latest deed on the parcel (not always a purchase) and its land use is the county's own code. Projects, addresses, units, acres, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
 </div>
 
 <script>
 const R = __DATA__;
-// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score %,17 lead,18 group,19 address,20 progress %,21 s24
+// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score %,17 lead,18 group,19 address,20 progress %,21 s24,22 acres,23 land use
 // column: [field, label, numeric, default width px, sort ascending first]
-const COLS = [[0,'Rank',1,58,1],[1,'Builder',0,170,1],[4,'Project',0,180,1],[19,'Address',0,210,1],[2,'Metro',0,74,1],[3,'County',0,96,1],[5,'Units',1,54,0],[6,'Stage',0,160,1],
-  [7,'Months since filing',1,138,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[20,'Sold progress',1,112,0],[12,'Lifecycle',0,108,1],[13,'Owner',0,80,1],[14,'Phone',0,84,1],[15,'Projects',1,76,0],
+const COLS = [[0,'Rank',1,58,1],[1,'Builder',0,170,1],[4,'Project',0,180,1],[19,'Address',0,200,1],[2,'Metro',0,74,1],[3,'County',0,96,1],[5,'Units',1,54,0],[22,'Acres',1,60,0],[6,'Stage',0,160,1],
+  [23,'Land use',0,130,1],[7,'Months since filing or deed',1,150,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[20,'Sold progress',1,112,0],[12,'Lifecycle',0,108,1],[13,'Owner',0,80,1],[14,'Phone',0,92,1],[15,'Projects',1,76,0],
   [21,"Sold '24",1,80,0],[10,"Sold '25",1,80,0],[11,"Sold '26",1,80,0],[16,'Score',1,60,0]];
-const KEY = 'triage-master-ranking-v5';
+const KEY = 'triage-master-ranking-v8';
 const $ = id => document.getElementById(id);
-const st = { metro: '', sort: 0, dir: 1, order: COLS.map((_, k) => k), w: COLS.map(c => c[3]) };
+// builder groups, with the words shown on their chips
+const GROUPS = [['Current', 'Filed in last 24 months'], ['Older filing', 'Older filing'], ['No filing date', 'No filing date'], ['Land, recent deed', 'Land only, deed in last 24 months'], ['Land, older or undated', 'Land only, older or undated']];
+const st = { metro: '', sort: 0, dir: 1, lead: false, groups: new Set(['Current', 'Land, recent deed', 'Land, older or undated']), order: COLS.map((_, k) => k), w: COLS.map(c => c[3]) };
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.order) && s.order.length === COLS.length && new Set(s.order).size === COLS.length && s.order.every(k => k >= 0 && k < COLS.length)) st.order = s.order;
   if (s && Array.isArray(s.w) && s.w.length === COLS.length) st.w = s.w.map((x, k) => Math.max(36, Math.min(600, +x || COLS[k][3]))); } catch (e) {} }
 function save() { try { localStorage.setItem(KEY, JSON.stringify({ order: st.order, w: st.w })); } catch (e) {} }
@@ -216,7 +242,10 @@ load();
 function uniq(i, rows) { const m = new Map(); for (const r of rows) { const v = r[i] == null || r[i] === '' ? '—' : r[i]; m.set(v, (m.get(v) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1]); }
 function fill(sel, label, i) { sel.textContent = ''; sel.appendChild(new Option(label + ': all', '')); for (const [v, n] of uniq(i, R)) sel.appendChild(new Option(v + ' (' + n + ')', v)); }
 fill($('f-stage'), 'Stage', 6); fill($('f-life'), 'Lifecycle', 12); fill($('f-owner'), 'Owner', 13); fill($('f-phone'), 'Phone', 14);
-{ const g = $('f-group'); for (const v of ['Current', 'Older filing', 'No filing date']) g.appendChild(new Option(v, v)); g.appendChild(new Option('All groups', '')); g.value = 'Current'; }
+function groups() { const box = $('groups'); box.textContent = ''; const n = new Map(); for (const r of R) { if (!n.has(r[18])) n.set(r[18], new Set()); n.get(r[18]).add(r[1]); }
+  for (const [k, label] of GROUPS) { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.setAttribute('aria-pressed', String(st.groups.has(k))); c.textContent = label;
+    const s = document.createElement('span'); s.className = 'n'; s.textContent = (n.get(k) || new Set()).size; c.appendChild(s);
+    c.addEventListener('click', () => { st.groups.has(k) ? st.groups.delete(k) : st.groups.add(k); render(); }); box.appendChild(c); } }
 const head = $('head'), cols = $('cols'), tbl = $('tbl');
 function widths() { cols.textContent = ''; let t = 0; for (const k of st.order) { const c = document.createElement('col'); c.style.width = st.w[k] + 'px'; cols.appendChild(c); t += st.w[k]; } tbl.style.width = t + 'px'; }
 function buildHead() {
@@ -249,15 +278,16 @@ function startDrag(e, k, th, b) { if (e.button) return; const x0 = e.clientX; le
     if (!dragging) { sortBy(k); return; }
     if (target && target !== th) { const tk = +target.dataset.k; const from = st.order.indexOf(k); st.order.splice(from, 1); let to = st.order.indexOf(tk) + (after ? 1 : 0); st.order.splice(to, 0, k); save(); buildHead(); render(); } };
   b.addEventListener('pointermove', mv); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); }
-function base() { const g = $('f-group').value; return R.filter(r => !g || r[18] === g); }
+function base() { const noland = $('f-noland').checked; return R.filter(r => st.groups.has(r[18]) && (!noland || !String(r[6]).startsWith('Land'))); }
 function metros() { const box = $('metros'); box.textContent = ''; const rows = base(); const all = [['', new Set(rows.map(r => r[1])).size]];
   const m = new Map(); for (const r of rows) { if (!m.has(r[2])) m.set(r[2], new Set()); m.get(r[2]).add(r[1]); }
   for (const [k, v] of [...m.entries()].sort((a, b) => b[1].size - a[1].size)) all.push([k, v.size]);
   for (const [k, n] of all) { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.setAttribute('aria-pressed', String(st.metro === k)); c.textContent = k || 'All metros';
     const s = document.createElement('span'); s.className = 'n'; s.textContent = n; c.appendChild(s); c.addEventListener('click', () => { st.metro = k; render(); }); box.appendChild(c); } }
 function render() {
-  metros();
-  const q = $('q').value.trim().toLowerCase(), fs = $('f-stage').value, fl = $('f-life').value, fo = $('f-owner').value, fp = $('f-phone').value, lead = $('f-rows').value === 'lead';
+  groups(); metros();
+  $('v-all').setAttribute('aria-pressed', String(!st.lead)); $('v-lead').setAttribute('aria-pressed', String(st.lead));
+  const q = $('q').value.trim().toLowerCase(), fs = $('f-stage').value, fl = $('f-life').value, fo = $('f-owner').value, fp = $('f-phone').value, lead = st.lead;
   const eq = (v, f) => !f || (v == null || v === '' ? '—' : v) === f;
   const nobuild = $('f-nobuild').checked;
   let rows = base().filter(r => (!st.metro || r[2] === st.metro) && (!nobuild || r[6] !== 'Building homes') && eq(r[6], fs) && eq(r[12], fl) && eq(r[13], fo) && eq(r[14], fp) && (!q || (r[1] + ' ' + r[4]).toLowerCase().includes(q)));
@@ -275,7 +305,7 @@ function render() {
         const f = document.createElement('i'); f.style.width = v + '%'; const t = document.createElement('b'); t.textContent = v + '%'; bt.appendChild(f); bt.appendChild(t); w.appendChild(bt); td.appendChild(w); }
       else { td.textContent = i === 16 ? v + '%' : v; if (n) td.className = 'num'; else td.title = v; }
       if (i === 1) td.classList.add('b'); if (i === 0) td.classList.add('rk');
-      if (i === 6 && v) td.classList.add(v === 'Platted lots' ? 's-plat' : v.startsWith('Plan') ? 's-plan' : 's-build');
+      if (i === 6 && v) td.classList.add(v === 'Platted lots' ? 's-plat' : v.startsWith('Plan') ? 's-plan' : v.startsWith('Land') ? 's-land' : 's-build');
       if (i === 12 && v === 'Disqualified') td.classList.add('bad'); if (i === 14 && v !== 'Yes') td.classList.add('z');
       tr.appendChild(td); }
     frag.appendChild(tr); }
@@ -283,9 +313,10 @@ function render() {
   const nb = new Set(rows.map(r => r[1])).size, units = rows.reduce((s, r) => s + (r[5] || 0), 0);
   const multi = (() => { const m = new Map(); for (const r of rows) m.set(r[1], (m.get(r[1]) || 0) + 1); return [...m.values()].filter(x => x > 1).length; })();
   const s = $('stats'); s.textContent = '';
-  for (const [n, l] of [[nb, 'builders'], [rows.length, 'projects'], [units.toLocaleString('en-US'), 'units'], [multi, 'builders with 2+ shown']]) { const b = document.createElement('b'); b.textContent = n; s.appendChild(b); s.appendChild(document.createTextNode(' ' + l + '   ')); }
+  for (const [n, l] of [[nb, 'builders'], [rows.length, 'rows'], [units.toLocaleString('en-US'), 'units'], [multi, 'builders with 2+ shown']]) { const b = document.createElement('b'); b.textContent = n; s.appendChild(b); s.appendChild(document.createTextNode(' ' + l + '   ')); }
 }
-for (const id of ['f-group', 'f-rows', 'f-stage', 'f-life', 'f-owner', 'f-phone', 'f-nobuild']) $(id).addEventListener('change', render);
+$('v-all').addEventListener('click', () => { st.lead = false; render(); }); $('v-lead').addEventListener('click', () => { st.lead = true; render(); });
+for (const id of ['f-stage', 'f-life', 'f-owner', 'f-phone', 'f-nobuild', 'f-noland']) $(id).addEventListener('change', render);
 $('q').addEventListener('input', render);
 $('reset').addEventListener('click', () => { st.order = COLS.map((_, k) => k); st.w = COLS.map(c => c[3]); st.sort = 0; st.dir = 1; save(); buildHead(); render(); });
 buildHead(); render();

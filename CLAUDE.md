@@ -164,6 +164,10 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   rebuilt each morning by `scripts/master_ranking.py` from the approved urgency score; new filings and status changes
   (plan to plat recorded, homes started, sold out) move the rank. Warm, phone and owner are columns on it, never inputs.
   Each rep's list is a view of it: warm first, a phone on record, their owned builders plus their share of the unowned.
+  **Land (Ryan, 2026-11-29: "we need to adjust this to show land as well"):** land a builder owns with no plan or plat yet is on the
+  ranking as two groups after the scored ones (latest deed inside 24 months; older or undated), ordered by latest deed, with no
+  score. Land a ranked builder owns is listed beneath it. Land is for triage: it is not dealt to reps until Ryan approves a land
+  opener, and land calls do not count toward submission goals until the Capital Team confirms they fund it.
 - **Project submission and Deal (Ryan, 2026-11-28):** a *Project submission* is a Builder Deal
   Pipeline record entering New Submission; it is a *Project* in Capital Review. It becomes a
   *Deal* only when a capital partner (a lender or Avenue One's own origination capital) issues

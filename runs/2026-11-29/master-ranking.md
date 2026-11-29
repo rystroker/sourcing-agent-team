@@ -4,7 +4,7 @@ Every builder with a qualifying project (10 to 70 lots, plan filed or plat recor
 
 ## Check
 
-- Passed: one row per builder, each group in score order, every builder has a qualifying project, weights sum to 1.
+- Passed: one row per builder, scored groups in score order, land groups in deed order with no score, every land parcel placed, weights sum to 1.
 - Compared with: runs/2026-11-28/call-list.csv (ordered the same way); project statuses from runs/2026-11-28/candidates.csv.
 
 ## Counts
@@ -14,7 +14,9 @@ Every builder with a qualifying project (10 to 70 lots, plan filed or plat recor
 | Dated filing inside the recency window | 63 |
 | Filing older than the recency window | 46 |
 | No filing date on record | 50 |
-| **All** | **159** |
+| Land with no plan yet, latest deed inside the recency window | 44 |
+| Land with no plan yet, older deed or no deed date | 106 |
+| **All** | **309** |
 
 Score = recency 0.444 + stage need 0.278 + unfinanced 0.222 + lots in play 0.056 (`rules/prioritization.json`).
 
@@ -22,7 +24,9 @@ Score = recency 0.444 + stage need 0.278 + unfinanced 0.222 + lots in play 0.056
 
 No new filings and no status changes on the sheet. Rank moves come from aging, new loan-screen or HubSpot results, a market added to the run, or a rule change.
 
-Rank moved on the builder's own change: 0. Shifted by others or by aging: 93. Unchanged: 66. Left the ranking: 0.
+Rank moved on the builder's own change: 150. Shifted by others or by aging: 93. Unchanged: 66. Left the ranking: 0.
+
+Land with no plan yet: 811 parcels on the sheet; 355 belong to builders in the scored groups, 456 to 150 land-only builders. Land carries no score and is not dealt to reps.
 
 ## Top 40
 
@@ -69,4 +73,4 @@ Rank moved on the builder's own change: 0. Shifted by others or by aging: 93. Un
 | 39 | 43 | Scott Lee Homes | Raleigh / Johnston | Big Pine 2 | plat recorded, no homes started | 2025-05-20 | 12 | 0.472 | no change on the sheet | no | no | none |
 | 40 | 42 | HCH SANTA FE LLC | Houston / Montgomery | The Enclave At Spring Branch | plat recorded, building homes | 2025-09-12 | 31 | 0.462 | no change on the sheet | no | no HubSpot company | none |
 
-Full list: `master-ranking.csv` (159 rows). Source: Keenan's sheet snapshot behind `candidates.csv`; HubSpot and Elementix columns as carried on `call-list.csv`.
+Full list: `master-ranking.csv` (309 rows). Source: Keenan's sheet snapshot behind `candidates.csv`; HubSpot and Elementix columns as carried on `call-list.csv`.

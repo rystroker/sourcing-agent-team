@@ -11,6 +11,7 @@ Can you correct this in 10 minutes? Strike what's wrong, fill the blanks.
 | Size per loan | not on record | |
 | Lots per project | 10 to 70 (the Ellington buy box says 10 to 75) | |
 | Recourse | Non-recourse: not on record. Hopper and Stoneworks both require it. | |
+| Land or development before a plan is filed | not on record. 219 builders on our sheet own land with no plan yet; 68 bought in the last 24 months. | |
 | BTR construction | not on record (Caruso is testing BTR on one project) | |
 | Condo | not on record (Copper is asking about a ~$29M condo project) | |
 | Markets | Houston, Atlanta, Charlotte reach Capital Review most (21 of 26); Austin 2 of 7; Las Vegas, SLC, Nashville 0 of 6 | |

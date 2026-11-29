@@ -443,7 +443,9 @@
     "order": [
       "dated filing inside the recency window, by priority_score",
       "filing older than the window, by priority_score",
-      "no filing date on record, by priority_score"
+      "no filing date on record, by priority_score",
+      "land, recent deed, by latest deed",
+      "land, older or undated, by latest deed"
     ],
     "events": [
       "new filing",
@@ -452,13 +454,33 @@
       "homes started",
       "sold out / built out / stalled",
       "filing date now on record",
-      "homes permitted"
+      "homes permitted",
+      "new land parcel",
+      "new deed on a land parcel",
+      "land parcel no longer on the sheet"
     ],
     "columns_not_inputs": [
       "warm",
       "phone_on_record",
       "owner"
     ],
-    "mvp": "Unscreened rows stay on the ranking with their flag; rep views apply phone and warm."
+    "mvp": "Unscreened rows stay on the ranking with their flag; rep views apply phone and warm.",
+    "land": {
+      "since": "2026-11-29",
+      "by": "Ryan",
+      "quote": "then we need to adjust this to show land as well. add a toggle to remove land as well, but I want to show it.",
+      "what": "Builder land (not subdivided): a parcel a builder owns with no plan or plat yet.",
+      "groups": [
+        "land, recent deed (latest deed inside the recency window)",
+        "land, older or undated"
+      ],
+      "order": "after the three scored groups; by the builder's latest deed, newest first; undated last",
+      "score": "none: no stage value or lot count exists for land and neither is estimated",
+      "ranked_builders": "land a ranked builder owns is listed beneath it and does not change its rank",
+      "reps": "land is not dealt to reps until Ryan approves a land opener; land calls do not count toward submission goals until the Capital Team confirms they fund land or development before a plan",
+      "date_caveat": "the date is the latest deed on the parcel, not always a purchase",
+      "follow_up": "of land-only builders called, the share who say a plan is coming within 12 months; read 2026-12-31; under 1 in 5, land stays for triage only",
+      "later_with_ryans_ok": "loan-at-purchase check (Elementix) on the recent-deed parcels, as call intel only"
+    }
   }
 }

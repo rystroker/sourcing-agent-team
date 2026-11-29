@@ -126,6 +126,12 @@ self-check. Run every script with `python3 -I`.
    recorded, homes started, sold out, filing date added), and writes `master-ranking.csv`, `master-ranking.md` and
    `master-events.csv`. Warm, phone and owner are columns, never inputs to the rank. Rep lists are views of this file
    (warm first, phone required, owner). If its check fails, that is your first Blocked / flagged line.
+   **Land (Ryan, 2026-11-29).** The script also ranks land-only builders (land with no plan or plat) in two groups after the
+   scored ones, by latest deed, with no score. For those builders, run the same HubSpot match you run for candidates
+   (`scripts/match_hubspot.py` and its Jev pass) and save `runs/<today>/decisions-hubspot-land.csv` (`builder, hubspot_company_id,
+   lifecycle_label, owner`); include their company ids in the phones query. Without that file their HubSpot columns read
+   "not checked". Then `python3 -I scripts/make_master_ranking_page.py --date <today>` writes the triage page
+   (`master-ranking-projects.html`); the Strategist publishes it to https://claude.ai/artifact/2aF8BecvZJWbvXPD8WsSN1.
 6. **Check** (below), then report.
 
 ## Output

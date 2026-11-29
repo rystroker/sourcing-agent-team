@@ -25,7 +25,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NO_HOMES = "Lots planned or platted, no homes started"
 GROUPS = [("in window", "Dated filing inside the recency window"),
           ("older filing", "Filing older than the recency window"),
-          ("no filing date", "No filing date on record")]
+          ("no filing date", "No filing date on record"),
+          ("land, recent deed", "Land with no plan yet, latest deed inside the recency window"),
+          ("land, older or undated", "Land with no plan yet, older deed or no deed date")]
+SCORED_GROUPS = 3  # the first three are ranked by score; land (Ryan, 2026-11-29) is ordered by latest deed and carries no score
 GROUP_OF = {"ranked": 0, "next up": 0, "stale filing": 1, "unverified stage": 2}
 
 
@@ -43,6 +46,19 @@ def fnum(s, default=0.0):
         return default
 
 
+def is_land(r):
+    return (r.get("type") or "").startswith("Builder land")
+
+
+def rkey(r):
+    """Row key. Land rows have no site code, so their sheet key repeats; the parcel number tells them apart."""
+    return f'L|{(r.get("parcel_apn") or "").strip()}|{r["builder"].strip()}' if is_land(r) else r["key"]
+
+
+def on_ranking(r):
+    return r.get("status") == "candidate" or is_land(r)
+
+
 def group_of(row):
     return GROUP_OF.get((row.get("section") or "").strip(), 0)
 
@@ -58,6 +74,8 @@ def order(rows):
 
 
 def plain_status(r):
+    if is_land(r):
+        return "land, no plan yet"
     t = (r.get("type") or "").strip()
     t = {"Project (subdivided)": "plat recorded", "Project (plan filed)": "plan filed",
          "Builder land (not subdivided)": "land, not subdivided"}.get(t, t)
@@ -72,6 +90,11 @@ def classify(prev, cur):
     out = []
     pt, ps = prev["type"].strip(), prev["stage"].strip()
     ct, cs = cur["type"].strip(), cur["stage"].strip()
+    if is_land(prev) and is_land(cur):
+        pd, cd = (prev.get("entered_stage_on") or "").strip(), (cur.get("entered_stage_on") or "").strip()
+        if pd != cd and cd:
+            out.append((f"new deed on the parcel ({cd})" if pd else f"deed date now on record ({cd})", "moves up the land group"))
+        return out
     if (pt, ps) != (ct, cs):
         if cs == NO_HOMES and ct == "Project (subdivided)" and pt != "Project (subdivided)":
             was = "plan" if pt == "Project (plan filed)" else "land"
@@ -134,6 +157,7 @@ def main():
     ap.add_argument("--phones", default="", help="CSV: hubspot_company_id,phone_on_record (yes/no)[,source]")
     ap.add_argument("--warm-list", default=os.path.join(ROOT, "research", "warm", "warm-ranked.csv"),
                     help="CSV with builder, hubspot_company_id, last_reply_or_meeting (reply or meeting on record)")
+    ap.add_argument("--land-hubspot", default="", help="CSV like decisions-hubspot.csv for land-only builders (builder, hubspot_company_id, lifecycle_label, owner)")
     ap.add_argument("--rules", default=os.path.join(ROOT, "rules", "prioritization.json"))
     a = ap.parse_args()
     run_dir = a.run_dir or os.path.join(ROOT, "runs", a.date)
@@ -156,7 +180,7 @@ def main():
     warm_by_name = {r["builder"].strip(): r for r in warm_rows}
 
     # ---- events: yesterday's project rows against today's ----
-    cur_by, prev_by = {r["key"]: r for r in cand}, {r["key"]: r for r in pcand}
+    cur_by, prev_by = {rkey(r): r for r in cand}, {rkey(r): r for r in pcand}
     prev_metros = {r["metro"].strip() for r in pcand}
     events = []  # dicts
     if pcand:
@@ -165,22 +189,39 @@ def main():
             if p is None:
                 if c["metro"].strip() not in prev_metros:
                     continue  # a market added to the run, not a new filing
-                if c["status"] == "candidate":
+                if is_land(c):
+                    events.append({"key": k, "builder": c["builder"], "project": c["project"], "event": "new land parcel",
+                                   "effect": "enters the land group", "detail": plain_status(c)})
+                elif c["status"] == "candidate":
                     events.append({"key": k, "builder": c["builder"], "project": c["project"], "event": "new filing",
                                    "effect": "up: enters the ranking", "detail": plain_status(c)})
                 continue
-            if p["status"] != "candidate" and c["status"] != "candidate":
+            if not on_ranking(p) and not on_ranking(c):
                 continue  # never on the ranking, still not
             for text, eff in classify(p, c):
                 events.append({"key": k, "builder": c["builder"], "project": c["project"], "event": text, "effect": eff,
                                "detail": f"{plain_status(p)} → {plain_status(c)}"})
         for k, p in prev_by.items():
-            if k not in cur_by and p["status"] == "candidate":
-                events.append({"key": k, "builder": p["builder"], "project": p["project"], "event": "no longer on the sheet",
+            if k not in cur_by and on_ranking(p) and p["metro"].strip() in {r["metro"].strip() for r in cand}:
+                events.append({"key": k, "builder": p["builder"], "project": p["project"],
+                               "event": "land parcel no longer on the sheet (sold, or now a plan or plat)" if is_land(p) else "no longer on the sheet",
                                "effect": "leaves", "detail": plain_status(p)})
     ev_by_builder = defaultdict(list)
     for e in events:
         ev_by_builder[e["builder"]].append(e)
+
+    # ---- land: every parcel a builder owns with no plan or plat yet ----
+    today = dt.date.fromisoformat(a.date)
+    window_days = int(rules["priority_score"].get("recency_zero_days", 730))
+    land_by = defaultdict(list)
+    for c in cand:
+        if is_land(c):
+            land_by[c["builder"]].append(c)
+    def land_summary(b):
+        ps = land_by.get(b, [])
+        tracts = sum(1 for c in ps if (c.get("tract_of_site") or "").strip())
+        return len(ps), round(sum(fnum(c.get("acres")) for c in ps), 1), tracts
+    land_hs = {r["builder"]: r for r in rd(a.land_hubspot or os.path.join(run_dir, "decisions-hubspot-land.csv"))}
 
     # ---- the ranking ----
     rows = order(call)
@@ -231,8 +272,45 @@ def main():
             "warm": "yes" if warm_basis else "no", "warm_basis": "; ".join(warm_basis),
             "owner": r.get("owner", ""), "phone_on_record": phone,
             "hubspot_company_id": cid, "flags": flag, "other_projects": r.get("other_projects", ""),
-            "key": r.get("key", ""),
+            "key": r.get("key", ""), "land_parcels": land_summary(b)[0] or "", "land_acres": land_summary(b)[1] or "",
         })
+
+    # ---- land-only builders: two groups after the scored ones, ordered by latest deed, no score ----
+    scored_b = {r["builder"] for r in out}
+    land_only = []
+    for b, ps in land_by.items():
+        if b in scored_b:
+            continue
+        dated = sorted([c for c in ps if (c.get("entered_date_iso") or "").strip()], key=lambda c: c["entered_date_iso"], reverse=True)
+        lead = dated[0] if dated else sorted(ps, key=lambda c: -fnum(c.get("acres")))[0]
+        d = (lead.get("entered_date_iso") or "").strip()
+        days = (today - dt.date.fromisoformat(d)).days if d else None
+        land_only.append((3 if days is not None and days <= window_days else 4, d, b, lead, days))
+    land_only.sort(key=lambda x: (x[0], "".join(chr(255 - ord(ch)) for ch in (x[1] or "0000-00-00")), x[2].lower()))
+    for g, d, b, lead, days in land_only:
+        i = len(out) + 1
+        pr = pranks.get(b)
+        move = "" if not pranks else ("new" if pr is None else ("same" if pr == i else (f"up {pr - i}" if pr > i else f"down {i - pr}")))
+        evs = ev_by_builder.get(b, [])
+        changed = "; ".join(f"{e['project']}: {e['event']}" for e in evs) or ("first ranking" if not pcand else ("no change on the sheet" if pr is not None else "newly on the ranking (land group)"))
+        n, acres, tracts = land_summary(b)
+        h = land_hs.get(b, {})
+        cid = (h.get("hubspot_company_id") or "").strip()
+        ph = phones.get(cid)
+        out.append({
+            "master_rank": i, "previous_rank": pr if pr is not None else "", "move": move,
+            "builder": b, "market": f'{lead["metro"].strip()} / {lead["county"].strip()}', "lead_project": lead["project"],
+            "status": "land, no plan yet", "filed": d or "not on record", "days_since_filed": "" if days is None else days,
+            "lots": "", "projects_in_play": "", "score": "", "recency": "", "stage_need": "", "unfinanced": "", "lots_in_play": "",
+            "what_changed": changed, "group": GROUPS[g][0], "warm": "not checked", "warm_basis": "",
+            "owner": (h.get("owner") or "").strip(),
+            "phone_on_record": ph["phone_on_record"].strip() if ph else ("not checked" if not h else ("no HubSpot company" if not cid else "not checked")),
+            "hubspot_company_id": cid, "flags": (f"{tracts} parcel(s) are the parent tract of an existing site" if tracts else ""),
+            "other_projects": "", "key": rkey(lead), "land_parcels": n, "land_acres": acres,
+            "lifecycle": (h.get("lifecycle_label") or "").strip() or "not checked",
+        })
+    for r in out:
+        r.setdefault("lifecycle", "")
 
     # ---- who left since yesterday ----
     today_b = {r["builder"] for r in out}
@@ -260,11 +338,21 @@ def main():
     problems = []
     if len({r["builder"] for r in out}) != len(out):
         problems.append("a builder appears twice")
-    for g in range(3):
+    for g in range(SCORED_GROUPS):
         sc = [fnum(r["score"]) for r in out if r["group"] == GROUPS[g][0]]
         if sc != sorted(sc, reverse=True):
             problems.append(f"group '{GROUPS[g][0]}' is not in score order")
-    cand_builders = {c["builder"] for c in cand if c["status"] == "candidate"}
+    for g in range(SCORED_GROUPS, len(GROUPS)):
+        ds = [r["filed"] if r["filed"] != "not on record" else "" for r in out if r["group"] == GROUPS[g][0]]
+        if [x for x in ds if x] != sorted([x for x in ds if x], reverse=True):
+            problems.append(f"group '{GROUPS[g][0]}' is not in deed-date order")
+        if any(r["score"] != "" for r in out if r["group"] == GROUPS[g][0]):
+            problems.append(f"group '{GROUPS[g][0]}' carries a score")
+    n_land = sum(len(v) for v in land_by.values())
+    n_placed = sum(int(r["land_parcels"] or 0) for r in out)
+    if n_land != n_placed:
+        problems.append(f"land parcels not all accounted for: {n_land} on the sheet, {n_placed} placed")
+    cand_builders = {c["builder"] for c in cand if on_ranking(c)}
     stray = [r["builder"] for r in out if r["builder"] not in cand_builders]
     if stray:
         problems.append(f"{len(stray)} ranked builders have no qualifying project in candidates.csv: {stray[:5]}")
@@ -285,7 +373,7 @@ def main():
          "Every builder with a qualifying project (10 to 70 lots, plan filed or plat recorded), ranked from filings and "
          "project status alone. Warm, phone and owner are columns, not inputs to the rank.", "",
          "## Check", ""]
-    L.append("- " + ("Passed: one row per builder, each group in score order, every builder has a qualifying project, weights sum to 1."
+    L.append("- " + ("Passed: one row per builder, scored groups in score order, land groups in deed order with no score, every land parcel placed, weights sum to 1."
                      if not problems else "FAILED: " + "; ".join(problems)))
     rel = lambda x: os.path.relpath(x, ROOT) if x and os.path.isabs(x.split(" (")[0]) else x
     psrc = rel(prank_src.split(" (")[0]) + (" (" + prank_src.split(" (", 1)[1] if " (" in prank_src else "") if os.path.isabs(prank_src.split(" (")[0]) else prank_src
@@ -314,6 +402,8 @@ def main():
               f"Unchanged: {len(out) - len(movers)}. Left the ranking: {len(left)}.", ""]
     if left:
         L += ["| Left the ranking | Was # | Why |", "|---|---|---|"] + [f"| {x['builder']} | {x['previous_rank']} | {x['why']} |" for x in left] + [""]
+    L += [f"Land with no plan yet: {n_land} parcels on the sheet; {sum(len(v) for b, v in land_by.items() if b in scored_b)} belong to builders in the scored groups, "
+          f"{sum(len(v) for b, v in land_by.items() if b not in scored_b)} to {len(land_only)} land-only builders. Land carries no score and is not dealt to reps.", ""]
     L += ["## Top 40", "",
           "| # | Was | Builder | Market | Lead project | Status | Filed | Lots | Score | What changed | Warm | Phone | Owner |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
