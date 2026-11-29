@@ -1,16 +1,17 @@
 bucket,builder,lead_project,priority_score,hubspot_company_id,routing,reason
-Rough,GFO Home,Lariat Secs,0.868,42424830531,owned by Mike in HubSpot,no contact with a phone on record
-Rough,Accent Homes,TUCKASEEGEE TOWNS,0.73,42473555539,owned by Mike in HubSpot,no contact with a phone on record
-Rough,Partners in Building,Legacy,0.606,35134229784,owned by Mike in HubSpot,no contact with a phone on record
-Rough,Waterford Homes,Arden On Lanier,0.269,42470000000,owned by Mike in HubSpot,no contact with a phone on record
-Rough,Windstone Crossing Inc,Windstone At Weathers Creek,0.788,,"unowned, position 2 (Mike takes even)",no HubSpot company
-Rough,HOMES BY DICKERSON INC,Parkland Dr,0.681,56009678410,"unowned, position 4 (Mike takes even)",no contact with a phone on record
-Rough,Sanders Custom Builder,Kresston,0.626,,"unowned, position 6 (Mike takes even)",no HubSpot company
-Rough,CW-Audubon LLC,Creekhaven,0.575,,"unowned, position 8 (Mike takes even)",no HubSpot company
-Rough,HOWARD STREET CONDOS LP,Palm Point Sd,0.528,,"unowned, position 10 (Mike takes even)",no HubSpot company
-Rough,CANNON VILLAGE TMT LP,Cannon Village,0.491,,"unowned, position 12 (Mike takes even)",no HubSpot company
-Rough,Scott Lee Homes,Big Pine 2,0.472,56015122979,"unowned, position 14 (Mike takes even)",no contact with a phone on record
-Rough,LILIUM HOMES INC,Royale,0.436,,"unowned, position 16 (Mike takes even)",no HubSpot company
-Rough,Exeter Building Company,Maple Ridge Cove,0.411,,"unowned, position 18 (Mike takes even)",no HubSpot company
-Rough,GRAND TRADITION LLC,Rockdell,0.349,,"unowned, position 20 (Mike takes even)",no HubSpot company
-Rough,United Family Homes,Bethelview Manor,0.309,,"unowned, position 22 (Mike takes even)",no HubSpot company
+Rough,GFO Home,Lariat Secs,0.868,42424830531,owned by Mike in HubSpot,"1 contact, Principal Glenn Gehan, email only; company phone +1 469-949-4735 is on the company record, not a contact"
+Rough,Accent Homes,TUCKASEEGEE TOWNS,0.73,42473555539,owned by Mike in HubSpot,"1 contact, President Frank Morin, hotmail address, no phone; company record is in Indiana (219 area code): match to the Charlotte project doubtful"
+Rough,Partners in Building,Legacy,0.606,35134229784,owned by Mike in HubSpot,"8 contacts (2 CEOs, Controller, Land Manager, others), none with a phone or mobile"
+Rough,Waterford Homes,Arden On Lanier,0.269,42470000000,owned by Mike in HubSpot,"1 contact, COO Drew Clough, no phone; company phone +1 770-448-2175 is on the company record only"
+Rough,Windstone Crossing Inc,Windstone At Weathers Creek,0.788,,"unowned, position 2 (Mike takes even)","possible match 28698614529 Windstone Construction is owned by Ben Conte, 0 contacts: Ben's queue, not Mike's"
+Rough,HOMES BY DICKERSON INC,Parkland Dr,0.681,56009678410,"unowned, position 4 (Mike takes even)","56009678410 has 0 contacts; the duplicate DICKERSON HOMES LLC (17254208291) is Disqualified, owner Christopher Hubler"
+Rough,Sanders Custom Builder,Kresston,0.626,,"unowned, position 6 (Mike takes even)","no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)"
+Rough,CW-Audubon LLC,Creekhaven,0.575,,"unowned, position 8 (Mike takes even)","no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)"
+Rough,HOWARD STREET CONDOS LP,Palm Point Sd,0.528,,"unowned, position 10 (Mike takes even)","no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)"
+Rough,CANNON VILLAGE TMT LP,Cannon Village,0.491,,"unowned, position 12 (Mike takes even)","no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)"
+Rough,Scott Lee Homes,Big Pine 2,0.472,56015122979,"unowned, position 14 (Mike takes even)",56015122979 has 0 contacts (company phone only)
+Rough,LILIUM HOMES INC,Royale,0.436,,"unowned, position 16 (Mike takes even)","no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)"
+Rough,Exeter Building Company,Maple Ridge Cove,0.411,,"unowned, position 18 (Mike takes even)","no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)"
+Rough,Prespro Homes,Map Of The L.J. Kluttz Farm,0.369,56006000259,"unowned, position 20 (Mike takes even)",same builder as PRESPRO Homes & Neighborhoods (Mike's Warm); listed there
+Rough,Giddens Homes,Scofield Farms,0.345,,"unowned, position 22 (Mike takes even)","no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)"
+Rough,Victory Builders of America,Rural Buford / State Line,0.256,,"unowned, position 24 (Mike takes even)","HubSpot match unsure: Mike-owned 'Victory Builders' 53074102167 (victorybuilt.com, 4 contacts) and 26963481626 (victorybuildersnc.com, 0 contacts) have no contact phone; a third record (29916363872) is Christopher Hubler's"

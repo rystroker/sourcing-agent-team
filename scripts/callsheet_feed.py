@@ -6,6 +6,7 @@ runs/<date>/rep-dashboard/callsheet-pulls/ (see submission-facts.md for the quer
 
 Usage:
   python3 -I scripts/callsheet_feed.py --date 2026-11-28 --plan ben-monday-plan.csv --out ben-callsheet.json
+  python3 -I scripts/callsheet_feed.py --date 2026-11-28 --plan mike-monday-plan.csv --out mike-callsheet.json --pulls callsheet-pulls-mike
 
 Inputs (all under runs/<date>/):
   rep-dashboard/<plan>                         the rep's ordered plan (has hubspot_company_id)
@@ -106,10 +107,11 @@ def main():
     ap.add_argument("--date", required=True)
     ap.add_argument("--plan", default="ben-monday-plan.csv")
     ap.add_argument("--out", default="ben-callsheet.json")
+    ap.add_argument("--pulls", default="callsheet-pulls", help="pull folder under rep-dashboard/ (callsheet-pulls-mike for Mike)")
     a = ap.parse_args()
     run = os.path.join(R, "runs", a.date)
     dash = os.path.join(run, "rep-dashboard")
-    pulls = os.path.join(dash, "callsheet-pulls")
+    pulls = os.path.join(dash, a.pulls)
 
     plan = rcsv(os.path.join(dash, a.plan))
     src = os.path.join(run, "dryruns/no-relationship-weight/call-list.csv")

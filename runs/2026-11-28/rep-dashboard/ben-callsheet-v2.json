@@ -648,6 +648,173 @@
  {
   "order": "6",
   "bucket": "Warm",
+  "builder": "Ben Stout Construction",
+  "project": "Margot Manor Sec 1",
+  "type": "plat recorded",
+  "filed": "2025-12-16",
+  "days_since_filed": "347",
+  "lots": "12",
+  "market": "Raleigh / Johnston",
+  "why_call_today": "plat recorded filed 2025-12-16 (347d), 12 lots, building homes; 1 Call List project(s) in window; 5 Pipeline, last reply/meeting 2026-09-16",
+  "last_contact": "2026-09-16 (reply or meeting; HubSpot does not say which)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "29284564405",
+  "current_owner": "Ben Conte",
+  "priority_score": "0.564",
+  "routing": "owned by Ben Conte, Builder Deal Pipeline records (2, Lost/Dead); name match missed by the Call List (research/warm/warm-unmatched.csv, closeness 0.90)",
+  "key": "S-37101-00161|Ben Stout Construction",
+  "project_set": "Margot Manor Sec 1 · plat recorded · Building homes · 347d · 12 lots · 0 permitted (lead)",
+  "stage": "Building homes",
+  "hubspot_company_name": "Benjamin Stout Construction",
+  "hubspot_lifecycle": "5 - Pipeline",
+  "contacts": [
+   {
+    "name": "Ben Stout",
+    "title": "Owner",
+    "phone": "+19104764502",
+    "email": "ben@benstoutconstruction.com",
+    "last_activity": "2026-09-16",
+    "flags": [],
+    "source": "HubSpot contact 260954786170"
+   },
+   {
+    "name": "Brad Haley",
+    "title": "not on record",
+    "phone": "not on record",
+    "email": "brad@benstoutconstruction.com",
+    "last_activity": "2026-09-16",
+    "flags": [],
+    "source": "HubSpot contact 125861092455"
+   }
+  ],
+  "last_note": {
+   "date": "2026-09-16",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Ben Conte",
+   "gist": "Ben asked Brad Haley and Ben Stout to catch up the following week; Ben Stout replied 'sounds good'.",
+   "source": "HubSpot email 116990486641"
+  },
+  "past_projects": {
+   "count": 2,
+   "recent": [
+    {
+     "name": "BenStout_SusanTart_RDU",
+     "stage": "Lost/Dead",
+     "created": "2026-06-25",
+     "amount": "$0",
+     "units": "22",
+     "lost_reason": null,
+     "source": "HubSpot deal 61626813235"
+    },
+    {
+     "name": "BenStout_EmilyGardens_RDU",
+     "stage": "Lost/Dead",
+     "created": "2025-11-21",
+     "amount": "$0",
+     "units": "17",
+     "lost_reason": "Did not have any capital lined up to buy these homes",
+     "source": "HubSpot deal 49776742473"
+    }
+   ],
+   "note": null
+  },
+  "financing_line": "Margot Manor Sec 1: construction loans cover 1 of 12 (8%; at most 4) of the lots, so it stays (rule: 75%+ to leave). Buys lots from FD Raleigh Inc a few at a time and borrows lot by lot. Paragon Bank lent $670,678 for land plus build on 133 Margot Manor (2025-12-16). Lot loans at about 75% of the land price: United Community Bank $180k (219 Margot Manor) and Paragon $360k (2026-06-15). Town Bank recorded $2M on the parent tract, kind unclear, probably a line. (Elementix, loan screen batch d, checked 2026-11-29)",
+  "lender_mentions_hubspot": [
+   {
+    "text": "6-7 bank relationships for vertical (Truist largest, Pinnacle, SECU, Wilmington banks): 75% LTV, Prime plus or minus 0.5%, about 6 specs per project per bank; A&D at 65% of cost or 75% of value, Prime + 0.5%; Truist on the A&D of a 138-lot + 38-townhome development",
+    "source": "HubSpot call 105043583366 (2026-02-24, Ben's summary)"
+   },
+   {
+    "text": "7-8 bank lines totaling about $100M ($55M for specs); never used private credit; Truist becoming more restrictive",
+    "source": "HubSpot note 109546319925 (2026-05-13)"
+   }
+  ],
+  "submission_facts": {
+   "project_and_location": {
+    "status": "partial",
+    "value": "Margot Manor Sec 1, Raleigh / Johnston; street address and parcel: the call must get this",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "12 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed 2025-12-16 (347 days); Building homes",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "partial",
+    "value": "Open to private credit if banks get tapped out as projects overlap; the 22-unit Susan Tart Rd BTR needed a decision within 7-10 days in May 2026; product and recourse still to confirm",
+    "source": "HubSpot note 109546319925; call 105043583366"
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "6-7 bank relationships for vertical (Truist largest, Pinnacle, SECU, Wilmington banks): 75% LTV, Prime plus or minus 0.5%, about 6 specs per project per bank; A&D at 65% of cost or 75% of value, Prime + 0.5%; Truist on the A&D of a 138-lot + 38-townhome development (HubSpot call 105043583366 (2026-02-24, Ben's summary)); 7-8 bank lines totaling about $100M ($55M for specs); never used private credit; Truist becoming more restrictive (HubSpot note 109546319925 (2026-05-13)); confirm who finances this project",
+    "source": "Elementix / HubSpot as named"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "Ben Stout, Owner, +19104764502",
+    "source": "HubSpot contact 260954786170"
+   }
+  },
+  "flags": [
+   "the call list missed the name match: sheet 'Ben Stout Construction', HubSpot 'Benjamin Stout Construction' (closeness 0.90, research/warm/warm-unmatched.csv)"
+  ],
+  "last_reply": {
+   "date": "2026-09-16",
+   "type": "inbound email",
+   "from": {
+    "name": "Ben Stout",
+    "title": "Owner"
+   },
+   "gist": "Agreed to Ben's ask to catch up the following week ('Will do and sounds good!').",
+   "auto_reply": false,
+   "source": "HubSpot email 116992900627",
+   "earlier": [
+    {
+     "date": "2026-05-13",
+     "type": "meeting",
+     "from": {
+      "name": "Ben Stout and Brad Haley",
+      "title": "Owner; CFO (per the note)"
+     },
+     "gist": "Susan Tart Rd BTR (22 units) needed financing within 7-10 days; 7-8 bank lines totaling about $100M, never used private credit, Truist getting more restrictive; Ben laid out A&D-only and A&D&C options.",
+     "auto_reply": false,
+     "source": "HubSpot meeting 109441422722; notes in HubSpot note 109546319925"
+    },
+    {
+     "date": "2026-02-24",
+     "type": "connected call",
+     "from": {
+      "name": "Ben Stout",
+      "title": "Owner"
+     },
+     "gist": "138 lots + 38 townhomes (Phase 1) with Truist on the A&D, ~130 townhomes in Phase 2, a 22-unit Opportunity Zone project; banks at 75% LTV, Prime +/- 0.5%, about 6 specs per project per bank; open to private credit if banks get tapped out.",
+     "auto_reply": false,
+     "source": "HubSpot call 105043583366 (Ben's summary)"
+    }
+   ],
+   "note_for_call": "No catch-up after 2026-09-16 is logged. Both deals are Lost/Dead: Emily Gardens (no capital lined up to buy the homes) and Susan Tart (no lost reason on record). Margot Manor Sec 1 is not mentioned in HubSpot."
+  }
+ },
+ {
+  "order": "7",
+  "bucket": "Warm",
   "builder": "ICG Homes, LLC",
   "project": "Summerlin Estates",
   "type": "subdivided",
@@ -759,7 +926,7 @@
   }
  },
  {
-  "order": "7",
+  "order": "8",
   "bucket": "Warm",
   "builder": "DSLD Homes",
   "project": "Aldeana",
@@ -915,7 +1082,7 @@
   }
  },
  {
-  "order": "8",
+  "order": "9",
   "bucket": "Warm",
   "builder": "Caruso Homes",
   "project": "Jones Crossing",
@@ -1030,7 +1197,7 @@
   }
  },
  {
-  "order": "9",
+  "order": "10",
   "bucket": "Warm",
   "builder": "Brookline Homes",
   "project": "Aberfoyle Village",
@@ -1145,7 +1312,7 @@
   }
  },
  {
-  "order": "10",
+  "order": "11",
   "bucket": "Warm",
   "builder": "Copper Builders",
   "project": "The Grove At Gordon St/Ph01-04",
@@ -1288,7 +1455,7 @@
   }
  },
  {
-  "order": "11",
+  "order": "12",
   "bucket": "Warm",
   "builder": "RiverWILD",
   "project": "Longleaf Village",
@@ -1416,7 +1583,7 @@
   }
  },
  {
-  "order": "12",
+  "order": "13",
   "bucket": "Warm",
   "builder": "McKinley Homes",
   "project": "Wilmington Courtyard",
@@ -1547,7 +1714,7 @@
   }
  },
  {
-  "order": "13",
+  "order": "14",
   "bucket": "Warm",
   "builder": "Peachtree Residential",
   "project": "South Shores",
@@ -1662,7 +1829,7 @@
   }
  },
  {
-  "order": "14",
+  "order": "15",
   "bucket": "Warm",
   "builder": "Riverway Homes",
   "project": "Thornton Oaks",
@@ -1775,7 +1942,7 @@
   }
  },
  {
-  "order": "15",
+  "order": "16",
   "bucket": "Warm",
   "builder": "MTY Builders",
   "project": "Scranton Estates",
@@ -1888,7 +2055,7 @@
   }
  },
  {
-  "order": "16",
+  "order": "17",
   "bucket": "Warm",
   "builder": "Clarity Homes",
   "project": "Audubon Creekside North",
@@ -2021,7 +2188,7 @@
   }
  },
  {
-  "order": "17",
+  "order": "18",
   "bucket": "Rough",
   "builder": "Four Corners of Charlotte",
   "project": "LONG CREEK",
@@ -2121,7 +2288,7 @@
   "flags": []
  },
  {
-  "order": "18",
+  "order": "19",
   "bucket": "Rough",
   "builder": "Gracepoint Homes",
   "project": "Kresston",
@@ -2222,7 +2389,7 @@
   "flags": []
  },
  {
-  "order": "19",
+  "order": "20",
   "bucket": "Rough",
   "builder": "PRECISION CUSTOM HOMES & RENOVATIONS",
   "project": "Summit Springs",
@@ -2309,7 +2476,7 @@
   ]
  },
  {
-  "order": "20",
+  "order": "21",
   "bucket": "Rough",
   "builder": "Pacesetter Homes",
   "project": "Saddlecreek Condo",
@@ -2412,7 +2579,7 @@
   ]
  },
  {
-  "order": "21",
+  "order": "22",
   "bucket": "Rough",
   "builder": "Grand living Homes",
   "project": "The Bluffs At Wesley Chapel",
@@ -2504,7 +2671,7 @@
   "flags": []
  },
  {
-  "order": "22",
+  "order": "23",
   "bucket": "Rough",
   "builder": "Spencer Lane Construction",
   "project": "Plat 11149 (Goodnight)",
@@ -2603,7 +2770,7 @@
   "flags": []
  },
  {
-  "order": "23",
+  "order": "24",
   "bucket": "Rough",
   "builder": "Scott Felder Homes",
   "project": "Leander Estates",

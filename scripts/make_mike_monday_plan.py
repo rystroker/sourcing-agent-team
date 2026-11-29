@@ -36,6 +36,16 @@ for c in raw:
         ready.setdefault(cmap[str(c["id"])], []).append(c["id"])
 # PresPro Custom Homes (56006000259) is the same builder as PRESPRO Homes & Neighborhoods (same domain and phone)
 SAME = {"56006000259": "21134433689"}
+NOTE = {  # HubSpot checks 2026-11-29 (rough-refill.md and this run)
+    "Windstone Crossing Inc": "possible match 28698614529 Windstone Construction is owned by Ben Conte, 0 contacts: Ben's queue, not Mike's",
+    "Victory Builders of America": "HubSpot match unsure: Mike-owned 'Victory Builders' 53074102167 (victorybuilt.com, 4 contacts) and 26963481626 (victorybuildersnc.com, 0 contacts) have no contact phone; a third record (29916363872) is Christopher Hubler's",
+    "HOMES BY DICKERSON INC": "56009678410 has 0 contacts; the duplicate DICKERSON HOMES LLC (17254208291) is Disqualified, owner Christopher Hubler",
+    "Scott Lee Homes": "56015122979 has 0 contacts (company phone only)",
+    "GFO Home": "1 contact, Principal Glenn Gehan, email only; company phone +1 469-949-4735 is on the company record, not a contact",
+    "Accent Homes": "1 contact, President Frank Morin, hotmail address, no phone; company record is in Indiana (219 area code): match to the Charlotte project doubtful",
+    "Partners in Building": "8 contacts (2 CEOs, Controller, Land Manager, others), none with a phone or mobile",
+    "Waterford Homes": "1 contact, COO Drew Clough, no phone; company phone +1 770-448-2175 is on the company record only",
+}
 def phone_ok(cid): return bool(cid) and bool(ready.get(SAME.get(cid, cid)))
 
 wn = {r["builder"].lower() for r in W}; wid = {r["hubspot_company_id"] for r in W if r["hubspot_company_id"]}
@@ -53,7 +63,7 @@ for w in warm: w["L"] = lead[w["builder"]]
 warm.sort(key=lambda w: -float(w["L"]["priority_score"]))
 
 # 2. Rough for Mike
-elig = [r for r in C if not iswarm(r) and r["hubspot_company_id"] not in tg_ids and SAME.get(r["hubspot_company_id"]) not in tg_ids
+elig = [r for r in C if not iswarm(r) and r["hubspot_company_id"] not in tg_ids
         and r["HubSpot stage"] not in ("Disqualified", "Recycle") and r["HubSpot stage"][:1] not in "456"]
 mike = [r for r in elig if r["owner"] == "Michael Lipman"]
 unowned = [r for r in elig if r["owner"] == ""]
@@ -66,7 +76,7 @@ for r in cands:
     route = "owned by Mike in HubSpot" if r["owner"] == "Michael Lipman" else f"unowned, position {pos[id(r)]} (Mike takes even)"
     if r["hubspot_company_id"] in SAME: waiting.append((r, route, "same builder as PRESPRO Homes & Neighborhoods (Mike's Warm); listed there")); continue
     if not phone_ok(r["hubspot_company_id"]):
-        why = "no HubSpot company" if not r["hubspot_company_id"] else "no contact with a phone on record"
+        why = NOTE.get(r["builder"]) or ("no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)" if not r["hubspot_company_id"] else "no contact with a phone on record")
         waiting.append((r, route, why)); continue
     if held(r): waiting.append((r, route, "held: loan screen not run")); continue
     if len(rough) < 15: rough.append((r, route))

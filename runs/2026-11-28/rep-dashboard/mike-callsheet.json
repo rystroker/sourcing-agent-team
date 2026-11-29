@@ -1,0 +1,1257 @@
+[
+ {
+  "order": "1",
+  "bucket": "Warm",
+  "builder": "Newmark Homes",
+  "project": "Sienna",
+  "type": "plat recorded",
+  "filed": "2026-05-20",
+  "days_since_filed": "192",
+  "lots": "30",
+  "market": "Houston / Fort Bend",
+  "why_call_today": "plat recorded 2026-05-20 (192d), 30 lots, building homes; 3 qualifying projects; HubSpot: 2 - Sales Ready; last reply/meeting 2025-07-17",
+  "last_contact": "2025-07-17 (reply or meeting; HubSpot does not say which)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "31380946806",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.649",
+  "routing": "previous owner Michael Lipman, strict project",
+  "key": "S-48157-00132|Newmark Homes",
+  "project_set": "Sienna · plat recorded · Building homes · 192d · 30 lots · 4 permitted (lead) | Katy Court · plat recorded · Building homes · 347d · 25 lots · 8 permitted | Wildtree · plat recorded · Lots planned or platted, no homes started · 516d · 18 lots | Colton · plat recorded · Building homes · 662d · 21 lots · 8 permitted | Kresston · plat recorded · Lots planned or platted, no homes started · undated · 11 lots",
+  "stage": "Building homes",
+  "hubspot_company_name": "Newmark Homes Houston",
+  "hubspot_lifecycle": "2 - Sales Ready",
+  "contacts": [
+   {
+    "name": "Jeff Dye",
+    "title": "President",
+    "phone": "+1 281-960-8284",
+    "email": "jdye@newmarkhomes.com",
+    "last_activity": "2026-06-22",
+    "flags": [],
+    "source": "HubSpot contact 130961999654"
+   },
+   {
+    "name": "Stephanie Lampe",
+    "title": "Director of Land at Newmark Homes",
+    "phone": "+1 713-253-6760",
+    "email": "slampe@newmarkhomes.com",
+    "last_activity": "2025-08-07",
+    "flags": [],
+    "source": "HubSpot contact 133675596634"
+   }
+  ],
+  "last_note": {
+   "date": "2026-06-22",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Michael Lipman",
+   "gist": "Mike re-introduced the AD&C lending program to President Jeff Dye, recalling an earlier bulk-purchase talk; no reply logged.",
+   "source": "HubSpot email 111483195300"
+  },
+  "past_projects": {
+   "count": 0,
+   "recent": [],
+   "note": "no Builder Deal Pipeline record (HubSpot)"
+  },
+  "financing_line": "Sienna: screen says unsure (0.6): Site-bounds check is clean, but a Sienna lot takedown from the master developer and two Trustmark instruments (incl; bank line: 2026-09-17 Trustmark Bank $13,500,000 Fort Bend; 2026-08-17 SouthState Bank $30,000,000 Harris; 2026-08-14 Woodforest National Bank $20,000,000 Harris; 2026-07- (Elementix, checked 2026-11-27, decisions-loan.csv); other project Wildtree: keep (0.9) (Elementix, decisions-loan.csv)",
+  "lender_mentions_hubspot": "not on record",
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "Sienna, Houston / Fort Bend; address on record: 12006 Blossom Grove DR, Missouri City, TX  77459",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "30 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed 2026-05-20 (192 days); Building homes",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "the call must get this",
+    "value": "the call must get this (construction, A&D or AD&C; recourse)",
+    "source": null
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "recorded loan(s) on or near the site (Elementix screen: unsure); bank line in the metro (Elementix); confirm who finances this project",
+    "source": "Elementix / HubSpot as named"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "Jeff Dye, President, +1 281-960-8284",
+    "source": "HubSpot contact 130961999654"
+   }
+  },
+  "flags": [
+   "the only builder-side reply on record is an automatic out-of-office (2025-07-17, HubSpot email 83605880651); Newmark is warm by that alone"
+  ],
+  "last_reply": {
+   "date": "2025-07-17",
+   "type": "inbound email",
+   "from": {
+    "name": "Perry Shrimplin",
+    "title": "Builder"
+   },
+   "gist": "Automatic out-of-office reply (on vacation 7/17 to 7/21).",
+   "auto_reply": true,
+   "source": "HubSpot email 83605880651",
+   "note_for_call": "No real reply from Newmark is on record; it is warm only by this automatic reply. Treat the call as a first real conversation. Mike's 2026-06-22 email to President Jeff Dye has no reply logged."
+  }
+ },
+ {
+  "order": "2",
+  "bucket": "Warm",
+  "builder": "PresPro Homes & Neighborhoods",
+  "project": "Poplar Cove",
+  "type": "plat recorded",
+  "filed": "not on record",
+  "days_since_filed": "",
+  "lots": "21",
+  "market": "Charlotte / Cabarrus",
+  "why_call_today": "plat recorded not on record (d), 21 lots, lots planned or platted, no homes started; 3 qualifying projects; HubSpot: 5 - Pipeline",
+  "last_contact": "see last_reply",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "21134433689",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.401",
+  "routing": "Mike-owned, Builder Deal Pipeline record (Prespro_Maverick45TH_CLT (Lost/Dead)); tag gap, missed by the warm study's Homebuilder filter",
+  "key": "S-37025-00130|PresPro Homes & Neighborhoods",
+  "project_set": "Poplar Cove · plat recorded · Lots planned or platted, no homes started · undated · 21 lots (lead) | Aberdeen At Wilson Farms · plat recorded · Building homes · 409d · 10 lots · 0 permitted | Kasen Bluff · plat recorded · Lots planned or platted, no homes started · undated · 11 lots | Prosperity Place · plat recorded · Lots planned or platted, no homes started · undated · 10 lots",
+  "stage": "Lots planned or platted, no homes started",
+  "hubspot_company_name": "PRESPRO Homes & Neighborhoods",
+  "hubspot_lifecycle": "5 - Pipeline",
+  "contacts": [
+   {
+    "name": "John Lambert",
+    "title": "Chief Revenue Officer",
+    "phone": "+16263162050",
+    "email": "john.lambert@prespro.com",
+    "last_activity": "2026-09-23",
+    "flags": [],
+    "source": "HubSpot contact 152474663063"
+   },
+   {
+    "name": "Brayden Lambert",
+    "title": "Vice President, Land Acquisition",
+    "phone": "850-530-6328",
+    "email": "brayden@prespro.com",
+    "last_activity": "not on record",
+    "flags": [
+     "contact lifecycle Disqualified in HubSpot"
+    ],
+    "source": "HubSpot contact 25861401620"
+   }
+  ],
+  "last_note": {
+   "date": "2026-09-23",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Michael Lipman",
+   "gist": "Mike asked John Lambert whether any upcoming projects need A&D or vertical financing; no reply logged.",
+   "source": "HubSpot email 117304473379"
+  },
+  "past_projects": {
+   "count": 1,
+   "recent": [
+    {
+     "name": "Prespro_Maverick45TH_CLT",
+     "stage": "Lost/Dead",
+     "created": "2025-09-29",
+     "amount": "$62,494",
+     "units": "45",
+     "lost_reason": "Sponsor ended up using their current lender",
+     "source": "HubSpot deal 44789052499"
+    }
+   ],
+   "note": null
+  },
+  "financing_line": "Poplar Cove: not screened (loan screen not possible (no stage date)); other project Aberdeen At Wilson Farms: keep (0.9) (Elementix, decisions-loan.csv); other project Map Of The L.J. Kluttz Farm (Rowan, under sheet name 'Prespro Homes'): keep (0.9): no mortgage since the plat date, none in the site box (Elementix, decisions-loan.csv)",
+  "lender_mentions_hubspot": [
+   {
+    "text": "Bank rates about 7.5-7.75% with 0.75% origination; separate Dominion loan with $2,865,781 drawn (Sept 2025)",
+    "source": "HubSpot email 106141450551 (quoted thread, 2025-09-29 to 2025-10-06)"
+   },
+   {
+    "text": "Dominion Financial for A&D: 18 months, 11%, 1.5% origination, 85% of the development budget",
+    "source": "HubSpot meeting 68625373017 (2025-01-10, Fathom summary)"
+   }
+  ],
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "Poplar Cove, Charlotte / Cabarrus; address on record: 2612 POPLAR COVE DR NW",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "21 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed not on record ( days); Lots planned or platted, no homes started",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "partial",
+    "value": "Builds 12-15 units at a time and wants about a $5M revolving line for spec and presales, not one loan for all units; product and recourse still to confirm",
+    "source": "HubSpot email 106141450551 (John Lambert, 2025-10-06, quoted)"
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "Bank rates about 7.5-7.75% with 0.75% origination; separate Dominion loan with $2,865,781 drawn (Sept 2025) (HubSpot email 106141450551 (quoted thread, 2025-09-29 to 2025-10-06)); Dominion Financial for A&D: 18 months, 11%, 1.5% origination, 85% of the development budget (HubSpot meeting 68625373017 (2025-01-10, Fathom summary)); confirm who finances this project",
+    "source": "Elementix / HubSpot as named"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "John Lambert, Chief Revenue Officer, +16263162050",
+    "source": "HubSpot contact 152474663063"
+   }
+  },
+  "flags": [
+   "Maverick Townes (45 units) lost: 'Sponsor ended up using their current lender' (HubSpot deal 44789052499)",
+   "a second HubSpot company, PresPro Custom Homes (56006000259, no owner, 0 contacts, same domain prespro.com and phone), carries the Call List row Map Of The L.J. Kluttz Farm: Ron to merge"
+  ],
+  "last_reply": {
+   "date": "2026-03-11",
+   "type": "inbound email",
+   "from": {
+    "name": "John Lambert",
+    "title": "Chief Revenue Officer (HubSpot); signs as Executive Officer"
+   },
+   "gist": "Said he would be at the Nashville IMN conference and would catch up at a break.",
+   "auto_reply": false,
+   "source": "HubSpot email 106141450551",
+   "earlier": [
+    {
+     "date": "2025-10-06",
+     "type": "inbound email",
+     "from": {
+      "name": "John Lambert",
+      "title": "Executive Officer"
+     },
+     "gist": "Feedback on the Maverick Townes term sheet: origination and fees too high (nearly $250k), rate 2% above his banks (7.5-7.75%, 0.75% origination); will build 12-15 units at a time and needs only about a $5M revolving line.",
+     "auto_reply": false,
+     "source": "HubSpot email 106141450551 (quoted thread)"
+    },
+    {
+     "date": "2025-01-10",
+     "type": "meeting",
+     "from": {
+      "name": "John Lambert",
+      "title": "Executive Officer"
+     },
+     "gist": "Uses Dominion Financial for A&D (18 months, 11%, 1.5% origination, 85% of budget); banks about 9% on vertical; builds 10-50 lot projects; Akron 200-250 lot project looking for capital.",
+     "auto_reply": false,
+     "source": "HubSpot meeting 68625373017 (Fathom summary)"
+    }
+   ],
+   "note_for_call": "Whether they met in Nashville is not on record. Mike's 2026-04-22 and 2026-09-23 follow-ups have no reply logged. The stated need is a ~$5M revolving line at bank-like pricing; the lost deal went to their current lender."
+  }
+ },
+ {
+  "order": "3",
+  "bucket": "Warm",
+  "builder": "Baker Residential",
+  "project": "Parc At Bradley Farm",
+  "type": "plat recorded",
+  "filed": "not on record",
+  "days_since_filed": "",
+  "lots": "25",
+  "market": "Raleigh / Wake",
+  "why_call_today": "plat recorded not on record (d), 25 lots, lots planned or platted, no homes started; HubSpot: 3 - Working; last reply/meeting 2026-02-27",
+  "last_contact": "2026-02-27 (reply or meeting; HubSpot does not say which)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "60502219407",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.399",
+  "routing": "previous owner Michael Lipman, strict project",
+  "key": "S-37183-15049|Baker Residential",
+  "project_set": "Parc At Bradley Farm · plat recorded · Lots planned or platted, no homes started · undated · 25 lots (lead)",
+  "stage": "Lots planned or platted, no homes started",
+  "hubspot_company_name": "Baker Residential of the Carolinas",
+  "hubspot_lifecycle": "3 - Working",
+  "contacts": [
+   {
+    "name": "Christopher Baker",
+    "title": "President",
+    "phone": "+1 631-374-8747",
+    "email": "cbaker@bakerresidential.com",
+    "last_activity": "2026-04-22",
+    "flags": [],
+    "source": "HubSpot contact 177135173235"
+   },
+   {
+    "name": "Richard Rowlands",
+    "title": "Chief Financial Officer",
+    "phone": "+1 585-475-2471",
+    "email": "rrowlands@bakerresidential.com",
+    "last_activity": "2025-08-11",
+    "flags": [],
+    "source": "HubSpot contact 134244284832"
+   }
+  ],
+  "last_note": {
+   "date": "2026-04-22",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Michael Lipman",
+   "gist": "Mike sent President Christopher Baker the Avenue One tear sheet and asked to catch up on second-half projects; no reply logged.",
+   "source": "HubSpot email 108433526547"
+  },
+  "past_projects": {
+   "count": 0,
+   "recent": [],
+   "note": "no Builder Deal Pipeline record (HubSpot)"
+  },
+  "financing_line": "not on record (loan screen not run: loan screen not possible (Wake))",
+  "lender_mentions_hubspot": [
+   {
+    "text": "Uses 3rd Coast Bank for vertical at prime; frustrated with the bank's covenants",
+    "source": "HubSpot call 89707480150 (2025-09-25, Mike's note)"
+   }
+  ],
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "Parc At Bradley Farm, Raleigh / Wake; address on record: 613 CABLE CT",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "25 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed not on record ( days); Lots planned or platted, no homes started",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "partial",
+    "value": "Two Raleigh projects; asked about the vertical program, institutional takeout and DSCR/permanent financing for completed homes; product and recourse still to confirm",
+    "source": "HubSpot call 89707480150 (2025-09-25)"
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "Uses 3rd Coast Bank for vertical at prime; frustrated with the bank's covenants (HubSpot call 89707480150 (2025-09-25, Mike's note)); confirm who finances this project",
+    "source": "Elementix / HubSpot as named"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "Christopher Baker, President, +1 631-374-8747",
+    "source": "HubSpot contact 177135173235"
+   }
+  },
+  "flags": [],
+  "last_reply": {
+   "date": "2026-02-27",
+   "type": "inbound email",
+   "from": {
+    "name": "Christopher Baker",
+    "title": "President"
+   },
+   "gist": "Asked whether Mike recommends the IMN BTR conference in Nashville.",
+   "auto_reply": false,
+   "source": "HubSpot email 105256866351",
+   "earlier": [
+    {
+     "date": "2025-09-25",
+     "type": "connected call",
+     "from": {
+      "name": "Christopher Baker",
+      "title": "President"
+     },
+     "gist": "Called in from Mike's email: uses 3rd Coast Bank for vertical at prime and is frustrated with its covenants; two Raleigh projects; wants to hear about the vertical program, institutional takeout and DSCR/permanent financing.",
+     "auto_reply": false,
+     "source": "HubSpot call 89707480150 (Mike's note)"
+    }
+   ],
+   "note_for_call": "The 2025-09-25 call is the last stated need. Mike's 2026-04-22 tear sheet has no reply logged. Parc At Bradley Farm (Wake, undated) cannot be loan-screened."
+  }
+ },
+ {
+  "order": "4",
+  "bucket": "Warm",
+  "builder": "Sitterle Homes",
+  "project": "Cottages At Parmer Ranch Condo",
+  "type": "plat recorded",
+  "filed": "2025-03-13",
+  "days_since_filed": "625",
+  "lots": "56",
+  "market": "Austin / Williamson",
+  "why_call_today": "plat recorded 2025-03-13 (625d), 56 lots, building homes; HubSpot: 5 - Pipeline; last reply/meeting 2025-08-26",
+  "last_contact": "2025-08-26 (reply or meeting; HubSpot does not say which)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "31375001207",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.396",
+  "routing": "previous owner Michael Lipman, strict project",
+  "key": "S-48491-00313|Sitterle Homes",
+  "project_set": "Cottages At Parmer Ranch Condo · plat recorded · Building homes · 625d · 56 lots · 3 permitted (lead) | Parmer Ranch · plat recorded · Building homes · 1583d · 47 lots · 4 permitted | Highland Village · plat recorded · Building homes · 2248d · 31 lots · 0 permitted | Stewarts Forest · plat recorded · Building homes · 8227d · 17 lots · 4 permitted",
+  "stage": "Building homes",
+  "hubspot_company_name": "Sitterle Homes",
+  "hubspot_lifecycle": "5 - Pipeline",
+  "contacts": [
+   {
+    "name": "Jeff Buell",
+    "title": "Owner",
+    "phone": "+1 210-494-0180",
+    "email": "jbuell@sitterlehomes.com",
+    "last_activity": "2026-02-03",
+    "flags": [],
+    "source": "HubSpot contact 133646650028"
+   },
+   {
+    "name": "Mark Kittilson",
+    "title": "CFO",
+    "phone": "+15123127736",
+    "email": "markk@sitterlehomes.com",
+    "last_activity": "2025-08-29",
+    "flags": [],
+    "source": "HubSpot contact 150573789018"
+   }
+  ],
+  "last_note": {
+   "date": "2026-02-03",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Daniele Colbertaldo",
+   "gist": "Daniele told Owner Jeff Buell a capital partner was interested in the 3 University Way townhomes (San Antonio, DSCR) and asked for taxes, insurance and HOA; no reply logged.",
+   "source": "HubSpot email 103207523478"
+  },
+  "past_projects": {
+   "count": 1,
+   "recent": [
+    {
+     "name": "Sitterle Homes_University Way_SAT_DSCR",
+     "stage": "Lost/Dead",
+     "created": "2026-01-29",
+     "amount": "$0",
+     "units": "3",
+     "lost_reason": "Lack of lenders willing to do DSCR",
+     "source": "HubSpot deal 54956520105"
+    }
+   ],
+   "note": null
+  },
+  "financing_line": "Cottages At Parmer Ranch Condo: construction loans cover 7 of 56 (12.5%; at most 9 of 56) of the lots, so it stays (rule: 75%+ to leave). Sitterle builds unit by unit with one house-sized loan per condo unit ($335k-$600k) from seven lenders: Broadway Bank, Jefferson Bank, PrimeLending, SouthStar Bank, Huntington, Hancock Whitney and Cadence Bank (2025-04-01 to 2026-07-08); 5 of the 13 are repaid. (Elementix, loan screen batch e, checked 2026-11-29)",
+  "lender_mentions_hubspot": "not on record",
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "Cottages At Parmer Ranch Condo, Austin / Williamson; address on record: 100 COTTAGE TRAIL DR, UNIT #76, GEORGETOWN, TX  78628",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "56 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed 2025-03-13 (625 days); Building homes",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "partial",
+    "value": "Asked for DSCR take-out terms (equity, rate, 30-year note) on 3 finished townhomes; 13 more units to build there and a first right of refusal on 200+ lots; product and recourse still to confirm",
+    "source": "Jeff Buell email 2026-01-27, quoted in HubSpot email 103207523478"
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "one house-sized loan per unit from seven banks (Elementix screen e); confirm who would finance the rest of Cottages At Parmer Ranch",
+    "source": "Elementix (loan-status-e.csv)"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "Jeff Buell, Owner, +1 210-494-0180",
+    "source": "HubSpot contact 133646650028"
+   }
+  },
+  "flags": [
+   "University Way DSCR deal lost: 'Lack of lenders willing to do DSCR' (HubSpot deal 54956520105); the people who worked it, Daniele Colbertaldo and Christopher Hubler, have left"
+  ],
+  "last_reply": {
+   "date": "2026-01-27",
+   "type": "inbound email",
+   "from": {
+    "name": "Jeff Buell",
+    "title": "Owner"
+   },
+   "gist": "Gave details on 3 finished University Way townhomes in San Antonio ($345k to his holding LLC, listed at $417k) and asked equity, rate and 30-year terms; 13 more units to build there; first right of refusal on 200+ lots.",
+   "auto_reply": false,
+   "source": "HubSpot email 103207523478 (his reply quoted; not logged as its own record)",
+   "earlier": [
+    {
+     "date": "2025-06-30",
+     "type": "connected call",
+     "from": {
+      "name": "Chris Denton",
+      "title": "V.P of Operations"
+     },
+     "gist": "Said the CFO is the best person for financing; Jerrel Reynolds handles sales.",
+     "auto_reply": false,
+     "source": "HubSpot call 82378646786 (Ben's note)"
+    }
+   ],
+   "note_for_call": "That DSCR deal was lost for lack of lenders, and Daniele Colbertaldo and Christopher Hubler, who worked it, have left. Nothing about Cottages At Parmer Ranch is on record."
+  }
+ },
+ {
+  "order": "5",
+  "bucket": "Warm",
+  "builder": "Northway Homes",
+  "project": "Northway at Kentberry",
+  "type": "plan filed",
+  "filed": "2025-07-15",
+  "days_since_filed": "501",
+  "lots": "11",
+  "market": "Charlotte / Mecklenburg",
+  "why_call_today": "plan filed 2025-07-15 (501d), 11 lots, lots planned or platted, no homes started; HubSpot: 6 - Customer",
+  "last_contact": "see last_reply",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "29285186464",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.369",
+  "routing": "Mike-owned, Builder Deal Pipeline record (Northway_CLT_49 (Lost/Dead); Northway Homes_OZ_CLT (Lost/Dead); NorthwayHomes_PilotLoan_CLT (Funded - Closed); Northway_CenterCreek_69_CLT (HOLD)); tag gap, missed by the warm study's Homebuilder filter",
+  "key": "P-37119-00097|Northway Homes",
+  "project_set": "Northway at Kentberry · plan filed · Lots planned or platted, no homes started · 501d · 11 lots (lead)",
+  "stage": "Lots planned or platted, no homes started",
+  "hubspot_company_name": "Northway Homes",
+  "hubspot_lifecycle": "6 - Customer",
+  "contacts": [
+   {
+    "name": "Cyrus Mojdehi",
+    "title": "President",
+    "phone": "(858) 354-1479",
+    "email": "cyrus@northwayhomes.com",
+    "last_activity": "2026-10-17",
+    "flags": [],
+    "source": "HubSpot contact 82252"
+   },
+   {
+    "name": "Danny Hirschberg",
+    "title": "Real Estate Agent",
+    "phone": "2034519988",
+    "email": "dh@wickendenpartners.com",
+    "last_activity": "2026-10-17",
+    "flags": [
+     "HubSpot title Real Estate Agent; signs as Northway Homes | Wickenden Partners"
+    ],
+    "source": "HubSpot contact 260968347449"
+   }
+  ],
+  "last_note": {
+   "date": "2026-10-27",
+   "type": "email",
+   "direction": "inbound",
+   "logged_by": "Michael Lipman (logged)",
+   "gist": "Duke Energy signature thread for a home Northway is building next to the Kendrick duplex Avenue One bought from them; not about financing.",
+   "source": "HubSpot email 119817815153"
+  },
+  "past_projects": {
+   "count": 4,
+   "recent": [
+    {
+     "name": "Northway_CenterCreek_69_CLT",
+     "stage": "HOLD",
+     "created": "2026-06-25",
+     "amount": "not on record",
+     "units": "69",
+     "lost_reason": null,
+     "source": "HubSpot deal 61650237042"
+    },
+    {
+     "name": "NorthwayHomes_PilotLoan_CLT",
+     "stage": "Funded - Closed",
+     "created": "2026-06-25",
+     "amount": "$550",
+     "units": "1",
+     "lost_reason": null,
+     "source": "HubSpot deal 61645565491"
+    },
+    {
+     "name": "Northway Homes_OZ_CLT",
+     "stage": "Lost/Dead",
+     "created": "2025-12-23",
+     "amount": "$0",
+     "units": "26",
+     "lost_reason": "EJF not ready to deploy",
+     "source": "HubSpot deal 52276063125"
+    }
+   ],
+   "note": null
+  },
+  "financing_line": "Northway at Kentberry: screen says unsure (0.55): Builder and its 2025/2026 LLCs run revolving Regions and Ameris facilities ($20M-$50M) in Mecklenburg within 12 months of the plan, and one Regions $20M facility sits in the Kentberry Dr ZIP; the plan lots could not be tied to an address; bank line: 2025-08-05 Regions Bank $20,000,000 Gaston; 2025-09-22 Regions Bank $20,000,000 Gaston; 2025-10-06 Regions Bank $20,000,000 Mecklenburg; 2025-11-03 Regions Bank (Elementix, checked 2026-11-27, decisions-loan.csv)",
+  "lender_mentions_hubspot": [
+   {
+    "text": "One of Northway's lines: $30M borrowing base, Prime + 40 bps (4.5% floor), 50 bps origination, 100% LTC pre-sale and 75% LTC spec, no personal guaranty, liquidity, leverage and net-worth covenants",
+    "source": "HubSpot email 110266300280 (Danny Hirschberg, 2026-05-27)"
+   }
+  ],
+  "submission_facts": {
+   "project_and_location": {
+    "status": "partial",
+    "value": "Northway at Kentberry, Charlotte / Mecklenburg; street address and parcel: the call must get this",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "11 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plan filed filed 2025-07-15 (501 days); Lots planned or platted, no homes started",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "partial",
+    "value": "Sent the Wickenden loan tape in May 2026 for a programmatic capital talk (Mike: Anchor not the lead); product and recourse still to confirm",
+    "source": "HubSpot email 109190953817 (2026-05-05)"
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "recorded loan(s) on or near the site (Elementix screen: unsure); bank line in the metro (Elementix); One of Northway's lines: $30M borrowing base, Prime + 40 bps (4.5% floor), 50 bps origination, 100% LTC pre-sale and 75% LTC spec, no personal guaranty, liquidity, leverage and net-worth covenants (HubSpot email 110266300280 (Danny Hirschberg, 2026-05-27)); confirm who finances this project",
+    "source": "Elementix / HubSpot as named"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "Cyrus Mojdehi, President, (858) 354-1479",
+    "source": "HubSpot contact 82252"
+   }
+  },
+  "flags": [
+   "open deal Northway_CenterCreek_69_CLT (69 units) is on HOLD; the reason is not on record (HubSpot deal 61650237042)",
+   "customer: Avenue One bought homes from Northway (Joy Crossing 12-home portfolio, May-June 2026; Kendrick duplex earlier); NorthwayHomes_PilotLoan_CLT is Funded - Closed (HubSpot deal 61645565491)",
+   "Danny Hirschberg is titled Real Estate Agent in HubSpot; his signature reads Northway Homes | Wickenden Partners"
+  ],
+  "last_reply": {
+   "date": "2026-10-17",
+   "type": "inbound email",
+   "from": {
+    "name": "Danny Hirschberg",
+    "title": "Real Estate Agent (HubSpot); signs Northway Homes | Wickenden Partners"
+   },
+   "gist": "Asked Mike to help get a Duke Energy signature for a home Northway is building next to the Kendrick duplex Avenue One bought from them.",
+   "auto_reply": false,
+   "source": "HubSpot email 118824510870 (his email quoted)",
+   "at_last_contact": {
+    "date": "2026-10-27",
+    "type": "inbound email",
+    "from": {
+     "name": "H (wickendenpartners.com)",
+     "title": "not on record"
+    },
+    "gist": "Same Duke Energy signature thread; not about financing.",
+    "auto_reply": false,
+    "source": "HubSpot email 119817815153"
+   },
+   "earlier": [
+    {
+     "date": "2026-05-27",
+     "type": "inbound email",
+     "from": {
+      "name": "Danny Hirschberg",
+      "title": "Northway Homes | Wickenden Partners"
+     },
+     "gist": "Shared one of their lines for reference: $30M borrowing base, Prime + 40 bps, 100% LTC pre-sale, 75% LTC spec, no personal guaranty, covenants.",
+     "auto_reply": false,
+     "source": "HubSpot email 110266300280"
+    },
+    {
+     "date": "2026-05-05",
+     "type": "inbound email",
+     "from": {
+      "name": "Danny Hirschberg",
+      "title": "Northway Homes | Wickenden Partners"
+     },
+     "gist": "Sent the Wickenden loan tape for preliminary capital discussions.",
+     "auto_reply": false,
+     "source": "HubSpot email 109190953817"
+    }
+   ],
+   "note_for_call": "The open Center Creek deal (69 units) is on HOLD with no reason on record: get the reason from Mike before calling. The last financing exchange is the May 2026 loan tape and line terms."
+  }
+ },
+ {
+  "order": "6",
+  "bucket": "Rough",
+  "builder": "Ascot Homes",
+  "project": "The Haven",
+  "type": "plat recorded",
+  "filed": "2026-07-22",
+  "days_since_filed": "129",
+  "lots": "11",
+  "market": "Raleigh / Harnett",
+  "why_call_today": "plat recorded 2026-07-22 (129d), 11 lots, lots planned or platted, no homes started; HubSpot: 1 - Known, owned by Mike",
+  "last_contact": "2026-06-25 (kind not on record)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "33759721627",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.735",
+  "routing": "owned by Mike in HubSpot",
+  "key": "S-37085-05091|Ascot Homes",
+  "project_set": "The Haven · plat recorded · Lots planned or platted, no homes started · 129d · 11 lots (lead) | Anderson Creek , Anderson Creek Club · plat recorded · Building homes · 88d · 18 lots · 3 permitted",
+  "stage": "Lots planned or platted, no homes started",
+  "hubspot_company_name": "Ascot Homes",
+  "hubspot_lifecycle": "1 - Known",
+  "contacts": [
+   {
+    "name": "James Hindmarsh",
+    "title": "Chief Operating Officer",
+    "phone": "+1 210-995-0154",
+    "email": "james@ascotgrp.com",
+    "last_activity": "2026-06-25",
+    "flags": [],
+    "source": "HubSpot contact 123752912989"
+   },
+   {
+    "name": "Colin Webster",
+    "title": "Managing Owner",
+    "phone": "not on record",
+    "email": "colin@ascotgrp.com",
+    "last_activity": "2026-03-24",
+    "flags": [],
+    "source": "HubSpot contact 123732908464"
+   }
+  ],
+  "last_note": {
+   "date": "2026-06-25",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Michael Lipman",
+   "gist": "Mike re-introduced the AD&C program and a buyer that bought about $60M of NC new construction; no reply logged.",
+   "source": "HubSpot email 111769816969"
+  },
+  "past_projects": {
+   "count": 0,
+   "recent": [],
+   "note": "no Builder Deal Pipeline record (HubSpot)"
+  },
+  "financing_line": "The Haven: screen says unsure (0.55): Entity found and the site-level bounds check is clean, but the builder has a $2.43M First Bank loan recorded in Harnett on 2026-10-23, after the filing, with no address or coordinates, so it cannot be placed on or off The Haven (Elementix, checked 2026-11-28, decisions-loan-v2b.csv)",
+  "lender_mentions_hubspot": "not on record",
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "The Haven, Raleigh / Harnett; address on record: 18 SANCTUARY DR FUQUAY-VARINA, NC 27526",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "11 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed 2026-07-22 (129 days); Lots planned or platted, no homes started",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "the call must get this",
+    "value": "the call must get this (construction, A&D or AD&C; recourse)",
+    "source": null
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "recorded loan(s) on or near the site (Elementix screen: unsure); confirm who finances this project",
+    "source": "Elementix / HubSpot as named"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "James Hindmarsh, Chief Operating Officer, +1 210-995-0154",
+    "source": "HubSpot contact 123752912989"
+   }
+  },
+  "flags": [
+   "the only phone is COO James Hindmarsh (210 area code); Managing Owner Colin Webster has none"
+  ]
+ },
+ {
+  "order": "7",
+  "bucket": "Rough",
+  "builder": "North State Development (with Madison Simmons Homes & Communities)",
+  "project": "Meadow Springs",
+  "type": "plat recorded",
+  "filed": "2025-12-22",
+  "days_since_filed": "341",
+  "lots": "17",
+  "market": "Charlotte / Iredell",
+  "why_call_today": "plat recorded 2025-12-22 (341d), 17 lots, lots planned or platted, no homes started; HubSpot: 2 - Sales Ready, owned by Mike",
+  "last_contact": "2026-07-13 (kind not on record)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "56463451251",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.642",
+  "routing": "owned by Mike in HubSpot",
+  "key": "S-37097-00179|North State Development (with Madison Simmons Homes & Communities)",
+  "project_set": "Meadow Springs · plat recorded · Lots planned or platted, no homes started · 341d · 17 lots (lead)",
+  "stage": "Lots planned or platted, no homes started",
+  "hubspot_company_name": "North State Development, LLC",
+  "hubspot_lifecycle": "2 - Sales Ready",
+  "contacts": [
+   {
+    "name": "Shane Buckner",
+    "title": "Managing Partner",
+    "phone": "not on record",
+    "email": "sbuckner@northstatedevelopment.com",
+    "last_activity": "2026-07-13",
+    "flags": [],
+    "source": "HubSpot contact 235003419215"
+   },
+   {
+    "name": "John Dupree",
+    "title": "not on record",
+    "phone": "9108922477",
+    "email": "not on record",
+    "last_activity": "not on record",
+    "flags": [],
+    "source": "HubSpot contact 91621172046"
+   }
+  ],
+  "last_note": {
+   "date": "2026-07-13",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Michael Lipman",
+   "gist": "Mike re-introduced the AD&C program to Managing Partner Shane Buckner; no reply logged.",
+   "source": "HubSpot email 112867590742"
+  },
+  "past_projects": {
+   "count": 0,
+   "recent": [],
+   "note": "no Builder Deal Pipeline record (HubSpot)"
+  },
+  "financing_line": "Meadow Springs: screen says drop (0.95): Lot and construction loans by the builder recorded on the site street after the plat date (5 in bounds, 2026-03 to 2026-09); the project already has a lender (Elementix, checked 2026-11-27, decisions-loan.csv); the Call List keeps the row under the construction-loans-only rule: per-lot loans on 5 of 17 lots, George Mason Mortgage (United Bank) (Call List 2026-11-28)",
+  "lender_mentions_hubspot": "not on record",
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "Meadow Springs, Charlotte / Iredell; address on record: 105 HONEYCOMB CT",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "17 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed 2025-12-22 (341 days); Lots planned or platted, no homes started",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "the call must get this",
+    "value": "the call must get this (construction, A&D or AD&C; recourse)",
+    "source": null
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "recorded loan(s) on or near the site (Elementix screen: drop); confirm who finances this project",
+    "source": "Elementix / HubSpot as named"
+   },
+   "decision_maker": {
+    "status": "the call must get this",
+    "value": "the call must get this (no senior contact with a phone on record)",
+    "source": null
+   }
+  },
+  "flags": [
+   "the only phone on record is John Dupree (HubSpot contact 91621172046): no title, no email; Managing Partner Shane Buckner has no phone"
+  ]
+ },
+ {
+  "order": "8",
+  "bucket": "Rough",
+  "builder": "J. Patrick Homes",
+  "project": "Redbird Meadows",
+  "type": "plat recorded",
+  "filed": "2026-04-23",
+  "days_since_filed": "219",
+  "lots": "16",
+  "market": "Houston / Montgomery",
+  "why_call_today": "plat recorded 2026-04-23 (219d), 16 lots, building homes; HubSpot: 3 - Working, owned by Mike",
+  "last_contact": "2026-03-30 (kind not on record)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "39314243106",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.64",
+  "routing": "owned by Mike in HubSpot",
+  "key": "S-48339-00232|J. Patrick Homes",
+  "project_set": "Redbird Meadows · plat recorded · Building homes · 219d · 16 lots · 0 permitted (lead) | Sienna · plat recorded · Building homes · 373d · 20 lots · 8 permitted | Jubilee · plat recorded · Building homes · 494d · 24 lots · 4 permitted | Colton · plat recorded · Building homes · 674d · 12 lots · 3 permitted | The Woodlands Hills · plat recorded · Building homes · 680d · 46 lots · 0 permitted",
+  "stage": "Building homes",
+  "hubspot_company_name": "J Patrick Homes",
+  "hubspot_lifecycle": "3 - Working",
+  "contacts": [
+   {
+    "name": "Tim Drone",
+    "title": "President",
+    "phone": "+1 832-473-7229",
+    "email": "tim@jphomes.com",
+    "last_activity": "2026-03-30",
+    "flags": [],
+    "source": "HubSpot contact 109144163683"
+   },
+   {
+    "name": "Mike Taylor",
+    "title": "Sales Manager",
+    "phone": "not on record",
+    "email": "mike_taylor@jpatrickhomes.com",
+    "last_activity": "not on record",
+    "flags": [],
+    "source": "HubSpot contact 109144717701"
+   }
+  ],
+  "last_note": {
+   "date": "2026-03-30",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Daniele Colbertaldo",
+   "gist": "Daniele offered President Tim Drone an office visit in Houston about AD&C financing; no reply logged.",
+   "source": "HubSpot email 107207711562"
+  },
+  "past_projects": {
+   "count": 0,
+   "recent": [],
+   "note": "no Builder Deal Pipeline record (HubSpot)"
+  },
+  "financing_line": "Redbird Meadows: screen says keep (0.9): Entity found; no mortgage since the plat date; no related entities; site-level bounds check clean (Elementix, checked 2026-11-27, decisions-loan.csv)",
+  "lender_mentions_hubspot": "not on record",
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "Redbird Meadows, Houston / Montgomery; address on record: 1003 BOYKIN CT, MONTGOMERY TX 77316",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "16 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed 2026-04-23 (219 days); Building homes",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "the call must get this",
+    "value": "the call must get this (construction, A&D or AD&C; recourse)",
+    "source": null
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "the call must get this",
+    "value": "the call must get this",
+    "source": null
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "Tim Drone, President, +1 832-473-7229",
+    "source": "HubSpot contact 109144163683"
+   }
+  },
+  "flags": [
+   "latest touch was by Daniele Colbertaldo, who has left"
+  ]
+ },
+ {
+  "order": "9",
+  "bucket": "Rough",
+  "builder": "HHHunt",
+  "project": "Summit At Morgan",
+  "type": "plat recorded",
+  "filed": "2025-08-28",
+  "days_since_filed": "457",
+  "lots": "21",
+  "market": "Raleigh / Chatham",
+  "why_call_today": "plat recorded 2025-08-28 (457d), 21 lots, building homes; HubSpot: 3 - Working, owned by Mike",
+  "last_contact": "2026-07-08 (kind not on record)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "21134891134",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.498",
+  "routing": "owned by Mike in HubSpot",
+  "key": "S-37037-00067|HHHunt",
+  "project_set": "Summit At Morgan · plat recorded · Building homes · 457d · 21 lots · 0 permitted (lead)",
+  "stage": "Building homes",
+  "hubspot_company_name": "HHHunt",
+  "hubspot_lifecycle": "3 - Working",
+  "contacts": [
+   {
+    "name": "William Sutphin",
+    "title": "Division President",
+    "phone": "+1 919-861-6380 ext 83159",
+    "email": "wrsutphin@hhhunthomes.com",
+    "last_activity": "2024-07-30",
+    "flags": [],
+    "source": "HubSpot contact 33234726246"
+   },
+   {
+    "name": "Buck Hunt",
+    "title": "Business Development Director",
+    "phone": "+1 919-861-6380 ext 106",
+    "email": "bhunt@hhhunt.com",
+    "last_activity": "2026-07-08",
+    "flags": [
+     "contact lifecycle Disqualified in HubSpot"
+    ],
+    "source": "HubSpot contact 33239821112"
+   }
+  ],
+  "last_note": {
+   "date": "2026-07-08",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Michael Lipman",
+   "gist": "Mike re-introduced the AD&C program to Buck Hunt (now a Disqualified contact); no reply logged.",
+   "source": "HubSpot email 112531789888"
+  },
+  "past_projects": {
+   "count": 0,
+   "recent": [],
+   "note": "no Builder Deal Pipeline record (HubSpot)"
+  },
+  "financing_line": "Summit At Morgan: construction loans cover 0 of 21 of the lots, so it stays (rule: 75%+ to leave). HHHunt has sold 6 finished homes on Ivy Ridge Rd since 2025-08-28 with no per-house loan on record. Its only recorded loans since the plat are $40M-$42M instruments elsewhere: Fifth Third Bank (2025-09-03 Moore, 2026-03-05 Wake) and Wells Fargo (2026-09-15 Moore), which read as lines. (Elementix, loan screen batch e, checked 2026-11-29)",
+  "lender_mentions_hubspot": "not on record",
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "Summit At Morgan, Raleigh / Chatham; address on record: 108 Ivy Ridge Rd",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "21 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed 2025-08-28 (457 days); Building homes",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "the call must get this",
+    "value": "the call must get this (construction, A&D or AD&C; recourse)",
+    "source": null
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "no loan on the site; $40M-$42M Fifth Third and Wells Fargo instruments elsewhere (Elementix screen e); confirm how Summit At Morgan is funded",
+    "source": "Elementix (loan-status-e.csv)"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "William Sutphin, Division President, +1 919-861-6380 ext 83159",
+    "source": "HubSpot contact 33234726246"
+   }
+  },
+  "flags": [
+   "a Connected call with Kristin Alexander (Advisor, now Disqualified) on 2024-11-21 is on record (HubSpot call 65110978475, bulk home purchase talk); by the Reply definition HHHunt would be warm; the warm study did not count it",
+   "Division President William Sutphin's number is the main line with an extension; last touched 2024-07-30"
+  ]
+ },
+ {
+  "order": "10",
+  "bucket": "Rough",
+  "builder": "America Intownhomes",
+  "project": "Rh Eleventh Street",
+  "type": "plat recorded",
+  "filed": "2025-06-09",
+  "days_since_filed": "537",
+  "lots": "37",
+  "market": "Houston / Harris",
+  "why_call_today": "plat recorded 2025-06-09 (537d), 37 lots, building homes; 2 qualifying projects; HubSpot: 3 - Working, owned by Mike",
+  "last_contact": "2026-07-30 (kind not on record)",
+  "loop_step": "Day 1: call",
+  "hubspot_company_id": "59044887659",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.457",
+  "routing": "owned by Mike in HubSpot",
+  "key": "S-48201-00929|America Intownhomes",
+  "project_set": "Rh Eleventh Street · plat recorded · Building homes · 537d · 37 lots · 5 permitted (lead) | Kolbe Farms · plat recorded · Lots planned or platted, no homes started · 710d · 23 lots",
+  "stage": "Building homes",
+  "hubspot_company_name": "InTown Homes",
+  "hubspot_lifecycle": "3 - Working",
+  "contacts": [
+   {
+    "name": "Katie Bullivant",
+    "title": "Company Owner",
+    "phone": "+1 713-961-3877",
+    "email": "katieb@intown-homes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "company main line (same number as the company record), not a direct line"
+    ],
+    "source": "HubSpot contact 121702617442"
+   },
+   {
+    "name": "Steve Cook",
+    "title": "Construction Manager",
+    "phone": "+1 713-961-3877",
+    "email": "stevec@intownhomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "company main line (same number as the company record), not a direct line"
+    ],
+    "source": "HubSpot contact 121716526115"
+   }
+  ],
+  "last_note": {
+   "date": "2026-07-30",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Daniele Colbertaldo",
+   "gist": "Daniele followed up his July 1 AD&C offer (up to 90% non-recourse LTC) to Josh; no reply logged.",
+   "source": "HubSpot email 113968927861"
+  },
+  "past_projects": {
+   "count": 0,
+   "recent": [],
+   "note": "no Builder Deal Pipeline record (HubSpot)"
+  },
+  "financing_line": "Rh Eleventh Street: construction loans cover 1 of 37 (at most 5 of 37, 14%) of the lots, so it stays (rule: 75%+ to leave). US Bank lends on lots in pairs (2025-07-07 $905,000; 2026-02-10 $1,140,000) and Southside Bank made one $580,000 house-sized loan (2025-06-26), all on streets next to the site. Regions Bank holds $60M (2026-05-05) and $21M (2025-03-18) on the builder's Cottage Grove Lake land nearby: a line to ask about. (Elementix, loan screen batch e, checked 2026-11-29); other project Kolbe Farms: drop (0.85) (Elementix, decisions-loan.csv)",
+  "lender_mentions_hubspot": "not on record",
+  "submission_facts": {
+   "project_and_location": {
+    "status": "have",
+    "value": "Rh Eleventh Street, Houston / Harris; address on record: 1002 LAMELIA LN, HOUSTON, TX 77008",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "lots_or_units": {
+    "status": "have",
+    "value": "37 lots on the record; confirm how many this loan covers",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List"
+   },
+   "site_stage": {
+    "status": "have",
+    "value": "plat recorded filed 2025-06-09 (537 days); Building homes",
+    "source": "Keenan's sheet (snapshot 2026-11-24) via the Call List (dated county record)"
+   },
+   "loan_type_and_structure": {
+    "status": "the call must get this",
+    "value": "the call must get this (construction, A&D or AD&C; recourse)",
+    "source": null
+   },
+   "loan_amount_requested": {
+    "status": "the call must get this",
+    "value": "the call must get this (and total project cost / budget)",
+    "source": null
+   },
+   "timing": {
+    "status": "the call must get this",
+    "value": "the call must get this (when the money is needed; target close)",
+    "source": null
+   },
+   "current_lender": {
+    "status": "partial",
+    "value": "US Bank and Southside Bank lot and house loans near the site; Regions Bank lines on Cottage Grove Lake (Elementix screen e); confirm who finances Rh Eleventh Street",
+    "source": "Elementix (loan-status-e.csv)"
+   },
+   "decision_maker": {
+    "status": "have",
+    "value": "Katie Bullivant, Company Owner, +1 713-961-3877",
+    "source": "HubSpot contact 121702617442"
+   }
+  },
+  "flags": [
+   "every phone on record is the company main line +1 713-961-3877",
+   "Mike's note (2025-09-11): InTown is believed to be a sister company of Lovett Homes"
+  ]
+ }
+]
