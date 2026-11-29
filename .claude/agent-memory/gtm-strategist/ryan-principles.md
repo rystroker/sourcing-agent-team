@@ -915,3 +915,8 @@ Became: a project row whose builder is in doubt is flagged "builder unverified",
 Said: "yes to 1 and 2.  The outreach agent does not need to focus on responses, only give the rep enough info for them to be empowered and ready"
 Prompted by: the Sunday-evening launch plan (1: merge the builder-unverified fix to main; 2: launch Monday even if Ron's owner cleanup is not finished; 3: a card of five recovery lines).
 Became: the branch merges to main; reps get lists Monday 2026-11-30 regardless of the cleanup (supersedes, for this launch, "no hands until the cleanup is done"). No recovery card: the Outreach agent's job is the intel that makes the rep ready (who, why now, what was said last, how to reach them), not scripted answers to builder replies. The draft recovery table stays unused.
+
+## 2026-11-29 · No user-facing page ships without the UX Lead and the Strategist aligned
+Said: "that can't happen again, both the User Experience Agents and the GTM Strategist need to align on these artficacts.  How do you make sure that happens going forward and not reapeat this mistke?"
+Prompted by: the Strategist publishing the launch call sheets and game plan without the User Experience Lead's gate review (the review then found 7 must-fix items).
+Became: (pending Ryan's OK on the mechanism) both must sign off on a page before it is published or shared.

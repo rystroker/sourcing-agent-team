@@ -24,8 +24,14 @@ LEAVE_OUT = {
 }
 # Facts the call sheet must not overstate (builder role-play review, 2026-11-29).
 OVERRIDE_NOTE = {
+    "Northway Homes": "The open Center Creek deal (69 units) is on HOLD with no reason on record: ask Ryan for the reason before calling. The last financing exchange is the May 2026 loan tape and line terms.",
+    "JSJ Builders": "Your 2026-09-17 call is not logged: add what you remember in HubSpot first. The 2025 need (takedowns, bank covenants) is the last stated need on record.",
+    "Riverway Homes": "He asked for terms on 2026-11-23. You offered a call Tue 12/1 or Wed 12/2. Have the deal structure ready.",
     "Hopper Communities": "He asked for pricing in Aug 2025 and never got an answer. The pricing is not on record: get it from Gavin before you call, or tell him you owe him an answer.",
 }
+
+# UX Lead gate, 2026-11-29: an automatic reply is not a relationship
+OVERRIDE_BUCKET = {"Newmark Homes": "Rough"}
 
 OVERRIDE_HEADS = {
     "Caruso Homes": "Mike made the latest touch (a build-to-rent thread). Check with him before you call.",
@@ -62,7 +68,7 @@ def projects(x):
             if t in ("Lots planned or platted, no homes started", "Building homes"):
                 out.append(plain_stage(t))
             elif re.fullmatch(r"\d+d", t):
-                out.append(f"filed {t[:-1]} days ago")
+                out.append(f"filed about {round(int(t[:-1]) / 30.4)} months ago" if int(t[:-1]) >= 60 else "filed in the last two months")
             elif t == "undated":
                 out.append("filing date not on record")
             else:
@@ -78,7 +84,7 @@ def projects(x):
 def why_now(x, lead):
     t = TYPE_PLAIN.get((x.get("type") or "").strip(), (x.get("type") or "").strip().capitalize())
     f = (x.get("filed") or "").strip()
-    when = f"{f} ({x.get('days_since_filed')} days ago)" if f and f != "not on record" else "date not on record"
+    when = f if f and f != "not on record" else "date not on record"
     bits = [f"{t} {when}", f"{x.get('lots')} lots"]
     permitted = re.search(r"(\d+) permitted", (lead or {}).get("detail", ""))
     if permitted and plain_stage(x.get("stage")) == "homes started":
@@ -137,19 +143,32 @@ def build(rep_key, rep_name, fname, fund, unverified):
             f["fund"] = re.sub(r"^No loan on record for this project[;.]?\s*", "Loans not checked for this project. ", f["fund"]).replace("project. ask", "project. Ask")
         contacts = [{"name": c.get("name", ""), "title": c.get("title") or "title not on record",
                      "phone": c.get("phone") or "", "email": c.get("email") or ""}
-                    for c in (x.get("contacts") or []) if c.get("phone")]
+                    for c in (x.get("contacts") or []) if c.get("phone")
+                    and not any("Disqualified" in fl for fl in (c.get("flags") or []))]
         spoke = last_spoke(x)
         note = OVERRIDE_NOTE.get(b) or ((x.get("last_reply") or {}).get("note_for_call") if isinstance(x.get("last_reply"), dict) else "")
         note = re.sub(r"\s*\((?:HubSpot |emails? |meeting )[^)]*\)", "", note or "")
         note = re.sub(r"HubSpot (?:note|email|meeting|call|deal|contact) \d+\s*", "", note).strip()
+        def you(t, first=rep_name.split()[0]):
+            t = re.sub(rf"\b{first} Conte\b|\b{first} Lipman\b|\bMichael Lipman\b", first, t or "")
+            t = re.sub(rf"^{first}\b(?! Stout)", "You", t)
+            return re.sub(rf"\b{first}\b(?! Stout)", "you", t)
+        if spoke:
+            spoke["gist"] = you(spoke["gist"])
+        att = last_attempt(x)
+        if att:
+            att["gist"], att["who"] = you(att["gist"]), you(att["who"])
+        note = you(note)
         cards.append({
-            "bucket": "Warm" if x.get("bucket") == "Warm" else "Rough",
+            "bucket": OVERRIDE_BUCKET.get(b, "Warm" if x.get("bucket") == "Warm" else "Rough"),
             "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": x.get("project"), "market": x.get("market"),
             "why": why_now(x, lead), "others": others[:4], "more": max(0, len(others) - 4),
-            "contacts": contacts, "spoke": spoke, "attempt": last_attempt(x), "note": note,
-            "fund": f.get("fund") or "Not on record. Ask how they fund it.", "heads": OVERRIDE_HEADS.get(b, f.get("heads_up") or ""),
+            "contacts": contacts, "spoke": spoke, "attempt": att, "note": note,
+            "fund": f.get("fund") or "Not on record. Ask how they fund it.", "heads": " ".join(t for t in (("Condo in the name: confirm single-family before you pitch." if "condo" in (x.get("project") or "").lower() else ""),
+                                          OVERRIDE_HEADS.get(b, f.get("heads_up") or "")) if t),
             "must": must_get(x), "hs": f"https://app.hubspot.com/contacts/{PORTAL}/company/{x.get('hubspot_company_id')}" if x.get("hubspot_company_id") else "",
         })
+    cards.sort(key=lambda c: c["bucket"] != "Warm")  # stable: Warm first, ranking order kept inside each band
     page = TEMPLATE.replace("__REP__", esc(rep_name)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f"{rep_key}.html"), "w", encoding="utf-8") as fh:
@@ -212,7 +231,7 @@ const D=__DATA__;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let done={};try{done=JSON.parse(localStorage.getItem("done")||"{}")}catch(_){}
 let cur=0;
-function list(){let h="",b="";D.forEach((r,i)=>{if(r.bucket!==b){b=r.bucket;h+=`<div class="band ${b}">${b==="Warm"?"Warm · we know them":"The Rough · find your diamonds"}</div>`}
+function list(){let h="",b="";D.forEach((r,i)=>{if(r.bucket!==b){b=r.bucket;h+=`<div class="band ${b}">${b==="Warm"?"Warm · we’ve been in touch":"The Rough · find your diamonds"}</div>`}
 h+=`<button class="item${done[i]?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}</b><span>${e(r.project)} · ${e(r.market)}</span></span></button>`});
 document.getElementById("list").innerHTML=h}
 function line(d){return d?`${e(d.date)} · ${e(d.kind)}${d.who?" · "+e(d.who):""}<br>${e(d.gist)}`:""}

@@ -6,7 +6,7 @@ Built Sunday evening at Ryan's ask ("I want the reps to have lists ready for tom
 |---|---|---|
 | Game plan (Ryan's walkthrough) | https://claude.ai/artifact/7yuHdFryYs5x8bWPoMH8Ra | `game-plan.html` |
 | Ben's call sheet (22: 15 warm, 7 Rough) | https://claude.ai/artifact/4Rvzwa6wTPMvf29goBZKDb | `ben.html` |
-| Mike's call sheet (10: 5 warm, 5 Rough) | https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi | `mike.html` |
+| Mike's call sheet (10: 4 warm, 6 Rough) | https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi | `mike.html` |
 
 Rebuild: `python3 -I scripts/make_launch_sheets.py` (reads `runs/2026-11-28/rep-dashboard/*callsheet*.json` and `fund-lines.json`).
 Left out under the builder-in-doubt rule (Ryan, "c"): Clarity Homes, Peachtree Residential. Robuck's Houston plans were never on a rep list.
