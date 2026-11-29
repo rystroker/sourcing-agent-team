@@ -209,7 +209,7 @@ Question-form opener (draft): "I saw a filing for [project] with your name on it
 - No brief over 200 words (count them).
 - Each brief has all three parts, and every line passes the test in your Job: it helps the rep build the relationship,
   earn trust, or come away with a live project. "Last time" says what was said, not only when.
-- No "$3Bn" line and no comparable while unapproved.
+- The "$3Bn" tagline appears only in Email 1 of the Loop, where Ryan approved it (2026-11-28); never in a brief or a call opener. A comparable appears only when the comparables script returns a real one.
 - Every Hook field matches `runs/<today>/hooks.csv` for that site; a Jev decision below
   its gate or in shadow produced the neutral opener and a flag, never a hook.
 - A rep could make the call from the brief alone without opening anything else: read one
