@@ -1,0 +1,146 @@
+<title>Master Ranking Projects</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a summary strip, then one dense table. Each builder leads with its top project; its other projects open beneath it. */
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --fg:#14202e; --muted:#5a6878; --line:#dde4ec;
+  --brand:#004080; --accent:#0066cc; --soft:#eaf2fc; --plat:#0b5cad; --plat-bg:#dcebfb;
+  --plan:#6a4a00; --plan-bg:#fbeecb; --build:#4a5665; --build-bg:#e9edf2; --bad:#a3231d; --bad-bg:#fbe3e1;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --head:"Space Grotesk","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1520; --card:#132131; --fg:#e7eef6; --muted:#9fb0c2; --line:#24364a;
+  --brand:#0b2f57; --accent:#80c0ff; --soft:#16263a; --plat:#9ccbff; --plat-bg:#12365c;
+  --plan:#f3d488; --plan-bg:#4a3a0c; --build:#b9c5d3; --build-bg:#223246; --bad:#ffb0aa; --bad-bg:#5a1c18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1520; --card:#132131; --fg:#e7eef6; --muted:#9fb0c2; --line:#24364a;
+  --brand:#0b2f57; --accent:#80c0ff; --soft:#16263a; --plat:#9ccbff; --plat-bg:#12365c;
+  --plan:#f3d488; --plan-bg:#4a3a0c; --build:#b9c5d3; --build-bg:#223246; --bad:#ffb0aa; --bad-bg:#5a1c18; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.45}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+header{background:var(--brand);color:#fff;border-radius:10px;padding:18px}
+header .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+h1{font-family:var(--head);font-size:26px;margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;opacity:.95;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--head);font-size:26px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.note{background:var(--plan-bg);color:var(--plan);border-radius:8px;padding:10px 12px;font-size:14px}
+.note b{font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{font:inherit;font-size:14px;padding:7px 12px;border:0;background:transparent;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--card);font-weight:600}
+.seg button:focus-visible,.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{color:var(--muted);font-size:13px}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:860px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;background:var(--soft);position:sticky;top:0}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.lead td{border-top:1px solid var(--line)}
+tr.sub td{background:var(--soft);border-bottom:1px solid var(--line)}
+tr.sub td.proj{padding-left:22px}
+.rank{color:var(--muted);width:34px}
+.bname{font-weight:600}
+.mkt{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.plat{background:var(--plat-bg);color:var(--plat)}
+.pill.plan{background:var(--plan-bg);color:var(--plan)}
+.pill.build{background:var(--build-bg);color:var(--build)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.step{display:block;color:var(--muted);font-size:12px}
+.more{font:inherit;font-size:12px;margin-left:6px;border:1px solid var(--line);background:var(--card);color:var(--accent);border-radius:999px;padding:1px 8px;cursor:pointer;white-space:nowrap}
+.nr{color:var(--muted)}
+footer{color:var(--muted);font-size:13px;display:grid;gap:4px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Master ranking &middot; 2026-11-29</div>
+    <h1>63 builders with a current project</h1>
+    <p>Every builder with a filing inside the last 24 months, in rank order. Each row leads with the builder's top project; open a builder to see its other projects.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>63</b><span>builders on the ranking</span></div>
+    <div class="stat"><b>151</b><span>qualifying projects across them</span></div>
+    <div class="stat"><b>33</b><span>builders with more than one project</span></div>
+    <div class="stat"><b>11</b><span>lead with platted lots</span></div>
+    <div class="stat"><b>7</b><span>lead with a filed plan</span></div>
+    <div class="stat"><b>45</b><span>lead with homes under way</span></div>
+  </div>
+
+  <div class="note"><b>Homes sold in 2025 and 2026 are not on record.</b> Keenan's sheet gives one total of homes sold per project, with no year. That total is shown here.</div>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Projects shown">
+      <button id="v-lead" type="button" aria-pressed="true">Top project per builder</button>
+      <button id="v-all" type="button" aria-pressed="false">All projects</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th class="rank">#</th><th>Builder</th><th>Project</th><th class="n">Units</th><th>Stage</th><th class="n">Days since filing</th><th>Lifecycle stage</th><th class="n">Homes sold to date</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+
+  <footer>
+    <div>Projects, units, stage, filing dates and homes sold: Keenan's sheet, as copied 2026-11-27 (unchanged since). Days are counted to 2026-11-29.</div>
+    <div>Lifecycle stage: HubSpot, as of the 2026-11-28 export.</div>
+    <div>Rank: recency of the filing, stage, financing on record and lots in play.</div>
+  </footer>
+</div>
+
+<script>
+const DATA=[{"r":1,"b":"GFO Home","m":"Austin / Williamson","l":"Sales Ready","p":[["Lariat Secs","11","Platted lots",61,"0","0"],["Lariat","16","Platted lots",72,"0","0"],["Danielle'S Trace","16","Building homes",327,"3","1"],["Valley Vista East Condo","14","Building homes",418,"2","1"],["Highland Village","51","Building homes",663,"17","11"],["Heights At San Gabriel","40","Building homes",688,"15","14"],["Saddleback At Santa Rita Ranch","69","Building homes",983,"27","0"]]},{"r":2,"b":"Robuck Homes","m":"Houston / Harris","l":"Engaged","p":[["Gardenlight City Place Sec 2","51","Plan filed (bonding / platting lots)",55,null,""],["Midline Sec 14","54","Plan filed (plans in review)",44,null,""],["Midline Sec 9","37","Plan filed (bonding / platting lots)",128,null,""]]},{"r":3,"b":"GARMAN HOMES LLC","m":"Raleigh / Orange","l":"Working","p":[["Tupelo Junction South Ph3","30","Platted lots",131,"0","0"],["Ponder","28","Building homes",136,"0","13"],["Live Oaks","25","Building homes",1095,"23","0"]]},{"r":4,"b":"McVaugh Custom Homes","m":"Houston / Harris","l":"Not in HubSpot","p":[["Royal Oaks Landing","10","Platted lots",123,"0","0"]]},{"r":5,"b":"Windstone Crossing Inc","m":"Charlotte / Iredell","l":"Not checked","p":[["Windstone At Weathers Creek","23","Building homes",52,"1","0"],["Windstone At Autumn Leaf","16","Building homes",1158,"15","0"]]},{"r":6,"b":"Hopper Communities","m":"Charlotte / Mecklenburg","l":"Working","p":[["Mountain Park Village","14","Plan filed (site work permitted)",132,null,""],["Sam Newell PCO Concept Plan","20","Plan filed (plans in review)",60,null,""],["BUCKLEY TERRACES","32","Plan filed (site work permitted)",145,null,""],["Hollis Road Site","15","Plan filed (plans in review)",276,null,""],["ROUNTREE TOWNHOMES","41","Building homes",762,"9","16"],["Plat 171-269-271 (Court)","13","Platted lots",1707,"0","0"],["HOOD RD","37","Platted lots",null,"0","0"],["TILLEY MANOR","33","Platted lots",null,"0","0"],["NORMAN PARK","29","Platted lots",null,"0","0"],["Stonewater Bay","12","Platted lots",null,"0","0"]]},{"r":7,"b":"EHT OF TEXAS","m":"Houston / Harris","l":"Not in HubSpot","p":[["Bridgeland Creekland Village","12","Platted lots",165,"0","0"],["Cool Water","15","Building homes",272,"6","0"],["Townharbour Estates","11","Platted lots",292,"0","0"],["Audubon Heron Run","43","Building homes",426,"1","6"],["Venetian Pines","58","Building homes",1654,"40","15"]]},{"r":8,"b":"NEW HOME INC LLC","m":"Raleigh / Harnett","l":"Disqualified","p":[["Milton West","24","Platted lots",136,"0","0"],["The Preserve At Cattail Ph 2","11","Building homes",205,"2","0"],["Parkers Landing Ph 2","18","Platted lots",null,"0","0"]]},{"r":9,"b":"Four Corners of Charlotte","m":"Charlotte / Mecklenburg","l":"Working","p":[["LONG CREEK","53","Building homes",109,"0","2"]]},{"r":10,"b":"Ascot Homes","m":"Raleigh / Harnett","l":"Known","p":[["The Haven","11","Platted lots",130,"0","0"],["Anderson Creek , Anderson Creek Club","18","Building homes",89,"0","3"]]},{"r":11,"b":"Stoneworks","m":"Houston / Harris","l":"Customer","p":[["Walthall Manors","12","Plan filed (bonding / platting lots)",127,null,""]]},{"r":12,"b":"Accent Homes","m":"Charlotte / Mecklenburg","l":"Working","p":[["TUCKASEEGEE TOWNS","19","Building homes",125,"0","3"],["Sherwood Hills","19","Platted lots",null,"0","0"],["Hugh Hill","13","Platted lots",null,"0","0"]]},{"r":13,"b":"HOMES BY DICKERSON INC","m":"Raleigh / Chatham","l":"Known","p":[["Parkland Dr","10","Building homes",122,"1","0"],["Blantons Grove","13","Building homes",194,"0","2"],["Corbett Landing","29","Building homes",471,"2","0"],["The Peninsula At Cattail Ph 2","10","Platted lots",null,"0","0"]]},{"r":14,"b":"City Choice Homes","m":"Houston / Harris","l":"Pipeline","p":[["Tanglewood Manor","55","Plan filed (bonding / platting lots)",296,null,""],["Timbergrove Pines","42","Plan filed (bonding / platting lots)",464,null,""],["Park At Pinemont Annex East","25","Platted lots",809,"0","0"],["Park At Pinemont Annex West","13","Platted lots",809,"0","0"],["White Oak Station","64","Building homes",1403,"24","28"]]},{"r":15,"b":"Risewell Homes","m":"Austin / Williamson","l":"Working","p":[["Bluffview","20","Platted lots",298,"0","0"],["Raburn Reserve","38","Building homes",510,"5","10"],["The Canopies","43","Building homes",775,"4","17"],["Tidwell Landing North","28","Platted lots",null,"0","0"],["Tidwell Landing South","19","Platted lots",null,"0","0"]]},{"r":16,"b":"Newmark Homes","m":"Houston / Fort Bend","l":"Sales Ready","p":[["Sienna","30","Building homes",193,"0","4"],["Katy Court","25","Building homes",348,"0","8"],["Wildtree","18","Platted lots",517,"0","0"],["Colton","21","Building homes",663,"2","8"],["Kresston","11","Platted lots",null,"0","0"]]},{"r":17,"b":"North State Development (with Madison Simmons Homes & Communities)","m":"Charlotte / Iredell","l":"Sales Ready","p":[["Meadow Springs","17","Platted lots",342,"0","0"]]},{"r":18,"b":"J. Patrick Homes","m":"Houston / Montgomery","l":"Working","p":[["Redbird Meadows","16","Building homes",220,"1","0"],["Sienna","20","Building homes",374,"0","8"],["Jubilee","24","Building homes",495,"1","4"],["Colton","12","Building homes",675,"3","3"],["The Woodlands Hills","46","Building homes",681,"13","0"]]},{"r":19,"b":"McKee Homes","m":"Raleigh / Johnston","l":"Working","p":[["The Walk @ East Village Ph 4A,4B,4C","20","Building homes",244,"4","0"],["Highridge","31","Building homes",1084,"28","0"],["Holston","68","Platted lots",null,"0","0"],["The Knoll At White Oak","36","Platted lots",null,"0","0"]]},{"r":20,"b":"Suwanee Preserve","m":"Atlanta / Forsyth","l":"Not in HubSpot","p":[["Suwanee Preserves","21","Building homes",205,"3","0"]]},{"r":21,"b":"Sanders Custom Builder","m":"Houston / Montgomery","l":"Not in HubSpot","p":[["Kresston","12","Building homes",234,"0","1"]]},{"r":22,"b":"Gracepoint Homes","m":"Houston / Montgomery","l":"Working","p":[["Kresston","24","Building homes",328,"0","5"],["Chapel Bend","36","Building homes",1038,"16","16"]]},{"r":23,"b":"JSJ Builders","m":"Raleigh / Harnett","l":"Engaged","p":[["Anderson Creek , Anderson Creek Club","14","Building homes",66,"0","5"],["Emily Gardens Ph 2B","38","Platted lots",null,"0","0"],["Buckhead Ph 1","31","Platted lots",null,"0","0"],["Earp Farm East","13","Platted lots",null,"0","0"],["Peedin Ridge","11","Platted lots",null,"0","0"]]},{"r":24,"b":"Partners in Building","m":"Houston / Galveston","l":"Working","p":[["Legacy","22","Building homes",279,"3","0"],["Two Step Farm","28","Platted lots",412,"0","0"],["Deer Run Estates","19","Platted lots",474,"0","0"],["Colton","22","Building homes",657,"4","5"],["Bentwood Farms","18","Building homes",1236,"6","6"],["Park At Weston Lakes","70","Building homes",1664,"54","0"],["Stillwater","22","Building homes",1858,"20","2"],["Reserve At Weston Lakes","61","Building homes",3978,"52","0"]]},{"r":25,"b":"Blackburn Group Llc","m":"Austin / Williamson","l":"Disqualified","p":[["Heights At San Gabriel Condos","60","Building homes",282,"6","0"]]},{"r":26,"b":"David Patterson Homes","m":"Atlanta / Forsyth","l":"Not in HubSpot","p":[["Creekside Overlook","32","Building homes",283,"5","0"]]},{"r":27,"b":"Homes by Christopher","m":"Charlotte / York","l":"Known","p":[["Stonecrest Meadows","24","Building homes",348,"3","0"]]},{"r":28,"b":"CW-Audubon LLC","m":"Houston / Brazoria","l":"Not in HubSpot","p":[["Creekhaven","20","Building homes",293,"3","5"],["Fulshear Lakes Hillside","14","Building homes",482,"2","2"]]},{"r":29,"b":"Ben Stout Construction","m":"Raleigh / Johnston","l":"Not in HubSpot","p":[["Margot Manor Sec 1","12","Building homes",348,"3","0"]]},{"r":30,"b":"First America Homes","m":"Houston / Montgomery","l":"Disqualified","p":[["Granger Pines","50","Platted lots",437,"0","0"],["Cielo","53","Building homes",569,"0","4"],["Blue Heron Estates","48","Building homes",598,"6","22"],["Cloverdale","67","Building homes",1192,"8","19"]]},{"r":31,"b":"ICG Homes, LLC","m":"Raleigh / Wake","l":"Working","p":[["Summerlin Estates","10","Building homes",128,"0","3"],["Carriage Farm","13","Building homes",531,"2","5"],["Chapel Ridge","35","Building homes",3222,"33","0"]]},{"r":32,"b":"HOWARD STREET CONDOS LP","m":"Houston / Brazoria","l":"Not in HubSpot","p":[["Palm Point Sd","10","Building homes",349,"1","1"],["The Village Sd","19","Platted lots",null,"0","0"]]},{"r":33,"b":"CATES BUILDING INC","m":"Raleigh / Wake","l":"Known","p":[["Shadow Ridge","13","Building homes",160,"0","5"]]},{"r":34,"b":"DSLD Homes","m":"Houston / Brazoria","l":"Engaged","p":[["Aldeana","36","Platted lots",514,"0","0"]]},{"r":35,"b":"HHHunt","m":"Raleigh / Chatham","l":"Working","p":[["Summit At Morgan","21","Building homes",458,"3","0"]]},{"r":36,"b":"BUILD RALEIGH, LLC","m":"Raleigh / Wake","l":"Not in HubSpot","p":[["DSLC- POWELL COTTAGE COURT","19","Plan filed (plans in review)",346,null,""]]},{"r":37,"b":"CANNON VILLAGE TMT LP","m":"Charlotte / York","l":"Not in HubSpot","p":[["Cannon Village","30","Building homes",185,"14","0"]]},{"r":38,"b":"PRECISION CUSTOM HOMES & RENOVATIONS","m":"Raleigh / Harnett","l":"Sales Ready","p":[["Summit Springs","35","Plan filed (bonding / platting lots)",573,null,""]]},{"r":39,"b":"Scott Lee Homes","m":"Raleigh / Johnston","l":"Known","p":[["Big Pine 2","12","Platted lots",558,"0","0"],["Kamdon Ranch Ph 2B","18","Platted lots",null,"0","0"],["Carolina Landing Ph 3","11","Platted lots",null,"0","0"]]},{"r":40,"b":"HCH SANTA FE LLC","m":"Houston / Montgomery","l":"Not in HubSpot","p":[["The Enclave At Spring Branch","31","Building homes",443,"0","6"],["Hill And Dale Ranch","50","Building homes",629,"11","14"]]},{"r":41,"b":"Caruso Homes","m":"Charlotte / Iredell","l":"Working","p":[["Jones Crossing","17","Building homes",531,"4","0"],["Copia Pines","36","Platted lots",null,"0","0"],["The Highlands","21","Platted lots",null,"0","0"],["Timber Hollow","10","Platted lots",null,"0","0"],["Townes On Leesville","23","Platted lots",null,"0","0"]]},{"r":42,"b":"America Intownhomes","m":"Houston / Harris","l":"Working","p":[["Rh Eleventh Street","37","Building homes",538,"1","5"],["Kolbe Farms","23","Platted lots",711,"0","0"]]},{"r":43,"b":"LILIUM HOMES INC","m":"Raleigh / Franklin","l":"Not in HubSpot","p":[["Royale","25","Building homes",564,"4","0"],["Lilys Meadow","11","Building homes",898,"6","0"]]},{"r":44,"b":"Copper Builders","m":"Raleigh / Durham","l":"Engaged","p":[["The Grove At Gordon St/Ph01-04","46","Building homes",573,"6","9"]]},{"r":45,"b":"Pacesetter Homes","m":"Austin / Williamson","l":"Working","p":[["Saddlecreek Condo","62","Building homes",576,"6","2"],["Eastwood","13","Building homes",943,"12","0"]]},{"r":46,"b":"Ravenna Homes","m":"Houston / Montgomery","l":"Working","p":[["Audubon Heron Run","35","Building homes",509,"0","6"],["Bridgeland Creekland Village","25","Building homes",975,"8","11"]]},{"r":47,"b":"LEGACY CUSTOM HOMES INC","m":"Raleigh / Wake","l":"Known","p":[["Grant Avenue Townhomes","26","Building homes",345,"0","11"]]},{"r":48,"b":"Exeter Building Company","m":"Raleigh / Wake","l":"Not in HubSpot","p":[["Maple Ridge Cove","11","Building homes",350,"0","5"]]},{"r":49,"b":"Sitterle Homes","m":"Austin / Williamson","l":"Pipeline","p":[["Cottages At Parmer Ranch Condo","56","Building homes",626,"6","3"],["Parmer Ranch","47","Building homes",1584,"43","4"],["Highland Village","31","Building homes",2249,"27","0"],["Stewarts Forest","17","Building homes",8228,"7","4"]]},{"r":50,"b":"Psalms Fine Homes","m":"Houston / Fort Bend","l":"Not in HubSpot","p":[["Monet Estates","35","Building homes",426,"1","9"]]},{"r":51,"b":"Prespro Homes","m":"Charlotte / Rowan","l":"Known","p":[["Map Of The L.J. Kluttz Farm","30","Building homes",327,"0","10"],["Hillside St Townhomes","13","Platted lots",null,"0","0"]]},{"r":52,"b":"Northway Homes","m":"Charlotte / Mecklenburg","l":"Customer","p":[["Northway at Kentberry","11","Plan filed (plans in review)",502,null,""]]},{"r":53,"b":"GRAND TRADITION LLC","m":"Raleigh / Wake","l":"Not in HubSpot","p":[["Rockdell","16","Building homes",451,"6","6"]]},{"r":54,"b":"Giddens Homes","m":"Austin / Williamson","l":"Not in HubSpot","p":[["Scofield Farms","29","Building homes",459,"11","3"],["Leander Estates","33","Building homes",685,"15","16"],["Riverstone","51","Building homes",947,"15","7"]]},{"r":55,"b":"Riverway Homes","m":"Houston / Harris","l":"Working","p":[["Thornton Oaks","24","Building homes",646,"2","6"]]},{"r":56,"b":"United Family Homes","m":"Atlanta / Forsyth","l":"Not in HubSpot","p":[["Bethelview Manor","16","Building homes",520,"12","0"]]},{"r":57,"b":"Grand living Homes","m":"Charlotte / Union","l":"Working","p":[["The Bluffs At Wesley Chapel","16","Building homes",624,"13","0"]]},{"r":58,"b":"Waterford Homes","m":"Atlanta / Forsyth","l":"Sales Ready","p":[["Arden On Lanier","14","Building homes",584,"8","1"]]},{"r":59,"b":"Victory Builders of America","m":"Charlotte / Union","l":"Not checked","p":[["Rural Buford / State Line","18","Building homes",628,"8","0"]]},{"r":60,"b":"Spencer Lane Construction","m":"Charlotte / Rowan","l":"Working","p":[["Plat 11149 (Goodnight)","11","Building homes",502,"2","4"],["Southern Oaks","29","Building homes",1012,"9","12"]]},{"r":61,"b":"MTY Builders","m":"Houston / Harris","l":"Working","p":[["Scranton Estates","29","Building homes",586,"5","8"]]},{"r":62,"b":"Scott Felder Homes","m":"Austin / Williamson","l":"Working","p":[["Leander Estates","24","Building homes",675,"9","10"]]},{"r":63,"b":"Clarity Homes","m":"Houston / Montgomery","l":"Working","p":[["Audubon Creekside North","32","Building homes",639,"0","9"]]}];
+const tb=document.getElementById('rows'), cnt=document.getElementById('count');
+let showAll=false; const open=new Set();
+function el(t,c,x){const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;}
+function stageCell(s){
+  const td=el('td'); const base=s.split(' (')[0]; const step=s.includes('(')?s.slice(s.indexOf('(')+1,-1):'';
+  td.appendChild(el('span','pill '+(base==='Platted lots'?'plat':base==='Plan filed'?'plan':'build'),base));
+  if(step) td.appendChild(el('span','step',step));
+  return td;
+}
+function projCells(tr,p){
+  tr.appendChild(el('td','n',p[1]||'not on record'));
+  tr.appendChild(stageCell(p[2]));
+  const d=el('td','n',p[3]==null?'not on record':String(p[3])); if(p[3]==null) d.classList.add('nr'); tr.appendChild(d);
+}
+function render(){
+  tb.textContent=''; let shown=0;
+  for(const b of DATA){
+    const isOpen=showAll||open.has(b.r);
+    const tr=el('tr','lead'); tr.appendChild(el('td','rank',String(b.r)));
+    const bn=el('td'); bn.appendChild(el('span','bname',b.b)); bn.appendChild(el('span','mkt',b.m)); tr.appendChild(bn);
+    const pj=el('td',null,b.p[0][0]);
+    if(b.p.length>1 && !showAll){
+      const btn=el('button','more',isOpen?'Hide':'+'+(b.p.length-1)+' more'); btn.type='button';
+      btn.setAttribute('aria-expanded',String(isOpen));
+      btn.addEventListener('click',()=>{open.has(b.r)?open.delete(b.r):open.add(b.r); render();});
+      pj.appendChild(btn);
+    }
+    tr.appendChild(pj); projCells(tr,b.p[0]);
+    const lf=el('td'); lf.appendChild(b.l==='Disqualified'?el('span','pill bad',b.l):document.createTextNode(b.l)); tr.appendChild(lf);
+    const s=el('td','n',b.p[0][4]==null?'not on record':b.p[0][4]); if(b.p[0][4]==null) s.classList.add('nr'); tr.appendChild(s);
+    tb.appendChild(tr); shown++;
+    if(isOpen) for(const p of b.p.slice(1)){
+      const r=el('tr','sub'); r.appendChild(el('td')); r.appendChild(el('td'));
+      r.appendChild(el('td','proj',p[0])); projCells(r,p); r.appendChild(el('td'));
+      const s2=el('td','n',p[4]==null?'not on record':p[4]); if(p[4]==null) s2.classList.add('nr'); r.appendChild(s2);
+      tb.appendChild(r); shown++;
+    }
+  }
+  cnt.textContent=shown+' rows shown';
+  document.getElementById('v-lead').setAttribute('aria-pressed',String(!showAll));
+  document.getElementById('v-all').setAttribute('aria-pressed',String(showAll));
+}
+document.getElementById('v-lead').addEventListener('click',()=>{showAll=false; render();});
+document.getElementById('v-all').addEventListener('click',()=>{showAll=true; render();});
+render();
+</script>
