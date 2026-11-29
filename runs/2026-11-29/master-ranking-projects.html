@@ -31,6 +31,8 @@ h1 span { font: 400 12px var(--mono); color: var(--faint); margin-left: 8px }
 select, input[type=search] { font: 12px var(--body); background: var(--raised); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px }
 input[type=search] { min-width: 0; flex: 1 1 150px; max-width: 260px }
 .sep { width: 1px; align-self: stretch; background: var(--line) }
+label.tog { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; color: var(--muted); cursor: pointer; white-space: nowrap }
+label.tog input { accent-color: var(--accent); margin: 0 }
 .chip:focus-visible, select:focus-visible, input:focus-visible, th .lab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
 .grid { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: calc(100vh - 118px); min-height: 320px }
 table { border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 12.5px; font-variant-numeric: tabular-nums }
@@ -77,6 +79,7 @@ td.bar { padding: 3px 6px }
     <select id="f-life" aria-label="Lifecycle stage"></select>
     <select id="f-owner" aria-label="Owner"></select>
     <select id="f-phone" aria-label="Phone on record"></select>
+    <label class="tog"><input type="checkbox" id="f-nobuild"> Hide projects building homes</label>
     <input type="search" id="q" placeholder="Search builder or project" aria-label="Search">
     <button type="button" class="chip" id="reset">Reset columns</button>
   </div>
@@ -147,12 +150,16 @@ function render() {
   metros();
   const q = $('q').value.trim().toLowerCase(), fs = $('f-stage').value, fl = $('f-life').value, fo = $('f-owner').value, fp = $('f-phone').value, lead = $('f-rows').value === 'lead';
   const eq = (v, f) => !f || (v == null || v === '' ? '—' : v) === f;
-  let rows = base().filter(r => (!st.metro || r[2] === st.metro) && (!lead || r[17]) && eq(r[6], fs) && eq(r[12], fl) && eq(r[13], fo) && eq(r[14], fp) && (!q || (r[1] + ' ' + r[4]).toLowerCase().includes(q)));
+  const nobuild = $('f-nobuild').checked;
+  let rows = base().filter(r => (!st.metro || r[2] === st.metro) && (!nobuild || r[6] !== 'Building homes') && eq(r[6], fs) && eq(r[12], fl) && eq(r[13], fo) && eq(r[14], fp) && (!q || (r[1] + ' ' + r[4]).toLowerCase().includes(q)));
+  // each builder's first remaining project heads its group (its top project, or the next one when that is hidden)
+  const heads = new Set(), seen = new Set(); for (const r of rows) if (!seen.has(r[1])) { seen.add(r[1]); heads.add(r); }
+  if (lead) rows = rows.filter(r => heads.has(r));
   const [ci, , isNum] = COLS[st.sort];
   rows.sort((a, b) => { const x = a[ci], y = b[ci]; const ex = x == null || x === '', ey = y == null || y === ''; if (ex && ey) return a[0] - b[0] || b[17] - a[17]; if (ex) return 1; if (ey) return -1;
     const c = isNum ? x - y : String(x).localeCompare(String(y)); return c * st.dir || a[0] - b[0] || b[17] - a[17]; });
   const tb = $('rows'); tb.textContent = ''; const frag = document.createDocumentFragment();
-  for (const r of rows) { const tr = document.createElement('tr'); if (!r[17]) tr.className = 'sub';
+  for (const r of rows) { const tr = document.createElement('tr'); if (!heads.has(r)) tr.className = 'sub';
     for (const k of st.order) { const [i, , n] = COLS[k]; const td = document.createElement('td'); const v = r[i];
       if (v == null || v === '') { td.textContent = '—'; td.className = (n ? 'num ' : '') + 'z'; }
       else if (i === 20) { td.className = 'bar'; td.title = r[9] + ' of ' + r[5] + ' units sold'; const w = document.createElement('span'); w.className = 'batw'; const bt = document.createElement('span'); bt.className = 'bat';
@@ -169,7 +176,7 @@ function render() {
   const s = $('stats'); s.textContent = '';
   for (const [n, l] of [[nb, 'builders'], [rows.length, 'projects'], [units.toLocaleString('en-US'), 'units'], [multi, 'builders with 2+ shown']]) { const b = document.createElement('b'); b.textContent = n; s.appendChild(b); s.appendChild(document.createTextNode(' ' + l + '   ')); }
 }
-for (const id of ['f-group', 'f-rows', 'f-stage', 'f-life', 'f-owner', 'f-phone']) $(id).addEventListener('change', render);
+for (const id of ['f-group', 'f-rows', 'f-stage', 'f-life', 'f-owner', 'f-phone', 'f-nobuild']) $(id).addEventListener('change', render);
 $('q').addEventListener('input', render);
 $('reset').addEventListener('click', () => { st.order = COLS.map((_, k) => k); st.w = COLS.map(c => c[3]); st.sort = 0; st.dir = 1; save(); buildHead(); render(); });
 buildHead(); render();
