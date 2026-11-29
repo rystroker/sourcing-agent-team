@@ -1,0 +1,254 @@
+#!/usr/bin/env python3 -I
+"""Launch call sheets, one page per rep, for Monday 2026-11-30 (Ryan, 2026-11-29: "I want the reps to have lists
+ready for tomorrow AM to start calling ... enough info to feel confident in reaching out").
+
+Reads the call sheets already built from HubSpot and Keenan's sheet (runs/2026-11-28/rep-dashboard/*-callsheet*.json)
+and, if present, plain funding lines (runs/2026-11-30/launch/fund-lines.json). Leaves out rows whose builder is in
+doubt (rules/prioritization.json builder_unverified, plus LEAVE_OUT below). Writes runs/2026-11-30/launch/<rep>.html
+in the Day Sheet layout (list left, builder file right). Stdlib only.
+
+    python3 -I scripts/make_launch_sheets.py
+"""
+import html, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "runs", "2026-11-28", "rep-dashboard")
+OUT = os.path.join(ROOT, "runs", "2026-11-30", "launch")
+PORTAL = "20687613"
+REPS = [("ben", "Ben Conte", "ben-callsheet-v2.json"), ("mike", "Mike Lipman", "mike-callsheet.json")]
+
+# Builder in doubt (Ryan 2026-11-29, "c"): never in front of a rep.
+LEAVE_OUT = {
+    "Clarity Homes": "who the builder is is unresolved: the plan matched Value Builders by name, a separate Clarity Homes exists, and the county record names Anglia Homes",
+    "Peachtree Residential": "a Georgia builder on a Gaston NC plat with no filing date; the only reply on record is automatic",
+}
+# Facts the call sheet must not overstate (builder role-play review, 2026-11-29).
+OVERRIDE_NOTE = {
+    "Hopper Communities": "He asked for pricing in Aug 2025 and never got an answer. The pricing is not on record: get it from Gavin before you call, or tell him you owe him an answer.",
+}
+
+OVERRIDE_HEADS = {
+    "Caruso Homes": "Mike made the latest touch (a build-to-rent thread). Check with him before you call.",
+}
+
+TYPE_PLAIN = {"subdivided": "Plat recorded", "plat recorded": "Plat recorded", "plan filed": "Plan filed"}
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def nice(name):
+    name = name.strip().rstrip(",").strip()
+    return name.title() if name.isupper() else name
+
+
+def plain_stage(s):
+    s = (s or "").strip()
+    return {"Lots planned or platted, no homes started": "no homes started", "Building homes": "homes started"}.get(s, s.lower())
+
+
+def projects(x):
+    lead, others = None, []
+    for seg in (x.get("project_set") or "").split(" | "):
+        p = [t.strip() for t in seg.split("·")]
+        if not p or not p[0]:
+            continue
+        is_lead = "(lead)" in seg
+        p = [re.sub(r"\s*\(lead\)$", "", t) for t in p]
+        name, rest = p[0], p[1:]
+        out = []
+        for t in rest:
+            if t in ("Lots planned or platted, no homes started", "Building homes"):
+                out.append(plain_stage(t))
+            elif re.fullmatch(r"\d+d", t):
+                out.append(f"filed {t[:-1]} days ago")
+            elif t == "undated":
+                out.append("filing date not on record")
+            else:
+                out.append(t)
+        row = {"name": name, "detail": ", ".join(out)}
+        if is_lead and lead is None:
+            lead = row
+        else:
+            others.append(row)
+    return lead, others
+
+
+def why_now(x, lead):
+    t = TYPE_PLAIN.get((x.get("type") or "").strip(), (x.get("type") or "").strip().capitalize())
+    f = (x.get("filed") or "").strip()
+    when = f"{f} ({x.get('days_since_filed')} days ago)" if f and f != "not on record" else "date not on record"
+    bits = [f"{t} {when}", f"{x.get('lots')} lots"]
+    permitted = re.search(r"(\d+) permitted", (lead or {}).get("detail", ""))
+    if permitted and plain_stage(x.get("stage")) == "homes started":
+        bits.append(f"{permitted.group(1)} of {x.get('lots')} lots permitted")
+    else:
+        bits.append(plain_stage(x.get("stage")))
+    return ", ".join(bits) + "."
+
+
+def last_spoke(x):
+    r = x.get("last_reply")
+    if not isinstance(r, dict) or not r.get("date"):
+        return None
+    who = r.get("from") or {}
+    who_s = ", ".join(v for v in (who.get("name"), who.get("title")) if v) if isinstance(who, dict) else str(who)
+    g = r.get("gist", "")
+    if r.get("auto_reply"):
+        g = "Automatic reply only. Treat this builder as new."
+    return {"date": r["date"], "kind": r.get("type", ""), "who": who_s, "gist": g}
+
+
+def last_attempt(x):
+    n = x.get("last_note")
+    if not isinstance(n, dict) or not n.get("date"):
+        return None
+    if "integration" in (n.get("logged_by") or "").lower() or (n.get("gist") or "").startswith("Research note"):
+        return None  # a research note is not an attempt
+    return {"date": n["date"], "kind": n.get("type", ""), "who": n.get("logged_by", ""), "gist": n.get("gist", "")}
+
+
+def must_get(x):
+    names = {"project_and_location": "street address", "lots_or_units": "how many lots this loan covers",
+             "site_stage": "where the project stands today", "loan_type_and_structure": "the loan they need (construction or AD&C)",
+             "loan_amount": "loan amount", "timing": "when they need the money", "current_lender": "who funds them today",
+             "decision_maker": "who decides on financing", "borrower_entity": "the borrowing entity"}
+    out = []
+    for k, v in (x.get("submission_facts") or {}).items():
+        if isinstance(v, dict) and v.get("status") != "have":
+            out.append(names.get(k, k.replace("_", " ")))
+    return out
+
+
+def build(rep_key, rep_name, fname, fund, unverified):
+    rows = json.load(open(os.path.join(SRC, fname), encoding="utf-8"))
+    cards, left = [], []
+    for x in rows:
+        b = x["builder"]
+        if b in LEAVE_OUT or x.get("key") in unverified:
+            left.append((b, LEAVE_OUT.get(b, "builder unverified")))
+            continue
+        lead, others = projects(x)
+        f = dict(fund.get(x.get("key")) or {})
+        fl = (x.get("financing_line") or "")
+        if ("loan screen not run" in fl or "not screened" in fl) and f.get("fund"):
+            # never screened (Wake County or no stage date): "not on record" would overstate it
+            f["fund"] = re.sub(r"^No loan on record for this project[;.]?\s*", "Loans not checked for this project. ", f["fund"]).replace("project. ask", "project. Ask")
+        contacts = [{"name": c.get("name", ""), "title": c.get("title") or "title not on record",
+                     "phone": c.get("phone") or "", "email": c.get("email") or ""}
+                    for c in (x.get("contacts") or []) if c.get("phone")]
+        spoke = last_spoke(x)
+        note = OVERRIDE_NOTE.get(b) or ((x.get("last_reply") or {}).get("note_for_call") if isinstance(x.get("last_reply"), dict) else "")
+        note = re.sub(r"\s*\((?:HubSpot |emails? |meeting )[^)]*\)", "", note or "")
+        note = re.sub(r"HubSpot (?:note|email|meeting|call|deal|contact) \d+\s*", "", note).strip()
+        cards.append({
+            "bucket": "Warm" if x.get("bucket") == "Warm" else "Rough",
+            "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": x.get("project"), "market": x.get("market"),
+            "why": why_now(x, lead), "others": others[:4], "more": max(0, len(others) - 4),
+            "contacts": contacts, "spoke": spoke, "attempt": last_attempt(x), "note": note,
+            "fund": f.get("fund") or "Not on record. Ask how they fund it.", "heads": OVERRIDE_HEADS.get(b, f.get("heads_up") or ""),
+            "must": must_get(x), "hs": f"https://app.hubspot.com/contacts/{PORTAL}/company/{x.get('hubspot_company_id')}" if x.get("hubspot_company_id") else "",
+        })
+    page = TEMPLATE.replace("__REP__", esc(rep_name)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, f"{rep_key}.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+    return cards, left
+
+
+TEMPLATE = r"""<title>__REP__'s Call Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Day Sheet: the week's list on the left, the selected builder's file on the right */
+:root{--bg:#f6f7f5;--panel:#ffffff;--fg:#1c2421;--muted:#5d6a64;--line:#dfe4e0;--accent:#1f6f54;--accent-soft:#e3f0ea;--warm:#9a5b13;--warm-soft:#f7ecdd;
+--f-body:Inter,system-ui,-apple-system,Segoe UI,sans-serif;--f-head:"Space Grotesk",Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--panel:#1a211e;--fg:#e6ece9;--muted:#9aa8a1;--line:#2c3632;--accent:#5cc49b;--accent-soft:#1f3b30;--warm:#e0a45c;--warm-soft:#3a2c1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--panel:#1a211e;--fg:#e6ece9;--muted:#9aa8a1;--line:#2c3632;--accent:#5cc49b;--accent-soft:#1f3b30;--warm:#e0a45c;--warm-soft:#3a2c1b;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0}
+h1{font-size:22px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:12px}
+.top p{margin:0;color:var(--muted)}
+.goal{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
+.goal h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.goal ol,.goal ul{margin:0;padding-left:18px}
+.ws{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:sticky;top:8px;max-height:calc(100vh - 24px);overflow-y:auto}
+@media (max-width:760px){.list{position:static;max-height:none}}
+.band{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--line)}
+.band.Warm{color:var(--warm);background:var(--warm-soft)}.band.Rough{color:var(--accent);background:var(--accent-soft)}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;color:var(--fg);font:inherit;cursor:pointer}
+.item:hover{background:var(--bg)}.item[aria-current="true"]{background:var(--accent-soft)}
+.item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.item .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.item b{display:block;font-weight:600;overflow-wrap:anywhere}.item span{color:var(--muted);font-size:13px}
+.item.done b{text-decoration:line-through;color:var(--muted)}
+.file{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.file h2{font-size:20px}.sub{color:var(--muted);margin:2px 0 12px}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid var(--line)}
+@media (max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.row>div:first-child{font-weight:600;color:var(--muted);font-size:13px}
+.ppl{display:grid;gap:6px}.ppl div{display:flex;flex-wrap:wrap;gap:4px 12px}
+.ph{font-variant-numeric:tabular-nums;font-weight:600;user-select:all}
+.heads{background:var(--warm-soft);color:var(--fg);border-radius:6px;padding:8px 10px;margin:4px 0 8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:600 13px var(--f-body);padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--panel);text-decoration:none;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+small{color:var(--muted)}
+</style>
+<div class="top"><h1>__REP__ · this week's calls</h1><p>Monday 2026-11-30. Warm first, then the Rough. Click a builder to open the file.</p></div>
+<section class="goal" aria-label="The goal of every call">
+  <div><h3>The goal of every call</h3>A live project the Capital Team can fund: a construction loan, or an AD&amp;C loan (land, development and construction in one), single-family only.</div>
+  <div><h3>Find out</h3><ol><li>Where is the project now? Roads and utilities in?</li><li>How do they fund the land work and the homes? What would they change?</li><li>What would it take to start more homes next year?</li></ol></div>
+  <div><h3>After each call, in HubSpot</h3><ul><li>Log the call with its result (connected, left voicemail, no answer).</li><li>In the note, one word: <b>needs capital</b>, <b>has a lender</b>, <b>timing off</b>, <b>wrong person</b> or <b>dead</b>. Add a callback date if they gave one.</li><li>If a fact here was wrong, say what they told you.</li></ul></div>
+</section>
+<div class="ws"><nav class="list" id="list" aria-label="Builders"></nav><article class="file" id="file" aria-live="polite"></article></div>
+<script>
+const D=__DATA__;
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem("done")||"{}")}catch(_){}
+let cur=0;
+function list(){let h="",b="";D.forEach((r,i)=>{if(r.bucket!==b){b=r.bucket;h+=`<div class="band ${b}">${b==="Warm"?"Warm · we know them":"The Rough · find your diamonds"}</div>`}
+h+=`<button class="item${done[i]?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}</b><span>${e(r.project)} · ${e(r.market)}</span></span></button>`});
+document.getElementById("list").innerHTML=h}
+function line(d){return d?`${e(d.date)} · ${e(d.kind)}${d.who?" · "+e(d.who):""}<br>${e(d.gist)}`:""}
+function file(){const r=D[cur];const ppl=r.contacts.length?r.contacts.map(c=>`<div><b>${e(c.name)}</b><span>${e(c.title)}</span><span class="ph">${e(c.phone)}</span>${c.email?`<small>${e(c.email)}</small>`:""}</div>`).join(""):"No phone on record.";
+const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
+document.getElementById("file").innerHTML=`<h2>${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}</div>
+${r.heads?`<div class="heads"><b>Before you dial:</b> ${e(r.heads)}</div>`:""}
+<div class="row"><div>Why now</div><div>${e(r.why)}</div></div>
+<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
+<div class="row"><div>Last time we spoke</div><div>${r.spoke?line(r.spoke):"No reply or meeting on record."}${r.note?`<div style="margin-top:6px"><b>${e(r.note)}</b></div>`:""}</div></div>
+<div class="row"><div>Our last attempt</div><div>${r.attempt?line(r.attempt):"None on record."}</div></div>
+<div class="row"><div>How they fund today</div><div>${e(r.fund)}</div></div>
+<div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="row"><div>To submit, still get</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}</div></div>
+<div class="acts">${r.hs?`<a class="btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[cur]?"Undo called":"Mark called"}</button></div>
+<p><small>Facts come from the county records on Keenan's sheet (24 Nov), HubSpot and recorded loans. If one is wrong, the builder knows best: thank them, note it, move on.</small></p>`;
+document.getElementById("mark").onclick=()=>{done[cur]=!done[cur];try{localStorage.setItem("done",JSON.stringify(done))}catch(_){}list();file()}}
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;list();file();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
+document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"||ev.key==="ArrowDown"&&ev.altKey){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"||ev.key==="ArrowUp"&&ev.altKey){cur=Math.max(0,cur-1)}else return;list();file()});
+list();file();
+</script>
+"""
+
+
+def main():
+    rules = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+    unverified = {u["key"] for u in rules.get("builder_unverified", {}).get("rows", [])}
+    fp = os.path.join(OUT, "fund-lines.json")
+    fund = {r["key"]: r for r in json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+    for key, name, fname in REPS:
+        cards, left = build(key, name, fname, fund, unverified)
+        w = sum(c["bucket"] == "Warm" for c in cards)
+        print(f"{name}: {len(cards)} builders ({w} warm, {len(cards) - w} Rough); left out {len(left)}: " +
+              "; ".join(f"{b} ({why})" for b, why in left))
+    print("fund lines:", "loaded" if fund else "MISSING (placeholder text used)")
+
+
+if __name__ == "__main__":
+    main()
