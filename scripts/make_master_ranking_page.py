@@ -46,6 +46,13 @@ def num(s):
         return None
 
 
+def progress(sold, units):
+    """Share of the project's units sold, 0-100, or None when either number is not on record."""
+    if sold is None or not units:
+        return None
+    return max(0, min(100, round(100 * sold / units)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.date.today().isoformat())
@@ -86,7 +93,9 @@ def main():
                 int(m["master_rank"]), b, metro, c["county"].strip(), c["project"].strip(), num(c["lots"]), stage_of(c), months,
                 num(c["homes_permitted"]), num(c["homes_sold"]), s25, s26, life, owner,
                 {"yes": "Yes", "no": "No", "no HubSpot company": "No company"}.get(m["phone_on_record"], m["phone_on_record"]),
-                len(ps), float(m["score"]) if m["score"] else None, 1 if c["key"] == m["key"] else 0, GROUP.get(m["group"], m["group"]),
+                len(ps), round(float(m["score"]) * 100) if m["score"] else None, 1 if c["key"] == m["key"] else 0, GROUP.get(m["group"], m["group"]),
+                " ".join((c.get("address") or "").split()).title().replace(" Tx ", " TX ").replace(" Nc ", " NC ").replace(" Sc ", " SC ").replace(" Ga ", " GA "),
+                progress(num(c["homes_sold"]), num(c["lots"])),
             ])
     data = json.dumps(rows, separators=(",", ":")).replace("</", "<\\/")
     html = PAGE.replace("__DATA__", data).replace("__DATE__", a.date)
@@ -152,6 +161,13 @@ td.b { font-weight: 600 }
 tr.sub td.b, tr.sub td.rk { color: var(--faint); font-weight: 400 }
 .s-plat { color: var(--plat); font-weight: 600 } .s-plan { color: var(--plan); font-weight: 600 } .s-build { color: var(--build) }
 .bad { color: var(--bad); font-weight: 600 }
+td.bar { padding: 3px 6px }
+.bat { position: relative; display: block; height: 15px; border: 1px solid var(--muted); border-radius: 3px; background: var(--bg); overflow: hidden; margin-right: 3px }
+.bat i { position: absolute; inset: 0 auto 0 0; background: var(--accent); opacity: .55 }
+.bat b { position: absolute; inset: 0; display: grid; place-items: center; font: 500 10.5px/1 var(--mono); color: var(--fg) }
+.batw { display: flex; align-items: center }
+.batw .bat { flex: 1 1 auto }
+.batw::after { content: ""; width: 3px; height: 7px; background: var(--muted); border-radius: 0 2px 2px 0; margin-left: -3px }
 .foot { font-size: 11.5px; color: var(--faint); margin: 0 }
 </style>
 
@@ -177,16 +193,16 @@ tr.sub td.b, tr.sub td.rk { color: var(--faint); font-weight: 400 }
     <thead><tr id="head"></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Projects, units, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
+  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Projects, addresses, units, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
 </div>
 
 <script>
 const R = __DATA__;
-// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score,17 lead,18 group
+// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score %,17 lead,18 group,19 address,20 progress %
 // column: [field, label, numeric, default width px, sort ascending first]
-const COLS = [[0,'Rank',1,48,1],[1,'Builder',0,180,1],[2,'Metro',0,78,1],[3,'County',0,104,1],[4,'Project',0,200,1],[5,'Units',1,54,0],[6,'Stage',0,170,1],
-  [7,'Months since filing',1,138,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[10,"Sold '25",1,70,0],[11,"Sold '26",1,70,0],[12,'Lifecycle',0,112,1],[13,'Owner',0,84,1],[14,'Phone',0,88,1],[15,'Projects',1,76,0],[16,'Score',1,62,0]];
-const KEY = 'triage-master-ranking-v2';
+const COLS = [[0,'Rank',1,58,1],[1,'Builder',0,170,1],[2,'Metro',0,74,1],[3,'County',0,96,1],[4,'Project',0,180,1],[19,'Address',0,210,1],[5,'Units',1,54,0],[6,'Stage',0,160,1],
+  [7,'Months since filing',1,138,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[20,'Sold progress',1,112,0],[10,"Sold '25",1,86,0],[11,"Sold '26",1,86,0],[12,'Lifecycle',0,108,1],[13,'Owner',0,80,1],[14,'Phone',0,84,1],[15,'Projects',1,76,0],[16,'Score',1,60,0]];
+const KEY = 'triage-master-ranking-v4';
 const $ = id => document.getElementById(id);
 const st = { metro: '', sort: 0, dir: 1, order: COLS.map((_, k) => k), w: COLS.map(c => c[3]) };
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.order) && s.order.length === COLS.length && new Set(s.order).size === COLS.length && s.order.every(k => k >= 0 && k < COLS.length)) st.order = s.order;
@@ -247,7 +263,9 @@ function render() {
   for (const r of rows) { const tr = document.createElement('tr'); if (!r[17]) tr.className = 'sub';
     for (const k of st.order) { const [i, , n] = COLS[k]; const td = document.createElement('td'); const v = r[i];
       if (v == null || v === '') { td.textContent = '—'; td.className = (n ? 'num ' : '') + 'z'; }
-      else { td.textContent = i === 16 ? v.toFixed(3) : v; if (n) td.className = 'num'; else td.title = v; }
+      else if (i === 20) { td.className = 'bar'; td.title = r[9] + ' of ' + r[5] + ' units sold'; const w = document.createElement('span'); w.className = 'batw'; const bt = document.createElement('span'); bt.className = 'bat';
+        const f = document.createElement('i'); f.style.width = v + '%'; const t = document.createElement('b'); t.textContent = v + '%'; bt.appendChild(f); bt.appendChild(t); w.appendChild(bt); td.appendChild(w); }
+      else { td.textContent = i === 16 ? v + '%' : v; if (n) td.className = 'num'; else td.title = v; }
       if (i === 1) td.classList.add('b'); if (i === 0) td.classList.add('rk');
       if (i === 6 && v) td.classList.add(v === 'Platted lots' ? 's-plat' : v.startsWith('Plan') ? 's-plan' : 's-build');
       if (i === 12 && v === 'Disqualified') td.classList.add('bad'); if (i === 14 && v !== 'Yes') td.classList.add('z');
