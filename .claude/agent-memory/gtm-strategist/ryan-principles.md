@@ -920,3 +920,8 @@ Became: the branch merges to main; reps get lists Monday 2026-11-30 regardless o
 Said: "that can't happen again, both the User Experience Agents and the GTM Strategist need to align on these artficacts.  How do you make sure that happens going forward and not reapeat this mistke?"
 Prompted by: the Strategist publishing the launch call sheets and game plan without the User Experience Lead's gate review (the review then found 7 must-fix items).
 Became: (pending Ryan's OK on the mechanism) both must sign off on a page before it is published or shared.
+
+## 2026-11-29 · The "why now" line must be obvious; template before per-rep pages
+Said: "these three artifacts are ovewhelming.  the most important copy for the prepro example is \"Plat recorded date not on record, 21 lots, no homes started.\" what does this tell the rep?   it's not intuitive.  this is critical- it musts be intuitive and concise, super obvious for all prospects"; then "did you run this by the expert panel?"; then "ok.  but before we spend more time on each reps dashboard, let's agree on the template"
+Prompted by: the launch call sheets for Ben and Mike.
+Became: each builder's headline says what the builder has and the money it needs next (approved: "21 lots ready to build, no building permits yet. Next money: a construction loan for the homes."; "53 lots ready to build, permits on 2 so far. Next money: construction loans for the rest."; "14 lots planned, approval unknown. Next money: an AD&C loan (land, development and construction in one)."; in Williamson, Franklin and Iredell, "permits not on record in this county"). The expert panel and the UX Lead both review before Ryan sees copy. One template is agreed with Ryan before any per-rep page is rebuilt.

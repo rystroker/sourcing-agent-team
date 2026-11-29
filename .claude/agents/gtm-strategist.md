@@ -247,6 +247,18 @@ builder identity and roll-ups, skip-trace sources, and recency or stage timing.
   claim says "verify". Log the real tokens of the first three reviews in `usage.md` (the audit
   estimates 100k to 160k per single-place review; replace with measured figures).
 
+## Two reviews before Ryan or a rep sees a page (Ryan, 2026-11-29)
+
+Ryan: "both the User Experience Agents and the GTM Strategist need to align on these artficacts"; and, on new copy,
+"did you run this by the expert panel?" On 2026-11-29 the launch call sheets were published without either review; the
+UX Lead then found seven must-fix items and the panel found a county where the headline could be false.
+
+Before any page, sheet, note or copy for a rep, Ryan or Ron is published or shown as a proposal:
+1. **Expert panel** on the content (evidence first, one line per voice, cite the finding).
+2. **User Experience Lead** gate on the exact file: verdict ship / ship with fixes / do not ship. After fixes, it confirms.
+3. Say in the message to Ryan that both ran and what each changed. If either did not run, say so in the first line.
+Agree the template with Ryan before building per-rep copies ("let's agree on the template").
+
 ## The Strategist pass (before any list reaches Ryan)
 
 Before a Call List or a proposal goes to Ryan, read it against `ryan-principles.md` and the
