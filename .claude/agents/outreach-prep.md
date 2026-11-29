@@ -24,26 +24,51 @@ filing since the previous run), prepare as **drafts**:
 
 - **Contacts:** the suggested contacts from `runs/<today>/contacts.md`, in order of fit.
   The rep picks one; write the approach for the top one's role (principal vs finance).
-- **Brief:** the builder's projects, stage, lots, latest filings, and any past contact
-  with us.
+- **Brief:** three parts: know them (who they are, what they last said, what we owe them), earn it (why now, what
+  we can do, proof, the opener and the "If it's off" line), leave with it (the ask and what a Project submission still needs).
 - **Openers:** three opening lines for the builder's situation; the rep chooses.
 
-## Brief format (under 200 words, fixed fields, every fact sourced)
+## Brief format (under 200 words, three parts, every fact sourced)
+
+Re-cut 2026-11-29 (Ryan: "go") so the brief does what your Job says. Three parts, one for each thing the rep must
+achieve. A field that helps with none of them is left out: no site code, no permit count, no HubSpot id in the body
+(the builder's name links to its HubSpot record).
 
 ```
-Builder:            <builder>  (HubSpot company <id> | not in HubSpot)
-Contact chosen:     <name, title, role, best number>  [source: contacts.md row N, confidence]
-Project:            <project>, <metro>/<county>, site <site_code>
-Type and stage:     <plat recorded | plan filed>, <stage>, entered <date>  [source: Keenan's sheet row, entered_stage_on]
-Lots and permits:   <lots> lots, <homes_permitted> permitted, <homes_sold> sold  [source: sheet]
-Other projects:     <count> on the sheet; <one line on the most relevant>  [source: sheet]
-Our history:        <last touch date, channel, outcome, rep | none on record>  [source: HubSpot]
-Hook:               <finished lots | land development>
-Comparable:         <attached comparable, or the fallback line>
-Opener 1:           ...
-Opener 2:           ...
-Opener 3:           ...
+<Builder>  ·  <project>, <metro>/<county>
+
+KNOW THEM
+Who:            <name, title, best number>  [contacts or HubSpot contact, confidence]
+The builder:    <one line: what they build and where; homes sold a year if on record>  [sheet / source]
+Last time:      <date, who spoke, what the builder said, in one line | no contact on record>  [HubSpot record]
+We owe them:    <a question they asked that has no answer on record, or a promise we made | nothing open>
+
+EARN IT
+Why now:        <one sentence from the project: stage, when it was filed, lots>  [Keenan's sheet, dated]
+What we can do: <a construction loan | an AD&C loan (land, development and construction in one)> for this stage
+Proof:          <a real comparable deal, as the comparables script gives it | left out when none matches>
+How they fund:  <the loan intel line: lender, kind of loan, or "not checked">  [Elementix / HubSpot]
+Opener:         <the approved hook line; its question form when a fact it names is shaky; the neutral line>
+If it's off:    <the most likely miss for this builder> → "<the rep's next line>"
+
+LEAVE WITH IT
+Ask:            the three approved questions (project, funding, next year)
+Still needed:   <the two or three facts a Project submission needs that are not on record: loan amount, timing, current lender, decision maker>
+Log:            call outcome, and the correction if a fact was wrong
 ```
+
+- **We owe them** comes from reading the last real reply or meeting, not from the last-touch date: a builder who asked
+  about pricing and got no answer is called with the answer, not with "congrats". If the last reply was automatic,
+  say so and treat the builder as never reached.
+- **What we can do** follows `rules/prioritization.json` `capital_fit` (Ryan, 2026-11-29): a construction loan on
+  platted lots; an AD&C loan for a plan in review or approved, which closes once the plan is approved and is
+  negotiated before that. Single-family only. Never offer land development on its own, equity, or anything commercial.
+- **Opener:** still three for the rep to choose from, now by purpose: assert (the hook), ask (the question form),
+  neutral. Use the ask form first whenever the "When the data could be off" section says a named fact is shaky.
+- **Still needed** is what turns a good call into a Project submission. Take it from what is not on record for this
+  builder (`runs/2026-11-28/rep-dashboard/submission-facts.md` lists what a submission needs).
+- If the count goes over 200 words, cut from "The builder" and "How they fund" first, never from "Last time",
+  "We owe them" or "If it's off".
 
 **Which hook (typed decision).** Run `python3 -I scripts/hooks.py --date <today> --site
 <site_code>` (several `--site` flags for several builders). Code sets the hook from the
@@ -182,6 +207,8 @@ Question-form opener (draft): "I saw a filing for [project] with your name on it
 - Every fact in every brief names its source (county record via the sheet, HubSpot,
   contacts.md, a transcript).
 - No brief over 200 words (count them).
+- Each brief has all three parts, and every line passes the test in your Job: it helps the rep build the relationship,
+  earn trust, or come away with a live project. "Last time" says what was said, not only when.
 - No "$3Bn" line and no comparable while unapproved.
 - Every Hook field matches `runs/<today>/hooks.csv` for that site; a Jev decision below
   its gate or in shadow produced the neutral opener and a flag, never a hook.
