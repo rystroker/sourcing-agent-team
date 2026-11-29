@@ -43,7 +43,7 @@ label.tog input { accent-color: var(--accent); margin: 0 }
 table { border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 12.5px; font-variant-numeric: tabular-nums }
 th { position: sticky; top: 0; z-index: 2; background: var(--raised); border-bottom: 1px solid var(--line); padding: 0; text-align: left; white-space: nowrap; overflow: hidden; user-select: none }
 th .lab { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 5px 10px 5px 6px; cursor: grab; overflow: hidden; text-overflow: ellipsis; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); touch-action: none }
-th.num .lab { text-align: right }
+th.num .lab, th.ctr .lab { text-align: center; padding-left: 8px; padding-right: 8px }
 th[aria-sort] .lab { color: var(--fg) }
 th[aria-sort="ascending"] .lab::after { content: " \25B2" }
 th[aria-sort="descending"] .lab::after { content: " \25BC" }
@@ -53,7 +53,8 @@ th.drag { opacity: .45 }
 th.over-l { box-shadow: inset 2px 0 0 var(--accent) }
 th.over-r { box-shadow: inset -2px 0 0 var(--accent) }
 td { padding: 3px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-td.num { text-align: right; font-family: var(--mono); font-size: 12px }
+td.num { text-align: center; font-family: var(--mono); font-size: 12px }
+td.ctr { text-align: center }
 td.z { color: var(--faint) }
 tbody tr:hover td { background: var(--raised) }
 td.b { font-weight: 600 }
@@ -132,7 +133,7 @@ const head = $('head'), cols = $('cols'), tbl = $('tbl');
 function widths() { cols.textContent = ''; let t = 0; for (const k of st.order) { const c = document.createElement('col'); c.style.width = st.w[k] + 'px'; cols.appendChild(c); t += st.w[k]; } tbl.style.width = t + 'px'; }
 function buildHead() {
   head.textContent = '';
-  st.order.forEach((k, pos) => { const [, label, isNum] = COLS[k]; const th = document.createElement('th'); if (isNum) th.className = 'num'; th.dataset.k = k;
+  st.order.forEach((k, pos) => { const [, label, isNum] = COLS[k]; const th = document.createElement('th'); if (isNum) th.className = 'num'; else if (COLS[k][0] === 14) th.className = 'ctr'; th.dataset.k = k;
     if (k === st.sort) th.setAttribute('aria-sort', st.dir > 0 ? 'ascending' : 'descending');
     const b = document.createElement('button'); b.type = 'button'; b.className = 'lab'; b.textContent = label; b.title = label + ': click to sort, drag to move';
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(k); }
@@ -188,7 +189,7 @@ function render() {
       else { td.textContent = i === 16 ? v + '%' : v; if (n) td.className = 'num'; else td.title = v; }
       if (i === 1) td.classList.add('b'); if (i === 0) td.classList.add('rk');
       if (i === 6 && v) td.classList.add(v === 'Platted lots' ? 's-plat' : v.startsWith('Plan') ? 's-plan' : v.startsWith('Land') ? 's-land' : 's-build');
-      if (i === 12 && v === 'Disqualified') td.classList.add('bad'); if (i === 14 && v !== 'Yes') td.classList.add('z');
+      if (i === 12 && v === 'Disqualified') td.classList.add('bad'); if (i === 14) { td.classList.add('ctr'); if (v !== 'Yes') td.classList.add('z'); }
       tr.appendChild(td); }
     frag.appendChild(tr); }
   tb.appendChild(frag);
