@@ -1,0 +1,645 @@
+{
+"_source": "HubSpot search_crm_objects CONTACT associated with 16 company ids (Mike's candidates + Ben Stout), pulled 2026-11-29: 116 contacts returned. Saved here: every contact with a phone or mobile, plus senior-titled contacts and the latest-touched contact without one (filtered extract; the other contacts are junior titles with no phone). Contact-to-company map in contact_company.tsv (query_crm_data on CONTACT with COMPANY.hs_object_id).",
+"results": [
+{
+"id": 130961999654,
+"properties": {
+"firstname": "Jeff",
+"lastname": "Dye",
+"jobtitle": "President",
+"email": "jdye@newmarkhomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 281-960-8284",
+"notes_last_contacted": "2026-06-22T14:11:11Z"
+}
+},
+{
+"id": 133675596634,
+"properties": {
+"firstname": "Stephanie",
+"lastname": "Lampe",
+"jobtitle": "Director of Land at Newmark Homes",
+"email": "slampe@newmarkhomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 713-253-6760",
+"notes_last_contacted": "2025-08-07T15:42:30Z"
+}
+},
+{
+"id": 108540393226,
+"properties": {
+"firstname": "James",
+"lastname": "Ellison",
+"jobtitle": "Builder",
+"email": "jellison@newmarkhomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 832-256-8018",
+"notes_last_contacted": "2025-08-11T21:24:24Z"
+}
+},
+{
+"id": 108559754045,
+"properties": {
+"firstname": "Perry",
+"lastname": "Shrimplin",
+"jobtitle": "Builder",
+"email": "pshrimplin@newmarkhomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+18158751141",
+"notes_last_contacted": "2025-07-30T15:35:08Z"
+}
+},
+{
+"id": 180900702055,
+"properties": {
+"firstname": "Brian",
+"lastname": "Shields",
+"jobtitle": "Division President",
+"email": "bshields@newmarkhomes.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 185937316717,
+"properties": {
+"firstname": "Doug",
+"lastname": "Singleton",
+"jobtitle": "Chief Financial Officer",
+"email": "dsingleton@newmarkhomes.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2025-12-18T16:36:40Z"
+}
+},
+{
+"id": 180898835853,
+"properties": {
+"firstname": "Scott",
+"lastname": "Lane",
+"jobtitle": "Vice President of Finance",
+"email": "slane@newmarkhomes.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 134248898917,
+"properties": {
+"firstname": "Kevin",
+"lastname": "Wilson",
+"jobtitle": "Owner",
+"email": "kwilson@newmarkhomes.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 152474663063,
+"properties": {
+"firstname": "John",
+"lastname": "Lambert",
+"jobtitle": "Chief Revenue Officer",
+"email": "john.lambert@prespro.com",
+"lifecyclestage": "customer",
+"phone": "+16263162050",
+"notes_last_contacted": "2026-09-23T16:30:20Z"
+}
+},
+{
+"id": 152474718508,
+"properties": {
+"firstname": "Joshua",
+"lastname": "Lamica",
+"jobtitle": "Operations Manager",
+"email": "joshua@prespro.com",
+"lifecyclestage": "marketingqualifiedlead",
+"phone": "+1 980-622-5150"
+}
+},
+{
+"id": 25861401620,
+"properties": {
+"firstname": "Brayden",
+"lastname": "Lambert",
+"jobtitle": "Vice President, Land Acquisition",
+"email": "brayden@prespro.com",
+"lifecyclestage": "164524984",
+"phone": "850-530-6328"
+}
+},
+{
+"id": 158893093496,
+"properties": {
+"firstname": "Kristy",
+"lastname": "Bostic",
+"jobtitle": "",
+"email": "kristy@prespro.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2025-09-30T14:40:55Z"
+}
+},
+{
+"id": 177135173235,
+"properties": {
+"firstname": "Christopher",
+"lastname": "Baker",
+"jobtitle": "President",
+"email": "cbaker@bakerresidential.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 631-374-8747",
+"mobilephone": "+1 631-374-8747",
+"notes_last_contacted": "2026-04-22T16:42:14Z"
+}
+},
+{
+"id": 33223563886,
+"properties": {
+"firstname": "Scott",
+"lastname": "Seaman",
+"jobtitle": "Vice President Operations",
+"email": "sseaman@bakerresidential.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 910-619-8049",
+"mobilephone": "+1 910-619-8049",
+"notes_last_contacted": "2025-08-12T17:44:45Z"
+}
+},
+{
+"id": 134244284832,
+"properties": {
+"firstname": "Richard",
+"lastname": "Rowlands",
+"jobtitle": "Chief Financial Officer",
+"email": "rrowlands@bakerresidential.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 585-475-2471",
+"notes_last_contacted": "2025-08-11T21:23:04Z"
+}
+},
+{
+"id": 134250520473,
+"properties": {
+"firstname": "Aisha",
+"lastname": "Baker",
+"jobtitle": "Owner",
+"email": "abaker@bakerresidential.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 133646650028,
+"properties": {
+"firstname": "Jeff",
+"lastname": "Buell",
+"jobtitle": "Owner",
+"email": "jbuell@sitterlehomes.com",
+"lifecyclestage": "opportunity",
+"phone": "+1 210-494-0180",
+"notes_last_contacted": "2026-02-03T22:28:02Z"
+}
+},
+{
+"id": 150573789018,
+"properties": {
+"firstname": "Mark",
+"lastname": "Kittilson",
+"jobtitle": "CFO",
+"email": "markk@sitterlehomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+15123127736",
+"notes_last_contacted": "2025-08-29T20:22:02Z"
+}
+},
+{
+"id": 133651653923,
+"properties": {
+"firstname": "Chris",
+"lastname": "Hightower",
+"jobtitle": "Division President",
+"email": "chris.hightower@sitterlehomes.com",
+"lifecyclestage": "lead",
+"phone": "+1 713-515-4225"
+}
+},
+{
+"id": 133678912814,
+"properties": {
+"firstname": "Jerrel",
+"lastname": "Reynolds",
+"jobtitle": "Director of Sales",
+"email": "jerrelr@sitterlehomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 903-279-7255",
+"notes_last_contacted": "2025-08-26T17:00:45Z"
+}
+},
+{
+"id": 130960944017,
+"properties": {
+"firstname": "Chris",
+"lastname": "Denton",
+"jobtitle": "V.P of Operations",
+"email": "cdenton@sitterlehomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+15128440768",
+"notes_last_contacted": "2025-06-30T19:40:58Z"
+}
+},
+{
+"id": 150617843263,
+"properties": {
+"firstname": "Paul",
+"lastname": "Kummer",
+"jobtitle": "CFO",
+"email": "paulk@sitterlehomes.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2025-08-26T16:51:30Z"
+}
+},
+{
+"id": 82252,
+"properties": {
+"firstname": "Cyrus",
+"lastname": "Mojdehi",
+"jobtitle": "President",
+"email": "cyrus@northwayhomes.com",
+"lifecyclestage": "customer",
+"mobilephone": "(858) 354-1479",
+"notes_last_contacted": "2026-10-17T13:11:14Z"
+}
+},
+{
+"id": 260968347449,
+"properties": {
+"firstname": "Danny",
+"lastname": "Hirschberg",
+"jobtitle": "Real Estate Agent",
+"email": "dh@wickendenpartners.com",
+"lifecyclestage": "customer",
+"phone": "2034519988",
+"mobilephone": "(203) 451-9988",
+"notes_last_contacted": "2026-10-17T13:11:14Z"
+}
+},
+{
+"id": 236802831773,
+"properties": {
+"firstname": "Karen",
+"lastname": "Hirschberg",
+"jobtitle": "",
+"email": "kh@northwayhomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 704-778-0428",
+"notes_last_contacted": "2026-07-22T16:37:07Z"
+}
+},
+{
+"id": 91609668022,
+"properties": {
+"firstname": "Isabella",
+"lastname": "Kravchenko",
+"jobtitle": "",
+"email": "",
+"lifecyclestage": "marketingqualifiedlead",
+"phone": "7048581077"
+}
+},
+{
+"id": 180855805546,
+"properties": {
+"firstname": "Karen",
+"lastname": "Hirschberg",
+"jobtitle": "Chief Financial Officer",
+"email": "karen@northwayhomes.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 180898179698,
+"properties": {
+"firstname": "",
+"lastname": "Levi",
+"jobtitle": "Director of Development",
+"email": "hlevi@northwayhomes.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 123752912989,
+"properties": {
+"firstname": "James",
+"lastname": "Hindmarsh",
+"jobtitle": "Chief Operating Officer",
+"email": "james@ascotgrp.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 210-995-0154",
+"notes_last_contacted": "2026-06-25T20:38:26Z"
+}
+},
+{
+"id": 123732908464,
+"properties": {
+"firstname": "Colin",
+"lastname": "Webster",
+"jobtitle": "Managing Owner",
+"email": "colin@ascotgrp.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2026-03-24T18:03:48Z"
+}
+},
+{
+"id": 123752941138,
+"properties": {
+"firstname": "Noah",
+"lastname": "Oyan",
+"jobtitle": "Land Development Analyst",
+"email": "noah@ascotgrp.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2025-05-23T13:37:27Z"
+}
+},
+{
+"id": 123752912988,
+"properties": {
+"firstname": "Bianca",
+"lastname": "Calamassi",
+"jobtitle": "Sales Director",
+"email": "ascotplc@btinternet.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2025-05-23T13:38:17Z"
+}
+},
+{
+"id": 91621172046,
+"properties": {
+"firstname": "John",
+"lastname": "Dupree",
+"jobtitle": "",
+"email": "",
+"lifecyclestage": "marketingqualifiedlead",
+"phone": "9108922477"
+}
+},
+{
+"id": 235003419215,
+"properties": {
+"firstname": "Shane",
+"lastname": "Buckner",
+"jobtitle": "Managing Partner",
+"email": "sbuckner@northstatedevelopment.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2026-07-13T18:05:17Z"
+}
+},
+{
+"id": 109144163683,
+"properties": {
+"firstname": "Tim",
+"lastname": "Drone",
+"jobtitle": "President",
+"email": "tim@jphomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 832-473-7229",
+"notes_last_contacted": "2026-03-30T21:13:43Z"
+}
+},
+{
+"id": 109144717701,
+"properties": {
+"firstname": "Mike",
+"lastname": "Taylor",
+"jobtitle": "Sales Manager",
+"email": "mike_taylor@jpatrickhomes.com",
+"lifecyclestage": "lead"
+}
+},
+{
+"id": 33234726246,
+"properties": {
+"firstname": "William",
+"lastname": "Sutphin",
+"jobtitle": "Division President",
+"email": "wrsutphin@hhhunthomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 919-861-6380 ext 83159",
+"notes_last_contacted": "2024-07-30T14:23:44Z"
+}
+},
+{
+"id": 79291276333,
+"properties": {
+"firstname": "Jeri",
+"lastname": "Copeland",
+"jobtitle": "New Home Advisor",
+"email": "jhcopeland@hhhunthomes.com",
+"lifecyclestage": "1191618385",
+"phone": "+1 804-640-1033",
+"notes_last_contacted": "2024-11-21T15:11:41Z"
+}
+},
+{
+"id": 33239821112,
+"properties": {
+"firstname": "Buck",
+"lastname": "Hunt",
+"jobtitle": "Business Development Director",
+"email": "bhunt@hhhunt.com",
+"lifecyclestage": "164524984",
+"phone": "+1 919-861-6380 ext 106",
+"notes_last_contacted": "2026-07-08T15:13:05Z"
+}
+},
+{
+"id": 79284182148,
+"properties": {
+"firstname": "Kristin",
+"lastname": "Alexander",
+"jobtitle": "Advisor",
+"email": "",
+"lifecyclestage": "164524984",
+"phone": "919.646.5182",
+"notes_last_contacted": "2024-11-21T15:21:58Z"
+}
+},
+{
+"id": 260968472618,
+"properties": {
+"firstname": "Dan",
+"lastname": "Schmitt",
+"jobtitle": "President",
+"email": "dschmitt@hhhunt.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 180898651685,
+"properties": {
+"firstname": "Ann",
+"lastname": "Kelly",
+"jobtitle": "Chief Financial Officer",
+"email": "akelly@hhhunt.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 180854985573,
+"properties": {
+"firstname": "Steve",
+"lastname": "Brant",
+"jobtitle": "Senior Vice President of Finance",
+"email": "sbrant@hhhunt.com",
+"lifecyclestage": "marketingqualifiedlead"
+}
+},
+{
+"id": 121702617442,
+"properties": {
+"firstname": "Katie",
+"lastname": "Bullivant",
+"jobtitle": "/Company Owner",
+"email": "katieb@intown-homes.com",
+"lifecyclestage": "lead",
+"phone": "+1 713-961-3877"
+}
+},
+{
+"id": 121716526115,
+"properties": {
+"firstname": "Steve",
+"lastname": "Cook",
+"jobtitle": "/Construction Manager",
+"email": "stevec@intownhomes.com",
+"lifecyclestage": "lead",
+"phone": "+1 713-961-3877"
+}
+},
+{
+"id": 121701995388,
+"properties": {
+"firstname": "Jenny",
+"lastname": "Price",
+"jobtitle": "/Sales Manager",
+"email": "jennyp@intown-homes.com",
+"lifecyclestage": "lead",
+"phone": "+1 713-961-3877"
+}
+},
+{
+"id": 232737209448,
+"properties": {
+"firstname": "",
+"lastname": "",
+"jobtitle": "",
+"email": "joshs@intownhomes.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2026-07-30T20:22:57Z"
+}
+},
+{
+"id": 260954786170,
+"properties": {
+"firstname": "Ben",
+"lastname": "Stout",
+"jobtitle": "Owner",
+"email": "ben@benstoutconstruction.com",
+"lifecyclestage": "opportunity",
+"phone": "+19104764502",
+"notes_last_contacted": "2026-09-16T17:03:15Z"
+}
+},
+{
+"id": 125861092455,
+"properties": {
+"firstname": "Brad",
+"lastname": "Haley",
+"jobtitle": "",
+"email": "brad@benstoutconstruction.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2026-09-16T17:03:15Z"
+}
+},
+{
+"id": 125861092454,
+"properties": {
+"firstname": "",
+"lastname": "",
+"jobtitle": "",
+"email": "cody@benstoutconstruction.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2025-11-21T18:24:33Z"
+}
+},
+{
+"id": 185467373059,
+"properties": {
+"firstname": "Glenn",
+"lastname": "Gehan",
+"jobtitle": "Principal",
+"email": "gg@gfohome.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2026-11-24T21:14:43Z"
+}
+},
+{
+"id": 235251711636,
+"properties": {
+"firstname": "Frank",
+"lastname": "Morin",
+"jobtitle": "President",
+"email": "fmorin21@hotmail.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2026-07-14T19:27:40Z"
+}
+},
+{
+"id": 156185659991,
+"properties": {
+"firstname": "Jim",
+"lastname": "Lemming",
+"jobtitle": "CEO",
+"email": "jim.lemming@partnersinbuilding.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2025-09-17T19:20:16Z"
+}
+},
+{
+"id": 145738018115,
+"properties": {
+"firstname": "Ivan",
+"lastname": "Ordaz",
+"jobtitle": "CEO ",
+"email": "ivan.ordaz@partnersinbuilding.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2025-08-20T19:27:04Z"
+}
+},
+{
+"id": 235678586114,
+"properties": {
+"firstname": "Drew",
+"lastname": "Clough",
+"jobtitle": "Chief Operating Officer",
+"email": "drewclough@waterfordhomes.com",
+"lifecyclestage": "1191618385",
+"notes_last_contacted": "2026-07-16T17:03:56Z"
+}
+},
+{
+"id": 210113879318,
+"properties": {
+"firstname": "Kunle",
+"lastname": "Ishola",
+"jobtitle": "Managing Director",
+"email": "kunle@victorybuilt.com",
+"lifecyclestage": "lead"
+}
+},
+{
+"id": 210107991874,
+"properties": {
+"firstname": "Justin",
+"lastname": "K",
+"jobtitle": "Partner",
+"email": "justin@victorybuilt.com",
+"lifecyclestage": "lead"
+}
+}
+]
+}
