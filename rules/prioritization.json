@@ -1,6 +1,6 @@
 {
   "_about": "Ranking rules for the Builder Prioritization agent. Seeded 2026-11-27, revised 2026-11-27 (v.2, approved by Ryan) from .claude/agents/builder-prioritization.md (Sourcing Agent Briefs v9). Every rule the Call List applies lives here; the agent file only says how to apply them. Changes need Ryan's yes and a line in rules/CHANGELOG.md.",
-  "version": "2026-11-28.1",
+  "version": "2026-11-29.1",
   "lot_band": {
     "min": 10,
     "max": 70,
@@ -391,7 +391,7 @@
     },
     "recency_zero_days": 730,
     "stage_need": {
-      "plan_review": 0.5,
+      "plan_review": 0.9,
       "plan_sitework": 0.7,
       "plan_bonding": 0.9,
       "plat": 1.0,
@@ -418,7 +418,8 @@
       "why": "lots in play = lots on the lead filing + lots on the builder's other qualifying plats and plans filed inside the recency window (undated at half weight; Building-homes rows excluded). A small nudge (0.05): urgency of capital outranks amount of capital. The lot band is a gate, not a score."
     },
     "plat_started_max_share": 0.25,
-    "stage_need_why": "Researched 2026-11-27 (research/stage-timing/findings.md; Mecklenburg records 390 plats, 31 artifacts, 79-project Elementix sample): plat 1.0 (loan 3-7 months after the plat, our product); plan_bonding 0.9 (plat follows the bond by ~3 weeks); plat_started 0.8 (financed at the same rate as untouched plats, 21% vs 18%, but a lender is visible on some lots); plan_sitework 0.7 (A&D money already placed, construction loan 8-12 months out); plan_review 0.5 (least likely financed, loan 12-18 months out); building 0.25 (Ryan: started homes don't likely flag capital needed; research had 0.4). These are assumptions the GTM Strategist refines from outreach results; they belong on the Strategist dashboard with the ranking context."
+    "stage_need_why": "Researched 2026-11-27 (research/stage-timing/findings.md; Mecklenburg records 390 plats, 31 artifacts, 79-project Elementix sample): plat 1.0 (loan 3-7 months after the plat, our product); plan_bonding 0.9 (plat follows the bond by ~3 weeks); plat_started 0.8 (financed at the same rate as untouched plats, 21% vs 18%, but a lender is visible on some lots); plan_sitework 0.7 (A&D money already placed, construction loan 8-12 months out); plan_review 0.5 (least likely financed, loan 12-18 months out); building 0.25 (Ryan: started homes don't likely flag capital needed; research had 0.4). These are assumptions the GTM Strategist refines from outreach results; they belong on the Strategist dashboard with the ranking context.",
+    "stage_need_plan_review_why": "Ryan, 2026-11-29: \"the AD&C loan can close when the plan is approved, but more importantly, both parties will want to negotiate prior to that date\" and \"the lender is mostly concerned with entitlement risk, so a loan can be closed once that is gone.\" A plan in review is the negotiating window for an AD&C loan, so it scores 0.9 (was 0.5, set for construction-loan timing). Follow-up: of builders called while their plan is in review, the share who say they are choosing a development lender; read 2026-12-31; under 1 in 4, the value returns to 0.5."
   },
   "lead_project": {
     "by": "urgency",

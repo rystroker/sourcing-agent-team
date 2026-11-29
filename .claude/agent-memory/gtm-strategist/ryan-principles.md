@@ -871,3 +871,7 @@ Became: construction and AD&C loans on single-family projects are the fit; comme
 Said: "the AD&C loan can close when the plan is approved, but more importantly, both parties will want to negotiate prior to that date"
 Prompted by: the question for Gavin on when an AD&C loan can start (plan filed, plan approved or plat).
 Became: a builder whose plan is in review is at the right moment for the AD&C conversation; the loan closes at approval. The call belongs before approval, with the expected approval date logged as the callback.
+
+## 2026-11-29 · Entitlement risk decides when a loan can close; plan in review scores 0.9
+Said: "to the bankers point, the lender is mostly concerned with entitlement risk, so a loan can be closed once that is gone. (clarify how that lines up with the plans...)"; then approved ("1") scoring a plan in review at 90% and asking Keenan for a plan-approved date.
+Became: `stage_need.plan_review` 0.5 → 0.9 (rules 2026-11-29.1). A plan in review is the negotiating window; the loan closes at approval; "site work permitted" is the first proof on the sheet that the risk is gone. Keenan is asked for the approval date (`research/keenan-asks-2026-11-29.md`).

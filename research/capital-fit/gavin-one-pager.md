@@ -11,7 +11,7 @@ Can you correct this in 10 minutes? Strike what's wrong, fill the blanks.
 | Size per loan | not on record | |
 | Lots per project | 10 to 70 (the Ellington buy box says 10 to 75) | |
 | Recourse | Non-recourse: not on record. Hopper and Stoneworks both require it. | |
-| Land and development | Ryan, 2026-11-29: partners can do AD&C (land, development and construction in one loan), single-family only, no commercial. Still open: will any partner do a development (A&D) loan alone (0 of 14 closed), and at what stage can AD&C start: plan filed, plan approved or plat? | |
+| Land and development | Ryan, 2026-11-29: partners can do AD&C (land, development and construction in one loan), single-family only, no commercial; it closes once the plan is approved and is negotiated before that. Still open: will any partner do a development (A&D) loan alone (0 of 14 closed), and what lot range do partners want for AD&C (most of our AD&C deals ran 71 to 250 lots; the ranking stops at 70)? | |
 | BTR construction | not on record (Caruso is testing BTR on one project) | |
 | Condo | not on record (Copper is asking about a ~$29M condo project) | |
 | Markets | Houston, Atlanta, Charlotte reach Capital Review most (21 of 26); Austin 2 of 7; Las Vegas, SLC, Nashville 0 of 6 | |
