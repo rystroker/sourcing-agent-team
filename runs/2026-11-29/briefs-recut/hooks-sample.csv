@@ -1,0 +1,4 @@
+rank,builder,site_code,key,hook,how,opener,flag,jev_choice,jev_p,jev_gated,jev_mode
+1,Hopper Communities,P-37119-00420,P-37119-00420|Hopper Communities,land_development,rule,hook,,,,,
+next 4,Four Corners of Charlotte,S-37119-00746,S-37119-00746|Four Corners of Charlotte,none,jev-shadow,neutral,ambiguous row; Jev in shadow,none,0.79,escalate,shadow
+,Peachtree Residential,S-37071-00002,S-37071-00002|Peachtree Residential,none,jev-shadow,neutral,ambiguous row; Jev in shadow,finished_lots,0.68,escalate,shadow
