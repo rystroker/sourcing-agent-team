@@ -1,0 +1,30 @@
+# Round 6: "Financing on record" in rep words. Each line paraphrases ONLY that builder's own financing_line in ben-callsheet.json
+# (and its loan-status rows for the loan details); nothing is added from other builders. Not-checked lines are generated from the record.
+E27='Elementix, checked 2026-11-27'; E28='Elementix, checked 2026-11-28'; E29='Elementix, checked 2026-11-29'
+FIN={
+1:("A loan was recorded 2026-07-21 by First National Bank in Pinckneyville on 3 of this project's 30 lots, the day they bought the land. The amount and type are not confirmed (it may be a facility). No other loan is recorded on the project. Talking point: First National Bank (PA), a different bank, has loans recorded in Wake and Forsyth counties from Aug to Oct 2026; amounts not confirmed.",E28),
+2:("No loan is recorded against Hopper or its land company since the plan was filed on 2026-07-20, so nothing shows a lender on this project. The site could not be placed by address, so this is a company-level check only.",E27),
+3:("Financing: not checked. Elementix has no record of this builder's company.",E27),
+4:("Regions Bank has two $20M loans recorded on project lots (2026-04-22 and 2026-07-30), each against one lot; they look like a master line. First National Bank has a $4M loan recorded 2026-06-30 on one confirmed lot (52 Watauga Way; an earlier read of 5 lots is not confirmed). Homes are closing. Talking point: the Regions line.",E28),
+5:("No loan is recorded on this project since it was filed. The one sale there was a cash lot purchase, so nothing shows a lender yet.",E28),
+7:("No loan from DSLD or its related company is recorded on this project since the plat, and none at the site.",E27),
+8:("George Mason Mortgage / United Bank made eight lot loans (2025-07-29 and 2026-01-30) on Rolling Meadows Dr, one on the site address itself. They appear to finance lot by lot.",E27),
+10:("Construction loans cover 1 of the project's 46 lots (2%), so most lots have no construction loan. Farmers & Merchants Bank lends house by house: 5 lot loans recorded 2025-07-09 were repaid within 5 weeks, and one $583,800 loan on lot #901 (2025-05-21) is still open. A $10 Pinnacle Bank instrument (2025-08-15, no address) looks like a line.",E29),
+15:("No loan is recorded on this project since the plat, and no related company has one.",E27),
+16:("Guaranty Bank & Trust recorded a loan on 2026-09-29 on 8 Scranton Oaks lots (the project's street), and Brick City Capital made 9 lot loans (2025-09-09) inside the project. Talking point: a $5.8M MINT National Bank loan in Harris County (2026-03-27).",E27),
+17:("No loan is recorded on this project since the plat, by the matched company or by its operating affiliate Anglia Homes.",E27),
+18:("No loan is recorded on this project since the plat, and no related company has one.",E27),
+19:("No loan is recorded on this project since the plat, and no related company has one.",E27),
+20:("No loan is recorded on this project since the plat, and no related company has one.",E27),
+21:("No loan by the builder or two related companies is recorded since the 2026-02-04 filing, and nothing at the site address.",E28),
+22:("A $2.1M, 36-month lot loan (the lender is not named in Elementix) was recorded 2026-02-28 on 17 of the project's lots, ten weeks before the filing, and is still open on the record. HomeTrust Bank made 4 earlier per-house loans (about $4.3M in all, May to Aug 2025), all satisfied. Homes there are already being sold.",E28),
+23:("A builder loan was recorded 2026-10-07 on the site's street, two doors from the site address, and lots on that street are already selling. Talking point: a $6M Frost Bank loan in Montgomery County (2026-07-29).",E27),
+24:("Construction loans cover 9 of the project's 32 lots (28%), so most lots have no loan. Georgia Banking Company makes 12-month per-house loans in bundles of 1 to 3 lots (about $570k to $705k a house). Five are open (2026-04-03 to 2026-09-15, 9 lots) and one was repaid; six $1 releases mean some of the nine may be paid off.",E29),
+25:("Construction loans cover 1 of the project's 12 lots (8%), at most 4. He buys a few lots at a time from FD Raleigh Inc and borrows lot by lot: Paragon Bank lent $670,678 for land plus build at 133 Margot Manor (2025-12-16), with lot loans from United Community Bank ($180k) and Paragon ($360k, 2026-06-15). Town Bank recorded $2M on the parent tract, probably a line.",E29),
+27:("No loan or sale by the builder is recorded since the plan was filed, and no related company is on record.",E28),
+28:("A $12M International Bank of Commerce loan was recorded in the same county 13 days after the plat with no address, so it cannot be placed on or off this project; a second $12M loan six months later is on another site. Talking point: the same bank's $12M line (2025-09-25 and 2026-03-27, Montgomery County).",E27),
+29:("Construction loans cover 7 of the project's 62 lots (11%); 55 lots have no loan on record. Bank OZK (plus one Prosperity Bank loan) lends house by house, about $195k to $334k a lot, on Furlong Dr, Whinny Way and White Steppe Way (2026-03-25 to 2026-07-17). The borrower is Pacesetter Homes LLC (parent: Qualico).",E29),
+30:("Builders Capital made two construction loans (2025-04-29 and 2026-02-24) on Courtney Ln lots inside the project. On 2025-12-19 the builder deeded Courtney Ln, Sophie Ln and Kendall Dr lots to Toll Southeast, so part of the project may already be sold.",E27),
+31:("No loan is recorded on this project since the plat, and the two related companies have no loans at all.",E27),
+32:("No construction loan is confirmed on the project's street; at most 13 of its 24 lots (54%) could be covered. International Bank of Commerce recorded $75M on the site address (2677 Pale Branch Dr, 2025-01-30), a facility, so it is a talking point. Southside Bank and Huntington lend about $700k to $825k a house on 9 nearby lots, on streets not confirmed as this plat.",E29),
+}

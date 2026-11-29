@@ -368,3 +368,15 @@ Ranked must-fix list (applies to all three; all are text fixes in `build/build.p
 - **Day Sheet.** It holds the whole Monday (Warm, not-confirmed, Rough, callbacks, notes and no-phone markers) beside the full project file, advances after a log and stays on Connected; once F1 to F5 are fixed it is the one Ben can run his day from beside HubSpot.
 - **Next Up is level on behaviour and best on a phone.** Skip with a reason, Back, clickable Up next and the saved place make the tunnel safe; keep it as the focus or phone view of the same data.
 - **Slot Board is third.** It reads the Rough as slots, which suits the manager, but it lists Rough before Warm against its own Next order, does not show skips and truncates builder names.
+
+## Fixes, round 6 (UX Lead, 2026-11-29; self-check, still "Draft, not yet reviewed")
+
+Build: `build/build.py`, `build/fin6.py` (Financing lines), `build/script.js`. Playwright 1440x900 and 390px, no page errors, no overflow. A lint in the build prints any card text with "Entity found", "site box", "deg", "PRE-FILING", "rule: 75", "screen says", "unsure", file names or "(0.x)"; it prints nothing.
+| # | Result |
+|---|---|
+| F1 Precision | Fixed. Decision maker is filled only from a not-Disqualified contact whose title is Owner, President, CEO, Founder, Principal, CFO, VP, Managing Member or Partner; else "Ask for the owner (no decision maker on record)". Sarah Gardner stays as a contact only. This also applies to Spencer Lane and Four Corners (no named officer). |
+| F2 Hopper | Fixed. "Told us:" only where the source is an email, meeting or call; HubSpot notes read "Our note (not stated by the builder):" (Hopper, Copper, McKinley). |
+| F3 Garman | Fixed. "A loan was recorded 2026-07-21 by First National Bank in Pinckneyville on 3 of 30 lots; amount and type not confirmed (it may be a facility)". No $20,000,000, no "type unsure". The First National Bank (PA) line is also stated without an amount. |
+| F4 Financing | Fixed. All 32 Financing lines are in rep words (who lent, kind, when, how many lots, what it means), each paraphrasing that builder's own line; batch-d "rule: 75%" wording rephrased without editing the json; Stoneworks reads "Financing: not checked. Elementix has no record of this builder's company."; sources are short labels ("Elementix, checked <that record's date>"). The submission-facts path moved to a tooltip; Peachtree's "call sheet still lists" removed. The checked dates are each record's own (2026-11-27, -28 or -29), not rewritten to 11-29. |
+| F5 Dates | Fixed. One `TODAY = 2026-11-30` (build and page); every "N days ago" is computed from it (Garman 132, Riverway reply 7 days ago). The preview bar says "Monday 2026-11-30 · day counts as of that day". |
+| also | Connected line and Next button are a sticky bar at the top of the file pane. Day Sheet rows and Slot Board tiles show "skipped: reason". Slot Board lists Warm, Not confirmed warm, the Rough (all 15 visible, no scroll), then callbacks. |

@@ -23,6 +23,10 @@ FIELD={'Project & location':('Project name, street, city, state','dealname, stre
  'Recourse':('Recourse','recourse'),'Loan amount':('Requested loan amount','requested_loan_amount'),
  'Timing':('Requested close date','requested_close_date'),'Current lender':('Deal note (no field)','notes only')}
 ORDER=['Project & location','Lots','Site stage','Loan type','Recourse','Loan amount','Timing','Current lender','Decision maker']
+exec(open(HERE+'fin6.py').read())
+TODAY='2026-11-30'
+import datetime
+def daysago(d): return (datetime.date.fromisoformat(TODAY)-datetime.date.fromisoformat(d)).days
 ASK='Ask on the call'
 REASON={'Wake':'Wake County has no mortgage records','no stage date':'the sheet has no filing date for this project','tier 4':'it has not been screened yet'}
 PROD=re.compile(r'(AD&C|A&D|construction loans?|vertical(?: townhomes?)?|bridge|lot loans?|land[- ]bank\w*(?: facility)?)',re.I)
@@ -57,7 +61,7 @@ def fin_for(c,rows):
     if not key and fl.split(';')[0].find('not screened')>=0: key='no stage date'
     if key:
         why=[v for k,v in REASON.items() if k in key][0]
-        return 'Financing: not checked. '+why[0].upper()+why[1:]+'. Ask who finances it.', 'Source: callsheet financing_line (loan screen not run)'
+        return 'Financing: not checked. '+why[0].upper()+why[1:]+'. Ask who finances it.', 'Source: not checked yet'
     txt=re.sub(r'screen says \w+ \(\d\.\d+\): ','',fl)
     txt=re.sub(r'; the project already has a lender( and homes are closing)?','',txt)
     txt=re.sub(r';?\s*other projects?[^;]*?(?:keep|drop|unsure) \(\d\.\d+\)','',txt)
@@ -83,20 +87,21 @@ def fin_for(c,rows):
         out='Recorded on this project (Elementix loan-status): '+'; '.join(parts)+'.'+((' Talking point, a bank line elsewhere (not on this project): '+bl+'.') if bl else '')
         return out,'Source: Elementix loan-status, checked 2026-11-28'
     return txt,'Source: '+src
-def lender_chip(c,rows,fin):
+def lender_chip(c,rows,fin,fsrc='Elementix'):
     parts=[];srcs=[]
     lm=c['lender_mentions_hubspot']
     if isinstance(lm,list):
-        for x in lm: parts.append('Told us: '+x['text']); srcs.append(x['source'])
+        for x in lm: parts.append(('Told us: ' if re.search(r'email|meeting|call',x['source'],re.I) else 'Our note (not stated by the builder): ')+x['text'].replace(' (research note, not builder-stated)','')); srcs.append(x['source'])
     op=[(l,t) for (l,d,t) in rows if not d]; pa=[l for (l,d,t) in rows if d]
-    nm=lambda l:l+(' (name as in Elementix)' if l.isupper() else '')
+    nm=lambda l:('a lender Elementix does not name' if l.isupper() else l)
     if op:
-        parts.append('Recorded on this project: '+', '.join(dict.fromkeys(nm(l) for l,t in op))+' (type '+', '.join(dict.fromkeys(t or 'not on record' for l,t in op))+')'); srcs.append('Elementix loan-status')
-    if pa: parts.append('Past lender '+', '.join(dict.fromkeys(nm(l) for l in pa))+' (loans satisfied)'); srcs.append('Elementix loan-status')
+        parts.append('Recorded on this project: '+', '.join(dict.fromkeys(nm(l) for l,t in op))+(lambda ts:(' ('+', '.join(ts)+')') if ts else '')([t for t in dict.fromkeys(t for l,t in op) if t and t!='unsure'])); srcs.append('Elementix, checked 2026-11-28')
+    if any(t=='unsure' for l,t in op): parts[-1]+=': amount and type not confirmed'
+    if pa: parts.append('Past lender '+', '.join(dict.fromkeys(nm(l) for l in pa))+' (loans satisfied)'); srcs.append('Elementix, checked 2026-11-28')
     if not parts and c['submission_facts']['current_lender']['status']=='partial' and not fin.startswith('Financing: not checked'):
         first=fin.split(';')[0].split('. ')[0]
         if len(first)>150: first=first[:150].rsplit(' ',1)[0]+' ...'
-        parts.append('See Financing on record: '+first); srcs.append('Elementix, callsheet financing_line')
+        parts.append('See Financing on record: '+first); srcs.append(r['finsrc'] if False else fsrc)
     if not parts: return {'k':'Current lender','s':'get','v':ASK,'full':'','src':''}
     v=' · '.join(parts)+'; confirm'
     srcs=list(dict.fromkeys(srcs))
@@ -126,7 +131,8 @@ for r in B:
     r['contacts']=sorted(r['contacts'],key=lambda ct:(disq(ct),not ct['ph']))
     note=None
     if w:
-        note=w['last_reply'].get('note_for_call','')
+        note=w['last_reply'].get('note_for_call','').replace('; the call sheet still lists that email','')
+        if 'asked for terms' in note: note=re.sub(r'\b\w+ days ago','%d days ago'%daysago(w['last_reply']['date']),note)
         mm=re.search(r'(\S+@\S+) is dead',note or '')
         if mm:
             for ct in r['contacts']:
@@ -162,28 +168,39 @@ for r in B:
     if r['b']=='Unconfirmed' and w['last_reply'].get('note_for_call') and r['o']==13: r['flags']=[w['last_reply']['note_for_call']]+r['flags']
     # facts: financing, then the submission chips
     rows=loan_rows(c)
+    r['why']=re.sub(r'\((\d+) days ago\)',lambda m:'(%d days ago)'%daysago(r['filed']),r['why'])
     r['fin'],fs=fin_for(c,rows); r['finsrc']=fs.replace('Source: ','')
+    if r['o'] in FIN: r['fin'],r['finsrc']=FIN[r['o']]
+    else: r['finsrc']='Elementix'
     d={x['k']:x for x in r['chips']}   # layout base for project, lots, site stage (derived from the same callsheet submission_facts)
     chips=[d['Project & location'],d['Lots'],d['Site stage']]
     for x in chips:
         if x['s']=='get': x['v']=ASK
     st=d['Site stage']; mdays=re.search(r'\((\d+) days\)',st['full']); tail=st['full'].split(';',1)[1].strip() if ';' in st['full'] else ''
-    st['full']=st['v']+(' (%s days ago)'%mdays.group(1) if mdays else '')+('; '+tail if tail else '')
+    st['full']=st['v']+(' (%d days ago)'%daysago(r['filed']) if mdays else '')+('; '+tail if tail else '')
     st['v']+='; pick '+('Finished Lots' if st['v'].startswith('Plat') else 'Entitled Land' if st['v'].startswith('Plan') else 'the option that fits')
     loan,rec=rank_chip(c,r,w)
-    chips+= [loan,rec,{'k':'Loan amount','s':'get','v':ASK,'full':'the call must get this (and total project cost / budget)','src':''},{'k':'Timing','s':'get','v':ASK,'full':'the call must get this (when the money is needed; target close)','src':''},lender_chip(c,rows,r['fin'])]
-    if call and call[0].get('t'):
-        ct=call[0]; v='%s, %s'%(ct['n'],ct['t'])
+    chips+= [loan,rec,{'k':'Loan amount','s':'get','v':ASK,'full':'the call must get this (and total project cost / budget)','src':''},{'k':'Timing','s':'get','v':ASK,'full':'the call must get this (when the money is needed; target close)','src':''},lender_chip(c,rows,r['fin'],r['finsrc'])]
+    ROLE=re.compile(r'owner|president|ceo|chief executive|founder|principal|cfo|chief financial|\bvp\b|vice president|managing member|partner',re.I)
+    dmc=[x for x in call if ROLE.search(x.get('t') or '')]
+    if dmc:
+        ct=dmc[0]; v='%s, %s'%(ct['n'],ct['t'])
         dq=[x['n'] for x in r['contacts'] if disq(x)]
         if dq: v+='; %s marked Disqualified: do not call'%', '.join(dq)
         if r['dual']: v='Confirm on the call which company builds this; see Who to reach'
         chips.append({'k':'Decision maker','s':'part' if r['dual'] else 'have','v':v,'full':v,'src':'HubSpot contact'})
-    else: chips.append({'k':'Decision maker','s':'get','v':ASK,'full':'no senior contact with a phone on record','src':''})
+    else: chips.append({'k':'Decision maker','s':'get','v':('Ask for the owner (no decision maker on record)' if r['contacts'] else ASK),'full':'no owner or officer with a phone on record','src':''})
     for x in chips: x['fl'],x['fi']=FIELD[x['k']]
     r['chips']=chips
     # Grand Living style note: a deed of lots to another builder, from this builder's own financing_line
     m=re.search(r"(\d{4}-\d\d-\d\d) deed to ([A-Z][\w ]+?) lists ([^;(]+?) lots",c['financing_line'])
-    if m: r['flags']=["The builder's %s deed to %s lists %s lots (Elementix, decisions-loan.csv, checked 2026-11-27). Some of these lots may already be sold to another builder: confirm what is still yours to build before you pitch."%(m.group(1),m.group(2),m.group(3))]+r['flags']
+    if m: r['flags']=["The builder's %s deed to %s lists %s lots (Elementix, checked 2026-11-27). Some of these lots may already be sold to another builder: confirm what is still yours to build before you pitch."%(m.group(1),m.group(2),m.group(3))]+r['flags']
+BAN=re.compile(r'Entity found|site box|\bdeg\b|PRE-FILING|rule: 75|\bscreen\b|screen says|loan-status|\.csv|decisions-loan|unsure|callsheet|name as in Elementix|\(0\.\d+\)',re.I)
+for r in B:
+    texts=[r['fin'],r['finsrc'],r['why']]+r['flags']+[c['v']+' '+c['src']+' '+c['full'] for c in r['chips']]+list(r.get('warm',{}).values())
+    for t in texts:
+        mm=BAN.search(t)
+        if mm and not (mm.group(0).lower()=='screen' and False): print('LINT',r['hn'],mm.group(0),'|',t[:100])
 # order: Warm dialable, Warm not, Rough dialable, Rough not, Callbacks
 def rank(r):
     base={'Warm':0,'Unconfirmed':3,'Rough':5,'Callback':8}[r['b']]
@@ -201,7 +218,7 @@ css='''
 .outd>summary::-webkit-details-marker{display:none}
 details.sec>summary.h5{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;cursor:pointer}
 details.sec[open]>summary.h5{margin-bottom:3px}
-.conn{background:var(--okbg);border:2px solid var(--ok);border-radius:8px;padding:5px 10px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.conn{position:sticky;top:0;z-index:5;background:var(--okbg);border:2px solid var(--ok);border-radius:8px;padding:5px 10px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pips i.done{background:var(--ok);border-color:var(--ok)}
 .ws{grid-template-rows:auto auto minmax(0,1fr)}

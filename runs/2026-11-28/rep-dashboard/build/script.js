@@ -1,4 +1,5 @@
 const B=/*B_JSON*/;
+const TODAY='2026-11-30';
 const EMAIL1='https://claude.ai/artifact/5cTTpHWve51cP6koESj4Aq';
 const HS='https://app.hubspot.com/contacts/20687613/record/0-2/';
 const $=s=>document.querySelector(s);
@@ -28,11 +29,11 @@ function gauge(label,pct,marks,max,val,note){
 const OUT='<div class="out">'+
  gauge('Project submissions this month',null,[10],10,'Not on record in this preview','Goal: 10 a month.')+
  gauge('Capital Review, of Project submissions',77,[80],100,'<b>77%</b> (20 of 26)','Ben, Mar to Nov 2026, HubSpot. Goal: above 80%.')+
- gauge('Replied or met, of cold builders attempted',25.2,[33,40],50,'<b>25.2%</b> (100 of 397)','Ben, May 2025 to Nov 2026; team 23%, same definition. Source: runs/2026-11-27/conversion.md (HubSpot). Expected 33%, gold 40%.')+
+ gauge('Replied or met, of cold builders attempted',25.2,[33,40],50,'<b>25.2%</b> (100 of 397)','Ben, May 2025 to Nov 2026; team 23%, same definition. Source: HubSpot, conversion read of 2026-11-27. Expected 33%, gold 40%.')+
  '<div class="gate"><b>Gate for +5 Rough slots</b><br>Every call logged, 90% of plays on time, 15 business days. Not on record yet.<div class="ladder">'+'<i></i>'.repeat(15)+'</div></div></div>';
 let outOpen=false;
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('outd'))outOpen=e.target.open},true);
-const H=()=>'<div class="prev">Preview, not allocated · Ben, Monday 2026-11-30 · '+N+' builders</div><details class="outd"'+(outOpen?' open':'')+'><summary><b>Outcomes:</b> Project submissions 10 a month goal (not on record here) · Capital Review 77% (goal above 80%) · Replied or met, of cold builders attempted, 25.2% (expected 33%) · Gate for +5 slots not on record <span class="mut">(click for detail and sources)</span></summary>'+OUT+'</details>';
+const H=()=>'<div class="prev">Preview, not allocated · Ben, Monday '+TODAY+' · day counts as of that day · '+N+' builders</div><details class="outd"'+(outOpen?' open':'')+'><summary><b>Outcomes:</b> Project submissions 10 a month goal (not on record here) · Capital Review 77% (goal above 80%) · Replied or met, of cold builders attempted, 25.2% (expected 33%) · Gate for +5 slots not on record <span class="mut">(click for detail and sources)</span></summary>'+OUT+'</details>';
 function who(r){
   const cs=r.contacts;
   if(!cs.length) return '<div class="miss">Not on record (skip tracing on hold)</div>';
@@ -66,7 +67,7 @@ function subBlock(r){
    '<ol class="steps"><li>'+(r.id?'On this company in HubSpot, create a deal in the <b>Builder Deal Pipeline</b> at stage <b>New Submission</b>, and associate the contact you spoke with.':'<b>Ron adds the HubSpot company first</b>, then create the deal in the <b>Builder Deal Pipeline</b> at <b>New Submission</b>.')+'</li>'+
    '<li>Fill these on the call. Anything you cannot get yet goes in the deal note, and you set a callback date.</li>'+
    '<li>Then ask for the package: site plan or plat, unit mix, sources and uses, pro forma, draw schedule, sponsor track record.</li></ol>'+chips(r)+
-   '<div class="src">Fields and fill rates: runs/2026-11-28/rep-dashboard/submission-facts.md. Current lender has no deal field: type it in the deal note.</div></div>';
+   '<div class="src" title="Source file: runs/2026-11-28/rep-dashboard/submission-facts.md">Deal fields as filled on Avenue One deals in 2026. Current lender has no deal field: type it in the deal note.</div></div>';
 }
 function cadence(r){
   if(r.b==='Callback') return '<div class="cad">Not in the Monday order: call on the day you offered, then log it.</div>';
@@ -162,7 +163,7 @@ const handlers={};
   const I=()=>ST.pos.b;
   function row(r,idx){
     const first=r.contacts[0];
-    const mark=(ST.marks[r.k]?'<span class="tick">&#10003; '+esc(ST.marks[r.k])+'</span>':'')+(ST.opened[r.k]&&!ST.marks[r.k]?'<span class="op" title="Opened in HubSpot, not logged yet">opened</span>':'')+(r.flags.length?'<span class="fg" title="Has a Before you call note">&#9888; note</span>':'')+(r.dial?'':'<span class="nd" title="'+esc(r.nodial)+'">no phone</span>')+(r.b==='Callback'?'<span class="cbm">Dec 1 or 2</span>':'');
+    const mark=(ST.marks[r.k]?'<span class="tick">&#10003; '+esc(ST.marks[r.k])+'</span>':'')+(ST.opened[r.k]&&!ST.marks[r.k]?'<span class="op" title="Opened in HubSpot, not logged yet">opened</span>':'')+(ST.skips[r.k]&&!ST.marks[r.k]?'<span class="op">skipped: '+esc(ST.skips[r.k])+'</span>':'')+(r.flags.length?'<span class="fg" title="Has a Before you call note">&#9888; note</span>':'')+(r.dial?'':'<span class="nd" title="'+esc(r.nodial)+'">no phone</span>')+(r.b==='Callback'?'<span class="cbm">Dec 1 or 2</span>':'');
     return '<div class="row'+(idx===I()?' cur':'')+(r.dial?'':' nodialrow')+'" tabindex="0" role="button" data-i="'+idx+'"><span class="no">'+r.o+'</span><b>'+esc(nice(r.n))+'</b><span class="sub">'+esc(r.project)+'</span><span class="sub">'+(first?esc(first.n):'No contact on record')+'</span>'+(mark?'<span class="mk">'+mark+'</span>':'')+'</div>'}
   function draw(){sc(el,()=>{
     const bands=['Warm','Unconfirmed','Rough','Callback'].map(b=>'<h5 class="band">'+bandName[b]+'</h5>'+B.map((r,k)=>[r,k]).filter(x=>x[0].b===b).map(x=>row(x[0],x[1])).join('')).join('');
@@ -185,13 +186,13 @@ const handlers={};
   const I=()=>ST.pos.c;
   const pips=r=>{const step=ST.marks[r.k]?1:0;return '<div class="pips" title="The Loop: '+LOOP.map(x=>'Day '+x[0]+' '+x[1]).join(', ')+'">'+LOOP.map((x,n)=>'<i class="'+(n<step?'done':(r.dial&&n===step?'due':''))+'" title="Day '+x[0]+' '+x[1]+'"></i>').join('')+'</div>'};
   function tile(r,idx){
-    const m=(ST.marks[r.k]?'&#10003; ':'')+(ST.opened[r.k]&&!ST.marks[r.k]?'&#8226; ':'');
+    const m=(ST.marks[r.k]?'&#10003; ':'')+(ST.skips[r.k]&&!ST.marks[r.k]?'skip: ':'')+(ST.opened[r.k]&&!ST.marks[r.k]?'&#8226; ':'');
     const cls='tile'+(idx===I()?' cur':'')+(r.id?'':' nohs')+(r.dial?'':' nd')+(r.b==='Rough'?' rough':' wm');
     if(r.b==='Rough') return '<button class="'+cls+'" data-i="'+idx+'"><b>'+m+esc(nice(r.n))+'</b><span>'+esc(r.project)+(r.dial?'':' · can&#39;t dial yet')+'</span>'+pips(r)+'</button>';
     return '<button class="'+cls+'" data-i="'+idx+'"><b>'+m+esc(nice(r.n))+'</b><span>'+(r.b==='Callback'?'callback Dec 1 or 2':esc(r.project))+(r.dial?'':' · can&#39;t dial yet')+'</span></button>'}
   function draw(){sc(el,()=>{
     const part=b=>B.map((r,k)=>[r,k]).filter(x=>x[0].b===b).map(x=>tile(x[0],x[1])).join('');
-    el.innerHTML=H()+'<div class="body b-slot"><div class="pane lft" id="pl"><h5 class="band">The Rough: 15 slots</h5><div class="tiles">'+part('Rough')+'</div><div class="mut lg">Pips are the Loop: '+LOOP.map(x=>'Day '+x[0]+' '+x[1]).join(' · ')+'. Blue = due today. Dashed = can&#39;t dial yet.</div><h5 class="band">Warm (not in a Loop)</h5><div class="tiles">'+part('Warm')+'</div><h5 class="band">Not confirmed warm (automatic reply only)</h5><div class="tiles">'+part('Unconfirmed')+'</div><h5 class="band">Callbacks, Dec 1 or Dec 2</h5><div class="tiles">'+part('Callback')+'</div></div><div class="pane" id="pa">'+file(B[I()],'<button class="btn alt" id="go">Next not opened <kbd>N</kbd></button>')+'</div></div>';
+    el.innerHTML=H()+'<div class="body b-slot"><div class="pane lft" id="pl"><h5 class="band">Warm (not in a Loop)</h5><div class="tiles">'+part('Warm')+'</div><h5 class="band">Not confirmed warm (automatic reply only)</h5><div class="tiles">'+part('Unconfirmed')+'</div><h5 class="band">The Rough: 15 slots</h5><div class="tiles">'+part('Rough')+'</div><div class="mut lg">Pips are the Loop: '+LOOP.map(x=>'Day '+x[0]+' '+x[1]).join(' · ')+'. Blue = due today. Dashed = can&#39;t dial yet.</div><h5 class="band">Callbacks, Dec 1 or Dec 2</h5><div class="tiles">'+part('Callback')+'</div></div><div class="pane" id="pa">'+file(B[I()],'<button class="btn alt" id="go">Next not opened <kbd>N</kbd></button>')+'</div></div>';
     el.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{ST.pos.c=+t.dataset.i;save();draw();if(innerWidth<=900)el.querySelector('#pa').scrollIntoView()}));
     const g=el.querySelector('#go');if(g)g.addEventListener('click',next);
     const goNext=()=>{const k=nextDial(I());if(k>=0){ST.pos.c=k;save()}draw();if(innerWidth<=900)el.querySelector('#pa').scrollIntoView()};
