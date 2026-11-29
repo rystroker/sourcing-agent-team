@@ -1,11 +1,16 @@
-import json,re,collections,datetime
-import os
+# Round 5. RULE: every pre-filled fact on a card comes from ONE record of THAT builder
+# (ben-callsheet.json row, warm_last_reply.json entry, loan-status-*.csv rows with the same key),
+# carries that record's source, else the field says "Ask on the call". No matching across builders.
+import json,re,collections,os,csv
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 RD=HERE+'../'
-SP=HERE
 s=open(HERE+'frameworks.round1.html').read()
-B=json.loads(re.search(r'const B=(\[.*?\]);\nconst HS',s,re.S).group(1))
+B=json.loads(re.search(r'const B=(\[.*?\]);\nconst HS',s,re.S).group(1))   # layout base: market, why, also, last, hist, contacts
 C=json.load(open(RD+'ben-callsheet.json'))
+WL={v['plan_order']:v for k,v in json.load(open(RD+'callsheet-pulls/warm_last_reply.json')).items() if k!='_meta'}
+LS=collections.defaultdict(list)
+for f in 'abc':
+    for row in list(csv.reader(open(RD+'../loan-status-%s.csv'%f)))[1:]: LS[row[0]].append(row)
 def fmt(t):
     if re.search(r'ext|x\d',t,re.I): return t
     d=re.sub(r'\D','',t)
@@ -13,155 +18,175 @@ def fmt(t):
     return '(%s) %s-%s'%(d[:3],d[3:6],d[6:]) if len(d)==10 else t
 LC={'2 - Sales Ready':'Sales Ready (in conversation)','3 - Working':'Working (we have reached out; not marked Engaged)','4 - Engaged':'Engaged (they replied, called or met)','6 - Customer':'Customer (has funded with us)'}
 FIELD={'Project & location':('Project name, street, city, state','dealname, street, city, state'),
- 'Lots':('Number of units','number_of_units'),'Site stage':('Collateral type','collateral_type'),
+ 'Lots':('Number of units','number_of_units'),'Site stage':('Collateral type (Finished Lots, Entitled Land or Finished Homes)','collateral_type'),
  'Decision maker':('Associated contact','associated contact'),'Loan type':('Product name','product_name'),
  'Recourse':('Recourse','recourse'),'Loan amount':('Requested loan amount','requested_loan_amount'),
  'Timing':('Requested close date','requested_close_date'),'Current lender':('Deal note (no field)','notes only')}
 ORDER=['Project & location','Lots','Site stage','Loan type','Recourse','Loan amount','Timing','Current lender','Decision maker']
+ASK='Ask on the call'
+REASON={'Wake':'Wake County has no mortgage records','no stage date':'the sheet has no filing date for this project','tier 4':'it has not been screened yet'}
+PROD=re.compile(r'(AD&C|A&D|construction loans?|vertical(?: townhomes?)?|bridge|lot loans?|land[- ]bank\w*(?: facility)?)',re.I)
+def sfchip(k,sfv):
+    st={'have':'have','partial':'part'}.get(sfv['status'],'get')
+    return {'k':k,'s':st,'v':sfv['value'] if st!='get' else ASK,'full':sfv['value'],'src':sfv.get('source') or ''}
+def records(c,w):
+    """builder-side records of THIS builder: (text, source)"""
+    out=[]
+    sf=c['submission_facts']['loan_type_and_structure']
+    if sf['status']!='the call must get this' and sf.get('source'): out.append((sf['value'],sf['source']))
+    if w:
+        lr=w['last_reply']
+        if not lr['auto_reply']: out.append((lr['gist'],lr['source']))
+        for e in lr.get('earlier',[]): 
+            if not e['auto_reply']: out.append((e['gist'],e['source']))
+    return out
+def loan_rows(c):
+    rows=[r for r in LS.get(c['key'],[]) if r[15].lower().startswith('yes')]
+    g=collections.OrderedDict()
+    for r in rows:
+        lender=r[5].split(' (')[0]; done=r[9].lower().startswith('satisf')
+        g.setdefault((lender,done,r[13]),[]).append(r)
+    return g
+def money(x):
+    try: return '${:,.0f}'.format(float(x))
+    except: return x
+def fin_for(c,rows):
+    fl=c['financing_line']
+    m=re.match(r'not on record \(loan screen not run: (.*)\)$',fl)
+    key=m.group(1) if m else None
+    if not key and fl.split(';')[0].find('not screened')>=0: key='no stage date'
+    if key:
+        why=[v for k,v in REASON.items() if k in key][0]
+        return 'Financing: not checked. '+why[0].upper()+why[1:]+'. Ask who finances it.', 'Source: callsheet financing_line (loan screen not run)'
+    txt=re.sub(r'screen says \w+ \(\d\.\d+\): ','',fl)
+    txt=re.sub(r'; the project already has a lender( and homes are closing)?','',txt)
+    txt=re.sub(r';?\s*other projects?[^;]*?(?:keep|drop|unsure) \(\d\.\d+\)','',txt)
+    assert not re.search(r'\(\d\.\d+\)',txt),txt
+    i=txt.rfind('(Elementix'); src='Elementix'
+    if i>0: src=txt[i+1:].rstrip(')').strip(); txt=txt[:i].strip()
+    if rows:
+        parts=[]
+        for (lender,done,lt),rs in rows.items():
+            amts=[float(r[4]) for r in rs if r[4].replace('.','').isdigit()]
+            amt=(money(amts[0])+' each') if len(set(amts))==1 and len(amts)>1 else money(sum(amts))
+            dates=sorted(r[3] for r in rs)
+            lots=(' (lots: '+rs[0][17]+')') if len(rs)==1 and rs[0][17] else ''
+            parts.append('%d loan%s from %s, %s, recorded %s, type %s, %s%s'%(len(rs),'' if len(rs)==1 else 's',lender+(' (name as in Elementix)' if lender.isupper() else ''),amt,dates[0] if len(dates)==1 else dates[0]+' to '+dates[-1],lt or 'not on record','satisfied' if done else 'open or unknown (no satisfaction on record)',lots))
+        bl=''
+        i=txt.find('bank line: ')
+        if i>=0:
+            seg=txt[i+11:]
+            j=seg.find('(Elementix'); seg=seg[:j] if j>=0 else seg
+            seg=seg.strip()
+            while seg.count('(')>seg.count(')'): seg=seg[:seg.rfind('(')].rstrip()
+            if seg and not any(l[0] in seg for l in rows): bl=seg
+        out='Recorded on this project (Elementix loan-status): '+'; '.join(parts)+'.'+((' Talking point, a bank line elsewhere (not on this project): '+bl+'.') if bl else '')
+        return out,'Source: Elementix loan-status, checked 2026-11-28'
+    return txt,'Source: '+src
+def lender_chip(c,rows,fin):
+    parts=[];srcs=[]
+    lm=c['lender_mentions_hubspot']
+    if isinstance(lm,list):
+        for x in lm: parts.append('Told us: '+x['text']); srcs.append(x['source'])
+    op=[(l,t) for (l,d,t) in rows if not d]; pa=[l for (l,d,t) in rows if d]
+    nm=lambda l:l+(' (name as in Elementix)' if l.isupper() else '')
+    if op:
+        parts.append('Recorded on this project: '+', '.join(dict.fromkeys(nm(l) for l,t in op))+' (type '+', '.join(dict.fromkeys(t or 'not on record' for l,t in op))+')'); srcs.append('Elementix loan-status')
+    if pa: parts.append('Past lender '+', '.join(dict.fromkeys(nm(l) for l in pa))+' (loans satisfied)'); srcs.append('Elementix loan-status')
+    if not parts and c['submission_facts']['current_lender']['status']=='partial' and not fin.startswith('Financing: not checked'):
+        first=fin.split(';')[0].split('. ')[0]
+        if len(first)>150: first=first[:150].rsplit(' ',1)[0]+' ...'
+        parts.append('See Financing on record: '+first); srcs.append('Elementix, callsheet financing_line')
+    if not parts: return {'k':'Current lender','s':'get','v':ASK,'full':'','src':''}
+    v=' · '.join(parts)+'; confirm'
+    srcs=list(dict.fromkeys(srcs))
+    return {'k':'Current lender','s':'part','v':v,'full':v,'src':'; '.join(srcs)}
+def rank_chip(c,r,w):
+    recs=records(c,w); loan={'k':'Loan type','s':'get','v':ASK,'full':'the call must get this','src':''}; rec={'k':'Recourse','s':'get','v':ASK,'full':'the call must get this','src':''}
+    for t,src in recs:
+        m=PROD.findall(t)
+        if m and loan['s']=='get':
+            v='Mentioned in a record: '+', '.join(dict.fromkeys(m))+'; confirm'; loan.update(s='part',v=v,full=t,src=src)
+        if re.search(r'non-?recourse',t,re.I) and rec['s']=='get' and src!=(c['submission_facts']['loan_type_and_structure'].get('source') and None):
+            rec.update(s='part',v='Non-recourse mentioned in a record; confirm for this project',full=t,src=src)
+    return loan,rec
+
+base_flags_cb=[]
 for r in B:
-    c=C[r['o']-1]; assert int(c['order'])==r['o']
-    r['k']=r['n']
+    c=C[r['o']-1]; assert int(c['order'])==r['o']; r['k']=r['n']
+    w=WL.get(r['o']); sf=c['submission_facts']
+    # contacts: this builder's own list, best first (Disqualified last, no phone after phone)
     for ct in r['contacts']:
         for p in ct['ph']:
             m=re.search(r'ext\.?\s*(\d+)',p['t'],re.I)
             if m: p['h']=p['h']+';ext='+m.group(1)
             p['t']=fmt(p['t'])
         ct['phraw']=fmt(ct['phraw'])
-    call=[ct for ct in r['contacts'] if ct['ph'] and not any('Disqualified' in f for f in ct['fl'])]
-    r['dial']=bool(call)
-    r['nodial']='' if call else ('no contact on record' if not r['contacts'] else 'no phone on record')
-    r['dayn']=1
-    # callbacks
+    disq=lambda ct:any('Disqualified' in f for f in ct['fl'])
+    r['contacts']=sorted(r['contacts'],key=lambda ct:(disq(ct),not ct['ph']))
+    note=None
+    if w:
+        note=w['last_reply'].get('note_for_call','')
+        mm=re.search(r'(\S+@\S+) is dead',note or '')
+        if mm:
+            for ct in r['contacts']:
+                if ct['em']==mm.group(1): ct['em']=''
+    call=[ct for ct in r['contacts'] if ct['ph'] and not disq(ct)]
+    r['dial']=bool(call); r['nodial']='' if call else ('no contact on record' if not r['contacts'] else 'no phone on record'); r['dayn']=1
+    r['dual']=any('identity unresolved' in f for f in c['flags'])
+    # flags: callsheet flags as they are; callbacks to their own banner
     r['cb']=None
     for f in list(r['flags']):
-        if 'Dec 1' in f:
-            r['cb']=f; r['flags'].remove(f); r['b']='Callback'
-    # warm why
+        if 'Dec 1' in f: r['cb']=f; r['flags'].remove(f); r['b']='Callback'
+    r['flags']=[f.replace('Confirm before you call.','Confirm which company on the call.') for f in r['flags']]
+    r['check']=any(('agree who calls' in f.lower()) or ('identity unresolved' in f.lower()) or ('unconfirmed' in f.lower()) for f in r['flags']+c['flags'])
+    # warm why: THIS builder's warm_last_reply entry only
     if r['b']!='Rough':
-        lc=c['last_contact'].split(' (')[0]
         pp=c['past_projects']; n=pp.get('count',0)
+        deals='Past deals with us: none on record'
         if n:
-            st=collections.Counter(x['stage'] for x in pp['recent'])
-            deals='Past deals with us: %d (%s)'%(n,', '.join('%d %s'%(v,k) for k,v in st.items()))
-        else: deals='Past deals with us: none on record'
-        ln=c['last_note'] if isinstance(c['last_note'],dict) else None
-        said='what was said: not on record'
-        if ln and ln['date'][:10]==lc and ln['type']=='meeting' and 'no notes' in ln['gist'].lower() and 'Nov 5' not in ln['gist']: said='what was said: not on record (meeting logged, no notes)'
-        elif ln and ln['date'][:10]==lc and ln['type']=='meeting': said='what was said: '+ln['gist']
-        if r['hn']=='Riverway Homes': said='what was said: the CEO asked for our terms (HubSpot email 121991314522)'
-        r['warm']={'said':said,'last':'Last reply or meeting: '+lc+' (HubSpot does not say which)','lc':'Lifecycle: '+LC.get(c['hubspot_lifecycle'],c['hubspot_lifecycle']),'deals':deals,'src':'HubSpot company, contacts and deals'}
-    d={x['k']:x for x in r['chips']}
-    # decision maker
-    dm=d['Decision maker']
-    disq=[ct['n'] for ct in r['contacts'] if any('Disqualified' in f for f in ct['fl'])]
-    if dm['s']=='have' or (dm['s']!='have' and False):
-        if call and call[0].get('t'):
-            ct=call[0]; v='%s, %s'%(ct['n'],ct['t'])
-            if disq: v+='; %s marked Disqualified: do not call'%(', '.join(disq))
-            dm['v']=v; dm['full']=v+', '+ct['ph'][0]['t']; dm['src']='HubSpot contact'
-        else: dm['s']='get'; dm['v']='Get on this call: who decides on financing'
-    if disq and dm['s']=='have' and any(dm['v'].startswith(n) for n in disq): raise SystemExit('dm still disq '+r['hn'])
-    # recourse chip
-    txt=(r['fin']+' '+r['last'].get('gist','')).lower()
-    if 'non-recourse' in txt:
-        r['chips'].append({'k':'Recourse','s':'part','v':'Non-recourse required (their words, Nov 5 meeting); confirm for this project','full':'Non-recourse required per HubSpot meeting notes 2026-11-05; confirm for this project','src':'HubSpot meeting notes 2026-11-05'})
-    else:
-        r['chips'].append({'k':'Recourse','s':'get','v':'Get on this call','full':'the call must get this (recourse or non-recourse)','src':''})
-    # lender chip
-    cl=d['Current lender']
-    if cl['s']=='have':
-        cl['s']='part'; cl['v']=cl['v']+' (builder said; no loan on this project on record, confirm)'
-    r['chips'].sort(key=lambda x:ORDER.index(x['k']))
-    for x in r['chips']: x['fl'],x['fi']=FIELD[x['k']]
-# Garman: one lender per loan, accurate
-g=B[0]; assert g['hn']=='Garman Homes'
-gd={x['k']:x for x in g['chips']}['Current lender']
-gd['s']='part'
-gd['v']='First National Bank in Pinckneyville: one $20M loan on 3 of the 30 lots, recorded 2026-07-21, type unsure. A different bank, First National Bank (PA), has a $20M line elsewhere (talking point).'
-gd['full']=gd['v']; gd['src']='Elementix, checked 2026-11-28 (loan-status-c.csv; decisions-loan-v2c.csv)'
-g['fin']=('One recorded loan on the site street: First National Bank in Pinckneyville, $20,000,000 on 3 of the 30 lots (1102, 1105, 1106 Pinhook Ln), recorded 2026-07-21 with the land purchase. Type unsure (land, lot or A&D loan, a facility, or a data error). '
- 'The screen alone said drop (0.95), but under "construction loans only" the project stays: open construction loans cover 3 of 30 lots, well under three quarters. '
- 'Separate bank line, talking point only: First National Bank (PA), $20M recorded in Wake 2026-08-18 and Forsyth 2026-09-15 to 2026-10-27; what it measures is not confirmed.')
-g['finsrc']='Elementix, checked 2026-11-28 (loan-status-c.csv, decisions-loan-v2c.csv)'
-# Four Corners
-fc=[r for r in B if r['hn'].startswith('FOUR CORNERS')][0]
-fcd={x['k']:x for x in fc['chips']}['Current lender']
-assert fcd['s']=='part' and 'no loan' in fcd['v']
-# ---- round 3 card fixes ----
-def chipof(r,k): return {x['k']:x for x in r['chips']}[k]
-for r in B:
-    st=chipof(r,'Site stage'); m=re.search(r'\((\d+) days\)',st['full']); tail=st['full'].split(';',1)[1].strip() if ';' in st['full'] else ''
-    st['full']=st['v']+(' (%s days ago)'%m.group(1) if m else '')+('; '+tail if tail else '')
-    if st['v'].startswith('Plat recorded'): st['v']+='; pick Finished Lots'
-    elif st['v'].startswith('Plan filed'): st['v']+='; pick Entitled Land'
-    else: st['v']+='; pick the option that fits'
-    st['fl']='Collateral type (Finished Lots, Entitled Land or Finished Homes)'
-by={r['hn']:r for r in B}
-g=by['Garman Homes']
-g['fin']=('One recorded loan on the site street: First National Bank in Pinckneyville, $20,000,000 on 3 of the 30 lots (1102, 1105, 1106 Pinhook Ln), recorded 2026-07-21 with the land purchase. '
- 'Its type is not on record (it could be a land, lot or A&D loan, a facility, or a data error), so it is not counted as a construction loan. No open construction loan is confirmed on any of the 30 lots, so the project stays on the list. '
- 'Separate bank line, talking point only: First National Bank (PA), $20M recorded in Wake 2026-08-18 and Forsyth 2026-09-15 to 2026-10-27; what it measures is not confirmed.')
-chipof(g,'Current lender')['v']='First National Bank in Pinckneyville: one $20M loan on 3 of the 30 lots, recorded 2026-07-21, type not on record. First National Bank (PA) is a different bank with a $20M line elsewhere (talking point).'
-mk=by['MCKEE HOMES LLC']
-mk['fin']="Bank loans on the project's own lots since filing: Regions Bank $20M master facility (recorded 2026-04-22 and 2026-07-30, each against a single lot) and First National Bank $4M recorded 2026-06-30 against one confirmed address (52 Watauga Way; an earlier screen read 5 lots, not confirmed). Homes are closing. Talking point: the Regions line."
-sw=[r for r in B if r['project'].startswith('Suwanee')][0]
-sw['fin']='A $2.1M 36-month loan recorded 2026-02-28 sits on 17 Sky Ln lots; Elementix names its lender only "SUWANEE LENDER". Per-lot HomeTrust Bank loans of about $1.1M each on sold homes are satisfied (past lender).'
-c=chipof(sw,'Current lender'); c['s']='part'; c['v']='Past lender HomeTrust Bank (loans satisfied). The open $2.1M loan on 17 lots has no named lender in Elementix.'; c['full']=c['v']; c['src']='Elementix loan-status-b.csv, checked 2026-11-28'
-gp=by['Gracepoint Homes']
-c=chipof(gp,'Current lender'); c['s']='part'; c['v']='A builder loan on the site street, recorded 2026-10-07; lender not named. (Frost Bank $6M in Montgomery, 2026-07-29, is a talking point.)'; c['full']=c['v']; c['src']='Elementix, checked 2026-11-27 (decisions-loan.csv)'
-cl=by['Classica Homes']
-cl['warm']['last']="Not confirmed warm: the only reply on record (2026-09-14) is an automatic reply to Ben's mass email"
-cl['warm']['said']='what was said: nothing'
-cl['warm']['lc']='Listed because it has a project worth calling about on record'
-cl['warm']['deals']='Past deals with us: none on record'
-car=by['Caruso Homes']
-car['flags']=['Check first: has Mike Lipman heard back from CFO Mitchell Gordon on the BTR project (his email 2026-10-19, in HubSpot)? The company owner is Ben. If Mike has a live thread, leave this call to him; if not, call.']
-cla=[r for r in B if r['n']=='Clarity Homes'][0]
-cla['flags']=['Check first: which company builds Audubon Creekside North? HubSpot has Value Builders (Midlothian TX, the company on this card) and a separate Clarity Homes (Fort Worth, company 30644139795); the county record names Anglia Homes. Open both in HubSpot and call only once you know whom to ask for.']
-for r in (car,cla): r['check']=True
-
-for r_ in (g,mk):
-    chipof(r_,'Current lender')['full']=r_['fin']
-
-# ---- round 4: what was said (callsheet-pulls/warm_last_reply.json) ----
-WL=json.load(open(RD+'callsheet-pulls/warm_last_reply.json'))
-byo={v['plan_order']:v for k,v in WL.items() if k!='_meta'}
-TOP={2:None,6:None}
-FLAG4={
- 15:"Asked for structure and terms on 2026-11-23. Have the structure ready for the Dec 1 or Dec 2 call.",
- 2:"He asked for pricing on three structures (vertical townhome loan, A&D on own lots, A&D delivering lots to D.R. Horton) and it never closed. Answer it on this call.",
- 6:"The CEO asked how Avenue One structures spec and vertical deals; no answer on record (later calls are voicemails). Answer it on this call: lead with spec and vertical structure.",
- 8:"The CFO's offer of a call on a BTR project was addressed to Mike Lipman, not Ben. Settle who calls.",
- 3:"Active borrower: the Werner loan closed 2026-10-14 through Center Street. Non-recourse is a must. On 2026-11-05 they asked for equity or pre-sale partners, not a construction loan; Ben owed an intro to Ryan.",
- 10:"Needs a second lender for two luxury condo projects (2129 Queens Rd W, about $29M; Laurel at Eastover; meeting 2026-06-23, HubSpot email 111589186066). Quiet since 2026-07-01, when he promised project info.",
- 9:"Brookline owed us a project to price (their action item, Sep 2025); nothing later from them is on record.",
- 5:"Ask Ben what was said on the 2026-09-17 call; it is not logged. The last stated need on record is from 2025 (takedowns, bank covenants).",
-}
-SALES={1:"Past talks were about home sales, not lending (they said not interested in that).",4:"Past talks were about home sales, not lending.",11:"Past talks were about home sales, not lending.",12:"Past talks were about home sales (a BTR sale to a third party), not lending.",7:"Past talks were about home sales or a \"will review\", not lending; no financing need has been stated.",16:"Past talks were about equity in MTY, not lending."}
-for r in B:
-    if r['b']=='Rough': continue
-    w=WL[[k for k,v in WL.items() if k!='_meta' and v['plan_order']==r['o']][0]]; lr=w['last_reply']; who=lr['from']['name']+(' ('+lr['from']['title']+')' if lr['from'].get('title') else '')
-    if lr['auto_reply']:
-        r['warm']['last']='Not confirmed warm: only an automatic reply (%s)'%lr['date']
-        r['warm']['said']=lr['gist']
-    else:
-        r['warm']['last']='Last real reply %s from %s'%(lr['date'],who)
-        r['warm']['said']=lr['gist']
-        if w['last_contact_on_sheet']!=lr['date']: r['warm']['said']+=' (The record on %s has no notes.)'%w['last_contact_on_sheet']
-    r['warm']['src']=lr['source']+'; HubSpot company, contacts and deals'
-    top=[]
-    o=r['o']
-    if o in FLAG4: top.append(FLAG4[o])
-    elif o in SALES: top.append(SALES[o])
-    if o in (13,14): top.append("Auto-reply only: treat as not yet engaged. Not confirmed warm: only an automatic reply.")
-    r['flags']=top+r['flags']
-pt=[r for r in B if r['o']==14][0]
-pt['contacts'][1]['em']=''
-pt['warm']['src']+='. Removed shinton@peachtreeres.com (Sammy Hinton): the 2025-07-14 reply said that address no longer exists.'
-
+            st=collections.Counter(x['stage'] for x in pp['recent']); deals='Past deals with us: %d (%s)'%(n,', '.join('%d %s'%(v,k) for k,v in st.items()))
+        lr=w['last_reply']; who=lr['from']['name']+(' ('+lr['from']['title']+')' if lr['from'].get('title') else '')
+        if lr['auto_reply']:
+            last='Not confirmed warm: only an automatic reply (%s)'%lr['date']; r['b']='Unconfirmed'
+        else: last='Last real reply %s from %s'%(lr['date'],who)
+        said=lr['gist']
+        if not lr['auto_reply'] and w['last_contact_on_sheet']!=lr['date']: said+=' (The record on %s has no notes.)'%w['last_contact_on_sheet']
+        for e in lr.get('earlier',[]): said+=' Earlier, %s from %s: %s (%s)'%(e['date'],e['from']['name']+(', '+e['from']['title'] if e['from'].get('title') else ''),e['gist'],e['source'])
+        r['warm']={'last':last,'said':said,'lc':'Lifecycle: '+LC.get(c['hubspot_lifecycle'],c['hubspot_lifecycle']),'deals':deals,'src':lr['source']+'; HubSpot company, contacts and deals'}
+        if r['b']=='Unconfirmed': r['warm']['lc']='Listed because it has a project worth calling about on record'
+        if note and not (r['o'] in (13,)):
+            note=note.replace('Ask Ben what was said on 2026-09-17; it is not logged.','Meeting 2026-09-17: no notes logged.')
+            r['flags']=[note]+r['flags']
+        if mm: r['warm']['src']+='. Removed %s: the reply said that address no longer exists.'%mm.group(1)
+    if r['b']=='Unconfirmed' and w['last_reply'].get('note_for_call') and r['o']==13: r['flags']=[w['last_reply']['note_for_call']]+r['flags']
+    # facts: financing, then the submission chips
+    rows=loan_rows(c)
+    r['fin'],fs=fin_for(c,rows); r['finsrc']=fs.replace('Source: ','')
+    d={x['k']:x for x in r['chips']}   # layout base for project, lots, site stage (derived from the same callsheet submission_facts)
+    chips=[d['Project & location'],d['Lots'],d['Site stage']]
+    for x in chips:
+        if x['s']=='get': x['v']=ASK
+    st=d['Site stage']; mdays=re.search(r'\((\d+) days\)',st['full']); tail=st['full'].split(';',1)[1].strip() if ';' in st['full'] else ''
+    st['full']=st['v']+(' (%s days ago)'%mdays.group(1) if mdays else '')+('; '+tail if tail else '')
+    st['v']+='; pick '+('Finished Lots' if st['v'].startswith('Plat') else 'Entitled Land' if st['v'].startswith('Plan') else 'the option that fits')
+    loan,rec=rank_chip(c,r,w)
+    chips+= [loan,rec,{'k':'Loan amount','s':'get','v':ASK,'full':'the call must get this (and total project cost / budget)','src':''},{'k':'Timing','s':'get','v':ASK,'full':'the call must get this (when the money is needed; target close)','src':''},lender_chip(c,rows,r['fin'])]
+    if call and call[0].get('t'):
+        ct=call[0]; v='%s, %s'%(ct['n'],ct['t'])
+        dq=[x['n'] for x in r['contacts'] if disq(x)]
+        if dq: v+='; %s marked Disqualified: do not call'%', '.join(dq)
+        if r['dual']: v='Confirm on the call which company builds this; see Who to reach'
+        chips.append({'k':'Decision maker','s':'part' if r['dual'] else 'have','v':v,'full':v,'src':'HubSpot contact'})
+    else: chips.append({'k':'Decision maker','s':'get','v':ASK,'full':'no senior contact with a phone on record','src':''})
+    for x in chips: x['fl'],x['fi']=FIELD[x['k']]
+    r['chips']=chips
+    # Grand Living style note: a deed of lots to another builder, from this builder's own financing_line
+    m=re.search(r"(\d{4}-\d\d-\d\d) deed to ([A-Z][\w ]+?) lists ([^;(]+?) lots",c['financing_line'])
+    if m: r['flags']=["The builder's %s deed to %s lists %s lots (Elementix, decisions-loan.csv, checked 2026-11-27). Some of these lots may already be sold to another builder: confirm what is still yours to build before you pitch."%(m.group(1),m.group(2),m.group(3))]+r['flags']
 # order: Warm dialable, Warm not, Rough dialable, Rough not, Callbacks
 def rank(r):
-    base={'Warm':0,'Rough':3,'Callback':6}[r['b']]
+    base={'Warm':0,'Unconfirmed':3,'Rough':5,'Callback':8}[r['b']]
     if r['b']=='Callback': return base
     return base+(0 if r['dial'] and not r.get('check') else 1 if r['dial'] else 2)
 B=sorted(B,key=lambda r:(rank(r),r['o']))
@@ -171,6 +196,15 @@ js=open(HERE+'script.js').read().replace('/*B_JSON*/',json.dumps(B,ensure_ascii=
 a=s.index('<script>'); z=s.index('</script>')
 s=s[:a]+'<script>\n'+js+s[z:]
 css='''
+.outd{border-bottom:1px solid var(--line)}
+.outd>summary{cursor:pointer;font-size:12px;padding:4px 14px;list-style:none}
+.outd>summary::-webkit-details-marker{display:none}
+details.sec>summary.h5{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;cursor:pointer}
+details.sec[open]>summary.h5{margin-bottom:3px}
+.conn{background:var(--okbg);border:2px solid var(--ok);border-radius:8px;padding:5px 10px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pips i.done{background:var(--ok);border-color:var(--ok)}
+.ws{grid-template-rows:auto auto minmax(0,1fr)}
 /* round 2 */
 .chip{cursor:help}
 .chip span{display:block;-webkit-line-clamp:unset;overflow:visible}
@@ -221,6 +255,8 @@ css='''
 '''
 s=s.replace('</style></head>',css+'</style></head>',1)
 rep=[
+('<kbd>Enter</kbd> opens HubSpot.','<kbd>O</kbd> opens HubSpot; Enter works on whatever is focused.'),
+('<tr><td>Seasoned rep</td><td>Flag: cannot pick a different builder first.</td></tr>','<tr><td>Seasoned rep</td><td>Flag: picks another builder only from the next five.</td></tr>'),
 ('Warm builders and your Rough\'s 15 slots as tiles, with the six Loop steps as pips. Select a tile, its project file opens beside it.','Your Rough\'s 15 slots as tiles with the Loop pips, then Warm tiles (no pips, not in a Loop). Select a tile, its project file opens beside it.'),
 ('Put this page beside HubSpot; records open in a new tab. Keys <kbd>1</kbd> to <kbd>4</kbd> switch tabs.','Put this page beside HubSpot; every record opens in the same one HubSpot tab. Progress is remembered in this browser. Keys <kbd>1</kbd> to <kbd>4</kbd> switch tabs.'),
 ('Data is Ben\'s real Monday plan (32 builders: 17 Warm, then 15 Rough), embedded, preview, not allocated.','Data is Ben\'s real Monday plan (32 builders: 15 Warm, 15 Rough, 2 callbacks), embedded, preview, not allocated. Builders you can dial come first in each group.'),

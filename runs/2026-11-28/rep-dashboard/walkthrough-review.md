@@ -254,3 +254,59 @@ Must-fix 1, 2, 3, 6, 7, 9 and 10, and Slot Board (a) and (b). Minor:
 - **Day Sheet, narrowly.** It shows the whole Monday (Warm, Rough, callbacks, can't-dial and note markers) beside the full project file, and now advances after a log. Once must-fixes 1 to 10 are done, it is the one Ben can plan and run his day from beside HubSpot.
 - **Next Up is level on behaviour and better on a phone.** Skip with a reason, Back, the clickable Up next list and the saved place make the tunnel safe. Use it as the phone view, or as a focus mode inside the Day Sheet.
 - **Slot Board is third.** Its pips do not yet track steps, its "next" goes against the warm-first rule, and its narrow pane pushes the submission block, the part that turns a call into a Project submission, furthest out of sight.
+
+## Fixes, round 5 (UX Lead, 2026-11-29; self-check, still "Draft, not yet reviewed")
+
+Root cause fixed. `build/build.py` no longer matches keywords across builders or carries hand-written facts. Every pre-filled field now comes from one record of that builder: its `ben-callsheet.json` row, its `warm_last_reply.json` entry, or its `loan-status-*.csv` rows (same key), with that record's source, else "Ask on the call". Loan type and recourse are read only from that builder's own records (a builder-side reply or the callsheet's own loan-type note); they say "mentioned in a record; confirm", not "their words". Loan screen not run now reads "Financing: not checked" plus the reason (Wake County has no mortgage records / no filing date on the sheet / not screened yet). Checked at 1440x900 and 390px; no page errors, no overflow.
+
+| # | Item | Result |
+|---|---|---|
+| 1 | Gracepoint recourse, audit | Fixed: Recourse is "Ask on the call". Audit list below. |
+| 2 | Brookline | Fixed: leads with Magda Esola (VP of Sales); Andi Bliss (Disqualified) is not first and not called. |
+| 3 | McKinley | Fixed: Why warm adds the CFO's 2025-08-11 email about the land-banking facility (HubSpot email 85528952442); Loan type says land-banking facility; the "home sales, not lending" line is gone (the note says the last lending topic is the land-banking facility). |
+| 4 | Financing not checked | Fixed on the 12 cards. |
+| 5 | Classica, Peachtree | Fixed: own group "Not confirmed warm: only an automatic reply is on record" at the end of Warm, in all three frameworks. |
+| 6 | Grand Living | Fixed: top flag from its financing_line: the 2025-12-19 deed to Toll Southeast lists Courtney Ln, Sophie Ln and Kendall Dr lots; confirm what is still yours to build. |
+| 7 | Loan type | Fixed: only a loan type from a record, else "Ask on the call". |
+| 8 | Clarity | Fixed: both companies' contacts side by side (Leslie Bannister at clarityhomes.com, Suzette Crow at valuebuilders.com), "confirm which company on the call". |
+| 9 | Connected | Fixed: Connected stays on the builder, shows "Connected: start the Project submission", scrolls to the submission block, opens the after-call fields and shows Next. Other dispositions advance. (Applies to Next Up, Day Sheet and Slot Board.) |
+| 10 | JSJ | Fixed: "Meeting 2026-09-17: no notes logged." |
+| 11 | Slot Board | Fixed: Next goes Warm first; pips move on a logged call (Day 1 done, Day 3 due) and a log advances; the gauge strip is collapsed to one line and lower sections (If the call goes well, After the call) are collapsed, so the submission block starts about 390px down a 680px pane. |
+| also | Contacts, Skip, hints | Peachtree's dead address is derived from its own reply note; Skip no longer offers "Can't dial yet" on dialable cards; Compare and Day Sheet hint text updated. |
+
+Not done: Caruso and Clarity still sit inside Warm (after the clean cards) with their own flags; "Financing not checked" rows are in Monday's order, which the Strategist should confirm against the "loan screen not run holds a row" rule.
+
+### Audit: every pre-filled submission field that changed (round 4 to round 5)
+Project, lots and site stage chips are unchanged except the Site stage wording. Wording-only changes ("Get on this call" to "Ask on the call") are not listed. Substantive changes:
+- HOPPER COMMUNITIES, Loan type: "VP Finance Marcus Hughes asked Aug 2025 for pricing on finished lot + vertical t" (part) -> "Mentioned in a record: vertical townhomes, A&D; confirm" (part)
+- HOPPER COMMUNITIES, Recourse: "Get on this call" (get) -> "Non-recourse mentioned in a record; confirm for this project" (part)
+- Stoneworks Building Group,, Loan type: "Non-recourse is a firm requirement on all Stoneworks deals" (part) -> "Ask on the call" (get)
+- Stoneworks Building Group,, Recourse: "Non-recourse required (their words, Nov 5 meeting); confirm for this project" (part) -> "Non-recourse mentioned in a record; confirm for this project" (part)
+- Jsj Builders, Loan type: "Interest in land banking of developed lots discussed; lender minimum about $4M a" (part) -> "Mentioned in a record: land banking; confirm" (part)
+- ICG Homes, Loan type: "Get on this call" (get) -> "Mentioned in a record: vertical; confirm" (part)
+- DSLD Homes, Loan type: "Past submissions were Asset Sale deals in Louisiana (Traditions, Autumn Creek); " (part) -> "Ask on the call" (get)
+- Brookline Homes, Loan type: "In 2025 Brookline cited challenges getting development loans from existing lende" (part) -> "Ask on the call" (get)
+- Copper Builders, Loan type: "Condo projects (2129 Queens Rd, The Laurel at Eastover) discussed June 2026; det" (part) -> "Ask on the call" (get)
+- Copper Builders, Recourse: "Get on this call" (get) -> "Non-recourse mentioned in a record; confirm for this project" (part)
+- McKinley Homes, Loan type: "Get on this call" (get) -> "Mentioned in a record: land-banking facility; confirm" (part)
+- Caruso Homes, Loan type: "A BTR project was mentioned by Caruso before the Dallas IMN conference" (part) -> "Ask on the call" (get)
+- Gracepoint Homes, Recourse: "Non-recourse required (their words, Nov 5 meeting); confirm for this project" (part) -> "Ask on the call" (get)
+- Riverway Homes, Loan type: "CEO asked for our deal structure and terms by email on 2026-11-23" (part) -> "Ask on the call" (get)
+
+Current lender and Decision maker chips were regenerated for all 32 cards (same rule); the substantive ones:
+- Garman Homes, Current lender: "First National Bank in Pinckneyville: one $20M loan on 3 of the 30 lots, recorde" (part) -> "Recorded on this project: First National Bank in Pinckneyville (type unsure); confirm" (part)
+- HOPPER COMMUNITIES, Current lender: "Bank OZK, Anchor (other projects) (on record; confirm)" (part) -> "Told us: Bank OZK funds lot takedowns at North End Terraces; Anchor Loans on smaller projects (resea" (part)
+- Stoneworks Building Group,, Current lender: "Center Street (builder said; no loan on this project on record, confirm)" (part) -> "Told us: Center Street is Stoneworks' current primary lender (only group doing non-recourse for them" (part)
+- MCKEE HOMES LLC, Current lender: "Regions Bank, First National Bank (on record; confirm)" (part) -> "Recorded on this project: Regions Bank, First National Bank (type bank line or master facility); con" (part)
+- Copper Builders, Current lender: "Builders Capital (builder said; no loan on this project on record, confirm)" (part) -> "Told us: Uses Builders Capital and is one of its bigger clients; confirm" (part)
+- McKinley Homes, Current lender: "Anchor (builder said; no loan on this project on record, confirm)" (part) -> "Told us: Already connected with Anchor; confirm" (part)
+- Caruso Homes, Current lender: "George Mason Mortgage, United Bank (on record; confirm)" (part) -> "See Financing on record: Jones Crossing: Eight lot loans from George Mason Mortgage / United Bank re" (part)
+- Value Builders, Decision maker: "Leslie Bannister, Partner" (have) -> "Confirm on the call which company builds this; see Who to reach" (part)
+- FOUR CORNERS OF CHARLOTTE LLC, Current lender: "Kiavi, Anchor (builder said; no loan on this project on record, confirm)" (part) -> "Told us: Using Kiavi and Anchor; confirm" (part)
+- Gracepoint Homes, Current lender: "A builder loan on the site street, recorded 2026-10-07; lender not named. (Frost" (part) -> "See Financing on record: Kresston: A builder loan recorded 2026-10-07 on the site street (two doors " (part)
+- Precision Custom Homes, Decision maker: "No senior contact with a phone on record" (get) -> "Sarah Gardner, Creative Manager" (have)
+- Grand Living Homes, Current lender: "Builders Capital (on record; confirm)" (part) -> "See Financing on record: The Bluffs At Wesley Chapel: Two Builders Capital construction loans (2025-" (part)
+- Spencer Lane Construction, Current lender: "Self-financed (builder said; no loan on this project on record, confirm)" (part) -> "Told us: Finances everything themselves (no outside lender); confirm" (part)
+- not on record, Current lender: "Past lender HomeTrust Bank (loans satisfied). The open $2.1M loan on 17 lots has" (part) -> "Recorded on this project: SUWANEE LENDER (name as in Elementix) (type lot loan) · Past lender HomeTr" (part)
+- not on record, Current lender: "International Bank of Commerce (not placed on site) (on record; confirm)" (part) -> "See Financing on record: The Enclave At Spring Branch: A $12M International Bank of Commerce loan wa" (part)
+- MTY Builders, Current lender: "Guaranty Bank & Trust, Brick City Capital (on record; confirm)" (part) -> "See Financing on record: Scranton Estates: Guaranty Bank & Trust loan recorded 2026-09-29 against 8 " (part)
