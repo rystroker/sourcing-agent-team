@@ -1,0 +1,1 @@
+- [Unchanged snapshot days](project_unchanged_snapshot_days.md) — re-rank only while the sheet is the 24 Nov snapshot; cheap checks, known dead-end retries

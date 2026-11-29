@@ -15,3 +15,10 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - Entered Engaged: `hs_v2_date_entered_salesqualifiedlead` (the custom `engaged_date` is empty for recent builders); `sourcing_pipeline_outreach_attempted_date` looks stale (latest 2026-08-06 for Michael, 2026-11-04 for Ben) and no company had `first_contacted_date` on or after 2026-11-23.
 - Meeting outcome is blank on every row.
 - Subagent pulls: Haiku copies rows by hand; always verify saved rows == footer count (a pull came back 2 rows short on 2026-11-27).
+
+## Added 2026-11-29
+- `query_crm_data` takes the param `sql` (not `query`); `tool_guidance` takes `toolNames`. Results come back inline only (no saved file), so raw TSVs are typed by script; verify rows == footer+1.
+- Raw header names the builder expects differ from the tool's: D3 `New Submission entered`/`Capital Review entered`, D4 `Company entered Engaged`, D5/D6/G2 `week owner count`, G2d `day owner count`; rewrite line 3 of those files after saving.
+- Pre-window sets (B2, B3, B5) are identical while WSTART is unchanged: re-query with `GROUP BY ... LIMIT 1` to read the footer total, compare to the old footer, and copy the old files. Ben's B2/B5 need V2/V5 re-run for the current candidate ids.
+- Engagement raw: only add a new RW/MW chunk (last run date to run date+1); EM.csv for the current month via `LIMIT 1` footer totals.
+- `callback_date` / `call_outcome` do not exist on COMPANY (HubSpot suggests `latest_call_outcome`, `hs_last_logged_call_date`): CB1 saved as `# error`.

@@ -1,0 +1,7 @@
+kind,key,choice,p_choice,jev_confidence,gated,mode,act,threshold,cached,dry_run,model,input_tokens,agent,evidence
+hook_choice,S-37097-00097|Windstone Crossing Inc|hook,none,0.64,0.46,escalate,shadow,False,0.9,False,False,jev-1.14.0,497,outreach-prep,Jev jev-1.14.0: none at p=0.64 (threshold 0.9) [shadow: not acted on]
+hubspot_match,S-37097-00097|Windstone Crossing Inc|28698614529,unsure,0.42,0.13,escalate,live,False,0.8,True,False,jev-1.14.0,535,builder-prioritization,Jev jev-1.14.0: unsure at p=0.42 (threshold 0.8)
+hubspot_match,S-37179-00034|Victory Builders of America|26963481626,no_match,0.72,0.58,escalate,live,False,0.8,True,False,jev-1.14.0,551,builder-prioritization,Jev jev-1.14.0: no_match at p=0.72 (threshold 0.8)
+refute,"F|reused-2026-11-27-strategy|Tolithia Kornweibel (CRO, Gusto) with Ja",refuted,0.62,0.43,escalate,shadow,False,0.7,False,False,jev-1.14.0,632,gtm-strategist,Jev jev-1.14.0: refuted at p=0.62 (threshold 0.7) [shadow: not acted on]
+refute,"F|reused-2026-11-27-haiku-A|Prospeo, SDR metrics page (unsourced ven",refuted,0.99,0.98,auto,shadow,False,0.7,False,False,jev-1.14.0,615,gtm-strategist,Jev jev-1.14.0: refuted at p=0.99 (threshold 0.7) [shadow: not acted on]
+refute,F|reused-2026-11-27-haiku-A|Apollo insights citing MarketBetter 2026,supported,0.47,0.2,escalate,shadow,False,0.7,False,False,jev-1.14.0,674,gtm-strategist,Jev jev-1.14.0: supported at p=0.47 (threshold 0.7) [shadow: not acted on]

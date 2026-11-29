@@ -1,0 +1,6 @@
+# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' ORDER BY hs_timestamp DESC LIMIT 3
+# footer: Showing 3 of 1333 total results.
+Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
+LND Homes	118556766503	2026-10-14	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+KDM Development	118571023758	2026-10-14	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+Value Build Homes	116191131156	2026-09-01	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0

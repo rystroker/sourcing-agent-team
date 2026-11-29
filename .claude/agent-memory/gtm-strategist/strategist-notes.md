@@ -41,3 +41,8 @@ Reading the last replies of Ben's 17 Warm builders (HubSpot, read-only): only 15
 
 ## 2026-11-29 · I presented a known finding as new, and the panel never saw it
 Ryan asked why the expert panel missed that a builder loan records when the builder takes title to the lot. It was not missed by research: `research/stage-timing/findings.md` (2026-11-27) opens with exactly that, tested on 733 loans. I did not read our own research before running the panel today, the finding was never written into `expert-panel.md`, and the stage rule kept only a compressed number ("loan 3-7 months after the plat") without its cause (who owns the lots). I also overstated the gap: the same research says 72 of 103 2024 Mecklenburg plats were recorded by the builder itself, where the plat date is the right clock; the takedown date matters for the 31 of 103 recorded by a developer.
+## 2026-11-29 (Sunday unattended run)
+- Dashboard row F added: loop size 15 per rep rolling (Ryan's 2026-11-28 number), awaiting Ryan's tick; 15 slots = 21 new builders a month per rep = 1.4 Project submissions at 6.7 per 100; 107 slots needed for 10; +5 growth takes about 13 months (IMP-009). Split test about 11 months at 21 a month x 2 reps.
+- Cleanup not finished: Homebuilder-tagged owned Ben 746, Michael 753, Hubler 346 (live 2026-11-29); Ron's 1,284 clears pending. Open question: does that file cover the whole cleanup-v2 return list (1,924)?
+- Robuck Homes: HubSpot record is Raleigh NC, Call List project is Houston; same company not confirmed. Do not call it warm until Keenan confirms the filer.
+- strategist_dryrun.py defaults to Houston,Charlotte; pass all five markets or Austin and Raleigh rows read "not on list".

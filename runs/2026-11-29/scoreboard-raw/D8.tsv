@@ -1,0 +1,21 @@
+# query: SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1158225589, COMPANY.name FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 >= '2026-10-01'
+# footer: Showing 18 of 18 total results.
+Deal Name [dealname]	Deal Stage [dealstage]	Company name [name]	Deal [hs_object_id]	Deal owner [hubspot_owner_id]	Date entered "LOI Issued (Builder Deal Pipeline)" [hs_v2_date_entered_1158225589]
+Alpa_6249PipingRock_HOU	Lost/Dead (1158225664)	Alpa Investments	65571970954	Christopher Hubler (488628763)	2026-10-07
+Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	Anchor Loans	65162429248	Michael Lipman (81820750)	2026-11-04
+Newcastle Homes_Borrowing Base_BHM	Document Gathering (1158225591)	Anchor Loans	64175470403	Ben Conte (404745642)	2026-10-26
+NewPeak_1203WildGinger_JAC	Clear to Close (1319909426)	Center Street Lending	66467765297	Ben Conte (404745642)	2026-11-04
+NewPeakConstruction_BirchBerryDr_JAC	Funded - Closed (1158225593)	Center Street Lending	65428755021	Ben Conte (404745642)	2026-11-09
+Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	Edgehill Real Estate Capital	65162429248	Michael Lipman (81820750)	2026-11-04
+JacksonBecker_GraniteHeights_AUS	Underwriting (1158225592)	Encore Finance	63434206005	Ben Conte (404745642)	2026-10-01
+ItaniDevelopment_2707GrimesSt_CLT	Clear to Close (1319909426)	i Fund Cities	66766206293	Ben Conte (404745642)	2026-10-26
+ItaniDevelopment_2711GrimesSt_CLT	Clear to Close (1319909426)	i Fund Cities	66778073669	Ben Conte (404745642)	2026-10-26
+ItaniDevelopment_2707GrimesSt_CLT	Clear to Close (1319909426)	Itani Development	66766206293	Ben Conte (404745642)	2026-10-26
+ItaniDevelopment_2711GrimesSt_CLT	Clear to Close (1319909426)	Itani Development	66778073669	Ben Conte (404745642)	2026-10-26
+JacksonBecker_GraniteHeights_AUS	Underwriting (1158225592)	Jackson Becker Communities	63434206005	Ben Conte (404745642)	2026-10-01
+Newcastle Homes_Borrowing Base_BHM	Document Gathering (1158225591)	Kennedy Lewis	64175470403	Ben Conte (404745642)	2026-10-26
+Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	LeoTerra Development	65162429248	Michael Lipman (81820750)	2026-11-04
+NewPeak_1203WildGinger_JAC	Clear to Close (1319909426)	New Peak Construction	66467765297	Ben Conte (404745642)	2026-11-04
+NewPeakConstruction_BirchBerryDr_JAC	Funded - Closed (1158225593)	New Peak Construction	65428755021	Ben Conte (404745642)	2026-11-09
+Newcastle Homes_Borrowing Base_BHM	Document Gathering (1158225591)	Newcastle Homes	64175470403	Ben Conte (404745642)	2026-10-26
+PiedmontResidential_Borrowing Base_ATL	LOI Issued (1158225589)	Piedmont Residential	65355070586	Ben Conte (404745642)	2026-10-26
