@@ -380,3 +380,60 @@ Build: `build/build.py`, `build/fin6.py` (Financing lines), `build/script.js`. P
 | F4 Financing | Fixed. All 32 Financing lines are in rep words (who lent, kind, when, how many lots, what it means), each paraphrasing that builder's own line; batch-d "rule: 75%" wording rephrased without editing the json; Stoneworks reads "Financing: not checked. Elementix has no record of this builder's company."; sources are short labels ("Elementix, checked <that record's date>"). The submission-facts path moved to a tooltip; Peachtree's "call sheet still lists" removed. The checked dates are each record's own (2026-11-27, -28 or -29), not rewritten to 11-29. |
 | F5 Dates | Fixed. One `TODAY = 2026-11-30` (build and page); every "N days ago" is computed from it (Garman 132, Riverway reply 7 days ago). The preview bar says "Monday 2026-11-30 · day counts as of that day". |
 | also | Connected line and Next button are a sticky bar at the top of the file pane. Day Sheet rows and Slot Board tiles show "skipped: reason". Slot Board lists Warm, Not confirmed warm, the Rough (all 15 visible, no scroll), then callbacks. |
+
+## Review, round 5 (independent)
+
+Reviewer: independent, first look at this page; no claimed fix trusted. Page: `frameworks.html` as built 2026-11-29 00:39. Method: the embedded card data (`const B`) extracted and checked by script against `ben-callsheet.json`, `callsheet-pulls/warm_last_reply.json` and `hubspot_intel.json`; every Financing line read by hand against that builder's `financing_line`, `loan-status-{a,b,c,d}.csv`, `loan-screen-d.md` and, where those cite it, the builder's row in `decisions-loan*.csv`. Playwright (Chromium, 1440x900, deviceScaleFactor 1; 390x844; dark), screenshots `rev5-*.png` in the session scratchpad. No page errors.
+
+### Walkthrough (Ben, Monday 9:00am)
+
+- **Calls 1 to 3 and a Rough call** (Garman, Hopper, Stoneworks; Four Corners): who, phone, why now, the last touch, the builder's own last words, the opener, financing and the submission chips are all on the card. Nothing needs HubSpot for who, why or what was said. Outside the page: Hopper's flag says "Open with the answer to his three structures", and the page carries no pricing (product knowledge, not HubSpot).
+- **Connected, then "yes, we need money":** in all three the card stays, the green "Connected ... start the Project submission below" bar with Next is sticky at the top of the file pane and in view, the pane scrolls to the submission block (in view), and "After the call" opens. Verified on Garman (Next Up), Caruso (Day Sheet), Four Corners (Slot Board; pips go Day 1 done, Day 3 due).
+- **Log, skip, reload, Enter:** Enter on Next advanced; Enter on Left voicemail logged and advanced; No answer advanced; S opened skip reasons ("Can't dial yet" correctly absent on a dialable card) and a reason advanced; after reload Next Up came back on the same card with "3 logged, 1 skipped"; K went back and showed the kept mark; O opened one named HubSpot tab; Enter on an Up next row jumped. Day Sheet: rows show ticks and "skipped: Do it later today"; Enter on a focused row selects it (does not open HubSpot). Slot Board: N went to the next unopened Warm builder.
+- **390px:** scrollWidth 390 on all four tabs, light and dark; no element past the edge. **Dark mode:** legible on all tabs (`rev5-dark1-3`, `rev5-md1-4`).
+- **Day counts:** every "(N days ago)" recomputed for 2026-11-30: all 32 correct; filed dates, lots, permitted counts, addresses and project names match the call sheet on all 32. Riverway "7 days ago" correct; Dec 1 is a Tuesday.
+
+### Fact audit
+
+Cards checked: 32 of 32 (script: identity, dates, day counts, lots, permits, address, last touch vs `last_note`, warm reply vs `warm_last_reply.json`, all 32 match; by hand: 32 Financing lines, 32 Current lender and Decision maker chips, all flags). Jargon scan of the rendered text of all 32 cards: no tier, strict, subdivided, probabilities, drop/keep/unsure, site box, Entity found, deg, PRE-FILING or lifecycle numbers. One file name is visible (A5).
+
+**Errors (must-fix):**
+
+| # | Card | Error on the page | What the source says |
+|---|---|---|---|
+| A1 | 1 Garman, Financing | "Talking point: First National Bank (PA), **a different bank**, has loans recorded in Wake and Forsyth ..." The record never says it is a different bank. | `decisions-loan-v2c.csv` (Garman): the same day an Orange County "First National Bank $20,000,000" loan is also recorded, and "Same $20M figure repeats on each loan ..., so what it measures is not confirmed". The Pinckneyville loan is also recorded at $20M. If anything the record points to one lender or one facility. Drop "a different bank"; say the same $20M figure appears on all of them, so they may be one lender's facility. |
+| A2 | 32 MTY, Financing and Current lender chip | "Brick City Capital made 9 lot loans (2025-09-09) **inside the project**." | `financing_line`: "9 Brick City Capital lot loans ... inside the site box" (the map area around the site, not the plat); `decisions-loan.csv`: "9 same-day lot loans **on the adjoining street**" (Easthaven Blvd). The page makes them the project's loans. |
+| A3 | 26 Suwanee Preserve, Financing and Current lender chip | "the lender is **not named** in Elementix" / "a lender Elementix does not name". | `loan-status-b.csv`: lender "SUWANEE LENDER (Elementix lender name; LLC address 267 S Dean St, Englewood NJ)"; `financing_line` lists "lenders HomeTrust Bank, SUWANEE LENDER". Say "a lender recorded as Suwanee Lender, an LLC with an Englewood, NJ address". |
+| A4 | 16 Four Corners, Current lender chip | "**Told us:** Using Kiavi and Anchor". | HubSpot call 84548980031 is "outbound (Texted)": Ben texted Romil to call back, and "Chris noted they use Kiavi and Anchor". No reply or connected call is on record, so these are not the builder's words. Use "Our note (Chris Hubler; not stated by the builder on record)". The round-6 rule ("Told us" when the source is a call) let a texted call through. |
+| A5 | 16 to 22, all seven dialable Rough cards | Visible text: "Cadence source: **CLAUDE.md**, Option A." | A file name in what Ben reads. Remove it or put it in a tooltip. |
+
+**Should-fix (not wrong, but weaker than or loose with the record):**
+- "No loan ... and **no related company has one**" (Four Corners, McVaugh, EHT, Riverway): the source says "no related entities", meaning none exist. Say "no related companies are on record".
+- Stoneworks: "Elementix has no record of this builder's company". The record says no match above the threshold (closest, Stoneworks Custom Homes LLC at 0.48, has no loan since the plan). Say "no matching company was found in the mortgage records".
+- DSLD: Decision maker is Jeff Neudecker (Division President, last activity 2025-07-15). The record names Lee Foster "COO, one of the owners" (call 100749917740), and every reply is his. The title list leaves out COO.
+- Still open from round 4: Grand Living reads "part of the project may already be sold", but `decisions-loan.csv` says 12 (classified 13) of 16 lots were sold to Toll Southeast on 2025-12-19 for $4,416,000. Pacesetter, David Patterson, Ben Stout and Scott Felder keep Current lender at "Ask on the call" although `loan-status-d.csv` names their lenders on the project. Five principals with HubSpot contact lifecycle Disqualified get "do not call", which is stronger than the record; Brookline's President, Andi Bliss, is the person who promised a project to price.
+- Copper: the chip says the Builders Capital line is "Our note (not stated by the builder)", but the same card's Why warm quotes the builder's own meeting recap ("uses Builders Capital"). That understates it.
+- Brookline: Current lender reads "Ask on the call", while the builder's own `financing_line` shows Terraces at Cramerton Mills financed ($12M First National Bank, `loan-status-a.csv`). That is a talking point left out.
+
+### Verdict per framework
+
+All card text is shared, so A1 to A5 fail all three. Behaviour passes in all three.
+
+**1 Next Up: FAIL** on A1 to A5. Log, skip with reason, Back, jump, reload, Enter, O and Connected (sticky bar, submission block in view) all work. It works at 390px.
+
+**2 Day Sheet: FAIL** on A1 to A5. The list shows ticks, skips, notes, no-phone and the Dec 1 or 2 callbacks; Connected stays with the sticky bar; Next goes to the next dialable builder.
+
+**3 Slot Board: FAIL** on A1 to A5. Minor: the intro says "15 slots ... then Warm tiles" but Warm is listed first, and names truncate on tiles ("Garman Ho...", "Hopper Co...").
+
+Ranked must-fix list (text fixes in `build/fin6.py` and `build/build.py` or `build/script.js`; they apply to all three):
+1. A2 MTY: Brick City loans are "on the adjoining street (Easthaven Blvd)", not inside the project (Financing and chip).
+2. A1 Garman: remove "a different bank"; say the same $20M figure appears on all the First National Bank loans, so they may be one lender's facility.
+3. A4 Four Corners: "Our note (Chris Hubler), not stated by the builder". Allow "Told us" only from an inbound email, a meeting with notes or a Connected call.
+4. A3 Suwanee: name the recorded lender, "Suwanee Lender (an LLC, Englewood NJ)" (Financing and chip).
+5. A5: remove "Cadence source: CLAUDE.md, Option A." from visible text.
+
+### Which framework best serves the job
+
+- **Day Sheet.** The whole Monday is one list (Warm, not confirmed, the Rough, callbacks) with ticks, skips and no-phone markers beside the full project file. Logging advances to the next dialable builder, and Connected stays with the submission block in view. It is the one Ben can run the day from beside HubSpot.
+- **Next Up is the same file in a tunnel.** It is best for focus and on a phone: skip with a reason, Back, Up next and the saved place make it safe. Keep it as the focus or phone view of the same data.
+- **Slot Board is third.** It shows the Rough as 15 slots with Loop pips, which suits the manager's view. For the rep, truncated names and the intro/order mismatch make it slower to scan.
