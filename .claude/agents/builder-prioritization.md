@@ -191,6 +191,9 @@ project (recency plus stage need, `rules.lead_project`); the others are in the p
 - No ranked row for a builder with an `excluded` value, or with a site-tied recorded loan at
   or above the confidence floor. A builder at Engaged or later, or with an open builder deal,
   ranks with the flag "known builder: <stage>" (Ryan, 2026-11-27), never silently.
+- No ranked row is on `rules/prioritization.json` `builder_unverified` (Ryan, 2026-11-29, "c"): those rows
+  drop as `builder_unverified` and never reach a rep. If you find a row whose builder looks wrong (outside
+  the builder's own metros, a county record naming someone else), flag it for the Strategist to add.
 - No ranked row (any tier) lacks a `keep` loan-screen decision at or above the floor; rows
   without one are in Needs a person, not ranked.
 - The script's three random-row sentences (bottom of `call-list.md`) all say the record is

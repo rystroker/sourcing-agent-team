@@ -905,3 +905,8 @@ Became: the first lines of the Outreach Prep agent's Job and its row in the team
 Said: "the outreach agent improvements have drifted past where it's a priority"
 Prompted by: the Strategist bringing open decision 1 (seven format changes to the Outreach brief after the builder role-play).
 Became: open decisions 1 (brief format) and 2 (recovery lines and question-form opener) are parked, not declined. Work goes back to the top of the module ranking: who to call, then the decision maker reachable, then facts right. The briefs stay as they are, with the draft wording still unapproved.
+
+## 2026-11-29 · A builder in doubt never reaches a rep
+Said: "c"
+Prompted by: open decision 3 (Robuck Homes is #3 on the master ranking on Midline Sec 14, a Houston plan very likely Brookfield's), with option C folding in open decision 6.
+Became: a project row whose builder is in doubt is flagged "builder unverified", does not count toward the builder's rank and stays off rep lists and briefs until Keenan names the filer. Robuck's three Houston plans are the first rows (`rules/prioritization.json` `builder_unverified`, v2026-11-29.2). The ask stays on Keenan's list.

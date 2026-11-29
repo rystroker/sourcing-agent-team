@@ -83,6 +83,8 @@ def main():
     projects = read_csv(os.path.join(snap, "projects.csv"))
     builders = read_csv(os.path.join(snap, "builders.csv"))
     excluded = {b["builder"].strip(): b["excluded"].strip() for b in builders if b["excluded"].strip()}
+    # Ryan 2026-11-29 ("c"): a row whose builder is in doubt never counts toward rank or reaches a rep
+    unverified = {u["key"]: f'{u["why"]} ({u["evidence"]})' for u in rules.get("builder_unverified", {}).get("rows", [])}
     builders_known = {b["builder"].strip() for b in builders}
 
     prev_keys = None
@@ -149,7 +151,9 @@ def main():
         tier, label, exempt = match_tier(r, lots)
         flags, reasons = [], []
         drop = ""
-        if b in excluded:
+        if key_of(r) in unverified:
+            drop = "builder_unverified"; reasons.append(f"builder unverified: {unverified[key_of(r)]}")
+        elif b in excluded:
             drop = "excluded"; reasons.append(f"Builders tab excluded: {excluded[b]}")
         elif b not in builders_known:
             flags.append("builder not on Builders tab")

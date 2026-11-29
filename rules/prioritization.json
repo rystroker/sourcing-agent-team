@@ -1,6 +1,6 @@
 {
   "_about": "Ranking rules for the Builder Prioritization agent. Seeded 2026-11-27, revised 2026-11-27 (v.2, approved by Ryan) from .claude/agents/builder-prioritization.md (Sourcing Agent Briefs v9). Every rule the Call List applies lives here; the agent file only says how to apply them. Changes need Ryan's yes and a line in rules/CHANGELOG.md.",
-  "version": "2026-11-29.1",
+  "version": "2026-11-29.2",
   "lot_band": {
     "min": 10,
     "max": 70,
@@ -435,6 +435,18 @@
     "by": "Ryan",
     "quote": "no, they are not yet ready to be called",
     "rule": "A builder enters the Rough or the day's calls only with a phone on record (HubSpot contact, not Disqualified). Others wait for Ron's skip trace and re-enter ranking when a phone lands; the slot fills from the next ranked builder with a phone."
+  },
+  "builder_unverified": {
+    "since": "2026-11-29",
+    "by": "Ryan",
+    "quote": "c",
+    "rule": "A project row whose builder is in doubt (the sheet names the builder but a record contradicts it, or the attach looks name-only) is dropped as builder_unverified: it does not count toward the builder's rank and never reaches a rep list or brief. It stays visible in the dropped rows with its reason. It comes back when Keenan names the filer or a county record confirms the builder.",
+    "who_adds": "the GTM Strategist, with an evidence file and an ask on Keenan's list",
+    "rows": [
+      {"key": "P-48201-00253|Robuck Homes", "project": "Gardenlight City Place Sec 2", "why": "no Texas Robuck entity; Raleigh builder; name-only attach", "evidence": "research/robuck/findings.md"},
+      {"key": "P-48201-00259|Robuck Homes", "project": "Midline Sec 14", "why": "Midline is a Brookfield / CDC Houston community; no Texas Robuck entity", "evidence": "research/robuck/findings.md"},
+      {"key": "P-48201-00202|Robuck Homes", "project": "Midline Sec 9", "why": "Midline is a Brookfield / CDC Houston community; no Texas Robuck entity", "evidence": "research/robuck/findings.md"}
+    ]
   },
   "master_ranking": {
     "since": "2026-11-29",
