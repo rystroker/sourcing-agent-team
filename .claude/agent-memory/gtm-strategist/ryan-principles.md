@@ -839,3 +839,8 @@ Became: rep-facing pages are designed for a desktop (wide layout, list beside de
 Said: (asked "are you clear what 'success' means?", confirmed the Strategist's definition) "1 but adjust to 'make this call turn into a qualified conversation' to 'enable the rep to turn this outreach into a project that gets presented to capital'"
 Prompted by: Next Up card 1 lacked the contact, the why-now and the opener; the design had been managing to activity.
 Became: success = more builder projects that need capital reach the Capital Team and become Deals. Every rep surface's job: enable the rep to turn this outreach into a project that gets presented to capital. The score is outcomes (Project submissions, Capital Review, Deals); logging and on-time plays are hygiene and the gate for more builders. Our own scorecard: share of builders handed to reps that become Project submissions.
+
+## 2026-11-29 · No phone on record, not ready to be called
+Said: "no, they are not yet ready to be called"
+Prompted by: Strategist's question whether a builder with no phone on record should take a Rough slot (8 of Ben's 15 Rough builders had no contact or no phone; skip tracing is on hold until Ron defines it).
+Became: a builder enters the Rough (or the day's call list) only with a phone on record for a contact who is not Disqualified. The rest wait, ranked, for Ron's skip trace and come back into ranking once a phone lands. Empty slots fill from the next ranked builder with a phone.

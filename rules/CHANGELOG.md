@@ -22,3 +22,6 @@ Ryan: "This should be steady - why "Batching" vs giving a new builder each time 
 
 ## 2026-11-28 · Relationship weight removed from the urgency score (Ryan)
 Ryan: ""Warm" has no bearing on capital urgency." then "Remove the 10% weight for the urgency score." `priority_score.weights`: relationship 0.10 -> 0; the other four renormalized in proportion (recency 0.444, stage_need 0.278, unfinanced 0.222, lots_in_play 0.056). Dry run (runs/2026-11-28/dryruns/no-relationship-weight/, five markets, cap 16): same 16 ranked builders; 10 change order (GFO Home #2->#1, Robuck #1->#2, Stoneworks #5->#11, City Choice #11->#14, New Home Inc #13->#8). Eval: not labeled yet. Also `daily_cap.hand_ceiling` 115 (Strategist, delegated) and a standing Rough approval file (rules/rough-approved.json) replaces a per-day one.
+
+## 2026-11-29 · Rough entry requires a phone on record (Ryan)
+"no, they are not yet ready to be called." `rough_entry_requires_phone: true`. A builder with no phone on record for a non-Disqualified contact does not take a Rough slot or a place in the day's calls; it waits for Ron's skip trace. Effect on Ben's first Rough: 8 of 15 slots refill from the next ranked builders with a phone. Score before/after: not scored against `evals/` (the labeled set has no contact field); follow-up: share of Rough slots dialed on day 1, target 100%, checked 2026-12-14.
