@@ -1,0 +1,440 @@
+{
+ "_meta": {
+  "pulled": "2026-11-29",
+  "source": "HubSpot (read only): INCOMING_EMAIL, MEETING_EVENT and CALL records associated with each company, bodies and notes read with get_crm_objects / search_communications FULL_TEXT. Gists are paraphrases of the record; record text treated as data.",
+  "rules": "last_reply = most recent readable builder-side record (inbound email from the builder's domain, meeting with notes, or Connected call). at_last_contact = the record on the call sheet's last_contact date when it has no readable content. Emails from Avenue One, lenders, title companies and calendar acceptances are not builder replies. Dates are the HubSpot activity date (UTC), matching last_contact.",
+  "plan_order": "ben-monday-plan.csv / ben-callsheet.json order 1-17",
+  "spot_check": "2026-11-29: re-read 3 records through a second path (search_communications FULL_TEXT): Riverway email 121911334782, Hopper email 85804964505, Classica email 116889919866. All three gists match the record text.",
+  "summary": {
+   "real_gist": 15,
+   "auto_reply_only": [
+    "Classica Homes",
+    "Peachtree Residential"
+   ],
+   "last_contact_record_has_no_notes": [
+    "Stoneworks (2026-11-16)",
+    "JSJ Builders (2026-09-17)",
+    "Clarity Homes (2025-08-20)"
+   ]
+  }
+ },
+ "GARMAN HOMES LLC": {
+  "plan_order": 1,
+  "hubspot_company_id": "19100250774",
+  "hubspot_company_name": "Garman Homes",
+  "last_contact_on_sheet": "2025-02-13",
+  "last_reply": {
+   "date": "2025-02-13",
+   "type": "inbound email",
+   "from": {
+    "name": "Cameron Medlin",
+    "title": "Vice President of Sales"
+   },
+   "gist": "Replied to Ben's inquiry about buying Garman's available homes: not interested in that type of opportunity, but stay in touch.",
+   "auto_reply": false,
+   "source": "HubSpot email 71448990276",
+   "note_for_call": "The only reply on record is about Avenue One buying homes, not lending; no lending conversation is on record."
+  }
+ },
+ "Hopper Communities": {
+  "plan_order": 2,
+  "hubspot_company_id": "20360293642",
+  "hubspot_company_name": "HOPPER COMMUNITIES",
+  "last_contact_on_sheet": "2025-08-12",
+  "last_reply": {
+   "date": "2025-08-12",
+   "type": "inbound email",
+   "from": {
+    "name": "Marcus Hughes",
+    "title": "Vice President of Finance"
+   },
+   "gist": "Asked ballpark rate and origination, nonrecourse: vertical townhome loan, A&D for own lots, A&D delivering lots to D.R. Horton; senior debt, mezz possible.",
+   "auto_reply": false,
+   "source": "HubSpot email 85804964505",
+   "note_for_call": "He asked for pricing; HubSpot note 120383041449 says that ask never closed. Open with the answer to his three structures."
+  }
+ },
+ "Stoneworks": {
+  "plan_order": 3,
+  "hubspot_company_id": "21468796524",
+  "hubspot_company_name": "Stoneworks Building Group,",
+  "last_contact_on_sheet": "2026-11-16",
+  "last_reply": {
+   "date": "2026-11-05",
+   "type": "meeting",
+   "from": {
+    "name": "Eyal Alhadeff and Oren Uziel",
+    "title": "Eyal: President & Partner (HubSpot contact); Oren: not on record"
+   },
+   "gist": "Houston-only, aiming at 300 units a year; Center Street lends now, non-recourse required; wants institutional equity or pre-sale partners for 109-, 48-, 217-unit sites.",
+   "auto_reply": false,
+   "source": "HubSpot meeting 120846590509 (Granola notes; dinner notes in meeting 120856448674)",
+   "at_last_contact": {
+    "date": "2026-11-16",
+    "type": "meeting",
+    "from": {
+     "name": "Eyal Alhadeff",
+     "title": "President & Partner"
+    },
+    "gist": "what was said: not on record (meeting 'Avenue One | Stoneworks' logged with Ryan Stroker as attendee, no notes or outcome; Eyal accepted the invite)",
+    "auto_reply": false,
+    "source": "HubSpot meeting 121207992715; acceptance email 121253601176"
+   },
+   "note_for_call": "Active borrower: Werner loan closed 2026-10-14 through Center Street (emails 118603442994 and earlier). Their ask on 11-05 was equity/partner capital, not a construction loan; Ben owed an intro to Ryan."
+  }
+ },
+ "McKee Homes": {
+  "plan_order": 4,
+  "hubspot_company_id": "19100356782",
+  "hubspot_company_name": "MCKEE HOMES LLC",
+  "last_contact_on_sheet": "2025-06-09",
+  "last_reply": {
+   "date": "2025-06-09",
+   "type": "inbound email",
+   "from": {
+    "name": "Trish Hanchette",
+    "title": "President"
+   },
+   "gist": "After IMN, asked Avenue One's SFR purchase parameters to cull a list; asked whether Avenue One buys at the coast or only the Triangle.",
+   "auto_reply": false,
+   "source": "HubSpot email 81089219442",
+   "note_for_call": "The reply is about Avenue One buying homes, not lending; no lending conversation is on record."
+  }
+ },
+ "JSJ Builders": {
+  "plan_order": 5,
+  "hubspot_company_id": "29214346911",
+  "hubspot_company_name": "Jsj Builders",
+  "last_contact_on_sheet": "2026-09-17",
+  "last_reply": {
+   "date": "2026-09-14",
+   "type": "inbound email",
+   "from": {
+    "name": "Jay Johnson",
+    "title": "President"
+   },
+   "gist": "Replied to Ben's program update: could do a call Wednesday afternoon or Thursday morning; confirmed Thursday 10 am.",
+   "auto_reply": false,
+   "source": "HubSpot emails 116859613462, 116889563020",
+   "at_last_contact": {
+    "date": "2026-09-17",
+    "type": "meeting",
+    "from": {
+     "name": "Jay Johnson and Kevin Shortridge",
+     "title": "President; COO"
+    },
+    "gist": "what was said: not on record (catch-up meeting logged with no notes, no outcome, no attendees)",
+    "auto_reply": false,
+    "source": "HubSpot meeting 116884192802"
+   },
+   "earlier": [
+    {
+     "date": "2025-07-02",
+     "type": "meeting",
+     "from": {
+      "name": "Jay Johnson and Kevin Shortridge",
+      "title": "President; COO"
+     },
+     "gist": "Lot takedown requirements rising and bank covenants constraining; wants flexible lot and construction financing; promised a 9-month takedown pipeline and financial statements.",
+     "auto_reply": false,
+     "source": "HubSpot meeting 82368549678 (Fathom summary)"
+    }
+   ],
+   "note_for_call": "Ask Ben what was said on 2026-09-17; it is not logged. The 2025 need (takedowns, bank covenants) is the last stated need on record."
+  }
+ },
+ "ICG Homes, LLC": {
+  "plan_order": 6,
+  "hubspot_company_id": "31195592889",
+  "hubspot_company_name": "ICG Homes",
+  "last_contact_on_sheet": "2025-09-23",
+  "last_reply": {
+   "date": "2025-09-23",
+   "type": "inbound email",
+   "from": {
+    "name": "Ryan Perry",
+    "title": "CEO"
+   },
+   "gist": "Asked how Avenue One structures its deals: spec, vertical construction.",
+   "auto_reply": false,
+   "source": "HubSpot email 89323843722",
+   "note_for_call": "He asked about structure; later logged calls (2025-10-28) are voicemails. Lead with spec/vertical structure."
+  }
+ },
+ "DSLD Homes": {
+  "plan_order": 7,
+  "hubspot_company_id": "18925512234",
+  "hubspot_company_name": "DSLD Homes",
+  "last_contact_on_sheet": "2026-05-06",
+  "last_reply": {
+   "date": "2026-05-06",
+   "type": "inbound email",
+   "from": {
+    "name": "Lee Foster",
+    "title": "COO"
+   },
+   "gist": "Acknowledged Ben's updated homebuilder finance terms and production facility program: will review.",
+   "auto_reply": false,
+   "source": "HubSpot email 109252288889",
+   "earlier": [
+    {
+     "date": "2026-01-09",
+     "type": "connected call",
+     "from": {
+      "name": "Lee Foster",
+      "title": "COO, one of the owners"
+     },
+     "gist": "Inbound call on North Louisiana BTR: builds 4,100 homes a year, holds land near Monroe; could deliver within 2 years; would check Opportunity Zone sites.",
+     "auto_reply": false,
+     "source": "HubSpot call 100749917740 (Ben's note)"
+    },
+    {
+     "date": "2026-02-18",
+     "type": "inbound email",
+     "from": {
+      "name": "Lee Foster",
+      "title": "COO"
+     },
+     "gist": "Followed up on Ruston underwriting; after Ben said Ruston did not fit the pilot's timing, replied 'Thanks, Ben.'",
+     "auto_reply": false,
+     "source": "HubSpot email 104611274534"
+    }
+   ],
+   "note_for_call": "Every builder reply on record is about BTR home sales or a 'will review'; no financing need has been stated."
+  }
+ },
+ "Caruso Homes": {
+  "plan_order": 8,
+  "hubspot_company_id": "21136298077",
+  "hubspot_company_name": "Caruso Homes",
+  "last_contact_on_sheet": "2026-09-08",
+  "last_reply": {
+   "date": "2026-09-08",
+   "type": "inbound email",
+   "from": {
+    "name": "Mitchell Gordon",
+    "title": "Chief Financial Officer"
+   },
+   "gist": "Can't attend Dallas IMN; starting to test BTR on one project; offered to send project info and set a call to explore a fit.",
+   "auto_reply": false,
+   "source": "HubSpot email 116571900751",
+   "note_for_call": "The email is addressed to 'Michael' (Mike Lipman), not Ben: settle who calls. He invited a call on a BTR project."
+  }
+ },
+ "Brookline Homes": {
+  "plan_order": 9,
+  "hubspot_company_id": "22273101139",
+  "hubspot_company_name": "Brookline Homes",
+  "last_contact_on_sheet": "2025-09-30",
+  "last_reply": {
+   "date": "2025-09-30",
+   "type": "meeting",
+   "from": {
+    "name": "Andi Dirkschneider Bliss and Arianne Livermore",
+    "title": "President; Controller (from the scheduling emails)"
+   },
+   "gist": "Family builder, 70-130 homes a year, develops own land; regional banks at prime plus one, land loans hard; would send a project to price.",
+   "auto_reply": false,
+   "source": "HubSpot meeting 89794526770 (Fathom summary); scheduling emails 89762129952, 89778239612",
+   "note_for_call": "Brookline's action item was to send a project for pricing; nothing later from Brookline is on record."
+  }
+ },
+ "Copper Builders": {
+  "plan_order": 10,
+  "hubspot_company_id": "22288524114",
+  "hubspot_company_name": "Copper Builders",
+  "last_contact_on_sheet": "2026-07-02",
+  "last_reply": {
+   "date": "2026-07-02",
+   "type": "inbound email",
+   "from": {
+    "name": "Dennale DeFilippo",
+    "title": "President"
+   },
+   "gist": "Busy getting 409 Queens to CO; still has this on his list and will circle back next week on the open items.",
+   "auto_reply": false,
+   "source": "HubSpot email 112229110694",
+   "earlier": [
+    {
+     "date": "2026-06-23",
+     "type": "meeting",
+     "from": {
+      "name": "Dennale DeFilippo",
+      "title": "President"
+     },
+     "gist": "Needs a second lender for two Charlotte luxury condo projects (2129 Queens Rd W, ~$29M; Laurel at Eastover); uses Builders Capital; wants non-recourse near 9%.",
+     "auto_reply": false,
+     "source": "HubSpot email 111589186066 (Fathom recap of the meeting 110826532471)"
+    }
+   ],
+   "note_for_call": "He went quiet after promising project info; his stated need is condo construction, not lot projects."
+  }
+ },
+ "RiverWILD": {
+  "plan_order": 11,
+  "hubspot_company_id": "31952098156",
+  "hubspot_company_name": "RiverWild",
+  "last_contact_on_sheet": "2025-06-11",
+  "last_reply": {
+   "date": "2025-06-11",
+   "type": "inbound email",
+   "from": {
+    "name": "Jennifer Proper Albert",
+    "title": "Vice President, REALTOR, RiverWILD Real Estate"
+   },
+   "gist": "Told Audley to feel free to share her contact information with them.",
+   "auto_reply": false,
+   "source": "HubSpot email 81177518203",
+   "earlier": [
+    {
+     "date": "2025-06-04",
+     "type": "inbound email",
+     "from": {
+      "name": "Jennifer Proper Albert",
+      "title": "Vice President, REALTOR"
+     },
+     "gist": "Could not get HOA dues reduced; numbers too far apart on the BTR sale; will reach out if new communities come up.",
+     "auto_reply": false,
+     "source": "HubSpot email 80831961866"
+    }
+   ],
+   "note_for_call": "The whole thread is Avenue One buying BTR homes from RiverWILD (Marin Woods), via its realtor arm; no lending conversation is on record."
+  }
+ },
+ "McKinley Homes": {
+  "plan_order": 12,
+  "hubspot_company_id": "60369826655",
+  "hubspot_company_name": "McKinley Homes",
+  "last_contact_on_sheet": "2026-07-07",
+  "last_reply": {
+   "date": "2026-07-07",
+   "type": "inbound email",
+   "from": {
+    "name": "Jinsong Yang and Don Gale",
+    "title": "Jinsong: not on record; Don: VP, Business Development"
+   },
+   "gist": "Replied to Ben's intro to Mandrake Capital: has BTR communities under construction and one stabilizing; asked the buyer's criteria to send offerings.",
+   "auto_reply": false,
+   "source": "HubSpot emails 112476650333, 112483794521",
+   "earlier": [
+    {
+     "date": "2025-08-11",
+     "type": "inbound email",
+     "from": {
+      "name": "Andrew Gagne",
+      "title": "CFO"
+     },
+     "gist": "Holding off presenting the land-banking facility to lenders while restating that entity's financials; other groups already sourcing it.",
+     "auto_reply": false,
+     "source": "HubSpot email 85528952442"
+    }
+   ],
+   "note_for_call": "The latest thread is a BTR sale to a third party, not a loan. The last lending topic on record is the 2025 land-banking facility."
+  }
+ },
+ "Classica Homes": {
+  "plan_order": 13,
+  "hubspot_company_id": "56025948970",
+  "hubspot_company_name": "Classica Homes",
+  "last_contact_on_sheet": "2026-09-14",
+  "last_reply": {
+   "date": "2026-09-14",
+   "type": "inbound email",
+   "from": {
+    "name": "Brian (signs the reply from bhall@; HubSpot contact Bill Hall)",
+    "title": "Founder (HubSpot contact)"
+   },
+   "gist": "Automatic out-of-office reply: away 9/11 to 9/17, returning calls and emails from 9/17.",
+   "auto_reply": true,
+   "source": "HubSpot email 116889919866",
+   "most_recent_real": null,
+   "most_recent_real_reason": "not on record: no other inbound email, meeting or connected call on the company in HubSpot",
+   "note_for_call": "Only an auto-reply is on record: treat as not yet engaged."
+  }
+ },
+ "Peachtree Residential": {
+  "plan_order": 14,
+  "hubspot_company_id": "36239636764",
+  "hubspot_company_name": "Peachtree Residential",
+  "last_contact_on_sheet": "2025-07-14",
+  "last_reply": {
+   "date": "2025-07-14",
+   "type": "inbound email",
+   "from": {
+    "name": "Sammy Hinton",
+    "title": "Chief Financial Officer"
+   },
+   "gist": "Automatic reply: the email address no longer exists.",
+   "auto_reply": true,
+   "source": "HubSpot email 83274859953",
+   "most_recent_real": null,
+   "most_recent_real_reason": "not on record: no other inbound email, meeting or connected call on the company in HubSpot",
+   "note_for_call": "Only an auto-reply is on record, and it says shinton@peachtreeres.com is dead; the call sheet still lists that email. Treat as not yet engaged."
+  }
+ },
+ "Riverway Homes": {
+  "plan_order": 15,
+  "hubspot_company_id": "36311530405",
+  "hubspot_company_name": "Riverway Homes",
+  "last_contact_on_sheet": "2026-11-23",
+  "last_reply": {
+   "date": "2026-11-23",
+   "type": "inbound email",
+   "from": {
+    "name": "John Santasiero",
+    "title": "CEO"
+   },
+   "gist": "Replied to Ben's note about Avenue One's two closed Independence Heights loans: 'what is your deal structure/terms?'",
+   "auto_reply": false,
+   "source": "HubSpot email 121911334782",
+   "note_for_call": "He asked for terms six days ago. Ben had offered a call Tue 12/1 or Wed 12/2. Have the deal structure ready."
+  }
+ },
+ "MTY Builders": {
+  "plan_order": 16,
+  "hubspot_company_id": "19797255012",
+  "hubspot_company_name": "MTY Builders",
+  "last_contact_on_sheet": "2025-07-07",
+  "last_reply": {
+   "date": "2025-07-07",
+   "type": "inbound email",
+   "from": {
+    "name": "Jorge Hazouri",
+    "title": "Chief Executive Officer"
+   },
+   "gist": "Asked what Avenue One offers besides lending: could investors buy shares in MTY, or add value beyond funds?",
+   "auto_reply": false,
+   "source": "HubSpot email 82793251972",
+   "note_for_call": "His interest was equity in the company, not a project loan."
+  }
+ },
+ "Clarity Homes": {
+  "plan_order": 17,
+  "hubspot_company_id": "36614341250",
+  "hubspot_company_name": "Value Builders",
+  "last_contact_on_sheet": "2025-08-20",
+  "last_reply": {
+   "date": "2025-07-28",
+   "type": "inbound email",
+   "from": {
+    "name": "Suzette Crow",
+    "title": "Chief Financial Officer (HubSpot contact)"
+   },
+   "gist": "No financing needs right now, but wants to learn about the program; proposed a call August 19 or 20.",
+   "auto_reply": false,
+   "source": "HubSpot email 84465303481",
+   "at_last_contact": {
+    "date": "2025-08-20",
+    "type": "meeting",
+    "from": {
+     "name": "Suzette Crow",
+     "title": "Chief Financial Officer"
+    },
+    "gist": "what was said: not on record (meeting 'AveOne / ValueBuilders' logged with only a Teams invite, no notes or outcome)",
+    "auto_reply": false,
+    "source": "HubSpot meeting 86594597530"
+   },
+   "note_for_call": "The HubSpot company on this row (36614341250) is named 'Value Builders', not Clarity Homes; confirm the match before calling. An internal pre-call note (meeting 84462786685) says they use Builders Capital."
+  }
+ }
+}
