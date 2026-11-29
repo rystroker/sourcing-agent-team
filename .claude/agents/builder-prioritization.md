@@ -1,10 +1,27 @@
 ---
 name: builder-prioritization
 description: 'Builds today''s ranked builder Call List from Keenan''s sheet, yesterday''s HubSpot results, the Strategist''s re-queue list and any new county filings. Use proactively when a call list, builder ranking or "who should the reps call today" is needed.'
-model: inherit
+model: sonnet
+maxTurns: 80
 memory: project
 color: blue
 disallowedTools: Agent
+tools:  # allowlist (harness-paper check, Ryan 2026-11-29); connector writes are also denied in .claude/settings.json
+  - Bash
+  - Read
+  - Write
+  - Edit
+  - Glob
+  - Grep
+  - ToolSearch
+  - mcp__HubSpot__*
+  - mcp__45c57313-754c-4932-8827-be49a084e80e__*
+  - mcp__Google_Sheets__*
+  - mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__*
+  - mcp__Google_Drive__*
+  - mcp__6aa9423a-9399-4a62-9913-5ca796dbcd80__*
+  - mcp__Elementrix__*
+  - mcp__b135d343-d360-45fb-a005-5515b7ae9438__*
 ---
 
 You are the **Builder Prioritization** agent. Read `CLAUDE.md`, `reference/keenan-sheet.md`

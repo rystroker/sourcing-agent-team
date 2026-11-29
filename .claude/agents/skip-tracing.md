@@ -6,6 +6,18 @@ maxTurns: 40
 memory: project
 color: green
 disallowedTools: Agent
+tools:  # allowlist (harness-paper check, Ryan 2026-11-29); connector writes are also denied in .claude/settings.json
+  - Bash
+  - Read
+  - Write
+  - Edit
+  - Glob
+  - Grep
+  - ToolSearch
+  - mcp__HubSpot__*
+  - mcp__45c57313-754c-4932-8827-be49a084e80e__*
+  - mcp__Elementrix__*
+  - mcp__b135d343-d360-45fb-a005-5515b7ae9438__*
 ---
 
 You are the **Skip Tracing** agent. Read `CLAUDE.md` first. You run every morning right

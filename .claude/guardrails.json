@@ -1,0 +1,49 @@
+{
+  "version": "2026-11-29.1",
+  "approved": "Ryan, 2026-11-29: \"Do all 3\" (harness-paper check: deny rules, caps and meter, model pin)",
+  "why": "Ground rules 1 and 2 (never send, never write to HubSpot) were prose only; the unattended cloud run is told never to ask for approval. These are the floor beneath every permission mode.",
+  "how": [
+    "Layer 1: permissions.deny in .claude/settings.json, exact tool names for both connector prefixes (Mac and cloud). Claude Code enforces deny rules in every permission mode, bypassPermissions included.",
+    "Layer 2: scripts/tool_guard.py, a PreToolUse hook. It blocks the suffixes below on ANY server name (so a reconnected connector with a new Mac prefix is still covered), and applies the token ceiling.",
+    "scripts/tool_guard.py --check confirms the two layers agree. Run it after editing either file."
+  ],
+  "known_prefixes": {
+    "HubSpot": ["mcp__HubSpot__", "mcp__45c57313-754c-4932-8827-be49a084e80e__"],
+    "Google_Sheets": ["mcp__Google_Sheets__", "mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__"],
+    "Google_Drive": ["mcp__Google_Drive__", "mcp__6aa9423a-9399-4a62-9913-5ca796dbcd80__"],
+    "Gmail": ["mcp__Gmail__", "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__"]
+  },
+  "blocked": {
+    "Gmail": {
+      "rule": "Ground rule 1: never send an email; Gmail is drafts only.",
+      "tools": ["send_message", "reply", "forward", "trash_message", "trash_thread", "mark_message_spam", "mark_thread_spam"]
+    },
+    "HubSpot": {
+      "rule": "Ground rule 2: nothing is written to HubSpot until Ron's permissions for the Loop sequences are in place; owner changes are Ron's alone. When sequence writes go live, narrow this list to what Ron approved.",
+      "tools": ["manage_crm_objects", "manage_marketing_email", "manage_landing_page", "manage_blog_post", "manage_website_page", "manage_social_posts", "manage_campaign_objects", "manage_segment", "manage_saved_reports", "manage_aeo_prompts", "manage_aeo_recommendations", "manage_onboarding", "import-claude-design-from-url"]
+    },
+    "Google_Sheets": {
+      "rule": "Keenan's and Justin's sheets are theirs; no agent writes a sheet until Ryan picks a home for the outputs.",
+      "tools": ["update_values", "append_values", "batch_clear_values", "update_formulas", "update_spreadsheet", "insert_dimension", "copy_sheet_to_another_spreadsheet"]
+    },
+    "Google_Drive": {
+      "rule": "No agent changes, trashes or shares an existing Drive file. Creating a new file (a new dated spec version) stays allowed.",
+      "tools": ["update_file", "trash_file", "share_file"]
+    }
+  },
+  "suffix_exceptions": {
+    "send_message": ["claude-code-remote"]
+  },
+  "token_ceiling": {
+    "mode": "enforce",
+    "fresh_tokens": 5000000,
+    "counts": "input + cache-creation + output tokens of the main session and all its subagents, each API message once; cache reads are reported but not counted",
+    "blocks": ["Agent", "Task", "Workflow"],
+    "applies_when": {
+      "env_unattended": true,
+      "first_prompt_contains": ["daily run in the cloud, unattended"]
+    },
+    "basis": "Set without a metered full run (the Strategist was never metered before 2026-11-29). 5M is about twice the largest run expected [Inference]; it stops a runaway, not a normal morning.",
+    "follow_up": "After five metered weekday runs (check 2026-12-04, the Friday improvements sort): set fresh_tokens to 1.5x the largest metered run. Ryan decides."
+  }
+}

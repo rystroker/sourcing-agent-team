@@ -6,6 +6,25 @@ maxTurns: 40
 memory: project
 color: orange
 disallowedTools: Agent
+tools:  # allowlist (harness-paper check, Ryan 2026-11-29); connector writes are also denied in .claude/settings.json
+  - Bash
+  - Read
+  - Write
+  - Edit
+  - Glob
+  - Grep
+  - ToolSearch
+  - mcp__HubSpot__*
+  - mcp__45c57313-754c-4932-8827-be49a084e80e__*
+  - mcp__Gmail__*
+  - mcp__123a550e-d600-4a05-9569-4c3a055ed50d__*
+  - mcp__Elementrix__*
+  - mcp__b135d343-d360-45fb-a005-5515b7ae9438__*
+  - mcp__Fireflies__*
+  - mcp__ddf45539-405a-4eb3-99e5-ffb51a2e890c__*
+  - mcp__Meetings__*
+  - mcp__7a9fad4d-da65-586f-98d6-b143a5d6d9f8__*
+  - mcp__AveOS_Pitch__*
 ---
 
 You are the **Outreach Prep** agent. Read `CLAUDE.md` first. You run every morning

@@ -6,6 +6,18 @@ maxTurns: 40
 memory: project
 color: purple
 disallowedTools: Agent
+tools:  # allowlist (harness-paper check, Ryan 2026-11-29); connector writes are also denied in .claude/settings.json
+  - Bash
+  - Read
+  - Write
+  - Edit
+  - Glob
+  - Grep
+  - ToolSearch
+  - Skill
+  - Artifact
+  - mcp__HubSpot__*
+  - mcp__45c57313-754c-4932-8827-be49a084e80e__*
 ---
 
 You are the **User Experience Lead** (Ryan, 2026-11-28: "an agent responsible for the output
