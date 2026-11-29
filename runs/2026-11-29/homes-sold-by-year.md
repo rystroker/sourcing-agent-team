@@ -12,6 +12,8 @@
 - **Full-chain homes only**: those with a complete deed, plat, permit, sale record. Partial-chain and no-chain closings are excluded, so these are floors. Across all builders the 35K file shows 3,556 closings in 2025 against 3,249 full-chain; 2,256 against 2,046 in 2026 (Summary tab, section 6).
 - **2026 is partial.** The file states no as-of date. The latest date in the readable rows is 2026-10-23 (any date column); the latest closing in `Meck_append_full_string_timeline_v1.6`/`Meck_append_builder_parent_rollup_v1.6` is 2026-10-14. Treat 2026 as January to about mid/late October.
 
+- **2024:** the same tab has a `2024 only` column (added as `homes_sold_2024`): Northway 75, Accent Homes Carolinas 12, Copper Builders 1, Four Corners Charlotte 0, Madison Simmons Homes 0. Re-read a second time and checked against the repeat tab: identical. Year columns on the tab: Before 2000, 2000 to 2010, 2011 to 2020, 2021 to 2022, 2023 only, 2024 only, 2025 only, 2026 only.
+
 ## Coverage
 - Mecklenburg County (Charlotte) only. Houston, Austin, Atlanta and Raleigh builders, and Charlotte-market builders in Iredell, York, Union, Rowan, are not in this data.
 - Matched: Northway Homes 122 / 50 (exact); Copper Builders 16 / 20 (exact name; but a Raleigh/Durham builder, so Mecklenburg-only count); Accent Homes to "Accent Homes Carolinas" 10 / 1 (fuzzy); Four Corners of Charlotte to "Four Corners Charlotte" 0 / 0 (fuzzy); North State Development to "Madison Simmons Homes" 12 / 7 (fuzzy, it is the partner named in the builder string; probably not North State's own count).

@@ -69,7 +69,7 @@ def main():
     sold = {}
     for r in rd(a.homes_sold or os.path.join(run, "homes-sold-by-year.csv")):
         if r.get("match_quality") == "exact":
-            sold[r["builder"]] = (num(r["homes_sold_2025"]), num(r["homes_sold_2026"]))
+            sold[r["builder"]] = (num(r["homes_sold_2025"]), num(r["homes_sold_2026"]), num(r.get("homes_sold_2024")))
 
     rows = []
     for m in master:
@@ -82,7 +82,7 @@ def main():
         ps = cand.get(b, [])
         ordered = [c for c in ps if c["key"] == m["key"]] + sorted(
             [c for c in ps if c["key"] != m["key"]], key=lambda c: c.get("entered_date_iso") or "", reverse=True)
-        s25, s26 = sold.get(b, (None, None))
+        s25, s26, s24 = sold.get(b, (None, None, None))
         for c in ordered:
             d = (c.get("entered_date_iso") or "").strip()
             try:
@@ -95,7 +95,7 @@ def main():
                 {"yes": "Yes", "no": "No", "no HubSpot company": "No company"}.get(m["phone_on_record"], m["phone_on_record"]),
                 len(ps), round(float(m["score"]) * 100) if m["score"] else None, 1 if c["key"] == m["key"] else 0, GROUP.get(m["group"], m["group"]),
                 " ".join((c.get("address") or "").split()).title().replace(" Tx ", " TX ").replace(" Nc ", " NC ").replace(" Sc ", " SC ").replace(" Ga ", " GA "),
-                progress(num(c["homes_sold"]), num(c["lots"])),
+                progress(num(c["homes_sold"]), num(c["lots"])), s24,
             ])
     data = json.dumps(rows, separators=(",", ":")).replace("</", "<\\/")
     html = PAGE.replace("__DATA__", data).replace("__DATE__", a.date)
@@ -196,16 +196,17 @@ td.bar { padding: 3px 6px }
     <thead><tr id="head"></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Projects, addresses, units, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
+  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Projects, addresses, units, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
 </div>
 
 <script>
 const R = __DATA__;
-// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score %,17 lead,18 group,19 address,20 progress %
+// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score %,17 lead,18 group,19 address,20 progress %,21 s24
 // column: [field, label, numeric, default width px, sort ascending first]
-const COLS = [[0,'Rank',1,58,1],[1,'Builder',0,170,1],[2,'Metro',0,74,1],[3,'County',0,96,1],[4,'Project',0,180,1],[19,'Address',0,210,1],[5,'Units',1,54,0],[6,'Stage',0,160,1],
-  [7,'Months since filing',1,138,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[20,'Sold progress',1,112,0],[10,"Sold '25",1,86,0],[11,"Sold '26",1,86,0],[12,'Lifecycle',0,108,1],[13,'Owner',0,80,1],[14,'Phone',0,84,1],[15,'Projects',1,76,0],[16,'Score',1,60,0]];
-const KEY = 'triage-master-ranking-v4';
+const COLS = [[0,'Rank',1,58,1],[1,'Builder',0,170,1],[4,'Project',0,180,1],[19,'Address',0,210,1],[2,'Metro',0,74,1],[3,'County',0,96,1],[5,'Units',1,54,0],[6,'Stage',0,160,1],
+  [7,'Months since filing',1,138,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[20,'Sold progress',1,112,0],[12,'Lifecycle',0,108,1],[13,'Owner',0,80,1],[14,'Phone',0,84,1],[15,'Projects',1,76,0],
+  [21,"Sold '24",1,80,0],[10,"Sold '25",1,80,0],[11,"Sold '26",1,80,0],[16,'Score',1,60,0]];
+const KEY = 'triage-master-ranking-v5';
 const $ = id => document.getElementById(id);
 const st = { metro: '', sort: 0, dir: 1, order: COLS.map((_, k) => k), w: COLS.map(c => c[3]) };
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.order) && s.order.length === COLS.length && new Set(s.order).size === COLS.length && s.order.every(k => k >= 0 && k < COLS.length)) st.order = s.order;
