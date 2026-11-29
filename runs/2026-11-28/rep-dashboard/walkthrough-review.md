@@ -310,3 +310,61 @@ Current lender and Decision maker chips were regenerated for all 32 cards (same 
 - not on record, Current lender: "Past lender HomeTrust Bank (loans satisfied). The open $2.1M loan on 17 lots has" (part) -> "Recorded on this project: SUWANEE LENDER (name as in Elementix) (type lot loan) · Past lender HomeTr" (part)
 - not on record, Current lender: "International Bank of Commerce (not placed on site) (on record; confirm)" (part) -> "See Financing on record: The Enclave At Spring Branch: A $12M International Bank of Commerce loan wa" (part)
 - MTY Builders, Current lender: "Guaranty Bank & Trust, Brick City Capital (on record; confirm)" (part) -> "See Financing on record: Scranton Estates: Guaranty Bank & Trust loan recorded 2026-09-29 against 8 " (part)
+
+## Review, round 4 (independent)
+
+Fourth independent reviewer, 2026-11-29. I did not build the page or review it before, and I did not rely on the "Fixes, round 5" table or its audit. Ben, Monday 2026-11-30 9:00am, HubSpot beside the page.
+Playwright, chromium, 1440x900 dsf 1, plus 390x844 (touch) and `colorScheme: 'dark'`. Screenshots: `/tmp/claude-0/-home-user-sourcing-agent-team/46f9640a-16a9-5aef-b30e-7ff348e665f4/scratchpad/rev4-*.png`
+(1 Next Up, 1b and 1d Connected, 1c skip menu, card2/card8/card18, 2 and 2b Day Sheet, 3 and 3b Slot Board, 4 Compare, m1 to m4, m1b, m2b at 390px, d1 to d3 and dm1 dark). No page errors.
+Not failed on (pending Ryan): Q1 opener on Warm cards, 15 Rough on Day 1 against `daily_cap`, no-phone builders kept as "Can't dial yet", the 7 "Financing: not checked" rows.
+
+### Fact audit (the main job this round)
+
+**Cards checked: 32 of 32, in all three frameworks** (the file pane is one shared renderer; I confirmed every card's financing text renders identically in Next Up, Day Sheet and Slot Board). Method: the embedded data and the rendered text of every card, by script, against `ben-callsheet.json`, `callsheet-pulls/warm_last_reply.json`, `loan-status-{a,b,c,d}.csv`, `loan-screen-d.md` and, where a card quotes it, `decisions-loan*.csv`; then I read every card in full.
+
+What holds:
+- **No fact attributed to the wrong builder.** Every HubSpot record id on every card (288 submission chips, Last time, Why warm, Before you call, callbacks, financing) traces to that builder's own call-sheet row or warm entry. No other builder's contact names appear on any card. Company links match the call sheet on all 25 cards with a company; tel: links match the call-sheet phones on all dialable cards.
+- **Why now** (project, lots, filing date, permitted count, plat vs plan, also-qualifying projects) matches the call sheet on all 32. **Why warm** (date, who, gist, source) matches `warm_last_reply.json` on all 17. No lifecycle numbers on any card.
+- **Disqualified contacts are never the lead** (Hopper, McKee, Brookline, Copper, RiverWILD: all listed second, flagged).
+- **Loan-status facts are correctly carried** for McKee (2 Regions $20M, First National Bank $4M, dates right), Suwanee ($2.1M lot loan 2026-02-28 on 17 lots; 4 HomeTrust loans total $4,346,729, satisfied: sum checked) and the five batch-d builders (Copper, Pacesetter, David Patterson, Ben Stout, Scott Felder: text matches `loan-screen-d.md`). Gracepoint, Caruso, MTY, HCH and Grand Living financing matches `decisions-loan.csv`.
+- Every chip marked on record or partly on record has a source.
+
+**Errors found: 5 (must-fix). F1 to F3 are on one card each; F4 and F5 touch every card:**
+
+| # | Card | Error | Source that shows it |
+|---|---|---|---|
+| F1 | 18 Precision Custom Homes | Decision maker chip is marked on record (check) as "Sarah Gardner, Creative Manager". She is not a decision maker; the same card's flag says "Ask for the owner". This is a round-5 regression. | `ben-callsheet.json` decision_maker: "the call must get this (no senior contact with a phone on record)" |
+| F2 | 2 Hopper | Current lender chip reads "Told us: Bank OZK ... (research note, not builder-stated)". "Told us" says the builder said it; the record is our own research note. | HubSpot note 120383041449 (the card's own Last time calls it "Research note (ours, not a touch)"); call sheet `lender_mentions_hubspot` |
+| F3 | 1 Garman | "$20,000,000" is stated as fact twice: the loan on 3 lots, and the "bank line elsewhere" at First National Bank (PA). Both sources say the amount is not confirmed. Also "type unsure" (listed jargon). | `loan-status-c.csv` loan_type_basis: "$20M on three lots looks like a facility or a data error"; `decisions-loan-v2c.csv` bank_facilities: "Same $20M figure repeats on each loan ..., so what it measures is not confirmed" |
+| F4 | 21 cards in the financing text, 12 in the source label, file paths on all 32 | Internal screen language shown to Ben in Financing on record: "Entity found", "site box", "map box", "site-level bounds check" (JSJ, DSLD, Clarity, Four Corners, Precision, Spencer, McVaugh, EHT, Risewell, Riverway, MTY, Scott Felder); "0.002 deg" / "0.0005 deg from the site centre" (Grand Living, MTY); "record name '(Southwest)' folds to DSLD HOMES LLC" (DSLD); "No Elementix entity for the record name" (Stoneworks: this is really "not checked"); "so it stays (rule: 75%+ to leave)" and "does not drop the row" (Copper, Pacesetter, David Patterson, Ben Stout, Scott Felder); "PRE-FILING", "(name as in Elementix)" (Suwanee); "type unsure" (Garman, chip and text). Source labels "callsheet financing_line (loan screen not run)" (12 cards), "decisions-loan.csv", "loan screen batch d", "Elementix loan-status", and the path `runs/2026-11-28/rep-dashboard/submission-facts.md` on all 32. | scan of rendered text; the brief's jargon list (drop/keep/unsure) and "any internal jargon" |
+| F5 | all 32 (and Riverway's flag) | Every "N days ago" is computed for 2026-11-28 on a page dated Monday 2026-11-30, so each is 2 days short (Garman "130 days" is 132 on Monday). Riverway: "He asked for terms six days ago" is seven on Monday (reply 2026-11-23). | `ben-callsheet.json` days_since_filed (as of 11-28); `warm_last_reply.json` Riverway date |
+
+Should-fix (not wrong, but weaker than the record): Grand Living's flag says "some of these lots may already be sold"; `decisions-loan.csv` says 12 of the 16 lots went to Toll Brothers on 2025-12-19 and several Kendall Dr homes have closed. The batch-d cards (Pacesetter, David Patterson, Ben Stout, Scott Felder) leave Current lender as "Ask on the call" although `loan-status-d.csv` names the lender on this project, unlike Garman, McKee and Suwanee (a, b, c). Five principals marked Disqualified get "do not call" on the chip, which is stronger than a contact lifecycle value; send the list to Ron to confirm. Peachtree's flag says "the call sheet still lists that email" (internal). McKee's lot note ("52 Watauga Way; earlier screen read 5 lots") belongs to the $4M loan only but reads as covering all three.
+
+### Walkthrough (tasks 1 to 3, 5)
+
+- **Calls 1 to 3 and a Rough call** (Garman, Hopper, Stoneworks; Four Corners and Gracepoint): who, phone, why now, last reply with what was said, how to open and financing are all on the card. No HubSpot lookup needed for who, why or what was said. Outside the page: Hopper's flag says "Open with the answer to his three structures" and the page has no pricing (product knowledge, not HubSpot).
+- **"Yes, we need money" after Connected:** the card stays, shows "Connected. If they need capital, start the Project submission below", scrolls the pane to the submission block and offers Next. Verified in Next Up, Day Sheet (Caruso) and Slot Board (DSLD). Small: the scroll puts the Connected line and Next button above the visible pane.
+- **Log, skip, reload, Enter:** Enter on "Left voicemail" logged Garman and advanced; No answer advanced; Connected stayed; Enter on Next, Back, an Up next row, a tab and a Day Sheet row each did what it says; Enter on Open in HubSpot opened one named tab. Skip on Classica (no phone) offered "Can't dial yet"; dialable cards no longer offer it. After reload Next Up came back on card 17 with 4 logs and 1 skip kept. Slot Board: "Next not opened" goes Warm first; pips moved (Day 1 done, Day 3 due) and the log advanced.
+- **390px:** no horizontal scroll on any of the four tabs (scrollWidth 390); tapping a Day Sheet row brings the file up. **Dark mode:** legible on all tabs (d1 to d3, dm1).
+
+### Verdict per framework
+
+**1 Next Up: FAIL** on F1 to F5 (card-level). Behaviour passes: log, skip with reason, Back, jump, reload, Enter and Connected all work, and it works at 390px.
+
+**2 Day Sheet: FAIL** on F1 to F5, plus minor: skipped rows are not marked in the list (Classica shows only "no phone"); 7 of 32 rows fit at 1440x900.
+
+**3 Slot Board: FAIL** on F1 to F5, plus minor: skipped tiles are not marked; Rough tiles sit above Warm while "Next not opened" goes Warm first; names truncate on tiles.
+
+Ranked must-fix list (applies to all three; all are text fixes in `build/build.py`):
+1. F1 Precision: Decision maker back to "Ask on the call".
+2. F2 Hopper: Current lender "Research note (ours), not builder-stated: ...".
+3. F3 Garman: say the $20M is a recorded figure that may be a facility ceiling or a data error; drop "type unsure" ("kind not clear").
+4. F4 Plain words in Financing on record and sources: "no loan found on the builder or at the site since the filing" instead of entity / site box / bounds / deg; Stoneworks reads "Financing: not checked (no matching company in the mortgage records)"; remove the 75% rule wording and file names from what Ben reads (keep them in a tooltip).
+5. F5 Compute "days ago" for the day the page is used, or write "as of 2026-11-28"; fix Riverway's "six days ago".
+
+### Which framework best serves the job
+
+- **Day Sheet.** It holds the whole Monday (Warm, not-confirmed, Rough, callbacks, notes and no-phone markers) beside the full project file, advances after a log and stays on Connected; once F1 to F5 are fixed it is the one Ben can run his day from beside HubSpot.
+- **Next Up is level on behaviour and best on a phone.** Skip with a reason, Back, clickable Up next and the saved place make the tunnel safe; keep it as the focus or phone view of the same data.
+- **Slot Board is third.** It reads the Rough as slots, which suits the manager, but it lists Rough before Warm against its own Next order, does not show skips and truncates builder names.
