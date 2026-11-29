@@ -14,6 +14,17 @@ Definitions tab (`data/sheet-2026-11-27/definitions.csv`) and its rows. Two asks
 | 7 | Why permits are fewer than sales | Already explained: the Definitions tab lists it as a known gap, and 506 rows carry the note "no permits on record; stage from sales". | Only the 356 projects that show some permits but more sales than permits (Montgomery 73, Harris 66, Mecklenburg 48, Williamson 46). Is permit coverage partial there? | **Minor** |
 | 8 | Whether "homes sold" includes lots sold to another builder | Already answered: "Lots where the builder has sold the finished home to its first buyer." | Nothing. | **Dropped** |
 
+## First ask: an agent that validates project data and ownership (Ryan, 2026-11-29)
+"this tells me that Keenan is going to need to create an Agent who's job it is to validate project data and ownership."
+
+What today's checks showed it would have caught:
+- **Ownership:** three Houston plans are listed under Robuck Homes, a Raleigh builder with no Texas company; the Houston Planning Commission agenda names Brookfield Properties on one of them. A free test on the sheet itself catches this: the row's metro and county are not among the builder's own on the Builders tab. That test flags 30 rows across 13 builders (27 land parcels and these 3 plans).
+- **Land that should not be there:** 88 parcels carry a county code that reads commercial (49), common area or greenbelt (28) or road (11), although the Definitions tab says such land is left out.
+- **Dates:** 119 of 300 platted rows on the ranking have no date; a plan row's date is its first filing, with no approval date.
+- **Permits:** 356 projects show some permits but more sales than permits.
+
+What the agent would do, for each row before it reaches the sheet: confirm the builder against the county's own record (applicant, owner or permit holder); confirm the land is single-family and buildable; state which date is on the row (plat, lot deed or filing); and mark each fact with how sure it is and where it came from.
+
 ## Standing assumption (Ryan, 2026-11-29)
 "run this in the background as a check, but I want to continue assuming we can't find this info. add it to the list to follow up w Keenan on,
 including what we uncover." Every ask below stays an ask for Keenan. Our own lookups run in the background as a check; whatever they turn up

@@ -885,3 +885,8 @@ Became: evidence first (each voice cites a finding or says "no data on record");
 Said: "run this in the background as a check, but I want to continue assuming we can't find this info. add it to the list to follow up w Keenan on , including what we uncover"
 Prompted by: the county-site lookups (plan approvals, land-use codes) being re-run after network access was widened.
 Became: an ask to Keenan stays on his list even when we look it up ourselves; what our lookup finds is recorded beside the ask (`research/keenan-asks-2026-11-29.md`) for him to confirm. Work does not wait on the lookups.
+
+## 2026-11-29 · Be clear when the data is not certain; Keenan needs a validation agent
+Said: "this tells me that Keenan is going to need to create an Agent who's job it is to validate project data and ownership. add that to Keenan's list. what's critical in this data set is to be clear when we are not 100% confidence of the data. how would you suggest we implement that conceot?"
+Prompted by: the Robuck rows (a Raleigh builder listed on Brookfield's Houston plans) and land-use codes showing commercial and common-area land on the sheet.
+Became: the validation agent is the first ask on Keenan's list; the Strategist proposed a confidence mark on every row (pending Ryan's decision).
