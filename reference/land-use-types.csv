@@ -1,0 +1,36 @@
+county,match,code,land_type,basis
+Harris,prefix,"C1 - Real, Vacant Lots/Tracts",Vacant lots or tracts,code text
+Harris,prefix,"C3 - Real, Vacant Lots/Tracts",Vacant lots or tracts,code text
+Harris,prefix,"C2 - Real, Vacant Commercial",Commercial or industrial,code text
+Harris,prefix,"D2 - Real, Unqualified Agricultural",Rural or farm,code text
+Harris,prefix,"1D1 - Real, Qualified Agricultural",Farm-tax valuation,code text
+Harris,prefix,"TMBR - Real, Qualified Agricultural",Farm-tax valuation,code text
+Johnston,prefix,Vacant/,Vacant lots or tracts,code text (the word Vacant; the suffix is not read)
+Johnston,prefix,Auxiliary Improvements/,Has a building or improvements,code text
+Harnett,suffix,/Vacant,Vacant lots or tracts,code text
+Harnett,suffix,"/Other, Vacant",Vacant lots or tracts,code text
+Harnett,suffix,/Single Family,Residential with a home,code text
+Union,exact,ACRES-RURL,Rural or farm,"code text (acres, rural)"
+Gaston,exact,RES,Residential,abbreviation read as residential
+Gaston,exact,COM,Commercial or industrial,abbreviation read as commercial
+Lincoln,exact,RESIDENTIAL,Residential,code text
+Granville,exact,V/VACANT,Vacant lots or tracts,code text
+Wake,exact,VAC//,Vacant lots or tracts,abbreviation read as vacant
+Orange,exact,(derived) vacant tract,Vacant lots or tracts,code text
+Orange,exact,Res-Single Family,Residential with a home,code text
+Orange,exact,Well,Other,code text
+Durham,prefix,VAC RES/,Residential vacant,code text
+Durham,exact,VACANT COMMERCIAL,Commercial or industrial,code text
+Durham,prefix,COM/,Commercial or industrial,code text
+Durham,prefix,PRESENT-USE/,Farm-tax valuation,code text (present-use value)
+Durham,exact,RES/ 1-FAMILY,Residential with a home,code text
+Durham,exact,RES/ MOBILE HOME,Residential with a home,code text
+Durham,exact,RES/TWNH W/ LAND,Residential with a home,code text
+Durham,prefix,RES/,Residential,code text
+Forsyth,exact,PRIVATE ROAD,Road or right of way,code text
+Forsyth,exact,FORSYTH CO BOND ROW,Road or right of way,code text (bond right of way)
+Forsyth,prefix,RURAL AC,Rural or farm,code text
+Forsyth,exact,RURAL ZONE RESIDENTIAL,Residential,code text
+Forsyth,exact,SF RESIDENTIAL,Residential,code text
+Forsyth,exact,WAREHOUSE,Commercial or industrial,code text
+Lancaster,exact,NLN - LandOnly,Vacant lots or tracts,code text (land only)

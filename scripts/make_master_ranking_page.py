@@ -47,6 +47,24 @@ def num(s):
         return None
 
 
+def land_type_fn():
+    """County land-use code to a plain type. Only codes whose own text says what they are are translated
+    (reference/land-use-types.csv); every other code is "Unknown" until Keenan confirms it."""
+    rules = rd(os.path.join(ROOT, "reference", "land-use-types.csv"))
+    def f(county, code):
+        code = (code or "").strip()
+        if not code:
+            return "Not on record"
+        for kind in ("exact", "prefix", "suffix"):
+            for x in rules:
+                if x["county"] == county and x["match"] == kind and (
+                        (kind == "exact" and code == x["code"]) or (kind == "prefix" and code.startswith(x["code"]))
+                        or (kind == "suffix" and code.endswith(x["code"]))):
+                    return x["land_type"]
+        return "Unknown"
+    return f
+
+
 def progress(sold, units):
     """Share of the project's units sold, 0-100, or None when either number is not on record."""
     if sold is None or not units:
@@ -75,6 +93,7 @@ def main():
         if r.get("match_quality") == "exact":
             sold[r["builder"]] = (num(r["homes_sold_2025"]), num(r["homes_sold_2026"]), num(r.get("homes_sold_2024")))
 
+    ltype = land_type_fn()
     rows = []
     for m in master:
         b = m["builder"]
@@ -106,6 +125,7 @@ def main():
                 " ".join((c.get("address") or "").split()).title().replace(" Tx ", " TX ").replace(" Nc ", " NC ").replace(" Sc ", " SC ").replace(" Ga ", " GA "),
                 progress(num(c["homes_sold"]), num(c["lots"])), s24,
                 round(float(c["acres"]), 1) if (c.get("acres") or "").strip() else None, (c.get("land_use") or "").strip() if is_land else "",
+                ltype(c["county"].strip(), c.get("land_use")) if is_land else "",
             ])
     data = json.dumps(rows, separators=(",", ":")).replace("</", "<\\/")
     html = PAGE.replace("__DATA__", data).replace("__DATE__", a.date)
@@ -210,6 +230,7 @@ td.bar { padding: 3px 6px }
     <span id="metros" style="display:contents"></span>
     <span class="sep"></span>
     <select id="f-stage" aria-label="Stage"></select>
+    <select id="f-ltype" aria-label="Land type"></select>
     <select id="f-life" aria-label="Lifecycle stage"></select>
     <select id="f-owner" aria-label="Owner"></select>
     <select id="f-phone" aria-label="Phone on record"></select>
@@ -221,17 +242,17 @@ td.bar { padding: 3px 6px }
     <thead><tr id="head"></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Land is a parcel a builder owns with no plan or plat yet; it has no score, its date is the latest deed on the parcel (not always a purchase) and its land use is the county's own code. Projects, addresses, units, acres, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
+  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Sold progress is homes sold as a share of the project's units. Score is the ranking score out of 100%. Land is a parcel a builder owns with no plan or plat yet; it has no score, its date is the latest deed on the parcel (not always a purchase) and its land type is read from the county's tax code only where the code's own words say what it is (hover for the code); "Unknown" codes await Keenan. Projects, addresses, units, acres, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '24, '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
 </div>
 
 <script>
 const R = __DATA__;
-// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score %,17 lead,18 group,19 address,20 progress %,21 s24,22 acres,23 land use
+// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score %,17 lead,18 group,19 address,20 progress %,21 s24,22 acres,23 land use code,24 land type
 // column: [field, label, numeric, default width px, sort ascending first]
 const COLS = [[0,'Rank',1,58,1],[1,'Builder',0,170,1],[4,'Project',0,180,1],[19,'Address',0,200,1],[2,'Metro',0,74,1],[3,'County',0,96,1],[5,'Units',1,54,0],[22,'Acres',1,60,0],[6,'Stage',0,160,1],
-  [23,'Land use',0,130,1],[7,'Months since filing or deed',1,150,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[20,'Sold progress',1,112,0],[12,'Lifecycle',0,108,1],[13,'Owner',0,80,1],[14,'Phone',0,92,1],[15,'Projects',1,76,0],
+  [24,'Land type',0,150,1],[7,'Months since filing or deed',1,150,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[20,'Sold progress',1,112,0],[12,'Lifecycle',0,108,1],[13,'Owner',0,80,1],[14,'Phone',0,92,1],[15,'Projects',1,76,0],
   [21,"Sold '24",1,80,0],[10,"Sold '25",1,80,0],[11,"Sold '26",1,80,0],[16,'Score',1,60,0]];
-const KEY = 'triage-master-ranking-v8';
+const KEY = 'triage-master-ranking-v9';
 const $ = id => document.getElementById(id);
 // builder groups, with the words shown on their chips
 const GROUPS = [['Current', 'Filed in last 24 months'], ['Older filing', 'Older filing'], ['No filing date', 'No filing date'], ['Land, recent deed', 'Land only, deed in last 24 months'], ['Land, older or undated', 'Land only, older or undated']];
@@ -241,7 +262,8 @@ function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'
 function save() { try { localStorage.setItem(KEY, JSON.stringify({ order: st.order, w: st.w })); } catch (e) {} }
 load();
 function uniq(i, rows) { const m = new Map(); for (const r of rows) { const v = r[i] == null || r[i] === '' ? '—' : r[i]; m.set(v, (m.get(v) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1]); }
-function fill(sel, label, i) { sel.textContent = ''; sel.appendChild(new Option(label + ': all', '')); for (const [v, n] of uniq(i, R)) sel.appendChild(new Option(v + ' (' + n + ')', v)); }
+function fill(sel, label, i, skipBlank) { sel.textContent = ''; sel.appendChild(new Option(label + ': all', '')); for (const [v, n] of uniq(i, R)) if (!(skipBlank && v === '—')) sel.appendChild(new Option(v + ' (' + n + ')', v)); }
+fill($('f-ltype'), 'Land type', 24, true);
 fill($('f-stage'), 'Stage', 6); fill($('f-life'), 'Lifecycle', 12); fill($('f-owner'), 'Owner', 13); fill($('f-phone'), 'Phone', 14);
 function groups() { const box = $('groups'); box.textContent = ''; const n = new Map(); for (const r of R) { if (!n.has(r[18])) n.set(r[18], new Set()); n.get(r[18]).add(r[1]); }
   for (const [k, label] of GROUPS) { const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.setAttribute('aria-pressed', String(st.groups.has(k))); c.textContent = label;
@@ -288,10 +310,10 @@ function metros() { const box = $('metros'); box.textContent = ''; const rows = 
 function render() {
   groups(); metros();
   $('v-all').setAttribute('aria-pressed', String(!st.lead)); $('v-lead').setAttribute('aria-pressed', String(st.lead));
-  const q = $('q').value.trim().toLowerCase(), fs = $('f-stage').value, fl = $('f-life').value, fo = $('f-owner').value, fp = $('f-phone').value, lead = st.lead;
+  const q = $('q').value.trim().toLowerCase(), fs = $('f-stage').value, fl = $('f-life').value, fo = $('f-owner').value, fp = $('f-phone').value, flt = $('f-ltype').value, lead = st.lead;
   const eq = (v, f) => !f || (v == null || v === '' ? '—' : v) === f;
   const nobuild = $('f-nobuild').checked;
-  let rows = base().filter(r => (!st.metro || r[2] === st.metro) && (!nobuild || r[6] !== 'Building homes') && eq(r[6], fs) && eq(r[12], fl) && eq(r[13], fo) && eq(r[14], fp) && (!q || (r[1] + ' ' + r[4]).toLowerCase().includes(q)));
+  let rows = base().filter(r => (!st.metro || r[2] === st.metro) && (!nobuild || r[6] !== 'Building homes') && eq(r[6], fs) && eq(r[24], flt) && eq(r[12], fl) && eq(r[13], fo) && eq(r[14], fp) && (!q || (r[1] + ' ' + r[4]).toLowerCase().includes(q)));
   // each builder's first remaining project heads its group (its top project, or the next one when that is hidden)
   const heads = new Set(), seen = new Set(); for (const r of rows) if (!seen.has(r[1])) { seen.add(r[1]); heads.add(r); }
   if (lead) rows = rows.filter(r => heads.has(r));
@@ -304,7 +326,8 @@ function render() {
       if (v == null || v === '') { td.textContent = '—'; td.className = (n ? 'num ' : '') + 'z'; }
       else if (i === 20) { td.className = 'bar'; td.title = r[9] + ' of ' + r[5] + ' units sold'; const w = document.createElement('span'); w.className = 'batw'; const bt = document.createElement('span'); bt.className = 'bat';
         const f = document.createElement('i'); f.style.width = v + '%'; const t = document.createElement('b'); t.textContent = v + '%'; bt.appendChild(f); bt.appendChild(t); w.appendChild(bt); td.appendChild(w); }
-      else { td.textContent = i === 16 ? v + '%' : v; if (n) td.className = 'num'; else td.title = v; }
+      else { td.textContent = i === 16 ? v + '%' : v; if (n) td.className = 'num'; else td.title = i === 24 ? v + (r[23] ? ' (county code: ' + r[23] + ')' : '') : v; }
+      if (i === 24 && (v === 'Unknown' || v === 'Not on record')) td.classList.add('z');
       if (i === 1) td.classList.add('b'); if (i === 0) td.classList.add('rk');
       if (i === 6 && v) td.classList.add(v === 'Platted lots' ? 's-plat' : v.startsWith('Plan') ? 's-plan' : v.startsWith('Land') ? 's-land' : 's-build');
       if (i === 12 && v === 'Disqualified') td.classList.add('bad'); if (i === 14) { td.classList.add('ctr'); if (v !== 'Yes') td.classList.add('z'); }
@@ -317,7 +340,7 @@ function render() {
   for (const [n, l] of [[nb, 'builders'], [rows.length, 'rows'], [units.toLocaleString('en-US'), 'units'], [multi, 'builders with 2+ shown']]) { const b = document.createElement('b'); b.textContent = n; s.appendChild(b); s.appendChild(document.createTextNode(' ' + l + '   ')); }
 }
 $('v-all').addEventListener('click', () => { st.lead = false; render(); }); $('v-lead').addEventListener('click', () => { st.lead = true; render(); });
-for (const id of ['f-stage', 'f-life', 'f-owner', 'f-phone', 'f-nobuild', 'f-noland']) $(id).addEventListener('change', render);
+for (const id of ['f-stage', 'f-ltype', 'f-life', 'f-owner', 'f-phone', 'f-nobuild', 'f-noland']) $(id).addEventListener('change', render);
 $('q').addEventListener('input', render);
 $('reset').addEventListener('click', () => { st.order = COLS.map((_, k) => k); st.w = COLS.map(c => c[3]); st.sort = 0; st.dir = 1; save(); buildHead(); render(); });
 buildHead(); render();
