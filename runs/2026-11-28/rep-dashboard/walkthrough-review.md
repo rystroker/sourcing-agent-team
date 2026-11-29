@@ -437,3 +437,18 @@ Ranked must-fix list (text fixes in `build/fin6.py` and `build/build.py` or `bui
 - **Day Sheet.** The whole Monday is one list (Warm, not confirmed, the Rough, callbacks) with ticks, skips and no-phone markers beside the full project file. Logging advances to the next dialable builder, and Connected stays with the submission block in view. It is the one Ben can run the day from beside HubSpot.
 - **Next Up is the same file in a tunnel.** It is best for focus and on a phone: skip with a reason, Back, Up next and the saved place make it safe. Keep it as the focus or phone view of the same data.
 - **Slot Board is third.** It shows the Rough as 15 slots with Loop pips, which suits the manager's view. For the rep, truncated names and the intro/order mismatch make it slower to scan.
+
+## Fixes, round 7 (UX Lead, 2026-11-29; self-check, still "Draft, not yet reviewed")
+
+Rule applied to every rewrite in `build/fin6.py`: it may only drop words or swap an internal term for a plain one; it adds no claim. All 32 Financing lines were re-read against that rule; the ones that added claims were cut back: Hopper ("so nothing shows a lender" removed, JBH Development LLC named), McKee ("look like a master line" removed), JSJ ("so nothing shows a lender yet" removed), Caruso ("appear to finance lot by lot" removed), Copper ("most lots have no construction loan" removed), Riverway, Clarity, McVaugh, EHT, Four Corners, Precision, Spencer ("no related companies are on record", not "have none"), Stoneworks ("No matching company was found in the mortgage records"), Stout ("He" removed), Felder (wording back to the record).
+Checked at 1440x900 and 390px; no page errors, no overflow; the lint is clean.
+| # | Result |
+|---|---|
+| 1 MTY | Fixed: Brick City Capital's 9 lot loans are on the adjoining street (Easthaven Blvd), not in the project. |
+| 2 Garman | Fixed: "a different bank" removed; "the same $20M figure appears on First National Bank (PA) loans in Wake and Forsyth, so it may be one facility". |
+| 3 Four Corners | Fixed: "Our note (not stated by the builder on record): Using Kiavi and Anchor". "Told us" now only for an email, a meeting, or a call whose note does not say texted; HubSpot notes are always "Our note". |
+| 4 Suwanee | Fixed: "Suwanee Lender LLC, a private lender (Englewood, NJ)" in the chip, Financing line and source. |
+| 5 Cadence source | Fixed: file name only in a hover tooltip. |
+| Should-fix | DSLD decision maker is Lee Foster, COO (COO added to the officer list). Grand Living: 12 of the project's 16 lots sold to Toll Southeast 2025-12-19 for $4,416,000, at the top of the card and in Financing (from decisions-loan.csv). Current lender now shows the lender on the project for Pacesetter, David Patterson, Ben Stout, Scott Felder and Copper (from loan-status-d). Brookline: Financing adds the talking point on its other project (First National Bank loans, loan-status-a). Disqualified contacts show "marked Disqualified in HubSpot: do not call". Slot Board: tile names wrap (none cut off), all 15 Rough tiles still visible, intro and How it works in the board's order (Warm first). |
+| Refill | `build.py` reads the callsheet from one constant, `CALLSHEET` (and `WARM_REPLIES`) at the top; switch it to `ben-callsheet-v2.json` when the refill lands. Note the layout base (`frameworks.round1.html`) is still the 32-builder plan, so the v2 order needs the base regenerated too. |
+| Not done | Copper's chip says "Our note" for Builders Capital while Why warm quotes a meeting recap; the lender list in the chip is unchanged otherwise (needs the recap's source id in the call sheet). |
