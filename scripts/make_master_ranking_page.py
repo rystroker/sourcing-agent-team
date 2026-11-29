@@ -1,5 +1,6 @@
 #!/usr/bin/env python3 -I
-"""Master ranking as a "triage" page (Ryan, 2026-11-29): one dense, sortable, filterable grid, one field per cell.
+"""Master ranking as a "triage" page (Ryan, 2026-11-29): one dense grid, one field per cell, every column
+sortable (click), resizable (drag its right edge) and movable (drag its header).
 
     python3 -I scripts/make_master_ranking_page.py --date 2026-11-29 [--homes-sold runs/<date>/homes-sold-by-year.csv]
 
@@ -11,9 +12,10 @@ import argparse, csv, datetime as dt, json, os
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NO_HOMES = "Lots planned or platted, no homes started"
-LEFT = {"488628763": "C. Hubler (left)", "85613306": "D. Colbertaldo (left)"}
+LEFT = {"488628763": "Hubler", "85613306": "Colbertaldo"}
 GROUP = {"in window": "Current", "older filing": "Older filing", "no filing date": "No filing date"}
+PLAN_STEP = {"plans in review": "Plan: in review", "site work permitted": "Plan: site work permitted",
+             "bonding / platting lots": "Plan: bonding / platting"}
 
 
 def rd(p):
@@ -24,16 +26,17 @@ def rd(p):
 
 
 def stage_of(c):
+    """One stage field. A filed plan carries its step, so no second column is needed."""
     t, s = c["type"].strip(), c["stage"].strip()
     if s == "Building homes":
-        return "Building homes", ""
+        return "Building homes"
     if t == "Project (subdivided)":
-        return "Platted lots", ""
+        return "Platted lots"
     if t == "Project (plan filed)":
-        return "Plan filed", (c.get("substage") or "").strip().capitalize()
+        return PLAN_STEP.get((c.get("substage") or "").strip().lower(), "Plan filed")
     if t.startswith("Builder land"):
-        return "Land", ""
-    return t, ""
+        return "Land"
+    return t
 
 
 def num(s):
@@ -67,22 +70,20 @@ def main():
         life = (call.get(b, {}).get("HubSpot stage") or "").strip()
         life = {"not in HubSpot": "Not in HubSpot", "not checked": "Not checked"}.get(life, life.split(" - ", 1)[1] if " - " in life else life)
         owner = (m.get("owner") or "").strip()
-        owner = LEFT.get(owner, owner)
+        owner = LEFT.get(owner, owner.split()[-1] if owner else "")  # last name only (Ryan, 2026-11-29)
         metro = (m.get("market") or "").split(" / ")[0]
         ps = cand.get(b, [])
-        ps.sort(key=lambda c: (c["key"] != m["key"], c.get("entered_date_iso") or "0000"), reverse=False)
-        lead_first = [c for c in ps if c["key"] == m["key"]] + sorted(
+        ordered = [c for c in ps if c["key"] == m["key"]] + sorted(
             [c for c in ps if c["key"] != m["key"]], key=lambda c: c.get("entered_date_iso") or "", reverse=True)
         s25, s26 = sold.get(b, (None, None))
-        for c in lead_first:
-            st, step = stage_of(c)
+        for c in ordered:
             d = (c.get("entered_date_iso") or "").strip()
             try:
-                days = (today - dt.date.fromisoformat(d)).days
+                months = round((today - dt.date.fromisoformat(d)).days / 30.4375)
             except ValueError:
-                days = None
+                months = None
             rows.append([
-                int(m["master_rank"]), b, metro, c["county"].strip(), c["project"].strip(), num(c["lots"]), st, step, days,
+                int(m["master_rank"]), b, metro, c["county"].strip(), c["project"].strip(), num(c["lots"]), stage_of(c), months,
                 num(c["homes_permitted"]), num(c["homes_sold"]), s25, s26, life, owner,
                 {"yes": "Yes", "no": "No", "no HubSpot company": "No company"}.get(m["phone_on_record"], m["phone_on_record"]),
                 len(ps), float(m["score"]) if m["score"] else None, 1 if c["key"] == m["key"] else 0, GROUP.get(m["group"], m["group"]),
@@ -100,7 +101,7 @@ PAGE = r'''<title>Master Ranking Projects</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout ("triage"): one title line, one filter bar, one dense grid. One field per cell, single-line rows, every column sortable. Dark-first, after the Six-Metro page. */
+/* Layout ("triage"): one title line, one filter bar, one dense grid. One field per cell, single-line rows; columns sort on click, resize by their right edge, move by dragging the header. Dark-first, after the Six-Metro page. */
 :root {
   --bg: #161a18; --surface: #1e2320; --raised: #252b28; --line: #333b37; --fg: #e6ece8; --muted: #9aa6a0; --faint: #6f7a75;
   --accent: #82d0aa; --accent-ink: #0f2a1d; --plat: #82d0aa; --plan: #e8c15a; --build: #9aa6a0; --bad: #e2703a;
@@ -129,16 +130,21 @@ h1 span { font: 400 12px var(--mono); color: var(--faint); margin-left: 8px }
 select, input[type=search] { font: 12px var(--body); background: var(--raised); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px }
 input[type=search] { min-width: 0; flex: 1 1 150px; max-width: 260px }
 .sep { width: 1px; align-self: stretch; background: var(--line) }
-.chip:focus-visible, select:focus-visible, input:focus-visible, th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
+.chip:focus-visible, select:focus-visible, input:focus-visible, th .lab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
 .grid { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: calc(100vh - 118px); min-height: 320px }
-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums }
-th { position: sticky; top: 0; z-index: 2; background: var(--raised); border-bottom: 1px solid var(--line); padding: 0; text-align: left; white-space: nowrap }
-th button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 5px 6px; cursor: pointer; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint) }
-th.num button { text-align: right }
-th[aria-sort] button { color: var(--fg) }
-th[aria-sort="ascending"] button::after { content: " \25B2" }
-th[aria-sort="descending"] button::after { content: " \25BC" }
-td { padding: 3px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px }
+table { border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 12.5px; font-variant-numeric: tabular-nums }
+th { position: sticky; top: 0; z-index: 2; background: var(--raised); border-bottom: 1px solid var(--line); padding: 0; text-align: left; white-space: nowrap; overflow: hidden; user-select: none }
+th .lab { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 5px 10px 5px 6px; cursor: grab; overflow: hidden; text-overflow: ellipsis; font: 500 10.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); touch-action: none }
+th.num .lab { text-align: right }
+th[aria-sort] .lab { color: var(--fg) }
+th[aria-sort="ascending"] .lab::after { content: " \25B2" }
+th[aria-sort="descending"] .lab::after { content: " \25BC" }
+th .rs { position: absolute; top: 0; right: 0; width: 7px; height: 100%; cursor: col-resize; touch-action: none; border-right: 1px solid var(--line) }
+th .rs:hover, th .rs.on { border-right: 2px solid var(--accent) }
+th.drag { opacity: .45 }
+th.over-l { box-shadow: inset 2px 0 0 var(--accent) }
+th.over-r { box-shadow: inset -2px 0 0 var(--accent) }
+td { padding: 3px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 td.num { text-align: right; font-family: var(--mono); font-size: 12px }
 td.z { color: var(--faint) }
 tbody tr:hover td { background: var(--raised) }
@@ -164,29 +170,66 @@ tr.sub td.b, tr.sub td.rk { color: var(--faint); font-weight: 400 }
     <select id="f-owner" aria-label="Owner"></select>
     <select id="f-phone" aria-label="Phone on record"></select>
     <input type="search" id="q" placeholder="Search builder or project" aria-label="Search">
+    <button type="button" class="chip" id="reset">Reset columns</button>
   </div>
-  <div class="grid"><table>
+  <div class="grid" id="grid"><table id="tbl">
+    <colgroup id="cols"></colgroup>
     <thead><tr id="head"></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="foot">Projects, units, stage, days, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
+  <p class="foot">Click a header to sort, drag it to move the column, drag its right edge to resize. Rank is the builder's place on the master ranking. Projects, units, stage, months, permits and homes sold: Keenan's sheet (copied 2026-11-27). Sold '25 and '26: Deeba's Mecklenburg County file, exact name matches only, closings through about Oct 2026. Lifecycle and owner: HubSpot export 2026-11-28. Phone: HubSpot __DATE__. A dash means not on record.</p>
 </div>
 
 <script>
 const R = __DATA__;
-// column index: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 step,8 days,9 permitted,10 sold,11 s25,12 s26,13 life,14 owner,15 phone,16 projects,17 score,18 lead,19 group
-const COLS = [[0,'#',1],[1,'Builder',0],[2,'Metro',0],[3,'County',0],[4,'Project',0],[5,'Units',1],[6,'Stage',0],[7,'Plan step',0],[8,'Days since filing',1],
-  [9,'Permitted',1],[10,'Sold',1],[11,"Sold '25",1],[12,"Sold '26",1],[13,'Lifecycle',0],[14,'Owner',0],[15,'Phone',0],[16,'Projects',1],[17,'Score',1]];
+// row fields: 0 rank,1 builder,2 metro,3 county,4 project,5 units,6 stage,7 months,8 permitted,9 sold,10 s25,11 s26,12 life,13 owner,14 phone,15 projects,16 score,17 lead,18 group
+// column: [field, label, numeric, default width px, sort ascending first]
+const COLS = [[0,'Rank',1,48,1],[1,'Builder',0,180,1],[2,'Metro',0,78,1],[3,'County',0,104,1],[4,'Project',0,200,1],[5,'Units',1,54,0],[6,'Stage',0,170,1],
+  [7,'Months since filing',1,138,1],[8,'Permitted',1,82,0],[9,'Sold',1,54,0],[10,"Sold '25",1,70,0],[11,"Sold '26",1,70,0],[12,'Lifecycle',0,112,1],[13,'Owner',0,84,1],[14,'Phone',0,88,1],[15,'Projects',1,76,0],[16,'Score',1,62,0]];
+const KEY = 'triage-master-ranking-v2';
 const $ = id => document.getElementById(id);
-const st = { metro: '', sort: 0, dir: 1 };
+const st = { metro: '', sort: 0, dir: 1, order: COLS.map((_, k) => k), w: COLS.map(c => c[3]) };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.order) && s.order.length === COLS.length && new Set(s.order).size === COLS.length && s.order.every(k => k >= 0 && k < COLS.length)) st.order = s.order;
+  if (s && Array.isArray(s.w) && s.w.length === COLS.length) st.w = s.w.map((x, k) => Math.max(36, Math.min(600, +x || COLS[k][3]))); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify({ order: st.order, w: st.w })); } catch (e) {} }
+load();
 function uniq(i, rows) { const m = new Map(); for (const r of rows) { const v = r[i] == null || r[i] === '' ? '—' : r[i]; m.set(v, (m.get(v) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1]); }
 function fill(sel, label, i) { sel.textContent = ''; sel.appendChild(new Option(label + ': all', '')); for (const [v, n] of uniq(i, R)) sel.appendChild(new Option(v + ' (' + n + ')', v)); }
-fill($('f-stage'), 'Stage', 6); fill($('f-life'), 'Lifecycle', 13); fill($('f-owner'), 'Owner', 14); fill($('f-phone'), 'Phone', 15);
+fill($('f-stage'), 'Stage', 6); fill($('f-life'), 'Lifecycle', 12); fill($('f-owner'), 'Owner', 13); fill($('f-phone'), 'Phone', 14);
 { const g = $('f-group'); for (const v of ['Current', 'Older filing', 'No filing date']) g.appendChild(new Option(v, v)); g.appendChild(new Option('All groups', '')); g.value = 'Current'; }
-const head = $('head');
-COLS.forEach(([i, label, isNum], k) => { const th = document.createElement('th'); if (isNum) th.className = 'num'; const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
-  b.addEventListener('click', () => { if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = isNum && i !== 0 && i !== 8 ? -1 : 1; } render(); }); th.appendChild(b); head.appendChild(th); });
-function base() { const g = $('f-group').value; return R.filter(r => !g || r[19] === g); }
+const head = $('head'), cols = $('cols'), tbl = $('tbl');
+function widths() { cols.textContent = ''; let t = 0; for (const k of st.order) { const c = document.createElement('col'); c.style.width = st.w[k] + 'px'; cols.appendChild(c); t += st.w[k]; } tbl.style.width = t + 'px'; }
+function buildHead() {
+  head.textContent = '';
+  st.order.forEach((k, pos) => { const [, label, isNum] = COLS[k]; const th = document.createElement('th'); if (isNum) th.className = 'num'; th.dataset.k = k;
+    if (k === st.sort) th.setAttribute('aria-sort', st.dir > 0 ? 'ascending' : 'descending');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'lab'; b.textContent = label; b.title = label + ': click to sort, drag to move';
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(k); }
+      else if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); move(k, pos + (e.key === 'ArrowLeft' ? -1 : 1)); } });
+    b.addEventListener('pointerdown', e => startDrag(e, k, th, b));
+    const rs = document.createElement('span'); rs.className = 'rs'; rs.title = 'Drag to resize'; rs.addEventListener('pointerdown', e => startResize(e, k, rs));
+    th.appendChild(b); th.appendChild(rs); head.appendChild(th); });
+  widths();
+}
+function sortBy(k) { if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = COLS[k][4] ? 1 : -1; } buildHead(); render(); }
+function move(k, to) { const from = st.order.indexOf(k); to = Math.max(0, Math.min(st.order.length - 1, to)); if (from === to) return; st.order.splice(from, 1); st.order.splice(to, 0, k); save(); buildHead(); render();
+  const el = head.querySelector('th[data-k="' + k + '"] .lab'); if (el) el.focus(); }
+function startResize(e, k, rs) { e.preventDefault(); e.stopPropagation(); const x0 = e.clientX, w0 = st.w[k]; rs.classList.add('on'); rs.setPointerCapture(e.pointerId);
+  const mv = ev => { st.w[k] = Math.max(36, Math.min(600, Math.round(w0 + ev.clientX - x0))); widths(); };
+  const up = () => { rs.classList.remove('on'); rs.removeEventListener('pointermove', mv); rs.removeEventListener('pointerup', up); rs.removeEventListener('pointercancel', up); save(); };
+  rs.addEventListener('pointermove', mv); rs.addEventListener('pointerup', up); rs.addEventListener('pointercancel', up); }
+function startDrag(e, k, th, b) { if (e.button) return; const x0 = e.clientX; let dragging = false, target = null, after = false; b.setPointerCapture(e.pointerId);
+  const clear = () => head.querySelectorAll('.over-l,.over-r').forEach(x => x.classList.remove('over-l', 'over-r'));
+  const mv = ev => { if (!dragging && Math.abs(ev.clientX - x0) > 6) { dragging = true; th.classList.add('drag'); b.style.cursor = 'grabbing'; }
+    if (!dragging) return; clear(); target = null;
+    for (const t of head.children) { const r = t.getBoundingClientRect(); if (ev.clientX >= r.left && ev.clientX <= r.right) { target = t; after = ev.clientX > r.left + r.width / 2; break; } }
+    if (target && target !== th) target.classList.add(after ? 'over-r' : 'over-l'); };
+  const up = ev => { b.removeEventListener('pointermove', mv); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up); th.classList.remove('drag'); b.style.cursor = ''; clear();
+    if (ev.type === 'pointercancel') return;
+    if (!dragging) { sortBy(k); return; }
+    if (target && target !== th) { const tk = +target.dataset.k; const from = st.order.indexOf(k); st.order.splice(from, 1); let to = st.order.indexOf(tk) + (after ? 1 : 0); st.order.splice(to, 0, k); save(); buildHead(); render(); } };
+  b.addEventListener('pointermove', mv); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); }
+function base() { const g = $('f-group').value; return R.filter(r => !g || r[18] === g); }
 function metros() { const box = $('metros'); box.textContent = ''; const rows = base(); const all = [['', new Set(rows.map(r => r[1])).size]];
   const m = new Map(); for (const r of rows) { if (!m.has(r[2])) m.set(r[2], new Set()); m.get(r[2]).add(r[1]); }
   for (const [k, v] of [...m.entries()].sort((a, b) => b[1].size - a[1].size)) all.push([k, v.size]);
@@ -196,19 +239,18 @@ function render() {
   metros();
   const q = $('q').value.trim().toLowerCase(), fs = $('f-stage').value, fl = $('f-life').value, fo = $('f-owner').value, fp = $('f-phone').value, lead = $('f-rows').value === 'lead';
   const eq = (v, f) => !f || (v == null || v === '' ? '—' : v) === f;
-  let rows = base().filter(r => (!st.metro || r[2] === st.metro) && (!lead || r[18]) && eq(r[6], fs) && eq(r[13], fl) && eq(r[14], fo) && eq(r[15], fp) && (!q || (r[1] + ' ' + r[4]).toLowerCase().includes(q)));
+  let rows = base().filter(r => (!st.metro || r[2] === st.metro) && (!lead || r[17]) && eq(r[6], fs) && eq(r[12], fl) && eq(r[13], fo) && eq(r[14], fp) && (!q || (r[1] + ' ' + r[4]).toLowerCase().includes(q)));
   const [ci, , isNum] = COLS[st.sort];
-  rows.sort((a, b) => { const x = a[ci], y = b[ci]; if (x == null && y == null) return a[0] - b[0] || b[18] - a[18]; if (x == null || x === '') return 1; if (y == null || y === '') return -1;
-    const c = isNum ? x - y : String(x).localeCompare(String(y)); return c * st.dir || a[0] - b[0] || b[18] - a[18]; });
-  [...head.children].forEach((th, k) => { if (k === st.sort) th.setAttribute('aria-sort', st.dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
+  rows.sort((a, b) => { const x = a[ci], y = b[ci]; const ex = x == null || x === '', ey = y == null || y === ''; if (ex && ey) return a[0] - b[0] || b[17] - a[17]; if (ex) return 1; if (ey) return -1;
+    const c = isNum ? x - y : String(x).localeCompare(String(y)); return c * st.dir || a[0] - b[0] || b[17] - a[17]; });
   const tb = $('rows'); tb.textContent = ''; const frag = document.createDocumentFragment();
-  for (const r of rows) { const tr = document.createElement('tr'); if (!r[18]) tr.className = 'sub';
-    for (const [i, , n] of COLS) { const td = document.createElement('td'); let v = r[i];
+  for (const r of rows) { const tr = document.createElement('tr'); if (!r[17]) tr.className = 'sub';
+    for (const k of st.order) { const [i, , n] = COLS[k]; const td = document.createElement('td'); const v = r[i];
       if (v == null || v === '') { td.textContent = '—'; td.className = (n ? 'num ' : '') + 'z'; }
-      else { td.textContent = i === 17 ? v.toFixed(3) : v; if (n) td.className = 'num'; if (!n) td.title = v; }
+      else { td.textContent = i === 16 ? v.toFixed(3) : v; if (n) td.className = 'num'; else td.title = v; }
       if (i === 1) td.classList.add('b'); if (i === 0) td.classList.add('rk');
-      if (i === 6) td.classList.add(v === 'Platted lots' ? 's-plat' : v === 'Plan filed' ? 's-plan' : 's-build');
-      if ((i === 13 && v === 'Disqualified') || (i === 15 && v !== 'Yes')) td.classList.add(i === 13 ? 'bad' : 'z');
+      if (i === 6 && v) td.classList.add(v === 'Platted lots' ? 's-plat' : v.startsWith('Plan') ? 's-plan' : 's-build');
+      if (i === 12 && v === 'Disqualified') td.classList.add('bad'); if (i === 14 && v !== 'Yes') td.classList.add('z');
       tr.appendChild(td); }
     frag.appendChild(tr); }
   tb.appendChild(frag);
@@ -219,7 +261,8 @@ function render() {
 }
 for (const id of ['f-group', 'f-rows', 'f-stage', 'f-life', 'f-owner', 'f-phone']) $(id).addEventListener('change', render);
 $('q').addEventListener('input', render);
-render();
+$('reset').addEventListener('click', () => { st.order = COLS.map((_, k) => k); st.w = COLS.map(c => c[3]); st.sort = 0; st.dir = 1; save(); buildHead(); render(); });
+buildHead(); render();
 </script>
 '''
 
