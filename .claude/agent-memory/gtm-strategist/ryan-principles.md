@@ -866,3 +866,8 @@ Became: land a builder owns with no plan yet is shown on the master ranking in t
 Said: "our capital has the ability to do an A, D & C loan.  However we only focus on single-family projects, not commercial.  add a filer to remove Commercial Projects, and by default, filter them out"
 Prompted by: the record showing 0 of 14 stand-alone land development loans closed, and the question whether filed plans should score lower.
 Became: construction and AD&C loans on single-family projects are the fit; commercial is not. Plan-filed builders keep their stage scores (AD&C covers them). The master ranking page hides commercial parcels by default.
+
+## 2026-11-29 · AD&C closes at plan approval; the negotiation comes before
+Said: "the AD&C loan can close when the plan is approved, but more importantly, both parties will want to negotiate prior to that date"
+Prompted by: the question for Gavin on when an AD&C loan can start (plan filed, plan approved or plat).
+Became: a builder whose plan is in review is at the right moment for the AD&C conversation; the loan closes at approval. The call belongs before approval, with the expected approval date logged as the callback.
