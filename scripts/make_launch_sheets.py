@@ -90,31 +90,57 @@ def mon(d):
     return f"{MONTHS[int(d[5:7]) - 1]} {d[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else ""
 
 
+# Ryan 2026-11-30 ("a"): the five undated plats, corrected from deed records (runs/2026-11-30/launch/plat-dates.json).
+# A deed date is when the builder bought the land, never a plat date.
+HEADLINE_FIX = {
+    "PresPro Homes & Neighborhoods": ("Poplar Cove, Concord: homes sold there 2016 to 2019. It looks built out.",
+                                      "No current project confirmed. Ask what they are platting next.", "what's next and how they'll fund it"),
+    "Brookline Homes": ("39 platted lots at Terraces at Cramerton Mills, Cramerton. First building permit Mar 2025.",
+                        "Building permits identified on 11 of 39 lots. No home sales on record.", "construction financing for the rest"),
+    "RiverWILD": ("34 platted lots in Pine Level, near Selma. Land bought Apr 2025.",
+                  "Homes are already selling there (first sales spring 2026).", "construction financing for the remaining lots"),
+    "Baker Residential": ("25 platted lots in Apex. Land bought Jun 2024.",
+                          "Homes selling there since Aug 2026.", "construction financing for the remaining lots"),
+    "McKinley Homes": ("67 platted lots in Garner (Wake County). Land bought Dec 2022.",
+                       "No building permits or home sales identified yet.", "construction financing"),
+}
+PROJECT_FIX = {"Brookline Homes": "Terraces At Cramerton Mills"}
+
+
 def headline(x, area):
-    """Ryan, 2026-11-29: the one sentence that is everything for the rep. Says only what the record proves."""
+    """Ryan, 2026-11-29: the one sentence that is everything for the rep. Says only what the record proves.
+    On a Building-homes row the sheet's date is the first permit or sale, not the plat date (reference/keenan-sheet.md)."""
+    if x["builder"] in HEADLINE_FIX:
+        return HEADLINE_FIX[x["builder"]]
     lots, where = x.get("lots"), (area.get("area") or (x.get("market") or "").split("/")[-1].strip())
-    # UX Lead gate: an area that only repeats the project name tells the rep nothing; keep the town
     norm = lambda t: re.sub(r"[^a-z]", "", t.lower().replace("the ", ""))
     parts = [p.strip() for p in where.split(",")]
     if len(parts) > 1 and norm(parts[0]) and (norm(parts[0]) in norm(x.get("project") or "") or norm(x.get("project") or "") in norm(parts[0])):
         where = ", ".join(parts[1:])
     if where.startswith("near downtown "):
         where = where[len("near downtown "):]
-    # Wesley Chapel is a town as well as part of the project's name: keep it
     where = {"The Bluffs At Wesley Chapel": "Wesley Chapel"}.get(x.get("project"), where)
-    plan = (x.get("type") or "").strip() == "plan filed"
     d = mon(x.get("filed"))
-    if plan:
-        l1 = f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown")
-        return l1, "Plan approval unknown.", "an AD&C loan (land, development and construction in one)"
+    if (x.get("type") or "").strip() == "plan filed":
+        return (f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown"),
+                "Plan approval unknown.", "an AD&C loan (land, development and construction in one)")
+    num = lambda v: int(float(v)) if (v or "").strip() not in ("",) else None
+    hp, hs = num(area.get("homes_permitted")), num(area.get("homes_sold"))
+    no_data = area.get("county") in NO_PERMIT_DATA
+    if (x.get("stage") or "").strip() == "Building homes":
+        l1 = f"{lots} platted lots in {where}. " + (f"First permit or sale {d}." if d else "Building has started.")
+        bits = []
+        if no_data:
+            bits.append("Building permits are not on record for this county")
+        elif hp:
+            bits.append(f"Building permits identified on {hp} of {lots} lots")
+        else:
+            bits.append("No building permits identified")
+        bits.append(f"{hs} of {lots} homes sold" if hs else "no home sales on record")
+        l2 = bits[0] + "; " + bits[1] + "."
+        return l1, l2, "construction financing for the rest"
     l1 = f"{lots} platted lots in {where}, " + (f"plat recorded {d}" if d else "plat date unknown")
-    hp = (area.get("homes_permitted") or "").strip()
-    if area.get("county") in NO_PERMIT_DATA or hp == "":
-        l2 = "Building permits are not on record for this county." if area.get("county") in NO_PERMIT_DATA else "Building permits not on record."
-    elif hp in ("0", "0.0"):
-        l2 = "No identified building permits yet."
-    else:
-        l2 = f"Building permits identified on {int(float(hp))} of {lots} lots."
+    l2 = "Building permits are not on record for this county." if no_data else "No identified building permits yet."
     return l1, l2, "construction financing"
 
 
@@ -189,7 +215,7 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
         note = re.sub(r"(^|[.!?]\s+)(you)", lambda m: m.group(1) + m.group(2).capitalize(), note)
         cards.append({
             "bucket": OVERRIDE_BUCKET.get(b, "Warm" if x.get("bucket") == "Warm" else "Rough"),
-            "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": x.get("project"), "market": x.get("market"),
+            "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": PROJECT_FIX.get(b, x.get("project")), "market": x.get("market"),
             "h1": h1, "h2": h2, "ask": ask, "others": others[:4], "more": max(0, len(others) - 4),
             "contacts": contacts, "spoke": spoke, "attempt": att, "note": note,
             "fund": f.get("fund") or "Not on record. Ask how they fund it.", "heads": " ".join(t for t in (("Condo in the name: confirm single-family before you pitch." if "condo" in (x.get("project") or "").lower() else ""),

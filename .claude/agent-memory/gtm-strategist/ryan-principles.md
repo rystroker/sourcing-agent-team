@@ -939,3 +939,8 @@ Became: the headline is two lines: "<N> platted lots in <the local name for the 
 ## 2026-11-29 · The date is the plat date; the Outreach agent looks up the local area name
 Said: "A" (the date in the headline is the date the plat was recorded); then "The Outreach Agent can look up names each time as there will be info online that speaks to the \"local\" neighborhood that the local community refers to where the address sits"
 Became: headline line one is "<N> platted lots in <local area>, plat recorded <Mon YYYY>". The Outreach agent finds the local name on the web for each new builder and records its source; web search is allowed for that only (a new source, approved here).
+
+## 2026-11-30 · Undated plats: look them up, and fix what the deeds show
+Said: "how is it possible that we have the filing data, yet we don't have the date for the 21 plats in Concord?"; then "a" (look up the undated builders on the sheets); then "a" (fix the five from what the deed records showed).
+Prompted by: PresPro's headline "plat date unknown".
+Became: the five undated lead projects on the launch sheets were checked against deed records. Four of the five were not "no homes started" (PresPro's Poplar Cove sold homes 2016 to 2019; Brookline's Aberfoyle selling since 2018; RiverWILD and Baker already selling). Headlines corrected; a deed date is shown as "land bought", never as a plat date. Standing lesson: an undated plat on the sheet is likely an old project until shown otherwise (121 undated rows on the ranking; for Keenan and the ranking rules after launch). Also found: on Building-homes rows the sheet's date is the first permit or sale, not the plat date; headlines say so.

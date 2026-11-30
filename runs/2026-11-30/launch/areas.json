@@ -21,21 +21,24 @@
    "village": null,
    "municipality": null,
    "county": "Orange County"
-  }
+  },
+  "homes_sold": "0"
  },
  "P-37119-00281|Hopper Communities": {
   "county": "Mecklenburg",
   "homes_permitted": "",
   "lots": "14",
   "area": "Mecklenburg County",
-  "source": "county on Keenan's sheet (no town found)"
+  "source": "county on Keenan's sheet (no town found)",
+  "homes_sold": ""
  },
  "P-48201-00206|Stoneworks": {
   "county": "Harris",
   "homes_permitted": "",
   "lots": "12",
   "area": "Harris County",
-  "source": "county on Keenan's sheet (no town found)"
+  "source": "county on Keenan's sheet (no town found)",
+  "homes_sold": ""
  },
  "S-37101-05310|McKee Homes": {
   "county": "Johnston",
@@ -52,7 +55,8 @@
    "hamlet": "Walden",
    "municipality": null,
    "county": "Johnston County"
-  }
+  },
+  "homes_sold": "4"
  },
  "S-37085-00003|JSJ Builders": {
   "county": "Harnett",
@@ -76,7 +80,8 @@
    "village": null,
    "municipality": null,
    "county": "Harnett County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37101-00161|Ben Stout Construction": {
   "county": "Johnston",
@@ -100,7 +105,8 @@
    "village": null,
    "municipality": null,
    "county": "Johnston County"
-  }
+  },
+  "homes_sold": "3"
  },
  "S-37183-05082|ICG Homes, LLC": {
   "county": "Wake",
@@ -124,7 +130,8 @@
    "village": null,
    "municipality": null,
    "county": "Wake County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-48039-00094|DSLD Homes": {
   "county": "Brazoria",
@@ -141,7 +148,8 @@
    "hamlet": null,
    "municipality": null,
    "county": "Brazoria County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37097-00111|Caruso Homes": {
   "county": "Iredell",
@@ -165,7 +173,8 @@
    "village": null,
    "municipality": null,
    "county": "Iredell County"
-  }
+  },
+  "homes_sold": "4"
  },
  "S-37071-00114|Brookline Homes": {
   "county": "Gaston",
@@ -182,7 +191,8 @@
    "hamlet": null,
    "municipality": null,
    "county": "Gaston County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37063-10013|Copper Builders": {
   "county": "Durham",
@@ -199,7 +209,8 @@
    "hamlet": null,
    "municipality": null,
    "county": "Durham County"
-  }
+  },
+  "homes_sold": "6"
  },
  "S-37101-10133|RiverWILD": {
   "county": "Johnston",
@@ -223,7 +234,8 @@
    "village": null,
    "municipality": null,
    "county": "Johnston County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37183-50045|McKinley Homes": {
   "county": "Wake",
@@ -247,7 +259,8 @@
    "village": null,
    "municipality": null,
    "county": "Wake County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37071-00002|Peachtree Residential": {
   "county": "Gaston",
@@ -271,7 +284,8 @@
    "village": null,
    "municipality": null,
    "county": "Gaston County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-48201-01201|Riverway Homes": {
   "county": "Harris",
@@ -288,7 +302,8 @@
    "hamlet": null,
    "municipality": null,
    "county": "Harris County"
-  }
+  },
+  "homes_sold": "2"
  },
  "S-48201-00966|MTY Builders": {
   "county": "Harris",
@@ -305,7 +320,8 @@
    "hamlet": null,
    "municipality": null,
    "county": "Harris County"
-  }
+  },
+  "homes_sold": "5"
  },
  "S-48339-00366|Clarity Homes": {
   "county": "Montgomery",
@@ -329,7 +345,8 @@
    "village": null,
    "municipality": null,
    "county": "Montgomery County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37119-00746|Four Corners of Charlotte": {
   "county": "Mecklenburg",
@@ -353,7 +370,8 @@
    "village": null,
    "municipality": null,
    "county": "Mecklenburg County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-48339-00082|Gracepoint Homes": {
   "county": "Montgomery",
@@ -377,14 +395,16 @@
    "village": null,
    "municipality": null,
    "county": "Montgomery County"
-  }
+  },
+  "homes_sold": "0"
  },
  "P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS": {
   "county": "Harnett",
   "homes_permitted": "",
   "lots": "35",
   "area": "Harnett County",
-  "source": "county on Keenan's sheet (no town found)"
+  "source": "county on Keenan's sheet (no town found)",
+  "homes_sold": ""
  },
  "S-48491-00334|Pacesetter Homes": {
   "county": "Williamson",
@@ -401,7 +421,8 @@
    "hamlet": null,
    "municipality": null,
    "county": "Williamson County"
-  }
+  },
+  "homes_sold": "6"
  },
  "S-37179-00118|Grand living Homes": {
   "county": "Union",
@@ -425,7 +446,8 @@
    "village": null,
    "municipality": null,
    "county": "Union County"
-  }
+  },
+  "homes_sold": "13"
  },
  "S-37159-00978|Spencer Lane Construction": {
   "county": "Rowan",
@@ -449,7 +471,8 @@
    "village": null,
    "municipality": null,
    "county": "Rowan County"
-  }
+  },
+  "homes_sold": "2"
  },
  "S-48491-00062|Scott Felder Homes": {
   "county": "Williamson",
@@ -466,7 +489,8 @@
    "hamlet": null,
    "municipality": null,
    "county": "Williamson County"
-  }
+  },
+  "homes_sold": "9"
  },
  "S-48157-00132|Newmark Homes": {
   "county": "Fort Bend",
@@ -490,7 +514,8 @@
    "village": null,
    "municipality": null,
    "county": "Fort Bend County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37025-00130|PresPro Homes & Neighborhoods": {
   "county": "Cabarrus",
@@ -507,7 +532,8 @@
    "hamlet": null,
    "municipality": null,
    "county": "Cabarrus County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37183-15049|Baker Residential": {
   "county": "Wake",
@@ -531,7 +557,8 @@
    "village": null,
    "municipality": null,
    "county": "Wake County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-48491-00313|Sitterle Homes": {
   "county": "Williamson",
@@ -548,14 +575,16 @@
    "hamlet": null,
    "municipality": null,
    "county": "Williamson County"
-  }
+  },
+  "homes_sold": "6"
  },
  "P-37119-00097|Northway Homes": {
   "county": "Mecklenburg",
   "homes_permitted": "",
   "lots": "11",
   "area": "Mecklenburg County",
-  "source": "county on Keenan's sheet (no town found)"
+  "source": "county on Keenan's sheet (no town found)",
+  "homes_sold": ""
  },
  "S-37085-05091|Ascot Homes": {
   "county": "Harnett",
@@ -579,7 +608,8 @@
    "village": null,
    "municipality": null,
    "county": "Harnett County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-37097-00179|North State Development (with Madison Simmons Homes & Communities)": {
   "county": "Iredell",
@@ -596,7 +626,8 @@
    "hamlet": "Nelly Green Estates",
    "municipality": null,
    "county": "Iredell County"
-  }
+  },
+  "homes_sold": "0"
  },
  "S-48339-00232|J. Patrick Homes": {
   "county": "Montgomery",
@@ -613,7 +644,8 @@
    "hamlet": "Peel Junction",
    "municipality": null,
    "county": "Montgomery County"
-  }
+  },
+  "homes_sold": "1"
  },
  "S-37037-00067|HHHunt": {
   "county": "Chatham",
@@ -637,7 +669,8 @@
    "village": null,
    "municipality": null,
    "county": "Chatham County"
-  }
+  },
+  "homes_sold": "3"
  },
  "S-48201-00929|America Intownhomes": {
   "county": "Harris",
@@ -654,6 +687,7 @@
    "hamlet": null,
    "municipality": null,
    "county": "Harris County"
-  }
+  },
+  "homes_sold": "1"
  }
 }
