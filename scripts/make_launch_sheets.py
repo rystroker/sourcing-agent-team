@@ -518,6 +518,8 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .chip{font:600 11px var(--f-body);border-radius:10px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--fg);white-space:nowrap}
 .chip.Ben{background:var(--accent);color:var(--panel)}.chip.Mike{background:var(--warm);color:var(--panel)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ws>.file{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto}
+@media (max-width:760px){.ws>.file{position:static;max-height:none}}
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
@@ -583,12 +585,12 @@ ${r.chart||""}
 <div class="pick"><button class="btn${p==="Ben"?" on":""}" data-w="Ben">Ben takes it (B)</button><button class="btn mike${p==="Mike"?" on":""}" data-w="Mike">Mike takes it (M)</button><button class="btn ghost${p==="Pass"?" on":""}" data-w="Pass">Pass (P)</button></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>Last time they replied</div><div>${last}</div></div>
-${r.hist?`<div class="row"><div>Our last attempt</div><div>${att}</div></div>`:""}
-${know?`<div class="row"><div>Know this</div><div>${e(know)}</div></div>`:""}
+<div class="row"><div>Our last attempt</div><div>${r.hist?att:"Not read yet."}</div></div>
+<div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div>
-${r.hs?`<div class="acts"><a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a></div>`:""}`}
+<div class="acts">${r.hs?`<a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:`<span class="tcnote">No HubSpot record linked.</span>`}</div>`}
 function draw(){open[D[cur].band]=true;bar();list();file();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{P[k]=w;if(cur<D.length-1)cur++}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
