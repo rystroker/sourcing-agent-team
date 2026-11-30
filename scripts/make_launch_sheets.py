@@ -521,7 +521,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:26px minmax(0,1fr) 34px 180px 62px 72px 50px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 172px 62px 84px 46px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
@@ -543,7 +543,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .grp.k{border-color:var(--accent);color:var(--accent)}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
-<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder with a qualifying project, in call-window order. Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; builders out of scope are flagged and sit at the bottom. Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
 <section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
@@ -555,7 +555,7 @@ const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
 let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false};
+let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false,7:false};
 const key=r=>r.sheet_builder;
 function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
 function save(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
@@ -567,10 +567,10 @@ function list(){let h="",b=0;D.forEach((r,i)=>{if(r.band!==b){b=r.band;const n=D
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
 if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span class="st">${e(r.stage_short)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(CT[r.contact_tag]||r.contact_tag)}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
 document.getElementById("list").innerHTML=`<div class="trow thead"><span>#</span><span>Builder</span><span class="lt">Lots</span><span class="st">Stage</span><span class="mk">Market</span><span class="ct">Contact</span><span>Pick</span></div>`+h}
-const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot"};
+const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
 function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
-const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):(r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":"No contact on record. Finding one is the first step.");
-const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):((r.contact_tag==="not in HubSpot"?"Not in HubSpot: no history.":"No history read yet. Check HubSpot.")+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
+const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):(r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":"No contact on record. Finding one is the first step.");
+const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):((r.contact_tag==="not in HubSpot"?"Not in HubSpot: no history.":r.contact_tag==="not matched"?"Not matched to HubSpot yet: no history read.":"No history read yet. Check HubSpot.")+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
@@ -689,7 +689,8 @@ def main():
     HUB = json.load(open(hp_, encoding="utf-8")) if os.path.exists(hp_) else {}
     GNUM = {v: k for k, v in WR.GROUPS.items()}
     BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Infill builders · building lot by lot",
-             4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late"}
+             4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late",
+             7: "Out of scope · not on Keenan's project list"}
     STD_MUST = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
     NO_FUND = "Loans not checked for this project. Ask how they fund it."
     board = []
@@ -752,6 +753,44 @@ def main():
             # research/plan-approvals/2026-11-29.md: no plan was found at the county under this name
             card["heads"] = ("Our county lookup on Nov 29 could not find a plan under the name Sam Newell. Confirm the project on the call. " + (card.get("heads") or "")).strip()
         board.append(card)
+    # Ryan 2026-11-30: "Include those who have an average under 5 lots per project, those who avg 5-9 lots per project and
+    # those over 75. Include those in the allocation but flag them. To show they are out of scope." These builders are on
+    # Keenan's Builders tab but have no row on the Projects tab (it lists only projects of 10 to 75 lots). The 107 builders
+    # Keenan excluded on purpose (balance-sheet, build-to-rent) are not added.
+    import csv as _c2
+    with open(os.path.join(ROOT, "data", "sheet-2026-11-27", "builders.csv"), newline="", encoding="utf-8") as fh:
+        btab = list(_c2.DictReader(fh))
+    with open(os.path.join(ROOT, "data", "sheet-2026-11-27", "projects.csv"), newline="", encoding="utf-8") as fh:
+        on_proj = {r["builder"].strip() for r in _c2.DictReader(fh)}
+    def _f(v):
+        try:
+            return float(str(v).strip())
+        except (TypeError, ValueError):
+            return 0.0
+    extra7 = []
+    for r in btab:
+        name = r["builder"].strip()
+        if name in on_proj or r["excluded"].strip():
+            continue
+        np_, nl = _f(r["projects_all"]), _f(r["lots_all"])
+        avg = nl / np_ if np_ else 0
+        why = ("average under 5 lots per project" if avg < 5 else "average 5 to 9 lots per project" if avg < 10
+               else "average over 75 lots per project" if avg > 75 else "no project of 10 to 75 lots on record")
+        ly = r["last_year"].strip()
+        ly = ly if ly.isdigit() and 1990 < int(ly) < 2100 else ""
+        metro = r["metros"].strip() or "metro not on record"
+        extra7.append({
+            "builder": name, "sheet_builder": name, "band": 7, "group_label": BANDS[7], "verdict": "out of scope: " + why,
+            "project": "no project on Keenan's project list", "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
+            "lots": round(avg) if avg else "", "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
+            "h1": f"Out of scope: {why}.",
+            "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lots since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
+            "ask": "what they are building now and how big", "chart": '<p class="tcnote">No project on Keenan\'s project list (it lists 10 to 75 lots only), so there is no time chart.</p>',
+            "contacts": [], "spoke": None, "attempt": None, "note": "", "heads": "", "others": [], "more": 0, "must": STD_MUST,
+            "fund": "Not checked.", "hist": False, "kept": "", "was": "", "hs": "", "owner": "", "last_outreach": "",
+            "contact_tag": "not matched", "_sort": (-(int(ly) if ly else 0), -nl)})
+    extra7.sort(key=lambda c: c.pop("_sort"))
+    board += extra7
     board.sort(key=lambda c: c["band"])  # stable: window order kept inside each band
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
     with open(os.path.join(OUT, "allocation.html"), "w", encoding="utf-8") as fh:
