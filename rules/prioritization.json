@@ -1,6 +1,6 @@
 {
   "_about": "Ranking rules for the Builder Prioritization agent. Seeded 2026-11-27, revised 2026-11-27 (v.2, approved by Ryan) from .claude/agents/builder-prioritization.md (Sourcing Agent Briefs v9). Every rule the Call List applies lives here; the agent file only says how to apply them. Changes need Ryan's yes and a line in rules/CHANGELOG.md.",
-  "version": "2026-11-30.1",
+  "version": "2026-11-30.2",
   "lot_band": {
     "min": 10,
     "max": 70,
@@ -304,6 +304,27 @@
     "hand_per_rep_per_loop": 15,
     "hand_ceiling": 115,
     "hand_growth": "The Rough is rolling (Ryan, 2026-11-28): each rep keeps 15 builders active; when one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches) the next ranked builder fills the slot the next morning. Slots grow by 5 when, over the rep's last 15 business days, every call was logged and 90%+ of plays were on time; never shrink except by Ryan; ceiling = full-load capacity (about 115 at 55% prospecting share). Split-test arm is set per builder at entry, alternating Loop / Control by entry order per rep."
+  },
+  "rough_fill": {
+    "since": "2026-11-30",
+    "by": "Ryan",
+    "quote": "We need a framework that does not involved a person to allocate prospects, or allows the reps to choose the next prospect to add to their Rough",
+    "choice": "C: the rule fills the slot, the rep may swap",
+    "rule": "No person allocates. When a Rough slot opens, the next builder on the master ranking that passes the gates (timely project; phone or email on record; not builder-unverified) fills it the next morning.",
+    "which_rep": [
+      "the rep with logged history on the builder (a reply, meeting or builder deal with that rep)",
+      "else the rep with the open slot",
+      "both have a slot open: the rep with fewer active Rough builders, then alternate"
+    ],
+    "swap": {
+      "window": 5,
+      "rule": "The rep may swap a builder the rule dealt for any of the next 5 undealt builders on the ranking. The swapped-out builder returns to the top of the undealt list. Every swap is logged (rep, date, out, in)."
+    },
+    "hubspot_owner": "not changed to allocate; an owner is set only when a specific deal or project is identified. The claim lives in the Rough state and the Loop enrollment.",
+    "split_test": "the Loop or Control arm is set by rank at entry, as before; a swapped-in builder is marked and read apart",
+    "follow_up": "2026-12-28: Project submission rate on swapped vs dealt builders; if they match, widen the window",
+    "supersedes": "CLAUDE.md Allocation (2026-11-28): only the GTM Strategist approves an allocation",
+    "status": "rule as data; not yet in code (scripts that build the rep lists still route owned first, then alternate unowned)"
   },
   "one_row_per_builder": {
     "rule": "A builder with several qualifying projects gets one row for its most capital-urgent project (rules.lead_project); the others are listed in the project view."

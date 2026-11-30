@@ -191,9 +191,12 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **Engagement rate goals (Ryan, 2026-11-28):** engaged builders / attempted builders: **33% is the expectation, 40% the gold standard** (today 23%, May 2025 to Nov 2026).
 - **Submission quality goal (Ryan, 2026-11-28):** above 80% of Project submissions reach Capital Review ("New Submission to Capital pull through should be above 80%"), per rep, shown against history: 44% pooled on cold builders, 66% company-wide in 2026, 77% for Ben's deals.
 - **The Corral (2026-11-28):** the builders a rep already has a relationship with and keeps working, beside their Rough. Time split is tracked: share of each rep's activity on the Rough (new diamonds) vs the Corral, against the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).
-- **Allocation (Ryan, 2026-11-28):** only the GTM Strategist approves an allocation of builders
-  to reps, via the Sales Manager. No hands are dealt until the owned-accounts cleanup is done and
-  the Strategist has set the loop size.
+- **Allocation (Ryan, 2026-11-30, option "c"; supersedes 2026-11-28 "only the GTM Strategist approves an allocation"):**
+  no person allocates prospects. When a Rough slot opens, the next builder on the master ranking that passes the gates
+  fills it the next morning: to the rep with logged history on it, else the rep with the open slot (both open: fewer
+  active, then alternate). The rep may swap it for any of the next 5 undealt builders; every swap is logged. The HubSpot
+  owner is not changed to allocate. Rule: `rules/prioritization.json` `rough_fill`. Follow-up 2026-12-28: submission rate
+  on swapped vs dealt builders.
 - **Loan screen (Ryan, 2026-11-28, "construction loans only"):** a project leaves the Call List
   only when open construction loans on its own lots cover three quarters or more of them; lot,
   land, A&D and tract loans and bank lines rank with a "loan intel" flag. Four checks per loan:

@@ -962,4 +962,5 @@ Became: an owner on a HubSpot company means nothing by itself; only logged conta
 ## 2026-11-30 · No person allocates prospects
 Said: "Ron does not make the call on who to assign these to.  We need a framework that does not involved a person to allocate prospects, or allows the reps to choose the next prospect to add to their Rough"
 Prompted by: Ron's Monday list (Ron's sub-thread), which asked Ron to change the owner of City Choice Homes and Ravenna Homes to Ben.
-Became: the owner change is off Ron's list. Pending Ryan's choice between an automatic rule, rep claim, or both; until he picks, nothing changes in the rules.
+Then: "c" (the rule fills the slot, the rep may swap).
+Became: the owner change is off Ron's list. No person allocates: an open Rough slot is filled the next morning by the next ranked builder that passes the gates, to the rep with logged history, else the rep with the open slot; the rep may swap it for any of the next five undealt builders, each swap logged. The HubSpot owner is not changed to allocate. `rules/prioritization.json` `rough_fill` (v2026-11-30.2); supersedes "only the GTM Strategist approves an allocation". Follow-up 2026-12-28: submission rate on swapped vs dealt builders. Not yet in code.
