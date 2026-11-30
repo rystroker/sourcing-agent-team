@@ -166,7 +166,11 @@ def headline(x, area):
         l2 = bits[0] + "; " + bits[1] + "."
         return l1, l2, "construction financing for the rest"
     l1 = f"{lots} platted lots in {where}, " + (f"plat recorded {d}" if d else "plat date unknown")
-    l2 = "Building permits are not on record for this county." if no_data else "No identified building permits yet."
+    try:
+        old = (TODAY - _dt.date.fromisoformat((x.get("filed") or "").strip())).days > 5 * 365
+    except ValueError:
+        old = False
+    l2 = "Building permits are not on record for this county." if no_data else ("Permit history not checked." if old else "No identified building permits yet.")
     return l1, l2, "construction financing"
 
 
@@ -196,7 +200,7 @@ def _fmt(d, year=False):
 
 
 def _span(n):
-    return f"{n} days" if n < 60 else f"about {round(n / 30.4)} months"
+    return f"{n} days" if n < 60 else f"about {round(n / 30.4)} months" if n < 731 else f"about {round(n / 365.25)} years"
 
 
 def _bar(start, end, zones, today_lbl="TODAY"):
@@ -529,7 +533,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .grp.k{border-color:var(--accent);color:var(--accent)}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
-<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder with a qualifying project, in call-window order. Decide together: Ben, Mike or pass. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder with a qualifying project, in call-window order. Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
 <section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
@@ -541,7 +545,7 @@ const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
 let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,2:true,3:true,4:true,5:false,6:false};
+let cur=0;const open={1:true,2:true,3:false,4:true,5:false,6:false};
 const key=r=>r.sheet_builder;
 function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
 function save(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
@@ -551,11 +555,11 @@ document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter
 document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
 function list(){let h="",b=0;D.forEach((r,i)=>{if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</b><span>${e(r.project)} · ${e(r.market)}</span><span class="tag">${e(r.contact_tag)}</span></span></button>`});
+if(open[b])h+=`<button class="item" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</b><span>${e(r.project)} · ${e(r.market)}</span><span class="tag">${e(r.contact_tag==="not in HubSpot"?"not in HubSpot · Ron adds":r.contact_tag)}</span></span></button>`});
 document.getElementById("list").innerHTML=h}
 function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
 const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):"No contact on record. Finding one is the first step.";
-const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):("History not pulled yet."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
+const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):((r.contact_tag==="not in HubSpot"?"Not in HubSpot: no history.":"No history read yet. Check HubSpot.")+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
