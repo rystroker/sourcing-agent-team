@@ -52,8 +52,8 @@ small{color:var(--muted)}
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:26px minmax(0,1fr) 34px 184px 64px 76px 40px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
-.trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.trow{display:grid;grid-template-columns:26px minmax(0,1fr) 34px 180px 62px 72px 50px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
 .thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
