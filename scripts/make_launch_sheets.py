@@ -521,7 +521,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 172px 62px 84px 46px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 168px 60px 98px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
@@ -568,7 +568,7 @@ h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${o
 if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st">${e(r.stage_short)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
 document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016"><span>#</span><span>Builder</span><span class="lt">Lots</span><span class="st">Stage</span><span class="mk">Market</span><span class="ct">Contact</span><span>Pick</span></div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
-const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"no email":m?"no phone":"none"};
+const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
 function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
 const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):(r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":"No contact on record. Finding one is the first step.");
