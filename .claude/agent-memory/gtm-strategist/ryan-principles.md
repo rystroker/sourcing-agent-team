@@ -958,3 +958,8 @@ Became: the question that matters is which builders have a timely project and ca
 Said: "then it's irrelevant that these were assigned to Hubler in the past.  Start another thread showing me what Ron needs to do starting tomorrow AM"
 Prompted by: Homes by Christopher and Cates Building: bulk-assigned to Chris Hubler on 2026-01-12, zero contacts, zero logged calls, emails or meetings.
 Became: an owner on a HubSpot company means nothing by itself; only logged contact history makes a builder someone's. Untouched builders are described by their project and whether they can be reached, never by a former owner. A separate thread, "Ron: what to do starting Monday AM" (https://claude.ai/code/session_0126ACQjWSKqD8CvTzk1JgZS), prepares Ron's list.
+
+## 2026-11-30 · No person allocates prospects
+Said: "Ron does not make the call on who to assign these to.  We need a framework that does not involved a person to allocate prospects, or allows the reps to choose the next prospect to add to their Rough"
+Prompted by: Ron's Monday list (Ron's sub-thread), which asked Ron to change the owner of City Choice Homes and Ravenna Homes to Ben.
+Became: the owner change is off Ron's list. Pending Ryan's choice between an automatic rule, rep claim, or both; until he picks, nothing changes in the rules.
