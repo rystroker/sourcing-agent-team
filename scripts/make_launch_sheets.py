@@ -286,7 +286,7 @@ def time_chart(x, area):
         return (pill((f"In the window · sales on record for {n_done} of {lots} lots" + ("; permits not on record" if no_data else "") if use_sales
                       else f"In the window · no permit identified on {left} of {lots} lots") if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) + svg + meter +
                 (f'<p class="tccap"><b>Why now:</b> building has started, and financing typically arrives lot by lot, with each permit.</p>' if open_ else
-                 f'<p class="tccap"><b>Probably too late:</b> over half the lots already have a permit or sale, so most of the financing has likely happened.</p>')
+                 f'<p class="tccap"><b>Probably too late:</b> over half the lots already have a permit or sale, so most of the financing has likely happened.</p>') +
                 f'<p class="tcnote">{first}: {_fmt(d, True)}. The window stays open until about half the lots have a permit or sale. The exact plat date is not on record.'
                 + (" Building permits are not on record for this county." if no_data else "") + '</p>')
     lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
