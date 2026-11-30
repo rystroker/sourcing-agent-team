@@ -28,6 +28,7 @@ LEAVE_OUT = {
 }
 # Facts the call sheet must not overstate (builder role-play review, 2026-11-29).
 OVERRIDE_NOTE = {
+    "Newmark Homes": "No real reply from Newmark is on record. Treat this as a first conversation.",
     "Northway Homes": "The open Center Creek deal (69 units) is on HOLD with no reason on record: ask Ryan for the reason before calling. The last financing exchange is the May 2026 loan tape and line terms.",
     "JSJ Builders": "Your 2026-09-17 call is not logged: add what you remember in HubSpot first. The 2025 need (takedowns, bank covenants) is the last stated need on record.",
     "Riverway Homes": "He asked for terms on 2026-11-23. You offered a call Tue 12/1 or Wed 12/2. Have the deal structure ready.",
