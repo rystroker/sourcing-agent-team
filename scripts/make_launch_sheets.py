@@ -756,7 +756,7 @@ def main():
         else:
             name = b if not b.isupper() else ((hub.get("hubspot_company_name") or "X") if not (hub.get("hubspot_company_name") or "X").isupper() else b.title())
             contacts = [{"name": c.get("name", ""), "title": c.get("title") or "title not on record", "phone": c.get("phone") or "", "email": c.get("email") or ""}
-                        for c in (hub.get("contacts") or []) if c.get("phone") or c.get("email")]
+                        for c in (hub.get("contacts") or []) if c.get("phone") or c.get("email") or c.get("name")]
             note = hub.get("note") or ""
             card = {"builder": re.sub(r"\bLlc\b", "LLC", name.rstrip(", ")), "sheet_builder": b, "contacts": contacts, "spoke": None, "attempt": None,
                     "note": "" if "no hubspot company" in note.lower() else note, "heads": "Condo in the name: confirm single-family before pitching." if "condo" in r["project"].lower() else "",

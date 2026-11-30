@@ -1015,3 +1015,6 @@ Became: every time chart carries a dashed marker and label at the county record 
 ## 2026-11-30: Keenan's sheet floor (email to Keenan, 1:38-1:39pm ET)
 - Keenan asked whether to include about 6,360 single-unit project rows. Ryan: "drop the single lot projects. 2+ units is a good floor."
 - Keenan: single lots stay in his database, left out of the sheet. Our scope band (5+ lots, no max) is unchanged; 2 to 4 lot rows will read as out of scope.
+
+## 2026-11-30: Skip tracing hold lifted for 8 builders only
+- "Find contacts for the 8 without one" (the in-window builders with no contact). Done from public records only (NC SOS via Elementix, builder sites, directories); no paid unlocks; nobody contacted. The general hold on Skip Tracing (CLAUDE.md) stands.

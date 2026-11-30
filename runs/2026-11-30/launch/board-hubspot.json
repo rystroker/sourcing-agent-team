@@ -66,8 +66,15 @@
  "BUILD RALEIGH, LLC": {
   "hubspot_company_id": "",
   "owner": "",
-  "contacts": [],
-  "note": "no HubSpot company"
+  "contacts": [
+   {
+    "name": "Marchant Miller",
+    "title": "Managing member (NC SOS)",
+    "phone": "",
+    "email": ""
+   }
+  ],
+  "note": "Contacts found 2026-11-30 from public records (NC Secretary of State via Elementix, builder websites, directories); not in HubSpot. No phone or website found."
  },
  "McVaugh Custom Homes": {
   "hubspot_company_id": "",
@@ -1680,8 +1687,27 @@
  "DURHAM BUILDING CO LLC": {
   "hubspot_company_id": "",
   "owner": "",
-  "contacts": [],
-  "note": "no HubSpot company"
+  "contacts": [
+   {
+    "name": "Eric Hedden",
+    "title": "Managing member (NC SOS)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "James Garman",
+    "title": "Manager (NC SOS)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Main line (unverified)",
+    "title": "Cortera listing",
+    "phone": "(919) 328-0189",
+    "email": ""
+   }
+  ],
+  "note": "Contacts found 2026-11-30 from public records (NC Secretary of State via Elementix, builder websites, directories); not in HubSpot. James Garman is a manager here: check whether this is a Garman Homes company before calling."
  },
  "PresPro Homes & Neighborhoods": {
   "hubspot_company_id": "21134433689",
@@ -2091,8 +2117,27 @@
  "Nest Homes": {
   "hubspot_company_id": "",
   "owner": "",
-  "contacts": [],
-  "note": "no HubSpot company"
+  "contacts": [
+   {
+    "name": "Jennifer Skeggs",
+    "title": "Signer on county records (no title on record)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Brian Gribble",
+    "title": "Signer on county records (no title on record)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Main line (unverified)",
+    "title": "BuildZoom, Mooresville",
+    "phone": "(704) 707-3378",
+    "email": ""
+   }
+  ],
+  "note": "Contacts found 2026-11-30 from public records (NC Secretary of State via Elementix, builder websites, directories); not in HubSpot. Shares an address with Helmsman Homes, whose NC license BuildZoom shows revoked 2026-05-18. Zeno Hawkins is a former manager: not the contact."
  },
  "H & H Homes": {
   "hubspot_company_id": "30625519133",
@@ -2392,8 +2437,27 @@
  "JR Homes": {
   "hubspot_company_id": "",
   "owner": "",
-  "contacts": [],
-  "note": "no HubSpot company"
+  "contacts": [
+   {
+    "name": "John Ray",
+    "title": "Founder, member (NC SOS + Jome)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "James Ray",
+    "title": "Member (NC SOS)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Main line (unverified)",
+    "title": "BuildZoom; Georgia area code, confirm it reaches NC",
+    "phone": "(770) 725-0806",
+    "email": ""
+   }
+  ],
+  "note": "Contacts found 2026-11-30 from public records (NC Secretary of State via Elementix, builder websites, directories); not in HubSpot. Entity: JR Homes of North Carolina LLC; mailing address is a Watkinsville, GA PO box."
  },
  "JW Collection": {
   "hubspot_company_id": "56468437158",
@@ -2933,25 +2997,77 @@
   "last_builder_reply": "",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "note": "Matched 2026-11-30 by website (massengilldesignbuild.com); the HubSpot company is named Robert Massengill and has no contacts."
+  "contacts": [
+   {
+    "name": "Blake Massengill",
+    "title": "President (builder's website)",
+    "phone": "(919) 460-7880",
+    "email": "info@massengilldesignbuild.com"
+   },
+   {
+    "name": "Jonathan Massengill",
+    "title": "Manager (NC SOS)",
+    "phone": "",
+    "email": ""
+   }
+  ],
+  "note": "Contacts found 2026-11-30 from public records (NC Secretary of State via Elementix, builder websites, directories); not in HubSpot. HubSpot company 'Robert Massengill' (owner Hubler) has no contacts. Phone is the company main line."
  },
  "WEAVER HOMES": {
   "hubspot_company_id": "",
   "owner": "",
-  "contacts": [],
-  "note": "No NC company in HubSpot; the only Weaver Homes there is in Mars, PA, a different builder."
+  "contacts": [
+   {
+    "name": "Frank Weaver",
+    "title": "President (verified: NC SOS + profile)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Charles Blackwell",
+    "title": "Vice President (NC SOS)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Main line",
+    "title": "weaver-homes.com, Fayetteville office",
+    "phone": "910-630-2100",
+    "email": "info@weaver-homes.com"
+   }
+  ],
+  "note": "Contacts found 2026-11-30 from public records (NC Secretary of State via Elementix, builder websites, directories); not in HubSpot. Entity on record: Weaver Homes Inc. Not the Weaver Homes in Mars, PA."
  },
  "Rock Service Station, LLC": {
   "hubspot_company_id": "",
   "owner": "",
-  "contacts": [],
-  "note": "no HubSpot company"
+  "contacts": [
+   {
+    "name": "Pat Marchionda",
+    "title": "Member of a similarly named LLC (unverified)",
+    "phone": "",
+    "email": ""
+   }
+  ],
+  "note": "Contacts found 2026-11-30 from public records (NC Secretary of State via Elementix, builder websites, directories); not in HubSpot. No exact entity found; a similarly named LLC names Pat Marchionda. Confirm the entity before calling. No phone found."
  },
  "DESIGNER CONSTRUCTION": {
   "hubspot_company_id": "",
   "owner": "",
-  "contacts": [],
-  "note": "no HubSpot company"
+  "contacts": [
+   {
+    "name": "Kris Axhoj",
+    "title": "President and owner (verified: NC SOS + Blue Book); d/b/a Kris Axhoj Homes",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Rhonda Axhoj",
+    "title": "Vice President (NC SOS)",
+    "phone": "",
+    "email": ""
+   }
+  ],
+  "note": "Contacts found 2026-11-30 from public records (NC Secretary of State via Elementix, builder websites, directories); not in HubSpot. No phone found yet; search 'Kris Axhoj Homes'."
  }
 }
