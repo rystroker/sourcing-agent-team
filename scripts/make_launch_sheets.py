@@ -521,13 +521,13 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,46%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:30px minmax(0,1.7fr) minmax(0,1.6fr) 74px 98px 46px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:28px minmax(0,1.25fr) 34px minmax(0,1.5fr) 70px 82px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
-.trow .chip{margin-left:0}
+.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
 .thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:760px){.trow{grid-template-columns:26px minmax(0,1fr) 92px 40px}.trow .mk,.trow .pj{display:none}.bandbtn>span:first-child{white-space:normal}}
+@media (max-width:760px){.trow{grid-template-columns:24px minmax(0,1fr) 30px minmax(0,1.1fr) 40px}.trow .mk,.trow .ct{display:none}.bandbtn>span:first-child{white-space:normal}}
 .tcpill{display:inline-block;font:700 14px var(--f-body);padding:5px 12px;border-radius:999px;border:2px solid var(--fg);background:var(--panel);color:var(--fg);margin:6px 0 2px}
 .tcpill.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
 .tc{display:block;margin:2px 0}.tc text{font-family:var(--f-body)}
@@ -565,8 +565,8 @@ document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter
 document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
 function list(){let h="",b=0;D.forEach((r,i)=>{if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="pj">${e(r.project)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span>${e(CT[r.contact_tag]||r.contact_tag)}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
-document.getElementById("list").innerHTML=`<div class="trow thead"><span>#</span><span>Builder</span><span class="pj">Project</span><span class="mk">Market</span><span>Contact</span><span>Pick</span></div>`+h}
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span class="st">${e(r.stage_short)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(CT[r.contact_tag]||r.contact_tag)}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
+document.getElementById("list").innerHTML=`<div class="trow thead"><span>#</span><span>Builder</span><span class="lt">Lots</span><span class="st">Stage</span><span class="mk">Market</span><span class="ct">Contact</span><span>Pick</span></div>`+h}
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot"};
 function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
 const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):(r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":"No contact on record. Finding one is the first step.");
@@ -730,6 +730,20 @@ def main():
         card["others"], card["more"] = oth[:4], max(0, len(oth) - 4)
         if card.get("owner", "").lower() in ("no owner", "none"):
             card["owner"] = ""
+        def _n(v):
+            try:
+                return int(float(str(v).strip()))
+            except (TypeError, ValueError):
+                return None
+        _lots, _hp, _hs = _n(x.get("lots")), _n(ar.get("homes_permitted")), _n(ar.get("homes_sold"))
+        _sub = (ar.get("substage") or "").strip()
+        if x["type"] == "plan filed":
+            _stage = {"Plans in review": "Plan in review", "Site work permitted": "Plan approved, site work", "Bonding / platting lots": "Plan approved, platting"}.get(_sub, "Plan filed")
+        elif (x.get("stage") or "").strip() == "Building homes":
+            _stage = f"Building, {max(_hp or 0, _hs or 0)} started"
+        else:
+            _stage = "Platted, no permits" if ar.get("county") not in NO_PERMIT_DATA else "Platted"
+        card.update({"lots": _lots if _lots is not None else "", "stage_short": _stage})
         card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),
                      "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
                      "contact_tag": ("phone" if any(c.get("phone") for c in card["contacts"]) else "email only" if any(c.get("email") for c in card["contacts"])
