@@ -1,0 +1,727 @@
+[
+ {
+  "builder": "City Choice Homes",
+  "key": "P-48201-00141|City Choice Homes",
+  "project": "Tanglewood Manor",
+  "type": "plan filed",
+  "stage": "Lots planned or platted, no homes started",
+  "filed": "2026-02-06",
+  "days_since_filed": "297",
+  "lots": "55",
+  "market": "Houston / Harris",
+  "hubspot_company_id": "36267256757",
+  "hubspot_company_name": "City Choice Homes",
+  "current_owner": "Christopher Hubler (no longer with the company)",
+  "priority_score": "0.674",
+  "project_set": "",
+  "contacts": [
+   {
+    "name": "Johan Rask",
+    "title": "VP",
+    "phone": "+1 713-376-6310",
+    "email": "jrask@citychoicegroup.com",
+    "last_activity": "2026-11-24",
+    "flags": [
+     "lifecycle Pipeline; the contact on every thread"
+    ],
+    "source": "HubSpot contact 130977820259"
+   },
+   {
+    "name": "Jonathan Wasserberg",
+    "title": "President",
+    "phone": "not on record",
+    "email": "jw@citychoicegroup.com",
+    "last_activity": "2025-07-24",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 130977715553"
+   },
+   {
+    "name": "George Chebib",
+    "title": "Division Vice President of Construction",
+    "phone": "+12108358865",
+    "email": "gc@citychoicegroup.com",
+    "last_activity": "2026-04-23",
+    "flags": [],
+    "source": "HubSpot contact 130975465815"
+   },
+   {
+    "name": "Kelly Sigler",
+    "title": "Owner and President",
+    "phone": "+1 970-222-0750",
+    "email": "kelly@compass.com",
+    "last_activity": "2025-07-28",
+    "flags": [
+     "email domain is compass.com (a brokerage), not a City Choice domain; confirm before dialing"
+    ],
+    "source": "HubSpot contact 130962051411"
+   }
+  ],
+  "last_note": {
+   "date": "2026-11-24",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Michael Lipman",
+   "gist": "Mike asked Johan Rask for a catch-up call the following week, saying Avenue One just financed a construction project in Houston; no reply logged.",
+   "source": "HubSpot email 122000666949"
+  },
+  "last_reply": {
+   "date": "2025-10-01",
+   "type": "meeting",
+   "from": {
+    "name": "Johan Rask",
+    "title": "VP"
+   },
+   "gist": "In-person meeting at City Choice's Houston office was logged ('Avenue One @ City Choice Homes Office'); attendees are not on the record, the email thread set it with Johan Rask and Jonathan Wasserberg. Johan's last email (2025-09-30) asked for pricing on the other communities; on 2025-09-26 he said smaller Pinemont units made sense at the pricing sent but larger units would not.",
+   "auto_reply": false,
+   "source": "HubSpot meeting 89803272806; HubSpot email 90154522669",
+   "note_for_call": ""
+  },
+  "flags": [
+   "Builder Deal Pipeline: CityChoiceHomes_Hou_2 Lost/Dead, lost reason 'Local Bank offered prime minus 50 bps'; CityChoiceHomes_HOU_1 Lost/Dead, lost reason 'Received no bids'",
+   "Company owner Christopher Hubler is inactive; 5 outbound emails since 2025-12 (Mike) with no reply logged",
+   "Homes sold blank on a plan-filed row; treated as no sale shown",
+   "HubSpot lifecycle: 5 - Pipeline",
+   "Four connected calls Jul to Sep 2025 were logged by Audley Clarke (inactive)"
+  ],
+  "homes_permitted": "not on record",
+  "homes_sold": "not on record",
+  "county": "Harris",
+  "engaged_within_9_months": false,
+  "timely": true
+ },
+ {
+  "builder": "Ravenna Homes",
+  "key": "S-48339-00089|Ravenna Homes",
+  "project": "Audubon Heron Run",
+  "type": "plat recorded",
+  "stage": "Building homes",
+  "filed": "2025-07-08",
+  "days_since_filed": "510",
+  "lots": "35",
+  "market": "Houston / Montgomery",
+  "hubspot_company_id": "35137607299",
+  "hubspot_company_name": "Ravenna Homes",
+  "current_owner": "Christopher Hubler (no longer with the company)",
+  "priority_score": "0.422",
+  "project_set": "",
+  "contacts": [
+   {
+    "name": "Stephen Najvar",
+    "title": "President",
+    "phone": "+1 832-653-3604",
+    "email": "snajvar@ravennahomes.com",
+    "last_activity": "2026-06-23",
+    "flags": [],
+    "source": "HubSpot contact 130961654288"
+   },
+   {
+    "name": "Mark Najvar",
+    "title": "Senior Project Manager",
+    "phone": "not on record",
+    "email": "mnajvar@ravennahomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 132673365258"
+   },
+   {
+    "name": "Bret Nordquist",
+    "title": "Sales Consultant - Custom and Production New Home Sales",
+    "phone": "not on record",
+    "email": "bnordquist@ravennahomes.com",
+    "last_activity": "2025-08-07",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 130976360532"
+   },
+   {
+    "name": "Angel Lindsley",
+    "title": "Director of Realtor Relations and Sales Professional",
+    "phone": "not on record",
+    "email": "alindsley@ravennahomes.com",
+    "last_activity": "2025-07-31",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 130960469846"
+   }
+  ],
+  "last_note": {
+   "date": "2026-06-23",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Christopher Hubler",
+   "gist": "Sent 'Strategic Capital Provider to Homebuilders in Houston' (subject only; body not read); Stephen Najvar's contact record shows the same-day touch; no reply logged.",
+   "source": "HubSpot email 111596677799"
+  },
+  "last_reply": null,
+  "flags": [
+   "No inbound email, connected call or meeting on record for this company",
+   "Company owner Christopher Hubler is inactive",
+   "HubSpot lifecycle: 3 - Working",
+   "6 of 35 homes permitted, none sold (sheet)"
+  ],
+  "homes_permitted": "6",
+  "homes_sold": "0",
+  "county": "Montgomery",
+  "engaged_within_9_months": false,
+  "timely": true
+ },
+ {
+  "builder": "NEW HOME INC LLC",
+  "key": "S-37085-00039|NEW HOME INC LLC",
+  "project": "Milton West",
+  "type": "plat recorded",
+  "stage": "Lots planned or platted, no homes started",
+  "filed": "2026-07-16",
+  "days_since_filed": "137",
+  "lots": "24",
+  "market": "Raleigh / Harnett",
+  "hubspot_company_id": "19238114686",
+  "hubspot_company_name": "NEW HOME INC LLC",
+  "current_owner": "Ben Conte",
+  "priority_score": "0.739",
+  "project_set": "",
+  "contacts": [
+   {
+    "name": "Matt Riley",
+    "title": "Owner/Partner",
+    "phone": "+19192394747 ext 104",
+    "email": "matt.riley@newhomeinc.com",
+    "last_activity": "2025-08-21",
+    "flags": [],
+    "source": "HubSpot contact 260968409217"
+   },
+   {
+    "name": "Dallas Poulk",
+    "title": "Operations",
+    "phone": "+1 919-457-8668",
+    "email": "dpoulk@newhomeinc.com",
+    "last_activity": "2025-08-26",
+    "flags": [],
+    "source": "HubSpot contact 152474413698"
+   },
+   {
+    "name": "Debra Nagle",
+    "title": "New Home Sales Specialist",
+    "phone": "+1 850-393-9043",
+    "email": "dnagle@newhomeinc.com",
+    "last_activity": "2025-02-25",
+    "flags": [],
+    "source": "HubSpot contact 102143030871"
+   },
+   {
+    "name": "Kala Dunn",
+    "title": "Sales Consultant",
+    "phone": "+1 919-649-4565",
+    "email": "kdunn@newhomeinc.com",
+    "last_activity": "not on record",
+    "flags": [],
+    "source": "HubSpot contact 91872504343"
+   },
+   {
+    "name": "Brian Raimundo",
+    "title": "Community Sales Manager",
+    "phone": "not on record",
+    "email": "braimundo@newhomeinc.com",
+    "last_activity": "not on record",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 124271857315"
+   }
+  ],
+  "last_note": {
+   "date": "2025-08-26",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Ben Conte",
+   "gist": "Follow-up on the 'Builder-Focused Lending Backed by Institutional Capital' email thread (subject only; body not read); contact record for Dallas Poulk (Operations) shows the same-day touch; no reply logged.",
+   "source": "HubSpot email 87274710062"
+  },
+  "last_reply": {
+   "date": "2025-02-25",
+   "type": "connected call",
+   "from": {
+    "name": "Debra Nagle",
+    "title": "New Home Sales Specialist"
+   },
+   "gist": "Debra Nagle's team said they built 174 homes last year, all in communities, $300k-$500k; only a Lillington NC community had floor plans that might work; they might refer debt after passing along our information.",
+   "auto_reply": false,
+   "source": "HubSpot call 73712855812",
+   "note_for_call": ""
+  },
+  "flags": [
+   "HubSpot company lifecycle: Disqualified (reason not read)",
+   "No reply or meeting since 2025-02-25; last outbound touch 2025-08-26 (about 3 months before the 9-month cutoff window)",
+   "Mollie Rasor (ncvma.org, 'Owner') is associated to this company but is not a builder contact; left out",
+   "Same HubSpot company as the 'New Home Inc' row"
+  ],
+  "homes_permitted": "0",
+  "homes_sold": "0",
+  "county": "Harnett",
+  "engaged_within_9_months": false,
+  "timely": true
+ },
+ {
+  "builder": "First America Homes",
+  "key": "S-48339-00277|First America Homes",
+  "project": "Granger Pines",
+  "type": "plat recorded",
+  "stage": "Lots planned or platted, no homes started",
+  "filed": "2025-09-18",
+  "days_since_filed": "438",
+  "lots": "50",
+  "market": "Houston / Montgomery",
+  "hubspot_company_id": "31375308352",
+  "hubspot_company_name": "First America Homes",
+  "current_owner": "Ben Conte",
+  "priority_score": "0.552",
+  "project_set": "",
+  "contacts": [
+   {
+    "name": "Dave Barnhart",
+    "title": "President",
+    "phone": "+1 832-731-7699",
+    "email": "dbarnhart@firstamericahomes.com",
+    "last_activity": "2025-09-18",
+    "flags": [],
+    "source": "HubSpot contact 156410779424"
+   },
+   {
+    "name": "Austin Hersey",
+    "title": "Construction Manager",
+    "phone": "+1 713-903-7442",
+    "email": "ahersey@firstamericahomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "shared main-line number (+1 713-903-7442) on 6 contacts"
+    ],
+    "source": "HubSpot contact 121698237507"
+   },
+   {
+    "name": "Steve Copsey",
+    "title": "Construction Manager",
+    "phone": "+1 713-903-7442",
+    "email": "scopsey@firstamericahomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "shared main-line number (+1 713-903-7442) on 6 contacts"
+    ],
+    "source": "HubSpot contact 121703084603"
+   },
+   {
+    "name": "Duane Griffin",
+    "title": "Construction Manager",
+    "phone": "+1 713-903-7442",
+    "email": "dgriffin@firstamericahomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "shared main-line number (+1 713-903-7442) on 6 contacts"
+    ],
+    "source": "HubSpot contact 121709585572"
+   },
+   {
+    "name": "Bryan Anderson",
+    "title": "Construction Manager",
+    "phone": "+1 713-903-7442",
+    "email": "banderson@firstamericahomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "shared main-line number (+1 713-903-7442) on 6 contacts"
+    ],
+    "source": "HubSpot contact 121708809047"
+   },
+   {
+    "name": "James Milton",
+    "title": "New Homes Sales Consultant",
+    "phone": "+1 713-903-7442",
+    "email": "jmilton@firstamericahomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "shared main-line number (+1 713-903-7442) on 6 contacts"
+    ],
+    "source": "HubSpot contact 121710917233"
+   },
+   {
+    "name": "Todd Bouchard",
+    "title": "New Homes Sales Consultant",
+    "phone": "+1 713-903-7442",
+    "email": "tbouchard@firstamericahomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "shared main-line number (+1 713-903-7442) on 6 contacts"
+    ],
+    "source": "HubSpot contact 121709430710"
+   }
+  ],
+  "last_note": {
+   "date": "2026-04-02",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Ben Conte",
+   "gist": "Sent 'Connect @ IMN Ground-Up - Houston' (subject only; body not read); contact record for Troy Robinson (Disqualified) shows the same-day touch; no reply logged.",
+   "source": "HubSpot email 107352702219"
+  },
+  "last_reply": null,
+  "flags": [
+   "HubSpot company lifecycle: Disqualified (reason not read); 5 contacts (incl. Division President, VP Construction, VP Sales) are Disqualified and were dropped",
+   "No inbound email, connected call or meeting on record",
+   "Only 1 contact (Dave Barnhart, President) has a personal phone; all others use the same main line"
+  ],
+  "homes_permitted": "0",
+  "homes_sold": "0",
+  "county": "Montgomery",
+  "engaged_within_9_months": false,
+  "timely": true
+ },
+ {
+  "builder": "Niblock Homes",
+  "key": "S-37025-00091|Niblock Homes",
+  "project": "Addison Park",
+  "type": "plat recorded",
+  "stage": "Lots planned or platted, no homes started",
+  "filed": "not on record",
+  "days_since_filed": "not on record",
+  "lots": "53",
+  "market": "Charlotte / Cabarrus",
+  "hubspot_company_id": "55605177865",
+  "hubspot_company_name": "Niblock Homes",
+  "current_owner": "Ben Conte",
+  "priority_score": "0.445",
+  "project_set": "",
+  "contacts": [
+   {
+    "name": "Marc Niblock",
+    "title": "Owner",
+    "phone": "+1 704-451-8415",
+    "email": "mjrniblock@niblockhomes.com",
+    "last_activity": "2026-06-17",
+    "flags": [],
+    "source": "HubSpot contact 46254232116"
+   },
+   {
+    "name": "Chad Little",
+    "title": "VP of Sales and Marketing",
+    "phone": "+1 704-201-4668",
+    "email": "clittle@niblockhomes.com",
+    "last_activity": "2026-06-17",
+    "flags": [],
+    "source": "HubSpot contact 46254074894"
+   },
+   {
+    "name": "Thomas Niblock",
+    "title": "Project Manager",
+    "phone": "+1 980-521-0237",
+    "email": "tniblock@niblockhomes.com",
+    "last_activity": "2025-07-15",
+    "flags": [],
+    "source": "HubSpot contact 134250384203"
+   },
+   {
+    "name": "Gary Embler",
+    "title": "Chief Financial Officer",
+    "phone": "not on record",
+    "email": "gembler@niblockhomes.com",
+    "last_activity": "2026-06-17",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 134244596588"
+   },
+   {
+    "name": "Karen Bumgarner",
+    "title": "Vice President Operations and Marketing",
+    "phone": "not on record",
+    "email": "kbumgarner@niblockhomes.com",
+    "last_activity": "not on record",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 134251012649"
+   }
+  ],
+  "last_note": {
+   "date": "2026-06-17",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Ben Conte",
+   "gist": "Three emails the same day titled 'New Homebuilder Finance Program' (subject only; body not read) to Marc Niblock, Gary Embler and Chad Little per their contact records; no reply logged.",
+   "source": "HubSpot email 111207240974"
+  },
+  "last_reply": null,
+  "flags": [
+   "No inbound email, connected call or meeting on record",
+   "HubSpot lifecycle: 3 - Working",
+   "Builder has 20 projects on Keenan's sheet; this row's filing date is blank"
+  ],
+  "homes_permitted": "0",
+  "homes_sold": "0",
+  "county": "Cabarrus",
+  "engaged_within_9_months": false,
+  "timely": false,
+  "why_not": "entered_stage_on is blank for the lead project, so timely = false (no filing date to test)."
+ },
+ {
+  "builder": "Profile Homes",
+  "key": "S-37071-00127|Profile Homes",
+  "project": "Union Road Profile Homes",
+  "type": "plat recorded",
+  "stage": "Lots planned or platted, no homes started",
+  "filed": "not on record",
+  "days_since_filed": "not on record",
+  "lots": "55",
+  "market": "Charlotte / Gaston",
+  "hubspot_company_id": "25182674963",
+  "hubspot_company_name": "Profile Homes",
+  "current_owner": "Ben Conte",
+  "priority_score": "0.418",
+  "project_set": "",
+  "contacts": [
+   {
+    "name": "Scott Erickson",
+    "title": "CEO",
+    "phone": "+1 980-505-8449",
+    "email": "serickson@myprofilehome.com",
+    "last_activity": "2026-07-07",
+    "flags": [],
+    "source": "HubSpot contact 72777194915"
+   },
+   {
+    "name": "John Frey",
+    "title": "Director of Purchasing",
+    "phone": "+1 704-898-5669",
+    "email": "jfrey@myprofilehome.com",
+    "last_activity": "2026-07-07",
+    "flags": [],
+    "source": "HubSpot contact 72780265493"
+   },
+   {
+    "name": "Isabella Noe",
+    "title": "Director Of Sales And Marketing",
+    "phone": "+1 980-505-8449",
+    "email": "inoe@myprofilehome.com",
+    "last_activity": "2025-03-12",
+    "flags": [
+     "same number as CEO and Superintendent"
+    ],
+    "source": "HubSpot contact 72781595018"
+   },
+   {
+    "name": "Mark Snyder",
+    "title": "New Home Sales Consultant",
+    "phone": "+1 704-320-8517",
+    "email": "sm@myprofilehome.com",
+    "last_activity": "2025-01-07",
+    "flags": [],
+    "source": "HubSpot contact 89661675309"
+   },
+   {
+    "name": "Anthony George",
+    "title": "Superintendent",
+    "phone": "+1 980-505-8449",
+    "email": "thegeorgefamily@msn.com",
+    "last_activity": "2024-10-30",
+    "flags": [
+     "personal-looking msn email; same number as CEO"
+    ],
+    "source": "HubSpot contact 72781096960"
+   },
+   {
+    "name": "Carrie Henderson",
+    "title": "Real Estate Agent",
+    "phone": "+1 301-832-6426",
+    "email": "chenderson@myprofilehome.com",
+    "last_activity": "2024-10-30",
+    "flags": [
+     "title is real estate agent; low value"
+    ],
+    "source": "HubSpot contact 72780266148"
+   },
+   {
+    "name": "Martin Lambooy",
+    "title": "Assistant Buyer",
+    "phone": "not on record",
+    "email": "mlambooy@myprofilehome.com",
+    "last_activity": "2024-10-30",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 73676515185"
+   }
+  ],
+  "last_note": {
+   "date": "2026-07-07",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Ben Conte",
+   "gist": "Two emails titled 'New Homebuilder Finance Program' (subject only; body not read), matching Scott Erickson's and John Frey's contact records; no reply logged.",
+   "source": "HubSpot email 112461791286"
+  },
+  "last_reply": null,
+  "flags": [
+   "No inbound email, connected call or meeting on record (calls logged: voicemail, no answer, other dispositions)",
+   "HubSpot lifecycle: 3 - Working"
+  ],
+  "homes_permitted": "0",
+  "homes_sold": "0",
+  "county": "Gaston",
+  "engaged_within_9_months": false,
+  "timely": false,
+  "why_not": "entered_stage_on is blank for the lead project, so timely = false (no filing date to test)."
+ },
+ {
+  "builder": "New Home Inc",
+  "key": "S-37085-05070|New Home Inc",
+  "project": "Plat 2026-667 (Day)",
+  "type": "plat recorded",
+  "stage": "Lots planned or platted, no homes started",
+  "filed": "not on record",
+  "days_since_filed": "not on record",
+  "lots": "50",
+  "market": "Raleigh / Harnett",
+  "hubspot_company_id": "19238114686",
+  "hubspot_company_name": "NEW HOME INC LLC",
+  "current_owner": "Ben Conte",
+  "priority_score": "0.407",
+  "project_set": "",
+  "contacts": [
+   {
+    "name": "Matt Riley",
+    "title": "Owner/Partner",
+    "phone": "+19192394747 ext 104",
+    "email": "matt.riley@newhomeinc.com",
+    "last_activity": "2025-08-21",
+    "flags": [],
+    "source": "HubSpot contact 260968409217"
+   },
+   {
+    "name": "Dallas Poulk",
+    "title": "Operations",
+    "phone": "+1 919-457-8668",
+    "email": "dpoulk@newhomeinc.com",
+    "last_activity": "2025-08-26",
+    "flags": [],
+    "source": "HubSpot contact 152474413698"
+   },
+   {
+    "name": "Debra Nagle",
+    "title": "New Home Sales Specialist",
+    "phone": "+1 850-393-9043",
+    "email": "dnagle@newhomeinc.com",
+    "last_activity": "2025-02-25",
+    "flags": [],
+    "source": "HubSpot contact 102143030871"
+   },
+   {
+    "name": "Kala Dunn",
+    "title": "Sales Consultant",
+    "phone": "+1 919-649-4565",
+    "email": "kdunn@newhomeinc.com",
+    "last_activity": "not on record",
+    "flags": [],
+    "source": "HubSpot contact 91872504343"
+   },
+   {
+    "name": "Brian Raimundo",
+    "title": "Community Sales Manager",
+    "phone": "not on record",
+    "email": "braimundo@newhomeinc.com",
+    "last_activity": "not on record",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 124271857315"
+   }
+  ],
+  "last_note": {
+   "date": "2025-08-26",
+   "type": "email",
+   "direction": "outbound",
+   "logged_by": "Ben Conte",
+   "gist": "Follow-up on the 'Builder-Focused Lending Backed by Institutional Capital' email thread (subject only; body not read); contact record for Dallas Poulk (Operations) shows the same-day touch; no reply logged.",
+   "source": "HubSpot email 87274710062"
+  },
+  "last_reply": {
+   "date": "2025-02-25",
+   "type": "connected call",
+   "from": {
+    "name": "Debra Nagle",
+    "title": "New Home Sales Specialist"
+   },
+   "gist": "Debra Nagle's team said they built 174 homes last year, all in communities, $300k-$500k; only a Lillington NC community had floor plans that might work; they might refer debt after passing along our information.",
+   "auto_reply": false,
+   "source": "HubSpot call 73712855812",
+   "note_for_call": ""
+  },
+  "flags": [
+   "HubSpot company lifecycle: Disqualified (reason not read)",
+   "No reply or meeting since 2025-02-25; last outbound touch 2025-08-26 (about 3 months before the 9-month cutoff window)",
+   "Mollie Rasor (ncvma.org, 'Owner') is associated to this company but is not a builder contact; left out",
+   "Same HubSpot company as the 'NEW HOME INC LLC' row; sheet builder_entity is PENNY ROAD DEVELOPERS"
+  ],
+  "homes_permitted": "0",
+  "homes_sold": "0",
+  "county": "Harnett",
+  "engaged_within_9_months": false,
+  "timely": false,
+  "why_not": "entered_stage_on is blank for the lead project, so timely = false (no filing date to test)."
+ },
+ {
+  "builder": "JW Collection",
+  "key": "S-13117-00206|JW Collection",
+  "project": "Laurel View",
+  "type": "plat recorded",
+  "stage": "Lots planned or platted, no homes started",
+  "filed": "not on record",
+  "days_since_filed": "not on record",
+  "lots": "67",
+  "market": "Atlanta / Forsyth",
+  "hubspot_company_id": "56468437158",
+  "hubspot_company_name": "JW Collection",
+  "current_owner": "Michael Lipman",
+  "priority_score": "0.414",
+  "project_set": "",
+  "contacts": [
+   {
+    "name": "John Freeman",
+    "title": "Chief Financial Officer",
+    "phone": "not on record",
+    "email": "jfreeman@jwcatlanta.com",
+    "last_activity": "2026-07-07",
+    "flags": [
+     "email only"
+    ],
+    "source": "HubSpot contact 233864407613"
+   },
+   {
+    "name": "JW Collection (generic)",
+    "title": "not on record",
+    "phone": "(770) 809-6010",
+    "email": "not on record",
+    "last_activity": "not on record",
+    "flags": [
+     "phone only; generic company contact, no person named"
+    ],
+    "source": "HubSpot contact 136301082196"
+   }
+  ],
+  "last_note": "not on record",
+  "last_reply": null,
+  "flags": [
+   "No email, call, meeting or deal is associated to this company in HubSpot",
+   "John Freeman's contact record shows last contacted 2026-07-07 but no activity is on the company, so the touch is not on record",
+   "HubSpot lifecycle: 1 - Known; company name carries a stray line break in HubSpot"
+  ],
+  "homes_permitted": "0",
+  "homes_sold": "0",
+  "county": "Forsyth",
+  "engaged_within_9_months": false,
+  "timely": false,
+  "why_not": "entered_stage_on is blank for the lead project, so timely = false (no filing date to test)."
+ }
+]
