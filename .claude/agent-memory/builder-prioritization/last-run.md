@@ -15,3 +15,5 @@ Window = 59 builders (41 filings, 18 Building-homes); 19 have no loan screen (13
 - Garman, McKee, Scott Lee dropped as project-facility on thin evidence: P1 proposal pending Ryan.
 - Suwanee Preserve: pre-filing loan on 17 of 21 lots recorded unsure, P2 proposal pending.
 - Cap used 16 (rules); yesterday 20.
+
+# 2026-11-30 (rules 2026-11-30.2, band 5+): 5 ranked, 59 next up, 50 unverified, 46 stale, 2 loan drops; master 310 builders. Sheet unchanged; HubSpot export patched (2 lifecycle edits, 1 owner). Owner drift is real: check owner counts for matched ids with one GROUP BY query. Land-only builders matched by exact name script (inline), saved decisions-hubspot-land.csv. callback_date/call_outcome still absent.

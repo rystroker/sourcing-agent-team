@@ -1,0 +1,3 @@
+# query: SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [rows before 2026-10-05 dropped; rows from 2026-11-23 re-pulled 2026-11-30 and identical]
+# footer: none
+# empty

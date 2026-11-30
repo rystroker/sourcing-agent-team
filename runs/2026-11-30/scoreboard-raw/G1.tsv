@@ -1,0 +1,14 @@
+# query: SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' GROUP BY hubspot_owner_id
+# footer: none
+Company owner	count
+Ben Conte (404745642)	24
+Ryan Stroker (522778524)	17
+Michael Lipman (81820750)	11
+Unassigned	9
+Christopher Hubler (488628763)	5
+Gavin OHara (80449183)	4
+Jeremy King (522772083)	3
+Kyle Beyer (201271298)	2
+Trevor Barran (70240682)	1
+Justin Martina (98062500)	1
+Jason Savage (98500079)	1

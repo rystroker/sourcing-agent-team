@@ -1,0 +1,4 @@
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-11-30' AND hs_timestamp < '2026-12-01' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
+# footer: Showing 1 of 1 total results.
+(Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
+2026-11-30T01:04:38Z	Ryan Stroker (522778524)	29281366343
