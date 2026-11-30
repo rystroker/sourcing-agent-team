@@ -49,3 +49,6 @@ Ryan: "do the two without a phone number, have an email?  if so, they go on the 
 
 ## 2026-11-30 · v2026-11-30.2 · Lot band: 5 lots or more, no upper limit (Ryan)
 Ryan: "Larger than 75 lots is still in our scope. Slsont filter those out. You can also drop the project size to a min of 5 homes. The 1493 should be all the builders we care about." `lot_band` min 10 → 5, max 70 → none; `scripts/prioritize.py` treats a missing max as no limit. Dry run on the 2026-11-27 snapshot: candidate projects 312 → 320 (the eight projects of 71 to 75 lots); nothing else changes because Keenan's Projects tab lists only 10 to 75 lots. Projects of 5 to 9 lots and over 75 lots, and the 594 builders who only have those, need Keenan to widen the sheet (asked 2026-11-30). Eval: not labeled yet.
+
+## 2026-11-30 (sheet refresh): builder_unverified rows added
+- Added P-48201-00254 Gardenlight City Place Sec 3, P-48201-00093 Gardenlight City Place Sec 1, P-48201-00203 Midline Sec 10 (Robuck Homes, Houston). New on Keenan's 30 Nov sheet; same communities and evidence as the three rows Ryan approved on 2026-11-29 ("c"). Rule unchanged; rows only.

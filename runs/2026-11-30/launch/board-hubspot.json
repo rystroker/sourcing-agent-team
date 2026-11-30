@@ -2864,5 +2864,94 @@
   "owner": "",
   "contacts": [],
   "note": "no HubSpot company"
+ },
+ "Concept 8 Llc": {
+  "hubspot_company_id": "39089794103",
+  "hubspot_company_name": "Concept Eight",
+  "owner": "Ben Conte",
+  "lifecycle": "",
+  "last_builder_reply": "",
+  "last_outreach": "2026-09-29",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Shawn Donovan",
+    "title": "President",
+    "phone": "",
+    "email": "shawn@concepteight.com"
+   },
+   {
+    "name": "Amanda Chmielnicki",
+    "title": "CFO",
+    "phone": "",
+    "email": "amanda@concepteight.com"
+   },
+   {
+    "name": "James Brock",
+    "title": "National Operations Manager",
+    "phone": "+1 978-621-3510",
+    "email": "brock@concepteight.com"
+   }
+  ],
+  "note": "Matched 2026-11-30 by name and town (Concept Eight, Apex NC)."
+ },
+ "TRIPLE A HOMES INC": {
+  "hubspot_company_id": "25182864790",
+  "hubspot_company_name": "Triple A Homes",
+  "owner": "Ben Conte",
+  "lifecycle": "",
+  "last_builder_reply": "",
+  "last_outreach": "2025-10-25",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Dan Morse",
+    "title": "President",
+    "phone": "+19198009951",
+    "email": "dan@tripleahomes.org"
+   },
+   {
+    "name": "Gerry Felton",
+    "title": "Vice President",
+    "phone": "919-455-0641",
+    "email": "gerry@tripleahomes.org"
+   },
+   {
+    "name": "Laura Peters",
+    "title": "Permitting Manager",
+    "phone": "+1 910-748-6105",
+    "email": "laura@tripleahomes.org"
+   }
+  ],
+  "note": "Matched 2026-11-30 by name and town (Apex NC)."
+ },
+ "Massengill Design-Build": {
+  "hubspot_company_id": "30631757861",
+  "hubspot_company_name": "Robert Massengill",
+  "owner": "Christopher Hubler",
+  "lifecycle": "lead",
+  "last_builder_reply": "",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [],
+  "note": "Matched 2026-11-30 by website (massengilldesignbuild.com); the HubSpot company is named Robert Massengill and has no contacts."
+ },
+ "WEAVER HOMES": {
+  "hubspot_company_id": "",
+  "owner": "",
+  "contacts": [],
+  "note": "No NC company in HubSpot; the only Weaver Homes there is in Mars, PA, a different builder."
+ },
+ "Rock Service Station, LLC": {
+  "hubspot_company_id": "",
+  "owner": "",
+  "contacts": [],
+  "note": "no HubSpot company"
+ },
+ "DESIGNER CONSTRUCTION": {
+  "hubspot_company_id": "",
+  "owner": "",
+  "contacts": [],
+  "note": "no HubSpot company"
  }
 }
