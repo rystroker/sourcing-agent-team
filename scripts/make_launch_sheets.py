@@ -136,7 +136,11 @@ def headline(x, area):
     if (x.get("type") or "").strip() == "plan filed":
         return (f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown"),
                 "Plan approval unknown.", "an AD&C loan (land, development and construction in one)")
-    num = lambda v: int(float(v)) if (v or "").strip() not in ("",) else None
+    def num(v):
+        try:
+            return int(float(str(v).strip()))
+        except (TypeError, ValueError):
+            return None
     hp, hs = num(area.get("homes_permitted")), num(area.get("homes_sold"))
     no_data = area.get("county") in NO_PERMIT_DATA
     if (x.get("stage") or "").strip() == "Building homes":
@@ -154,6 +158,146 @@ def headline(x, area):
     l1 = f"{lots} platted lots in {where}, " + (f"plat recorded {d}" if d else "plat date unknown")
     l2 = "Building permits are not on record for this county." if no_data else "No identified building permits yet."
     return l1, l2, "construction financing"
+
+
+# ---- The time chart (Ryan approved the three versions 2026-11-30: "these are good - build all 3 versions") ----
+# Medians, Charlotte area, shown as "typical": plat to first permit 120 days (39 builder-platted projects of 10 to 70
+# lots); plan filed to approval 143 days (no n on record). The 90-day lead is Ryan's assumption ("assuming 90 days
+# prior to that is when they start having conversations with capital"). Never the 3-weeks-before-permit figure: that is
+# established neighbourhoods only (research/FINDINGS.md L1, corrected 2026-11-30).
+import datetime as _dt
+TODAY = _dt.date(2026, 11, 30)
+PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD = 120, 143, 90
+CHART_FIX = {  # lead project changed from the sheet row (deed findings)
+    "Brookline Homes": {"stage": "Building homes", "filed": "2025-03-28", "lots": "39", "hp": 11, "hs": 0},
+    "RiverWILD": None, "PresPro Homes & Neighborhoods": None, "Baker Residential": None, "McKinley Homes": None,
+}
+
+
+def _d(v):
+    try:
+        return _dt.date.fromisoformat((v or "").strip())
+    except ValueError:
+        return None
+
+
+def _fmt(d, year=False):
+    return f"{MONTHS[d.month - 1]} {d.day}" + (f", {d.year}" if year or d.year != TODAY.year else "")
+
+
+def _span(n):
+    return f"{n} days" if n < 60 else f"about {round(n / 30.4)} months"
+
+
+def _bar(start, end, zones, today_lbl="TODAY"):
+    """zones: [(from_date, to_date, kind, long_label, short_label)], kind in not/win/past/arrow. Returns the SVG."""
+    W0, W1 = 20, 700
+    total = (end - start).days or 1
+    X = lambda d: W0 + (W1 - W0) * (d - start).days / total
+    out = ['<svg viewBox="0 0 720 112" width="100%" role="img" aria-hidden="true" class="tc">',
+           '<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+           '<line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--line)" stroke-width="3"/></pattern></defs>']
+    for a, b, kind, long_, short in zones:
+        x0, x1 = X(a), X(b)
+        w = x1 - x0
+        if w <= 0:
+            continue
+        if kind == "not":
+            out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" style="fill:var(--bg);stroke:var(--line)" stroke-width="1.5"/>')
+            tcol, bold = "var(--muted)", "500"
+        elif kind == "win":
+            out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" style="fill:var(--accent)"/>')
+            tcol, bold = "var(--panel)", "700"
+        elif kind == "arrow":
+            out.append(f'<polygon points="{x0:.0f},44 {x1 - 20:.0f},44 {x1:.0f},64 {x1 - 20:.0f},84 {x0:.0f},84" style="fill:var(--accent)"/>')
+            tcol, bold = "var(--panel)", "700"
+        else:
+            out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" fill="url(#hz)" style="stroke:var(--line)" stroke-width="1.5"/>')
+            tcol, bold = "var(--fg)", "500"
+        lbl = long_ if w >= len(long_) * 7.6 + 16 else (short if w >= len(short) * 7.6 + 12 else "")
+        if lbl:
+            if kind == "past":
+                out.append(f'<rect x="{x0 + w / 2 - len(lbl) * 3.6 - 8:.0f}" y="54" width="{len(lbl) * 7.2 + 16:.0f}" height="20" rx="3" style="fill:var(--panel)"/>')
+            out.append(f'<text x="{x0 + w / 2:.0f}" y="69" font-size="13" font-weight="{bold}" text-anchor="middle" style="fill:{tcol}">{esc(lbl)}</text>')
+    # month ticks: at most 9
+    months, m = [], _dt.date(start.year, start.month, 1)
+    while m <= end:
+        if m >= start:
+            months.append(m)
+        m = _dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
+    step = max(1, -(-len(months) // 9))
+    for i, m in enumerate(months[::step]):
+        lab = MONTHS[m.month - 1] + (f" '{str(m.year)[2:]}" if (i == 0 or m.month <= step) and total > 300 else "")
+        out.append(f'<line x1="{X(m):.0f}" y1="86" x2="{X(m):.0f}" y2="92" style="stroke:var(--muted)" stroke-width="1.5"/>'
+                   f'<text x="{X(m):.0f}" y="106" font-size="11.5" text-anchor="middle" style="fill:var(--muted)">{lab}</text>')
+    t = X(TODAY)
+    out.append(f'<polygon points="{t - 8:.0f},28 {t + 8:.0f},28 {t:.0f},42" style="fill:var(--fg)"/>'
+               f'<line x1="{t:.0f}" y1="42" x2="{t:.0f}" y2="86" style="stroke:var(--fg)" stroke-width="2.5"/>'
+               f'<text x="{min(max(t, 70), 650):.0f}" y="20" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--fg)">{today_lbl} · {_fmt(TODAY)}</text>')
+    return "".join(out) + "</svg>"
+
+
+def time_chart(x, area):
+    """Returns the chart HTML for one builder, or a one-line note when no exact date is on record."""
+    b = x["builder"]
+    fix = CHART_FIX.get(b, {})
+    if fix is None:
+        return '<p class="tcnote">No exact plat or permit date on record, so there is no time chart for this builder.</p>'
+    stage = fix.get("stage") or (x.get("stage") or "").strip()
+    d = _d(fix.get("filed") or x.get("filed"))
+    lots = int(float(fix.get("lots") or x.get("lots") or 0))
+    def num(v):
+        try:
+            return int(float(str(v).strip()))
+        except (TypeError, ValueError):
+            return None  # blank or "not on record"
+    hp = fix["hp"] if "hp" in fix else num(area.get("homes_permitted"))
+    hs = fix["hs"] if "hs" in fix else num(area.get("homes_sold"))
+    no_data = area.get("county") in NO_PERMIT_DATA and "hp" not in fix
+    if not d:
+        return '<p class="tcnote">No exact plat or permit date on record, so there is no time chart for this builder.</p>'
+    plan = (x.get("type") or "").strip() == "plan filed"
+    pill = lambda text, on: f'<div class="tcpill{" on" if on else ""}">{esc(text)}</div>'
+    if stage == "Building homes" and not plan:
+        started = max(hp or 0, hs or 0)
+        use_sales = no_data or not hp
+        n_done = (hs or 0) if use_sales else hp
+        what = "with a sale on record" if use_sales else "permitted"
+        left = lots - n_done
+        open_ = started * 2 < lots
+        start = d - _dt.timedelta(days=72)
+        end = max(d + _dt.timedelta(days=201), TODAY + _dt.timedelta(days=60))
+        first = "First building permit" if (hp and not hs) else "First permit or sale"
+        svg = _bar(start, end, [(start, d, "not", "Before the first permit", "Before"),
+                                (d, end, "arrow", f"Call window · open since {_fmt(d)} · stays open, lot by lot", f"Call window · open since {_fmt(d)}")])
+        meter = (f'<div class="tcmeter"><div class="tcm"><div style="width:{max(1.5, 100 * n_done / lots):.1f}%"></div></div>'
+                 f'<div>{n_done} of {lots} lots {what}</div></div>')
+        return (pill(f"In the window · {left} of {lots} lots not yet {'sold' if use_sales else 'permitted'}" if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) + svg + meter +
+                f'<p class="tccap"><b>Why now:</b> building has started, and financing typically arrives lot by lot, with each permit.</p>'
+                f'<p class="tcnote">{first}: {_fmt(d, True)}. The window stays open until about half the lots are permitted. The exact plat date is not on record.'
+                + (" Building permits are not on record for this county." if no_data else "") + '</p>')
+    lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
+    close = d + _dt.timedelta(days=lead_days)
+    opens = close - _dt.timedelta(days=LEAD)
+    end = max(d + _dt.timedelta(days=243), TODAY + _dt.timedelta(days=45))
+    if TODAY < opens:
+        p = pill(f"Opens in {_span((opens - TODAY).days)}", False)
+    elif TODAY <= close:
+        p = pill(f"In the window · {(close - TODAY).days} days left", True)
+    else:
+        p = pill(f"{_span((TODAY - close).days).capitalize()} past the window", False)
+    win = f"Call window · {_fmt(opens)} to {_fmt(close)}"
+    if plan:
+        svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "After typical approval", "After")])
+        return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval and is negotiated before it.</p>'
+                f'<p class="tcnote">Plan filed {_fmt(d, True)}. Typical approval: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before typical approval. Time from approval to plat is not measured.</p>')
+    svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical first permit", "Past")])
+    late = " This plat is past 18 months, and almost no plat starts building after that." if (TODAY - d).days > 548 else " Almost no plat starts building after 18 months."
+    return (p + svg + f'<p class="tccap"><b>Why now:</b> construction financing typically arrives with the first permits.'
+            + (" Building permits are not on record for this county." if no_data else " No building permits on record yet.") + '</p>'
+            f'<p class="tcnote">Plat recorded {_fmt(d, True)}. Typical first permit: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before the typical first permit.{late}</p>')
+
+
 
 
 def last_spoke(x):
@@ -233,7 +377,7 @@ def build(rep_key, rep_name, fname, fund, unverified, areas, rows=None):
             "owner_blank": not keeps, "hubspot_company_id": x.get("hubspot_company_id"),
             "current_owner": x.get("current_owner"), "score": float(x.get("priority_score") or 0), "last_engaged": (spoke or {}).get("date", ""),
             "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": PROJECT_FIX.get(b, x.get("project")), "market": x.get("market"),
-            "h1": h1, "h2": h2, "ask": ask, "others": others[:4], "more": max(0, len(others) - 4),
+            "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, areas.get(x.get("key")) or {}), "others": others[:4], "more": max(0, len(others) - 4),
             "contacts": contacts, "spoke": spoke, "attempt": att, "note": note,
             "fund": f.get("fund") or "Not on record. Ask how they fund it.", "heads": " ".join(t for t in (("Condo in the name: confirm single-family before you pitch." if "condo" in (x.get("project") or "").lower() else ""),
                                           OVERRIDE_HEADS.get(b, f.get("heads_up") or "")) if t),
@@ -346,6 +490,12 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .chip{font:600 11px var(--f-body);border-radius:10px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--fg);white-space:nowrap}
 .chip.Ben{background:var(--accent);color:var(--panel)}.chip.Mike{background:var(--warm);color:var(--panel)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tcpill{display:inline-block;font:700 14px var(--f-body);padding:5px 12px;border-radius:999px;border:2px solid var(--fg);background:var(--panel);color:var(--fg);margin:6px 0 2px}
+.tcpill.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
+.tc{display:block;margin:2px 0}.tc text{font-family:var(--f-body)}
+.tccap{margin:4px 0 0}.tccap b{color:var(--accent)}.tcnote{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tcmeter{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-weight:600}.tcmeter>div:last-child{white-space:nowrap}
+.tcm{flex:1;height:14px;border:1.5px solid var(--muted);border-radius:3px;overflow:hidden}.tcm div{height:100%;background:var(--accent)}
 .pick .btn{font-size:15px;padding:10px 18px}.btn.mike{background:var(--warm);border-color:var(--warm)}
 .btn.on{outline:3px solid var(--fg);outline-offset:2px}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
@@ -378,6 +528,7 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.was?` · on ${e(r.was)}'s sheet until now`:" · new to the list"}</div>
 <div class="hl"><div>${e(r.h1)}</div><div>${e(r.h2)}</div><small>Ask about: ${e(r.ask)}</small></div>
+${r.chart||""}
 <div class="pick"><button class="btn${p==="Ben"?" on":""}" data-w="Ben">Ben takes it (B)</button><button class="btn mike${p==="Mike"?" on":""}" data-w="Mike">Mike takes it (M)</button><button class="btn ghost${p==="Pass"?" on":""}" data-w="Pass">Pass (P)</button></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>Last time they replied</div><div>${last}</div></div>
