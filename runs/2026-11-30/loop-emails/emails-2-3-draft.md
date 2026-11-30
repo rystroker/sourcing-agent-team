@@ -11,9 +11,9 @@ Subject: One idea for {{company.project_name}}
 
 Hi {{contact.firstname}},
 
-No reply needed. One idea as you plan starts at {{company.project_name}}:
+No reply needed. One idea as you plan the next starts at {{company.project_name}}:
 
-Most builders we talk to fund homes one loan at a time. It doesn't have to work that way. One facility can sit across the lots, so a start isn't waiting on a new loan.
+Many builders fund homes one loan at a time. It doesn't have to work that way. One facility can sit across the lots, so a start isn't waiting on a new loan.
 
 [Rep: one line on a real Avenue One deal set up this way. No real match? Delete this line.]
 
@@ -24,9 +24,9 @@ Subject: One idea for {{company.project_name}}
 
 Hi {{contact.firstname}},
 
-No reply needed. One idea while {{company.project_name}} is with the county:
+No reply needed. One idea as you plan {{company.project_name}}:
 
-Land, development and construction can sit in one loan instead of three. Builders usually sort that out before the plan is approved, not after.
+Land, development and construction can sit in one loan instead of three. Builders often sort that out before the plan is approved, not after.
 
 [Rep: one line on a real Avenue One deal set up this way. No real match? Delete this line.]
 
@@ -36,18 +36,18 @@ What it is for: a gift, not a nudge. One useful idea about their own project and
 
 ## Email 3, day 14: easy yes or no, then the open door
 
-Subject: {{company.project_name}}: yes or later?
+Subject: {{company.project_name}}: now or later?
 
 Hi {{contact.firstname}},
 
-Is a conversation about funding {{company.project_name}} worth having now, or should I check back in [Rep: month]?
+Is a conversation about funding {{company.project_name}} worth having now, later (say [Rep: month]), or not at all?
 
 One word is plenty. Either way this is my last note for now, and the door is open whenever it's useful.
 
 All the best with it,
 {{sender.firstname}}
 
-What it is for: an easy no gets us the truth. "Later" with a month becomes a callback; no reply closes the six touches.
+What it is for: an easy no gets us the truth. "Later" with a month becomes a callback; "not at all" is a disqualify with a reason; no reply closes the six touches. A blank [Rep: ...] bracket is never sent.
 
 ## What changed, and why
 | | Before | Now | From the graphic |
@@ -66,6 +66,9 @@ What it is for: an easy no gets us the truth. "Later" with a month becomes a cal
 - Builder CEO: will answer a one-word question; never answered "who handles financing". 2A is useful only if he pays per house (L9 says many do). Agrees.
 - Builder CFO: "one facility across the lots" must be something we really offer at his size, or it reads as bait. Agrees once confirmed.
 - Regional investment banker: AD&C in one loan is a real product; our own record is thin (1 of 16), so keep "can". Agrees.
-- Municipal filings officer: neither email states a date or a stage as fact, so an old or wrong record cannot embarrass the rep. Agrees.
+- Municipal filings officer: after the fix to 2B ("as you plan"), neither email states a date or a stage as fact, so an old or wrong record cannot embarrass the rep. Agrees.
 - Land developer: on a developer's plat the builder takes lots down over time; "as you plan starts" fits both cases. Agrees.
 - Sales manager: Email 2 asks for nothing, which builds the relationship; Email 3's answer lands as yes, a month, or silence, all countable. "No reply needed" twice in one sequence would wear thin: it appears once. Agrees.
+
+## User Experience Lead gate (2026-11-30)
+Must-fixes applied: "Many builders", "the next starts", 2B no longer states a stage as fact, "often", Email 3 offers now / later / not at all, subject "now or later?". Still held: 2A's "One facility can sit across the lots" stays a draft until Ryan or Gavin confirms we offer it. Panel: new rep pass, seasoned rep pass, sales manager pass.
