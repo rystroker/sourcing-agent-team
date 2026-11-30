@@ -25,6 +25,7 @@ LEAVE_OUT = {
     # Ryan 2026-11-30: "we are not making relationship calls - we are only prioritizing prospects who are timely"
     "Grand living Homes": "not timely: sales on record for 13 of 16 lots, little left to finance",
     "McKinley Homes": "not timely on record: plat undated, land bought Dec 2022, no permit or sale since",
+    "First America Homes": "the company is marked Disqualified in HubSpot, with five senior contacts Disqualified",
     "Peachtree Residential": "a Georgia builder on a Gaston NC plat with no filing date; the only reply on record is automatic",
 }
 # Facts the call sheet must not overstate (builder role-play review, 2026-11-29).
@@ -212,6 +213,8 @@ def build(rep_key, rep_name, fname, fund, unverified, areas, rows=None):
         note = re.sub(r"\s*\((?:HubSpot |emails? |meeting )[^)]*\)", "", note or "")
         note = re.sub(r"HubSpot (?:note|email|meeting|call|deal|contact) \d+\s*", "", note).strip()
         def you(t, first=rep_name.split()[0]):
+            if first not in ("Ben", "Mike"):
+                return t or ""  # the shared pool keeps names as written
             full = {"Ben": r"\bBen Conte\b", "Mike": r"\bMike Lipman\b|\bMichael Lipman\b"}[first]
             t = re.sub(full, first, t or "")
             t = re.sub(rf"^{first}\b(?! Stout)", "You", t)
@@ -439,11 +442,19 @@ def main():
                  and any(c.get("phone") or c.get("email") for c in (r.get("contacts") or []))]
         for r in extra:
             areas.setdefault(r["key"], {"county": r.get("county", ""), "homes_permitted": str(r.get("homes_permitted", "")),
-                                         "homes_sold": str(r.get("homes_sold", "")), "area": ""})
+                                         "homes_sold": str(r.get("homes_sold", "")), "area": (r.get("county", "") + " County") if r.get("county") else ""})
+            r["builder"] = {"NEW HOME INC LLC": "New Home Inc"}.get(r["builder"], r["builder"])
+            r["hubspot_company_name"] = r["builder"]
+            for c in r.get("contacts") or []:
+                if (c.get("phone") or "").lower() in ("not on record", "none"):
+                    c["phone"] = ""
             r.setdefault("bucket", "Rough")
         cards, _ = build("pool", "Pool", "", fund, unverified, areas, rows=extra)
         for c in cards:
-            c["was"] = ""; pool.append(c)
+            c["was"] = ""
+            if c["fund"].startswith("Not on record"):
+                c["fund"] = "Loans not checked for this project. Ask how they fund it."
+            pool.append(c)
         print(f"extra rows in the pool: {len(cards)} of {len(json.load(open(ep, encoding='utf-8')))}")
     pool.sort(key=lambda c: -c["score"])
     page = DRAFT.replace("__DATA__", json.dumps(pool).replace("</", "<\\/")).replace("__KEPT__", json.dumps(kept))
