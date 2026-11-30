@@ -40,6 +40,8 @@ OVERRIDE_BUCKET = {"Newmark Homes": "Rough"}
 
 # Ryan 2026-11-30: no builder engagement in 9 months -> owner blank (Ron applies); warm means engaged inside 9 months
 ENGAGED_SINCE = "2026-02-28"
+# Ryan 2026-11-30: "Keep Baker with the current owner. Caruso make blank."
+OWNER_KEEP, OWNER_BLANK = {"Baker Residential"}, {"Caruso Homes"}
 
 OVERRIDE_HEADS = {
     "Caruso Homes": "Mike made the latest touch (a build-to-rent thread). Check with him before you call.",
@@ -221,9 +223,10 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
             att["gist"], att["who"] = you(att["gist"]), you(att["who"])
         note = re.sub(r"\byou's\b", "your", you(note))
         note = re.sub(r"(^|[.!?]\s+)(you)", lambda m: m.group(1) + m.group(2).capitalize(), note)
+        keeps = b in OWNER_KEEP or (b not in OWNER_BLANK and bool(spoke and spoke["date"] >= ENGAGED_SINCE))
         cards.append({
-            "bucket": "Warm" if (spoke and spoke["date"] >= ENGAGED_SINCE) else "Rough",
-            "owner_blank": not (spoke and spoke["date"] >= ENGAGED_SINCE), "hubspot_company_id": x.get("hubspot_company_id"),
+            "bucket": "Warm" if keeps else "Rough",
+            "owner_blank": not keeps, "hubspot_company_id": x.get("hubspot_company_id"),
             "current_owner": x.get("current_owner"), "last_engaged": (spoke or {}).get("date", ""),
             "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": PROJECT_FIX.get(b, x.get("project")), "market": x.get("market"),
             "h1": h1, "h2": h2, "ask": ask, "others": others[:4], "more": max(0, len(others) - 4),
@@ -243,7 +246,7 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
         for c in cards:
             if c["owner_blank"] and c["hubspot_company_id"] and (c["current_owner"] or "").lower() not in ("", "no owner", "none"):
                 w.writerow([c["builder"], c["hubspot_company_id"], c["current_owner"], "set company owner to blank",
-                            ("last builder engagement " + c["last_engaged"] + ", over 9 months ago") if c["last_engaged"] else "no builder engagement on record"])
+                            "Ryan 2026-11-30: make blank" if c["builder"] in OWNER_BLANK else (("last builder engagement " + c["last_engaged"] + ", over 9 months ago") if c["last_engaged"] else "no builder engagement on record")])
     return cards, left
 
 
