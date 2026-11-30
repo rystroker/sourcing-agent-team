@@ -117,12 +117,18 @@ HEADLINE_FIX = {
                        "No building permits or home sales identified yet.", "construction financing"),
 }
 PROJECT_FIX = {"Brookline Homes": "Terraces At Cramerton Mills"}
+FIX_PROJECT = {"PresPro Homes & Neighborhoods": "Poplar Cove", "Brookline Homes": "Aberfoyle Village", "RiverWILD": "Longleaf Village",
+               "Baker Residential": "Parc At Bradley Farm", "McKinley Homes": "Wilmington Courtyard"}
+
+
+def fix_applies(x):
+    return (x.get("project") or "").strip() == FIX_PROJECT.get(x["builder"])
 
 
 def headline(x, area):
     """Ryan, 2026-11-29: the one sentence that is everything for the rep. Says only what the record proves.
     On a Building-homes row the sheet's date is the first permit or sale, not the plat date (reference/keenan-sheet.md)."""
-    if x["builder"] in HEADLINE_FIX:
+    if x["builder"] in HEADLINE_FIX and fix_applies(x):
         return HEADLINE_FIX[x["builder"]]
     lots, where = x.get("lots"), (area.get("area") or (x.get("market") or "").split("/")[-1].strip())
     norm = lambda t: re.sub(r"[^a-z]", "", t.lower().replace("the ", ""))
@@ -244,7 +250,7 @@ def _bar(start, end, zones, today_lbl="TODAY"):
 def time_chart(x, area):
     """Returns the chart HTML for one builder, or a one-line note when no exact date is on record."""
     b = x["builder"]
-    fix = CHART_FIX.get(b, {})
+    fix = CHART_FIX.get(b, {}) if fix_applies(x) else {}
     if fix is None:
         return '<p class="tcnote">No exact plat or permit date on record, so there is no time chart for this builder.</p>'
     stage = fix.get("stage") or (x.get("stage") or "").strip()
@@ -273,12 +279,14 @@ def time_chart(x, area):
         end = max(d + _dt.timedelta(days=201), TODAY + _dt.timedelta(days=60))
         first = "First building permit" if (hp and not hs) else "First permit or sale"
         svg = _bar(start, end, [(start, d, "not", "Before the first permit", "Before"),
-                                (d, end, "arrow", f"Call window · open since {_fmt(d)} · stays open, lot by lot", f"Call window · open since {_fmt(d)}")])
+                                (d, end, "arrow", f"Call window · open since {_fmt(d)} · stays open, lot by lot", f"Call window · open since {_fmt(d)}") if open_
+                                else (d, end, "past", f"Building since {_fmt(d)} · over half the lots started", "Over half the lots started")])
         meter = (f'<div class="tcmeter"><div class="tcm"><div style="width:{max(1.5, 100 * n_done / lots):.1f}%"></div></div>'
                  f'<div>{n_done} of {lots} lots {what}</div></div>')
         return (pill((f"In the window · sales on record for {n_done} of {lots} lots" + ("; permits not on record" if no_data else "") if use_sales
                       else f"In the window · no permit identified on {left} of {lots} lots") if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) + svg + meter +
-                f'<p class="tccap"><b>Why now:</b> building has started, and financing typically arrives lot by lot, with each permit.</p>'
+                (f'<p class="tccap"><b>Why now:</b> building has started, and financing typically arrives lot by lot, with each permit.</p>' if open_ else
+                 f'<p class="tccap"><b>Probably too late:</b> over half the lots already have a permit or sale, so most of the financing has likely happened.</p>')
                 f'<p class="tcnote">{first}: {_fmt(d, True)}. The window stays open until about half the lots have a permit or sale. The exact plat date is not on record.'
                 + (" Building permits are not on record for this county." if no_data else "") + '</p>')
     lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
@@ -389,7 +397,7 @@ def build(rep_key, rep_name, fname, fund, unverified, areas, rows=None):
         note = re.sub(r"(^|[.!?]\s+)(you)", lambda m: m.group(1) + m.group(2).capitalize(), note)
         keeps = b in OWNER_KEEP or (b not in OWNER_BLANK and bool(spoke and spoke["date"] >= ENGAGED_SINCE))
         cards.append({
-            "bucket": "Warm" if keeps else "Rough",
+            "bucket": "Warm" if keeps else "Rough", "sheet_builder": x.get("_orig", b), "sheet_project": x.get("project"), "key": x.get("key"),
             "owner_blank": not keeps, "hubspot_company_id": x.get("hubspot_company_id"),
             "current_owner": x.get("current_owner"), "score": float(x.get("priority_score") or 0), "last_engaged": (spoke or {}).get("date", ""),
             "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": PROJECT_FIX.get(b, x.get("project")), "market": x.get("market"),
@@ -514,56 +522,67 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .tcm{flex:1;height:14px;border:1.5px solid var(--muted);border-radius:3px;overflow:hidden}.tcm div{height:100%;background:var(--accent)}
 .pick .btn{font-size:15px;padding:10px 18px}.btn.mike{background:var(--warm);border-color:var(--warm)}
 .btn.on{outline:3px solid var(--fg);outline-offset:2px}
+.bandbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font:600 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;background:var(--accent-soft);color:var(--accent)}
+.bandbtn.late{background:var(--bg);color:var(--muted)}.bandbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tag{display:block;font-size:11.5px;color:var(--muted)}
+.grp{display:inline-block;font:600 12px var(--f-body);border:1.5px solid var(--muted);border-radius:4px;padding:1px 7px;margin:0 6px 8px 0;color:var(--fg)}
+.grp.k{border-color:var(--accent);color:var(--accent)}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
-<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>One builder at a time, in ranked order. Decide together: Ben, Mike or pass. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder with a qualifying project, in call-window order. Decide together: Ben, Mike or pass. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
 <section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
 <p><small>Ryan sends the picks on. Both call sheets are rebuilt from the picks, so they will change from what you saw before, and the owner changes go to Ron.</small></p>
 <textarea id="out" readonly aria-label="Picks to copy"></textarea></section>
 <script>
-const D=__DATA__, KEPT=__KEPT__, CAP=15;
+const D=__DATA__, BANDS=__BANDS__, CAP=15;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const mon=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
-let P={};try{P=JSON.parse(localStorage.getItem("picks")||"{}")}catch(_){}
-let cur=0;
-const key=r=>r.builder;
-function save(){try{localStorage.setItem("picks",JSON.stringify(P))}catch(_){}}
+const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
+let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
+let cur=0;const open={1:true,2:true,3:true,4:true,5:false,6:false};
+const key=r=>r.sheet_builder;
+function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
+function save(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
 function count(w){return D.filter(r=>P[key(r)]===w).length}
-function bar(){const left=D.filter(r=>!P[key(r)]).length;
-document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>`<div class="tally">${w}: ${KEPT[w].length+count(w)} of ${CAP} <small>(${KEPT[w].length} already ${w}'s${KEPT[w].length?": "+e(KEPT[w].join(", ")):""}; ${count(w)} picked)</small></div>`).join("")+`<div class="tally">Still to decide: ${left} of ${D.length}</div>`;
-document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+(D.filter(r=>!P[key(r)]).map(key).join("; ")||"none")}
-function list(){document.getElementById("list").innerHTML=`<div class="band Rough">The pool · ranked</div>`+D.map((r,i)=>`<button class="item" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</b><span>${e(r.project)} · ${e(r.market)}</span></span></button>`).join("")}
+function bar(){const done=D.filter(r=>P[key(r)]).length;
+document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${w}: ${count(w)} of ${CAP} <small>(${k} already ${w}'s)</small></div>`}).join("")+`<div class="tally">Decided: ${done} of ${D.length}</div>`;
+document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
+function list(){let h="",b=0;D.forEach((r,i)=>{if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
+h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
+if(open[b])h+=`<button class="item" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</b><span>${e(r.project)} · ${e(r.market)}</span><span class="tag">${e(r.contact_tag)}</span></span></button>`});
+document.getElementById("list").innerHTML=h}
 function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
-const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):"No contact on record.";
-const last=(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied.");
-const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who==="You"?(r.was||"us"):r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
+const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):"No contact on record. Finding one is the first step.";
+const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):("History not pulled yet."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
+const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
-document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.was?` · on ${e(r.was)}'s sheet until now`:" · new to the list"}</div>
+document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.owner?` · HubSpot owner: ${e(r.owner)}`:""}</div>
+<div><span class="grp">${e(r.group_label)}</span>${r.kept?`<span class="grp k">Already ${e(r.kept)}'s</span>`:""}</div>
 <div class="hl"><div>${e(r.h1)}</div><div>${e(r.h2)}</div><small>Ask about: ${e(r.ask)}</small></div>
 ${r.chart||""}
 <div class="pick"><button class="btn${p==="Ben"?" on":""}" data-w="Ben">Ben takes it (B)</button><button class="btn mike${p==="Mike"?" on":""}" data-w="Mike">Mike takes it (M)</button><button class="btn ghost${p==="Pass"?" on":""}" data-w="Pass">Pass (P)</button></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>Last time they replied</div><div>${last}</div></div>
-<div class="row"><div>Our last attempt</div><div>${att}</div></div>
+${r.hist?`<div class="row"><div>Our last attempt</div><div>${att}</div></div>`:""}
 ${know?`<div class="row"><div>Know this</div><div>${e(know)}</div></div>`:""}
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
-<div class="row"><div>To submit, still get</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}</div></div>
+<div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div>
 ${r.hs?`<div class="acts"><a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a></div>`:""}`}
-function draw(){bar();list();file();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+function draw(){open[D[cur].band]=true;bar();list();file();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{P[k]=w;if(cur<D.length-1)cur++}save();draw()}
+document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});
 document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();
 if(k==="b")pick("Ben");else if(k==="m")pick("Mike");else if(k==="p")pick("Pass");else if(k==="j"){cur=Math.min(D.length-1,cur+1);draw()}else if(k==="k"){cur=Math.max(0,cur-1);draw()}});
 document.getElementById("copy").onclick=()=>{const t=document.getElementById("out");const done=()=>{document.getElementById("msg").textContent="Copied."};
 (navigator.clipboard?navigator.clipboard.writeText(t.value).then(done):Promise.reject()).catch(()=>{t.focus();t.select();document.getElementById("msg").textContent="Select all and copy."})};
-let armed=false;document.getElementById("reset").onclick=ev=>{if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};save();armed=false;ev.target.textContent="Clear all picks";draw()};
-draw();
+let armed=false;document.getElementById("reset").onclick=ev=>{if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};preset();save();armed=false;ev.target.textContent="Clear all picks";draw()};
+preset();draw();
 </script>
 """
 
@@ -588,29 +607,31 @@ def main():
     for k, v in (json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}).items():
         if k in areas and v.get("area") and v.get("confidence") != "low":
             areas[k]["area"], areas[k]["source"] = v["area"], v.get("source", "")
-    pool, kept = [], {"Ben": [], "Mike": []}
+    pool, kept, rich = [], {"Ben": [], "Mike": []}, {}
     for key, name, fname in REPS:
         cards, left = build(key, name, fname, fund, unverified, areas)
         w = sum(c["bucket"] == "Warm" for c in cards)
         print(f"{name}: {len(cards)} builders ({w} warm, {len(cards) - w} in The Rough); left out {len(left)}: " +
               "; ".join(f"{b} ({why})" for b, why in left))
         for c in cards:
+            c["was"] = w0 = name.split()[0]
+            def they(t):  # the board is read by everyone, so "you" becomes the rep's name
+                t = t or ""
+                for a_, b_ in (("before you call", "before calling"), ("tell him you owe him", "tell him we owe him"),
+                               ("before you pitch", "before pitching"), ("not you: settle who calls", "not the rep who has this builder: settle who calls")):
+                    t = t.replace(a_, b_)
+                t = re.sub(r"\bYour\b|\byour\b", w0 + "'s", t)
+                return re.sub(r"\bYou\b|\byou\b", w0, t)
+            c["note"] = they(c["note"]); c["heads"] = they(c["heads"])
+            for k in ("spoke", "attempt"):
+                if c[k]:
+                    c[k] = dict(c[k], gist=they(c[k]["gist"]), who=they(c[k].get("who", "")))
+            c["kept"] = "" if c["owner_blank"] else w0
+            rich[c["sheet_builder"]] = c
             if c["owner_blank"]:
-                c["was"] = w0 = name.split()[0]
-                def they(t):  # the board is read by everyone, so "you" becomes the rep's name
-                    t = t or ""
-                    for a_, b_ in (("before you call", "before calling"), ("tell him you owe him", "tell him we owe him"),
-                                   ("before you pitch", "before pitching"), ("not you: settle who calls", "not the rep who has this builder: settle who calls")):
-                        t = t.replace(a_, b_)
-                    t = re.sub(r"\bYour\b|\byour\b", w0 + "'s", t)
-                    return re.sub(r"\bYou\b|\byou\b", w0, t)
-                c["note"] = they(c["note"]); c["heads"] = they(c["heads"])
-                for k in ("spoke", "attempt"):
-                    if c[k]:
-                        c[k] = dict(c[k], gist=they(c[k]["gist"]), who=they(c[k].get("who", "")))
                 pool.append(c)
             else:
-                kept[name.split()[0]].append(c["builder"])
+                kept[w0].append(c["builder"])
     # Allocation meeting (Ryan, 2026-11-30): one ranked pool of blank-owner builders, picked one at a time
     ep = os.path.join(OUT, EXTRA)
     if os.path.exists(ep):
@@ -620,6 +641,7 @@ def main():
             areas.setdefault(r["key"], {"county": r.get("county", ""), "homes_permitted": str(r.get("homes_permitted", "")),
                                          "homes_sold": str(r.get("homes_sold", "")), "area": (r.get("county", "") + " County") if r.get("county") else "",
                                          "substage": SUB.get(r["key"], "")})
+            r["_orig"] = r["builder"]
             r["builder"] = {"NEW HOME INC LLC": "New Home Inc"}.get(r["builder"], r["builder"])
             r["hubspot_company_name"] = r["builder"]
             for c in r.get("contacts") or []:
@@ -628,7 +650,7 @@ def main():
             r.setdefault("bucket", "Rough")
         cards, _ = build("pool", "Pool", "", fund, unverified, areas, rows=extra)
         for c in cards:
-            c["was"] = ""
+            c["was"], c["kept"] = "", ""
             if not c["must"]:
                 c["must"] = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
             c["contacts"] = [k for k in c["contacts"] if not (k.get("email") or "").lower().endswith("@compass.com")]  # a brokerage address, not the builder's
@@ -636,13 +658,78 @@ def main():
                 c["spoke"]["gist"] = "Met in person at City Choice's Houston office. The day before, Johan asked for pricing on the other communities."
             if c["fund"].startswith("Not on record"):
                 c["fund"] = "Loans not checked for this project. Ask how they fund it."
-            pool.append(c)
+            pool.append(c); rich[c["sheet_builder"]] = c
         print(f"extra rows in the pool: {len(cards)} of {len(json.load(open(ep, encoding='utf-8')))}")
-    pool.sort(key=lambda c: -c["score"])
-    page = DRAFT.replace("__DATA__", json.dumps(pool).replace("</", "<\\/")).replace("__KEPT__", json.dumps(kept))
+    # The board (Ryan, 2026-11-30): "let's show all builders, regardless of whether they have contact info ... Projects that
+    # are clearly past the window, deprioritize ... do not remove. Building lot by lot are 'infill' builders who should be grouped."
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location("window_rank", os.path.join(ROOT, "scripts", "window_rank.py"))
+    WR = _iu.module_from_spec(_sp); _sp.loader.exec_module(WR)
+    with open(os.path.join(ROOT, "runs", "2026-11-29", "candidates.csv"), newline="", encoding="utf-8") as fh:
+        cand_all = [r for r in _c.DictReader(fh) if r["status"] == "candidate" and r["key"] not in unverified]
+    cand = {r["key"]: r for r in cand_all}
+    with open(os.path.join(ROOT, "runs", "2026-11-30", "dryruns", "window-ranking", "window-ranking.csv"), newline="", encoding="utf-8") as fh:
+        ranking = list(_c.DictReader(fh))
+    hp_ = os.path.join(OUT, "board-hubspot.json")
+    HUB = json.load(open(hp_, encoding="utf-8")) if os.path.exists(hp_) else {}
+    GNUM = {v: k for k, v in WR.GROUPS.items()}
+    BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Infill builders · building lot by lot",
+             4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late"}
+    STD_MUST = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
+    NO_FUND = "Loans not checked for this project. Ask how they fund it."
+    board = []
+    for row in ranking:
+        b, r = row["builder"], cand[row["key"]]
+        lots = str(WR.num(r.get("lots_n")) or WR.num(r.get("lots")) or "")
+        x = {"builder": b, "project": r["project"], "type": "plan filed" if "plan filed" in r["type"] else "plat recorded",
+             "stage": r["stage"].strip(), "filed": (r.get("entered_date_iso") or "").strip() or "not on record", "lots": lots,
+             "market": f'{r["metro"]} / {r["county"]}', "key": r["key"]}
+        ar = dict(areas.get(r["key"]) or {})
+        ar.update({"county": r["county"].strip(), "homes_permitted": r.get("homes_permitted", ""), "homes_sold": r.get("homes_sold", ""),
+                   "substage": SUB.get(r["key"], "")})
+        ar["area"] = ar.get("area") or (r["county"].strip() + " County")
+        h1, h2, ask = headline(x, ar)
+        g = GNUM[row["group"]]
+        band = g if g < 5 else (5 if row["verdict"].startswith("no date") else 6)
+        hub = HUB.get(b) or {}
+        rc = rich.get(b)
+        if rc:
+            card = dict(rc)
+            card["fund"] = rc["fund"] if (rc.get("sheet_project") or "") == r["project"] else NO_FUND
+            card["hist"] = True
+            card["owner"] = rc.get("current_owner") or hub.get("owner") or ""
+            if not card["must"]:
+                card["must"] = STD_MUST
+        else:
+            name = b if not b.isupper() else ((hub.get("hubspot_company_name") or "X") if not (hub.get("hubspot_company_name") or "X").isupper() else b.title())
+            contacts = [{"name": c.get("name", ""), "title": c.get("title") or "title not on record", "phone": c.get("phone") or "", "email": c.get("email") or ""}
+                        for c in (hub.get("contacts") or []) if c.get("phone") or c.get("email")]
+            note = hub.get("note") or ""
+            card = {"builder": re.sub(r"\bLlc\b", "LLC", name.rstrip(", ")), "sheet_builder": b, "contacts": contacts, "spoke": None, "attempt": None,
+                    "note": "" if "no hubspot company" in note.lower() else note, "heads": "Condo in the name: confirm single-family before pitching." if "condo" in r["project"].lower() else "",
+                    "others": [], "more": 0, "must": STD_MUST, "fund": NO_FUND, "hist": False, "kept": "", "was": "",
+                    "last_outreach": hub.get("last_outreach") or "", "owner": hub.get("owner") or "",
+                    "hs": f"https://app.hubspot.com/contacts/{PORTAL}/company/{hub['hubspot_company_id']}" if hub.get("hubspot_company_id") else ""}
+        oth = [{"name": o["project"], "detail": re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: mon(m.group(0)), WR.place(o, TODAY)[2])}
+               for o in cand_all if o["builder"] == b and o["key"] != r["key"]]
+        card["others"], card["more"] = oth[:4], max(0, len(oth) - 4)
+        if card.get("owner", "").lower() in ("no owner", "none"):
+            card["owner"] = ""
+        card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),
+                     "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
+                     "contact_tag": ("phone" if any(c.get("phone") for c in card["contacts"]) else "email only" if any(c.get("email") for c in card["contacts"])
+                                     else "no contact on record" if card.get("hs") else "not in HubSpot")})
+        board.append(card)
+    board.sort(key=lambda c: c["band"])  # stable: window order kept inside each band
+    page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
     with open(os.path.join(OUT, "allocation.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
-    print(f"allocation pool: {len(pool)} builders; kept Ben {len(kept['Ben'])}, Mike {len(kept['Mike'])}")
+    from collections import Counter as _Ct
+    bc = _Ct(c["band"] for c in board)
+    print(f"allocation board: {len(board)} builders; bands " + " / ".join(str(bc.get(i, 0)) for i in range(1, 7)) +
+          f"; rich {sum(1 for c in board if c['hist'])}, minimal {sum(1 for c in board if not c['hist'])}; " +
+          ", ".join(f"{k}: {v}" for k, v in _Ct(c["contact_tag"] for c in board).items()) +
+          f"; kept Ben {sum(1 for c in board if c['kept'] == 'Ben')}, Mike {sum(1 for c in board if c['kept'] == 'Mike')}")
     print("fund lines:", "loaded" if fund else "MISSING (placeholder text used)")
 
 
