@@ -47,3 +47,5 @@ had lost the words "finished home" and the known-gaps note. That copy is correct
 - Read Ryan's asks as about the Charlotte inventory sheet (1bWgk5…); confirmed the Ellington sheet shows only 10-75 unit projects by design. No answers yet on plat dates, sizes, plan count, bonding split.
 - Clarifying reply saved as a draft in Ryan's Gmail (r-3175629976991333528), not sent.
 - Parent Builder Names thread: Keenan will book a group meeting on the HubSpot name map and de-duplication. Matching the 579 out-of-scope builders waits for it.
+- 11:36am ET: Keenan is working on it; asked about single-unit rows. Ryan (1:39pm): floor at 2+ units. 1:40pm: Keenan agreed.
+- 1:41pm ET check: sheet unchanged (2,929 rows; undated plats Gaston 29/29, Cabarrus 33/33, Johnston 20/21, Mecklenburg 6/6, Wake 5/5, Forsyth 4/4, Harris 11/17, Montgomery 7/13).

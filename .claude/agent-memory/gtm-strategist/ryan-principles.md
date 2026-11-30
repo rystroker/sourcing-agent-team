@@ -1011,3 +1011,7 @@ Became: every time chart carries a dashed marker and label at the county record 
 - "for copy that is longer than two sentences, always use bullet points in this section." (applies to every rep-facing detail panel)
 - "change to the Avenue One Design System, but only implement the coloring." (brand palette; fonts unchanged)
 - "the contact column needs to take us less width."
+
+## 2026-11-30: Keenan's sheet floor (email to Keenan, 1:38-1:39pm ET)
+- Keenan asked whether to include about 6,360 single-unit project rows. Ryan: "drop the single lot projects. 2+ units is a good floor."
+- Keenan: single lots stay in his database, left out of the sheet. Our scope band (5+ lots, no max) is unchanged; 2 to 4 lot rows will read as out of scope.
