@@ -134,8 +134,12 @@ def headline(x, area):
     where = {"The Bluffs At Wesley Chapel": "Wesley Chapel"}.get(x.get("project"), where)
     d = mon(x.get("filed"))
     if (x.get("type") or "").strip() == "plan filed":
-        return (f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown"),
-                "Plan approval unknown.", "an AD&C loan (land, development and construction in one)")
+        sub = (area.get("substage") or "").strip()
+        l2, ask = {"Plans in review": ("Plans in review; no approval on record.", "an AD&C loan (land, development and construction in one)"),
+                   "Site work permitted": ("Site work is permitted, so the plan is approved.", "construction financing for the homes, and how the site work is funded"),
+                   "Bonding / platting lots": ("Bonding or platting the lots: the plan is approved and the plat is next.", "construction financing for the homes"),
+                   }.get(sub, ("Plan step not on record.", "an AD&C loan (land, development and construction in one)"))
+        return (f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown"), l2, ask)
     def num(v):
         try:
             return int(float(str(v).strip()))
@@ -288,7 +292,15 @@ def time_chart(x, area):
     else:
         p = pill(f"{_span((TODAY - close).days).capitalize()} past the window", False)
     win = f"Call window · {_fmt(opens)} to {_fmt(close)}"
+    sub = (area.get("substage") or "").strip()
+    if plan and sub in ("Site work permitted", "Bonding / platting lots"):
+        return (pill("Between windows · plan approved, plat next", False) +
+                '<p class="tccap"><b>Why now:</b> the plat is the next step, and construction financing typically arrives with the first permits after it.</p>'
+                f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding or platting of the lots"}, so the plan is approved; '
+                'an AD&amp;C loan typically closes at approval. The next call window opens when the plat is recorded.</p>')
     if plan:
+        if TODAY > close:
+            p = pill(f"In the window · still in review, {_span((TODAY - close).days)} past typical approval", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
         svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical approval date", "Past")])
         return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval and is negotiated before it.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. Typical approval: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before typical approval. Time from approval to plat is not measured.</p>')
@@ -560,6 +572,15 @@ def main():
     fund = {r["key"]: r for r in json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
     ap = os.path.join(OUT, "areas.json")
     areas = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else {}
+    import csv as _c
+    SUB = {}
+    with open(os.path.join(ROOT, "data", "sheet-2026-11-27", "projects.csv"), newline="", encoding="utf-8") as fh:
+        for r in _c.DictReader(fh):
+            m_ = re.search(r"lead stage:\s*([^;]+)", r.get("note") or "")
+            SUB[r["site_code"].strip() + "|" + r["builder"].strip()] = m_.group(1).strip() if m_ else ""
+    for k in areas:
+        areas[k]["substage"] = SUB.get(k, "")
+    globals()["SUBSTAGE"] = SUB
     lp = os.path.join(OUT, "areas-local.json")  # Outreach lookup of the local neighborhood name (Ryan, 2026-11-29)
     for k, v in (json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}).items():
         if k in areas and v.get("area") and v.get("confidence") != "low":
@@ -594,7 +615,8 @@ def main():
                  and any(c.get("phone") or c.get("email") for c in (r.get("contacts") or []))]
         for r in extra:
             areas.setdefault(r["key"], {"county": r.get("county", ""), "homes_permitted": str(r.get("homes_permitted", "")),
-                                         "homes_sold": str(r.get("homes_sold", "")), "area": (r.get("county", "") + " County") if r.get("county") else ""})
+                                         "homes_sold": str(r.get("homes_sold", "")), "area": (r.get("county", "") + " County") if r.get("county") else "",
+                                         "substage": SUB.get(r["key"], "")})
             r["builder"] = {"NEW HOME INC LLC": "New Home Inc"}.get(r["builder"], r["builder"])
             r["hubspot_company_name"] = r["builder"]
             for c in r.get("contacts") or []:
