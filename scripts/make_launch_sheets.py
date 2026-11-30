@@ -21,6 +21,9 @@ REPS = [("ben", "Ben Conte", "ben-callsheet-v2.json"), ("mike", "Mike Lipman", "
 LEAVE_OUT = {
     "Clarity Homes": "who the builder is is unresolved: the plan matched Value Builders by name, a separate Clarity Homes exists, and the county record names Anglia Homes",
     "PresPro Homes & Neighborhoods": "no project worth calling about on record: Poplar Cove sold homes 2016 to 2019 (deed records), Aberdeen at Wilson Farms has sales on 7 of 10 lots, the other two plats are undated",
+    # Ryan 2026-11-30: "we are not making relationship calls - we are only prioritizing prospects who are timely"
+    "Grand living Homes": "not timely: sales on record for 13 of 16 lots, little left to finance",
+    "McKinley Homes": "not timely on record: plat undated, land bought Dec 2022, no permit or sale since",
     "Peachtree Residential": "a Georgia builder on a Gaston NC plat with no filing date; the only reply on record is automatic",
 }
 # Facts the call sheet must not overstate (builder role-play review, 2026-11-29).
