@@ -519,15 +519,15 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .chip.Ben{background:var(--accent);color:var(--panel)}.chip.Mike{background:var(--warm);color:var(--panel)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 /* the builder list is a tight table: one row per builder, one field per cell */
-.ws{grid-template-columns:minmax(0,46%) minmax(0,1fr)}
+.ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:28px minmax(0,1.25fr) 34px minmax(0,1.5fr) 70px 82px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:26px minmax(0,1fr) 34px 184px 64px 76px 40px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
 .thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:760px){.trow{grid-template-columns:24px minmax(0,1fr) 30px minmax(0,1.1fr) 40px}.trow .mk,.trow .ct{display:none}.bandbtn>span:first-child{white-space:normal}}
+@media (max-width:760px){.trow{grid-template-columns:22px minmax(0,1fr) 38px minmax(0,1.25fr) 38px;gap:6px}.trow .mk,.trow .ct{display:none}.trow .st{white-space:normal}.bandbtn>span:first-child{white-space:normal}}
 .tcpill{display:inline-block;font:700 14px var(--f-body);padding:5px 12px;border-radius:999px;border:2px solid var(--fg);background:var(--panel);color:var(--fg);margin:6px 0 2px}
 .tcpill.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
 .tc{display:block;margin:2px 0}.tc text{font-family:var(--f-body)}
@@ -740,9 +740,9 @@ def main():
         if x["type"] == "plan filed":
             _stage = {"Plans in review": "Plan in review", "Site work permitted": "Plan approved, site work", "Bonding / platting lots": "Plan approved, platting"}.get(_sub, "Plan filed")
         elif (x.get("stage") or "").strip() == "Building homes":
-            _stage = f"Building, {max(_hp or 0, _hs or 0)} started"
+            _stage = f"Building · {max(_hp or 0, _hs or 0)} permitted/sold"
         else:
-            _stage = "Platted, no permits" if ar.get("county") not in NO_PERMIT_DATA else "Platted"
+            _stage = "Platted · 0 permits found" if ar.get("county") not in NO_PERMIT_DATA else "Platted · permits n/a"
         card.update({"lots": _lots if _lots is not None else "", "stage_short": _stage})
         card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),
                      "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
