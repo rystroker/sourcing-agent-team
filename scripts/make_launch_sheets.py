@@ -272,9 +272,10 @@ def time_chart(x, area):
                                 (d, end, "arrow", f"Call window · open since {_fmt(d)} · stays open, lot by lot", f"Call window · open since {_fmt(d)}")])
         meter = (f'<div class="tcmeter"><div class="tcm"><div style="width:{max(1.5, 100 * n_done / lots):.1f}%"></div></div>'
                  f'<div>{n_done} of {lots} lots {what}</div></div>')
-        return (pill(f"In the window · {left} of {lots} lots not yet {'sold' if use_sales else 'permitted'}" if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) + svg + meter +
+        return (pill((f"In the window · sales on record for {n_done} of {lots} lots" + ("; permits not on record" if no_data else "") if use_sales
+                      else f"In the window · no permit identified on {left} of {lots} lots") if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) + svg + meter +
                 f'<p class="tccap"><b>Why now:</b> building has started, and financing typically arrives lot by lot, with each permit.</p>'
-                f'<p class="tcnote">{first}: {_fmt(d, True)}. The window stays open until about half the lots are permitted. The exact plat date is not on record.'
+                f'<p class="tcnote">{first}: {_fmt(d, True)}. The window stays open until about half the lots have a permit or sale. The exact plat date is not on record.'
                 + (" Building permits are not on record for this county." if no_data else "") + '</p>')
     lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
     close = d + _dt.timedelta(days=lead_days)
@@ -288,7 +289,7 @@ def time_chart(x, area):
         p = pill(f"{_span((TODAY - close).days).capitalize()} past the window", False)
     win = f"Call window · {_fmt(opens)} to {_fmt(close)}"
     if plan:
-        svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "After typical approval", "After")])
+        svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical approval date", "Past")])
         return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval and is negotiated before it.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. Typical approval: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before typical approval. Time from approval to plat is not measured.</p>')
     svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical first permit", "Past")])
