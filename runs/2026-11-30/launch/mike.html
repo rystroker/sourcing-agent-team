@@ -72,7 +72,7 @@ ${know?`<div class="row"><div>Know this</div><div>${e(know)}</div></div>`:""}
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Other contacts</div><div>${c.slice(2).map(k=>`<div>${e(k.name)}, ${e(k.title)} · <span class="ph">${e(k.phone)}</span></div>`).join("")||"None with a phone."}</div></div>
 <div class="row"><div>To submit, still get</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}</div></div>
-<p><small>Facts come from county records (24 Nov), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p></div>`;
+<p><small>Facts come from county records (30 Nov), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p></div>`;
 document.getElementById("mark").onclick=()=>{done[cur]=!done[cur];try{localStorage.setItem("done",JSON.stringify(done))}catch(_){}list();file()};
 document.getElementById("more").onclick=()=>{more=!more;file()}}
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;list();file();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});

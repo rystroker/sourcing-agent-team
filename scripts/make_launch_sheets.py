@@ -322,8 +322,8 @@ def time_chart(x, area):
                 '<p class="tccap"><b>Why now:</b> after the plat, construction financing typically arrives with the first permits.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding"}, so the plan is approved; '
                 'an AD&amp;C loan typically closes at approval. '
-                + ("Plat not recorded on the sheet (24 Nov); ask where it stands.</p>" if (TODAY - d).days > 365
-                   else "The approval date is not on record, so the window shows as open now. Plat not recorded on the sheet (24 Nov); ask where it stands.</p>" if (TODAY - d).days > 180
+                + ("Plat not recorded on the sheet (30 Nov); ask where it stands.</p>" if (TODAY - d).days > 365
+                   else "The approval date is not on record, so the window shows as open now. Plat not recorded on the sheet (30 Nov); ask where it stands.</p>" if (TODAY - d).days > 180
                    else "The approval date is not on record, so the window shows as open now.</p>"))
     if plan:
         if TODAY > close:
@@ -518,7 +518,7 @@ ${know?`<div class="row"><div>Know this</div><div>${e(know)}</div></div>`:""}
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Other contacts</div><div>${c.slice(2).map(k=>`<div>${e(k.name)}, ${e(k.title)} · <span class="ph">${e(k.phone)}</span></div>`).join("")||"None with a phone."}</div></div>
 <div class="row"><div>To submit, still get</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}</div></div>
-<p><small>Facts come from county records (24 Nov), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p></div>`;
+<p><small>Facts come from county records (30 Nov), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p></div>`;
 document.getElementById("mark").onclick=()=>{done[cur]=!done[cur];try{localStorage.setItem("done",JSON.stringify(done))}catch(_){}list();file()};
 document.getElementById("more").onclick=()=>{more=!more;file()}}
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;list();file();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
@@ -571,7 +571,7 @@ h1,.file h2{color:var(--ink)}
 .grp.k{border-color:var(--accent);color:var(--accent)}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
-<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no project on Keenan's project list (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
 <section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
@@ -636,6 +636,10 @@ preset();draw();
 """
 
 
+# Keenan refreshed the sheet 2026-11-30 1:54pm ET: plat dates linked, every project of 2+ lots, plat_recorded_on separate
+SNAP = "sheet-2026-11-30"
+
+
 def main():
     rules = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
     unverified = {u["key"] for u in rules.get("builder_unverified", {}).get("rows", [])}
@@ -645,7 +649,7 @@ def main():
     areas = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else {}
     import csv as _c
     SUB = {}
-    with open(os.path.join(ROOT, "data", "sheet-2026-11-27", "projects.csv"), newline="", encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "data", SNAP, "projects.csv"), newline="", encoding="utf-8") as fh:
         for r in _c.DictReader(fh):
             m_ = re.search(r"lead stage:\s*([^;]+)", r.get("note") or "")
             SUB[r["site_code"].strip() + "|" + r["builder"].strip()] = m_.group(1).strip() if m_ else ""
@@ -714,7 +718,7 @@ def main():
     import importlib.util as _iu
     _sp = _iu.spec_from_file_location("window_rank", os.path.join(ROOT, "scripts", "window_rank.py"))
     WR = _iu.module_from_spec(_sp); _sp.loader.exec_module(WR)
-    with open(os.path.join(ROOT, "runs", "2026-11-29", "candidates.csv"), newline="", encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "runs", "2026-11-30", "refresh", "candidates.csv"), newline="", encoding="utf-8") as fh:
         cand_all = [r for r in _c.DictReader(fh) if r["status"] == "candidate" and r["key"] not in unverified]
     cand = {r["key"]: r for r in cand_all}
     with open(os.path.join(ROOT, "runs", "2026-11-30", "dryruns", "window-ranking", "window-ranking.csv"), newline="", encoding="utf-8") as fh:
@@ -796,7 +800,7 @@ def main():
         card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),
                      "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
                      "contact_tag": ("phone" if any(c.get("phone") for c in card["contacts"]) else "email only" if any(c.get("email") for c in card["contacts"])
-                                     else "no contact on record" if card.get("hs") else "not in HubSpot")})
+                                     else "no contact on record" if card.get("hs") else "not in HubSpot" if (b in HUB or b in rich) else "not matched")})
         if b == "Hopper Communities" and r["project"].startswith("Sam Newell"):
             # research/plan-approvals/2026-11-29.md: no plan was found at the county under this name
             card["heads"] = ("Our county lookup on Nov 29 could not find a plan under the name Sam Newell. Confirm the project on the call. " + (card.get("heads") or "")).strip()
@@ -806,10 +810,9 @@ def main():
     # Keenan's Builders tab but have no row on the Projects tab (it lists only projects of 10 to 75 lots). The 107 builders
     # Keenan excluded on purpose (balance-sheet, build-to-rent) are not added.
     import csv as _c2
-    with open(os.path.join(ROOT, "data", "sheet-2026-11-27", "builders.csv"), newline="", encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "data", SNAP, "builders.csv"), newline="", encoding="utf-8") as fh:
         btab = list(_c2.DictReader(fh))
-    with open(os.path.join(ROOT, "data", "sheet-2026-11-27", "projects.csv"), newline="", encoding="utf-8") as fh:
-        on_proj = {r["builder"].strip() for r in _c2.DictReader(fh)}
+    on_board = {c["sheet_builder"] for c in board}
     def _f(v):
         try:
             return float(str(v).strip())
@@ -818,22 +821,23 @@ def main():
     extra7 = []
     for r in btab:
         name = r["builder"].strip()
-        if name in on_proj or r["excluded"].strip():
+        if name in on_board or r["excluded"].strip():
             continue
         np_, nl = _f(r["projects_all"]), _f(r["lots_all"])
         avg = nl / np_ if np_ else 0
-        why = ("average under 5 lots per project" if avg < 5 else "average 5 to 9 lots per project" if avg < 10
-               else "average over 75 lots per project" if avg > 75 else "no project of 10 to 75 lots on record")
+        live = _f(r["projects_lots_planned_platted"]) + _f(r["projects_building"])
+        why = ("no project of 2 or more lots on the sheet" if not _f(r["projects_in_list"])
+               else "no live project of 5 or more lots" if live else "no live project (sold out, built out or stalled)")
         ly = r["last_year"].strip()
         ly = ly if ly.isdigit() and 1990 < int(ly) < 2100 else ""
         metro = r["metros"].strip() or "metro not on record"
         extra7.append({
             "builder": name, "sheet_builder": name, "band": 5, "group_label": BANDS[5] + " · out of scope", "verdict": "out of scope: " + why, "oos": True,
-            "project": "no project on Keenan's project list", "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
+            "project": why, "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
             "lots": int(nl), "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
             "h1": f"Out of scope: {why}.",
             "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lot{'s' if int(nl) != 1 else ''} since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
-            "ask": "what they are building now and how big", "chart": '<p class="tcnote">No project on Keenan\'s project list (it lists 10 to 75 lots only), so there is no time chart.</p>',
+            "ask": "what they are building now and how big", "chart": '<p class="tcnote">No live project of 5 or more lots on Keenan\'s sheet, so there is no time chart.</p>',
             "contacts": [], "spoke": None, "attempt": None, "note": "", "heads": "", "others": [], "more": 0, "must": STD_MUST,
             "fund": "Not checked.", "hist": False, "kept": "", "was": "", "hs": "", "owner": "", "last_outreach": "",
             "contact_tag": "not matched", "_sort": (-(int(ly) if ly else 0), -nl)})
