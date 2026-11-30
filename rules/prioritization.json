@@ -1,6 +1,6 @@
 {
   "_about": "Ranking rules for the Builder Prioritization agent. Seeded 2026-11-27, revised 2026-11-27 (v.2, approved by Ryan) from .claude/agents/builder-prioritization.md (Sourcing Agent Briefs v9). Every rule the Call List applies lives here; the agent file only says how to apply them. Changes need Ryan's yes and a line in rules/CHANGELOG.md.",
-  "version": "2026-11-29.2",
+  "version": "2026-11-30.1",
   "lot_band": {
     "min": 10,
     "max": 70,
@@ -434,7 +434,13 @@
     "since": "2026-11-29",
     "by": "Ryan",
     "quote": "no, they are not yet ready to be called",
-    "rule": "A builder enters the Rough or the day's calls only with a phone on record (HubSpot contact, not Disqualified). Others wait for Ron's skip trace and re-enter ranking when a phone lands; the slot fills from the next ranked builder with a phone."
+    "rule": "A builder enters the Rough or the day's calls only with a phone on record (HubSpot contact, not Disqualified). Others wait for Ron's skip trace and re-enter ranking when a phone lands; the slot fills from the next ranked builder with a phone.",
+    "email_also_qualifies": {
+      "since": "2026-11-30",
+      "by": "Ryan",
+      "quote": "do the two without a phone number, have an email?  if so, they go on the list",
+      "rule": "A builder with a timely project and an email on record for a HubSpot contact (not Disqualified, not bounced) also goes on the list, as an email-first builder. A company main line with no named contact does not qualify."
+    }
   },
   "builder_unverified": {
     "since": "2026-11-29",
