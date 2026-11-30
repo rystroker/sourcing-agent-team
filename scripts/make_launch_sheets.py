@@ -16,6 +16,7 @@ SRC = os.path.join(ROOT, "runs", "2026-11-28", "rep-dashboard")
 OUT = os.path.join(ROOT, "runs", "2026-11-30", "launch")
 PORTAL = "20687613"
 REPS = [("ben", "Ben Conte", "ben-callsheet-v2.json"), ("mike", "Mike Lipman", "mike-callsheet.json")]
+EXTRA = "extra-rows.json"  # builders with a timely project not yet on either sheet (runs/2026-11-30/launch/)
 
 # Builder in doubt (Ryan 2026-11-29, "c"): never in front of a rep.
 LEAVE_OUT = {
@@ -187,8 +188,8 @@ def must_get(x):
     return out
 
 
-def build(rep_key, rep_name, fname, fund, unverified, areas):
-    rows = json.load(open(os.path.join(SRC, fname), encoding="utf-8"))
+def build(rep_key, rep_name, fname, fund, unverified, areas, rows=None):
+    rows = rows if rows is not None else json.load(open(os.path.join(SRC, fname), encoding="utf-8"))
     cards, left = [], []
     for x in rows:
         b = x["builder"]
@@ -204,7 +205,7 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
             f["fund"] = re.sub(r"^No loan on record[^.;]*[;.]\s*", "Loans not checked for this project. ", f["fund"]).replace("project. ask", "project. Ask")
         contacts = [{"name": c.get("name", ""), "title": c.get("title") or "title not on record",
                      "phone": c.get("phone") or "", "email": c.get("email") or ""}
-                    for c in (x.get("contacts") or []) if c.get("phone")
+                    for c in (x.get("contacts") or []) if (c.get("phone") or (rep_key == "pool" and c.get("email")))
                     and not any("Disqualified" in fl for fl in (c.get("flags") or []))]
         spoke = last_spoke(x)
         note = OVERRIDE_NOTE.get(b) or ((x.get("last_reply") or {}).get("note_for_call") if isinstance(x.get("last_reply"), dict) else "")
@@ -227,7 +228,7 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
         cards.append({
             "bucket": "Warm" if keeps else "Rough",
             "owner_blank": not keeps, "hubspot_company_id": x.get("hubspot_company_id"),
-            "current_owner": x.get("current_owner"), "last_engaged": (spoke or {}).get("date", ""),
+            "current_owner": x.get("current_owner"), "score": float(x.get("priority_score") or 0), "last_engaged": (spoke or {}).get("date", ""),
             "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": PROJECT_FIX.get(b, x.get("project")), "market": x.get("market"),
             "h1": h1, "h2": h2, "ask": ask, "others": others[:4], "more": max(0, len(others) - 4),
             "contacts": contacts, "spoke": spoke, "attempt": att, "note": note,
@@ -238,6 +239,8 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
     cards.sort(key=lambda c: c["bucket"] != "Warm")  # stable: Warm first, ranking order kept inside each band
     page = TEMPLATE.replace("__REP__", esc(rep_name)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
     os.makedirs(OUT, exist_ok=True)
+    if rep_key == "pool":
+        return cards, left
     with open(os.path.join(OUT, f"{rep_key}.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
     import csv as _csv
@@ -334,6 +337,67 @@ list();file();
 """
 
 
+DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call Sheet</title>", "<title>Rough Allocation Board</title>") + r"""<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.tally{font:600 15px var(--f-head)}.tally small{font:400 12px var(--f-body)}
+.chip{font:600 11px var(--f-body);border-radius:10px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--fg);white-space:nowrap}
+.chip.Ben{background:var(--accent);color:var(--panel)}.chip.Mike{background:var(--warm);color:var(--panel)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pick .btn{font-size:15px;padding:10px 18px}.btn.mike{background:var(--warm);border-color:var(--warm)}
+.btn.on{outline:3px solid var(--fg);outline-offset:2px}
+#out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
+</style>
+<div class="top"><h1>Rough allocation · Monday 2026-11-30</h1><p>One builder at a time, in ranked order. Decide together: Ben, Mike or pass. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="bar" id="bar"></div>
+<div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
+<section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
+<p><small>When you're done, copy the picks and paste them to the GTM Strategist. Both call sheets are rebuilt from them, and the owner changes go to Ron.</small></p>
+<textarea id="out" readonly aria-label="Picks to copy"></textarea></section>
+<script>
+const D=__DATA__, KEPT=__KEPT__, CAP=15;
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mon=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
+let P={};try{P=JSON.parse(localStorage.getItem("picks")||"{}")}catch(_){}
+let cur=0;
+const key=r=>r.builder;
+function save(){try{localStorage.setItem("picks",JSON.stringify(P))}catch(_){}}
+function count(w){return D.filter(r=>P[key(r)]===w).length}
+function bar(){const left=D.filter(r=>!P[key(r)]).length;
+document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>`<div class="tally">${w}: ${KEPT[w].length+count(w)} of ${CAP} <small>(${KEPT[w].length} already ${w}'s${KEPT[w].length?": "+e(KEPT[w].join(", ")):""}; ${count(w)} picked)</small></div>`).join("")+`<div class="tally">Still to decide: ${left} of ${D.length}</div>`;
+document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+(D.filter(r=>!P[key(r)]).map(key).join("; ")||"none")}
+function list(){document.getElementById("list").innerHTML=`<div class="band Rough">The pool · ranked</div>`+D.map((r,i)=>`<button class="item" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</b><span>${e(r.project)} · ${e(r.market)}</span></span></button>`).join("")}
+function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
+const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):"No contact on record.";
+const last=(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied.");
+const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who==="You"?(r.was||"us"):r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
+const know=[r.heads,r.note].filter(Boolean).join(" ");
+const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
+document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.was?` · on ${e(r.was)}'s sheet until now`:" · new to the list"}</div>
+<div class="hl"><div>${e(r.h1)}</div><div>${e(r.h2)}</div><small>Ask about: ${e(r.ask)}</small></div>
+<div class="pick"><button class="btn${p==="Ben"?" on":""}" data-w="Ben">Ben takes it (B)</button><button class="btn mike${p==="Mike"?" on":""}" data-w="Mike">Mike takes it (M)</button><button class="btn ghost${p==="Pass"?" on":""}" data-w="Pass">Pass (P)</button></div>
+<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
+<div class="row"><div>Last time they replied</div><div>${last}</div></div>
+<div class="row"><div>Our last attempt</div><div>${att}</div></div>
+${know?`<div class="row"><div>Know this</div><div>${e(know)}</div></div>`:""}
+<div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="row"><div>To submit, still get</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}</div></div>
+${r.hs?`<div class="acts"><a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a></div>`:""}`}
+function draw(){bar();list();file();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{P[k]=w;if(cur<D.length-1)cur++}save();draw()}
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});
+document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
+document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();
+if(k==="b")pick("Ben");else if(k==="m")pick("Mike");else if(k==="p")pick("Pass");else if(k==="j"){cur=Math.min(D.length-1,cur+1);draw()}else if(k==="k"){cur=Math.max(0,cur-1);draw()}});
+document.getElementById("copy").onclick=()=>{const t=document.getElementById("out");const done=()=>{document.getElementById("msg").textContent="Copied."};
+(navigator.clipboard?navigator.clipboard.writeText(t.value).then(done):Promise.reject()).catch(()=>{t.focus();t.select();document.getElementById("msg").textContent="Select all and copy."})};
+let armed=false;document.getElementById("reset").onclick=ev=>{if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};save();armed=false;ev.target.textContent="Clear all picks";draw()};
+draw();
+</script>
+"""
+
+
 def main():
     rules = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
     unverified = {u["key"] for u in rules.get("builder_unverified", {}).get("rows", [])}
@@ -345,11 +409,43 @@ def main():
     for k, v in (json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}).items():
         if k in areas and v.get("area") and v.get("confidence") != "low":
             areas[k]["area"], areas[k]["source"] = v["area"], v.get("source", "")
+    pool, kept = [], {"Ben": [], "Mike": []}
     for key, name, fname in REPS:
         cards, left = build(key, name, fname, fund, unverified, areas)
         w = sum(c["bucket"] == "Warm" for c in cards)
         print(f"{name}: {len(cards)} builders ({w} warm, {len(cards) - w} Rough); left out {len(left)}: " +
               "; ".join(f"{b} ({why})" for b, why in left))
+        for c in cards:
+            if c["owner_blank"]:
+                c["was"] = w0 = name.split()[0]
+                def they(t):  # the board is read by everyone, so "you" becomes the rep's name
+                    t = re.sub(r"\bYour\b|\byour\b", w0 + "'s", t or "")
+                    return re.sub(r"\bYou\b|\byou\b", w0, t)
+                c["note"] = they(c["note"]); c["heads"] = they(c["heads"])
+                for k in ("spoke", "attempt"):
+                    if c[k]:
+                        c[k] = dict(c[k], gist=they(c[k]["gist"]), who=they(c[k].get("who", "")))
+                pool.append(c)
+            else:
+                kept[name.split()[0]].append(c["builder"])
+    # Allocation meeting (Ryan, 2026-11-30): one ranked pool of blank-owner builders, picked one at a time
+    ep = os.path.join(OUT, EXTRA)
+    if os.path.exists(ep):
+        extra = [r for r in json.load(open(ep, encoding="utf-8")) if r.get("timely") and not r.get("engaged_within_9_months")
+                 and any(c.get("phone") or c.get("email") for c in (r.get("contacts") or []))]
+        for r in extra:
+            areas.setdefault(r["key"], {"county": r.get("county", ""), "homes_permitted": str(r.get("homes_permitted", "")),
+                                         "homes_sold": str(r.get("homes_sold", "")), "area": ""})
+            r.setdefault("bucket", "Rough")
+        cards, _ = build("pool", "Pool", "", fund, unverified, areas, rows=extra)
+        for c in cards:
+            c["was"] = ""; pool.append(c)
+        print(f"extra rows in the pool: {len(cards)} of {len(json.load(open(ep, encoding='utf-8')))}")
+    pool.sort(key=lambda c: -c["score"])
+    page = DRAFT.replace("__DATA__", json.dumps(pool).replace("</", "<\\/")).replace("__KEPT__", json.dumps(kept))
+    with open(os.path.join(OUT, "allocation.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+    print(f"allocation pool: {len(pool)} builders; kept Ben {len(kept['Ben'])}, Mike {len(kept['Mike'])}")
     print("fund lines:", "loaded" if fund else "MISSING (placeholder text used)")
 
 
