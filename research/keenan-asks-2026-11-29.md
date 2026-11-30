@@ -25,6 +25,16 @@ What today's checks showed it would have caught:
 
 What the agent would do, for each row before it reaches the sheet: confirm the builder against the county's own record (applicant, owner or permit holder); confirm the land is single-family and buildable; state which date is on the row (plat, lot deed or filing); and mark each fact with how sure it is and where it came from.
 
+## Product decision for Keenan: where a rep's confirmation of our data is kept (Ryan, 2026-11-30)
+
+Ryan: "that's a decision that Keenan should determine as the head of product. add that to his list"
+
+- **The decision:** when a rep confirms or corrects a fact we showed them (project stage, current lender, homes planned next 12 months), where is that answer kept?
+- **What Ryan has already settled:** these are not HubSpot fields ("they just need to be confirmed so that we can validate their data"; HubSpot is not the home for "static intel"). We bring the intel (lender from Elementix recorded loans, stage from the sheet); the rep confirms or corrects.
+- **Options put to Ryan, for Keenan to weigh:** (A) a tick or correction beside each fact on the rep's call sheet; (B) the HubSpot call note, read each morning; (C) Avenue OS (Ryan's 2026-11-27 lock: Keenan builds the after-call capture; `research/stage-timing/build-plan.md`).
+- **What we need back:** the home, and a way for agents to read the answers, since they are the labels for every rules change (`evals/rep-feedback-questions.md`).
+- **Until he decides:** reps put one outcome word in the call note; a callback is a normal HubSpot task. Nothing is built.
+
 ## Standing assumption (Ryan, 2026-11-29)
 "run this in the background as a check, but I want to continue assuming we can't find this info. add it to the list to follow up w Keenan on,
 including what we uncover." Every ask below stays an ask for Keenan. Our own lookups run in the background as a check; whatever they turn up

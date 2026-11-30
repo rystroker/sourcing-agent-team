@@ -36,4 +36,4 @@ For Ryan to approve in chat. Nothing here has gone to Ron. HubSpot was read only
 ## Removed 2026-11-30: the five call-outcome fields (Ryan)
 - Ryan: "these don't need to be fields, they just need to be confirmed so that we can validate their data. keep that feedback in Hubspot doesn't seem to be appropriate as it's static intel."
 - The lender comes from Elementix (recorded loans) and the stage from Keenan's sheet; the rep confirms or corrects them. Ron creates no fields for this.
-- Where the rep's confirmation is kept is open (Ryan's choice pending). The checklist page's "five company properties" and callback workflow sections are now stale.
+- Where the rep's confirmation is kept is Keenan's decision as head of product (on his list, `research/keenan-asks-2026-11-29.md`). The checklist page's "five company properties" and callback workflow sections are now stale.
