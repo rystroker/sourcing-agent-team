@@ -37,6 +37,9 @@ OVERRIDE_NOTE = {
 # UX Lead gate, 2026-11-29: an automatic reply is not a relationship
 OVERRIDE_BUCKET = {"Newmark Homes": "Rough"}
 
+# Ryan 2026-11-30: no builder engagement in 9 months -> owner blank (Ron applies); warm means engaged inside 9 months
+ENGAGED_SINCE = "2026-02-28"
+
 OVERRIDE_HEADS = {
     "Caruso Homes": "Mike made the latest touch (a build-to-rent thread). Check with him before you call.",
 }
@@ -218,7 +221,9 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
         note = re.sub(r"\byou's\b", "your", you(note))
         note = re.sub(r"(^|[.!?]\s+)(you)", lambda m: m.group(1) + m.group(2).capitalize(), note)
         cards.append({
-            "bucket": OVERRIDE_BUCKET.get(b, "Warm" if x.get("bucket") == "Warm" else "Rough"),
+            "bucket": "Warm" if (spoke and spoke["date"] >= ENGAGED_SINCE) else "Rough",
+            "owner_blank": not (spoke and spoke["date"] >= ENGAGED_SINCE), "hubspot_company_id": x.get("hubspot_company_id"),
+            "current_owner": x.get("current_owner"), "last_engaged": (spoke or {}).get("date", ""),
             "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": PROJECT_FIX.get(b, x.get("project")), "market": x.get("market"),
             "h1": h1, "h2": h2, "ask": ask, "others": others[:4], "more": max(0, len(others) - 4),
             "contacts": contacts, "spoke": spoke, "attempt": att, "note": note,
@@ -231,6 +236,13 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f"{rep_key}.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
+    import csv as _csv
+    with open(os.path.join(OUT, f"owner-blank-{rep_key}.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = _csv.writer(fh); w.writerow(["builder", "hubspot_company_id", "current_owner", "change", "why"])
+        for c in cards:
+            if c["owner_blank"] and c["hubspot_company_id"] and (c["current_owner"] or "").lower() not in ("", "no owner", "none"):
+                w.writerow([c["builder"], c["hubspot_company_id"], c["current_owner"], "set company owner to blank",
+                            ("last builder engagement " + c["last_engaged"] + ", over 9 months ago") if c["last_engaged"] else "no builder engagement on record"])
     return cards, left
 
 
