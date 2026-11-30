@@ -203,12 +203,12 @@ def _span(n):
     return f"{n} days" if n < 60 else f"about {round(n / 30.4)} months" if n < 731 else f"about {round(n / 365.25)} years"
 
 
-def _bar(start, end, zones, today_lbl="TODAY"):
+def _bar(start, end, zones, today_lbl="TODAY", mark=None):
     """zones: [(from_date, to_date, kind, long_label, short_label)], kind in not/win/past/arrow. Returns the SVG."""
     W0, W1 = 20, 700
     total = (end - start).days or 1
     X = lambda d: W0 + (W1 - W0) * (d - start).days / total
-    out = ['<svg viewBox="0 0 720 112" width="100%" role="img" aria-hidden="true" class="tc">',
+    out = ['<svg viewBox="0 0 720 134" width="100%" role="img" aria-hidden="true" class="tc">',
            '<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
            '<line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--line)" stroke-width="3"/></pattern></defs>']
     for a, b, kind, long_, short in zones:
@@ -248,6 +248,13 @@ def _bar(start, end, zones, today_lbl="TODAY"):
     out.append(f'<polygon points="{t - 8:.0f},28 {t + 8:.0f},28 {t:.0f},42" style="fill:var(--fg)"/>'
                f'<line x1="{t:.0f}" y1="42" x2="{t:.0f}" y2="86" style="stroke:var(--fg)" stroke-width="2.5"/>'
                f'<text x="{min(max(t, 70), 650):.0f}" y="20" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--fg)">{today_lbl} · {_fmt(TODAY)}</text>')
+    if mark:  # Ryan 2026-11-30: show where the filing record we reference falls on the timeline
+        md, ml = mark
+        x = X(md)
+        anchor = "start" if x < 120 else ("end" if x > 600 else "middle")
+        out.append(f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="112" style="stroke:var(--fg)" stroke-width="2" stroke-dasharray="4 3"/>'
+                   f'<rect x="{x - 5:.0f}" y="111" width="10" height="10" transform="rotate(45 {x:.0f} 116)" style="fill:var(--fg)"/>'
+                   f'<text x="{x + (9 if anchor == "start" else -9 if anchor == "end" else 0):.0f}" y="130" font-size="12.5" font-weight="700" text-anchor="{anchor}" style="fill:var(--fg)">{esc(ml)}</text>')
     return "".join(out) + "</svg>"
 
 
@@ -282,7 +289,7 @@ def time_chart(x, area):
         start = d - _dt.timedelta(days=72)
         end = max(d + _dt.timedelta(days=201), TODAY + _dt.timedelta(days=60))
         first = "First building permit" if (hp and not hs) else "First permit or sale"
-        svg = _bar(start, end, [(start, d, "not", "Before the first permit", "Before"),
+        svg = _bar(start, end, mark=(d, f"{first} {_fmt(d)} (county record)"), zones=[(start, d, "not", "Before the first permit", "Before"),
                                 (d, end, "arrow", f"Call window · open since {_fmt(d)} · stays open, lot by lot", f"Call window · open since {_fmt(d)}") if open_
                                 else (d, end, "past", f"Building since {_fmt(d)} · over half the lots started", "Over half the lots started")])
         meter = (f'<div class="tcmeter"><div class="tcm"><div style="width:{max(1.5, 100 * n_done / lots):.1f}%"></div></div>'
@@ -306,7 +313,12 @@ def time_chart(x, area):
     win = f"Call window · {_fmt(opens)} to {_fmt(close)}"
     sub = (area.get("substage") or "").strip()
     if plan and sub in ("Site work permitted", "Bonding / platting lots"):
-        return (pill("In the window · construction loan next", True) +
+        bstart = d - _dt.timedelta(days=20)
+        bend = max(TODAY + _dt.timedelta(days=150), d + _dt.timedelta(days=240))
+        bsvg = _bar(bstart, bend, mark=(d, f"Plan filed {_fmt(d)} (county record)"),
+                    zones=[(bstart, d, "not", "Before", "Before"), (d, TODAY - _dt.timedelta(days=1), "not", "Plan approved (date not on record)", "Approved"),
+                           (TODAY - _dt.timedelta(days=1), bend, "arrow", "Call window · construction loan next", "Call window")])
+        return (pill("In the window · construction loan next", True) + bsvg +
                 '<p class="tccap"><b>Why now:</b> after the plat, construction financing typically arrives with the first permits.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding or platting of the lots"}, so the plan is approved; '
                 'an AD&amp;C loan typically closes at approval. '
@@ -316,10 +328,14 @@ def time_chart(x, area):
     if plan:
         if TODAY > close:
             p = pill("In the window · plan in review", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
-        svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical approval date", "Past")])
+        pad = d - _dt.timedelta(days=25)
+        svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical approval date", "Past")],
+                   mark=(d, f"Plan filed {_fmt(d)} (county record)"))
         return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval and is negotiated before it.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. Typical approval: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before typical approval. Time from approval to plat is not measured.</p>')
-    svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical first permit", "Past")])
+    pad = d - _dt.timedelta(days=25)
+    svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical first permit", "Past")],
+               mark=(d, f"Plat recorded {_fmt(d)} (county record)"))
     late = " This plat is past 18 months, and almost no plat starts building after that." if (TODAY - d).days > 548 else " Almost no plat starts building after 18 months."
     return (p + svg + f'<p class="tccap"><b>Why now:</b> construction financing typically arrives with the first permits.'
             + (" Building permits are not on record for this county." if no_data else " No building permits on record yet.") + '</p>'
