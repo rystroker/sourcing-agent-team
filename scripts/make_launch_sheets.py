@@ -719,6 +719,9 @@ def main():
                      "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
                      "contact_tag": ("phone" if any(c.get("phone") for c in card["contacts"]) else "email only" if any(c.get("email") for c in card["contacts"])
                                      else "no contact on record" if card.get("hs") else "not in HubSpot")})
+        if b == "Hopper Communities" and r["project"].startswith("Sam Newell"):
+            # research/plan-approvals/2026-11-29.md: no plan was found at the county under this name
+            card["heads"] = ("Our county lookup on Nov 29 could not find a plan under the name Sam Newell. Confirm the project on the call. " + (card.get("heads") or "")).strip()
         board.append(card)
     board.sort(key=lambda c: c["band"])  # stable: window order kept inside each band
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
