@@ -136,8 +136,8 @@ def headline(x, area):
     if (x.get("type") or "").strip() == "plan filed":
         sub = (area.get("substage") or "").strip()
         l2, ask = {"Plans in review": ("Plans in review; no approval on record.", "an AD&C loan (land, development and construction in one)"),
-                   "Site work permitted": ("Site work is permitted, so the plan is approved.", "construction financing for the homes, and how the site work is funded"),
-                   "Bonding / platting lots": ("Bonding or platting the lots: the plan is approved and the plat is next.", "construction financing for the homes"),
+                   "Site work permitted": ("Site work is permitted, so the plan is approved (from the site-work permit).", "construction financing for the homes, and how the site work is funded"),
+                   "Bonding / platting lots": ("County record: lots bonded or being platted. Plan approved; plat not yet recorded.", "construction financing for the homes"),
                    }.get(sub, ("Plan step not on record.", "an AD&C loan (land, development and construction in one)"))
         return (f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown"), l2, ask)
     def num(v):
@@ -295,9 +295,10 @@ def time_chart(x, area):
     sub = (area.get("substage") or "").strip()
     if plan and sub in ("Site work permitted", "Bonding / platting lots"):
         return (pill("Between windows · plan approved, plat next", False) +
-                '<p class="tccap"><b>Why now:</b> the plat is the next step, and construction financing typically arrives with the first permits after it.</p>'
+                '<p class="tccap"><b>Why now:</b> after the plat, construction financing typically arrives with the first permits.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding or platting of the lots"}, so the plan is approved; '
-                'an AD&amp;C loan typically closes at approval. The next call window opens when the plat is recorded.</p>')
+                'an AD&amp;C loan typically closes at approval. '
+                + ("Plat not recorded on the sheet (24 Nov); ask where it stands.</p>" if (TODAY - d).days > 365 else "The next call window opens when the plat is recorded.</p>"))
     if plan:
         if TODAY > close:
             p = pill(f"In the window · still in review, {_span((TODAY - close).days)} past typical approval", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
