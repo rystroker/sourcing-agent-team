@@ -100,6 +100,7 @@ def main():
     markets = [m.strip() for m in a.markets.split(",") if m.strip()] or market_order
     mrank = {m: i for i, m in enumerate(market_order)}
     lo, hi = rules["lot_band"]["min"], rules["lot_band"]["max"]
+    hi = float("inf") if hi is None else hi  # no upper limit (Ryan, 2026-11-30)
     tiers = rules["tiers"]
     wake = set(rules["loan_screen"]["counties_without_mortgage_data"])
     recency = rules.get("recency", {})

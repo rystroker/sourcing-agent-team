@@ -156,8 +156,10 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   *Open:* after 60 quiet days, does the builder move to Recycle?
 - **Contact confidence:** *verified* (two sources, or they responded), *likely* (one
   public record), *unverified* (inferred).
-- **Buy box project:** 10 to 70 lots, on a recorded plat or filed plan, no homes started.
-  *Open:* the Ellington Builder Buy Box artifact says 10 to 75; Ryan to settle.
+- **Buy box project (Ryan, 2026-11-30):** 5 lots or more, with no upper limit, on a recorded plat or filed plan.
+  "Larger than 75 lots is still in our scope ... drop the project size to a min of 5 homes. The 1493 should be all
+  the builders we care about." Supersedes 10 to 70. Keenan's Projects tab still lists only 10 to 75 lots, so the
+  wider band has no data behind it until he widens the sheet (asked 2026-11-30).
 - **Warm builders first (Ryan, 2026-11-28; supersedes the 2026-11-27 "known builder" rule):** "Warm
   Engagement is then the Primary focus for the reps, combined with the Rough. In fact, the GTM Strategist
   should prioritize warm engagement, when there are projects that may need capital." A warm builder (engaged
@@ -384,7 +386,7 @@ Each agent flags these in its output until they are filled in here.
   the field shape `scripts/eval.py` will read. The three questions stay as the rep's call
   goals at the end of every brief. Spec: `research/stage-timing/build-plan.md`. *Still open:*
   the reset cutoff, the loop definition and the clock length.
-- **Lot band:** 10–70 (this file) or 10–75 (Ellington buy box artifact)?
+- **Lot band:** settled 2026-11-30: 5 lots or more, no upper limit (see Definitions).
 - **Maturity-window flag:** Elementix mortgages carry `maturityDate` / `loanTermMonths`; using
   a loan nearing maturity as a signal is a change to ground rule 3 and needs Ryan's yes.
 - **For Ron (HubSpot data model, from the Scoreboard and stage research):** three deal

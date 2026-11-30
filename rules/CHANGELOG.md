@@ -46,3 +46,6 @@ Ryan: "c" (to: flag Robuck's three Houston plans "builder unverified", keep them
 
 ## 2026-11-30 · v2026-11-30.1 · An email on record also puts a builder on the list (Ryan)
 Ryan: "do the two without a phone number, have an email?  if so, they go on the list". `rough_entry_requires_phone.email_also_qualifies` added: a timely project plus an email for a HubSpot contact (not Disqualified, not bounced) qualifies, as an email-first builder. Not yet applied in code (`scripts/rough.py`, the call-sheet feed); the builders waiting for a phone are re-checked for an email for Tuesday 2026-12-01's lists. Eval: not labeled yet.
+
+## 2026-11-30 · v2026-11-30.2 · Lot band: 5 lots or more, no upper limit (Ryan)
+Ryan: "Larger than 75 lots is still in our scope. Slsont filter those out. You can also drop the project size to a min of 5 homes. The 1493 should be all the builders we care about." `lot_band` min 10 → 5, max 70 → none; `scripts/prioritize.py` treats a missing max as no limit. Dry run on the 2026-11-27 snapshot: candidate projects 312 → 320 (the eight projects of 71 to 75 lots); nothing else changes because Keenan's Projects tab lists only 10 to 75 lots. Projects of 5 to 9 lots and over 75 lots, and the 594 builders who only have those, need Keenan to widen the sheet (asked 2026-11-30). Eval: not labeled yet.
