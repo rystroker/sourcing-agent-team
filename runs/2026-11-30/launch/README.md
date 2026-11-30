@@ -18,6 +18,6 @@ Known gaps: Mike's list is 10 (phone-ready builders are the limit); nine more ph
 |---|---|---|
 | Rough allocation board (24 builders, ranked; Ben keeps 6, Mike 2) | https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz | `allocation.html` |
 
-Calendar: "Rough allocation: Ryan, Ben, Mike", Monday 2026-11-30 8:00 to 8:45 am Eastern, on Ryan's calendar with the agenda; no attendees added (an invite is an email to a rep; Ryan adds them).
+Calendar: "Rough allocation: Ryan, Ben, Mike", Monday 2026-11-30 10:00 to 10:45 am Eastern, on Ryan's calendar with the agenda; no attendees added (an invite is an email to a rep; Ryan adds them).
 Pool = builders with a timely project whose owner goes blank (never replied, or no builder engagement since 2026-02-28), plus City Choice, Ravenna and New Home Inc (`extra-rows.json`, HubSpot read 2026-11-30). Not in the pool: First America Homes (company Disqualified), Niblock, Profile, JW Collection (no filing date).
 After the meeting Ryan pastes the picks; the sheets are rebuilt from them and owner changes go to Ron (`owner-blank-ben.csv`, `owner-blank-mike.csv`).
