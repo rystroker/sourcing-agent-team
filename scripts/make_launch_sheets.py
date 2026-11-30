@@ -535,8 +535,8 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 h1,.file h2{color:var(--ink)}
 .chip.Mike,.btn.mike{color:var(--on-warm)!important}
 /* Ryan 2026-11-30: the headline box has a thin black outline and is the exact same size for every builder */
-.hl{border:1px solid var(--fg);height:140px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
-.hl small{margin-top:auto}
+.hl{border:1px solid var(--fg);height:148px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hl small{margin-top:6px}
 @media (max-width:760px){.hl{height:206px}}
 .blt{margin:2px 0 0;padding-left:18px}.blt li{margin:1px 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
@@ -605,9 +605,8 @@ const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.at
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.owner?` · HubSpot owner: ${e(r.owner)}`:""}</div>
-<div>${/tcpill/.test(r.chart||"")?"":`<span class="grp">${e(r.group_label)}</span>`}${r.kept?`<span class="grp k">Already ${e(r.kept)}'s</span>`:""}</div>
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
-${r.chart||""}
+${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${r.chart||""}
 <div class="pick"><button class="btn${p==="Ben"?" on":""}" data-w="Ben">Ben takes it (B)</button><button class="btn mike${p==="Mike"?" on":""}" data-w="Mike">Mike takes it (M)</button><button class="btn ghost${p==="Pass"?" on":""}" data-w="Pass">Pass (P)</button></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>Last time they replied</div><div>${last}</div></div>
