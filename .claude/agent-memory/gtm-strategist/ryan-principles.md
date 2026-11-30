@@ -958,3 +958,8 @@ Became: the question that matters is which builders have a timely project and ca
 Said: "then it's irrelevant that these were assigned to Hubler in the past.  Start another thread showing me what Ron needs to do starting tomorrow AM"
 Prompted by: Homes by Christopher and Cates Building: bulk-assigned to Chris Hubler on 2026-01-12, zero contacts, zero logged calls, emails or meetings.
 Became: an owner on a HubSpot company means nothing by itself; only logged contact history makes a builder someone's. Untouched builders are described by their project and whether they can be reached, never by a former owner. A separate thread, "Ron: what to do starting Monday AM" (https://claude.ai/code/session_0126ACQjWSKqD8CvTzk1JgZS), prepares Ron's list.
+
+## 2026-11-30 · The list is finite; pull-through is what matters most
+Said: "don't be so prescriptive on the \"the week\" on the Game Plan.  just give them an example of what the week might look like.  Double down on the fact that their success will be a function of their conversion given we are capping their bandwidth"; then "the reality is that that we know which builders have live deals - it's a finite list, so we know the direction.  the pull through is what matters most given this intel"
+Prompted by: the launch game plan's day-by-day schedule.
+Became: reps are told the list of builders with live projects is finite and known, their share of it is capped, and their success is pull-through: builders on the list that become a Project the Capital Team reviews. A week is shown as an example, never a schedule; only the Loop is fixed. The Scoreboard and the Strategist's read lead with pull-through, not activity.
