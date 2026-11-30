@@ -20,6 +20,7 @@ REPS = [("ben", "Ben Conte", "ben-callsheet-v2.json"), ("mike", "Mike Lipman", "
 # Builder in doubt (Ryan 2026-11-29, "c"): never in front of a rep.
 LEAVE_OUT = {
     "Clarity Homes": "who the builder is is unresolved: the plan matched Value Builders by name, a separate Clarity Homes exists, and the county record names Anglia Homes",
+    "PresPro Homes & Neighborhoods": "no project worth calling about on record: Poplar Cove sold homes 2016 to 2019 (deed records), Aberdeen at Wilson Farms has sales on 7 of 10 lots, the other two plats are undated",
     "Peachtree Residential": "a Georgia builder on a Gaston NC plat with no filing date; the only reply on record is automatic",
 }
 # Facts the call sheet must not overstate (builder role-play review, 2026-11-29).
@@ -95,8 +96,8 @@ def mon(d):
 HEADLINE_FIX = {
     "PresPro Homes & Neighborhoods": ("Poplar Cove, Concord: homes sold there 2016 to 2019. It looks built out.",
                                       "No current project confirmed. Ask what they are platting next.", "what's next and how they'll fund it"),
-    "Brookline Homes": ("39 platted lots at Terraces at Cramerton Mills, Cramerton. First building permit Mar 2025.",
-                        "Building permits identified on 11 of 39 lots. No home sales on record.", "construction financing for the rest"),
+    "Brookline Homes": ("39 platted lots at Terraces at Cramerton Mills, Cramerton. Plat recorded by Mar 2025.",
+                        "Building permits identified on 11 of 39 lots; no home sales on record.", "construction financing for the rest"),
     "RiverWILD": ("34 platted lots in Pine Level, near Selma. Land bought Apr 2025.",
                   "Homes are already selling there (first sales spring 2026).", "construction financing for the remaining lots"),
     "Baker Residential": ("25 platted lots in Apex. Land bought Jun 2024.",
@@ -128,7 +129,7 @@ def headline(x, area):
     hp, hs = num(area.get("homes_permitted")), num(area.get("homes_sold"))
     no_data = area.get("county") in NO_PERMIT_DATA
     if (x.get("stage") or "").strip() == "Building homes":
-        l1 = f"{lots} platted lots in {where}. " + (f"First permit or sale {d}." if d else "Building has started.")
+        l1 = f"{lots} platted lots in {where}. " + (f"Plat recorded by {d}." if d else "Building has started.")
         bits = []
         if no_data:
             bits.append("Building permits are not on record for this county")
@@ -136,7 +137,7 @@ def headline(x, area):
             bits.append(f"Building permits identified on {hp} of {lots} lots")
         else:
             bits.append("No building permits identified")
-        bits.append(f"{hs} of {lots} homes sold" if hs else "no home sales on record")
+        bits.append(f"sales on record for {hs} of {lots} lots" if hs else "no home sales on record")
         l2 = bits[0] + "; " + bits[1] + "."
         return l1, l2, "construction financing for the rest"
     l1 = f"{lots} platted lots in {where}, " + (f"plat recorded {d}" if d else "plat date unknown")
