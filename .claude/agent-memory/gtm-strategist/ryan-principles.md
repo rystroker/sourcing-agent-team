@@ -998,3 +998,10 @@ Became: the board's first group, "In the window", holds 13 builders: plats or pl
 ## 2026-11-30 · The chart marks the filing record we reference; every in-window builder has a chart
 Said: "the call window needs to show when the filing record (that we are referencing) falls into that timeline.  Also why doesn't stoneworks show a call window?"
 Became: every time chart carries a dashed marker and label at the county record it is built from ("Plat recorded Jul 21 (county record)", "Plan filed Sep 30", "First building permit Aug 12"). Plans approved with the plat next (Stoneworks, Precision, Durham Building Co) now have a bar too: plan filed, "Plan approved (date not on record)", then an open call window "construction loan next" from today.
+
+## 2026-11-30: Stage column = the stage and its date, nothing else
+- "why is there so much emphasis on permits in this column? Permits are a different stage, no?"
+- "either it's platted, or it's not, no?" (Keenan's "Bonding / platting lots" is not platted; no plat is recorded)
+- ""Plan approved · no plat yet" is like saying "Plan Stage, not yet in plat stage"" (no redundant labels)
+- "the dates are critical - if Plan is approved you need to show the date or "no date""
+- Applied as: Plan in review · <Mon 'YY> / Plan approved · <Mon 'YY or no date> / Platted · <Mon 'YY or no date> / Building · N of M lots. Permit detail lives in the detail panel only.
