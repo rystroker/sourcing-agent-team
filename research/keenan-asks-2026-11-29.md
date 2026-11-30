@@ -42,3 +42,8 @@ is recorded here beside the ask, so Keenan sees what we already know and can con
 
 Why two of these were asked at all: they were written from our shortened copy of his definitions (`reference/keenan-sheet.md`), which
 had lost the words "finished home" and the known-gaps note. That copy is corrected.
+
+## 2026-11-30 9:31 Keenan reply
+- Read Ryan's asks as about the Charlotte inventory sheet (1bWgk5…); confirmed the Ellington sheet shows only 10-75 unit projects by design. No answers yet on plat dates, sizes, plan count, bonding split.
+- Clarifying reply saved as a draft in Ryan's Gmail (r-3175629976991333528), not sent.
+- Parent Builder Names thread: Keenan will book a group meeting on the HubSpot name map and de-duplication. Matching the 579 out-of-scope builders waits for it.
