@@ -12,3 +12,12 @@ Rebuild: `python3 -I scripts/make_launch_sheets.py` (reads `runs/2026-11-28/rep-
 Left out under the builder-in-doubt rule (Ryan, "c"): Clarity Homes, Peachtree Residential. Robuck's Houston plans were never on a rep list.
 Checks: every builder has a phone on record; page scripts parse; funding lines checked row by row against the source fields; seven builders whose loans were never screened say "not checked", not "none".
 Known gaps: Mike's list is 10 (phone-ready builders are the limit); nine more phone-ready builders on the master ranking are not dealt yet (City Choice, Ravenna, Mcgee Huntley are Chris Hubler's; NEW HOME INC, First America, Niblock, Profile, New Home Inc are Ben's; JW Collection is Mike's).
+
+## Allocation meeting (Ryan, 2026-11-30)
+| Page | Link | Source |
+|---|---|---|
+| Rough allocation board (24 builders, ranked; Ben keeps 6, Mike 2) | https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz | `allocation.html` |
+
+Calendar: "Rough allocation: Ryan, Ben, Mike", Monday 2026-11-30 8:00 to 8:45 am Eastern, on Ryan's calendar with the agenda; no attendees added (an invite is an email to a rep; Ryan adds them).
+Pool = builders with a timely project whose owner goes blank (never replied, or no builder engagement since 2026-02-28), plus City Choice, Ravenna and New Home Inc (`extra-rows.json`, HubSpot read 2026-11-30). Not in the pool: First America Homes (company Disqualified), Niblock, Profile, JW Collection (no filing date).
+After the meeting Ryan pastes the picks; the sheets are rebuilt from them and owner changes go to Ron (`owner-blank-ben.csv`, `owner-blank-mike.csv`).

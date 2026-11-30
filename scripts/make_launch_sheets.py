@@ -452,6 +452,11 @@ def main():
         cards, _ = build("pool", "Pool", "", fund, unverified, areas, rows=extra)
         for c in cards:
             c["was"] = ""
+            if not c["must"]:
+                c["must"] = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
+            c["contacts"] = [k for k in c["contacts"] if not (k.get("email") or "").lower().endswith("@compass.com")]  # a brokerage address, not the builder's
+            if c["builder"] == "City Choice Homes" and c["spoke"]:
+                c["spoke"]["gist"] = "Met in person at City Choice's Houston office. The day before, Johan asked for pricing on the other communities."
             if c["fund"].startswith("Not on record"):
                 c["fund"] = "Loans not checked for this project. Ask how they fund it."
             pool.append(c)
