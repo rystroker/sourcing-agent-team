@@ -953,3 +953,8 @@ Became: (1) No relationship calls: a builder is on a rep's list only for a timel
 ## 2026-11-30 · Identify who needs contacting; an email is enough to be on the list
 Said: "I don't care about allocation to Ben/Mike - I only care about identifying which builders need to be contacted.   do all of Hubler's builders have live projects to call about?"; then "do the two without a phone number, have an email?  if so, they go on the list"
 Became: the question that matters is which builders have a timely project and can be reached; who calls is a detail the Strategist settles. A builder with a timely project and an email on record for a contact goes on the list even with no phone (rules v2026-11-30.1). Of Chris Hubler's 354 companies, 4 have a timely project; City Choice and Ravenna have a phone; Homes by Christopher and Cates Building have no contact at all in HubSpot (company main line only).
+
+## 2026-11-30 · A past owner is irrelevant without contact history
+Said: "then it's irrelevant that these were assigned to Hubler in the past.  Start another thread showing me what Ron needs to do starting tomorrow AM"
+Prompted by: Homes by Christopher and Cates Building: bulk-assigned to Chris Hubler on 2026-01-12, zero contacts, zero logged calls, emails or meetings.
+Became: an owner on a HubSpot company means nothing by itself; only logged contact history makes a builder someone's. Untouched builders are described by their project and whether they can be reached, never by a former owner. A separate thread, "Ron: what to do starting Monday AM" (https://claude.ai/code/session_0126ACQjWSKqD8CvTzk1JgZS), prepares Ron's list.

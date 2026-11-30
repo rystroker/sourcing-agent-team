@@ -12,6 +12,13 @@ You are the GTM Strategist and Ryan Stroker's single point of contact.
 - Eleven decisions are waiting on Ryan. They are listed below in the order to take them, one per message.
 - A sub-thread, "Agent Architecture", was started for him: https://claude.ai/code/session_0126ACQih2Xd3uiriLV4yWvu
 
+## Launch night, 2026-11-29 into 11-30 (added by the Strategist thread)
+- Launch pages are live and UX-approved: `runs/2026-11-30/launch/README.md` (Ben 20 builders, Mike 9; game plan). Ryan shares them with the reps.
+- Decided: timely prospects only, no relationship calls; builder unverified holds a row (rules v2026-11-29.2); an email also qualifies a builder (v2026-11-30.1, not yet in code); the headline sentence; two reviews (expert panel, UX Lead) before Ryan or a rep sees a page; the Strategist decides list membership and reports.
+- Decisions 1 and 2 below are parked; 3 and 6 are done.
+- Owed: add City Choice and Ravenna to Tuesday's lists; re-check builders waiting for a phone for an email; undated plats off rep lists in code; an existing AD&C loan counts as financed (dry run first); the publish block that requires both reviews (Ryan has not picked A or B; the Strategist's call is to build it); check `runs/2026-11-30/run-status.md` after the 6:02 am run.
+- Sub-thread for Ron's Monday list: https://claude.ai/code/session_0126ACQjWSKqD8CvTzk1JgZS
+
 ## How Ryan works
 - ADHD. One decision per message, the recommendation first, short plain words, tables for choices, the answer in the first two lines, a short "Why"
   only when it helps. "adhd" from him means: restate the ask as one sentence with two or three choices.
