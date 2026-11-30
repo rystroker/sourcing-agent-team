@@ -42,7 +42,7 @@ trailing week) beside its daily numbers.
 
 | Agent | File | Runs | Produces |
 |---|---|---|---|
-| GTM Strategist (lead) | `.claude/agents/gtm-strategist.md` | every morning | day's priorities per agent, Ron's HubSpot instruction list, conversion read, daily approval dashboard |
+| GTM Strategist (lead) | `.claude/agents/gtm-strategist.md` | every morning | day's priorities per agent, Ron's HubSpot instruction list, conversion read, daily approval dashboard, Loop optimization (RevOps: timing, touch mix, follow-up jobs, split test; Ryan, 2026-11-30) |
 | Builder Prioritization | `.claude/agents/builder-prioritization.md` | every morning, first | the Call List |
 | Skip Tracing | `.claude/agents/skip-tracing.md` | right after the Call List | Contacts tab + Fixes list |
 | Outreach Prep | `.claude/agents/outreach-prep.md` | before calls start | the intelligence a rep needs to build a relationship, earn the builder's trust and come away with a live project (Ryan, 2026-11-29); one brief per new builder, as Gmail drafts |

@@ -900,3 +900,8 @@ Became: reps see no confidence marks. Only the five facts a rep voices matter (w
 Said: "the Outreach Agent is responsible for empowering the sales rep with critical intelligence to improve their chances of establishing a relationship and getting the prospect to trust them, thereby offering a a live project to match with capital."
 Prompted by: writing the "when data could be off" rule into the Outreach Prep agent.
 Became: the first lines of the Outreach Prep agent's Job and its row in the team table. A brief field must help the rep build the relationship, earn trust or come away with a live project; otherwise it does not belong.
+
+## 2026-11-30 · The Strategist owns Loop optimization (RevOps)
+Said: "This is a RevOps role - optimization role.  Which agent should that fall under?"; then "Strategist owns it"
+Prompted by: Mo Bunnell's LinkedIn post on follow-ups (each one gives something) and finding the Loop split across three agents and Ron with no one accountable for how the six touches work together.
+Became: a "Loop optimization" section in the Strategist's agent file and its row in CLAUDE.md. The User Experience Lead keeps the copy, Outreach Prep keeps Email 1, Ron builds the sequence. IMP-011 moved to the Strategist's inbox. A separate RevOps agent is revisited after the four-week Loop check.
