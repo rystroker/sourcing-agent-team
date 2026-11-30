@@ -58,7 +58,7 @@ small{color:var(--muted)}
 .trow .chip{margin-left:0}
 .thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:760px){.trow{grid-template-columns:26px minmax(0,1.3fr) minmax(0,1fr) 84px 40px}.trow .mk{display:none}}
+@media (max-width:760px){.trow{grid-template-columns:26px minmax(0,1fr) 92px 40px}.trow .mk,.trow .pj{display:none}.bandbtn>span:first-child{white-space:normal}}
 .tcpill{display:inline-block;font:700 14px var(--f-body);padding:5px 12px;border-radius:999px;border:2px solid var(--fg);background:var(--panel);color:var(--fg);margin:6px 0 2px}
 .tcpill.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
 .tc{display:block;margin:2px 0}.tc text{font-family:var(--f-body)}
@@ -96,9 +96,9 @@ document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter
 document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
 function list(){let h="",b=0;D.forEach((r,i)=>{if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span>${e(r.project)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span>${e(CT[r.contact_tag]||r.contact_tag)}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
-document.getElementById("list").innerHTML=`<div class="trow thead"><span>#</span><span>Builder</span><span>Project</span><span class="mk">Market</span><span>Contact</span><span>Pick</span></div>`+h}
-const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"not in HubSpot"};
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="pj">${e(r.project)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span>${e(CT[r.contact_tag]||r.contact_tag)}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
+document.getElementById("list").innerHTML=`<div class="trow thead"><span>#</span><span>Builder</span><span class="pj">Project</span><span class="mk">Market</span><span>Contact</span><span>Pick</span></div>`+h}
+const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot"};
 function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
 const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):(r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":"No contact on record. Finding one is the first step.");
 const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):((r.contact_tag==="not in HubSpot"?"Not in HubSpot: no history.":"No history read yet. Check HubSpot.")+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
