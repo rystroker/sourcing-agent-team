@@ -338,7 +338,7 @@ def time_chart(x, area):
                mark=(d, f"Plat recorded {_fmt(d)} (county record)"))
     late = " This plat is past 18 months, and almost no plat starts building after that." if (TODAY - d).days > 548 else " Almost no plat starts building after 18 months."
     return (p + svg + f'<p class="tccap"><b>Why now:</b> construction financing typically arrives with the first permits.'
-            + (" Building permits are not on record for this county." if no_data else " No building permits on record yet.") + '</p>'
+            + (" Building permits are not on record for this county." if no_data else "") + '</p>'
             f'<p class="tcnote">Plat recorded {_fmt(d, True)}. Typical first permit: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before the typical first permit.{late}</p>')
 
 
@@ -605,13 +605,13 @@ const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.at
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.owner?` · HubSpot owner: ${e(r.owner)}`:""}</div>
-<div><span class="grp">${e(r.group_label)}</span>${r.kept?`<span class="grp k">Already ${e(r.kept)}'s</span>`:""}</div>
+<div>${/tcpill/.test(r.chart||"")?"":`<span class="grp">${e(r.group_label)}</span>`}${r.kept?`<span class="grp k">Already ${e(r.kept)}'s</span>`:""}</div>
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
 ${r.chart||""}
 <div class="pick"><button class="btn${p==="Ben"?" on":""}" data-w="Ben">Ben takes it (B)</button><button class="btn mike${p==="Mike"?" on":""}" data-w="Mike">Mike takes it (M)</button><button class="btn ghost${p==="Pass"?" on":""}" data-w="Pass">Pass (P)</button></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>Last time they replied</div><div>${last}</div></div>
-<div class="row"><div>Our last attempt</div><div>${r.hist?att:"Not read yet."}</div></div>
+<div class="row"><div>Our last attempt</div><div>${r.hist?att:"No history read yet."}</div></div>
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
@@ -832,7 +832,7 @@ def main():
             "project": "no project on Keenan's project list", "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
             "lots": int(nl), "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
             "h1": f"Out of scope: {why}.",
-            "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lots since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
+            "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lot{'s' if int(nl) != 1 else ''} since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
             "ask": "what they are building now and how big", "chart": '<p class="tcnote">No project on Keenan\'s project list (it lists 10 to 75 lots only), so there is no time chart.</p>',
             "contacts": [], "spoke": None, "attempt": None, "note": "", "heads": "", "others": [], "more": 0, "must": STD_MUST,
             "fund": "Not checked.", "hist": False, "kept": "", "was": "", "hs": "", "owner": "", "last_outreach": "",
