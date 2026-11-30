@@ -133,3 +133,15 @@ Check: counts match CSV; vocabulary (Rough, Loop, Project name); no pasting; hea
 | Sales manager | Pass: bottom line in 3 bullets; order matches approval. |
 | Admin (Ron) | Pass: first action and the 23 are on one page; flag: "how you find contacts" has no format. |
 | Systems coordination | Flag: "After step 6" still lists callback date as a Rough exit, but no HubSpot field holds it now (Keenan's decision). |
+
+## Gate check 2026-11-30 (second): "What must be true in HubSpot" (was Ron's Implementation Checklist; self-check only; independent walkthrough owed; NOT published, NOT committed)
+Source `runs/2026-11-28/loop-sequence-build-sheet.html`, https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA (live copy still the old checklist), draft for Ryan. Reason: Ryan, 2026-11-30: "I don't want to be so prescriptive with Ron - he is the most knowledgeable on how to deliver, I just want him to understand 'what must be true'".
+Changed: step-by-step checklist replaced by three outcomes (reach 23; Loop runs out of HubSpot; ownership reflects reality), each a "True when:" list; "What must stay true"; "What we need back from Ron"; last section "Reference, not instructions" (files, done 2026-11-28, what our system can do, six-step day table, two open questions, only Email 1 approved). Table of 23 kept; "HubSpot today" now facts. All imperative how-to (import by Record ID, select all, API app, settings ticks, merge/set orders) removed.
+Check: 23 rows match contacts-for-ron-23.csv; 18 with no company id (17 no record found, Victory has three candidates; worded exactly); Playwright at 390 and 1100, light and dark: no horizontal scroll, no page errors, title correct; vocabulary (Loop, Control, Rough); no pasting; no HubSpot access.
+| Voice | Line |
+|---|---|
+| New rep | n/a: admin page. |
+| Seasoned rep | n/a. |
+| Sales manager | Pass: three outcomes, Ron's call on how; asks back are explicit. |
+| Admin (Ron) | Pass: outcomes plus a clear "what we need back"; flag: no format yet for how he finds contacts, only that it must run without Ryan asking. |
+| Systems coordination | Pass: Reference carries the token name, fields and day table; flag: "After step 6" text still lists no callback-date exit (matches Keenan's open decision). |
