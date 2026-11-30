@@ -62,33 +62,108 @@ td:first-child{font-weight:600}
 .chk li::before{content:"";position:absolute;left:0;top:.28em;width:14px;height:14px;border:2px solid var(--accent);border-radius:3px}
 .q{background:var(--soft);border-radius:6px;padding:10px 12px;margin:0}
 .q+.q{margin-top:8px}
+
+.t23 td:first-child{width:auto}
+.t23 td{font-weight:400}.t23 td[data-l="Filed"]{white-space:nowrap}.t23 td:nth-child(2){font-weight:600}
+@media (max-width:640px){
+ .t23 thead{display:none}.t23,.t23 tbody,.t23 tr,.t23 td{display:block;width:100%}
+ .t23 tr{border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:8px}
+ .t23 td{border:0;padding:2px 0}.t23 td::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px;font-weight:600}
+}
+.t23 td:nth-child(1){}
+.jobn{display:inline-block;background:var(--brand);color:var(--onbrand);border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;margin-right:8px;letter-spacing:0}
 </style>
 
 <div class="wrap">
   <div class="draft"><b>Draft for Ryan: approve, then forward to Ron.</b></div>
   <header>
-    <div class="eyebrow">For Ron Kolias · HubSpot setup</div>
+    <div class="eyebrow">For Ron Kolias · HubSpot · 2026-11-30</div>
     <h1>Ron's Implementation Checklist</h1>
-    <p>Set up HubSpot once. After that, the system writes each rep's own Loop sequence from their dashboard, so <strong>nothing is ever pasted in by hand</strong>.</p>
+    <p>Three jobs, in this order. The first puts <strong>more timely builders in front of reps</strong> soonest.</p>
   </header>
   <div class="grid">
     <section class="full">
-      <h2>Checklist, in order</h2>
+      <h2>Bottom line</h2>
+      <ul>
+        <li><b>1. Contacts:</b> load a named decision maker, with a phone or an email, for 23 timely builders. Start at the top.</li>
+        <li><b>2. Loop set-up:</b> API access, rep seats and inboxes, four company properties, a test with one rep.</li>
+        <li><b>3. Cleanup:</b> clear the owner on 1,284 companies, fix company types, two record fixes.</li>
+      </ul>
+      <p style="margin:10px 0 0"><b>You do not decide which rep works a builder.</b> Change no company owner to allocate. A rule fills each rep's Rough (Ryan, 2026-11-30).</p>
+    </section>
+
+    <section class="full">
+      <h2><span class="jobn">1</span>Load contacts for 23 timely builders</h2>
+      <ul>
+        <li>For each builder: a named decision maker with a phone or an email, one primary contact.</li>
+        <li>A company main line with no named person does not count.</li>
+        <li>18 of the 23 have no HubSpot company on record: create the company first, then the contact.</li>
+        <li>Windstone Crossing and Victory Builders are two of the 18. A similar record may exist. Confirm the match first (notes below).</li>
+        <li>No duplicates. Tell Ryan when a builder is done.</li>
+        <li><b>Also:</b> write down how you find contacts (sources, tools). Skip tracing is on hold until that is on paper.</li>
+      </ul>
+      <p style="margin:10px 0 6px"><b>The 23, in rank order.</b> Rank is today's master ranking.</p>
+      <div class="tbl"><table class="t23">
+        <thead><tr><th>Rank</th><th>Builder</th><th>Market</th><th>Lead project</th><th>Filed</th><th>Lots</th><th>HubSpot today</th></tr></thead>
+        <tbody>
+<tr><td data-l="Rank">5</td><td data-l="Builder">McVaugh Custom Homes</td><td data-l="Market">Houston / Harris</td><td data-l="Lead project">Royal Oaks Landing</td><td data-l="Filed">2026-07-29</td><td data-l="Lots">10</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">6</td><td data-l="Builder">Windstone Crossing Inc</td><td data-l="Market">Charlotte / Iredell</td><td data-l="Lead project">Windstone At Weathers Creek</td><td data-l="Filed">2026-10-08</td><td data-l="Lots">23</td><td data-l="HubSpot today">No company on record. Similar: Windstone Construction (28698614529, Ben Conte, 0 contacts). Confirm it is the same builder first.</td></tr>
+<tr><td data-l="Rank">7</td><td data-l="Builder">EHT OF TEXAS</td><td data-l="Market">Houston / Harris</td><td data-l="Lead project">Bridgeland Creekland Village</td><td data-l="Filed">2026-06-17</td><td data-l="Lots">12</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">13</td><td data-l="Builder">HOMES BY DICKERSON INC</td><td data-l="Market">Raleigh / Chatham</td><td data-l="Lead project">Parkland Dr</td><td data-l="Filed">2026-07-30</td><td data-l="Lots">10</td><td data-l="HubSpot today">Company 56009678410, 0 contacts. A duplicate (17254208291) is Disqualified.</td></tr>
+<tr><td data-l="Rank">20</td><td data-l="Builder">Suwanee Preserve</td><td data-l="Market">Atlanta / Forsyth</td><td data-l="Lead project">Suwanee Preserves</td><td data-l="Filed">2026-05-08</td><td data-l="Lots">21</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">21</td><td data-l="Builder">Sanders Custom Builder</td><td data-l="Market">Houston / Montgomery</td><td data-l="Lead project">Kresston</td><td data-l="Filed">2026-04-09</td><td data-l="Lots">12</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">26</td><td data-l="Builder">David Patterson Homes</td><td data-l="Market">Atlanta / Forsyth</td><td data-l="Lead project">Creekside Overlook</td><td data-l="Filed">2026-02-19</td><td data-l="Lots">32</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">27</td><td data-l="Builder">BUILD RALEIGH, LLC</td><td data-l="Market">Raleigh / Wake</td><td data-l="Lead project">DSLC- POWELL COTTAGE COURT</td><td data-l="Filed">2025-12-18</td><td data-l="Lots">19</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">28</td><td data-l="Builder">Homes by Christopher</td><td data-l="Market">Charlotte / York</td><td data-l="Lead project">Stonecrest Meadows</td><td data-l="Filed">2025-12-16</td><td data-l="Lots">24</td><td data-l="HubSpot today">Company 29213116252, 0 contacts. Main line only.</td></tr>
+<tr><td data-l="Rank">29</td><td data-l="Builder">CW-Audubon LLC</td><td data-l="Market">Houston / Brazoria</td><td data-l="Lead project">Creekhaven</td><td data-l="Filed">2026-02-09</td><td data-l="Lots">20</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">33</td><td data-l="Builder">HOWARD STREET CONDOS LP</td><td data-l="Market">Houston / Brazoria</td><td data-l="Lead project">Palm Point Sd</td><td data-l="Filed">2025-12-15</td><td data-l="Lots">10</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">34</td><td data-l="Builder">CATES BUILDING INC</td><td data-l="Market">Raleigh / Wake</td><td data-l="Lead project">Shadow Ridge</td><td data-l="Filed">2026-06-22</td><td data-l="Lots">13</td><td data-l="HubSpot today">Company 30623722333, 0 contacts. Main line only.</td></tr>
+<tr><td data-l="Rank">37</td><td data-l="Builder">CANNON VILLAGE TMT LP</td><td data-l="Market">Charlotte / York</td><td data-l="Lead project">Cannon Village</td><td data-l="Filed">2026-05-28</td><td data-l="Lots">30</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">40</td><td data-l="Builder">Scott Lee Homes</td><td data-l="Market">Raleigh / Johnston</td><td data-l="Lead project">Big Pine 2</td><td data-l="Filed">2025-05-20</td><td data-l="Lots">12</td><td data-l="HubSpot today">Company 56015122979, 0 contacts. Main line has an 870 area code: check it is the same builder.</td></tr>
+<tr><td data-l="Rank">41</td><td data-l="Builder">HCH SANTA FE LLC</td><td data-l="Market">Houston / Montgomery</td><td data-l="Lead project">The Enclave At Spring Branch</td><td data-l="Filed">2025-09-12</td><td data-l="Lots">31</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">44</td><td data-l="Builder">LILIUM HOMES INC</td><td data-l="Market">Raleigh / Franklin</td><td data-l="Lead project">Royale</td><td data-l="Filed">2025-05-14</td><td data-l="Lots">25</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">48</td><td data-l="Builder">LEGACY CUSTOM HOMES INC</td><td data-l="Market">Raleigh / Wake</td><td data-l="Lead project">Grant Avenue Townhomes</td><td data-l="Filed">2025-12-19</td><td data-l="Lots">26</td><td data-l="HubSpot today">Company 56006155853, 0 contacts. Likely the same as 60776787811 (3 contacts, no phone or email): confirm.</td></tr>
+<tr><td data-l="Rank">49</td><td data-l="Builder">Exeter Building Company</td><td data-l="Market">Raleigh / Wake</td><td data-l="Lead project">Maple Ridge Cove</td><td data-l="Filed">2025-12-14</td><td data-l="Lots">11</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">51</td><td data-l="Builder">Psalms Fine Homes</td><td data-l="Market">Houston / Fort Bend</td><td data-l="Lead project">Monet Estates</td><td data-l="Filed">2025-09-29</td><td data-l="Lots">35</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">53</td><td data-l="Builder">GRAND TRADITION LLC</td><td data-l="Market">Raleigh / Wake</td><td data-l="Lead project">Rockdell</td><td data-l="Filed">2025-09-04</td><td data-l="Lots">16</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">54</td><td data-l="Builder">Giddens Homes</td><td data-l="Market">Austin / Williamson</td><td data-l="Lead project">Scofield Farms</td><td data-l="Filed">2025-08-27</td><td data-l="Lots">29</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">56</td><td data-l="Builder">United Family Homes</td><td data-l="Market">Atlanta / Forsyth</td><td data-l="Lead project">Bethelview Manor</td><td data-l="Filed">2025-06-27</td><td data-l="Lots">16</td><td data-l="HubSpot today">No company on record. Create it, then the contact.</td></tr>
+<tr><td data-l="Rank">59</td><td data-l="Builder">Victory Builders of America</td><td data-l="Market">Charlotte / Union</td><td data-l="Lead project">Rural Buford / State Line</td><td data-l="Filed">2025-03-11</td><td data-l="Lots">18</td><td data-l="HubSpot today">Unsure which of three records: 53074102167, 26963481626, 29916363872. Confirm first.</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Source: <code>runs/2026-11-30/ron-monday/contacts-needed.csv</code>; master ranking 2026-11-29; HubSpot contacts, read 2026-11-29 evening ET. Four other builders already have an email on record and do not need you.</p>
+    </section>
+
+    <section class="full">
+      <h2><span class="jobn">2</span>Loop set-up</h2>
+      <p style="margin:0 0 8px">After this, the system writes each rep's own Loop sequence from their dashboard. <b>Nothing is pasted in by hand.</b></p>
       <ul class="chk">
-        <li><b>Already done (2026-11-28, through Ryan's access):</b> Hubler's 9 deals and their companies to Ben; lenders to Gavin; 110 zero-effort companies set to no owner. Log: <code>runs/2026-11-28/hubspot-writes/log.md</code>.</li>
-        <li><b>Clear the owner on 1,284 companies</b> whose owner has logged no effort and that have no open deal (approved by Ryan). File: <code>runs/2026-11-28/hubspot-writes/hubspot-import-remaining-1284.csv</code> (Record IDs). In HubSpot: Import, companies, update existing by Record ID, tick "Create a list from this import"; open the list, select all, Edit, Company owner, No owner. Previous owners are kept in <code>blank-owner-remaining.csv</code> for rollback. Tell Ryan when done; the Strategist checks afterwards.</li>
-        <li><b>Company type fixes:</b> <code>runs/2026-11-28/cleanup-v2/tag-fixes.csv</code> (confirm the unsure rows).</li>
-        <li><b>HOLD reason (new deal property):</b> a required "HOLD reason" field, filled whenever a deal moves to HOLD in the Builder Deal Pipeline (make it required on entering HOLD).</li>
         <li><b>API access:</b> create a HubSpot app the system can use, with permission to read and write sequences, enroll contacts in sequences, and read and write company properties. Ryan stores its key as a secret in the Claude cloud environment; never paste it in a chat or a file. Secret name: <code>HUBSPOT_SEQUENCES_TOKEN</code>. Also tell us each rep's connected inbox email address.</li>
         <li><b>Network (Ryan):</b> allow <code>api.hubapi.com</code> and <code>developers.hubspot.com</code> in the cloud environment's Network access.</li>
         <li><b>Rep permissions:</b> Ben and Mike each have a Sales seat (Sales Hub Enterprise), can use and edit their own sequences, and have their own inbox connected (a sequence sends from the rep's connected email).</li>
-        <li><b>Company properties</b> (below): Loop arm, Loop start date, Project name, Filing to mention, Project stage (rep), Current lender, Homes planned next 12 months, Call outcome, Callback date.</li>
-        <li><b>Callback workflow</b> (below): a call task for the owner on the callback date.</li>
-        <li><b>Contacts:</b> load the skip tracer's results for the top 2,000 builders, no duplicates, one primary contact per builder.</li>
+        <li><b>Four company properties</b> (table below): Loop arm, Loop start date, Project name, Filing to mention.</li>
         <li><b>Test with one rep first:</b> the system writes Ben's sequence and enrolls one builder; Ron confirms it looks right in HubSpot before Mike is turned on.</li>
         <li><b>Answer the two checks</b> at the bottom of this page.</li>
       </ul>
     </section>
+
+    <section class="full">
+      <h2><span class="jobn">3</span>Cleanup</h2>
+      <ul class="chk">
+        <li><b>Already done (2026-11-28, through Ryan's access):</b> Hubler's 9 deals and their companies to Ben; lenders to Gavin; 110 zero-effort companies set to no owner. Log: <code>runs/2026-11-28/hubspot-writes/log.md</code>.</li>
+        <li><b>Clear the owner on 1,284 companies</b> whose owner has logged no effort and that have no open deal (approved by Ryan). File: <code>runs/2026-11-28/hubspot-writes/hubspot-import-remaining-1284.csv</code> (Record IDs). In HubSpot: Import, companies, update existing by Record ID, tick "Create a list from this import"; open the list, select all, Edit, Company owner, No owner. Previous owners are kept in <code>blank-owner-remaining.csv</code> for rollback. Tell Ryan when done; the Strategist checks afterwards.</li>
+        <li><b>Company type fixes:</b> 191 rows in <code>runs/2026-11-28/cleanup-v2/tag-fixes.csv</code> (confirm the unsure rows).</li>
+        <li><b>City Choice Homes</b> (36267256757): set company type to Homebuilder.</li>
+        <li><b>Merge PresPro Custom Homes</b> (56006000259, 0 contacts) into <b>PRESPRO Homes &amp; Neighborhoods</b> (21134433689).</li>
+        <li><b>HOLD reason (new deal property):</b> a required "HOLD reason" field, filled whenever a deal moves to HOLD in the Builder Deal Pipeline (make it required on entering HOLD).</li>
+      </ul>
+    </section>
+
+    <section class="full" style="border-top-color:var(--accent)">
+      <h2>Detail for job 2: the Loop sequence</h2>
+      <p style="margin:0">The sections below are the sequence to build. Contacts (job 1) and cleanup (job 3) are above.</p>
+    </section>
+
     <section class="full">
       <h2>Sequence</h2>
       <ul>
@@ -112,7 +187,7 @@ td:first-child{font-weight:600}
           <tr><td>6</td><td>Manual email task, closes the loop</td><td>14</td></tr>
         </tbody>
       </table></div>
-      <p style="margin:10px 0 0">Manual emails, not automated. Opener templates are not approved yet. The rep writes each one and mentions the filing.</p>
+      <p style="margin:10px 0 0">Manual emails, not automated. Email 1 is approved (Ryan, 2026-11-28): the finished-lots and land-development hooks plus the "$3Bn" tagline. Only Email 1 is approved; the rep adapts it and writes the others, mentioning the filing.</p>
     </section>
 
     <section>
@@ -147,47 +222,21 @@ td:first-child{font-weight:600}
       </table></div>
     </section>
 
-    <section class="full opt">
-      <h2>After a connected call <span class="tag">Approved by Ryan 2026-11-28</span></h2>
-      <p style="margin:0 0 6px">Call-note template (rep asks Q1 always, Q2 and Q3 if the conversation allows):</p>
-      <ul>
-        <li>"Congrats on [project]. I saw it moving through the county. How's it coming along? Are roads and utilities in yet?"</li>
-        <li>"How do you usually fund the land work and the homes? If you could change one thing about it, what would it be?"</li>
-        <li>"What would it take for you to start more homes next year?"</li>
-      </ul>
-      <p style="margin:8px 0 4px"><b>Five company properties for the rep to fill after the call:</b></p>
-      <div class="tbl"><table>
-        <tr><th>Name</th><th>Type</th></tr>
-        <tr><td>Project stage (rep)</td><td>Dropdown: plan in review / approved, not developed / roads and utilities going in / finished lots, no homes / building homes / other</td></tr>
-        <tr><td>Current lender</td><td>Single-line text</td></tr>
-        <tr><td>Homes planned next 12 months</td><td>Number</td></tr>
-        <tr><td>Call outcome</td><td>Dropdown: needs capital / has a lender / timing off / wrong person / dead</td></tr>
-        <tr><td>Callback date</td><td>Date</td></tr>
-      </table></div>
-      <p style="margin:8px 0 4px"><b>Callback workflow:</b></p>
-      <ul>
-        <li>Trigger: Callback date is today.</li>
-        <li>Action: create a call task for the company owner: "Callback: they asked us to call today. See the last call note."</li>
-        <li>No owner on the company: the task goes to Ryan to assign.</li>
-        <li>Setting a callback date takes the builder out of The Loop sequence.</li>
-      </ul>
-    </section>
-
     <section>
       <h2>After step 6, no reply</h2>
       <ul>
         <li>The sequence ends after the day-14 email.</li>
         <li>Days 15 to 20 are a reply window: no new tasks, and a reply still unenrolls and counts.</li>
         <li>Still quiet on day 20: the builder comes back to the list after 14 quiet days.</li>
-        <li>When a builder leaves the Rough (reply, disqualified, callback date, or 6 touches done), the next builder is enrolled the next morning.</li>
+        <li>When a builder leaves the Rough (reply, disqualified, a callback task set, or 6 touches done), the next builder is enrolled the next morning.</li>
       </ul>
     </section>
 
     <section>
       <h2>Depends on</h2>
       <ul>
-        <li>Every builder needs a contact.</li>
-        <li>Ron's skip tracer on the top 2,000 builders fills that.</li>
+        <li>Every Loop builder needs a named contact with a phone or an email.</li>
+        <li>Job 1 fills that for the 23 timely builders.</li>
       </ul>
     </section>
 

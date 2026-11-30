@@ -122,3 +122,14 @@ Check: Playwright (system Chrome) at 1280, 1440, 1920 light and dark and 900 lig
 
 ## Independent review 2026-11-28: 3 frameworks, desktop version (by the GTM Strategist)
 Rendered the Day Sheet at 1440x900 and looked: list beside detail, next action dominant, call questions on screen, keys legend, HubSpot opens in a new tab (6 _blank links). Rules: no volume rewards, no rankings, diamond imagery only in "never" text, current ranking order. Follow-ups: Ben's engagement shows "not on record" although his blended rate (25%, runs/2026-11-27/reply-rate-by-touches.md) exists; the "filing" line reads "subdivided" where the sheet means plat recorded; the generator's "why" text slips need a source fix. Status: reviewed, draft for Ryan.
+
+## Gate check 2026-11-30: Ron's Implementation Checklist (self-check only; independent walkthrough owed; NOT published)
+Source `runs/2026-11-28/loop-sequence-build-sheet.html`, https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA, draft for Ryan. Changed: three jobs in Ryan's order (23-builder contact load first, Loop set-up, cleanup last); bottom line in 3 bullets; table of the 23 from `runs/2026-11-30/ron-monday/contacts-needed.csv` (23 yes rows, 18 with no company id, Windstone Crossing and Victory Builders worded as "confirm match first"); removed the five after-call properties, callback workflow, call questions, top-2,000 line; added no-owner-allocation line, City Choice type, PresPro merge, 191 type fixes; Email 1 approved line (only Email 1).
+Check: counts match CSV; vocabulary (Rough, Loop, Project name); no pasting; headless Chrome at 500 and 1100 (min window), no horizontal overflow, 23 rows, light and dark seen; 390 uses stacked cards (CSS, not rendered at exactly 390). Playwright not installed here.
+| Voice | Line |
+|---|---|
+| New rep | n/a: admin page. |
+| Seasoned rep | n/a. |
+| Sales manager | Pass: bottom line in 3 bullets; order matches approval. |
+| Admin (Ron) | Pass: first action and the 23 are on one page; flag: "how you find contacts" has no format. |
+| Systems coordination | Flag: "After step 6" still lists callback date as a Rough exit, but no HubSpot field holds it now (Keenan's decision). |
