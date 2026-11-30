@@ -562,7 +562,7 @@ h1,.file h2{color:var(--ink)}
 .tccap{margin:4px 0 0}.tccap b{color:var(--accent)}.tcnote{margin:2px 0 0;color:var(--muted);font-size:13px}
 .tcmeter{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-weight:600}.tcmeter>div:last-child{white-space:nowrap}
 .tcm{flex:1;height:14px;border:1.5px solid var(--muted);border-radius:3px;overflow:hidden}.tcm div{height:100%;background:var(--accent)}
-.pick .btn{font-size:15px;padding:10px 18px}.btn.mike{background:var(--warm);border-color:var(--warm)}
+.pick .btn{font-size:15px;padding:10px 18px}.btn.pk{background:var(--panel);color:var(--accent);border-color:var(--accent)}.btn.pk.on{background:var(--accent);color:var(--panel);outline:none}.pick{margin:0 0 12px}.btn.mike{background:var(--warm);border-color:var(--warm)}
 .btn.on{outline:3px solid var(--fg);outline-offset:2px}
 .bandbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font:600 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;background:var(--accent-soft);color:var(--accent)}
 .bandbtn.late{background:var(--bg);color:var(--muted)}.bandbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -582,14 +582,15 @@ const D=__DATA__, BANDS=__BANDS__, CAP=15;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
-let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
+let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
 let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false};
 const key=r=>r.sheet_builder;
 function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
 function save(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
 function count(w){return D.filter(r=>P[key(r)]===w).length}
 function bar(){const done=D.filter(r=>P[key(r)]).length;
-document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${w}: ${count(w)} of ${CAP} <small>(${k} already ${w}'s)</small></div>`}).join("")+`<div class="tally">Decided: ${done} of ${D.length}</div>`;
+document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${w}: ${count(w)} of ${CAP} <small>(${k} already ${w}'s)</small></div>`}).join("")+`<div class="tally">Decided: ${done} of ${D.length}</div><button class="btn ghost" id="clear2">${armed?"Click again to clear":"Clear all choices"}</button>`;
+document.getElementById("clear2").onclick=clearAll;
 document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
 function list(){let h="",b=0;D.forEach((r,i)=>{if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
@@ -604,10 +605,9 @@ const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spok
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
-document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.owner?` · HubSpot owner: ${e(r.owner)}`:""}</div>
+document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="btn pk${p===w?" on":""}" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div><h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.owner?` · HubSpot owner: ${e(r.owner)}`:""}</div>
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
 ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${r.chart||""}
-<div class="pick"><button class="btn${p==="Ben"?" on":""}" data-w="Ben">Ben takes it (B)</button><button class="btn mike${p==="Mike"?" on":""}" data-w="Mike">Mike takes it (M)</button><button class="btn ghost${p==="Pass"?" on":""}" data-w="Pass">Pass (P)</button></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>Last time they replied</div><div>${last}</div></div>
 <div class="row"><div>Our last attempt</div><div>${r.hist?att:"No history read yet."}</div></div>
@@ -629,7 +629,8 @@ document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")|
 if(k==="b")pick("Ben");else if(k==="m")pick("Mike");else if(k==="p")pick("Pass");else if(k==="j"){cur=Math.min(D.length-1,cur+1);draw()}else if(k==="k"){cur=Math.max(0,cur-1);draw()}});
 document.getElementById("copy").onclick=()=>{const t=document.getElementById("out");const done=()=>{document.getElementById("msg").textContent="Copied."};
 (navigator.clipboard?navigator.clipboard.writeText(t.value).then(done):Promise.reject()).catch(()=>{t.focus();t.select();document.getElementById("msg").textContent="Select all and copy."})};
-let armed=false;document.getElementById("reset").onclick=ev=>{if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};preset();save();armed=false;ev.target.textContent="Clear all picks";draw()};
+function clearAll(ev){if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};D.forEach(r=>{if(r.kept)P[key(r)]=""});save();armed=false;const r=document.getElementById("reset");if(r)r.textContent="Clear all picks";draw()}
+document.getElementById("reset").onclick=clearAll;
 preset();draw();
 </script>
 """
