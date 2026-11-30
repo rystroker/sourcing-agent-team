@@ -1005,3 +1005,9 @@ Became: every time chart carries a dashed marker and label at the county record 
 - ""Plan approved · no plat yet" is like saying "Plan Stage, not yet in plat stage"" (no redundant labels)
 - "the dates are critical - if Plan is approved you need to show the date or "no date""
 - Applied as: Plan in review · <Mon 'YY> / Plan approved · <Mon 'YY or no date> / Platted · <Mon 'YY or no date> / Building · N of M lots. Permit detail lives in the detail panel only.
+
+## 2026-11-30: Board layout
+- "remove the "no identified permits yet" - that section needs to have a thin black outline and needs to be the exact same size for every builders."
+- "for copy that is longer than two sentences, always use bullet points in this section." (applies to every rep-facing detail panel)
+- "change to the Avenue One Design System, but only implement the coloring." (brand palette; fonts unchanged)
+- "the contact column needs to take us less width."

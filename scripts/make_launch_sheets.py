@@ -323,8 +323,8 @@ def time_chart(x, area):
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding"}, so the plan is approved; '
                 'an AD&amp;C loan typically closes at approval. '
                 + ("Plat not recorded on the sheet (24 Nov); ask where it stands.</p>" if (TODAY - d).days > 365
-                   else "The next call window opens when the plat is recorded. Plat not recorded on the sheet (24 Nov); ask where it stands.</p>" if (TODAY - d).days > 180
-                   else "The next call window opens when the plat is recorded.</p>"))
+                   else "The approval date is not on record, so the window shows as open now. Plat not recorded on the sheet (24 Nov); ask where it stands.</p>" if (TODAY - d).days > 180
+                   else "The approval date is not on record, so the window shows as open now.</p>"))
     if plan:
         if TODAY > close:
             p = pill(f"In the window · plan filed {_fmt(d)}", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
@@ -529,6 +529,16 @@ list();file();
 
 
 DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call Sheet</title>", "<title>The Rough Allocation Board</title>") + r"""<style>
+:root{--bg:#F3F4F6;--panel:#ffffff;--fg:#111317;--muted:#4A5163;--line:#D0D3DC;--accent:#0073E6;--accent-soft:#E5F2FF;--warm:#FA803D;--warm-soft:#E8E9EE;--on-warm:#111317;--ink:#004080}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--panel:#23262F;--fg:#F3F4F6;--muted:#B3B8C6;--line:#343946;--accent:#4CA6FF;--accent-soft:#002952;--warm:#FA803D;--warm-soft:#343946;--on-warm:#111317;--ink:#B3D8FF}}
+:root[data-theme="dark"]{--bg:#111317;--panel:#23262F;--fg:#F3F4F6;--muted:#B3B8C6;--line:#343946;--accent:#4CA6FF;--accent-soft:#002952;--warm:#FA803D;--warm-soft:#343946;--on-warm:#111317;--ink:#B3D8FF}
+h1,.file h2{color:var(--ink)}
+.chip.Mike,.btn.mike{color:var(--on-warm)!important}
+/* Ryan 2026-11-30: the headline box has a thin black outline and is the exact same size for every builder */
+.hl{border:1px solid var(--fg);height:140px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.hl small{margin-top:auto}
+@media (max-width:760px){.hl{height:206px}}
+.blt{margin:2px 0 0;padding-left:18px}.blt li{margin:1px 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
 .tally{font:600 15px var(--f-head)}.tally small{font:400 12px var(--f-body)}
 .chip{font:600 11px var(--f-body);border-radius:10px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--fg);white-space:nowrap}
@@ -539,10 +549,10 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 168px 60px 98px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 168px 60px 78px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
-.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
+.item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
 .thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:760px){.trow{grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1.1fr) 62px 34px;gap:5px}.trow .mk{display:none}.trow .st,.trow .ct{white-space:normal}.bandbtn>span:first-child{white-space:normal}}
@@ -596,7 +606,7 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.owner?` · HubSpot owner: ${e(r.owner)}`:""}</div>
 <div><span class="grp">${e(r.group_label)}</span>${r.kept?`<span class="grp k">Already ${e(r.kept)}'s</span>`:""}</div>
-<div class="hl"><div>${e(r.h1)}</div><div>${e(r.h2)}</div><small>Ask about: ${e(r.ask)}</small></div>
+<div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
 ${r.chart||""}
 <div class="pick"><button class="btn${p==="Ben"?" on":""}" data-w="Ben">Ben takes it (B)</button><button class="btn mike${p==="Mike"?" on":""}" data-w="Mike">Mike takes it (M)</button><button class="btn ghost${p==="Pass"?" on":""}" data-w="Pass">Pass (P)</button></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
@@ -607,7 +617,11 @@ ${r.chart||""}
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div>
 <div class="acts">${r.hs?`<a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:`<span class="tcnote">No HubSpot record linked.</span>`}</div>`}
-function draw(){open[D[cur].band]=true;bar();list();file();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+// Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
+function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
+const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;
+const tag=el.tagName==="P"?"div":null;el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
+function draw(){open[D[cur].band]=true;bar();list();file();bul();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{P[k]=w;if(cur<D.length-1)cur++}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});
