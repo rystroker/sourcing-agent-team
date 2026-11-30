@@ -1,3 +1,5 @@
 kind,key,choice,p_choice,jev_confidence,gated,mode,act,threshold,cached,dry_run,model,input_tokens,agent,evidence
 hubspot_match,S-37097-00097|Windstone Crossing Inc|28698614529,unsure,0.42,0.13,escalate,live,False,0.8,True,False,jev-1.14.0,535,builder-prioritization,Jev jev-1.14.0: unsure at p=0.42 (threshold 0.8)
 hubspot_match,S-37179-00034|Victory Builders of America|26963481626,no_match,0.72,0.58,escalate,live,False,0.8,True,False,jev-1.14.0,551,builder-prioritization,Jev jev-1.14.0: no_match at p=0.72 (threshold 0.8)
+hubspot_match,S-37097-00097|Windstone Crossing Inc|28698614529,unsure,0.42,0.13,escalate,live,False,0.8,True,False,jev-1.14.0,535,builder-prioritization,Jev jev-1.14.0: unsure at p=0.42 (threshold 0.8)
+hubspot_match,S-37179-00034|Victory Builders of America|26963481626,no_match,0.72,0.58,escalate,live,False,0.8,True,False,jev-1.14.0,551,builder-prioritization,Jev jev-1.14.0: no_match at p=0.72 (threshold 0.8)
