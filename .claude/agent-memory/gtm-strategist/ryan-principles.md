@@ -964,3 +964,8 @@ Said: "Ron does not make the call on who to assign these to.  We need a framewor
 Prompted by: Ron's Monday list (Ron's sub-thread), which asked Ron to change the owner of City Choice Homes and Ravenna Homes to Ben.
 Then: "c" (the rule fills the slot, the rep may swap).
 Became: the owner change is off Ron's list. No person allocates: an open Rough slot is filled the next morning by the next ranked builder that passes the gates, to the rep with logged history, else the rep with the open slot; the rep may swap it for any of the next five undealt builders, each swap logged. The HubSpot owner is not changed to allocate. `rules/prioritization.json` `rough_fill` (v2026-11-30.2); supersedes "only the GTM Strategist approves an allocation". Follow-up 2026-12-28: submission rate on swapped vs dealt builders. Not yet in code.
+
+## 2026-11-30 · Rep feedback confirms our data; it is not HubSpot fields
+Said: "where did #2 come from?  we can get their \"current lender\" from Elementix, no?   these don't need to be fields, they just need to be confirmed so that we can validate their data.  keep that feedback in Hubspot doesn't seem to be appropriate as it's static intel."
+Prompted by: job 2 on Ron's Monday list (five HubSpot company fields: Project stage, Current lender, Homes planned next 12 months, Call outcome, Callback date), which came from the call-note version he approved on 2026-11-28 (`evals/rep-feedback-questions.md`).
+Became: the five fields are off Ron's list. We bring the intel (lender from Elementix recorded loans, stage from Keenan's sheet); the rep confirms or corrects it, and the answer validates our data. Supersedes the 2026-11-28 "five HubSpot company fields (Ron creates them)". Where the confirmation is kept: pending Ryan's choice.
