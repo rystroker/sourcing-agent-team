@@ -347,11 +347,11 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .btn.on{outline:3px solid var(--fg);outline-offset:2px}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
-<div class="top"><h1>Rough allocation · Monday 2026-11-30</h1><p>One builder at a time, in ranked order. Decide together: Ben, Mike or pass. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="top"><h1>Rough allocation · Monday 2026-11-30</h1><p>One builder at a time, in ranked order. Decide together: Ben, Mike or pass. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
 <section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
-<p><small>When you're done, copy the picks and paste them to the GTM Strategist. Both call sheets are rebuilt from them, and the owner changes go to Ron.</small></p>
+<p><small>Ryan sends the picks on. Both call sheets are rebuilt from the picks, so they will change from what you saw before, and the owner changes go to Ron.</small></p>
 <textarea id="out" readonly aria-label="Picks to copy"></textarea></section>
 <script>
 const D=__DATA__, KEPT=__KEPT__, CAP=15;
@@ -419,7 +419,11 @@ def main():
             if c["owner_blank"]:
                 c["was"] = w0 = name.split()[0]
                 def they(t):  # the board is read by everyone, so "you" becomes the rep's name
-                    t = re.sub(r"\bYour\b|\byour\b", w0 + "'s", t or "")
+                    t = t or ""
+                    for a_, b_ in (("before you call", "before calling"), ("tell him you owe him", "tell him we owe him"),
+                                   ("before you pitch", "before pitching"), ("not you: settle who calls", "not the rep who has this builder: settle who calls")):
+                        t = t.replace(a_, b_)
+                    t = re.sub(r"\bYour\b|\byour\b", w0 + "'s", t)
                     return re.sub(r"\bYou\b|\byou\b", w0, t)
                 c["note"] = they(c["note"]); c["heads"] = they(c["heads"])
                 for k in ("spoke", "attempt"):
