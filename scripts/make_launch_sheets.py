@@ -93,6 +93,15 @@ def mon(d):
 def headline(x, area):
     """Ryan, 2026-11-29: the one sentence that is everything for the rep. Says only what the record proves."""
     lots, where = x.get("lots"), (area.get("area") or (x.get("market") or "").split("/")[-1].strip())
+    # UX Lead gate: an area that only repeats the project name tells the rep nothing; keep the town
+    norm = lambda t: re.sub(r"[^a-z]", "", t.lower().replace("the ", ""))
+    parts = [p.strip() for p in where.split(",")]
+    if len(parts) > 1 and norm(parts[0]) and (norm(parts[0]) in norm(x.get("project") or "") or norm(x.get("project") or "") in norm(parts[0])):
+        where = ", ".join(parts[1:])
+    if where.startswith("near downtown "):
+        where = where[len("near downtown "):]
+    # Wesley Chapel is a town as well as part of the project's name: keep it
+    where = {"The Bluffs At Wesley Chapel": "Wesley Chapel"}.get(x.get("project"), where)
     plan = (x.get("type") or "").strip() == "plan filed"
     d = mon(x.get("filed"))
     if plan:
@@ -166,9 +175,11 @@ def build(rep_key, rep_name, fname, fund, unverified, areas):
         note = re.sub(r"\s*\((?:HubSpot |emails? |meeting )[^)]*\)", "", note or "")
         note = re.sub(r"HubSpot (?:note|email|meeting|call|deal|contact) \d+\s*", "", note).strip()
         def you(t, first=rep_name.split()[0]):
-            t = re.sub(rf"\b{first} Conte\b|\b{first} Lipman\b|\bMichael Lipman\b", first, t or "")
+            full = {"Ben": r"\bBen Conte\b", "Mike": r"\bMike Lipman\b|\bMichael Lipman\b"}[first]
+            t = re.sub(full, first, t or "")
             t = re.sub(rf"^{first}\b(?! Stout)", "You", t)
-            return re.sub(rf"\b{first}\b(?! Stout)", "you", t)
+            t = re.sub(rf"\b{first}\b(?! Stout)", "you", t)
+            return re.sub(r"\b([Yy])ou's\b", r"\1our", t)
         if spoke:
             spoke["gist"] = you(spoke["gist"])
         att = last_attempt(x)
