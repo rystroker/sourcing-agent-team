@@ -302,11 +302,11 @@ def time_chart(x, area):
     elif TODAY <= close:
         p = pill(f"In the window · {(close - TODAY).days} days left", True)
     else:
-        p = pill(f"{_span((TODAY - close).days).capitalize()} past the window", False)
+        p = pill("In the window · " + ("permits not on record for this county" if no_data else "no permit on record yet"), True) if (TODAY - d).days <= 365 else pill(f"{_span((TODAY - close).days).capitalize()} past the window", False)
     win = f"Call window · {_fmt(opens)} to {_fmt(close)}"
     sub = (area.get("substage") or "").strip()
     if plan and sub in ("Site work permitted", "Bonding / platting lots"):
-        return (pill("Between windows · plan approved, plat next", False) +
+        return (pill("In the window · construction loan next", True) +
                 '<p class="tccap"><b>Why now:</b> after the plat, construction financing typically arrives with the first permits.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding or platting of the lots"}, so the plan is approved; '
                 'an AD&amp;C loan typically closes at approval. '
@@ -315,7 +315,7 @@ def time_chart(x, area):
                    else "The next call window opens when the plat is recorded.</p>"))
     if plan:
         if TODAY > close:
-            p = pill(f"In the window · still in review, {_span((TODAY - close).days)} past typical approval", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
+            p = pill("In the window · plan in review", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
         svg = _bar(d, end, [(d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical approval date", "Past")])
         return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval and is negotiated before it.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. Typical approval: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before typical approval. Time from approval to plat is not measured.</p>')
@@ -705,7 +705,7 @@ def main():
         ar["area"] = ar.get("area") or (r["county"].strip() + " County")
         h1, h2, ask = headline(x, ar)
         g = GNUM[row["group"]]
-        band = g if g < 5 else (5 if row["verdict"].startswith("no date") else 6)
+        band = (1 if g in (1, 2, 4) else g) if g < 5 else (5 if row["verdict"].startswith("no date") else 6)
         hub = HUB.get(b) or {}
         rc = rich.get(b)
         if rc:
