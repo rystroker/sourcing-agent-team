@@ -317,7 +317,7 @@ def time_chart(x, area):
         bend = max(TODAY + _dt.timedelta(days=150), d + _dt.timedelta(days=240))
         bsvg = _bar(bstart, bend, mark=(d, f"Plan filed {_fmt(d)} (county record)"),
                     zones=[(bstart, d, "not", "Before", "Before"), (d, TODAY - _dt.timedelta(days=1), "not", "Plan approved (date not on record)", "Approved"),
-                           (TODAY - _dt.timedelta(days=1), bend, "arrow", "Call window · construction loan next", "Call window")])
+                           (TODAY - _dt.timedelta(days=1), bend, "arrow", "Window open now (approval date not on record)", "Open now")])
         return (pill("In the window · construction loan next", True) + bsvg +
                 '<p class="tccap"><b>Why now:</b> after the plat, construction financing typically arrives with the first permits.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding or platting of the lots"}, so the plan is approved; '
@@ -757,13 +757,28 @@ def main():
                 return None
         _lots, _hp, _hs = _n(x.get("lots")), _n(ar.get("homes_permitted")), _n(ar.get("homes_sold"))
         _sub = (ar.get("substage") or "").strip()
+        # Ryan 2026-11-30: the stage column is the stage and its date, nothing else ("Permits are a different stage";
+        # "if Plan is approved you need to show the date or "no date""). Permit detail stays in the detail panel.
+        def _md(v):
+            try:
+                d = _dt.date.fromisoformat(str(v).strip())
+                return d.strftime("%b '%y")
+            except ValueError:
+                return "no date"
+        _sort_sub = 3
         if x["type"] == "plan filed":
-            _stage = {"Plans in review": "Plan in review", "Site work permitted": "Plan approved, site work", "Bonding / platting lots": "Plan approved, platting"}.get(_sub, "Plan filed")
+            if _sub == "Plans in review":
+                _stage, _sort_sub = f"Plan in review · {_md(x['filed'])}", 2
+            else:  # approved (site work or bonding): the approval date is not on the sheet, only the filing date
+                _stage, _sort_sub = "Plan approved · no date", 1
         elif (x.get("stage") or "").strip() == "Building homes":
-            _stage = f"Building · {max(_hp or 0, _hs or 0)} permitted/sold"
+            _stage = f"Building · {max(_hp or 0, _hs or 0)} of {_lots} lots" if _lots else f"Building · {max(_hp or 0, _hs or 0)} lots"
         else:
-            _stage = "Platted · 0 permits found" if ar.get("county") not in NO_PERMIT_DATA else "Platted · permits n/a"
-        card.update({"lots": _lots if _lots is not None else "", "stage_short": _stage})
+            _stage = f"Platted · {_md(x['filed'])}"
+            _v = row["verdict"]
+            _past = re.match(r"(\d+) days past", _v)
+            _sort_sub = 0 if (_v.startswith("in the window") or (_past and int(_past.group(1)) <= 60)) else 3
+        card.update({"lots": _lots if _lots is not None else "", "stage_short": _stage, "_sub": _sort_sub if band == 1 else 0})
         card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),
                      "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
                      "contact_tag": ("phone" if any(c.get("phone") for c in card["contacts"]) else "email only" if any(c.get("email") for c in card["contacts"])
@@ -801,7 +816,7 @@ def main():
         extra7.append({
             "builder": name, "sheet_builder": name, "band": 5, "group_label": BANDS[5] + " · out of scope", "verdict": "out of scope: " + why, "oos": True,
             "project": "no project on Keenan's project list", "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
-            "lots": int(nl), "stage_short": "avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots") + " a project",
+            "lots": int(nl), "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
             "h1": f"Out of scope: {why}.",
             "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lots since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
             "ask": "what they are building now and how big", "chart": '<p class="tcnote">No project on Keenan\'s project list (it lists 10 to 75 lots only), so there is no time chart.</p>',
@@ -810,7 +825,9 @@ def main():
             "contact_tag": "not matched", "_sort": (-(int(ly) if ly else 0), -nl)})
     extra7.sort(key=lambda c: c.pop("_sort"))
     board += extra7
-    board.sort(key=lambda c: c["band"])  # stable: window order kept inside each band
+    # Ryan 2026-11-30: order "In the window" by how soon the construction loan is needed: fresh plats (in the window or
+    # up to 60 days past it), then approved plans (plat next), then plans in review, then older plats. Stable inside each.
+    board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
     with open(os.path.join(OUT, "allocation.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
