@@ -340,7 +340,7 @@ list();file();
 """
 
 
-DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call Sheet</title>", "<title>Rough Allocation Board</title>") + r"""<style>
+DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call Sheet</title>", "<title>The Rough Allocation Board</title>") + r"""<style>
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
 .tally{font:600 15px var(--f-head)}.tally small{font:400 12px var(--f-body)}
 .chip{font:600 11px var(--f-body);border-radius:10px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--fg);white-space:nowrap}
@@ -350,7 +350,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .btn.on{outline:3px solid var(--fg);outline-offset:2px}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
-<div class="top"><h1>Rough allocation · Monday 2026-11-30</h1><p>One builder at a time, in ranked order. Decide together: Ben, Mike or pass. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>One builder at a time, in ranked order. Decide together: Ben, Mike or pass. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
 <section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
@@ -416,7 +416,7 @@ def main():
     for key, name, fname in REPS:
         cards, left = build(key, name, fname, fund, unverified, areas)
         w = sum(c["bucket"] == "Warm" for c in cards)
-        print(f"{name}: {len(cards)} builders ({w} warm, {len(cards) - w} Rough); left out {len(left)}: " +
+        print(f"{name}: {len(cards)} builders ({w} warm, {len(cards) - w} in The Rough); left out {len(left)}: " +
               "; ".join(f"{b} ({why})" for b, why in left))
         for c in cards:
             if c["owner_blank"]:
