@@ -1188,3 +1188,8 @@ Became: the call window for a platted, not-yet-building project is read from the
 Said: "step back - we need to create a plan for all of this.  you are making a 1-off decision.  we need to create a plan that allows us to stand up a process while we build specific modules and/or dashboard that we can hand of to the reps."; then, asked how to improve it as a systems thinker, "rewrite the plan around the five, one home per fact first"
 Prompted by: the thread proposing a Loop status view for Ben as a stand-alone decision; then its five improvements (start from the constraint, close two feedback loops, a plan that steers itself, one home per fact, plan for delay and failure).
 Became: one plan for every thread, `PLAN.md` (draft for Ryan): a process the reps run today with what exists, and modules that replace manual steps one at a time, each handed over only after the same test. One home per fact and one owner per decision comes first; then the constraint, the two feedback loops, the weekly flow read and the fallbacks.
+
+## 2026-12-01 · The plan is approved; the Agent Architecture thread hands off to v1.2
+Said: "yes, approve the plan and prepare for handoff to a new thread.  I'll start a new thread called Agent Architecture v1.2"
+Prompted by: `PLAN.md`, rewritten around the five improvements with one home per fact first.
+Became: `PLAN.md` is approved as the single plan every thread works from. The Agent Architecture thread's state, open work, open decisions and lessons are in `HANDOFF-agent-architecture.md` for the new thread.

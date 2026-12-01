@@ -1,8 +1,10 @@
-# The plan (draft for Ryan, 2026-12-01)
+# The plan (approved by Ryan, 2026-12-01)
 
 One plan for every thread. Ryan, 2026-12-01: "we need to create a plan that allows us to stand up a process while we build
 specific modules and/or dashboard that we can hand of to the reps"; then "rewrite the plan around the five, one home per fact first".
-Status: draft. Nothing here changes a rule; where it proposes one, it says so and waits for Ryan.
+Status: approved 2026-12-01 ("yes, approve the plan"). It is the single plan every thread works from. Nothing here changes a
+rule; where it proposes one, it says so and waits for Ryan. Changes to this file are made by the Agent Architecture
+thread, with Ryan's yes, and dated at the bottom.
 
 ## Summary
 
@@ -105,3 +107,6 @@ Without these, a low share of builders becoming Project submissions cannot be tr
 - **The target.** A Rough of 15 gives about 21 new builders a month per rep, about 1.4 Project submissions at 6.7 per 100 (cold-builder rate; no data yet for picked, timely builders). The approved target is 10 a month per rep. Ryan has since said the list is finite and pull-through is what matters. Which number is the goal?
 - **Infill and plan-approved builders.** Four builders are in a window only through a second project the board does not show. Should the board show a builder under its most timely project?
 - **Who owns** the Loop status view and the submission facts.
+
+## Change log
+- 2026-12-01: written and approved (Ryan: "yes, approve the plan and prepare for handoff to a new thread").

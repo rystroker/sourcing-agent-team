@@ -6,6 +6,10 @@ source `runs/2026-11-28/spec-v10.1.md`; v10 is Doc `1NIbIYVlqWgRFZioWew6pUhs4iUa
 should." The doc is the spec; when this file and the doc disagree, raise it with Ryan and update whichever is
 behind. Each new version is a new dated doc with a change log entry.
 
+**The plan (since 2026-12-01).** `PLAN.md` is the single plan every thread works from, approved by Ryan: a process the reps run
+today, modules built behind it, one home per fact and one owner per decision. Read it before starting work, and read the newest
+entries in `ryan-principles.md` before changing `main`.
+
 **Where the team runs (since 2026-11-28).** This folder is the private GitHub repo
 `rystroker/sourcing-agent-team`. The daily Strategist run happens in the cloud, weekdays
 6:02 am Eastern, from what is on GitHub (routine `trig_013sR4uCnLvy3KttHrSdJ53f`), and pushes
