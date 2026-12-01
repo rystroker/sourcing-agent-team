@@ -1,0 +1,19 @@
+{
+ "checked_at": "2026-12-01T11:03:18",
+ "rules": "rules/decisions.json",
+ "modes": {
+  "hubspot_match": "live",
+  "loan_screen": "live",
+  "contact_role": "shadow",
+  "source_independence": "shadow",
+  "hook_choice": "shadow",
+  "refute": "shadow"
+ },
+ "ok": true,
+ "model": "jev-1.14.0",
+ "noul": 0.34,
+ "usage": {
+  "input_tokens": 274,
+  "output_tokens": 20
+ }
+}
