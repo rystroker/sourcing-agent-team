@@ -22,3 +22,10 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - Pre-window sets (B2, B3, B5) are identical while WSTART is unchanged: re-query with `GROUP BY ... LIMIT 1` to read the footer total, compare to the old footer, and copy the old files. Ben's B2/B5 need V2/V5 re-run for the current candidate ids.
 - Engagement raw: only add a new RW/MW chunk (last run date to run date+1); EM.csv for the current month via `LIMIT 1` footer totals.
 - `callback_date` / `call_outcome` do not exist on COMPANY (HubSpot suggests `latest_call_outcome`, `hs_last_logged_call_date`): CB1 saved as `# error`.
+
+## Added 2026-12-01 (no-subagent run, 20 turns)
+- Fast path when WSTART is unchanged: `cp -r` yesterday's scoreboard-raw, then re-pull only rows from the last pulled day (the previous pull ran in the morning, so its last day was incomplete): E1/E2/M1/C1 by day, K1, B1, G2/G2d, D1/D2/D7 monthly, D3/D8 from the first of last month, G1, X1-X7.
+- Empty ARM-* files must still carry a header line (Company [hs_object_id], Activity date ..., Call outcome ...) or the builder marks the pull incomplete.
+- Ben's new-builder candidates need V2/V5 re-run for every window company absent from the pre-window sets (34 ids on 2026-12-01; all empty).
+- `cadence_arm` company property still does not exist (HubSpot error); IN filter on COMPANY.hs_object_id works for EMAIL, CALL (positive control Sandcastle Homes).
+- Cadence section showed "0 builders touched in the window" while B1 shows 2 new builders for Ben on 11-30: unexplained, check the builder's cadence_rows logic.

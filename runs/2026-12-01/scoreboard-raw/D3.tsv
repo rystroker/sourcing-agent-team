@@ -1,23 +1,7 @@
-# query: SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1322133851, hs_v2_date_entered_1158225588, COMPANY.name, COMPANY.lifecyclestage FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-10-01'
-# footer: Showing 20 of 20 total results.
+# query: SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1322133851, hs_v2_date_entered_1158225588, COMPANY.name, COMPANY.lifecyclestage FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-11-01'
+# footer: Showing 4 of 4 total results.
 Deal Name	Deal Stage	Company name	Deal	Deal owner	Lifecycle Stage	New Submission entered	Capital Review entered
-Cotter_GainesvilleTownship_ATL	HOLD (1387982883)	Cotter Properties and Development, LLC	61644637469	Ben Conte (404745642)	3 - Working (1191618385)	Unassigned	2026-10-05
 Banner/CenterPark_Langtree_CLT	Capital Review (1322133851)	Banner Residential	67504490333	Ben Conte (404745642)	Recycle (1395504544)	2026-11-05	2026-11-23
-BlueHeel_EnderlyPark_CLT	Lost/Dead (1158225664)	Blue Heel Development	65717904151	Michael Lipman (81820750)	Recycle (1395504544)	2026-10-06	2026-10-13
-Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	Edgehill Real Estate Capital	65162429248	Michael Lipman (81820750)	Recycle (1395504544)	2026-09-22	2026-10-07
-Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	LeoTerra Development	65162429248	Michael Lipman (81820750)	Recycle (1395504544)	2026-09-22	2026-10-07
 ModaHomes_ConservancyGilbert_CHI	Lost/Dead (1158225664)	Moda Homes	67307277183	Michael Lipman (81820750)	Recycle (1395504544)	2026-11-01	2026-11-01
-RDZ Holdings LLC_The Estates at Wheatley_HOU	Lost/Dead (1158225664)	RDZ Holdings LLC	65428788586	Christopher Hubler (488628763)	Recycle (1395504544)	2026-10-01	2026-10-05
-Alpa_6249PipingRock_HOU	Lost/Dead (1158225664)	Alpa Investments	65571970954	Christopher Hubler (488628763)	6 - Customer (customer)	2026-09-30	2026-10-05
-Cotter_GainesvilleTownship_ATL	HOLD (1387982883)	Anchor Loans	61644637469	Ben Conte (404745642)	6 - Customer (customer)	Unassigned	2026-10-05
-Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	Anchor Loans	65162429248	Michael Lipman (81820750)	6 - Customer (customer)	2026-09-22	2026-10-07
-NewPeak_1203WildGinger_JAC	Clear to Close (1319909426)	Center Street Lending	66467765297	Ben Conte (404745642)	6 - Customer (customer)	2026-10-21	2026-10-26
-NewPeakConstruction_BirchBerryDr_JAC	Funded - Closed (1158225593)	Center Street Lending	65428755021	Ben Conte (404745642)	6 - Customer (customer)	2026-09-30	2026-10-05
-ItaniDevelopment_2707GrimesSt_CLT	Clear to Close (1319909426)	i Fund Cities	66766206293	Ben Conte (404745642)	6 - Customer (customer)	2026-10-26	2026-10-26
-ItaniDevelopment_2711GrimesSt_CLT	Clear to Close (1319909426)	i Fund Cities	66778073669	Ben Conte (404745642)	6 - Customer (customer)	2026-10-26	2026-10-26
-ItaniDevelopment_2707GrimesSt_CLT	Clear to Close (1319909426)	Itani Development	66766206293	Ben Conte (404745642)	6 - Customer (customer)	2026-10-26	2026-10-26
-ItaniDevelopment_2711GrimesSt_CLT	Clear to Close (1319909426)	Itani Development	66778073669	Ben Conte (404745642)	6 - Customer (customer)	2026-10-26	2026-10-26
-NewPeak_1203WildGinger_JAC	Clear to Close (1319909426)	New Peak Construction	66467765297	Ben Conte (404745642)	6 - Customer (customer)	2026-10-21	2026-10-26
-NewPeakConstruction_BirchBerryDr_JAC	Funded - Closed (1158225593)	New Peak Construction	65428755021	Ben Conte (404745642)	6 - Customer (customer)	2026-09-30	2026-10-05
 WickendenPartners_Facility_CLT	HOLD (1387982883)	Wickenden Partners	67307161436	Michael Lipman (81820750)	6 - Customer (customer)	2026-11-01	2026-11-01
 Banner/CenterPark_Langtree_CLT	Capital Review (1322133851)	Center Park Homes	67504490333	Ben Conte (404745642)	5 - Pipeline (opportunity)	2026-11-05	2026-11-23
