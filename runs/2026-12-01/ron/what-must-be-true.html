@@ -67,19 +67,27 @@ td:nth-child(2){font-weight:600}
     <section class="full">
       <h2>Bottom line</h2>
       <ul>
-        <li><b>1. Reach:</b> done for 17 of the 19 builders on Ben's and Mike's lists. Our system now finds contacts and adds them to HubSpot itself.</li>
+        <li><b>1. Reach:</b> every builder queued for The Rough has a named decision maker in HubSpot before its slot opens. Live project first, then the loan check, then the contact.</li>
         <li><b>2. Loop:</b> each rep runs the six-attempt Loop out of HubSpot, with nothing pasted in by hand. This is now Ron's main job.</li>
       </ul>
     </section>
 
     <section class="full">
-      <h2><span class="jobn">1</span>Every builder on a rep's list can be reached<span class="status">Done for 17 of 19</span></h2>
+      <h2><span class="jobn">1</span>Every builder queued for The Rough can be reached</h2>
       <ul>
-        <li>Each builder has a named decision maker in HubSpot with a direct phone or an email. A company main line alone does not count.</li>
-        <li>Since 2026-12-01 our system does this itself: it looks up the decision maker in Elementix, checks HubSpot for a duplicate, and creates the company and contact (Ryan, 2026-12-01).</li>
-        <li>Ron no longer needs to find contacts. Each morning, new builders on a rep's list are looked up and added the same way.</li>
+        <li>When a rep's Rough has an open slot, the next builder in the queue has a named decision maker in HubSpot with a direct phone or an email. A company main line alone does not count.</li>
+        <li>Most important: the builders queued next for The Rough. Second: the 2 builders already on a rep's list without a contact (below).</li>
       </ul>
-      <h3>Still missing (2 of the 19 on Ben's and Mike's lists)</h3>
+      <h3>The order of work for each builder (Ryan, 2026-12-01)</h3>
+      <ol style="margin:0;padding-left:20px;display:grid;gap:4px">
+        <li><b>Live project.</b> The builder has a project in its call window, or is building lot by lot with under half the lots started (the master ranking).</li>
+        <li><b>Loan check.</b> Only on that live project. Open construction loans on three quarters or more of its lots take the builder off.</li>
+        <li><b>Contact.</b> Only if there is no such loan: look up the decision maker in Elementix.</li>
+        <li><b>HubSpot.</b> Check for a duplicate, then create the company and contact.</li>
+        <li><b>Queued.</b> The builder waits for the next open Rough slot.</li>
+      </ol>
+      <p class="note">Our system runs steps 1 to 4 and adds records to HubSpot itself (Ryan, 2026-12-01). Ron covers the builders it cannot find. Ryan will walk Ron and Keenan through the ranking.</p>
+      <h3>Already on a rep's list, still missing a contact</h3>
       <div class="tbl"><table class="t">
         <thead><tr><th>Rep</th><th>Builder</th><th>Decision maker</th><th>In HubSpot</th></tr></thead>
         <tbody>
@@ -87,7 +95,7 @@ td:nth-child(2){font-weight:600}
 <tr><td data-l="Rep">Mike</td><td data-l="Builder">Rock Service Station</td><td data-l="Decision maker">Not found</td><td data-l="In HubSpot">No record yet. The company behind the record is not confirmed.</td></tr>
         </tbody>
       </table></div>
-      <p class="note">The other 17 have a decision maker with a direct phone or email in HubSpot. The 23 builders on the earlier version of this page came from the 2026-11-29 ranking. Keenan's 30 Nov sheet and the allocation replaced that list. Build Raleigh was on both. HubSpot writes: <code>runs/2026-12-01/hubspot-writes.csv</code>.</p>
+      <p class="note">The other 17 builders on Ben's and Mike's lists have a decision maker in HubSpot. HubSpot writes: <code>runs/2026-12-01/hubspot-writes.csv</code>.</p>
     </section>
 
     <section class="full">
