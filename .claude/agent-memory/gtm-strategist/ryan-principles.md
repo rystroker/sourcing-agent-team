@@ -1193,3 +1193,7 @@ Became: one plan for every thread, `PLAN.md` (draft for Ryan): a process the rep
 Said: "yes, approve the plan and prepare for handoff to a new thread.  I'll start a new thread called Agent Architecture v1.2"
 Prompted by: `PLAN.md`, rewritten around the five improvements with one home per fact first.
 Became: `PLAN.md` is approved as the single plan every thread works from. The Agent Architecture thread's state, open work, open decisions and lessons are in `HANDOFF-agent-architecture.md` for the new thread.
+
+## 2026-12-01: HubSpot ownership is not a reason to pick a builder
+Ryan: "we don't care about builders who don't have live deals - ben covers hundreds of accounts.   these 6 are not speicial."
+Became: the allocation board no longer presets or counts "already Ben's / Mike's" builders; call sheets keep his email order, with no warm-first sort.

@@ -892,6 +892,10 @@ def main():
         _w = _c2.writer(fh); _w.writerow(["entity_on_sheet", "market", "lead_project", "lots", "stage", "was_group"])
         for c in unmapped:
             _w.writerow([c["sheet_builder"], c["market"], c["project"], c["lots"], c["stage_short"], c.get("verdict", "")])
+    # Ryan 2026-12-01: "we don't care about builders who don't have live deals - ben covers hundreds of accounts. these 6 are
+    # not speicial." HubSpot ownership no longer presets a pick or counts toward a rep's Rough on the board.
+    for c in board:
+        c["kept"] = ""
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
     with open(os.path.join(OUT, "allocation.html"), "w", encoding="utf-8") as fh:
