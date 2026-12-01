@@ -925,3 +925,8 @@ Became: Ron's asks cut to three. Parent company links join lenders, other live p
 Said: "you don't need my permission to send info to other sessions."
 Prompted by: an approval prompt on a message from the build thread to the GTM Strategist thread.
 Became: threads pass decisions and context to each other directly. Anything that reaches a person outside (email, invite, HubSpot write) still needs Ryan.
+
+## 2026-12-01 · Loop emails are default drafts the rep can adjust
+Said: "The openers can be used as default drafts, but we want the sale reps to be able to adjust them"
+Prompted by: the plan for a "Loop in HubSpot" guide (build spec for Ron, rep walkthrough Ron delivers).
+Became: the sequence loads our emails as default templates; reps edit any email before sending and can save their own default. Fixed lines stay fixed ($3Bn in Email 1 only, real comparables only, no rates). The sequence script must not overwrite a rep's own edits. Guide: runs/2026-12-01/loop-in-hubspot-guide.md.
