@@ -48,7 +48,8 @@ filing since the previous run), prepare as **drafts**:
   The rep picks one; write the approach for the top one's role (principal vs finance).
 - **Brief:** three parts: know them (who they are, what they last said, what we owe them), earn it (why now, what
   we can do, proof, the opener and the "If it's off" line), leave with it (the ask and what a Project submission still needs).
-- **Openers:** three opening lines for the builder's situation; the rep chooses.
+- **Openers:** two lines for the builder's situation, the approved hook and the neutral line; the rep chooses. No
+  question-form opener (Ryan, 2026-12-01: take it out of the briefs).
 
 ## Brief format (under 200 words, three parts, every fact sourced)
 
@@ -70,7 +71,8 @@ Why now:        <one sentence from the project: stage, when it was filed, lots> 
 What we can do: <a construction loan | an AD&C loan (land, development and construction in one)> for this stage
 Proof:          <left out until Ryan confirms the comparables matching rule; then a real comparable deal from the script>
 How they fund:  <the loan intel line: lender, kind of loan, or "not checked">  [Elementix / HubSpot]
-Opener:         <the approved hook line; its question form when a fact it names is shaky; the neutral line>
+Opener (hook):    <the approved hook line the hooks script chose>
+Opener (neutral): <the neutral line>
 If it's off:    <the most likely miss for this builder, as a fact for the rep to know; no scripted reply>
 
 LEAVE WITH IT
@@ -87,7 +89,8 @@ Log:            call outcome, and the correction if a fact was wrong
   negotiated before that. Single-family only. Do not sort a builder's need into "development only" or "AD&C" in advance: nobody can tell
   before the call, and the rep finds out (Ryan, 2026-12-01). A land developer who is not a builder seeks a land loan
   only; that is not our primary focus. Never offer equity or anything commercial.
-- **Opener:** the approved hook, or the neutral line when the hooks script says so. The question form is a parked
+- **Opener:** two lines only, labelled "Opener (hook)" and "Opener (neutral)". Never print an "Opener (ask)" line
+  (Ryan, 2026-12-01; `scripts/check_run.py` fails a brief that has one). The question form is a parked
   draft (Ryan, 2026-11-29) and is not used.
 - **Still needed** is what turns a good call into a Project submission. Take it from what is not on record for this
   builder (`runs/2026-11-28/rep-dashboard/submission-facts.md` lists what a submission needs).

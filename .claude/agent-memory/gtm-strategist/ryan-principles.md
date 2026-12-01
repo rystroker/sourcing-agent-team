@@ -1154,3 +1154,8 @@ Became: the fix is on `main`. The automatic refill takes only a screened builder
 Said: "yes, build the checks"
 Prompted by: the phase 2 contract table: what each Worker hands back and the code check that proves it (Call List, Scoreboard, briefs, the Rough, Ron's list, the note and dashboard); a failed check means one more run, then the output is held back and the failure leads Ryan's note.
 Became: `scripts/check_run.py` checks every Worker's output from a morning run by code and proves by a self-test that each check can fail. Built on branch `claude/agent-architecture`; not yet wired into the morning run.
+
+## 2026-12-01 · Take the question-form opener out of the briefs
+Said: "1"
+Prompted by: the new Worker checks found all 8 briefs of 2026-12-01 carrying an "Opener (ask)" line ("I saw a plat for ... with your name on it. Is that one yours?"), wording Ryan parked on 2026-11-29 and never approved. Asked: "1 take it out of the briefs (recommended): briefs carry the approved hook and the neutral line only, from tomorrow; 2 approve it."
+Became: a brief carries two openers only, the approved hook and the neutral line. The question-form opener stays a parked draft and is never printed; `scripts/check_run.py` fails a brief that has one.

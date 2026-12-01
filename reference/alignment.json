@@ -122,6 +122,10 @@
       "pattern": "[Ss]lots grow by 5 when earned|and grows by 5 when earned|grows by 5 when earned\\)|growing by 5 when earned",
       "allow_if": "retired",
       "why": "The Rough does not grow (Ryan, 2026-12-01)"
+    },
+    {
+      "pattern": "its question form when a fact it names is shaky|three opening lines for the builder",
+      "why": "No question-form opener in a brief (Ryan, 2026-12-01)"
     }
   ],
   "rules_must_match": [
