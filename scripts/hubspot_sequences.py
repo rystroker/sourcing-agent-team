@@ -21,7 +21,7 @@ contacts.json (optional): {"<company_id>": {"contact_id": "...", "firstname": ".
   one primary contact per builder (from the skip tracer / Ron's load). A builder with no
   contact is listed as blocked, never enrolled.
 messages json (read back from the dashboard, README rep-dashboard):
-  {"rep","ownerId","texts":{"e1a","e1b","e2","e3","vm"},"savedAt","rev"}; each text is a body string
+  {"rep","ownerId","texts":{"e1a","e1b","e2a","e2b","e3","vm"} (an older single "e2" fills both 2A and 2B),"savedAt","rev"}; each text is a body string
   or {"subject","body"}. Missing messages fall back to the approved defaults below.
 
 EVERY endpoint and body field below is UNVERIFIED: confirm against developers.hubspot.com
@@ -64,14 +64,24 @@ DEFAULTS = {
         "Avenue One has originated over $3Bn of assets. We connect regional and local homebuilders directly with the institutional "
         "capital behind the lenders you know.\n\nWorth a quick call to compare notes on how you're funding the roads, utilities and homes?\n\n"
         "Thanks,\n{{sender.firstname}}")},
-    "e2": {"subject": "A note on {{company.project_name}}", "body": (
-        "Hi {{contact.firstname}},\n\nI called again this week about {{company.project_name}}. With the {{company.filing_to_mention}}, "
-        "I imagine the next few months are busy.\n\nIf it would help to talk through how the financing could come together, I'm glad to "
-        "make that easy. Who on your side usually handles that conversation?\n\nThanks,\n{{sender.firstname}}")},
-    "e3": {"subject": "Leaving the door open on {{company.project_name}}", "body": (
-        "Hi {{contact.firstname}},\n\nI've reached out a few times about {{company.project_name}} and don't want to crowd your inbox, "
-        "so this is my last note for now.\n\nIf financing for it ever comes up, I'd be glad to help. And if there's a better time, or a "
-        "better person to talk to, just tell me and I'll work around you.\n\nAll the best with it,\n{{sender.firstname}}")},
+    # Emails 2 and 3: the 2026-11-30 add-value rewrite (Ryan, 2026-12-01: "B. Part of the sequence is calling, so the Rep
+    # needs to have a dashboard that tells them that."; runs/2026-11-30/loop-emails/emails-2-3-draft.md). In 2A the
+    # "one facility can sit across the lots" idea is HELD until Ryan confirms we offer it; the rep supplies the idea.
+    "e2a": {"subject": "One idea for {{company.project_name}}", "body": (
+        "Hi {{contact.firstname}},\n\nNo reply needed. One idea as you plan the next starts at {{company.project_name}}:\n\n"
+        "[Rep: one useful idea about funding their next starts, true of Avenue One. Nothing real? Delete this email.]\n\n"
+        "[Rep: one line on a real Avenue One deal set up this way. No real match? Delete this line.]\n\n"
+        "{{sender.firstname}}")},
+    "e2b": {"subject": "One idea for {{company.project_name}}", "body": (
+        "Hi {{contact.firstname}},\n\nNo reply needed. One idea as you plan {{company.project_name}}:\n\n"
+        "Land, development and construction can sit in one loan instead of three. Builders often sort that out before the plan "
+        "is approved, not after.\n\n"
+        "[Rep: one line on a real Avenue One deal set up this way. No real match? Delete this line.]\n\n"
+        "{{sender.firstname}}")},
+    "e3": {"subject": "{{company.project_name}}: now or later?", "body": (
+        "Hi {{contact.firstname}},\n\nIs a conversation about funding {{company.project_name}} worth having now, later "
+        "(say [Rep: month]), or not at all?\n\nOne word is plenty. Either way this is my last note for now, and the door is open "
+        "whenever it's useful.\n\nAll the best with it,\n{{sender.firstname}}")},
     "vm": {"subject": "", "body": (
         "Hi {{contact.firstname}}, it's {{sender.firstname}} from Avenue One, calling about {{company.project_name}}. "
         "I'll send a short note so you can reply whenever suits you. Thanks.")},
@@ -79,7 +89,8 @@ DEFAULTS = {
 REQUIRED_TOKENS = {  # message -> tokens that must appear in subject+body
     "e1a": ["{{contact.firstname}}", "{{company.project_name}}", "{{company.filing_to_mention}}", "{{sender.firstname}}"],
     "e1b": ["{{contact.firstname}}", "{{company.project_name}}", "{{sender.firstname}}"],
-    "e2": ["{{contact.firstname}}", "{{company.project_name}}", "{{company.filing_to_mention}}", "{{sender.firstname}}"],
+    "e2a": ["{{contact.firstname}}", "{{company.project_name}}", "{{sender.firstname}}"],
+    "e2b": ["{{contact.firstname}}", "{{company.project_name}}", "{{sender.firstname}}"],
     "e3": ["{{contact.firstname}}", "{{company.project_name}}", "{{sender.firstname}}"],
     "vm": ["{{contact.firstname}}", "{{company.project_name}}", "{{sender.firstname}}"],
 }
@@ -112,7 +123,8 @@ def resolve_messages(path):
         meta = {"source": "rep's saved messages", "rev": d.get("rev"), "savedAt": d.get("savedAt")}
     msgs, defaulted = {}, []
     for k, dflt in DEFAULTS.items():
-        msgs[k], was_default = norm_msg(saved.get(k), dflt)
+        v = saved.get(k) if k in saved else (saved.get("e2") if k in ("e2a", "e2b") else None)  # older saves had one e2
+        msgs[k], was_default = norm_msg(v, dflt)
         if was_default:
             defaulted.append(k)
     return msgs, defaulted, meta
@@ -139,8 +151,8 @@ def validate(msgs):
             errs.append(f"{k}: internal term '{m_.group(0)}' in builder-facing text")
         if PLACEHOLDER.search(text):
             warns.append(f"{k}: bracketed [Rep: ...] comparable placeholder still present (manual email: rep fills or deletes it before sending)")
-        if k == "e2" and len(m["body"].split()) >= 90:
-            warns.append("e2: over the 90-word guide")
+        if k in ("e2a", "e2b") and len(m["body"].split()) >= 90:
+            warns.append(f"{k}: over the 90-word guide")
         if k == "e3" and len(m["body"].split()) >= 70:
             warns.append("e3: over the 70-word guide")
     return errs, warns
@@ -156,8 +168,11 @@ def build_spec(rep, msgs, meta, defaulted, senders):
             if n == 2:
                 s["templates"] = {"plat recorded": msgs["e1a"], "plan filed": msgs["e1b"]}
                 s["template_choice"] = "1A if Call List type is plat recorded, 1B if plan filed (company Project stage / row type)"
-            else:
-                s["template"] = msgs["e2"] if n == 4 else msgs["e3"]
+            if n == 4:
+                s["templates"] = {"plat recorded": msgs["e2a"], "plan filed": msgs["e2b"]}
+                s["template_choice"] = "2A if plat recorded, 2B if plan filed (same rule as Email 1)"
+            elif n == 6:
+                s["template"] = msgs["e3"]
             if n == 6:
                 s["closes_loop"] = True
         else:
