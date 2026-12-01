@@ -17,7 +17,7 @@ PICKS = {
 BUL = """function bul(){document.querySelectorAll("#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button,b"))return;const parts=el.innerHTML.split(/(?<=[.!?])\\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;el.innerHTML=`<ul style="margin:0;padding-left:18px">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 const _file=file;file=function(){_file();bul()};
 """
-LOOP = "6 touches in 15 business days, at least 3 logged calls, 2 to 3 business days apart"
+LOOP = "6 attempts in 15 business days, at least 3 logged calls, 2 to 3 business days apart"
 s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
 i = s.find("const D=") + 8
 D, _ = json.JSONDecoder().raw_decode(s[i:])
@@ -34,13 +34,17 @@ for rep, names in PICKS.items():
         c = dict(r)
         c["bucket"] = "Warm" if r.get("kept") == first else "Rough"
         tag = ("Split test: Loop. Work it with the HubSpot sequence: " + LOOP + "." if arm == "loop"
-               else "Split test: Control. Work it your own way, and log every touch.")
+               else "Split test: Control. Work it your own way, and log every attempt.")
         c["heads"] = " ".join(t for t in (tag, r.get("heads") or "") if t)
         c["contacts"] = [k for k in r["contacts"] if k.get("phone") or k.get("email")] or r["contacts"]
         def you(t):
             t = re.sub(rf"\b{first}'s\b", "your", t or "")
             t = re.sub(rf"^{first}\b(?! Stout)", "You", t)
-            return re.sub(rf"\b{first}\b(?! Stout)", "you", t)
+            t = re.sub(rf"\b{first}\b(?! Stout)", "you", t)
+            # UX Lead 2026-12-01: sentence starts capitalised, "attempt" not "touch", no orphan "him", no internal source names
+            t = re.sub(r"\btouch\b", "attempt", t).replace(" Check with him before calling.", "").replace("Check with him before calling.", "")
+            t = t.replace("via Elementix", "from public records")
+            return re.sub(r"(^|[.!?]\s+)(you|your)\b", lambda m: m.group(1) + m.group(2).capitalize(), t)
         c["note"], c["heads"] = you(c.get("note")), you(c["heads"])
         for k in ("spoke", "attempt"):
             if c.get(k):
