@@ -905,3 +905,8 @@ Became: the first lines of the Outreach Prep agent's Job and its row in the team
 Said: "This is a RevOps role - optimization role.  Which agent should that fall under?"; then "Strategist owns it"
 Prompted by: Mo Bunnell's LinkedIn post on follow-ups (each one gives something) and finding the Loop split across three agents and Ron with no one accountable for how the six touches work together.
 Became: a "Loop optimization" section in the Strategist's agent file and its row in CLAUDE.md. The User Experience Lead keeps the copy, Outreach Prep keeps Email 1, Ron builds the sequence. IMP-011 moved to the Strategist's inbox. A separate RevOps agent is revisited after the four-week Loop check.
+
+## 2026-12-01 · Rep dashboard lives in HubSpot for now; five things reps must see
+Said: "right now, the reps don't have a working dashboard that is functional and connected to HubSpot." Then "go with HubSpot for now." His call notes: "1) we need a health meter from Keenan so the reps see what data is currently available from each county 2) they need the ability to either link or give feedback on builder parent entity mapping 3) they need to see which lenders our target builders have borrowed from 4) they need to see a builders "others" projects that are live for context 5) they need to see the specific address on the project they are calling about."
+Prompted by: the 2026-11-30 allocation call (Fireflies 01M8N0MR7RKN4MVBC9KMYXHD1T) and the improvements list built from it.
+Became: reps work from the HubSpot sequence's task queue and a saved view per rep; items 3 to 5 become company fields Ron adds and the agents fill; item 2 uses HubSpot's parent company link; item 1 is Keenan's. Detail in runs/2026-12-01/call-improvements.md.

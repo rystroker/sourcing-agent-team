@@ -5,6 +5,18 @@ Source: Fireflies "The Rough allocation: Ryan, Ben, Mike", id 01M8N0MR7RKN4MVBC9
 Allocation itself: Ryan's email "First Focus list for Nov 30th" (sent to the Strategist thread 2026-12-01).
 Ryan, 2026-12-01: "right now, the reps don't have a working dashboard that is functional and connected to HubSpot."
 
+## Decided (Ryan, 2026-12-01)
+- Rep dashboard: "go with HubSpot for now." Reps work from the sequence's task queue and a saved view per rep; a separate page or app comes later.
+- Ryan's own call notes, his five musts for reps (his words; call refs beside them):
+
+| # | Ryan's note | Call ref | In HubSpot, how | Owner |
+|---|---|---|---|---|
+| 1 | "a health meter from Keenan so the reps see what data is currently available from each county" | #1 | A county table reps can open from the view (link), until HubSpot holds it | Keenan |
+| 2 | "the ability to either link or give feedback on builder parent entity mapping" | #12, #16 | HubSpot's own parent / child company link; reps can set it; a "wrong entity" note for the rest | Ron (permission), reps |
+| 3 | "see which lenders our target builders have borrowed from" | #17, #18 | A company field "Past lenders (Elementix)", filled by the agents, loaded by Ron | Ron (field), agents (values) |
+| 4 | "see a builders "others" projects that are live for context" | #21 | A company field "Other live projects", filled from Keenan's sheet | Ron (field), agents (values) |
+| 5 | "see the specific address on the project they are calling about" | #23 | A company field "Project to call about: name and address" | Ron (field), agents (values) |
+
 ## Top 5 (build thread's ranking: blocks the Loop or a submission first)
 | # | Improvement | Why first | Call ref |
 |---|---|---|---|
