@@ -1,0 +1,10 @@
+time_utc,object,id,name,owner,associated_to,source,approved
+2026-12-01T11:11:51Z,company,61846616928,Durham Building Co LLC,Mike Lipman,,county records + Elementix,Ryan "1" (2026-12-01)
+2026-12-01T11:11:52Z,company,61846616676,Build Raleigh LLC,Mike Lipman,,county records + Elementix,Ryan "1" (2026-12-01)
+2026-12-01T11:11:52Z,company,61846618006,Designer Construction Corp,Ben Conte,,county records + Elementix,Ryan "1" (2026-12-01)
+2026-12-01T11:12:22Z,contact,266474381437,Eric Hedden,Mike Lipman,company 61846616928,Elementix contact lookup,Ryan "1" (2026-12-01)
+2026-12-01T11:12:23Z,contact,266474928308,Dan Miller,Mike Lipman,company 61846616676,Elementix contact lookup,Ryan "1" (2026-12-01)
+2026-12-01T11:12:24Z,contact,266474266240,Kris Axhoj,Ben Conte,company 61846618006,Elementix contact lookup,Ryan "1" (2026-12-01)
+2026-12-01T11:12:24Z,contact,266474378654,Frank Weaver,Mike Lipman,company 57101861239 (existing Weaver Companies),Elementix contact lookup,Ryan "1" (2026-12-01)
+2026-12-01T11:12:25Z,contact,266474380683,John Ray,Ben Conte,company 31650454351 (existing JR Homes of Alabama LLC),Elementix contact lookup,Ryan "1" (2026-12-01)
+2026-12-01T11:12:25Z,contact,266474927644,Blake Massengill,Mike Lipman,company 30631757861 (existing Robert Massengill),builder's website,Ryan "1" (2026-12-01)
