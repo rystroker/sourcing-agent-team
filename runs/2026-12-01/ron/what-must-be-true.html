@@ -1,0 +1,200 @@
+<title>What must be true in HubSpot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: one printable sheet; dark-blue header band, then stacked sections */
+:root{
+  --bg:#ffffff; --fg:#1c2733; --muted:#56657a; --line:#d8e2ee;
+  --brand:#004080; --accent:#0073E6; --soft:#eef5fd; --hi:#FFE666; --onbrand:#ffffff;
+  --draft-bg:#fff6d6; --draft-fg:#5a4500; --done:#0073E6;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --onbrand:#ffffff;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --done:#80C0FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1722; --fg:#e6edf5; --muted:#9fb0c4; --line:#263547;
+  --brand:#0b2f57; --accent:#80C0FF; --soft:#16263a; --onbrand:#ffffff;
+  --draft-bg:#3a3110; --draft-fg:#ffe9a3; --done:#80C0FF; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 32px}
+.draft{background:var(--draft-bg);color:var(--draft-fg);font-size:13px;padding:10px 14px;border-radius:6px;margin-top:16px}
+header{background:var(--brand);color:var(--onbrand);border-radius:8px;padding:22px 22px 20px;margin-top:14px}
+header .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
+header h1{font-size:34px;font-weight:700;margin:4px 0 8px;text-wrap:balance}
+header p{margin:0;font-size:17px;font-weight:300;max-width:60ch}
+header p strong{font-weight:600;background:var(--hi);color:#1c2733;padding:0 4px;border-radius:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+section{border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:6px;padding:14px 16px;min-width:0}
+section.full{grid-column:1/-1}
+h2{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+h3{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em}
+ul{margin:0;padding-left:18px;display:grid;gap:4px}
+li::marker{color:var(--accent)}
+.status{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--done);color:var(--done);padding:1px 7px;border-radius:4px;margin-left:8px;vertical-align:2px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td:nth-child(2){font-weight:600}
+@media (max-width:640px){
+ .t thead{display:none}.t,.t tbody,.t tr,.t td{display:block;width:100%}
+ .t tr{border:1px solid var(--line);border-radius:6px;padding:6px 8px;margin-bottom:8px}
+ .t td{border:0;padding:2px 0}.t td::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px;font-weight:600}
+}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+@media (max-width:640px){.days{grid-template-columns:repeat(3,1fr)}}
+.day{background:var(--soft);border-radius:5px;padding:8px 6px;text-align:center;font-size:13px}
+.day b{display:block;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.q{background:var(--soft);border-radius:6px;padding:10px 12px;margin:0}
+.q+.q{margin-top:8px}
+.ref{border-style:dashed;border-top-color:var(--muted)}
+.jobn{display:inline-block;background:var(--brand);color:var(--onbrand);border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;margin-right:8px;letter-spacing:0}
+.note{margin:8px 0 0;font-size:13px;color:var(--muted)}
+@media print{body{font-size:11.5px}.wrap{max-width:none;padding:0}section{break-inside:avoid}@page{size:letter;margin:.4in}}
+</style>
+
+<div class="wrap">
+  <div class="draft"><b>Draft for Ryan: approve, then forward to Ron.</b> Updated 2026-12-01: contacts and owners are now largely done by our system.</div>
+  <header>
+    <div class="eyebrow">For Ron Kolias · HubSpot · 2026-12-01</div>
+    <h1>What must be true in HubSpot</h1>
+    <p>Three outcomes, in priority order. <strong>How to deliver them is Ron's call.</strong></p>
+  </header>
+  <div class="grid">
+    <section class="full">
+      <h2>Bottom line</h2>
+      <ul>
+        <li><b>1. Reach:</b> done for 17 of the 19 builders on Ben's and Mike's lists. Our system now finds contacts and adds them to HubSpot itself.</li>
+        <li><b>2. Loop:</b> each rep runs the six-touch Loop out of HubSpot, with nothing pasted in by hand. This is now Ron's main job.</li>
+        <li><b>3. Ownership:</b> 1,298 companies go to no owner on Friday 12/4. Ron runs it from the master list.</li>
+      </ul>
+    </section>
+
+    <section class="full">
+      <h2><span class="jobn">1</span>Every builder on a rep's list can be reached<span class="status">Done for 17 of 19</span></h2>
+      <ul>
+        <li>Each builder has a named decision maker in HubSpot with a direct phone or an email. A company main line alone does not count.</li>
+        <li>Since 2026-12-01 our system does this itself: it looks up the decision maker in Elementix, checks HubSpot for a duplicate, and creates the company and contact (Ryan, 2026-12-01).</li>
+        <li>Ron no longer needs to find contacts. Each morning, new builders on a rep's list are looked up and added the same way.</li>
+      </ul>
+      <h3>Ben's and Mike's lists (allocated 2026-11-30)</h3>
+      <div class="tbl"><table class="t">
+        <thead><tr><th>Rep</th><th>Builder</th><th>Decision maker</th><th>In HubSpot</th></tr></thead>
+        <tbody>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">Stoneworks</td><td data-l="Decision maker">Eyal Alhadeff</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">New Home Inc</td><td data-l="Decision maker">Matt Riley</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">JR Homes</td><td data-l="Decision maker">John Ray</td><td data-l="In HubSpot">phone + email, added 12/1</td></tr>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">Precision Custom Homes</td><td data-l="Decision maker">Sarah Gardner</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">Hopper Communities</td><td data-l="Decision maker">Marcus Hughes</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">Concept 8 LLC</td><td data-l="Decision maker">Shawn Donovan</td><td data-l="In HubSpot">email; James Brock has a phone</td></tr>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">Triple A Homes</td><td data-l="Decision maker">Dan Morse</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">Designer Construction</td><td data-l="Decision maker">Kris Axhoj</td><td data-l="In HubSpot">phone + email, added 12/1</td></tr>
+<tr><td data-l="Rep">Ben</td><td data-l="Builder">Niblock Homes</td><td data-l="Decision maker">Chad Little</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">Baker Residential</td><td data-l="Decision maker">Christopher Baker</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">Ascot Homes</td><td data-l="Decision maker">James Hindmarsh</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">Weaver Homes</td><td data-l="Decision maker">Frank Weaver</td><td data-l="In HubSpot">phone + email, added 12/1</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">Durham Building Co</td><td data-l="Decision maker">Eric Hedden</td><td data-l="In HubSpot">phone + email, added 12/1</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">Build Raleigh</td><td data-l="Decision maker">Dan Miller</td><td data-l="In HubSpot">phone + email, added 12/1</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">Massengill Design-Build</td><td data-l="Decision maker">Blake Massengill</td><td data-l="In HubSpot">company main line and general inbox only, added 12/1; a direct line is still needed</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">Caruso Homes</td><td data-l="Decision maker">Mitchell Gordon</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">RiverWild</td><td data-l="Decision maker">Zach Stewart</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">PresPro Homes &amp; Neighborhoods</td><td data-l="Decision maker">John Lambert</td><td data-l="In HubSpot">phone + email</td></tr>
+<tr><td data-l="Rep">Mike</td><td data-l="Builder">Rock Service Station</td><td data-l="Decision maker">Not yet</td><td data-l="In HubSpot">Company not confirmed; held</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">The 23 builders on the earlier version of this page came from the 2026-11-29 ranking. Keenan's 30 Nov sheet and the allocation replaced that list. Build Raleigh was on both. HubSpot writes: <code>runs/2026-12-01/hubspot-writes.csv</code>.</p>
+    </section>
+
+    <section class="full">
+      <h2><span class="jobn">2</span>Each rep can run the Loop out of HubSpot</h2>
+      <p style="margin:0 0 4px"><b>True when:</b></p>
+      <ul>
+        <li>A rep's six touches appear as tasks on the right business days: calls on day 1, 6 and 11; emails on day 3, 8 and 14.</li>
+        <li>A reply or a booked meeting stops the sequence.</li>
+        <li>Each touch can reference the builder's filing.</li>
+        <li>Nobody pastes anything in by hand. The rep's messages and builders come from our system.</li>
+        <li>Only builders marked Loop are in it. Control builders never are. Today: 10 Loop, 9 Control.</li>
+        <li>One rep is proven before the second is turned on.</li>
+      </ul>
+      <p class="note">No start date is set yet. Loop and Control per builder: <code>runs/2026-12-01/cadence-arms.csv</code>.</p>
+    </section>
+
+    <section class="full">
+      <h2><span class="jobn">3</span>Company ownership in HubSpot reflects reality</h2>
+      <p style="margin:0 0 4px"><b>True when:</b></p>
+      <ul>
+        <li>A company has an owner only if a specific deal or project is identified.</li>
+        <li>Each builder on a rep's list is owned by that rep. <b>Done 12/1</b> for all 19 (5 changed through Ryan's access).</li>
+        <li>The 1,298 companies on the master list have no owner after <b>Friday 2026-12-04</b>. Blank is the default; an owner who objects tells the group by Wednesday which accounts and why there was no contact in 9 months (Ryan, 2026-12-01).</li>
+        <li>Company types are right: 191 flagged, and City Choice Homes typed Homebuilder.</li>
+        <li>PresPro is one record, not two. RiverWild's second record (theriverwildteam.com) is checked and merged if it is the same builder.</li>
+        <li>Every HOLD deal carries a reason.</li>
+        <li>Anything changed can be rolled back.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What must stay true</h2>
+      <ul>
+        <li>Nobody assigns a builder to a rep by changing a company owner outside the allocation. A rule fills each rep's Rough (Ryan, 2026-11-30).</li>
+        <li>No new call-outcome fields.</li>
+        <li>No key or secret in a chat or a file.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What we need back from Ron</h2>
+      <ul>
+        <li>How and when he builds the Loop sequence, starting with one rep.</li>
+        <li>Confirmation he will run the 1,298 on Friday 12/4.</li>
+        <li>What he needs from Ryan, and where he thinks this is wrong.</li>
+      </ul>
+    </section>
+
+    <section class="full ref">
+      <h2>Reference, not instructions</h2>
+      <h3>Files</h3>
+      <ul>
+        <li>The master owner-to-blank list (1,298, with current owners for rollback): <code>runs/2026-12-01/owner-to-blank-master.xlsx</code>, emailed by Ryan.</li>
+        <li>HubSpot writes made by our system on 2026-12-01 (3 companies, 6 contacts, 5 owners): <code>runs/2026-12-01/hubspot-writes.csv</code></li>
+        <li>The 191 company-type flags: <code>runs/2026-11-28/cleanup-v2/tag-fixes.csv</code>. Some rows are marked unsure.</li>
+        <li>City Choice Homes is 36267256757. PresPro Custom Homes (56006000259, 0 contacts) and PRESPRO Homes &amp; Neighborhoods (21134433689) are the two PresPro records. RiverWild: 31952098156 (Mike) and 46177026860 (no owner).</li>
+      </ul>
+      <h3>Already done through Ryan's access</h3>
+      <ul>
+        <li>2026-11-28: Hubler's 9 deals and their companies went to Ben; lenders went to Gavin; 110 zero-effort companies were set to no owner (<code>runs/2026-11-28/hubspot-writes/log.md</code>).</li>
+        <li>2026-12-01: owners of Precision, JR Homes, Caruso, RiverWild and Massengill set to the rep who picked them.</li>
+      </ul>
+      <h3>What our system can do if given access</h3>
+      <ul>
+        <li>Write each rep's own Loop sequence from their dashboard, and update it when the rep saves changes.</li>
+        <li>Enroll that rep's Loop builders, one primary contact each.</li>
+        <li>Fill four company fields: Loop arm (Loop or Control), Loop start date, Project name, Filing to mention.</li>
+        <li>Access would be a key Ryan stores as the secret <code>HUBSPOT_SEQUENCES_TOKEN</code>, plus network access to <code>api.hubapi.com</code> and <code>developers.hubspot.com</code>. Each rep needs a Sales seat and a connected inbox.</li>
+        <li>As of 2026-11-29 none of the four Loop fields exist in HubSpot.</li>
+      </ul>
+      <h3>The six steps (business days)</h3>
+      <div class="days">
+        <div class="day"><b>Day 1</b>Call</div>
+        <div class="day"><b>Day 3</b>Email</div>
+        <div class="day"><b>Day 6</b>Call</div>
+        <div class="day"><b>Day 8</b>Email</div>
+        <div class="day"><b>Day 11</b>Call</div>
+        <div class="day"><b>Day 14</b>Email, closes the loop</div>
+      </div>
+      <ul style="margin-top:10px">
+        <li>Emails are manual, not automated. Each task note says: "Mention the filing: see the company field Filing to mention. Log the call with a disposition."</li>
+        <li>After day 14 with no reply: days 15 to 20 are a reply window. A reply still stops it and counts. Still quiet on day 20, the builder returns to the list after 14 quiet days.</li>
+        <li>When a builder leaves the Rough (reply, disqualified, or 6 attempts done), the next builder is enrolled the next morning.</li>
+        <li>Fixed for every rep: the six steps and days, the "$3Bn" tagline in Email 1, comparables only from real Avenue One deals, no rate promises.</li>
+        <li>Only Email 1 is approved (Ryan, 2026-11-28). The rep adapts it and writes the others.</li>
+      </ul>
+      <h3>Two open questions</h3>
+      <p class="q">Can a task note show the company's "Filing to mention" value?</p>
+      <p class="q">Can contacts be enrolled in the sequence automatically in our account? (Sales Hub Enterprise seats exist.)</p>
+    </section>
+  </div>
+</div>
