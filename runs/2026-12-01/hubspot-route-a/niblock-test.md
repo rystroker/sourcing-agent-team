@@ -34,11 +34,11 @@ Prepared for Ben, 2026-12-01. Facts from Keenan's sheet, HubSpot and Elementix a
 
 | # | Type | Due (9:00 am Eastern) | Task title | Task notes |
 |---|---|---|---|---|
-| 1 | Call | 2026-12-01 | Call 1 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, Owner, 704-451-8415. Why now: 25 platted lots at Cordera in Concord, plat recorded Dec 2025, no building permits identified. Opener: "I noticed Cordera's plat recorded in Concord." Log the call in HubSpot with its outcome. The brief is the note on the company. |
+| 1 | Call | 2026-12-01 | Call 1 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, Owner, 704-451-8415. Why now: 25 platted lots at Cordera in Concord, plat recorded Dec 2025, no building permits identified. Opener: "I noticed Cordera's plat recorded in Concord." Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). The brief is the note on the company. |
 | 2 | Email | 2026-12-03 | Email 2 of 6 · Marc Niblock · Niblock Homes | Send Email 1 from your Loop templates to mjrniblock@niblockhomes.com. Mention the Cordera plat. If Marc has replied, close this task. |
-| 3 | Call | 2026-12-08 | Call 3 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, 704-451-8415. Why now: Cordera plat recorded Dec 2025, 25 lots. Log the call in HubSpot with its outcome. If Marc has replied, close this task. |
+| 3 | Call | 2026-12-08 | Call 3 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, 704-451-8415. Why now: Cordera plat recorded Dec 2025, 25 lots. Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). If Marc has replied, close this task. |
 | 4 | Email | 2026-12-10 | Email 4 of 6 · Marc Niblock · Niblock Homes | Send Email 2 from your Loop templates. Mention the Cordera plat. If Marc has replied, close this task. |
-| 5 | Call | 2026-12-15 | Call 5 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, 704-451-8415. Why now: Cordera plat recorded Dec 2025, 25 lots. Log the call in HubSpot with its outcome. If Marc has replied, close this task. |
+| 5 | Call | 2026-12-15 | Call 5 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, 704-451-8415. Why now: Cordera plat recorded Dec 2025, 25 lots. Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). If Marc has replied, close this task. |
 | 6 | Email | 2026-12-18 | Email 6 of 6 · Marc Niblock · Niblock Homes | Send Email 3 from your Loop templates. Mention the Cordera plat. After this step the Loop is finished for this builder. If Marc has replied, close this task. |
 
 Each task: status Not started, owner Ben Conte, associated with Niblock Homes and Marc Niblock. When the builder replies or engages, the remaining tasks are no longer needed (the agents do not delete or edit tasks; the rep closes them).
@@ -52,7 +52,7 @@ Each task: status Not started, owner Ben Conte, associated with Niblock Homes an
 
 **User Experience Lead: ship with fixes.** Applied: shorter titles with the action first (they clipped at about 60 characters); a why-now on every later step; the email addresses in the note; where to log; "close this task" on a reply; "Prepared for Ben"; a due time. Not applied, because the thing does not exist yet and must not be invented:
 - A place to record "Loop finished". No company outcome property exists (it is on Ron's list). Task 6 says only that the Loop is finished.
-- HubSpot's exact call outcome names in the task text, the approved voicemail line (still a draft for Ryan) and the name of the reps' templates folder.
+- The approved voicemail line (still a draft for Ryan) and the name of the reps' templates folder. (Call outcome names are HubSpot's own: Connected, Left voicemail, No answer.)
 - Pinning the note: the connector creates a note; whether it can pin one is not known until the test.
 - A reply does not stop the remaining tasks (tasks are not a sequence). The rep closes them; route B fixes this.
 
