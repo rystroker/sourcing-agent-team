@@ -1140,3 +1140,22 @@ Became: the queue for The Rough is every builder in "In the window" and "Active 
 ## 2026-12-01 · Non-builders come off the queue
 Said: "Houston Habitat for Humanity is not a Builder"
 Became: Houston Habitat for Humanity is held with the unmapped names, out of the queue (scripts/make_launch_sheets.py NOT_A_BUILDER). Applied by the same rule, as the Strategist's call: Newland Communities (a master-planned community developer; Keenan's Definitions leave out land developers). The held group is now "Not a builder, or not yet mapped to one" (33).
+## 2026-12-01 · Only builders with a project in its call window fill a Rough slot automatically
+Said: "1"
+Prompted by: "When a rep's Rough has an open slot, which builders may fill it automatically? 1 only builders with a project in its call window (recommended, live now): tomorrow 7 slots fill, 4 stay open; infill builders wait for you or a rep to pick them. 2 infill builders too. 3 nothing automatic."
+Became: the automatic refill takes only screened builders with a project in its call window. Infill builders (already building lot by lot) and builders outside a window reach a rep only when Ryan or a rep picks them. Open slots stay open when no such builder is left.
+
+## 2026-12-01 · Merge the refill fix to main
+Said: "1"
+Prompted by: "May I put the refill fix on main before tomorrow's 6:02 am run? 1 yes, merge (recommended): Rock Service Station is out of Mike's Rough, no held name or builder without a phone fills a slot; 2 switch the refill off; 3 yes, and Active Projects in Construction fill automatically too."
+Became: the fix is on `main`. The automatic refill takes only a screened builder with a project in its call window, a phone on record, and a name not held as unmapped or not a builder. Builders in "Active Projects in Construction" are in the queue and are prepared, but fill a slot only when Ryan or a rep picks them (choice 3 not taken).
+
+## 2026-12-01 · Build the Worker checks
+Said: "yes, build the checks"
+Prompted by: the phase 2 contract table: what each Worker hands back and the code check that proves it (Call List, Scoreboard, briefs, the Rough, Ron's list, the note and dashboard); a failed check means one more run, then the output is held back and the failure leads Ryan's note.
+Became: `scripts/check_run.py` checks every Worker's output from a morning run by code and proves by a self-test that each check can fail. Built on branch `claude/agent-architecture`; not yet wired into the morning run.
+
+## 2026-12-01 · Take the question-form opener out of the briefs
+Said: "1"
+Prompted by: the new Worker checks found all 8 briefs of 2026-12-01 carrying an "Opener (ask)" line ("I saw a plat for ... with your name on it. Is that one yours?"), wording Ryan parked on 2026-11-29 and never approved. Asked: "1 take it out of the briefs (recommended): briefs carry the approved hook and the neutral line only, from tomorrow; 2 approve it."
+Became: a brief carries two openers only, the approved hook and the neutral line. The question-form opener stays a parked draft and is never printed; `scripts/check_run.py` fails a brief that has one.
