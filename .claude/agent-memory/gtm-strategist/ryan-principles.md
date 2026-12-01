@@ -1079,3 +1079,8 @@ Became: (1) builders in a county with no mortgage records are eligible for the R
 Said: "1"
 Prompted by: "Until Keenan's system exists, what do our own loan checks do? 1 keep ours as a stopgap (recommended): we still check a builder when its project enters its window; results are marked provisional until Keenan's system replaces them. 2 stop checking: every builder goes to the reps flagged 'mortgage check pending', like Wake."
 Became: the agents keep running the loan screen for builders whose project is in its call window; every result is provisional until Keenan's mortgage-check system replaces it.
+
+## 2026-12-01 · Merge the Agent Architecture branch to main now
+Said: "2"
+Prompted by: "Merge to main? 1 after this morning's run finishes (recommended); 2 merge now; 3 hold."
+Became: branch `claude/agent-architecture` fast-forwarded onto `main` at 10:52 UTC on 2026-12-01, minutes before the 6:02 am Eastern run: rules v2026-12-01.1 (no daily cap; the loan screen follows the call window; Wake County flagged and eligible; the loan check a stopgap), the aligned shared files, the three check scripts, the 12 loan results and the mortgage-check handoff for Keenan.
