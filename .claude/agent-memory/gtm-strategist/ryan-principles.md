@@ -1140,3 +1140,7 @@ Became: the queue for The Rough is every builder in "In the window" and "Active 
 ## 2026-12-01 · Non-builders come off the queue
 Said: "Houston Habitat for Humanity is not a Builder"
 Became: Houston Habitat for Humanity is held with the unmapped names, out of the queue (scripts/make_launch_sheets.py NOT_A_BUILDER). Applied by the same rule, as the Strategist's call: Newland Communities (a master-planned community developer; Keenan's Definitions leave out land developers). The held group is now "Not a builder, or not yet mapped to one" (33).
+## 2026-12-01 · Only builders with a project in its call window fill a Rough slot automatically
+Said: "1"
+Prompted by: "When a rep's Rough has an open slot, which builders may fill it automatically? 1 only builders with a project in its call window (recommended, live now): tomorrow 7 slots fill, 4 stay open; infill builders wait for you or a rep to pick them. 2 infill builders too. 3 nothing automatic."
+Became: the automatic refill takes only screened builders with a project in its call window. Infill builders (already building lot by lot) and builders outside a window reach a rep only when Ryan or a rep picks them. Open slots stay open when no such builder is left.
