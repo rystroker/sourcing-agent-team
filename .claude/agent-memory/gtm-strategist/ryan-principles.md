@@ -1159,3 +1159,7 @@ Became: `scripts/check_run.py` checks every Worker's output from a morning run b
 Said: "1"
 Prompted by: the new Worker checks found all 8 briefs of 2026-12-01 carrying an "Opener (ask)" line ("I saw a plat for ... with your name on it. Is that one yours?"), wording Ryan parked on 2026-11-29 and never approved. Asked: "1 take it out of the briefs (recommended): briefs carry the approved hook and the neutral line only, from tomorrow; 2 approve it."
 Became: a brief carries two openers only, the approved hook and the neutral line. The question-form opener stays a parked draft and is never printed; `scripts/check_run.py` fails a brief that has one.
+
+## 2026-12-01: drafting his emails needs no approval
+Ryan: "I don't need to approve you drafting an email for me". When an email in Ryan's voice is the next step, create
+the Gmail draft (never sent) and tell him in one line where it is. Do not ask first. Sending stays his.
