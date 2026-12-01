@@ -324,8 +324,14 @@ def apply_writes(a, rules, spec, enroll, updates, errs, date):
         updates = [u for u in updates if enroll and u["id"] == enroll[0]["company_id"]]
     # UNVERIFIED: body shape for create/update. Confirm against developers.hubspot.com before first apply.
     seq_id = (prev or {}).get("sequence_id")
+    # Ryan 2026-12-01: "The openers can be used as default drafts, but we want the sale reps to be able to adjust them".
+    # While the rep edits templates in HubSpot itself, an existing sequence is never rewritten: our defaults load once,
+    # at creation. --rewrite-sequence (only when the rep's own dashboard is the source again) is the one way to PUT.
     if seq_id:
-        http("PUT", f"{EP_SEQUENCES}/{seq_id}", spec, token)
+        if a.rewrite_sequence:
+            http("PUT", f"{EP_SEQUENCES}/{seq_id}", spec, token)
+        else:
+            print(f"sequence {seq_id} exists: left as the rep has it (no --rewrite-sequence); enrolling only")
     else:
         seq_id = (http("POST", EP_SEQUENCES, spec, token) or {}).get("id")
     enrolled = []
@@ -356,6 +362,7 @@ def main():
     ap.add_argument("--out-dir", required=True, help="runs/<date>/sequences/<rep>")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--test-one", action="store_true")
+    ap.add_argument("--rewrite-sequence", action="store_true", help="PUT our spec over an existing sequence (overwrites the rep's own template edits)")
     a = ap.parse_args()
     rules = load_rules()
     spec, enroll, blocked, updates, errs, warns, state = prepare(a, rules)
