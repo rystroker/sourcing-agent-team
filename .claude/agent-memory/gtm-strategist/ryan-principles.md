@@ -1084,3 +1084,8 @@ Became: the agents keep running the loan screen for builders whose project is in
 Said: "2"
 Prompted by: "Merge to main? 1 after this morning's run finishes (recommended); 2 merge now; 3 hold."
 Became: branch `claude/agent-architecture` fast-forwarded onto `main` at 10:52 UTC on 2026-12-01, minutes before the 6:02 am Eastern run: rules v2026-12-01.1 (no daily cap; the loan screen follows the call window; Wake County flagged and eligible; the loan check a stopgap), the aligned shared files, the three check scripts, the 12 loan results and the mortgage-check handoff for Keenan.
+
+## 2026-12-01 · The "+5 Rough slots for logging" rule is retired
+Said: "i'm not clear what the +5 rough slots means"; then, after it was explained, "1"
+Prompted by: "What happens to the +5 rule? 1 retire it (recommended): the Rough is 15, full stop; logging stays a hygiene measure on the Scoreboard. 2 keep it. 3 keep it, but earn it by results." The rule (2026-11-28, "grows by 5 when earned") grew a rep's Rough by 5 slots when every call was logged and 90% of plays were on time over 15 business days.
+Became: the Rough is 15 per rep and does not grow. Calls logged and plays on time are still shown, as hygiene, and earn no slots.

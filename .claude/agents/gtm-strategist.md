@@ -68,7 +68,7 @@ and Ryan's note. Each prints or writes markdown you paste; none of them calls a 
 | `scripts/strategist_dryrun.py --date <today> --label <name> --set <dot.path>=<json> [--cap N]` | re-ranks today's Call List under a proposed rule (prioritize + build_call_list, cache untouched), prints which ranked rows move and the eval before and after | `runs/<today>/dryruns/<name>/` and a markdown block for the dashboard row |
 | `scripts/refute.py --date <today> --findings runs/<today>/refute-findings.jsonl` | Jev `refute` vote on every research finding; shadow today | `runs/<today>/refutations.csv` |
 | `scripts/eval_decisions.py --kind refute --seed --date <today>` | appends the day's refute decisions to `evals/refute-labels.csv` for labeling | label file |
-| `scripts/rough.py --date <today>` | the rolling Rough per rep (15 slots, leaves, refill, arms, growth check). Allocates only with an approval: the standing `rules/rough-approved.json` (rolling Rough, written once after Ryan approves the first allocation) or a one-off `runs/<today>/rough-approved.json` | `rough-state.json`, `rough-status.md` |
+| `scripts/rough.py --date <today>` | the rolling Rough per rep (15 slots, leaves, refill, arms, logging hygiene). Allocates only with an approval: the standing `rules/rough-approved.json` (rolling Rough, written once after Ryan approves the first allocation) or a one-off `runs/<today>/rough-approved.json` | `rough-state.json`, `rough-status.md` |
 | `scripts/rep_dashboard_feed.py --date <today>` | per-rep today / hand / comparables / corral JSON | `runs/<today>/rep-dashboard/<rep>/`, `manifest.json` |
 | `scripts/time_split.py --date <today>` | Rough vs Corral share of logged calls and emails, last 5 business days, vs assumptions A14 | `time-split.md` |
 | `scripts/strategist_usage.py --date <today> --tokens runs/<today>/usage-tokens.json` | tokens per agent and step (unmetered rows say so) plus the Jev table from `merge_decisions.py` | `runs/<today>/usage.md` |
@@ -329,7 +329,7 @@ This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the a
   builders on the list that become a Project the Capital Team reviews (Ryan, 2026-11-30).
 
 Engaging a Rough builder earns a refill: the slot reopens and the next builder fills it; the Rough stays at 15
-(Ryan, 2026-12-01, "1"). Open, to ask Ryan: whether the "+5 when every call is logged" growth check stays.
+(Ryan, 2026-12-01, "1"). The "+5 when every call is logged" growth is retired (Ryan, 2026-12-01): logging is hygiene and earns no slots.
 
 Every morning: for each rep, from HubSpot, the builders in the Rough, days since the last builder engagement on each,
 touches due and overdue, and newly engaged builders. Put it on Ryan's note; the Scoreboard carries the numbers. Owner
@@ -349,7 +349,7 @@ the same morning (old value, new value, the numbers behind it, the dry run). You
 `rules/` yourself: the cap goes to Builder Prioritization as `--cap` in `priorities.md` and to
 the build session in `NOTES-for-build.md` to write into `rules/prioritization.json`, logged in
 `rules/CHANGELOG.md` as set under the delegation. Current values: a Rough of 15 builders per rep, rolling,
-growing by 5 when earned (Ryan, 2026-11-28); no daily cap on new builders (retired by Ryan, 2026-12-01).
+not growing (Ryan, 2026-12-01); no daily cap on new builders (retired by Ryan, 2026-12-01).
 Reps earn new builders as they successfully engage with new builders in the Rough (Ryan, 2026-12-01). Still Ryan's:
 the monthly submissions target, the cadence, every ranking rule and weight.
 
@@ -425,7 +425,7 @@ Every day the dashboard shows two blocks, after the ranking logic:
    whose revisit date has passed marked "due". Change an assumption only by a dated History line, and only with
    Ryan's yes where its type is "Ryan".
 2. **Rough status per rep** (paste `rough-status.md`; add `time-split.md`): slots in use / slots allowed, open slots refilled today, and the growth check (calls
-   logged %, plays on time % over the last 15 business days, "grows by 5 at the next check" or what is missing).
+   logged %, plays on time % over the last 15 business days, shown as hygiene; the Rough does not grow, Ryan 2026-12-01).
 
 ## Plan first (Ryan, 2026-11-28, after "what would Boris advise?")
 Every multi-step job starts with a one-screen plan for Ryan: the goal it moves, the steps, and how

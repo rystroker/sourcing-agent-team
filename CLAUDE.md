@@ -198,7 +198,7 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **Engaged, for the builder-book cleanup (Ryan, 2026-11-28):** a builder has engaged if it has
   a logged reply or meeting, OR any Builder Deal Pipeline record, OR lifecycle 4 - Engaged or
   later. Only builders with none of the three return to a blank owner.
-- **The Rough (Ryan, 2026-11-28):** the builders a rep is working as new prospects: 15 active at a time, rolling. When one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches), the next ranked builder fills the slot the next morning. Slots grow by 5 when earned. A builder takes a slot only with a phone on record for a contact who is not Disqualified (Ryan, 2026-11-29: "no, they are not yet ready to be called"), or an email on record for one (Ryan, 2026-11-30: "if so, they go on the list"); the rest wait for Ron's skip trace. New builders are earned (Ryan, 2026-12-01): "reps earn new builders as they successfully engage w new builders in the rough." An engagement earns a refill of that slot; the Rough stays at 15 (Ryan, 2026-12-01). Kick-off proposed by Ryan, 2026-11-30: an allocation meeting of Ryan, Ben and Mike, picking up to 15 each from the blank-owner pool. Allocated via the Strategist. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
+- **The Rough (Ryan, 2026-11-28):** the builders a rep is working as new prospects: 15 active at a time, rolling. When one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches), the next ranked builder fills the slot the next morning. The Rough does not grow: "+5 when earned" is retired (Ryan, 2026-12-01). A builder takes a slot only with a phone on record for a contact who is not Disqualified (Ryan, 2026-11-29: "no, they are not yet ready to be called"), or an email on record for one (Ryan, 2026-11-30: "if so, they go on the list"); the rest wait for Ron's skip trace. New builders are earned (Ryan, 2026-12-01): "reps earn new builders as they successfully engage w new builders in the rough." An engagement earns a refill of that slot; the Rough stays at 15 (Ryan, 2026-12-01). Kick-off proposed by Ryan, 2026-11-30: an allocation meeting of Ryan, Ben and Mike, picking up to 15 each from the blank-owner pool. Allocated via the Strategist. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
 - **Engagement rate goals (Ryan, 2026-11-28):** engaged builders / attempted builders: **33% is the expectation, 40% the gold standard** (today 23%, May 2025 to Nov 2026).
 - **Submission quality goal (Ryan, 2026-11-28):** above 80% of Project submissions reach Capital Review ("New Submission to Capital pull through should be above 80%"), per rep, shown against history: 44% pooled on cold builders, 66% company-wide in 2026, 77% for Ben's deals (20 of 26, HubSpot query by owner, March to Nov 2026).
 - **The Corral (2026-11-28):** the builders a rep already has a relationship with and keeps working, beside their Rough. Time split is tracked: share of each rep's activity on the Rough (new diamonds) vs the Corral, against the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).
@@ -228,7 +228,7 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   The split test arm is set per builder at entry, alternating Loop / Control by entry order per rep; the loop
   arm uses these terms. Exit conditions after four weeks of logged loops: touches 4 to 6
   together under 1 reply in 20 means a 4-touch loop; logged calls connecting under 1 in 20
-  means a 2-call floor. The Rough starts at 15 builders per rep (Ryan, 2026-11-28) and grows by 5 when earned;
+  means a 2-call floor. The Rough is 15 builders per rep (Ryan, 2026-11-28) and does not grow (Ryan, 2026-12-01);
   with a 15-business-day loop that is about 21 new builders a month per rep, and the split test
   takes about 11 months to read at 2 reps (`strategist-notes.md`, 2026-11-29; the earlier 35 and 6 were for a hand of 25). The loop will be run in HubSpot as a Sequence built by
   Ron Kolias (Ryan approved "Yes to building a HubSpot sequence", 2026-11-28); agents write to HubSpot
@@ -365,7 +365,7 @@ Each agent flags these in its output until they are filled in here.
   carried the proposal (a hand of 25 per loop), superseded 2026-11-28 by the Rough of 15.
   **Approved 2026-11-28: 10 Project submissions a month per rep** (Ryan's term; see
   Definitions). Hand size and the daily cap are delegated to the GTM Strategist (Ryan, "Yes,
-  delegate", 2026-11-28): today a Rough of 15 per rep (Ryan, 2026-11-28; grows by 5 when earned). The daily cap on new builders is retired (Ryan,
+  delegate", 2026-11-28): today a Rough of 15 per rep (Ryan, 2026-11-28; it does not grow, Ryan 2026-12-01). The daily cap on new builders is retired (Ryan,
   2026-12-01; `rules/prioritization.json` `daily_cap.cap_retired`): the open Rough slots are the only limit. Ryan, 2026-12-01: "reps earn new builders as they
   successfully engage w new builders in the rough."
 - **Where the Call List and dashboard live.**
