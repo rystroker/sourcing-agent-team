@@ -1,0 +1,107 @@
+# The plan (draft for Ryan, 2026-12-01)
+
+One plan for every thread. Ryan, 2026-12-01: "we need to create a plan that allows us to stand up a process while we build
+specific modules and/or dashboard that we can hand of to the reps"; then "rewrite the plan around the five, one home per fact first".
+Status: draft. Nothing here changes a rule; where it proposes one, it says so and waits for Ryan.
+
+## Summary
+
+- **The reps run one process from today**, using what exists. Modules replace manual steps one at a time, and the process does not change when one lands.
+- **Each fact has one home and each decision one owner.** Every script, page and thread reads the fact from its home. This comes first.
+- **The work follows the constraint.** Today that is supply: 22 of 1,493 builders have a project in its call window. The next module is always the one at the narrowest point.
+
+## 1. One home per fact (first)
+
+Why first: on 2026-12-01 three fixes reached `main` and each needed a second fix. Each time a rule Ryan had set lived in
+another thread's code. The call window is written twice, the held names live inside one script, and who is in a Rough
+sits in four files.
+
+| Fact | Its one home | Who decides | Who may write it | Today it also lives in |
+|---|---|---|---|---|
+| What is true about a project (stage, plat date, lots) | Keenan's sheet | Keenan | Keenan | nowhere else; our snapshots are copies |
+| What loans are on a project | Keenan's mortgage data (handed off 2026-12-01) | Keenan | Keenan; our stopgap check until his exists | `decisions-loan.csv` per run, `data/decisions-cache.json` |
+| Which name is a builder, and its parent | Keenan's parent-builder map | Keenan | Keenan | a list inside `make_launch_sheets.py`; `unmapped-entities.csv` |
+| What happened with a builder (calls, emails, replies, owner) | HubSpot | the rep logs; Ron maintains | reps, Ron; agents create records only | `phones.csv`, `board-hubspot.json`, contact lists per run |
+| Ryan's decisions | `ryan-principles.md`, his words, dated | Ryan | every thread appends; nobody edits | restated in `CLAUDE.md`, six agent files, the README |
+| The rules as numbers (lot band, windows, Rough size) | `rules/prioritization.json` | Ryan | one thread at a time, logged in `rules/CHANGELOG.md` | window lengths written into `window_rank.py` and again into `make_launch_sheets.py` |
+| Is a project in its call window | one function, read by every script | Ryan's rule; the Strategist applies it | the build thread | three scripts, two of which disagreed on the date field until today |
+| Who is in each rep's Rough | `rough-state.json` | Ryan picks or the refill fills; the Strategist approves | `rough.py` only | `cadence-arms.csv`, `rules/rough-seed.json`, the call sheets |
+| The plan | this file | Ryan | the Architecture thread | three threads' handoff notes |
+
+What changes, in order:
+
+| # | Step | Done when |
+|---|---|---|
+| 1 | One shared piece of code answers three questions for every script: is this project in its window, is this name held, can this builder be reached | The board, the Call List and the refill give the same answer for every builder on a given day; a code check compares them each morning |
+| 2 | The window lengths (90 days, 120, 143, 12 months) move into the rules file | No script carries its own copy; the alignment check fails if one returns |
+| 3 | Who is in a Rough is written in one place; the call sheets and the arms file are built from it | Changing a pick in one file changes every page |
+| 4 | `CLAUDE.md` and the agent files point to a decision instead of restating it, wherever a restatement has gone stale before | The independent contradiction review finds zero (it found 19, then 14, on 2026-12-01) |
+| 5 | One owner per module (table in section 6). A thread reads the other threads' new entries in `ryan-principles.md` before it changes `main` | No fix to `main` needs a second fix for a rule already on record |
+
+## 2. The constraint
+
+The flow from the counties online on 2026-12-01 (27 counties, 5 metros):
+
+| Stage | Count |
+|---|---|
+| Target builders on Keenan's sheet | 1,493 |
+| With a qualifying project (5 lots or more, plat or plan) | 218 |
+| Project in its call window, by plat or plan date | 22 (13 plans, 9 plats) |
+| Already in a rep's Rough | 17 |
+| Left to fill a slot | 5 |
+| Rough slots, two reps | 30 |
+
+- The narrowest point is timely, reachable builders. Work on rep screens does not widen it.
+- Three levers, all Keenan's: more counties; plat dates on the builders that have none (6 of them have recent activity and are one date away); projects of 5 to 9 and over 75 lots, which the sheet does not list yet.
+- His scoreboard is one number: builders with a project in its call window, by county, sent weekly.
+- A second possible constraint cannot be measured yet: neither rep has logged a call since 2026-10-14.
+
+## 3. Two feedback loops
+
+| Loop | What flows back | State | First step |
+|---|---|---|---|
+| Rep to list | The call outcome: needed capital, had a lender, timing off, wrong person, not their project | 0 outcomes on record | An outcome field on the Loop sequence Ron is building |
+| Capital Team to list | Why a submission was passed on | 142 of 155 lost deals carry no reason | A required reason when a project leaves Capital Review |
+
+Without these, a low share of builders becoming Project submissions cannot be traced to the list, the data or the call.
+
+## 4. A plan that steers itself
+
+- **Every Friday, one table:** the count at each stage from sheet to Deal, this week against last. The narrowest stage gets the next module.
+- **One module in build at a time.** It is finished when it is handed over, not when it is written.
+- **The handover test, the same for every module:** a walkthrough by someone who did not build it, playing the rep at 9 am from the screen alone; the expert panel on content and the User Experience Lead on layout; a code check that runs every morning; Ryan's OK. Ryan tells the reps; the agents never contact them.
+
+## 5. Delay and failure
+
+- Outcomes arrive late: a reply after the first attempt comes a median of two to three months later (finding O5); created to funded took a median 112 days (finding C7). So each module carries an early signal, a date and a threshold.
+- Every step has a named fallback for the morning it breaks. Since 2026-12-02 each Worker's output is checked by code, re-run once on failure, and held back if it fails again.
+- Still missing: a watchdog that notices when the morning run itself did not finish (phase 3 of the architecture work).
+
+## 6. The process the reps run today, and what stands behind each step
+
+| Step | Who | How it works today | Module that replaces the manual part | Owner | State |
+|---|---|---|---|---|---|
+| 1. Who to call | Agents | The Rough: up to 15 per rep, refilled each morning from builders in a window | The Rough and its refill | Architecture thread | Live 2026-12-02 |
+| 2. Reach the decision maker | Ron, agents | HubSpot contacts; Ron's lookup list | Contact lookup | Ron's thread | On hold; list with Ron |
+| 3. Facts right | Keenan | The sheet; our stopgap loan check | Keenan's data: counties, plat dates, mortgage data, parent-builder map | Keenan | Handed off 2026-12-01 |
+| 4. Work the Loop and log it | Rep | Ron's HubSpot sequence | The Loop in HubSpot | Ron | Being built 2026-12-01 |
+| 5. See where each Loop stands | Rep | Nothing | Loop status view | not assigned | Not built |
+| 6. Know what to say | Agents | A brief and call sheet per builder | The brief, where the rep works | Strategist thread | Built; not in HubSpot |
+| 7. From yes to a Project submission | Rep | The three questions; the deal pipeline | Submission facts | not assigned | Not built |
+| 8. Read the results and decide | Ryan | Morning note, Scoreboard | Scoreboard led by pull-through; the Friday flow table | Strategist thread | Runs; layout change open |
+
+## 7. Order of work
+
+| # | Work | Why now |
+|---|---|---|
+| 1 | Section 1, steps 1 to 3: one home for the window, the held names and the Rough | It caused three repeat fixes in one day; everything else builds on it |
+| 2 | The weekly number for Keenan, and the note that starts it | It is the constraint; it costs one table |
+| 3 | The outcome field on Ron's sequence | Ron is in HubSpot today; adding it later costs a second setup |
+| 4 | The Friday flow table | It picks module 5 onward from evidence, not from a list |
+| 5 | Loop status view | The one process step with nothing behind it |
+
+## 8. Open, for Ryan
+
+- **The target.** A Rough of 15 gives about 21 new builders a month per rep, about 1.4 Project submissions at 6.7 per 100 (cold-builder rate; no data yet for picked, timely builders). The approved target is 10 a month per rep. Ryan has since said the list is finite and pull-through is what matters. Which number is the goal?
+- **Infill and plan-approved builders.** Four builders are in a window only through a second project the board does not show. Should the board show a builder under its most timely project?
+- **Who owns** the Loop status view and the submission facts.
