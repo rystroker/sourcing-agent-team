@@ -583,7 +583,7 @@ const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false};
+let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false,7:false};
 const key=r=>r.sheet_builder;
 function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
 function save(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
@@ -727,7 +727,7 @@ def main():
     HUB = json.load(open(hp_, encoding="utf-8")) if os.path.exists(hp_) else {}
     GNUM = {v: k for k, v in WR.GROUPS.items()}
     BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Infill builders · building lot by lot",
-             4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late"}
+             4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late", 7: "Not a clear builder · waiting for Keenan's parent-builder map"}
     STD_MUST = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
     NO_FUND = "Loans not checked for this project. Ask how they fund it."
     board = []
@@ -845,6 +845,21 @@ def main():
     board += extra7
     # Ryan 2026-11-30: order "In the window" by how soon the construction loan is needed: fresh plats (in the window or
     # up to 60 days past it), then approved plans (plat next), then plans in review, then older plats. Stable inside each.
+    # Ryan 2026-12-01: "When not a clear Builder Name, and if it has an LLC, likely that it's an SPV for a land banking
+    # partnership. Filter these out unless we can map them to a builder." A bare entity name (LLC, LP, Ltd) with no builder
+    # word and no HubSpot company goes to its own group, out of the queue, until Keenan's parent-builder map names the builder.
+    _ent = re.compile(r"\b(llc|l\.l\.c|lp|l\.p|llp|ltd|lllp)\b", re.I)
+    _word = re.compile(r"home|builder|build|construct|communit|residential|custom|develop|design|propert|realty|craft|contract", re.I)
+    unmapped = []
+    for c in board:
+        if not c.get("oos") and _ent.search(c["sheet_builder"]) and not _word.search(c["sheet_builder"]) and not c.get("hs"):
+            c["band"], c["group_label"] = 7, BANDS[7]
+            c["heads"] = ("Not a clear builder name: likely a land-banking or project entity. Held until Keenan's parent-builder map names the builder behind it. " + (c.get("heads") or "")).strip()
+            unmapped.append(c)
+    with open(os.path.join(OUT, "unmapped-entities.csv"), "w", newline="", encoding="utf-8") as fh:
+        _w = _c2.writer(fh); _w.writerow(["entity_on_sheet", "market", "lead_project", "lots", "stage", "was_group"])
+        for c in unmapped:
+            _w.writerow([c["sheet_builder"], c["market"], c["project"], c["lots"], c["stage_short"], c.get("verdict", "")])
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
     with open(os.path.join(OUT, "allocation.html"), "w", encoding="utf-8") as fh:

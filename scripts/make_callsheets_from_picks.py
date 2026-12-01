@@ -17,6 +17,8 @@ PICKS = {
 BUL = """function bul(){document.querySelectorAll("#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button,b"))return;const parts=el.innerHTML.split(/(?<=[.!?])\\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;el.innerHTML=`<ul style="margin:0;padding-left:18px">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 const _file=file;file=function(){_file();bul()};
 """
+# Ryan 2026-12-01: a bare LLC with no builder behind it is filtered out until it maps to a builder.
+DROPPED = {"Rock Service Station, LLC": "bare LLC, no builder found behind it (Ryan, 2026-12-01)"}
 LOOP = "6 attempts in 15 business days, at least 3 logged calls, 2 to 3 business days apart"
 s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
 i = s.find("const D=") + 8
@@ -27,6 +29,8 @@ for rep, names in PICKS.items():
     first = rep.split()[0]
     cards = []
     for pos, n in enumerate(names, 1):
+        if n in DROPPED:
+            continue  # arms stay as first assigned: entry order in the email
         r = by.get(n)
         if r is None:
             raise SystemExit(f"not on the board: {n}")

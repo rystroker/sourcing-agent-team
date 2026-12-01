@@ -10,8 +10,9 @@ s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
 i = s.find("const D=") + 8
 D, _ = json.JSONDecoder().raw_decode(s[i:])
 e = lambda x: html.escape(str(x if x is not None else ""))
-inscope = [r for r in D if not r.get("oos")]
-oos = len(D) - len(inscope)
+inscope = [r for r in D if not r.get("oos") and r["band"] != 7]
+held = sum(1 for r in D if r["band"] == 7)
+oos = sum(1 for r in D if r.get("oos"))
 G = [(1, "In the window", "Construction loan now or next. Plats with no permit yet, approved plans, plans in review.",
       "Fresh plats first, then approved plans, then plans in review, then older plats."),
      (3, "Infill builders · building lot by lot", "Homes started, under half the lots permitted or sold. Each new lot is a loan.",
@@ -85,7 +86,7 @@ tr.g td span{{font-weight:400;margin-left:8px;color:#B3D8FF}}
 </style>
 <header class="band top"><div class="wrap">
 <h1>Master ranking: how the order is set</h1>
-<p>{total} builders with a live project of 5 or more lots, ranked by where each project sits against its call window. Built today from Keenan's 30 Nov sheet. {oos:,} more builders are on his list but out of scope.</p>
+<p>{total} builders with a live project of 5 or more lots, ranked by where each project sits against its call window. Built today from Keenan's 30 Nov sheet. {oos:,} more builders are on his list but out of scope, and {held} bare LLC or LP names are held until Keenan's parent-builder map names the builder behind them.</p>
 </div></header>
 <section class="band"><div class="wrap two">
 <div><h2>Four groups, called in this order</h2><ol class="ladder">{ladder}</ol></div>
