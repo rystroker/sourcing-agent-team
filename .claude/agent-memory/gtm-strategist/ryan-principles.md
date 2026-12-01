@@ -1132,3 +1132,7 @@ Also asked (2026-12-01, unanswered): "I'm still not clear what the Infill builde
 ## 2026-12-01 · "Infill builders" renamed
 Said: "Call them "Active Projects in Construction""
 Became: the group of subdivisions with homes started and under half the lots permitted or sold is called "Active Projects in Construction" on every page. "Infill" stays Keenan's term for sites of 5 homes or fewer.
+
+## 2026-12-01 · The Rough queue keeps every builder, in ranking order
+Said: "B" (to "What goes in the queue? A only infill builders Keenan types as local or regional; B keep all in today's order")
+Became: the queue for The Rough is every builder in "In the window" and "Active Projects in Construction", in board order, minus the bare-LLC names held for Keenan's map. Keenan's builder type is not a filter.
