@@ -915,3 +915,8 @@ Became: reps work from the HubSpot sequence's task queue and a saved view per re
 Said: "these are not fields for Ron to add to HubSpot: "Three new fields: past lenders, other live projects, and the project to call about with its address". These are fields for Keenan to determine how he wants to show the reps"
 Prompted by: the build thread's draft email asking Ron to add three company fields.
 Became: removed from Ron's asks; on Keenan's list as product decisions (how reps see them). Consistent with 2026-11-30 ("static intel" does not belong in HubSpot fields; Keenan is head of product).
+
+## 2026-12-01 · Ron's job is three things: the Loop sequence, API access, a skip tracing plan
+Said: "same with #5 - that is Keenan. The only thing I need Ron to now is to implement the "Loop" sequence that Reps can utilize.  that and API access.  Last, a skip tracing plan, starting with the live buildres"
+Prompted by: the build thread's draft email to Ron (#5 = parent company links).
+Became: Ron's asks cut to three. Parent company links join lenders, other live projects and project address on Keenan's list. The two builders still without a contact (Massengill, Rock Service Station) start Ron's skip tracing plan.

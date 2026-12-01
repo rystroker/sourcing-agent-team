@@ -19,27 +19,21 @@ builders, `runs/2026-12-01/hubspot-writes.csv`), Loop/Control arms (10 / 9, `cad
 builders are on that list, checked 2026-12-01).
 
 **To:** Ron · **Cc:** Keenan
-**Subject:** Sourcing: what I need from you, in one place
+**Subject:** Sourcing: three things I need from you
 
 Ron,
 
-You were out yesterday, so here's everything in one place. We'll walk through it this morning with Keenan.
+You were out yesterday, so here's where we are. We'll walk through it this morning with Keenan.
 
-**Bottom line**
-- Ben and Mike got their first 19 builders yesterday and start calling now. Contacts are already loaded.
-- They need to work the Loop out of HubSpot, and right now they have no view connected to it.
-- You're the critical path: the sequence and one view per rep.
+Ben and Mike got their first 19 builders yesterday and start calling now. Three things from you:
 
-**What I need from you, in order**
-1. **The Loop sequence**, one rep first. 6 touches in 15 business days: calls Day 1, 6, 11; emails Day 3, 8, 14. Emails are tasks the rep edits and sends, nothing auto-sends. A reply stops it. Only "Loop" builders go in (10 of the 19).
-2. **API access for sequences** plus four Loop fields (Loop arm, Loop start date, Project name, Filing to mention). I store the key myself as a secret.
-3. **A "My Rough" view per rep**: their builders, next task, Loop step. I'll build it with you.
-4. **Parent company links**: can reps set a parent company themselves? If not, can you turn it on?
-5. **Two builders still need a direct contact**: Massengill Design-Build (only the main line and general inbox) and Rock Service Station (nothing yet, and the company match isn't confirmed).
+1. **The Loop sequence**, so the reps can run it out of HubSpot. One rep first. 6 touches in 15 business days: calls Day 1, 6, 11; emails Day 3, 8, 14. Emails are tasks the rep edits and sends, nothing auto-sends. A reply stops it.
+2. **API access for sequences**, so our system can set up each rep's sequence and enroll their Loop builders (plus the four Loop fields it fills: Loop arm, Loop start date, Project name, Filing to mention). I'll store the key myself as a secret.
+3. **A skip tracing plan, starting with the live builders.** Our system found a decision maker for 17 of the 19; Massengill Design-Build (main line only) and Rock Service Station (nothing yet) are the first two. Then the next builders queued for the Rough. How do you find them, and what do you need from me? (Same ask as my 11/24 email.)
 
-The full spec is on the "What must be true in HubSpot" page. The owner cleanup is in my other email (Friday). Lifecycle Stage stays with your Domestique automation.
+The detail is on the "What must be true in HubSpot" page. Owner cleanup is in my other email (Friday). Lifecycle Stage stays with your Domestique automation.
 
-**Keenan**, I'll also cover your side: how the reps see a builder's past lenders, its other live projects, and the address of the project they're calling about (your call how to show them); the county health meter; the missing plat dates; entity merges (Durham Building / Garman); and repo access.
+**Keenan**, I'll cover your side too: how reps see a builder's past lenders, its other live projects, the address of the project they're calling about, and parent company links (your call how); the county health meter; missing plat dates; entity merges (Durham Building / Garman); and repo access.
 
 Thanks,
 Ryan
@@ -50,10 +44,10 @@ Ryan
 | Min | Topic | Decision or output |
 |---|---|---|
 | 0–5 | Where we are: allocation done, reps calling, the Loop | Ron and Keenan up to speed |
-| 5–15 | Sequence + API access + Loop fields | Ron's yes and a date |
-| 15–20 | "My Rough" view and the three new fields | Build the view together after the call |
-| 20–25 | Keenan: health meter, plat dates, entity merges | Owners and dates |
-| 25–30 | Two missing contacts; Ron's questions; dates | Ron's order of work |
+| 5–15 | Ron: Loop sequence + API access | Ron's yes and a date |
+| 15–20 | Ron: skip tracing plan, live builders first | Ron's process and first dates |
+| 20–25 | Keenan: how reps see lenders, other projects, address, parent links; health meter; plat dates; merges | Keenan's plan |
+| 25–30 | Questions, dates | Who does what by when |
 
 ## Attachments to add
 - Allocation (19): Ryan's "First Focus list for Nov 30th".
