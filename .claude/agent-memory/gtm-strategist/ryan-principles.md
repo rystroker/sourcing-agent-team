@@ -1018,3 +1018,10 @@ Became: every time chart carries a dashed marker and label at the county record 
 
 ## 2026-11-30: Skip tracing hold lifted for 8 builders only
 - "Find contacts for the 8 without one" (the in-window builders with no contact). Done from public records only (NC SOS via Elementix, builder sites, directories); no paid unlocks; nobody contacted. The general hold on Skip Tracing (CLAUDE.md) stands.
+
+## 2026-11-30 · The first allocation (approved)
+Said (email "First Focus list for Nov 30th", 2026-11-30 21:07 UTC, to Ben and Mike, cc Keenan and Kayla Doyle):
+"Ben: NEW HOME INC LLC; Stoneworks; JR Homes; PRECISION CUSTOM HOMES & RENOVATIONS; Hopper Communities; Concept 8 Llc; TRIPLE A HOMES INC; DESIGNER CONSTRUCTION; Niblock Homes
+Mike: Ascot Homes; WEAVER HOMES; Rock Service Station, LLC; DURHAM BUILDING CO LLC; BUILD RALEIGH, LLC; Massengill Design-Build; Caruso Homes; Baker Residential; RiverWILD; PresPro Homes & Neighborhoods
+Pass: Nest Homes"
+Became: the approved first Rough (Ben 9, Mike 10), relayed by the build thread on 2026-12-01 at Ryan's instruction and checked against the sent email. Split-test arm by entry order per rep (email order; first = Loop): runs/2026-12-01/cadence-arms.csv. Call sheets rebuilt from it. PresPro was picked although the board shows it "Probably too late" (7 of 10 lots started): Ryan's pick stands.
