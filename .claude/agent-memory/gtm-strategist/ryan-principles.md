@@ -1059,3 +1059,8 @@ Became: the loan screen runs for a builder only when a project on record indicat
 Said: "its not relevant to distinguish.  i'm impossible for anyone to determine whether the builder wants only a development loan or an A,D&C loan.  the way that we guide ourselves is that land developers (who are not builders) seek land loans only.  That is not our primary focus"
 Prompted by: the thread asking whether "land development loans" meant AD&C only or also a stand-alone development loan (research finding C1: 14 stand-alone land development deals, 0 funded).
 Became: for a builder with a plan, nobody sorts "development only" from "AD&C" in advance; the builder is a prospect for the development conversation and the rep finds out on the call. The line that guides us is who is asking: a land developer who is not a builder seeks a land loan only, and that is not our primary focus.
+
+## 2026-12-01 · The loan screen follows the project, not the list position: build it
+Said: "1"
+Prompted by: "May I change when the loan check runs, so it follows the project and not the list position? 1 yes, build it (recommended): the check runs only when a builder's project is in its call window; stays on my branch until you say merge. 2 not now. 3 smaller: only retire the daily cap."
+Became: approved to build on branch `claude/agent-architecture`: the daily cap retired in the rules; a builder is screened when a project is in its call window (plat or plan) or when a rep picks an infill builder; a builder outside any window stays listed as "not screened: no project in a window" and does not fill a Rough slot; an unscreened builder can no longer fill a Rough slot. Not merged to main until Ryan says so.
