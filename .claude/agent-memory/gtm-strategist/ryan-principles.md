@@ -1102,3 +1102,7 @@ Became: rules v2026-12-01.2 (the Rough does not grow) fast-forwarded onto `main`
 ## 2026-12-01 · Ryan can set owners; agents change them for him
 Said: "I have permissions to set the owner - so you can change the owners for me"
 Became: supersedes the 2026-11-28 note that only Ron can change company owners. Agents set a company's owner, through Ryan's access, when Ryan has approved it (here: the 5 picks whose owner differed from the picking rep). Company only, owner field only; checked first that no deal on the company would end up with a different owner. Logged in runs/<date>/hubspot-writes.csv. Merges and deletes stay with Ron.
+
+## 2026-12-01 · Owner-to-blank waits for the reps to confirm
+Said: "I didn't discuss that with Mike and Ben yet - I need to send them a list so they can confirm"
+Became: the 9-month owner-to-blank changes are not applied until Ben and Mike confirm. Drafts in Ryan's Gmail list Ben's 10 and Mike's 6 (picked builders removed: Hopper and Ascot stay; Caruso and RiverWild moved to Mike), reply by Wednesday. Applied through Ryan's access after their replies.
