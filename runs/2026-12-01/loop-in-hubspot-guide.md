@@ -34,7 +34,7 @@ Days 15 to 20 are a reply window. A call and an email on the same day are fine i
 - The rep's dashboard is HubSpot's **sales workspace** (Prospecting): today's, overdue and tomorrow's Loop tasks, calls included, worked one by one in the prospecting queue with HubSpot Calling. Needs a Sales seat (Sales Hub Professional or Enterprise).
 
 **Who goes in**
-- Only builders marked **Loop** (10 of the first 19; list: `runs/2026-12-01/cadence-arms.csv`). Never **Control** builders.
+- Only builders marked **Loop** (9 of the first 19, per the Strategist 2026-12-01; list: `runs/2026-12-01/cadence-arms.csv`). Never **Control** builders.
 - One primary contact per builder (already loaded for 17 of 19).
 
 **The default drafts, and how reps adjust them**
