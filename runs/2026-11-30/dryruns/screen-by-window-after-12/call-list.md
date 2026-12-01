@@ -1,10 +1,11 @@
 # Call List, 2026-11-30 (Houston,Charlotte,Raleigh,Austin,Atlanta)
 
-Source: Keenan's sheet snapshot 2026-11-30; HubSpot and Elementix checked 2026-11-30; rules 2026-12-01.1-dryrun-screen-by-window.
+Source: Keenan's sheet snapshot 2026-11-30; HubSpot and Elementix checked 2026-11-30; rules 2026-12-01.1.
 
 ## Blocked / flagged
 
 - No daily cap (retired by Ryan, 2026-12-01): the open Rough slots are the only limit on new builders.
+- Loan checks are a stopgap (Ryan, 2026-12-01): every loan result and loan intel line is provisional until Keenan's mortgage-check system replaces it.
 - Cadence approved 2026-11-28 (Option A: 6 touches in 15 business days, at least 3 calls) but no hands are dealt yet: next-touch dates are shown as last touch only.
 - Tier 2 (re-queued / touch due) is empty: the Strategist has passed no list yet.
 - New filings are rows absent from snapshot 2026-11-27.

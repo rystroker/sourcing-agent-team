@@ -90,5 +90,5 @@ The file is checked by code before the list reads it: `scripts/check_loan_decisi
 
 ## Open for Ryan
 
-- What the agents' own check does until Keenan's system exists (asked 2026-12-01).
+- Settled 2026-12-01 ("1"): until Keenan's system exists the agents keep their check as a stopgap; its results are provisional.
 - Whether Keenan's system also covers the standing ask for a per-project loan column on the sheet (`CLAUDE.md`, Open items).

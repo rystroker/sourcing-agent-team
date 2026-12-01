@@ -292,6 +292,13 @@
    "rule": "An unscreened row is held for the loan screen only when its lead project is in its call window (window_rank.place groups 1 and 2, or a plan approved with the plat next), or a rep picked the builder (runs/<date>/screen-picks.csv). Other unscreened rows stay listed under Next up with a 'not screened: ...' flag; they are not held and cannot fill a Rough slot (call-list.csv loan_screened = no).",
    "covers": "plats and plans alike: 'we also want to find builders who need land development loans' (Ryan, 2026-12-01)",
    "infill": "an infill builder (building lot by lot) is screened when a rep picks it (Strategist's call under Ryan's 2026-11-30 rule; reported to Ryan 2026-12-01)"
+  },
+  "stopgap": {
+   "value": true,
+   "since": "2026-12-01",
+   "by": "Ryan",
+   "quote": "1 (keep ours as a stopgap)",
+   "rule": "The agents' loan screen is a stopgap: it runs for builders whose project is in its call window and every result is provisional until Keenan's mortgage-check system replaces it (handoff: research/keenan-handoff-mortgage-check-2026-12-01.md)."
   }
  },
  "new_filing": {

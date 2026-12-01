@@ -483,6 +483,7 @@ def main():
     agent_drops = Counter(r["drop_reason"] for r in dropped)
     open_items = [
         ("No daily cap (retired by Ryan, 2026-12-01): the open Rough slots are the only limit on new builders." if (cap_retired and not a.cap) else f"Daily cap {cap} ranked rows used ({dc_.get('new_builders_per_day_team') or dc_['new_builders_per_rep']} a day for the team{' + cap override' if a.cap else ''}; set by the GTM Strategist under Ryan's 2026-11-28 delegation)."),
+        *(["Loan checks are a stopgap (Ryan, 2026-12-01): every loan result and loan intel line is provisional until Keenan's mortgage-check system replaces it."] if ls.get("stopgap", {}).get("value") else []),
         "Cadence approved 2026-11-28 (Option A: 6 touches in 15 business days, at least 3 calls) but no hands are dealt yet: next-touch dates are shown as last touch only.",
         "Tier 2 (re-queued / touch due) is empty: the Strategist has passed no list yet.",
         "No previous snapshot: nothing can be flagged new; the first diff is possible after the next pull." if len(snaps) < 2 else f"New filings are rows absent from snapshot {snaps[-2][6:]}.",
