@@ -1,0 +1,15 @@
+# query: SELECT DATE_TRUNC(hs_v2_date_entered_1158225589, 'MONTH'), COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 >= '2026-01-01' GROUP BY DATE_TRUNC(hs_v2_date_entered_1158225589, 'MONTH')
+# footer: none
+Date entered "LOI Issued (Builder Deal Pipeline)" [hs_v2_date_entered_1158225589]	(Count) Deals [count]
+2026-01-01	2
+2026-02-01	5
+2026-03-01	6
+2026-04-01	1
+2026-05-01	0
+2026-06-01	3
+2026-07-01	6
+2026-08-01	8
+2026-09-01	3
+2026-10-01	6
+2026-11-01	3
+2026-12-01	0
