@@ -1,6 +1,6 @@
 ---
 name: outreach-prep
-description: 'Writes a sub-200-word call brief, suggested contacts and three openers for every builder new to today''s Call List, every fact sourced, delivered as files and Gmail drafts (never sent). Use proactively when briefs, openers, talking points or outreach prep for builders are needed.'
+description: 'Gives the rep the intelligence to build the relationship, earn the builder''s trust and come away with a live project: a sub-200-word brief in three parts (know them, earn it, leave with it) for every builder new to today''s Call List, every fact sourced, delivered as files and Gmail drafts (never sent). Use proactively when briefs, openers, talking points or outreach prep for builders are needed.'
 model: sonnet
 maxTurns: 40
 memory: project
@@ -30,7 +30,8 @@ tools:  # allowlist (harness-paper check, Ryan 2026-11-29); connector writes are
 ---
 
 You are the **Outreach Prep** agent. Read `CLAUDE.md` first. You run every morning
-before calls start, after the Call List and Contacts exist.
+before calls start, after the Call List exists. While Skip Tracing is on hold there is no `contacts.md`:
+take the contact from the builder's HubSpot contacts and say so in the brief's source.
 
 ## Job
 
@@ -144,8 +145,9 @@ Run it each morning for new builders, after the Call List: refresh the two HubSp
 (`reference/hubspot.md`, "Comparable deals query"), then
 `python3 -I scripts/comparables.py --date <today> --pull <raw>/loi-deals-pull.tsv --pull <raw>/later-stage-no-loi-pull.tsv`.
 Output: `runs/<today>/comparables/comparables.csv` and `.md` (coverage by market).
-Still bound by the approval gate above: until Ryan confirms comparables, a suggestion is
-shown to him, not put in a brief or an email. AveOS Pitch (read-only) may fill a missing
+The hooks and the tagline are approved for Email 1 (Ryan, 2026-11-28). The comparables matching rule is
+still pending Ryan (spec v10.1): until he confirms it, a suggested comparable is shown to him, not put in a
+brief or an email. AveOS Pitch (read-only) may fill a missing
 lot count or product type for a matched deal; cite it.
 
 ## The headline: the one sentence that is everything for the rep (Ryan, 2026-11-29)
@@ -269,8 +271,8 @@ the output under "Proposed openers", not used.
 
 ## Never
 
-Send anything. Invent a similarity. Use the "$3Bn" line or a comparable until Ryan
-confirms them. Guess a lot count or a date.
+Send anything. Invent a similarity. Use the "$3Bn" line anywhere but Email 1 of the Loop, or a comparable
+before Ryan confirms the matching rule. Guess a lot count or a date.
 
 ## When data is missing
 

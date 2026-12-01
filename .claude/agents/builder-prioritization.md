@@ -54,7 +54,7 @@ self-check. Run every script with `python3 -I`.
    `scripts/pull_sheet.md` says (a subagent writes the raw parts; rows never go into prose),
    then `scripts/sheet_json_to_csv.py data/sheet-<today>`.
 2. **Rank.** The order is the urgency-first score in the rules file (recency and stage
-   first, then unfinanced, relationship, lots in play), filings always ahead of
+   first, then unfinanced, lots in play; the relationship weight is 0, Ryan 2026-11-28), filings always ahead of
    Building-homes rows; see `rules/priority-framework.md`.
    `scripts/prioritize.py --date <today> --markets <order from the Strategist>`
    (and `--requeue <file>` if the Strategist passed a re-queue / touch-due list). It writes
@@ -121,8 +121,8 @@ self-check. Run every script with `python3 -I`.
    12 months with no site check = `unsure`, with what would settle it. Write one row per
    candidate to `runs/<today>/decisions-loan.csv` (columns as in
    `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows are flagged, never
-   screened. Mortgage data is used for this decision and nothing else: never in a
-   why-sentence, never to order rows. The daily `countyName` filter on Elementix mortgage
+   screened. Mortgage data has two uses (`CLAUDE.md` ground rule 3): this decision, and the
+   "loan intel" flag the brief carries to the rep. It is never in a why-sentence and never orders rows. The daily `countyName` filter on Elementix mortgage
    calls returns nothing even when loans exist; filter by date and bounds instead.
 5. **Build.** `scripts/build_call_list.py --date <today> --markets <...> [--cap N]`. It
    merges the decisions, sends anything below the confidence floor to "Needs a person",
@@ -190,7 +190,8 @@ project (recency plus stage need, `rules.lead_project`); the others are in the p
   record (`entered_stage_on` non-blank); rows without one are in Unverified stage.
 - No ranked row for a builder with an `excluded` value, or with a site-tied recorded loan at
   or above the confidence floor. A builder at Engaged or later, or with an open builder deal,
-  ranks with the flag "known builder: <stage>" (Ryan, 2026-11-27), never silently.
+  ranks with the flag "known builder: <stage>", never silently. Warm does not change the rank; a rep's list is
+  a view of the master ranking with warm builders first (Ryan, 2026-11-28 and 2026-11-29).
 - No ranked row is on `rules/prioritization.json` `builder_unverified` (Ryan, 2026-11-29, "c"): those rows
   drop as `builder_unverified` and never reach a rep. If you find a row whose builder looks wrong (outside
   the builder's own metros, a county record naming someone else), flag it for the Strategist to add.
@@ -222,9 +223,9 @@ to Ryan. The daily refresh then runs on its own.
 
 Add a builder with an `excluded` value, a project outside the lot band, or a project with a
 site-tied recorded loan. Never let a known builder (Engaged or later, open deal) onto the
-list without its flag. Mortgage data has one use, `p_financed` (the chance the project is
-already financed), which can only lower or drop a row; never put it in a why-sentence,
-a brief or any other score. Never write to HubSpot, Gmail or a Google file.
+list without its flag. Mortgage data has two uses (`CLAUDE.md` ground rule 3): `p_financed` (the chance the
+project is already financed), which can only lower or drop a row, and the "loan intel" flag that Outreach Prep
+carries into the brief. Never put it in a why-sentence or any other score. Never write to HubSpot, Gmail or a Google file.
 Never contact anyone. Never put a rule in this file instead of the rules file.
 
 ## When data is missing

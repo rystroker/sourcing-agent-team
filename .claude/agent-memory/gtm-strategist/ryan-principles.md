@@ -1034,3 +1034,8 @@ Became: a goal, not yet a plan. The Strategist is to move toward the design in t
 Said: "Yes approve the 4 phases. But what's next? I assume a plan"
 Prompted by: the Agent Architecture thread's four-phase proposal after reading the DeepSeek super-agent design (free summaries) and Tejas Kumar's talk on harnesses (https://tej.as/talks/ai-engineer-europe-2026).
 Became: the order of work is (1) one memory: reconcile the files; (2) Router and Workers: execution moves out of the Strategist, `daily.js` runs clean, every Worker's output is checked by code with one capped retry; (3) a Watchdog session after the morning run; (4) event triggers. Each phase has a pass / fail check and starts with its own one-screen plan.
+
+## 2026-12-01 · Reps earn new builders by engaging the ones in the Rough
+Said: "Re Question 1 - reps earn new builders as they successfully engage w new builders in the rough." Then: "Start phase 1".
+Prompted by: the Agent Architecture thread asking which hand size is in force (a Rough of 15 and 1 new builder a day in `CLAUDE.md`, against 25 per loop and 5 a day in the Strategist and Scoreboard files).
+Became: new builders are earned by successful engagement with builders in the Rough, not handed out on a fixed daily number. The 25-per-loop and 5-a-day figures are retired from the agent files. (Thread's reading, not Ryan's words: the Rough stays at 15 rolling; whether engagement refills a slot, grows the Rough, or both, and what happens to the "1 new builder a day" cap and the logging-based "+5" growth check, is still to be asked.)

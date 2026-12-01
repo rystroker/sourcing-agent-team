@@ -49,7 +49,7 @@ trailing week) beside its daily numbers.
 | Scoreboard | `.claude/agents/scoreboard.md` | every morning | one screen, same layout every day |
 | User Experience Lead | `.claude/agents/user-experience-lead.md` | on every user-facing change | one vocabulary, look and path across rep, manager and admin surfaces; the gate before anything user-facing ships |
 
-Ryan talks to the **GTM Strategist**. It directs the four specialists. Every approval
+Ryan talks to the **GTM Strategist**. It directs the five other agents. Every approval
 and escalation from the other agents comes through it. Slash commands:
 `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
 
@@ -217,8 +217,8 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   means a 2-call floor. The Rough starts at 15 builders per rep (Ryan, 2026-11-28) and grows by 5 when earned;
   with a 15-business-day loop that is about 35 new builders a month per rep, and the split test
   takes about 6 months to read at 2 reps. The loop will be run in HubSpot as a Sequence built by
-  Ron Kolias (Ryan approved "Yes to building a HubSpot sequence", 2026-11-28); agents still
-  never write to HubSpot. Start date not yet set (Strategist suggested Monday 2026-11-30).
+  Ron Kolias (Ryan approved "Yes to building a HubSpot sequence", 2026-11-28); agents write to HubSpot
+  only as ground rule 2 allows (each rep's own Loop sequence). Start date not yet set (Strategist suggested Monday 2026-11-30).
   *Measured as:* 6 touches with at least 3 calls in 15 calendar-business days; "tied to
   the filing" cannot be measured (a HubSpot touch carries no link to a filing).
 - **New builder worked:** a company, not tagged `lead_quality` Bad, with its first logged
@@ -323,7 +323,7 @@ Each agent flags these in its output until they are filled in here.
   with a 24-month recency window (`rules/priority-framework.md`), not tier-then-date;
   (3) the loan screen is a graded `p_financed`, not a binary drop; (4) Building homes
   counts only while under half the lots are permitted; (5) known builders are flagged,
-  never dropped and never promoted; (6) judgment-call uncertainty is a flag plus a Clean-up
+  never dropped (superseded in part 2026-11-28: warm builders are worked first; see Definitions); (6) judgment-call uncertainty is a flag plus a Clean-up
   entry, not a hold.
 
 - **Reps and markets:** which reps the Strategist manages (Mike and Ben?) and their
@@ -347,11 +347,12 @@ Each agent flags these in its output until they are filled in here.
   many deals and are excluded. Capital Review share of submissions: 44% pooled on cold
   builders; 77% for all of Ben's deals since the stage existed (20 of 26, March to Nov
   2026, HubSpot query by owner); 66% company-wide in 2026. The Strategist's dashboard row A
-  carries the proposal (start at a hand of 25 per loop, re-derive after four weeks).
+  carried the proposal (a hand of 25 per loop), superseded 2026-11-28 by the Rough of 15.
   **Approved 2026-11-28: 10 Project submissions a month per rep** (Ryan's term; see
   Definitions). Hand size and the daily cap are delegated to the GTM Strategist (Ryan, "Yes,
   delegate", 2026-11-28): today a Rough of 15 per rep (Ryan, 2026-11-28; grows by 5 when earned) and 1 new builder a day per rep for
-  the team, in `rules/prioritization.json` `daily_cap`.
+  the team, in `rules/prioritization.json` `daily_cap`. Ryan, 2026-12-01: "reps earn new builders as they
+  successfully engage w new builders in the rough."
 - **Where the Call List and dashboard live.**
 - **County data refresh:** who refreshes Keenan's sheet and how often.
 - **Keenan's sheet gaps (for Keenan):** builders with a non-blank `excluded` have no rows
@@ -456,7 +457,7 @@ live, and logged in `rules/CHANGELOG.md` with the score before and after.
 ```
 CLAUDE.md, README.md          this file; how to run it
 reference/                    sheet columns, HubSpot ids, decision thresholds
-.claude/agents/               the five agents
+.claude/agents/               the six agents
 .claude/agent-memory/gtm-strategist/ryan-principles.md   Ryan's dated ranking principles; the Strategist's inherited judgment
 .claude/skills/               slash commands
 .claude/workflows/daily.js    the morning run as a deterministic workflow script
