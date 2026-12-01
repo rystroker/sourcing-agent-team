@@ -112,6 +112,11 @@
     {
       "pattern": "→ \"<the rep's next line>\"",
       "why": "The brief prepares; it does not script replies (Ryan, 2026-11-29)"
+    },
+    {
+      "pattern": "1 new builder a day per rep",
+      "allow_if": "retired|kept as history",
+      "why": "The daily cap is retired (Ryan, 2026-12-01)"
     }
   ],
   "rules_must_match": [
@@ -121,9 +126,9 @@
       "why": "Rough of 15 (Ryan, 2026-11-28)"
     },
     {
-      "rules_path": "daily_cap.new_builders_per_rep",
-      "equals": 1,
-      "why": "1 new builder a day per rep"
+      "rules_path": "daily_cap.cap_retired.value",
+      "equals": true,
+      "why": "The daily cap is retired (Ryan, 2026-12-01)"
     },
     {
       "rules_path": "lot_band.min",
@@ -134,6 +139,11 @@
       "rules_path": "priority_score.weights.relationship",
       "equals": 0,
       "why": "No relationship weight (Ryan, 2026-11-28)"
+    },
+    {
+      "rules_path": "loan_screen.trigger.value",
+      "equals": "call_window",
+      "why": "The loan screen follows the project, not the list position (Ryan, 2026-12-01)"
     }
   ],
   "required": [
@@ -151,7 +161,7 @@
     },
     {
       "file": ".claude/agents/scoreboard.md",
-      "text": "The Rough (15 builders per rep, rolling)"
+      "text": "The Rough (15 builders per rep, rolling"
     }
   ]
 }

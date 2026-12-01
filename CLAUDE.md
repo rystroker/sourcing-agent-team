@@ -210,7 +210,10 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **Loan screen (Ryan, 2026-11-28, "construction loans only"):** a project leaves the Call List
   only when open construction loans on its own lots cover three quarters or more of them; lot,
   land, A&D and tract loans and bank lines rank with a "loan intel" flag. Four checks per loan:
-  who, where, still open, kind (`reference/decisions.md`).
+  who, where, still open, kind (`reference/decisions.md`). **When it runs (Ryan, 2026-12-01):** "there's no reason to run a
+  screen unless we've identified a project that indicates they might need financing." A builder is screened when its project is
+  in its call window (plat or plan), or when a rep picks an infill builder; the rest stay listed as "not screened" and cannot
+  fill a Rough slot (`loan_screen.trigger`; `scripts/check_rough_screen.py`).
 - **Every ranked row shows the builder's specific projects (Ryan, 2026-11-27):** the full
   set of qualifying projects with name, type, stage, days since filed and lots, not only
   the lead project. Ranking is judged on that set.
@@ -362,8 +365,8 @@ Each agent flags these in its output until they are filled in here.
   carried the proposal (a hand of 25 per loop), superseded 2026-11-28 by the Rough of 15.
   **Approved 2026-11-28: 10 Project submissions a month per rep** (Ryan's term; see
   Definitions). Hand size and the daily cap are delegated to the GTM Strategist (Ryan, "Yes,
-  delegate", 2026-11-28): today a Rough of 15 per rep (Ryan, 2026-11-28; grows by 5 when earned) and 1 new builder a day per rep for
-  the team, in `rules/prioritization.json` `daily_cap`. Ryan, 2026-12-01: "reps earn new builders as they
+  delegate", 2026-11-28): today a Rough of 15 per rep (Ryan, 2026-11-28; grows by 5 when earned). The daily cap on new builders is retired (Ryan,
+  2026-12-01; `rules/prioritization.json` `daily_cap.cap_retired`): the open Rough slots are the only limit. Ryan, 2026-12-01: "reps earn new builders as they
   successfully engage w new builders in the rough."
 - **Where the Call List and dashboard live.**
 - **County data refresh:** who refreshes Keenan's sheet and how often.

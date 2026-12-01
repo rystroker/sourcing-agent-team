@@ -1,6 +1,6 @@
 {
  "_about": "Ranking rules for the Builder Prioritization agent. Seeded 2026-11-27, revised 2026-11-27 (v.2, approved by Ryan) from .claude/agents/builder-prioritization.md (Sourcing Agent Briefs v9). Every rule the Call List applies lives here; the agent file only says how to apply them. Changes need Ryan's yes and a line in rules/CHANGELOG.md.",
- "version": "2026-11-30.2",
+ "version": "2026-12-01.1",
  "lot_band": {
   "min": 5,
   "max": null,
@@ -283,6 +283,15 @@
    "rule": "A project comes off the list only when loans that pass A, B and C are of a kind in drop_kinds (construction) AND cover drop_at_coverage (75%) or more of the lots. Every other recorded loan ranks with a 'loan intel' flag for the rep.",
    "decided": "Ryan, 2026-11-28: 'yes' to 'Construction loans only' (option 1 of runs/2026-11-28/dryruns/confidence-framework.md)",
    "why": "A lot loan funds the land, not the house; a bank line is a talking point, not proof the project is funded. Removing a builder that still needs capital is the expensive mistake."
+  },
+  "trigger": {
+   "value": "call_window",
+   "since": "2026-12-01",
+   "by": "Ryan",
+   "quote": "there's no reason to run a screen unless we've identified a project that indicates they might need financing, agreed?",
+   "rule": "An unscreened row is held for the loan screen only when its lead project is in its call window (window_rank.place groups 1 and 2, or a plan approved with the plat next), or a rep picked the builder (runs/<date>/screen-picks.csv). Other unscreened rows stay listed under Next up with a 'not screened: ...' flag; they are not held and cannot fill a Rough slot (call-list.csv loan_screened = no).",
+   "covers": "plats and plans alike: 'we also want to find builders who need land development loans' (Ryan, 2026-12-01)",
+   "infill": "an infill builder (building lot by lot) is screened when a rep picks it (Strategist's call under Ryan's 2026-11-30 rule; reported to Ryan 2026-12-01)"
   }
  },
  "new_filing": {
@@ -308,7 +317,15 @@
   "new_builders_per_day_team": 5,
   "hand_per_rep_per_loop": 15,
   "hand_ceiling": 115,
-  "hand_growth": "The Rough is rolling (Ryan, 2026-11-28): each rep keeps 15 builders active; when one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches) the next ranked builder fills the slot the next morning. Slots grow by 5 when, over the rep's last 15 business days, every call was logged and 90%+ of plays were on time; never shrink except by Ryan; ceiling = full-load capacity (about 115 at 55% prospecting share). Split-test arm is set per builder at entry, alternating Loop / Control by entry order per rep."
+  "hand_growth": "The Rough is rolling (Ryan, 2026-11-28): each rep keeps 15 builders active; when one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches) the next ranked builder fills the slot the next morning. Slots grow by 5 when, over the rep's last 15 business days, every call was logged and 90%+ of plays were on time; never shrink except by Ryan; ceiling = full-load capacity (about 115 at 55% prospecting share). Split-test arm is set per builder at entry, alternating Loop / Control by entry order per rep.",
+  "cap_retired": {
+   "value": true,
+   "since": "2026-12-01",
+   "by": "Ryan",
+   "quote": "1 (retire the cap: a new builder arrives only when a Rough slot opens)",
+   "rule": "No daily cap on new builders. build_call_list.py ranks every screened row; the open Rough slots are the only limit. new_builders_per_rep and new_builders_per_day_team are kept as history and are not read while this is true.",
+   "also": "reps earn new builders as they successfully engage w new builders in the rough; an engagement earns a refill, the Rough stays at 15 (Ryan, 2026-12-01)"
+  }
  },
  "one_row_per_builder": {
   "rule": "A builder with several qualifying projects gets one row for its most capital-urgent project (rules.lead_project); the others are listed in the project view."

@@ -349,7 +349,7 @@ the same morning (old value, new value, the numbers behind it, the dry run). You
 `rules/` yourself: the cap goes to Builder Prioritization as `--cap` in `priorities.md` and to
 the build session in `NOTES-for-build.md` to write into `rules/prioritization.json`, logged in
 `rules/CHANGELOG.md` as set under the delegation. Current values: a Rough of 15 builders per rep, rolling,
-growing by 5 when earned (Ryan, 2026-11-28); 1 new builder a day per rep (`CLAUDE.md` Open items, Volume target).
+growing by 5 when earned (Ryan, 2026-11-28); no daily cap on new builders (retired by Ryan, 2026-12-01).
 Reps earn new builders as they successfully engage with new builders in the Rough (Ryan, 2026-12-01). Still Ryan's:
 the monthly submissions target, the cadence, every ranking rule and weight.
 

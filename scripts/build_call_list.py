@@ -15,6 +15,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import callbacks as cbk
+import window_rank as wr     # place(): where a project sits in its call window (no side effects on import)
 
 def rd(p):
     return list(csv.DictReader(open(p, newline="", encoding="utf-8"))) if os.path.exists(p) else []
@@ -154,7 +155,31 @@ def main():
     hub = {r["builder"]: r for r in rd(os.path.join(run, "decisions-hubspot.csv"))}
     loan = {r["key"]: r for r in rd(os.path.join(run, "decisions-loan.csv"))}
     dc_ = rules["daily_cap"]
-    cap = a.cap or int(round(dc_.get("new_builders_per_day_team") or dc_["new_builders_per_rep"] * dc_["reps"]))
+    # Ryan, 2026-12-01: the daily cap is retired; the open Rough slots are the only limit on new builders.
+    cap_retired = bool(dc_.get("cap_retired", {}).get("value"))
+    cap = a.cap or (10**6 if cap_retired else int(round(dc_.get("new_builders_per_day_team") or dc_["new_builders_per_rep"] * dc_["reps"])))
+    # Ryan, 2026-12-01: "there's no reason to run a screen unless we've identified a project that indicates they might
+    # need financing". With loan_screen.trigger = call_window, an unscreened row is held for the screen only when its
+    # project is in its call window (plat or plan) or a rep picked it (runs/<date>/screen-picks.csv, column builder).
+    screen_by_window = ls.get("trigger", {}).get("value") == "call_window"
+    picks_p = os.path.join(run, "screen-picks.csv")
+    screen_picks = {r["builder"] for r in rd(picks_p)} if os.path.exists(picks_p) else set()
+    run_day_ = dt.date.fromisoformat(a.date)
+
+    def screen_trigger(x_, b_):
+        """(held for the screen?, why not) for an unscreened row."""
+        if not screen_by_window:
+            return True, ""
+        if b_ in screen_picks:
+            return True, ""
+        g_, _, v_ = wr.place(x_, run_day_)
+        if g_ in (1, 2) or (g_ == 4 and v_.startswith("plan approved")):
+            return True, ""
+        if g_ == 3:
+            return False, "not screened: infill builder, screened when a rep picks it"
+        if g_ == 4:
+            return False, f"not screened: call window not open yet ({v_})"
+        return False, "not screened: no project in a call window"
 
     status = {}
     sp = os.path.join(ROOT, "data", "hubspot", f"company-status-{a.date}.csv")
@@ -342,8 +367,14 @@ def main():
         screened = bool(l) and float(l["confidence"]) >= minc and (l["decision"] == "keep" or any(t.startswith("building one loan at a time") for t in flags))
         wake_row = x["county"].strip() in ls["counties_without_mortgage_data"]
         would_rank = row["tier"] == "0" or len(ranked) < cap
-        row["_gate"] = (not screened) and (not wake_row) and (not person)  # re-checked in score order after the sort
-        if would_rank and not screened and not wake_row and not person:
+        unscreened_ = (not screened) and (not wake_row) and (not person)
+        trig_, why_not_ = screen_trigger(x, b) if unscreened_ else (True, "")
+        row["loan_screened"] = "yes" if screened else ("not possible" if wake_row else ("unsure" if l else "no"))  # unsure = the screen ran and could not settle it: ranks with its flag (Ryan, 2026-11-27)
+        row["_noscreen"] = unscreened_ and not trig_   # listed, flagged, never held and never ranked
+        if row["_noscreen"]:
+            flags.append(why_not_); row["flag"] = "; ".join(flags)
+        row["_gate"] = unscreened_ and trig_  # re-checked in score order after the sort
+        if would_rank and unscreened_ and trig_:
             person.append(("loan screen not run", "no Elementix decision for this row yet"))
             row["judgment detail"] = "loan screen not run: no Elementix decision for this row yet"
         if would_rank and person and (hold_policy == "hold" or any(t == "loan screen not run" for t, d in person)):
@@ -355,7 +386,7 @@ def main():
             top.append(row); continue
         if person:
             row["flag"] = "; ".join(flags + [t for t, d in person])
-        (ranked if len(ranked) < cap else nextup).append(row)
+        (ranked if (len(ranked) < cap and not row["_noscreen"]) else nextup).append(row)
     stage_order = {v: i for i, v in enumerate(["customer", "opportunity", "salesqualifiedlead"])}
     top.sort(key=lambda r: (stage_order.get(hub.get(r["builder"], {}).get("lifecyclestage", ""), 9), r["entered_stage_on"] == "not on record", "" if r["entered_stage_on"] == "not on record" else "-" + r["entered_stage_on"]))
     ranked = top + ranked
@@ -368,6 +399,8 @@ def main():
         # in score order: an unscreened row never takes a ranked slot, it goes to Needs a person (script fix 2026-11-28).
         ranked, nextup = [], []
         for r in pool:
+            if r.get("_noscreen") and r["tier"] != "0":
+                nextup.append(r); continue
             if len(ranked) < cap + len(top):
                 if r.get("_gate") and r["tier"] != "0":
                     r["judgment detail"] = r["judgment detail"] or "loan screen not run: no Elementix decision for this row yet"
@@ -435,7 +468,7 @@ def main():
     script_drops = Counter(x["drop_reason"] for x in cands if x["status"] == "dropped")
     agent_drops = Counter(r["drop_reason"] for r in dropped)
     open_items = [
-        f"Daily cap {cap} ranked rows used ({dc_.get('new_builders_per_day_team') or dc_['new_builders_per_rep']} a day for the team{' + cap override' if a.cap else ''}; set by the GTM Strategist under Ryan's 2026-11-28 delegation).",
+        ("No daily cap (retired by Ryan, 2026-12-01): the open Rough slots are the only limit on new builders." if (cap_retired and not a.cap) else f"Daily cap {cap} ranked rows used ({dc_.get('new_builders_per_day_team') or dc_['new_builders_per_rep']} a day for the team{' + cap override' if a.cap else ''}; set by the GTM Strategist under Ryan's 2026-11-28 delegation)."),
         "Cadence approved 2026-11-28 (Option A: 6 touches in 15 business days, at least 3 calls) but no hands are dealt yet: next-touch dates are shown as last touch only.",
         "Tier 2 (re-queued / touch due) is empty: the Strategist has passed no list yet.",
         "No previous snapshot: nothing can be flagged new; the first diff is possible after the next pull." if len(snaps) < 2 else f"New filings are rows absent from snapshot {snaps[-2][6:]}.",
@@ -480,7 +513,7 @@ def main():
          "## Blocked / flagged", ""] + [f"- {o}" for o in open_items] + ["",
          "## Callbacks due", ""] + cb_md + ["",
          "## Counts", "",
-         f"- Ranked rows: {len(ranked)} (cap {cap}" + (f" + {len(top)} known builders on top" if top else "") + f"); Next up: {len(nextup)}; Needs a person: {len(needs)}; Clean-up list: {len(cleanup)}; Unverified stage: {len(unverified)}; Stale filing: {len(stale)}.",
+         f"- Ranked rows: {len(ranked)} ({'no cap' if cap >= 10**6 else 'cap ' + str(cap)}" + (f" + {len(top)} known builders on top" if top else "") + f"); Next up: {len(nextup)}; Needs a person: {len(needs)}; Clean-up list: {len(cleanup)}; Unverified stage: {len(unverified)}; Stale filing: {len(stale)}.",
          "- By tier (ranked + next up): " + ", ".join(f"tier {t} {tier_label.get(t, t)}: {n}" for t, n in sorted(tiers.items())) + ".",
          "- Flags: " + (", ".join(f"{k}: {v}" for k, v in flagc.most_common()) or "none") + ".",
          "- Dropped by the script: " + ", ".join(f"{k}: {v}" for k, v in script_drops.most_common()) + " (project rows; excluded-builder drops: 0, their projects are not on the sheet).",
@@ -502,7 +535,7 @@ def main():
          "## Check: three random rows", ""] + [f"{i+1}. {c}" for i, c in enumerate(checks)] + [""]
     with open(os.path.join(outd, "call-list.md"), "w", encoding="utf-8") as f: f.write("\n".join(L))
     with open(os.path.join(outd, "call-list.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols + ["tier", "key", "metro", "hubspot_company_id", "section", "judgment detail", "other_projects", "date_rank", "qualifying_plats_n",
+        w = csv.DictWriter(f, fieldnames=cols + ["tier", "key", "metro", "hubspot_company_id", "section", "loan_screened", "judgment detail", "other_projects", "date_rank", "qualifying_plats_n",
                                                    "callback_due", "p_financed_basis", "recency", "stage_need", "unfinanced", "relationship", "lots_in_play", "substage", "stage key", "started_share"] + ([new_col] if new_col else []), extrasaction="ignore"); w.writeheader()
         for sec, rows in (("ranked", ranked), ("next up", nextup), ("needs a person", needs), ("unverified stage", unverified), ("stale filing", stale)):
             for r in rows: r["section"] = sec; w.writerow(r)

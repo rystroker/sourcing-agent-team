@@ -85,7 +85,12 @@ self-check. Run every script with `python3 -I`.
    **Seed (automatic):** if `runs/<today>/decisions-loan.csv` is missing, `loan_screen_input.py` and
    `build_call_list.py` copy the most recent earlier run's file there and print one line saying so; they never
    overwrite an existing file. `loan_screen_input.py` skips keys already decided in it, so only new rows need screening.
-4. **Judgment call (b): loan screen.** `scripts/loan_screen_input.py --date <today>
+4. **Judgment call (b): loan screen.** Screen only the rows the build holds for it (Ryan, 2026-12-01: "there's no reason to run a
+   screen unless we've identified a project that indicates they might need financing"): `rules` `loan_screen.trigger` =
+   `call_window` holds an unscreened row only when its project is in its call window (plat or plan) or a rep picked the builder
+   (`runs/<today>/screen-picks.csv`, column `builder`, written by the Strategist). The other unscreened rows stay under Next up
+   flagged "not screened: ..." and cannot fill a Rough slot. After the build run `python3 -I scripts/check_rough_screen.py --date <today>`;
+   a finding is your first Blocked / flagged line. There is no daily cap (`daily_cap.cap_retired`). `scripts/loan_screen_input.py --date <today>
    --call-list runs/<today>/call-list.csv` (after a first build) lists every row that would
    rank or wait for a person and has no cached decision at the current method. Screen each
    row in three parts, all against `entered_date_iso` onward:
