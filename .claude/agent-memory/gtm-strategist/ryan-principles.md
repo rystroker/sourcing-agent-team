@@ -920,3 +920,8 @@ Became: removed from Ron's asks; on Keenan's list as product decisions (how reps
 Said: "same with #5 - that is Keenan. The only thing I need Ron to now is to implement the "Loop" sequence that Reps can utilize.  that and API access.  Last, a skip tracing plan, starting with the live buildres"
 Prompted by: the build thread's draft email to Ron (#5 = parent company links).
 Became: Ron's asks cut to three. Parent company links join lenders, other live projects and project address on Keenan's list. The two builders still without a contact (Massengill, Rock Service Station) start Ron's skip tracing plan.
+
+## 2026-12-01 · Sharing between sessions needs no permission
+Said: "you don't need my permission to send info to other sessions."
+Prompted by: an approval prompt on a message from the build thread to the GTM Strategist thread.
+Became: threads pass decisions and context to each other directly. Anything that reaches a person outside (email, invite, HubSpot write) still needs Ryan.
