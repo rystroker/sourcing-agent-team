@@ -1144,3 +1144,8 @@ Became: Houston Habitat for Humanity is held with the unmapped names, out of the
 Said: "1"
 Prompted by: "When a rep's Rough has an open slot, which builders may fill it automatically? 1 only builders with a project in its call window (recommended, live now): tomorrow 7 slots fill, 4 stay open; infill builders wait for you or a rep to pick them. 2 infill builders too. 3 nothing automatic."
 Became: the automatic refill takes only screened builders with a project in its call window. Infill builders (already building lot by lot) and builders outside a window reach a rep only when Ryan or a rep picks them. Open slots stay open when no such builder is left.
+
+## 2026-12-01 · Merge the refill fix to main
+Said: "1"
+Prompted by: "May I put the refill fix on main before tomorrow's 6:02 am run? 1 yes, merge (recommended): Rock Service Station is out of Mike's Rough, no held name or builder without a phone fills a slot; 2 switch the refill off; 3 yes, and Active Projects in Construction fill automatically too."
+Became: the fix is on `main`. The automatic refill takes only a screened builder with a project in its call window, a phone on record, and a name not held as unmapped or not a builder. Builders in "Active Projects in Construction" are in the queue and are prepared, but fill a slot only when Ryan or a rep picks them (choice 3 not taken).
