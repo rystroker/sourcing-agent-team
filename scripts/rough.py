@@ -265,6 +265,18 @@ def load_candidates(call_list_path, warm_list_path):
                 if window_ and window_.get(r["builder"], "") != "in window":   # warm is never a reason to be on a list
                     continue
                 cands.append(candidate_from_warm(r))
+    # Held names never fill a slot (Ryan, 2026-12-01): bare LLC / LP names not yet mapped to a builder, and names that
+    # are not builders (the newest runs/*/launch/unmapped-entities.csv, written by make_launch_sheets.py).
+    held_ = set()
+    hp_ = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "launch", "unmapped-entities.csv")))
+    if hp_:
+        held_ = {norm(r.get("entity_on_sheet", "")) for r in csv.DictReader(open(hp_[-1], newline="", encoding="utf-8"))}
+    # A builder fills a slot only with a phone on record (Ryan, 2026-11-29); phones.csv sits beside the call list.
+    phones_ = {}
+    pp_ = os.path.join(os.path.dirname(call_list_path), "phones.csv")
+    if os.path.exists(pp_):
+        phones_ = {r["hubspot_company_id"]: r.get("phone_on_record", "") for r in csv.DictReader(open(pp_, newline="", encoding="utf-8"))}
+    cands = [c for c in cands if norm(c["builder"]) not in held_]
     rows = []
     if os.path.exists(call_list_path):
         for r in csv.DictReader(open(call_list_path, newline="", encoding="utf-8")):
@@ -276,6 +288,10 @@ def load_candidates(call_list_path, warm_list_path):
                 # only when a rep or Ryan picks them (older call lists have no call_window column: taken as before).
                 if (r.get("call_window") or "in window") != "in window":
                     continue
+                if norm(r["builder"]) in held_:
+                    continue
+                if phones_ and phones_.get((r.get("hubspot_company_id") or "").strip(), "no") != "yes":
+                    continue   # no phone on record: waits for the contact lookup, or for a pick
                 rows.append(r)
     sec = {"ranked": 0, "next up": 1}
 
