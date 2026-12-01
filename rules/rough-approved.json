@@ -1,0 +1,9 @@
+{
+  "standing": true,
+  "date": "2026-12-01",
+  "approved_by": "Ryan Stroker",
+  "approved_on": "2026-12-01",
+  "quote": "switch on the rolling refill and start phase 2 plan",
+  "note": "The rolling refill is on from 2026-12-01. The first Rough is Ryan's own 19 picks (email 'First Focus list for Nov 30th', 2026-11-30: Ben 9, Mike 10), seeded into runs/2026-12-01/rough-state.json; open slots fill each morning from screened builders, up to 15 per rep. The Rough does not grow and there is no daily cap (rules v2026-12-01.2).",
+  "seed_state": "rules/rough-seed.json"
+}

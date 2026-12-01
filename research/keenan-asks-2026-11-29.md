@@ -16,8 +16,8 @@ Definitions tab (`data/sheet-2026-11-27/definitions.csv`) and its rows. Two asks
 
 ## Handoff added 2026-12-01: the mortgage check (Ryan)
 "the mortage check needs it's own system that Keenan needs to implement / create ... Keenan is also working on the Parent-Builder
-mapping so this needs to be handed off to him." The handoff, with the rule, today's routine, where it fails and the results on file:
-`research/keenan-handoff-mortgage-check-2026-12-01.md` (draft for Ryan).
+mapping so this needs to be handed off to him." Ryan the same day: tell him "what must be true" for it to be complete, not how; he owns the data. The handoff says what must be true, with real cases as the test:
+`research/keenan-handoff-mortgage-check-2026-12-01.md`. Ryan sent it to Keenan by email on 2026-12-01 ("email sent"); awaiting his reply on what is missing or unrealistic and when a first pass could be ready.
 
 ## First ask: an agent that validates project data and ownership (Ryan, 2026-11-29)
 "this tells me that Keenan is going to need to create an Agent who's job it is to validate project data and ownership."

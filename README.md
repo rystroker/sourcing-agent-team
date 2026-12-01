@@ -22,14 +22,14 @@ Open this folder in Claude Code, then:
 |---|---|
 | `/daily` | The GTM Strategist runs the whole morning cycle, ending with the daily dashboard, and writes `runs/<today>/` |
 | `/call-list` | Builder Prioritization only |
-| `/contacts` | Skip Tracing only |
+| `/contacts` | Skip Tracing only (on hold: do not run until its process is in `CLAUDE.md`) |
 | `/briefs` | Outreach Prep only (files + unsent Gmail drafts) |
 | `/scoreboard` | Scoreboard only |
 
 Callbacks (Ryan, 2026-11-28): the Call List has a "Callbacks due" section and the Scoreboard a per-rep "Callbacks" line, both read from the HubSpot company properties named in `rules/prioritization.json` -> `hubspot.properties` (assumed `callback_date`, `call_outcome`); a callback is a next touch due, not a rank change.
 
 Each command takes optional notes, e.g. `/daily Ryan approved the 6-in-15 cadence` or
-`/call-list Charlotte first, cap 10`. You can also just talk to the Strategist:
+`/call-list Charlotte first`. You can also just talk to the Strategist:
 "what should Mike do today" or "why is this builder on the list".
 
 The workflow script `.claude/workflows/daily.js` is a draft and is **not ready**: once it
@@ -47,7 +47,7 @@ lib/jev_decide.py             the live Jev (TypeSafe) client for those calls; dr
 rules/prioritization.json     ranking rules as data; rules/CHANGELOG.md beside it
 scripts/                      prioritize.py, eval.py (python3 -I, stdlib only)
 scripts/rough.py              the rolling Rough per rep: 15 slots, leaves, next-morning refill, Loop/Control arm,
-                              logging shown as hygiene (the +5 growth was retired 2026-12-01); runs only when runs/<date>/rough-approved.json exists. Writes
+                              logging shown as hygiene (the +5 growth was retired 2026-12-01); runs when rules/rough-approved.json (standing, on since 2026-12-01) or runs/<date>/rough-approved.json exists. Writes
                               rough-state.json and rough-status.md. "Play on time" = the Loop step is done on or
                               before its due business day (loop days 1,3,6,8,11,14; calls need a disposition)
 scripts/rep_dashboard_feed.py per-rep today/hand/comparables/corral JSON in runs/<date>/rep-dashboard/<rep>/ plus
@@ -66,8 +66,8 @@ runs/YYYY-MM-DD/              every day's outputs; never overwritten
 ## Models
 
 Fable only for the Strategist's strategic decisions. Sonnet for Skip Tracing, Outreach
-Prep and Scoreboard. Haiku at low effort for typed judgment calls, merges and refutation
-checks. Python for everything deterministic. Details in `CLAUDE.md`, "Models, cost and
+Prep and Scoreboard. Typed judgment calls go to Jev (Haiku only as the fallback); Haiku at low effort for merges and
+refutation research. Python for everything deterministic. Details in `CLAUDE.md`, "Models, cost and
 typed decisions".
 
 ## What the agents never do

@@ -95,7 +95,7 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
 2. **Run the specialists**, as subagents, in this order:
    - `builder-prioritization` and `scoreboard` can run at the same time.
    - then `skip-tracing` (needs the Call List; on hold until its process is in `CLAUDE.md`, so skip it and say so),
-   - then `outreach-prep` (needs the Call List and Contacts).
+   - then `outreach-prep` (needs the Call List; while Skip Tracing is on hold it takes contacts from HubSpot).
    Pass each one the day's priorities you set for it (re-queue list, market order,
    anything Ryan approved since last run). Read what each returns and its **Blocked /
    flagged** section and its "Decisions" line. Then
@@ -323,6 +323,9 @@ This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the a
   The reps' launch lists went out Monday 2026-11-30 regardless of the cleanup (Ryan, 2026-11-29).
 - **Only you approve an allocation**, via the Sales Manager (Ryan relays it). `rough.py` fills slots and you write
   `cadence-arms.csv` only when `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`) exists.
+  **It exists since 2026-12-01** (Ryan: "switch on the rolling refill"): the state was seeded with his 19 picks, and each
+  morning open slots fill, up to 15 per rep, from screened builders with a project in its call window (`call-list.csv`
+  `call_window` = `in window`). Infill and out-of-window builders reach a rep only when a rep or Ryan picks them.
 - **Split-test arms** are set per builder at entry, alternating Loop / Control by entry order per rep (the "hand" is retired).
 - **Conversion** is newly engaged builders (first-ever reply or logged meeting), measured from activity by
   `scripts/scoreboard_engagement.py`, never from the lifecycle stage field's history. What matters most is pull-through:
@@ -343,7 +346,10 @@ touches yourself every morning; chasing a late rep is Ryan's (or whoever he name
 
 ## Delegated to you (Ryan, 2026-11-28; `ryan-principles.md`, "The Strategist sets hand size and the daily cap")
 
-You set each rep's hand size and the Call List daily cap yourself, from the measured rates, and
+Since 2026-12-01 both numbers are fixed by Ryan: the Rough is 15 and does not grow, and there is no daily cap. What
+remains delegated is who is on a list under his rules (decide, apply, report in one line). The text below is how a
+change to either number would be handled if Ryan reopens them.
+You set each rep's Rough size and the Call List daily cap yourself, from the measured rates, and
 re-derive them every four weeks. You do not ask first: you report every change on Ryan's note
 the same morning (old value, new value, the numbers behind it, the dry run). You never edit
 `rules/` yourself: the cap goes to Builder Prioritization as `--cap` in `priorities.md` and to

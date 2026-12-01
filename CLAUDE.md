@@ -95,8 +95,7 @@ and escalation from the other agents comes through it. Slash commands:
 ## Standing principles (Ryan, 2026-11-28)
 
 - **Ownership:** "No relationships needs to be "owned" unless there is a specific deal or project identified."
-  A rep owns a builder only while a specific deal or project is identified for it; everything else sits in
-  the pool. Ryan, 2026-11-30: a rep owns a builder only if the builder has responded to that rep; no builder
+  Everything without one sits in the pool. The test in force (Ryan, 2026-11-30, which narrows the line above): a rep owns a builder only if the builder has responded to that rep; no builder
   engagement (a reply, a connected call, a meeting) in 9 months means Ron sets the owner to blank. An owner on a
   HubSpot company means nothing without logged contact history. Departed reps' relationships get an owner one at a time, when a project appears.
 - **Who does the work:** "Unless specifically clarified, don't assume any work is being done by one of our
@@ -168,7 +167,8 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   "Larger than 75 lots is still in our scope ... drop the project size to a min of 5 homes. The 1493 should be all
   the builders we care about." Supersedes 10 to 70. Keenan's Projects tab still lists only 10 to 75 lots, so the
   wider band has no data behind it until he widens the sheet (asked 2026-11-30).
-- **Warm builders first (Ryan, 2026-11-28; supersedes the 2026-11-27 "known builder" rule):** "Warm
+- **Warm builders first (Ryan, 2026-11-28; supersedes the 2026-11-27 "known builder" rule; narrowed 2026-11-30: warm only
+  orders builders that already have a timely project, it is never a reason to be on a list, see the end of this entry):** "Warm
   Engagement is then the Primary focus for the reps, combined with the Rough. In fact, the GTM Strategist
   should prioritize warm engagement, when there are projects that may need capital." A warm builder (engaged
   before: a reply or meeting, any builder deal, or lifecycle Engaged or later) with a project that may need
@@ -202,7 +202,7 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **Engaged, for the builder-book cleanup (Ryan, 2026-11-28):** a builder has engaged if it has
   a logged reply or meeting, OR any Builder Deal Pipeline record, OR lifecycle 4 - Engaged or
   later. Only builders with none of the three return to a blank owner.
-- **The Rough (Ryan, 2026-11-28):** the builders a rep is working as new prospects: 15 active at a time, rolling. When one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches), the next ranked builder fills the slot the next morning. The Rough does not grow: "+5 when earned" is retired (Ryan, 2026-12-01). A builder takes a slot only with a phone on record for a contact who is not Disqualified (Ryan, 2026-11-29: "no, they are not yet ready to be called"), or an email on record for one (Ryan, 2026-11-30: "if so, they go on the list"); the rest wait for Ron's skip trace. New builders are earned (Ryan, 2026-12-01): "reps earn new builders as they successfully engage w new builders in the rough." An engagement earns a refill of that slot; the Rough stays at 15 (Ryan, 2026-12-01). Kick-off proposed by Ryan, 2026-11-30: an allocation meeting of Ryan, Ben and Mike, picking up to 15 each from the blank-owner pool. Allocated via the Strategist. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
+- **The Rough (Ryan, 2026-11-28):** the builders a rep is working as new prospects: 15 active at a time, rolling. When one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches), the next ranked builder fills the slot the next morning. The Rough does not grow: "+5 when earned" is retired (Ryan, 2026-12-01). A builder takes a slot only with a phone on record for a contact who is not Disqualified (Ryan, 2026-11-29: "no, they are not yet ready to be called"), or an email on record for one (Ryan, 2026-11-30: "if so, they go on the list"); the rest wait for Ron's skip trace. New builders are earned (Ryan, 2026-12-01): "reps earn new builders as they successfully engage w new builders in the rough." An engagement earns a refill of that slot; the Rough stays at 15 (Ryan, 2026-12-01). Kick-off: Ryan's own 19 picks (email of 2026-11-30: Ben 9, Mike 10). The rolling refill is on since 2026-12-01 (Ryan: "switch on the rolling refill"; `rules/rough-approved.json`): open slots fill each morning from screened builders with a project in its call window. Allocated via the Strategist. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
 - **Engagement rate goals (Ryan, 2026-11-28):** engaged builders / attempted builders: **33% is the expectation, 40% the gold standard** (today 23%, May 2025 to Nov 2026).
 - **Submission quality goal (Ryan, 2026-11-28):** above 80% of Project submissions reach Capital Review ("New Submission to Capital pull through should be above 80%"), per rep, shown against history: 44% pooled on cold builders, 66% company-wide in 2026, 77% for Ben's deals (20 of 26, HubSpot query by owner, March to Nov 2026).
 - **The Corral (2026-11-28):** the builders a rep already has a relationship with and keeps working, beside their Rough. Time split is tracked: share of each rep's activity on the Rough (new diamonds) vs the Corral, against the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).

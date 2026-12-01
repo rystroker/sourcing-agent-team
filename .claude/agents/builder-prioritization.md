@@ -125,13 +125,13 @@ self-check. Run every script with `python3 -I`.
    floor). No entity, unplaceable same-county loans, or a bank facility in the metro inside
    12 months with no site check = `unsure`, with what would settle it. Write one row per
    candidate to `runs/<today>/decisions-loan.csv` (columns as in
-   `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows are flagged, never
-   screened. Mortgage data has two uses (`CLAUDE.md` ground rule 3): this decision, and the
+   `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows cannot be screened (no mortgage
+   records): they rank and are eligible, each flagged "no mortgage data" (Ryan, 2026-12-01). Mortgage data has two uses (`CLAUDE.md` ground rule 3): this decision, and the
    "loan intel" flag the brief carries to the rep. It is never in a why-sentence and never orders rows. The daily `countyName` filter on Elementix mortgage
    calls returns nothing even when loans exist; filter by date and bounds instead.
-5. **Build.** `scripts/build_call_list.py --date <today> --markets <...> [--cap N]`. It
-   merges the decisions, sends anything below the confidence floor to "Needs a person",
-   applies the cap, writes `call-list.md`, `call-list.csv`, `decisions.csv`, updates
+5. **Build.** `scripts/build_call_list.py --date <today> --markets <...>` (no `--cap`: the daily cap is retired,
+   Ryan 2026-12-01). It merges the decisions, holds for "Needs a person" only an unscreened row whose project is in
+   its call window, writes `call-list.md`, `call-list.csv`, `decisions.csv`, updates
    `data/decisions-cache.json`, and runs the eval against `evals/call-list-labels.csv`.
    **Callbacks (Ryan, 2026-11-28):** before building, run the one callbacks query in `reference/hubspot.md` and save
    it as `runs/<today>/callbacks.csv` (if HubSpot has no such property yet, skip the file); the build adds a
@@ -182,8 +182,9 @@ The Markdown also has a **Builder project view** section: one small table per ra
 builder listing every qualifying project.
 
 Above the table: **Blocked / flagged**, counts per tier and per flag, drop counts by
-reason (script drops and judgment-call drops separately), then the ranked rows up to the
-cap, **Next up** (the overflow), **Needs a person** (only rows the screen has not reached yet),
+reason (script drops and judgment-call drops separately), then the ranked rows (every
+screened row; no cap), **Next up** (rows not screened because no project is in a call window; they cannot fill a Rough
+slot), **Needs a person** (rows in a call window still waiting for their loan screen),
 **Clean-up list** (ranked rows whose records need fixing: a line each for Ron, Keenan or the
 rep; intel, never a hold), **Unverified stage** (no dated record, bottom), **Stale filing**
 (older than the recency window, bottom), and **Dropped by the judgment calls**. A builder with several qualifying projects gets one row for its most capital-urgent
@@ -200,8 +201,9 @@ project (recency plus stage need, `rules.lead_project`); the others are in the p
 - No ranked row is on `rules/prioritization.json` `builder_unverified` (Ryan, 2026-11-29, "c"): those rows
   drop as `builder_unverified` and never reach a rep. If you find a row whose builder looks wrong (outside
   the builder's own metros, a county record naming someone else), flag it for the Strategist to add.
-- No ranked row (any tier) lacks a `keep` loan-screen decision at or above the floor; rows
-  without one are in Needs a person, not ranked.
+- Every ranked row shows `loan_screened` = `yes`, `unsure` or `no entity` (the screen ran; unsure ranks with its flag) or
+  `no data` (a county without mortgage records, flagged). No ranked row shows `no`: a row never screened is under
+  Needs a person (project in its window) or Next up (not in a window). `scripts/check_rough_screen.py` checks this.
 - The script's three random-row sentences (bottom of `call-list.md`) all say the record is
   on the sheet. If one says NOT FOUND, stop and say so.
 - Every Jev decision below its gate shows as unsure / Needs a person, never silently

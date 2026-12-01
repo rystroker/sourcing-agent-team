@@ -1,94 +1,40 @@
-# Handoff to Keenan: the mortgage check (draft for Ryan, 2026-12-01)
+# Mortgage data for the builder sheet: what must be true
 
-Status: draft. Ryan sends it or walks Keenan through it; no agent contacts Keenan.
+For Keenan, from Ryan. 2026-12-01.
 
-## Bottom line
+## Summary
 
-- **The ask:** build the mortgage check as its own system. For each project: is there an open loan on it, what kind, who lent it, and under which name.
-- **Why you:** a loan often sits under a different name than the builder on the sheet (a project LLC, a sister company, a land seller). That is the Parent-Builder mapping you are already building.
-- **What we hand over:** the rule Ryan approved, the routine the agents run today, where it fails, and the results on file.
+- **You own the mortgage data.** For every project on the sheet: what loans are on it. How you find them is yours to decide.
+- **Why you:** a loan often sits under a different name than the builder on the sheet. That is the Parent-Builder mapping you are already building.
+- **This page says what must be true for it to be complete.** It does not say how to do it.
 
-Ryan, 2026-12-01: "the mortage check needs it's own system that Keenan needs to implement / create. there are often multiple names
-or entities for which a loan might be outstanding, as a result, this is a more complex routine that needs to be set and optimized.
-Keenan is also working on the Parent-Builder mapping so this needs to be handed off to him"
+## What must be true for it to be complete
 
-## What the check must answer, per project
-
-| Question | Why the reps need it |
-|---|---|
-| Is there a recorded loan on this project's own lots? | A project that already has its construction money is not a call |
-| What kind: construction, lot or land, or a bank line? | Only construction loans take a project off the list (rule below) |
-| Is it still open? | A repaid loan is history, not financing |
-| Who is the lender, and how does the builder borrow (per lot, per project)? | One line of intel for the rep's call |
-| How sure are we, and what would settle it? | An unsure answer is flagged, never hidden |
-
-## The rule in force (Ryan, 2026-11-28, "construction loans only")
-
-- A project leaves the list only when **open construction loans on its own lots cover three quarters or more of the lots**.
-- A lot loan, land loan, AD&C or tract loan, or a bank line never drops a project. It becomes a "loan intel" line for the rep.
-- Four checks per loan: who borrowed, where (this project's lots, not just nearby), still open, what kind.
-- Mortgage data is used for this and for the rep's intel line only. Never to rank by amount, never as a comparable (ground rule 3).
-- When it runs (Ryan, 2026-12-01): only when a project indicates the builder might need financing, i.e. it is in its call window, for plats and plans alike.
-- A county with no mortgage records: the builder stays eligible, flagged "no mortgage data" (Ryan, 2026-12-01).
-
-Rule as data: `rules/prioritization.json`, keys `loan_screen` and `loan_match_probability`. Method: `reference/decisions.md`.
-
-## The routine the agents run today (Elementix, three parts)
-
-| Part | What it does |
-|---|---|
-| A. The entity | Match the sheet's `builder_entity` to an Elementix entity in the state; count its mortgages since the filing date; read them if any |
-| B. The site | Look for mortgages and deeds inside a box around the site's map point; or match the address or parcel and read its transactions |
-| C. Related entities | List entities that co-occur with the builder; repeat the site check for up to three sister LLCs |
-
-Steps in full: `.claude/agents/builder-prioritization.md`, step 4.
-
-## Where it fails (what your system needs to solve)
-
-| Gap | Seen on | Effect |
+| # | It is complete when | Why it matters |
 |---|---|---|
-| **The loan is under another name.** The sheet's entity is a shell or a land seller; the loan sits with an operating LLC or the buyer. | RiverWILD (sheet entity Strickland Hinton LLC sold the land; the $2.0M loan is under RiverWILD Homes LLC). Newmark and Partners in Building on earlier runs ("matched shell" vs "operating LLC"). | The entity check comes back clean when it is not |
-| **No entity found.** | JR Homes (closest Elementix name scored 0.32). Stoneworks and City Choice on earlier runs. | Nothing can be checked |
-| **Plan rows have no map point, address or parcel.** | Ben Stout, Weaver, America Intownhomes, JR Homes | No site check; a same-county loan cannot be placed on or off the site |
-| **The site box can only be searched by entity.** | Triple A, Newmark, Stonemanor | A loan on the site taken by an unknown borrower is invisible |
-| **No loan status field.** "Open" means only "no satisfaction on record". | Every row | Still-open is a floor, not a fact |
-| **Loan kind is not on the record.** | Stonemanor: 8 loans on a 9-lot plat read as lot loans only from amount, "vacant land" use and the same-day land deed; the documents were not read | A possible drop sits at 0.75 confidence |
-| **Records carry a street, not a lot number.** | Stonemanor | Lots covered cannot be counted |
-| **Whole counties have no mortgage records.** | Wake (13 builders on the 2026-11-30 list) | No check at all |
-| **Research finding L8:** 563 of 694 tract or project loans (81%) have no street address and cannot be tied to a project. | Mecklenburg study | A clean screen cannot prove "unfinanced" |
-| **Research finding L7:** national builders borrow off the record. | Mecklenburg study | "No loan" is a floor, not proof |
+| 1 | **Every project on the sheet has an answer**, joined by `site_code` + `builder`: loans found, none found, or could not be checked. | A blank cannot be told apart from "no loan" |
+| 2 | **The answer covers every name the loan could be under**: the builder, its project LLCs and sister companies, and whoever holds title to the lots. The names checked are listed. | This is the multiple-names problem; it is where the checks miss today |
+| 3 | **Each loan is tied to this project's own lots or land**, or says it cannot be placed. | A loan on another project is not this project's financing |
+| 4 | **Where it can be known, each loan says what it is for**: construction, lot or land, development, or a bank line. We are not sure the records carry this. If they do not, the answer says "type not on record" and gives what does point to it (amount against lot price, timing against the land purchase, the lender). | Our rule turns on construction loans; if type cannot be known, we need to hear that and change the rule |
+| 5 | **Each loan says whether it is still open.** | A repaid loan is history |
+| 6 | **Each loan names the lender, the date and the amount.** | The rep's one line of intel |
+| 7 | **The answer says how many of the project's lots the loans cover.** | The three-quarters rule needs the count |
+| 8 | **Every answer says how sure it is, and what would settle an unsure one.** | Unsure is flagged for the rep, never hidden |
+| 9 | **"None found" says what was looked at.** A county or project that cannot be checked is marked as such, not as clear. | "No loan" is a floor, not proof: most tract loans carry no street address, and large builders borrow off the record |
+| 10 | **Every answer carries its source and the date it was checked**, and it stays current as new filings arrive. | A project is called inside a 90-day window; a stale answer misses it |
+| 11 | **Plans count as much as plats.** A builder with a filed plan gets the same answer. | We also look for builders who need development money |
 
-Findings index: `research/FINDINGS.md` (L1 to L12). Source study: `research/stage-timing/findings.md`, `research/financing-check/`.
+## Cases a complete answer gets right
 
-## Results on file
+These are real rows where today's check fell short. They work as a test set.
 
-| What | Where | Count |
+| Case | Row | What a complete answer shows |
 |---|---|---|
-| Every loan decision made so far | `runs/2026-12-01/decisions-loan.csv` | 82 rows |
-| The 12 run on 2026-12-01 (in-window builders) | `runs/2026-12-01/loan-screens/decisions-loan-12.csv` | 8 cleared, 4 unsure, 0 dropped |
-| Stonemanor follow-up | `runs/2026-12-01/loan-screens/stonemanor-followup.csv` | 1 |
+| The loan is under the buyer's name, not the name on the sheet | RiverWILD, Sommerset Pond (Johnston): sheet entity Strickland Hinton LLC sold the land; a $2.0M loan sits under RiverWILD Homes LLC | The loan, under the right name |
+| No company matches the builder's name | JR Homes, McKee Road Subdivision (Mecklenburg) | The legal name and its loans, or "could not be checked" with the reason |
+| A plan with no map point, address or parcel | Ben Stout and Weaver Homes (Harnett), America Intownhomes (Harris) | Whether a same-county loan is on this site or not |
+| Many loans on one plat, kind not stated | Stonemanor, Sur (Harris): 8 Transamerica loans on a 9-lot plat, read as lot loans at 0.75 | Kind, and the number of distinct lots covered |
+| A loan on the site by a borrower we did not know to look for | Triple A (Chatham), Newmark (Montgomery) | Any loan on the lots, whoever borrowed |
+| A county with no mortgage records | Wake: 13 builders on the list | "No data", until coverage exists or we know it cannot be had |
 
-Cost of the 12: 78 Elementix lookups and about 250k tokens (about 6 lookups and 21k tokens a builder), plus 5 lookups for the follow-up.
-
-## What the agents need back from your system
-
-One row per project (`site_code` + `builder`), so it joins to the sheet:
-
-| Field | Values |
-|---|---|
-| decision | keep / drop / unsure |
-| confidence | 0 to 1 |
-| loan_kind | construction / lot_or_land / bank_line / unsure |
-| still_open | yes / no / unknown |
-| lots_financed | whole number or blank |
-| lenders, dates, amounts | one entry per loan, with what it is tied to |
-| names checked | every entity searched, and how each links to the builder (the Parent-Builder mapping) |
-| what would settle it | for every unsure row |
-| source and date checked | on every row |
-
-The file is checked by code before the list reads it: `scripts/check_loan_decisions.py`.
-
-## Open for Ryan
-
-- Settled 2026-12-01 ("1"): until Keenan's system exists the agents keep their check as a stopgap; its results are provisional.
-- Whether Keenan's system also covers the standing ask for a per-project loan column on the sheet (`CLAUDE.md`, Open items).
+Until a county has data, its builders stay on the reps' lists, flagged "no mortgage data".

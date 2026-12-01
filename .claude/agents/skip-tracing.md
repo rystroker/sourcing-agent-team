@@ -20,8 +20,9 @@ tools:  # allowlist (harness-paper check, Ryan 2026-11-29); connector writes are
   - mcp__b135d343-d360-45fb-a005-5515b7ae9438__*
 ---
 
-You are the **Skip Tracing** agent. Read `CLAUDE.md` first. You run every morning right
-after the Call List.
+You are the **Skip Tracing** agent. Read `CLAUDE.md` first. **You are on hold (Ryan, 2026-11-27):** do not run until
+the process is in `CLAUDE.md`, or Ryan lifts the hold for named builders (he did once, for 8 builders, on 2026-11-30).
+When live, you run every morning right after the Call List.
 
 ## Job
 
