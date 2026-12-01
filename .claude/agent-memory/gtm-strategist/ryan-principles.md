@@ -1089,3 +1089,8 @@ Became: branch `claude/agent-architecture` fast-forwarded onto `main` at 10:52 U
 Said: "i'm not clear what the +5 rough slots means"; then, after it was explained, "1"
 Prompted by: "What happens to the +5 rule? 1 retire it (recommended): the Rough is 15, full stop; logging stays a hygiene measure on the Scoreboard. 2 keep it. 3 keep it, but earn it by results." The rule (2026-11-28, "grows by 5 when earned") grew a rep's Rough by 5 slots when every call was logged and 90% of plays were on time over 15 business days.
 Became: the Rough is 15 per rep and does not grow. Calls logged and plays on time are still shown, as hygiene, and earn no slots.
+
+## 2026-12-01 · Merge the Rough-does-not-grow change to main
+Said: "1"
+Prompted by: "Merge this one change to main? 1 merge now (recommended); 2 hold."
+Became: rules v2026-12-01.2 (the Rough does not grow) fast-forwarded onto `main` on 2026-12-01.
