@@ -540,6 +540,10 @@ def run(a):
     for tag in REPS:
         rep = reps[tag]
         g = growth_check(rep, today, activity_ok, ceiling, ceiling_note)
+        if rules.get("growth_retired", {}).get("value"):
+            # Ryan, 2026-12-01: the Rough is 15, full stop. Logging and on-time numbers stay as hygiene; no slots are earned.
+            g["grew"] = False; g["new_allowed"] = rep["allowed"]
+            g["verdict"] = "the Rough stays at 15 (growth retired by Ryan, 2026-12-01); logging shown as hygiene"
         rep["growth_check"] = g
         if g["grew"]:
             for i in range(rep["allowed"], g["new_allowed"]):

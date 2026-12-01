@@ -117,6 +117,11 @@
       "pattern": "1 new builder a day per rep",
       "allow_if": "retired|kept as history",
       "why": "The daily cap is retired (Ryan, 2026-12-01)"
+    },
+    {
+      "pattern": "[Ss]lots grow by 5 when earned|and grows by 5 when earned|grows by 5 when earned\\)|growing by 5 when earned",
+      "allow_if": "retired",
+      "why": "The Rough does not grow (Ryan, 2026-12-01)"
     }
   ],
   "rules_must_match": [
@@ -144,6 +149,11 @@
       "rules_path": "loan_screen.trigger.value",
       "equals": "call_window",
       "why": "The loan screen follows the project, not the list position (Ryan, 2026-12-01)"
+    },
+    {
+      "rules_path": "daily_cap.growth_retired.value",
+      "equals": true,
+      "why": "The Rough does not grow (Ryan, 2026-12-01)"
     }
   ],
   "required": [

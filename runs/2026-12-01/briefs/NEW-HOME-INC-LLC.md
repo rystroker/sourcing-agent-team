@@ -1,0 +1,25 @@
+NEW HOME INC LLC  ·  Milton West, Raleigh/Harnett
+24 platted lots in Lillington, plat recorded Jul 2026. No identified building permits yet.
+Flag: DQ in HubSpot, confirm the status.
+
+KNOW THEM
+Who: Matt Riley, Owner/Partner, 919-239-4747 ext 104 [HubSpot]
+The builder: 174 homes last year, all in communities [HubSpot 2025-02-25]
+Last time: 2025-02-25, Monica: only Lillington might fit; she would pass our info on, maybe refer debt. Calls to Matt 2025-08-21, no reply [HubSpot]
+We owe them: nothing open
+
+EARN IT
+Why now: plat recorded Jul 2026, 24 lots, no permits identified [sheet]
+What we can do: a construction loan
+How they fund: bank line, 3 x $9,000,000 Harnett 2026-07-31: ask about it [Elementix, provisional]
+Opener (assert): I noticed Milton West's plat recorded in Lillington.
+Opener (ask): I saw the Milton West plat with your name on it. Is that one yours?
+Opener (neutral): Avenue One helps local builders with construction capital. What are you working on now?
+If it's off: Disqualified in HubSpot, reason not on record; listings show homes for sale, so lots may be started [web].
+
+LEAVE WITH IT
+Ask: project now; funding and room; next money, when, how much.
+Still needed: loan amount, timing, current lender, decision maker.
+Log: outcome; any correction.
+
+Gmail draft: DRAFTID_NEW-HOME-INC-LLC

@@ -5,8 +5,8 @@ metadata:
   type: project
 ---
 
-Last run: **2026-11-29** (Sunday, unattended). Previous: 2026-11-27. Files in `runs/<date>/`: `scoreboard.md`, `scoreboard-data.json`, `scoreboard-raw/`.
-WSTART stays 2026-09-28 until Monday 2026-12-07 (pre-window B2/B3/B5 sets only change when WSTART moves).
+Last run: **2026-12-01** (Tuesday, unattended, no subagents). Previous: 2026-11-30. Files in `runs/<date>/`: `scoreboard.md`, `scoreboard-data.json`, `scoreboard-raw/`.
+WSTART = 2026-10-05 (this week's Monday 2026-11-30 minus 8 weeks) until Monday 2026-12-07; pre-window B2/B3/B5 sets only change when WSTART moves.
 
 **Why:** the delta against the previous day needs a real earlier file; never overwrite it.
 **How to apply:** use [[scoreboard-queries-that-worked]]; keep only dates here, never data.
