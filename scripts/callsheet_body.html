@@ -10,6 +10,13 @@
 .arm.control{border-color:var(--muted);color:var(--muted)}
 .maplink{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1.5px solid currentColor;white-space:nowrap}
 .maplink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ws{grid-template-columns:minmax(0,340px) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.hslink{display:inline-block;font:600 13px var(--f-body);background:var(--warm);color:#111317;border-radius:6px;padding:4px 10px;margin-left:10px;text-decoration:none;vertical-align:3px}
+.hslink:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.otab{overflow-x:auto}.otab table{width:100%;border-collapse:collapse;font-size:13px}
+.otab th,.otab td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.otab th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;white-space:nowrap}
+.otab td.num{font-variant-numeric:tabular-nums;text-align:right;padding-right:14px}
 .ppl>div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
 </style>
 <div class="top"><h1>__REP__ · call sheet</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next. <b>After:</b> log the call with its outcome in HubSpot.</p></div>
@@ -28,12 +35,12 @@ const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>$
 const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
-const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)} · <a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
+const oth=r.others.length?`<div class="otab"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Call window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}</td><td>${e(o.stage)}</td><td>${e(o.date)}</td><td>${e(o.window)}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`:"None on record.";
 const hsline=r.hs?(r.hs_name?`HubSpot company: ${e(r.hs_name)}`:"In HubSpot")+(r.owner?` · owner: ${e(r.owner)}`:""):"Not in HubSpot yet.";
-document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.arm}">${ARM[r.arm]}</span></h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>
+document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.arm}">${ARM[r.arm]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
 ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${r.chart||""}
-<div class="row"><div>Project address</div><div>${e(r.addr)} · <a class="maplink" href="${e(r.map)}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+<div class="row"><div>Project address</div><div>${e(r.addr)} · <a class="maplink" href="${e(r.map)}" target="_blank" rel="noopener">${e(r.map_label||"Open in Google Maps")}</a></div></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>HubSpot</div><div>${hsline}</div></div>
 <div class="row"><div>Last time they replied</div><div>${last}</div></div>
@@ -41,13 +48,16 @@ ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</spa
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
-<div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div>
+<div class="row"><div>Get on this call to submit</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}<br><small>The Capital Team needs these before it can take the project.</small></div></div>
 <div class="acts">${r.hs?`<a class="btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button></div>
 <p><small>Facts come from county records (Keenan's sheet), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p>`;
 document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()}}
 // Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
+// sentence ends and semicolons split, but never inside parentheses or quotes
+function split(t){const out=[];let d=0,q=false,b="";for(let i=0;i<t.length;i++){const ch=t[i];b+=ch;if(ch==="("||ch==="[")d++;else if((ch===")"||ch==="]")&&d)d--;else if(ch==="'"&&/\W/.test(t[i-1]||" ")&&/\w/.test(t[i+1]||""))q=true;else if(ch==="'"&&q&&!/\w/.test(t[i+1]||""))q=false;
+if(!d&&!q&&(ch===";"||(/[.!?]/.test(ch)&&/\s/.test(t[i+1]||"")&&/[A-Z<]/.test(t[i+2]||"")))&&/\s/.test(t[i+1]||"")){out.push(ch===";"?b.slice(0,-1):b);b=""}}if(b.trim())out.push(b);return out}
 function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
-const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;
+const parts=split(el.innerHTML).map(x=>x.trim().replace(/^./,m=>m.toUpperCase())).filter(Boolean);if(parts.length<3)return;
 el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 function draw(){list();file();bul()}
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;draw();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});

@@ -48,6 +48,73 @@ def place_of(builder, project, market):
         return f"No street address on record; map pin from the county record ({county} County, {st})", f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
     q = f"{project}, {county} County, {st}"
     return f"Not on record (plan filed). Map searches the project name in {county} County, {st}", "https://www.google.com/maps/search/?api=1&query=" + _u.quote(q)
+# Their other projects (Ryan, 2026-12-01: a table with unit count, stage and date): every other candidate project of the
+# builder on the same 30 Nov sheet the board reads, ordered by call window then date.
+import datetime as _dt
+_spw = importlib.util.spec_from_file_location("wr", os.path.join(ROOT, "scripts", "window_rank.py"))
+WR = importlib.util.module_from_spec(_spw); _spw.loader.exec_module(WR)
+CANDS = [r for r in csv.DictReader(open(os.path.join(ROOT, "runs", "2026-11-30", "refresh", "candidates.csv"), encoding="utf-8")) if r["status"] == "candidate"]
+_MO = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+def _mon(d):
+    return f"{_MO[int(d[5:7]) - 1]} {d[:4]}" if re.match(r"\d{4}-\d{2}-\d{2}", d or "") else "no date"
+def others_of(builder, lead, market):
+    out = []
+    for r in CANDS:
+        if r["builder"] != builder or r["project"] == lead:
+            continue
+        lots = WR.num(r.get("lots_n")) or WR.num(r.get("lots")) or 0
+        d = (r.get("entered_date_iso") or "").strip()
+        if "plan filed" in r["type"]:
+            sub = (r.get("substage") or "").strip()
+            stage = "Plan in review" if sub == "Plans in review" else ("Plan approved" + (f" ({sub.lower()})" if sub else ""))
+            when = ("Filed " + _mon(d)) if d else "no date"
+        elif r["stage"].strip() == "Building homes":
+            st = max(WR.num(r.get("homes_permitted")) or 0, WR.num(r.get("homes_sold")) or 0)
+            stage, when = f"Building: {st} of {lots} started", ("Plat recorded " + _mon(d)) if d else "no date"
+        else:
+            stage, when = "Platted, no homes started", ("Plat recorded " + _mon(d)) if d else "no date"
+        g, k, v = WR.place(r, _dt.date(2026, 11, 30))
+        v = re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: _mon(m.group(0)), v)
+        out.append({"name": r["project"], "lots": lots, "stage": stage, "date": when, "window": v, "_g": (g, k),
+                    "map": place_of(builder, r["project"], market)[1]})
+    out.sort(key=lambda o: o.pop("_g"))
+    return out
+# UX Lead gate, 2026-12-01 (must-fixes on both sheets)
+KNOWN_FUNDER = {"Stoneworks": "Center Street", "Baker Residential": "3rd Coast Bank", "Ascot Homes": "First Bank (not tied to this project)"}
+FIX = {  # stale or garbled lines on the board card, restated for the rep who now has the builder
+    "Caruso Homes": {"note": "The CFO's email was addressed to you. He invited a call on a build-to-rent project."},
+    "Massengill Design-Build": {"note": "Blake Massengill was added to HubSpot on 2026-12-01 under the company 'Robert Massengill' (Massengill Design-Build); you are now the owner. His phone is the company main line: a direct line is still needed."},
+}
+def polish(c, name):
+    for k, v in FIX.get(name, {}).items():
+        c[k] = v
+    if c.get("spoke") and name == "Stoneworks":
+        c["spoke"] = dict(c["spoke"], who="Eyal Alhadeff (President & Partner) and Oren Uziel")
+    for k in ("spoke", "attempt"):
+        if c.get(k):
+            c[k] = dict(c[k], gist=re.sub(r"\byou recommends\b", "you recommend", c[k]["gist"]))
+    if "Wake" in (c.get("market") or "") and "no mortgage data" not in (c.get("fund") or "").lower():
+        c["fund"] = re.sub(r"^Loans not checked for this project\. Ask how they fund it\.$", "No mortgage data for Wake County. Ask how they fund it.", c["fund"])
+        c["fund"] = re.sub(r"^Loans not checked for this project\.", "No mortgage data for Wake County.", c["fund"])
+    c["note"] = (c.get("note") or "").replace(" cannot be loan-screened", ": mortgage check not possible")
+    # a contact's title holds the title only; the source note moves to "Know this"
+    extra = []
+    for k in c["contacts"]:
+        t = k.get("title") or ""
+        if ";" in t:
+            head, rest = t.split(";", 1)
+            k["title"] = head.strip()
+            extra.append(f"{k['name']}: {rest.strip().rstrip('.')}.")
+    if extra:
+        c["note"] = " ".join(x for x in [c.get("note", "")] + extra if x).replace("Elementix contact lookup", "public records").replace("from Elementix", "from public records")
+    # "Get on this call to submit": drop what the card already shows
+    must = list(c.get("must") or [])
+    if not c["addr"].startswith(("Not on record", "No street")):
+        must = [m for m in must if m != "street address"]
+    if name in KNOWN_FUNDER:
+        must = [m if m != "who funds them today" else f"who funds them today (confirm: {KNOWN_FUNDER[name]})" for m in must]
+    c["must"] = must
+    c["map_label"] = "Open in Google Maps" if not c["addr"].startswith("Not on record") else "Search Google Maps"
 # HubSpot company each pick maps to, and owner changes made today (runs/2026-12-01/hubspot-writes.csv)
 HSNAME, HSOWNER = {}, {}
 for _w in csv.DictReader(open(os.path.join(ROOT, "runs", "2026-12-01", "hubspot-writes.csv"), encoding="utf-8")):
@@ -97,7 +164,9 @@ for rep, names in PICKS.items():
             c["hs_name"] = HSNAME[hsid]
         if hsid in HSOWNER:
             c["owner"] = HSOWNER[hsid]
-        c["others"] = [dict(o, map=place_of(n, o["name"], r.get("market", ""))[1]) for o in r.get("others", [])]
+        polish(c, n)
+        c["others"] = others_of(n, r["project"], r.get("market", ""))
+        c["more"] = 0
         cards.append(c)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],
