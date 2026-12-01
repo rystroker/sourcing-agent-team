@@ -13,9 +13,11 @@ Ryan, 2026-12-01: "right now, the reps don't have a working dashboard that is fu
 |---|---|---|---|---|
 | 1 | "a health meter from Keenan so the reps see what data is currently available from each county" | #1 | A county table reps can open from the view (link), until HubSpot holds it | Keenan |
 | 2 | "the ability to either link or give feedback on builder parent entity mapping" | #12, #16 | HubSpot's own parent / child company link; reps can set it; a "wrong entity" note for the rest | Ron (permission), reps |
-| 3 | "see which lenders our target builders have borrowed from" | #17, #18 | A company field "Past lenders (Elementix)", filled by the agents, loaded by Ron | Ron (field), agents (values) |
-| 4 | "see a builders "others" projects that are live for context" | #21 | A company field "Other live projects", filled from Keenan's sheet | Ron (field), agents (values) |
-| 5 | "see the specific address on the project they are calling about" | #23 | A company field "Project to call about: name and address" | Ron (field), agents (values) |
+| 3 | "see which lenders our target builders have borrowed from" | #17, #18 | Keenan decides how reps see it (not a HubSpot field) | Keenan |
+| 4 | "see a builders "others" projects that are live for context" | #21 | Keenan decides how reps see it (not a HubSpot field) | Keenan |
+| 5 | "see the specific address on the project they are calling about" | #23 | Keenan decides how reps see it (not a HubSpot field) | Keenan |
+
+Ryan, 2026-12-01, on items 3 to 5: "These are fields for Keenan to determine how he wants to show the reps" (not fields for Ron to add to HubSpot).
 
 ## Top 5 (build thread's ranking: blocks the Loop or a submission first)
 | # | Improvement | Why first | Call ref |

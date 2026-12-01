@@ -909,4 +909,9 @@ Became: a "Loop optimization" section in the Strategist's agent file and its row
 ## 2026-12-01 · Rep dashboard lives in HubSpot for now; five things reps must see
 Said: "right now, the reps don't have a working dashboard that is functional and connected to HubSpot." Then "go with HubSpot for now." His call notes: "1) we need a health meter from Keenan so the reps see what data is currently available from each county 2) they need the ability to either link or give feedback on builder parent entity mapping 3) they need to see which lenders our target builders have borrowed from 4) they need to see a builders "others" projects that are live for context 5) they need to see the specific address on the project they are calling about."
 Prompted by: the 2026-11-30 allocation call (Fireflies 01M8N0MR7RKN4MVBC9KMYXHD1T) and the improvements list built from it.
-Became: reps work from the HubSpot sequence's task queue and a saved view per rep; items 3 to 5 become company fields Ron adds and the agents fill; item 2 uses HubSpot's parent company link; item 1 is Keenan's. Detail in runs/2026-12-01/call-improvements.md.
+Became: reps work from the HubSpot sequence's task queue and a saved view per rep; item 2 uses HubSpot's parent company link; item 1 is Keenan's. Items 3 to 5: see the next entry. Detail in runs/2026-12-01/call-improvements.md.
+
+## 2026-12-01 · Lenders, other live projects and project address are Keenan's to show, not HubSpot fields
+Said: "these are not fields for Ron to add to HubSpot: "Three new fields: past lenders, other live projects, and the project to call about with its address". These are fields for Keenan to determine how he wants to show the reps"
+Prompted by: the build thread's draft email asking Ron to add three company fields.
+Became: removed from Ron's asks; on Keenan's list as product decisions (how reps see them). Consistent with 2026-11-30 ("static intel" does not belong in HubSpot fields; Keenan is head of product).

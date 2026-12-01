@@ -28,19 +28,18 @@ You were out yesterday, so here's everything in one place. We'll walk through it
 **Bottom line**
 - Ben and Mike got their first 19 builders yesterday and start calling now. Contacts are already loaded.
 - They need to work the Loop out of HubSpot, and right now they have no view connected to it.
-- You're the critical path: the sequence, one view per rep, three new fields.
+- You're the critical path: the sequence and one view per rep.
 
 **What I need from you, in order**
 1. **The Loop sequence**, one rep first. 6 touches in 15 business days: calls Day 1, 6, 11; emails Day 3, 8, 14. Emails are tasks the rep edits and sends, nothing auto-sends. A reply stops it. Only "Loop" builders go in (10 of the 19).
 2. **API access for sequences** plus four Loop fields (Loop arm, Loop start date, Project name, Filing to mention). I store the key myself as a secret.
 3. **A "My Rough" view per rep**: their builders, next task, Loop step. I'll build it with you.
-4. **Three new company fields** our system fills: Past lenders · Other live projects · Project to call about (name and address).
-5. **Parent company links**: can reps set a parent company themselves? If not, can you turn it on?
-6. **Two builders still need a direct contact**: Massengill Design-Build (only the main line and general inbox) and Rock Service Station (nothing yet, and the company match isn't confirmed).
+4. **Parent company links**: can reps set a parent company themselves? If not, can you turn it on?
+5. **Two builders still need a direct contact**: Massengill Design-Build (only the main line and general inbox) and Rock Service Station (nothing yet, and the company match isn't confirmed).
 
 The full spec is on the "What must be true in HubSpot" page. The owner cleanup is in my other email (Friday). Lifecycle Stage stays with your Domestique automation.
 
-**Keenan**, I'll also cover your side: the county health meter for the reps, the missing plat dates, entity merges (Durham Building / Garman), and repo access.
+**Keenan**, I'll also cover your side: how the reps see a builder's past lenders, its other live projects, and the address of the project they're calling about (your call how to show them); the county health meter; the missing plat dates; entity merges (Durham Building / Garman); and repo access.
 
 Thanks,
 Ryan
