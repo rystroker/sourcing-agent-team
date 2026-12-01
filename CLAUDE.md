@@ -187,6 +187,9 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **What our capital funds (Ryan, 2026-11-29):** "our capital has the ability to do an A, D & C loan. However we only focus on
   single-family projects, not commercial." Construction loans and AD&C loans (land, development and construction in one loan) on
   single-family projects. Commercial is not a fit; commercial parcels are hidden by default on the master ranking page.
+  Ryan, 2026-12-01: "we also want to find builders who need land development loans"; whether a builder wants a development loan
+  or an AD&C loan is "not relevant to distinguish" before the call. "Land developers (who are not builders) seek land loans only.
+  That is not our primary focus."
 - **Project submission and Deal (Ryan, 2026-11-28):** a *Project submission* is a Builder Deal
   Pipeline record entering New Submission; it is a *Project* in Capital Review. It becomes a
   *Deal* only when a capital partner (a lender or Avenue One's own origination capital) issues

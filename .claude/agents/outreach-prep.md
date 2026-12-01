@@ -84,7 +84,9 @@ Log:            call outcome, and the correction if a fact was wrong
   say so and treat the builder as never reached.
 - **What we can do** follows `rules/prioritization.json` `capital_fit` (Ryan, 2026-11-29): a construction loan on
   platted lots; an AD&C loan for a plan in review or approved, which closes once the plan is approved and is
-  negotiated before that. Single-family only. Never offer land development on its own, equity, or anything commercial.
+  negotiated before that. Single-family only. Do not sort a builder's need into "development only" or "AD&C" in advance: nobody can tell
+  before the call, and the rep finds out (Ryan, 2026-12-01). A land developer who is not a builder seeks a land loan
+  only; that is not our primary focus. Never offer equity or anything commercial.
 - **Opener:** still three for the rep to choose from, now by purpose: assert (the hook), ask (the question form),
   neutral. Use the ask form first whenever the "When the data could be off" section says a named fact is shaky.
 - **Still needed** is what turns a good call into a Project submission. Take it from what is not on record for this
