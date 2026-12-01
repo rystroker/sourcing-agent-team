@@ -9,7 +9,7 @@ in the Day Sheet layout (list left, builder file right). Stdlib only.
 
     python3 -I scripts/make_launch_sheets.py
 """
-import html, json, os, re
+import glob, html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "runs", "2026-11-28", "rep-dashboard")
@@ -856,7 +856,28 @@ def main():
     _ent = re.compile(r"\b(llc|l\.l\.c|lp|l\.p|llp|ltd|lllp)\b", re.I)
     _word = re.compile(r"home|builder|build|construct|communit|residential|custom|develop|design|propert|realty|craft|contract", re.I)
     unmapped = []
+    # Parent-builder map (Ryan 2026-12-01: "we must keep a log of what we find and how we are mapping"): the latest
+    # research/parent-builder-map/log-*.csv. A builder found at high or medium confidence returns the entity to the board
+    # under that builder's name; developer, land banker and other stay held with the reason; low and not found stay held.
+    _maps = sorted(glob.glob(os.path.join(ROOT, "research", "parent-builder-map", "log-*.csv")))
+    PBMAP = {}
+    if _maps:
+        with open(_maps[-1], encoding="utf-8") as fh:
+            PBMAP = {r["entity_on_sheet"]: r for r in _c2.DictReader(fh)}
     for c in board:
+        m = PBMAP.get(c["sheet_builder"])
+        if m and not c.get("oos"):
+            if m["class"] == "builder" and m["confidence"] in ("high", "medium"):
+                c["heads"] = (f"Builder behind this entity: {m['parent_or_builder']} (parent-builder map, {m['confidence']} confidence). " + (c.get("heads") or "")).strip()
+                c["mapped"] = m["parent_or_builder"]
+                continue
+            if m["class"] in ("developer", "land_banker", "other"):
+                why = {"developer": "a land developer, not a builder", "land_banker": "a land-banking entity", "other": "not a builder"}[m["class"]]
+                who = f" ({m['parent_or_builder']})" if m.get("parent_or_builder") else ""
+                c["band"], c["group_label"] = 7, BANDS[7]
+                c["heads"] = (f"Not a builder: {why}{who}, per the parent-builder map. " + (c.get("heads") or "")).strip()
+                unmapped.append(c)
+                continue
         nb = NOT_A_BUILDER.get(c["sheet_builder"])
         if nb and not c.get("oos"):
             c["band"], c["group_label"] = 7, BANDS[7]
