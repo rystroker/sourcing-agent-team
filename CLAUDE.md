@@ -92,7 +92,9 @@ and escalation from the other agents comes through it. Slash commands:
 
 - **Ownership:** "No relationships needs to be "owned" unless there is a specific deal or project identified."
   A rep owns a builder only while a specific deal or project is identified for it; everything else sits in
-  the pool. Departed reps' relationships get an owner one at a time, when a project appears.
+  the pool. Ryan, 2026-11-30: a rep owns a builder only if the builder has responded to that rep; no builder
+  engagement (a reply, a connected call, a meeting) in 9 months means Ron sets the owner to blank. An owner on a
+  HubSpot company means nothing without logged contact history. Departed reps' relationships get an owner one at a time, when a project appears.
 - **Who does the work:** "Unless specifically clarified, don't assume any work is being done by one of our
   employees - assume you plan to do it all." Agents plan to do every task themselves; when they cannot, or need
   permission, the Strategist brings it to Ryan to set the path.
@@ -169,11 +171,13 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   **The gate comes first (Ryan, 2026-11-28):** "we're first focusing on calling builders that we have data that
   they have a project worth calling about - regardless of whether they are warm or cold". No builder enters
   either bucket without a project worth calling about on record; warm only orders builders inside that set.
+  Ryan, 2026-11-30: "we are not making "relationship" calls - we are only prioritizing prospects who are timely."
+  On rep pages "warm" means builder engagement inside 9 months.
 - **Master ranking (Ryan, 2026-11-29):** "a master ranking created dynamically on a daily basis as a function of new
   filings and statuses of projects builders are working on." One ranked list of every builder with a qualifying project,
   rebuilt each morning by `scripts/master_ranking.py` from the approved urgency score; new filings and status changes
   (plan to plat recorded, homes started, sold out) move the rank. Warm, phone and owner are columns on it, never inputs.
-  Each rep's list is a view of it: warm first, a phone on record, their owned builders plus their share of the unowned.
+  Each rep's list is a view of it: warm first, a phone or an email on record (Ryan, 2026-11-30), their owned builders plus their share of the unowned.
   **Land (Ryan, 2026-11-29: "we need to adjust this to show land as well"):** land a builder owns with no plan or plat yet is on the
   ranking as two groups after the scored ones (latest deed inside 24 months; older or undated), ordered by latest deed, with no
   score. Land a ranked builder owns is listed beneath it. Land is for triage: it is not dealt to reps until Ryan approves a land
@@ -189,13 +193,15 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
 - **Engaged, for the builder-book cleanup (Ryan, 2026-11-28):** a builder has engaged if it has
   a logged reply or meeting, OR any Builder Deal Pipeline record, OR lifecycle 4 - Engaged or
   later. Only builders with none of the three return to a blank owner.
-- **The Rough (Ryan, 2026-11-28):** the builders a rep is working as new prospects: 15 active at a time, rolling. When one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches), the next ranked builder fills the slot the next morning. Slots grow by 5 when earned. A builder takes a slot only with a phone on record for a contact who is not Disqualified (Ryan, 2026-11-29: "no, they are not yet ready to be called"); the rest wait for Ron's skip trace. Allocated via the Strategist. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
+- **The Rough (Ryan, 2026-11-28):** the builders a rep is working as new prospects: 15 active at a time, rolling. When one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches), the next ranked builder fills the slot the next morning. Slots grow by 5 when earned. A builder takes a slot only with a phone on record for a contact who is not Disqualified (Ryan, 2026-11-29: "no, they are not yet ready to be called"), or an email on record for one (Ryan, 2026-11-30: "if so, they go on the list"); the rest wait for Ron's skip trace. New builders are earned (Ryan, 2026-12-01): "reps earn new builders as they successfully engage w new builders in the rough." Kick-off proposed by Ryan, 2026-11-30: an allocation meeting of Ryan, Ben and Mike, picking up to 15 each from the blank-owner pool. Allocated via the Strategist. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
 - **Engagement rate goals (Ryan, 2026-11-28):** engaged builders / attempted builders: **33% is the expectation, 40% the gold standard** (today 23%, May 2025 to Nov 2026).
 - **Submission quality goal (Ryan, 2026-11-28):** above 80% of Project submissions reach Capital Review ("New Submission to Capital pull through should be above 80%"), per rep, shown against history: 44% pooled on cold builders, 66% company-wide in 2026, 77% for Ben's deals.
 - **The Corral (2026-11-28):** the builders a rep already has a relationship with and keeps working, beside their Rough. Time split is tracked: share of each rep's activity on the Rough (new diamonds) vs the Corral, against the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).
 - **Allocation (Ryan, 2026-11-28):** only the GTM Strategist approves an allocation of builders
   to reps, via the Sales Manager. No hands are dealt until the owned-accounts cleanup is done and
-  the Strategist has set the loop size.
+  the Strategist has set the loop size. Superseded for the launch (Ryan, 2026-11-29, "yes to 1 and 2"): reps got lists on
+  Monday 2026-11-30 regardless of the cleanup. Which builders are on a list under Ryan's rules is the Strategist's call:
+  decide, apply, report in one line (Ryan, 2026-11-30).
 - **Loan screen (Ryan, 2026-11-28, "construction loans only"):** a project leaves the Call List
   only when open construction loans on its own lots cover three quarters or more of them; lot,
   land, A&D and tract loans and bank lines rank with a "loan intel" flag. Four checks per loan:
@@ -215,8 +221,8 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   arm uses these terms. Exit conditions after four weeks of logged loops: touches 4 to 6
   together under 1 reply in 20 means a 4-touch loop; logged calls connecting under 1 in 20
   means a 2-call floor. The Rough starts at 15 builders per rep (Ryan, 2026-11-28) and grows by 5 when earned;
-  with a 15-business-day loop that is about 35 new builders a month per rep, and the split test
-  takes about 6 months to read at 2 reps. The loop will be run in HubSpot as a Sequence built by
+  with a 15-business-day loop that is about 21 new builders a month per rep, and the split test
+  takes about 11 months to read at 2 reps (`strategist-notes.md`, 2026-11-29; the earlier 35 and 6 were for a hand of 25). The loop will be run in HubSpot as a Sequence built by
   Ron Kolias (Ryan approved "Yes to building a HubSpot sequence", 2026-11-28); agents write to HubSpot
   only as ground rule 2 allows (each rep's own Loop sequence). Start date not yet set (Strategist suggested Monday 2026-11-30).
   *Measured as:* 6 touches with at least 3 calls in 15 calendar-business days; "tied to

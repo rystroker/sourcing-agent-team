@@ -44,7 +44,7 @@ Work top-down; never spend effort on a lower module while a higher one is broken
 1. **Who to call:** a project that needs capital now and that our capital can fund (capital fit gate; need timing).
    The source is the master ranking (`runs/<date>/master-ranking.csv`, `scripts/master_ranking.py`): every builder with a
    qualifying project, ranked daily from filings and project status. Rep lists are views of it; never build a rep-specific ranking.
-2. **The decision maker, reachable** (owner or officer, phone on record).
+2. **The decision maker, reachable** (owner or officer, a phone or an email on record; Ryan, 2026-11-30).
 3. **Why now:** facts right and fresh (Keenan's refresh, undated plats).
 4. **Follow-through, logged** (the Loop, callbacks, every call logged with a disposition).
 5. **The offer and what to say** (why take our call; openers; the three questions).
