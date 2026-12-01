@@ -1044,3 +1044,8 @@ Became: new builders are earned by successful engagement with builders in the Ro
 Said: "1"
 Prompted by: "When a rep engages a builder in the Rough, what do they earn? 1 a refill (recommended): the slot reopens and the next builder fills it, the Rough stays at 15; 2 a bigger Rough: each engagement adds a slot above 15; 3 both."
 Became: a successful engagement moves the builder out of the Rough and the next builder fills the slot; engagement does not add slots. (Not yet asked: whether the separate "+5 when every call is logged and 90% of plays are on time" growth check stays.)
+
+## 2026-12-01 · The daily cap on new builders is retired
+Said: "1"
+Prompted by: "What is the daily cap on new builders? 1 retire the cap (recommended): a new builder arrives only when a Rough slot opens; 2 1 a day per rep (what CLAUDE.md says); 3 5 a day for the team (what the script does today)." The files said 1 a day per rep while `build_call_list.py` ran on `new_builders_per_day_team` = 5, a number derived from the retired hand of 25.
+Became: no daily cap. The open Rough slots are the only limit on new builders. To be applied to `rules/prioritization.json` after a dry run shows which Call List rows move.
