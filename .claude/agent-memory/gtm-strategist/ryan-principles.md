@@ -1029,3 +1029,8 @@ Became: the approved first Rough (Ben 9, Mike 10), relayed by the build thread o
 Said: "My goal is that the GTM strategist becomes this type of agent." (after sharing https://linas.substack.com/p/deepseek-super-agent-blueprint; on the paywalled part: "No, there is plenty of intel in Reddit or GitHub to research more I go on this.")
 Prompted by: the Agent Architecture thread's review of how the six agents run today (one scheduled morning run; files that disagree).
 Became: a goal, not yet a plan. The Strategist is to move toward the design in that article (one always-on agent that routes work to workers, acts on events, keeps one memory and recovers by itself). The plan and its order are pending Ryan's OK.
+
+## 2026-12-01 · Four phases to the always-on Strategist, approved
+Said: "Yes approve the 4 phases. But what's next? I assume a plan"
+Prompted by: the Agent Architecture thread's four-phase proposal after reading the DeepSeek super-agent design (free summaries) and Tejas Kumar's talk on harnesses (https://tej.as/talks/ai-engineer-europe-2026).
+Became: the order of work is (1) one memory: reconcile the files; (2) Router and Workers: execution moves out of the Strategist, `daily.js` runs clean, every Worker's output is checked by code with one capped retry; (3) a Watchdog session after the morning run; (4) event triggers. Each phase has a pass / fail check and starts with its own one-screen plan.
