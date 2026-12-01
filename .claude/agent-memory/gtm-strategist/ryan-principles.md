@@ -1025,3 +1025,7 @@ Said (email "First Focus list for Nov 30th", 2026-11-30 21:07 UTC, to Ben and Mi
 Mike: Ascot Homes; WEAVER HOMES; Rock Service Station, LLC; DURHAM BUILDING CO LLC; BUILD RALEIGH, LLC; Massengill Design-Build; Caruso Homes; Baker Residential; RiverWILD; PresPro Homes & Neighborhoods
 Pass: Nest Homes"
 Became: the approved first Rough (Ben 9, Mike 10), relayed by the build thread on 2026-12-01 at Ryan's instruction and checked against the sent email. Split-test arm by entry order per rep (email order; first = Loop): runs/2026-12-01/cadence-arms.csv. Call sheets rebuilt from it. PresPro was picked although the board shows it "Probably too late" (7 of 10 lots started): Ryan's pick stands.
+## 2026-12-01 · The GTM Strategist should become an always-on "super-agent"
+Said: "My goal is that the GTM strategist becomes this type of agent." (after sharing https://linas.substack.com/p/deepseek-super-agent-blueprint; on the paywalled part: "No, there is plenty of intel in Reddit or GitHub to research more I go on this.")
+Prompted by: the Agent Architecture thread's review of how the six agents run today (one scheduled morning run; files that disagree).
+Became: a goal, not yet a plan. The Strategist is to move toward the design in that article (one always-on agent that routes work to workers, acts on events, keeps one memory and recovers by itself). The plan and its order are pending Ryan's OK.
