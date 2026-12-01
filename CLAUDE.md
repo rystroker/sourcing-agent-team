@@ -60,7 +60,8 @@ and escalation from the other agents comes through it. Slash commands:
    and a draft is never sent.
 2. **HubSpot is the record.** Agents may create company and contact records (with their associations, and an owner on a new
    record) for builders on a rep's approved list, after a duplicate check (Ryan, 2026-12-01: "A - Agents can already create
-   contacts so there is no need for permissioning"); never update, delete or merge, and never change an existing owner.
+   contacts so there is no need for permissioning"); never update, delete or merge. An existing company's owner changes only with Ryan's yes, through his access (Ryan,
+   2026-12-01: "I have permissions to set the owner - so you can change the owners for me"); company owner field only.
    Beyond that, agents write to HubSpot only for each rep's own Loop sequence:
    the sequence's steps and messages (from that rep's dashboard), enrolling that rep's Loop
    builders, and the Loop company fields the sequence reads (Loop arm, Loop start date, Filing to
