@@ -2,16 +2,11 @@
 
 For Keenan, from Ryan. 2026-12-01.
 
-## Bottom line
+## Summary
 
 - **You own the mortgage data.** For every project on the sheet: what loans are on it. How you find them is yours to decide.
 - **Why you:** a loan often sits under a different name than the builder on the sheet. That is the Parent-Builder mapping you are already building.
 - **This page says what must be true for it to be complete.** It does not say how to do it.
-
-## What the reps use it for
-
-- **Who to call.** A project whose construction money is already in place is not a call. Ryan's rule: a project comes off the list only when open construction loans on its own lots cover three quarters or more of the lots.
-- **What to say.** Any other loan (lot, land, development, a bank line) keeps the builder on the list and gives the rep one line: who funds them today and how.
 
 ## What must be true for it to be complete
 
@@ -43,15 +38,3 @@ These are real rows where today's check fell short. They work as a test set.
 | A county with no mortgage records | Wake: 13 builders on the list | "No data", until coverage exists or we know it cannot be had |
 
 Until a county has data, its builders stay on the reps' lists, flagged "no mortgage data".
-
-## What has worked for us (for reference, not a requirement)
-
-- We have had success with Elementix. It is one way, not the way.
-- How we used it: match the builder's entity; count and read its mortgages since the filing date; look for mortgages and deeds around the site's map point or at its address; repeat for sister companies.
-- On the 12 builders checked on 2026-12-01: 8 cleared, 4 unsure, 0 dropped; about 6 lookups a builder.
-- Where it fell short is the table above.
-- Our steps in full and the 82 results on file are yours if you want them. Ask Ryan.
-
-## Until your data exists
-
-We keep running our own check as a stopgap, only for builders whose project is in its call window. Every result is marked provisional.
