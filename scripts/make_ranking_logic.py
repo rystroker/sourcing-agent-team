@@ -15,7 +15,7 @@ held = sum(1 for r in D if r["band"] == 7)
 oos = sum(1 for r in D if r.get("oos"))
 G = [(1, "In the window", "Construction loan now or next. Plats with no permit yet, approved plans, plans in review.",
       "Fresh plats first, then approved plans, then plans in review, then older plats."),
-     (3, "Infill builders · building lot by lot", "Homes started, under half the lots permitted or sold. Each new lot is a loan.",
+     (3, "Active Projects in Construction", "Subdivisions with homes started and under half the lots permitted or sold. Each new phase needs construction money.",
       "Most unbuilt lots first."),
      (5, "No date on record", "Platted, but the county record has no plat date (Gaston, Franklin, York, Union, Lancaster, Lincoln and some others).",
       "Kept, never dropped. Moves up when Keenan adds the date."),

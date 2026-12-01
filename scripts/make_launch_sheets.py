@@ -726,7 +726,7 @@ def main():
     hp_ = os.path.join(OUT, "board-hubspot.json")
     HUB = json.load(open(hp_, encoding="utf-8")) if os.path.exists(hp_) else {}
     GNUM = {v: k for k, v in WR.GROUPS.items()}
-    BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Infill builders · building lot by lot",
+    BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Active Projects in Construction",
              4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late", 7: "Not a clear builder · waiting for Keenan's parent-builder map"}
     STD_MUST = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
     NO_FUND = "Loans not checked for this project. Ask how they fund it."

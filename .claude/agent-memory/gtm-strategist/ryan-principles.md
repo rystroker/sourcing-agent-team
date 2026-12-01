@@ -1128,3 +1128,7 @@ Became: the pipeline per builder is (1) a live project on the ranking, (2) the l
 Said: "ah these look like these are land banking "Tphtl Rogers, LLC" and "Tphtm 529 LLC" entities.  When not a clear Builder Name, and if it has an LLC, likely that it's an SPV for a land banking partnership.  Filter these out unless we can map them to a builder.  Notify Keenan re: Parent-Builder mapping on this"
 Became: a ranked name that is a bare entity (LLC, LP, Ltd) with no builder word and no HubSpot company goes to a held group, out of the queue and off rep lists, until Keenan's parent-builder map names the builder (31 on 2026-12-01; runs/2026-11-30/launch/unmapped-entities.csv). Applied to Mike's list the same day: Rock Service Station, LLC removed (no builder found behind it); arms of the others unchanged. Kept because they map: Concept 8 LLC (Concept Eight), Blackburn Group LLC, RES NC Restoration LLC (HubSpot companies). Keenan asked in a draft on the Parent Builder Names thread.
 Also asked (2026-12-01, unanswered): "I'm still not clear what the Infill builders represent" - answered: 101 of 102 are subdivisions already building, under half started; rename to "Building now · under half started" proposed.
+
+## 2026-12-01 · "Infill builders" renamed
+Said: "Call them "Active Projects in Construction""
+Became: the group of subdivisions with homes started and under half the lots permitted or sold is called "Active Projects in Construction" on every page. "Infill" stays Keenan's term for sites of 5 homes or fewer.
