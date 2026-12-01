@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Check every Worker's output from one morning run, by code (phase 2 of the always-on Strategist; Ryan, 2026-12-01:
+"yes, build the checks"). A Worker's output is checked before a rep or Ryan relies on it; nothing is trusted on the
+Worker's own word. Every check is a rule Ryan already set; none adds a rule.
+
+    python3 -I scripts/check_run.py --date 2026-12-01            all checks, writes runs/<date>/checks.md
+    python3 -I scripts/check_run.py --date 2026-12-01 --only briefs,rough
+    python3 -I scripts/check_run.py --date 2026-12-01 --no-write   print only
+    python3 -I scripts/check_run.py --test                        proves each check can fail (planted errors)
+
+Exit 1 when any check has a finding. A check whose input file is missing reports "not produced", which is a finding
+for the Workers that ran. Stdlib only; reads the run folder, writes only checks.md.
+"""
+import argparse, csv, glob, json, os, re, shutil, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIVE = ("ranked", "next up", "needs a person")
+SCREEN = ("yes", "unsure", "no entity", "no data", "no")
+WINDOW = ("in window", "infill", "not in a window")
+SB_SECTIONS = ["Blocked / flagged", "Headline", "Engaged", "New builders per rep", "Cadence", "Activity logged",
+               "Weekly view", "Not logged / data gaps", "Queries", "Check", "Trailing 8 weeks"]
+
+
+def rd(p):
+    with open(p, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def slug_words(s):
+    return set(norm(s.replace("&", " and ")).split())
+
+
+def held_names(root):
+    hp = sorted(glob.glob(os.path.join(root, "runs", "*", "launch", "unmapped-entities.csv")))
+    return {norm(r.get("entity_on_sheet", "")) for r in rd(hp[-1])} if hp else set()
+
+
+# ---------------------------------------------------------------- Builder Prioritization: the Call List
+def check_call_list(run, root):
+    p = os.path.join(run, "call-list.csv")
+    if not os.path.exists(p):
+        return ["call-list.csv not produced"]
+    rows, bad = rd(p), []
+    rules = json.load(open(os.path.join(root, "rules", "prioritization.json"), encoding="utf-8"))
+    unverified = {u["key"] for u in rules.get("builder_unverified", {}).get("rows", [])}
+    for c in ("builder", "key", "section", "site_code", "entered_stage_on", "loan_screened", "flag"):
+        if rows and c not in rows[0]:
+            bad.append(f"missing column {c}")
+    if bad:
+        return bad
+    has_window = "call_window" in rows[0]
+    seen = set()
+    for r in rows:
+        if r["section"] not in LIVE:
+            continue
+        b = r["builder"]
+        if b in seen:
+            bad.append(f"{b}: listed twice")
+        seen.add(b)
+        if r["key"] in unverified:
+            bad.append(f"{b}: builder unverified ({r['key']}) must not reach a rep list (Ryan, 2026-11-29)")
+        if r["loan_screened"] not in SCREEN:
+            bad.append(f"{b}: loan_screened '{r['loan_screened']}' is not a known value")
+        if has_window and r["call_window"] not in WINDOW:
+            bad.append(f"{b}: call_window '{r['call_window']}' is not a known value")
+        if r["section"] == "ranked":
+            if not re.match(r"\d{4}-\d{2}-\d{2}$", r["entered_stage_on"] or ""):
+                bad.append(f"{b}: ranked with no dated record (entered_stage_on '{r['entered_stage_on']}')")
+            if r["loan_screened"] == "no":
+                bad.append(f"{b}: ranked but never loan-screened")
+            if r["loan_screened"] == "no data" and "no mortgage data" not in r["flag"]:
+                bad.append(f"{b}: no mortgage data but not flagged (Ryan, 2026-12-01)")
+        if r["section"] == "needs a person" and has_window and r["call_window"] != "in window":
+            bad.append(f"{b}: held for a loan screen although no project is in a call window (Ryan, 2026-12-01)")
+    return bad
+
+
+# ---------------------------------------------------------------- Scoreboard
+def check_scoreboard(run, root):
+    p, dp = os.path.join(run, "scoreboard.md"), os.path.join(run, "scoreboard-data.json")
+    if not os.path.exists(p) or not os.path.exists(dp):
+        return ["scoreboard.md or scoreboard-data.json not produced"]
+    text = open(p, encoding="utf-8").read()
+    heads = [h.strip() for h in re.findall(r"^## (.+)$", text, flags=re.M)]
+    bad = []
+    for i, want in enumerate(SB_SECTIONS):
+        if i >= len(heads) or not heads[i].startswith(want):
+            bad.append(f"section {i + 1} should start '{want}', found '{heads[i] if i < len(heads) else 'nothing'}' (fixed layout)")
+    if len(heads) > len(SB_SECTIONS):
+        bad.append(f"extra sections: {heads[len(SB_SECTIONS):]}")
+    d = json.load(open(dp, encoding="utf-8"))
+    h = d.get("headline", {})
+    m = re.search(r"Capital Team this month:\s+\*\*(\d+)\*\*", text)
+    if not m:
+        bad.append("headline number not found on the screen")
+    elif int(m.group(1)) != h.get("capital_review_this_month"):
+        bad.append(f"headline shows {m.group(1)} Projects to Capital Review, the data file says {h.get('capital_review_this_month')}")
+    m = re.search(r"last month:\s+(\d+)", text)
+    if m and int(m.group(1)) != h.get("capital_review_last_month"):
+        bad.append(f"headline shows last month {m.group(1)}, the data file says {h.get('capital_review_last_month')}")
+    if d.get("run_date") and d["run_date"] != os.path.basename(os.path.normpath(run)) and not run.startswith(tempfile.gettempdir()):
+        bad.append(f"data file is for {d['run_date']}, not this run")
+    return bad
+
+
+# ---------------------------------------------------------------- The Rough (script output)
+def rough_state(run):
+    p = os.path.join(run, "rough-state.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+
+def check_rough(run, root):
+    st = rough_state(run)
+    if st is None:
+        return ["rough-state.json not produced"]
+    if not st.get("approved"):
+        return [f"the Rough did not run: {st.get('reason') or st.get('message')}"]
+    bad, held, where = [], held_names(root), {}
+    size = st.get("rules", {}).get("size", 15)
+    seedp = os.path.join(root, "rules", "rough-seed.json")
+    seed = json.load(open(seedp, encoding="utf-8")) if os.path.exists(seedp) else None
+    for tag, rep in st["reps"].items():
+        filled = [s for s in rep["slots"] if s["status"] == "filled"]
+        if len(rep["slots"]) > size or rep.get("allowed", size) > size:
+            bad.append(f"{tag}: {len(rep['slots'])} slots, the Rough is {size} and does not grow (Ryan, 2026-12-01)")
+        for s in filled:
+            if s["builder"] in where:
+                bad.append(f"{s['builder']}: in both {where[s['builder']]}'s and {tag}'s Rough")
+            where[s["builder"]] = tag
+            if norm(s["builder"]) in held:
+                bad.append(f"{tag}: {s['builder']} is a held name (not a builder, or not yet mapped to one)")
+            want = "loop" if s.get("seq", 1) % 2 == 1 else "control"
+            if s.get("arm") != want:
+                bad.append(f"{tag}: {s['builder']} entry {s.get('seq')} should be {want}, is {s.get('arm')}")
+        if seed:
+            gone = {x["builder"] for x in rep.get("exited", [])}
+            for s in seed["reps"].get(tag, {}).get("slots", []):
+                if s["status"] == "filled" and s["builder"] not in {x["builder"] for x in filled} | gone:
+                    bad.append(f"{tag}: Ryan's pick {s['builder']} is no longer in the Rough and has no recorded exit")
+    return bad
+
+
+# ---------------------------------------------------------------- Outreach Prep: briefs
+def brief_files(run):
+    return sorted(f for f in glob.glob(os.path.join(run, "briefs", "*.md")) if os.path.basename(f) != "INDEX.md")
+
+
+def check_briefs(run, root):
+    d = os.path.join(run, "briefs")
+    if not os.path.isdir(d) or not brief_files(run):
+        return ["no briefs produced"]
+    bad, held = [], held_names(root)
+    rules = json.load(open(os.path.join(root, "rules", "prioritization.json"), encoding="utf-8"))
+    unverified = {norm(u["key"].split("|", 1)[1]) for u in rules.get("builder_unverified", {}).get("rows", [])}
+    st = rough_state(run)
+    rough = {}
+    if st and st.get("approved"):
+        for tag, rep in st["reps"].items():
+            for s in rep["slots"]:
+                if s["status"] == "filled":
+                    rough[s["builder"]] = tag
+    index = open(os.path.join(d, "INDEX.md"), encoding="utf-8").read() if os.path.exists(os.path.join(d, "INDEX.md")) else ""
+    if not index:
+        bad.append("briefs/INDEX.md not produced")
+    briefed = {}
+    for f in brief_files(run):
+        name = os.path.basename(f)
+        text = open(f, encoding="utf-8").read()
+        lines = [l for l in text.split("\n") if l.strip()]
+        first = lines[0] if lines else ""
+        builder = first.split("·")[0].strip()
+        briefed[builder] = name
+        body = [l for l in lines if not l.startswith(("Gmail draft:", "Contact source:"))]
+        words = sum(len(l.split()) for l in body)
+        if words > 200:
+            bad.append(f"{name}: {words} words, the limit is 200")
+        if "·" not in first:
+            bad.append(f"{name}: first line is not '<Builder> · <project>, <metro>'")
+        if len(lines) < 2 or not re.search(r"\d+ .*(lots|homes)", lines[1]):
+            bad.append(f"{name}: does not open with the headline (lots, area, date) (Ryan, 2026-11-29)")
+        for part in ("KNOW THEM", "EARN IT", "LEAVE WITH IT"):
+            if part not in text:
+                bad.append(f"{name}: part '{part}' is missing")
+        who = next((l for l in lines if l.startswith("Who:")), "")
+        if not who:
+            bad.append(f"{name}: no 'Who:' line")
+        elif not (re.search(r"\d{3}[\s.\-)]*\d{3,4}[\s.\-]*\d{3,4}", who) or "@" in who):
+            bad.append(f"{name}: 'Who:' names no phone or email")
+        if "$3Bn" in text or "$3 Bn" in text or "3 billion" in text.lower():
+            bad.append(f"{name}: the $3Bn tagline belongs in Email 1 only (Ryan, 2026-11-28)")
+        if re.search(r"^Opener \(ask\)", text, flags=re.M):
+            bad.append(f"{name}: carries the question-form opener, a parked draft Ryan has not approved (2026-11-29)")
+        off = next((l for l in lines if l.startswith("If it's off:")), "")
+        if "→" in off or re.search(r"[\"“].+[\"”]", off):
+            bad.append(f"{name}: 'If it's off' scripts the rep's reply (Ryan, 2026-11-29: the brief prepares, it does not script replies)")
+        dl = next((l for l in lines if l.startswith("Gmail draft:")), "")
+        if dl and "unsent" not in dl:
+            bad.append(f"{name}: the Gmail draft line does not say unsent")
+        if norm(builder) in unverified:
+            bad.append(f"{name}: builder is on the unverified list and must not be briefed")
+        if norm(builder) in held:
+            bad.append(f"{name}: builder is a held name (not a builder, or not yet mapped)")
+        if rough and not any(slug_words(builder) <= slug_words(b) or slug_words(b) <= slug_words(builder) for b in rough):
+            bad.append(f"{name}: a brief for {builder}, which is in no rep's Rough")
+    if rough:
+        for b in rough:
+            got = any(slug_words(b) <= slug_words(x) or slug_words(x) <= slug_words(b) for x in briefed)
+            # explained = named on an INDEX line that says "not briefed" or "carried from" (first two words of the name)
+            w_ = norm(b).split()
+            phrases = [" ".join(w_[:2])] + ([w_[0]] if len(w_[0]) >= 6 else [])   # a distinctive first word also counts
+            explained = any(ph in norm(l) for ph in phrases for l in index.split("\n") if re.search(r"not briefed|carried from", l, flags=re.I))
+            if not got and not explained:
+                bad.append(f"{b} ({rough[b]}'s Rough): no brief, and INDEX.md does not say why")
+    return bad
+
+
+# ---------------------------------------------------------------- Strategist: Ron's list
+def check_ron(run, root):
+    p = os.path.join(run, "ron-hubspot.md")
+    if not os.path.exists(p):
+        return ["ron-hubspot.md not produced"]
+    bad, n = [], 0
+    for line in open(p, encoding="utf-8"):
+        if not line.startswith("|") or re.match(r"\|\s*(#|-+)\s*\|", line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 4:
+            bad.append(f"line '{cells[0][:12]}': fewer than four cells (number, builder, change, why)")
+            continue
+        n += 1
+        num, who, change, why = cells[0], cells[1], cells[2], " | ".join(cells[3:])
+        for label, v in (("builder or record", who), ("what to change", change), ("why", why)):
+            if not v:
+                bad.append(f"line {num}: no {label}")
+        if re.search(r"\bHOLD\b", who + " " + change) and re.search(r"owner", change, flags=re.I) and not re.search(r"no (owner )?change|stays", change, flags=re.I):
+            bad.append(f"line {num}: an owner change on a HOLD deal (Ryan, 2026-11-28: never a candidate)")
+    if n == 0:
+        bad.append("no lines found in the table")
+    return bad
+
+
+# ---------------------------------------------------------------- Strategist: the note and the dashboard
+def check_note(run, root):
+    bad = []
+    p, dpath = os.path.join(run, "priorities.md"), os.path.join(run, "dashboard.md")
+    if not os.path.exists(p):
+        return ["priorities.md not produced"]
+    text = open(p, encoding="utf-8").read()
+    heads = re.findall(r"^## (.+)$", text, flags=re.M)
+    if not heads or not heads[0].startswith("Blocked / flagged"):
+        bad.append("priorities.md does not open with 'Blocked / flagged'")
+    if not any(h.startswith("Ryan's note") for h in heads):
+        bad.append("priorities.md has no 'Ryan's note' section")
+    st = rough_state(run)
+    if st is not None and not st.get("approved") and "not approved" not in text and "Rep dashboards not updated" not in text:
+        bad.append("the Rough did not run and the note does not say so")
+    jd = os.path.join(run, "jev-doctor.json")
+    if os.path.exists(jd) and json.load(open(jd, encoding="utf-8")).get("ok") is False and "Jev" not in text.split("## ")[1]:
+        bad.append("Jev doctor failed and it does not lead Blocked / flagged")
+    if not os.path.exists(dpath):
+        bad.append("dashboard.md not produced")
+    elif "## Blocked / flagged" not in open(dpath, encoding="utf-8").read():
+        bad.append("dashboard.md has no 'Blocked / flagged' section")
+    return bad
+
+
+CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
+          ("scoreboard", "Scoreboard", check_scoreboard),
+          ("briefs", "Outreach Prep: briefs", check_briefs),
+          ("rough", "The Rough", check_rough),
+          ("ron", "Strategist: Ron's list", check_ron),
+          ("note", "Strategist: note and dashboard", check_note)]
+
+
+def run_checks(run, root, only=None):
+    out = []
+    for key, label, fn in CHECKS:
+        if only and key not in only:
+            continue
+        try:
+            found = fn(run, root)
+        except Exception as e:                      # a check that cannot run is itself a finding, never a pass
+            found = [f"the check could not run: {type(e).__name__}: {e}"]
+        out.append((key, label, found))
+    return out
+
+
+def render(date, results):
+    L = [f"# Worker output checks, {date}", "",
+         "Each Worker's output checked by code (scripts/check_run.py). A finding means the output breaks a rule Ryan set; "
+         "the Worker is run once more, and if it fails again the output is held back and this leads Ryan's note.", "",
+         "| Worker | Result | Findings |", "|---|---|---|"]
+    for key, label, found in results:
+        L.append(f"| {label} | {'pass' if not found else 'FAIL'} | {len(found)} |")
+    for key, label, found in results:
+        if found:
+            L += ["", f"## {label}", ""] + [f"- {f}" for f in found]
+    return "\n".join(L) + "\n"
+
+
+def self_test():
+    """Copy the newest complete run to a temp folder, plant one error per check, and require each check to catch it."""
+    runs = sorted(d for d in glob.glob(os.path.join(ROOT, "runs", "20*")) if os.path.exists(os.path.join(d, "briefs", "INDEX.md"))
+                  and os.path.exists(os.path.join(d, "rough-state.json")) and json.load(open(os.path.join(d, "rough-state.json"))).get("approved"))
+    if not runs:
+        print("self-test: no complete run to test against"); return 1
+    src = runs[-1]
+    tmp = os.path.join(tempfile.mkdtemp(prefix="check-run-"), os.path.basename(src))
+    shutil.copytree(src, tmp, ignore=shutil.ignore_patterns("scoreboard-raw", "dryruns", "launch", "*.html", "*.xlsx"))
+    base = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    # plant
+    cl = rd(os.path.join(tmp, "call-list.csv")); r0 = next(r for r in cl if r["section"] == "ranked")
+    r0["entered_stage_on"] = "not on record"; r0["loan_screened"] = "no"
+    with open(os.path.join(tmp, "call-list.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(cl[0].keys())); w.writeheader(); w.writerows(cl)
+    p = os.path.join(tmp, "scoreboard.md"); s = open(p).read()
+    open(p, "w").write(re.sub(r"(Capital Team this month:\s+\*\*)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 7), s, count=1))
+    b = brief_files(tmp)[0]; open(b, "a").write("\n" + "padding " * 220 + "\nAvenue One has originated over $3Bn of assets.\n")
+    p = os.path.join(tmp, "rough-state.json"); st = json.load(open(p)); tag = sorted(st["reps"])[0]
+    fs = [x for x in st["reps"][tag]["slots"] if x["status"] == "filled"]; fs[0]["arm"] = "control" if fs[0]["arm"] == "loop" else "loop"
+    st["reps"][tag]["slots"] += [{"slot": 99, "status": "open"}]; json.dump(st, open(p, "w"))
+    open(os.path.join(tmp, "ron-hubspot.md"), "a").write("\n| 99 | Example Homes (deal on HOLD) | Set deal owner to Ben Conte |  |\n")
+    p = os.path.join(tmp, "priorities.md"); open(p, "w").write(open(p).read().replace("## Blocked / flagged", "## Notes", 1))
+    after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    ok = True
+    for key, label, _ in CHECKS:
+        caught = len(after[key]) > len(base[key])
+        ok &= caught
+        print(f"  {label}: {'caught the planted error' if caught else 'MISSED the planted error'} ({len(base[key])} -> {len(after[key])} findings)")
+    shutil.rmtree(os.path.dirname(tmp), ignore_errors=True)
+    print("self-test:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date"); ap.add_argument("--run-dir", default=None); ap.add_argument("--only", default="")
+    ap.add_argument("--no-write", action="store_true"); ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    if a.test:
+        sys.exit(self_test())
+    if not a.date:
+        ap.error("--date is required")
+    run = a.run_dir or os.path.join(ROOT, "runs", a.date)
+    results = run_checks(run, ROOT, set(x for x in a.only.split(",") if x) or None)
+    text = render(a.date, results)
+    if not a.no_write:
+        open(os.path.join(run, "checks.md"), "w", encoding="utf-8").write(text)
+    print(text)
+    sys.exit(1 if any(f for _, _, f in results) else 0)
+
+
+if __name__ == "__main__":
+    main()

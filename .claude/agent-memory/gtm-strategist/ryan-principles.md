@@ -1149,3 +1149,8 @@ Became: the automatic refill takes only screened builders with a project in its 
 Said: "1"
 Prompted by: "May I put the refill fix on main before tomorrow's 6:02 am run? 1 yes, merge (recommended): Rock Service Station is out of Mike's Rough, no held name or builder without a phone fills a slot; 2 switch the refill off; 3 yes, and Active Projects in Construction fill automatically too."
 Became: the fix is on `main`. The automatic refill takes only a screened builder with a project in its call window, a phone on record, and a name not held as unmapped or not a builder. Builders in "Active Projects in Construction" are in the queue and are prepared, but fill a slot only when Ryan or a rep picks them (choice 3 not taken).
+
+## 2026-12-01 · Build the Worker checks
+Said: "yes, build the checks"
+Prompted by: the phase 2 contract table: what each Worker hands back and the code check that proves it (Call List, Scoreboard, briefs, the Rough, Ron's list, the note and dashboard); a failed check means one more run, then the output is held back and the failure leads Ryan's note.
+Became: `scripts/check_run.py` checks every Worker's output from a morning run by code and proves by a self-test that each check can fail. Built on branch `claude/agent-architecture`; not yet wired into the morning run.
