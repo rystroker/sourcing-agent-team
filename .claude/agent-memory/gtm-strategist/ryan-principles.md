@@ -1178,3 +1178,8 @@ Became: route A first. Agents may create a note (the brief) and tasks (the Loop 
 Said: "don't create tasks and notes yet.  Ron will implement the sequence today, and then we need the ability for Ben to see the status of each of his loops."
 Prompted by: the one-builder test of HubSpot route A (one note and six tasks for Niblock Homes, owned by Ben) put to Ryan for approval.
 Became: route A is on hold: no task or note is created in HubSpot and the guardrail is not widened. Ron implements the Loop as a HubSpot sequence on 2026-12-01. The next need is a view where Ben (and each rep) sees the status of each of his Loops. The Niblock test stays a draft on file (`runs/2026-12-01/hubspot-route-a/niblock-test.md`).
+
+## 2026-12-01 · Merge the plat-date fix; the in-window count is 22
+Said: "why are the 11 left?  why didn't the qualify yesterday for the target group?"; then "yes, merge."
+Prompted by: the thread's count of 28 builders with a project in its call window (11 not in a Rough). Checking why they were not in Monday's target group showed six had no plat date on record: the count had read the first lot-deed date as a plat date.
+Became: the call window for a platted, not-yet-building project is read from the plat recorded date only (Ryan, 2026-11-29 and 2026-11-30); blank means no date on record and the builder does not fill a Rough slot. The count is 22 builders in a window on 2026-12-01 (13 plans, 9 plats), 17 already in a Rough. The fix, and the mapping of county names to metros in the morning run, are merged to `main`.
