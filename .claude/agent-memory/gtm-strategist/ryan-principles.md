@@ -1064,3 +1064,8 @@ Became: for a builder with a plan, nobody sorts "development only" from "AD&C" i
 Said: "1"
 Prompted by: "May I change when the loan check runs, so it follows the project and not the list position? 1 yes, build it (recommended): the check runs only when a builder's project is in its call window; stays on my branch until you say merge. 2 not now. 3 smaller: only retire the daily cap."
 Became: approved to build on branch `claude/agent-architecture`: the daily cap retired in the rules; a builder is screened when a project is in its call window (plat or plan) or when a rep picks an infill builder; a builder outside any window stays listed as "not screened: no project in a window" and does not fill a Rough slot; an unscreened builder can no longer fill a Rough slot. Not merged to main until Ryan says so.
+
+## 2026-12-01 · Builders in counties without mortgage records are TBD; run the 12 loan screens now
+Said: "builders without mortgage records are TBD right now until we have better data coverage, or determine that we can't get the mtg data.   run the 12 now" (and, on the thread's line "A plat or plan whose window has not opened yet is checked ahead": "this is not clear to me.")
+Prompted by: the screen-by-window build: 13 ranked builders sit in counties with no mortgage records and can never be screened; 12 builders with a project in its call window had never been screened.
+Became: a builder whose county has no mortgage records is TBD, neither cleared nor dropped, until coverage improves or we establish the data cannot be had. (Thread's reading, applied on the branch and reported: TBD builders stay listed, flagged, and do not fill a Rough slot, since no screen can run.) The 12 screens are run in the Agent Architecture thread.
