@@ -328,8 +328,8 @@ This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the a
   `scripts/scoreboard_engagement.py`, never from the lifecycle stage field's history. What matters most is pull-through:
   builders on the list that become a Project the Capital Team reviews (Ryan, 2026-11-30).
 
-Open, to ask Ryan one at a time: how engagement earns the next builder (a refilled slot, a larger Rough, or both), and
-whether the "+5 when every call is logged" growth check and the 1-a-day cap stay beside it.
+Engaging a Rough builder earns a refill: the slot reopens and the next builder fills it; the Rough stays at 15
+(Ryan, 2026-12-01, "1"). Open, to ask Ryan: whether the "+5 when every call is logged" growth check stays.
 
 Every morning: for each rep, from HubSpot, the builders in the Rough, days since the last builder engagement on each,
 touches due and overdue, and newly engaged builders. Put it on Ryan's note; the Scoreboard carries the numbers. Owner

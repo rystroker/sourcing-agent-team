@@ -1039,3 +1039,8 @@ Became: the order of work is (1) one memory: reconcile the files; (2) Router and
 Said: "Re Question 1 - reps earn new builders as they successfully engage w new builders in the rough." Then: "Start phase 1".
 Prompted by: the Agent Architecture thread asking which hand size is in force (a Rough of 15 and 1 new builder a day in `CLAUDE.md`, against 25 per loop and 5 a day in the Strategist and Scoreboard files).
 Became: new builders are earned by successful engagement with builders in the Rough, not handed out on a fixed daily number. The 25-per-loop and 5-a-day figures are retired from the agent files. (Thread's reading, not Ryan's words: the Rough stays at 15 rolling; whether engagement refills a slot, grows the Rough, or both, and what happens to the "1 new builder a day" cap and the logging-based "+5" growth check, is still to be asked.)
+
+## 2026-12-01 · Engaging a Rough builder earns a refill; the Rough stays at 15
+Said: "1"
+Prompted by: "When a rep engages a builder in the Rough, what do they earn? 1 a refill (recommended): the slot reopens and the next builder fills it, the Rough stays at 15; 2 a bigger Rough: each engagement adds a slot above 15; 3 both."
+Became: a successful engagement moves the builder out of the Rough and the next builder fills the slot; engagement does not add slots. (Not yet asked: whether the separate "+5 when every call is logged and 90% of plays are on time" growth check stays.)
