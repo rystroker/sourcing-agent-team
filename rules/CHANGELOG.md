@@ -72,3 +72,9 @@ Ryan's rule (ryan-principles.md, 2026-12-01). LOI Issued or later; location city
 implied loan (lots x $435,000 placeholder x 75%) against Requested Loan Amount, 0.33x-3x only; recency; stage. Up to 2.
 No labelled set exists for comparables yet, so no eval score before or after; first read: 17 of 18 call-sheet projects
 get 2 deals, 1 gets 1; three deals carry most cards (Raleigh pool is thin), flagged to Ryan.
+
+## 2026-12-01 · Outreach Prep paused (rules/workers.json)
+- Ryan: "pause sending the Briefs until we've refined the templates, which include some of the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed from etc)."
+- New file `rules/workers.json`: one home for which Workers the morning run skips (Outreach Prep paused; Skip Tracing on hold, as before).
+- `scripts/check_run.py`: while paused, a run with no briefs passes and a run that writes briefs fails. Self-test still PASS (brief rules tested with the pause off).
+- No ranking rule changed; no eval score applies.

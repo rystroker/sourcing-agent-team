@@ -95,7 +95,9 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
 2. **Run the specialists**, as subagents, in this order:
    - `builder-prioritization` and `scoreboard` can run at the same time.
    - then `skip-tracing` (needs the Call List; on hold until its process is in `CLAUDE.md`, so skip it and say so),
-   - then `outreach-prep` (needs the Call List; while Skip Tracing is on hold it takes contacts from HubSpot).
+   - then `outreach-prep` (needs the Call List; while Skip Tracing is on hold it takes contacts from HubSpot). **Paused since
+     2026-12-01** (Ryan: "pause sending the Briefs until we've refined the templates"; `rules/workers.json`): while
+     `outreach_prep.paused` is true, do not run it, write no brief and no Gmail draft, and say so in one line of Blocked / flagged.
    Pass each one the day's priorities you set for it (re-queue list, market order,
    anything Ryan approved since last run). Read what each returns and its **Blocked /
    flagged** section and its "Decisions" line. Then

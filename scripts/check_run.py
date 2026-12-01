@@ -149,8 +149,19 @@ def brief_files(run):
     return sorted(f for f in glob.glob(os.path.join(run, "briefs", "*.md")) if os.path.basename(f) != "INDEX.md")
 
 
+IGNORE_PAUSE = False   # the self-test checks the brief rules with the pause off
+
+
+def briefs_paused(root):
+    p = os.path.join(root, "rules", "workers.json")
+    return (not IGNORE_PAUSE and os.path.exists(p)
+            and bool(json.load(open(p, encoding="utf-8")).get("outreach_prep", {}).get("paused")))
+
+
 def check_briefs(run, root):
     d = os.path.join(run, "briefs")
+    if briefs_paused(root):   # Ryan, 2026-12-01: "pause sending the Briefs until we've refined the templates"
+        return ["briefs were written while Outreach Prep is paused (rules/workers.json)"] if brief_files(run) else []
     if not os.path.isdir(d) or not brief_files(run):
         return ["no briefs produced"]
     bad, held = [], held_names(root)
@@ -309,6 +320,8 @@ def self_test():
     if not runs:
         print("self-test: no complete run to test against"); return 1
     src = runs[-1]
+    global IGNORE_PAUSE
+    IGNORE_PAUSE = True
     tmp = os.path.join(tempfile.mkdtemp(prefix="check-run-"), os.path.basename(src))
     shutil.copytree(src, tmp, ignore=shutil.ignore_patterns("scoreboard-raw", "dryruns", "launch", "*.html", "*.xlsx"))
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}

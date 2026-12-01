@@ -11,7 +11,8 @@ Run the morning cycle for today as described in your "Every morning" section, st
 with step zero (`python3 -I lib/jev_decide.py --doctor --date <today>`) and ending with
 the daily dashboard and `usage.md`. Prefer the workflow script `.claude/workflows/daily.js`
 once it is marked ready in README.md; until then run the specialists yourself in the stated
-order (Skip Tracing stays on hold until its process is in `CLAUDE.md`). After the
+order (Skip Tracing stays on hold until its process is in `CLAUDE.md`; Outreach Prep is skipped while
+`rules/workers.json` has `outreach_prep.paused` true: no briefs, no Gmail drafts, one line in Blocked / flagged). After the
 specialists, run your scripts first (`scripts/strategist_status.py`,
 `strategist_conversion.py`, `strategist_dryrun.py` per rule row, `refute.py`,
 `strategist_usage.py`; the table in your agent file) and spend Fable only on the Strategist

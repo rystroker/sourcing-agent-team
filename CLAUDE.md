@@ -396,6 +396,10 @@ Each agent flags these in its output until they are filled in here.
   that Keenan needs to implement / create. there are often multiple names or entities for which a loan might be outstanding ...
   Keenan is also working on the Parent-Builder mapping so this needs to be handed off to him." Handoff:
   `research/keenan-handoff-mortgage-check-2026-12-01.md`.
+- **Briefs: PAUSED (Ryan, 2026-12-01).** "pause sending the Briefs until we've refined the templates, which include some of
+  the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed
+  from etc)." Outreach Prep does not run in the morning: no brief, no Gmail draft. The pause is data in `rules/workers.json`;
+  `scripts/check_run.py` fails a run that writes briefs while it is on. Resumes when Ryan approves the refined template.
 - **Skip tracing: ON HOLD (Ryan, 2026-11-27).** The agent will be built, but the process
   (sources, tools, verified-contact target) is Ron's or Zak's to define first. Do not run
   Skip Tracing or `/contacts` until the process is in this file. Ryan asked Ron on 11/24

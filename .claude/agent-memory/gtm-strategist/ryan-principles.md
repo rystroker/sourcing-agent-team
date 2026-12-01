@@ -1219,3 +1219,8 @@ Thread's reading (not Ryan's words): what Ron receives is limited to what he nee
 Prompted by: the question whether the API key ask (our system writing the sequence and enrolling builders) is part of creating the sequence for Ron.
 Ryan: "remove the API key and draft it"
 Thread's reading (not Ryan's words): Ron builds the Loop sequence by hand; the key is not asked for now. `runs/2026-12-01/ron/what-must-be-true.html` (Strategist thread's page) still carries the key ask and the "We noticed that" list and needs the same trim.
+
+## 2026-12-01 · Pause the briefs until the template is refined
+Said: "pause sending the Briefs until we've refined the templates, which include some of the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed from etc)."
+Prompted by: the Agent Architecture v1.2 thread's first report (2026-12-01 run: 8 briefs written as unsent Gmail drafts).
+Became: Outreach Prep does not run in the morning run from 2026-12-02: no brief, no Gmail draft (`rules/workers.json`; `scripts/check_run.py` fails a run that writes one). Briefs on file and drafts already in Ryan's Gmail are left as they are. The template is to be refined first, and includes items earlier meant for Keenan: project addresses and the other lenders the builder has borrowed from. (Thread's reading, not Ryan's words: "sending" means producing the briefs and their drafts, since no brief is ever sent; the call sheets, owned by the Strategist thread, are not paused.)
