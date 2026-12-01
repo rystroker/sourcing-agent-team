@@ -20,10 +20,10 @@ screened = {r["builder"]: r["loan_screened"] for r in cl}
 bad = []
 # every builder rough.py would take, warm list included, must show a screen on the call list
 for c in rough.load_candidates(os.path.join(run, "call-list.csv"), a.warm_list if os.path.exists(a.warm_list) else None):
-    if screened.get(c["builder"], "no") in ("no", ""):
+    if screened.get(c["builder"], "no") in ("no", "not possible", ""):
         bad.append(f"candidate for a slot, not screened: {c['builder']}")
 for r in cl:
-    if r["section"] == "ranked" and r["loan_screened"] == "no":
+    if r["section"] == "ranked" and r["loan_screened"] in ("no", "not possible"):
         bad.append(f"ranked, not screened: {r['builder']}")
 sp = os.path.join(run, "rough-state.json")
 if os.path.exists(sp):
@@ -35,5 +35,5 @@ if os.path.exists(sp):
 for b in bad: print(b)
 n = lambda k: sum(1 for v in screened.values() if v == k)
 print(f"rough screen check: {len(bad)} finding(s); {n('yes')} screened, {n('unsure')} screened but unsure, "
-      f"{n('no')} not screened, {n('not possible')} not possible (no mortgage records in the county), {n('')} not applicable")
+      f"{n('no')} not screened, {n('not possible')} TBD (no mortgage records in the county), {n('')} not applicable")
 sys.exit(1 if bad else 0)

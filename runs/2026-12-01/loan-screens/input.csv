@@ -1,0 +1,13 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+S-48339-00082|Newmark Homes,1,Newmark Homes,NEWMARK HOMES HOUSTON,Houston,Montgomery,TX,Kresston,S-48339-00082,Project (subdivided),2026-08-20,11,,,30.2808781,-95.7844183
+S-48201-00509|STONEMANOR HOMES,1,STONEMANOR HOMES,STONEMANOR HOMES,Houston,Harris,TX,Sur,S-48201-00509,Project (subdivided),2026-04-17,9,,,29.6592118,-95.3965669
+P-48201-00145|America Intownhomes,3,America Intownhomes,America Intownhomes,Houston,Harris,TX,Mid Lane Reserve,P-48201-00145,Project (plan filed),2026-04-17,6,,,,
+S-48339-00354|Caruso Homes,1,Caruso Homes,MRP HDFB LLC,Houston,Montgomery,TX,Copia Pines,S-48339-00354,Project (subdivided),2025-12-16,36,,"10036 COPIA LN, MONTGOMERY TX 77316",30.3267839,-95.6666642
+P-37085-10040|Ben Stout Construction,3,Ben Stout Construction,WHITE OAK HOMES NC LLC,Raleigh,Harnett,NC,Sandhills Real Estate Development,P-37085-10040,Project (plan filed),2026-09-15,5,,,,
+P-37085-00071|WEAVER HOMES,3,WEAVER HOMES,WEAVER HOMES,Raleigh,Harnett,NC,"Sandhills Real Estate Development, LLC",P-37085-00071,Project (plan filed),2026-07-23,5,,,,
+S-37037-00068|TRIPLE A HOMES INC,1,TRIPLE A HOMES INC,TRIPLE A HOMES INC,Raleigh,Chatham,NC,Summit Terrace,S-37037-00068,Project (subdivided),2026-04-13,9,,100 Southbury DR,35.7732684,-79.0925216
+S-37101-10198|RiverWILD,1,RiverWILD,STRICKLAND HINTON LLC,Raleigh,Johnston,NC,Sommerset Pond,S-37101-10198,Project (subdivided),2025-12-17,21,,,35.7703942,-78.3041417
+P-37119-00120|JR Homes,3,JR Homes,JR Homes,Charlotte,Mecklenburg,NC,McKee Road Subdivision,P-37119-00120,Project (plan filed),2026-02-18,6,,,,
+S-37119-00549|DESIGNER CONSTRUCTION,1,DESIGNER CONSTRUCTION,DESIGNER CONSTRUCTION,Charlotte,Mecklenburg,NC,GLENWOOD DRIVE SITE,S-37119-00549,Project (subdivided),2026-01-05,86,,,35.2564727,-80.8902474
+S-37025-00078|Niblock Homes,1,Niblock Homes,NIBLOCK RICHARDSON DEVELOPMENT II LLC,Charlotte,Cabarrus,NC,Cordera,S-37025-00078,Project (subdivided),2025-12-23,25,,244 COLTON PL NE,35.4285743,-80.5717741
+S-48491-00129|Stylecraft,1,Stylecraft,STYLECRAFT CENTRAL TEXAS LP,Austin,Williamson,TX,Rancho San Gabriel,S-48491-00129,Project (subdivided),2025-12-11,71,,"101 HECTOR LOOP, GEORGETOWN, TX  78626",30.6452507,-97.566764

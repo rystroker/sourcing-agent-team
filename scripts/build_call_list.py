@@ -377,7 +377,12 @@ def main():
         # yes = settled keep; unsure = the screen ran and could not settle it; no entity = Elementix has no entity to
         # screen (both rank with their flag, Ryan 2026-11-27); not possible = county without mortgage records; no = never run
         row["loan_screened"] = "yes" if screened else ("not possible" if wake_row else (("no entity" if no_entity_ else "unsure") if l else "no"))
-        row["_noscreen"] = unscreened_ and not trig_   # listed, flagged, never held and never ranked
+        # Ryan, 2026-12-01: "builders without mortgage records are TBD right now until we have better data coverage, or
+        # determine that we can't get the mtg data": listed, flagged, not ranked and not eligible for a Rough slot.
+        tbd_ = wake_row and not screened
+        if tbd_:
+            why_not_ = f"TBD: no mortgage records for {x['county'].strip()} County, cannot be screened"
+        row["_noscreen"] = (unscreened_ and not trig_) or tbd_   # listed, flagged, never held and never ranked
         if row["_noscreen"]:
             flags = [f for f in flags if f not in ("loan screen not run", "not loan-screened (tier 4)")] + [why_not_]
             row["flag"] = "; ".join(flags)
