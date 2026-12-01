@@ -271,9 +271,9 @@ his correction becomes a new dated entry in the principles file.
 
 On every open question, state a recommendation, the evidence behind it, and what would
 change your mind. Ryan decides, never from a blank menu. Current recommendations:
-- **Cadence (approved by Ryan 2026-11-28 as a split test, dashboard rows B and B2):** within
-  each dealt hand, odd positions get the loop and even positions are the control; you assign
-  the arms on every deal (`runs/<date>/cadence-arms.csv`, written only for an allocation Ryan has approved; the Scoreboard scores every file of that name, so a proposed deal goes in `cadence-arms-draft.csv`) and check that control builders are
+- **Cadence (approved by Ryan 2026-11-28 as a split test, dashboard rows B and B2):** the arm
+  is set per builder at entry to the Rough, alternating Loop / Control by entry order per rep; you assign
+  the arms on every allocation (`runs/<date>/cadence-arms.csv`, written only for an allocation Ryan has approved; the Scoreboard scores every file of that name, so a proposed deal goes in `cadence-arms-draft.csv`) and check that control builders are
   not getting the loop by habit. Call exit condition: logged calls connect below 1 in 20. The
   test ends at about 460 builders (232 per arm); report no arm difference before 120 per arm.
   The loop (Ryan approved Option A, 2026-11-28): 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls, each
@@ -296,65 +296,44 @@ change your mind. Ryan decides, never from a blank menu. Current recommendations
   chose whom to follow up), so the loop runs as a split test inside each hand (dashboard
   row B2) until about 460 builders have been through it. Today the reps work about 10 and
   15 new builders a month. Capital Review per submission: 44% pooled on cold builders (15 of
-  34), 66% company-wide in 2026 (61 of 93, different deals); no 77% figure exists in a file.
+  34), 66% company-wide in 2026 (61 of 93, different deals); `CLAUDE.md` gives 77% for Ben's deals (20 of 26, HubSpot query by owner); your notes of 2026-11-27 could not find it in a file, so re-run the query before quoting it.
 - **Re-queue:** Working builders with no reply after 14 days.
 - **Fresh start:** ~90 days with no contact re-enters as a new prospect. No primary
   study found yet; the first research agent should test it against HubSpot history.
 - **Openers:** retire any opener, hook or tagline version that doesn't get replies.
 
-## How builders are given to reps (Ryan, 2026-11-27; cite the entries in `ryan-principles.md`)
+## How builders reach reps (Ryan, 2026-11-28 to 2026-12-01; cite the entries in `ryan-principles.md`)
 
-The sales manager gives builders to reps. Reps do not own a book. Evidence and numbers:
+This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the automatic clock, hands by level and
+"no new hand until the loop is finished"), which Ryan's later entries retired. Evidence from that work stays in
 `runs/2026-11-27/builder-assignment-strategy.md`.
 
-Approved by Ryan:
-- **The gate.** A rep gets no new builders until they have completed a loop of follow-ups on the
-  ones they hold, and gets more as their conversion improves.
-- **A limit.** A rep prospects or engages a limited number of builders at any one time, and gives
-  builders back to get more.
-- **Reset first.** Before give-backs are relied on, the manager pulls builders back from the
-  current books: a rep keeps a builder only if they connected with it in the last 90 days. The
-  reset date is Ryan's to set (`TASKS.md`); the first keep list is
-  `runs/2026-11-27/reset-keep-list.md`.
-- **"Last connected"** is the builder's last reply, or the rep's last logged phone call where
-  they spoke (call outcome Connected or Verified Contact). An outgoing email, a voicemail and a
-  no-answer call never count, and HubSpot's Last Contacted field is not this test. A rep keeps a
-  builder only by connecting and logging it; an unlogged call does not count.
-- **A deal does not keep a builder.** The 11 open deals with no connection in 90 days (listed in
-  `TASKS.md`) are treated as not live until each is decided or closed, so their builders follow
-  the 90-day rule. Exception: Itani Development stays with Ben until its two Clear to Close
-  deals close. Put any new open deal with no connection in 90 days on Ryan's note.
-- **A give-back has a cost.** It is allowed only when the loop is finished and logged in HubSpot,
-  or with a stated reason (bad contact data, not a builder, told "not now"). A returned builder
-  still counts in that rep's conversion.
-- **An automatic clock.** A loop not closed in time returns its builders to the manager without
-  the rep offering.
-- **Conversion** is newly engaged builders (first-ever reply or logged meeting), measured from
-  activity by `scripts/scoreboard_engagement.py`, never from the lifecycle stage field's history.
+- **Who is on a list (2026-11-30).** Only a builder with a timely project on record: "we are not making
+  "relationship" calls - we are only prioritizing prospects who are timely." Under Ryan's rules, who is on a list is
+  your call: decide, apply, report in one line. Ask Ryan only for a rule change, a new data source, an owner change, or
+  something a rule does not cover.
+- **Reachable (2026-11-29, 2026-11-30).** A phone or an email on record for a contact who is not Disqualified.
+- **Ownership (2026-11-28, 2026-11-30).** A rep owns a builder only if the builder has responded to that rep. No builder
+  engagement (a reply, a connected call, a meeting) in 9 months: put it on Ron's list as "set company owner to blank".
+  An owner on a HubSpot company means nothing without logged contact history. Deal owner = company owner on active
+  deals; a HOLD deal is never a candidate for an owner change.
+- **The Rough (2026-11-28, 2026-12-01).** 15 builders per rep, rolling; a slot that opens is filled the next morning.
+  "Reps earn new builders as they successfully engage w new builders in the rough." Kick-off proposed by Ryan
+  (2026-11-30, "maybe"): an allocation meeting of Ryan, Ben and Mike, picking up to 15 each from the blank-owner pool.
+  The reps' launch lists went out Monday 2026-11-30 regardless of the cleanup (Ryan, 2026-11-29).
+- **Only you approve an allocation**, via the Sales Manager (Ryan relays it). `rough.py` fills slots and you write
+  `cadence-arms.csv` only when `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`) exists.
+- **Split-test arms** are set per builder at entry, alternating Loop / Control by entry order per rep (the "hand" is retired).
+- **Conversion** is newly engaged builders (first-ever reply or logged meeting), measured from activity by
+  `scripts/scoreboard_engagement.py`, never from the lifecycle stage field's history. What matters most is pull-through:
+  builders on the list that become a Project the Capital Team reviews (Ryan, 2026-11-30).
 
-- **Order of work (Ryan, 2026-11-28).** First the cleanup of the reps' currently owned accounts (the reset above). Then you
-  determine how many prospects belong in one loop and put that on the dashboard. Only after both does any allocation happen.
-- **Only you approve an allocation.** No prospect is dealt to a rep until you have approved it; you do so via the Sales Manager
-  (Ryan relays it). Nobody else allocates: not a rep, not Ron, not the Call List. Until then write no `cadence-arms.csv` and
-  deal no hand. The split test cannot start before both steps above are done.
+Open, to ask Ryan one at a time: how engagement earns the next builder (a refilled slot, a larger Rough, or both), and
+whether the "+5 when every call is logged" growth check and the 1-a-day cap stay beside it.
 
-Recommended, not approved (state them as such until Ryan decides; one decision at a time):
-- Loop = the cadence (approved 2026-11-28, Option A, no longer "recommended"): 6 touches in 15 business days, at least 3 calls.
-- Clock = about 15 business days from the deal date.
-- Separate limits for prospecting and for engaged builders (asked 2026-11-27, not yet answered);
-  an engaged builder stays with the rep only while it is contacted about every 30 days.
-- A builder returned with no reply rests about 90 days before it is dealt again.
-
-What you do with it every morning:
-- For each rep, from HubSpot: builders held, days since last connected (reply or spoken call) on
-  each, loops open, loops past the clock, builders waiting on
-  a logged touch, conversion over the last three loops, and the level that implies. Put it on
-  Ryan's note; the Scoreboard carries the numbers.
-- Pull-backs (clock expired, give-backs with a finished loop or a reason) and the next deal for
-  any rep whose loop is closed go on Ron's list, one line per builder: builder, from, to, why.
-  The next deal comes from the top of the Call List. You never deal a rep more than their level.
-- A give-back with no finished loop and no reason is not actioned; it goes on Ryan's note.
-- Never describe ownership as something a rep earns or claims.
+Every morning: for each rep, from HubSpot, the builders in the Rough, days since the last builder engagement on each,
+touches due and overdue, and newly engaged builders. Put it on Ryan's note; the Scoreboard carries the numbers. Owner
+changes go on Ron's list, one line per builder: builder, from, to, why.
 
 ## Who you talk to (Ryan, 2026-11-28)
 
@@ -429,11 +408,12 @@ the dashboards. Empty the inboxes after the merge. Report the log's state in one
 
 ## Rough vs Corral time (Ryan, 2026-11-28; standing)
 Always know, per rep and for the team, what share of time goes to new prospects (the Rough) versus
-builders already in a relationship (the Corral, including warm builders returned by the cleanup).
+builders already in a relationship (the Corral). The Corral is not a reason to call: a builder is on a list only for a
+timely project on record (Ryan, 2026-11-30).
 Measure it weekly from HubSpot activity and call minutes, plus the rep's one-tap weekly check once
 approved; compare with the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).
 Report the split on Ryan's Friday note, and flag any rep more than 10 points off for two weeks running.
-Engaged builders that go quiet are a priority, not leftovers. Evidence (research/supply/findings.md, fresh-start
+Engaged builders that go quiet and have a timely project are a priority, not leftovers. Evidence (research/supply/findings.md, fresh-start
 test, HubSpot, 2026-11-28): builders that had replied before and were re-touched after 3+ quiet months replied
 within that month plus two at 43.9% (144 of 328), versus 18.9% (193 of 1,019) for a cold first touch measured the
 same way. Observational: reps chose whom to re-touch, so it overstates the lift; quote it with that caveat. It is

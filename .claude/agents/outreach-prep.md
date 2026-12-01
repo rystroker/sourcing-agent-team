@@ -68,10 +68,10 @@ We owe them:    <a question they asked that has no answer on record, or a promis
 EARN IT
 Why now:        <one sentence from the project: stage, when it was filed, lots>  [Keenan's sheet, dated]
 What we can do: <a construction loan | an AD&C loan (land, development and construction in one)> for this stage
-Proof:          <a real comparable deal, as the comparables script gives it | left out when none matches>
+Proof:          <left out until Ryan confirms the comparables matching rule; then a real comparable deal from the script>
 How they fund:  <the loan intel line: lender, kind of loan, or "not checked">  [Elementix / HubSpot]
 Opener:         <the approved hook line; its question form when a fact it names is shaky; the neutral line>
-If it's off:    <the most likely miss for this builder> → "<the rep's next line>"
+If it's off:    <the most likely miss for this builder, as a fact for the rep to know; no scripted reply>
 
 LEAVE WITH IT
 Ask:            the three approved questions (project, funding, next year)
@@ -195,6 +195,12 @@ plus the reached/outcome fields, and the link to where the rep records answers (
 Strategist learns from.
 
 ## When the data could be off (Ryan, 2026-11-29)
+
+**Status (Ryan, 2026-11-29, later the same day):** "The outreach agent does not need to focus on responses, only give
+the rep enough info for them to be empowered and ready." The brief prepares; it does not script replies. The recovery
+table and the question-form opener below are parked drafts and are not printed in a brief or shown to a rep. A builder
+whose ownership of the project is in doubt never reaches a rep (`rules/prioritization.json` `builder_unverified`).
+The brief opens with the headline in the section above ("the one sentence that is everything for the rep").
 
 Ryan: "the right ask is, whats relevant to the rep when data could be off, and how do we empower them so they are
 not flat footed if it's off." Your job here is to make sure a wrong fact costs the rep nothing: the builder

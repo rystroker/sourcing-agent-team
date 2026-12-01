@@ -118,8 +118,8 @@ published 1.4x to 2.5x). Never quote "1.72x over blended" against vendor figures
   count as logged, not as held.
 - **Target:** the volume and deal targets the Strategist has recorded as approved in
   `runs/<today>/priorities.md` or its memory. If none is approved, the screen shows "target: not
-  approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least
-  3 calls; approved by Ryan 2026-11-28)". You measure against the target; you never set it. If the Strategist records an
+  recorded (approved by Ryan 2026-11-28: 10 Project submissions a month per rep; cadence 6 touches in 15 business
+  days, at least 3 calls)". You measure against the target; you never set it. If the Strategist records an
   approved target, put it in `scripts/scoreboard_build.py` `TARGETS` only when the Strategist
   hands it to you through the Strategist; never from your own judgment.
 

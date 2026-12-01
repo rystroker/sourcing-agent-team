@@ -20,7 +20,7 @@ Avenue One connects regional and local homebuilders with institutional capital.
 This team gets more live builder projects that match the capital buy box to the
 Capital Team by giving the sourcing reps, every morning, a current call list,
 current contacts and current briefs, and by giving the Sales Manager a scoreboard
-and a weekly dashboard of suggested changes.
+and a daily dashboard of suggested changes.
 
 **Success (Ryan, 2026-11-28):** more builder projects that need capital reach the Capital Team and become
 Deals. Every rep surface has one job: "enable the rep to turn this outreach into a project that gets presented to
@@ -100,14 +100,16 @@ and escalation from the other agents comes through it. Slash commands:
   permission, the Strategist brings it to Ryan to set the path.
 - **Permissions are each user's own (Ryan, 2026-11-28):** "You abilities are constrained by each users own
   permissions- which is why you are able to change a sequence for an individual." Agents act through a person's
-  access, never beyond it. Ryan cannot change company owners in HubSpot; only Ron can, on purpose, "to avoid
-  inverted changes". So owner changes (the cleanup) are prepared by the agents and applied by Ron.
+  access, never beyond it. Owner changes are prepared by the agents and applied by Ron in his weekly batch. Checked
+  2026-11-28: Ryan's access can change owners too, and was used, each time with his yes, for Hubler's deals, the lenders
+  and the zero-effort blanks (`runs/2026-11-28/hubspot-writes/log.md`). Any HubSpot write still needs Ryan's yes.
 - **Decisions without data:** allowed only with a specific plan to follow up and validate (metric, date,
   threshold), and Ryan makes them.
 - **Operating rules that need Ryan's input** are gathered into one list for a dedicated side chat.
 
 - **Deal owner = company owner (Ryan, 2026-11-28):** "the deal owner and the company owner should always be the same."
-- **HOLD deals:** no decision until the reason it is on hold is known ("otherwise you're making a decision without info").
+- **HOLD deals (Ryan, 2026-11-28):** a HOLD deal is not a candidate for an owner change, with or without its reason; it stays
+  with its current owner unless it comes off HOLD and its owner has left.
 - **Lenders belong to the Capital Team (Ryan, 2026-11-28):** "Reps do not cover lenders, Gavin or the Capital team cover
   lenders." A lender company is owned by the Capital Team (Gavin), never a rep. Brokers, investors and vendors are
   tagged "Not a target" and have no owner. A deal's owner and company owner rule applies to the builder company on the deal.
@@ -120,13 +122,13 @@ and escalation from the other agents comes through it. Slash commands:
 | Ryan Stroker | Sales Manager; decides; the Strategist's single point of contact | 522778524 |
 | Michael (Mike) Lipman | sourcing rep | 81820750 |
 | Ben Conte | sourcing rep | 404745642 |
-| Ron Kolias | loads contacts and makes every HubSpot change | 552148675 |
+| Ron Kolias | loads contacts and makes HubSpot changes in one weekly batch (owner changes Ryan approves may also go through Ryan's access) | 552148675 |
 | Gavin O'Hara | Capital Team; "Capital Review" is where a deal reaches his team | 80449183 |
 | Keenan Meyer | owns the builders and projects sheet | 95560318 |
 | Justin Martina | owns the 2027 budget model | 98062500 |
-| Christopher (Chris) Hubler | former rep, has left. Ryan 2026-11-28: his never-engaged builders go to a blank owner (265); his engaged builders (89) go through the cleanup; his 9 open deals need an owner (Ryan's call, Ben suggested). Earlier note: still owns 87 Engaged builders and 30 with deals in HubSpot, which need a named new rep (see `TASKS.md`) | 488628763 |
+| Christopher (Chris) Hubler | former rep, has left. Ryan 2026-11-28: his never-engaged builders go to a blank owner (265); his engaged builders (89) go through the cleanup; his 9 open deals and their companies were moved to Ben on 2026-11-28 (he owns 0 open deals). Earlier note: still owns 87 Engaged builders and 30 with deals in HubSpot, which need a named new rep (see `TASKS.md`) | 488628763 |
 
-Daniele Colbertaldo (HubSpot owner id `85613306`) has left the company (Ryan, 2026-11-28). Checked 2026-11-28: he owns no companies and 10 deals, of which only Watermark_CanvasFrisco_DFW (HOLD) is open. Anything he still owns in HubSpot needs a new owner under the deal-owner = company-owner rule; Watermark (company Ben's, HOLD deal Daniele's) goes to Ben, both, while its HOLD context is gathered.
+Daniele Colbertaldo (HubSpot owner id `85613306`) has left the company (Ryan, 2026-11-28). Checked 2026-11-28: he owns no companies and 10 deals, of which only Watermark_CanvasFrisco_DFW (HOLD) is open. Watermark's HOLD deal stays with its current owner: a HOLD deal is not a candidate for an owner change (Ryan, 2026-11-28).
 
 Assumption to confirm with Ryan: "Mike" in the spec is Michael Lipman (the only Mike
 among active HubSpot owners).
@@ -195,7 +197,7 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   later. Only builders with none of the three return to a blank owner.
 - **The Rough (Ryan, 2026-11-28):** the builders a rep is working as new prospects: 15 active at a time, rolling. When one leaves (engages and moves to the Corral, is disqualified, gets a callback date, or finishes its 6 touches), the next ranked builder fills the slot the next morning. Slots grow by 5 when earned. A builder takes a slot only with a phone on record for a contact who is not Disqualified (Ryan, 2026-11-29: "no, they are not yet ready to be called"), or an email on record for one (Ryan, 2026-11-30: "if so, they go on the list"); the rest wait for Ron's skip trace. New builders are earned (Ryan, 2026-12-01): "reps earn new builders as they successfully engage w new builders in the rough." Kick-off proposed by Ryan, 2026-11-30: an allocation meeting of Ryan, Ben and Mike, picking up to 15 each from the blank-owner pool. Allocated via the Strategist. Tagline for reps: "Find your diamonds." User-facing name only; code and rules keep `hand_*`.
 - **Engagement rate goals (Ryan, 2026-11-28):** engaged builders / attempted builders: **33% is the expectation, 40% the gold standard** (today 23%, May 2025 to Nov 2026).
-- **Submission quality goal (Ryan, 2026-11-28):** above 80% of Project submissions reach Capital Review ("New Submission to Capital pull through should be above 80%"), per rep, shown against history: 44% pooled on cold builders, 66% company-wide in 2026, 77% for Ben's deals.
+- **Submission quality goal (Ryan, 2026-11-28):** above 80% of Project submissions reach Capital Review ("New Submission to Capital pull through should be above 80%"), per rep, shown against history: 44% pooled on cold builders, 66% company-wide in 2026, 77% for Ben's deals (20 of 26, HubSpot query by owner, March to Nov 2026).
 - **The Corral (2026-11-28):** the builders a rep already has a relationship with and keeps working, beside their Rough. Time split is tracked: share of each rep's activity on the Rough (new diamonds) vs the Corral, against the prospecting share (55% now, 65% from 2027-04-01, 75% from 2027-07-01).
 - **Allocation (Ryan, 2026-11-28):** only the GTM Strategist approves an allocation of builders
   to reps, via the Sales Manager. No hands are dealt until the owned-accounts cleanup is done and
@@ -216,8 +218,8 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   (a suggestion, not a rule): Day 1 call, Day 3 email, Day 6 call, Day 8 email, Day 11 call,
   Day 14 email. After the 6th touch or a reply the builder is closed (replied, disqualified
   with a reason, or loop finished); no reply means re-queue after 14 quiet days (unchanged).
-  This is the "loop" in the reset plan: no new hand until the loop is finished and logged.
-  The split test is unchanged in design (odd ranks in a hand = Loop, even = Control); the loop
+  The Rough is rolling (Ryan, 2026-11-28): "no new hand until the loop is finished" is retired.
+  The split test arm is set per builder at entry, alternating Loop / Control by entry order per rep; the loop
   arm uses these terms. Exit conditions after four weeks of logged loops: touches 4 to 6
   together under 1 reply in 20 means a 4-touch loop; logged calls connecting under 1 in 20
   means a 2-call floor. The Rough starts at 15 builders per rep (Ryan, 2026-11-28) and grows by 5 when earned;
@@ -352,7 +354,8 @@ Each agent flags these in its output until they are filled in here.
   says 168. These rates cover cold builders only; builders already in a relationship produce
   many deals and are excluded. Capital Review share of submissions: 44% pooled on cold
   builders; 77% for all of Ben's deals since the stage existed (20 of 26, March to Nov
-  2026, HubSpot query by owner); 66% company-wide in 2026. The Strategist's dashboard row A
+  2026, HubSpot query by owner); 66% company-wide in 2026. Quote the follow-up lift as 2.4x (touch 1 to
+  the cumulative rate through 4 or more touches); the 1.5x to 1.7x above is against the blended rate and is not quoted. The Strategist's dashboard row A
   carried the proposal (a hand of 25 per loop), superseded 2026-11-28 by the Rough of 15.
   **Approved 2026-11-28: 10 Project submissions a month per rep** (Ryan's term; see
   Definitions). Hand size and the daily cap are delegated to the GTM Strategist (Ryan, "Yes,
@@ -391,8 +394,8 @@ Each agent flags these in its output until they are filled in here.
   had a lender / timing off / wrong person / dead) plus stage at first touch, filing date and
   a required lost reason. Agents build no interim columns; `evals/rep-feedback.csv` is only
   the field shape `scripts/eval.py` will read. The three questions stay as the rep's call
-  goals at the end of every brief. Spec: `research/stage-timing/build-plan.md`. *Still open:*
-  the reset cutoff, the loop definition and the clock length.
+  goals at the end of every brief. Spec: `research/stage-timing/build-plan.md`. The reset cutoff and the clock were
+  retired with the 2026-11-27 reset plan; the loop is the approved cadence.
 - **Lot band:** settled 2026-11-30: 5 lots or more, no upper limit (see Definitions).
 - **Maturity-window flag:** Elementix mortgages carry `maturityDate` / `loanTermMonths`; using
   a loan nearing maturity as a signal is a change to ground rule 3 and needs Ryan's yes.
