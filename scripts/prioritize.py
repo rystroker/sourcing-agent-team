@@ -111,6 +111,20 @@ def main():
         while mo <= 0: y -= 1; mo += 12
         stale_before = dt.date(y, mo, min(run_date.day, 28)).isoformat()
 
+    # A market name must be a metro on the sheet. A county name (the 2026-12-01 run passed "Williamson,Forsyth" and
+    # silently lost Austin and Atlanta) is mapped to its metro and said so; anything else stops the run.
+    metros_ = {r["metro"].strip() for r in projects}
+    county_metro_ = {r["county"].strip(): r["metro"].strip() for r in projects}
+    fixed_ = []
+    for m_ in markets:
+        if m_ in metros_:
+            fixed_.append(m_)
+        elif m_ in county_metro_:
+            print(f"NOTE: market '{m_}' is a county; using its metro '{county_metro_[m_]}'")
+            fixed_.append(county_metro_[m_])
+        else:
+            sys.exit(f"unknown market '{m_}': not a metro or county on the sheet (metros: {', '.join(sorted(metros_))})")
+    markets = list(dict.fromkeys(fixed_))
     in_scope = [r for r in projects if r["metro"].strip() in markets]
     out_of_scope = len(projects) - len(in_scope)
 
