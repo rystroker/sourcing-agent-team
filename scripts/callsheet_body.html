@@ -1,5 +1,5 @@
 <style>
-/* Call sheet: the allocation board's card, per rep, plus the project address and the split-test arm */
+/* Call sheet: the allocation board's card, per rep, plus the project address; New or Warm per builder */
 .cs-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;color:var(--fg);font:inherit;cursor:pointer}
 .cs-item:hover{background:var(--bg)}.cs-item[aria-current="true"]{background:var(--accent-soft)}
 .cs-item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -7,7 +7,7 @@
 .cs-item b{display:block;font-weight:600;overflow-wrap:anywhere}.cs-item span.s{display:block;color:var(--muted);font-size:13px}
 .cs-item.done b{text-decoration:line-through;color:var(--muted)}
 .arm{display:inline-block;font:600 11px var(--f-body);letter-spacing:.04em;text-transform:uppercase;border:1.5px solid var(--accent);color:var(--accent);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px}
-.arm.control{border-color:var(--muted);color:var(--muted)}
+.arm.warm{border-color:var(--warm);color:var(--warm)}
 .maplink{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1.5px solid currentColor;white-space:nowrap}
 .maplink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ws{grid-template-columns:minmax(0,340px) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
@@ -28,8 +28,14 @@ const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec
 const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
 let done={};try{done=JSON.parse(localStorage.getItem("called")||"{}")}catch(_){}
 let cur=0;
-const ARM={loop:"Loop",control:"Control"};
-function list(){document.getElementById("list").innerHTML=`<div class="band Rough">The Rough · find your diamonds (${D.length})</div>`+D.map((r,i)=>`<button class="cs-item${done[r.sheet_builder]?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}<span class="arm ${r.arm}">${ARM[r.arm]}</span></b><span class="s">${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)}</span><span class="s">${e(r.market)}</span></span></button>`).join("")}
+const TAG={new:"New",warm:"Warm"};
+function list(){document.getElementById("list").innerHTML=`<div class="band Rough">The Rough · find your diamonds (${D.length})</div>`+D.map((r,i)=>`<button class="cs-item${done[r.sheet_builder]?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span></b><span class="s">${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)}</span><span class="s">${e(r.market)}</span></span></button>`).join("")}
+const usd=n=>n==null?"not on record":"$"+(n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":Math.round(n/1e3)+"K");
+const MOS=d=>/^\d{4}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):"no date";
+function comps(r){if(!r.comps||!r.comps.length)return "No similar Avenue One deal on record. Don't cite one.";
+return `<div class="otab"><table><thead><tr><th>Deal</th><th>Homes</th><th>Where</th><th>Loan type</th><th>Stage</th><th>Loan</th><th>Why it's similar</th></tr></thead><tbody>${r.comps.map(c=>`<tr><td><a class="maplink" href="${e(c.url)}" target="_blank" rel="noopener">${e(c.name)}</a></td><td class="num">${e(c.units)}</td><td>${e(c.place)}</td><td>${e(c.product)}</td><td>${e(c.stage)}<br><small>LOI ${e(MOS(c.loi))}</small>${c.flags?`<br><small><b>${e(c.flags)}</b></small>`:""}</td><td class="num">${e(usd(c.loan))}</td><td>${e(c.why)}</td></tr>`).join("")}</tbody></table></div>
+<p style="margin:6px 0 0"><b>You can say:</b> "${e(r.comps[0].say)}"</p>
+<small>Never name the other builder, the amount or a rate. Size check: this project is about a ${e(usd(r.implied))} loan (${e(r.lots)} homes × $435K × 75%; the $435K home price is a placeholder).</small>`}
 function file(){const r=D[cur],c=r.contacts;
 const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):"No contact on record. Finding one is the first step.";
 const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
@@ -37,7 +43,7 @@ const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.at
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?`<div class="otab"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Call window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}</td><td>${e(o.stage)}</td><td>${e(o.date)}</td><td>${e(o.window)}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`:"None on record.";
 const hsline=r.hs?(r.hs_name?`HubSpot company: ${e(r.hs_name)}`:"In HubSpot")+(r.owner?` · owner: ${e(r.owner)}`:""):"Not in HubSpot yet.";
-document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.arm}">${ARM[r.arm]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>
+document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
 ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${r.chart||""}
 <div class="row"><div>Project address</div><div>${e(r.addr)} · <a class="maplink" href="${e(r.map)}" target="_blank" rel="noopener">${e(r.map_label||"Open in Google Maps")}</a></div></div>
@@ -47,6 +53,7 @@ ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</spa
 <div class="row"><div>Our last attempt</div><div>${att}</div></div>
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Get on this call to submit</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}<br><small>The Capital Team needs these before it can take the project.</small></div></div>
 <div class="acts">${r.hs?`<a class="btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button></div>

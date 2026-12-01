@@ -1,0 +1,24 @@
+{
+  "version": "2026-12-01.1",
+  "approved_by": "Ryan Stroker, 2026-12-01",
+  "said": [
+    "Any deal that reached LOI stage qualifies to be considered. Location, (same city), similar deal size (most loans are 75% of the future home size so we can extrapolate given the unit count) assume you are a real estate debt broker trying to appeal to new prospects when considering \"similartiry\"",
+    "instead of looking up all of these addresses, use $435,000 as the average sale price. we will refine this at a later point"
+  ],
+  "eligible": "Builder Deal Pipeline 791216433, entered LOI Issued (1158225589); current or historic; lost or HOLD allowed, flagged",
+  "home_price": 435000,
+  "home_price_note": "flat placeholder for every project (Ryan, 2026-12-01); to be refined",
+  "loan_to_value": 0.75,
+  "max_per_project": 2,
+  "exclude_products": ["Asset Sale", "Borrowing Base", "JV/Pref Equity", "Bridge Loan", "DSCR Term Loan"],
+  "product_fit": {
+    "plat recorded": {"Construction Loan": 10, "Acquisition, Development, and Construction Loan (AD&C)": 6, "Land Development Loan (A&D)": 3},
+    "plan filed": {"Land Development Loan (A&D)": 10, "Acquisition, Development, and Construction Loan (AD&C)": 10, "Construction Loan": 5}
+  },
+  "location_points": {"city": 30, "metro": 20, "state": 10},
+  "size_band": {"in_band": [0.5, 2.0, 10], "near": [0.33, 3.0, 5], "outside_near": "excluded"},
+  "recency_points": {"12_months": 5, "24_months": 2},
+  "stage_points": {"Funded - Closed": 4, "Funded - Active": 4, "Clear to Close": 4, "Underwriting": 3, "Document Gathering": 3, "LOI Issued": 3, "HOLD": 1, "Lost/Dead": 0},
+  "deal_market_to_metro": {"raleigh": "Raleigh", "durham": "Raleigh", "charlotte": "Charlotte", "houston": "Houston", "austin": "Austin", "atlanta": "Atlanta"},
+  "deal_suffix_to_metro": {"RDU": "Raleigh", "CLT": "Charlotte", "HOU": "Houston", "AUS": "Austin", "ATL": "Atlanta"}
+}

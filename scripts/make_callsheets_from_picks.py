@@ -19,6 +19,10 @@ const _file=file;file=function(){_file();bul()};
 """
 # Ryan 2026-12-01: a bare LLC with no builder behind it is filtered out until it maps to a builder.
 DROPPED = {"Rock Service Station, LLC": "bare LLC, no builder found behind it (Ryan, 2026-12-01)"}
+import datetime as _dt0
+_t = _dt0.date.today()
+WARM_SINCE = _dt0.date(_t.year - (1 if _t.month <= 9 else 0), (_t.month - 9 - 1) % 12 + 1, 1).isoformat()  # 9 months back
+PORTAL = "20687613"
 ALIAS = {"Mike": ["Michael Lipman", "Michael"]}  # HubSpot names Mike as Michael Lipman
 LOOP = "6 attempts in 15 business days, at least 3 logged calls, 2 to 3 business days apart"
 s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
@@ -79,6 +83,26 @@ def others_of(builder, lead, market):
                     "map": place_of(builder, r["project"], market)[1]})
     out.sort(key=lambda o: o.pop("_g"))
     return out
+# Deals like this one (Ryan, 2026-12-01): scripts/deal_comps.py -> runs/2026-12-01/comparables/call-sheet-comps.csv
+COMPS, IMPLIED = {}, {}
+_cp = os.path.join(ROOT, "runs", "2026-12-01", "comparables", "call-sheet-comps.csv")
+if os.path.exists(_cp):
+    for _c in csv.DictReader(open(_cp, encoding="utf-8")):
+        _k = (_c["builder"], _c["project"])
+        IMPLIED[_k] = int(float(_c["implied_loan"] or 0))
+        if _c.get("rank") and _c["rank"] != "0":
+            _place = ", ".join(x for x in (_c["deal_city"], _c["deal_state"]) if x) or _c["deal_market"]
+            _prod = {"Construction Loan": "construction loan", "Land Development Loan (A&D)": "land development loan",
+                     "Acquisition, Development, and Construction Loan (AD&C)": "AD&C loan"}.get(_c["product"], _c["product"].lower())
+            _units = int(float(_c["deal_units"])) if _c["deal_units"] else None
+            _lost = _c["current_stage"] in ("Lost/Dead", "HOLD")
+            _say = (f"We {'put terms on' if _lost else 'recently structured'} a {_prod} for a builder on a "
+                    + (f"{_units}-home project" if _units else "project") + f" in {_c['deal_city'] or _c['deal_market']}.")
+            COMPS.setdefault(_k, []).append({
+                "id": _c["deal_id"], "name": _c["deal_name"], "url": f"https://app.hubspot.com/contacts/{PORTAL}/record/0-3/{_c['deal_id']}",
+                "units": _units or "not on record", "place": _place, "market": _c["deal_market"], "product": _prod,
+                "stage": _c["current_stage"], "loi": _c["loi_date"], "loan": int(float(_c["loan_amount"])) if _c["loan_amount"] else None,
+                "why": _c["why"], "flags": _c["flags"], "say": _say})
 # UX Lead gate, 2026-12-01 (must-fixes on both sheets)
 KNOWN_FUNDER = {"Stoneworks": "Center Street", "Baker Residential": "3rd Coast Bank", "Ascot Homes": "First Bank (not tied to this project)"}
 FIX = {  # stale or garbled lines on the board card, restated for the rep who now has the builder
@@ -138,9 +162,11 @@ for rep, names in PICKS.items():
         arm = "loop" if pos % 2 else "control"
         c = dict(r)
         c["bucket"] = "Warm" if r.get("kept") == first else "Rough"
-        tag = ("Split test: Loop. Work it with the HubSpot sequence: " + LOOP + "." if arm == "loop"
-               else "Split test: Control. Work it your own way, and log every attempt.")
-        c["heads"] = " ".join(t for t in (tag, r.get("heads") or "") if t)
+        # Ryan 2026-12-01: "remove "Loop" or "Control". instead, just put "New" if the account is not warm." The arm stays
+        # in cadence-arms.csv and the sequence enrollment; the rep sees New or Warm (builder engagement inside 9 months).
+        c["heads"] = r.get("heads") or ""
+        _sd = ((r.get("spoke") or {}).get("date") or "")[:10]
+        c["rel"] = "warm" if _sd and _sd >= WARM_SINCE else "new"
         c["contacts"] = [k for k in r["contacts"] if k.get("phone") or k.get("email")] or r["contacts"]
         def you(t):
             for _al in ALIAS.get(first, []):
@@ -165,6 +191,8 @@ for rep, names in PICKS.items():
         if hsid in HSOWNER:
             c["owner"] = HSOWNER[hsid]
         polish(c, n)
+        c["comps"] = COMPS.get((n, r["project"]), [])
+        c["implied"] = IMPLIED.get((n, r["project"]))
         c["others"] = others_of(n, r["project"], r.get("market", ""))
         c["more"] = 0
         cards.append(c)

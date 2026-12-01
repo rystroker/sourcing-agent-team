@@ -1197,3 +1197,12 @@ Became: `PLAN.md` is approved as the single plan every thread works from. The Ag
 ## 2026-12-01: HubSpot ownership is not a reason to pick a builder
 Ryan: "we don't care about builders who don't have live deals - ben covers hundreds of accounts.   these 6 are not speicial."
 Became: the allocation board no longer presets or counts "already Ben's / Mike's" builders; call sheets keep his email order, with no warm-first sort.
+
+## 2026-12-01 · Call sheets show "Deals like this one"
+Said: "Any deal that reached LOI stage qualifies to be considered.  Location, (same city), similar deal size (most loans are 75% of the future home size so we can extrapolate given the unit count) assume you are a real estate debt broker trying to appeal to new prospects when considering "similartiry"" Then: "instead of looking up all of these addresses, use $435,000 as the average sale price.  we will refine this at a later point"
+Also chose: deal name + HubSpot link, lots/market/product, stage + date, loan amount; up to 2 per project; same loan type, metro, lot count and recency all count; no same-city deal widens to metro, then state.
+Became: scripts/deal_comps.py with rules/comparables.json; implied loan = lots x $435,000 x 75% vs the deal's Requested Loan Amount (HubSpot "Amount" is the fee, not the loan); deals outside a third to 3x of that size are never shown.
+
+## 2026-12-01 · New or Warm, not Loop or Control, on the rep's sheet
+Said: "remove "Loop" or "Control". instead, just put "New" if the account is not warm."
+Became: call sheets tag each builder New, or Warm when the builder engaged inside 9 months; the split-test arm stays in cadence-arms.csv and the sequence, unseen by the rep.
