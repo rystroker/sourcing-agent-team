@@ -1049,3 +1049,8 @@ Became: a successful engagement moves the builder out of the Rough and the next 
 Said: "1"
 Prompted by: "What is the daily cap on new builders? 1 retire the cap (recommended): a new builder arrives only when a Rough slot opens; 2 1 a day per rep (what CLAUDE.md says); 3 5 a day for the team (what the script does today)." The files said 1 a day per rep while `build_call_list.py` ran on `new_builders_per_day_team` = 5, a number derived from the retired hand of 25.
 Became: no daily cap. The open Rough slots are the only limit on new builders. To be applied to `rules/prioritization.json` after a dry run shows which Call List rows move.
+
+## 2026-12-01 · Screen for a loan only when a project says they might need financing; land development loans are in scope
+Said: "there's no reason to run a screen unless we've identified a project that indicates they might need financing, agreed?"; then "also, we're not only looking for builders who need construction loans - we also want to find builders who need land development loans"
+Prompted by: retiring the daily cap brought 50 never-screened builders forward, and the thread asked who should run their loan screens. By the call-window file only 2 of the 50 had a project in or near its window.
+Became: the loan screen runs for a builder only when a project on record indicates a need for financing (thread's reading: the project is in its call window), not by position on the list. Builders who need a land development loan are wanted as well as those who need a construction loan. (Open, asked: whether "land development loan" means the AD&C loan already in the rules or also a stand-alone development loan; and how infill builders are treated.)
