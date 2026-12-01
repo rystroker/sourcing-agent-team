@@ -86,7 +86,7 @@ tr.g td span{{font-weight:400;margin-left:8px;color:#B3D8FF}}
 </style>
 <header class="band top"><div class="wrap">
 <h1>Master ranking: how the order is set</h1>
-<p>{total} builders with a live project of 5 or more lots, ranked by where each project sits against its call window. Built today from Keenan's 30 Nov sheet. {oos:,} more builders are on his list but out of scope, and {held} bare LLC or LP names are held until Keenan's parent-builder map names the builder behind them.</p>
+<p>{total} builders with a live project of 5 or more lots, ranked by where each project sits against its call window. Built today from Keenan's 30 Nov sheet. {oos:,} more builders are on his list but out of scope, and {held} names are held: not builders, or bare LLC and LP names not yet mapped to a builder.</p>
 </div></header>
 <section class="band"><div class="wrap two">
 <div><h2>Four groups, called in this order</h2><ol class="ladder">{ladder}</ol></div>

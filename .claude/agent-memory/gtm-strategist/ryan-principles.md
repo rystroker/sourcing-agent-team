@@ -1136,3 +1136,7 @@ Became: the group of subdivisions with homes started and under half the lots per
 ## 2026-12-01 · The Rough queue keeps every builder, in ranking order
 Said: "B" (to "What goes in the queue? A only infill builders Keenan types as local or regional; B keep all in today's order")
 Became: the queue for The Rough is every builder in "In the window" and "Active Projects in Construction", in board order, minus the bare-LLC names held for Keenan's map. Keenan's builder type is not a filter.
+
+## 2026-12-01 · Non-builders come off the queue
+Said: "Houston Habitat for Humanity is not a Builder"
+Became: Houston Habitat for Humanity is held with the unmapped names, out of the queue (scripts/make_launch_sheets.py NOT_A_BUILDER). Applied by the same rule, as the Strategist's call: Newland Communities (a master-planned community developer; Keenan's Definitions leave out land developers). The held group is now "Not a builder, or not yet mapped to one" (33).

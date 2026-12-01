@@ -636,6 +636,11 @@ preset();draw();
 """
 
 
+# Ryan 2026-12-01: "Houston Habitat for Humanity is not a Builder". Keenan's Definitions leave out land developers and
+# nonprofits; these slipped through. Held with the unmapped names, out of the queue.
+NOT_A_BUILDER = {"Houston Habitat for Humanity": "a nonprofit (Ryan, 2026-12-01)",
+                 "Newland Communities": "a master-planned community developer, not a home builder (Strategist, 2026-12-01; Keenan's Definitions leave out land developers)"}
+
 # Keenan refreshed the sheet 2026-11-30 1:54pm ET: plat dates linked, every project of 2+ lots, plat_recorded_on separate
 SNAP = "sheet-2026-11-30"
 
@@ -727,7 +732,7 @@ def main():
     HUB = json.load(open(hp_, encoding="utf-8")) if os.path.exists(hp_) else {}
     GNUM = {v: k for k, v in WR.GROUPS.items()}
     BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Active Projects in Construction",
-             4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late", 7: "Not a clear builder · waiting for Keenan's parent-builder map"}
+             4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late", 7: "Not a builder, or not yet mapped to one"}
     STD_MUST = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
     NO_FUND = "Loans not checked for this project. Ask how they fund it."
     board = []
@@ -852,6 +857,12 @@ def main():
     _word = re.compile(r"home|builder|build|construct|communit|residential|custom|develop|design|propert|realty|craft|contract", re.I)
     unmapped = []
     for c in board:
+        nb = NOT_A_BUILDER.get(c["sheet_builder"])
+        if nb and not c.get("oos"):
+            c["band"], c["group_label"] = 7, BANDS[7]
+            c["heads"] = ("Not a builder: " + nb + ". " + (c.get("heads") or "")).strip()
+            unmapped.append(c)
+            continue
         if not c.get("oos") and _ent.search(c["sheet_builder"]) and not _word.search(c["sheet_builder"]) and not c.get("hs"):
             c["band"], c["group_label"] = 7, BANDS[7]
             c["heads"] = ("Not a clear builder name: likely a land-banking or project entity. Held until Keenan's parent-builder map names the builder behind it. " + (c.get("heads") or "")).strip()
