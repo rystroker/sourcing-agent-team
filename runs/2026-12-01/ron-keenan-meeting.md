@@ -11,37 +11,36 @@ Nothing on the Loop, the sequence, the allocation, the rep view or the new field
 
 ---
 
-## Email (Ryan's voice)
+## Email (Ryan's voice) — revised 2026-12-01 after checking today's work
+
+Already done today, so left out: contacts (our system added a decision maker for 17 of the 19 allocated
+builders, `runs/2026-12-01/hubspot-writes.csv`), Loop/Control arms (10 / 9, `cadence-arms.csv`), and owners
+(Ryan's 8:00 am email "Owner to BLANK - master list, Ron implements Friday 12/4"; none of the 19 allocated
+builders are on that list, checked 2026-12-01).
 
 **To:** Ron · **Cc:** Keenan
-**Subject:** Sourcing: everything you need from yesterday, in one place
+**Subject:** Sourcing: what I need from you, in one place
 
 Ron,
 
 You were out yesterday, so here's everything in one place. We'll walk through it this morning with Keenan.
 
 **Bottom line**
-- Ben and Mike got their first builders yesterday (19 total). They start calling now.
-- They need to work from HubSpot. Right now they don't have a working view connected to it.
-- You're the critical path: the sequence, one view per rep, and three new fields.
+- Ben and Mike got their first 19 builders yesterday and start calling now. Contacts are already loaded.
+- They need to work the Loop out of HubSpot, and right now they have no view connected to it.
+- You're the critical path: the sequence, one view per rep, three new fields.
 
 **What I need from you, in order**
+1. **The Loop sequence**, one rep first. 6 touches in 15 business days: calls Day 1, 6, 11; emails Day 3, 8, 14. Emails are tasks the rep edits and sends, nothing auto-sends. A reply stops it. Only "Loop" builders go in (10 of the 19).
+2. **API access for sequences** plus four Loop fields (Loop arm, Loop start date, Project name, Filing to mention). I store the key myself as a secret.
+3. **A "My Rough" view per rep**: their builders, next task, Loop step. I'll build it with you.
+4. **Three new company fields** our system fills: Past lenders · Other live projects · Project to call about (name and address).
+5. **Parent company links**: can reps set a parent company themselves? If not, can you turn it on?
+6. **Two builders still need a direct contact**: Massengill Design-Build (only the main line and general inbox) and Rock Service Station (nothing yet, and the company match isn't confirmed).
 
-1. **The Loop sequence.** One per rep (Ben, Mike). 6 touches in 15 business days, at least 3 calls. Pattern: Day 1 call, Day 3 email, Day 6 call, Day 8 email, Day 11 call, Day 14 email. Every email lands as a task/draft the rep edits and sends. Nothing auto-sends. A call and an email on the same day is fine. Templates are ready (Email 1 approved, Emails 2 and 3 drafted).
-2. **API access for sequences**, so the system can build each rep's sequence and enroll their builders. I'll store the key myself as a secret. Never in email or chat. Plus four Loop fields on the company: Loop arm, Loop start date, Project name, Filing to mention.
-3. **A "My Rough" view for each rep.** Their allocated builders, next task, Loop step. I'll help build it with you.
-4. **Three new company fields** the system fills and you load:
-   - Past lenders (from Elementix)
-   - Other live projects (from Keenan's sheet)
-   - Project to call about: name and address
-5. **Parent company links.** Can reps set a parent company on a builder themselves? If not, can you turn that on?
-6. **Owners for the 19 allocated builders.** List attached (Ben 9, Mike 10). Deal owner = company owner.
-7. **Contacts.** 23 timely builders still have no named decision maker (list attached). And I still need your process for finding key contacts (my 11/24 email), so skip tracing can start.
-8. **The cleanup**, as one batch with a rollback file: clear the owner on 1,284 never-engaged companies, 191 company-type fixes, merge the two PresPro records, City Choice to Homebuilder. Not urgent for this week.
+The full spec is on the "What must be true in HubSpot" page. The owner cleanup is in my other email (Friday). Lifecycle Stage stays with your Domestique automation.
 
-We won't touch Lifecycle Stage. That stays with your Domestique automation.
-
-**Keenan**, on the call I'll also cover what's on your side: the county health meter for the reps, the missing plat dates, entity merges (Durham Building / Garman), and repo access.
+**Keenan**, I'll also cover your side: the county health meter for the reps, the missing plat dates, entity merges (Durham Building / Garman), and repo access.
 
 Thanks,
 Ryan
@@ -55,7 +54,7 @@ Ryan
 | 5–15 | Sequence + API access + Loop fields | Ron's yes and a date |
 | 15–20 | "My Rough" view and the three new fields | Build the view together after the call |
 | 20–25 | Keenan: health meter, plat dates, entity merges | Owners and dates |
-| 25–30 | Owners for the 19, contacts for 23, cleanup batch | Ron's order of work |
+| 25–30 | Two missing contacts; Ron's questions; dates | Ron's order of work |
 
 ## Attachments to add
 - Allocation (19): Ryan's "First Focus list for Nov 30th".
@@ -64,6 +63,6 @@ Ryan
 
 ## Check
 - Sent-mail history read 2026-12-01; only three emails reached Ron since 2026-11-20, none about the Loop.
-- Conflict to fix before sending: `owner-blank-20.csv` (2026-11-30) blanks the owner of Hopper Communities, which Ryan allocated to Ben the same day. The Strategist reconciles the owner list against the allocation first.
+- Hopper conflict resolved: the 2026-11-30 `owner-blank-20.csv` listed Hopper, but today's master list (`owner-to-blank-master.xlsx`) has none of the 19 allocated builders.
 - The 1,284 cleanup is still marked "proposal, not approved" in `runs/2026-11-30/ron-monday/README.md`; item 8 is worded as "not urgent" for that reason.
 - Ground rules: agents never write to HubSpot until Ron approves the permissions; the key never appears in email or chat.
