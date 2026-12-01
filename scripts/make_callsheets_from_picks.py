@@ -97,7 +97,7 @@ if os.path.exists(_cp):
             _units = int(float(_c["deal_units"])) if _c["deal_units"] else None
             _lost = _c["current_stage"] in ("Lost/Dead", "HOLD")
             _art = "an" if _prod[:1].lower() in "aeiou" else "a"
-            _where = _c["deal_city"] or _c["deal_market"] or _c["deal_state"]
+            _where = _c["deal_city"] or (f"the {_c['deal_market']} area" if _c["deal_market"] else _c["deal_state"])
             _an = lambda n: "an" if (str(n).startswith("8") or n in (11, 18) or 11000 <= n < 12000 or 18000 <= n < 19000) else "a"
             _say = (f"We {'put terms on' if _lost else 'recently structured'} {_art} {_prod} for a builder on "
                     + (f"{_an(_units)} {_units}-home project" if _units and _units > 1 else "a project") + f" in {_where}.")
