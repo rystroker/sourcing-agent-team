@@ -166,19 +166,23 @@ def main():
     screen_picks = {r["builder"] for r in rd(picks_p)} if os.path.exists(picks_p) else set()
     run_day_ = dt.date.fromisoformat(a.date)
 
+    builder_groups = {}
+    for c_ in rd(os.path.join(run, "candidates.csv")):
+        if c_.get("status") == "candidate":
+            builder_groups.setdefault(c_["builder"], []).append(wr.place(c_, run_day_)[0])
+
     def screen_trigger(x_, b_):
         """(held for the screen?, why not) for an unscreened row."""
         if not screen_by_window:
             return True, ""
         if b_ in screen_picks:
             return True, ""
-        g_, _, v_ = wr.place(x_, run_day_)
-        if g_ in (1, 2) or (g_ == 4 and v_.startswith("plan approved")):
+        # best window group over every candidate project of the builder, not only the lead (review, 2026-12-01)
+        gs_ = set([wr.place(x_, run_day_)[0]] + builder_groups.get(b_, []))
+        if gs_ & {1, 2, 4}:   # in the window, just past it, or opening soon / plan approved: screen ahead of the call
             return True, ""
-        if g_ == 3:
+        if 3 in gs_:
             return False, "not screened: infill builder, screened when a rep picks it"
-        if g_ == 4:
-            return False, f"not screened: call window not open yet ({v_})"
         return False, "not screened: no project in a call window"
 
     status = {}
@@ -367,12 +371,16 @@ def main():
         screened = bool(l) and float(l["confidence"]) >= minc and (l["decision"] == "keep" or any(t.startswith("building one loan at a time") for t in flags))
         wake_row = x["county"].strip() in ls["counties_without_mortgage_data"]
         would_rank = row["tier"] == "0" or len(ranked) < cap
-        unscreened_ = (not screened) and (not wake_row) and (not person)
+        unscreened_ = (not l) and (not wake_row)   # no loan decision at all; a judgment note on the row does not excuse it
         trig_, why_not_ = screen_trigger(x, b) if unscreened_ else (True, "")
-        row["loan_screened"] = "yes" if screened else ("not possible" if wake_row else ("unsure" if l else "no"))  # unsure = the screen ran and could not settle it: ranks with its flag (Ryan, 2026-11-27)
+        no_entity_ = bool(l) and (not l.get("entity_id") or l.get("match_method") in ("none", "search-weak"))
+        # yes = settled keep; unsure = the screen ran and could not settle it; no entity = Elementix has no entity to
+        # screen (both rank with their flag, Ryan 2026-11-27); not possible = county without mortgage records; no = never run
+        row["loan_screened"] = "yes" if screened else ("not possible" if wake_row else (("no entity" if no_entity_ else "unsure") if l else "no"))
         row["_noscreen"] = unscreened_ and not trig_   # listed, flagged, never held and never ranked
         if row["_noscreen"]:
-            flags.append(why_not_); row["flag"] = "; ".join(flags)
+            flags = [f for f in flags if f not in ("loan screen not run", "not loan-screened (tier 4)")] + [why_not_]
+            row["flag"] = "; ".join(flags)
         row["_gate"] = unscreened_ and trig_  # re-checked in score order after the sort
         if would_rank and unscreened_ and trig_:
             person.append(("loan screen not run", "no Elementix decision for this row yet"))
@@ -382,7 +390,7 @@ def main():
         if person:
             cleanup.append({"builder": b, "metro": x["metro"], "project": x["project"], "filed": row["entered_stage_on"],
                             "what to clean up": " / ".join(f"{t}: {d}" for t, d in person)})
-        if row["tier"] == "0":
+        if row["tier"] == "0" and not row["_noscreen"]:
             top.append(row); continue
         if person:
             row["flag"] = "; ".join(flags + [t for t, d in person])
@@ -399,7 +407,7 @@ def main():
         # in score order: an unscreened row never takes a ranked slot, it goes to Needs a person (script fix 2026-11-28).
         ranked, nextup = [], []
         for r in pool:
-            if r.get("_noscreen") and r["tier"] != "0":
+            if r.get("_noscreen"):
                 nextup.append(r); continue
             if len(ranked) < cap + len(top):
                 if r.get("_gate") and r["tier"] != "0":

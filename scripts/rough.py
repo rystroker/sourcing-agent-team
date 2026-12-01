@@ -248,9 +248,18 @@ def candidate_from_warm(r):
 
 def load_candidates(call_list_path, warm_list_path):
     cands = []
+    # Ryan, 2026-12-01: an unscreened builder never fills a Rough slot, warm or not. When the call list carries
+    # loan_screened, a warm builder is taken only if the call list shows a screen for it.
+    screen_ = {}
+    if os.path.exists(call_list_path):
+        for r in csv.DictReader(open(call_list_path, newline="", encoding="utf-8")):
+            if "loan_screened" in r:
+                screen_[r["builder"]] = r["loan_screened"]
     if warm_list_path and os.path.exists(warm_list_path):
         for r in csv.DictReader(open(warm_list_path, newline="", encoding="utf-8")):
             if r.get("builder") and r.get("lead_project"):          # the gate: a project worth calling about
+                if screen_ and screen_.get(r["builder"], "no") in ("no", ""):
+                    continue
                 cands.append(candidate_from_warm(r))
     rows = []
     if os.path.exists(call_list_path):

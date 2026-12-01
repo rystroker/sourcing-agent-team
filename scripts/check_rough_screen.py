@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rough
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ap = argparse.ArgumentParser(); ap.add_argument("--date", required=True); ap.add_argument("--run-dir", default="")
+ap = argparse.ArgumentParser(); ap.add_argument("--date", required=True); ap.add_argument("--run-dir", default=""); ap.add_argument("--warm-list", default=os.path.join(ROOT, "research", "warm", "warm-ranked.csv"))
 a = ap.parse_args()
 run = a.run_dir or os.path.join(ROOT, "runs", a.date)
 cl = list(csv.DictReader(open(os.path.join(run, "call-list.csv"), newline="", encoding="utf-8")))
@@ -18,8 +18,9 @@ if "loan_screened" not in (cl[0] if cl else {}):
     print("call-list.csv has no loan_screened column (built before 2026-12-01): cannot check"); sys.exit(1)
 screened = {r["builder"]: r["loan_screened"] for r in cl}
 bad = []
-for c in rough.load_candidates(os.path.join(run, "call-list.csv"), None):
-    if screened.get(c["builder"]) == "no":
+# every builder rough.py would take, warm list included, must show a screen on the call list
+for c in rough.load_candidates(os.path.join(run, "call-list.csv"), a.warm_list if os.path.exists(a.warm_list) else None):
+    if screened.get(c["builder"], "no") in ("no", ""):
         bad.append(f"candidate for a slot, not screened: {c['builder']}")
 for r in cl:
     if r["section"] == "ranked" and r["loan_screened"] == "no":
