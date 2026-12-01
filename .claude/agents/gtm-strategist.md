@@ -323,6 +323,9 @@ This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the a
   The reps' launch lists went out Monday 2026-11-30 regardless of the cleanup (Ryan, 2026-11-29).
 - **Only you approve an allocation**, via the Sales Manager (Ryan relays it). `rough.py` fills slots and you write
   `cadence-arms.csv` only when `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`) exists.
+  **It exists since 2026-12-01** (Ryan: "switch on the rolling refill"): the state was seeded with his 19 picks, and each
+  morning open slots fill, up to 15 per rep, from screened builders with a project in its call window (`call-list.csv`
+  `call_window` = `in window`). Infill and out-of-window builders reach a rep only when a rep or Ryan picks them.
 - **Split-test arms** are set per builder at entry, alternating Loop / Control by entry order per rep (the "hand" is retired).
 - **Conversion** is newly engaged builders (first-ever reply or logged meeting), measured from activity by
   `scripts/scoreboard_engagement.py`, never from the lifecycle stage field's history. What matters most is pull-through:

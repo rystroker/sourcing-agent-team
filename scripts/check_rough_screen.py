@@ -25,6 +25,12 @@ for c in rough.load_candidates(os.path.join(run, "call-list.csv"), a.warm_list i
 for r in cl:
     if r["section"] == "ranked" and r["loan_screened"] == "no":
         bad.append(f"ranked, not screened: {r['builder']}")
+# the automatic refill takes only builders with a project in its call window (Ryan, 2026-11-30)
+win = {r["builder"]: r.get("call_window", "") for r in cl}
+if cl and "call_window" in cl[0]:
+    for c in rough.load_candidates(os.path.join(run, "call-list.csv"), a.warm_list if os.path.exists(a.warm_list) else None):
+        if win.get(c["builder"], "in window") != "in window":
+            bad.append(f"candidate for a slot, not in a call window: {c['builder']}")
 sp = os.path.join(run, "rough-state.json")
 if os.path.exists(sp):
     st = json.load(open(sp, encoding="utf-8"))

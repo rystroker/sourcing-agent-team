@@ -171,6 +171,12 @@ def main():
         if c_.get("status") == "candidate":
             builder_groups.setdefault(c_["builder"], []).append(wr.place(c_, run_day_)[0])
 
+    def call_window(x_, b_):
+        """in window / infill / not in a window, over every candidate project of the builder (Ryan, 2026-11-30:
+        "we are only prioritizing prospects who are timely"). rough.py refills only from "in window" rows."""
+        gs_ = set([wr.place(x_, run_day_)[0]] + builder_groups.get(b_, []))
+        return "in window" if gs_ & {1, 2, 4} else ("infill" if 3 in gs_ else "not in a window")
+
     def screen_trigger(x_, b_):
         """(held for the screen?, why not) for an unscreened row."""
         if not screen_by_window:
@@ -383,6 +389,7 @@ def main():
             flags = [f for f in flags if f not in ("loan screen not run", "not loan-screened (tier 4)") and not f.startswith("loan screen not possible")]
             flags.append(f"no mortgage data for {x['county'].strip()} County: financing not checked")
             row["flag"] = "; ".join(flags)
+        row["call_window"] = call_window(x, b)
         row["_noscreen"] = unscreened_ and not trig_   # listed, flagged, never held and never ranked
         if row["_noscreen"]:
             flags = [f for f in flags if f not in ("loan screen not run", "not loan-screened (tier 4)")] + [why_not_]
@@ -550,7 +557,7 @@ def main():
          "## Check: three random rows", ""] + [f"{i+1}. {c}" for i, c in enumerate(checks)] + [""]
     with open(os.path.join(outd, "call-list.md"), "w", encoding="utf-8") as f: f.write("\n".join(L))
     with open(os.path.join(outd, "call-list.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols + ["tier", "key", "metro", "hubspot_company_id", "section", "loan_screened", "judgment detail", "other_projects", "date_rank", "qualifying_plats_n",
+        w = csv.DictWriter(f, fieldnames=cols + ["tier", "key", "metro", "hubspot_company_id", "section", "loan_screened", "call_window", "judgment detail", "other_projects", "date_rank", "qualifying_plats_n",
                                                    "callback_due", "p_financed_basis", "recency", "stage_need", "unfinanced", "relationship", "lots_in_play", "substage", "stage key", "started_share"] + ([new_col] if new_col else []), extrasaction="ignore"); w.writeheader()
         for sec, rows in (("ranked", ranked), ("next up", nextup), ("needs a person", needs), ("unverified stage", unverified), ("stale filing", stale)):
             for r in rows: r["section"] = sec; w.writerow(r)

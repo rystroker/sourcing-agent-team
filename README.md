@@ -47,7 +47,7 @@ lib/jev_decide.py             the live Jev (TypeSafe) client for those calls; dr
 rules/prioritization.json     ranking rules as data; rules/CHANGELOG.md beside it
 scripts/                      prioritize.py, eval.py (python3 -I, stdlib only)
 scripts/rough.py              the rolling Rough per rep: 15 slots, leaves, next-morning refill, Loop/Control arm,
-                              logging shown as hygiene (the +5 growth was retired 2026-12-01); runs only when runs/<date>/rough-approved.json exists. Writes
+                              logging shown as hygiene (the +5 growth was retired 2026-12-01); runs when rules/rough-approved.json (standing, on since 2026-12-01) or runs/<date>/rough-approved.json exists. Writes
                               rough-state.json and rough-status.md. "Play on time" = the Loop step is done on or
                               before its due business day (loop days 1,3,6,8,11,14; calls need a disposition)
 scripts/rep_dashboard_feed.py per-rep today/hand/comparables/corral JSON in runs/<date>/rep-dashboard/<rep>/ plus
