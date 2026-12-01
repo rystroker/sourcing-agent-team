@@ -930,3 +930,8 @@ Became: threads pass decisions and context to each other directly. Anything that
 Said: "The openers can be used as default drafts, but we want the sale reps to be able to adjust them"
 Prompted by: the plan for a "Loop in HubSpot" guide (build spec for Ron, rep walkthrough Ron delivers).
 Became: the sequence loads our emails as default templates; reps edit any email before sending and can save their own default. Fixed lines stay fixed ($3Bn in Email 1 only, real comparables only, no rates). The sequence script must not overwrite a rep's own edits. Guide: runs/2026-12-01/loop-in-hubspot-guide.md.
+
+## 2026-12-01 · Emails 2 and 3: the add-value rewrite; reps need a dashboard that shows the calls
+Said: "B.  Part of the sequence is calling, so the Rep needs to have a dashboard that tells them that.  Currently there is an option in HubSpot, I am not familiar with it"
+Prompted by: the choice between the 2026-11-28 Emails 2 and 3 and the 2026-11-30 rewrite.
+Became: the 2026-11-30 rewrite loads as the default Emails 2 and 3. The rep dashboard is HubSpot's sales workspace (Prospecting), whose task queue lists the Loop's call and email tasks each day. Guide updated.

@@ -30,6 +30,8 @@ Days 15 to 20 are a reply window. A call and an email on the same day are fine i
 - Stop on reply or meeting booked.
 - Business days only.
 - Tasks land in a queue per rep named **The Loop**.
+- Each call step: tick "pause the sequence until the task is completed" (proposed, Ryan to confirm), so the next email never goes out before the call is made.
+- The rep's dashboard is HubSpot's **sales workspace** (Prospecting): today's, overdue and tomorrow's Loop tasks, calls included, worked one by one in the prospecting queue with HubSpot Calling. Needs a Sales seat (Sales Hub Professional or Enterprise).
 
 **Who goes in**
 - Only builders marked **Loop** (10 of the first 19; list: `runs/2026-12-01/cadence-arms.csv`). Never **Control** builders.
@@ -37,7 +39,7 @@ Days 15 to 20 are a reply window. A call and an email on the same day are fine i
 
 **The default drafts, and how reps adjust them**
 - Email 1 (approved 2026-11-28) has two versions: 1A finished lots, 1B land development. The rep picks the one that fits the builder.
-- Emails 2 and 3: defaults in `runs/2026-11-28/loop-email-templates.html` (a rewrite is drafted, pending Ryan).
+- Emails 2 and 3: the 2026-11-30 rewrite (Ryan, 2026-12-01: "B"): Email 2 one useful idea, no ask; Email 3 easy yes or no, then an open door. Text: `runs/2026-11-30/loop-emails/emails-2-3-draft.md` (branch `ron-monday-2026-11-30`).
 - Load them as the sequence's templates. Each rep can:
   - edit any email in the task before sending (every send), and
   - save their own version of a template as their new default.
@@ -65,14 +67,14 @@ Days 15 to 20 are a reply window. A call and an email on the same day are fine i
 ## Part B. Rep walkthrough (Ron uses this to train Ben and Mike, ~15 min)
 
 **Every morning**
-1. Open HubSpot, Tasks, queue **The Loop**. That's today's work, in order.
+1. Open HubSpot's **sales workspace** (Prospecting). The Summary tab shows a card for The Loop with today's and overdue tasks, calls first. Click the number to start the queue. That's today's work.
 2. Your Rough is up to 15 builders. A builder leaves when it replies, is disqualified, gets a callback date, or finishes six touches. The next one is added the next morning.
 
 **A call task**
 1. Open the builder. Read Filing to mention and Project name.
 2. Call. Open with their project, not with us.
-3. Log the call in HubSpot with a disposition (Connected, Left voicemail, No answer, Wrong number, Texted). Every call, every time.
-4. Complete the task.
+3. Call from the queue (HubSpot Calling opens with the task), so the call logs itself. Set the disposition (Connected, Left voicemail, No answer, Wrong number, Texted). Every call, every time.
+4. The task completes when the call is logged; the queue moves to the next builder.
 
 **An email task**
 1. The draft is pre-filled. Email 1: pick 1A (finished lots) or 1B (land development).
@@ -97,5 +99,6 @@ Days 15 to 20 are a reply window. A call and an email on the same day are fine i
 ## Check
 - Steps, days, settings and fields match CLAUDE.md (cadence Option A), Ron's "What must be true" page (2026-12-01) and `scripts/hubspot_sequences.md`.
 - Alignment risk: `scripts/hubspot_sequences.py` writes each rep's sequence from their dashboard and updates it when they save. With the dashboard in HubSpot for now, the script must not overwrite a rep's own template edits. Flag for the Strategist before the script is switched on.
-- Open: which Emails 2 and 3 go in as defaults (the 2026-11-28 versions, or the 2026-11-30 rewrite, which is still a draft on branch `ron-monday-2026-11-30`).
+- Emails 2 and 3: Ryan chose the 2026-11-30 rewrite ("B", 2026-12-01).
+- HubSpot features from knowledge.hubspot.com (prospecting queue, sales workspace, sequence call tasks), read 2026-12-01; confirm in our account, as names and betas vary by plan.
 - Not yet reviewed by the User Experience Lead; it reviews before this becomes a page.
