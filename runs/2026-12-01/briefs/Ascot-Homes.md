@@ -14,7 +14,7 @@ What we can do: a construction loan
 How they fund: First Bank $2.43M, Harnett 2026-10-23, not placed on The Haven: ask [Elementix, provisional]
 Opener (assert): I noticed The Haven's plat recorded in Harnett.
 Opener (ask): I saw a plat for The Haven in Harnett with your name on it. Is that one yours?
-Opener (neutral): Avenue One helps local builders with construction capital. What are you working on now?
+Opener (neutral): Avenue One helps local builders with construction capital. What are you working on?
 If it's off: Contacts use ascotgrp.com and a UK address; no Ascot Haven found online: confirm the right Ascot.
 
 LEAVE WITH IT
@@ -22,4 +22,5 @@ Ask: project now; funding and room; next money, when, how much.
 Still needed: loan amount, timing, current lender, decision maker.
 Log: outcome; any correction.
 
-Gmail draft: DRAFTID_Ascot-Homes
+Gmail draft: r6801226856230146194 (unsent, no recipient)
+Contact source: HubSpot contacts matched by company; Skip Tracing on hold, no contacts.md.

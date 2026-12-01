@@ -14,7 +14,7 @@ What we can do: a construction loan
 How they fund: screen run, no loan flagged [Elementix, provisional]
 Opener (assert): I noticed Sommerset Pond's plat recorded in Wendell.
 Opener (ask): I saw the Sommerset Pond plat in Wendell with your name on it. Are the lots ready and homes started?
-Opener (neutral): Avenue One helps local builders with construction capital. What are you working on now?
+Opener (neutral): Avenue One helps local builders with construction capital. What are you working on?
 If it's off: Listings show homes built and for sale, so stage may be past plat [web].
 
 LEAVE WITH IT
@@ -22,4 +22,5 @@ Ask: project now; funding and room; next money, when, how much.
 Still needed: loan amount, timing, current lender, decision maker.
 Log: outcome; any correction.
 
-Gmail draft: DRAFTID_RiverWILD
+Gmail draft: r-4647721658512674769 (unsent, no recipient)
+Contact source: HubSpot contacts matched by company; Skip Tracing on hold, no contacts.md.

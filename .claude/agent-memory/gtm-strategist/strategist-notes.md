@@ -53,3 +53,11 @@ Ryan asked why the expert panel missed that a builder loan records when the buil
 - Open question put to Ryan: which order the reps follow, the call-window trial (board) or the approved urgency score (Call List). My recommendation: the window order while the trial runs, read 2026-12-29.
 - Scoreboard specialist hit its 40-turn limit after render; brief it to write the note and check before extra queries. rules/assumptions.md A20 still says 10 to 70 lots (needs a History line in an attended session).
 - Gmail create_draft works in the cloud run (one draft, no recipient).
+
+## 2026-12-01 (Tuesday unattended cloud run)
+- The first Rough is Ryan's 19 picks (Ben 9, Mike 10; cadence-arms.csv in runs/2026-12-01, assigned 2026-11-30 16:07 ET). I count Loop day 1 as 2026-12-01; day 3 email 12-03; first clock ends 2026-12-21. No touch logged on any Rough builder at 06:15 ET on 12-01. From the 2026-12-03 run an unlogged day-1 call is two days late: Scoreboard flag with the rep's name.
+- No rough-approved.json anywhere, so rough.py fills nothing and rep dashboards are not fed. Asked Ryan (dashboard row G) for the standing approval of the rolling refill; open slots Ben 6, Mike 5.
+- Five Rough builders are not in HubSpot (JR Homes, Designer Construction, Rock Service Station, Durham Building Co, Build Raleigh). Weaver Homes matched to 56012774916 by the Call List although cadence-arms.csv says not in HubSpot; Massengill's record 30631757861 is named "Robert Massengill" (owner Hubler). On Ron's list.
+- Caruso Homes / Copia Pines reads as a Beazer community (Outreach Prep web lookup): asked Ryan whether to hold as builder unverified.
+- strategist_status.py --section overdue crashes when the Scoreboard has no cadence rows (1st of the month): run the sections one at a time.
+- Cap retired: ranked list 5 -> 57. Builder Prioritization reused the 11-30 HubSpot exports; ask for a live re-export.

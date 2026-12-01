@@ -1,0 +1,50 @@
+{
+ "NEW HOME INC LLC": {
+  "area": "Lillington",
+  "confidence": "high",
+  "source": "https://tomconroy.hpw.com/real-estate/community/milton-west",
+  "lookup": "web search, project name and street/county only"
+ },
+ "Stoneworks": {
+  "area": "Harris County",
+  "confidence": "low: name not found online, county shown",
+  "source": "https://www.houstonicon.com/newhomes/builders/stoneworks/hc-southland-terrace",
+  "lookup": "web search, project name and street/county only"
+ },
+ "PRECISION CUSTOM HOMES & RENOVATIONS": {
+  "area": "Harnett County",
+  "confidence": "low: no subdivision found online, county shown",
+  "source": "none",
+  "lookup": "web search, project name and street/county only"
+ },
+ "TRIPLE A HOMES INC": {
+  "area": "Chatham County",
+  "confidence": "medium: Summit Terrace off Mt. Gilead Church Rd",
+  "source": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases/2024-items/summit-terrace-construction-plan",
+  "lookup": "web search, project name and street/county only"
+ },
+ "Niblock Homes": {
+  "area": "Concord",
+  "confidence": "high",
+  "source": "https://www.newhomesource.com/community/nc/concord/cordera-by-niblock-homes/212994",
+  "lookup": "web search, project name and street/county only"
+ },
+ "Ascot Homes": {
+  "area": "Harnett County",
+  "confidence": "low: no Haven found online, county shown",
+  "source": "none",
+  "lookup": "web search, project name and street/county only"
+ },
+ "Baker Residential": {
+  "area": "Apex",
+  "confidence": "high",
+  "source": "https://www.trulia.com/builder-community/parc-at-bradley-farm--31692933",
+  "lookup": "web search, project name and street/county only"
+ },
+ "RiverWILD": {
+  "area": "Wendell",
+  "confidence": "medium: listings place it in Wendell, Johnston County",
+  "source": "https://jome.com/community/nc/409179-sommerset-pond-by-riverwild-homes-wendell-nc",
+  "lookup": "web search, project name and street/county only"
+ }
+}

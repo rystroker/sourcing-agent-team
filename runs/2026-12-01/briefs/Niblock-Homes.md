@@ -14,7 +14,7 @@ What we can do: a construction loan
 How they fund: screen run, no loan flagged [Elementix, provisional]
 Opener (assert): I noticed Cordera's plat recorded in Concord.
 Opener (ask): I saw the Cordera plat in Concord with your name on it. How far along are the homes there?
-Opener (neutral): Avenue One helps local builders with construction capital. What are you working on now?
+Opener (neutral): Avenue One helps local builders with construction capital. What are you working on?
 If it's off: Listings show Cordera homes selling, so homes may be started [web].
 
 LEAVE WITH IT
@@ -22,4 +22,5 @@ Ask: project now; funding and room; next money, when, how much.
 Still needed: loan amount, timing, current lender, decision maker.
 Log: outcome; any correction.
 
-Gmail draft: DRAFTID_Niblock-Homes
+Gmail draft: r3986564959152857040 (unsent, no recipient)
+Contact source: HubSpot contacts matched by company; Skip Tracing on hold, no contacts.md.

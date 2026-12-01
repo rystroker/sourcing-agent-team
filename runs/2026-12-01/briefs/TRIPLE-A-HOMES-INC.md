@@ -1,11 +1,11 @@
 TRIPLE A HOMES INC  ·  Summit Terrace, Raleigh/Chatham
-9 platted lots in Chatham County (off Mt. Gilead Church Rd), plat recorded Apr 2026. No identified building permits yet.
+9 platted lots in Chatham County, plat recorded Apr 2026. No identified building permits yet.
 Flag: developer on county file is another company.
 
 KNOW THEM
 Who: Dan Morse, President, 919-800-9951 [HubSpot]; alt Gerry Felton, VP, 919-455-0641
-The builder: many active projects [HubSpot 2025-07-31]
-Last time: 2024-11-22 voicemail to Gerry, no reply. Latest touch 2026-06-23, content not on record [HubSpot]
+The builder: not on record
+Last time: 2024-11-22 voicemail to Gerry, no reply; latest touch 2026-06-23 [HubSpot]
 We owe them: Gerry Felton asked about a project in 2024; no answer on record
 
 EARN IT
@@ -22,4 +22,5 @@ Ask: project now; funding and room; next money, when, how much.
 Still needed: loan amount, timing, current lender, decision maker.
 Log: outcome; any correction.
 
-Gmail draft: DRAFTID_TRIPLE-A-HOMES-INC
+Gmail draft: r415374725360711694 (unsent, no recipient)
+Contact source: HubSpot contacts matched by company; Skip Tracing on hold, no contacts.md.
