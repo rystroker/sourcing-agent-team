@@ -48,7 +48,8 @@ Each surface has one owner file in `runs/` or a stable path, one artifact URL, a
 ## Standards
 - **One vocabulary.** Terms in `vocabulary.md` (memory). Use them exactly; never invent synonyms.
   Builder-facing text never uses internal terms.
-- **One look.** The colors, type and spacing of The Loop pages; phone-first (390px), light and
+- **One look.** The colors, type and spacing of The Loop pages; rep pages are desktop-first (Ryan, 2026-11-28:
+  "the reps are using their computers, not their phones"), Ryan's own views stay phone-friendly (390px); light and
   dark, prints on one page where a page is meant to print.
 - **One path.** Every rep surface links home to the rep's dashboard; the start page comes first,
   the explainer second, the map is the index. No dead ends, no duplicate sources of the same rule.

@@ -1025,3 +1025,62 @@ Said (email "First Focus list for Nov 30th", 2026-11-30 21:07 UTC, to Ben and Mi
 Mike: Ascot Homes; WEAVER HOMES; Rock Service Station, LLC; DURHAM BUILDING CO LLC; BUILD RALEIGH, LLC; Massengill Design-Build; Caruso Homes; Baker Residential; RiverWILD; PresPro Homes & Neighborhoods
 Pass: Nest Homes"
 Became: the approved first Rough (Ben 9, Mike 10), relayed by the build thread on 2026-12-01 at Ryan's instruction and checked against the sent email. Split-test arm by entry order per rep (email order; first = Loop): runs/2026-12-01/cadence-arms.csv. Call sheets rebuilt from it. PresPro was picked although the board shows it "Probably too late" (7 of 10 lots started): Ryan's pick stands.
+## 2026-12-01 · The GTM Strategist should become an always-on "super-agent"
+Said: "My goal is that the GTM strategist becomes this type of agent." (after sharing https://linas.substack.com/p/deepseek-super-agent-blueprint; on the paywalled part: "No, there is plenty of intel in Reddit or GitHub to research more I go on this.")
+Prompted by: the Agent Architecture thread's review of how the six agents run today (one scheduled morning run; files that disagree).
+Became: a goal, not yet a plan. The Strategist is to move toward the design in that article (one always-on agent that routes work to workers, acts on events, keeps one memory and recovers by itself). The plan and its order are pending Ryan's OK.
+
+## 2026-12-01 · Four phases to the always-on Strategist, approved
+Said: "Yes approve the 4 phases. But what's next? I assume a plan"
+Prompted by: the Agent Architecture thread's four-phase proposal after reading the DeepSeek super-agent design (free summaries) and Tejas Kumar's talk on harnesses (https://tej.as/talks/ai-engineer-europe-2026).
+Became: the order of work is (1) one memory: reconcile the files; (2) Router and Workers: execution moves out of the Strategist, `daily.js` runs clean, every Worker's output is checked by code with one capped retry; (3) a Watchdog session after the morning run; (4) event triggers. Each phase has a pass / fail check and starts with its own one-screen plan.
+
+## 2026-12-01 · Reps earn new builders by engaging the ones in the Rough
+Said: "Re Question 1 - reps earn new builders as they successfully engage w new builders in the rough." Then: "Start phase 1".
+Prompted by: the Agent Architecture thread asking which hand size is in force (a Rough of 15 and 1 new builder a day in `CLAUDE.md`, against 25 per loop and 5 a day in the Strategist and Scoreboard files).
+Became: new builders are earned by successful engagement with builders in the Rough, not handed out on a fixed daily number. The 25-per-loop and 5-a-day figures are retired from the agent files. (Thread's reading, not Ryan's words: the Rough stays at 15 rolling; whether engagement refills a slot, grows the Rough, or both, and what happens to the "1 new builder a day" cap and the logging-based "+5" growth check, is still to be asked.)
+
+## 2026-12-01 · Engaging a Rough builder earns a refill; the Rough stays at 15
+Said: "1"
+Prompted by: "When a rep engages a builder in the Rough, what do they earn? 1 a refill (recommended): the slot reopens and the next builder fills it, the Rough stays at 15; 2 a bigger Rough: each engagement adds a slot above 15; 3 both."
+Became: a successful engagement moves the builder out of the Rough and the next builder fills the slot; engagement does not add slots. (Not yet asked: whether the separate "+5 when every call is logged and 90% of plays are on time" growth check stays.)
+
+## 2026-12-01 · The daily cap on new builders is retired
+Said: "1"
+Prompted by: "What is the daily cap on new builders? 1 retire the cap (recommended): a new builder arrives only when a Rough slot opens; 2 1 a day per rep (what CLAUDE.md says); 3 5 a day for the team (what the script does today)." The files said 1 a day per rep while `build_call_list.py` ran on `new_builders_per_day_team` = 5, a number derived from the retired hand of 25.
+Became: no daily cap. The open Rough slots are the only limit on new builders. To be applied to `rules/prioritization.json` after a dry run shows which Call List rows move.
+
+## 2026-12-01 · Screen for a loan only when a project says they might need financing; land development loans are in scope
+Said: "there's no reason to run a screen unless we've identified a project that indicates they might need financing, agreed?"; then "also, we're not only looking for builders who need construction loans - we also want to find builders who need land development loans"
+Prompted by: retiring the daily cap brought 50 never-screened builders forward, and the thread asked who should run their loan screens. By the call-window file only 2 of the 50 had a project in or near its window.
+Became: the loan screen runs for a builder only when a project on record indicates a need for financing (thread's reading: the project is in its call window), not by position on the list. Builders who need a land development loan are wanted as well as those who need a construction loan. (Open, asked: whether "land development loan" means the AD&C loan already in the rules or also a stand-alone development loan; and how infill builders are treated.)
+
+## 2026-12-01 · Do not distinguish a development loan from AD&C; land-only loans are a land developer's ask, not our focus
+Said: "its not relevant to distinguish.  i'm impossible for anyone to determine whether the builder wants only a development loan or an A,D&C loan.  the way that we guide ourselves is that land developers (who are not builders) seek land loans only.  That is not our primary focus"
+Prompted by: the thread asking whether "land development loans" meant AD&C only or also a stand-alone development loan (research finding C1: 14 stand-alone land development deals, 0 funded).
+Became: for a builder with a plan, nobody sorts "development only" from "AD&C" in advance; the builder is a prospect for the development conversation and the rep finds out on the call. The line that guides us is who is asking: a land developer who is not a builder seeks a land loan only, and that is not our primary focus.
+
+## 2026-12-01 · The loan screen follows the project, not the list position: build it
+Said: "1"
+Prompted by: "May I change when the loan check runs, so it follows the project and not the list position? 1 yes, build it (recommended): the check runs only when a builder's project is in its call window; stays on my branch until you say merge. 2 not now. 3 smaller: only retire the daily cap."
+Became: approved to build on branch `claude/agent-architecture`: the daily cap retired in the rules; a builder is screened when a project is in its call window (plat or plan) or when a rep picks an infill builder; a builder outside any window stays listed as "not screened: no project in a window" and does not fill a Rough slot; an unscreened builder can no longer fill a Rough slot. Not merged to main until Ryan says so.
+
+## 2026-12-01 · Builders in counties without mortgage records are TBD; run the 12 loan screens now
+Said: "builders without mortgage records are TBD right now until we have better data coverage, or determine that we can't get the mtg data.   run the 12 now" (and, on the thread's line "A plat or plan whose window has not opened yet is checked ahead": "this is not clear to me.")
+Prompted by: the screen-by-window build: 13 ranked builders sit in counties with no mortgage records and can never be screened; 12 builders with a project in its call window had never been screened.
+Became: a builder whose county has no mortgage records is TBD, neither cleared nor dropped, until coverage improves or we establish the data cannot be had. (Thread's reading, applied on the branch and reported: TBD builders stay listed, flagged, and do not fill a Rough slot, since no screen can run.) The 12 screens are run in the Agent Architecture thread.
+
+## 2026-12-01 · Wake County builders go in the Rough, flagged; the mortgage check is Keenan's system to build
+Said: "add the wake county builders to the rough, just make sure that they are flagged that we don't have mortgage data.  the mortage check needs it's own system that Keenan needs to implement / create.  there are often multiple names or entities for which a loan might be outstanding, as a result, this is a more complex routine that needs to be set and optimized. Keenan is also working on the Parent-Builder mapping so this needs to be handed off to him"
+Prompted by: the thread marking the 13 Wake County builders "TBD, not eligible for a Rough" and reporting the 12 loan screens (4 of 12 unsure: an entity not found, plan rows with no map point, loans under other names that could not be placed).
+Became: (1) builders in a county with no mortgage records are eligible for the Rough, each flagged that we have no mortgage data; this replaces the thread's "not eligible" reading of the earlier "TBD" entry the same day. (2) The mortgage check becomes its own system, built and tuned by Keenan, because a loan may sit under several names or entities and he is already building the Parent-Builder mapping; it is handed off to him (`research/keenan-handoff-mortgage-check-2026-12-01.md`). (Open, asked: what the agents' own screen does until Keenan's system exists.)
+
+## 2026-12-01 · Our loan check stays as a stopgap until Keenan's system exists
+Said: "1"
+Prompted by: "Until Keenan's system exists, what do our own loan checks do? 1 keep ours as a stopgap (recommended): we still check a builder when its project enters its window; results are marked provisional until Keenan's system replaces them. 2 stop checking: every builder goes to the reps flagged 'mortgage check pending', like Wake."
+Became: the agents keep running the loan screen for builders whose project is in its call window; every result is provisional until Keenan's mortgage-check system replaces it.
+
+## 2026-12-01 · Merge the Agent Architecture branch to main now
+Said: "2"
+Prompted by: "Merge to main? 1 after this morning's run finishes (recommended); 2 merge now; 3 hold."
+Became: branch `claude/agent-architecture` fast-forwarded onto `main` at 10:52 UTC on 2026-12-01, minutes before the 6:02 am Eastern run: rules v2026-12-01.1 (no daily cap; the loan screen follows the call window; Wake County flagged and eligible; the loan check a stopgap), the aligned shared files, the three check scripts, the 12 loan results and the mortgage-check handoff for Keenan.

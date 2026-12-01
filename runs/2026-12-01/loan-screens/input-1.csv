@@ -1,0 +1,5 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+S-48339-00082|Newmark Homes,1,Newmark Homes,NEWMARK HOMES HOUSTON,Houston,Montgomery,TX,Kresston,S-48339-00082,Project (subdivided),2026-08-20,11,,,30.2808781,-95.7844183
+S-48201-00509|STONEMANOR HOMES,1,STONEMANOR HOMES,STONEMANOR HOMES,Houston,Harris,TX,Sur,S-48201-00509,Project (subdivided),2026-04-17,9,,,29.6592118,-95.3965669
+P-48201-00145|America Intownhomes,3,America Intownhomes,America Intownhomes,Houston,Harris,TX,Mid Lane Reserve,P-48201-00145,Project (plan filed),2026-04-17,6,,,,
+S-48339-00354|Caruso Homes,1,Caruso Homes,MRP HDFB LLC,Houston,Montgomery,TX,Copia Pines,S-48339-00354,Project (subdivided),2025-12-16,36,,"10036 COPIA LN, MONTGOMERY TX 77316",30.3267839,-95.6666642

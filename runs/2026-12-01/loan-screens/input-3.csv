@@ -1,0 +1,5 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+P-37119-00120|JR Homes,3,JR Homes,JR Homes,Charlotte,Mecklenburg,NC,McKee Road Subdivision,P-37119-00120,Project (plan filed),2026-02-18,6,,,,
+S-37119-00549|DESIGNER CONSTRUCTION,1,DESIGNER CONSTRUCTION,DESIGNER CONSTRUCTION,Charlotte,Mecklenburg,NC,GLENWOOD DRIVE SITE,S-37119-00549,Project (subdivided),2026-01-05,86,,,35.2564727,-80.8902474
+S-37025-00078|Niblock Homes,1,Niblock Homes,NIBLOCK RICHARDSON DEVELOPMENT II LLC,Charlotte,Cabarrus,NC,Cordera,S-37025-00078,Project (subdivided),2025-12-23,25,,244 COLTON PL NE,35.4285743,-80.5717741
+S-48491-00129|Stylecraft,1,Stylecraft,STYLECRAFT CENTRAL TEXAS LP,Austin,Williamson,TX,Rancho San Gabriel,S-48491-00129,Project (subdivided),2025-12-11,71,,"101 HECTOR LOOP, GEORGETOWN, TX  78626",30.6452507,-97.566764
