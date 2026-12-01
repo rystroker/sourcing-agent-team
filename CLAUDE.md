@@ -382,9 +382,12 @@ Each agent flags these in its output until they are filled in here.
   The Village Sd, Reynolds Landing) look past "no homes started": Keenan to re-stage.
 - **Per-project loan column:** Keenan to add lender, date and amount per project. Until
   then Prioritization screens each candidate project through Elementix itself.
-  Wake County has no mortgage records; its projects cannot be screened. Ryan, 2026-12-01: "builders without mortgage records
-  are TBD right now until we have better data coverage, or determine that we can't get the mtg data." They stay listed, flagged
-  TBD, and do not fill a Rough slot.
+  Wake County has no mortgage records; its projects cannot be screened. Ryan, 2026-12-01: "add the wake county builders to
+  the rough, just make sure that they are flagged that we don't have mortgage data." They rank and are eligible, each flagged
+  "no mortgage data". **The mortgage check is Keenan's to build (Ryan, 2026-12-01):** "the mortage check needs it's own system
+  that Keenan needs to implement / create. there are often multiple names or entities for which a loan might be outstanding ...
+  Keenan is also working on the Parent-Builder mapping so this needs to be handed off to him." Handoff:
+  `research/keenan-handoff-mortgage-check-2026-12-01.md`.
 - **Skip tracing: ON HOLD (Ryan, 2026-11-27).** The agent will be built, but the process
   (sources, tools, verified-contact target) is Ron's or Zak's to define first. Do not run
   Skip Tracing or `/contacts` until the process is in this file. Ryan asked Ron on 11/24

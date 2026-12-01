@@ -258,7 +258,7 @@ def load_candidates(call_list_path, warm_list_path):
     if warm_list_path and os.path.exists(warm_list_path):
         for r in csv.DictReader(open(warm_list_path, newline="", encoding="utf-8")):
             if r.get("builder") and r.get("lead_project"):          # the gate: a project worth calling about
-                if screen_ and screen_.get(r["builder"], "no") in ("no", "not possible", ""):
+                if screen_ and screen_.get(r["builder"], "no") in ("no", ""):
                     continue
                 cands.append(candidate_from_warm(r))
     rows = []
@@ -266,7 +266,7 @@ def load_candidates(call_list_path, warm_list_path):
         for r in csv.DictReader(open(call_list_path, newline="", encoding="utf-8")):
             # Ryan, 2026-12-01: an unscreened builder never fills a Rough slot (loan_screened is written by
             # build_call_list.py; older call lists have no such column and are taken as before).
-            if r.get("section") in ("ranked", "next up") and (r.get("loan_screened") or "yes") not in ("no", "not possible"):
+            if r.get("section") in ("ranked", "next up") and (r.get("loan_screened") or "yes") != "no":
                 rows.append(r)
     sec = {"ranked": 0, "next up": 1}
 

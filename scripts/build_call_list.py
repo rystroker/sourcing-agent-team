@@ -375,14 +375,15 @@ def main():
         trig_, why_not_ = screen_trigger(x, b) if unscreened_ else (True, "")
         no_entity_ = bool(l) and (not l.get("entity_id") or l.get("match_method") in ("none", "search-weak"))
         # yes = settled keep; unsure = the screen ran and could not settle it; no entity = Elementix has no entity to
-        # screen (both rank with their flag, Ryan 2026-11-27); not possible = county without mortgage records; no = never run
-        row["loan_screened"] = "yes" if screened else ("not possible" if wake_row else (("no entity" if no_entity_ else "unsure") if l else "no"))
-        # Ryan, 2026-12-01: "builders without mortgage records are TBD right now until we have better data coverage, or
-        # determine that we can't get the mtg data": listed, flagged, not ranked and not eligible for a Rough slot.
-        tbd_ = wake_row and not screened
-        if tbd_:
-            why_not_ = f"TBD: no mortgage records for {x['county'].strip()} County, cannot be screened"
-        row["_noscreen"] = (unscreened_ and not trig_) or tbd_   # listed, flagged, never held and never ranked
+        # screen (both rank with their flag, Ryan 2026-11-27); no data = county without mortgage records (eligible, flagged); no = never run
+        row["loan_screened"] = "yes" if screened else ("no data" if wake_row else (("no entity" if no_entity_ else "unsure") if l else "no"))
+        # Ryan, 2026-12-01: "add the wake county builders to the rough, just make sure that they are flagged that we
+        # don't have mortgage data": a county with no mortgage records ranks and is eligible, always with this flag.
+        if wake_row and not screened:
+            flags = [f for f in flags if f not in ("loan screen not run", "not loan-screened (tier 4)") and not f.startswith("loan screen not possible")]
+            flags.append(f"no mortgage data for {x['county'].strip()} County: financing not checked")
+            row["flag"] = "; ".join(flags)
+        row["_noscreen"] = unscreened_ and not trig_   # listed, flagged, never held and never ranked
         if row["_noscreen"]:
             flags = [f for f in flags if f not in ("loan screen not run", "not loan-screened (tier 4)")] + [why_not_]
             row["flag"] = "; ".join(flags)
