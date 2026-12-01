@@ -22,14 +22,14 @@ Open this folder in Claude Code, then:
 |---|---|
 | `/daily` | The GTM Strategist runs the whole morning cycle, ending with the daily dashboard, and writes `runs/<today>/` |
 | `/call-list` | Builder Prioritization only |
-| `/contacts` | Skip Tracing only |
+| `/contacts` | Skip Tracing only (on hold: do not run until its process is in `CLAUDE.md`) |
 | `/briefs` | Outreach Prep only (files + unsent Gmail drafts) |
 | `/scoreboard` | Scoreboard only |
 
 Callbacks (Ryan, 2026-11-28): the Call List has a "Callbacks due" section and the Scoreboard a per-rep "Callbacks" line, both read from the HubSpot company properties named in `rules/prioritization.json` -> `hubspot.properties` (assumed `callback_date`, `call_outcome`); a callback is a next touch due, not a rank change.
 
 Each command takes optional notes, e.g. `/daily Ryan approved the 6-in-15 cadence` or
-`/call-list Charlotte first, cap 10`. You can also just talk to the Strategist:
+`/call-list Charlotte first`. You can also just talk to the Strategist:
 "what should Mike do today" or "why is this builder on the list".
 
 The workflow script `.claude/workflows/daily.js` is a draft and is **not ready**: once it
@@ -66,8 +66,8 @@ runs/YYYY-MM-DD/              every day's outputs; never overwritten
 ## Models
 
 Fable only for the Strategist's strategic decisions. Sonnet for Skip Tracing, Outreach
-Prep and Scoreboard. Haiku at low effort for typed judgment calls, merges and refutation
-checks. Python for everything deterministic. Details in `CLAUDE.md`, "Models, cost and
+Prep and Scoreboard. Typed judgment calls go to Jev (Haiku only as the fallback); Haiku at low effort for merges and
+refutation research. Python for everything deterministic. Details in `CLAUDE.md`, "Models, cost and
 typed decisions".
 
 ## What the agents never do

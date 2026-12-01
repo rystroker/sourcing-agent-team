@@ -87,8 +87,8 @@ Log:            call outcome, and the correction if a fact was wrong
   negotiated before that. Single-family only. Do not sort a builder's need into "development only" or "AD&C" in advance: nobody can tell
   before the call, and the rep finds out (Ryan, 2026-12-01). A land developer who is not a builder seeks a land loan
   only; that is not our primary focus. Never offer equity or anything commercial.
-- **Opener:** still three for the rep to choose from, now by purpose: assert (the hook), ask (the question form),
-  neutral. Use the ask form first whenever the "When the data could be off" section says a named fact is shaky.
+- **Opener:** the approved hook, or the neutral line when the hooks script says so. The question form is a parked
+  draft (Ryan, 2026-11-29) and is not used.
 - **Still needed** is what turns a good call into a Project submission. Take it from what is not on record for this
   builder (`runs/2026-11-28/rep-dashboard/submission-facts.md` lists what a submission needs).
 - If the count goes over 200 words, cut from "The builder" and "How they fund" first, never from "Last time",
@@ -221,9 +221,10 @@ Doubts about anything else (land codes, permit counts, lot counts, the score) do
    miss; a contact whose title does not name an owner or officer.
 2. **Never put a builder in front of a rep when whose project it is is in doubt.** Leave it out and list it under
    Blocked / flagged with the reason.
-3. **Make the opener ask, not assert, when a fact it names is shaky.** Sure: the approved opener. Not sure: the
+3. *(Parked draft, not used.)* **Make the opener ask, not assert, when a fact it names is shaky.** Sure: the approved opener. Not sure: the
    approved opener's question form (below). Never state a doubtful fact as known.
-4. **Add one line, "If it's off", to the brief:** the most likely miss for this builder and the rep's next line.
+4. **Add one line, "If it's off", to the brief:** the most likely miss for this builder, as a fact for the rep to know.
+   No scripted reply (Ryan, 2026-11-29: the brief prepares, it does not script replies). *(The rest of this item is a parked draft.)*
    Every recovery leads to the same place: what the builder is working on now and how it is funded, which the
    approved questions 2 and 3 already ask. One miss per brief; two at most.
 5. **Name the correction to log** (not their project / stage as told / the lender / the right person's name / no
@@ -267,7 +268,7 @@ Question-form opener (draft): "I saw a filing for [project] with your name on it
 - A rep could make the call from the brief alone without opening anything else: read one
   brief back as the rep and note anything you'd have to look up. Fix it.
 - **Not flat-footed:** for each brief, name the fact most likely to be wrong and read the opener as the builder
-  hearing it. If the builder says "that's not right", the brief must already hold the rep's next line. No brief
+  hearing it. The brief names that fact in its "If it's off" line; it does not script the rep's reply. No brief
   goes out for a builder whose ownership of the project is in doubt.
 - The "Decisions" line is in INDEX.md; if `runs/<today>/jev-doctor.json` says `ok: false`,
   it is under Blocked / flagged.

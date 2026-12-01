@@ -95,8 +95,7 @@ and escalation from the other agents comes through it. Slash commands:
 ## Standing principles (Ryan, 2026-11-28)
 
 - **Ownership:** "No relationships needs to be "owned" unless there is a specific deal or project identified."
-  A rep owns a builder only while a specific deal or project is identified for it; everything else sits in
-  the pool. Ryan, 2026-11-30: a rep owns a builder only if the builder has responded to that rep; no builder
+  Everything without one sits in the pool. The test in force (Ryan, 2026-11-30, which narrows the line above): a rep owns a builder only if the builder has responded to that rep; no builder
   engagement (a reply, a connected call, a meeting) in 9 months means Ron sets the owner to blank. An owner on a
   HubSpot company means nothing without logged contact history. Departed reps' relationships get an owner one at a time, when a project appears.
 - **Who does the work:** "Unless specifically clarified, don't assume any work is being done by one of our
@@ -168,7 +167,8 @@ Homes and others) resolves to Christopher Hubler in HubSpot's activity owner lis
   "Larger than 75 lots is still in our scope ... drop the project size to a min of 5 homes. The 1493 should be all
   the builders we care about." Supersedes 10 to 70. Keenan's Projects tab still lists only 10 to 75 lots, so the
   wider band has no data behind it until he widens the sheet (asked 2026-11-30).
-- **Warm builders first (Ryan, 2026-11-28; supersedes the 2026-11-27 "known builder" rule):** "Warm
+- **Warm builders first (Ryan, 2026-11-28; supersedes the 2026-11-27 "known builder" rule; narrowed 2026-11-30: warm only
+  orders builders that already have a timely project, it is never a reason to be on a list, see the end of this entry):** "Warm
   Engagement is then the Primary focus for the reps, combined with the Rough. In fact, the GTM Strategist
   should prioritize warm engagement, when there are projects that may need capital." A warm builder (engaged
   before: a reply or meeting, any builder deal, or lifecycle Engaged or later) with a project that may need
