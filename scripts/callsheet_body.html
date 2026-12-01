@@ -1,0 +1,56 @@
+<style>
+/* Call sheet: the allocation board's card, per rep, plus the project address and the split-test arm */
+.cs-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;color:var(--fg);font:inherit;cursor:pointer}
+.cs-item:hover{background:var(--bg)}.cs-item[aria-current="true"]{background:var(--accent-soft)}
+.cs-item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cs-item .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.cs-item b{display:block;font-weight:600;overflow-wrap:anywhere}.cs-item span.s{display:block;color:var(--muted);font-size:13px}
+.cs-item.done b{text-decoration:line-through;color:var(--muted)}
+.arm{display:inline-block;font:600 11px var(--f-body);letter-spacing:.04em;text-transform:uppercase;border:1.5px solid var(--accent);color:var(--accent);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.arm.control{border-color:var(--muted);color:var(--muted)}
+.maplink{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1.5px solid currentColor;white-space:nowrap}
+.maplink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ppl>div{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+</style>
+<div class="top"><h1>__REP__ · call sheet</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next. <b>After:</b> log the call with its outcome in HubSpot.</p></div>
+<div class="ws"><nav class="list" id="list" aria-label="Builders"></nav><article class="file" id="file" aria-live="polite"></article></div>
+<script>
+const D=__DATA__;
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
+let done={};try{done=JSON.parse(localStorage.getItem("called")||"{}")}catch(_){}
+let cur=0;
+const ARM={loop:"Loop",control:"Control"};
+function list(){document.getElementById("list").innerHTML=`<div class="band Rough">The Rough · find your diamonds (${D.length})</div>`+D.map((r,i)=>`<button class="cs-item${done[r.sheet_builder]?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}<span class="arm ${r.arm}">${ARM[r.arm]}</span></b><span class="s">${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)}</span><span class="s">${e(r.market)}</span></span></button>`).join("")}
+function file(){const r=D[cur],c=r.contacts;
+const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):"No contact on record. Finding one is the first step.";
+const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
+const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
+const know=[r.heads,r.note].filter(Boolean).join(" ");
+const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)} · <a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
+const hsline=r.hs?(r.hs_name?`HubSpot company: ${e(r.hs_name)}`:"In HubSpot")+(r.owner?` · owner: ${e(r.owner)}`:""):"Not in HubSpot yet.";
+document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.arm}">${ARM[r.arm]}</span></h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>
+<div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
+${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${r.chart||""}
+<div class="row"><div>Project address</div><div>${e(r.addr)} · <a class="maplink" href="${e(r.map)}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>
+<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
+<div class="row"><div>HubSpot</div><div>${hsline}</div></div>
+<div class="row"><div>Last time they replied</div><div>${last}</div></div>
+<div class="row"><div>Our last attempt</div><div>${att}</div></div>
+<div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
+<div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div>
+<div class="acts">${r.hs?`<a class="btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button></div>
+<p><small>Facts come from county records (Keenan's sheet), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p>`;
+document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()}}
+// Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
+function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
+const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;
+el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
+function draw(){list();file();bul()}
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;draw();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
+document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"){cur=Math.max(0,cur-1)}else return;draw()});
+draw();
+</script>

@@ -19,11 +19,45 @@ const _file=file;file=function(){_file();bul()};
 """
 # Ryan 2026-12-01: a bare LLC with no builder behind it is filtered out until it maps to a builder.
 DROPPED = {"Rock Service Station, LLC": "bare LLC, no builder found behind it (Ryan, 2026-12-01)"}
+ALIAS = {"Mike": ["Michael Lipman", "Michael"]}  # HubSpot names Mike as Michael Lipman
 LOOP = "6 attempts in 15 business days, at least 3 logged calls, 2 to 3 business days apart"
 s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
+HEAD = s[:s.index('<div class="top">')]
+SHEET_BODY = open(os.path.join(ROOT, "scripts", "callsheet_body.html"), encoding="utf-8").read()
 i = s.find("const D=") + 8
 D, _ = json.JSONDecoder().raw_decode(s[i:])
 by = {r["sheet_builder"]: r for r in D}
+# Project addresses: Keenan's sheet (newest snapshot). Plats carry a street address or a point; plans filed carry none,
+# so the map link searches the project name in its county (labelled as a search, never as an address).
+import glob as _g, urllib.parse as _u
+_snap = sorted(_g.glob(os.path.join(ROOT, "data", "sheet-*", "projects.csv")))[-1]
+SHEET = {}
+for _r in csv.DictReader(open(_snap, encoding="utf-8")):
+    SHEET.setdefault((_r["builder"], _r["project"]), _r)
+TX = {"Harris", "Montgomery", "Fort Bend", "Brazoria", "Galveston", "Williamson", "Travis", "Hays", "Waller", "Liberty", "Chambers"}
+def place_of(builder, project, market):
+    row = SHEET.get((builder, project), {})
+    county = (row.get("county") or (market.split(" / ")[-1] if " / " in market else "")).strip()
+    st = "TX" if county in TX else ("SC" if county in ("York", "Lancaster") else ("GA" if county in ("Forsyth", "Cherokee", "Hall") else "NC"))
+    addr = (row.get("address") or "").strip()
+    lat, lon = (row.get("lat") or "").strip(), (row.get("lon") or "").strip()
+    if addr:
+        full = addr if re.search(r"\b(NC|SC|TX|GA)\b", addr) else f"{addr}, {county} County, {st}"
+        return full, "https://www.google.com/maps/search/?api=1&query=" + _u.quote(full)
+    if lat and lon:
+        return f"No street address on record; map pin from the county record ({county} County, {st})", f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
+    q = f"{project}, {county} County, {st}"
+    return f"Not on record (plan filed). Map searches the project name in {county} County, {st}", "https://www.google.com/maps/search/?api=1&query=" + _u.quote(q)
+# HubSpot company each pick maps to, and owner changes made today (runs/2026-12-01/hubspot-writes.csv)
+HSNAME, HSOWNER = {}, {}
+for _w in csv.DictReader(open(os.path.join(ROOT, "runs", "2026-12-01", "hubspot-writes.csv"), encoding="utf-8")):
+    if _w["object"] == "company":
+        HSNAME[_w["id"]] = _w["name"]; HSOWNER[_w["id"]] = _w["owner"].replace("Mike Lipman", "Michael Lipman")
+    elif _w["object"] == "company owner":
+        HSNAME[_w["id"]] = _w["name"]; HSOWNER[_w["id"]] = _w["owner"].split("->")[-1].split("(")[0].strip().replace("Mike Lipman", "Michael Lipman")
+    elif _w["object"] == "contact" and "existing" in _w["associated_to"]:
+        _m = re.match(r"company (\d+) \(existing (.+)\)", _w["associated_to"])
+        if _m: HSNAME.setdefault(_m.group(1), _m.group(2))
 arms = []
 for rep, names in PICKS.items():
     first = rep.split()[0]
@@ -42,7 +76,10 @@ for rep, names in PICKS.items():
         c["heads"] = " ".join(t for t in (tag, r.get("heads") or "") if t)
         c["contacts"] = [k for k in r["contacts"] if k.get("phone") or k.get("email")] or r["contacts"]
         def you(t):
-            t = re.sub(rf"\b{first}'s\b", "your", t or "")
+            for _al in ALIAS.get(first, []):
+                t = re.sub(rf"\b{_al}\b", first, t or "")
+            t = re.sub(rf"\b{re.escape(rep)}\b", first, t or "")  # "Ben Conte" -> "Ben" first, so it becomes "you", not "you Conte"
+            t = re.sub(rf"\b{first}'s\b", "your", t)
             t = re.sub(rf"^{first}\b(?! Stout)", "You", t)
             t = re.sub(rf"\b{first}\b(?! Stout)", "you", t)
             # UX Lead 2026-12-01: sentence starts capitalised, "attempt" not "touch", no orphan "him", no internal source names
@@ -52,7 +89,15 @@ for rep, names in PICKS.items():
         c["note"], c["heads"] = you(c.get("note")), you(c["heads"])
         for k in ("spoke", "attempt"):
             if c.get(k):
-                c[k] = dict(c[k], gist=you(c[k].get("gist")), who=re.sub(rf"\b{first}\b", "you", c[k].get("who", "") or ""))
+                c[k] = dict(c[k], gist=you(c[k].get("gist")), who=re.sub(rf"\b{first}\b", "you", re.sub(rf"\b({'|'.join([re.escape(rep)] + ALIAS.get(first, []))})\b", first, c[k].get("who", "") or "")))
+        c["arm"] = arm
+        c["addr"], c["map"] = place_of(n, r["project"], r.get("market", ""))
+        hsid = (r.get("hs") or "").rstrip("/").split("/")[-1]
+        if hsid in HSNAME:
+            c["hs_name"] = HSNAME[hsid]
+        if hsid in HSOWNER:
+            c["owner"] = HSOWNER[hsid]
+        c["others"] = [dict(o, map=place_of(n, o["name"], r.get("market", ""))[1]) for o in r.get("others", [])]
         cards.append(c)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],
@@ -60,10 +105,9 @@ for rep, names in PICKS.items():
                      "loop_terms": LOOP if arm == "loop" else "what the rep would have done; log every touch",
                      "source": "Ryan's email 'First Focus list for Nov 30th', 2026-11-30 21:07 UTC"})
     cards.sort(key=lambda c: c["bucket"] != "Warm")
-    page = M.TEMPLATE.replace("__REP__", M.esc(rep)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
-    # Ryan 2026-11-30: copy longer than two sentences is bullets
-    page = page.replace("list();file();\n</script>", BUL + "list();file();\n</script>")
-    page = page.replace("county records (30 Nov)", "county records (Keenan's sheet, 30 Nov)")
+    # Ryan 2026-12-01: each project on the call sheet carries everything the allocation board shows, with the call-window
+    # chart, the project address with a Google Maps link, and today's contacts and HubSpot company mapping.
+    page = HEAD.replace("The Rough Allocation Board", f"{rep}'s Call Sheet") + SHEET_BODY.replace("__REP__", M.esc(rep)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
     open(os.path.join(L, f"{first.lower()}.html"), "w", encoding="utf-8").write(page)
     print(rep, len(cards), "builders;", sum(c["bucket"] == "Warm" for c in cards), "warm")
 os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)
