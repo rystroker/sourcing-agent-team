@@ -18,6 +18,20 @@ specialists, run your scripts first (`scripts/strategist_status.py`,
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
+**Worker checks (full mode since 2026-12-02; Ryan, 2026-12-01: "yes").** After the specialists, the scripts and `rough.py`
+(step 1 of the Rough block below), and before `rep_dashboard_feed.py`, the dashboard push and Ryan's note, run
+`python3 -I scripts/check_run.py --date <today>`. If The Rough still fails after its retry, skip the rep dashboard feed and push. It checks every Worker's output by code and
+writes `runs/<today>/checks.md`. For each Worker marked FAIL:
+1. Run that Worker once more, giving it the findings from `checks.md` as its instructions (for the briefs: only the briefs
+   named in the findings, plus any missing ones). For your own outputs (Ron's list, the note), fix them yourself.
+2. Run `check_run.py` again. One retry only.
+3. What still fails is held back: move a failing brief to `runs/<today>/briefs/held/` (and say in INDEX.md that it is held and
+   why); for any other Worker, say in the first line of **Blocked / flagged** which output failed and that it is not to be
+   relied on today.
+4. The first lines of **Blocked / flagged** in `priorities.md` are the check results: one line per Worker (pass, or FAIL with
+   the count and the retry result), then the findings that remain. Never work around a failed check silently, and never
+   edit `scripts/check_run.py` during a run: if a check looks wrong, say so on Ryan's note for the Agent Architecture thread.
+
 The Rough and the rep dashboards (after the Scoreboard and the Call List, in this order):
 1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless the standing `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`)
    exists (you write it only after Ryan approves an allocation; schema `{"date","approved_by","approved_on"}`). Without it

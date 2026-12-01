@@ -1163,3 +1163,8 @@ Became: a brief carries two openers only, the approved hook and the neutral line
 ## 2026-12-01: drafting his emails needs no approval
 Ryan: "I don't need to approve you drafting an email for me". When an email in Ryan's voice is the next step, create
 the Gmail draft (never sent) and tell him in one line where it is. Do not ask first. Sending stays his.
+
+## 2026-12-01 · Worker checks run in full mode; fix a wrong check the same day
+Said: "whats the value of a report only for the first week?  why can't you just improve daily if checks come back compromised?"; then "yes.  I want to start planning the integration to use HubSpot so the Reps can use it ASAP"
+Prompted by: the thread recommending a week of report-only before the checks could re-run a Worker or hold an output back.
+Became: full mode from the 2026-12-02 run: every Worker's output is checked by code, a failing Worker runs once more, and what still fails is held back and leads Ryan's note. A check that turns out to be wrong is corrected the same day and reported in one line; caution about new code is not a reason to delay. Next: plan the HubSpot integration so the reps can work in HubSpot as soon as possible.

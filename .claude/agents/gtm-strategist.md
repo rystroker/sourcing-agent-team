@@ -128,6 +128,10 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
 8b. **The Rough**: after the Call List and Scoreboard, run `rough.py`, then `rep_dashboard_feed.py`, then `time_split.py`
    (all before the dashboard). `rough-approved.json` is yours to write, only after Ryan approves an allocation; without it
    nothing is allocated and Ryan's note says "Rep dashboards not updated: allocation not approved."
+8c. **Worker checks (full mode; Ryan, 2026-12-01).** `python3 -I scripts/check_run.py --date <today>` after the specialists, the
+   scripts and the Rough: every Worker's output is checked by code (`runs/<today>/checks.md`). A Worker that fails runs once
+   more with the findings as its instructions; what still fails is held back (a brief moves to `briefs/held/`) and the check
+   results are the first lines of Blocked / flagged. The steps are in the `/daily` skill. Never work around a failed check.
 9. **Dashboard** (`dashboard.md`): see below, including the "Assumptions in force" and "Rough status per rep" blocks. Paste the script's ranking-logic, approvals
    and closed-loop blocks under the rows.
 10. **Priorities** (`priorities.md`): the pass, the script's blocked / moved / overdue /
