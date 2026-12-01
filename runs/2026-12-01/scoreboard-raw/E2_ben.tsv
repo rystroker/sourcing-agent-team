@@ -1,4 +1,4 @@
-# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-10-05' AND COMPANY.sourcing_pipeline_outreach_attempted_date IS NOT NULL GROUP BY DATE_TRUNC(hs_timestamp, 'DAY') [rows before 2026-10-05 dropped; rows from 2026-11-23 re-pulled 2026-11-30 and identical]
+# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '2026-10-05' AND COMPANY.sourcing_pipeline_outreach_attempted_date IS NOT NULL GROUP BY DATE_TRUNC(hs_timestamp, 'DAY') [rows before 2026-10-05 dropped; rows from 2026-11-23 re-pulled 2026-11-30 and identical] [rows from 2026-11-30 re-pulled 2026-12-01]
 # footer: Showing 59 of 40 total results.
 Activity date [hs_timestamp]	(Count) Activities [count]
 2026-10-05	4
@@ -53,3 +53,4 @@ Activity date [hs_timestamp]	(Count) Activities [count]
 2026-11-23	3
 2026-11-24	4
 2026-11-25	3
+2026-11-30	3

@@ -1,23 +1,5 @@
 key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
 P-37085-10040|Ben Stout Construction,3,Ben Stout Construction,WHITE OAK HOMES NC LLC,Raleigh,Harnett,NC,Sandhills Real Estate Development,P-37085-10040,Project (plan filed),2026-09-15,5,,,,
-S-48339-00082|Newmark Homes,1,Newmark Homes,NEWMARK HOMES HOUSTON,Houston,Montgomery,TX,Kresston,S-48339-00082,Project (subdivided),2026-08-20,11,,,30.2808781,-95.7844183
-P-37085-00071|WEAVER HOMES,3,WEAVER HOMES,WEAVER HOMES,Raleigh,Harnett,NC,"Sandhills Real Estate Development, LLC",P-37085-00071,Project (plan filed),2026-07-23,5,,,,
 S-48201-00509|STONEMANOR HOMES,1,STONEMANOR HOMES,STONEMANOR HOMES,Houston,Harris,TX,Sur,S-48201-00509,Project (subdivided),2026-04-17,9,,,29.6592118,-95.3965669
 P-48201-00145|America Intownhomes,3,America Intownhomes,America Intownhomes,Houston,Harris,TX,Mid Lane Reserve,P-48201-00145,Project (plan filed),2026-04-17,6,,,,
-S-37037-00068|TRIPLE A HOMES INC,1,TRIPLE A HOMES INC,TRIPLE A HOMES INC,Raleigh,Chatham,NC,Summit Terrace,S-37037-00068,Project (subdivided),2026-04-13,9,,100 Southbury DR,35.7732684,-79.0925216
 P-37119-00120|JR Homes,3,JR Homes,JR Homes,Charlotte,Mecklenburg,NC,McKee Road Subdivision,P-37119-00120,Project (plan filed),2026-02-18,6,,,,
-S-37119-00549|DESIGNER CONSTRUCTION,1,DESIGNER CONSTRUCTION,DESIGNER CONSTRUCTION,Charlotte,Mecklenburg,NC,GLENWOOD DRIVE SITE,S-37119-00549,Project (subdivided),2026-01-05,86,,,35.2564727,-80.8902474
-S-37025-00078|Niblock Homes,1,Niblock Homes,NIBLOCK RICHARDSON DEVELOPMENT II LLC,Charlotte,Cabarrus,NC,Cordera,S-37025-00078,Project (subdivided),2025-12-23,25,,244 COLTON PL NE,35.4285743,-80.5717741
-S-37101-10198|RiverWILD,1,RiverWILD,STRICKLAND HINTON LLC,Raleigh,Johnston,NC,Sommerset Pond,S-37101-10198,Project (subdivided),2025-12-17,21,,,35.7703942,-78.3041417
-S-48339-00354|Caruso Homes,1,Caruso Homes,MRP HDFB LLC,Houston,Montgomery,TX,Copia Pines,S-48339-00354,Project (subdivided),2025-12-16,36,,"10036 COPIA LN, MONTGOMERY TX 77316",30.3267839,-95.6666642
-S-48167-00124|EHT OF TEXAS,1,EHT OF TEXAS,EHT OF TEXAS,Houston,Galveston,TX,Townharbour Estates,S-48167-00124,Project (subdivided),2025-11-19,11,,"209 SEAWAY DR, LEAGUE CITY, TX 77565",29.5522183,-95.0610215
-S-48157-00221|Partners in Building,1,Partners in Building,Town & Country Ventures LLC,Houston,Fort Bend,TX,Deer Run Estates,S-48157-00221,Project (subdivided),2025-08-12,19,,,29.649526,-95.9421523
-S-37101-10095|CARROLL CONSTRUCTION HOMES,1,CARROLL CONSTRUCTION HOMES,CARROLL CONSTRUCTION HOMES,Raleigh,Johnston,NC,Graham'S Place Ph 1,S-37101-10095,Project (subdivided),2025-06-11,9,,,35.4972563,-78.1389708
-S-37119-00599|KD RAYNA CHARLOTTE LLC,1,KD RAYNA CHARLOTTE LLC,KD RAYNA CHARLOTTE LLC,Charlotte,Mecklenburg,NC,RAYNA ESTATES TOWNHOMES,S-37119-00599,Project (subdivided),2025-05-27,41,,,35.2885542,-80.8325316
-S-48201-00951|Houston Habitat for Humanity,1,Houston Habitat for Humanity,HOUSTON HABITAT FOR HUMANITY,Houston,Harris,TX,Anderson Homes,S-48201-00951,Project (subdivided),2025-04-07,21,,,29.6063289,-95.4443195
-S-48339-00277|Signorelli Company,1,Signorelli Company,GRANGER PINES DEVELOPMENT CO LLC,Houston,Montgomery,TX,Granger Pines,S-48339-00277,Project (subdivided),2025-02-25,25,,"15514 GRANGER GREEN WAY, CONROE TX 77302",30.2341367,-95.3257816
-S-48201-01232|ZOOM HOMES LLC,1,ZOOM HOMES LLC,ZOOM HOMES LLC,Houston,Harris,TX,Tuskegee Estates,S-48201-01232,Project (subdivided),2025-01-27,17,,,29.8492817,-95.4265662
-S-48201-00979|Risewell Homes,1,Risewell Homes,KILIMANJARO INVESTMENTS LLC,Houston,Harris,TX,Tidwell Landing South,S-48201-00979,Project (subdivided),2025-01-24,19,,"5406 PHILLIPS ST, HOUSTON, TX 77091",29.8450338,-95.4376489
-S-37097-00178|Mcgee Huntley,1,Mcgee Huntley,AG EHC II MULTI STATE 2 LLC,Charlotte,Iredell,NC,Harris Farms Townhomes,S-37097-00178,Project (subdivided),2025-01-17,9,,102 ACTON PL,35.56143,-80.7925296
-S-48201-00673|Contempo Builder,1,Contempo Builder,Rl Del Papa LLC,Houston,Harris,TX,Palmi,S-48201-00673,Project (subdivided),2024-12-23,72,,"14206 LAURENTINA DR, HOUSTON, TX 77047",29.6002194,-95.40795
-S-37025-00151|Orleans Homes,1,Orleans Homes,JPO CHRISTENBURY LP,Charlotte,Cabarrus,NC,Christenbury Commons Townhomes,S-37025-00151,Project (subdivided),2024-12-12,21,,2092 BARROWCLIFFE DR NW,35.3808311,-80.7300465

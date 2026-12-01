@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 52 of 52 total results.
+# footer: Showing 52 of 52 total results. [window set = 2026-12-01 pull of ids already in the 2026-11-30 file, plus companies first emailed from 2026-11-30]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2026-11-24T17:21:38.482Z	Unassigned
 anchor loans	2026-10-05T19:55:56.234Z	17682212985

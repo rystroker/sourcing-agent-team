@@ -1,4 +1,4 @@
-# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows before 2026-10-05 dropped; rows from 2026-11-23 re-pulled 2026-11-30 and identical]
+# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows before 2026-10-05 dropped; rows from 2026-11-23 re-pulled 2026-11-30 and identical] [rows from 2026-11-30 re-pulled 2026-12-01]
 # footer: none
 Activity date [hs_timestamp]	Meeting outcome [hs_meeting_outcome]	(Count) Meetings [count]
 2026-10-05	Unassigned	1
@@ -57,5 +57,12 @@ Activity date [hs_timestamp]	Meeting outcome [hs_meeting_outcome]	(Count) Meetin
 2026-11-27	Unassigned	0
 2026-11-28	Unassigned	0
 2026-11-29	Unassigned	0
-2026-11-30	Unassigned	0
+2026-11-30	Unassigned	1
 2026-12-01	Unassigned	1
+2026-12-02	Unassigned	0
+2026-12-03	Unassigned	0
+2026-12-04	Unassigned	0
+2026-12-05	Unassigned	0
+2026-12-06	Unassigned	0
+2026-12-07	Unassigned	0
+2026-12-08	Unassigned	1

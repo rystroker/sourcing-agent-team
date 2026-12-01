@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 65 of 65 total results.
+# footer: Showing 67 of 67 total results. [window set = 2026-12-01 pull of ids already in the 2026-11-30 file, plus companies first emailed from 2026-11-30]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2026-10-26T17:40:16Z	Unassigned
 center creek capital group	2026-10-08T19:14:48Z	9127786061
@@ -66,3 +66,5 @@ brookridge capital	2026-11-10T21:41:45.119Z	60949285233
 cornerstone homes	2026-11-17T18:00:15.457Z	61081585029
 anchor homes construction	2026-11-17T19:42:56.886Z	61120003642
 cmllcs.com	2026-11-17T19:45:06.235Z	61126327732
+sandcastle homes	2026-11-30T17:36:09.486Z	53545187162
+veer development	2026-11-30T18:10:26.813Z	61770317589

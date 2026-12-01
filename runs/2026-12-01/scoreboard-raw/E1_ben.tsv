@@ -1,4 +1,4 @@
-# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status [rows before 2026-10-05 dropped; rows from 2026-11-23 re-pulled 2026-11-30 and identical]
+# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_email_status [rows before 2026-10-05 dropped; rows from 2026-11-23 re-pulled 2026-11-30 and identical] [rows from 2026-11-30 re-pulled 2026-12-01]
 # footer: none
 Activity date [hs_timestamp]	Email send status [hs_email_status]	(Count) Emails [count]
 2026-10-05	Sent (SENT)	1
@@ -57,4 +57,5 @@ Activity date [hs_timestamp]	Email send status [hs_email_status]	(Count) Emails 
 2026-11-27	Sent (SENT)	0
 2026-11-28	Sent (SENT)	0
 2026-11-29	Sent (SENT)	0
-2026-11-30	Sent (SENT)	0
+2026-11-30	Sent (SENT)	12
+2026-12-01	Sent (SENT)	0

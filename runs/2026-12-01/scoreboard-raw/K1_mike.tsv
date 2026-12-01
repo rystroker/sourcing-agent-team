@@ -1,6 +1,5 @@
-# query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-11-16 of the 2026-11-29 pull, unchanged; 2026-11-26 onward re-pulled; unique emails checked against COUNT(*) = 48]
-# footer: Showing 79 of 79 total results.
-Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
+# query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-11-16 of the 2026-11-29 pull, unchanged; 2026-11-26 onward re-pulled; unique emails checked against COUNT(*) = 48] [rows from 2026-11-30 re-pulled 2026-12-01; earlier rows from the 2026-11-30 pull]
+# footer: Showing 88 of 88 total results.
 Unassigned	121993711109	2026-11-24	Unassigned
 Unassigned	122002812544	2026-11-24	Unassigned
 Unassigned	122007812412	2026-11-24	Unassigned
@@ -80,3 +79,13 @@ Unassigned	122100937730	2026-11-25	60790990962
 Unassigned	122102177844	2026-11-25	60790990962
 Unassigned	122182092071	2026-11-27	60790990962
 BBE Law	121298918265	2026-11-17	60944228676
+Flintrock Builders	122271695527	2026-11-30	31379989834
+Executive Construction Homes	122238425884	2026-11-30	53509263397
+Executive Construction Homes	122247657116	2026-11-30	53509263397
+Executive Construction Homes	122257349150	2026-11-30	53509263397
+GEM Venture Partners	122279931960	2026-11-30	57026417563
+Sylvan Road	122278803205	2026-11-30	57101812655
+Merino & Associates	122278803205	2026-11-30	59076166691
+Unassigned	122238425884	2026-11-30	60790990962
+Unassigned	122247657116	2026-11-30	60790990962
+Unassigned	122257349150	2026-11-30	60790990962

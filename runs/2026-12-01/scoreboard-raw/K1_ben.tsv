@@ -1,6 +1,5 @@
-# query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-11-16 of the 2026-11-29 pull, unchanged; 2026-11-26 onward re-pulled; unique emails checked against COUNT(*) = 46]
-# footer: Showing 67 of 67 total results.
-Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
+# query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-11-16 of the 2026-11-29 pull, unchanged; 2026-11-26 onward re-pulled; unique emails checked against COUNT(*) = 46] [rows from 2026-11-30 re-pulled 2026-12-01; earlier rows from the 2026-11-30 pull]
+# footer: Showing 84 of 84 total results.
 Unassigned	121404466704	2026-11-18	Unassigned
 Unassigned	121941920342	2026-11-23	Unassigned
 MTY Builders	122029133362	2026-11-24	19797255012
@@ -68,3 +67,21 @@ cmllcs.com	121319159416	2026-11-17	61126327732
 cmllcs.com	121326474282	2026-11-17	61126327732
 cmllcs.com	121362033287	2026-11-17	61126327732
 cmllcs.com	121623555357	2026-11-19	61126327732
+Dalamar Homes	122248587816	2026-11-30	22831272813
+Harpeth Valley Homes	122248916490	2026-11-30	25107117655
+Banner Residential	122288136879	2026-11-30	38656436226
+Roots	122246218417	2026-11-30	39089917510
+Roots Real Estate	122246218417	2026-11-30	39505265202
+Your Business	122246642296	2026-11-30	41413477293
+Your Business	122279787401	2026-11-30	41413477293
+Sandcastle Homes	122256726942	2026-11-30	53545187162
+Sandcastle Homes	122257712526	2026-11-30	53545187162
+Sandcastle Homes	122259787363	2026-11-30	53545187162
+Sylvan Road	122246218417	2026-11-30	57101812655
+Sylvan Road	122248587816	2026-11-30	57101812655
+L&L Construction Group	122246337417	2026-11-30	59071986784
+Avenue One	122246642296	2026-11-30	60370376830
+Avenue One	122248587816	2026-11-30	60370376830
+Nova Casa	122246337417	2026-11-30	60516665646
+Veer Development	122232772488	2026-11-30	61770317589
+Veer Development	122257810766	2026-11-30	61770317589
