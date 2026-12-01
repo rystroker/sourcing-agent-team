@@ -91,13 +91,16 @@ if os.path.exists(_cp):
         _k = (_c["builder"], _c["project"])
         IMPLIED[_k] = int(float(_c["implied_loan"] or 0))
         if _c.get("rank") and _c["rank"] != "0":
-            _place = ", ".join(x for x in (_c["deal_city"], _c["deal_state"]) if x) or _c["deal_market"]
+            _place = (f"{_c['deal_city']}, {_c['deal_state']}" if _c["deal_city"] else (_c["deal_market"] or _c["deal_state"]))
             _prod = {"Construction Loan": "construction loan", "Land Development Loan (A&D)": "land development loan",
                      "Acquisition, Development, and Construction Loan (AD&C)": "AD&C loan"}.get(_c["product"], _c["product"].lower())
             _units = int(float(_c["deal_units"])) if _c["deal_units"] else None
             _lost = _c["current_stage"] in ("Lost/Dead", "HOLD")
-            _say = (f"We {'put terms on' if _lost else 'recently structured'} a {_prod} for a builder on a "
-                    + (f"{_units}-home project" if _units else "project") + f" in {_c['deal_city'] or _c['deal_market']}.")
+            _art = "an" if _prod[:1].lower() in "aeiou" else "a"
+            _where = _c["deal_city"] or _c["deal_market"] or _c["deal_state"]
+            _an = lambda n: "an" if (str(n).startswith("8") or n in (11, 18) or 11000 <= n < 12000 or 18000 <= n < 19000) else "a"
+            _say = (f"We {'put terms on' if _lost else 'recently structured'} {_art} {_prod} for a builder on "
+                    + (f"{_an(_units)} {_units}-home project" if _units and _units > 1 else "a project") + f" in {_where}.")
             COMPS.setdefault(_k, []).append({
                 "id": _c["deal_id"], "name": _c["deal_name"], "url": f"https://app.hubspot.com/contacts/{PORTAL}/record/0-3/{_c['deal_id']}",
                 "units": _units or "not on record", "place": _place, "market": _c["deal_market"], "product": _prod,

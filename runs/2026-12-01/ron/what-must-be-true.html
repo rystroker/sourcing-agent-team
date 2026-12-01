@@ -57,19 +57,18 @@ td:nth-child(2){font-weight:600}
 </style>
 
 <div class="wrap">
-  <div class="draft"><b>Draft for Ryan: approve, then forward to Ron.</b> Updated 2026-12-01: Ron's asks are now exactly three (Ryan). Parent company links, past lenders, other live projects and project address go to Keenan.</div>
+  <div class="draft"><b>Draft for Ryan: approve, then forward to Ron.</b> Updated 2026-12-01: only what Ron needs to build the Loop sequence and to skip trace (Ryan). Who is in each Rough, call outcomes and what happens after the Loop live on the Rough Allocation board and the call sheets.</div>
   <header>
     <div class="eyebrow">For Ron Kolias · HubSpot · 2026-12-01</div>
     <h1>What must be true in HubSpot</h1>
-    <p>Three outcomes, in priority order. <strong>How to deliver them is Ron's call.</strong></p>
+    <p>Two outcomes, in priority order. <strong>How to deliver them is Ron's call.</strong></p>
   </header>
   <div class="grid">
     <section class="full">
       <h2>Bottom line</h2>
       <ul>
         <li><b>1. Loop:</b> each rep runs the six-attempt Loop as a HubSpot sequence, with nothing pasted in by hand.</li>
-        <li><b>2. API access:</b> our system can write each rep's own Loop sequence and enroll that rep's Loop builders.</li>
-        <li><b>3. Skip tracing plan:</b> how a builder with a live project gets a named decision maker, starting with Massengill Design-Build and Rock Service Station.</li>
+        <li><b>2. Skip tracing plan:</b> how a builder with a live project gets a named decision maker, starting with Massengill Design-Build and Rock Service Station.</li>
       </ul>
     </section>
 
@@ -80,26 +79,14 @@ td:nth-child(2){font-weight:600}
         <li>A rep's six attempts appear as tasks on the right business days: calls on day 1, 6 and 11; emails on day 3, 8 and 14.</li>
         <li>A reply or a booked meeting stops the sequence.</li>
         <li>Each attempt can reference the builder's filing.</li>
-        <li>Nobody pastes anything in by hand. The rep's messages and builders come from our system.</li>
-        <li>Only builders marked Loop are in it. Control builders never are. Today: 9 Loop, 9 Control.</li>
+        <li>Each rep's builders and the start date come from the Rough Allocation board; Ron does not choose them.</li>
         <li>One rep is proven before the second is turned on.</li>
       </ul>
       <p class="note">No start date is set yet. Loop and Control per builder: <code>runs/2026-12-01/cadence-arms.csv</code>.</p>
     </section>
 
     <section class="full">
-      <h2><span class="jobn">2</span>Our system has API access to the Loop</h2>
-      <p style="margin:0 0 4px"><b>True when our system can, through one HubSpot key:</b></p>
-      <ul>
-        <li>Write each rep's own Loop sequence from their dashboard, and update it when the rep saves changes.</li>
-        <li>Enroll that rep's Loop builders, one primary contact each.</li>
-        <li>Fill four company fields: Loop arm (Loop or Control), Loop start date, Project name, Filing to mention. As of 2026-11-29 none exist in HubSpot.</li>
-      </ul>
-      <p class="note">Ryan stores the key as the secret <code>HUBSPOT_SEQUENCES_TOKEN</code>, never in a chat or a file. Network access needed: <code>api.hubapi.com</code> and <code>developers.hubspot.com</code>. Each rep needs a Sales seat and a connected inbox. Ron approves exactly which writes the key allows.</p>
-    </section>
-
-    <section class="full">
-      <h2><span class="jobn">3</span>A skip tracing plan, starting with the live builders</h2>
+      <h2><span class="jobn">2</span>A skip tracing plan, starting with the live builders</h2>
       <ul>
         <li>A written plan: the sources and tools, who runs it, and what counts as a verified contact (a named decision maker with a direct phone or an email; a company main line alone does not count).</li>
         <li>It starts with builders that have a live project. Only those are skip traced (Ryan, 2026-12-01).</li>
@@ -122,17 +109,6 @@ td:nth-child(2){font-weight:600}
       <p class="note">The other 16 builders on Ben's and Mike's lists have a decision maker in HubSpot. Writes so far: <code>runs/2026-12-01/hubspot-writes.csv</code>.</p>
     </section>
 
-    <section class="full">
-      <h2>We noticed that...</h2>
-      <p style="margin:0 0 6px">Things Ron might want to check. Not part of the three outcomes above.</p>
-      <ul>
-        <li>191 companies look like they have the wrong company type, and City Choice Homes (36267256757) is not typed Homebuilder. List: <code>runs/2026-11-28/cleanup-v2/tag-fixes.csv</code>; some rows are marked unsure.</li>
-        <li>PresPro has two records: PresPro Custom Homes (56006000259, 0 contacts) and PRESPRO Homes &amp; Neighborhoods (21134433689).</li>
-        <li>RiverWild may have two records: 31952098156 (Mike) and 46177026860 (theriverwildteam.com, no owner). The second may be a sales team, not the builder.</li>
-        <li>22 open deals sat in HOLD when we last counted (2026-11-28). Each should carry the reason it is on hold.</li>
-      </ul>
-    </section>
-
     <section>
       <h2>What must stay true</h2>
       <ul>
@@ -146,7 +122,6 @@ td:nth-child(2){font-weight:600}
       <h2>What we need back from Ron</h2>
       <ul>
         <li>How and when he builds the Loop sequence, starting with one rep.</li>
-        <li>When the API key can be issued, and which writes it allows.</li>
         <li>The skip tracing plan, with Massengill and Rock Service Station first.</li>
       </ul>
     </section>
@@ -156,10 +131,6 @@ td:nth-child(2){font-weight:600}
       <h3>Files</h3>
       <ul>
         <li>HubSpot writes made by our system on 2026-12-01 (3 companies, 6 contacts): <code>runs/2026-12-01/hubspot-writes.csv</code></li>
-      </ul>
-      <h3>Already done through Ryan's access</h3>
-      <ul>
-        <li>2026-11-28: Hubler's 9 deals and their companies went to Ben; lenders went to Gavin; 110 zero-effort companies were set to no owner (<code>runs/2026-11-28/hubspot-writes/log.md</code>).</li>
       </ul>
       <h3>The six steps (business days)</h3>
       <div class="days">
@@ -172,8 +143,6 @@ td:nth-child(2){font-weight:600}
       </div>
       <ul style="margin-top:10px">
         <li>Emails are manual, not automated. Each task note says: "Mention the filing: see the company field Filing to mention. Log the call with a disposition."</li>
-        <li>After day 14 with no reply: days 15 to 20 are a reply window. A reply still stops it and counts. Still quiet on day 20, the builder returns to the list after 14 quiet days.</li>
-        <li>When a builder leaves the Rough (reply, disqualified, or 6 attempts done), the next builder is enrolled the next morning.</li>
         <li>Fixed for every rep: the six steps and days, the "$3Bn" tagline in Email 1, comparables only from real Avenue One deals, no rate promises.</li>
         <li>Only Email 1 is approved (Ryan, 2026-11-28). The rep adapts it and writes the others.</li>
       </ul>

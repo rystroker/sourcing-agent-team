@@ -79,12 +79,12 @@ def main():
             if tcity and dcity and norm(dcity) == norm(tcity):
                 loc, lp = "same city", R["location_points"]["city"]
             elif dmet and dmet == tmetro:
-                loc, lp = "same metro", R["location_points"]["metro"]
+                loc, lp = f"same market ({d.get('market') or dmet})", R["location_points"]["metro"]
             elif dstate and dstate == tstate:
                 loc, lp = "same state", R["location_points"]["state"]
             else:
                 continue
-            reasons, flags = [loc + (f": {dcity.title()}" if dcity else "")], []
+            reasons, flags = [loc], []
             pp = R["product_fit"][t["type"]].get(d["product_name"], 0)
             if pp >= 10:
                 reasons.append("same loan type")
@@ -101,6 +101,13 @@ def main():
                     sp = R["size_band"]["near"][2]; reasons.append("near in size")
                 else:
                     continue  # a broker would not cite a deal over 3x or under a third of this one
+            units = float(d.get("number_of_units") or 0)
+            if units and lots:
+                ur = units / lots
+                if not (R["size_band"]["near"][0] <= ur <= R["size_band"]["near"][1]):
+                    continue  # home count too far off to call it similar
+                if "similar size" in reasons and not (R["size_band"]["in_band"][0] <= ur <= R["size_band"]["in_band"][1]):
+                    reasons[reasons.index("similar size")] = "near in size"
             loi = date(d["hs_v2_date_entered_1158225589_iso"])
             rp = 0
             if loi:

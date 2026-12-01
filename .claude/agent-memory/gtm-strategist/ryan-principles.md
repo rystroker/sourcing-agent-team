@@ -1206,3 +1206,7 @@ Became: scripts/deal_comps.py with rules/comparables.json; implied loan = lots x
 ## 2026-12-01 · New or Warm, not Loop or Control, on the rep's sheet
 Said: "remove "Loop" or "Control". instead, just put "New" if the account is not warm."
 Became: call sheets tag each builder New, or Warm when the builder engaged inside 9 months; the split-test arm stays in cadence-arms.csv and the sequence, unseen by the rep.
+
+## 2026-12-01 · Ron gets only the sequence and skip tracing; the API key is off his ask (relayed from the Agent Architecture thread, verified on branch claude/agent-architecture)
+Said: "you are giving Ron info that's not specific to creating the sequencing or skip tracing.  Anything outside of that needs to go to the Rough Allocation board and the call sheets." And: "remove the API key and draft it"
+Became: Ron's "What must be true" page carries two outcomes (the Loop sequence, the skip tracing plan). Removed: API access and the key, the "We noticed that" list, Loop/Control counts, owner changes already done, after-day-14 and refill rules. Those belong on the board and call sheets.
