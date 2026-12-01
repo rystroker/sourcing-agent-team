@@ -1210,3 +1210,12 @@ Became: call sheets tag each builder New, or Warm when the builder engaged insid
 ## 2026-12-01 · Ron gets only the sequence and skip tracing; the API key is off his ask (relayed from the Agent Architecture thread, verified on branch claude/agent-architecture)
 Said: "you are giving Ron info that's not specific to creating the sequencing or skip tracing.  Anything outside of that needs to go to the Rough Allocation board and the call sheets." And: "remove the API key and draft it"
 Became: Ron's "What must be true" page carries two outcomes (the Loop sequence, the skip tracing plan). Removed: API access and the key, the "We noticed that" list, Loop/Control counts, owner changes already done, after-day-14 and refill rules. Those belong on the board and call sheets.
+## 2026-12-01: Ron gets only the sequence and skip tracing (Agent Architecture thread)
+Prompted by: a proposed build page for Ron that mixed the sequence details with the enrollment list, the start date, the outcome field and return-to-list rules.
+Ryan: "you are giving Ron info that's not specific to creating the sequencing or skip tracing.  Anything outside of that needs to go to the Rough Allocation board and the call sheets."
+Thread's reading (not Ryan's words): what Ron receives is limited to what he needs to create the Loop sequence in HubSpot and to skip trace. Who is in a Rough, Loop or Control, call outcomes and what happens after the Loop live on the Rough Allocation board and the call sheets, which the Strategist thread owns.
+
+## 2026-12-01: the API key comes off Ron's ask (Agent Architecture thread)
+Prompted by: the question whether the API key ask (our system writing the sequence and enrolling builders) is part of creating the sequence for Ron.
+Ryan: "remove the API key and draft it"
+Thread's reading (not Ryan's words): Ron builds the Loop sequence by hand; the key is not asked for now. `runs/2026-12-01/ron/what-must-be-true.html` (Strategist thread's page) still carries the key ask and the "We noticed that" list and needs the same trim.
