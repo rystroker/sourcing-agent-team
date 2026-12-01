@@ -1084,3 +1084,7 @@ Became: the agents keep running the loan screen for builders whose project is in
 Said: "2"
 Prompted by: "Merge to main? 1 after this morning's run finishes (recommended); 2 merge now; 3 hold."
 Became: branch `claude/agent-architecture` fast-forwarded onto `main` at 10:52 UTC on 2026-12-01, minutes before the 6:02 am Eastern run: rules v2026-12-01.1 (no daily cap; the loan screen follows the call window; Wake County flagged and eligible; the loan check a stopgap), the aligned shared files, the three check scripts, the 12 loan results and the mortgage-check handoff for Keenan.
+
+## 2026-12-01 · Agents create HubSpot records for approved-list builders
+Said: "that's bc HubSpot is not yet integrated into our system and that's a problem"; then "A - Agents can already create contacts so there is no need for permissioning"
+Became: ground rule 2 widened. Agents may create company and contact records (with associations, and an owner on a new record) for builders on a rep's approved list, after a duplicate check by name, domain and email. No updates, deletes or merges; an existing record's owner is never changed (Ron's). Enforced in .claude/guardrails.json "conditional" and scripts/tool_guard.py (create-only, COMPANY/CONTACT only). Long-term fix stays Keenan's name map and database sync.

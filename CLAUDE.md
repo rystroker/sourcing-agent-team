@@ -58,7 +58,10 @@ and escalation from the other agents comes through it. Slash commands:
 1. **No agent contacts a builder, lender or rep.** Never send an email, never place a
    call, never post. Gmail *drafts* are allowed only where an agent's brief says so,
    and a draft is never sent.
-2. **HubSpot is the record.** Agents write to HubSpot only for each rep's own Loop sequence:
+2. **HubSpot is the record.** Agents may create company and contact records (with their associations, and an owner on a new
+   record) for builders on a rep's approved list, after a duplicate check (Ryan, 2026-12-01: "A - Agents can already create
+   contacts so there is no need for permissioning"); never update, delete or merge, and never change an existing owner.
+   Beyond that, agents write to HubSpot only for each rep's own Loop sequence:
    the sequence's steps and messages (from that rep's dashboard), enrolling that rep's Loop
    builders, and the Loop company fields the sequence reads (Loop arm, Loop start date, Filing to
    mention). Ryan, 2026-11-28: "Yes let the system write sequences for each individual user." Ron

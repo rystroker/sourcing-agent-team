@@ -16,7 +16,7 @@ never stop the morning run.
     python3 -I scripts/tool_guard.py --check    # settings.json deny list and hook vs guardrails.json
     python3 -I scripts/tool_guard.py --test     # self-test on sample calls (no tools are called)
 """
-import json, os, sys, tempfile
+import json, re, os, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -63,6 +63,18 @@ def decide(event, env, g):
                 return True, (f"Blocked by the team's guardrails ({system}): {spec.get('rule', '')} "
                               f"Tool: {name}. Do not retry or work around it; if the change is needed, "
                               f"put it on Ron's list or in Blocked / flagged for Ryan.")
+    for system, spec in (g.get("conditional") or {}).items():
+        if tool and tool == spec.get("tool") and server in [x[5:-2] for x in g.get("known_prefixes", {}).get(system, [])] + [system]:
+            blob = json.dumps(event.get("tool_input") or {}).lower()
+            bad = [w for w in spec.get("block_words", []) if w in blob]
+            types = set(re.findall(r'"(?:objecttype|object_type|type)"\s*:\s*"([^"]+)"', blob))
+            allowed = {t.lower() for t in spec.get("allowed_object_types", [])}
+            if bad or "create" not in blob or (types - allowed - {"create", "createoperation", "create_objects"}):
+                return True, (f"Blocked by the team's guardrails ({system}): {spec.get('rule', '')} "
+                              f"Only creating company and contact records is allowed (found: {bad or sorted(types - allowed) or 'no create'}). "
+                              f"Tool: {name}. Put any other change on Ron's list.")
+        elif tool and tool == spec.get("tool"):
+            pass
     c = g.get("token_ceiling") or {}
     if c.get("mode") == "enforce" and name in c.get("blocks", []):
         transcript = event.get("transcript_path") or ""
@@ -128,7 +140,7 @@ def test():
         ("mcp__Gmail__reply", attended, True),
         ("mcp__Gmail__create_draft", attended, False),
         ("mcp__Gmail__update_draft", attended, False),
-        ("mcp__HubSpot__manage_crm_objects", attended, True),
+        ("mcp__HubSpot__manage_crm_objects", attended, True),   # no input: blocked (no create)
         ("mcp__HubSpot__query_crm_data", attended, False),
         ("mcp__HubSpot__search_crm_objects", attended, False),
         ("mcp__Google_Sheets__update_values", attended, True),
@@ -137,11 +149,16 @@ def test():
         ("mcp__Google_Drive__create_file", attended, False),
         ("mcp__Elementrix__get_entity_mortgages", attended, False),
         ("Agent", attended, False),
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"confirmationStatus": "CONFIRMED", "createRequest": {"objects": [{"objectType": "companies", "properties": {"name": "X", "hubspot_owner_id": "1"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "contacts", "properties": {"firstname": "A"}, "associations": [{"targetObjectId": 5, "targetObjectType": "COMPANY"}]}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "companies", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"createRequest": {"objects": [{"objectType": "deals", "properties": {"dealname": "X"}}]}}),
         ("Bash", unatt, False),
     ]
     fails = []
-    for name, env, want in cases:
-        got, _ = decide({"tool_name": name}, env, g)
+    for case in cases:
+        name, env, want = case[:3]
+        got, _ = decide({"tool_name": name, "tool_input": case[3] if len(case) > 3 else {}}, env, g)
         if got != want:
             fails.append(f"{name}: blocked={got}, expected {want}")
     # ceiling: a fake session over the limit, recognised by env or by the cloud prompt
