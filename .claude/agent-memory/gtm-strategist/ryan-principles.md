@@ -1106,3 +1106,7 @@ Became: supersedes the 2026-11-28 note that only Ron can change company owners. 
 ## 2026-12-01 · Owner-to-blank waits for the reps to confirm
 Said: "I didn't discuss that with Mike and Ben yet - I need to send them a list so they can confirm"
 Became: the 9-month owner-to-blank changes are not applied until Ben and Mike confirm. Drafts in Ryan's Gmail list Ben's 10 and Mike's 6 (picked builders removed: Hopper and Ascot stay; Caruso and RiverWild moved to Mike), reply by Wednesday. Applied through Ryan's access after their replies.
+
+## 2026-12-01 · Blank is the default; the owner must object and explain
+Said: "The default is all of these builder go to Blank, given they haven't made an effort in the past 9 months.  If they object for any reason, they need to let the group know which accounts they want to keep and why they haven't spoken to them in 9 months"
+Became: the owner-to-blank master list (1,298 companies) all go blank on Friday 2026-12-04 by default. An owner who objects replies to the whole group by Wednesday with the accounts to keep and why there was no contact in 9 months. No separate confirmation is needed for any row.
