@@ -1098,3 +1098,7 @@ Became: the Rough is 15 per rep and does not grow. Calls logged and plays on tim
 Said: "1"
 Prompted by: "Merge this one change to main? 1 merge now (recommended); 2 hold."
 Became: rules v2026-12-01.2 (the Rough does not grow) fast-forwarded onto `main` on 2026-12-01.
+
+## 2026-12-01 · Ryan can set owners; agents change them for him
+Said: "I have permissions to set the owner - so you can change the owners for me"
+Became: supersedes the 2026-11-28 note that only Ron can change company owners. Agents set a company's owner, through Ryan's access, when Ryan has approved it (here: the 5 picks whose owner differed from the picking rep). Company only, owner field only; checked first that no deal on the company would end up with a different owner. Logged in runs/<date>/hubspot-writes.csv. Merges and deletes stay with Ron.

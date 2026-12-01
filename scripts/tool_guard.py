@@ -69,7 +69,14 @@ def decide(event, env, g):
             bad = [w for w in spec.get("block_words", []) if w in blob]
             types = set(re.findall(r'"(?:objecttype|object_type|type)"\s*:\s*"([^"]+)"', blob))
             allowed = {t.lower() for t in spec.get("allowed_object_types", [])}
-            if bad or "create" not in blob or (types - allowed - {"create", "createoperation", "create_objects"}):
+            ti = event.get("tool_input") or {}
+            upd = (ti.get("updateRequest") or {}).get("objects") or []
+            owner_only = bool(upd) and all(str(o.get("objectType", "")).lower() in ("companies", "company", "0-2")
+                                           and set((o.get("properties") or {})) == {"hubspot_owner_id"}
+                                           and not o.get("associations") for o in upd)
+            if upd and not owner_only:
+                bad = bad + ["an update other than a company owner"]
+            if bad or ("create" not in blob and not owner_only) or (types - allowed - {"create", "createoperation", "create_objects"}):
                 return True, (f"Blocked by the team's guardrails ({system}): {spec.get('rule', '')} "
                               f"Only creating company and contact records is allowed (found: {bad or sorted(types - allowed) or 'no create'}). "
                               f"Tool: {name}. Put any other change on Ron's list.")
@@ -151,7 +158,10 @@ def test():
         ("Agent", attended, False),
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"confirmationStatus": "CONFIRMED", "createRequest": {"objects": [{"objectType": "companies", "properties": {"name": "X", "hubspot_owner_id": "1"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "contacts", "properties": {"firstname": "A"}, "associations": [{"targetObjectId": 5, "targetObjectType": "COMPANY"}]}]}}),
-        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "companies", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"updateRequest": {"objects": [{"objectType": "companies", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "companies", "objectId": 5, "properties": {"hubspot_owner_id": "2", "name": "X"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "contacts", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "deals", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"createRequest": {"objects": [{"objectType": "deals", "properties": {"dealname": "X"}}]}}),
         ("Bash", unatt, False),
     ]
