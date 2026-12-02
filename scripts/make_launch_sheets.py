@@ -233,6 +233,7 @@ def _bar(start, end, zones, today_lbl="TODAY", mark=None):
             if kind == "past":
                 out.append(f'<rect x="{x0 + w / 2 - len(lbl) * 3.6 - 8:.0f}" y="54" width="{len(lbl) * 7.2 + 16:.0f}" height="20" rx="3" style="fill:var(--panel)"/>')
             out.append(f'<text x="{x0 + w / 2:.0f}" y="69" font-size="13" font-weight="{bold}" text-anchor="middle" style="fill:{tcol}">{esc(lbl)}</text>')
+    # Ryan 2026-12-02: TODAY and the filing record lines are orange (--warm) and 2x thick
     # month ticks: at most 9
     months, m = [], _dt.date(start.year, start.month, 1)
     while m <= end:
@@ -245,15 +246,15 @@ def _bar(start, end, zones, today_lbl="TODAY", mark=None):
         out.append(f'<line x1="{X(m):.0f}" y1="86" x2="{X(m):.0f}" y2="92" style="stroke:var(--muted)" stroke-width="1.5"/>'
                    f'<text x="{X(m):.0f}" y="106" font-size="11.5" text-anchor="middle" style="fill:var(--muted)">{lab}</text>')
     t = X(TODAY)
-    out.append(f'<polygon points="{t - 8:.0f},28 {t + 8:.0f},28 {t:.0f},42" style="fill:var(--fg)"/>'
-               f'<line x1="{t:.0f}" y1="42" x2="{t:.0f}" y2="86" style="stroke:var(--fg)" stroke-width="2.5"/>'
+    out.append(f'<polygon points="{t - 8:.0f},28 {t + 8:.0f},28 {t:.0f},42" style="fill:var(--warm)"/>'
+               f'<line x1="{t:.0f}" y1="42" x2="{t:.0f}" y2="86" style="stroke:var(--warm)" stroke-width="5"/>'
                f'<text x="{min(max(t, 70), 650):.0f}" y="20" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--fg)">{today_lbl} · {_fmt(TODAY)}</text>')
     if mark:  # Ryan 2026-11-30: show where the filing record we reference falls on the timeline
         md, ml = mark
         x = X(md)
         anchor = "start" if x < 120 else ("end" if x > 600 else "middle")
-        out.append(f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="112" style="stroke:var(--fg)" stroke-width="2" stroke-dasharray="4 3"/>'
-                   f'<rect x="{x - 5:.0f}" y="111" width="10" height="10" transform="rotate(45 {x:.0f} 116)" style="fill:var(--fg)"/>'
+        out.append(f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="112" style="stroke:var(--warm)" stroke-width="4" stroke-dasharray="8 6"/>'
+                   f'<rect x="{x - 5:.0f}" y="111" width="10" height="10" transform="rotate(45 {x:.0f} 116)" style="fill:var(--warm)"/>'
                    f'<text x="{x + (9 if anchor == "start" else -9 if anchor == "end" else 0):.0f}" y="130" font-size="12.5" font-weight="700" text-anchor="{anchor}" style="fill:var(--fg)">{esc(ml)}</text>')
     return "".join(out) + "</svg>"
 
