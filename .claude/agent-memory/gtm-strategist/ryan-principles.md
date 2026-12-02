@@ -1219,3 +1219,7 @@ Thread's reading (not Ryan's words): what Ron receives is limited to what he nee
 Prompted by: the question whether the API key ask (our system writing the sequence and enrolling builders) is part of creating the sequence for Ron.
 Ryan: "remove the API key and draft it"
 Thread's reading (not Ryan's words): Ron builds the Loop sequence by hand; the key is not asked for now. `runs/2026-12-01/ron/what-must-be-true.html` (Strategist thread's page) still carries the key ask and the "We noticed that" list and needs the same trim.
+
+## 2026-12-02 · Trust the reps: facts, not scripts
+Said: "Our reps are smart - don't tell them what to say.  Put yourslef in their shoes and suggest improvements to the detail page of their call sheet   Show them the lender name and trust them with this information so they can use as they see fit."
+Became: the call sheet drops the "You can say" line and the "never name the other builder, the amount or a rate" caution; similar deals show the lender, amount and builder as plain facts. Rep pages give information, not lines to read.
