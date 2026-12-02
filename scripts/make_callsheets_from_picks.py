@@ -94,6 +94,9 @@ if os.path.exists(_hp):
 _lp2 = os.path.join(ROOT, "runs", "2026-12-02", "builder-lenders.csv")
 if os.path.exists(_lp2):
     for _l in csv.DictReader(open(_lp2, encoding="utf-8")):
+        import re as _re
+        _part = _re.search(r"\((\d+ most recent of \d+)\)", _l.get("source", ""))
+        LEND.setdefault(_l["builder"] + "#meta", {"entity": _l["entity_matched"], "partial": _part.group(1) if _part else ""})
         if _l["lender"].strip().lower() == "not on record":
             LEND.setdefault(_l["builder"], [])
             continue
@@ -149,6 +152,14 @@ def polish(c, name):
         c["fund"] = re.sub(r"^Loans not checked for this project\. Ask how they fund it\.$", "No mortgage data for Wake County. Ask how they fund it.", c["fund"])
         c["fund"] = re.sub(r"^Loans not checked for this project\.", "No mortgage data for Wake County.", c["fund"])
     c["note"] = (c.get("note") or "").replace(" cannot be loan-screened", ": mortgage check not possible")
+    # Ryan 2026-12-02: "don't tell them what to say" - facts only, no instructions
+    for _a, _b in (("Loans not checked for this project. Ask how they fund it.", "Loans on this project itself: not checked."),
+                   ("No mortgage data for Wake County. Ask how they fund it.", "Loans on this project itself: no mortgage data for Wake County."),
+                   ("Loans not checked for this project.", "Loans on this project itself: not checked."),
+                   ("No mortgage data for Wake County.", "Loans on this project itself: no mortgage data for Wake County.")):
+        if c.get("fund", "").startswith(_a):
+            c["fund"] = _b + c["fund"][len(_a):]
+            break
     # a contact's title holds the title only; the source note moves to "Know this"
     extra = []
     for k in c["contacts"]:
@@ -221,6 +232,7 @@ for rep, names in PICKS.items():
         polish(c, n)
         c["history"] = HIST.get(n, [])
         c["lenders"] = LEND.get(n)
+        c["lend_meta"] = LEND.get(n + "#meta")
         c["comps"] = COMPS.get((n, r["project"]), [])
         c["implied"] = IMPLIED.get((n, r["project"]))
         c["others"] = others_of(n, r["project"], r.get("market", ""))
