@@ -595,7 +595,7 @@ const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false,7:false};
+let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false};
 const key=r=>r.sheet_builder;
 function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
 function save(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
@@ -890,7 +890,8 @@ def main():
         _und = {}
         for _r in _c2.DictReader(open(_up, encoding="utf-8")):
             _und.setdefault(_r["builder"].strip(), []).append(_r)
-        BANDS[5] = "No date on record, or no project of 5+ lots in scope"
+        BANDS[5] = "No date on record"
+        BANDS[8] = "Dated, but no live project of 5+ lots in scope"   # Ryan 2026-12-02: keep these out of "No date on record"
         for c in extra7:
             u = _und.get(c["sheet_builder"])
             if u:
@@ -899,7 +900,7 @@ def main():
                 c["h1"] = f"No date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots ({l_} lots) with no plat or filing date on Keenan's sheet."
                 c["stage_short"] = "No date on record"
             else:
-                c["group_label"] = "No project of 5+ lots in scope"
+                c["band"], c["group_label"] = 8, BANDS[8]
     extra7.sort(key=lambda c: c.pop("_sort"))
     board += extra7
     # Ryan 2026-11-30: order "In the window" by how soon the construction loan is needed: fresh plats (in the window or
@@ -975,7 +976,7 @@ def main():
         fh.write(page)
     from collections import Counter as _Ct
     bc = _Ct(c["band"] for c in board)
-    print(f"allocation board: {len(board)} builders; bands " + " / ".join(str(bc.get(i, 0)) for i in range(1, 7)) +
+    print(f"allocation board: {len(board)} builders; bands " + " / ".join(str(bc.get(i, 0)) for i in range(1, 9)) +
           f"; rich {sum(1 for c in board if c['hist'])}, minimal {sum(1 for c in board if not c['hist'])}; " +
           ", ".join(f"{k}: {v}" for k, v in _Ct(c["contact_tag"] for c in board).items()) +
           f"; kept Ben {sum(1 for c in board if c['kept'] == 'Ben')}, Mike {sum(1 for c in board if c['kept'] == 'Mike')}")
