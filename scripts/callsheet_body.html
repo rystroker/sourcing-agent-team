@@ -41,6 +41,9 @@ a.ph.call{color:var(--accent);text-decoration:none;border-bottom:1.5px solid cur
 #file h2{font-size:18px;margin:0}#file .sub{margin:2px 0 8px;font-size:13px}
 #file .hl{height:auto!important;min-height:0!important;padding:8px 12px;margin:0 0 4px;font-size:15px;line-height:1.35;display:block}
 #file .hl small{margin-top:3px}
+/* Ryan 2026-12-02: the headline box is light yellow */
+:root{--hl-bg:#FFF6CC}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl-bg:#3A3414}}:root[data-theme="dark"]{--hl-bg:#3A3414}
+#file .hl{background:var(--hl-bg)}
 #file .row{grid-template-columns:118px minmax(0,1fr);gap:2px 12px;padding:5px 0;font-size:13.5px;line-height:1.4}
 #file .row>div:first-child{font-size:12px}
 #file .row ul.blt,#file .row ul{margin:0;padding-left:16px}

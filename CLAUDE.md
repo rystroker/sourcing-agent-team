@@ -420,8 +420,8 @@ Each agent flags these in its output until they are filled in here.
   HubSpot: the money picture before the call, a one-tick outcome after it (needed capital /
   had a lender / timing off / wrong person / dead) plus stage at first touch, filing date and
   a required lost reason. Agents build no interim columns; `evals/rep-feedback.csv` is only
-  the field shape `scripts/eval.py` will read. The three questions stay as the rep's call
-  goals at the end of every brief. Spec: `research/stage-timing/build-plan.md`. The reset cutoff and the clock were
+  the field shape `scripts/eval.py` will read. The call-goals section ("Get on this call to submit") is
+  removed from the call sheet and the brief (Ryan, 2026-12-02: "remove the section"); "Who to call" is the last section. Spec: `research/stage-timing/build-plan.md`. The reset cutoff and the clock were
   retired with the 2026-11-27 reset plan; the loop is the approved cadence.
 - **Lot band:** settled 2026-11-30: 5 lots or more, no upper limit (see Definitions).
 - **Maturity-window flag:** Elementix mortgages carry `maturityDate` / `loanTermMonths`; using
