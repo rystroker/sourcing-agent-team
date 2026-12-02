@@ -322,8 +322,8 @@ def time_chart(x, area):
                 '<p class="tccap"><b>Why now:</b> after the plat, construction financing typically arrives with the first permits.</p>'
                 f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding"}, so the plan is approved; '
                 'an AD&amp;C loan typically closes at approval. '
-                + ("Plat not recorded on the sheet (30 Nov); ask where it stands.</p>" if (TODAY - d).days > 365
-                   else "The approval date is not on record, so the window shows as open now. Plat not recorded on the sheet (30 Nov); ask where it stands.</p>" if (TODAY - d).days > 180
+                + ("Plat not recorded on the sheet (30 Nov); status not confirmed.</p>" if (TODAY - d).days > 365
+                   else "The approval date is not on record, so the window shows as open now. Plat not recorded on the sheet (30 Nov); status not confirmed.</p>" if (TODAY - d).days > 180
                    else "The approval date is not on record, so the window shows as open now.</p>"))
     if plan:
         if TODAY > close:
