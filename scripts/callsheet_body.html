@@ -11,6 +11,12 @@
 .maplink{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1.5px solid currentColor;white-space:nowrap}
 .maplink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ws{grid-template-columns:minmax(0,340px) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.actbar{position:sticky;bottom:0;background:var(--panel);padding:10px 0;border-top:1px solid var(--line);z-index:2}
+.btn[disabled]{opacity:.45;cursor:default}
+a.ph.call{color:var(--accent);text-decoration:none;border-bottom:1.5px solid currentColor}a.mail{font-size:12px;color:var(--muted)}
+.otab.hist tr.reply td{background:var(--accent-soft)}
+.otab.hist td:first-child{white-space:nowrap}
+@media (max-width:760px){.otab.hist thead{display:none}.otab.hist table,.otab.hist tbody,.otab.hist tr,.otab.hist td{display:block;width:100%}.otab.hist tr{border-bottom:1px solid var(--line);padding:4px 0}.otab.hist td{border:0;padding:1px 0}}
 .hslink{display:inline-block;font:600 13px var(--f-body);background:var(--warm);color:#111317;border-radius:6px;padding:4px 10px;margin-left:10px;text-decoration:none;vertical-align:3px}
 .hslink:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .otab{overflow-x:auto}.otab table{width:100%;border-collapse:collapse;font-size:13px}
@@ -31,7 +37,7 @@ const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
 let done={};try{done=JSON.parse(localStorage.getItem("called")||"{}")}catch(_){}
-let cur=0;
+let cur=0,showAll=false;
 const TAG={new:"New",warm:"Warm"};
 function list(){document.getElementById("list").innerHTML=`<div class="band Rough">The Rough · find your diamonds (${D.length})</div>`+D.map((r,i)=>`<button class="cs-item${done[r.sheet_builder]?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span></b><span class="s">${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)}</span><span class="s">${e(r.market)}</span></span></button>`).join("")}
 const usd=n=>n==null?"not on record":"$"+(n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":Math.round(n/1e3)+"K");
@@ -39,8 +45,17 @@ const MOS=d=>/^\d{4}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):"no
 function comps(r){if(!r.comps||!r.comps.length)return "No similar Avenue One deal on record. Don't cite one.";
 return `<div class="otab deals"><table><thead><tr><th>Deal</th><th>Homes</th><th>Where</th><th>Loan type</th><th>Lender</th><th>Stage</th><th>Loan</th><th>Why it's similar</th></tr></thead><tbody>${r.comps.map(c=>`<tr><td><a class="maplink" href="${e(c.url)}" target="_blank" rel="noopener" style="white-space:normal">${e(c.name).replace(/_/g,"_<wbr>")}</a></td><td class="num" data-l="Homes">${e(c.units)}</td><td data-l="Where">${e(c.place)}</td><td data-l="Loan type">${e(c.product)}</td><td data-l="Lender">${e(c.lender)}${c.lender_kind==="linked"?`<br><small>on the deal; who gave terms not recorded</small>`:""}</td><td data-l="Stage">${e(c.stage)}<br><small>LOI ${e(MOS(c.loi))}</small>${c.flags?`<br><small><b>${e(c.flags)}</b></small>`:""}</td><td class="num" data-l="Loan">${e(usd(c.loan))}</td><td data-l="Why it's similar">${e(c.why)}</td></tr>`).join("")}</tbody></table></div>
 <small>This project is about a ${e(usd(r.implied))} loan (${e(r.lots)} homes × $435K × 75%; the $435K home price is a placeholder).</small>`}
+function funding(r){const L=r.lenders;
+const tab=L&&L.length?`<div class="otab deals"><table><thead><tr><th>Lender</th><th>Loans</th><th>Total</th><th>Latest</th><th>Counties</th><th>Still open</th></tr></thead><tbody>${L.map(l=>`<tr><td>${e(l.lender)}</td><td class="num" data-l="Loans">${e(l.loan_count)}</td><td class="num" data-l="Total">${l.total_amount?e(usd(+l.total_amount)):"not on record"}</td><td data-l="Latest">${e(MOS(l.latest_date))}${l.latest_amount?" · "+e(usd(+l.latest_amount)):""}</td><td data-l="Counties">${e(l.counties)}</td><td class="num" data-l="Still open">${e(l.still_open_count||"not on record")}</td></tr>`).join("")}</tbody></table></div><small>Recorded mortgages since Dec 2024 (Elementix).</small>`:(L?"No recorded loans since Dec 2024 (Elementix).":"");
+return [tab,r.fund?`<div style="margin-top:6px">${e(r.fund)}</div>`:""].filter(Boolean).join("")}
 function file(){const r=D[cur],c=r.contacts;
-const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):"No contact on record. Finding one is the first step.";
+const tel=p=>{const m=String(p).match(/^[^(]*?(\+?[\d][\d\s().-]{6,}\d)/);return m?m[1].replace(/[^\d+]/g,""):""};
+const ph=p=>{if(!p)return "<span>no phone</span>";const parts=String(p).split(/(\([^)]*\))/);return `<a class="ph call" href="tel:${e(tel(p))}">${e(p)}</a>`};
+const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${ph(k.phone)}${k.email?`<a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:""}</div>`).join(""):"No contact on record. Finding one is the first step.";
+const KIND={call:"Call",email:"Email",meeting:"Meeting"};
+const hrow=h=>`<tr class="${h.direction==="in"||h.kind==="meeting"||/Connected|Verified/.test(h.outcome)?"reply":""}"><td>${e(h.date)}</td><td>${KIND[h.kind]||e(h.kind)}${h.direction==="in"?" · <b>from them</b>":h.direction==="out"?" · from us":""}</td><td>${e(h.who)}</td><td>${e(h.what)}</td><td>${e(h.outcome)}</td></tr>`;
+const H=r.history||[],nIn=H.filter(h=>h.direction==="in"||h.kind==="meeting"||/Connected|Verified/.test(h.outcome)).length;
+const hist=H.length?`<p style="margin:0 0 6px"><b>${H.length}</b> logged · <b>${nIn}</b> replies, connected calls or meetings · last ${e(H[0].date)}</p><div class="otab hist"><table><thead><tr><th>Date</th><th>What</th><th>Our side</th><th>Subject or call</th><th>Outcome</th></tr></thead><tbody>${H.slice(0,showAll?H.length:8).map(hrow).join("")}</tbody></table></div>${H.length>8?`<button class="btn ghost" id="hall" style="margin-top:6px">${showAll?"Show the latest 8":"Show all "+H.length}</button>`:""}`:"Nothing logged in HubSpot for this builder.";
 const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
@@ -48,20 +63,21 @@ const oth=r.others.length?`<div class="otab"><table><thead><tr><th>Project</th><
 const hsline=r.hs?(r.hs_name?`HubSpot company: ${e(r.hs_name)}`:"In HubSpot")+(r.owner?` · owner: ${e(r.owner)}`:""):"Not in HubSpot yet.";
 document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
+<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${r.chart||""}
 <div class="row"><div>Project address</div><div>${e(r.addr)} · <a class="maplink" href="${e(r.map)}" target="_blank" rel="noopener">${e(r.map_label||"Open in Google Maps")}</a></div></div>
-<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>HubSpot</div><div>${hsline}</div></div>
-<div class="row"><div>Last time they replied</div><div>${last}</div></div>
-<div class="row"><div>Our last attempt</div><div>${att}</div></div>
+<div class="row"><div>History</div><div>${r.spoke?`<p style="margin:0 0 6px"><b>Last reply, ${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}:</b> ${e(r.spoke.gist)}</p>`:""}${hist}</div></div>
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
-<div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<div class="row"><div>How they fund today</div><div>${funding(r)}</div></div>
 <div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Get on this call to submit</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}<br><small>The Capital Team needs these before it can take the project.</small></div></div>
-<div class="acts">${r.hs?`<a class="btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button></div>
+<div class="acts actbar">${r.hs?`<a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button><button class="btn" id="next" ${cur>=D.length-1?"disabled":""}>Next builder →</button></div>
 <p><small>Facts come from county records (Keenan's sheet), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p>`;
-document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()}}
+document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()};
+document.getElementById("next").onclick=()=>{if(cur<D.length-1){cur++;showAll=false;draw();document.getElementById("file").scrollIntoView({behavior:"smooth"})}};
+const ha=document.getElementById("hall");if(ha)ha.onclick=()=>{showAll=!showAll;draw()}}
 // Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
 // sentence ends and semicolons split, but never inside parentheses or quotes
 function split(t){const out=[];let d=0,q=false,b="";for(let i=0;i<t.length;i++){const ch=t[i];b+=ch;if(ch==="("||ch==="[")d++;else if((ch===")"||ch==="]")&&d)d--;else if(ch==="'"&&/\W/.test(t[i-1]||" ")&&/\w/.test(t[i+1]||""))q=true;else if(ch==="'"&&q&&!/\w/.test(t[i+1]||""))q=false;
@@ -70,7 +86,7 @@ function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>
 const parts=split(el.innerHTML).map(x=>x.trim().replace(/^./,m=>m.toUpperCase())).filter(Boolean);if(parts.length<3)return;
 el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 function draw(){list();file();bul()}
-document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;draw();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;showAll=false;draw();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"){cur=Math.max(0,cur-1)}else return;draw()});
 draw();
 </script>

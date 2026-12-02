@@ -83,6 +83,21 @@ def others_of(builder, lead, market):
                     "map": place_of(builder, r["project"], market)[1]})
     out.sort(key=lambda o: o.pop("_g"))
     return out
+# Ryan 2026-12-02 ("1, 2, 3, 5 and 6 - build them"): every logged attempt and reply (runs/2026-12-02/builder-history.csv,
+# HubSpot calls, emails and meetings on the company) and how the builder funds today (runs/2026-12-02/builder-lenders.csv,
+# Elementix recorded mortgages since 2024-12-01; outreach intel under ground rule 3b).
+HIST, LEND = {}, {}
+_hp = os.path.join(ROOT, "runs", "2026-12-02", "builder-history.csv")
+if os.path.exists(_hp):
+    for _h in csv.DictReader(open(_hp, encoding="utf-8")):
+        HIST.setdefault(_h["builder"], []).append({k: _h[k] for k in ("date", "kind", "direction", "who", "what", "outcome")})
+_lp2 = os.path.join(ROOT, "runs", "2026-12-02", "builder-lenders.csv")
+if os.path.exists(_lp2):
+    for _l in csv.DictReader(open(_lp2, encoding="utf-8")):
+        if _l["lender"].strip().lower() == "not on record":
+            LEND.setdefault(_l["builder"], [])
+            continue
+        LEND.setdefault(_l["builder"], []).append({k: _l.get(k, "") for k in ("lender", "loan_count", "total_amount", "latest_date", "latest_amount", "counties", "still_open_count")})
 # Deals like this one (Ryan, 2026-12-01): scripts/deal_comps.py -> runs/2026-12-01/comparables/call-sheet-comps.csv
 COMPS, IMPLIED = {}, {}
 # Lender on each similar deal (Ryan, 2026-12-02: "add the lender who offered the terms or the LOI"): HubSpot "buyer/lender"
@@ -204,6 +219,8 @@ for rep, names in PICKS.items():
         if hsid in HSOWNER:
             c["owner"] = HSOWNER[hsid]
         polish(c, n)
+        c["history"] = HIST.get(n, [])
+        c["lenders"] = LEND.get(n)
         c["comps"] = COMPS.get((n, r["project"]), [])
         c["implied"] = IMPLIED.get((n, r["project"]))
         c["others"] = others_of(n, r["project"], r.get("market", ""))
