@@ -115,3 +115,10 @@ get 2 deals, 1 gets 1; three deals carry most cards (Raleigh pool is thin), flag
 
 ## 2026-12-02 · Call List: every section carries call_window
 - Found by the board rebuild (GTM Strategist v1.2): DURHAM BUILDING CO LLC (in Mike's Rough) and Nest Homes are in a window on the board but had a blank call_window in the Call List's "stale filing" section. build_call_list.py now writes call_window for the stale-filing and unverified-stage rows too. Ranking and the refill are unchanged (the refill reads only ranked / next up); on 2026-12-02 data only the call_window column changed (138 cells). In a window: 23 builders, 22 once the held name (Rock Service Station) is left out, the board's count.
+
+## 2026-12-02: a new Rough slot carries the builder's in-window project
+Ryan, 2026-12-02 (to the Strategist thread): "yes, attach the in-window project." `scripts/rough.py` `attach_window_project`: when the
+call list's lead project is not in a call window and another project of the builder is (`scripts/facts.py` `window`, `IN_WINDOW`),
+the slot takes that project (key, site code, type, date, lots) and notes it in `project_set_by`. A filled slot is never changed.
+Replay of 2026-12-01 to 2026-12-02: Northway Homes fills Mike's slot 3 as Northway at Grier Meadows (it was Kentberry); City Choice
+Homes and America Intownhomes unchanged. No eval score applies (no ranking or wording change).
