@@ -148,11 +148,11 @@ a.ph.call{color:var(--accent);text-decoration:none;border-bottom:1.5px solid cur
 #file .ppl{display:grid!important;grid-template-columns:max-content minmax(0,max-content) max-content minmax(0,1fr);gap:3px 18px!important;align-items:baseline}
 #file .ppl>div{display:contents}
 #file .ppl>div>*{min-width:0;overflow-wrap:anywhere}
-@media (max-width:520px){#file .ppl{grid-template-columns:max-content minmax(0,1fr)}#file .ppl .pt{color:var(--muted)}}
+@media (max-width:520px){#file .ppl{display:block!important}#file .ppl>div{display:block;margin:0 0 6px}#file .ppl>div>b,#file .ppl>div>.pt{display:inline;margin-right:6px}#file .ppl .pt{color:var(--muted)}#file .ppl>div>a,#file .ppl>div>span:not(.pt){display:block;overflow-wrap:anywhere}}
 /* history: connections, and the attempts rolled up between them */
 .otab.hist tr.agg td{color:var(--muted)}
 .dsl{display:inline-block;font:600 12px var(--f-body);border-radius:4px;padding:2px 8px;margin:2px 0 6px;background:var(--accent-soft);color:var(--fg)}
-@media (max-width:760px){.tcwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.tcwrap svg{min-width:640px}}
+@media (max-width:520px){#file svg.tc text{font-size:19px}}
 .mob{display:none}@media (max-width:760px){.mob{display:inline}}
 @media (max-width:520px){#file .row{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -187,12 +187,12 @@ const ph=p=>{if(!p)return "<span>no phone</span>";const h=tel(p);return h?`<a cl
 const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span class="pt">${e(k.title)}</span>${ph(k.phone)}${k.email?`<a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:"<span></span>"}</div>`).join(""):"No contact on record. Finding one is the first step.";
 const KIND={call:"Call",email:"Email",meeting:"Meeting"};
 const hrow=h=>`<tr class="${conn(h)?"reply":""}"><td>${e(sd(h.date))}</td><td>${h.direction==="in"?"<b>← ":""}${KIND[h.kind]||e(h.kind)}${h.direction==="in"?"</b>":""}</td><td>${e(lname(h.who))}</td><td>${e(h.what)}</td><td>${e(h.outcome)}</td></tr>`;
-const auto=h=>/^(automatic reply|auto(matic)?[- ]?reply|out of (the )?office|undeliverable)/i.test(h.what||"");
+const auto=h=>/^(automatic reply|auto(matic)?[- ]?reply|out of (the )?office|undeliverable|accepted:|declined:|tentative(ly accepted)?:|invitation:|updated invitation|canceled( event)?:|cancelled( event)?:|new event:)/i.test((h.what||"").trim());
 const conn=h=>!auto(h)&&(h.direction==="in"||h.kind==="meeting"||/Connected|Verified/.test(h.outcome));
 const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
-const groups=(H)=>{const out=[];let run=[];const flush=()=>{if(!run.length)return;const n={email:0,call:0,meeting:0},who=new Set(),oc={};run.forEach(h=>{if(auto(h)){oc['Auto-reply']=(oc['Auto-reply']||0)+1;return}n[h.kind]=(n[h.kind]||0)+1;if(h.who)who.add(lname(h.who));if(h.outcome)oc[h.outcome]=(oc[h.outcome]||0)+1});
+const groups=(H)=>{const out=[];let run=[];const flush=()=>{if(!run.length)return;const n={email:0,call:0,meeting:0},who=new Set(),oc={};run.forEach(h=>{if(auto(h)){const k=/^(accepted|declined|tentative|invitation|updated|cancel|new event)/i.test((h.what||'').trim())?'Calendar notice':'Auto-reply';oc[k]=(oc[k]||0)+1;return}n[h.kind]=(n[h.kind]||0)+1;if(h.who)who.add(lname(h.who));if(h.outcome)oc[h.outcome]=(oc[h.outcome]||0)+1});
 const parts=[n.call?plural(n.call,"call"):"",n.email?plural(n.email,"email"):""].filter(Boolean).join(", ");
-const ocs=Object.entries(oc).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(", ");
+const OCN={"Voice message confirmed":"voicemail left","Left voicemail":"voicemail left","Left live message":"live message left"};const oc2={};Object.entries(oc).forEach(([k,v])=>{const n=OCN[k]||k;oc2[n]=(oc2[n]||0)+v});const ocs=Object.entries(oc2).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(", ");
 out.push({grp:true,from:run[run.length-1].date,to:run[0].date,count:run.filter(h=>!auto(h)).length,parts,who:[...who].join(", "),ocs});run=[]};
 H.forEach(h=>{if(conn(h)){flush();out.push(h)}else run.push(h)});flush();return out};
 const grow=g=>`<tr class="agg"><td>${e(sd(g.to))}${g.from!==g.to?`<br><small>from ${e(sd(g.from))}</small>`:""}</td><td>${e(plural(g.count,"attempt"))}</td><td>${e(g.who)}</td><td>${e(g.parts)} · no reply</td><td>${e(g.ocs)}</td></tr>`;
@@ -200,7 +200,7 @@ const H=r.history||[],nIn=H.filter(conn).length;
 const G=groups(H);
 const hist=H.length?`<div class="hint">${H.length} logged · ${nIn} ${nIn===1?"connection":"connections"} (shaded: a reply, connected call or meeting) · attempts with no reply are added up between them</div><div class="otab hist"><table><thead><tr><th>Date</th><th>Type</th><th>Rep</th><th>Subject or call</th><th>Outcome</th></tr></thead><tbody>${G.slice(0,showAll?G.length:8).map(x=>x.grp?grow(x):hrow(x)).join("")}</tbody></table></div>${G.length>8?`<button class="btn ghost" id="hall" style="margin-top:4px;padding:4px 10px;font-size:12px">${showAll?"Show the latest 8":"Show all "+G.length}</button>`:""}`:"Nothing logged in HubSpot for this builder.";
 const LC=H.find(conn);const dsl=LC?Math.floor((Date.now()-new Date(LC.date+"T12:00:00"))/864e5):null;
-const since=LC?`<div class="dsl">${dsl} days since last connection (${e(sd(LC.date))}, ${KIND[LC.kind]||e(LC.kind)}${LC.direction==="in"?" from them":""})</div>`:(H.length?`<div class="dsl">No connection on record · ${e(plural(H.length,"attempt"))} logged</div>`:`<div class="dsl">No contact logged</div>`);
+const since=LC?`<div class="dsl">${dsl} days since last connection (${e(sd(LC.date))}, ${KIND[LC.kind]||e(LC.kind)}${LC.direction==="in"?" from them":""})</div>`:(H.length?`<div class="dsl">No connection on record · ${e(plural(H.length,"attempt"))} logged</div>`:`<div class="dsl">No connection on record · 0 attempts logged</div>`);
 const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
