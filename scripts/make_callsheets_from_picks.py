@@ -79,7 +79,7 @@ def others_of(builder, lead, market):
             stage, when = "Platted, no homes started", ("Plat recorded " + _mon(d)) if d else "no date"
         g, k, v = WR.place(r, _dt.date(2026, 11, 30))
         v = re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: _mon(m.group(0)), v)
-        out.append({"name": r["project"], "lots": lots, "stage": stage, "date": when, "window": v, "_g": (g, k),
+        out.append({"name": re.sub(r"\s*(\\n|\n)\s*", " ", r["project"]), "lots": lots, "stage": stage, "date": when, "window": v, "_g": (g, k),
                     "map": place_of(builder, r["project"], market)[1]})
     out.sort(key=lambda o: o.pop("_g"))
     return out
@@ -204,17 +204,32 @@ for _w in csv.DictReader(open(os.path.join(ROOT, "runs", "2026-12-01", "hubspot-
     elif _w["object"] == "contact" and "existing" in _w["associated_to"]:
         _m = re.match(r"company (\d+) \(existing (.+)\)", _w["associated_to"])
         if _m: HSNAME.setdefault(_m.group(1), _m.group(2))
+# Ryan 2026-12-02 ("1", via the Agent Architecture thread): call sheets are built from who is in each Rough
+# (runs/<date>/rough-state.json, newest), so builders the rolling refill adds get a call sheet, and so a brief.
+# The hard-coded PICKS stay only as the fallback when no Rough state exists.
+REPS = {"ben": "Ben Conte", "mike": "Mike Lipman"}
+_states = sorted(_g.glob(os.path.join(ROOT, "runs", "*", "rough-state.json")))
+HANDS, STATE_SRC = {}, ""
+if _states:
+    _st = json.load(open(_states[-1], encoding="utf-8"))
+    STATE_SRC = os.path.relpath(_states[-1], ROOT)
+    for _k, _rep in REPS.items():
+        _slots = [sl for sl in (_st.get("reps", {}).get(_k, {}).get("slots") or []) if sl.get("builder") and sl.get("status") == "filled"]
+        HANDS[_rep] = [(sl.get("slot"), sl["builder"], sl.get("arm") or "") for sl in sorted(_slots, key=lambda x: x.get("slot") or 0)]
+if not HANDS:
+    HANDS = {rep: [(pos, n, "loop" if pos % 2 else "control") for pos, n in enumerate(names, 1) if n not in DROPPED] for rep, names in PICKS.items()}
+    STATE_SRC = "PICKS (Ryan's 2026-11-30 email)"
+print("hands from", STATE_SRC)
+MISSING = []
 arms = []
-for rep, names in PICKS.items():
+for rep, hand in HANDS.items():
     first = rep.split()[0]
     cards = []
-    for pos, n in enumerate(names, 1):
-        if n in DROPPED:
-            continue  # arms stay as first assigned: entry order in the email
+    for pos, n, arm in hand:
         r = by.get(n)
         if r is None:
-            raise SystemExit(f"not on the board: {n}")
-        arm = "loop" if pos % 2 else "control"
+            MISSING.append((rep, n))  # in the Rough but not on the allocation board: no card data to show
+            continue
         c = dict(r)
         c["bucket"] = "Warm" if r.get("kept") == first else "Rough"
         # Ryan 2026-12-01: "remove "Loop" or "Control". instead, just put "New" if the account is not warm." The arm stays
@@ -265,7 +280,10 @@ for rep, names in PICKS.items():
     page = HEAD.replace("The Rough Allocation Board", f"{rep}'s Call Sheet") + SHEET_BODY.replace("__REP__", M.esc(rep)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
     open(os.path.join(L, f"{first.lower()}.html"), "w", encoding="utf-8").write(page)
     print(rep, len(cards), "builders;", sum(c["bucket"] == "Warm" for c in cards), "warm")
-os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)
-with open(os.path.join(ROOT, "runs", "2026-12-01", "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=list(arms[0])); w.writeheader(); w.writerows(arms)
+if STATE_SRC.startswith("PICKS"):  # the 2026-12-01 arms record is written only from the original picks
+    os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)
+    with open(os.path.join(ROOT, "runs", "2026-12-01", "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(arms[0])); w.writeheader(); w.writerows(arms)
 print("arms:", sum(a["arm"] == "loop" for a in arms), "loop,", sum(a["arm"] == "control" for a in arms), "control")
+for _rep, _n in MISSING:
+    print(f"NOT ON A CALL SHEET: {_n} ({_rep}'s Rough) has no card on the allocation board")
