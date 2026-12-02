@@ -105,8 +105,23 @@ Without these, a low share of builders becoming Project submissions cannot be tr
 ## 8. Open, for Ryan
 
 - **The target.** A Rough of 15 gives about 21 new builders a month per rep, about 1.4 Project submissions at 6.7 per 100 (cold-builder rate; no data yet for picked, timely builders). The approved target is 10 a month per rep. Ryan has since said the list is finite and pull-through is what matters. Which number is the goal?
-- **Infill and plan-approved builders.** Four builders are in a window only through a second project the board does not show. Should the board show a builder under its most timely project?
+- ~~**Infill and plan-approved builders.**~~ Decided 2026-12-02: a Rough slot and its card show the builder's most timely project (Ryan: "yes, attach the in-window project"; "2. most timely").
 - **Who owns** the Loop status view and the submission facts.
+
+## 9. Status and owed deliverables (2026-12-02)
+
+Ryan, 2026-12-02: "update my owed deliverables for this plan". The honest read first: since the 12-01 handoff most work went into rep
+screens (briefs, call-sheet rebuild and republish), which section 2 says come after the constraint.
+
+| Part | State on 2026-12-02 | Owed next, with date |
+|---|---|---|
+| 2. The constraint | 22 builders in a call window (board and Call List agree). Keenan's sheet has not changed since 11-30 (snapshots 11-30, 12-01, 12-02 identical), so there is no refresh. Reply to Keenan drafted, unsent: dates for 299 builders with an undated 5+ lot project (`runs/2026-12-02/keenan/undated-builders.csv`). Reachable now means phone or email (code on main; live once Builder Prioritization adds `email_on_record`) | Ryan sends the Keenan reply. Weekly number for Keenan (builders in a window, by county) and the ask for a regular refresh: draft by 2026-12-03. The refresh, not dating old plats, is the lever: the 864 dated builders outside scope are sold out, built out or stalled |
+| 3. Rep-to-list loop | 0 call outcomes on record. The outcome field did not ride on Ron's sequence (Ron limited to the sequence and skip tracing, 12-01) and has no home | A proposal for its home (the call sheet or HubSpot call disposition), for Ryan's yes: 2026-12-03 |
+| 3. Capital-to-list loop | 142 of 155 lost deals carry no reason; nothing asked of Gavin | Draft the ask to Gavin (a required reason when a project leaves Capital Review), in Ryan's voice: 2026-12-03 |
+| 4. Plan steers itself | Friday table not built. Several modules were in flight at once (briefs, sheet rebuild and republish, facts, board) | Friday flow table, sheet to Deal: Thursday 2026-12-03 for Friday 2026-12-04. From then on one module in build at a time, picked by the table |
+| 1. One home per fact | Landed 2026-12-02 (`scripts/facts.py`; window lengths in rules; held names one list; the Rough state the one record; a morning agreement check). The board and the Call List agree (22). Slots show the most timely project | Step 4 (stale restatements in CLAUDE.md and agent files) and step 5 (one owner per module): with the Friday table |
+| 5. Delay and failure | Worker checks with one retry every morning, plus the new agreement check. No module has an early signal, a date and a threshold. No watchdog for a run that does not finish | Signal, date and threshold for each open module: on the Friday table. Watchdog: after the Friday table picks it, or sooner if a morning run fails |
 
 ## Change log
 - 2026-12-01: written and approved (Ryan: "yes, approve the plan and prepare for handoff to a new thread").
+- 2026-12-02: section 9 added (status and owed deliverables, Ryan: "update my owed deliverables for this plan"); section 8 infill item decided ("most timely").
