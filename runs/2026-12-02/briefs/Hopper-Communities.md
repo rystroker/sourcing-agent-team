@@ -4,7 +4,7 @@ Sam Newell PCO Concept Plan · 20 lots · Charlotte / Mecklenburg
 20 lots planned in Mecklenburg County, plan filed Sep 2026  
 Plans in review; no approval on record.  
 Topic: an AD&C loan (land, development and construction in one)  
-In the window · 82 days left  
+In the window · 80 days left  
 Why now: an AD&C loan typically closes at plan approval and is negotiated before it.  
 - Plan filed Sep 30, 2026.
 - Typical approval: Feb 20, 2027.
@@ -52,7 +52,7 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 - This project is about a $6.5M loan (20 homes × $435K × 75%; the $435K home price is a placeholder).
 
 **Their other projects**
-- Hollis Road Site: 15 lots · Plan in review · Filed Feb 2026 · call window still in review, 134 days past typical approval
+- Hollis Road Site: 15 lots · Plan in review · Filed Feb 2026 · call window still in review, 136 days past typical approval
 - CARDINAL LANDING RTAP: 96 lots · Building: 7 of 96 started · Plat recorded Oct 2026 · call window open since Oct 2026; 89 of 96 lots with no permit or sale
 - ROUNTREE TOWNHOMES: 41 lots · Building: 16 of 41 started · Plat recorded Oct 2024 · call window open since Oct 2024; 25 of 41 lots with no permit or sale
 - Mountain Park Village: 14 lots · Plan approved (site work permitted) · Filed Jul 2026 · call window plan approved (site work permitted); construction window opens at the plat

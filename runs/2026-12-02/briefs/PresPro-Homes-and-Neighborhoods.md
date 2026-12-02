@@ -43,7 +43,7 @@ Probably too late: over half the lots already have a permit or sale, so most of 
 **Their other projects**
 - Kasen Bluff: 11 lots · Platted, no homes started · Plat recorded Apr 2023 · call window plat 43 months old, nothing started
 - Grand Sabana: 9 lots · Platted, no homes started · Plat recorded Apr 2020 · call window plat 80 months old, nothing started
-- Prosperity Place: 10 lots · Platted, no homes started · Plat recorded Feb 2019 · call window plat 94 months old, nothing started
+- Prosperity Place: 10 lots · Platted, no homes started · Plat recorded Feb 2019 · call window plat 95 months old, nothing started
 - Poplar Cove: 21 lots · Platted, no homes started · Plat recorded Oct 2018 · call window plat 99 months old, nothing started
 - N. Scruggs Street & W. Walnut Avenue: 9 lots · Platted, no homes started · no date · call window no date on record
 

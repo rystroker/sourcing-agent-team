@@ -87,7 +87,7 @@ def others_of(builder, lead, market):
             stage, when = f"Building: {st} of {lots} started", ("Plat recorded " + _mon(d)) if d else "no date"
         else:
             stage, when = "Platted, no homes started", ("Plat recorded " + _mon(d)) if d else "no date"
-        g, k, v = WR.F.window(r, _dt.date(2026, 11, 30), _PLAT_ON)   # plat-date rule (facts.py)
+        g, k, v = WR.F.window(r, M.TODAY, _PLAT_ON)   # plat-date rule (facts.py)
         v = re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: _mon(m.group(0)), v)
         out.append({"name": re.sub(r"\s*(\\n|\n)\s*", " ", r["project"]), "lots": lots, "stage": stage, "date": when, "window": v, "_g": (g, k),
                     "map": place_of(builder, r["project"], market)[1]})
@@ -147,6 +147,7 @@ if os.path.exists(_cp):
 # UX Lead gate, 2026-12-01 (must-fixes on both sheets)
 KNOWN_FUNDER = {"Stoneworks": "Center Street", "Baker Residential": "3rd Coast Bank", "Ascot Homes": "First Bank (not tied to this project)"}
 FIX = {  # stale or garbled lines on the board card, restated for the rep who now has the builder
+    "Northway Homes": {"note": "The last financing exchange is the May 2026 loan tape and line terms."},  # HOLD line is already in heads
     "Caruso Homes": {"note": "The CFO's email was addressed to you. He invited a call on a build-to-rent project."},
     "Massengill Design-Build": {"note": "Blake Massengill was added to HubSpot on 2026-12-01 under the company 'Robert Massengill' (Massengill Design-Build); you are now the owner. His phone is the company main line: a direct line is still needed."},
 }
@@ -166,6 +167,7 @@ def polish(c, name):
     FACTS = (("; confirm he runs the NC company.", "; not confirmed that he runs the NC company."), (": confirm he runs the NC company.", "; not confirmed that he runs the NC company."),
              ("Georgia area code, confirm it reaches NC.", "Georgia area code; not confirmed to reach NC."),
              ("Confirm the project on the call.", "Which project this is: not confirmed."),
+             (": ask Ryan for the reason before calling.", "."),
              ("get it from Gavin before calling, or tell him we owe him an answer.", "it sits with Gavin's team."),
              (": check whether this is a Garman Homes company before calling.", "; whether this is a Garman Homes company is not confirmed."),
              (": confirm the Garman tie before the first call.", "; the Garman tie is not confirmed."))
@@ -225,22 +227,80 @@ if _states:
     STATE_SRC = os.path.relpath(_states[-1], ROOT)
     for _k, _rep in REPS.items():
         _slots = [sl for sl in (_st.get("reps", {}).get(_k, {}).get("slots") or []) if sl.get("builder") and sl.get("status") == "filled"]
-        HANDS[_rep] = [(sl.get("slot"), sl["builder"], sl.get("arm") or "") for sl in sorted(_slots, key=lambda x: x.get("slot") or 0)]
+        HANDS[_rep] = [(sl.get("slot"), sl["builder"], sl.get("arm") or "", sl.get("project") or "") for sl in sorted(_slots, key=lambda x: x.get("slot") or 0)]
 if not HANDS:
-    HANDS = {rep: [(pos, n, "loop" if pos % 2 else "control") for pos, n in enumerate(names, 1) if not WR.F.is_held(n)] for rep, names in PICKS.items()}
+    HANDS = {rep: [(pos, n, "loop" if pos % 2 else "control", "") for pos, n in enumerate(names, 1) if not WR.F.is_held(n)] for rep, names in PICKS.items()}
     STATE_SRC = "PICKS (Ryan's 2026-11-30 email)"
 print("hands from", STATE_SRC)
+# Ryan 2026-12-02 (morning run, rep-pages.md): a card shows the Rough slot's own project, and every chart is drawn at the
+# run's date, not the 2026-11-30 board's. Project facts come from the run's candidates.csv (Keenan's sheet as screened that morning).
+RUN_DATE = _dt.date.fromisoformat(_st["date"]) if _states and _st.get("date") else _dt.date.today()
+M.TODAY = RUN_DATE
+_cp_today = os.path.join(ROOT, "runs", RUN_DATE.isoformat(), "candidates.csv")
+_cands_today = list(csv.DictReader(open(_cp_today, encoding="utf-8"))) if os.path.exists(_cp_today) else []
+if _cands_today:
+    CANDS = [r for r in _cands_today if r["status"] == "candidate"]
+CAND_BY = {(r["builder"], r["project"]): r for r in (_cands_today or CANDS)}
+AREAS = json.load(open(os.path.join(L, "areas.json"), encoding="utf-8")) if os.path.exists(os.path.join(L, "areas.json")) else {}
+for _k, _v in (json.load(open(os.path.join(L, "areas-local.json"), encoding="utf-8")) if os.path.exists(os.path.join(L, "areas-local.json")) else {}).items():
+    if _k in AREAS and _v.get("area") and _v.get("confidence") != "low":   # same overlay as the board (Ryan, 2026-11-29)
+        AREAS[_k]["area"], AREAS[_k]["source"] = _v["area"], _v.get("source", "")
+_SUBST = {}
+for _r in csv.DictReader(open(_snap, encoding="utf-8")):
+    _m = re.search(r"lead stage:\s*([^;]+)", _r.get("note") or "")
+    _SUBST[_r["site_code"].strip() + "|" + _r["builder"].strip()] = _m.group(1).strip() if _m else ""
+BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Active Projects in Construction",
+         4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late", 7: "Not a builder, or not yet mapped to one"}
+NO_FUND = "Loans not checked for this project. Ask how they fund it."
+def project_fields(b, r):
+    """The board's per-project card fields (make_launch_sheets.py), for one candidate row, at RUN_DATE."""
+    global _PLAT_ON
+    if _PLAT_ON is None:
+        _PLAT_ON = WR.F.plat_dates()
+    lots = str(WR.num(r.get("lots_n")) or WR.num(r.get("lots")) or "")
+    x = {"builder": b, "project": r["project"], "type": "plan filed" if "plan filed" in r["type"] else "plat recorded",
+         "stage": r["stage"].strip(), "filed": (r.get("entered_date_iso") or "").strip() or "not on record", "lots": lots,
+         "market": f'{r["metro"]} / {r["county"]}', "key": r["key"]}
+    ar = dict(AREAS.get(r["key"]) or {})
+    ar.update({"county": r["county"].strip(), "homes_permitted": r.get("homes_permitted", ""), "homes_sold": r.get("homes_sold", ""),
+               "substage": _SUBST.get(r["key"], "")})
+    ar["area"] = ar.get("area") or (r["county"].strip() + " County")
+    h1, h2, ask = M.headline(x, ar)
+    g, _k, v = WR.F.window(r, RUN_DATE, _PLAT_ON)
+    band = (1 if g in (1, 2, 4) else g) if g < 5 else (5 if v.startswith("no date") else 6)
+    n_ = lambda s: int(float(s)) if str(s or "").strip().replace(".", "", 1).isdigit() else None
+    _lots, _hp, _hs = n_(lots), n_(r.get("homes_permitted")), n_(r.get("homes_sold"))
+    def _md(s):
+        try:
+            return _dt.date.fromisoformat(str(s).strip()).strftime("%b '%y")
+        except ValueError:
+            return "no date"
+    if x["type"] == "plan filed":
+        stage = f"Plan in review · {_md(x['filed'])}" if ar["substage"] == "Plans in review" else "Plan approved · no date"
+    elif x["stage"] == "Building homes":
+        stage = f"Building · {max(_hp or 0, _hs or 0)} of {_lots} lots" if _lots else f"Building · {max(_hp or 0, _hs or 0)} lots"
+    else:
+        stage = f"Platted · {_md(x['filed'])}"
+    return {"project": r["project"], "market": x["market"], "lots": _lots if _lots is not None else "", "h1": h1, "h2": h2, "ask": ask,
+            "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage}
 MISSING = []
 arms = []
 for rep, hand in HANDS.items():
     first = rep.split()[0]
     cards = []
-    for pos, n, arm in hand:
+    for pos, n, arm, slot_project in hand:
         r = by.get(n)
         if r is None:
             MISSING.append((rep, n))  # in the Rough but not on the allocation board: no card data to show
             continue
         c = dict(r)
+        _row = CAND_BY.get((n, slot_project or r["project"]))
+        if _row:
+            if _row["project"] != r["project"]:
+                c["fund"] = NO_FUND   # the board's funding line was for its own lead project
+            c.update(project_fields(n, _row))
+        elif slot_project and slot_project != r["project"]:
+            MISSING.append((rep, f"{n} / {slot_project} (slot project not in the run's candidates; card shows {r['project']})"))
         c["bucket"] = "Warm" if r.get("kept") == first else "Rough"
         # Ryan 2026-12-01: "remove "Loop" or "Control". instead, just put "New" if the account is not warm." The arm stays
         # in cadence-arms.csv and the sequence enrollment; the rep sees New or Warm (builder engagement inside 9 months).
@@ -264,7 +324,7 @@ for rep, hand in HANDS.items():
             if c.get(k):
                 c[k] = dict(c[k], gist=you(c[k].get("gist")), who=re.sub(rf"\b{first}\b", "you", re.sub(rf"\b({'|'.join([re.escape(rep)] + ALIAS.get(first, []))})\b", first, c[k].get("who", "") or "")))
         c["arm"] = arm
-        c["addr"], c["map"] = place_of(n, r["project"], r.get("market", ""))
+        c["addr"], c["map"] = place_of(n, c["project"], c.get("market", ""))
         hsid = (r.get("hs") or "").rstrip("/").split("/")[-1]
         if hsid in HSNAME:
             c["hs_name"] = HSNAME[hsid]
@@ -274,14 +334,14 @@ for rep, hand in HANDS.items():
         c["history"] = HIST.get(n, [])
         c["lenders"] = LEND.get(n)
         c["lend_meta"] = LEND.get(n + "#meta")
-        c["comps"] = COMPS.get((n, r["project"]), [])
-        c["implied"] = IMPLIED.get((n, r["project"]))
-        c["others"] = others_of(n, r["project"], r.get("market", ""))
+        c["comps"] = COMPS.get((n, c["project"]), [])
+        c["implied"] = IMPLIED.get((n, c["project"]))
+        c["others"] = others_of(n, c["project"], c.get("market", ""))
         c["more"] = 0
         cards.append(c)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],
-                     "builder": n, "project": r["project"], "hubspot_company_id": hid or "not in HubSpot", "arm": arm,
+                     "builder": n, "project": c["project"], "hubspot_company_id": hid or "not in HubSpot", "arm": arm,
                      "loop_terms": LOOP if arm == "loop" else "what the rep would have done; log every touch",
                      "source": "Ryan's email 'First Focus list for Nov 30th', 2026-11-30 21:07 UTC"})
     cards.sort(key=lambda c: c["bucket"] != "Warm")

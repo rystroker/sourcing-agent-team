@@ -4,7 +4,7 @@ DSLC - 1017 TRAILWOOD SUBDIVISION · 7 lots · Raleigh / Wake
 7 lots planned in Wake County, plan filed Oct 2026  
 Plans in review; no approval on record.  
 Topic: an AD&C loan (land, development and construction in one)  
-In the window · 90 days left  
+In the window · 88 days left  
 Why now: an AD&C loan typically closes at plan approval and is negotiated before it.  
 - Plan filed Oct 8, 2026.
 - Typical approval: Feb 28, 2027.
