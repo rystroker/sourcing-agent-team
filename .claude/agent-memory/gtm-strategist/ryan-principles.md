@@ -1315,3 +1315,8 @@ Said: "B.  Part of the sequence is calling, so the Rep needs to have a dashboard
 Prompted by: the choice between the 2026-11-28 Emails 2 and 3 and the 2026-11-30 rewrite.
 Became: the 2026-11-30 rewrite loads as the default Emails 2 and 3. The rep dashboard is HubSpot's sales workspace (Prospecting), whose task queue lists the Loop's call and email tasks each day. Guide updated.
 - Ryan, 2026-12-02 (relayed by the build thread), to "should a meeting logged with no notes count as a connection?": "1.  yes". A logged meeting counts as a connection with or without notes; the call sheets' conn() is unchanged.
+
+## 2026-12-02 · One facility across a builder's lots: yes; Loop call steps pause the sequence
+Said: "5. a.   6. on"
+Prompted by: (5) "Can Avenue One's capital fund one facility across a builder's lots? a = yes, b = ask Gavin first"; (6) "pause the sequence until the call task is completed on each Loop call step, on or off?"
+Became: Email 2A's "one facility across the lots" line goes back in as written; every Loop call step pauses the sequence until the call is logged. Recorded in runs/2026-12-01/loop-in-hubspot-guide.md.

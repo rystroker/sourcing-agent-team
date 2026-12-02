@@ -47,6 +47,9 @@ EMAIL_NOTE = "Manual email, not automated: read the template, edit if needed, me
 SEQ_SETTINGS = {  # UNVERIFIED field names
     "unenrollOnReply": True, "unenrollOnMeetingBooked": True, "applyToAllContactsAtCompany": True,
     "businessDaysOnly": True, "taskQueue": "The Loop",
+    # Ryan, 2026-12-02 ("6. on"): each call step pauses the sequence until its task is completed, so the next email never
+    # goes out before the call is made.
+    "pauseUntilCallTaskCompleted": True,
 }
 
 # Approved defaults (runs/2026-11-28/loop-email-templates.html).
@@ -65,11 +68,12 @@ DEFAULTS = {
         "capital behind the lenders you know.\n\nWorth a quick call to compare notes on how you're funding the roads, utilities and homes?\n\n"
         "Thanks,\n{{sender.firstname}}")},
     # Emails 2 and 3: the 2026-11-30 add-value rewrite (Ryan, 2026-12-01: "B. Part of the sequence is calling, so the Rep
-    # needs to have a dashboard that tells them that."; runs/2026-11-30/loop-emails/emails-2-3-draft.md). In 2A the
-    # "one facility can sit across the lots" idea is HELD until Ryan confirms we offer it; the rep supplies the idea.
+    # needs to have a dashboard that tells them that."; runs/2026-11-30/loop-emails/emails-2-3-draft.md). 2A's
+    # "one facility can sit across the lots" line is confirmed (Ryan, 2026-12-02: "a", our capital can fund it).
     "e2a": {"subject": "One idea for {{company.project_name}}", "body": (
         "Hi {{contact.firstname}},\n\nNo reply needed. One idea as you plan the next starts at {{company.project_name}}:\n\n"
-        "[Rep: one useful idea about funding their next starts, true of Avenue One. Nothing real? Delete this email.]\n\n"
+        "Many builders fund homes one loan at a time. It doesn't have to work that way. One facility can sit across the lots, "
+        "so a start isn't waiting on a new loan.\n\n"
         "[Rep: one line on a real Avenue One deal set up this way. No real match? Delete this line.]\n\n"
         "{{sender.firstname}}")},
     "e2b": {"subject": "One idea for {{company.project_name}}", "body": (
@@ -163,7 +167,8 @@ def build_spec(rep, msgs, meta, defaulted, senders):
     steps = []
     for n, kind, day in STEPS:
         s = {"step": n, "type": "call_task" if kind == "call" else "manual_email_task", "delay_business_days": day,
-             "task_note": TASK_NOTE if kind == "call" else EMAIL_NOTE}
+             "task_note": TASK_NOTE if kind == "call" else EMAIL_NOTE,
+             "pause_until_task_completed": kind == "call"}   # Ryan, 2026-12-02: "on"
         if kind == "email":
             if n == 2:
                 s["templates"] = {"plat recorded": msgs["e1a"], "plan filed": msgs["e1b"]}

@@ -1,4 +1,4 @@
-# Loop Emails 2 and 3 (APPROVED as the default drafts, Ryan 2026-12-01: "B"; reps adjust them. Email 2A facility line held until Ryan confirms)
+# Loop Emails 2 and 3 (APPROVED as the default drafts, Ryan 2026-12-01: "B"; reps adjust them. Email 2A facility line confirmed: Ryan, 2026-12-02, "a": our capital can fund one facility across a builder's lots)
 
 Ryan, 2026-11-30: "a" (rewrite Emails 2 and 3, keep six touches), after the Mo Bunnell graphic "What to write when someone doesn't reply"
 (light touch, add value, easy yes or no, open door; "a gift beats a nudge"). Email 1 is unchanged (approved 2026-11-28).
@@ -71,4 +71,4 @@ What it is for: an easy no gets us the truth. "Later" with a month becomes a cal
 - Sales manager: Email 2 asks for nothing, which builds the relationship; Email 3's answer lands as yes, a month, or silence, all countable. "No reply needed" twice in one sequence would wear thin: it appears once. Agrees.
 
 ## User Experience Lead gate (2026-11-30)
-Must-fixes applied: "Many builders", "the next starts", 2B no longer states a stage as fact, "often", Email 3 offers now / later / not at all, subject "now or later?". Still held: 2A's "One facility can sit across the lots" stays a draft until Ryan or Gavin confirms we offer it. Panel: new rep pass, seasoned rep pass, sales manager pass.
+Must-fixes applied: "Many builders", "the next starts", 2B no longer states a stage as fact, "often", Email 3 offers now / later / not at all, subject "now or later?". 2A's "One facility can sit across the lots" is confirmed (Ryan, 2026-12-02: "a") and goes in as written. Panel: new rep pass, seasoned rep pass, sales manager pass.
