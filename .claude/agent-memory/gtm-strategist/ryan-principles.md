@@ -1314,3 +1314,4 @@ Became: the sequence loads our emails as default templates; reps edit any email 
 Said: "B.  Part of the sequence is calling, so the Rep needs to have a dashboard that tells them that.  Currently there is an option in HubSpot, I am not familiar with it"
 Prompted by: the choice between the 2026-11-28 Emails 2 and 3 and the 2026-11-30 rewrite.
 Became: the 2026-11-30 rewrite loads as the default Emails 2 and 3. The rep dashboard is HubSpot's sales workspace (Prospecting), whose task queue lists the Loop's call and email tasks each day. Guide updated.
+- Ryan, 2026-12-02 (relayed by the build thread), to "should a meeting logged with no notes count as a connection?": "1.  yes". A logged meeting counts as a connection with or without notes; the call sheets' conn() is unchanged.

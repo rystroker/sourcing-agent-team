@@ -247,7 +247,32 @@ def candidate_from_warm(r):
             "flag": r.get("call_list_flags", ""), "noLoan": False, "p_financed": r.get("p_financed", ""), "known_builder": True}
 
 
-def load_candidates(call_list_path, warm_list_path):
+def attach_window_project(c, projects, today, plat_on):
+    """Ryan, 2026-12-02: "yes, attach the in-window project." A slot carries the builder's project that is in its call
+    window (scripts/facts.py: window, IN_WINDOW), not the call list's lead project, when the lead is not the one in a
+    window. The lead stays when it is itself in a window, or when no project of the builder is. Returns c."""
+    rows = [r for r in projects.get(norm(c["builder"]), []) if (r.get("status") or "candidate") == "candidate"]
+    if not rows or not today:
+        return c
+    placed = [(F.window(r, today, plat_on), r) for r in rows]
+    lead = [w for w, r in placed if r.get("site_code", "").strip() == (c.get("site_code") or "").strip()]
+    if lead and lead[0][0] in F.IN_WINDOW:
+        return c
+    inw = sorted([(w, r) for w, r in placed if w[0] in F.IN_WINDOW], key=lambda x: (sorted(F.IN_WINDOW).index(x[0][0]), x[0][1]))
+    if not inw:
+        return c
+    (g, _k, verdict), r = inw[0]
+    plat = "plan filed" not in r.get("type", "") and r.get("stage", "").strip() != "Building homes"
+    filed = (plat_on or {}).get((r.get("site_code", "").strip(), r.get("builder", "").strip()), "") if plat else ""
+    c = dict(c, project_set_by=f"refill: in-window project attached ({verdict}); the call list's lead project was {c.get('project') or 'not named'}")
+    c.update({"project": r.get("project", ""), "site_code": r.get("site_code", "").strip(),
+              "key": r.get("key") or (r.get("site_code", "").strip() + "|" + c["builder"]),
+              "type": "plan filed" if "plan filed" in r.get("type", "") else "plat recorded",
+              "filed": filed or (r.get("entered_date_iso") or "").strip(), "lots": str(r.get("lots_n") or r.get("lots") or "")})
+    return c
+
+
+def load_candidates(call_list_path, warm_list_path, today=None):
     cands = []
     # Ryan, 2026-12-01: an unscreened builder never fills a Rough slot, warm or not. When the call list carries
     # loan_screened, a warm builder is taken only if the call list shows a screen for it.
@@ -300,6 +325,14 @@ def load_candidates(call_list_path, warm_list_path):
     cl = [candidate_from_call_list(r) for r in rows]
     if not (warm_list_path and os.path.exists(warm_list_path)):
         cl = [c for c in cl if c["known_builder"]] + [c for c in cl if not c["known_builder"]]   # stable
+    # Ryan, 2026-12-02: a filled slot carries the builder's in-window project (candidates.csv sits beside the call list).
+    cp = os.path.join(os.path.dirname(call_list_path), "candidates.csv")
+    if today and os.path.exists(cp):
+        projects = {}
+        for r in csv.DictReader(open(cp, newline="", encoding="utf-8")):
+            projects.setdefault(norm(r.get("builder", "")), []).append(r)
+        plat_on = F.plat_dates()
+        return [attach_window_project(c, projects, today, plat_on) for c in cands + cl]
     return cands + cl
 
 
@@ -578,7 +611,7 @@ def run(a):
             rep["last_growth"] = today.isoformat()
 
     # ---- 3. refill in rank order
-    cands = load_candidates(a.call_list or os.path.join(run_dir, "call-list.csv"), a.warm_list)
+    cands = load_candidates(a.call_list or os.path.join(run_dir, "call-list.csv"), a.warm_list, today)
     if not cands:
         flags.append("no ranked candidates (call-list.csv missing or empty): nothing to fill")
     taken_ids, taken_names = set(), set()
@@ -624,6 +657,7 @@ def run(a):
                      "project": c["project"], "site_code": c["site_code"], "metro": c["metro"], "type": c["type"],
                      "filed": c["filed"], "lots": c["lots"], "flag": c["flag"], "noLoan": c["noLoan"], "p_financed": c["p_financed"],
                      "why": ", ".join(why_bits), "refill": is_refill,
+                     **({"project_set_by": c["project_set_by"]} if c.get("project_set_by") else {}),
                      "from_warm_list": bool(a.warm_list and c["known_builder"])})
         slot_progress(slot, [], today)
         taken_names.add(norm(c["builder"]))
