@@ -76,7 +76,7 @@ return {cls:"none",text:r.hsid?"No attempt logged":"Not in HubSpot yet"}}
 const sig=()=>ORDER.map(k=>S.reps[k].cards.map(r=>{const a=att(r);return a?a.t+a.kind:"-"}).join(",")).join("|");
 function fresh(){const el=document.getElementById("fresh"),rf=document.getElementById("rf");
 const hm=x=>new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
-el.textContent=live.state==="live"?"HubSpot live · checked "+hm(live.at):live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+(live.msg?" · "+live.msg:"");
+el.textContent=live.state==="live"?"HubSpot live · checked "+hm(live.at):live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+" (not live)"+(live.msg?" · "+live.msg:"");
 rf.hidden=!mcpNS}
 function bar(){document.getElementById("sw").innerHTML=ORDER.map(k=>`<button class="swb" data-k="${e(k)}" aria-pressed="${k===rep}">${e(S.reps[k].first)}<span>${S.reps[k].cards.length}</span></button>`).join("");
 const R=S.reps[rep];document.getElementById("who").textContent=R.name+" · call sheet";
