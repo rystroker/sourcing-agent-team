@@ -128,7 +128,8 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
 8. **Dry runs** with `strategist_dryrun.py` for every row that changes a ranking rule,
    weight, threshold or cap. No dry run, no row.
 8b. **The Rough**: after the Call List and Scoreboard, run `rough.py`, then the call-sheet rebuild and the brief re-render
-   (the `/daily` skill, Rough step 1b; Ryan, 2026-12-02), then `rep_dashboard_feed.py`, then `time_split.py`
+   (the `/daily` skill, Rough step 1b; Ryan, 2026-12-02), then, after the Worker checks, republish the rep pages listed in
+   `rules/rep-pages.json` (step 1c; Ryan, 2026-12-02), then `rep_dashboard_feed.py`, then `time_split.py`
    (all before the dashboard). `rough-approved.json` is yours to write, only after Ryan approves an allocation; without it
    nothing is allocated and Ryan's note says "Rep dashboards not updated: allocation not approved."
 8c. **Worker checks (full mode; Ryan, 2026-12-01).** `python3 -I scripts/check_run.py --date <today>` after the specialists, the

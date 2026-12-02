@@ -44,6 +44,13 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    runs/2026-11-30/launch/mike.html --out runs/<today>/briefs --rough runs/<today>/rough-state.json` (the briefs re-rendered
    from the rebuilt sheets; a builder added today gets its first-email draft from Outreach Prep on the next run). A line
    "NOT ON A CALL SHEET" from the first script goes on Blocked / flagged. Both run before `check_run.py`.
+1c. **Republish the rep pages (Ryan, 2026-12-02: "make the run republish the rep pages").** After `check_run.py`, and only if
+   The Rough passed (or passed on its retry): for each entry in `rules/rep-pages.json`, call `Artifact` with
+   `action: "read"` on its `url` (a short `prompt`; the read is required before a publish), then `Artifact` publish with
+   `file_path` = its `file` and `url` = its `url`. Never pass `force`: if the publish is refused because the page has a newer
+   version, leave it, and say so. Write `runs/<today>/rep-pages.md`: one row per page (rep, url, "republished, version …" or
+   "not republished: <reason>"). Any page not republished is a line in **Blocked / flagged** and on Ryan's note ("Ben's
+   call sheet not updated today: <reason>"). The sheets are private; publishing keeps whatever sharing Ryan set.
 2. `python3 -I scripts/rep_dashboard_feed.py --date <today>` (feed files under `runs/<today>/rep-dashboard/<rep>/`).
 3. `python3 -I scripts/time_split.py --date <today>`.
 4. Dashboard: add "Assumptions in force" (`rules/assumptions.md`, revisit dates passed marked "due") and "Rough status per

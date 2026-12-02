@@ -95,3 +95,10 @@ get 2 deals, 1 gets 1; three deals carry most cards (Raleigh pool is thin), flag
 - Ryan: "approved, add the rebuild step". The GTM Strategist v1.2 thread's change (call sheets built from the newest rough-state.json) is on main (7d74b26).
 - `/daily` skill Rough step 1b and Strategist step 8b: after `rough.py`, run `make_callsheets_from_picks.py`, then re-render the briefs with `brief_facts.py`, before `check_run.py`.
 - Dry run on 2026-12-01 data: sheets rebuilt with no change to any file (9 + 9 builders); briefs 18, 0 findings against the sheets. City Choice Homes, Northway Homes and America Intownhomes all have a card on the allocation board.
+
+## 2026-12-02 · The morning run republishes the rep pages
+- Ryan: "make the run republish the rep pages".
+- `rules/rep-pages.json` (new): Ben's and Mike's call sheet links and the files behind them, one home.
+- `/daily` skill Rough step 1c and Strategist step 8b: after the Worker checks, read then publish each page to its link (never forced); results in `runs/<today>/rep-pages.md`; a page not republished leads Blocked / flagged and Ryan's note.
+- Checked 2026-12-02 02:5x UTC: the live Ben page holds exactly the cards the rebuild writes (9 = 9), so the first republish changes nothing a rep sees until the refill adds a builder.
+- Also merged the GTM Strategist v1.2 thread's branch head into main (Ryan: "approved").

@@ -1242,3 +1242,8 @@ Became: the brief is the call sheet's content as text (`scripts/brief_facts.py`,
 Said: "approved, add the rebuild step"
 Prompted by: the GTM Strategist v1.2 thread building call sheets from the newest rough-state.json, and the gap that nothing in the morning run rebuilt them after the refill.
 Became: each morning, after `rough.py`, the call sheets are rebuilt from who is in each Rough and the briefs are re-rendered from them, before the Worker checks. (Thread's reading, not Ryan's words: "approved" also covers the Strategist thread's push to main, which is on main as 7d74b26.)
+
+## 2026-12-02 · The morning run republishes the rep pages
+Said: "make the run republish the rep pages"
+Prompted by: the rebuild step updating only the files behind Ben's and Mike's call sheets, not the published pages the reps open.
+Became: each morning, after the call sheets are rebuilt and the Worker checks pass, the run republishes every page in `rules/rep-pages.json` to its existing link (sharing unchanged); a page it cannot republish leads Ryan's note. (Thread's reading: a publish refused because someone published a newer version is never forced over.)
