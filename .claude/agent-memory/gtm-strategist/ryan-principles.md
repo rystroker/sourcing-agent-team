@@ -1257,3 +1257,11 @@ Became: each morning, after the call sheets are rebuilt and the Worker checks pa
 Said: "yes, build it"
 Prompted by: the one-screen plan: one shared module for "in its window / held / reachable", the window lengths in the rules file, reachable as phone or email (his 2026-11-30 rule, which the refill had missed), and rough-state.json as the only record of who is in a Rough.
 Became: built on the Agent Architecture branch and proven identical on 2026-12-01 data; it lands on main after the 2026-12-02 morning run is read, as the plan said ("nothing lands before tomorrow's 6:02 run").
+
+## 2026-12-02: one shared call sheet with a switch, a blue bar, and HubSpot as the "called" status (Agent Architecture thread)
+Prompted by: Ryan opened Mike Lipman's call sheet as an App in its own window.
+Ryan: "Make the Mike Lipman call Sheet one shared artifact between Ben and Mike, but make it able to be toggleable so that a user can swap from one owner to another"
+Ryan: "I also want to add a Avenue One blue bar at the top of the App with the Avenue One icon"
+Ryan: "make sure to integrate the latest HubSpot Data - showing a call or email having gone out, which will give the status of the "mark called"."
+Ryan: "1" (to: how fresh? 1 = live, with the morning pull as fallback; 2 = morning pull only; 3 = morning pull plus a Refresh button)
+Thread's reading (not Ryan's words): the "called" status on a call sheet is HubSpot's last logged call or outgoing email on the company; the rep's own tick only holds until HubSpot shows it. The page reads HubSpot as the viewer, read-only. Built as `scripts/callsheet_shared.py` on branch `claude/shared-call-sheet`; a preview is published; it replaces Mike's link and reaches `main` only on Ryan's yes.
