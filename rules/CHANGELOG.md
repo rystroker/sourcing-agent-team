@@ -90,3 +90,8 @@ get 2 deals, 1 gets 1; three deals carry most cards (Raleigh pool is thin), flag
 - Ryan: "1" (approve the combined brief, put it on main, lift the briefs pause, ask the Strategist thread to build call sheets from who is in the Rough).
 - Reworked before merging: the Strategist thread had already rebuilt the call sheets (branch claude/ecstatic-lovelace-7ns6j9: History, How they fund today with recorded lenders, no scripted lines). The brief now reads its sections from the call sheet template itself and mirrors both the 12-01 and the 12-02 layouts; my "Lenders they've used" row and lender-history file were dropped in favour of their "How they fund today" (one home per fact). scripts/callsheet_body.html and make_callsheets_from_picks.py are unchanged by this thread.
 - `rules/workers.json`: outreach_prep.paused false. Checks: brief_facts --check 0 findings on both layouts; check_run self-test PASS.
+
+## 2026-12-02 · Call sheets and briefs rebuilt after the refill
+- Ryan: "approved, add the rebuild step". The GTM Strategist v1.2 thread's change (call sheets built from the newest rough-state.json) is on main (7d74b26).
+- `/daily` skill Rough step 1b and Strategist step 8b: after `rough.py`, run `make_callsheets_from_picks.py`, then re-render the briefs with `brief_facts.py`, before `check_run.py`.
+- Dry run on 2026-12-01 data: sheets rebuilt with no change to any file (9 + 9 builders); briefs 18, 0 findings against the sheets. City Choice Homes, Northway Homes and America Intownhomes all have a card on the allocation board.
