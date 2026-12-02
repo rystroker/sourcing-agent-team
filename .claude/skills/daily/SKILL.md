@@ -45,7 +45,9 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    file). Then `python3 -I scripts/pull_history.py --build --date <today>` writes `runs/<today>/builder-history.csv`, which
    1b reads. If a query cannot run, still run `--build`: it exits 1, carries the previous pull forward and prints
    "NOT PULLED TODAY: …", which goes on **Blocked / flagged** ("call-sheet history is from <date>").
-1b. **Call sheets and briefs follow the Rough (Ryan, 2026-12-02: "approved, add the rebuild step").** Right after `rough.py`:
+1b. **Call sheets and briefs follow the Rough (Ryan, 2026-12-02: "approved, add the rebuild step").** Right after `rough.py`,
+   first rebuild the allocation board on today's data: `python3 -I scripts/make_launch_sheets.py --date <today>` (writes
+   `runs/<today>/launch/`; Keenan's new leads appear where they rank), then:
    `python3 -I scripts/make_callsheets_from_picks.py --out runs/<today>/call-sheets` (rebuilds Ben's and Mike's call sheets
    from the newest `rough-state.json`, so builders the refill added today get a sheet; a dated copy, never over an earlier
    day's file), then `python3 -I scripts/make_launch_sheets.py --date <today>` (the allocation board on the newest sheet,

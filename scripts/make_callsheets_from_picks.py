@@ -4,7 +4,7 @@
 sheet), in the order the email lists them. Split-test arm per rules/prioritization.json hand_growth: "alternating Loop /
 Control by entry order per rep" (entry order = the email's order; first = Loop). Writes runs/2026-11-30/launch/ben.html,
 mike.html and runs/2026-12-01/cadence-arms.csv. Stdlib only."""
-import copy, csv, importlib.util, json, os, re
+import copy, csv, glob, importlib.util, json, os, re
 import sys as _sys_cs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L = os.path.join(ROOT, "runs", "2026-11-30", "launch")
@@ -283,6 +283,41 @@ def project_fields(b, r):
         stage = f"Platted · {_md(x['filed'])}"
     return {"project": r["project"], "market": x["market"], "lots": _lots if _lots is not None else "", "h1": h1, "h2": h2, "ask": ask,
             "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage}
+# Keenan's "just new project leads" tab (Ryan, 2026-12-02: live): a builder that came in through it has no card on the
+# allocation board, so its card is built from the run's candidates.csv and the tab's named contacts.
+_LEADC = {}
+_lcp = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "new-leads-contacts.csv")))
+if _lcp:
+    for _lr in csv.DictReader(open(_lcp[-1], encoding="utf-8")):
+        _LEADC.setdefault(_lr["builder"], []).append(_lr)
+
+
+def lead_card(n, slot_project):
+    rows = _LEADC.get(n)
+    if not rows:
+        return None
+    row = CAND_BY.get((n, slot_project)) or next((v for (b, _p), v in CAND_BY.items() if b == n), None)
+    if row is None:
+        return None
+    contacts, seen = [], set()
+    for lr in rows:
+        for i in ("1", "2"):
+            nm = (lr.get(f"contact_{i}_name") or "").strip()
+            if not nm or nm in seen:
+                continue
+            seen.add(nm)
+            ph = (lr.get(f"contact_{i}_phones") or "").split(";")[0].strip()
+            em = (lr.get(f"contact_{i}_emails") or "").split(";")[0].strip()
+            contacts.append({"name": nm, "title": (lr.get(f"contact_{i}_title") or "").strip(), "phone": ph, "email": em})
+    base = {"sheet_builder": n, "builder": n, "contacts": contacts, "spoke": None, "attempt": None, "heads": "",
+            "note": "New lead from Keenan's new project leads tab. How the builder was confirmed: " + (rows[0].get("builder_basis") or "not on record")
+                    + (" An email marked (risky) is unverified." if any("risky" in (lr.get("contact_1_emails", "") + lr.get("contact_2_emails", "")) for lr in rows) else ""),
+            "must": [], "fund": NO_FUND, "hist": False, "kept": "", "was": "", "last_outreach": "", "owner": "", "hs": "",
+            "others": [], "more": 0, "history": [], "contact_tag": "phone" if any(k["phone"] for k in contacts) else "email"}
+    base.update(project_fields(n, row))
+    return base
+
+
 MISSING = []
 arms = []
 _sps = importlib.util.spec_from_file_location("css_", os.path.join(ROOT, "scripts", "callsheet_shared.py"))
@@ -292,7 +327,7 @@ for rep, hand in HANDS.items():
     first = rep.split()[0]
     cards, shared_cards = [], []
     for pos, n, arm, slot_project in hand:
-        r = by.get(n)
+        r = by.get(n) or lead_card(n, slot_project)   # a builder from Keenan's new leads tab has no board card yet
         if r is None:
             MISSING.append((rep, n))  # in the Rough but not on the allocation board: no card data to show
             continue
