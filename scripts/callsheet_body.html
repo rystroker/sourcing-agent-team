@@ -56,6 +56,7 @@ ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</spa
 <div class="row"><div>Our last attempt</div><div>${att}</div></div>
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<div class="row"><div>Lenders they've used</div><div>${e(r.lenders_text||"Not checked yet.")}<br><small>Recorded loans only. A talking point, never a reason a builder is on your list.</small></div></div>
 <div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Get on this call to submit</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}<br><small>The Capital Team needs these before it can take the project.</small></div></div>

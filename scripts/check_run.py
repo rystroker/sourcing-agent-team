@@ -11,7 +11,7 @@ Worker's own word. Every check is a rule Ryan already set; none adds a rule.
 Exit 1 when any check has a finding. A check whose input file is missing reports "not produced", which is a finding
 for the Workers that ran. Stdlib only; reads the run folder, writes only checks.md.
 """
-import argparse, csv, glob, json, os, re, shutil, sys, tempfile
+import argparse, csv, glob, importlib.util, json, os, re, shutil, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = ("ranked", "next up", "needs a person")
@@ -149,6 +149,8 @@ def brief_files(run):
     return sorted(f for f in glob.glob(os.path.join(run, "briefs", "*.md")) if os.path.basename(f) != "INDEX.md")
 
 
+_spb = importlib.util.spec_from_file_location("bf", os.path.join(ROOT, "scripts", "brief_facts.py"))
+BF = importlib.util.module_from_spec(_spb); _spb.loader.exec_module(BF)
 IGNORE_PAUSE = False   # the self-test checks the brief rules with the pause off
 
 
@@ -160,6 +162,9 @@ def briefs_paused(root):
 
 def check_briefs(run, root):
     d = os.path.join(run, "briefs")
+    tb = BF.check_template()
+    if tb:
+        return tb
     if briefs_paused(root):   # Ryan, 2026-12-01: "pause sending the Briefs until we've refined the templates"
         return ["briefs were written while Outreach Prep is paused (rules/workers.json)"] if brief_files(run) else []
     if not os.path.isdir(d) or not brief_files(run):
@@ -185,32 +190,16 @@ def check_briefs(run, root):
         first = lines[0] if lines else ""
         builder = first.split("·")[0].strip()
         briefed[builder] = name
-        body = [l for l in lines if not l.startswith(("Gmail draft:", "Contact source:"))]
-        words = sum(len(l.split()) for l in body)
-        if words > 200:
-            bad.append(f"{name}: {words} words, the limit is 200")
-        if "·" not in first:
-            bad.append(f"{name}: first line is not '<Builder> · <project>, <metro>'")
-        if len(lines) < 2 or not re.search(r"\d+ .*(lots|homes)", lines[1]):
-            bad.append(f"{name}: does not open with the headline (lots, area, date) (Ryan, 2026-11-29)")
-        for part in ("KNOW THEM", "EARN IT", "LEAVE WITH IT"):
-            if part not in text:
-                bad.append(f"{name}: part '{part}' is missing")
-        who = next((l for l in lines if l.startswith("Who:")), "")
-        if not who:
-            bad.append(f"{name}: no 'Who:' line")
-        elif not (re.search(r"\d{3}[\s.\-)]*\d{3,4}[\s.\-]*\d{3,4}", who) or "@" in who):
-            bad.append(f"{name}: 'Who:' names no phone or email")
-        if "$3Bn" in text or "$3 Bn" in text or "3 billion" in text.lower():
-            bad.append(f"{name}: the $3Bn tagline belongs in Email 1 only (Ryan, 2026-11-28)")
-        if re.search(r"^Opener \(ask\)", text, flags=re.M):
-            bad.append(f"{name}: carries the question-form opener, a parked draft Ryan has not approved (2026-11-29)")
-        off = next((l for l in lines if l.startswith("If it's off:")), "")
-        if "→" in off or re.search(r"[\"“].+[\"”]", off):
-            bad.append(f"{name}: 'If it's off' scripts the rep's reply (Ryan, 2026-11-29: the brief prepares, it does not script replies)")
-        dl = next((l for l in lines if l.startswith("Gmail draft:")), "")
-        if dl and "unsent" not in dl:
-            bad.append(f"{name}: the Gmail draft line does not say unsent")
+        # Ryan, 2026-12-02: the brief is the call sheet's content, as text (scripts/brief_facts.py); openers only in the email drafts
+        if not first.startswith("# ") or "·" not in first:
+            bad.append(f"{name}: first line is not '# <Builder> · <project>, <metro>'")
+        builder = first.lstrip("# ").split("·")[0].strip(); briefed.pop(first.split("·")[0].strip(), None); briefed[builder] = name
+        at = [text.find(f"**{lab}") for lab in BF.SECTIONS]
+        if -1 in at or at != sorted(at):
+            bad.append(f"{name}: sections are not the call sheet's, in its order (missing or out of order: "
+                       + ", ".join(l for l, i in zip(BF.SECTIONS, at) if i == -1) + ")")
+        if BF.OPENER_RX.search(text):
+            bad.append(f"{name}: prints an opener or the tagline (Ryan, 2026-12-02: openers only in the email drafts)")
         if norm(builder) in unverified:
             bad.append(f"{name}: builder is on the unverified list and must not be briefed")
         if norm(builder) in held:
@@ -332,7 +321,8 @@ def self_test():
         w = csv.DictWriter(f, fieldnames=list(cl[0].keys())); w.writeheader(); w.writerows(cl)
     p = os.path.join(tmp, "scoreboard.md"); s = open(p).read()
     open(p, "w").write(re.sub(r"(Capital Team this month:\s+\*\*)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 7), s, count=1))
-    b = brief_files(tmp)[0]; open(b, "a").write("\n" + "padding " * 220 + "\nAvenue One has originated over $3Bn of assets.\n")
+    open(os.path.join(tmp, "briefs", "Planted-Builder.md"), "w").write(   # an opener, no sections, a builder in no Rough
+        "# Planted Builder · Nowhere, Houston\n\nOpener (hook): Avenue One has originated over $3Bn of assets.\n")
     p = os.path.join(tmp, "rough-state.json"); st = json.load(open(p)); tag = sorted(st["reps"])[0]
     fs = [x for x in st["reps"][tag]["slots"] if x["status"] == "filled"]; fs[0]["arm"] = "control" if fs[0]["arm"] == "loop" else "loop"
     st["reps"][tag]["slots"] += [{"slot": 99, "status": "open"}]; json.dump(st, open(p, "w"))
