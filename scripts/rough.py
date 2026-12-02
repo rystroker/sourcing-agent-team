@@ -635,29 +635,6 @@ def run(a):
             if s["status"] == "filled" and s.get("entered") == today.isoformat() and "plays" not in s:
                 slot_progress(s, [], today)
         reps[tag]["slots"].sort(key=lambda s: s["slot"])
-    # Ryan, 2026-12-02: "2. most timely": a slot shows the builder's most timely project, not its lead project. Every
-    # filled slot is re-pointed each morning (arm, entry date and key stay; the project the slot was filled on is kept).
-    cp_ = os.path.join(os.path.dirname(a.call_list or os.path.join(run_dir, "call-list.csv")), "candidates.csv")
-    if os.path.exists(cp_):
-        crow_ = list(csv.DictReader(open(cp_, newline="", encoding="utf-8")))
-        plat_ = F.plat_dates()
-        for tag in REPS:
-            for s in reps[tag]["slots"]:
-                if s.get("status") != "filled":
-                    continue
-                r_, g_, v_ = F.most_timely(s["builder"], crow_, today, plat_)
-                if r_ is None:
-                    continue
-                cur_ = next((x for x in crow_ if x.get("builder") == s["builder"] and x.get("site_code") == s.get("site_code")), None)
-                cur_g = F.window(cur_, today, plat_)[0] if cur_ else 5
-                s["window"] = v_ if F.TIMELY_ORDER.index(g_) < F.TIMELY_ORDER.index(cur_g) else (F.window(cur_, today, plat_)[2] if cur_ else v_)
-                # re-point only when another project is strictly more timely (no churn between equally untimely ones)
-                if (r_.get("site_code") or "") != (s.get("site_code") or "") and F.TIMELY_ORDER.index(g_) < F.TIMELY_ORDER.index(cur_g):
-                    s.setdefault("project_filled_on", s.get("project", ""))
-                    d_ = plat_.get((r_.get("site_code", "").strip(), r_["builder"].strip()), "") if "plan filed" not in r_.get("type", "") and r_.get("stage", "").strip() != "Building homes" else (r_.get("entered_date_iso") or "")
-                    s.update({"project": r_.get("project", ""), "site_code": r_.get("site_code", ""), "type": r_.get("type", ""),
-                              "filed": d_ or s.get("filed", ""), "lots": r_.get("lots_n") or r_.get("lots", "") or s.get("lots", ""),
-                              "project_why": "the builder's most timely project (Ryan, 2026-12-02)"})
 
     state = {"date": a.date, "approved": True, "approval": approval, "previous_state": os.path.relpath(prev_path, ROOT) if prev_path else None,
              "rules": {"size": size, "ceiling": ceiling, "ceiling_note": ceiling_note, "loop_days": LOOP_DAYS, "loop_kinds": LOOP_KINDS},

@@ -23,7 +23,6 @@ GROUPS = {1: "In the window", 2: "Just past, nothing started (under 12 months)",
           4: "Not yet open, or between windows", 5: "Outside any window (triage only)"}
 IN_WINDOW = {1, 2, 4}   # groups that count as "in window" for the refill and the loan screen (Ryan, 2026-11-30 / 12-01)
 INFILL = {3}
-TIMELY_ORDER = [1, 2, 4, 3, 5]   # most timely first: in the window, just past, plan approved / opening, infill, outside
 
 
 def rd(p):
@@ -105,20 +104,6 @@ def window(r, today, plat_on=None):
 def builder_window(groups):
     g = set(groups)
     return "in window" if g & IN_WINDOW else ("infill" if g & INFILL else "not in a window")
-
-
-def most_timely(builder, candidate_rows, today, plat_on=None):
-    """The builder's most timely candidate project (Ryan, 2026-12-02: a Rough slot shows the builder's "most timely"
-    project, not its lead project). Returns (row, group, verdict) or (None, None, None)."""
-    best = None
-    for r in candidate_rows:
-        if r.get("builder") != builder or r.get("status", "candidate") != "candidate":
-            continue
-        g, k, v = window(r, today, plat_on)
-        rank = (TIMELY_ORDER.index(g), k)   # a project in its call window beats an infill project
-        if best is None or rank < best[0]:
-            best = (rank, r, v, g)
-    return (best[1], best[3], best[2]) if best else (None, None, None)
 
 
 # ---------------------------------------------------------------- held names
