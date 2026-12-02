@@ -195,7 +195,7 @@ const parts=[n.call?plural(n.call,"call"):"",n.email?plural(n.email,"email"):""]
 const OCN={"Voice message confirmed":"voicemail left","Left voicemail":"voicemail left","Left live message":"live message left"};const oc2={};Object.entries(oc).forEach(([k,v])=>{const n=OCN[k]||k;oc2[n]=(oc2[n]||0)+v});const ocs=Object.entries(oc2).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(", ");
 out.push({grp:true,from:run[run.length-1].date,to:run[0].date,count:run.filter(h=>!auto(h)).length,parts,who:[...who].join(", "),ocs});run=[]};
 H.forEach(h=>{if(conn(h)){flush();out.push(h)}else run.push(h)});flush();return out};
-const grow=g=>`<tr class="agg"><td>${e(sd(g.to))}${g.from!==g.to?`<br><small>from ${e(sd(g.from))}</small>`:""}</td><td>${e(plural(g.count,"attempt"))}</td><td>${e(g.who)}</td><td>${e(g.parts)} · no reply</td><td>${e(g.ocs)}</td></tr>`;
+const grow=g=>`<tr class="agg"><td>${e(sd(g.to))}${g.from!==g.to?`<br><small>from ${e(sd(g.from))}</small>`:""}</td><td>${g.count?e(plural(g.count,"attempt")):"Notice"}</td><td>${e(g.who)}</td><td>${g.count?e(g.parts)+" · no reply":"no attempt"}</td><td>${e(g.ocs)}</td></tr>`;
 const H=r.history||[],nIn=H.filter(conn).length;
 const G=groups(H);
 const hist=H.length?`<div class="hint">${H.length} logged · ${nIn} ${nIn===1?"connection":"connections"} (shaded: a reply, connected call or meeting) · attempts with no reply are added up between them</div><div class="otab hist"><table><thead><tr><th>Date</th><th>Type</th><th>Rep</th><th>Subject or call</th><th>Outcome</th></tr></thead><tbody>${G.slice(0,showAll?G.length:8).map(x=>x.grp?grow(x):hrow(x)).join("")}</tbody></table></div>${G.length>8?`<button class="btn ghost" id="hall" style="margin-top:4px;padding:4px 10px;font-size:12px">${showAll?"Show the latest 8":"Show all "+G.length}</button>`:""}`:"Nothing logged in HubSpot for this builder.";
@@ -208,7 +208,6 @@ const oth=r.others.length?`<div class="otab fund"><table><thead><tr><th>Project<
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
 document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${since}
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Topic: ${e(r.ask)}</small></div>
-<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${(r.chart||"").replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
 <div class="row"><div>Project address</div><div>${e(r.addr).replace(/^Not on record \(plan filed\)\. Map searches the project name in (.*)$/,"Not on record (plan filed) · $1")} · <a class="maplink" href="${e(r.map)}" target="_blank" rel="noopener">${e(r.map_label||"Open in Google Maps")}</a></div></div>
 <div class="row"><div>HubSpot</div><div>${hsline}</div></div>
@@ -217,7 +216,7 @@ ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</spa
 <div class="row"><div>How they fund today</div><div>${funding(r)}</div></div>
 <div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
-<div class="row"><div>Get on this call to submit</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."} <span class="hint">(Capital Team needs these)</span></div></div>
+<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="acts actbar">${r.hs?`<a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button><button class="btn" id="next" ${cur>=D.length-1?"disabled":""}>Next builder →</button></div>
 <p class="hint" style="margin:6px 0 0">Sources: county records (Keenan's sheet), HubSpot, recorded loans. If one is wrong, the builder knows best.</p>`;
 document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()};

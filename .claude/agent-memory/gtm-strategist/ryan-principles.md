@@ -1247,3 +1247,8 @@ Became: each morning, after `rough.py`, the call sheets are rebuilt from who is 
 Said: "make the run republish the rep pages"
 Prompted by: the rebuild step updating only the files behind Ben's and Mike's call sheets, not the published pages the reps open.
 Became: each morning, after the call sheets are rebuilt and the Worker checks pass, the run republishes every page in `rules/rep-pages.json` to its existing link (sharing unchanged); a page it cannot republish leads Ryan's note. (Thread's reading: a publish refused because someone published a newer version is never forced over.)
+
+## 2026-12-02: call sheet order, "Get on this call to submit" removed
+- Ryan: "move the who to call section to the last section below the "their other projects" and remove the section: "Get on this call to submit""
+- Applied in `scripts/callsheet_body.html`; the brief follows the template's rows, so it changed too.
+- Ryan, same day: TODAY and the filing-record lines on the chart are orange and 2x thick.
