@@ -1,0 +1,127 @@
+#!/usr/bin/env python3 -I
+"""Keenan's "just new project leads" tab, read like the main sheet (Ryan, 2026-12-02: "yes, approve the mapping").
+
+Reads data/sheet-<date>/raw/new-leads-00.json (the tab's values, verbatim, pulled per scripts/pull_sheet.md), maps each
+lead's stage onto our call windows, matches its builder to Keenan's Builders tab, and runs the same gates as every
+builder (5+ lots, in a call window, not held, reachable, loan check). Writes:
+  data/sheet-<date>/new-leads.csv            the tab as CSV (no cell changed)
+  runs/<date>/new-leads.csv / new-leads.md   one row per lead: mapped stage, window, gates, outcome
+
+Stage mapping (approved 2026-12-02):
+  plat recorded                                                    -> platted lots, window from the plat date
+  sewer allocation (PSA) approved, preliminary plat approved,
+  site plan approved                                               -> plan approved, window open now
+  PSA requested / in review, sketch plan, administrative review,
+  resubmittal                                                      -> plan in review, window from the signal date
+
+    python3 -I scripts/new_leads.py --date 2026-12-02
+Stdlib only."""
+import argparse, csv, datetime as dt, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import facts as F  # noqa: E402
+
+MIN_LOTS = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["lot_band"]["min"]
+
+
+def map_stage(stage):
+    s = (stage or "").lower()
+    if "plat recorded" in s:
+        return "plat", "platted lots (plat recorded)"
+    if "sketch" in s or "requested" in s or "in review" in s or "administrative review" in s or "resubmittal" in s:
+        return "review", "plan in review"
+    if "approved" in s:
+        return "approved", "plan approved"
+    return "unmapped", f"not mapped: '{stage}'"
+
+
+def iso(d):
+    return d if re.match(r"^\d{4}-\d{2}-\d{2}$", (d or "").strip()) else ""
+
+
+def clean_builder(b):
+    b = re.sub(r"\(.*?\)", " ", b or "")
+    b = re.sub(r"\b(llc|inc|corp|co|of north carolina|the)\b\.?", " ", b, flags=re.I)
+    return F.norm(b)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date", required=True)
+    a = ap.parse_args()
+    today = dt.date.fromisoformat(a.date)
+    snap = os.path.join(ROOT, "data", f"sheet-{a.date}")
+    vals = json.load(open(os.path.join(snap, "raw", "new-leads-00.json"), encoding="utf-8"))
+    head, rows = vals[0], [r + [""] * (len(vals[0]) - len(r)) for r in vals[1:] if any(c.strip() for c in r)]
+    with open(os.path.join(snap, "new-leads.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(head); w.writerows(rows)
+    leads = [dict(zip(head, r)) for r in rows]
+
+    builders = {}
+    bp = os.path.join(snap, "builders.csv")
+    if os.path.exists(bp):
+        for r in csv.DictReader(open(bp, newline="", encoding="utf-8")):
+            builders[clean_builder(r.get("builder", ""))] = r.get("builder", "")
+    held = F.held_names()
+    rough = {F.norm(s["builder"]): tag for tag, slots in F.rough_members(a.date).items() for s in slots}
+    rough_clean = {clean_builder(k): v for k, v in rough.items()}
+
+    out = []
+    for n, l in enumerate(leads, 1):
+        kind, mapped = map_stage(l.get("stage"))
+        cb = clean_builder(l.get("builder"))
+        match = builders.get(cb) or next((v for k, v in builders.items() if k and cb and (k.startswith(cb) or cb.startswith(k))), "")
+        try:
+            lots = int(float(l.get("lots") or ""))
+        except ValueError:
+            lots = None
+        date = iso(l.get("signal_date"))
+        row = {"type": "plan filed" if kind in ("review", "approved") else "plat recorded",
+               "stage": "Lots planned or platted, no homes started", "entered_date_iso": date, "lots_n": lots or "",
+               "substage": "Plans in review" if kind == "review" else ("Plan approved" if kind == "approved" else "")}
+        g, k, verdict = F.place(row, today) if kind != "unmapped" else (5, (9, 0), mapped)
+        phone = any(l.get(c, "").strip() for c in ("contact_1_phones", "contact_2_phones"))
+        email = any(l.get(c, "").strip() for c in ("contact_1_emails", "contact_2_emails"))
+        in_rough = rough.get(F.norm(match)) or rough_clean.get(cb, "")
+        why = []
+        if lots is None:
+            why.append("lot count not on record")
+        elif lots < MIN_LOTS:
+            why.append(f"{lots} lots, under {MIN_LOTS}")
+        if g not in F.IN_WINDOW:
+            why.append(f"not in a call window ({verdict})")
+        if F.norm(match or l.get("builder")) in held:
+            why.append("held name")
+        if not (phone or email):
+            why.append("no phone or email")
+        if why:
+            outcome = "out: " + "; ".join(why)
+        elif in_rough:
+            outcome = f"already in {in_rough}'s Rough: added as a project (slot moves to it if more timely)"
+        else:
+            outcome = "would fill a slot after its loan check (" + ("email only" if not phone else "phone on record") + ")"
+        out.append({"n": n, "county": l.get("county", ""), "project": l.get("project", ""), "builder_on_tab": l.get("builder", ""),
+                    "builder_matched": match or "new builder (not on the Builders tab)", "stage_on_tab": l.get("stage", ""),
+                    "mapped_to": mapped, "signal_date": l.get("signal_date", ""), "lots": l.get("lots", ""),
+                    "window": verdict, "in_window": "yes" if g in F.IN_WINDOW else "no", "phone": "yes" if phone else "no",
+                    "email": "yes" if email else "no", "outcome": outcome})
+    rd = os.path.join(ROOT, "runs", a.date)
+    os.makedirs(rd, exist_ok=True)
+    with open(os.path.join(rd, "new-leads.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
+    fill = [o for o in out if o["outcome"].startswith("would fill")]
+    inr = [o for o in out if o["outcome"].startswith("already in")]
+    L = [f"# Keenan's new leads, {a.date} (dry run: nothing dealt)", "",
+         f"{len(out)} leads. Would fill a slot after the loan check: {len(fill)} leads from {len({o['builder_on_tab'] for o in fill})} builders "
+         f"(one slot per builder). Already in a Rough: {len(inr)}. Out: {len(out) - len(fill) - len(inr)}.", "",
+         "| # | Builder | Project | Lots | Tab stage -> mapped | Signal date | Window | Outcome |", "|---|---|---|---|---|---|---|---|"]
+    for o in sorted(out, key=lambda o: (not o["outcome"].startswith("would"), not o["outcome"].startswith("already"), o["n"])):
+        L.append(f"| {o['n']} | {o['builder_matched'] if not o['builder_matched'].startswith('new') else o['builder_on_tab'] + ' (new)'} | {o['project']} | {o['lots']} | "
+                 f"{o['stage_on_tab']} -> {o['mapped_to']} | {o['signal_date']} | {o['window']} | {o['outcome']} |")
+    open(os.path.join(rd, "new-leads.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    print(L[2])
+
+
+if __name__ == "__main__":
+    main()
