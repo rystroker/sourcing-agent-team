@@ -102,3 +102,4 @@ get 2 deals, 1 gets 1; three deals carry most cards (Raleigh pool is thin), flag
 - `/daily` skill Rough step 1c and Strategist step 8b: after the Worker checks, read then publish each page to its link (never forced); results in `runs/<today>/rep-pages.md`; a page not republished leads Blocked / flagged and Ryan's note.
 - Checked 2026-12-02 02:5x UTC: the live Ben page holds exactly the cards the rebuild writes (9 = 9), so the first republish changes nothing a rep sees until the refill adds a builder.
 - Also merged the GTM Strategist v1.2 thread's branch head into main (Ryan: "approved").
+- Fix the same day: the morning routine never overwrites an earlier day's files and commits only runs/<today>/, so `make_callsheets_from_picks.py --out runs/<today>/call-sheets` writes a dated copy (output identical to the 11-30 files, checked), and the briefs and the republish read that copy.

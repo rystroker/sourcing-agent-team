@@ -5,6 +5,7 @@ sheet), in the order the email lists them. Split-test arm per rules/prioritizati
 Control by entry order per rep" (entry order = the email's order; first = Loop). Writes runs/2026-11-30/launch/ben.html,
 mike.html and runs/2026-12-01/cadence-arms.csv. Stdlib only."""
 import csv, importlib.util, json, os, re
+import sys as _sys_cs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L = os.path.join(ROOT, "runs", "2026-11-30", "launch")
 sp = importlib.util.spec_from_file_location("mls", os.path.join(ROOT, "scripts", "make_launch_sheets.py"))
@@ -278,7 +279,10 @@ for rep, hand in HANDS.items():
     # Ryan 2026-12-01: each project on the call sheet carries everything the allocation board shows, with the call-window
     # chart, the project address with a Google Maps link, and today's contacts and HubSpot company mapping.
     page = HEAD.replace("The Rough Allocation Board", f"{rep}'s Call Sheet") + SHEET_BODY.replace("__REP__", M.esc(rep)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
-    open(os.path.join(L, f"{first.lower()}.html"), "w", encoding="utf-8").write(page)
+    # --out DIR (the morning run: runs/<today>/call-sheets): a dated copy, so no earlier day's file is overwritten
+    _out = _sys_cs.argv[_sys_cs.argv.index("--out") + 1] if "--out" in _sys_cs.argv else L
+    os.makedirs(_out, exist_ok=True)
+    open(os.path.join(_out, f"{first.lower()}.html"), "w", encoding="utf-8").write(page)
     print(rep, len(cards), "builders;", sum(c["bucket"] == "Warm" for c in cards), "warm")
 if STATE_SRC.startswith("PICKS"):  # the 2026-12-01 arms record is written only from the original picks
     os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)

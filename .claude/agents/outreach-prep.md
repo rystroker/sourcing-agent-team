@@ -60,8 +60,9 @@ call sheet's order, with the call sheet's headline and "Why now" above them. No 
 carries exactly what the call sheet carries. The call sheets belong to the Strategist thread; a row it adds needs a renderer
 in `brief_facts.py`, or the check fails.
 
-- Render: `python3 -I scripts/brief_facts.py --sheet runs/2026-11-30/launch/ben.html --sheet runs/2026-11-30/launch/mike.html
-  --out runs/<today>/briefs --rough runs/<today>/rough-state.json`. A Rough builder with no call sheet yet is listed in
+- Render: `python3 -I scripts/brief_facts.py --sheet <sheets>/ben.html --sheet <sheets>/mike.html --out runs/<today>/briefs
+  --rough runs/<today>/rough-state.json`, where `<sheets>` is the newest `runs/<date>/call-sheets/` folder (before the first
+  one exists, `runs/2026-11-30/launch/`). The Strategist re-renders after the call sheets are rebuilt from today's Rough. A Rough builder with no call sheet yet is listed in
   INDEX.md as "not briefed: no call sheet yet" and goes on Blocked / flagged.
 - Check: `python3 -I scripts/brief_facts.py --sheet <each sheet> --check runs/<today>/briefs` and `scripts/check_run.py`.
 - How the builder funds today (lenders, from Elementix) is the call sheet's row: outreach intel only (CLAUDE.md ground rule 3 b).

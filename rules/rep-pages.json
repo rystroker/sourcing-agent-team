@@ -1,7 +1,17 @@
 {
-  "_doc": "The published pages each rep works from, and the file the morning run rebuilds for each. The run republishes every page here after the rebuild (Ryan, 2026-12-02: \"make the run republish the rep pages\"). One home for these links; add a page here, not in the skill.",
+  "_doc": "The published pages each rep works from, and the file the morning run rebuilds for each. The run republishes every page here after the rebuild (Ryan, 2026-12-02: \"make the run republish the rep pages\"). One home for these links; add a page here, not in the skill. `<today>` is the run date; the files are the dated copies the morning rebuild writes.",
   "pages": [
-    {"rep": "Ben Conte", "page": "Ben's call sheet", "url": "https://claude.ai/artifact/4Rvzwa6wTPMvf29goBZKDb", "file": "runs/2026-11-30/launch/ben.html"},
-    {"rep": "Mike Lipman", "page": "Mike's call sheet", "url": "https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi", "file": "runs/2026-11-30/launch/mike.html"}
+    {
+      "rep": "Ben Conte",
+      "page": "Ben's call sheet",
+      "url": "https://claude.ai/artifact/4Rvzwa6wTPMvf29goBZKDb",
+      "file": "runs/<today>/call-sheets/ben.html"
+    },
+    {
+      "rep": "Mike Lipman",
+      "page": "Mike's call sheet",
+      "url": "https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi",
+      "file": "runs/<today>/call-sheets/mike.html"
+    }
   ]
 }
