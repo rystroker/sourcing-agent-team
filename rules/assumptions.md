@@ -8,7 +8,7 @@ A change is a new dated line in the History at the bottom; the table shows what 
 | # | Assumption | Value in force | Type | Source | Set | Revisit |
 |---|---|---|---|---|---|---|
 | A1 | Rough size | 15 active builders per rep, rolling (refill next morning) | Ryan | ryan-principles 2026-11-28 | 2026-11-28 | each rep's growth check |
-| A2 | Rough growth | +5 slots when, over the rep's last 15 business days, every call logged and 90%+ plays on time; never shrinks except by Ryan; ceiling ~115 | Strategist (delegated) | rules/prioritization.json hand_growth | 2026-11-28 | after first 2 checks |
+| A2 | Rough growth | None: the Rough stays at 15. Calls logged and plays on time are shown as hygiene and earn no slots | Ryan | ryan-principles 2026-12-01; rules/prioritization.json daily_cap.growth_retired | 2026-12-01 | when Ryan reviews pull-through |
 | A3 | The Loop | 6 touches in 15 business days, 3+ logged calls, 2-3 days apart; reply window days 15-20 | Ryan | CLAUDE.md Cadence | 2026-11-28 | 4 weeks of logged loops |
 | A4 | Split test | Loop / Control alternating at entry; ends ~460 builders; no read before 120 per arm | Ryan | dashboard B2 | 2026-11-28 | 120 per arm |
 | A5 | Gate | Only builders with a project worth calling about on record are dealt, warm or cold | Ryan | CLAUDE.md Warm builders first | 2026-11-28 | n/a |
@@ -35,3 +35,4 @@ A change is a new dated line in the History at the bottom; the table shows what 
 ## History
 - 2026-11-28: register created with A1-A21. Earlier changes of the same values are in rules/CHANGELOG.md and ryan-principles.md.
 - 2026-11-28: A22 added; relationship weight 0.10 -> 0 (Ryan: "Remove the 10% weight for the urgency score").
+- 2026-12-01: A2 changed. Rough growth of +5 for logging retired (Ryan: "1", retire it: the Rough is 15, full stop). The daily cap on new builders was retired the same day (rules v2026-12-01.1).

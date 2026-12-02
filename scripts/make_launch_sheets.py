@@ -1,0 +1,987 @@
+#!/usr/bin/env python3 -I
+"""Launch call sheets, one page per rep, for Monday 2026-11-30 (Ryan, 2026-11-29: "I want the reps to have lists
+ready for tomorrow AM to start calling ... enough info to feel confident in reaching out").
+
+Reads the call sheets already built from HubSpot and Keenan's sheet (runs/2026-11-28/rep-dashboard/*-callsheet*.json)
+and, if present, plain funding lines (runs/2026-11-30/launch/fund-lines.json). Leaves out rows whose builder is in
+doubt (rules/prioritization.json builder_unverified, plus LEAVE_OUT below). Writes runs/2026-11-30/launch/<rep>.html
+in the Day Sheet layout (list left, builder file right). Stdlib only.
+
+    python3 -I scripts/make_launch_sheets.py
+"""
+import glob, html, json, os, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "runs", "2026-11-28", "rep-dashboard")
+OUT = os.path.join(ROOT, "runs", "2026-11-30", "launch")
+PORTAL = "20687613"
+REPS = [("ben", "Ben Conte", "ben-callsheet-v2.json"), ("mike", "Mike Lipman", "mike-callsheet.json")]
+EXTRA = "extra-rows.json"  # builders with a timely project not yet on either sheet (runs/2026-11-30/launch/)
+
+# Builder in doubt (Ryan 2026-11-29, "c"): never in front of a rep.
+LEAVE_OUT = {
+    "Clarity Homes": "who the builder is is unresolved: the plan matched Value Builders by name, a separate Clarity Homes exists, and the county record names Anglia Homes",
+    "PresPro Homes & Neighborhoods": "no project worth calling about on record: Poplar Cove sold homes 2016 to 2019 (deed records), Aberdeen at Wilson Farms has sales on 7 of 10 lots, the other two plats are undated",
+    # Ryan 2026-11-30: "we are not making relationship calls - we are only prioritizing prospects who are timely"
+    "Grand living Homes": "not timely: sales on record for 13 of 16 lots, little left to finance",
+    "McKinley Homes": "not timely on record: plat undated, land bought Dec 2022, no permit or sale since",
+    "First America Homes": "the company is marked Disqualified in HubSpot, with five senior contacts Disqualified",
+    "Peachtree Residential": "a Georgia builder on a Gaston NC plat with no filing date; the only reply on record is automatic",
+}
+# Facts the call sheet must not overstate (builder role-play review, 2026-11-29).
+OVERRIDE_NOTE = {
+    "Newmark Homes": "No real reply from Newmark is on record. Treat this as a first conversation.",
+    "Northway Homes": "The open Center Creek deal (69 units) is on HOLD with no reason on record: ask Ryan for the reason before calling. The last financing exchange is the May 2026 loan tape and line terms.",
+    "JSJ Builders": "Your 2026-09-17 call is not logged: add what you remember in HubSpot first. The 2025 need (takedowns, bank covenants) is the last stated need on record.",
+    "Riverway Homes": "He asked for terms on 2026-11-23. You offered a call Tue 12/1 or Wed 12/2. Have the deal structure ready.",
+    "Hopper Communities": "He asked for pricing in Aug 2025 and never got an answer. The pricing is not on record: get it from Gavin before you call, or tell him you owe him an answer.",
+}
+
+# UX Lead gate, 2026-11-29: an automatic reply is not a relationship
+OVERRIDE_BUCKET = {"Newmark Homes": "Rough"}
+
+# Ryan 2026-11-30: no builder engagement in 9 months -> owner blank (Ron applies); warm means engaged inside 9 months
+ENGAGED_SINCE = "2026-02-28"
+# Ryan 2026-11-30: "Keep Baker with the current owner. Caruso make blank."
+OWNER_KEEP, OWNER_BLANK = {"Baker Residential"}, {"Caruso Homes"}
+
+OVERRIDE_HEADS = {
+    "Caruso Homes": "Mike made the latest touch (a build-to-rent thread). Check with him before you call.",
+}
+
+TYPE_PLAIN = {"subdivided": "Plat recorded", "plat recorded": "Plat recorded", "plan filed": "Plan filed"}
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def nice(name):
+    name = name.strip().rstrip(",").strip()
+    return name.title() if name.isupper() else name
+
+
+def plain_stage(s):
+    s = (s or "").strip()
+    return {"Lots planned or platted, no homes started": "no homes started", "Building homes": "homes started"}.get(s, s.lower())
+
+
+def projects(x):
+    lead, others = None, []
+    for seg in (x.get("project_set") or "").split(" | "):
+        p = [t.strip() for t in seg.split("·")]
+        if not p or not p[0]:
+            continue
+        is_lead = "(lead)" in seg
+        p = [re.sub(r"\s*\(lead\)$", "", t) for t in p]
+        name, rest = p[0], p[1:]
+        out = []
+        for t in rest:
+            if t in ("Lots planned or platted, no homes started", "Building homes"):
+                out.append(plain_stage(t))
+            elif re.fullmatch(r"\d+d", t):
+                out.append(f"filed about {round(int(t[:-1]) / 30.4)} months ago" if int(t[:-1]) >= 60 else "filed in the last two months")
+            elif t == "undated":
+                out.append("filing date not on record")
+            else:
+                out.append(t)
+        row = {"name": name, "detail": ", ".join(out)}
+        if is_lead and lead is None:
+            lead = row
+        else:
+            others.append(row)
+    return lead, others
+
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+NO_PERMIT_DATA = {"Williamson", "Franklin", "Iredell"}  # research/permits/permits-vs-sold.md: permit counts missing
+
+
+def mon(d):
+    d = (d or "").strip()
+    return f"{MONTHS[int(d[5:7]) - 1]} {d[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) else ""
+
+
+# Ryan 2026-11-30 ("a"): the five undated plats, corrected from deed records (runs/2026-11-30/launch/plat-dates.json).
+# A deed date is when the builder bought the land, never a plat date.
+HEADLINE_FIX = {
+    "PresPro Homes & Neighborhoods": ("Poplar Cove, Concord: homes sold there 2016 to 2019. It looks built out.",
+                                      "No current project confirmed. Ask what they are platting next.", "what's next and how they'll fund it"),
+    "Brookline Homes": ("39 platted lots at Terraces at Cramerton Mills, Cramerton. Plat recorded by Mar 2025.",
+                        "Building permits identified on 11 of 39 lots; no home sales on record.", "construction financing for the rest"),
+    "RiverWILD": ("34 platted lots in Pine Level, near Selma. Land bought Apr 2025.",
+                  "Homes are already selling there (first sales spring 2026).", "construction financing for the remaining lots"),
+    "Baker Residential": ("25 platted lots in Apex. Land bought Jun 2024.",
+                          "Homes selling there since Aug 2026.", "construction financing for the remaining lots"),
+    "McKinley Homes": ("67 platted lots in Garner (Wake County). Land bought Dec 2022.",
+                       "No building permits or home sales identified yet.", "construction financing"),
+}
+PROJECT_FIX = {"Brookline Homes": "Terraces At Cramerton Mills"}
+FIX_PROJECT = {"PresPro Homes & Neighborhoods": "Poplar Cove", "Brookline Homes": "Aberfoyle Village", "RiverWILD": "Longleaf Village",
+               "Baker Residential": "Parc At Bradley Farm", "McKinley Homes": "Wilmington Courtyard"}
+
+
+def fix_applies(x):
+    return (x.get("project") or "").strip() == FIX_PROJECT.get(x["builder"])
+
+
+def headline(x, area):
+    """Ryan, 2026-11-29: the one sentence that is everything for the rep. Says only what the record proves.
+    On a Building-homes row the sheet's date is the first permit or sale, not the plat date (reference/keenan-sheet.md)."""
+    if x["builder"] in HEADLINE_FIX and fix_applies(x):
+        return HEADLINE_FIX[x["builder"]]
+    lots, where = x.get("lots"), (area.get("area") or (x.get("market") or "").split("/")[-1].strip())
+    norm = lambda t: re.sub(r"[^a-z]", "", t.lower().replace("the ", ""))
+    parts = [p.strip() for p in where.split(",")]
+    if len(parts) > 1 and norm(parts[0]) and (norm(parts[0]) in norm(x.get("project") or "") or norm(x.get("project") or "") in norm(parts[0])):
+        where = ", ".join(parts[1:])
+    if where.startswith("near downtown "):
+        where = where[len("near downtown "):]
+    where = {"The Bluffs At Wesley Chapel": "Wesley Chapel"}.get(x.get("project"), where)
+    d = mon(x.get("filed"))
+    if (x.get("type") or "").strip() == "plan filed":
+        sub = (area.get("substage") or "").strip()
+        l2, ask = {"Plans in review": ("Plans in review; no approval on record.", "an AD&C loan (land, development and construction in one)"),
+                   "Site work permitted": ("Site work is permitted, so the plan is approved (from the site-work permit).", "construction financing for the homes, and how the site work is funded"),
+                   "Bonding / platting lots": ("Plan approved (county record shows bonding). Not platted yet.", "construction financing for the homes"),
+                   }.get(sub, ("Plan step not on record.", "an AD&C loan (land, development and construction in one)"))
+        return (f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown"), l2, ask)
+    def num(v):
+        try:
+            return int(float(str(v).strip()))
+        except (TypeError, ValueError):
+            return None
+    hp, hs = num(area.get("homes_permitted")), num(area.get("homes_sold"))
+    no_data = area.get("county") in NO_PERMIT_DATA
+    if (x.get("stage") or "").strip() == "Building homes":
+        l1 = f"{lots} platted lots in {where}. " + (f"Plat recorded by {d}." if d else "Building has started.")
+        bits = []
+        if no_data:
+            bits.append("Building permits are not on record for this county")
+        elif hp:
+            bits.append(f"Building permits identified on {hp} of {lots} lots")
+        else:
+            bits.append("No building permits identified")
+        bits.append(f"sales on record for {hs} of {lots} lots" if hs else "no home sales on record")
+        l2 = bits[0] + "; " + bits[1] + "."
+        return l1, l2, "construction financing for the rest"
+    l1 = f"{lots} platted lots in {where}, " + (f"plat recorded {d}" if d else "plat date unknown")
+    try:
+        old = (TODAY - _dt.date.fromisoformat((x.get("filed") or "").strip())).days > 5 * 365
+    except ValueError:
+        old = False
+    l2 = "Building permits are not on record for this county." if no_data else ("Permit history not checked." if old else "No identified building permits yet.")
+    return l1, l2, "construction financing"
+
+
+# ---- The time chart (Ryan approved the three versions 2026-11-30: "these are good - build all 3 versions") ----
+# Medians, Charlotte area, shown as "typical": plat to first permit 120 days (39 builder-platted projects of 10 to 70
+# lots); plan filed to approval 143 days (no n on record). The 90-day lead is Ryan's assumption ("assuming 90 days
+# prior to that is when they start having conversations with capital"). Never the 3-weeks-before-permit figure: that is
+# established neighbourhoods only (research/FINDINGS.md L1, corrected 2026-11-30).
+import datetime as _dt
+TODAY = _dt.date(2026, 11, 30)
+# --date YYYY-MM-DD (Ryan 2026-12-02: "update the allocation board ... given he's added 516 dates"): rebuild the board from
+# that day's sheet snapshot, candidates and window ranking, charted at that date, into runs/<date>/launch/. The 11-30
+# launch files (areas, fund lines, HubSpot contacts, extra rows) stay the inputs. Without --date: the 2026-11-30 build.
+import sys as _sys_ml
+RUN = _sys_ml.argv[_sys_ml.argv.index("--date") + 1] if "--date" in _sys_ml.argv else "2026-11-30"
+if RUN != "2026-11-30":
+    TODAY = _dt.date.fromisoformat(RUN)
+BOARD_OUT = OUT if RUN == "2026-11-30" else os.path.join(ROOT, "runs", RUN, "launch")
+import importlib.util as _ilu_f
+_sf_ = _ilu_f.spec_from_file_location("facts", os.path.join(os.path.dirname(os.path.abspath(__file__)), "facts.py"))
+_F = _ilu_f.module_from_spec(_sf_); _sf_.loader.exec_module(_F)
+PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD = _F.PLAT_TO_PERMIT, _F.PLAN_TO_APPROVAL, _F.LEAD   # rules/prioritization.json call_window
+CHART_FIX = {  # lead project changed from the sheet row (deed findings)
+    "Brookline Homes": {"stage": "Building homes", "filed": "2025-03-28", "lots": "39", "hp": 11, "hs": 0},
+    "RiverWILD": None, "PresPro Homes & Neighborhoods": None, "Baker Residential": None, "McKinley Homes": None,
+}
+
+
+def _d(v):
+    try:
+        return _dt.date.fromisoformat((v or "").strip())
+    except ValueError:
+        return None
+
+
+def _fmt(d, year=False):
+    return f"{MONTHS[d.month - 1]} {d.day}" + (f", {d.year}" if year or d.year != TODAY.year else "")
+
+
+def _span(n):
+    return f"{n} days" if n < 60 else f"about {round(n / 30.4)} months" if n < 731 else f"about {round(n / 365.25)} years"
+
+
+def _bar(start, end, zones, today_lbl="TODAY", mark=None):
+    """zones: [(from_date, to_date, kind, long_label, short_label)], kind in not/win/past/arrow. Returns the SVG."""
+    W0, W1 = 20, 700
+    total = (end - start).days or 1
+    X = lambda d: W0 + (W1 - W0) * (d - start).days / total
+    out = ['<svg viewBox="0 0 720 134" width="100%" role="img" aria-hidden="true" class="tc">',
+           '<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+           '<line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--line)" stroke-width="3"/></pattern></defs>']
+    for a, b, kind, long_, short in zones:
+        x0, x1 = X(a), X(b)
+        w = x1 - x0
+        if w <= 0:
+            continue
+        if kind == "not":
+            out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" style="fill:var(--bg);stroke:var(--line)" stroke-width="1.5"/>')
+            tcol, bold = "var(--muted)", "500"
+        elif kind == "win":
+            out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" style="fill:var(--accent)"/>')
+            tcol, bold = "var(--panel)", "700"
+        elif kind == "arrow":
+            out.append(f'<polygon points="{x0:.0f},44 {x1 - 20:.0f},44 {x1:.0f},64 {x1 - 20:.0f},84 {x0:.0f},84" style="fill:var(--accent)"/>')
+            tcol, bold = "var(--panel)", "700"
+        else:
+            out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" fill="url(#hz)" style="stroke:var(--line)" stroke-width="1.5"/>')
+            tcol, bold = "var(--fg)", "500"
+        lbl = long_ if w >= len(long_) * 7.6 + 16 else (short if w >= len(short) * 7.6 + 12 else "")
+        if lbl:
+            if kind == "past":
+                out.append(f'<rect x="{x0 + w / 2 - len(lbl) * 3.6 - 8:.0f}" y="54" width="{len(lbl) * 7.2 + 16:.0f}" height="20" rx="3" style="fill:var(--panel)"/>')
+            out.append(f'<text x="{x0 + w / 2:.0f}" y="69" font-size="13" font-weight="{bold}" text-anchor="middle" style="fill:{tcol}">{esc(lbl)}</text>')
+    # Ryan 2026-12-02: TODAY and the filing record lines are orange (--warm) and 2x thick
+    # month ticks: at most 9
+    months, m = [], _dt.date(start.year, start.month, 1)
+    while m <= end:
+        if m >= start:
+            months.append(m)
+        m = _dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
+    step = max(1, -(-len(months) // 9))
+    for i, m in enumerate(months[::step]):
+        lab = MONTHS[m.month - 1] + (f" '{str(m.year)[2:]}" if (i == 0 or m.month <= step) and total > 300 else "")
+        out.append(f'<line x1="{X(m):.0f}" y1="86" x2="{X(m):.0f}" y2="92" style="stroke:var(--muted)" stroke-width="1.5"/>'
+                   f'<text x="{X(m):.0f}" y="106" font-size="11.5" text-anchor="middle" style="fill:var(--muted)">{lab}</text>')
+    t = X(TODAY)
+    out.append(f'<polygon points="{t - 8:.0f},28 {t + 8:.0f},28 {t:.0f},42" style="fill:var(--warm)"/>'
+               f'<line x1="{t:.0f}" y1="42" x2="{t:.0f}" y2="86" style="stroke:var(--warm)" stroke-width="5"/>'
+               f'<text x="{min(max(t, 70), 650):.0f}" y="20" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--fg)">{today_lbl} · {_fmt(TODAY)}</text>')
+    if mark:  # Ryan 2026-11-30: show where the filing record we reference falls on the timeline
+        md, ml = mark
+        x = X(md)
+        anchor = "start" if x < 120 else ("end" if x > 600 else "middle")
+        out.append(f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="112" style="stroke:var(--warm)" stroke-width="4" stroke-dasharray="8 6"/>'
+                   f'<rect x="{x - 5:.0f}" y="111" width="10" height="10" transform="rotate(45 {x:.0f} 116)" style="fill:var(--warm)"/>'
+                   f'<text x="{x + (9 if anchor == "start" else -9 if anchor == "end" else 0):.0f}" y="130" font-size="12.5" font-weight="700" text-anchor="{anchor}" style="fill:var(--fg)">{esc(ml)}</text>')
+    return "".join(out) + "</svg>"
+
+
+def time_chart(x, area):
+    """Returns the chart HTML for one builder, or a one-line note when no exact date is on record."""
+    b = x["builder"]
+    fix = CHART_FIX.get(b, {}) if fix_applies(x) else {}
+    if fix is None:
+        return '<p class="tcnote">No exact plat or permit date on record, so there is no time chart for this builder.</p>'
+    stage = fix.get("stage") or (x.get("stage") or "").strip()
+    d = _d(fix.get("filed") or x.get("filed"))
+    lots = int(float(fix.get("lots") or x.get("lots") or 0))
+    def num(v):
+        try:
+            return int(float(str(v).strip()))
+        except (TypeError, ValueError):
+            return None  # blank or "not on record"
+    hp = fix["hp"] if "hp" in fix else num(area.get("homes_permitted"))
+    hs = fix["hs"] if "hs" in fix else num(area.get("homes_sold"))
+    no_data = area.get("county") in NO_PERMIT_DATA and "hp" not in fix
+    if not d:
+        return '<p class="tcnote">No exact plat or permit date on record, so there is no time chart for this builder.</p>'
+    plan = (x.get("type") or "").strip() == "plan filed"
+    pill = lambda text, on: f'<div class="tcpill{" on" if on else ""}">{esc(text)}</div>'
+    if stage == "Building homes" and not plan:
+        started = max(hp or 0, hs or 0)
+        use_sales = no_data or not hp
+        n_done = (hs or 0) if use_sales else hp
+        what = "with a sale on record" if use_sales else "permitted"
+        left = lots - n_done
+        open_ = started * 2 < lots
+        start = d - _dt.timedelta(days=72)
+        end = max(d + _dt.timedelta(days=201), TODAY + _dt.timedelta(days=60))
+        first = "First building permit" if (hp and not hs) else "First permit or sale"
+        svg = _bar(start, end, mark=(d, f"{first} {_fmt(d)} (county record)"), zones=[(start, d, "not", "Before the first permit", "Before"),
+                                (d, end, "arrow", f"Call window · open since {_fmt(d)} · stays open, lot by lot", f"Call window · open since {_fmt(d)}") if open_
+                                else (d, end, "past", f"Building since {_fmt(d)} · over half the lots started", "Over half the lots started")])
+        meter = (f'<div class="tcmeter"><div class="tcm"><div style="width:{max(1.5, 100 * n_done / lots):.1f}%"></div></div>'
+                 f'<div>{n_done} of {lots} lots {what}</div></div>')
+        return (pill((f"In the window · sales on record for {n_done} of {lots} lots" + ("; permits not on record" if no_data else "") if use_sales
+                      else f"In the window · no permit identified on {left} of {lots} lots") if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) + svg + meter +
+                (f'<p class="tccap"><b>Why now:</b> building has started, and financing typically arrives lot by lot, with each permit.</p>' if open_ else
+                 f'<p class="tccap"><b>Probably too late:</b> over half the lots already have a permit or sale, so most of the financing has likely happened.</p>') +
+                f'<p class="tcnote">{first}: {_fmt(d, True)}. The window stays open until about half the lots have a permit or sale. The exact plat date is not on record.'
+                + (" Building permits are not on record for this county." if no_data else "") + '</p>')
+    lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
+    close = d + _dt.timedelta(days=lead_days)
+    opens = close - _dt.timedelta(days=LEAD)
+    end = max(d + _dt.timedelta(days=243), TODAY + _dt.timedelta(days=45))
+    if TODAY < opens:
+        p = pill(f"Opens in {_span((opens - TODAY).days)}", False)
+    elif TODAY <= close:
+        p = pill(f"In the window · {(close - TODAY).days} days left", True)
+    else:
+        p = pill("In the window · " + ("permits not on record for this county" if no_data else "no permit identified yet"), True) if (TODAY - d).days <= 365 else pill(f"{_span((TODAY - close).days).capitalize()} past the window", False)
+    win = f"Call window · {_fmt(opens)} to {_fmt(close)}"
+    sub = (area.get("substage") or "").strip()
+    if plan and sub in ("Site work permitted", "Bonding / platting lots"):
+        bstart = d - _dt.timedelta(days=20)
+        bend = max(TODAY + _dt.timedelta(days=150), d + _dt.timedelta(days=240))
+        bsvg = _bar(bstart, bend, mark=(d, f"Plan filed {_fmt(d)} (county record)"),
+                    zones=[(bstart, d, "not", "Before", "Before"), (d, TODAY - _dt.timedelta(days=1), "not", "Plan approved (date not on record)", "Approved"),
+                           (TODAY - _dt.timedelta(days=1), bend, "arrow", "Window open now (approval date not on record)", "Open now")])
+        return (pill("In the window · construction loan next", True) + bsvg +
+                '<p class="tccap"><b>Why now:</b> after the plat, construction financing typically arrives with the first permits.</p>'
+                f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding"}, so the plan is approved; '
+                'an AD&amp;C loan typically closes at approval. '
+                + ("Plat not recorded on the sheet (30 Nov); status not confirmed.</p>" if (TODAY - d).days > 365
+                   else "The approval date is not on record, so the window shows as open now. Plat not recorded on the sheet (30 Nov); status not confirmed.</p>" if (TODAY - d).days > 180
+                   else "The approval date is not on record, so the window shows as open now.</p>"))
+    if plan:
+        if TODAY > close:
+            p = pill(f"In the window · plan filed {_fmt(d)}", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
+        pad = d - _dt.timedelta(days=25)
+        svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical approval date", "Past")],
+                   mark=(d, f"Plan filed {_fmt(d)} (county record)"))
+        return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval and is negotiated before it.</p>'
+                f'<p class="tcnote">Plan filed {_fmt(d, True)}. Typical approval: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before typical approval. Time from approval to plat is not measured.</p>')
+    pad = d - _dt.timedelta(days=25)
+    svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical first permit", "Past")],
+               mark=(d, f"Plat recorded {_fmt(d)} (county record)"))
+    late = " This plat is past 18 months, and almost no plat starts building after that." if (TODAY - d).days > 548 else " Almost no plat starts building after 18 months."
+    return (p + svg + f'<p class="tccap"><b>Why now:</b> construction financing typically arrives with the first permits.'
+            + (" Building permits are not on record for this county." if no_data else "") + '</p>'
+            f'<p class="tcnote">Plat recorded {_fmt(d, True)}. Typical first permit: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before the typical first permit.{late}</p>')
+
+
+
+
+def last_spoke(x):
+    r = x.get("last_reply")
+    if not isinstance(r, dict) or not r.get("date"):
+        return None
+    who = r.get("from") or {}
+    who_s = ", ".join(v for v in (who.get("name"), who.get("title")) if v) if isinstance(who, dict) else str(who)
+    g = r.get("gist", "")
+    if r.get("auto_reply"):
+        g = "Automatic reply only. Treat this builder as new."
+    return {"date": r["date"], "kind": r.get("type", ""), "who": who_s, "gist": g}
+
+
+def last_attempt(x):
+    n = x.get("last_note")
+    if not isinstance(n, dict) or not n.get("date"):
+        return None
+    if "integration" in (n.get("logged_by") or "").lower() or (n.get("gist") or "").startswith("Research note"):
+        return None  # a research note is not an attempt
+    return {"date": n["date"], "kind": n.get("type", ""), "who": n.get("logged_by", ""), "gist": n.get("gist", "")}
+
+
+def must_get(x):
+    names = {"project_and_location": "street address", "lots_or_units": "how many lots this loan covers",
+             "site_stage": "where the project stands today", "loan_type_and_structure": "the loan they need (construction or AD&C)",
+             "loan_amount": "loan amount", "timing": "when they need the money", "current_lender": "who funds them today",
+             "decision_maker": "who decides on financing", "borrower_entity": "the borrowing entity"}
+    out = []
+    for k, v in (x.get("submission_facts") or {}).items():
+        if isinstance(v, dict) and v.get("status") != "have":
+            out.append(names.get(k, k.replace("_", " ")))
+    return out
+
+
+def build(rep_key, rep_name, fname, fund, unverified, areas, rows=None):
+    rows = rows if rows is not None else json.load(open(os.path.join(SRC, fname), encoding="utf-8"))
+    cards, left = [], []
+    for x in rows:
+        b = x["builder"]
+        if b in LEAVE_OUT or x.get("key") in unverified:
+            left.append((b, LEAVE_OUT.get(b, "builder unverified")))
+            continue
+        lead, others = projects(x)
+        h1, h2, ask = headline(x, areas.get(x.get("key")) or {})
+        f = dict(fund.get(x.get("key")) or {})
+        fl = (x.get("financing_line") or "")
+        if ("loan screen not run" in fl or "not screened" in fl) and f.get("fund"):
+            # never screened (Wake County or no stage date): "not on record" would overstate it
+            f["fund"] = re.sub(r"^No loan on record[^.;]*[;.]\s*", "Loans not checked for this project. ", f["fund"]).replace("project. ask", "project. Ask")
+        contacts = [{"name": c.get("name", ""), "title": c.get("title") or "title not on record",
+                     "phone": c.get("phone") or "", "email": c.get("email") or ""}
+                    for c in (x.get("contacts") or []) if (c.get("phone") or (rep_key == "pool" and c.get("email")))
+                    and not any("Disqualified" in fl for fl in (c.get("flags") or []))]
+        spoke = last_spoke(x)
+        note = OVERRIDE_NOTE.get(b) or ((x.get("last_reply") or {}).get("note_for_call") if isinstance(x.get("last_reply"), dict) else "")
+        note = re.sub(r"\s*\((?:HubSpot |emails? |meeting )[^)]*\)", "", note or "")
+        note = re.sub(r"HubSpot (?:note|email|meeting|call|deal|contact) \d+\s*", "", note).strip()
+        def you(t, first=rep_name.split()[0]):
+            if first not in ("Ben", "Mike"):
+                return t or ""  # the shared pool keeps names as written
+            full = {"Ben": r"\bBen Conte\b", "Mike": r"\bMike Lipman\b|\bMichael Lipman\b"}[first]
+            t = re.sub(full, first, t or "")
+            t = re.sub(rf"^{first}\b(?! Stout)", "You", t)
+            t = re.sub(rf"\b{first}\b(?! Stout)", "you", t)
+            return re.sub(r"\b([Yy])ou's\b", r"\1our", t)
+        if spoke:
+            spoke["gist"] = you(spoke["gist"])
+        att = last_attempt(x)
+        if att:
+            att["gist"], att["who"] = you(att["gist"]), you(att["who"])
+        note = re.sub(r"\byou's\b", "your", you(note))
+        note = re.sub(r"(^|[.!?]\s+)(you)", lambda m: m.group(1) + m.group(2).capitalize(), note)
+        keeps = b in OWNER_KEEP or (b not in OWNER_BLANK and bool(spoke and spoke["date"] >= ENGAGED_SINCE))
+        cards.append({
+            "bucket": "Warm" if keeps else "Rough", "sheet_builder": x.get("_orig", b), "sheet_project": x.get("project"), "key": x.get("key"),
+            "owner_blank": not keeps, "hubspot_company_id": x.get("hubspot_company_id"),
+            "current_owner": x.get("current_owner"), "score": float(x.get("priority_score") or 0), "last_engaged": (spoke or {}).get("date", ""),
+            "builder": b if not b.isupper() else (x.get("hubspot_company_name") if not (x.get("hubspot_company_name") or "X").isupper() else b.title()).rstrip(", "), "project": PROJECT_FIX.get(b, x.get("project")), "market": x.get("market"),
+            "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, areas.get(x.get("key")) or {}), "others": others[:4], "more": max(0, len(others) - 4),
+            "contacts": contacts, "spoke": spoke, "attempt": att, "note": note,
+            "fund": f.get("fund") or "Not on record. Ask how they fund it.", "heads": " ".join(t for t in (("Condo in the name: confirm single-family before you pitch." if "condo" in (x.get("project") or "").lower() else ""),
+                                          OVERRIDE_HEADS.get(b, f.get("heads_up") or "")) if t),
+            "must": must_get(x), "hs": f"https://app.hubspot.com/contacts/{PORTAL}/company/{x.get('hubspot_company_id')}" if x.get("hubspot_company_id") else "",
+        })
+    cards.sort(key=lambda c: c["bucket"] != "Warm")  # stable: Warm first, ranking order kept inside each band
+    page = TEMPLATE.replace("__REP__", esc(rep_name)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
+    os.makedirs(BOARD_OUT, exist_ok=True)
+    if rep_key == "pool":
+        return cards, left
+    with open(os.path.join(BOARD_OUT, f"{rep_key}.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+    import csv as _csv
+    with open(os.path.join(BOARD_OUT, f"owner-blank-{rep_key}.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = _csv.writer(fh); w.writerow(["builder", "hubspot_company_id", "current_owner", "change", "why"])
+        for c in cards:
+            if c["owner_blank"] and c["hubspot_company_id"] and (c["current_owner"] or "").lower() not in ("", "no owner", "none"):
+                w.writerow([c["builder"], c["hubspot_company_id"], c["current_owner"], "set company owner to blank",
+                            "Ryan 2026-11-30: make blank" if c["builder"] in OWNER_BLANK else (("last builder engagement " + c["last_engaged"] + ", over 9 months ago") if c["last_engaged"] else "no builder engagement on record")])
+    return cards, left
+
+
+TEMPLATE = r"""<title>__REP__'s Call Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Day Sheet: the week's list on the left, the selected builder's file on the right */
+:root{--bg:#f6f7f5;--panel:#ffffff;--fg:#1c2421;--muted:#5d6a64;--line:#dfe4e0;--accent:#1f6f54;--accent-soft:#e3f0ea;--warm:#9a5b13;--warm-soft:#f7ecdd;
+--f-body:Inter,system-ui,-apple-system,Segoe UI,sans-serif;--f-head:"Space Grotesk",Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--panel:#1a211e;--fg:#e6ece9;--muted:#9aa8a1;--line:#2c3632;--accent:#5cc49b;--accent-soft:#1f3b30;--warm:#e0a45c;--warm-soft:#3a2c1b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121715;--panel:#1a211e;--fg:#e6ece9;--muted:#9aa8a1;--line:#2c3632;--accent:#5cc49b;--accent-soft:#1f3b30;--warm:#e0a45c;--warm-soft:#3a2c1b;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0}
+h1{font-size:22px}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:12px}
+.top p{margin:0;color:var(--muted)}
+.goal{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
+.goal h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.goal ol,.goal ul{margin:0;padding-left:18px}
+.ws{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:sticky;top:8px;max-height:calc(100vh - 24px);overflow-y:auto}
+@media (max-width:760px){.list{position:static;max-height:none}}
+.band{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--line)}
+.band.Warm{color:var(--warm);background:var(--warm-soft)}.band.Rough{color:var(--accent);background:var(--accent-soft)}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;color:var(--fg);font:inherit;cursor:pointer}
+.item:hover{background:var(--bg)}.item[aria-current="true"]{background:var(--accent-soft)}
+.item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.item .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.item b{display:block;font-weight:600;overflow-wrap:anywhere}.item span{color:var(--muted);font-size:13px}
+.item.done b{text-decoration:line-through;color:var(--muted)}
+.file{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
+.hl{background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin:0 0 6px;font:600 17px/1.4 var(--f-head)}
+.hl small{display:block;font:500 13px var(--f-body);margin-top:6px}
+.file h2{font-size:20px}.sub{color:var(--muted);margin:2px 0 12px}
+.row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid var(--line)}
+@media (max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.row>div:first-child{font-weight:600;color:var(--muted);font-size:13px}
+.ppl{display:grid;gap:6px}.ppl div{display:flex;flex-wrap:wrap;gap:4px 12px}
+.ph{font-variant-numeric:tabular-nums;font-weight:600;user-select:all}
+.heads{background:var(--warm-soft);color:var(--fg);border-radius:6px;padding:8px 10px;margin:4px 0 8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{font:600 13px var(--f-body);padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--panel);text-decoration:none;cursor:pointer}
+.btn.ghost{background:none;color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+small{color:var(--muted)}
+</style>
+<div class="top"><h1>__REP__ · this week's calls</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next year. <b>After:</b> log the call and one outcome word.</p></div>
+<div class="ws"><nav class="list" id="list" aria-label="Builders"></nav><article class="file" id="file" aria-live="polite"></article></div>
+<script>
+const D=__DATA__;
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem("done")||"{}")}catch(_){}
+let cur=0;
+function list(){let h="",b="";D.forEach((r,i)=>{if(r.bucket!==b){b=r.bucket;h+=`<div class="band ${b}">${b==="Warm"?"Warm · we’ve been in touch":"The Rough · find your diamonds"}</div>`}
+h+=`<button class="item${done[i]?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}</b><span>${e(r.project)} · ${e(r.market)}</span></span></button>`});
+document.getElementById("list").innerHTML=h}
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mon=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
+let more=false;
+function file(){const r=D[cur];const c=r.contacts;
+const call=c.length?`<b>${e(c[0].name)}</b>, ${e(c[0].title)} · <span class="ph">${e(c[0].phone)}</span>${c[1]?`<br><small>Backup: ${e(c[1].name)} · <span class="ph">${e(c[1].phone)}</span></small>`:""}`:"No phone on record.";
+const last=(r.spoke?`${e(mon(r.spoke.date))}: ${e(r.spoke.gist)}`:"No conversation on record: treat as new.")+`<br><small>${r.attempt?`Our last attempt: ${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}.`:"No attempt on record."}</small>`;
+const know=[r.heads,r.note].filter(Boolean).join(" ");
+const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
+document.getElementById("file").innerHTML=`<h2>${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}</div>
+<div class="hl"><div>${e(r.h1)}</div><div>${e(r.h2)}</div><small>Ask about: ${e(r.ask)}</small></div>
+<div class="row"><div>Call</div><div>${call}</div></div>
+<div class="row"><div>Last time</div><div>${last}</div></div>
+${know?`<div class="row"><div>Know this</div><div>${e(know)}</div></div>`:""}
+<div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<div class="acts">${r.hs?`<a class="btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="btn ghost" id="mark">${done[cur]?"Undo called":"Mark called"}</button><button class="btn ghost" id="more" aria-expanded="${more}">${more?"Less":"More"}</button></div>
+<div id="morebox" ${more?"":"hidden"}>
+<div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="row"><div>Other contacts</div><div>${c.slice(2).map(k=>`<div>${e(k.name)}, ${e(k.title)} · <span class="ph">${e(k.phone)}</span></div>`).join("")||"None with a phone."}</div></div>
+<div class="row"><div>To submit, still get</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}</div></div>
+<p><small>Facts come from county records (30 Nov), HubSpot and recorded loans. If one is wrong, the builder knows best: note what they said.</small></p></div>`;
+document.getElementById("mark").onclick=()=>{done[cur]=!done[cur];try{localStorage.setItem("done",JSON.stringify(done))}catch(_){}list();file()};
+document.getElementById("more").onclick=()=>{more=!more;file()}}
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;list();file();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
+document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"||ev.key==="ArrowDown"&&ev.altKey){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"||ev.key==="ArrowUp"&&ev.altKey){cur=Math.max(0,cur-1)}else return;list();file()});
+list();file();
+</script>
+"""
+
+
+DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call Sheet</title>", "<title>The Rough Allocation Board</title>") + r"""<style>
+:root{--bg:#F3F4F6;--panel:#ffffff;--fg:#111317;--muted:#4A5163;--line:#D0D3DC;--accent:#0073E6;--accent-soft:#E5F2FF;--warm:#FA803D;--warm-soft:#E8E9EE;--on-warm:#111317;--ink:#004080}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--panel:#23262F;--fg:#F3F4F6;--muted:#B3B8C6;--line:#343946;--accent:#4CA6FF;--accent-soft:#002952;--warm:#FA803D;--warm-soft:#343946;--on-warm:#111317;--ink:#B3D8FF}}
+:root[data-theme="dark"]{--bg:#111317;--panel:#23262F;--fg:#F3F4F6;--muted:#B3B8C6;--line:#343946;--accent:#4CA6FF;--accent-soft:#002952;--warm:#FA803D;--warm-soft:#343946;--on-warm:#111317;--ink:#B3D8FF}
+h1,.file h2{color:var(--ink)}
+.chip.Mike,.btn.mike{color:var(--on-warm)!important}
+/* Ryan 2026-11-30: the headline box has a thin black outline and is the exact same size for every builder */
+.hl{border:1px solid var(--fg);height:148px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hl small{margin-top:6px}
+@media (max-width:760px){.hl{height:206px}}
+.blt{margin:2px 0 0;padding-left:18px}.blt li{margin:1px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.tally{font:600 15px var(--f-head)}.tally small{font:400 12px var(--f-body)}
+.chip{font:600 11px var(--f-body);border-radius:10px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--fg);white-space:nowrap}
+.chip.Ben{background:var(--accent);color:var(--panel)}.chip.Mike{background:var(--warm);color:var(--panel)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ws>.file{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto}
+@media (max-width:760px){.ws>.file{position:static;max-height:none}}
+/* the builder list is a tight table: one row per builder, one field per cell */
+.ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
+@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 168px 60px 78px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
+.item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
+.item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
+.thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
+.bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:760px){.trow{grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1.1fr) 62px 34px;gap:5px}.trow .mk{display:none}.trow .st,.trow .ct{white-space:normal}.bandbtn>span:first-child{white-space:normal}}
+.tcpill{display:inline-block;font:700 14px var(--f-body);padding:5px 12px;border-radius:999px;border:2px solid var(--fg);background:var(--panel);color:var(--fg);margin:6px 0 2px}
+.tcpill.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
+.tc{display:block;margin:2px 0}.tc text{font-family:var(--f-body)}
+.tccap{margin:4px 0 0}.tccap b{color:var(--accent)}.tcnote{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tcmeter{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-weight:600}.tcmeter>div:last-child{white-space:nowrap}
+.tcm{flex:1;height:14px;border:1.5px solid var(--muted);border-radius:3px;overflow:hidden}.tcm div{height:100%;background:var(--accent)}
+.pick .btn{font-size:15px;padding:10px 18px}.btn.pk{background:var(--panel);color:var(--accent);border-color:var(--accent)}.btn.pk.on{background:var(--accent);color:var(--panel);outline:none}.pick{margin:0 0 12px}.btn.mike{background:var(--warm);border-color:var(--warm)}
+.btn.on{outline:3px solid var(--fg);outline-offset:2px}
+.bandbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font:600 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;background:var(--accent-soft);color:var(--accent)}
+.bandbtn.late{background:var(--bg);color:var(--muted)}.bandbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tag{display:block;font-size:11.5px;color:var(--muted)}
+.grp{display:inline-block;font:600 12px var(--f-body);border:1.5px solid var(--muted);border-radius:4px;padding:1px 7px;margin:0 6px 8px 0;color:var(--fg)}
+.grp.k{border-color:var(--accent);color:var(--accent)}
+#out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
+</style>
+<div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
+<div class="bar" id="bar"></div>
+<div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
+<section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
+<p><small>Ryan sends the picks on. Both call sheets are rebuilt from the picks, so they will change from what you saw before, and the owner changes go to Ron.</small></p>
+<textarea id="out" readonly aria-label="Picks to copy"></textarea></section>
+<script>
+const D=__DATA__, BANDS=__BANDS__, CAP=15;
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
+let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
+let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false};
+const key=r=>r.sheet_builder;
+function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
+function save(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
+function count(w){return D.filter(r=>P[key(r)]===w).length}
+function bar(){const done=D.filter(r=>P[key(r)]).length;
+document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${w}: ${count(w)} of ${CAP} <small>(${k} already ${w}'s)</small></div>`}).join("")+`<div class="tally">Decided: ${done} of ${D.length}</div><button class="btn ghost" id="clear2">${armed?"Click again to clear":"Clear all choices"}</button>`;
+document.getElementById("clear2").onclick=clearAll;
+document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
+function list(){let h="",b=0;D.forEach((r,i)=>{if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
+h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st">${e(r.stage_short)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
+document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016"><span>#</span><span>Builder</span><span class="lt">Lots</span><span class="st">Stage</span><span class="mk">Market</span><span class="ct">Contact</span><span>Pick</span></div>`+h}
+// Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
+const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
+const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
+function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
+const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):(r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":"No contact on record. Finding one is the first step.");
+const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):((r.contact_tag==="not in HubSpot"?"Not in HubSpot: no history.":r.contact_tag==="not matched"?"Not matched to HubSpot yet.":"No history read yet. Check HubSpot.")+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
+const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
+const know=[r.heads,r.note].filter(Boolean).join(" ");
+const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
+document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="btn pk${p===w?" on":""}" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div><h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.owner?` · HubSpot owner: ${e(r.owner)}`:""}</div>
+<div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
+${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${r.chart||""}
+<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
+<div class="row"><div>Last time they replied</div><div>${last}</div></div>
+<div class="row"><div>Our last attempt</div><div>${r.hist?att:"No history read yet."}</div></div>
+<div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
+<div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div>
+<div class="acts">${r.hs?`<a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:`<span class="tcnote">No HubSpot record linked.</span>`}</div>`}
+// Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
+function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
+const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;
+const tag=el.tagName==="P"?"div":null;el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
+function draw(){open[D[cur].band]=true;bar();list();file();bul();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{P[k]=w;if(cur<D.length-1)cur++}save();draw()}
+document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});
+document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
+document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();
+if(k==="b")pick("Ben");else if(k==="m")pick("Mike");else if(k==="p")pick("Pass");else if(k==="j"){cur=Math.min(D.length-1,cur+1);draw()}else if(k==="k"){cur=Math.max(0,cur-1);draw()}});
+document.getElementById("copy").onclick=()=>{const t=document.getElementById("out");const done=()=>{document.getElementById("msg").textContent="Copied."};
+(navigator.clipboard?navigator.clipboard.writeText(t.value).then(done):Promise.reject()).catch(()=>{t.focus();t.select();document.getElementById("msg").textContent="Select all and copy."})};
+function clearAll(ev){if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};D.forEach(r=>{if(r.kept)P[key(r)]=""});save();armed=false;const r=document.getElementById("reset");if(r)r.textContent="Clear all picks";draw()}
+document.getElementById("reset").onclick=clearAll;
+preset();draw();
+</script>
+"""
+
+
+# Ryan 2026-12-01: "Houston Habitat for Humanity is not a Builder". Keenan's Definitions leave out land developers and
+# nonprofits; these slipped through. Held with the unmapped names, out of the queue.
+NOT_A_BUILDER = {"Houston Habitat for Humanity": "a nonprofit (Ryan, 2026-12-01)",
+                 "Newland Communities": "a master-planned community developer, not a home builder (Strategist, 2026-12-01; Keenan's Definitions leave out land developers)"}
+
+# Keenan refreshed the sheet 2026-11-30 1:54pm ET: plat dates linked, every project of 2+ lots, plat_recorded_on separate
+SNAP = "sheet-2026-11-30" if RUN == "2026-11-30" else ([os.path.basename(d) for d in sorted(glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??")))
+                                                         if os.path.basename(d) <= "sheet-" + RUN and os.path.exists(os.path.join(d, "projects.csv"))] or ["sheet-2026-11-30"])[-1]  # newest snapshot on or before the run date
+
+
+def main():
+    rules = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+    unverified = {u["key"] for u in rules.get("builder_unverified", {}).get("rows", [])}
+    fp = os.path.join(OUT, "fund-lines.json")
+    fund = {r["key"]: r for r in json.load(open(fp, encoding="utf-8"))} if os.path.exists(fp) else {}
+    ap = os.path.join(OUT, "areas.json")
+    areas = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else {}
+    import csv as _c
+    SUB = {}
+    with open(os.path.join(ROOT, "data", SNAP, "projects.csv"), newline="", encoding="utf-8") as fh:
+        for r in _c.DictReader(fh):
+            m_ = re.search(r"lead stage:\s*([^;]+)", r.get("note") or "")
+            SUB[r["site_code"].strip() + "|" + r["builder"].strip()] = m_.group(1).strip() if m_ else ""
+    for k in areas:
+        areas[k]["substage"] = SUB.get(k, "")
+    globals()["SUBSTAGE"] = SUB
+    lp = os.path.join(OUT, "areas-local.json")  # Outreach lookup of the local neighborhood name (Ryan, 2026-11-29)
+    for k, v in (json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}).items():
+        if k in areas and v.get("area") and v.get("confidence") != "low":
+            areas[k]["area"], areas[k]["source"] = v["area"], v.get("source", "")
+    pool, kept, rich = [], {"Ben": [], "Mike": []}, {}
+    for key, name, fname in REPS:
+        cards, left = build(key, name, fname, fund, unverified, areas)
+        w = sum(c["bucket"] == "Warm" for c in cards)
+        print(f"{name}: {len(cards)} builders ({w} warm, {len(cards) - w} in The Rough); left out {len(left)}: " +
+              "; ".join(f"{b} ({why})" for b, why in left))
+        for c in cards:
+            c["was"] = w0 = name.split()[0]
+            def they(t):  # the board is read by everyone, so "you" becomes the rep's name
+                t = t or ""
+                for a_, b_ in (("before you call", "before calling"), ("tell him you owe him", "tell him we owe him"),
+                               ("before you pitch", "before pitching"), ("not you: settle who calls", "not the rep who has this builder: settle who calls")):
+                    t = t.replace(a_, b_)
+                t = re.sub(r"\bYour\b|\byour\b", w0 + "'s", t)
+                return re.sub(r"\bYou\b|\byou\b", w0, t)
+            c["note"] = they(c["note"]); c["heads"] = they(c["heads"])
+            for k in ("spoke", "attempt"):
+                if c[k]:
+                    c[k] = dict(c[k], gist=they(c[k]["gist"]), who=they(c[k].get("who", "")))
+            c["kept"] = "" if c["owner_blank"] else w0
+            rich[c["sheet_builder"]] = c
+            if c["owner_blank"]:
+                pool.append(c)
+            else:
+                kept[w0].append(c["builder"])
+    # Allocation meeting (Ryan, 2026-11-30): one ranked pool of blank-owner builders, picked one at a time
+    ep = os.path.join(OUT, EXTRA)
+    if os.path.exists(ep):
+        extra = [r for r in json.load(open(ep, encoding="utf-8")) if r.get("timely") and not r.get("engaged_within_9_months")
+                 and any(c.get("phone") or c.get("email") for c in (r.get("contacts") or []))]
+        for r in extra:
+            areas.setdefault(r["key"], {"county": r.get("county", ""), "homes_permitted": str(r.get("homes_permitted", "")),
+                                         "homes_sold": str(r.get("homes_sold", "")), "area": (r.get("county", "") + " County") if r.get("county") else "",
+                                         "substage": SUB.get(r["key"], "")})
+            r["_orig"] = r["builder"]
+            r["builder"] = {"NEW HOME INC LLC": "New Home Inc"}.get(r["builder"], r["builder"])
+            r["hubspot_company_name"] = r["builder"]
+            for c in r.get("contacts") or []:
+                if (c.get("phone") or "").lower() in ("not on record", "none"):
+                    c["phone"] = ""
+            r.setdefault("bucket", "Rough")
+        cards, _ = build("pool", "Pool", "", fund, unverified, areas, rows=extra)
+        for c in cards:
+            c["was"], c["kept"] = "", ""
+            if not c["must"]:
+                c["must"] = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
+            c["contacts"] = [k for k in c["contacts"] if not (k.get("email") or "").lower().endswith("@compass.com")]  # a brokerage address, not the builder's
+            if c["builder"] == "City Choice Homes" and c["spoke"]:
+                c["spoke"]["gist"] = "Met in person at City Choice's Houston office. The day before, Johan asked for pricing on the other communities."
+            if c["fund"].startswith("Not on record"):
+                c["fund"] = "Loans not checked for this project. Ask how they fund it."
+            pool.append(c); rich[c["sheet_builder"]] = c
+        print(f"extra rows in the pool: {len(cards)} of {len(json.load(open(ep, encoding='utf-8')))}")
+    # The board (Ryan, 2026-11-30): "let's show all builders, regardless of whether they have contact info ... Projects that
+    # are clearly past the window, deprioritize ... do not remove. Building lot by lot are 'infill' builders who should be grouped."
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location("window_rank", os.path.join(ROOT, "scripts", "window_rank.py"))
+    WR = _iu.module_from_spec(_sp); _sp.loader.exec_module(WR)
+    with open((os.path.join(ROOT, "runs", RUN, "candidates.csv") if RUN != "2026-11-30" else os.path.join(ROOT, "runs", "2026-11-30", "refresh", "candidates.csv")), newline="", encoding="utf-8") as fh:
+        cand_all = [r for r in _c.DictReader(fh) if r["status"] == "candidate" and r["key"] not in unverified]
+    cand = {r["key"]: r for r in cand_all}
+    with open(os.path.join(ROOT, "runs", RUN, "dryruns", "window-ranking", "window-ranking.csv"), newline="", encoding="utf-8") as fh:
+        ranking = list(_c.DictReader(fh))
+    if RUN != "2026-11-30":
+        # One home (PLAN.md section 1): a builder is in the window if ANY candidate project is (facts.builder_window), and its
+        # card leads with that project; the window uses the plat-date rule (facts.window), the same answer as the Call List.
+        _pon = WR.F.plat_dates()
+        _best = {}
+        # Ryan 2026-12-02: the board's picks and the call sheets "always need to be aligned": a builder in a Rough leads with
+        # its Rough slot's project (rough-state.json), the same project its call sheet shows.
+        _slotp = {}
+        _rsp = os.path.join(ROOT, "runs", RUN, "rough-state.json")
+        if os.path.exists(_rsp):
+            for _rv in json.load(open(_rsp, encoding="utf-8")).get("reps", {}).values():
+                for _sl in _rv.get("slots", []):
+                    if _sl.get("builder") and _sl.get("project"):
+                        _slotp[_sl["builder"]] = _sl["project"]
+        for _r in cand_all:
+            _g, _k, _v = WR.F.window(_r, TODAY, _pon)
+            _key = (0 if _g in WR.F.IN_WINDOW else 1, _g, _k)
+            if _r["builder"] in _slotp:
+                _key = (-1 if _r["project"] == _slotp[_r["builder"]] else 2,) + _key
+            if _r["builder"] not in _best or _key < _best[_r["builder"]][0]:
+                _best[_r["builder"]] = (_key, _g, _v, _r)
+        ranking = [{"builder": b_, "key": r_["key"], "group": WR.GROUPS[g_], "verdict": v_}
+                   for b_, (k_, g_, v_, r_) in sorted(_best.items(), key=lambda kv: (kv[1][0], kv[0].lower()))]
+    hp_ = os.path.join(OUT, "board-hubspot.json")
+    HUB = json.load(open(hp_, encoding="utf-8")) if os.path.exists(hp_) else {}
+    GNUM = {v: k for k, v in WR.GROUPS.items()}
+    BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Active Projects in Construction",
+             4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late", 7: "Not a builder, or not yet mapped to one"}
+    STD_MUST = ["street address", "the loan they need (construction or AD&C)", "loan amount requested", "when they need the money", "who funds them today"]
+    NO_FUND = "Loans not checked for this project. Ask how they fund it."
+    board = []
+    for row in ranking:
+        b, r = row["builder"], cand[row["key"]]
+        lots = str(WR.num(r.get("lots_n")) or WR.num(r.get("lots")) or "")
+        x = {"builder": b, "project": r["project"], "type": "plan filed" if "plan filed" in r["type"] else "plat recorded",
+             "stage": r["stage"].strip(), "filed": (r.get("entered_date_iso") or "").strip() or "not on record", "lots": lots,
+             "market": f'{r["metro"]} / {r["county"]}', "key": r["key"]}
+        ar = dict(areas.get(r["key"]) or {})
+        ar.update({"county": r["county"].strip(), "homes_permitted": r.get("homes_permitted", ""), "homes_sold": r.get("homes_sold", ""),
+                   "substage": SUB.get(r["key"], "")})
+        ar["area"] = ar.get("area") or (r["county"].strip() + " County")
+        h1, h2, ask = headline(x, ar)
+        g = GNUM[row["group"]]
+        band = (1 if g in (1, 2, 4) else g) if g < 5 else (5 if row["verdict"].startswith("no date") else 6)
+        hub = HUB.get(b) or {}
+        rc = rich.get(b)
+        if rc:
+            card = dict(rc)
+            card["fund"] = rc["fund"] if (rc.get("sheet_project") or "") == r["project"] else NO_FUND
+            card["hist"] = True
+            card["owner"] = rc.get("current_owner") or hub.get("owner") or ""
+            if not card["must"]:
+                card["must"] = STD_MUST
+        else:
+            name = b if not b.isupper() else ((hub.get("hubspot_company_name") or "X") if not (hub.get("hubspot_company_name") or "X").isupper() else b.title())
+            contacts = [{"name": c.get("name", ""), "title": c.get("title") or "title not on record", "phone": c.get("phone") or "", "email": c.get("email") or ""}
+                        for c in (hub.get("contacts") or []) if c.get("phone") or c.get("email") or c.get("name")]
+            note = hub.get("note") or ""
+            card = {"builder": re.sub(r"\bLlc\b", "LLC", name.rstrip(", ")), "sheet_builder": b, "contacts": contacts, "spoke": None, "attempt": None,
+                    "note": "" if "no hubspot company" in note.lower() else note, "heads": "Condo in the name: confirm single-family before pitching." if "condo" in r["project"].lower() else "",
+                    "others": [], "more": 0, "must": STD_MUST, "fund": NO_FUND, "hist": False, "kept": "", "was": "",
+                    "last_outreach": hub.get("last_outreach") or "", "owner": hub.get("owner") or "",
+                    "hs": f"https://app.hubspot.com/contacts/{PORTAL}/company/{hub['hubspot_company_id']}" if hub.get("hubspot_company_id") else ""}
+        oth = [{"name": o["project"], "detail": re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: mon(m.group(0)), WR.place(o, TODAY)[2])}
+               for o in cand_all if o["builder"] == b and o["key"] != r["key"]]
+        card["others"], card["more"] = oth[:4], max(0, len(oth) - 4)
+        if card.get("owner", "").lower() in ("no owner", "none"):
+            card["owner"] = ""
+        def _n(v):
+            try:
+                return int(float(str(v).strip()))
+            except (TypeError, ValueError):
+                return None
+        _lots, _hp, _hs = _n(x.get("lots")), _n(ar.get("homes_permitted")), _n(ar.get("homes_sold"))
+        _sub = (ar.get("substage") or "").strip()
+        # Ryan 2026-11-30: the stage column is the stage and its date, nothing else ("Permits are a different stage";
+        # "if Plan is approved you need to show the date or "no date""). Permit detail stays in the detail panel.
+        def _md(v):
+            try:
+                d = _dt.date.fromisoformat(str(v).strip())
+                return d.strftime("%b '%y")
+            except ValueError:
+                return "no date"
+        _sort_sub = 3
+        if x["type"] == "plan filed":
+            if _sub == "Plans in review":
+                _stage, _sort_sub = f"Plan in review · {_md(x['filed'])}", 2
+            else:  # approved (site work or bonding): the approval date is not on the sheet, only the filing date
+                _stage, _sort_sub = "Plan approved · no date", 1
+        elif (x.get("stage") or "").strip() == "Building homes":
+            _stage = f"Building · {max(_hp or 0, _hs or 0)} of {_lots} lots" if _lots else f"Building · {max(_hp or 0, _hs or 0)} lots"
+        else:
+            _stage = f"Platted · {_md(x['filed'])}"
+            _v = row["verdict"]
+            _past = re.match(r"(\d+) days past", _v)
+            _sort_sub = 0 if (_v.startswith("in the window") or (_past and int(_past.group(1)) <= 60)) else 3
+        card.update({"lots": _lots if _lots is not None else "", "stage_short": _stage, "_sub": _sort_sub if band == 1 else 0})
+        card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),
+                     "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
+                     "contact_tag": ("phone" if any(c.get("phone") for c in card["contacts"]) else "email only" if any(c.get("email") for c in card["contacts"])
+                                     else "no contact on record" if card.get("hs") else "not in HubSpot" if (b in HUB or b in rich) else "not matched")})
+        if b == "Hopper Communities" and r["project"].startswith("Sam Newell"):
+            # research/plan-approvals/2026-11-29.md: no plan was found at the county under this name
+            card["heads"] = ("Our county lookup on Nov 29 could not find a plan under the name Sam Newell. Confirm the project on the call. " + (card.get("heads") or "")).strip()
+        board.append(card)
+    # Ryan 2026-11-30: "Include those who have an average under 5 lots per project, those who avg 5-9 lots per project and
+    # those over 75. Include those in the allocation but flag them. To show they are out of scope." These builders are on
+    # Keenan's Builders tab but have no row on the Projects tab (it lists only projects of 10 to 75 lots). The 107 builders
+    # Keenan excluded on purpose (balance-sheet, build-to-rent) are not added.
+    import csv as _c2
+    with open(os.path.join(ROOT, "data", SNAP, "builders.csv"), newline="", encoding="utf-8") as fh:
+        btab = list(_c2.DictReader(fh))
+    on_board = {c["sheet_builder"] for c in board}
+    def _f(v):
+        try:
+            return float(str(v).strip())
+        except (TypeError, ValueError):
+            return 0.0
+    extra7 = []
+    for r in btab:
+        name = r["builder"].strip()
+        if name in on_board or r["excluded"].strip():
+            continue
+        np_, nl = _f(r["projects_all"]), _f(r["lots_all"])
+        avg = nl / np_ if np_ else 0
+        live = _f(r["projects_lots_planned_platted"]) + _f(r["projects_building"])
+        why = ("no project of 2 or more lots on the sheet" if not _f(r["projects_in_list"])
+               else "no live project of 5 or more lots" if live else "no live project (sold out, built out or stalled)")
+        ly = r["last_year"].strip()
+        ly = ly if ly.isdigit() and 1990 < int(ly) < 2100 else ""
+        metro = r["metros"].strip() or "metro not on record"
+        extra7.append({
+            "builder": name, "sheet_builder": name, "band": 5, "group_label": BANDS[5] + " · out of scope", "verdict": "out of scope: " + why, "oos": True,
+            "project": why, "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
+            "lots": int(nl), "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
+            "h1": f"Out of scope: {why}.",
+            "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lot{'s' if int(nl) != 1 else ''} since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
+            "ask": "what they are building now and how big", "chart": '<p class="tcnote">No live project of 5 or more lots on Keenan\'s sheet, so there is no time chart.</p>',
+            "contacts": [], "spoke": None, "attempt": None, "note": "", "heads": "", "others": [], "more": 0, "must": STD_MUST,
+            "fund": "Not checked.", "hist": False, "kept": "", "was": "", "hs": "", "owner": "", "last_outreach": "",
+            "contact_tag": "not matched", "_sort": (-(int(ly) if ly else 0), -nl)})
+    # Agent Architecture thread, 2026-12-02: on the newer sheets about half of this band has a dated 5+ lot project that is old,
+    # sold out or built out, so "No date on record" is untrue for them. Name what is true per builder: the builders whose
+    # 5+ lot projects have no date (the list sent to Keenan) stay "No date on record"; the rest read "No project of 5+ lots in scope".
+    _up = os.path.join(ROOT, "runs", RUN, "keenan", "undated-builders.csv")
+    if RUN != "2026-11-30" and os.path.exists(_up):
+        _und = {}
+        for _r in _c2.DictReader(open(_up, encoding="utf-8")):
+            _und.setdefault(_r["builder"].strip(), []).append(_r)
+        BANDS[5] = "No date on record"
+        BANDS[8] = "Dated, but no live project of 5+ lots in scope"   # Ryan 2026-12-02: keep these out of "No date on record"
+        for c in extra7:
+            u = _und.get(c["sheet_builder"])
+            if u:
+                n_, l_ = len(u), sum(int(float(x["lots"] or 0)) for x in u)
+                c["group_label"], c["verdict"] = "No date on record", f"no date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots undated (list sent to Keenan)"
+                c["h1"] = f"No date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots ({l_} lots) with no plat or filing date on Keenan's sheet."
+                c["stage_short"] = "No date on record"
+            else:
+                c["band"], c["group_label"] = 8, BANDS[8]
+    extra7.sort(key=lambda c: c.pop("_sort"))
+    board += extra7
+    # Ryan 2026-11-30: order "In the window" by how soon the construction loan is needed: fresh plats (in the window or
+    # up to 60 days past it), then approved plans (plat next), then plans in review, then older plats. Stable inside each.
+    # Ryan 2026-12-01: "When not a clear Builder Name, and if it has an LLC, likely that it's an SPV for a land banking
+    # partnership. Filter these out unless we can map them to a builder." A bare entity name (LLC, LP, Ltd) with no builder
+    # word and no HubSpot company goes to its own group, out of the queue, until Keenan's parent-builder map names the builder.
+    _ent = re.compile(r"\b(llc|l\.l\.c|lp|l\.p|llp|ltd|lllp)\b", re.I)
+    _word = re.compile(r"home|builder|build|construct|communit|residential|custom|develop|design|propert|realty|craft|contract", re.I)
+    unmapped = []
+    # Parent-builder map (Ryan 2026-12-01: "we must keep a log of what we find and how we are mapping"): the latest
+    # research/parent-builder-map/log-*.csv. A builder found at high or medium confidence returns the entity to the board
+    # under that builder's name; developer, land banker and other stay held with the reason; low and not found stay held.
+    _maps = sorted(glob.glob(os.path.join(ROOT, "research", "parent-builder-map", "log-*.csv")))
+    PBMAP = {}
+    if _maps:
+        with open(_maps[-1], encoding="utf-8") as fh:
+            PBMAP = {r["entity_on_sheet"]: r for r in _c2.DictReader(fh)}
+    for c in board:
+        m = PBMAP.get(c["sheet_builder"])
+        if m and not c.get("oos"):
+            if m["class"] == "builder" and m["confidence"] in ("high", "medium"):
+                c["heads"] = (f"Builder behind this entity: {m['parent_or_builder']} (parent-builder map, {m['confidence']} confidence). " + (c.get("heads") or "")).strip()
+                c["mapped"] = m["parent_or_builder"]
+                continue
+            if m["class"] in ("developer", "land_banker", "other"):
+                why = {"developer": "a land developer, not a builder", "land_banker": "a land-banking entity", "other": "not a builder"}[m["class"]]
+                who = f" ({m['parent_or_builder']})" if m.get("parent_or_builder") else ""
+                c["band"], c["group_label"] = 7, BANDS[7]
+                c["heads"] = (f"Not a builder: {why}{who}, per the parent-builder map. " + (c.get("heads") or "")).strip()
+                unmapped.append(c)
+                continue
+        nb = NOT_A_BUILDER.get(c["sheet_builder"])
+        if nb and not c.get("oos"):
+            c["band"], c["group_label"] = 7, BANDS[7]
+            c["heads"] = ("Not a builder: " + nb + ". " + (c.get("heads") or "")).strip()
+            unmapped.append(c)
+            continue
+        if not c.get("oos") and _ent.search(c["sheet_builder"]) and not _word.search(c["sheet_builder"]) and not c.get("hs"):
+            c["band"], c["group_label"] = 7, BANDS[7]
+            c["heads"] = ("Not a clear builder name: likely a land-banking or project entity. Held until Keenan's parent-builder map names the builder behind it. " + (c.get("heads") or "")).strip()
+            unmapped.append(c)
+    with open(os.path.join(BOARD_OUT, "unmapped-entities.csv"), "w", newline="", encoding="utf-8") as fh:
+        _w = _c2.writer(fh); _w.writerow(["entity_on_sheet", "market", "lead_project", "lots", "stage", "was_group"])
+        for c in unmapped:
+            _w.writerow([c["sheet_builder"], c["market"], c["project"], c["lots"], c["stage_short"], c.get("verdict", "")])
+    # Ryan 2026-12-01: "we don't care about builders who don't have live deals - ben covers hundreds of accounts. these 6 are
+    # not speicial." HubSpot ownership no longer presets a pick or counts toward a rep's Rough on the board.
+    for c in board:
+        c["kept"] = ""
+    # Ryan 2026-12-02: "update the artifact to show the PICKS": on a dated build, each rep's current Rough (rough-state.json)
+    # shows as that rep's pick, so the board opens on who has what today. Choices made on the board start from it.
+    INROUGH = {}
+    _rs = os.path.join(ROOT, "runs", RUN, "rough-state.json")
+    if RUN != "2026-11-30" and os.path.exists(_rs):
+        for _rk, _rv in json.load(open(_rs, encoding="utf-8")).get("reps", {}).items():
+            for _sl in _rv.get("slots", []):
+                if _sl.get("builder"):
+                    INROUGH[_sl["builder"]] = {"ben": "Ben", "mike": "Mike"}.get(_rk, _rk.title())
+        for c in board:
+            c["kept"] = INROUGH.get(c["sheet_builder"], "")
+        _miss = sorted(set(INROUGH) - {c["sheet_builder"] for c in board})
+        if _miss:
+            print("IN A ROUGH BUT NOT ON THE BOARD: " + ", ".join(_miss))
+    board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
+    page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
+    if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
+        page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
+        page = page.replace("(${k} already ${w}'s)", "(${k} in ${w}'s Rough today)")
+    page = page.replace("The Rough · allocation · Monday 2026-11-30", "The Rough · allocation · " + (_dt.date.fromisoformat(RUN).strftime("%A ") + RUN))
+    os.makedirs(BOARD_OUT, exist_ok=True)
+    with open(os.path.join(BOARD_OUT, "allocation.html"), "w", encoding="utf-8") as fh:
+        fh.write(page)
+    from collections import Counter as _Ct
+    bc = _Ct(c["band"] for c in board)
+    print(f"allocation board: {len(board)} builders; bands " + " / ".join(str(bc.get(i, 0)) for i in range(1, 9)) +
+          f"; rich {sum(1 for c in board if c['hist'])}, minimal {sum(1 for c in board if not c['hist'])}; " +
+          ", ".join(f"{k}: {v}" for k, v in _Ct(c["contact_tag"] for c in board).items()) +
+          f"; kept Ben {sum(1 for c in board if c['kept'] == 'Ben')}, Mike {sum(1 for c in board if c['kept'] == 'Mike')}")
+    print("fund lines:", "loaded" if fund else "MISSING (placeholder text used)")
+
+
+if __name__ == "__main__":
+    main()

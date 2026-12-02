@@ -1,0 +1,117 @@
+<title>The Rough Launch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
+<style>
+/* VOICE work: a 45-minute launch walk-through shown on Ryan's screen
+   IDEA a route map: the path a builder takes from a county record to Capital Review, each stop opens its page
+   PICTURE the route itself, seven stations on one blue line, numbered in walk-through order
+   COLOUR Avenue One: white ground, Dark Blue #004080 band, Primary Blue #0073E6 line, Yellow #FFE666 for the one "today" stop
+   TYPE Montserrat 700 titles + Montserrat 400 text
+   LAYOUT laptop: title band, route across the full width, agenda and numbers below in two columns; phone: route runs down */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111317);--ink:light-dark(#111317,#F3F4F6);--muted:light-dark(#4A5163,#B3B8C6);--line:light-dark(#D0D3DC,#343946);--blue:light-dark(#0073E6,#4CA6FF);--dark:#004080;--soft:light-dark(#E5F2FF,#002952);--yellow:#FFE666}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1500px;margin:0 auto}
+.top{background:var(--dark);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
+.top h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.top p{margin:0;max-width:62ch;font-size:17px;color:#E5F2FF}
+.bl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px 28px;margin-top:20px}
+.bl div{border-top:2px solid #80C0FF;padding-top:8px;font-size:15px;color:#fff}
+.bl b{display:block;font-size:22px}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px}
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:27px;height:6px;background:var(--blue);border-radius:3px}
+.route li{position:relative;padding:0 6px;text-align:left}
+.dot{position:relative;z-index:1;width:60px;height:60px;border-radius:50%;background:var(--bg);border:6px solid var(--blue);display:grid;place-items:center;font:700 22px Montserrat,sans-serif;color:var(--blue)}
+.route li.now .dot{background:var(--yellow);border-color:var(--dark);color:#111317}
+.route h3{font-size:clamp(16px,1.35vw,20px);margin:12px 0 4px;line-height:1.25}
+.route p{margin:0 0 8px;font-size:clamp(14px,1.15vw,17px);color:var(--muted)}
+.route a{display:inline-block;font-weight:600;font-size:clamp(14px,1.15vw,17px);color:var(--blue);text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.route a:hover{color:var(--dark)}
+.route a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.route small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--yellow);color:#111317;border-radius:4px;padding:1px 6px;margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.agenda{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.agenda li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.agenda .t{font-weight:700;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
+.agenda b{display:block}
+.agenda span{color:var(--muted);font-size:15px}
+.goals{display:grid;gap:10px}
+.goal{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 14px;background:var(--soft);border-radius:6px}
+.goal b{font-size:24px;min-width:6.2em;color:var(--blue);white-space:nowrap}
+.goal span{font-size:15px}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+@media(max-width:1000px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:27px;right:auto;top:30px;bottom:30px;width:6px;height:auto}.route li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 16px;padding:0 0 18px}.route h3{margin-top:4px}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.goal{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band top"><div class="wrap">
+<h1>The Rough: launch, Monday 2026-11-30</h1>
+<p>We call builders when their project is likely to need capital, not before and not after. Today we pick who calls whom.</p>
+<div class="bl">
+<div><b>19 builders</b>in the call window right now</div>
+<div><b>Up to 15 each</b>Ben and Mike pick their Rough today</div>
+<div><b>The score</b>Project submissions that reach Capital Review</div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>The route a builder takes, in the order we walk it</h2>
+<ol class="route">
+<li><div class="dot">1</div><div>
+<h3>The goal</h3>
+<p>More projects that may need capital reach the Capital Team. Bandwidth is capped, so conversion is the job.</p>
+<a href="https://claude.ai/artifact/7yuHdFryYs5x8bWPoMH8Ra">Launch Week Game Plan</a></div></li>
+<li><div class="dot">2</div><div>
+<h3>Where builders come from</h3>
+<p>County records: plats, plans, permits and sales on Keenan's sheet, refreshed today with plat dates.</p>
+<a href="https://claude.ai/artifact/2aF8BecvZJWbvXPD8WsSN1">Master ranking: how the order is set</a></div></li>
+<li class="now"><div class="dot">3</div><div>
+<span class="tag">Today</span>
+<h3>Who to call</h3>
+<p>Every builder, in call-window order. One at a time: Ben, Mike or pass.</p>
+<a href="https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz">The Rough Allocation Board</a></div></li>
+<li><div class="dot">4</div><div>
+<h3>What to say</h3>
+<p>Each rep's call sheet: the headline, who to call, what to find out.</p>
+<a href="https://claude.ai/artifact/4Rvzwa6wTPMvf29goBZKDb">Ben's sheet</a> · <a href="https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi">Mike's sheet</a>
+<small>Rebuilt tonight from today's picks.</small></div></li>
+<li><div class="dot">5</div><div>
+<h3>How to work it</h3>
+<p>The Loop: 6 attempts in 15 business days, at least 3 of them calls.</p>
+<a href="https://claude.ai/artifact/P3kByiFnYRdfVLvrgdVuym">The Loop</a> · <a href="https://claude.ai/artifact/5cTTpHWve51cP6koESj4Aq">Loop emails</a></div></li>
+<li><div class="dot">6</div><div>
+<h3>What to log</h3>
+<p>Every call logged with its result, so tomorrow's list improves.</p>
+<a href="https://claude.ai/artifact/Y37WvchTty1dKB1tDcaXFA">What must be true in HubSpot</a></div></li>
+<li><div class="dot">7</div><div>
+<h3>How we score</h3>
+<p>Project submissions, Capital Review, Deals. Calls and logging are how we get there, not the score.</p>
+<a href="https://claude.ai/artifact/24SaUfBJ5quyKNMdkG7PYF">Sourcing Scoreboard</a></div></li>
+</ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div>
+<h2>45 minutes</h2>
+<ol class="agenda">
+<li><span class="t">3:00</span><div><b>Why this, why now</b><span>Stops 1 and 2. Timely builders only: a project in the window, not a relationship call.</span></div></li>
+<li><span class="t">3:05</span><div><b>Pick the Rough</b><span>Stop 3. Start with "In the window", then Active Projects in Construction. Up to 15 each; pass is fine.</span></div></li>
+<li><span class="t">3:35</span><div><b>How the week runs</b><span>Stops 4 to 6. Call sheets tomorrow morning, the Loop, logging.</span></div></li>
+<li><span class="t">3:42</span><div><b>How we score it</b><span>Stop 7. Then copy the picks on the board and send them to me.</span></div></li>
+</ol>
+</div>
+<div>
+<h2>What good looks like</h2>
+<div class="goals">
+<div class="goal"><b>10 a month</b><span>Project submissions per rep</span></div>
+<div class="goal"><b>33% · 40%</b><span>Builders who engage, of those attempted: expectation · gold standard (today 23%)</span></div>
+<div class="goal"><b>Above 80%</b><span>Project submissions that reach Capital Review</span></div>
+</div>
+<p class="note">Goals as Ryan approved them on 2026-11-28. Numbers on the scoreboard come from HubSpot only.</p>
+</div>
+</div></section>

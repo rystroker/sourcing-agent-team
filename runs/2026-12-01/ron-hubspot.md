@@ -1,0 +1,45 @@
+# Ron's HubSpot list, 2026-12-01
+
+One line per change: builder, what to change, why. Nothing here was written to HubSpot by the agents. This list is a file for Ryan to pass on; the agents do not message Ron. Ron's changes go as one dated weekly batch (Ryan, 2026-11-28); urgent items are marked.
+
+## Blocked / flagged
+- No contacts to load: Skip Tracing is on hold.
+- No pull-backs today: no loop has passed its clock (The Rough was assigned 2026-11-30; the first 15-business-day clock ends 2026-12-21).
+- Lines 1 to 5 are urgent: five builders in a rep's Rough have no HubSpot company, so no call or email on them can be logged or counted.
+- Lines 11 to 30 are the owner-blank lines carried from 2026-11-30; owners were not re-read for all of them today (the four read today, Hopper, Caruso, RiverWILD and Ascot, still show their 11-30 owner).
+
+| # | Builder / record | What to change | Why |
+|---|---|---|---|
+| 1 (urgent) | JR Homes; DESIGNER CONSTRUCTION (Ben Conte's Rough); Rock Service Station, LLC; DURHAM BUILDING CO LLC; BUILD RALEIGH, LLC (Mike Lipman's Rough) | Create each company (sub-type Homebuilder; lifecycle 1 - Known; no owner) and the contact on the rep's call sheet | In the approved first Rough (Ryan's email of 2026-11-30, `cadence-arms.csv`) and not in HubSpot: touches cannot be logged, so each counts as not done |
+| 2 (urgent) | WEAVER HOMES (Mike Lipman's Rough) | Confirm HubSpot company 56012774916 (owner Michael Lipman, 3 - Working, last contacted 2026-07-28) is this builder | `cadence-arms.csv` says not in HubSpot; today's Call List matched it to that record |
+| 3 (urgent) | Massengill Design-Build (Mike Lipman's Rough) | Company 30631757861 is named "Robert Massengill": rename to Massengill Design-Build; set company owner to blank (from Christopher Hubler) | Read live 2026-12-01: owner Christopher Hubler (left), no contact logged; the Call List could not match the name, so it reads "not in HubSpot" |
+| 4 (urgent) | Concept 8 Llc (Ben Conte's Rough) | Confirm company 39089794103 "Concept Eight" (Ben Conte, 3 - Working) is the same builder | Call List match below the gate ("HubSpot match unsure") |
+| 5 (urgent) | Company properties `callback_date` (date), `call_outcome` (dropdown) and `cadence_arm` (Loop / Control) | Create on COMPANY, or name the properties to use | None exists (Scoreboard CB1, ARM-prop): callbacks cannot be counted, and the split-test arm lives only in a file |
+| 6 | 1,284 companies in `runs/2026-11-28/hubspot-writes/hubspot-import-remaining-1284.csv` | Import by Record ID with "create a list", then bulk edit company owner to no owner | Ryan, 2026-11-28. Live today, Homebuilder-tagged still owned: Ben 747, Michael 753, Hubler 346 (query in `priorities.md`); not applied yet. Rollback: `blank-owner-plan.csv` |
+| 7 | NEW HOME INC LLC (19238114686; Ben Conte's Rough, pick 1) | No change; confirm the Disqualified lifecycle is still intended | Read live 2026-12-01: lifecycle Disqualified, last contacted 2025-08-26; Ryan 2026-11-27: DQ builders stay on the list, the rep confirms the status |
+| 8 | PRECISION CUSTOM HOMES & RENOVATIONS (31197305698) | No change today (no owner, 2 - Sales Ready) | In Ben Conte's Rough; an owner is set only when the builder responds (Ryan, 2026-11-30) |
+| 9 | 43 ranked or next-up builders flagged "new name (create in HubSpot)" | Create when one is picked for a Rough; list in `call-list.md`, Clean-up | The cap was retired, so the ranked list grew from 5 to 57 rows; none of these is in a Rough except line 1 |
+| 10 | Windstone Crossing Inc; Victory Builders of America; Upright Builders; Brandywine; CW Audubon Two; Lob West | Confirm each HubSpot match (candidates in `decisions-hubspot.csv`) | Match below the gate; ranked with the flag |
+| 11 | Garman Homes (19100250774) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | last builder engagement 2025-02-13, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 12 | Hopper Communities (20360293642) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | last builder engagement 2025-08-12, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 13 | McKee Homes (19100356782) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | last builder engagement 2025-06-09, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 14 | ICG Homes, LLC (31195592889) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | last builder engagement 2025-09-23, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 15 | Caruso Homes (21136298077) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | Ryan 2026-11-30: make blank (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 16 | Brookline Homes (22273101139) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | last builder engagement 2025-09-30, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 17 | RiverWILD (31952098156) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | last builder engagement 2025-06-11, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 18 | MTY Builders (19797255012) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | last builder engagement 2025-07-07, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 19 | Four Corners of Charlotte (17254256248) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 20 | Gracepoint Homes (35147584072) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 21 | Pacesetter Homes (39337849150) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 22 | Spencer Lane Construction (22290318925) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 23 | Scott Felder Homes (38285809731) | Set company owner to blank (from Ben Conte); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 24 | Newmark Homes (31380946806) | Set company owner to blank (from Michael Lipman); first check for an open deal: deal owner = company owner | last builder engagement 2025-07-17, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 25 | Sitterle Homes (31375001207) | Set company owner to blank (from Michael Lipman); first check for an open deal: deal owner = company owner | last builder engagement 2026-01-27, over 9 months ago (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 26 | Ascot Homes (33759721627) | Set company owner to blank (from Michael Lipman); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 27 | North State Development (with Madison Simmons Homes & Communities) (56463451251) | Set company owner to blank (from Michael Lipman); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 28 | J. Patrick Homes (39314243106) | Set company owner to blank (from Michael Lipman); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 29 | HHHunt (21134891134) | Set company owner to blank (from Michael Lipman); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 30 | America Intownhomes (59044887659) | Set company owner to blank (from Michael Lipman); first check for an open deal: deal owner = company owner | no builder engagement on record (Ryan, 2026-11-30: nine quiet months blanks it) |
+| 31 | Company id 60790990962 (no name) | Add the company name, or merge into the right record | Michael's sent emails sit on it (carried from 2026-11-29) |
+| 32 | Glenwood Homes, Broadtail Homes (Ben) | Confirm the lifecycle stage; both are 4 - Engaged with nothing logged | Scoreboard X6, carried |
+| 33 | Deal properties: county stage at first touch, county filing date, loan-need date; a required Lost reason; a required HOLD reason | Create (carried from `CLAUDE.md` Open items) | The closed loop needs the fields |

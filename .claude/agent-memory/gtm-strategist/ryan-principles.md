@@ -901,6 +901,385 @@ Said: "the Outreach Agent is responsible for empowering the sales rep with criti
 Prompted by: writing the "when data could be off" rule into the Outreach Prep agent.
 Became: the first lines of the Outreach Prep agent's Job and its row in the team table. A brief field must help the rep build the relationship, earn trust or come away with a live project; otherwise it does not belong.
 
+## 2026-11-29 · Outreach brief improvements are parked
+Said: "the outreach agent improvements have drifted past where it's a priority"
+Prompted by: the Strategist bringing open decision 1 (seven format changes to the Outreach brief after the builder role-play).
+Became: open decisions 1 (brief format) and 2 (recovery lines and question-form opener) are parked, not declined. Work goes back to the top of the module ranking: who to call, then the decision maker reachable, then facts right. The briefs stay as they are, with the draft wording still unapproved.
+
+## 2026-11-29 · A builder in doubt never reaches a rep
+Said: "c"
+Prompted by: open decision 3 (Robuck Homes is #3 on the master ranking on Midline Sec 14, a Houston plan very likely Brookfield's), with option C folding in open decision 6.
+Became: a project row whose builder is in doubt is flagged "builder unverified", does not count toward the builder's rank and stays off rep lists and briefs until Keenan names the filer. Robuck's three Houston plans are the first rows (`rules/prioritization.json` `builder_unverified`, v2026-11-29.2). The ask stays on Keenan's list.
+
+## 2026-11-29 · Launch Monday; the brief prepares, it does not script replies
+Said: "yes to 1 and 2.  The outreach agent does not need to focus on responses, only give the rep enough info for them to be empowered and ready"
+Prompted by: the Sunday-evening launch plan (1: merge the builder-unverified fix to main; 2: launch Monday even if Ron's owner cleanup is not finished; 3: a card of five recovery lines).
+Became: the branch merges to main; reps get lists Monday 2026-11-30 regardless of the cleanup (supersedes, for this launch, "no hands until the cleanup is done"). No recovery card: the Outreach agent's job is the intel that makes the rep ready (who, why now, what was said last, how to reach them), not scripted answers to builder replies. The draft recovery table stays unused.
+
+## 2026-11-29 · No user-facing page ships without the UX Lead and the Strategist aligned
+Said: "that can't happen again, both the User Experience Agents and the GTM Strategist need to align on these artficacts.  How do you make sure that happens going forward and not reapeat this mistke?"
+Prompted by: the Strategist publishing the launch call sheets and game plan without the User Experience Lead's gate review (the review then found 7 must-fix items).
+Became: (pending Ryan's OK on the mechanism) both must sign off on a page before it is published or shared.
+
+## 2026-11-29 · The "why now" line must be obvious; template before per-rep pages
+Said: "these three artifacts are ovewhelming.  the most important copy for the prepro example is \"Plat recorded date not on record, 21 lots, no homes started.\" what does this tell the rep?   it's not intuitive.  this is critical- it musts be intuitive and concise, super obvious for all prospects"; then "did you run this by the expert panel?"; then "ok.  but before we spend more time on each reps dashboard, let's agree on the template"
+Prompted by: the launch call sheets for Ben and Mike.
+Became: each builder's headline says what the builder has and the money it needs next (approved: "21 lots ready to build, no building permits yet. Next money: a construction loan for the homes."; "53 lots ready to build, permits on 2 so far. Next money: construction loans for the rest."; "14 lots planned, approval unknown. Next money: an AD&C loan (land, development and construction in one)."; in Williamson, Franklin and Iredell, "permits not on record in this county"). The expert panel and the UX Lead both review before Ryan sees copy. One template is agreed with Ryan before any per-rep page is rebuilt.
+
+## 2026-11-29 · A lot without a permit is not "ready to build"
+Said: "\"21 lots ready to build,\" are not ready to build if they don't have permits.  Did you run this by the expert panel?"; then chose "a".
+Prompted by: the Strategist's headline "21 lots ready to build, no building permits yet", which the panel had passed and the UX Lead had warned about.
+Became: the headline says only what the record proves: "21 platted lots, no building permits yet. Next money: a construction loan for the homes."; "53 platted lots, building permits on 2 so far. Next money: construction loans for the rest."; plan-filed line unchanged. This supersedes the "ready to build" wording in the entry above. Panel lesson: test every word of a sentence against the record, including against the other half of the same sentence.
+
+## 2026-11-29 · The one sentence that is everything for the rep
+Said: "This sentence / intel is everything for the rep: 21 platted lots (in \"the local term for the specific area\" (example in Charlotte: NODA / North Davidson\")  as of [DATE] / no identified building permits yet / NOTE for the GTM Strategist: Plats are PERFECT time to ask about Construction financing, unless there is an already established A,D& C loan"
+Prompted by: the five-line call-sheet template and its headline.
+Became: the headline is two lines: "<N> platted lots in <the local name for the area> as of <date>" and "no identified building permits yet". For the Strategist: a recorded plat is the moment to ask about construction financing, unless an AD&C loan is already in place on the project (an AD&C loan includes the construction money, so that project is not a construction-loan prospect). Open: what the date is (asked), the source of the local area name, and whether the loan screen should treat an AD&C loan as financed (today A&D and tract loans only carry a "loan intel" flag).
+
+## 2026-11-29 · The date is the plat date; the Outreach agent looks up the local area name
+Said: "A" (the date in the headline is the date the plat was recorded); then "The Outreach Agent can look up names each time as there will be info online that speaks to the \"local\" neighborhood that the local community refers to where the address sits"
+Became: headline line one is "<N> platted lots in <local area>, plat recorded <Mon YYYY>". The Outreach agent finds the local name on the web for each new builder and records its source; web search is allowed for that only (a new source, approved here).
+
+## 2026-11-30 · Undated plats: look them up, and fix what the deeds show
+Said: "how is it possible that we have the filing data, yet we don't have the date for the 21 plats in Concord?"; then "a" (look up the undated builders on the sheets); then "a" (fix the five from what the deed records showed).
+Prompted by: PresPro's headline "plat date unknown".
+Became: the five undated lead projects on the launch sheets were checked against deed records. Four of the five were not "no homes started" (PresPro's Poplar Cove sold homes 2016 to 2019; Brookline's Aberfoyle selling since 2018; RiverWILD and Baker already selling). Headlines corrected; a deed date is shown as "land bought", never as a plat date. Standing lesson: an undated plat on the sheet is likely an old project until shown otherwise (121 undated rows on the ranking; for Keenan and the ranking rules after launch). Also found: on Building-homes rows the sheet's date is the first permit or sale, not the plat date; headlines say so.
+
+## 2026-11-30 · Timely prospects only; the Strategist decides and reports
+Said: "What would the GTM Strategist suggest on the outstanding questions?  and why am I being asked? we are not making \"relationship\" calls - we are only prioritizing prospects who are timely."
+Prompted by: the Strategist asking Ryan whether to keep PresPro (no live project), Grand Living (13 of 16 lots sold) and four builders with location doubts.
+Became: (1) No relationship calls: a builder is on a rep's list only for a timely project on record (a dated filing inside the window with lots left to finance). Warm orders builders inside that set and is never a reason to be on it. (2) Who is on a list under Ryan's rules is the Strategist's call: decide, apply, report in one line. Ryan is asked only for a rule change, a new data source, an owner change, or something a rule does not cover. Applied the same night: PresPro, Grand Living and McKinley off; undated plats do not reach rep lists until dated.
+
+## 2026-11-30 · Identify who needs contacting; an email is enough to be on the list
+Said: "I don't care about allocation to Ben/Mike - I only care about identifying which builders need to be contacted.   do all of Hubler's builders have live projects to call about?"; then "do the two without a phone number, have an email?  if so, they go on the list"
+Became: the question that matters is which builders have a timely project and can be reached; who calls is a detail the Strategist settles. A builder with a timely project and an email on record for a contact goes on the list even with no phone (rules v2026-11-30.1). Of Chris Hubler's 354 companies, 4 have a timely project; City Choice and Ravenna have a phone; Homes by Christopher and Cates Building have no contact at all in HubSpot (company main line only).
+
+## 2026-11-30 · A past owner is irrelevant without contact history
+Said: "then it's irrelevant that these were assigned to Hubler in the past.  Start another thread showing me what Ron needs to do starting tomorrow AM"
+Prompted by: Homes by Christopher and Cates Building: bulk-assigned to Chris Hubler on 2026-01-12, zero contacts, zero logged calls, emails or meetings.
+Became: an owner on a HubSpot company means nothing by itself; only logged contact history makes a builder someone's. Untouched builders are described by their project and whether they can be reached, never by a former owner. A separate thread, "Ron: what to do starting Monday AM" (https://claude.ai/code/session_0126ACQjWSKqD8CvTzk1JgZS), prepares Ron's list.
+
+## 2026-11-30 · The list is finite; pull-through is what matters most
+Said: "don't be so prescriptive on the \"the week\" on the Game Plan.  just give them an example of what the week might look like.  Double down on the fact that their success will be a function of their conversion given we are capping their bandwidth"; then "the reality is that that we know which builders have live deals - it's a finite list, so we know the direction.  the pull through is what matters most given this intel"
+Prompted by: the launch game plan's day-by-day schedule.
+Became: reps are told the list of builders with live projects is finite and known, their share of it is capped, and their success is pull-through: builders on the list that become a Project the Capital Team reviews. A week is shown as an example, never a schedule; only the Loop is fixed. The Scoreboard and the Strategist's read lead with pull-through, not activity.
+
+## 2026-11-30 · Who owns a builder: a reply makes an owner; nine quiet months blanks it
+Said: "If the builder has not ever responded to Ben, then he is not the owner and it can go to Ben or to Mike.    If there hasn't been a builder engagement in 9 months, then add them to Ron's list make the owner Blank"
+Prompted by: Ben's 20 launch builders, 14 labelled warm, only 5 with a reply since September 2026.
+Became: (1) A rep owns a builder only if the builder has responded to that rep; a builder that never responded is unowned and either rep can work it. (2) A builder with no builder engagement (a reply, a connected call, a meeting) in 9 months goes on Ron's list with "set company owner to blank". (3) "Warm" on rep pages means builder engagement inside 9 months. First lists: `runs/2026-11-30/launch/owner-blank-ben.csv` (12) and `owner-blank-mike.csv` (8), for Ron to apply; a company with an open deal is checked first (deal owner = company owner).
+
+## 2026-11-30 · Baker stays, Caruso goes blank; the Rough starts with an allocation meeting
+Said: "Keep Baker with the current owner.  Caruso make blank.    Maybe what we're supposed to to is have an allocation meeting between Ben, Mike and myself... going through their 15 picks to kick off the Rough for both of them.  We'll go through one at a time and all determine who should take what, choosing from the blanks (which includes those past 9 months)"
+Became: Baker Residential keeps Mike as owner (one day past the 9-month line); Caruso Homes goes blank. Proposed by Ryan ("maybe"): the Rough is kicked off in a meeting of Ryan, Ben and Mike, picking one builder at a time from the blank-owner pool (never-responded builders and those past 9 months), up to 15 each.
+
+## 2026-11-30 · The time chart and the call window
+Said: "what timeline visual can we show for each builder that makes it clear where the project is vs where capital is needed"; "show the \"avg\" days between each stage whic tells the story of why the \"call now\""; "when is Garman likely to close on financing, and assuming 90 days prior to that is when they start having conversations with capital, extrapoloate to determine those \"call windows\""; "validate your comment \"construction financing typically closes 3 weeks before the first permit\""; "the copy makes sense, but the visual is not intuitive"; then "these are good - build all 3 versions and incorporate into the allocation". Also: "change \"Rough\" to \"The Rough\" wherever possible."
+Became: every builder file carries a time chart: a verdict pill first ("In the window · 10 days left", "12 days past the window"), then one bar with the words inside the zones (Not yet / Call window with its dates / Past the typical first permit), one TODAY pin and month marks. Call window = the 90 days (Ryan's assumption) before the typical close: plat + 120 days to the first permit (construction financing arrives with the first permits), plan filed + 143 days to approval (AD&C). Building started: the window opens at the first permit and stays open, lot by lot, until about half the lots are permitted. The 3-weeks-before-permit figure was wrong for subdivisions (established neighbourhoods only) and was removed; `research/FINDINGS.md` L1 corrected. Lesson: read the source table before a number goes on a page. "The Rough" is always written with "The".
+
+## 2026-11-30 · Show every builder; past the window goes last, never removed; infill builders are one group
+Said: "given these visual call windows, it makes me question the logic of the ranking."; "ok" (to a dry run of ranking by call window); then "let's show all builders, regardless of whether they have contact info.  we'll let Ben / Mike decide if they want to do that work.  Projects that are clearly past the window, deprioritize as it's probably too late.  However do not remove. Building lot by lot are \"infill\" builders who should be grouped together.  What does \"outside\" any window mean?"
+Became: the allocation board shows every builder with a qualifying project, with or without a contact; the reps decide whether to do the contact work. Builders clearly past the window sit at the bottom and stay on the board. Builders already building lot by lot are grouped together under Ryan's name for them, "infill" builders. The ranking by call window (dry run `runs/2026-11-30/dryruns/window-ranking/`) is the order on the board; it is a trial, to be checked against reply and submission rates by group on 2026-12-29. This supersedes, for the board, "a builder takes a slot only with a phone or email on record": that rule still decides what goes on a rep's call sheet.
+
+## 2026-11-30 · All 1,493 builders are in scope; 5 lots or more, no upper limit
+Said: "I was under the impression that Keenan's file was any builder with a project or land in the five metros.  THAT was the query"; then "Larger than 75 lots is still in our scope.  Slsont filter those out.  You can also drop the project size to a min of 5 homes. The 1493 should be all the builders we care about.  Does Keenan's list show those w acreage below 2.5 or above 50?"
+Prompted by: the funnel from 1,493 builders to 3 in a call window; Keenan's Projects tab lists only projects of 10 to 75 lots and land of 2.5 to 50 acres, so 594 builders have no project row.
+Became: the buy box is a project of 5 lots or more with no upper limit (rules v2026-11-30.2; supersedes 10 to 70). Every one of the 1,493 builders on Keenan's Builders tab is a builder we care about. Keenan is asked to widen the Projects tab to match. Land outside 2.5 to 50 acres is not on the sheet (answered; whether to widen it is Ryan's call).
+
+## 2026-11-30 · Out-of-scope builders go on the board, flagged
+Said: "So then why does the lost drop from 1493 to 816. It doesn't make sense"; then "Include those who have an average under 5 lots per project,  those who avg 5-9 lots per project and those over 75.   Include those in the allocation but flag them. To show they are out of scope."
+Became: the allocation board carries every builder on Keenan's Builders tab except the 107 he excluded on purpose: 160 with a project on his project list, plus 579 with no project row (508 averaging under 5 lots a project, 55 averaging 5 to 9, 14 over 75, 2 other), in a seventh band "Out of scope · not on Keenan's project list", collapsed, at the bottom, ordered by last year built then total lots. They are not matched to HubSpot yet.
+Then: "Don't separate them from the rest, glad them with an asterix after the total unit count". So the out-of-scope builders sit in the "No date on record" group (there is no project date on record for them), after the dated-plat builders, each marked with * after its lot count (lots = the builder's total since 2016); the top line explains the *.
+
+## 2026-11-30 · One "In the window" group; between windows is a good call to make
+Said: "Then why are we prioritizing builders who don't have an immediately live deal where the builder is in the capital window?"; then "lets simplify the \"window\" - we are being too precise to say they are \"just past the window\"   if they are between window,s then  I assume they will need a construction loan (potentially) - thats a good call to make."
+Became: the board's first group, "In the window", holds 13 builders: plats or plans inside their window, plats with no permit on record that are under 12 months old ("no permit on record yet"), and plans approved with the plat next ("construction loan next"). "Just past the window" and "Between windows" no longer exist as groups. Infill builders, No date on record and Probably too late stay as they are. Open: whether the reps pick only from the timely groups (asked, not yet answered).
+
+## 2026-11-30 · The chart marks the filing record we reference; every in-window builder has a chart
+Said: "the call window needs to show when the filing record (that we are referencing) falls into that timeline.  Also why doesn't stoneworks show a call window?"
+Became: every time chart carries a dashed marker and label at the county record it is built from ("Plat recorded Jul 21 (county record)", "Plan filed Sep 30", "First building permit Aug 12"). Plans approved with the plat next (Stoneworks, Precision, Durham Building Co) now have a bar too: plan filed, "Plan approved (date not on record)", then an open call window "construction loan next" from today.
+
+## 2026-11-30: Stage column = the stage and its date, nothing else
+- "why is there so much emphasis on permits in this column? Permits are a different stage, no?"
+- "either it's platted, or it's not, no?" (Keenan's "Bonding / platting lots" is not platted; no plat is recorded)
+- ""Plan approved · no plat yet" is like saying "Plan Stage, not yet in plat stage"" (no redundant labels)
+- "the dates are critical - if Plan is approved you need to show the date or "no date""
+- Applied as: Plan in review · <Mon 'YY> / Plan approved · <Mon 'YY or no date> / Platted · <Mon 'YY or no date> / Building · N of M lots. Permit detail lives in the detail panel only.
+
+## 2026-11-30: Board layout
+- "remove the "no identified permits yet" - that section needs to have a thin black outline and needs to be the exact same size for every builders."
+- "for copy that is longer than two sentences, always use bullet points in this section." (applies to every rep-facing detail panel)
+- "change to the Avenue One Design System, but only implement the coloring." (brand palette; fonts unchanged)
+- "the contact column needs to take us less width."
+
+## 2026-11-30: Keenan's sheet floor (email to Keenan, 1:38-1:39pm ET)
+- Keenan asked whether to include about 6,360 single-unit project rows. Ryan: "drop the single lot projects. 2+ units is a good floor."
+- Keenan: single lots stay in his database, left out of the sheet. Our scope band (5+ lots, no max) is unchanged; 2 to 4 lot rows will read as out of scope.
+
+## 2026-11-30: Skip tracing hold lifted for 8 builders only
+- "Find contacts for the 8 without one" (the in-window builders with no contact). Done from public records only (NC SOS via Elementix, builder sites, directories); no paid unlocks; nobody contacted. The general hold on Skip Tracing (CLAUDE.md) stands.
+
+## 2026-11-30 · The first allocation (approved)
+Said (email "First Focus list for Nov 30th", 2026-11-30 21:07 UTC, to Ben and Mike, cc Keenan and Kayla Doyle):
+"Ben: NEW HOME INC LLC; Stoneworks; JR Homes; PRECISION CUSTOM HOMES & RENOVATIONS; Hopper Communities; Concept 8 Llc; TRIPLE A HOMES INC; DESIGNER CONSTRUCTION; Niblock Homes
+Mike: Ascot Homes; WEAVER HOMES; Rock Service Station, LLC; DURHAM BUILDING CO LLC; BUILD RALEIGH, LLC; Massengill Design-Build; Caruso Homes; Baker Residential; RiverWILD; PresPro Homes & Neighborhoods
+Pass: Nest Homes"
+Became: the approved first Rough (Ben 9, Mike 10), relayed by the build thread on 2026-12-01 at Ryan's instruction and checked against the sent email. Split-test arm by entry order per rep (email order; first = Loop): runs/2026-12-01/cadence-arms.csv. Call sheets rebuilt from it. PresPro was picked although the board shows it "Probably too late" (7 of 10 lots started): Ryan's pick stands.
+## 2026-12-01 · The GTM Strategist should become an always-on "super-agent"
+Said: "My goal is that the GTM strategist becomes this type of agent." (after sharing https://linas.substack.com/p/deepseek-super-agent-blueprint; on the paywalled part: "No, there is plenty of intel in Reddit or GitHub to research more I go on this.")
+Prompted by: the Agent Architecture thread's review of how the six agents run today (one scheduled morning run; files that disagree).
+Became: a goal, not yet a plan. The Strategist is to move toward the design in that article (one always-on agent that routes work to workers, acts on events, keeps one memory and recovers by itself). The plan and its order are pending Ryan's OK.
+
+## 2026-12-01 · Four phases to the always-on Strategist, approved
+Said: "Yes approve the 4 phases. But what's next? I assume a plan"
+Prompted by: the Agent Architecture thread's four-phase proposal after reading the DeepSeek super-agent design (free summaries) and Tejas Kumar's talk on harnesses (https://tej.as/talks/ai-engineer-europe-2026).
+Became: the order of work is (1) one memory: reconcile the files; (2) Router and Workers: execution moves out of the Strategist, `daily.js` runs clean, every Worker's output is checked by code with one capped retry; (3) a Watchdog session after the morning run; (4) event triggers. Each phase has a pass / fail check and starts with its own one-screen plan.
+
+## 2026-12-01 · Reps earn new builders by engaging the ones in the Rough
+Said: "Re Question 1 - reps earn new builders as they successfully engage w new builders in the rough." Then: "Start phase 1".
+Prompted by: the Agent Architecture thread asking which hand size is in force (a Rough of 15 and 1 new builder a day in `CLAUDE.md`, against 25 per loop and 5 a day in the Strategist and Scoreboard files).
+Became: new builders are earned by successful engagement with builders in the Rough, not handed out on a fixed daily number. The 25-per-loop and 5-a-day figures are retired from the agent files. (Thread's reading, not Ryan's words: the Rough stays at 15 rolling; whether engagement refills a slot, grows the Rough, or both, and what happens to the "1 new builder a day" cap and the logging-based "+5" growth check, is still to be asked.)
+
+## 2026-12-01 · Engaging a Rough builder earns a refill; the Rough stays at 15
+Said: "1"
+Prompted by: "When a rep engages a builder in the Rough, what do they earn? 1 a refill (recommended): the slot reopens and the next builder fills it, the Rough stays at 15; 2 a bigger Rough: each engagement adds a slot above 15; 3 both."
+Became: a successful engagement moves the builder out of the Rough and the next builder fills the slot; engagement does not add slots. (Not yet asked: whether the separate "+5 when every call is logged and 90% of plays are on time" growth check stays.)
+
+## 2026-12-01 · The daily cap on new builders is retired
+Said: "1"
+Prompted by: "What is the daily cap on new builders? 1 retire the cap (recommended): a new builder arrives only when a Rough slot opens; 2 1 a day per rep (what CLAUDE.md says); 3 5 a day for the team (what the script does today)." The files said 1 a day per rep while `build_call_list.py` ran on `new_builders_per_day_team` = 5, a number derived from the retired hand of 25.
+Became: no daily cap. The open Rough slots are the only limit on new builders. To be applied to `rules/prioritization.json` after a dry run shows which Call List rows move.
+
+## 2026-12-01 · Screen for a loan only when a project says they might need financing; land development loans are in scope
+Said: "there's no reason to run a screen unless we've identified a project that indicates they might need financing, agreed?"; then "also, we're not only looking for builders who need construction loans - we also want to find builders who need land development loans"
+Prompted by: retiring the daily cap brought 50 never-screened builders forward, and the thread asked who should run their loan screens. By the call-window file only 2 of the 50 had a project in or near its window.
+Became: the loan screen runs for a builder only when a project on record indicates a need for financing (thread's reading: the project is in its call window), not by position on the list. Builders who need a land development loan are wanted as well as those who need a construction loan. (Open, asked: whether "land development loan" means the AD&C loan already in the rules or also a stand-alone development loan; and how infill builders are treated.)
+
+## 2026-12-01 · Do not distinguish a development loan from AD&C; land-only loans are a land developer's ask, not our focus
+Said: "its not relevant to distinguish.  i'm impossible for anyone to determine whether the builder wants only a development loan or an A,D&C loan.  the way that we guide ourselves is that land developers (who are not builders) seek land loans only.  That is not our primary focus"
+Prompted by: the thread asking whether "land development loans" meant AD&C only or also a stand-alone development loan (research finding C1: 14 stand-alone land development deals, 0 funded).
+Became: for a builder with a plan, nobody sorts "development only" from "AD&C" in advance; the builder is a prospect for the development conversation and the rep finds out on the call. The line that guides us is who is asking: a land developer who is not a builder seeks a land loan only, and that is not our primary focus.
+
+## 2026-12-01 · The loan screen follows the project, not the list position: build it
+Said: "1"
+Prompted by: "May I change when the loan check runs, so it follows the project and not the list position? 1 yes, build it (recommended): the check runs only when a builder's project is in its call window; stays on my branch until you say merge. 2 not now. 3 smaller: only retire the daily cap."
+Became: approved to build on branch `claude/agent-architecture`: the daily cap retired in the rules; a builder is screened when a project is in its call window (plat or plan) or when a rep picks an infill builder; a builder outside any window stays listed as "not screened: no project in a window" and does not fill a Rough slot; an unscreened builder can no longer fill a Rough slot. Not merged to main until Ryan says so.
+
+## 2026-12-01 · Builders in counties without mortgage records are TBD; run the 12 loan screens now
+Said: "builders without mortgage records are TBD right now until we have better data coverage, or determine that we can't get the mtg data.   run the 12 now" (and, on the thread's line "A plat or plan whose window has not opened yet is checked ahead": "this is not clear to me.")
+Prompted by: the screen-by-window build: 13 ranked builders sit in counties with no mortgage records and can never be screened; 12 builders with a project in its call window had never been screened.
+Became: a builder whose county has no mortgage records is TBD, neither cleared nor dropped, until coverage improves or we establish the data cannot be had. (Thread's reading, applied on the branch and reported: TBD builders stay listed, flagged, and do not fill a Rough slot, since no screen can run.) The 12 screens are run in the Agent Architecture thread.
+
+## 2026-12-01 · Wake County builders go in the Rough, flagged; the mortgage check is Keenan's system to build
+Said: "add the wake county builders to the rough, just make sure that they are flagged that we don't have mortgage data.  the mortage check needs it's own system that Keenan needs to implement / create.  there are often multiple names or entities for which a loan might be outstanding, as a result, this is a more complex routine that needs to be set and optimized. Keenan is also working on the Parent-Builder mapping so this needs to be handed off to him"
+Prompted by: the thread marking the 13 Wake County builders "TBD, not eligible for a Rough" and reporting the 12 loan screens (4 of 12 unsure: an entity not found, plan rows with no map point, loans under other names that could not be placed).
+Became: (1) builders in a county with no mortgage records are eligible for the Rough, each flagged that we have no mortgage data; this replaces the thread's "not eligible" reading of the earlier "TBD" entry the same day. (2) The mortgage check becomes its own system, built and tuned by Keenan, because a loan may sit under several names or entities and he is already building the Parent-Builder mapping; it is handed off to him (`research/keenan-handoff-mortgage-check-2026-12-01.md`). (Open, asked: what the agents' own screen does until Keenan's system exists.)
+
+## 2026-12-01 · Our loan check stays as a stopgap until Keenan's system exists
+Said: "1"
+Prompted by: "Until Keenan's system exists, what do our own loan checks do? 1 keep ours as a stopgap (recommended): we still check a builder when its project enters its window; results are marked provisional until Keenan's system replaces them. 2 stop checking: every builder goes to the reps flagged 'mortgage check pending', like Wake."
+Became: the agents keep running the loan screen for builders whose project is in its call window; every result is provisional until Keenan's mortgage-check system replaces it.
+
+## 2026-12-01 · Merge the Agent Architecture branch to main now
+Said: "2"
+Prompted by: "Merge to main? 1 after this morning's run finishes (recommended); 2 merge now; 3 hold."
+Became: branch `claude/agent-architecture` fast-forwarded onto `main` at 10:52 UTC on 2026-12-01, minutes before the 6:02 am Eastern run: rules v2026-12-01.1 (no daily cap; the loan screen follows the call window; Wake County flagged and eligible; the loan check a stopgap), the aligned shared files, the three check scripts, the 12 loan results and the mortgage-check handoff for Keenan.
+
+## 2026-12-01 · Agents create HubSpot records for approved-list builders
+Said: "that's bc HubSpot is not yet integrated into our system and that's a problem"; then "A - Agents can already create contacts so there is no need for permissioning"
+Became: ground rule 2 widened. Agents may create company and contact records (with associations, and an owner on a new record) for builders on a rep's approved list, after a duplicate check by name, domain and email. No updates, deletes or merges; an existing record's owner is never changed (Ron's). Enforced in .claude/guardrails.json "conditional" and scripts/tool_guard.py (create-only, COMPANY/CONTACT only). Long-term fix stays Keenan's name map and database sync.
+
+## 2026-12-01 · The "+5 Rough slots for logging" rule is retired
+Said: "i'm not clear what the +5 rough slots means"; then, after it was explained, "1"
+Prompted by: "What happens to the +5 rule? 1 retire it (recommended): the Rough is 15, full stop; logging stays a hygiene measure on the Scoreboard. 2 keep it. 3 keep it, but earn it by results." The rule (2026-11-28, "grows by 5 when earned") grew a rep's Rough by 5 slots when every call was logged and 90% of plays were on time over 15 business days.
+Became: the Rough is 15 per rep and does not grow. Calls logged and plays on time are still shown, as hygiene, and earn no slots.
+
+## 2026-12-01 · Merge the Rough-does-not-grow change to main
+Said: "1"
+Prompted by: "Merge this one change to main? 1 merge now (recommended); 2 hold."
+Became: rules v2026-12-01.2 (the Rough does not grow) fast-forwarded onto `main` on 2026-12-01.
+
+## 2026-12-01 · Ryan can set owners; agents change them for him
+Said: "I have permissions to set the owner - so you can change the owners for me"
+Became: supersedes the 2026-11-28 note that only Ron can change company owners. Agents set a company's owner, through Ryan's access, when Ryan has approved it (here: the 5 picks whose owner differed from the picking rep). Company only, owner field only; checked first that no deal on the company would end up with a different owner. Logged in runs/<date>/hubspot-writes.csv. Merges and deletes stay with Ron.
+
+## 2026-12-01 · Owner-to-blank waits for the reps to confirm
+Said: "I didn't discuss that with Mike and Ben yet - I need to send them a list so they can confirm"
+Became: the 9-month owner-to-blank changes are not applied until Ben and Mike confirm. Drafts in Ryan's Gmail list Ben's 10 and Mike's 6 (picked builders removed: Hopper and Ascot stay; Caruso and RiverWild moved to Mike), reply by Wednesday. Applied through Ryan's access after their replies.
+
+## 2026-12-01 · Blank is the default; the owner must object and explain
+Said: "The default is all of these builder go to Blank, given they haven't made an effort in the past 9 months.  If they object for any reason, they need to let the group know which accounts they want to keep and why they haven't spoken to them in 9 months"
+Became: the owner-to-blank master list (1,298 companies) all go blank on Friday 2026-12-04 by default. An owner who objects replies to the whole group by Wednesday with the accounts to keep and why there was no contact in 9 months. No separate confirmation is needed for any row.
+## 2026-12-01 · Tell Keenan what must be true, not how; he owns the data
+Said: "I dont want to be prescriptive to keenan about how he's going to check the loans - I want to tell him "what must be true" in order for it to be complete.  For example, just becasuse the system runs Elementix checks today, does not mean that this is how he need to do it.  Ineed him to own the data - how he checks the for a loan I up to him.  (You can tell him that we've had success using elemtix and how we've used it)"
+Prompted by: the first draft of the mortgage-check handoff, which described the agents' Elementix routine and a required output format.
+Became: a handoff to an owner states what must be true for the work to be complete, with real cases as the test, and leaves the method to the owner; what has worked for us is offered as reference only. The mortgage data is Keenan's to own. The handoff was rewritten that way (`research/keenan-handoff-mortgage-check-2026-12-01.md`).
+
+## 2026-12-01 · Switch on the rolling refill; start phase 2
+Said: "switch on the rolling refill and start phase 2 plan"
+Prompted by: the thread reporting that the first Rough (Ryan's 19 picks, Ben 9 and Mike 10) was live but no approval file existed, so each morning's run skipped the refill and the rep dashboard update; and the phase 2 plan (the Strategist routes, Workers execute) awaiting his OK.
+Became: a standing approval (`rules/rough-approved.json`, from 2026-12-01). The Rough state was seeded with Ryan's 19 picks in his email order (`runs/2026-12-01/rough-state.json`); open slots fill each morning, up to 15 per rep. (Thread's call under Ryan's 2026-11-30 "timely prospects only", reported to him: the automatic refill takes only screened builders with a project in its call window; infill and out-of-window builders reach a rep only when picked. Whether infill builders should also fill automatically is asked.) Phase 2 of the always-on Strategist is approved to start.
+
+## 2026-12-01 · Order of work for a builder: live project, then loan check, then contact
+Said: "for #1 - while he needs to find the 2 live deal, more importantly he needs to find the name of builders that are queud up for The Rough.   I need to walk Keenan and Ron through the builder ranking.  Only builder that have Live projects needs to have loans checked against them.  If there is no loan on the live project, THEN we check Elementix for the contact info."
+Became: the pipeline per builder is (1) a live project on the ranking, (2) the loan check on that project only, (3) if no loan, the Elementix contact lookup, (4) the HubSpot record, (5) queued for the next open Rough slot. No contact lookup before the loan check clears. Ron's #1 is now the names for the builders queued for The Rough, not only the 2 picks still missing. Ryan will walk Keenan and Ron through the ranking.
+
+## 2026-12-01 · Bare LLC names are filtered until mapped to a builder
+Said: "ah these look like these are land banking "Tphtl Rogers, LLC" and "Tphtm 529 LLC" entities.  When not a clear Builder Name, and if it has an LLC, likely that it's an SPV for a land banking partnership.  Filter these out unless we can map them to a builder.  Notify Keenan re: Parent-Builder mapping on this"
+Became: a ranked name that is a bare entity (LLC, LP, Ltd) with no builder word and no HubSpot company goes to a held group, out of the queue and off rep lists, until Keenan's parent-builder map names the builder (31 on 2026-12-01; runs/2026-11-30/launch/unmapped-entities.csv). Applied to Mike's list the same day: Rock Service Station, LLC removed (no builder found behind it); arms of the others unchanged. Kept because they map: Concept 8 LLC (Concept Eight), Blackburn Group LLC, RES NC Restoration LLC (HubSpot companies). Keenan asked in a draft on the Parent Builder Names thread.
+Also asked (2026-12-01, unanswered): "I'm still not clear what the Infill builders represent" - answered: 101 of 102 are subdivisions already building, under half started; rename to "Building now · under half started" proposed.
+
+## 2026-12-01 · "Infill builders" renamed
+Said: "Call them "Active Projects in Construction""
+Became: the group of subdivisions with homes started and under half the lots permitted or sold is called "Active Projects in Construction" on every page. "Infill" stays Keenan's term for sites of 5 homes or fewer.
+
+## 2026-12-01 · The Rough queue keeps every builder, in ranking order
+Said: "B" (to "What goes in the queue? A only infill builders Keenan types as local or regional; B keep all in today's order")
+Became: the queue for The Rough is every builder in "In the window" and "Active Projects in Construction", in board order, minus the bare-LLC names held for Keenan's map. Keenan's builder type is not a filter.
+
+## 2026-12-01 · Non-builders come off the queue
+Said: "Houston Habitat for Humanity is not a Builder"
+Became: Houston Habitat for Humanity is held with the unmapped names, out of the queue (scripts/make_launch_sheets.py NOT_A_BUILDER). Applied by the same rule, as the Strategist's call: Newland Communities (a master-planned community developer; Keenan's Definitions leave out land developers). The held group is now "Not a builder, or not yet mapped to one" (33).
+## 2026-12-01 · Only builders with a project in its call window fill a Rough slot automatically
+Said: "1"
+Prompted by: "When a rep's Rough has an open slot, which builders may fill it automatically? 1 only builders with a project in its call window (recommended, live now): tomorrow 7 slots fill, 4 stay open; infill builders wait for you or a rep to pick them. 2 infill builders too. 3 nothing automatic."
+Became: the automatic refill takes only screened builders with a project in its call window. Infill builders (already building lot by lot) and builders outside a window reach a rep only when Ryan or a rep picks them. Open slots stay open when no such builder is left.
+
+## 2026-12-01 · Merge the refill fix to main
+Said: "1"
+Prompted by: "May I put the refill fix on main before tomorrow's 6:02 am run? 1 yes, merge (recommended): Rock Service Station is out of Mike's Rough, no held name or builder without a phone fills a slot; 2 switch the refill off; 3 yes, and Active Projects in Construction fill automatically too."
+Became: the fix is on `main`. The automatic refill takes only a screened builder with a project in its call window, a phone on record, and a name not held as unmapped or not a builder. Builders in "Active Projects in Construction" are in the queue and are prepared, but fill a slot only when Ryan or a rep picks them (choice 3 not taken).
+
+## 2026-12-01 · Build the Worker checks
+Said: "yes, build the checks"
+Prompted by: the phase 2 contract table: what each Worker hands back and the code check that proves it (Call List, Scoreboard, briefs, the Rough, Ron's list, the note and dashboard); a failed check means one more run, then the output is held back and the failure leads Ryan's note.
+Became: `scripts/check_run.py` checks every Worker's output from a morning run by code and proves by a self-test that each check can fail. Built on branch `claude/agent-architecture`; not yet wired into the morning run.
+
+## 2026-12-01 · Take the question-form opener out of the briefs
+Said: "1"
+Prompted by: the new Worker checks found all 8 briefs of 2026-12-01 carrying an "Opener (ask)" line ("I saw a plat for ... with your name on it. Is that one yours?"), wording Ryan parked on 2026-11-29 and never approved. Asked: "1 take it out of the briefs (recommended): briefs carry the approved hook and the neutral line only, from tomorrow; 2 approve it."
+Became: a brief carries two openers only, the approved hook and the neutral line. The question-form opener stays a parked draft and is never printed; `scripts/check_run.py` fails a brief that has one.
+
+## 2026-12-01: drafting his emails needs no approval
+Ryan: "I don't need to approve you drafting an email for me". When an email in Ryan's voice is the next step, create
+the Gmail draft (never sent) and tell him in one line where it is. Do not ask first. Sending stays his.
+
+## 2026-12-01 · Worker checks run in full mode; fix a wrong check the same day
+Said: "whats the value of a report only for the first week?  why can't you just improve daily if checks come back compromised?"; then "yes.  I want to start planning the integration to use HubSpot so the Reps can use it ASAP"
+Prompted by: the thread recommending a week of report-only before the checks could re-run a Worker or hold an output back.
+Became: full mode from the 2026-12-02 run: every Worker's output is checked by code, a failing Worker runs once more, and what still fails is held back and leads Ryan's note. A check that turns out to be wrong is corrected the same day and reported in one line; caution about new code is not a reason to delay. Next: plan the HubSpot integration so the reps can work in HubSpot as soon as possible.
+
+## 2026-12-01 · HubSpot integration: start with tasks and notes through Ryan's access
+Said: "yes.  I want to start planning the integration to use HubSpot so the Reps can use it ASAP"; then "A"
+Prompted by: "Which route do we start with? A tasks and notes, through your access (recommended first): each Rough builder has its brief as a note on the company and the six Loop steps as tasks with due dates in the rep's task list; needs your yes to let agents create tasks and notes; days. B sequences, through an app Ron sets up; weeks. C both at once."
+Became: route A first. Agents may create a note (the brief) and tasks (the Loop steps) in HubSpot for builders in a rep's Rough, through Ryan's access; create only. Order: a one-builder test Ryan looks at; the expert panel and the User Experience Lead review what the rep sees; the guardrail is widened to task and note creation; it is wired to the Rough; a code check confirms every Rough builder has its company, contact, note and tasks. Sequences (route B) follow when Ron's app exists.
+
+## 2026-12-01 · No tasks and notes yet; Ron builds the sequence today; Ben must see the status of each Loop
+Said: "don't create tasks and notes yet.  Ron will implement the sequence today, and then we need the ability for Ben to see the status of each of his loops."
+Prompted by: the one-builder test of HubSpot route A (one note and six tasks for Niblock Homes, owned by Ben) put to Ryan for approval.
+Became: route A is on hold: no task or note is created in HubSpot and the guardrail is not widened. Ron implements the Loop as a HubSpot sequence on 2026-12-01. The next need is a view where Ben (and each rep) sees the status of each of his Loops. The Niblock test stays a draft on file (`runs/2026-12-01/hubspot-route-a/niblock-test.md`).
+
+## 2026-12-01 · Merge the plat-date fix; the in-window count is 22
+Said: "why are the 11 left?  why didn't the qualify yesterday for the target group?"; then "yes, merge."
+Prompted by: the thread's count of 28 builders with a project in its call window (11 not in a Rough). Checking why they were not in Monday's target group showed six had no plat date on record: the count had read the first lot-deed date as a plat date.
+Became: the call window for a platted, not-yet-building project is read from the plat recorded date only (Ryan, 2026-11-29 and 2026-11-30); blank means no date on record and the builder does not fill a Rough slot. The count is 22 builders in a window on 2026-12-01 (13 plans, 9 plats), 17 already in a Rough. The fix, and the mapping of county names to metros in the morning run, are merged to `main`.
+
+## 2026-12-01 · One plan: a process now, modules behind it; one home per fact first
+Said: "step back - we need to create a plan for all of this.  you are making a 1-off decision.  we need to create a plan that allows us to stand up a process while we build specific modules and/or dashboard that we can hand of to the reps."; then, asked how to improve it as a systems thinker, "rewrite the plan around the five, one home per fact first"
+Prompted by: the thread proposing a Loop status view for Ben as a stand-alone decision; then its five improvements (start from the constraint, close two feedback loops, a plan that steers itself, one home per fact, plan for delay and failure).
+Became: one plan for every thread, `PLAN.md` (draft for Ryan): a process the reps run today with what exists, and modules that replace manual steps one at a time, each handed over only after the same test. One home per fact and one owner per decision comes first; then the constraint, the two feedback loops, the weekly flow read and the fallbacks.
+
+## 2026-12-01 · The plan is approved; the Agent Architecture thread hands off to v1.2
+Said: "yes, approve the plan and prepare for handoff to a new thread.  I'll start a new thread called Agent Architecture v1.2"
+Prompted by: `PLAN.md`, rewritten around the five improvements with one home per fact first.
+Became: `PLAN.md` is approved as the single plan every thread works from. The Agent Architecture thread's state, open work, open decisions and lessons are in `HANDOFF-agent-architecture.md` for the new thread.
+
+## 2026-12-01: HubSpot ownership is not a reason to pick a builder
+Ryan: "we don't care about builders who don't have live deals - ben covers hundreds of accounts.   these 6 are not speicial."
+Became: the allocation board no longer presets or counts "already Ben's / Mike's" builders; call sheets keep his email order, with no warm-first sort.
+
+## 2026-12-01 · Call sheets show "Deals like this one"
+Said: "Any deal that reached LOI stage qualifies to be considered.  Location, (same city), similar deal size (most loans are 75% of the future home size so we can extrapolate given the unit count) assume you are a real estate debt broker trying to appeal to new prospects when considering "similartiry"" Then: "instead of looking up all of these addresses, use $435,000 as the average sale price.  we will refine this at a later point"
+Also chose: deal name + HubSpot link, lots/market/product, stage + date, loan amount; up to 2 per project; same loan type, metro, lot count and recency all count; no same-city deal widens to metro, then state.
+Became: scripts/deal_comps.py with rules/comparables.json; implied loan = lots x $435,000 x 75% vs the deal's Requested Loan Amount (HubSpot "Amount" is the fee, not the loan); deals outside a third to 3x of that size are never shown.
+
+## 2026-12-01 · New or Warm, not Loop or Control, on the rep's sheet
+Said: "remove "Loop" or "Control". instead, just put "New" if the account is not warm."
+Became: call sheets tag each builder New, or Warm when the builder engaged inside 9 months; the split-test arm stays in cadence-arms.csv and the sequence, unseen by the rep.
+
+## 2026-12-01 · Ron gets only the sequence and skip tracing; the API key is off his ask (relayed from the Agent Architecture thread, verified on branch claude/agent-architecture)
+Said: "you are giving Ron info that's not specific to creating the sequencing or skip tracing.  Anything outside of that needs to go to the Rough Allocation board and the call sheets." And: "remove the API key and draft it"
+Became: Ron's "What must be true" page carries two outcomes (the Loop sequence, the skip tracing plan). Removed: API access and the key, the "We noticed that" list, Loop/Control counts, owner changes already done, after-day-14 and refill rules. Those belong on the board and call sheets.
+## 2026-12-01: Ron gets only the sequence and skip tracing (Agent Architecture thread)
+Prompted by: a proposed build page for Ron that mixed the sequence details with the enrollment list, the start date, the outcome field and return-to-list rules.
+Ryan: "you are giving Ron info that's not specific to creating the sequencing or skip tracing.  Anything outside of that needs to go to the Rough Allocation board and the call sheets."
+Thread's reading (not Ryan's words): what Ron receives is limited to what he needs to create the Loop sequence in HubSpot and to skip trace. Who is in a Rough, Loop or Control, call outcomes and what happens after the Loop live on the Rough Allocation board and the call sheets, which the Strategist thread owns.
+
+## 2026-12-01: the API key comes off Ron's ask (Agent Architecture thread)
+Prompted by: the question whether the API key ask (our system writing the sequence and enrolling builders) is part of creating the sequence for Ron.
+Ryan: "remove the API key and draft it"
+Thread's reading (not Ryan's words): Ron builds the Loop sequence by hand; the key is not asked for now. `runs/2026-12-01/ron/what-must-be-true.html` (Strategist thread's page) still carries the key ask and the "We noticed that" list and needs the same trim.
+
+## 2026-12-02 · Trust the reps: facts, not scripts
+Said: "Our reps are smart - don't tell them what to say.  Put yourslef in their shoes and suggest improvements to the detail page of their call sheet   Show them the lender name and trust them with this information so they can use as they see fit."
+Became: the call sheet drops the "You can say" line and the "never name the other builder, the amount or a rate" caution; similar deals show the lender, amount and builder as plain facts. Rep pages give information, not lines to read.
+## 2026-12-01 · Pause the briefs until the template is refined
+Said: "pause sending the Briefs until we've refined the templates, which include some of the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed from etc)."
+Prompted by: the Agent Architecture v1.2 thread's first report (2026-12-01 run: 8 briefs written as unsent Gmail drafts).
+Became: Outreach Prep does not run in the morning run from 2026-12-02: no brief, no Gmail draft (`rules/workers.json`; `scripts/check_run.py` fails a run that writes one). Briefs on file and drafts already in Ryan's Gmail are left as they are. The template is to be refined first, and includes items earlier meant for Keenan: project addresses and the other lenders the builder has borrowed from. (Thread's reading, not Ryan's words: "sending" means producing the briefs and their drafts, since no brief is ever sent; the call sheets, owned by the Strategist thread, are not paused.)
+
+## 2026-12-02 · The brief and the call sheet are one: same content, same framing; no openers in either
+Said: "The two should be the same content and framing.  combine the two of them and align them." Then: "the openers will be used to draft the emails, but do not want them in the briefss or the details section of the call sheets"
+Prompted by: the Agent Architecture v1.2 thread finding that the call sheets never read the briefs: two separate builds with different sections (the brief: Know them / Earn it / Leave with it, with three openers; the call sheet: address, who to call, last reply, funding today, deals like this one, other projects, what to get on the call).
+Became: one content and one framing for both. Openers are never printed in a brief or in the call sheet's details; they are used only to draft the emails. Supersedes the 2026-12-01 "a brief carries two openers" (the openers still follow that rule where they are used: the approved hook and the neutral line, no question form). Briefs stay paused until the combined version is approved.
+
+## 2026-12-02 · Combined brief approved; briefs resume
+Said: "1"
+Prompted by: "1 Approve: I put this on main, rebuild the live call sheets, lift the briefs pause, and ask the Strategist thread to build sheets from who is in the Rough (recommended); 2 changes first."
+Became: the brief is the call sheet's content as text (`scripts/brief_facts.py`, sections read from the call sheet template); the briefs pause is lifted from the 2026-12-02 run onward. (Thread's call, reported to Ryan: the live call sheets were not rebuilt by this thread, because the GTM Strategist v1.2 thread had republished them an hour earlier with its own lender row, "How they fund today"; the brief follows that version and the separate "Lenders they've used" row was dropped.)
+
+## 2026-12-02 · Rebuild the call sheets after the refill
+Said: "approved, add the rebuild step"
+Prompted by: the GTM Strategist v1.2 thread building call sheets from the newest rough-state.json, and the gap that nothing in the morning run rebuilt them after the refill.
+Became: each morning, after `rough.py`, the call sheets are rebuilt from who is in each Rough and the briefs are re-rendered from them, before the Worker checks. (Thread's reading, not Ryan's words: "approved" also covers the Strategist thread's push to main, which is on main as 7d74b26.)
+
+## 2026-12-02 · The morning run republishes the rep pages
+Said: "make the run republish the rep pages"
+Prompted by: the rebuild step updating only the files behind Ben's and Mike's call sheets, not the published pages the reps open.
+Became: each morning, after the call sheets are rebuilt and the Worker checks pass, the run republishes every page in `rules/rep-pages.json` to its existing link (sharing unchanged); a page it cannot republish leads Ryan's note. (Thread's reading: a publish refused because someone published a newer version is never forced over.)
+
+## 2026-12-02: call sheet order, "Get on this call to submit" removed
+- Ryan: "move the who to call section to the last section below the "their other projects" and remove the section: "Get on this call to submit""
+- Applied in `scripts/callsheet_body.html`; the brief follows the template's rows, so it changed too.
+- Ryan, same day: TODAY and the filing-record lines on the chart are orange and 2x thick.
+
+## 2026-12-02 · Build one home per fact (PLAN.md section 1)
+Said: "yes, build it"
+Prompted by: the one-screen plan: one shared module for "in its window / held / reachable", the window lengths in the rules file, reachable as phone or email (his 2026-11-30 rule, which the refill had missed), and rough-state.json as the only record of who is in a Rough.
+Became: built on the Agent Architecture branch and proven identical on 2026-12-01 data; it lands on main after the 2026-12-02 morning run is read, as the plan said ("nothing lands before tomorrow's 6:02 run").
+
+## 2026-12-02: one shared call sheet with a switch, a blue bar, and HubSpot as the "called" status (Agent Architecture thread)
+Prompted by: Ryan opened Mike Lipman's call sheet as an App in its own window.
+Ryan: "Make the Mike Lipman call Sheet one shared artifact between Ben and Mike, but make it able to be toggleable so that a user can swap from one owner to another"
+Ryan: "I also want to add a Avenue One blue bar at the top of the App with the Avenue One icon"
+Ryan: "make sure to integrate the latest HubSpot Data - showing a call or email having gone out, which will give the status of the "mark called"."
+Ryan: "1" (to: how fresh? 1 = live, with the morning pull as fallback; 2 = morning pull only; 3 = morning pull plus a Refresh button)
+Thread's reading (not Ryan's words): the "called" status on a call sheet is HubSpot's last logged call or outgoing email on the company; the rep's own tick only holds until HubSpot shows it. The page reads HubSpot as the viewer, read-only. Built as `scripts/callsheet_shared.py` on branch `claude/shared-call-sheet`; a preview is published; it replaces Mike's link and reaches `main` only on Ryan's yes.
+
+## 2026-12-02: the shared call sheet goes live; red and yellow on the builder list (Agent Architecture thread)
+Prompted by: the preview of the shared call sheet and the question "should it replace Mike's link, with Ben's old link pointing to it?"
+Ryan: "yes point Bens to it as well.    Highlight whenever it says "No attempt logged" in light red in the builder list.  if there was an attempt more than 3 days ago, highlight it in light yellow"
+Became: Mike's link carries the shared sheet; Ben's link points to it (`rules/rep-pages.json`); in the builder list "No attempt logged" is light red and a last attempt more than 3 days old is light yellow. Thread's reading (not Ryan's words): 3 days is counted in calendar days.
+
+## 2026-12-02: daily history pull; the board shows the picks
+- Ryan: "yes add the daily history pull - also update the artifact to show the PICKS"
+- History: `scripts/pull_history.py` (`--plan`, the printed HubSpot queries, `--build`), step 1a of the morning run. Activity since the last pull for builders already pulled; whole history for builders new to a Rough.
+- Board: each rep's current Rough (rough-state.json) shows as their picks; rebuilt and republished every morning (`make_launch_sheets.py --date <today>`, rules/rep-pages.json).
+- Ryan, same day: "do the picks in this artifact reflect the list in their call sheets? because those two always need to be aligned". The board's picks come from rough-state.json and a picked builder leads with its Rough slot's project, as its call sheet does; `scripts/check_picks.py` fails the morning run on any difference.
+- Ryan, 2026-12-02: "add Northway to the In the Window list and have Mike Cover them. focus on Grier Meadows". Applied in runs/2026-12-02/rough-state.json (Mike's slot 3, project Northway at Grier Meadows, `project_set_by` records it); slots carry forward, so the next runs keep it.
+- Ryan, 2026-12-02: "yes, attach the in-window project" (a newly filled Rough slot carries the builder's in-window project, not the call list's lead; rough.py, Agent Architecture thread).
+- Ryan, same day: "1174 still are grouped in 'NO DATE ON RECORD' but I think that Keenan updated 516 of those". The board now splits them: No date on record (310) and "Dated, but no live project of 5+ lots in scope" (864). Checked: Keenan's live sheet matched our 11-30 copy (no new plat dates in the Projects tab, 3,869 plat dates both days).
+
 ## 2026-11-30 · The Strategist owns Loop optimization (RevOps)
 Said: "This is a RevOps role - optimization role.  Which agent should that fall under?"; then "Strategist owns it"
 Prompted by: Mo Bunnell's LinkedIn post on follow-ups (each one gives something) and finding the Loop split across three agents and Ron with no one accountable for how the six touches work together.

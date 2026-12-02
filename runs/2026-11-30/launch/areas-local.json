@@ -1,0 +1,206 @@
+{
+ "S-37135-00029|GARMAN HOMES LLC": {
+  "area": "Tupelo Junction, Mebane",
+  "confidence": "high",
+  "source": "https://www.hpw.com/real-estate/community/tupelo-junction-south",
+  "note": "Orange County side of Mebane; listings use Mebane 27302"
+ },
+ "P-37119-00281|Hopper Communities": {
+  "area": "Charlotte",
+  "confidence": "low",
+  "source": "sheet county",
+  "note": "No community named Mountain Park Village found; Mecklenburg"
+ },
+ "P-48201-00206|Stoneworks": {
+  "area": "Independence Heights, Houston",
+  "confidence": "low",
+  "source": "https://homes.houstonproperties.com/tx/northwest-houston/lot/310-walthall-drive-houston-77022-5780340",
+  "note": "Walthall Dr area, 77022; Walthall Manors name not found"
+ },
+ "S-37101-05310|McKee Homes": {
+  "area": "East Village, Clayton",
+  "confidence": "high",
+  "source": "https://www.johnstoncountync.org/listing/the-walk-at-east-village/2323/",
+  "note": "55+ community in downtown Clayton"
+ },
+ "S-37085-00003|JSJ Builders": {
+  "area": "Anderson Creek Club, Spring Lake",
+  "confidence": "high",
+  "source": "https://cavinessandcates.com/new-homes/nc/spring-lake/anderson-creek-club/19882/",
+  "note": "Gated golf community, Harnett County"
+ },
+ "S-37101-00161|Ben Stout Construction": {
+  "area": "Margot Manor, Benson",
+  "confidence": "high",
+  "source": "https://www.newhomesource.com/basiccommunity/community-220745/margot-manor-benson-nc-27504",
+  "note": "Johnston County, Benson 27504"
+ },
+ "S-37183-05082|ICG Homes, LLC": {
+  "area": "Willow Spring",
+  "confidence": "high",
+  "source": "https://www.cavinessandcates.com/new-homes/nc/willow-spring/summerlin-estates/19125/",
+  "note": "Summerlin Estates, southern Wake County"
+ },
+ "S-48039-00094|DSLD Homes": {
+  "area": "Aldeana, Rosharon",
+  "confidence": "high",
+  "source": "https://www.newhomesource.com/community/tx/rosharon/aldeana-by-dsld-homes/220536",
+  "note": "Brazoria County; Rosharon mailing, Angleton schools"
+ },
+ "S-37097-00111|Caruso Homes": {
+  "area": "Mooresville",
+  "confidence": "medium",
+  "source": "https://carusohomes.com/new-homes/nc/mooresville/rolling-meadows/14475/",
+  "note": "Rolling Meadows Dr is Caruso's Mooresville community"
+ },
+ "S-37071-00114|Brookline Homes": {
+  "area": "Aberfoyle, Belmont",
+  "confidence": "high",
+  "source": "https://homelandrealtygroup.realgeeks.com/listings/subdivision/Aberfoyle/",
+  "note": "Aberfoyle Village on Lake Wylie"
+ },
+ "S-37063-10013|Copper Builders": {
+  "area": "The Grove, near downtown Durham",
+  "confidence": "medium",
+  "source": "https://www.dbarchitect.com/TheGrove",
+  "note": "Townhomes just south of downtown; marketed Arbor Vista"
+ },
+ "S-37101-10133|RiverWILD": {
+  "area": "Pine Level, near Selma",
+  "confidence": "high",
+  "source": "https://www.newhomesource.com/basiccommunity/community-195645/longleaf-village-selma-nc-27576",
+  "note": "Selma 27576 address; Zillow says Pine Level"
+ },
+ "S-37183-50045|McKinley Homes": {
+  "area": "Walnut Creek, Raleigh",
+  "confidence": "low",
+  "source": "OpenStreetMap lookup (areas.json)",
+  "note": "Wilmington Courtyard and Fernbank Dr not found online"
+ },
+ "S-37071-00002|Peachtree Residential": {
+  "area": "McLean South Shore, Belmont",
+  "confidence": "high",
+  "source": "https://rumblingbald.com/nc/belmont/mclean-south-shore/148-cherry-crossing-lane",
+  "note": "Cherry Crossing Ln listed in McLean South Shore"
+ },
+ "S-48201-01201|Riverway Homes": {
+  "area": "Independence Heights, Houston",
+  "confidence": "medium",
+  "source": "https://www.zillow.com/b/316-thornton-rd-houston-tx-9Kpr6D/",
+  "note": "Thornton Rd 77018; other listings say near Oak Forest"
+ },
+ "S-48201-00966|MTY Builders": {
+  "area": "Edgebrook, Houston",
+  "confidence": "medium",
+  "source": "https://www.homes.com/new-homes/community/scranton-estates/lmjxtjnzbj9tv",
+  "note": "Scranton Estates on Easthaven Blvd, Hobby area, 77075"
+ },
+ "S-48339-00366|Clarity Homes": {
+  "area": "Audubon, Magnolia",
+  "confidence": "high",
+  "source": "https://homes.com/local-guide/magnolia-tx/audubon-neighborhood",
+  "note": "Audubon Creekside North, Magnolia ISD"
+ },
+ "S-37119-00746|Four Corners of Charlotte": {
+  "area": "Steele Creek, Charlotte",
+  "confidence": "low",
+  "source": "OpenStreetMap lookup (areas.json)",
+  "note": "Coordinates are southwest Charlotte; Long Creek name is NW Charlotte"
+ },
+ "S-48339-00082|Gracepoint Homes": {
+  "area": "Kresston, Montgomery",
+  "confidence": "high",
+  "source": "https://www.lennar.com/new-homes/texas/houston/montgomery/kresston",
+  "note": "Alderbrook Ave is in Kresston"
+ },
+ "P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS": {
+  "area": "Harnett County",
+  "confidence": "low",
+  "source": "sheet county",
+  "note": "Summit Springs not found online"
+ },
+ "S-48491-00334|Pacesetter Homes": {
+  "area": "Saddle Creek, Georgetown",
+  "confidence": "high",
+  "source": "https://www.newhomesource.com/community/tx/georgetown/saddle-creek-twinhomes-by-pacesetter-homes-texas/149650",
+  "note": "Furlong Dr, Pacesetter twinhomes"
+ },
+ "S-37179-00118|Grand living Homes": {
+  "area": "Wesley Chapel, near Waxhaw",
+  "confidence": "high",
+  "source": "https://www.palmettopark.com/wesley-chapel/the-bluffs-at-wesley-chapel",
+  "note": "Bluffs at Wesley Chapel, Kendall Dr, Union County"
+ },
+ "S-37159-00978|Spencer Lane Construction": {
+  "area": "Mount Ulla, Salisbury",
+  "confidence": "medium",
+  "source": "https://www.compass.com/homedetails/2135-Goodnight-Rd-Salisbury-NC-28147/XGWK1_pid/",
+  "note": "Goodnight Rd is Salisbury 28147, Mount Ulla zone"
+ },
+ "S-48491-00062|Scott Felder Homes": {
+  "area": "Leander",
+  "confidence": "high",
+  "source": "https://www.zillow.com/community/leander-estates/457438950_zpid",
+  "note": "Leander Estates, one-acre lots, Leander ISD"
+ },
+ "S-48157-00132|Newmark Homes": {
+  "area": "Sienna, Missouri City",
+  "confidence": "high",
+  "source": "https://www.siennatx.com/about-sienna",
+  "note": "Master-planned Sienna, Fort Bend County"
+ },
+ "S-37025-00130|PresPro Homes & Neighborhoods": {
+  "area": "Poplar Cove, Concord",
+  "confidence": "high",
+  "source": "https://homelandrealtygroup.realgeeks.com/listings/subdivision/Poplar-Cove/",
+  "note": "Northwest Concord 28027"
+ },
+ "S-37183-15049|Baker Residential": {
+  "area": "Apex, near Cary border",
+  "confidence": "high",
+  "source": "https://www.homes.com/new-homes/community/parc-at-bradley-farm/hspsj8exdry96",
+  "note": "Parc at Bradley Farm off N Salem St"
+ },
+ "S-48491-00313|Sitterle Homes": {
+  "area": "Parmer Ranch, Georgetown",
+  "confidence": "high",
+  "source": "https://neuhausre.com/homes-for-sale/cottages-parmer-ranch",
+  "note": "Cottages at Parmer Ranch; listings use 78633"
+ },
+ "P-37119-00097|Northway Homes": {
+  "area": "Coulwood Hills, Charlotte",
+  "confidence": "medium",
+  "source": "https://rumblingbald.com/nc/charlotte/coulwood-hills/345-kentberry-drive",
+  "note": "Kentberry Dr, 28214; Northway rezoning at that street"
+ },
+ "S-37085-05091|Ascot Homes": {
+  "area": "Fuquay-Varina",
+  "confidence": "medium",
+  "source": "sheet address",
+  "note": "Sheet address is Fuquay-Varina; The Haven name not found online"
+ },
+ "S-37097-00179|North State Development (with Madison Simmons Homes & Communities)": {
+  "area": "Meadow Springs, Statesville",
+  "confidence": "high",
+  "source": "https://mooresvillerealty.realgeeks.com/property/4416250/",
+  "note": "Honeycomb Ct in Meadow Springs, East Iredell"
+ },
+ "S-48339-00232|J. Patrick Homes": {
+  "area": "Briarley, Montgomery",
+  "confidence": "medium",
+  "source": "https://www.newhomesource.com/specdetail/1002-boykin-court-montgomery-tx-77316/3128807",
+  "note": "Boykin Ct listed in Briarley; Redbird Meadows not found"
+ },
+ "S-37037-00067|HHHunt": {
+  "area": "Morgan Ridge, Chapel Hill",
+  "confidence": "high",
+  "source": "https://www2.newhomesource.com/community/nc/chapel-hill/the-summit-at-morgan-ridge-by-hhhunt-homes/201738",
+  "note": "Chatham County side, Jones Ferry Rd"
+ },
+ "S-48201-00929|America Intownhomes": {
+  "area": "Timbergrove, Houston",
+  "confidence": "high",
+  "source": "https://www.coldwellbankerhomes.com/tx/houston/1004-lamelia-ln/pid_70053802",
+  "note": "Lamelia Ln listed as Timbergrove Green, 77008"
+ }
+}

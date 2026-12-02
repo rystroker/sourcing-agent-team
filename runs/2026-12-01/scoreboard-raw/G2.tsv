@@ -1,0 +1,21 @@
+# query: SELECT DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'WEEK'), hubspot_owner_id, COUNT(*) FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '2026-10-05' AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY DATE_TRUNC(hs_v2_date_entered_salesqualifiedlead, 'WEEK'), hubspot_owner_id
+# footer: none
+week	owner	count
+2026-10-05	Michael Lipman (81820750)	1
+2026-10-05	Ben Conte (404745642)	0
+2026-10-12	Michael Lipman (81820750)	0
+2026-10-12	Ben Conte (404745642)	0
+2026-10-19	Michael Lipman (81820750)	0
+2026-10-19	Ben Conte (404745642)	0
+2026-10-26	Michael Lipman (81820750)	0
+2026-10-26	Ben Conte (404745642)	1
+2026-11-02	Michael Lipman (81820750)	0
+2026-11-02	Ben Conte (404745642)	3
+2026-11-09	Michael Lipman (81820750)	3
+2026-11-09	Ben Conte (404745642)	3
+2026-11-16	Michael Lipman (81820750)	0
+2026-11-16	Ben Conte (404745642)	1
+2026-11-23	Michael Lipman (81820750)	3
+2026-11-23	Ben Conte (404745642)	1
+2026-11-30	Michael Lipman (81820750)	1
+2026-11-30	Ben Conte (404745642)	0

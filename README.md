@@ -2,17 +2,17 @@
 
 A Claude Code agent team that gives the sourcing reps a current call list, contacts and
 briefs every morning, and gives the Sales Manager a scoreboard and a daily dashboard of
-suggested changes. Built from "Sourcing Agent Briefs v9" (27 Nov 2026). The plain-English
+suggested changes. Built from "Sourcing Agent Briefs v10.1" (28 Nov 2026; `runs/2026-11-28/spec-v10.1.md`). The plain-English
 plan with mock-ups of every deliverable is the Claude doc "Sourcing Agent Team: Build Plan".
 
 ## Status
 
 | Phase | What | Gate | Status |
 |---|---|---|---|
-| 1. Foundation | rules file, sheet filter script, Call List on real data | Ryan agrees with 10 of 10 Call List rows | in progress (tuning session) |
-| 2. Contacts, briefs | Skip Tracing live, briefs as Gmail drafts | dial test passed, openers approved | on hold: Ron or Zak to define the skip-tracing process first |
-| 3. Strategist | Scoreboard, Ryan's note, Ron's list, dashboard | every number traced to HubSpot in a minute | agents written, not run |
-| 4. Daily autopilot | full run each morning, cost meter, test set | two weeks of clean runs | workflow script drafted, not run |
+| 1. Foundation | rules file, sheet filter script, Call List and master ranking on real data | Ryan agrees with 10 of 10 Call List rows | running daily; ranking by call window on trial since 2026-11-30 |
+| 2. Contacts, briefs | Skip Tracing live, briefs as Gmail drafts | dial test passed, openers approved | Skip Tracing on hold (lifted once, for 8 builders, 2026-11-30); briefs run each morning as files, one Gmail draft per new builder |
+| 3. Strategist | Scoreboard, Ryan's note, Ron's list, dashboard | every number traced to HubSpot in a minute | running daily in the cloud since 2026-11-29 |
+| 4. Daily autopilot | full run each morning, cost meter, test set | two weeks of clean runs | cloud routine runs weekdays 6:02 am Eastern (`/daily` skill); the workflow script `daily.js` is still an unrun draft |
 
 ## Run it
 
@@ -22,14 +22,14 @@ Open this folder in Claude Code, then:
 |---|---|
 | `/daily` | The GTM Strategist runs the whole morning cycle, ending with the daily dashboard, and writes `runs/<today>/` |
 | `/call-list` | Builder Prioritization only |
-| `/contacts` | Skip Tracing only |
+| `/contacts` | Skip Tracing only (on hold: do not run until its process is in `CLAUDE.md`) |
 | `/briefs` | Outreach Prep only (files + unsent Gmail drafts) |
 | `/scoreboard` | Scoreboard only |
 
 Callbacks (Ryan, 2026-11-28): the Call List has a "Callbacks due" section and the Scoreboard a per-rep "Callbacks" line, both read from the HubSpot company properties named in `rules/prioritization.json` -> `hubspot.properties` (assumed `callback_date`, `call_outcome`); a callback is a next touch due, not a rank change.
 
 Each command takes optional notes, e.g. `/daily Ryan approved the 6-in-15 cadence` or
-`/call-list Charlotte first, cap 10`. You can also just talk to the Strategist:
+`/call-list Charlotte first`. You can also just talk to the Strategist:
 "what should Mike do today" or "why is this builder on the list".
 
 The workflow script `.claude/workflows/daily.js` is a draft and is **not ready**: once it
@@ -47,7 +47,7 @@ lib/jev_decide.py             the live Jev (TypeSafe) client for those calls; dr
 rules/prioritization.json     ranking rules as data; rules/CHANGELOG.md beside it
 scripts/                      prioritize.py, eval.py (python3 -I, stdlib only)
 scripts/rough.py              the rolling Rough per rep: 15 slots, leaves, next-morning refill, Loop/Control arm,
-                              growth +5 check; runs only when runs/<date>/rough-approved.json exists. Writes
+                              logging shown as hygiene (the +5 growth was retired 2026-12-01); runs when rules/rough-approved.json (standing, on since 2026-12-01) or runs/<date>/rough-approved.json exists. Writes
                               rough-state.json and rough-status.md. "Play on time" = the Loop step is done on or
                               before its due business day (loop days 1,3,6,8,11,14; calls need a disposition)
 scripts/rep_dashboard_feed.py per-rep today/hand/comparables/corral JSON in runs/<date>/rep-dashboard/<rep>/ plus
@@ -56,7 +56,7 @@ scripts/time_split.py         Rough vs Corral share of each rep's logged calls a
                               against assumptions A14; writes time-split.md / .json
 evals/                        Ryan's labeled rows and the scores
 data/                         dated sheet snapshots, decisions cache
-.claude/agents/               the five agents (gtm-strategist is the lead, on Fable; the rest on Sonnet)
+.claude/agents/               the six agents (gtm-strategist is the lead, on Fable; the rest on Sonnet)
 .claude/skills/               the slash commands above
 .claude/workflows/daily.js    the morning run as a deterministic workflow (draft)
 .claude/agent-memory/         what each agent remembers between runs (created on first run)
@@ -66,14 +66,15 @@ runs/YYYY-MM-DD/              every day's outputs; never overwritten
 ## Models
 
 Fable only for the Strategist's strategic decisions. Sonnet for Skip Tracing, Outreach
-Prep and Scoreboard. Haiku at low effort for typed judgment calls, merges and refutation
-checks. Python for everything deterministic. Details in `CLAUDE.md`, "Models, cost and
+Prep and Scoreboard. Typed judgment calls go to Jev (Haiku only as the fallback); Haiku at low effort for merges and
+refutation research. Python for everything deterministic. Details in `CLAUDE.md`, "Models, cost and
 typed decisions".
 
 ## What the agents never do
 
-Contact a builder, lender or rep. Write to HubSpot (Ron gets a one-line instruction per
-change). Use mortgage data for anything but dropping projects that already have a loan.
+Contact a builder, lender or rep. Write to HubSpot, except each rep's own Loop sequence once Ron
+approves the permissions (Ron gets a one-line instruction for every other change). Use mortgage data
+for anything but the loan screen and the one line of loan intel in a brief.
 Show a number that isn't in HubSpot. Change a rule without Ryan's approval.
 
 ## Before the first unattended run
@@ -93,4 +94,4 @@ and every row goes to "needs a person".
 The agents use the HubSpot, Google Sheets, Google Drive, Gmail, Elementix, Fireflies and
 Claude Meetings connectors already attached to this workspace. If a connector is
 reconnected its tool prefix changes; update the connector map in `CLAUDE.md`. Connectors
-may be absent in headless or scheduled runs, so the daily run starts from the app.
+answered in the scheduled cloud runs of 2026-11-29 and 2026-11-30 (`runs/<date>/run-status.md`).

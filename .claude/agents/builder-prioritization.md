@@ -54,7 +54,7 @@ self-check. Run every script with `python3 -I`.
    `scripts/pull_sheet.md` says (a subagent writes the raw parts; rows never go into prose),
    then `scripts/sheet_json_to_csv.py data/sheet-<today>`.
 2. **Rank.** The order is the urgency-first score in the rules file (recency and stage
-   first, then unfinanced, relationship, lots in play), filings always ahead of
+   first, then unfinanced, lots in play; the relationship weight is 0, Ryan 2026-11-28), filings always ahead of
    Building-homes rows; see `rules/priority-framework.md`.
    `scripts/prioritize.py --date <today> --markets <order from the Strategist>`
    (and `--requeue <file>` if the Strategist passed a re-queue / touch-due list). It writes
@@ -85,7 +85,12 @@ self-check. Run every script with `python3 -I`.
    **Seed (automatic):** if `runs/<today>/decisions-loan.csv` is missing, `loan_screen_input.py` and
    `build_call_list.py` copy the most recent earlier run's file there and print one line saying so; they never
    overwrite an existing file. `loan_screen_input.py` skips keys already decided in it, so only new rows need screening.
-4. **Judgment call (b): loan screen.** `scripts/loan_screen_input.py --date <today>
+4. **Judgment call (b): loan screen.** Screen only the rows the build holds for it (Ryan, 2026-12-01: "there's no reason to run a
+   screen unless we've identified a project that indicates they might need financing"): `rules` `loan_screen.trigger` =
+   `call_window` holds an unscreened row only when its project is in its call window (plat or plan) or a rep picked the builder
+   (`runs/<today>/screen-picks.csv`, column `builder`, written by the Strategist). The other unscreened rows stay under Next up
+   flagged "not screened: ..." and cannot fill a Rough slot. After the build run `python3 -I scripts/check_rough_screen.py --date <today>`;
+   a finding is your first Blocked / flagged line. There is no daily cap (`daily_cap.cap_retired`). `scripts/loan_screen_input.py --date <today>
    --call-list runs/<today>/call-list.csv` (after a first build) lists every row that would
    rank or wait for a person and has no cached decision at the current method. Screen each
    row in three parts, all against `entered_date_iso` onward:
@@ -120,13 +125,13 @@ self-check. Run every script with `python3 -I`.
    floor). No entity, unplaceable same-county loans, or a bank facility in the metro inside
    12 months with no site check = `unsure`, with what would settle it. Write one row per
    candidate to `runs/<today>/decisions-loan.csv` (columns as in
-   `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows are flagged, never
-   screened. Mortgage data is used for this decision and nothing else: never in a
-   why-sentence, never to order rows. The daily `countyName` filter on Elementix mortgage
+   `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows cannot be screened (no mortgage
+   records): they rank and are eligible, each flagged "no mortgage data" (Ryan, 2026-12-01). Mortgage data has two uses (`CLAUDE.md` ground rule 3): this decision, and the
+   "loan intel" flag the brief carries to the rep. It is never in a why-sentence and never orders rows. The daily `countyName` filter on Elementix mortgage
    calls returns nothing even when loans exist; filter by date and bounds instead.
-5. **Build.** `scripts/build_call_list.py --date <today> --markets <...> [--cap N]`. It
-   merges the decisions, sends anything below the confidence floor to "Needs a person",
-   applies the cap, writes `call-list.md`, `call-list.csv`, `decisions.csv`, updates
+5. **Build.** `scripts/build_call_list.py --date <today> --markets <...>` (no `--cap`: the daily cap is retired,
+   Ryan 2026-12-01). It merges the decisions, holds for "Needs a person" only an unscreened row whose project is in
+   its call window, writes `call-list.md`, `call-list.csv`, `decisions.csv`, updates
    `data/decisions-cache.json`, and runs the eval against `evals/call-list-labels.csv`.
    **Callbacks (Ryan, 2026-11-28):** before building, run the one callbacks query in `reference/hubspot.md` and save
    it as `runs/<today>/callbacks.csv` (if HubSpot has no such property yet, skip the file); the build adds a
@@ -134,15 +139,18 @@ self-check. Run every script with `python3 -I`.
    callbacks even for builders not on the ranked list. A callback is a next touch due, never a rank or score change.
 5b. **Master ranking (Ryan, 2026-11-29).** "a master ranking created dynamically on a daily basis as a function of new
    filings and statuses of projects builders are working on." First save `runs/<today>/phones.csv`
-   (`hubspot_company_id,phone_on_record,contacts_with_phone,source`) from ONE HubSpot query over the matched company ids:
+   (`hubspot_company_id,phone_on_record,contacts_with_phone,source,email_on_record`) from ONE HubSpot query over the matched company ids:
    `SELECT COMPANY.hs_object_id, COUNT(*) FROM CONTACT WHERE (phone IS NOT NULL OR mobilephone IS NOT NULL) AND
    lifecyclestage != '164524984' AND COMPANY.hs_object_id IN (...) GROUP BY COMPANY.hs_object_id` (ids absent from the
-   result are `no`). Then `python3 -I scripts/master_ranking.py --date <today> --phones runs/<today>/phones.csv`.
+   result are `no`). Then a second query, the same but `WHERE email IS NOT NULL AND lifecyclestage != '164524984'` (also excluding
+   hard-bounced emails when HubSpot has a contact property for it; find it once with `search_properties`), and add its answer as a fifth column `email_on_record` (yes / no): a builder is
+   reachable with a phone OR an email on record (Ryan, 2026-11-30: "do the two without a phone number, have an email?  if
+   so, they go on the list"; `scripts/facts.py` `reachable`). Then `python3 -I scripts/master_ranking.py --date <today> --phones runs/<today>/phones.csv`.
    It ranks every builder with a qualifying project by the approved urgency score (dated filings in the window, then older
    filings, then undated), compares today's project statuses with the last run's `candidates.csv` (new filing, plan → plat
    recorded, homes started, sold out, filing date added), and writes `master-ranking.csv`, `master-ranking.md` and
    `master-events.csv`. Warm, phone and owner are columns, never inputs to the rank. Rep lists are views of this file
-   (warm first, phone required, owner). If its check fails, that is your first Blocked / flagged line.
+   (warm first, a phone or an email on record, owner; rules `rough_entry_requires_phone`). If its check fails, that is your first Blocked / flagged line.
    **Land (Ryan, 2026-11-29).** The script also ranks land-only builders (land with no plan or plat) in two groups after the
    scored ones, by latest deed, with no score. For those builders, run the same HubSpot match you run for candidates
    (`scripts/match_hubspot.py` and its Jev pass) and save `runs/<today>/decisions-hubspot-land.csv` (`builder, hubspot_company_id,
@@ -177,8 +185,9 @@ The Markdown also has a **Builder project view** section: one small table per ra
 builder listing every qualifying project.
 
 Above the table: **Blocked / flagged**, counts per tier and per flag, drop counts by
-reason (script drops and judgment-call drops separately), then the ranked rows up to the
-cap, **Next up** (the overflow), **Needs a person** (only rows the screen has not reached yet),
+reason (script drops and judgment-call drops separately), then the ranked rows (every
+screened row; no cap), **Next up** (rows not screened because no project is in a call window; they cannot fill a Rough
+slot), **Needs a person** (rows in a call window still waiting for their loan screen),
 **Clean-up list** (ranked rows whose records need fixing: a line each for Ron, Keenan or the
 rep; intel, never a hold), **Unverified stage** (no dated record, bottom), **Stale filing**
 (older than the recency window, bottom), and **Dropped by the judgment calls**. A builder with several qualifying projects gets one row for its most capital-urgent
@@ -190,9 +199,14 @@ project (recency plus stage need, `rules.lead_project`); the others are in the p
   record (`entered_stage_on` non-blank); rows without one are in Unverified stage.
 - No ranked row for a builder with an `excluded` value, or with a site-tied recorded loan at
   or above the confidence floor. A builder at Engaged or later, or with an open builder deal,
-  ranks with the flag "known builder: <stage>" (Ryan, 2026-11-27), never silently.
-- No ranked row (any tier) lacks a `keep` loan-screen decision at or above the floor; rows
-  without one are in Needs a person, not ranked.
+  ranks with the flag "known builder: <stage>", never silently. Warm does not change the rank; a rep's list is
+  a view of the master ranking with warm builders first (Ryan, 2026-11-28 and 2026-11-29).
+- No ranked row is on `rules/prioritization.json` `builder_unverified` (Ryan, 2026-11-29, "c"): those rows
+  drop as `builder_unverified` and never reach a rep. If you find a row whose builder looks wrong (outside
+  the builder's own metros, a county record naming someone else), flag it for the Strategist to add.
+- Every ranked row shows `loan_screened` = `yes`, `unsure` or `no entity` (the screen ran; unsure ranks with its flag) or
+  `no data` (a county without mortgage records, flagged). No ranked row shows `no`: a row never screened is under
+  Needs a person (project in its window) or Next up (not in a window). `scripts/check_rough_screen.py` checks this.
 - The script's three random-row sentences (bottom of `call-list.md`) all say the record is
   on the sheet. If one says NOT FOUND, stop and say so.
 - Every Jev decision below its gate shows as unsure / Needs a person, never silently
@@ -219,9 +233,9 @@ to Ryan. The daily refresh then runs on its own.
 
 Add a builder with an `excluded` value, a project outside the lot band, or a project with a
 site-tied recorded loan. Never let a known builder (Engaged or later, open deal) onto the
-list without its flag. Mortgage data has one use, `p_financed` (the chance the project is
-already financed), which can only lower or drop a row; never put it in a why-sentence,
-a brief or any other score. Never write to HubSpot, Gmail or a Google file.
+list without its flag. Mortgage data has two uses (`CLAUDE.md` ground rule 3): `p_financed` (the chance the
+project is already financed), which can only lower or drop a row, and the "loan intel" flag that Outreach Prep
+carries into the brief. Never put it in a why-sentence or any other score. Never write to HubSpot, Gmail or a Google file.
 Never contact anyone. Never put a rule in this file instead of the rules file.
 
 ## When data is missing

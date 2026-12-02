@@ -11,17 +11,58 @@ Run the morning cycle for today as described in your "Every morning" section, st
 with step zero (`python3 -I lib/jev_decide.py --doctor --date <today>`) and ending with
 the daily dashboard and `usage.md`. Prefer the workflow script `.claude/workflows/daily.js`
 once it is marked ready in README.md; until then run the specialists yourself in the stated
-order (Skip Tracing stays on hold until its process is in `CLAUDE.md`). After the
+order (Skip Tracing stays on hold until its process is in `CLAUDE.md`; Outreach Prep is skipped while
+`rules/workers.json` has `outreach_prep.paused` true: no briefs, no Gmail drafts, one line in Blocked / flagged). After the
 specialists, run your scripts first (`scripts/strategist_status.py`,
 `strategist_conversion.py`, `strategist_dryrun.py` per rule row, `refute.py`,
 `strategist_usage.py`; the table in your agent file) and spend Fable only on the Strategist
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
+**Worker checks (full mode since 2026-12-02; Ryan, 2026-12-01: "yes").** After the specialists, the scripts and `rough.py`
+(step 1 of the Rough block below), and before `rep_dashboard_feed.py`, the dashboard push and Ryan's note, run
+`python3 -I scripts/check_run.py --date <today>`. If The Rough still fails after its retry, skip the rep dashboard feed and push. It checks every Worker's output by code and
+writes `runs/<today>/checks.md`. For each Worker marked FAIL:
+1. Run that Worker once more, giving it the findings from `checks.md` as its instructions (for the briefs: only the briefs
+   named in the findings, plus any missing ones). For your own outputs (Ron's list, the note), fix them yourself.
+2. Run `check_run.py` again. One retry only.
+3. What still fails is held back: move a failing brief to `runs/<today>/briefs/held/` (and say in INDEX.md that it is held and
+   why); for any other Worker, say in the first line of **Blocked / flagged** which output failed and that it is not to be
+   relied on today.
+4. The first lines of **Blocked / flagged** in `priorities.md` are the check results: one line per Worker (pass, or FAIL with
+   the count and the retry result), then the findings that remain. Never work around a failed check silently, and never
+   edit `scripts/check_run.py` during a run: if a check looks wrong, say so on Ryan's note for the Agent Architecture thread.
+
 The Rough and the rep dashboards (after the Scoreboard and the Call List, in this order):
 1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless the standing `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`)
    exists (you write it only after Ryan approves an allocation; schema `{"date","approved_by","approved_on"}`). Without it
    the script prints "allocation not approved: no slots filled" and the rest of this block is skipped.
+1a. **Daily HubSpot history pull (Ryan, 2026-12-02: "yes add the daily history pull").** Right after `rough.py`, before 1b:
+   `python3 -I scripts/pull_history.py --plan --date <today>` prints up to six SQL queries (activity since the last pull for
+   builders already pulled; whole history for builders new to a Rough). Run each with the HubSpot connector's
+   `query_crm_data` (`verbosityLevel: "LOW"`; read-only) and save the result's "Dataset TSV" block, header line included,
+   verbatim with Write to `runs/<today>/raw/history/<name>.tsv` (the name printed in brackets; an empty result is an empty
+   file). Then `python3 -I scripts/pull_history.py --build --date <today>` writes `runs/<today>/builder-history.csv`, which
+   1b reads. If a query cannot run, still run `--build`: it exits 1, carries the previous pull forward and prints
+   "NOT PULLED TODAY: …", which goes on **Blocked / flagged** ("call-sheet history is from <date>").
+1b. **Call sheets and briefs follow the Rough (Ryan, 2026-12-02: "approved, add the rebuild step").** Right after `rough.py`:
+   `python3 -I scripts/make_callsheets_from_picks.py --out runs/<today>/call-sheets` (rebuilds Ben's and Mike's call sheets
+   from the newest `rough-state.json`, so builders the refill added today get a sheet; a dated copy, never over an earlier
+   day's file), then `python3 -I scripts/make_launch_sheets.py --date <today>` (the allocation board on the newest sheet,
+   charted at today, each rep's Rough shown as their picks; writes `runs/<today>/launch/`), then
+   `python3 -I scripts/check_picks.py --date <today>` (Ryan, 2026-12-02: the board's picks and the call sheets "always need to
+   be aligned"; a difference exits 1 and leads **Blocked / flagged**, and the board is not republished), then, unless `rules/workers.json` has `outreach_prep.paused` true, `python3 -I scripts/brief_facts.py
+   --sheet runs/<today>/call-sheets/ben.html --sheet runs/<today>/call-sheets/mike.html --out runs/<today>/briefs --rough
+   runs/<today>/rough-state.json` (the briefs re-rendered
+   from the rebuilt sheets; a builder added today gets its first-email draft from Outreach Prep on the next run). A line
+   "NOT ON A CALL SHEET" from the first script goes on Blocked / flagged. Both run before `check_run.py`.
+1c. **Republish the rep pages (Ryan, 2026-12-02: "make the run republish the rep pages").** After `check_run.py`, and only if
+   The Rough passed (or passed on its retry): for each entry in `rules/rep-pages.json`, call `Artifact` with
+   `action: "read"` on its `url` (a short `prompt`; the read is required before a publish), then `Artifact` publish with
+   `file_path` = its `file` (with `<today>` filled in) and `url` = its `url`. Never pass `force`: if the publish is refused because the page has a newer
+   version, leave it, and say so. Write `runs/<today>/rep-pages.md`: one row per page (rep, url, "republished, version …" or
+   "not republished: <reason>"). Any page not republished is a line in **Blocked / flagged** and on Ryan's note ("Ben's
+   call sheet not updated today: <reason>"). The sheets are private; publishing keeps whatever sharing Ryan set.
 2. `python3 -I scripts/rep_dashboard_feed.py --date <today>` (feed files under `runs/<today>/rep-dashboard/<rep>/`).
 3. `python3 -I scripts/time_split.py --date <today>`.
 4. Dashboard: add "Assumptions in force" (`rules/assumptions.md`, revisit dates passed marked "due") and "Rough status per

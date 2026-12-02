@@ -1,0 +1,45 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-02",
+ "due": [
+  {
+   "builder": "Northway Homes",
+   "filing": "plan filed 2025-07-15 (505 days ago)",
+   "kind": "call",
+   "project": "Northway at Kentberry",
+   "step": "Step 1 of 6: Day 1 call"
+  }
+ ],
+ "overdue": [
+  {
+   "builder": "Ascot Homes",
+   "filing": "plat recorded 2026-07-22 (133 days ago)",
+   "kind": "call",
+   "project": "The Haven",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "BUILD RALEIGH, LLC",
+   "filing": "plan filed 2025-12-18 (349 days ago)",
+   "kind": "call",
+   "project": "DSLC- POWELL COTTAGE COURT",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Caruso Homes",
+   "filing": "plat recorded 2025-12-16 (351 days ago)",
+   "kind": "call",
+   "project": "Copia Pines",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "RiverWILD",
+   "filing": "plat recorded 2025-12-17 (350 days ago)",
+   "kind": "call",
+   "project": "Sommerset Pond",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  }
+ ],
+ "sample": false
+}

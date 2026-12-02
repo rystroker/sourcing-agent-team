@@ -1,0 +1,23 @@
+{
+  "_doc": "The published pages each rep works from, and the file the morning run rebuilds for each. The run republishes every page here after the rebuild (Ryan, 2026-12-02: \"make the run republish the rep pages\"). One home for these links; add a page here, not in the skill. `<today>` is the run date; the files are the dated copies the morning rebuild writes. Since 2026-12-02 (Ryan: one shared artifact with a switch; \"yes point Bens to it as well\") Mike's link carries the shared call sheet for every rep (scripts/callsheet_shared.py; it reads HubSpot live as the viewer, capabilities mcp HubSpot search_crm_objects and user profile, kept when a republish omits `capabilities`), and Ben's link shows a page that points to it. The per-rep files ben.html and mike.html are still written: the briefs read their cards from them.",
+  "pages": [
+    {
+      "rep": "Ben Conte",
+      "page": "Ben's old link: points to the shared call sheet",
+      "url": "https://claude.ai/artifact/4Rvzwa6wTPMvf29goBZKDb",
+      "file": "runs/<today>/call-sheets/ben-moved.html"
+    },
+    {
+      "rep": "Mike Lipman",
+      "page": "The shared call sheet (Mike and Ben, with a switch)",
+      "url": "https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi",
+      "file": "runs/<today>/call-sheets/shared.html"
+    },
+    {
+      "rep": "Ryan (Ben and Mike)",
+      "page": "The Rough allocation board: every builder by call window, each rep's Rough shown as their picks (Ryan, 2026-12-02: \"update the artifact to show the PICKS\")",
+      "url": "https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz",
+      "file": "runs/<today>/launch/allocation.html"
+    }
+  ]
+}

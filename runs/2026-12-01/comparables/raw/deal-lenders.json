@@ -1,0 +1,51 @@
+{
+ "_source": "HubSpot DEAL properties buyerlender (buyer/lender) and capital_showed (Capital Showed), query of 2026-12-02 over Builder Deal Pipeline deals that entered LOI Issued",
+ "buyerlender": {
+  "43157168303": "Center Street Lending",
+  "46291939843": "Setanta",
+  "48945861675": "Center Street Lending",
+  "48988203539": "Center Street Lending",
+  "48988385072": "Center Street Lending",
+  "49134774876": "Center Street Lending",
+  "53500173202": "Invest with Roots",
+  "55200047203": "Center Street Lending",
+  "58136029460": "i Fund Cities",
+  "61624390814": "Anchor Loans",
+  "61628602028": "Anchor Loans",
+  "61630332467": "Anchor Loans",
+  "61633480028": "Anchor Loans",
+  "61633633371": "Anchor Loans",
+  "61635336616": "Maymont Homes",
+  "61636203020": "Truehold",
+  "61644637469": "Anchor Loans",
+  "61646341020": "Center Creek Capital Group",
+  "61647424261": "EJF",
+  "62638136862": "Center Street Lending",
+  "62950521442": "Anchor Loans",
+  "63027930112": "Truehold"
+ },
+ "capital_showed": {
+  "61624390814": "Anchor",
+  "61633633371": "Anchor",
+  "63433698095": "Center Street",
+  "63434206005": "Encore",
+  "63513982495": "Center Street",
+  "64175211884": "Center Street",
+  "64175470403": "Anchor; Arixa; Ascent; Domain; Kennedy Lewis; Harvest; Genesis; Brio",
+  "65162429248": "Anchor; Arixa; Ascent; Genesis",
+  "65355070586": "Anchor; Kennedy Lewis",
+  "65428755021": "Center Street",
+  "65571970954": "Center Street",
+  "66467765297": "Center Street; Ascent",
+  "66766206293": "i Fund Cities",
+  "66778073669": "i Fund Cities"
+ },
+ "associated_lenders": {
+  "_source": "HubSpot DEAL -> associated COMPANY with company_sub_type Asset Originator or Institutional Investor, query of 2026-12-02 (card deals only)",
+  "48799051309": "Anchor Loans; Center Street Lending",
+  "64175211884": "Center Street Lending",
+  "68837055927": "Center Street Lending; i Fund Cities",
+  "63513982495": "Center Street Lending",
+  "43490137206": "J.P. Morgan"
+ }
+}

@@ -1,0 +1,208 @@
+{
+  "_about": "Phase 1 of the always-on Strategist (Ryan, 2026-12-01): one memory. scripts/check_alignment.py reads this file and fails when a shared file still carries a retired statement or lacks a required one. Add a line here whenever Ryan retires a rule; never delete one.",
+  "files": [
+    "CLAUDE.md",
+    "README.md",
+    ".claude/agents/*.md",
+    ".claude/skills/*/SKILL.md"
+  ],
+  "retired": [
+    {
+      "pattern": "hand of 25 (cold builders )?per",
+      "allow_if": "superseded|carried the proposal",
+      "why": "The Rough is 15 per rep, rolling (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "25 per rep per loop",
+      "why": "The Rough is 15 per rep, rolling (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "cap 5 new builders a day|5 a day for (the team|both reps)",
+      "why": "1 new builder a day per rep; new builders are earned by engaging (Ryan, 2026-12-01)"
+    },
+    {
+      "pattern": "Amount dealt by level",
+      "why": "Levels of 25/40/60/80 were never approved; the Rough grows by 5 when earned"
+    },
+    {
+      "pattern": "about 35 new builders a month",
+      "why": "15 slots is about 21 a month (strategist-notes, 2026-11-29)"
+    },
+    {
+      "pattern": "[Mm]ortgage data has one use",
+      "why": "Two uses: p_financed and loan intel for the rep (Ryan, 2026-11-27, ground rule 3)"
+    },
+    {
+      "pattern": "used for this decision and nothing else",
+      "why": "Ground rule 3: loan intel also goes to the rep"
+    },
+    {
+      "pattern": "agents still\\s+never write to HubSpot|can't write to HubSpot, so",
+      "why": "Ground rule 2: agents write each rep's own Loop sequence"
+    },
+    {
+      "pattern": "then unfinanced, relationship,",
+      "why": "Relationship weight removed from the score (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "never dropped and never promoted",
+      "why": "Warm builders are worked first (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "phone required, owner",
+      "why": "A phone or an email on record (Ryan, 2026-11-30)"
+    },
+    {
+      "pattern": "the four specialists|the other four agents|the five agents",
+      "why": "Six agents since the User Experience Lead (2026-11-28)"
+    },
+    {
+      "pattern": "Sourcing Agent Briefs v9\\\" \\(27 Nov",
+      "why": "The spec is v10.1"
+    },
+    {
+      "pattern": "agents written, not run|daily run starts from the app",
+      "why": "The cloud routine has run daily since 2026-11-29"
+    },
+    {
+      "pattern": "four Sonnet subagents|N of 4 agree",
+      "why": "The expert panel has six voices (2026-11-29)"
+    },
+    {
+      "pattern": "Use the \\\"\\$3Bn\\\" line or a comparable until Ryan",
+      "why": "The $3Bn line and hooks are approved for Email 1 (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "\\b10 to 70 lots, on a recorded",
+      "why": "5 lots or more, no upper limit (Ryan, 2026-11-30)"
+    },
+    {
+      "pattern": "keeps a builder only if they connected with it in the last 90 days|An automatic clock",
+      "why": "The 2026-11-27 reset plan is retired: a reply makes an owner, nine quiet months blanks it (Ryan, 2026-11-30)"
+    },
+    {
+      "pattern": "odd positions get the loop|odd ranks in a hand",
+      "why": "Arms are set per builder at entry (Ryan, 2026-11-28, rolling Rough)"
+    },
+    {
+      "pattern": "no new hand until the loop is finished and logged",
+      "allow_if": "retired",
+      "why": "Retired with the rolling Rough (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "Ryan cannot change company owners",
+      "why": "Ryan's access can change owners (checked 2026-11-28)"
+    },
+    {
+      "pattern": "HOLD deals:\\*\\* no decision until the reason",
+      "why": "A HOLD deal is not a candidate for an owner change at all (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "phone-first \\(390px\\), light",
+      "why": "Rep pages are desktop-first (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "a weekly dashboard of suggested changes",
+      "why": "The dashboard is daily (Ryan, 2026-11-27)"
+    },
+    {
+      "pattern": "recommended: 8 new builders/day/rep",
+      "why": "Target approved: 10 Project submissions a month per rep (Ryan, 2026-11-28)"
+    },
+    {
+      "pattern": "→ \"<the rep's next line>\"",
+      "why": "The brief prepares; it does not script replies (Ryan, 2026-11-29)"
+    },
+    {
+      "pattern": "1 new builder a day per rep",
+      "allow_if": "retired|kept as history",
+      "why": "The daily cap is retired (Ryan, 2026-12-01)"
+    },
+    {
+      "pattern": "[Ss]lots grow by 5 when earned|and grows by 5 when earned|grows by 5 when earned\\)|growing by 5 when earned",
+      "allow_if": "retired",
+      "why": "The Rough does not grow (Ryan, 2026-12-01)"
+    },
+    {
+      "pattern": "its question form when a fact it names is shaky|three opening lines for the builder",
+      "why": "No question-form opener in a brief (Ryan, 2026-12-01)"
+    }
+  ],
+  "rules_must_match": [
+    {
+      "rules_path": "daily_cap.hand_per_rep_per_loop",
+      "equals": 15,
+      "why": "Rough of 15 (Ryan, 2026-11-28)"
+    },
+    {
+      "rules_path": "daily_cap.cap_retired.value",
+      "equals": true,
+      "why": "The daily cap is retired (Ryan, 2026-12-01)"
+    },
+    {
+      "rules_path": "lot_band.min",
+      "equals": 5,
+      "why": "5 lots or more (Ryan, 2026-11-30)"
+    },
+    {
+      "rules_path": "priority_score.weights.relationship",
+      "equals": 0,
+      "why": "No relationship weight (Ryan, 2026-11-28)"
+    },
+    {
+      "rules_path": "loan_screen.trigger.value",
+      "equals": "call_window",
+      "why": "The loan screen follows the project, not the list position (Ryan, 2026-12-01)"
+    },
+    {
+      "rules_path": "daily_cap.growth_retired.value",
+      "equals": true,
+      "why": "The Rough does not grow (Ryan, 2026-12-01)"
+    }
+  ],
+  "required": [
+    {
+      "file": "CLAUDE.md",
+      "text": "15 active at a time, rolling"
+    },
+    {
+      "file": "CLAUDE.md",
+      "text": "reps earn new builders as they successfully engage"
+    },
+    {
+      "file": ".claude/agents/gtm-strategist.md",
+      "text": "a Rough of 15 builders per rep, rolling"
+    },
+    {
+      "file": ".claude/agents/scoreboard.md",
+      "text": "The Rough (15 builders per rep, rolling"
+    }
+  ],
+  "code_copies": [
+    {
+      "files": "scripts/*.py",
+      "except": [
+        "scripts/facts.py"
+      ],
+      "pattern": "=\\s*120,\\s*143|\\b(PLAT_TO_PERMIT|PLAN_TO_APPROVAL|LEAD|STALE)\\s*=\\s*\\d",
+      "why": "the call-window lengths live in rules/prioritization.json call_window, read through scripts/facts.py (2026-12-02)"
+    },
+    {
+      "files": "scripts/*.py",
+      "except": [
+        "scripts/facts.py"
+      ],
+      "pattern": "unmapped-entities\\.csv\\\"\\)\\)\\)|DROPPED\\s*=\\s*\\{",
+      "why": "held names are read through scripts/facts.py held_names() (2026-12-02)"
+    },
+    {
+      "files": "scripts/*.py",
+      "except": [
+        "scripts/facts.py",
+        "scripts/rough.py"
+      ],
+      "pattern": "open\\([^)]*cadence-arms\\.csv\\\"[^)]*\\\"w\\\"",
+      "why": "cadence-arms.csv is written from rough-state.json by rough.py only (2026-12-02)"
+    }
+  ]
+}

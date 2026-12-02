@@ -1,0 +1,7 @@
+# query: SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1322133851, hs_v2_date_entered_1158225588, COMPANY.name, COMPANY.lifecyclestage FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1322133851 >= '2026-11-01'
+# footer: Showing 4 of 4 total results.
+Deal Name	Deal Stage	Company name	Deal	Deal owner	Lifecycle Stage	New Submission entered	Capital Review entered
+Banner/CenterPark_Langtree_CLT	Capital Review (1322133851)	Banner Residential	67504490333	Ben Conte (404745642)	Recycle (1395504544)	2026-11-05	2026-11-23
+ModaHomes_ConservancyGilbert_CHI	Lost/Dead (1158225664)	Moda Homes	67307277183	Michael Lipman (81820750)	Recycle (1395504544)	2026-11-01	2026-11-01
+WickendenPartners_Facility_CLT	HOLD (1387982883)	Wickenden Partners	67307161436	Michael Lipman (81820750)	6 - Customer (customer)	2026-11-01	2026-11-01
+Banner/CenterPark_Langtree_CLT	Capital Review (1322133851)	Center Park Homes	67504490333	Ben Conte (404745642)	5 - Pipeline (opportunity)	2026-11-05	2026-11-23

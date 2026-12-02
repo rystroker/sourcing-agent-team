@@ -46,6 +46,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import callbacks as cbk          # business-day maths, CB1 classification
 import scoreboard_build as sb    # REPS, HOLIDAYS, TSV readers (no HubSpot calls)
+import facts as F                # one home: held names, reachable, who is in a Rough (PLAN.md section 1)
 
 HOLIDAYS = set(sb.HOLIDAYS)
 REPS = sb.REPS                                   # tag -> (name, owner id); order = tie-break order
@@ -248,14 +249,45 @@ def candidate_from_warm(r):
 
 def load_candidates(call_list_path, warm_list_path):
     cands = []
+    # Ryan, 2026-12-01: an unscreened builder never fills a Rough slot, warm or not. When the call list carries
+    # loan_screened, a warm builder is taken only if the call list shows a screen for it.
+    screen_, window_ = {}, {}
+    if os.path.exists(call_list_path):
+        for r in csv.DictReader(open(call_list_path, newline="", encoding="utf-8")):
+            if "loan_screened" in r:
+                screen_[r["builder"]] = r["loan_screened"]
+            if "call_window" in r:
+                window_[r["builder"]] = r["call_window"]
     if warm_list_path and os.path.exists(warm_list_path):
         for r in csv.DictReader(open(warm_list_path, newline="", encoding="utf-8")):
             if r.get("builder") and r.get("lead_project"):          # the gate: a project worth calling about
+                if screen_ and screen_.get(r["builder"], "no") in ("no", ""):
+                    continue
+                if window_ and window_.get(r["builder"], "") != "in window":   # warm is never a reason to be on a list
+                    continue
                 cands.append(candidate_from_warm(r))
+    # Held names never fill a slot (Ryan, 2026-12-01): bare LLC / LP names not yet mapped to a builder, and names that
+    # are not builders (the newest runs/*/launch/unmapped-entities.csv, written by make_launch_sheets.py).
+    held_ = set(F.held_names())   # one home: scripts/facts.py (the list for Keenan + rules/held-names.json)
+    # A builder fills a slot only with a phone or an email on record (Ryan, 2026-11-29 and 2026-11-30); phones.csv sits
+    # beside the call list (an older file has no email column: phone only, as before).
+    on_record_ = F.contacts_on_record(os.path.join(os.path.dirname(call_list_path), "phones.csv"))
+    cands = [c for c in cands if norm(c["builder"]) not in held_]
     rows = []
     if os.path.exists(call_list_path):
         for r in csv.DictReader(open(call_list_path, newline="", encoding="utf-8")):
-            if r.get("section") in ("ranked", "next up"):
+            # Ryan, 2026-12-01: an unscreened builder never fills a Rough slot (loan_screened is written by
+            # build_call_list.py; older call lists have no such column and are taken as before).
+            if r.get("section") in ("ranked", "next up") and (r.get("loan_screened") or "yes") != "no":
+                # Ryan, 2026-11-30: "we are only prioritizing prospects who are timely". The automatic refill takes
+                # only builders with a project in its call window; infill and out-of-window builders reach a rep
+                # only when a rep or Ryan picks them (older call lists have no call_window column: taken as before).
+                if (r.get("call_window") or "in window") != "in window":
+                    continue
+                if norm(r["builder"]) in held_:
+                    continue
+                if on_record_ and not F.reachable(r.get("hubspot_company_id"), on_record_):
+                    continue   # no phone and no email on record: waits for the contact lookup, or for a pick
                 rows.append(r)
     sec = {"ranked": 0, "next up": 1}
 
@@ -456,6 +488,11 @@ def run(a):
     flags = []
 
     prev_path = find_prev_state(ROOT, today, a.prev_state)
+    if not prev_path and not a.prev_state and approval.get("seed_state"):
+        # No earlier approved state: start from the seed named in the approval (Ryan's own first picks), never from
+        # empty slots, so a first or repeated run cannot deal over his picks.
+        sp_ = os.path.join(ROOT, approval["seed_state"])
+        prev_path = sp_ if os.path.exists(sp_) else None
     prev = json.load(open(prev_path, encoding="utf-8")) if prev_path else None
     reps = {}
     for tag in REPS:
@@ -529,6 +566,10 @@ def run(a):
     for tag in REPS:
         rep = reps[tag]
         g = growth_check(rep, today, activity_ok, ceiling, ceiling_note)
+        if rules.get("growth_retired", {}).get("value"):
+            # Ryan, 2026-12-01: the Rough is 15, full stop. Logging and on-time numbers stay as hygiene; no slots are earned.
+            g["grew"] = False; g["new_allowed"] = rep["allowed"]
+            g["verdict"] = "the Rough stays at 15 (growth retired by Ryan, 2026-12-01); logging shown as hygiene"
         rep["growth_check"] = g
         if g["grew"]:
             for i in range(rep["allowed"], g["new_allowed"]):
@@ -603,7 +644,17 @@ def run(a):
              "reps": reps}
     json.dump(state, open(os.path.join(out_dir, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
     write_status(os.path.join(out_dir, "rough-status.md"), state, today)
-    print(f"rough-state.json and rough-status.md written to {out_dir}")
+    # Who is in a Rough has one home, rough-state.json; the Scoreboard's split test reads cadence-arms.csv, so it is
+    # written from that state every run (PLAN.md section 1 step 3, 2026-12-02).
+    arms = [{"date_assigned": s.get("entered") or a.date, "rep": sb.REPS[t][0] if t in sb.REPS else t,
+             "position_in_hand": s.get("slot"), "builder": s["builder"], "project": s.get("project", ""),
+             "hubspot_company_id": s.get("company_id") or "not in HubSpot", "arm": s.get("arm", ""),
+             "refill": "yes" if s.get("refill") else "no", "source": "rough-state.json (rough.py)"}
+            for t in reps for s in reps[t]["slots"] if s.get("status") == "filled"]
+    if arms:
+        with open(os.path.join(out_dir, "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f_:
+            w_ = csv.DictWriter(f_, fieldnames=list(arms[0])); w_.writeheader(); w_.writerows(arms)
+    print(f"rough-state.json, rough-status.md and cadence-arms.csv written to {out_dir}")
     for t in REPS:
         used = sum(1 for s in reps[t]["slots"] if s["status"] == "filled")
         print(f"  {t}: {used}/{reps[t]['allowed']} slots, left {len(left_today[t])}, filled {len(refill_log[t])}")

@@ -101,8 +101,8 @@ published 1.4x to 2.5x). Never quote "1.72x over blended" against vendor figures
 - **Project delivered to the Capital Team:** Builder Deal Pipeline record in pipeline `791216433` with
   `hs_v2_date_entered_1322133851` in the period.
 - **Project submission:** `hs_v2_date_entered_1158225588` in the period. Target: 10 a month per rep (approved by
-  Ryan 2026-11-28, `CLAUDE.md` Open items). Hand size (25 per rep per loop) and the daily cap (5 a day for the team) are the
-  Strategist's, not targets the Scoreboard scores against.
+  Ryan 2026-11-28, `CLAUDE.md` Open items). The Rough (15 builders per rep, rolling; no daily cap since 2026-12-01) is the
+  Strategist's, not a target the Scoreboard scores against.
 - **Deal:** a Builder Deal Pipeline record that entered LOI Issued (`hs_v2_date_entered_1158225589`), i.e. a capital partner
   (lender or Avenue One's own origination capital) has issued terms; shown on the Headline per rep and in total (queries D7, D8).
   Until then it is a Project. HubSpot's own object and stage names stay as they are.
@@ -118,8 +118,8 @@ published 1.4x to 2.5x). Never quote "1.72x over blended" against vendor figures
   count as logged, not as held.
 - **Target:** the volume and deal targets the Strategist has recorded as approved in
   `runs/<today>/priorities.md` or its memory. If none is approved, the screen shows "target: not
-  approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least
-  3 calls; approved by Ryan 2026-11-28)". You measure against the target; you never set it. If the Strategist records an
+  recorded (approved by Ryan 2026-11-28: 10 Project submissions a month per rep; cadence 6 touches in 15 business
+  days, at least 3 calls)". You measure against the target; you never set it. If the Strategist records an
   approved target, put it in `scripts/scoreboard_build.py` `TARGETS` only when the Strategist
   hands it to you through the Strategist; never from your own judgment.
 

@@ -47,7 +47,7 @@ def main():
     ap.add_argument("--label", required=True)
     ap.add_argument("--set", action="append", default=[], help="dot.path=json value; repeatable")
     ap.add_argument("--markets", default="Houston,Charlotte")
-    ap.add_argument("--cap", type=int, default=20)
+    ap.add_argument("--cap", type=int, default=0, help="0 = whatever the rules say (no cap since 2026-12-01)")
     ap.add_argument("--rules", default=os.path.join(ROOT, "rules", "prioritization.json"))
     a = ap.parse_args()
     run = os.path.join(ROOT, "runs", a.date)

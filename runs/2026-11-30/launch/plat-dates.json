@@ -1,0 +1,37 @@
+{
+  "S-37025-00130|PresPro Homes & Neighborhoods": {
+    "date": "",
+    "kind": "not found",
+    "confidence": "low",
+    "source": "Elementix deed, Cabarrus, recorded 2016-02-16 (first deed in box; Journey Capital as grantor)",
+    "note": "No purchase deed in box. Journey Capital selling homes here since 2016-02-16 through 2019; likely built out."
+  },
+  "S-37071-00114|Brookline Homes": {
+    "date": "",
+    "kind": "not found",
+    "confidence": "low",
+    "source": "Elementix deed, Gaston, recorded 2018-11-08 (first deed in box; Brookline as grantor)",
+    "note": "No purchase deed in box. Already selling townhomes on Linestowe Dr/River Dr since 2018-11-08; likely built out."
+  },
+  "S-37101-10133|RiverWILD": {
+    "date": "2025-04-11",
+    "kind": "builder took title",
+    "confidence": "medium",
+    "source": "Elementix deed, Johnston, recorded 2025-04-11 (doc 2025010720, Strickland Hinton LLC grantee, 61 Country Store Rd)",
+    "note": "Land bought $1.309M. Lots on W Coulter Ct deeded to RiverWILD Homes 2025-10-21; homes sold 2026-04/05. Already selling."
+  },
+  "S-37183-15049|Baker Residential": {
+    "date": "2024-06-07",
+    "kind": "builder took title",
+    "confidence": "high",
+    "source": "Elementix deed, Wake, recorded 2024-06-07 (doc 019632/00100, 2021 N Salem St, Apex)",
+    "note": "Vacant land $2.115M. Already selling: home deeds from 2026-08-06 (Cable Ct, Steel Mill Ln). Listings say 8 homes, sheet says 25 lots."
+  },
+  "S-37183-50045|McKinley Homes": {
+    "date": "2022-12-16",
+    "kind": "builder took title",
+    "confidence": "medium",
+    "source": "Elementix deed, Wake, recorded 2022-12-16 (docs 019223/02228 and 02225, Wilmington Town LLC grantee, Wilmington Rd)",
+    "note": "Two vacant parcels ~0.5 km from site point. No grantor deeds in box; not yet selling lots."
+  }
+}

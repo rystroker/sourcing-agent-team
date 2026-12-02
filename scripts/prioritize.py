@@ -83,6 +83,8 @@ def main():
     projects = read_csv(os.path.join(snap, "projects.csv"))
     builders = read_csv(os.path.join(snap, "builders.csv"))
     excluded = {b["builder"].strip(): b["excluded"].strip() for b in builders if b["excluded"].strip()}
+    # Ryan 2026-11-29 ("c"): a row whose builder is in doubt never counts toward rank or reaches a rep
+    unverified = {u["key"]: f'{u["why"]} ({u["evidence"]})' for u in rules.get("builder_unverified", {}).get("rows", [])}
     builders_known = {b["builder"].strip() for b in builders}
 
     prev_keys = None
@@ -98,6 +100,7 @@ def main():
     markets = [m.strip() for m in a.markets.split(",") if m.strip()] or market_order
     mrank = {m: i for i, m in enumerate(market_order)}
     lo, hi = rules["lot_band"]["min"], rules["lot_band"]["max"]
+    hi = float("inf") if hi is None else hi  # no upper limit (Ryan, 2026-11-30)
     tiers = rules["tiers"]
     wake = set(rules["loan_screen"]["counties_without_mortgage_data"])
     recency = rules.get("recency", {})
@@ -108,6 +111,20 @@ def main():
         while mo <= 0: y -= 1; mo += 12
         stale_before = dt.date(y, mo, min(run_date.day, 28)).isoformat()
 
+    # A market name must be a metro on the sheet. A county name (the 2026-12-01 run passed "Williamson,Forsyth" and
+    # silently lost Austin and Atlanta) is mapped to its metro and said so; anything else stops the run.
+    metros_ = {r["metro"].strip() for r in projects}
+    county_metro_ = {r["county"].strip(): r["metro"].strip() for r in projects}
+    fixed_ = []
+    for m_ in markets:
+        if m_ in metros_:
+            fixed_.append(m_)
+        elif m_ in county_metro_:
+            print(f"NOTE: market '{m_}' is a county; using its metro '{county_metro_[m_]}'")
+            fixed_.append(county_metro_[m_])
+        else:
+            sys.exit(f"unknown market '{m_}': not a metro or county on the sheet (metros: {', '.join(sorted(metros_))})")
+    markets = list(dict.fromkeys(fixed_))
     in_scope = [r for r in projects if r["metro"].strip() in markets]
     out_of_scope = len(projects) - len(in_scope)
 
@@ -149,7 +166,9 @@ def main():
         tier, label, exempt = match_tier(r, lots)
         flags, reasons = [], []
         drop = ""
-        if b in excluded:
+        if key_of(r) in unverified:
+            drop = "builder_unverified"; reasons.append(f"builder unverified: {unverified[key_of(r)]}")
+        elif b in excluded:
             drop = "excluded"; reasons.append(f"Builders tab excluded: {excluded[b]}")
         elif b not in builders_known:
             flags.append("builder not on Builders tab")

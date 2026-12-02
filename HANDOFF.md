@@ -1,4 +1,5 @@
 # Handoff: GTM Strategist thread, 2026-11-29
+> **2026-12-02:** the "Agent team" build thread is closed; its handoff is `runs/2026-12-02/build-thread-handoff.md`.
 
 Written because the working thread's context was reset (Ryan, 2026-11-29: "This context window needs to be reset"). Read this first, then
 `CLAUDE.md`, then `.claude/agent-memory/gtm-strategist/ryan-principles.md` (Ryan's words, dated; the last twenty entries are from today).
@@ -11,6 +12,13 @@ You are the GTM Strategist and Ryan Stroker's single point of contact.
   HubSpot write in every mode, and the run has a token meter and ceiling. See `CLAUDE.md` ground rule 2 and "Models, cost and typed decisions".
 - Eleven decisions are waiting on Ryan. They are listed below in the order to take them, one per message.
 - A sub-thread, "Agent Architecture", was started for him: https://claude.ai/code/session_0126ACQih2Xd3uiriLV4yWvu
+
+## Launch night, 2026-11-29 into 11-30 (added by the Strategist thread)
+- Launch pages are live and UX-approved: `runs/2026-11-30/launch/README.md` (Ben 20 builders, Mike 9; game plan). Ryan shares them with the reps.
+- Decided: timely prospects only, no relationship calls; builder unverified holds a row (rules v2026-11-29.2); an email also qualifies a builder (v2026-11-30.1, not yet in code); the headline sentence; two reviews (expert panel, UX Lead) before Ryan or a rep sees a page; the Strategist decides list membership and reports.
+- Decisions 1 and 2 below are parked; 3 and 6 are done.
+- Owed: add City Choice and Ravenna to Tuesday's lists; re-check builders waiting for a phone for an email; undated plats off rep lists in code; an existing AD&C loan counts as financed (dry run first); the publish block that requires both reviews (Ryan has not picked A or B; the Strategist's call is to build it); check `runs/2026-11-30/run-status.md` after the 6:02 am run.
+- Sub-thread for Ron's Monday list: https://claude.ai/code/session_0126ACQjWSKqD8CvTzk1JgZS
 
 ## How Ryan works
 - ADHD. One decision per message, the recommendation first, short plain words, tables for choices, the answer in the first two lines, a short "Why"
@@ -44,12 +52,12 @@ You are the GTM Strategist and Ryan Stroker's single point of contact.
 ## Open decisions for Ryan, in order
 | # | Decision | My recommendation | Detail |
 |---|---|---|---|
-| 1 | The Outreach brief: seven format changes after all three sample briefs failed a builder role-play | Yes, all seven; one more test round only | `runs/2026-11-29/briefs-recut/builder-roleplay-review.md`. The seven: a "Before you call" line; the builder's other projects named; what they asked in full; one opener, not three; the five standard recovery lines move to the rep's Loop card; each contact shows how to reach them; sources on one bottom line. |
-| 2 | Approve the draft recovery lines and the question-form opener | Approve as written | In `outreach-prep.md`, marked DRAFT. Nothing reaches a rep until he signs off. |
-| 3 | Robuck Homes: three Houston plans are very likely Brookfield's, not Robuck's | Flag them "builder unverified", keep off rep lists; Robuck ranks on its North Carolina projects | `research/robuck/findings.md`; Robuck sits at #3 on one of them. |
+| 1 | PARKED 2026-11-29 (Ryan: past where it's a priority). The Outreach brief: seven format changes after all three sample briefs failed a builder role-play | Yes, all seven; one more test round only | `runs/2026-11-29/briefs-recut/builder-roleplay-review.md`. The seven: a "Before you call" line; the builder's other projects named; what they asked in full; one opener, not three; the five standard recovery lines move to the rep's Loop card; each contact shows how to reach them; sources on one bottom line. |
+| 2 | PARKED 2026-11-29 with 1. Approve the draft recovery lines and the question-form opener | Approve as written | In `outreach-prep.md`, marked DRAFT. Nothing reaches a rep until he signs off. |
+| 3 | DONE 2026-11-29 (Ryan: "c"; rules v2026-11-29.2). Robuck Homes: three Houston plans are very likely Brookfield's, not Robuck's | Flag them "builder unverified", keep off rep lists; Robuck ranks on its North Carolina projects | `research/robuck/findings.md`; Robuck sits at #3 on one of them. |
 | 4 | Doubt marks on his triage page: shaded cell, corner notch, or both | Both | Sample: https://claude.ai/artifact/BinX5RKkkxax3EvfVEWUxs |
 | 5 | Move the HubSpot doubt from Lifecycle to a new "HubSpot company" column | Yes | The doubt is the name match, not the lifecycle value. |
-| 6 | Should an unverified builder hold a row off rep lists? | Yes, that one fact only | He has not answered; the Outreach file already leaves such builders out of briefs. |
+| 6 | DONE 2026-11-29 with 3. Should an unverified builder hold a row off rep lists? | Yes, that one fact only | He has not answered; the Outreach file already leaves such builders out of briefs. |
 | 7 | Done 2026-11-29: the branch is merged into `main` | n/a | No HubSpot change. |
 | 8 | Keenan's follow-up list as a page to forward | Yes | Four date asks first (plan approved, lot purchase, undated plats, sales by year). |
 | 9 | Should "Hide commercial" also hide 28 common-area parcels and 11 roads? | Yes | Found by the land-use lookup. |

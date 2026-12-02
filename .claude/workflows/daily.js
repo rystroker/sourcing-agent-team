@@ -57,6 +57,9 @@ const builders = callList.newBuilders || []
 log(`${builders.length} new builders today; ${(callList.flagged || []).length} flagged`)
 
 phase('Contacts and briefs')
+// Paused Workers are data in rules/workers.json (Ryan, 2026-12-01: "pause sending the Briefs until we've refined the templates").
+// While outreach_prep.paused is true this phase must not run; the script is an unrun draft and has no file read, so it stops here.
+if (true) throw new Error('Outreach Prep is paused (rules/workers.json): do not run this workflow until the brief step reads the pause')
 const prepared = await pipeline(
   builders,
   b => agent(

@@ -1,0 +1,12 @@
+{
+ "entries": [
+  {"agent": "gtm-strategist (Fable)", "step": "reading, connector checks, Strategist pass, Ryan's note, Ron's list, dashboard, Scoreboard note, scripts", "tokens": "see session meter below", "how_measured": "scripts/session_usage.py"},
+  {"agent": "builder-prioritization", "step": "Call List, master ranking", "tokens": 101738, "how_measured": "subagent_tokens in the task notification"},
+  {"agent": "scoreboard", "step": "Scoreboard pull, build, render (stopped at its 40-turn limit)", "tokens": 152619, "how_measured": "subagent_tokens in the task notification"},
+  {"agent": "outreach-prep", "step": "1 brief (Hopper Communities), hooks.csv, 1 unsent Gmail draft", "tokens": 76962, "how_measured": "subagent_tokens in the task notification"},
+  {"agent": "skip-tracing", "step": "not run (on hold)", "tokens": 0, "how_measured": "not run"},
+  {"agent": "research subagents", "step": "not run; no new dashboard row", "tokens": 0, "how_measured": "not run"},
+  {"agent": "Jev (TypeSafe)", "step": "doctor 274, hubspot_match 1086", "tokens": 1360, "how_measured": "input tokens reported by lib/jev_decide.py"},
+  {"agent": "scripts", "step": "merge_decisions, strategist_status, strategist_conversion, rough, time_split, scoreboard_render, strategist_usage", "tokens": 0, "how_measured": "no model"}
+ ]
+}
