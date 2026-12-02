@@ -37,6 +37,13 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
 1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless the standing `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`)
    exists (you write it only after Ryan approves an allocation; schema `{"date","approved_by","approved_on"}`). Without it
    the script prints "allocation not approved: no slots filled" and the rest of this block is skipped.
+1b. **Call sheets and briefs follow the Rough (Ryan, 2026-12-02: "approved, add the rebuild step").** Right after `rough.py`:
+   `python3 -I scripts/make_callsheets_from_picks.py` (rebuilds Ben's and Mike's call sheets from the newest
+   `rough-state.json`, so builders the refill added today get a sheet), then, unless `rules/workers.json` has
+   `outreach_prep.paused` true, `python3 -I scripts/brief_facts.py --sheet runs/2026-11-30/launch/ben.html --sheet
+   runs/2026-11-30/launch/mike.html --out runs/<today>/briefs --rough runs/<today>/rough-state.json` (the briefs re-rendered
+   from the rebuilt sheets; a builder added today gets its first-email draft from Outreach Prep on the next run). A line
+   "NOT ON A CALL SHEET" from the first script goes on Blocked / flagged. Both run before `check_run.py`.
 2. `python3 -I scripts/rep_dashboard_feed.py --date <today>` (feed files under `runs/<today>/rep-dashboard/<rep>/`).
 3. `python3 -I scripts/time_split.py --date <today>`.
 4. Dashboard: add "Assumptions in force" (`rules/assumptions.md`, revisit dates passed marked "due") and "Rough status per

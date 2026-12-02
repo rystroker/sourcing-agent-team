@@ -1237,3 +1237,8 @@ Became: one content and one framing for both. Openers are never printed in a bri
 Said: "1"
 Prompted by: "1 Approve: I put this on main, rebuild the live call sheets, lift the briefs pause, and ask the Strategist thread to build sheets from who is in the Rough (recommended); 2 changes first."
 Became: the brief is the call sheet's content as text (`scripts/brief_facts.py`, sections read from the call sheet template); the briefs pause is lifted from the 2026-12-02 run onward. (Thread's call, reported to Ryan: the live call sheets were not rebuilt by this thread, because the GTM Strategist v1.2 thread had republished them an hour earlier with its own lender row, "How they fund today"; the brief follows that version and the separate "Lenders they've used" row was dropped.)
+
+## 2026-12-02 · Rebuild the call sheets after the refill
+Said: "approved, add the rebuild step"
+Prompted by: the GTM Strategist v1.2 thread building call sheets from the newest rough-state.json, and the gap that nothing in the morning run rebuilt them after the refill.
+Became: each morning, after `rough.py`, the call sheets are rebuilt from who is in each Rough and the briefs are re-rendered from them, before the Worker checks. (Thread's reading, not Ryan's words: "approved" also covers the Strategist thread's push to main, which is on main as 7d74b26.)
