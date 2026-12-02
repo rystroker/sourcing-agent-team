@@ -85,6 +85,15 @@ def others_of(builder, lead, market):
     return out
 # Deals like this one (Ryan, 2026-12-01): scripts/deal_comps.py -> runs/2026-12-01/comparables/call-sheet-comps.csv
 COMPS, IMPLIED = {}, {}
+# Lender on each similar deal (Ryan, 2026-12-02: "add the lender who offered the terms or the LOI"): HubSpot "buyer/lender"
+# first (the lender on the terms); else the deal's "Capital Showed" or its associated lender companies, labelled as such.
+_lp = os.path.join(ROOT, "runs", "2026-12-01", "comparables", "raw", "deal-lenders.json")
+LENDERS = json.load(open(_lp, encoding="utf-8")) if os.path.exists(_lp) else {}
+def lender_of(did):
+    if did in LENDERS.get("buyerlender", {}):
+        return LENDERS["buyerlender"][did], "terms"
+    sh = LENDERS.get("capital_showed", {}).get(did) or LENDERS.get("associated_lenders", {}).get(did)
+    return (sh, "linked") if sh else ("not on record", "")
 _cp = os.path.join(ROOT, "runs", "2026-12-01", "comparables", "call-sheet-comps.csv")
 if os.path.exists(_cp):
     for _c in csv.DictReader(open(_cp, encoding="utf-8")):
@@ -105,7 +114,8 @@ if os.path.exists(_cp):
                 "id": _c["deal_id"], "name": _c["deal_name"], "url": f"https://app.hubspot.com/contacts/{PORTAL}/record/0-3/{_c['deal_id']}",
                 "units": _units or "not on record", "place": _place, "market": _c["deal_market"], "product": _prod,
                 "stage": _c["current_stage"], "loi": _c["loi_date"], "loan": int(float(_c["loan_amount"])) if _c["loan_amount"] else None,
-                "why": _c["why"], "flags": _c["flags"], "say": _say})
+                "why": _c["why"], "flags": _c["flags"], "say": _say,
+                "lender": lender_of(_c["deal_id"])[0], "lender_kind": lender_of(_c["deal_id"])[1]})
 # UX Lead gate, 2026-12-01 (must-fixes on both sheets)
 KNOWN_FUNDER = {"Stoneworks": "Center Street", "Baker Residential": "3rd Coast Bank", "Ascot Homes": "First Bank (not tied to this project)"}
 FIX = {  # stale or garbled lines on the board card, restated for the rep who now has the builder
