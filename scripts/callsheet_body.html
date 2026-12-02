@@ -37,14 +37,14 @@ const usd=n=>n==null?"not on record":"$"+(n>=1e6?(n/1e6).toFixed(1).replace(/\.0
 const MOS=d=>/^\d{4}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):"no date";
 function comps(r){if(!r.comps||!r.comps.length)return "No similar Avenue One deal on record. Don't cite one.";
 return `<div class="otab deals"><table><thead><tr><th>Deal</th><th>Homes</th><th>Where</th><th>Loan type</th><th>Stage</th><th>Loan</th><th>Why it's similar</th></tr></thead><tbody>${r.comps.map(c=>`<tr><td><a class="maplink" href="${e(c.url)}" target="_blank" rel="noopener" style="white-space:normal;overflow-wrap:anywhere">${e(c.name)}</a></td><td class="num" data-l="Homes">${e(c.units)}</td><td data-l="Where">${e(c.place)}</td><td data-l="Loan type">${e(c.product)}</td><td data-l="Stage">${e(c.stage)}<br><small>LOI ${e(MOS(c.loi))}</small>${c.flags?`<br><small><b>${e(c.flags)}</b></small>`:""}</td><td class="num" data-l="Loan">${e(usd(c.loan))}</td><td data-l="Why it's similar">${e(c.why)}</td></tr>`).join("")}</tbody></table></div>
-<p style="margin:6px 0 0">${e(r.past_deal)}</p>
-<small>Never name the other builder, the amount or a rate. ${e(r.size_note)}</small>`}
+<p style="margin:6px 0 0"><b>You can say:</b> "${e(r.comps[0].say)}"</p>
+<small>Never name the other builder, the amount or a rate. Size check: this project is about a ${e(usd(r.implied))} loan (${e(r.lots)} homes × $435K × 75%; the $435K home price is a placeholder).</small>`}
 function file(){const r=D[cur],c=r.contacts;
 const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):"No contact on record. Finding one is the first step.";
-const last=e(r.last_text);
+const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
-const oth=r.others_shown.length?`<div class="otab"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Call window</th><th></th></tr></thead><tbody>${r.others_shown.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}</td><td>${e(o.stage)}</td><td>${e(o.date)}</td><td>${e(o.window)}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>${r.others_more?`<small>+${e(r.others_more)} older</small>`:""}`:"None on record.";
+const oth=r.others.length?`<div class="otab"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Call window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}</td><td>${e(o.stage)}</td><td>${e(o.date)}</td><td>${e(o.window)}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`:"None on record.";
 const hsline=r.hs?(r.hs_name?`HubSpot company: ${e(r.hs_name)}`:"In HubSpot")+(r.owner?` · owner: ${e(r.owner)}`:""):"Not in HubSpot yet.";
 document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>
@@ -56,7 +56,6 @@ ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</spa
 <div class="row"><div>Our last attempt</div><div>${att}</div></div>
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
-<div class="row"><div>Lenders they've used</div><div>${e(r.lenders_text)}</div></div>
 <div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Get on this call to submit</div><div>${r.must.length?e(r.must.join(" · ")):"Nothing missing on record."}<br><small>The Capital Team needs these before it can take the project.</small></div></div>

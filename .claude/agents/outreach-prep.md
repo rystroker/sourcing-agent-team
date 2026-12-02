@@ -55,16 +55,16 @@ filing since the previous run), prepare as **drafts**:
 
 ## Brief format (since 2026-12-02: the call sheet's sections, as text)
 
-One list of sections, `SECTIONS` in `scripts/brief_facts.py`, in the call sheet's order: Project address, Who to call,
-HubSpot, Last time they replied, Our last attempt, Know this, Funding today, Lenders they've used, Deals like this one,
-Their other projects, Get on this call to submit. The headline above them is the call sheet's (lots, area, date, what to
-ask about). No opener, no tagline, no "If it's off" line, no word cap: the brief carries exactly what the call sheet carries.
+The sections are the call sheet's own rows, read from `scripts/callsheet_body.html` by `scripts/brief_facts.py`, in the
+call sheet's order, with the call sheet's headline and "Why now" above them. No opener, no tagline, no word cap: the brief
+carries exactly what the call sheet carries. The call sheets belong to the Strategist thread; a row it adds needs a renderer
+in `brief_facts.py`, or the check fails.
 
-- Render: `python3 -I scripts/brief_facts.py --sheet <rep call sheet .html> --out runs/<today>/briefs`.
-- Check: `python3 -I scripts/brief_facts.py --sheet <sheet> --check runs/<today>/briefs` (every card has a brief with the
-  same content; no opener in either) and `scripts/check_run.py` (sections, order, no opener).
-- **Lenders they've used** is the builder's recorded lenders since 2021 (`runs/<date>/lender-history.json`, Elementix):
-  outreach intel only (CLAUDE.md ground rule 3 b), never a ranking input and never a comparable.
+- Render: `python3 -I scripts/brief_facts.py --sheet runs/2026-11-30/launch/ben.html --sheet runs/2026-11-30/launch/mike.html
+  --out runs/<today>/briefs --rough runs/<today>/rough-state.json`. A Rough builder with no call sheet yet is listed in
+  INDEX.md as "not briefed: no call sheet yet" and goes on Blocked / flagged.
+- Check: `python3 -I scripts/brief_facts.py --sheet <each sheet> --check runs/<today>/briefs` and `scripts/check_run.py`.
+- How the builder funds today (lenders, from Elementix) is the call sheet's row: outreach intel only (CLAUDE.md ground rule 3 b).
 - **What we can do** still follows `rules/prioritization.json` `capital_fit`; it shapes the email, not the brief.
 
 **Which hook (typed decision).** Run `python3 -I scripts/hooks.py --date <today> --site

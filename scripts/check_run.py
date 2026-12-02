@@ -162,11 +162,11 @@ def briefs_paused(root):
 
 def check_briefs(run, root):
     d = os.path.join(run, "briefs")
+    if briefs_paused(root):   # Ryan, 2026-12-01: "pause sending the Briefs until we've refined the templates"
+        return ["briefs were written while Outreach Prep is paused (rules/workers.json)"] if brief_files(run) else []
     tb = BF.check_template()
     if tb:
         return tb
-    if briefs_paused(root):   # Ryan, 2026-12-01: "pause sending the Briefs until we've refined the templates"
-        return ["briefs were written while Outreach Prep is paused (rules/workers.json)"] if brief_files(run) else []
     if not os.path.isdir(d) or not brief_files(run):
         return ["no briefs produced"]
     bad, held = [], held_names(root)

@@ -152,17 +152,6 @@ for _w in csv.DictReader(open(os.path.join(ROOT, "runs", "2026-12-01", "hubspot-
     elif _w["object"] == "contact" and "existing" in _w["associated_to"]:
         _m = re.match(r"company (\d+) \(existing (.+)\)", _w["associated_to"])
         if _m: HSNAME.setdefault(_m.group(1), _m.group(2))
-# Lenders they've used (Ryan, 2026-12-02: brief and call sheet are one; the brief asked for "other lenders the builder has
-# borrowed from"): the newest runs/<date>/lender-history.json (Elementix, outreach intel only, CLAUDE.md ground rule 3 b).
-_spb = importlib.util.spec_from_file_location("bf", os.path.join(ROOT, "scripts", "brief_facts.py"))
-BF = importlib.util.module_from_spec(_spb); _spb.loader.exec_module(BF)
-_lh = sorted(_g.glob(os.path.join(ROOT, "runs", "20*", "lender-history.json")))
-LENDERS = json.load(open(_lh[-1], encoding="utf-8")) if _lh else {}
-# --out <dir>: write the sheets there for review and leave the live sheets and cadence-arms.csv untouched
-import sys as _sys
-OUT = _sys.argv[_sys.argv.index("--out") + 1] if "--out" in _sys.argv else None
-if OUT:
-    os.makedirs(OUT, exist_ok=True)
 arms = []
 for rep, names in PICKS.items():
     first = rep.split()[0]
@@ -209,10 +198,6 @@ for rep, names in PICKS.items():
         c["implied"] = IMPLIED.get((n, r["project"]))
         c["others"] = others_of(n, r["project"], r.get("market", ""))
         c["more"] = 0
-        c["lenders"] = LENDERS.get(n)
-        c["lenders_text"] = BF.lenders_text(c)
-        c["last_text"], c["past_deal"], c["size_note"] = BF.last_text(c), BF.past_deal(c), BF.size_note(c)
-        c["others_shown"], c["others_more"] = BF.others_shown(c)
         cards.append(c)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],
@@ -223,10 +208,8 @@ for rep, names in PICKS.items():
     # Ryan 2026-12-01: each project on the call sheet carries everything the allocation board shows, with the call-window
     # chart, the project address with a Google Maps link, and today's contacts and HubSpot company mapping.
     page = HEAD.replace("The Rough Allocation Board", f"{rep}'s Call Sheet") + SHEET_BODY.replace("__REP__", M.esc(rep)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
-    open(os.path.join(OUT or L, f"{first.lower()}.html"), "w", encoding="utf-8").write(page)
+    open(os.path.join(L, f"{first.lower()}.html"), "w", encoding="utf-8").write(page)
     print(rep, len(cards), "builders;", sum(c["bucket"] == "Warm" for c in cards), "warm")
-if OUT:
-    raise SystemExit(0)
 os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)
 with open(os.path.join(ROOT, "runs", "2026-12-01", "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(arms[0])); w.writeheader(); w.writerows(arms)

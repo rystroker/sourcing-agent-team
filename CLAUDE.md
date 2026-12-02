@@ -49,7 +49,7 @@ trailing week) beside its daily numbers.
 | GTM Strategist (lead) | `.claude/agents/gtm-strategist.md` | every morning | day's priorities per agent, Ron's HubSpot instruction list, conversion read, daily approval dashboard |
 | Builder Prioritization | `.claude/agents/builder-prioritization.md` | every morning, first | the Call List |
 | Skip Tracing | `.claude/agents/skip-tracing.md` | right after the Call List | Contacts tab + Fixes list |
-| Outreach Prep | `.claude/agents/outreach-prep.md` | before calls start (paused since 2026-12-01) | the intelligence a rep needs to build a relationship, earn the builder's trust and come away with a live project (Ryan, 2026-11-29); one brief per builder with the call sheet's content (2026-12-02), and an unsent first-email draft carrying the opener |
+| Outreach Prep | `.claude/agents/outreach-prep.md` | before calls start | the intelligence a rep needs to build a relationship, earn the builder's trust and come away with a live project (Ryan, 2026-11-29); one brief per builder with the call sheet's content (2026-12-02), and an unsent first-email draft carrying the opener |
 | Scoreboard | `.claude/agents/scoreboard.md` | every morning | one screen, same layout every day |
 | User Experience Lead | `.claude/agents/user-experience-lead.md` | on every user-facing change | one vocabulary, look and path across rep, manager and admin surfaces; the gate before anything user-facing ships |
 
@@ -396,13 +396,13 @@ Each agent flags these in its output until they are filled in here.
   that Keenan needs to implement / create. there are often multiple names or entities for which a loan might be outstanding ...
   Keenan is also working on the Parent-Builder mapping so this needs to be handed off to him." Handoff:
   `research/keenan-handoff-mortgage-check-2026-12-01.md`.
-- **Briefs: PAUSED (Ryan, 2026-12-01).** "pause sending the Briefs until we've refined the templates, which include some of
+- **Briefs: paused 2026-12-01, resumed 2026-12-02 (Ryan: "1", approving the combined brief).** "pause sending the Briefs until we've refined the templates, which include some of
   the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed
   from etc)." Outreach Prep does not run in the morning: no brief, no Gmail draft. The pause is data in `rules/workers.json`;
   `scripts/check_run.py` fails a run that writes briefs while it is on. Resumes when Ryan approves the refined template.
   **One brief, two views (Ryan, 2026-12-02):** "The two should be the same content and framing. combine the two of them
   and align them." The brief is the call sheet's content as text, rendered by `scripts/brief_facts.py` from the call
-  sheet's card data (one `SECTIONS` list; a new row, Lenders they've used, from Elementix as outreach intel). "the openers
+  sheet's card data; its sections are the call sheet template's own rows, so the two cannot drift. "the openers
   will be used to draft the emails, but do not want them in the briefss or the details section of the call sheets."
 - **Skip tracing: ON HOLD (Ryan, 2026-11-27).** The agent will be built, but the process
   (sources, tools, verified-contact target) is Ron's or Zak's to define first. Do not run
