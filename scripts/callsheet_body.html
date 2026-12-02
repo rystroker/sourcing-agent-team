@@ -35,7 +35,7 @@ a.ph.call{color:var(--accent);text-decoration:none;border-bottom:1.5px solid cur
 .otab.deals td::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px;font-weight:600}.otab.deals td:first-child::before{content:""}
 .otab.deals{overflow-x:visible}.otab.deals td,.otab.deals td.num{text-align:left;padding:2px 0;white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;box-sizing:border-box}.otab.deals table{table-layout:fixed;min-width:0}}
 .otab td.num{font-variant-numeric:tabular-nums;text-align:right;padding-right:14px}
-.ppl{gap:2px!important}.ppl>div{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.ppl>div{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
 /* dense detail pane */
 #file{padding:12px 14px}
 #file h2{font-size:18px;margin:0}#file .sub{margin:2px 0 8px;font-size:13px}
@@ -52,6 +52,18 @@ a.ph.call{color:var(--accent);text-decoration:none;border-bottom:1.5px solid cur
 #file .otab table{font-size:12.5px}#file .otab th,#file .otab td{padding:3px 8px 3px 0}#file .otab th{font-size:10.5px}
 #file .acts{margin-top:0}
 .hint{color:var(--muted);font-size:12px}
+/* Ryan 2026-12-02: alternate a slight grey on list rows and detail sections */
+:root{--zebra:rgba(17,19,23,.06)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--zebra:rgba(255,255,255,.05)}}:root[data-theme="dark"]{--zebra:rgba(255,255,255,.05)}
+.cs-item:nth-of-type(even):not([aria-current="true"]){background:var(--zebra)}
+#file .row:nth-of-type(even){background:var(--zebra)}#file .row{padding-left:6px;padding-right:6px;border-radius:4px}
+/* contacts as aligned columns: name, title, phone, email */
+#file .ppl{display:grid!important;grid-template-columns:max-content minmax(0,max-content) max-content minmax(0,1fr);gap:3px 18px!important;align-items:baseline}
+#file .ppl>div{display:contents}
+#file .ppl>div>*{min-width:0;overflow-wrap:anywhere}
+@media (max-width:520px){#file .ppl{grid-template-columns:max-content minmax(0,1fr)}#file .ppl .pt{color:var(--muted)}}
+/* history: connections, and the attempts rolled up between them */
+.otab.hist tr.agg td{color:var(--muted)}
+.dsl{display:inline-block;font:600 12px var(--f-body);border-radius:4px;padding:2px 8px;margin:2px 0 6px;background:var(--accent-soft);color:var(--fg)}
 @media (max-width:760px){.tcwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.tcwrap svg{min-width:640px}}
 .mob{display:none}@media (max-width:760px){.mob{display:inline}}
 @media (max-width:520px){#file .row{grid-template-columns:minmax(0,1fr)}}
@@ -84,17 +96,29 @@ return [tab,src,r.fund?`<div style="margin-top:3px">${e(r.fund)}</div>`:""].filt
 function file(){const r=D[cur],c=r.contacts;
 const tel=p=>{const m=String(p).match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)return "";let d=m[0].replace(/[^\d+]/g,"");if(!d.startsWith("+"))d=(d.length===10?"+1":"+")+d;return d};
 const ph=p=>{if(!p)return "<span>no phone</span>";const h=tel(p);return h?`<a class="ph call" href="tel:${e(h)}">${e(p)}</a>`:`<span>${e(p)}</span>`};
-const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${ph(k.phone)}${k.email?`<a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:""}</div>`).join(""):"No contact on record. Finding one is the first step.";
+const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span class="pt">${e(k.title)}</span>${ph(k.phone)}${k.email?`<a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:"<span></span>"}</div>`).join(""):"No contact on record. Finding one is the first step.";
 const KIND={call:"Call",email:"Email",meeting:"Meeting"};
-const hrow=h=>`<tr class="${h.direction==="in"||h.kind==="meeting"||/Connected|Verified/.test(h.outcome)?"reply":""}"><td>${e(sd(h.date))}</td><td>${h.direction==="in"?"<b>← ":""}${KIND[h.kind]||e(h.kind)}${h.direction==="in"?"</b>":""}</td><td>${e(lname(h.who))}</td><td>${e(h.what)}</td><td>${e(h.outcome)}</td></tr>`;
-const H=r.history||[],nIn=H.filter(h=>h.direction==="in"||h.kind==="meeting"||/Connected|Verified/.test(h.outcome)).length;
-const hist=H.length?`<div class="hint">${H.length} logged · ${nIn} ${nIn===1?"reply":"replies"} (←, shaded), connected calls or meetings · last ${e(sd(H[0].date))}</div><div class="otab hist"><table><thead><tr><th>Date</th><th>Type</th><th>Rep</th><th>Subject or call</th><th>Outcome</th></tr></thead><tbody>${H.slice(0,showAll?H.length:8).map(hrow).join("")}</tbody></table></div>${H.length>8?`<button class="btn ghost" id="hall" style="margin-top:4px;padding:4px 10px;font-size:12px">${showAll?"Show the latest 8":"Show all "+H.length}</button>`:""}`:"Nothing logged in HubSpot for this builder.";
+const hrow=h=>`<tr class="${conn(h)?"reply":""}"><td>${e(sd(h.date))}</td><td>${h.direction==="in"?"<b>← ":""}${KIND[h.kind]||e(h.kind)}${h.direction==="in"?"</b>":""}</td><td>${e(lname(h.who))}</td><td>${e(h.what)}</td><td>${e(h.outcome)}</td></tr>`;
+const auto=h=>/^(automatic reply|auto(matic)?[- ]?reply|out of (the )?office|undeliverable)/i.test(h.what||"");
+const conn=h=>!auto(h)&&(h.direction==="in"||h.kind==="meeting"||/Connected|Verified/.test(h.outcome));
+const plural=(n,w)=>`${n} ${w}${n===1?"":"s"}`;
+const groups=(H)=>{const out=[];let run=[];const flush=()=>{if(!run.length)return;const n={email:0,call:0,meeting:0},who=new Set(),oc={};run.forEach(h=>{if(auto(h)){oc['Auto-reply']=(oc['Auto-reply']||0)+1;return}n[h.kind]=(n[h.kind]||0)+1;if(h.who)who.add(lname(h.who));if(h.outcome)oc[h.outcome]=(oc[h.outcome]||0)+1});
+const parts=[n.call?plural(n.call,"call"):"",n.email?plural(n.email,"email"):""].filter(Boolean).join(", ");
+const ocs=Object.entries(oc).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(", ");
+out.push({grp:true,from:run[run.length-1].date,to:run[0].date,count:run.filter(h=>!auto(h)).length,parts,who:[...who].join(", "),ocs});run=[]};
+H.forEach(h=>{if(conn(h)){flush();out.push(h)}else run.push(h)});flush();return out};
+const grow=g=>`<tr class="agg"><td>${e(sd(g.to))}${g.from!==g.to?`<br><small>from ${e(sd(g.from))}</small>`:""}</td><td>${e(plural(g.count,"attempt"))}</td><td>${e(g.who)}</td><td>${e(g.parts)} · no reply</td><td>${e(g.ocs)}</td></tr>`;
+const H=r.history||[],nIn=H.filter(conn).length;
+const G=groups(H);
+const hist=H.length?`<div class="hint">${H.length} logged · ${nIn} ${nIn===1?"connection":"connections"} (shaded: a reply, connected call or meeting) · attempts with no reply are added up between them</div><div class="otab hist"><table><thead><tr><th>Date</th><th>Type</th><th>Rep</th><th>Subject or call</th><th>Outcome</th></tr></thead><tbody>${G.slice(0,showAll?G.length:8).map(x=>x.grp?grow(x):hrow(x)).join("")}</tbody></table></div>${G.length>8?`<button class="btn ghost" id="hall" style="margin-top:4px;padding:4px 10px;font-size:12px">${showAll?"Show the latest 8":"Show all "+G.length}</button>`:""}`:"Nothing logged in HubSpot for this builder.";
+const LC=H.find(conn);const dsl=LC?Math.floor((Date.now()-new Date(LC.date+"T12:00:00"))/864e5):null;
+const since=LC?`<div class="dsl">${dsl} days since last connection (${e(sd(LC.date))}, ${KIND[LC.kind]||e(LC.kind)}${LC.direction==="in"?" from them":""})</div>`:(H.length?`<div class="dsl">No connection on record · ${e(plural(H.length,"attempt"))} logged</div>`:`<div class="dsl">No contact logged</div>`);
 const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?`<div class="otab fund"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}<span class="mob"> lots</span></td><td>${e(String(o.stage).replace("Platted, no homes started","Platted, 0 started").replace(/Building: (\d+) of (\d+) started/,"Building $1/$2").replace("Plan approved","Plan OK"))}</td><td>${e(smy(o.date).replace("Plat recorded","Plat").replace("Filed","Filed"))}</td><td>${e(smy(o.window).replace(/ lots with no permit or sale/," unstarted").replace("no date on record","no date"))}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`:"None on record.";
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
-document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>
+document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${since}
 <div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Topic: ${e(r.ask)}</small></div>
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${(r.chart||"").replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
