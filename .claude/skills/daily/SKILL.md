@@ -37,10 +37,19 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
 1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless the standing `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`)
    exists (you write it only after Ryan approves an allocation; schema `{"date","approved_by","approved_on"}`). Without it
    the script prints "allocation not approved: no slots filled" and the rest of this block is skipped.
+1a. **Daily HubSpot history pull (Ryan, 2026-12-02: "yes add the daily history pull").** Right after `rough.py`, before 1b:
+   `python3 -I scripts/pull_history.py --plan --date <today>` prints up to six SQL queries (activity since the last pull for
+   builders already pulled; whole history for builders new to a Rough). Run each with the HubSpot connector's
+   `query_crm_data` (`verbosityLevel: "LOW"`; read-only) and save the result's "Dataset TSV" block, header line included,
+   verbatim with Write to `runs/<today>/raw/history/<name>.tsv` (the name printed in brackets; an empty result is an empty
+   file). Then `python3 -I scripts/pull_history.py --build --date <today>` writes `runs/<today>/builder-history.csv`, which
+   1b reads. If a query cannot run, still run `--build`: it exits 1, carries the previous pull forward and prints
+   "NOT PULLED TODAY: …", which goes on **Blocked / flagged** ("call-sheet history is from <date>").
 1b. **Call sheets and briefs follow the Rough (Ryan, 2026-12-02: "approved, add the rebuild step").** Right after `rough.py`:
    `python3 -I scripts/make_callsheets_from_picks.py --out runs/<today>/call-sheets` (rebuilds Ben's and Mike's call sheets
    from the newest `rough-state.json`, so builders the refill added today get a sheet; a dated copy, never over an earlier
-   day's file), then, unless `rules/workers.json` has `outreach_prep.paused` true, `python3 -I scripts/brief_facts.py
+   day's file), then `python3 -I scripts/make_launch_sheets.py --date <today>` (the allocation board on the newest sheet,
+   charted at today, each rep's Rough shown as their picks; writes `runs/<today>/launch/`), then, unless `rules/workers.json` has `outreach_prep.paused` true, `python3 -I scripts/brief_facts.py
    --sheet runs/<today>/call-sheets/ben.html --sheet runs/<today>/call-sheets/mike.html --out runs/<today>/briefs --rough
    runs/<today>/rough-state.json` (the briefs re-rendered
    from the rebuilt sheets; a builder added today gets its first-email draft from Outreach Prep on the next run). A line

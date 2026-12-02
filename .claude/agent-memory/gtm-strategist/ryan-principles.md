@@ -1270,3 +1270,8 @@ Thread's reading (not Ryan's words): the "called" status on a call sheet is HubS
 Prompted by: the preview of the shared call sheet and the question "should it replace Mike's link, with Ben's old link pointing to it?"
 Ryan: "yes point Bens to it as well.    Highlight whenever it says "No attempt logged" in light red in the builder list.  if there was an attempt more than 3 days ago, highlight it in light yellow"
 Became: Mike's link carries the shared sheet; Ben's link points to it (`rules/rep-pages.json`); in the builder list "No attempt logged" is light red and a last attempt more than 3 days old is light yellow. Thread's reading (not Ryan's words): 3 days is counted in calendar days.
+
+## 2026-12-02: daily history pull; the board shows the picks
+- Ryan: "yes add the daily history pull - also update the artifact to show the PICKS"
+- History: `scripts/pull_history.py` (`--plan`, the printed HubSpot queries, `--build`), step 1a of the morning run. Activity since the last pull for builders already pulled; whole history for builders new to a Rough.
+- Board: each rep's current Rough (rough-state.json) shows as their picks; rebuilt and republished every morning (`make_launch_sheets.py --date <today>`, rules/rep-pages.json).

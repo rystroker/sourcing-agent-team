@@ -69,6 +69,7 @@ and Ryan's note. Each prints or writes markdown you paste; none of them calls a 
 | `scripts/refute.py --date <today> --findings runs/<today>/refute-findings.jsonl` | Jev `refute` vote on every research finding; shadow today | `runs/<today>/refutations.csv` |
 | `scripts/eval_decisions.py --kind refute --seed --date <today>` | appends the day's refute decisions to `evals/refute-labels.csv` for labeling | label file |
 | `scripts/rough.py --date <today>` | the rolling Rough per rep (15 slots, leaves, refill, arms, logging hygiene). Allocates only with an approval: the standing `rules/rough-approved.json` (rolling Rough, written once after Ryan approves the first allocation) or a one-off `runs/<today>/rough-approved.json` | `rough-state.json`, `rough-status.md` |
+| `scripts/pull_history.py --plan / --build --date <today>` | daily HubSpot history for every Rough builder (activity since the last pull; whole history for builders new to a Rough); you run its printed queries with `query_crm_data` in between | `raw/history/plan.json`, `builder-history.csv` |
 | `scripts/rep_dashboard_feed.py --date <today>` | per-rep today / hand / comparables / corral JSON | `runs/<today>/rep-dashboard/<rep>/`, `manifest.json` |
 | `scripts/time_split.py --date <today>` | Rough vs Corral share of logged calls and emails, last 5 business days, vs assumptions A14 | `time-split.md` |
 | `scripts/strategist_usage.py --date <today> --tokens runs/<today>/usage-tokens.json` | tokens per agent and step (unmetered rows say so) plus the Jev table from `merge_decisions.py` | `runs/<today>/usage.md` |
@@ -127,7 +128,7 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
    `runs/<today>/refute-findings.jsonl` and run `refute.py`, then `eval_decisions.py --seed`.
 8. **Dry runs** with `strategist_dryrun.py` for every row that changes a ranking rule,
    weight, threshold or cap. No dry run, no row.
-8b. **The Rough**: after the Call List and Scoreboard, run `rough.py`, then the call-sheet rebuild and the brief re-render
+8b. **The Rough**: after the Call List and Scoreboard, run `rough.py`, then the daily HubSpot history pull (`pull_history.py --plan`, the queries, `--build`; Rough step 1a; Ryan, 2026-12-02), then the call-sheet rebuild and the brief re-render
    (the `/daily` skill, Rough step 1b; Ryan, 2026-12-02), then, after the Worker checks, republish the rep pages listed in
    `rules/rep-pages.json` (step 1c; Ryan, 2026-12-02), then `rep_dashboard_feed.py`, then `time_split.py`
    (all before the dashboard). `rough-approved.json` is yours to write, only after Ryan approves an allocation; without it

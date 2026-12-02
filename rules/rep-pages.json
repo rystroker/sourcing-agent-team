@@ -12,6 +12,12 @@
       "page": "The shared call sheet (Mike and Ben, with a switch)",
       "url": "https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi",
       "file": "runs/<today>/call-sheets/shared.html"
+    },
+    {
+      "rep": "Ryan (Ben and Mike)",
+      "page": "The Rough allocation board: every builder by call window, each rep's Rough shown as their picks (Ryan, 2026-12-02: \"update the artifact to show the PICKS\")",
+      "url": "https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz",
+      "file": "runs/<today>/launch/allocation.html"
     }
   ]
 }

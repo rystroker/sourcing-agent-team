@@ -654,7 +654,8 @@ NOT_A_BUILDER = {"Houston Habitat for Humanity": "a nonprofit (Ryan, 2026-12-01)
                  "Newland Communities": "a master-planned community developer, not a home builder (Strategist, 2026-12-01; Keenan's Definitions leave out land developers)"}
 
 # Keenan refreshed the sheet 2026-11-30 1:54pm ET: plat dates linked, every project of 2+ lots, plat_recorded_on separate
-SNAP = "sheet-2026-11-30" if RUN == "2026-11-30" or not os.path.isdir(os.path.join(ROOT, "data", "sheet-" + RUN)) else "sheet-" + RUN
+SNAP = "sheet-2026-11-30" if RUN == "2026-11-30" else ([os.path.basename(d) for d in sorted(glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??")))
+                                                         if os.path.basename(d) <= "sheet-" + RUN and os.path.exists(os.path.join(d, "projects.csv"))] or ["sheet-2026-11-30"])[-1]  # newest snapshot on or before the run date
 
 
 def main():
@@ -938,8 +939,25 @@ def main():
     # not speicial." HubSpot ownership no longer presets a pick or counts toward a rep's Rough on the board.
     for c in board:
         c["kept"] = ""
+    # Ryan 2026-12-02: "update the artifact to show the PICKS": on a dated build, each rep's current Rough (rough-state.json)
+    # shows as that rep's pick, so the board opens on who has what today. Choices made on the board start from it.
+    INROUGH = {}
+    _rs = os.path.join(ROOT, "runs", RUN, "rough-state.json")
+    if RUN != "2026-11-30" and os.path.exists(_rs):
+        for _rk, _rv in json.load(open(_rs, encoding="utf-8")).get("reps", {}).items():
+            for _sl in _rv.get("slots", []):
+                if _sl.get("builder"):
+                    INROUGH[_sl["builder"]] = {"ben": "Ben", "mike": "Mike"}.get(_rk, _rk.title())
+        for c in board:
+            c["kept"] = INROUGH.get(c["sheet_builder"], "")
+        _miss = sorted(set(INROUGH) - {c["sheet_builder"] for c in board})
+        if _miss:
+            print("IN A ROUGH BUT NOT ON THE BOARD: " + ", ".join(_miss))
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
+    if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
+        page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
+        page = page.replace("(${k} already ${w}'s)", "(${k} in ${w}'s Rough today)")
     page = page.replace("The Rough · allocation · Monday 2026-11-30", "The Rough · allocation · " + (_dt.date.fromisoformat(RUN).strftime("%A ") + RUN))
     os.makedirs(BOARD_OUT, exist_ok=True)
     with open(os.path.join(BOARD_OUT, "allocation.html"), "w", encoding="utf-8") as fh:
