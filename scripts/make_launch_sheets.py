@@ -870,6 +870,24 @@ def main():
             "contacts": [], "spoke": None, "attempt": None, "note": "", "heads": "", "others": [], "more": 0, "must": STD_MUST,
             "fund": "Not checked.", "hist": False, "kept": "", "was": "", "hs": "", "owner": "", "last_outreach": "",
             "contact_tag": "not matched", "_sort": (-(int(ly) if ly else 0), -nl)})
+    # Agent Architecture thread, 2026-12-02: on the newer sheets about half of this band has a dated 5+ lot project that is old,
+    # sold out or built out, so "No date on record" is untrue for them. Name what is true per builder: the builders whose
+    # 5+ lot projects have no date (the list sent to Keenan) stay "No date on record"; the rest read "No project of 5+ lots in scope".
+    _up = os.path.join(ROOT, "runs", RUN, "keenan", "undated-builders.csv")
+    if RUN != "2026-11-30" and os.path.exists(_up):
+        _und = {}
+        for _r in _c2.DictReader(open(_up, encoding="utf-8")):
+            _und.setdefault(_r["builder"].strip(), []).append(_r)
+        BANDS[5] = "No date on record, or no project of 5+ lots in scope"
+        for c in extra7:
+            u = _und.get(c["sheet_builder"])
+            if u:
+                n_, l_ = len(u), sum(int(float(x["lots"] or 0)) for x in u)
+                c["group_label"], c["verdict"] = "No date on record", f"no date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots undated (list sent to Keenan)"
+                c["h1"] = f"No date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots ({l_} lots) with no plat or filing date on Keenan's sheet."
+                c["stage_short"] = "No date on record"
+            else:
+                c["group_label"] = "No project of 5+ lots in scope"
     extra7.sort(key=lambda c: c.pop("_sort"))
     board += extra7
     # Ryan 2026-11-30: order "In the window" by how soon the construction loan is needed: fresh plats (in the window or
