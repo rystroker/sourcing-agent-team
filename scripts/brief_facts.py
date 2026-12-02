@@ -28,6 +28,8 @@ def usd(n):
     if n in (None, ""):
         return NOR
     n = float(n)
+    if n == 0:   # an amount of 0 on the record means none recorded (as the call sheet shows it since 2026-12-02)
+        return NOR
     return "$" + (f"{n / 1e6:.1f}".rstrip("0").rstrip(".") + "M" if n >= 1e6 else f"{round(n / 1e3)}K")
 
 
