@@ -1,15 +1,16 @@
-# Northway Homes · Northway at Kentberry, Charlotte / Mecklenburg · Warm
+# Northway Homes · Northway at Grier Meadows, Charlotte / Mecklenburg · Warm
 
-Northway at Kentberry · 11 lots · Charlotte / Mecklenburg  
-11 lots planned in Coulwood Hills, Charlotte, plan filed Jul 2025  
-Plans in review; no approval on record.  
-Topic: an AD&C loan (land, development and construction in one)  
-In review over 12 months  
-Why now: an AD&C loan typically closes at plan approval and is negotiated before it.  
-- Plan filed Jul 15, 2025.
-- Typical approval: Dec 5, 2025.
-- Call window: Sep 6, 2025 to Dec 5, 2025, the 90 days before typical approval.
-- Time from approval to plat is not measured.
+Northway at Grier Meadows · 72 lots · Charlotte / Mecklenburg  
+72 lots planned in Mecklenburg County, plan filed Jun 2025  
+Site work is permitted, so the plan is approved (from the site-work permit).  
+Topic: construction financing for the homes, and how the site work is funded  
+In the window · construction loan next  
+Why now: after the plat, construction financing typically arrives with the first permits.  
+- Plan filed Jun 1, 2025.
+- The county record shows site work permitted, so the plan is approved
+- An AD&C loan typically closes at approval.
+- Plat not recorded on the sheet (30 Nov)
+- Status not confirmed.
 
 **Project address:** Not on record (plan filed). Map searches the project name in Mecklenburg County, NC
 
@@ -42,13 +43,13 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 - Loans on this project itself: not checked.
 
 **Deals like this one**
-- Oak&Willow_KingCrowder_CLT: 5 homes, Charlotte, construction loan, lender not on record, HOLD (LOI Oct 2025), older; on hold, loan $2.3M; same market (Charlotte); related loan type; near in size
-- NovaCasa_BellaBrooke_RDU: 19 homes, Broadway, NC, AD&C loan, lender Center Street Lending; i Fund Cities, LOI Issued (LOI Dec 2026), loan $2.5M; same state; same loan type; similar size
-- This project is about a $3.6M loan (11 homes × $435K × 75%; the $435K home price is a placeholder).
+- ArtisanLakeNorman_CLT: 187 homes, Troutman, NC, construction loan, lender not on record, Lost/Dead (LOI Sep 2025), older; lost after terms, loan $36.8M; same market (Charlotte); related loan type; near in size
+- Prespro_Maverick45TH_CLT: 45 homes, Charlotte, NC, construction loan, lender not on record, Lost/Dead (LOI Sep 2025), older; lost after terms, loan $12.5M; same market (Charlotte); related loan type; similar size
+- This project is about a $23.5M loan (72 homes × $435K × 75%; the $435K home price is a placeholder).
 
 **Their other projects**
 - MOUNTAIN ISLAND: 9 lots · Building: 2 of 9 started · Plat recorded Jul 2025 · call window open since Jul 2025; 7 of 9 lots with no permit or sale
-- Northway at Grier Meadows: 72 lots · Plan approved (site work permitted) · Filed Jun 2025 · call window plan approved (site work permitted); construction window opens at the plat
+- Northway at Kentberry: 11 lots · Plan in review · Filed Jul 2025 · call window in review over 12 months (filed Jul 2025)
 - Northway @ Huffstettler: 8 lots · Platted, no homes started · no date · call window no date on record
 - Jenkins Heights: 6 lots · Platted, no homes started · no date · call window no date on record
 
