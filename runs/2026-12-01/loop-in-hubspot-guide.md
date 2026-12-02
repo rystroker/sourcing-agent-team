@@ -30,7 +30,7 @@ Days 15 to 20 are a reply window. A call and an email on the same day are fine i
 - Stop on reply or meeting booked.
 - Business days only.
 - Tasks land in a queue per rep named **The Loop**.
-- Each call step: tick "pause the sequence until the task is completed" (proposed, Ryan to confirm), so the next email never goes out before the call is made.
+- Each call step: tick "pause the sequence until the task is completed" (Ryan, 2026-12-02: "on"), so the next email never goes out before the call is made.
 - The rep's dashboard is HubSpot's **sales workspace** (Prospecting): today's, overdue and tomorrow's Loop tasks, calls included, worked one by one in the prospecting queue with HubSpot Calling. Needs a Sales seat (Sales Hub Professional or Enterprise).
 
 **Who goes in**
@@ -40,7 +40,7 @@ Days 15 to 20 are a reply window. A call and an email on the same day are fine i
 **The default drafts, and how reps adjust them**
 - Email 1 (approved 2026-11-28) has two versions: 1A finished lots, 1B land development. The rep picks the one that fits the builder.
 - Emails 2 and 3: the 2026-11-30 rewrite (Ryan, 2026-12-01: "B"): Email 2 one useful idea, no ask; Email 3 easy yes or no, then an open door. Text: `runs/2026-11-30/loop-emails/emails-2-3-draft.md` (on main, marked approved); defaults in `scripts/hubspot_sequences.py`.
-- Email 2 also has two versions, picked by the same rule as Email 1: 2A finished lots (plat recorded), 2B land development (plan filed). 2B (one AD&C loan) goes in as written. In 2A the "one facility across the lots" idea is held behind a rep placeholder until Ryan or Gavin confirms Avenue One can fund that.
+- Email 2 also has two versions, picked by the same rule as Email 1: 2A finished lots (plat recorded), 2B land development (plan filed). 2B (one AD&C loan) goes in as written. 2A's "one facility across the lots" line is confirmed (Ryan, 2026-12-02: "a", our capital can fund it) and goes in as written.
 - Load them as the sequence's templates. Each rep can:
   - edit any email in the task before sending (every send), and
   - save their own version of a template as their new default.
