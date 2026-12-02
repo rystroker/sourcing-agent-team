@@ -1320,3 +1320,8 @@ Became: the 2026-11-30 rewrite loads as the default Emails 2 and 3. The rep dash
 Said: "5. a.   6. on"
 Prompted by: (5) "Can Avenue One's capital fund one facility across a builder's lots? a = yes, b = ask Gavin first"; (6) "pause the sequence until the call task is completed on each Loop call step, on or off?"
 Became: Email 2A's "one facility across the lots" line goes back in as written; every Loop call step pauses the sequence until the call is logged. Recorded in runs/2026-12-01/loop-in-hubspot-guide.md.
+
+## 2026-12-02 · The Builder Stage Radar is the template for the GTM Strategist Dashboard; copy it, keep the Radar
+Said: "This is the starting template for the GTM Strategist Dashboard"; then, on the Radar: "remove the buider type column - run this by the User Experience Agent and the GTM Strategist agent to get feedback on 1) content, columns etc and 2) workflow format"; then "copy it" (to "Copy it (recommended): the Radar stays Keenan's supply explorer; your dashboard is a new page built from the same parts" vs "Convert it").
+Prompted by: the GTM Strategist Dashboard thread's report that today's dashboard is a status log with one approval box, and its proposed seven-section content (decision, five numbers, flow, builders grid, drill-down, fix list by owner, rules in force).
+Became: the Builder Type column is removed from the Radar (https://claude.ai/artifact/GNQ8hSxtWU2Lhxf2Xw69MF). The Radar stays as the supply explorer. The GTM Strategist Dashboard is a separate copy (https://claude.ai/artifact/4DS3Ynxqw8nUVD2kENpnak), unchanged apart from its title until Ryan approves its content. (Thread's reading, not Ryan's words: the seven-section content is still a proposal; both reviewers' feedback is in the thread, not yet approved.)
