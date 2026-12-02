@@ -97,11 +97,11 @@ def others_of(builder, lead, market):
 # HubSpot calls, emails and meetings on the company) and how the builder funds today (runs/2026-12-02/builder-lenders.csv,
 # Elementix recorded mortgages since 2024-12-01; outreach intel under ground rule 3b).
 HIST, LEND = {}, {}
-_hp = os.path.join(ROOT, "runs", "2026-12-02", "builder-history.csv")
+_hp = (sorted(_g.glob(os.path.join(ROOT, "runs", "*", "builder-history.csv"))) or [os.path.join(ROOT, "runs", "2026-12-02", "builder-history.csv")])[-1]  # newest pull
 if os.path.exists(_hp):
     for _h in csv.DictReader(open(_hp, encoding="utf-8")):
         HIST.setdefault(_h["builder"], []).append({k: _h[k] for k in ("date", "kind", "direction", "who", "what", "outcome")})
-_lp2 = os.path.join(ROOT, "runs", "2026-12-02", "builder-lenders.csv")
+_lp2 = (sorted(_g.glob(os.path.join(ROOT, "runs", "*", "builder-lenders.csv"))) or [os.path.join(ROOT, "runs", "2026-12-02", "builder-lenders.csv")])[-1]  # newest pull
 if os.path.exists(_lp2):
     for _l in csv.DictReader(open(_lp2, encoding="utf-8")):
         import re as _re
