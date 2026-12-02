@@ -1223,3 +1223,17 @@ Thread's reading (not Ryan's words): Ron builds the Loop sequence by hand; the k
 ## 2026-12-02 · Trust the reps: facts, not scripts
 Said: "Our reps are smart - don't tell them what to say.  Put yourslef in their shoes and suggest improvements to the detail page of their call sheet   Show them the lender name and trust them with this information so they can use as they see fit."
 Became: the call sheet drops the "You can say" line and the "never name the other builder, the amount or a rate" caution; similar deals show the lender, amount and builder as plain facts. Rep pages give information, not lines to read.
+## 2026-12-01 · Pause the briefs until the template is refined
+Said: "pause sending the Briefs until we've refined the templates, which include some of the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed from etc)."
+Prompted by: the Agent Architecture v1.2 thread's first report (2026-12-01 run: 8 briefs written as unsent Gmail drafts).
+Became: Outreach Prep does not run in the morning run from 2026-12-02: no brief, no Gmail draft (`rules/workers.json`; `scripts/check_run.py` fails a run that writes one). Briefs on file and drafts already in Ryan's Gmail are left as they are. The template is to be refined first, and includes items earlier meant for Keenan: project addresses and the other lenders the builder has borrowed from. (Thread's reading, not Ryan's words: "sending" means producing the briefs and their drafts, since no brief is ever sent; the call sheets, owned by the Strategist thread, are not paused.)
+
+## 2026-12-02 · The brief and the call sheet are one: same content, same framing; no openers in either
+Said: "The two should be the same content and framing.  combine the two of them and align them." Then: "the openers will be used to draft the emails, but do not want them in the briefss or the details section of the call sheets"
+Prompted by: the Agent Architecture v1.2 thread finding that the call sheets never read the briefs: two separate builds with different sections (the brief: Know them / Earn it / Leave with it, with three openers; the call sheet: address, who to call, last reply, funding today, deals like this one, other projects, what to get on the call).
+Became: one content and one framing for both. Openers are never printed in a brief or in the call sheet's details; they are used only to draft the emails. Supersedes the 2026-12-01 "a brief carries two openers" (the openers still follow that rule where they are used: the approved hook and the neutral line, no question form). Briefs stay paused until the combined version is approved.
+
+## 2026-12-02 · Combined brief approved; briefs resume
+Said: "1"
+Prompted by: "1 Approve: I put this on main, rebuild the live call sheets, lift the briefs pause, and ask the Strategist thread to build sheets from who is in the Rough (recommended); 2 changes first."
+Became: the brief is the call sheet's content as text (`scripts/brief_facts.py`, sections read from the call sheet template); the briefs pause is lifted from the 2026-12-02 run onward. (Thread's call, reported to Ryan: the live call sheets were not rebuilt by this thread, because the GTM Strategist v1.2 thread had republished them an hour earlier with its own lender row, "How they fund today"; the brief follows that version and the separate "Lenders they've used" row was dropped.)

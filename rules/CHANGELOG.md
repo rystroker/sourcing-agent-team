@@ -72,3 +72,21 @@ Ryan's rule (ryan-principles.md, 2026-12-01). LOI Issued or later; location city
 implied loan (lots x $435,000 placeholder x 75%) against Requested Loan Amount, 0.33x-3x only; recency; stage. Up to 2.
 No labelled set exists for comparables yet, so no eval score before or after; first read: 17 of 18 call-sheet projects
 get 2 deals, 1 gets 1; three deals carry most cards (Raleigh pool is thin), flagged to Ryan.
+
+## 2026-12-01 · Outreach Prep paused (rules/workers.json)
+- Ryan: "pause sending the Briefs until we've refined the templates, which include some of the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed from etc)."
+- New file `rules/workers.json`: one home for which Workers the morning run skips (Outreach Prep paused; Skip Tracing on hold, as before).
+- `scripts/check_run.py`: while paused, a run with no briefs passes and a run that writes briefs fails. Self-test still PASS (brief rules tested with the pause off).
+- No ranking rule changed; no eval score applies.
+
+## 2026-12-02 · One brief, two views (branch, not yet on main)
+- Ryan: "The two should be the same content and framing. combine the two of them and align them." / "the openers will be used to draft the emails, but do not want them in the briefss or the details section of the call sheets"; plan approved ("yes").
+- `scripts/brief_facts.py`: one `SECTIONS` list; the brief is rendered from the call sheet's own card data; `--check` compares them.
+- Call sheet: new row "Lenders they've used" (`runs/<date>/lender-history.json`, Elementix, outreach intel only).
+- `scripts/check_run.py`: briefs checked for the call sheet's sections in order and for no opener; the 200-word cap, the three parts and "If it's off" retired. Self-test PASS.
+- No ranking rule changed; no eval score applies.
+
+## 2026-12-02 · Combined brief on main; briefs resume
+- Ryan: "1" (approve the combined brief, put it on main, lift the briefs pause, ask the Strategist thread to build call sheets from who is in the Rough).
+- Reworked before merging: the Strategist thread had already rebuilt the call sheets (branch claude/ecstatic-lovelace-7ns6j9: History, How they fund today with recorded lenders, no scripted lines). The brief now reads its sections from the call sheet template itself and mirrors both the 12-01 and the 12-02 layouts; my "Lenders they've used" row and lender-history file were dropped in favour of their "How they fund today" (one home per fact). scripts/callsheet_body.html and make_callsheets_from_picks.py are unchanged by this thread.
+- `rules/workers.json`: outreach_prep.paused false. Checks: brief_facts --check 0 findings on both layouts; check_run self-test PASS.

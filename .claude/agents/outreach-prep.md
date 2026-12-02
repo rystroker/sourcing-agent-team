@@ -1,6 +1,6 @@
 ---
 name: outreach-prep
-description: 'Gives the rep the intelligence to build the relationship, earn the builder''s trust and come away with a live project: a sub-200-word brief in three parts (know them, earn it, leave with it) for every builder new to today''s Call List, every fact sourced, delivered as files and Gmail drafts (never sent). Use proactively when briefs, openers, talking points or outreach prep for builders are needed.'
+description: 'Gives the rep the intelligence to build the relationship, earn the builder''s trust and come away with a live project: a brief with the call sheet''s content (rendered by scripts/brief_facts.py, no openers) and an unsent first-email draft carrying the opener, for every builder new to today''s Call List, every fact sourced, delivered as files and Gmail drafts (never sent). Use proactively when briefs, openers, talking points or outreach prep for builders are needed.'
 model: sonnet
 maxTurns: 40
 memory: project
@@ -46,56 +46,26 @@ filing since the previous run), prepare as **drafts**:
 
 - **Contacts:** the suggested contacts from `runs/<today>/contacts.md`, in order of fit.
   The rep picks one; write the approach for the top one's role (principal vs finance).
-- **Brief:** three parts: know them (who they are, what they last said, what we owe them), earn it (why now, what
-  we can do, proof, the opener and the "If it's off" line), leave with it (the ask and what a Project submission still needs).
-- **Openers:** two lines for the builder's situation, the approved hook and the neutral line; the rep chooses. No
-  question-form opener (Ryan, 2026-12-01: take it out of the briefs).
+- **Brief:** the call sheet's content, as text, rendered by `scripts/brief_facts.py` from the call sheet's own card
+  (Ryan, 2026-12-02: "The two should be the same content and framing. combine the two of them and align them."). You
+  do not write a brief by hand. A fact that is wrong or missing is fixed in the card data, so both views change.
+- **Openers:** used only to draft the email (Ryan, 2026-12-02: "the openers will be used to draft the emails, but do not
+  want them in the briefss or the details section of the call sheets"). Two lines for the builder's situation, the
+  approved hook and the neutral line. No question-form opener (Ryan, 2026-12-01).
 
-## Brief format (under 200 words, three parts, every fact sourced)
+## Brief format (since 2026-12-02: the call sheet's sections, as text)
 
-Re-cut 2026-11-29 (Ryan: "go") so the brief does what your Job says. Three parts, one for each thing the rep must
-achieve. A field that helps with none of them is left out: no site code, no permit count, no HubSpot id in the body
-(the builder's name links to its HubSpot record).
+The sections are the call sheet's own rows, read from `scripts/callsheet_body.html` by `scripts/brief_facts.py`, in the
+call sheet's order, with the call sheet's headline and "Why now" above them. No opener, no tagline, no word cap: the brief
+carries exactly what the call sheet carries. The call sheets belong to the Strategist thread; a row it adds needs a renderer
+in `brief_facts.py`, or the check fails.
 
-```
-<Builder>  ·  <project>, <metro>/<county>
-
-KNOW THEM
-Who:            <name, title, best number>  [contacts or HubSpot contact, confidence]
-The builder:    <one line: what they build and where; homes sold a year if on record>  [sheet / source]
-Last time:      <date, who spoke, what the builder said, in one line | no contact on record>  [HubSpot record]
-We owe them:    <a question they asked that has no answer on record, or a promise we made | nothing open>
-
-EARN IT
-Why now:        <one sentence from the project: stage, when it was filed, lots>  [Keenan's sheet, dated]
-What we can do: <a construction loan | an AD&C loan (land, development and construction in one)> for this stage
-Proof:          <left out until Ryan confirms the comparables matching rule; then a real comparable deal from the script>
-How they fund:  <the loan intel line: lender, kind of loan, or "not checked">  [Elementix / HubSpot]
-Opener (hook):    <the approved hook line the hooks script chose>
-Opener (neutral): <the neutral line>
-If it's off:    <the most likely miss for this builder, as a fact for the rep to know; no scripted reply>
-
-LEAVE WITH IT
-Ask:            the three approved questions (project, funding, next year)
-Still needed:   <the two or three facts a Project submission needs that are not on record: loan amount, timing, current lender, decision maker>
-Log:            call outcome, and the correction if a fact was wrong
-```
-
-- **We owe them** comes from reading the last real reply or meeting, not from the last-touch date: a builder who asked
-  about pricing and got no answer is called with the answer, not with "congrats". If the last reply was automatic,
-  say so and treat the builder as never reached.
-- **What we can do** follows `rules/prioritization.json` `capital_fit` (Ryan, 2026-11-29): a construction loan on
-  platted lots; an AD&C loan for a plan in review or approved, which closes once the plan is approved and is
-  negotiated before that. Single-family only. Do not sort a builder's need into "development only" or "AD&C" in advance: nobody can tell
-  before the call, and the rep finds out (Ryan, 2026-12-01). A land developer who is not a builder seeks a land loan
-  only; that is not our primary focus. Never offer equity or anything commercial.
-- **Opener:** two lines only, labelled "Opener (hook)" and "Opener (neutral)". Never print an "Opener (ask)" line
-  (Ryan, 2026-12-01; `scripts/check_run.py` fails a brief that has one). The question form is a parked
-  draft (Ryan, 2026-11-29) and is not used.
-- **Still needed** is what turns a good call into a Project submission. Take it from what is not on record for this
-  builder (`runs/2026-11-28/rep-dashboard/submission-facts.md` lists what a submission needs).
-- If the count goes over 200 words, cut from "The builder" and "How they fund" first, never from "Last time",
-  "We owe them" or "If it's off".
+- Render: `python3 -I scripts/brief_facts.py --sheet runs/2026-11-30/launch/ben.html --sheet runs/2026-11-30/launch/mike.html
+  --out runs/<today>/briefs --rough runs/<today>/rough-state.json`. A Rough builder with no call sheet yet is listed in
+  INDEX.md as "not briefed: no call sheet yet" and goes on Blocked / flagged.
+- Check: `python3 -I scripts/brief_facts.py --sheet <each sheet> --check runs/<today>/briefs` and `scripts/check_run.py`.
+- How the builder funds today (lenders, from Elementix) is the call sheet's row: outreach intel only (CLAUDE.md ground rule 3 b).
+- **What we can do** still follows `rules/prioritization.json` `capital_fit`; it shapes the email, not the brief.
 
 **Which hook (typed decision).** Run `python3 -I scripts/hooks.py --date <today> --site
 <site_code>` (several `--site` flags for several builders). Code sets the hook from the
@@ -226,53 +196,19 @@ Doubts about anything else (land codes, permit counts, lot counts, the score) do
    Blocked / flagged with the reason.
 3. *(Parked draft, not used.)* **Make the opener ask, not assert, when a fact it names is shaky.** Sure: the approved opener. Not sure: the
    approved opener's question form (below). Never state a doubtful fact as known.
-4. **Add one line, "If it's off", to the brief:** the most likely miss for this builder, as a fact for the rep to know.
-   No scripted reply (Ryan, 2026-11-29: the brief prepares, it does not script replies). *(The rest of this item is a parked draft.)*
-   Every recovery leads to the same place: what the builder is working on now and how it is funded, which the
-   approved questions 2 and 3 already ask. One miss per brief; two at most.
-5. **Name the correction to log** (not their project / stage as told / the lender / the right person's name / no
-   prior contact), so tomorrow's list and Keenan's data are corrected.
-
-The rule the rep carries: county records lag. If we are wrong, thank them and ask what they are working on now.
-
-**Wording: DRAFT, not yet approved by Ryan.** Print these under "Proposed openers" until he approves them
-(see Approval); do not present them to a rep as approved.
-
-| Builder says | Rep says | Rep logs |
-|---|---|---|
-| "That's not ours." | "Good to know, thanks. The county record had your name on it. What are you working on these days?" | Not their project |
-| "We're past that." | "Glad it's moving. What's next in your pipeline?" | The stage as told |
-| "We have a lender." | "Makes sense. How's that setup working? Anything you'd change?" | The lender |
-| "I'm not the right person." | "No problem. Who handles financing on new projects?" | The right name |
-| "We haven't spoken before." | "Fair enough. Let me introduce us properly." | No prior contact |
-
-Question-form opener (draft): "I saw a filing for [project] with your name on it. Is that one yours?"
-
-## Delivery
-
-1. Write each brief to `runs/<today>/briefs/<builder-slug>.md`.
-2. Create a Gmail **draft** per brief in the connected account: subject
-   `Brief: <builder> – <project> (<metro>)`, body = the brief, To = the rep's email from
-   `CLAUDE.md` if filled, else no recipient. Record the draft id in the brief file.
-   **Never send.** Drafts are the only Gmail action you take.
-3. Write `runs/<today>/briefs/INDEX.md`: builder, rep, contact chosen, hook, draft id,
-   flags.
+4. *(Retired 2026-12-02: the brief no longer has an "If it's off" line; it carries the call sheet's content only.)*
 
 ## Check before output
 
 - Every fact in every brief names its source (county record via the sheet, HubSpot,
   contacts.md, a transcript).
-- No brief over 200 words (count them).
-- Each brief has all three parts, and every line passes the test in your Job: it helps the rep build the relationship,
-  earn trust, or come away with a live project. "Last time" says what was said, not only when.
+- `scripts/brief_facts.py --check` and `scripts/check_run.py` find 0 findings for the briefs: same content as the call
+  sheet, its sections in its order, no opener or tagline in either.
 - The "$3Bn" tagline appears only in Email 1 of the Loop, where Ryan approved it (2026-11-28); never in a brief or a call opener. A comparable appears only when the comparables script returns a real one.
-- Every Hook field matches `runs/<today>/hooks.csv` for that site; a Jev decision below
-  its gate or in shadow produced the neutral opener and a flag, never a hook.
-- A rep could make the call from the brief alone without opening anything else: read one
-  brief back as the rep and note anything you'd have to look up. Fix it.
-- **Not flat-footed:** for each brief, name the fact most likely to be wrong and read the opener as the builder
-  hearing it. The brief names that fact in its "If it's off" line; it does not script the rep's reply. No brief
-  goes out for a builder whose ownership of the project is in doubt.
+- Every email draft's opener matches `runs/<today>/hooks.csv` for that site; a Jev decision below its gate or in shadow
+  produced the neutral opener and a flag, never a hook.
+- **Not flat-footed:** for each email draft, name the fact most likely to be wrong and read the opener as the builder
+  hearing it. No draft is made for a builder whose ownership of the project is in doubt.
 - The "Decisions" line is in INDEX.md; if `runs/<today>/jev-doctor.json` says `ok: false`,
   it is under Blocked / flagged.
 
