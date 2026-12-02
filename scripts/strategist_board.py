@@ -137,6 +137,10 @@ def build(date):
             "overdue_steps": len(over), "days_late": max([p.get("days_late") or 0 for p in over], default=0),
             "last_touch": (s or {}).get("last_touch") or "",
             "replied": rep_l,
+            "loop_status": ("Not in a Rough" if not s else
+                            ("Control: no touch yet" if not s.get("touches") else "Control: touched") if (s.get("arm") or "") == "control" else
+                            ("%d day%s late" % (max([p.get("days_late") or 0 for p in over]), "" if max([p.get("days_late") or 0 for p in over]) == 1 else "s")) if over else "On time"),
+            "no_touch_yet": bool(s) and not s.get("touches"),
             "lifecycle": c.get("HubSpot stage", "") or "not on today's Call List",
             "owner": c.get("owner", ""),
             "loan_screen": c.get("loan_screened", ""),
@@ -161,7 +165,7 @@ def build(date):
         {"n": 1, "step": "Builders on Keenan's sheet", "count": sheet_builders, "source": "Keenan's sheet, snapshot " + (snaps[-1][6:] if snaps else "not on record"), "filter": ""},
         {"n": 2, "step": "On the Call List (a qualifying project)", "count": len(cl), "source": "call-list.csv", "filter": ""},
         {"n": 3, "step": "Project in its call window", "count": summary[0]["in_window"], "source": "call-list.csv", "filter": "window"},
-        {"n": 4, "step": "In a Rough", "count": len(slots), "source": "rough-state.json", "filter": "rough"},
+        {"n": 4, "step": "In a Rough (%d of them in a call window)" % sum(1 for b in builders if b["rep"] and b["in_window"]), "count": len(slots), "source": "rough-state.json", "filter": "rough"},
         {"n": 5, "step": "Touched since assigned", "count": sum(1 for b in builders if b["touches"]), "source": "HubSpot at the morning run (rough-state.json)", "filter": "touched"},
         {"n": 6, "step": "Replied since assigned", "count": sum(1 for b in builders if b["replied"]), "source": "HubSpot at the morning run (Scoreboard ARM-R, ARM-M)", "filter": "replied"},
     ]

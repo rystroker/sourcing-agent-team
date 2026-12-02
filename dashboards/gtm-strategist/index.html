@@ -1,0 +1,154 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<link rel="stylesheet" href="bx.css">
+<div class="bx" id="gtm">
+<header class="top" id="header">
+<div>
+<h1 id="title">GTM Strategist Dashboard</h1>
+<p class="sub" id="asof" data-read lang="en">Ryan's morning view · board built from the morning run of <b data-draw="asof" data-source="board_meta" data-field="date" data-row="0" class="dash-skeleton">—</b> · HubSpot deal counts are read live when you open the page.</p>
+</div>
+</header>
+
+<section class="decision" id="decision" aria-label="Today's decision">
+<div class="dh">
+<span class="dn" data-draw="dnum" data-source="board_decisions"></span>
+<span>
+<button class="btn sm" type="button" id="d-prev" aria-label="Previous decision">‹ Previous</button>
+<button class="btn sm" type="button" id="d-next" aria-label="Next decision">Next ›</button>
+</span>
+</div>
+<div data-draw="decision" data-source="board_decisions" class="dash-skeleton"></div>
+</section>
+
+<p class="counts" id="counts" data-read lang="en">
+<span>Projects to Capital Review this month: <b data-draw="mtd" data-source="deals_mtd" data-field="capital_review" data-where="rep=All" class="dash-skeleton">—</b></span>
+<span>Project submissions this month: Ben <b data-draw="mtd" data-source="deals_mtd" data-field="submissions" data-where="rep=Ben Conte" class="dash-skeleton">—</b>, Mike <b data-draw="mtd" data-source="deals_mtd" data-field="submissions" data-where="rep=Michael Lipman" class="dash-skeleton">—</b> of 10 each</span>
+<span>Builders in a call window: <b data-draw="cnt" data-source="board_summary" data-field="in_window" data-row="0" class="dash-skeleton">—</b></span>
+<span>Rough slots filled: <b data-draw="cnt" data-source="board_summary" data-field="rough_filled" data-row="0" class="dash-skeleton">—</b> of <b data-draw="cnt" data-source="board_summary" data-field="rough_allowed" data-row="0" class="dash-skeleton">—</b></span>
+<span>Loop steps overdue: <b data-draw="cnt" data-source="board_summary" data-field="overdue_steps" data-row="0" class="dash-skeleton">—</b></span>
+</p>
+
+<section id="flow-sec" aria-label="Flow, sheet to Deal">
+<div class="flow" data-draw="flow" data-source="board_flow deals_mtd"></div>
+<p class="note" id="flow-note">Steps 1 to 6 are from the morning run (HubSpot read at about 6 am); 7 to 9 are HubSpot, live, this month, all owners in the Builder Deal Pipeline. Steps 3 and 4 overlap (a rep can pick a builder outside a call window), so step 4 shows no rate. The step with the lowest rate from the one before is outlined. Click steps 3 to 6 to filter the builders below.</p>
+</section>
+
+<div class="filters" role="search" id="filters">
+<div class="chips" id="reps" aria-label="Rep">
+<button class="chip" type="button" data-rep="" aria-pressed="true">All builders</button>
+<button class="chip" type="button" data-rep="Ben Conte" aria-pressed="false">Ben</button>
+<button class="chip" type="button" data-rep="Michael Lipman" aria-pressed="false">Mike</button>
+<button class="chip" type="button" data-rep="-" aria-pressed="false">Not in a Rough</button>
+</div>
+<label class="tog"><input type="checkbox" id="f-late"> Only overdue</label>
+<label class="tog"><input type="checkbox" id="f-none"> Only no touch yet</label>
+<label class="tog"><input type="checkbox" id="f-flag"> Only flagged</label>
+<input type="search" id="f-q" placeholder="Search builder, project or metro" aria-label="Search">
+<button class="btn sm" type="button" id="f-reset">Reset filters</button>
+</div>
+
+<div class="ws" id="workspace">
+<section class="gsec" id="builders" aria-label="Builders">
+<div class="gtool">
+<h2>Builders in a call window or a Rough</h2>
+<span class="cnt" data-draw="bcount" data-source="board_builders"></span>
+<span class="hint">Click a builder for its Loop and projects below · drag headers to reorder or their edges to resize · shift-click to add a sort · type under a header to filter</span>
+<button class="btn sm" type="button" data-colbtn="g" aria-expanded="false">Columns</button>
+<button class="btn sm" type="button" data-resetgrid="g">Reset layout</button>
+<div class="colpick" data-grid="g" hidden>
+<div class="cp-head">
+<input type="search" class="cp-q" placeholder="Find a column" aria-label="Find a column">
+<button class="btn sm" type="button" data-cp="all">Show all</button>
+<button class="btn sm" type="button" data-cp="def">Defaults</button>
+<button class="btn sm" type="button" data-cp="close">Done</button>
+</div>
+<div class="cp-list" data-draw="colpick" data-grid="g"></div>
+</div>
+</div>
+<p class="err" id="grid-error" hidden>The board file didn’t load. Reopen the page, or check Sources.</p>
+<div class="gbox dash-skeleton" data-draw="bgrid" data-source="board_builders" data-fetchpriority="high"></div>
+</section>
+<section class="sp-pane" id="detail" aria-label="Selected builder">
+<div class="sp-body">
+<div class="sp-col" id="record" aria-label="Builder record">
+<p class="empty" id="rec-empty">Click a builder above to see why it is on the list, its Loop and its flags.</p>
+<div data-draw="rec" data-source="board_builders board_plays"></div>
+</div>
+<div class="sp-col" id="projects" aria-label="Its projects">
+<p class="empty" id="prj-empty">The builder's projects on the Call List show here.</p>
+<div data-draw="prj" data-source="board_projects"></div>
+</div>
+</div>
+</section>
+</div>
+
+<section class="card" id="fixes" aria-label="Fix list by owner">
+<h2>Fix list, by owner</h2>
+<div class="tblwrap" data-draw="fixes" data-source="board_fixes"></div>
+</section>
+
+<details class="legend" id="rules">
+<summary>ⓘ Rules in force, and where each number comes from</summary>
+<div class="lg" data-read lang="en">
+<div>
+<h3>Rules in force</h3>
+<dl data-draw="rules" data-source="board_rules"></dl>
+</div>
+<div>
+<h3>Where the numbers come from</h3>
+<ul>
+<li>Decisions, the Rough, the Loop steps, the Call List and the fix list: the morning run's files for the date above (scripts/strategist_board.py).</li>
+<li>Touches, replies and lifecycle: HubSpot, read by the morning run at about 6 am Eastern.</li>
+<li>Project submissions, Capital Review and Deals: HubSpot, live, Builder Deal Pipeline, records entering New Submission, Capital Review or LOI Issued this month, read with your own HubSpot access.</li>
+<li>Keenan's sheet counts carry the sheet's snapshot date. Nothing here is estimated.</li>
+</ul>
+</div>
+</div>
+</details>
+<p class="note" id="sources-note">Board file: runs/&lt;date&gt;/strategist-board.json from the morning run. HubSpot deal counts: live. Column layout, widths and sorts are remembered in this browser.</p>
+
+<div class="bx-cols" hidden>
+<span data-word="norows">No builders match these filters.</span>
+<span data-word="showmore">Show 300 more</span>
+<span data-word="open">Open ↗</span>
+<span data-word="yes">Yes</span>
+<span data-word="no">No</span>
+<span data-word="filter">Filter</span>
+<span data-word="numhint">&gt;5, 1-10</span>
+<span data-word="datehint">&gt;2026-01</span>
+<span data-word="texthint">contains…</span>
+<span data-word="showprojects">Show</span>
+<span data-word="hideprojects">Hide</span>
+<b data-g="g" data-src="board_builders">Builder</b>
+<i data-g="g" data-k="rank" data-t="int" data-w="60" data-on title="Rank on today's Call List">Rank</i>
+<i data-g="g" data-k="builder" data-t="name" data-w="190" data-on title="Builder on Keenan's sheet">Builder</i>
+<i data-g="g" data-k="rep" data-t="text" data-w="120" data-on title="Rep whose Rough holds the builder">Rep</i>
+<i data-g="g" data-k="arm" data-t="text" data-w="80" data-on title="Split-test arm set at entry: Loop or Control">Arm</i>
+<i data-g="g" data-k="flow_stage" data-t="text" data-w="170" data-on title="Furthest flow step reached: in a call window, in a Rough, touched, replied">Flow step</i>
+<i data-g="g" data-k="lead_project" data-t="text" data-w="200" data-on title="The project that put the builder on the list">Lead project</i>
+<i data-g="g" data-k="filing" data-t="text" data-w="110" data-on title="Plat recorded or plan filed">Filing</i>
+<i data-g="g" data-k="filed" data-t="date" data-w="100" data-on title="Date of that filing (Keenan's sheet)">Filed</i>
+<i data-g="g" data-k="loop_day" data-t="int" data-w="72" data-on title="Business day of the Loop">Loop day</i>
+<i data-g="g" data-k="touches" data-t="int" data-w="72" data-on title="Logged calls and sent emails since assigned (of 6)">Touches</i>
+<i data-g="g" data-k="calls" data-t="int" data-w="60" data-on title="Logged calls since assigned (at least 3 due)">Calls</i>
+<i data-g="g" data-k="next_step" data-t="text" data-w="120" data-on title="The next Loop step not done">Next Loop step</i>
+<i data-g="g" data-k="loop_status" data-t="text" data-w="150" data-on title="Loop arm: on time or days late. Control arm: no Loop clock, so it shows whether the builder has a touch yet">Loop status</i>
+<i data-g="g" data-k="days_late" data-t="int" data-w="80" title="Days the oldest overdue Loop step is late (Loop arm)">Loop days late</i>
+<i data-g="g" data-k="lifecycle" data-t="hs" data-w="130" data-on title="HubSpot lifecycle stage at the morning run">Lifecycle</i>
+<i data-g="g" data-k="flags" data-t="text" data-w="280" data-on title="What to check before or on the call">Flags</i>
+<i data-g="g" data-k="hubspot_url" data-t="link" data-w="72" data-on title="Open the HubSpot company record">HubSpot</i>
+<i data-g="g" data-k="metro" data-t="text" data-w="150" title="Metro / county">Metro</i>
+<i data-g="g" data-k="call_window" data-t="text" data-w="120" title="Call window on today's Call List">Call window</i>
+<i data-g="g" data-k="lots" data-t="int" data-w="60" title="Lots in the lead project">Lots</i>
+<i data-g="g" data-k="slot" data-t="int" data-w="56" title="Rough slot">Slot</i>
+<i data-g="g" data-k="emails" data-t="int" data-w="64" title="Sent emails since assigned">Emails</i>
+<i data-g="g" data-k="steps_done" data-t="int" data-w="80" title="Loop steps done">Steps done</i>
+<i data-g="g" data-k="next_due" data-t="date" data-w="100" title="Due date of the next step">Next due</i>
+<i data-g="g" data-k="last_touch" data-t="date" data-w="100" title="Last logged touch since assigned">Last touch</i>
+<i data-g="g" data-k="loan_screen" data-t="text" data-w="90" title="Loan screen result">Loan screen</i>
+<i data-g="g" data-k="owner" data-t="text" data-w="120" title="HubSpot owner at the morning run">Owner</i>
+<i data-g="g" data-k="why" data-t="why" data-w="420" title="Why it ranks where it does">Why it ranks here</i>
+</div>
+</div>
+<script src="grid.js"></script>
+<script src="dash.js"></script>
