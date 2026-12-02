@@ -181,6 +181,14 @@ def headline(x, area):
 # established neighbourhoods only (research/FINDINGS.md L1, corrected 2026-11-30).
 import datetime as _dt
 TODAY = _dt.date(2026, 11, 30)
+# --date YYYY-MM-DD (Ryan 2026-12-02: "update the allocation board ... given he's added 516 dates"): rebuild the board from
+# that day's sheet snapshot, candidates and window ranking, charted at that date, into runs/<date>/launch/. The 11-30
+# launch files (areas, fund lines, HubSpot contacts, extra rows) stay the inputs. Without --date: the 2026-11-30 build.
+import sys as _sys_ml
+RUN = _sys_ml.argv[_sys_ml.argv.index("--date") + 1] if "--date" in _sys_ml.argv else "2026-11-30"
+if RUN != "2026-11-30":
+    TODAY = _dt.date.fromisoformat(RUN)
+BOARD_OUT = OUT if RUN == "2026-11-30" else os.path.join(ROOT, "runs", RUN, "launch")
 import importlib.util as _ilu_f
 _sf_ = _ilu_f.spec_from_file_location("facts", os.path.join(os.path.dirname(os.path.abspath(__file__)), "facts.py"))
 _F = _ilu_f.module_from_spec(_sf_); _sf_.loader.exec_module(_F)
@@ -433,13 +441,13 @@ def build(rep_key, rep_name, fname, fund, unverified, areas, rows=None):
         })
     cards.sort(key=lambda c: c["bucket"] != "Warm")  # stable: Warm first, ranking order kept inside each band
     page = TEMPLATE.replace("__REP__", esc(rep_name)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(BOARD_OUT, exist_ok=True)
     if rep_key == "pool":
         return cards, left
-    with open(os.path.join(OUT, f"{rep_key}.html"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(BOARD_OUT, f"{rep_key}.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
     import csv as _csv
-    with open(os.path.join(OUT, f"owner-blank-{rep_key}.csv"), "w", newline="", encoding="utf-8") as fh:
+    with open(os.path.join(BOARD_OUT, f"owner-blank-{rep_key}.csv"), "w", newline="", encoding="utf-8") as fh:
         w = _csv.writer(fh); w.writerow(["builder", "hubspot_company_id", "current_owner", "change", "why"])
         for c in cards:
             if c["owner_blank"] and c["hubspot_company_id"] and (c["current_owner"] or "").lower() not in ("", "no owner", "none"):
@@ -646,7 +654,7 @@ NOT_A_BUILDER = {"Houston Habitat for Humanity": "a nonprofit (Ryan, 2026-12-01)
                  "Newland Communities": "a master-planned community developer, not a home builder (Strategist, 2026-12-01; Keenan's Definitions leave out land developers)"}
 
 # Keenan refreshed the sheet 2026-11-30 1:54pm ET: plat dates linked, every project of 2+ lots, plat_recorded_on separate
-SNAP = "sheet-2026-11-30"
+SNAP = "sheet-2026-11-30" if RUN == "2026-11-30" or not os.path.isdir(os.path.join(ROOT, "data", "sheet-" + RUN)) else "sheet-" + RUN
 
 
 def main():
@@ -727,11 +735,23 @@ def main():
     import importlib.util as _iu
     _sp = _iu.spec_from_file_location("window_rank", os.path.join(ROOT, "scripts", "window_rank.py"))
     WR = _iu.module_from_spec(_sp); _sp.loader.exec_module(WR)
-    with open(os.path.join(ROOT, "runs", "2026-11-30", "refresh", "candidates.csv"), newline="", encoding="utf-8") as fh:
+    with open((os.path.join(ROOT, "runs", RUN, "candidates.csv") if RUN != "2026-11-30" else os.path.join(ROOT, "runs", "2026-11-30", "refresh", "candidates.csv")), newline="", encoding="utf-8") as fh:
         cand_all = [r for r in _c.DictReader(fh) if r["status"] == "candidate" and r["key"] not in unverified]
     cand = {r["key"]: r for r in cand_all}
-    with open(os.path.join(ROOT, "runs", "2026-11-30", "dryruns", "window-ranking", "window-ranking.csv"), newline="", encoding="utf-8") as fh:
+    with open(os.path.join(ROOT, "runs", RUN, "dryruns", "window-ranking", "window-ranking.csv"), newline="", encoding="utf-8") as fh:
         ranking = list(_c.DictReader(fh))
+    if RUN != "2026-11-30":
+        # One home (PLAN.md section 1): a builder is in the window if ANY candidate project is (facts.builder_window), and its
+        # card leads with that project; the window uses the plat-date rule (facts.window), the same answer as the Call List.
+        _pon = WR.F.plat_dates()
+        _best = {}
+        for _r in cand_all:
+            _g, _k, _v = WR.F.window(_r, TODAY, _pon)
+            _key = (0 if _g in WR.F.IN_WINDOW else 1, _g, _k)
+            if _r["builder"] not in _best or _key < _best[_r["builder"]][0]:
+                _best[_r["builder"]] = (_key, _g, _v, _r)
+        ranking = [{"builder": b_, "key": r_["key"], "group": WR.GROUPS[g_], "verdict": v_}
+                   for b_, (k_, g_, v_, r_) in sorted(_best.items(), key=lambda kv: (kv[1][0], kv[0].lower()))]
     hp_ = os.path.join(OUT, "board-hubspot.json")
     HUB = json.load(open(hp_, encoding="utf-8")) if os.path.exists(hp_) else {}
     GNUM = {v: k for k, v in WR.GROUPS.items()}
@@ -892,7 +912,7 @@ def main():
             c["band"], c["group_label"] = 7, BANDS[7]
             c["heads"] = ("Not a clear builder name: likely a land-banking or project entity. Held until Keenan's parent-builder map names the builder behind it. " + (c.get("heads") or "")).strip()
             unmapped.append(c)
-    with open(os.path.join(OUT, "unmapped-entities.csv"), "w", newline="", encoding="utf-8") as fh:
+    with open(os.path.join(BOARD_OUT, "unmapped-entities.csv"), "w", newline="", encoding="utf-8") as fh:
         _w = _c2.writer(fh); _w.writerow(["entity_on_sheet", "market", "lead_project", "lots", "stage", "was_group"])
         for c in unmapped:
             _w.writerow([c["sheet_builder"], c["market"], c["project"], c["lots"], c["stage_short"], c.get("verdict", "")])
@@ -902,7 +922,9 @@ def main():
         c["kept"] = ""
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
-    with open(os.path.join(OUT, "allocation.html"), "w", encoding="utf-8") as fh:
+    page = page.replace("The Rough · allocation · Monday 2026-11-30", "The Rough · allocation · " + (_dt.date.fromisoformat(RUN).strftime("%A ") + RUN))
+    os.makedirs(BOARD_OUT, exist_ok=True)
+    with open(os.path.join(BOARD_OUT, "allocation.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
     from collections import Counter as _Ct
     bc = _Ct(c["band"] for c in board)
