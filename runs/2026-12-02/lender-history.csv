@@ -1,0 +1,77 @@
+builder,lender,loans,first,last,kinds,entities
+NEW HOME INC LLC,First National Bank,3,2024-09-13,2026-10-29,"purpose: purchase 3; property: residential 2, vacant land 1; status: none 2, superseded 1",95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,First Federal Bank,3,2025-05-30,2026-09-30,"purpose: purchase 2, refinance 1; property: residential 2; status: none 2, satisfied 1",95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,OBLOCK HOLDINGS,30,2021-12-21,2026-08-26,"purpose: purchase 15, refinance 14, extension 1; property: residential 23, vacant land 4, Office 1; status: none 19, superseded 6, satisfied 5",95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,First National Bank in Pinckneyville,14,2024-03-14,2026-08-20,"purpose: purchase 8, refinance 5, extension 1; property: residential 7, vacant land 1, Agricultural 1; status: none 9, superseded 5",95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,First Bank,4,2023-02-22,2026-06-05,"purpose: refinance 2, purchase 1, extension 1; property: residential 3; status: none 3, satisfied 1",95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,Town Bank,2,2025-10-15,2026-06-05,"purpose: refinance 1, purchase 1; property: vacant land 1; status: none 2",95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,NEW HOME,1,2025-12-12,2025-12-12,purpose: refinance 1; property: vacant land 1; status: none 1,95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,44 CONCORD,1,2025-12-12,2025-12-12,purpose: refinance 1; property: vacant land 1; status: none 1,95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,United Community Bank,2,2024-03-28,2024-11-25,purpose: refinance 2; property: residential 2; status: satisfied 2,95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,HomeTrust Bank,11,2022-02-23,2024-01-18,"purpose: refinance 9, purchase 2; property: residential 10, Office 1; status: satisfied 8, superseded 2, none 1",95ceaca9-cf19-5708-836e-5885c55a02a6
+NEW HOME INC LLC,Farmers & Merchants Bank,4,2022-03-24,2023-09-07,"purpose: refinance 4; property: residential 4; status: superseded 3, none 1",95ceaca9-cf19-5708-836e-5885c55a02a6
+JR Homes,Pinnacle Financial Partners,3,2021-06-29,2026-05-22,"purpose: purchase 3; property: residential 2, vacant land 1; status: none 3",66301b34-eb17-5419-836c-6e5741490c3f
+JR Homes,Regions Bank,9,2021-04-28,2026-03-24,"purpose: refinance 5, purchase 3, extension 1; property: vacant land 6, residential 2; status: none 5, superseded 4",66301b34-eb17-5419-836c-6e5741490c3f
+JR Homes,Ameris Bank,5,2022-10-31,2025-09-19,"purpose: refinance 5; property: residential 3; status: satisfied 3, none 1, superseded 1",66301b34-eb17-5419-836c-6e5741490c3f
+JR Homes,Truist Bank,2,2021-08-26,2022-06-15,"purpose: refinance 2; property: residential 1, vacant land 1; status: satisfied 2",66301b34-eb17-5419-836c-6e5741490c3f
+JR Homes,George Mason Mortgage,3,2021-04-01,2021-04-28,"purpose: refinance 2, extension 1; property: residential 3; status: satisfied 2, superseded 1",66301b34-eb17-5419-836c-6e5741490c3f
+Hopper Communities,D.R. Horton,1,2022-03-28,2022-03-28,purpose: refinance 1; status: satisfied 1,8ccbf3aa-a3ae-5607-8568-1bc10c85dddc
+Hopper Communities,Flagstar Bank,1,2022-03-28,2022-03-28,purpose: purchase 1; status: none 1,8ccbf3aa-a3ae-5607-8568-1bc10c85dddc
+Hopper Communities,Triad Business Bank,1,2022-03-28,2022-03-28,purpose: refinance 1; status: satisfied 1,8ccbf3aa-a3ae-5607-8568-1bc10c85dddc
+Concept 8 Llc,Allen Ventures,1,2025-07-11,2025-07-11,purpose: refinance 1; property: vacant land 1; status: none 1,2247a3e2-4c8e-51f5-8359-490ae9b8fb5b
+Concept 8 Llc,i Fund Cities,1,2025-06-30,2025-06-30,purpose: refinance 1; property: vacant land 1; status: none 1,2247a3e2-4c8e-51f5-8359-490ae9b8fb5b
+TRIPLE A HOMES INC,The Central Trust Bank,2,2025-06-27,2026-02-13,"purpose: refinance 1, purchase 1; property: vacant land 1; status: none 1, satisfied 1",b4d6660a-2754-59ba-a1e5-7eac132b4985
+TRIPLE A HOMES INC,NVR Mortgage Finance,2,2022-04-25,2023-08-29,purpose: refinance 2; property: residential 2; status: satisfied 2,b4d6660a-2754-59ba-a1e5-7eac132b4985
+TRIPLE A HOMES INC,HomeTrust Bank,1,2022-10-18,2022-10-18,purpose: refinance 1; property: residential 1; status: superseded 1,b4d6660a-2754-59ba-a1e5-7eac132b4985
+TRIPLE A HOMES INC,Town Bank,1,2022-09-15,2022-09-15,purpose: refinance 1; property: residential 1; status: superseded 1,b4d6660a-2754-59ba-a1e5-7eac132b4985
+TRIPLE A HOMES INC,Farmers & Merchants Bank,2,2021-10-05,2022-05-24,"purpose: refinance 1, purchase 1; property: residential 2; status: none 1, superseded 1",b4d6660a-2754-59ba-a1e5-7eac132b4985
+TRIPLE A HOMES INC,Quantum National Bank,1,2022-02-16,2022-02-16,purpose: refinance 1; property: residential 1; status: superseded 1,b4d6660a-2754-59ba-a1e5-7eac132b4985
+TRIPLE A HOMES INC,Trustmark Bank,3,2021-05-27,2021-08-24,"purpose: refinance 2, purchase 1; property: residential 3; status: satisfied 2, superseded 1",b4d6660a-2754-59ba-a1e5-7eac132b4985
+TRIPLE A HOMES INC,First Bank,1,2021-06-11,2021-06-11,purpose: refinance 1; status: none 1,b4d6660a-2754-59ba-a1e5-7eac132b4985
+DESIGNER CONSTRUCTION,NVR Mortgage Finance,1,2023-11-02,2023-11-02,purpose: refinance 1; property: residential 1; status: satisfied 1,9fb035c0-d10e-5c6b-87d3-1f8351b8d647
+Niblock Homes,Pinnacle Financial Partners,1,2024-07-03,2024-07-03,purpose: purchase 1; property: residential 1; status: satisfied 1,0993a8f3-be02-5469-be75-80477ce9a2e0
+Ascot Homes,First Bank,36,2021-05-27,2026-10-23,"purpose: refinance 29, purchase 5, extension 2; property: residential 33, vacant land 1; status: satisfied 26, superseded 7, none 3",bfe569a1-13b2-510c-b0b5-921a6571e838
+DURHAM BUILDING CO LLC,First National Bank,13,2021-03-03,2026-09-16,"purpose: purchase 8, refinance 4, extension 1; property: residential 12, vacant land 1; status: none 7, superseded 6",6f2a9e2c-050b-56a6-9fef-2ccd2b3263aa
+DURHAM BUILDING CO LLC,First Bank,2,2023-05-26,2026-07-07,"purpose: purchase 1, refinance 1; property: residential 2; status: none 2",6f2a9e2c-050b-56a6-9fef-2ccd2b3263aa
+DURHAM BUILDING CO LLC,First National Bank Texas,1,2022-01-11,2022-01-11,purpose: refinance 1; property: residential 1; status: superseded 1,6f2a9e2c-050b-56a6-9fef-2ccd2b3263aa
+DURHAM BUILDING CO LLC,First National Bank in Pinckneyville,1,2021-11-30,2021-11-30,purpose: refinance 1; property: vacant land 1; status: superseded 1,6f2a9e2c-050b-56a6-9fef-2ccd2b3263aa
+"BUILD RALEIGH, LLC",HomeTrust Bank,1,2021-11-30,2021-11-30,purpose: refinance 1; property: residential 1; status: satisfied 1,e0d19d9e-6643-5257-9722-9536d442373b
+"BUILD RALEIGH, LLC",Janai T Pearce,1,2021-09-28,2021-09-28,purpose: purchase 1; property: residential 1; status: satisfied 1,e0d19d9e-6643-5257-9722-9536d442373b
+Massengill Design-Build,The Fidelity Bank,43,2021-01-19,2026-10-30,"purpose: refinance 34, purchase 9; property: residential 35, vacant land 3; status: satisfied 36, none 4, superseded 3",6ab67ed6-0582-57a1-a867-29058ac87ea3
+Massengill Design-Build,Fidelity Bank,12,2021-08-02,2022-11-23,"purpose: refinance 10, purchase 2; property: residential 12; status: satisfied 12",6ab67ed6-0582-57a1-a867-29058ac87ea3
+Massengill Design-Build,SSBNC,7,2021-01-11,2021-04-07,"purpose: refinance 5, purchase 1, extension 1; property: residential 7; status: satisfied 7",6ab67ed6-0582-57a1-a867-29058ac87ea3
+Caruso Homes,George Mason Mortgage,8,2025-07-29,2026-01-30,purpose: refinance 8; status: none 8,342b2a01-985e-5a37-9412-f01d34a94287
+Caruso Homes,Flagstar Bank,1,2025-04-04,2025-04-04,purpose: refinance 1; property: residential 1; status: none 1,342b2a01-985e-5a37-9412-f01d34a94287
+Baker Residential,Flagstar Bank,1,2023-03-10,2023-03-10,purpose: refinance 1; status: satisfied 1,c8bac346-281e-5218-9f40-0bb4283d83dc
+Baker Residential,Wells Fargo Bank,1,2021-12-29,2021-12-29,purpose: refinance 1; status: none 1,c8bac346-281e-5218-9f40-0bb4283d83dc
+PresPro Homes & Neighborhoods,Avila Real Estate Capital,4,2026-08-12,2026-11-09,"purpose: purchase 2, refinance 2; property: vacant land 2, residential 1; status: none 4",0933fb31-f193-577d-9f9d-4f45f3c9c732
+PresPro Homes & Neighborhoods,Bank OZK,2,2024-10-30,2026-08-14,"purpose: refinance 2; property: vacant land 1, agricultural 1; status: none 2",0933fb31-f193-577d-9f9d-4f45f3c9c732
+PresPro Homes & Neighborhoods,Farmers & Merchants Bank,2,2024-07-12,2026-05-28,"purpose: purchase 2; property: vacant land 1, residential 1; status: none 1, satisfied 1",0933fb31-f193-577d-9f9d-4f45f3c9c732
+PresPro Homes & Neighborhoods,Truist Bank,1,2024-05-09,2024-05-09,purpose: refinance 1; property: residential 1; status: none 1,0933fb31-f193-577d-9f9d-4f45f3c9c732
+Northway Homes,Regions Bank,13,2024-10-08,2026-10-27,"purpose: refinance 11, purchase 2; property: residential 10; status: none 9, superseded 4",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,PICKETT RE,1,2026-09-18,2026-09-18,purpose: purchase 1; property: vacant land 1; status: none 1,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Pinnacle Financial Partners,4,2024-10-07,2026-08-12,"purpose: refinance 3, purchase 1; property: residential 3; status: none 2, satisfied 1, superseded 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Jon P. Brockwell Living Trust,3,2024-10-28,2026-06-02,"purpose: purchase 3; property: residential 2; status: none 2, satisfied 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Ameris Bank,8,2024-12-20,2026-02-24,"purpose: refinance 4, None 2, purchase 2; property: residential 6, vacant land 1; status: superseded 6, none 2",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Genesis Capital,6,2024-10-02,2025-07-23,"purpose: purchase 6; property: residential 4; status: satisfied 4, none 1, superseded 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Truist Bank,2,2025-05-12,2025-07-02,"purpose: refinance 2; property: residential 1; status: superseded 1, none 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Carter Bank & Trust,4,2024-11-01,2025-05-21,"purpose: refinance 4; property: residential 4; status: superseded 3, none 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,TS5 LENDING SERVICES,3,2025-03-26,2025-04-08,"purpose: purchase 3; property: residential 1; status: superseded 1, none 1, satisfied 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,LANDERS REVOCABLE TRUST,1,2025-04-01,2025-04-01,purpose: purchase 1; status: satisfied 1,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,VANDERSLICE CHAD,1,2025-03-18,2025-03-18,purpose: purchase 1; property: residential 1; status: none 1,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,FOERCH JERRY,1,2025-03-07,2025-03-07,purpose: purchase 1; property: residential 1; status: satisfied 1,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,RONALD G SHERRILL LIFETIME TRU,1,2025-02-25,2025-02-25,purpose: purchase 1; property: residential 1; status: none 1,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,BROCKWELL PAUL,3,2024-11-07,2025-01-28,"purpose: purchase 2, refinance 1; property: residential 3; status: satisfied 2, superseded 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,OAK INDUSTRIAL PARTNERS,2,2025-01-09,2025-01-09,purpose: purchase 2; status: none 2,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,CHRISTOPHER DAVID UPTON REVOCA,4,2025-01-03,2025-01-03,"purpose: refinance 4; property: residential 4; status: satisfied 2, superseded 2",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,LITTLE LOGAN,1,2024-12-20,2024-12-20,purpose: refinance 1; property: residential 1; status: satisfied 1,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Renovo Financial,10,2024-10-28,2024-11-07,"purpose: refinance 7, purchase 3; property: residential 9; status: satisfied 9, superseded 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,HYDRICK BRIAN,2,2024-10-07,2024-11-06,purpose: refinance 2; property: residential 2; status: satisfied 2,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,UPTON CHRIS,3,2024-09-06,2024-10-18,"purpose: refinance 2, purchase 1; property: residential 1; status: satisfied 2, none 1",8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Plymouth Funding,1,2024-10-01,2024-10-01,purpose: purchase 1; property: residential 1; status: superseded 1,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+Northway Homes,Commercial Bank,1,2024-09-11,2024-09-11,purpose: refinance 1; property: residential 1; status: none 1,8c8b0c7a-e31c-5f39-a4d1-381247ad7d98
+America Intownhomes,Southside Bank,7,2025-05-06,2026-11-12,"purpose: purchase 4, refinance 3; property: vacant land 3, residential 3; status: none 7",51a0a1b1-02db-5b3d-bb1e-95f4d26db54b
+America Intownhomes,Flagstar Bank,1,2026-10-27,2026-10-27,purpose: refinance 1; property: vacant land 1; status: none 1,51a0a1b1-02db-5b3d-bb1e-95f4d26db54b
+America Intownhomes,US Bank,16,2025-03-05,2026-09-10,"purpose: purchase 11, refinance 4, extension 1; property: vacant land 8, residential 7; status: none 16",51a0a1b1-02db-5b3d-bb1e-95f4d26db54b
+America Intownhomes,Regions Bank,5,2025-03-18,2026-05-05,"purpose: purchase 3, extension 1, refinance 1; property: vacant land 3; status: none 5",51a0a1b1-02db-5b3d-bb1e-95f4d26db54b
+America Intownhomes,4400 CLINTON DRIVE GP,1,2025-07-01,2025-07-01,purpose: purchase 1; property: residential 1; status: none 1,51a0a1b1-02db-5b3d-bb1e-95f4d26db54b

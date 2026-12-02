@@ -211,6 +211,8 @@ for rep, names in PICKS.items():
         c["more"] = 0
         c["lenders"] = LENDERS.get(n)
         c["lenders_text"] = BF.lenders_text(c)
+        c["last_text"], c["past_deal"], c["size_note"] = BF.last_text(c), BF.past_deal(c), BF.size_note(c)
+        c["others_shown"], c["others_more"] = BF.others_shown(c)
         cards.append(c)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],

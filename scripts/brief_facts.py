@@ -18,7 +18,7 @@ SECTIONS = ["Project address", "Who to call", "HubSpot", "Last time they replied
             "Funding today", "Lenders they've used", "Deals like this one", "Their other projects", "Get on this call to submit"]
 
 # Words that mark an opener or a scripted first line. Neither view may carry one.
-OPENER_RX = re.compile(r"\bOpener\b|\bopening line\b|\$3\s?Bn|3 billion", re.I)
+OPENER_RX = re.compile(r"\bOpener\b|\bopening line\b|You can say|\$3\s?Bn|3 billion", re.I)
 
 MO = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 NOR = "not on record"
@@ -38,22 +38,96 @@ def clean(t):
     return re.sub(r"\s*\\n\s*|\s*\n\s*", " / ", str(t))
 
 
+LENDER_TAIL = "Recorded loans only: a talking point, never a reason a builder is on your list."
+
+
+def _fold(name):
+    return re.sub(r"^the\s+", "", name.strip(), flags=re.I).lower()
+
+
 def lenders_text(card):
-    """The builder's recorded lenders (Elementix), outreach intel only (CLAUDE.md ground rule 3 b). Never a ranking input."""
+    """The builder's recorded lenders (Elementix), outreach intel only (CLAUDE.md ground rule 3 b). Never a ranking input.
+    Same text on the call sheet and in the brief (UX Lead gate, 2026-12-02: one spelling per lender, top 3, caveats)."""
     h = card.get("lenders")
     if not h:
-        return "Not checked yet."
+        return f"Not checked yet. {LENDER_TAIL}"
+    cav = [h["rep_caveat"]] if h.get("rep_caveat") else []
+    if re.search(r"no mortgage data", card.get("fund") or "", re.I) and h.get("lenders"):
+        cav.append("These loans were recorded in other counties; this project's county has no mortgage records.")
     if h.get("status") == "entity not found":
-        return "No recorded entity found for this builder, so no loan history on record."
-    rows = h.get("lenders") or []
+        return f"No recorded company found for this builder, so no loan history on record. {LENDER_TAIL}"
+    merged = {}
+    for x in h.get("lenders") or []:
+        m = merged.setdefault(_fold(x["lender"]), {"lender": re.sub(r"^The\s+", "", x["lender"]), "loans": 0, "first": x.get("first"), "last": x.get("last")})
+        m["loans"] += x["loans"]
+        m["first"] = min(filter(None, [m["first"], x.get("first")]), default=None)
+        m["last"] = max(filter(None, [m["last"], x.get("last")]), default=None)
+    rows = sorted(merged.values(), key=lambda m: (-m["loans"], m["last"] or ""))
     if not rows:
-        return "No recorded loans since 2021 (public records)."
+        return " ".join(["No recorded loans since 2021."] + cav + [LENDER_TAIL])
     parts = []
-    for x in rows[:5]:
-        span = mon(x.get("first")) if x.get("first") == x.get("last") else f"{mon(x.get('first'))} to {mon(x.get('last'))}"
+    for x in rows[:3]:
+        span = mon(x["first"]) if x["first"] == x["last"] else f"{mon(x['first'])} to {mon(x['last'])}"
         parts.append(f"{x['lender']}: {x['loans']} loan{'s' if x['loans'] != 1 else ''}, {span}")
-    more = f" Plus {len(rows) - 5} more." if len(rows) > 5 else ""
-    return "; ".join(parts) + f".{more} Public records since 2021, checked {mon(h.get('checked', ''))}. Ask who funds them now."
+    more = f" Plus {len(rows) - 3} more." if len(rows) > 3 else ""
+    return " ".join(["; ".join(parts) + f".{more}"] + cav + [f"Public records since 2021, may be incomplete, checked {mon(h.get('checked', ''))}.",
+                                                              "Ask who funds them now.", LENDER_TAIL])
+
+
+def last_text(card):
+    sp = card.get("spoke")
+    if sp:
+        return f"{mon(sp.get('date'))}" + (f" · {sp['who']}" if sp.get("who") else "") + f": {sp.get('gist', '')}"
+    if card.get("hist"):
+        return "The builder has never replied."
+    return "No reply on record." + (f" HubSpot's last-contacted date: {mon(card['last_outreach'])} (not a logged attempt)." if card.get("last_outreach") else "")
+
+
+def past_deal(card):
+    """A plain fact about one similar Avenue One deal; never a scripted line (UX Lead gate, 2026-12-02)."""
+    c = (card.get("comps") or [None])[0]
+    if not c:
+        return ""
+    return f"Past deal to mention: {c['product']}, {c['units']} homes, {c['place']}, {'terms issued' if c['stage'] in ('Lost/Dead', 'HOLD') else c['stage']}."
+
+
+def size_note(card):
+    return (f"Rough size only: about a {usd(card.get('implied'))} loan ({card.get('lots')} homes × $435K × 75%; "
+            "the $435K home price is a placeholder).")
+
+
+def others_shown(card):
+    o = [dict(x, name=clean(x["name"])) for x in card.get("others") or []]
+    return o[:5], max(0, len(o) - 5)
+
+
+def why_now(card):
+    """The call-window block's text (status pill, chart caption, Why now), as the call sheet shows it."""
+    t = card.get("chart") or ""
+    if not t:
+        return [card["group_label"]] if card.get("group_label") else []
+    pill = re.search(r'class="[^"]*tcpill[^"]*"[^>]*>(.*?)</', t, re.S)
+    out = [re.sub(r"<[^>]+>", "", pill.group(1)).strip()] if pill else []
+    w = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<li>", " \u2022 ", t)))
+    if "Why now:" in w:
+        b = bullets(re.sub(r"\s*\u2022\s*", " ", w[w.index("Why now:"):]).strip())
+        out += [b] if isinstance(b, str) else [b[0]] + [f"- {x}" for x in b[1:]]
+    return out
+
+
+def bullets(text):
+    """Ryan, 2026-11-30: copy longer than two sentences is bullets (the call sheet's split rule, simplified)."""
+    parts, depth, buf = [], 0, ""
+    for i, ch in enumerate(text):
+        buf += ch
+        depth += ch in "([" and 1 or (-1 if ch in ")]" and depth else 0)
+        nxt = text[i + 1:i + 3]
+        if not depth and (ch == ";" or (ch in ".!?" and len(nxt) == 2 and nxt[0] == " " and nxt[1].isupper())) and nxt[:1] == " ":
+            parts.append(buf[:-1] if ch == ";" else buf); buf = ""
+    if buf.strip():
+        parts.append(buf)
+    parts = [p.strip()[:1].upper() + p.strip()[1:] for p in parts if p.strip()]
+    return parts if len(parts) >= 3 else text
 
 
 def sections(card):
@@ -61,13 +135,7 @@ def sections(card):
     c = card.get("contacts") or []
     ppl = [f"{k['name']}" + (f", {k['title']}" if k.get("title") else "") + f", {k.get('phone') or 'no phone'}"
            + (f", {k['email']}" if k.get("email") else "") for k in c] or "No contact on record. Finding one is the first step."
-    sp = card.get("spoke")
-    if sp:
-        last = f"{mon(sp.get('date'))}" + (f" · {sp['who']}" if sp.get("who") else "") + f": {sp.get('gist', '')}"
-    elif card.get("hist"):
-        last = "The builder has never replied."
-    else:
-        last = "No reply on record." + (f" Last outreach on record: {mon(card['last_outreach'])}." if card.get("last_outreach") else "")
+    last = last_text(card)
     at = card.get("attempt")
     att = f"{mon(at.get('date'))}, {at.get('kind')} by {at.get('who')}: {at.get('gist')}" if at else "None on record."
     know = " ".join(x for x in (card.get("heads"), card.get("note")) if x) or "Nothing on record."
@@ -78,12 +146,12 @@ def sections(card):
     comps = card.get("comps") or []
     if comps:
         deals = [f"{x['name']}: {x['units']} homes, {x['place']}, {x['product']}, {x['stage']}, loan {usd(x.get('loan'))}" for x in comps] + [
-            f"You can say: \"{comps[0]['say']}\"", "Never name the other builder, the amount or a rate.",
-            f"Size check: this project is about a {usd(card.get('implied'))} loan ({card.get('lots')} homes × $435K × 75%; "
-            "the $435K home price is a placeholder)."]
+            past_deal(card), "Never name the other builder, the amount or a rate.", size_note(card)]
     else:
         deals = "No similar Avenue One deal on record. Don't cite one."
-    oth = [f"{clean(o['name'])}: {o['lots']} lots · {o['stage']} · {o['date']} · call window {o['window']}" for o in card.get("others") or []] or "None on record."
+    shown, extra = others_shown(card)
+    oth = ([f"{clean(o['name'])}: {o['lots']} lots · {o['stage']} · {o['date']} · call window {o['window']}" for o in shown]
+           + ([f"+{extra} older"] if extra else [])) or "None on record."
     must = card.get("must") or []
     get = (list(must) + ["The Capital Team needs these before it can take the project."]) if must else "Nothing missing on record."
     vals = {"Project address": card.get("addr") or NOR, "Who to call": ppl, "HubSpot": hs, "Last time they replied": last,
@@ -103,18 +171,21 @@ def headline(card):
     if h2 and not hide:
         lines.append(h2)
     lines.append(f"Ask about: {card.get('ask') or NOR}")
+    lines += why_now(card)
     return [l for l in lines if l]
 
 
 def render(card, rep):
     h = headline(card)
-    out = [f"# {h[0]}", ""] + [f"{x}  " for x in h[1:]] + [""]
+    out = [f"# {h[0]}", ""] + [x if x.startswith("- ") else f"{x}  " for x in h[1:]] + [""]
     for label, val in sections(card):
+        if isinstance(val, str):
+            val = bullets(val)
         if isinstance(val, list):
             out += [f"**{label}**"] + [f"- {v}" for v in val] + [""]
         else:
             out += [f"**{label}:** {val}", ""]
-    out += [f"_Rep: {rep}. Same content as the call sheet. Openers are only in the email drafts._"]
+    out += [f"_Rep: {rep}._"]
     return "\n".join(out) + "\n"
 
 
