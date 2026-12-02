@@ -1,0 +1,65 @@
+{
+ "activity_status": "ok",
+ "date": "2026-12-02",
+ "reps": {
+  "ben": {
+   "counts": {
+    "corral": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 14,
+     "minutes": 0.0
+    },
+    "other": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 28,
+     "minutes": 0.0
+    },
+    "rough": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 0,
+     "minutes": 0.0
+    }
+   },
+   "gap_points": -55,
+   "name": "Ben Conte",
+   "note": "",
+   "rough_share_pct": 0,
+   "total_activities": 42
+  },
+  "mike": {
+   "counts": {
+    "corral": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 15,
+     "minutes": 0.0
+    },
+    "other": {
+     "calls": 0,
+     "dur_known": false,
+     "emails": 52,
+     "minutes": 0.0
+    },
+    "rough": {
+     "calls": 1,
+     "dur_known": false,
+     "emails": 6,
+     "minutes": 0.0
+    }
+   },
+   "gap_points": -46,
+   "name": "Michael Lipman",
+   "note": "",
+   "rough_share_pct": 9,
+   "total_activities": 74
+  }
+ },
+ "target": "55% (assumptions A14)",
+ "window": [
+  "2026-11-24",
+  "2026-12-01"
+ ]
+}
