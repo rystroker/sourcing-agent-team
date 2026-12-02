@@ -29,3 +29,5 @@ Full SQL, one per metric, is in `reference/scoreboard-queries.md` (the contract)
 - Ben's new-builder candidates need V2/V5 re-run for every window company absent from the pre-window sets (34 ids on 2026-12-01; all empty).
 - `cadence_arm` company property still does not exist (HubSpot error); IN filter on COMPANY.hs_object_id works for EMAIL, CALL (positive control Sandcastle Homes).
 - Cadence section showed "0 builders touched in the window" while B1 shows 2 new builders for Ben on 11-30: unexplained, check the builder's cadence_rows logic.
+
+- 2026-12-02: a hand-assembled K1/K2 file MUST carry its header row (`Company name [name]\tActivity [hs_object_id]\tActivity date [hs_timestamp]\tCompany [hs_object_id]`); without it the builder skips every row and Cadence reads 0. Tail re-pull from 2026-11-30 works for E1/E2/E3/C1/C2/M1/D5/D6/G2/G2d. When a short B pre-window set leaves candidate new builders, add supplementary B3d/B5d rows from a direct query plus V2/V5 listing every remaining candidate. `callback_date`, `call_outcome`, `cadence_arm` still do not exist on COMPANY.
