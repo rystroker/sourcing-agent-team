@@ -4,7 +4,7 @@
 sheet), in the order the email lists them. Split-test arm per rules/prioritization.json hand_growth: "alternating Loop /
 Control by entry order per rep" (entry order = the email's order; first = Loop). Writes runs/2026-11-30/launch/ben.html,
 mike.html and runs/2026-12-01/cadence-arms.csv. Stdlib only."""
-import csv, importlib.util, json, os, re
+import copy, csv, importlib.util, json, os, re
 import sys as _sys_cs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L = os.path.join(ROOT, "runs", "2026-11-30", "launch")
@@ -285,9 +285,12 @@ def project_fields(b, r):
             "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage}
 MISSING = []
 arms = []
+_sps = importlib.util.spec_from_file_location("css_", os.path.join(ROOT, "scripts", "callsheet_shared.py"))
+CSS_ = importlib.util.module_from_spec(_sps); _sps.loader.exec_module(CSS_)
+SHARED = {}  # rep key -> (name, cards written about the rep by name), for the one shared page
 for rep, hand in HANDS.items():
     first = rep.split()[0]
-    cards = []
+    cards, shared_cards = [], []
     for pos, n, arm, slot_project in hand:
         r = by.get(n)
         if r is None:
@@ -308,6 +311,7 @@ for rep, hand in HANDS.items():
         _sd = ((r.get("spoke") or {}).get("date") or "")[:10]
         c["rel"] = "warm" if _sd and _sd >= WARM_SINCE else "new"
         c["contacts"] = [k for k in r["contacts"] if k.get("phone") or k.get("email")] or r["contacts"]
+        _pre = copy.deepcopy({k: c.get(k) for k in ("note", "heads", "spoke", "attempt")})  # before "you": the shared sheet names the rep
         def you(t):
             for _al in ALIAS.get(first, []):
                 t = re.sub(rf"\b{_al}\b", first, t or "")
@@ -330,7 +334,25 @@ for rep, hand in HANDS.items():
             c["hs_name"] = HSNAME[hsid]
         if hsid in HSOWNER:
             c["owner"] = HSOWNER[hsid]
+        # The shared call sheet (scripts/callsheet_shared.py) is read by every rep, so its card names the rep
+        # where this one says "you" (Ryan, 2026-12-02: one shared artifact with a switch).
+        def named(t, _f=first, _r=rep):
+            t = re.sub(rf"\b({'|'.join([re.escape(_r)] + ALIAS.get(_f, []))})\b", _f, t or "")
+            t = re.sub(r"\btouch\b", "attempt", t).replace(" Check with him before calling.", "").replace("Check with him before calling.", "")
+            return t.replace("via Elementix", "from public records")
+        def unyou(t, _f=first):  # per-builder fixes are written to the rep; restate them about the rep
+            t = re.sub(r"\byou are\b", _f + " is", t or "")
+            t = re.sub(r"\b[Yy]our\b", _f + "'s", t)
+            return re.sub(r"\b[Yy]ou\b", _f, t)
+        sc = copy.deepcopy(c)
+        sc["note"], sc["heads"] = named(_pre["note"]), named(_pre["heads"])
+        for k in ("spoke", "attempt"):
+            sc[k] = dict(_pre[k], gist=named(_pre[k].get("gist")), who=named(_pre[k].get("who"))) if _pre.get(k) else _pre.get(k)
         polish(c, n)
+        polish(sc, n)
+        for k in FIX.get(n, {}):
+            if isinstance(sc.get(k), str):
+                sc[k] = unyou(sc[k])
         c["history"] = HIST.get(n, [])
         c["lenders"] = LEND.get(n)
         c["lend_meta"] = LEND.get(n + "#meta")
@@ -339,12 +361,18 @@ for rep, hand in HANDS.items():
         c["others"] = others_of(n, c["project"], c.get("market", ""))
         c["more"] = 0
         cards.append(c)
+        sc.update({k: c[k] for k in ("history", "lenders", "lend_meta", "comps", "implied", "others", "more")})
+        sc["hsid"] = hsid if hsid.isdigit() else ""
+        sc["snap"] = CSS_.snapshot(sc["history"])
+        shared_cards.append(sc)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],
                      "builder": n, "project": c["project"], "hubspot_company_id": hid or "not in HubSpot", "arm": arm,
                      "loop_terms": LOOP if arm == "loop" else "what the rep would have done; log every touch",
                      "source": "Ryan's email 'First Focus list for Nov 30th', 2026-11-30 21:07 UTC"})
     cards.sort(key=lambda c: c["bucket"] != "Warm")
+    shared_cards.sort(key=lambda c: c["bucket"] != "Warm")
+    SHARED[first.lower()] = (rep, shared_cards)
     # Ryan 2026-12-01: each project on the call sheet carries everything the allocation board shows, with the call-window
     # chart, the project address with a Google Maps link, and today's contacts and HubSpot company mapping.
     page = HEAD.replace("The Rough Allocation Board", f"{rep}'s Call Sheet") + SHEET_BODY.replace("__REP__", M.esc(rep)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))
@@ -353,6 +381,17 @@ for rep, hand in HANDS.items():
     os.makedirs(_out, exist_ok=True)
     open(os.path.join(_out, f"{first.lower()}.html"), "w", encoding="utf-8").write(page)
     print(rep, len(cards), "builders;", sum(c["bucket"] == "Warm" for c in cards), "warm")
+# The shared call sheet: every rep on one page, Mike first (it lives on what was Mike's link), and the page Ben's old
+# link shows. The per-rep files above stay: the briefs step reads its cards from them.
+_out = _sys_cs.argv[_sys_cs.argv.index("--out") + 1] if "--out" in _sys_cs.argv else L
+_order = [k for k in ("mike", "ben") if k in SHARED] + [k for k in SHARED if k not in ("mike", "ben")]
+if _order:
+    open(os.path.join(_out, "shared.html"), "w", encoding="utf-8").write(
+        CSS_.build(HEAD, SHEET_BODY, [(k, SHARED[k][0], SHARED[k][1]) for k in _order]))
+    _pages = {p_["rep"]: p_["url"] for p_ in json.load(open(os.path.join(ROOT, "rules", "rep-pages.json"), encoding="utf-8"))["pages"]}
+    if "Mike Lipman" in _pages and "ben" in SHARED:
+        open(os.path.join(_out, "ben-moved.html"), "w", encoding="utf-8").write(CSS_.moved(HEAD, "Ben Conte", _pages["Mike Lipman"]))
+    print("shared call sheet:", ", ".join(f"{SHARED[k][0]} {len(SHARED[k][1])}" for k in _order))
 if STATE_SRC.startswith("PICKS"):  # the 2026-12-01 arms record is written only from the original picks
     os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)
     with open(os.path.join(ROOT, "runs", "2026-12-01", "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
