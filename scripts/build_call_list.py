@@ -379,9 +379,11 @@ def main():
             row["drop_reason"] = drop_reason; dropped.append(row); continue
         if x["section"] == "unverified stage":
             if person: row["flag"] = "; ".join(flags + [t for t, d in person])
+            row["call_window"] = call_window(x, b)   # every section carries it, so the board and the list agree (2026-12-02)
             unverified.append(row); continue
         if x["section"] == "stale filing":
             if person: row["flag"] = "; ".join(flags + [t for t, d in person])
+            row["call_window"] = call_window(x, b)   # every section carries it, so the board and the list agree (2026-12-02)
             stale.append(row); continue
         screened = bool(l) and float(l["confidence"]) >= minc and (l["decision"] == "keep" or any(t.startswith("building one loan at a time") for t in flags))
         wake_row = x["county"].strip() in ls["counties_without_mortgage_data"]

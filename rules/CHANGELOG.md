@@ -112,3 +112,6 @@ get 2 deals, 1 gets 1; three deals carry most cards (Raleigh pool is thin), flag
 - rough.py writes runs/<date>/cadence-arms.csv from rough-state.json, so the Scoreboard's split test sees refill builders.
 - Checks: check_run.py "One home per fact" (Rough, arms, call sheets, held names, reachable, in window); check_alignment.py fails on a private copy of the window numbers, the held list or an arms writer.
 - Regression proof on 2026-12-01 data: window function identical on 17,995 project rows x 3 dates; Call List byte-identical; call sheets byte-identical; the simulated 12-02 refill identical (same 12 fills).
+
+## 2026-12-02 · Call List: every section carries call_window
+- Found by the board rebuild (GTM Strategist v1.2): DURHAM BUILDING CO LLC (in Mike's Rough) and Nest Homes are in a window on the board but had a blank call_window in the Call List's "stale filing" section. build_call_list.py now writes call_window for the stale-filing and unverified-stage rows too. Ranking and the refill are unchanged (the refill reads only ranked / next up); on 2026-12-02 data only the call_window column changed (138 cells). In a window: 23 builders, 22 once the held name (Rock Service Station) is left out, the board's count.
