@@ -7,3 +7,5 @@ Content approved by Ryan 2026-12-02 (`ryan-principles.md`, "GTM Strategist Dashb
   (`board_*`) read its parts through loaders. HubSpot deal counts (`hs_deals`) are a live query read with the viewer's access.
 - Daily refresh (step 5, not wired yet; needs Ryan's OK and the Architecture thread, `daily.js` is theirs):
   build the board file, run `--check`, upload it to the artifact, point the nine `board_*` datasets at the new file, delete the old file.
+
+**Withdrawn 2026-12-02** (Ryan: "I approved it by mistake"). The page is back to the Radar copy; these files are kept for reference only and are not on the page.
