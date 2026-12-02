@@ -1,0 +1,156 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<link rel="stylesheet" href="bx.css">
+<div class="bx" id="stalled-page">
+<header class="top" id="header">
+<div>
+<h1 id="title">Stalled Projects</h1>
+<p class="sub" id="takeaway" data-read lang="en"><b class="dash-skeleton" data-draw="sum" data-source="stalled_summary" data-field="projects" data-row="0">—</b> stalled projects from <b class="dash-skeleton" data-draw="sum" data-source="stalled_summary" data-field="builders" data-row="0">—</b> builders: <b class="dash-skeleton" data-draw="sum" data-source="stalled_summary" data-field="early" data-row="0">—</b> stopped early, <b class="dash-skeleton" data-draw="sum" data-source="stalled_summary" data-field="midway" data-row="0">—</b> stopped midway and <b class="dash-skeleton" data-draw="sum" data-source="stalled_summary" data-field="last_few" data-row="0">—</b> in their last few lots. Where permits are on record, <b class="dash-skeleton" data-draw="sum" data-source="stalled_summary" data-field="lots_not_started" data-row="0">—</b> lots were never started and <b class="dash-skeleton" data-draw="sum" data-source="stalled_summary" data-field="unsold_homes" data-row="0">—</b> started homes are unsold.</p>
+</div>
+<div class="stats" id="stats">
+<span><b class="dash-skeleton" data-draw="sum" data-source="stalled_summary" data-field="sales_only" data-row="0">—</b> in sales-only counties (*)</span>
+<span>Keenan's sheet, as of 24 Nov 2026 · 10–75 lots only</span>
+</div>
+</header>
+<div class="filters" role="search" id="filters">
+<div class="chips" id="metros" aria-label="Metro">
+<button class="chip" type="button" data-metro="" aria-pressed="true">All metros</button>
+<button class="chip" type="button" data-metro="Houston" aria-pressed="false">Houston</button>
+<button class="chip" type="button" data-metro="Raleigh" aria-pressed="false">Raleigh</button>
+<button class="chip" type="button" data-metro="Charlotte" aria-pressed="false">Charlotte</button>
+<button class="chip" type="button" data-metro="Austin" aria-pressed="false">Austin</button>
+<button class="chip" type="button" data-metro="Atlanta" aria-pressed="false">Atlanta</button>
+</div>
+<span class="sep"></span>
+<select class="bx-sel" id="f-stop" aria-label="Stopped at">
+<option value="">Stopped at: any</option>
+<option value="Stopped early">Stopped early (under 25% sold)</option>
+<option value="Stopped midway">Stopped midway (25–75% sold)</option>
+<option value="Last few lots">Last few lots (75–95% sold)</option>
+</select>
+<select class="bx-sel" id="f-hs" aria-label="HubSpot">
+<option value="">HubSpot: any</option>
+<option value="matched">In HubSpot (High or Medium match)</option>
+<option value="Unconfirmed match">Unconfirmed match</option>
+<option value="Not in HubSpot">Not in HubSpot</option>
+</select>
+<label class="tog"><input type="checkbox" id="f-perm"> Only rows with permit data</label>
+<input type="search" id="f-q" placeholder="Search project, builder, county or HubSpot company" aria-label="Search">
+<button class="btn sm" type="button" id="f-reset">Reset filters</button>
+</div>
+<details class="legend" id="definitions">
+<summary>ⓘ What “stalled” and “stopped at” mean, and how each number is worked out</summary>
+<div class="lg" data-read lang="en">
+<div>
+<h3>Stalled</h3>
+<ul>
+<li>Permits or sales exist, but none in the last 12 to 36 months, and under 95% of lots are sold (Keenan's sheet).</li>
+<li>The sheet dates the stall 12 months after the last permit or sale. “Months quiet” counts from that last permit or sale to 24 Nov 2026.</li>
+<li>After 36 quiet months the sheet calls the project Built out, and it leaves this page.</li>
+<li>The records do not say why a project stalled.</li>
+</ul>
+</div>
+<div>
+<h3>Stopped at</h3>
+<dl>
+<dt>Stopped early</dt><dd>Under 25% of lots sold.</dd>
+<dt>Stopped midway</dt><dd>25% to under 75% sold.</dd>
+<dt>Last few lots</dt><dd>75% to under 95% sold. At 95% the sheet calls it Sold out.</dd>
+</dl>
+</div>
+<div>
+<h3>What's left</h3>
+<ul>
+<li>Homes started: the higher of permitted and sold.</li>
+<li>Lots not started: lots minus homes started. Unsold homes: started, not sold.</li>
+<li>* Sales-only county: the county publishes few permits, so started is read from sales, and lots not started and unsold homes are not on record.</li>
+<li>HubSpot company, lifecycle and last contacted come from a fuzzy name match read 24 Nov 2026, shown only for High (90+) and Medium (82–89) matches.</li>
+</ul>
+</div>
+</div>
+</details>
+<div class="ws" id="workspace">
+<section class="gsec" id="projects" aria-label="Stalled projects">
+<div class="gtool">
+<h2>Stalled projects</h2>
+<span class="cnt" data-draw="scount" data-source="stalled"></span>
+<span class="hint">Click a project to see its record and the builder behind it below · drag headers to reorder or their edges to resize · shift-click to add a sort · type under a header to filter (e.g. &gt;10, 5-20, !blank)</span>
+<button class="btn sm" type="button" data-colbtn="s" aria-expanded="false">Columns</button>
+<button class="btn sm" type="button" data-resetgrid="s">Reset layout</button>
+<div class="colpick" data-grid="s" hidden>
+<div class="cp-head">
+<input type="search" class="cp-q" placeholder="Find a column" aria-label="Find a column">
+<button class="btn sm" type="button" data-cp="all">Show all</button>
+<button class="btn sm" type="button" data-cp="def">Defaults</button>
+<button class="btn sm" type="button" data-cp="close">Done</button>
+</div>
+<div class="cp-list" data-draw="colpick" data-grid="s"></div>
+</div>
+</div>
+<p class="err" id="sgrid-error" hidden>The project data didn’t load. Reopen the page, or check Sources.</p>
+<div class="gbox dash-skeleton" data-draw="sgrid" data-source="stalled projects hubspot_matches" data-fetchpriority="high"></div>
+</section>
+<section class="sp-pane" id="detail" aria-label="Selected project">
+<div class="sp-body">
+<div class="sp-col" id="record" aria-label="Project record">
+<p class="empty" id="rec-empty">Click a stalled project above to see where it stopped and what is left.</p>
+<div data-draw="rec" data-source="stalled"></div>
+</div>
+<div class="sp-col" id="builder" aria-label="Builder behind it">
+<p class="empty" id="bld-empty">The builder behind the project, its HubSpot record and its other projects show here.</p>
+<div data-draw="bld" data-source="stalled projects hubspot_matches"></div>
+</div>
+</div>
+</section>
+</div>
+<p class="note" id="sources-note">Project data: Google Sheet “builders and projects for Elington”, Projects &amp; land tab, as of 24 Nov 2026 (10–75 lot projects only). HubSpot: company records read 24 Nov 2026 and fuzzy-matched to builders. Nothing here is estimated. Whether a stalled project is a reason to call is not yet decided. Column layout, widths and sorts are remembered in this browser.</p>
+<div class="bx-cols" hidden>
+<span data-word="norows">No rows match these filters.</span>
+<span data-word="showmore">Show 300 more</span>
+<span data-word="open">Open ↗</span>
+<span data-word="map">Map ↗</span>
+<span data-word="yes">Yes</span>
+<span data-word="no">No</span>
+<span data-word="filter">Filter</span>
+<span data-word="numhint">&gt;5, 1-10</span>
+<span data-word="datehint">&gt;2026-01</span>
+<span data-word="texthint">contains…</span>
+<span data-word="showprojects">Show</span>
+<span data-word="hideprojects">Hide</span>
+<b data-g="s" data-src="stalled">Stalled project</b>
+<i data-g="s" data-k="project" data-t="name" data-w="210" data-on title="Project name on the sheet">Project</i>
+<i data-g="s" data-k="builder" data-t="text" data-w="170" data-on title="Builder on the sheet">Builder</i>
+<i data-g="s" data-k="acres" data-t="dec2" data-w="72" data-on title="Total acres on record">Acres</i>
+<i data-g="s" data-k="county" data-t="text" data-w="100" data-on title="County (metro is a filter)">County</i>
+<i data-g="s" data-k="state" data-t="text" data-w="60" data-on title="State, from the county code in the site code">State</i>
+<i data-g="s" data-k="site_address" data-t="text" data-w="200" data-on title="Street address on the sheet">Address</i>
+<i data-g="s" data-k="map_url" data-t="map" data-w="70" data-on title="Open the address in Google Maps">Map</i>
+<i data-g="s" data-k="stopped_at" data-t="stop" data-w="130" data-on title="Where the build stopped, from lots and sales. * = sales-only county">Stopped at</i>
+<i data-g="s" data-k="months_quiet" data-t="dec1" data-w="88" data-on title="Months since the last permit or sale, to 24 Nov 2026">Months quiet</i>
+<i data-g="s" data-k="lots" data-t="int" data-w="60" data-on title="Lots on the sheet">Lots</i>
+<i data-g="s" data-k="homes_started" data-t="int" data-w="88" data-on title="The higher of permitted and sold">Homes started</i>
+<i data-g="s" data-k="pct_sold" data-t="pct" data-w="70" data-on title="Homes sold / lots">% sold</i>
+<i data-g="s" data-k="lots_not_started" data-t="int" data-w="96" data-on title="Lots minus homes started; not on record in sales-only counties">Lots not started</i>
+<i data-g="s" data-k="unsold_homes" data-t="int" data-w="92" data-on title="Started, not sold; not on record in sales-only counties">Unsold homes</i>
+<i data-g="s" data-k="hubspot_company" data-t="text" data-w="180" data-on title="Matched HubSpot company (High or Medium match only)">HubSpot company</i>
+<i data-g="s" data-k="hubspot_url" data-t="link" data-w="72" data-on title="Open the HubSpot company record">HubSpot</i>
+<i data-g="s" data-k="hubspot_status" data-t="hs" data-w="130" data-on title="HubSpot lifecycle stage of the matched company">Lifecycle</i>
+<i data-g="s" data-k="hubspot_last_contacted" data-t="date" data-w="108" data-on title="HubSpot last contacted (High and Medium matches)">Last contacted</i>
+<i data-g="s" data-k="metro" data-t="text" data-w="90" title="Metro area">Metro</i>
+<i data-g="s" data-k="last_activity" data-t="date" data-w="112" title="About 12 months before the sheet's stall date">Last permit/sale</i>
+<i data-g="s" data-k="entered_stage_on" data-t="date" data-w="104" title="Date the sheet marks the project Stalled">Stalled since</i>
+<i data-g="s" data-k="homes_sold" data-t="int" data-w="64" title="Homes sold to a first buyer">Sold</i>
+<i data-g="s" data-k="homes_permitted" data-t="int" data-w="84" title="Lots with a building permit; not on record in sales-only counties">Permitted</i>
+<i data-g="s" data-k="hubspot_owner" data-t="text" data-w="124" title="HubSpot company owner (High and Medium matches)">Owner</i>
+<i data-g="s" data-k="match_confidence" data-t="conf" data-w="90" title="High 90–100, Medium 82–89, Low 72–81">Match</i>
+<i data-g="s" data-k="builder_stalled" data-t="int" data-w="96" title="Stalled projects this builder has on the sheet">Builder's stalled</i>
+<i data-g="s" data-k="builder_projects_in_list" data-t="int" data-w="96" title="All projects this builder has on the sheet">Builder's projects</i>
+<i data-g="s" data-k="builder_entity" data-t="text" data-w="200" title="The company name on the records">Builder entity</i>
+<i data-g="s" data-k="style" data-t="text" data-w="90" title="subdivision or infill">Style</i>
+<i data-g="s" data-k="site_code" data-t="text" data-w="120" title="Permanent site ID">Site code</i>
+<i data-g="s" data-k="note" data-t="text" data-w="240" title="Caveats on the row">Note</i>
+<i data-g="s" data-k="sheet_row" data-t="text" data-w="70" title="Row in the Projects &amp; land tab">Sheet row</i>
+</div>
+</div>
+<script src="grid.js"></script>
+<script src="stalled.js"></script>
