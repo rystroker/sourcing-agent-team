@@ -299,7 +299,7 @@ def check_facts(run, root):
         for b in sorted(arms - members):
             bad.append(f"{b} is in cadence-arms.csv but in no Rough")
     sd = os.path.join(run, "call-sheets")
-    if os.path.isdir(sd):
+    if os.path.isdir(sd) and glob.glob(os.path.join(sd, "*.html")):
         on_sheet = set()
         for f in glob.glob(os.path.join(sd, "*.html")):
             try:
