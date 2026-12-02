@@ -139,6 +139,23 @@ def contacts_on_record(phones_csv):
     return out
 
 
+def lead_contacts(date=None):
+    """{norm(builder): (phone, email)} from the newest runs/<date>/new-leads-contacts.csv (Keenan's new leads tab carries
+    named contacts with phones and emails; they count as on record, Ryan 2026-12-02)."""
+    ps = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "new-leads-contacts.csv")))
+    if date:
+        ps = [p for p in ps if os.path.basename(os.path.dirname(p)) <= date]
+    out = {}
+    if ps:
+        for r in rd(ps[-1]):
+            k = norm(r["builder"])
+            ph = any((r.get(c) or "").strip() for c in ("contact_1_phones", "contact_2_phones"))
+            em = any((r.get(c) or "").strip() for c in ("contact_1_emails", "contact_2_emails"))
+            p0, e0 = out.get(k, (False, False))
+            out[k] = (p0 or ph, e0 or em)
+    return out
+
+
 def reachable(company_id, on_record):
     """A phone or an email on record for a contact who is not Disqualified (Ryan, 2026-11-29: phone; 2026-11-30: "do the
     two without a phone number, have an email?  if so, they go on the list")."""

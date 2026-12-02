@@ -122,3 +122,8 @@ call list's lead project is not in a call window and another project of the buil
 the slot takes that project (key, site code, type, date, lots) and notes it in `project_set_by`. A filled slot is never changed.
 Replay of 2026-12-01 to 2026-12-02: Northway Homes fills Mike's slot 3 as Northway at Grier Meadows (it was Kentberry); City Choice
 Homes and America Intownhomes unchanged. No eval score applies (no ranking or wording change).
+
+## 2026-12-02 · Keenan's new leads tab goes live in the morning run
+- Ryan: "1" (go live). Builder Prioritization pulls `just new project leads` and runs `scripts/new_leads.py --date <today> --emit`: the leads join that day's `projects.csv` as ordinary rows (site codes NL-..., stages mapped as approved), and their contacts (`runs/<date>/new-leads-contacts.csv`) count as on record for the refill (`facts.lead_contacts`).
+- Simulated on 2026-12-02 data with the leads' loan checks passed: 8 new builders fill (Ben: SSC, TruForge, Better Path, Level Up, DIO Custom Homes; Mike: Sangster, Olympia & Wright, Deep Roots). Pinnacle's Mills Harris does not fill: Pinnacle's lead project on the Call List is a stale 2017 plat. Each lead fills only after its loan check, which the morning run does when the project is in its window.
+- Checks: facts self-test, check_run self-test, alignment, all pass. Today's sheet copy was restored after the dry run (the 2026-12-02 run used the sheet without the leads).

@@ -52,7 +52,14 @@ self-check. Run every script with `python3 -I`.
    placeholder key once sent every screened project to a person silently (2026-11-27).
 1. **Snapshot.** If `data/sheet-<today>/projects.csv` does not exist, pull it as
    `scripts/pull_sheet.md` says (a subagent writes the raw parts; rows never go into prose),
-   then `scripts/sheet_json_to_csv.py data/sheet-<today>`.
+   then `scripts/sheet_json_to_csv.py data/sheet-<today>`. Then, every morning even when the snapshot already existed,
+   Keenan's "just new project leads" tab (Ryan, 2026-12-02:
+   live): pull `'just new project leads'!A1:Y1000` verbatim to `data/sheet-<today>/raw/new-leads-00.json` and run
+   `python3 -I scripts/new_leads.py --date <today> --emit`. It adds the leads to that day's `projects.csv` as ordinary
+   project rows (site codes `NL-...`, stages mapped as Ryan approved) and writes `runs/<today>/new-leads.md` and
+   `new-leads-contacts.csv`. The leads then go through `prioritize.py` and the loan check like any project; for a lead's
+   loan check, use the Elementix entity in the tab's `elementix_url` column. If the tab is missing, say so in Blocked /
+   flagged and carry on.
 2. **Rank.** The order is the urgency-first score in the rules file (recency and stage
    first, then unfinanced, lots in play; the relationship weight is 0, Ryan 2026-11-28), filings always ahead of
    Building-homes rows; see `rules/priority-framework.md`.

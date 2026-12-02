@@ -46,9 +46,55 @@ def clean_builder(b):
     return F.norm(b)
 
 
+def site_code(l):
+    import hashlib
+    return "NL-" + hashlib.md5((l.get("county", "") + "|" + l.get("project", "")).encode()).hexdigest()[:8].upper()
+
+
+def emit(snap, rd, leads, out):
+    """Live mode: the leads join the day's copy of Keenan's sheet as ordinary project rows (site codes NL-...), so the
+    Call List, the board, the call sheets, the loan check and the refill treat them like any project. Idempotent."""
+    pp = os.path.join(snap, "projects.csv")
+    rows = list(csv.DictReader(open(pp, newline="", encoding="utf-8")))
+    cols = list(rows[0].keys())
+    metro = {}
+    for r in rows:
+        metro.setdefault(r["county"], {}).setdefault(r["metro"], 0)
+        metro[r["county"]][r["metro"]] += 1
+    rows = [r for r in rows if not r.get("site_code", "").startswith("NL-")]
+    contacts = []
+    for l, o in zip(leads, out):
+        kind, _ = map_stage(l.get("stage"))
+        if kind == "unmapped":
+            continue
+        b = o["builder_matched"] if not o["builder_matched"].startswith("new builder") else re.sub(r"\s*\(.*?\)\s*", " ", l.get("builder", "")).strip()
+        date = iso(l.get("signal_date"))
+        sub = {"review": "Plans in review", "approved": "Plan approved"}.get(kind, "")
+        row = {c: "" for c in cols}
+        row.update({"type": "Project (plan filed)" if kind in ("review", "approved") else "Project (subdivided)",
+                    "metro": max(metro.get(l.get("county", ""), {"": 1}).items(), key=lambda kv: kv[1])[0],
+                    "county": l.get("county", ""), "project": l.get("project", ""), "builder": b, "builder_entity": l.get("builder", ""),
+                    "stage": "Lots planned or platted, no homes started", "entered_stage_on": date,
+                    "plat_recorded_on": date if kind == "plat" else "", "plat_source": "Keenan's new project leads tab" if kind == "plat" else "",
+                    "lots": l.get("lots", "") if (l.get("lots") or "").strip().isdigit() else "", "homes_permitted": "0", "homes_sold": "0",
+                    "site_code": site_code(l), "address": l.get("project", ""),
+                    "note": (f"lead stage: {sub}; " if sub else "") + f"from Keenan's new project leads tab: {l.get('stage', '')} ({l.get('signal_date_basis', '')}); source {l.get('source', '')}"})
+        rows.append(row)
+        contacts.append({"builder": b, "site_code": row["site_code"], "project": l.get("project", ""),
+                         **{k: l.get(k, "") for k in ("contact_1_name", "contact_1_title", "contact_1_phones", "contact_1_emails",
+                                                      "contact_2_name", "contact_2_title", "contact_2_phones", "contact_2_emails",
+                                                      "builder_confidence", "builder_basis", "elementix_url")}})
+    with open(pp, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(rows)
+    with open(os.path.join(rd, "new-leads-contacts.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(contacts[0])); w.writeheader(); w.writerows(contacts)
+    print(f"live: {len(contacts)} leads added to {pp} (site codes NL-...); contacts in {rd}/new-leads-contacts.csv")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
+    ap.add_argument("--emit", action="store_true", help="live (Ryan, 2026-12-02: \"1\"): add the leads to the day's projects.csv and write the contacts file")
     a = ap.parse_args()
     today = dt.date.fromisoformat(a.date)
     snap = os.path.join(ROOT, "data", f"sheet-{a.date}")
@@ -108,6 +154,8 @@ def main():
                     "email": "yes" if email else "no", "outcome": outcome})
     rd = os.path.join(ROOT, "runs", a.date)
     os.makedirs(rd, exist_ok=True)
+    if a.emit:
+        emit(snap, rd, leads, out)
     with open(os.path.join(rd, "new-leads.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     fill = [o for o in out if o["outcome"].startswith("would fill")]

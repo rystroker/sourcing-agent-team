@@ -4,7 +4,8 @@ Python cannot call the Google Sheets connector, so the pull is done by the agent
 subagent) and everything after it is done by scripts. The rows never go into prose.
 
 Sheet: `1p0shdxbhwXp3C0J3iBIAMRSGACQuoVLor8Ja3DzmN6o` ("builders and projects for Ellington").
-Tabs: `Projects & land` (A..W, 23 cols), `Builders` (A..Z, 26 cols), `Definitions` (A..C).
+Tabs: `Projects & land` (A..W, 23 cols), `Builders` (A..Z, 26 cols), `Definitions` (A..C), and since 2026-12-02
+`just new project leads` (A..X, 24 cols; pulled to `raw/new-leads-00.json` and read by `scripts/new_leads.py --emit`).
 Connector: Google Sheets, prefix `mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__`, tool `get_values`.
 
 ## Steps

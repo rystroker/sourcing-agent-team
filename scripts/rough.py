@@ -297,6 +297,7 @@ def load_candidates(call_list_path, warm_list_path, today=None):
     # A builder fills a slot only with a phone or an email on record (Ryan, 2026-11-29 and 2026-11-30); phones.csv sits
     # beside the call list (an older file has no email column: phone only, as before).
     on_record_ = F.contacts_on_record(os.path.join(os.path.dirname(call_list_path), "phones.csv"))
+    leads_ = F.lead_contacts()   # Keenan's new leads tab: named contacts with phones / emails (Ryan, 2026-12-02)
     cands = [c for c in cands if norm(c["builder"]) not in held_]
     rows = []
     if os.path.exists(call_list_path):
@@ -311,7 +312,7 @@ def load_candidates(call_list_path, warm_list_path, today=None):
                     continue
                 if norm(r["builder"]) in held_:
                     continue
-                if on_record_ and not F.reachable(r.get("hubspot_company_id"), on_record_):
+                if on_record_ and not F.reachable(r.get("hubspot_company_id"), on_record_) and not any(leads_.get(norm(r["builder"]), (False, False))):
                     continue   # no phone and no email on record: waits for the contact lookup, or for a pick
                 rows.append(r)
     sec = {"ranked": 0, "next up": 1}

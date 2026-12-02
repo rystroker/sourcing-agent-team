@@ -1344,3 +1344,8 @@ Became: the 2026-12-02 entries "GTM Strategist Dashboard content approved" and t
 Said: "yes, approve the mapping"
 Prompted by: Keenan's new tab (23 leads, Cabarrus and Union counties, with contacts) and the thread's proposal to read it like the main sheet, with this mapping: plat recorded = platted lots, window from the plat date; sewer allocation (PSA) approved, preliminary plat approved, site plan approved = plan approved, window open now; PSA requested or in review, sketch plan, administrative review, resubmittal = plan in review, window from the signal date.
 Became: `scripts/new_leads.py` applies the mapping and the same gates as every builder (5+ lots, in a call window, not held, phone or email on record, loan check). Dry run 2026-12-02: 10 leads from 9 builders would fill a slot, 2 add a project to a builder already in a Rough, 11 are out (`runs/2026-12-02/new-leads.md`). Not yet in the morning run; going live is a separate yes.
+
+## 2026-12-02 · New leads go live from the 2026-12-03 run
+Said: "1"
+Prompted by: "go live? 1 yes: tomorrow's 6:02 run reads the tab, the 9 fill open slots, and the call sheets, board, briefs and your note update together (recommended); 2 yes, but drop Pinnacle's Mills Harris (the 2023 approval); 3 not yet."
+Became: from the 2026-12-03 run the tab is read every morning and its leads go through the same path as Keenan's other projects. (Thread's note, reported to Ryan: Pinnacle will not fill under the current Call List, because its lead project is a stale 2017 plat; the call sheets and the board need the Strategist thread's scripts to show new builders, asked of that thread.)

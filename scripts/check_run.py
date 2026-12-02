@@ -288,7 +288,7 @@ def check_facts(run, root):
         if x.get("refill") and x.get("entered") == date:
             if cl and (cl.get(b, {}).get("call_window") or "in window") != "in window":
                 bad.append(f"{b} filled a slot today but the Call List says '{cl.get(b, {}).get('call_window', 'not on the Call List')}'")
-            if on_rec and not FACTS.reachable(x.get("company_id"), on_rec):
+            if on_rec and not FACTS.reachable(x.get("company_id"), on_rec) and not any(FACTS.lead_contacts(date).get(FACTS.norm(b), (False, False))):
                 bad.append(f"{b} filled a slot today with no phone or email on record")
     ap = os.path.join(run, "cadence-arms.csv")
     if os.path.exists(ap) and st.get("date") == date:
