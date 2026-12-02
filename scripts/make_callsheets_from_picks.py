@@ -152,6 +152,19 @@ def polish(c, name):
         c["fund"] = re.sub(r"^Loans not checked for this project\. Ask how they fund it\.$", "No mortgage data for Wake County. Ask how they fund it.", c["fund"])
         c["fund"] = re.sub(r"^Loans not checked for this project\.", "No mortgage data for Wake County.", c["fund"])
     c["note"] = (c.get("note") or "").replace(" cannot be loan-screened", ": mortgage check not possible")
+    # UX Lead gate 2026-12-02: instruction wording restated as facts (Ryan: "don't tell them what to say")
+    FACTS = (("; confirm he runs the NC company.", "; not confirmed that he runs the NC company."), (": confirm he runs the NC company.", "; not confirmed that he runs the NC company."),
+             ("Georgia area code, confirm it reaches NC.", "Georgia area code; not confirmed to reach NC."),
+             ("Confirm the project on the call.", "Which project this is: not confirmed."),
+             ("get it from Gavin before calling, or tell him we owe him an answer.", "it sits with Gavin's team."),
+             (": check whether this is a Garman Homes company before calling.", "; whether this is a Garman Homes company is not confirmed."),
+             (": confirm the Garman tie before the first call.", "; the Garman tie is not confirmed."))
+    for _f in ("heads", "note", "fund"):
+        _v = c.get(_f) or ""
+        for _a, _b in FACTS:
+            _v = _v.replace(_a, _b)
+        _v = re.sub(r"[;,]\s*ask how they fund it\.", ".", _v)
+        c[_f] = _v
     # Ryan 2026-12-02: "don't tell them what to say" - facts only, no instructions
     for _a, _b in (("Loans not checked for this project. Ask how they fund it.", "Loans on this project itself: not checked."),
                    ("No mortgage data for Wake County. Ask how they fund it.", "Loans on this project itself: no mortgage data for Wake County."),
@@ -177,6 +190,9 @@ def polish(c, name):
     if name in KNOWN_FUNDER:
         must = [m if m != "who funds them today" else f"who funds them today (confirm: {KNOWN_FUNDER[name]})" for m in must]
     c["must"] = must
+    for _f in ("heads", "note"):  # second pass: source notes moved in from contact titles above
+        for _a, _b in FACTS:
+            c[_f] = (c.get(_f) or "").replace(_a, _b)
     c["map_label"] = "Open in Google Maps" if not c["addr"].startswith("Not on record") else "Search Google Maps"
 # HubSpot company each pick maps to, and owner changes made today (runs/2026-12-01/hubspot-writes.csv)
 HSNAME, HSOWNER = {}, {}
