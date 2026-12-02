@@ -1265,3 +1265,8 @@ Ryan: "I also want to add a Avenue One blue bar at the top of the App with the A
 Ryan: "make sure to integrate the latest HubSpot Data - showing a call or email having gone out, which will give the status of the "mark called"."
 Ryan: "1" (to: how fresh? 1 = live, with the morning pull as fallback; 2 = morning pull only; 3 = morning pull plus a Refresh button)
 Thread's reading (not Ryan's words): the "called" status on a call sheet is HubSpot's last logged call or outgoing email on the company; the rep's own tick only holds until HubSpot shows it. The page reads HubSpot as the viewer, read-only. Built as `scripts/callsheet_shared.py` on branch `claude/shared-call-sheet`; a preview is published; it replaces Mike's link and reaches `main` only on Ryan's yes.
+
+## 2026-12-02: the shared call sheet goes live; red and yellow on the builder list (Agent Architecture thread)
+Prompted by: the preview of the shared call sheet and the question "should it replace Mike's link, with Ben's old link pointing to it?"
+Ryan: "yes point Bens to it as well.    Highlight whenever it says "No attempt logged" in light red in the builder list.  if there was an attempt more than 3 days ago, highlight it in light yellow"
+Became: Mike's link carries the shared sheet; Ben's link points to it (`rules/rep-pages.json`); in the builder list "No attempt logged" is light red and a last attempt more than 3 days old is light yellow. Thread's reading (not Ryan's words): 3 days is counted in calendar days.

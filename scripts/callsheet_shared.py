@@ -42,6 +42,10 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-are
 #viewing{font-weight:600;color:var(--fg);background:var(--hl-bg);border-radius:6px;padding:3px 10px;margin:0}
 .st{font-weight:600}.st.ok{color:var(--ink,var(--accent))}.st.none{font-weight:400}
 .cs-item span.s.st{font-size:12.5px}
+/* Ryan 2026-12-02: in the builder list, no attempt logged is light red; an attempt more than 3 days ago is light yellow */
+:root{--att-none:#FDE2E2}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--att-none:#4A2020}}:root[data-theme="dark"]{--att-none:#4A2020}
+.cs-item span.s.st.none,.cs-item span.s.st.old{display:inline-block;color:var(--fg);border-radius:4px;padding:1px 8px;margin-top:2px}
+.cs-item span.s.st.none{background:var(--att-none);font-weight:600}.cs-item span.s.st.old{background:var(--hl-bg)}
 """
 
 BAR = """<div class="a1bar"><img src="__LOGO__" alt="Avenue One"><span class="ttl">Call Sheets</span>
@@ -67,11 +71,12 @@ if(!c&&!m)return null;return c>=m?{t:c,kind:"call"}:{t:m,kind:"email"}}
 const logged=r=>{const a=att(r);return !!(a&&today(a.t))};
 const pend=r=>{const t=(P[rep]||{})[r.sheet_builder];return t&&today(t)&&!logged(r)?t:0};
 const isDone=r=>logged(r)||!!pend(r);
+const daysAgo=t=>{const a=new Date(t),n=new Date();return Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5)};
 const dshort=t=>{const d=new Date(t);return MO[d.getMonth()]+" "+d.getDate()+(Date.now()-t>300*864e5?", "+d.getFullYear():"")};
 function status(r){const a=att(r);
 if(a&&today(a.t))return {cls:"ok",text:(a.kind==="call"?"Called":"Emailed")+" today · in HubSpot"};
 if(pend(r))return {cls:"wait",text:"Marked called · not in HubSpot yet"};
-if(a)return {cls:"",text:"Last attempt: "+a.kind+" "+dshort(a.t)};
+if(a)return {cls:daysAgo(a.t)>3?"old":"",text:"Last attempt: "+a.kind+" "+dshort(a.t)};
 return {cls:"none",text:r.hsid?"No attempt logged":"Not in HubSpot yet"}}
 const sig=()=>ORDER.map(k=>S.reps[k].cards.map(r=>{const a=att(r);return a?a.t+a.kind:"-"}).join(",")).join("|");
 function fresh(){const el=document.getElementById("fresh"),rf=document.getElementById("rf");
