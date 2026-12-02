@@ -1,0 +1,42 @@
+# Massengill Design-Build · Holland Bluffs, Raleigh / Wake · New
+
+Holland Bluffs · 7 lots · Raleigh / Wake  
+7 platted lots in Wake County, plat recorded May 2026  
+Topic: construction financing  
+In the window · no permit identified yet  
+Why now: construction financing typically arrives with the first permits.  
+- Plat recorded May 20, 2026.
+- Typical first permit: Sep 17, 2026.
+- Call window: Jun 19 to Sep 17, the 90 days before the typical first permit.
+- Almost no plat starts building after 18 months.
+
+**Project address:** 1299 HOLLAND GRACE CT, Wake County, NC
+
+**HubSpot:** HubSpot company: Robert Massengill (Massengill Design-Build) · owner: Michael Lipman
+
+**History:** Nothing logged in HubSpot for this builder.
+
+**Know this**
+- Blake Massengill was added to HubSpot on 2026-12-01 under the company 'Robert Massengill' (Massengill Design-Build)
+- You are now the owner.
+- His phone is the company main line: a direct line is still needed.
+
+**How they fund today**
+- The Fidelity Bank: 6 loans, total $3.2M, latest Oct 2026 ($650K), Wake, still open 1
+- Recorded mortgages since Dec 2024 (Elementix), borrower on record: MASSENGILL DESIGN BUILD LLC (co-borrower MASSENGILL RIDDICK BUILDING LLC). A credit line re-recorded counts once per recording.
+- Loans on this project itself: no mortgage data for Wake County.
+
+**Deals like this one**
+- StrongLast_OldeLiberty_RDU: 13 homes, Franklinton, NC, construction loan, lender Center Street Lending, Lost/Dead (LOI Mar 2026), lost after terms, loan $4.5M; same market (Raleigh-Durham); same loan type; similar size
+- NovaCasa_BellaBrooke_RDU: 19 homes, Broadway, NC, AD&C loan, lender Center Street Lending; i Fund Cities, LOI Issued (LOI Dec 2026), loan $2.5M; same market (Raleigh-Durham); related loan type; near in size
+- This project is about a $2.3M loan (7 homes × $435K × 75%; the $435K home price is a placeholder).
+
+**Their other projects**
+- Bentwinds Bluffs: 8 lots · Building: 1 of 8 started · Plat recorded May 2026 · call window open since May 2026; 7 of 8 lots with no permit or sale
+- Carriage Farm: 6 lots · Platted, no homes started · Plat recorded Sep 2021 · call window plat 63 months old, nothing started
+- Hilltop Bluffs: 9 lots · Platted, no homes started · no date · call window no date on record
+
+**Who to call**
+- Blake Massengill, President (builder's website), (919) 460-7880, info@massengilldesignbuild.com
+
+_Rep: Mike Lipman._
