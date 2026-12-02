@@ -19,7 +19,8 @@ BUL = """function bul(){document.querySelectorAll("#file .row>div:last-child").f
 const _file=file;file=function(){_file();bul()};
 """
 # Ryan 2026-12-01: a bare LLC with no builder behind it is filtered out until it maps to a builder.
-DROPPED = {"Rock Service Station, LLC": "bare LLC, no builder found behind it (Ryan, 2026-12-01)"}
+# Held names: one home, scripts/facts.py (rules/held-names.json + the list sent to Keenan); used for the PICKS fallback.
+DROPPED = None
 import datetime as _dt0
 _t = _dt0.date.today()
 WARM_SINCE = _dt0.date(_t.year - (1 if _t.month <= 9 else 0), (_t.month - 9 - 1) % 12 + 1, 1).isoformat()  # 9 months back
@@ -62,13 +63,21 @@ CANDS = [r for r in csv.DictReader(open(os.path.join(ROOT, "runs", "2026-11-30",
 _MO = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 def _mon(d):
     return f"{_MO[int(d[5:7]) - 1]} {d[:4]}" if re.match(r"\d{4}-\d{2}-\d{2}", d or "") else "no date"
+_PLAT_ON = None
+
+
 def others_of(builder, lead, market):
+    global _PLAT_ON
+    if _PLAT_ON is None:
+        _PLAT_ON = WR.F.plat_dates()
     out = []
     for r in CANDS:
         if r["builder"] != builder or r["project"] == lead:
             continue
         lots = WR.num(r.get("lots_n")) or WR.num(r.get("lots")) or 0
         d = (r.get("entered_date_iso") or "").strip()
+        if "plan filed" not in r["type"] and r["stage"].strip() != "Building homes" and _PLAT_ON:
+            d = _PLAT_ON.get((r.get("site_code", "").strip(), r["builder"].strip()), "")   # plat date only, never a deed date
         if "plan filed" in r["type"]:
             sub = (r.get("substage") or "").strip()
             stage = "Plan in review" if sub == "Plans in review" else ("Plan approved" + (f" ({sub.lower()})" if sub else ""))
@@ -78,7 +87,7 @@ def others_of(builder, lead, market):
             stage, when = f"Building: {st} of {lots} started", ("Plat recorded " + _mon(d)) if d else "no date"
         else:
             stage, when = "Platted, no homes started", ("Plat recorded " + _mon(d)) if d else "no date"
-        g, k, v = WR.place(r, _dt.date(2026, 11, 30))
+        g, k, v = WR.F.window(r, _dt.date(2026, 11, 30), _PLAT_ON)   # plat-date rule (facts.py)
         v = re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: _mon(m.group(0)), v)
         out.append({"name": re.sub(r"\s*(\\n|\n)\s*", " ", r["project"]), "lots": lots, "stage": stage, "date": when, "window": v, "_g": (g, k),
                     "map": place_of(builder, r["project"], market)[1]})
@@ -218,7 +227,7 @@ if _states:
         _slots = [sl for sl in (_st.get("reps", {}).get(_k, {}).get("slots") or []) if sl.get("builder") and sl.get("status") == "filled"]
         HANDS[_rep] = [(sl.get("slot"), sl["builder"], sl.get("arm") or "") for sl in sorted(_slots, key=lambda x: x.get("slot") or 0)]
 if not HANDS:
-    HANDS = {rep: [(pos, n, "loop" if pos % 2 else "control") for pos, n in enumerate(names, 1) if n not in DROPPED] for rep, names in PICKS.items()}
+    HANDS = {rep: [(pos, n, "loop" if pos % 2 else "control") for pos, n in enumerate(names, 1) if not WR.F.is_held(n)] for rep, names in PICKS.items()}
     STATE_SRC = "PICKS (Ryan's 2026-11-30 email)"
 print("hands from", STATE_SRC)
 MISSING = []

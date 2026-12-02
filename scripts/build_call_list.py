@@ -170,18 +170,11 @@ def main():
     # undated plat does not reach a rep list until dated. The sheet's entered_stage_on falls back to the first lot
     # deed, so the call window for a platted, not-yet-building row is read from plat_recorded_on on the newest
     # snapshot (the same field the allocation board uses); blank means no date on record.
-    snaps_ = sorted(d for d in os.listdir(os.path.join(ROOT, "data")) if d.startswith("sheet-"))
-    plat_on_ = {}
-    if snaps_:
-        for r_ in rd(os.path.join(ROOT, "data", snaps_[-1], "projects.csv")):
-            if "plat_recorded_on" in r_:
-                plat_on_[(r_.get("site_code", "").strip(), r_.get("builder", "").strip())] = (r_.get("plat_recorded_on") or "").strip()[:10]
+    # One home (PLAN.md section 1, 2026-12-02): the plat-date rule and the window live in scripts/facts.py.
+    plat_on_ = wr.F.plat_dates()
 
     def window_group(r_):
-        if plat_on_ and "plan filed" not in r_.get("type", "") and r_.get("stage", "").strip() != "Building homes":
-            d_ = plat_on_.get((r_.get("site_code", "").strip(), r_.get("builder", "").strip()), "")
-            r_ = dict(r_, entered_date_iso=d_ if len(d_) == 10 and d_[4] == "-" else "")
-        return wr.place(r_, run_day_)[0]
+        return wr.F.window(r_, run_day_, plat_on_)[0]
 
     builder_groups = {}
     for c_ in rd(os.path.join(run, "candidates.csv")):
@@ -191,8 +184,7 @@ def main():
     def call_window(x_, b_):
         """in window / infill / not in a window, over every candidate project of the builder (Ryan, 2026-11-30:
         "we are only prioritizing prospects who are timely"). rough.py refills only from "in window" rows."""
-        gs_ = set([window_group(x_)] + builder_groups.get(b_, []))
-        return "in window" if gs_ & {1, 2, 4} else ("infill" if 3 in gs_ else "not in a window")
+        return wr.F.builder_window([window_group(x_)] + builder_groups.get(b_, []))
 
     def screen_trigger(x_, b_):
         """(held for the screen?, why not) for an unscreened row."""
@@ -202,9 +194,9 @@ def main():
             return True, ""
         # best window group over every candidate project of the builder, not only the lead (review, 2026-12-01)
         gs_ = set([window_group(x_)] + builder_groups.get(b_, []))
-        if gs_ & {1, 2, 4}:   # in the window, just past it, or opening soon / plan approved: screen ahead of the call
+        if gs_ & wr.F.IN_WINDOW:   # in the window, just past it, or opening soon / plan approved: screen ahead of the call
             return True, ""
-        if 3 in gs_:
+        if gs_ & wr.F.INFILL:
             return False, "not screened: infill builder, screened when a rep picks it"
         return False, "not screened: no project in a call window"
 

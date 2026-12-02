@@ -42,6 +42,16 @@ def check(root):
         text = open(os.path.join(root, q["file"]), encoding="utf-8").read()
         if q["text"] not in text:
             findings.append(f"{q['file']}: missing required statement \"{q['text']}\"")
+    # One home per fact (PLAN.md section 1, 2026-12-02): a fact that lives in scripts/facts.py or the rules file must not
+    # come back as a private copy inside another script.
+    for c in policy.get("code_copies", []):
+        for path in sorted(glob.glob(os.path.join(root, c["files"]))):
+            rel = os.path.relpath(path, root)
+            if rel in c.get("except", []):
+                continue
+            for n, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
+                if re.search(c["pattern"], line):
+                    findings.append(f"{rel}:{n}: private copy /{c['pattern']}/ - {c['why']}")
     return findings, len(files)
 
 

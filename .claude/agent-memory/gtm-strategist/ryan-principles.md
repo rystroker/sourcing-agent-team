@@ -1252,3 +1252,8 @@ Became: each morning, after the call sheets are rebuilt and the Worker checks pa
 - Ryan: "move the who to call section to the last section below the "their other projects" and remove the section: "Get on this call to submit""
 - Applied in `scripts/callsheet_body.html`; the brief follows the template's rows, so it changed too.
 - Ryan, same day: TODAY and the filing-record lines on the chart are orange and 2x thick.
+
+## 2026-12-02 · Build one home per fact (PLAN.md section 1)
+Said: "yes, build it"
+Prompted by: the one-screen plan: one shared module for "in its window / held / reachable", the window lengths in the rules file, reachable as phone or email (his 2026-11-30 rule, which the refill had missed), and rough-state.json as the only record of who is in a Rough.
+Became: built on the Agent Architecture branch and proven identical on 2026-12-01 data; it lands on main after the 2026-12-02 morning run is read, as the plan said ("nothing lands before tomorrow's 6:02 run").

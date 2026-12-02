@@ -139,10 +139,13 @@ self-check. Run every script with `python3 -I`.
    callbacks even for builders not on the ranked list. A callback is a next touch due, never a rank or score change.
 5b. **Master ranking (Ryan, 2026-11-29).** "a master ranking created dynamically on a daily basis as a function of new
    filings and statuses of projects builders are working on." First save `runs/<today>/phones.csv`
-   (`hubspot_company_id,phone_on_record,contacts_with_phone,source`) from ONE HubSpot query over the matched company ids:
+   (`hubspot_company_id,phone_on_record,contacts_with_phone,source,email_on_record`) from ONE HubSpot query over the matched company ids:
    `SELECT COMPANY.hs_object_id, COUNT(*) FROM CONTACT WHERE (phone IS NOT NULL OR mobilephone IS NOT NULL) AND
    lifecyclestage != '164524984' AND COMPANY.hs_object_id IN (...) GROUP BY COMPANY.hs_object_id` (ids absent from the
-   result are `no`). Then `python3 -I scripts/master_ranking.py --date <today> --phones runs/<today>/phones.csv`.
+   result are `no`). Then a second query, the same but `WHERE email IS NOT NULL AND lifecyclestage != '164524984'` (also excluding
+   hard-bounced emails when HubSpot has a contact property for it; find it once with `search_properties`), and add its answer as a fifth column `email_on_record` (yes / no): a builder is
+   reachable with a phone OR an email on record (Ryan, 2026-11-30: "do the two without a phone number, have an email?  if
+   so, they go on the list"; `scripts/facts.py` `reachable`). Then `python3 -I scripts/master_ranking.py --date <today> --phones runs/<today>/phones.csv`.
    It ranks every builder with a qualifying project by the approved urgency score (dated filings in the window, then older
    filings, then undated), compares today's project statuses with the last run's `candidates.csv` (new filing, plan → plat
    recorded, homes started, sold out, filing date added), and writes `master-ranking.csv`, `master-ranking.md` and

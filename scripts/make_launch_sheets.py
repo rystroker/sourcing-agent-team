@@ -181,7 +181,10 @@ def headline(x, area):
 # established neighbourhoods only (research/FINDINGS.md L1, corrected 2026-11-30).
 import datetime as _dt
 TODAY = _dt.date(2026, 11, 30)
-PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD = 120, 143, 90
+import importlib.util as _ilu_f
+_sf_ = _ilu_f.spec_from_file_location("facts", os.path.join(os.path.dirname(os.path.abspath(__file__)), "facts.py"))
+_F = _ilu_f.module_from_spec(_sf_); _sf_.loader.exec_module(_F)
+PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD = _F.PLAT_TO_PERMIT, _F.PLAN_TO_APPROVAL, _F.LEAD   # rules/prioritization.json call_window
 CHART_FIX = {  # lead project changed from the sheet row (deed findings)
     "Brookline Homes": {"stage": "Building homes", "filed": "2025-03-28", "lots": "39", "hp": 11, "hs": 0},
     "RiverWILD": None, "PresPro Homes & Neighborhoods": None, "Baker Residential": None, "McKinley Homes": None,

@@ -46,6 +46,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import callbacks as cbk          # business-day maths, CB1 classification
 import scoreboard_build as sb    # REPS, HOLIDAYS, TSV readers (no HubSpot calls)
+import facts as F                # one home: held names, reachable, who is in a Rough (PLAN.md section 1)
 
 HOLIDAYS = set(sb.HOLIDAYS)
 REPS = sb.REPS                                   # tag -> (name, owner id); order = tie-break order
@@ -267,15 +268,10 @@ def load_candidates(call_list_path, warm_list_path):
                 cands.append(candidate_from_warm(r))
     # Held names never fill a slot (Ryan, 2026-12-01): bare LLC / LP names not yet mapped to a builder, and names that
     # are not builders (the newest runs/*/launch/unmapped-entities.csv, written by make_launch_sheets.py).
-    held_ = set()
-    hp_ = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "launch", "unmapped-entities.csv")))
-    if hp_:
-        held_ = {norm(r.get("entity_on_sheet", "")) for r in csv.DictReader(open(hp_[-1], newline="", encoding="utf-8"))}
-    # A builder fills a slot only with a phone on record (Ryan, 2026-11-29); phones.csv sits beside the call list.
-    phones_ = {}
-    pp_ = os.path.join(os.path.dirname(call_list_path), "phones.csv")
-    if os.path.exists(pp_):
-        phones_ = {r["hubspot_company_id"]: r.get("phone_on_record", "") for r in csv.DictReader(open(pp_, newline="", encoding="utf-8"))}
+    held_ = set(F.held_names())   # one home: scripts/facts.py (the list for Keenan + rules/held-names.json)
+    # A builder fills a slot only with a phone or an email on record (Ryan, 2026-11-29 and 2026-11-30); phones.csv sits
+    # beside the call list (an older file has no email column: phone only, as before).
+    on_record_ = F.contacts_on_record(os.path.join(os.path.dirname(call_list_path), "phones.csv"))
     cands = [c for c in cands if norm(c["builder"]) not in held_]
     rows = []
     if os.path.exists(call_list_path):
@@ -290,8 +286,8 @@ def load_candidates(call_list_path, warm_list_path):
                     continue
                 if norm(r["builder"]) in held_:
                     continue
-                if phones_ and phones_.get((r.get("hubspot_company_id") or "").strip(), "no") != "yes":
-                    continue   # no phone on record: waits for the contact lookup, or for a pick
+                if on_record_ and not F.reachable(r.get("hubspot_company_id"), on_record_):
+                    continue   # no phone and no email on record: waits for the contact lookup, or for a pick
                 rows.append(r)
     sec = {"ranked": 0, "next up": 1}
 
@@ -648,7 +644,17 @@ def run(a):
              "reps": reps}
     json.dump(state, open(os.path.join(out_dir, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
     write_status(os.path.join(out_dir, "rough-status.md"), state, today)
-    print(f"rough-state.json and rough-status.md written to {out_dir}")
+    # Who is in a Rough has one home, rough-state.json; the Scoreboard's split test reads cadence-arms.csv, so it is
+    # written from that state every run (PLAN.md section 1 step 3, 2026-12-02).
+    arms = [{"date_assigned": s.get("entered") or a.date, "rep": sb.REPS[t][0] if t in sb.REPS else t,
+             "position_in_hand": s.get("slot"), "builder": s["builder"], "project": s.get("project", ""),
+             "hubspot_company_id": s.get("company_id") or "not in HubSpot", "arm": s.get("arm", ""),
+             "refill": "yes" if s.get("refill") else "no", "source": "rough-state.json (rough.py)"}
+            for t in reps for s in reps[t]["slots"] if s.get("status") == "filled"]
+    if arms:
+        with open(os.path.join(out_dir, "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f_:
+            w_ = csv.DictWriter(f_, fieldnames=list(arms[0])); w_.writeheader(); w_.writerows(arms)
+    print(f"rough-state.json, rough-status.md and cadence-arms.csv written to {out_dir}")
     for t in REPS:
         used = sum(1 for s in reps[t]["slots"] if s["status"] == "filled")
         print(f"  {t}: {used}/{reps[t]['allowed']} slots, left {len(left_today[t])}, filled {len(refill_log[t])}")

@@ -17,9 +17,14 @@ import argparse, csv, datetime as dt, json, os
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD, STALE = 120, 143, 90, 365
-GROUPS = {1: "In the window", 2: "Just past, nothing started (under 12 months)", 3: "Open, building lot by lot",
-          4: "Not yet open, or between windows", 5: "Outside any window (triage only)"}
+import importlib.util as _ilu
+_sf = _ilu.spec_from_file_location("facts", os.path.join(ROOT, "scripts", "facts.py"))
+F = _ilu.module_from_spec(_sf); _sf.loader.exec_module(F)
+# One home (PLAN.md section 1, 2026-12-02): the window lengths are rules/prioritization.json `call_window`, the logic
+# is scripts/facts.py. These names stay for the scripts that import them from here.
+PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD, STALE = F.PLAT_TO_PERMIT, F.PLAN_TO_APPROVAL, F.LEAD, F.STALE
+GROUPS = F.GROUPS
+place = F.place
 
 
 def rd(p):
@@ -28,47 +33,7 @@ def rd(p):
 
 
 def num(v):
-    try:
-        return int(float(str(v).strip()))
-    except (TypeError, ValueError):
-        return None
-
-
-def place(r, today):
-    """Returns (group, sort_key, verdict) for one candidate project."""
-    try:
-        d = dt.date.fromisoformat((r.get("entered_date_iso") or "").strip())
-    except ValueError:
-        return 5, (9, 0), "no date on record"
-    age = (today - d).days
-    lots = num(r.get("lots_n")) or num(r.get("lots")) or 0
-    plan = "plan filed" in r["type"]
-    if r["stage"].strip() == "Building homes":
-        hp, hs = num(r.get("homes_permitted")) or 0, num(r.get("homes_sold")) or 0
-        started = max(hp, hs)
-        if lots and started * 2 < lots:
-            return 3, (-(lots - started), age), f"open since {d}; {lots - started} of {lots} lots with no permit or sale"
-        return 5, (5, age), f"over half started ({started} of {lots})"
-    if plan:
-        sub = (r.get("substage") or "").strip()
-        if sub != "Plans in review":
-            return 4, (1, age), f"plan approved ({sub.lower() or 'step not on record'}); construction window opens at the plat"
-        opens, close = d + dt.timedelta(PLAN_TO_APPROVAL - LEAD), d + dt.timedelta(PLAN_TO_APPROVAL)
-        if today < opens:
-            return 4, (0, (opens - today).days), f"opens {opens}"
-        if age > STALE:
-            return 5, (6, age), f"in review over 12 months (filed {d})"
-        if today <= close:
-            return 1, (0, (close - today).days), f"in the window, {(close - today).days} days to typical approval"
-        return 1, (1, age), f"still in review, {(today - close).days} days past typical approval"
-    opens, close = d + dt.timedelta(PLAT_TO_PERMIT - LEAD), d + dt.timedelta(PLAT_TO_PERMIT)
-    if today < opens:
-        return 4, (0, (opens - today).days), f"opens {opens}"
-    if today <= close:
-        return 1, (0, (close - today).days), f"in the window, {(close - today).days} days to typical first permit"
-    if age <= STALE:
-        return 2, (0, age), f"{(today - close).days} days past typical first permit, no permit on record"
-    return 5, (7, age), f"plat {age // 30} months old, nothing started"
+    return F.num(v)
 
 
 def main():

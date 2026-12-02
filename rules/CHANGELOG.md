@@ -103,3 +103,12 @@ get 2 deals, 1 gets 1; three deals carry most cards (Raleigh pool is thin), flag
 - Checked 2026-12-02 02:5x UTC: the live Ben page holds exactly the cards the rebuild writes (9 = 9), so the first republish changes nothing a rep sees until the refill adds a builder.
 - Also merged the GTM Strategist v1.2 thread's branch head into main (Ryan: "approved").
 - Fix the same day: the morning routine never overwrites an earlier day's files and commits only runs/<today>/, so `make_callsheets_from_picks.py --out runs/<today>/call-sheets` writes a dated copy (output identical to the 11-30 files, checked), and the briefs and the republish read that copy.
+
+## 2026-12-02 · One home per fact (PLAN.md section 1, steps 1 to 3) — on branch, lands after the 12-02 run
+- Ryan: "yes, build it".
+- `scripts/facts.py` (new): the call window (with the plat-date rule), held names, reachable (phone OR email), who is in a Rough. window_rank.py, build_call_list.py, make_launch_sheets.py, make_callsheets_from_picks.py, rough.py and check_run.py read it.
+- `rules/prioritization.json` `call_window`: 120 / 143 / 90 / 365 days, moved out of window_rank.py and make_launch_sheets.py. `rules/held-names.json` (new): Rock Service Station, moved out of make_callsheets_from_picks.py.
+- Reachable = a phone or an email on record (Ryan, 2026-11-30); Builder Prioritization adds `email_on_record` to phones.csv. Until it does, the refill behaves as before (phone only).
+- rough.py writes runs/<date>/cadence-arms.csv from rough-state.json, so the Scoreboard's split test sees refill builders.
+- Checks: check_run.py "One home per fact" (Rough, arms, call sheets, held names, reachable, in window); check_alignment.py fails on a private copy of the window numbers, the held list or an arms writer.
+- Regression proof on 2026-12-01 data: window function identical on 17,995 project rows x 3 dates; Call List byte-identical; call sheets byte-identical; the simulated 12-02 refill identical (same 12 fills).

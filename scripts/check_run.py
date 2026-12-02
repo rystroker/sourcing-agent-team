@@ -35,8 +35,7 @@ def slug_words(s):
 
 
 def held_names(root):
-    hp = sorted(glob.glob(os.path.join(root, "runs", "*", "launch", "unmapped-entities.csv")))
-    return {norm(r.get("entity_on_sheet", "")) for r in rd(hp[-1])} if hp else set()
+    return set(FACTS.held_names())   # one home: scripts/facts.py
 
 
 # ---------------------------------------------------------------- Builder Prioritization: the Call List
@@ -149,6 +148,8 @@ def brief_files(run):
     return sorted(f for f in glob.glob(os.path.join(run, "briefs", "*.md")) if os.path.basename(f) != "INDEX.md")
 
 
+_spf = importlib.util.spec_from_file_location("facts", os.path.join(ROOT, "scripts", "facts.py"))
+FACTS = importlib.util.module_from_spec(_spf); _spf.loader.exec_module(FACTS)
 _spb = importlib.util.spec_from_file_location("bf", os.path.join(ROOT, "scripts", "brief_facts.py"))
 BF = importlib.util.module_from_spec(_spb); _spb.loader.exec_module(BF)
 IGNORE_PAUSE = False   # the self-test checks the brief rules with the pause off
@@ -268,12 +269,57 @@ def check_note(run, root):
     return bad
 
 
+# ---------------------------------------------------------------- one home per fact (PLAN.md section 1)
+def check_facts(run, root):
+    """The refill, the Call List, the arms file and the call sheets agree on who is in a Rough, which names are held,
+    which builders are in a window and which can be reached (scripts/facts.py)."""
+    st = rough_state(run)
+    if not st or not st.get("approved"):
+        return []
+    bad, held = [], set(FACTS.held_names())
+    date = os.path.basename(run.rstrip("/"))
+    cl = {r["builder"]: r for r in rd(os.path.join(run, "call-list.csv"))} if os.path.exists(os.path.join(run, "call-list.csv")) else {}
+    on_rec = FACTS.contacts_on_record(os.path.join(run, "phones.csv"))
+    filled = [(t, x) for t, r in st["reps"].items() for x in r["slots"] if x.get("status") == "filled"]
+    for t, x in filled:
+        b = x["builder"]
+        if FACTS.norm(b) in held:
+            bad.append(f"{b} ({t}'s Rough) is a held name")
+        if x.get("refill") and x.get("entered") == date:
+            if cl and (cl.get(b, {}).get("call_window") or "in window") != "in window":
+                bad.append(f"{b} filled a slot today but the Call List says '{cl.get(b, {}).get('call_window', 'not on the Call List')}'")
+            if on_rec and not FACTS.reachable(x.get("company_id"), on_rec):
+                bad.append(f"{b} filled a slot today with no phone or email on record")
+    ap = os.path.join(run, "cadence-arms.csv")
+    if os.path.exists(ap) and st.get("date") == date:
+        arms = {r["builder"] for r in rd(ap)}
+        members = {x["builder"] for _, x in filled}
+        for b in sorted(members - arms):
+            bad.append(f"{b} is in a Rough but not in cadence-arms.csv (the split test would miss it)")
+        for b in sorted(arms - members):
+            bad.append(f"{b} is in cadence-arms.csv but in no Rough")
+    sd = os.path.join(run, "call-sheets")
+    if os.path.isdir(sd):
+        on_sheet = set()
+        for f in glob.glob(os.path.join(sd, "*.html")):
+            try:
+                cards, _ = BF.cards_of(f)
+            except SystemExit:
+                continue
+            on_sheet |= {c.get("sheet_builder") or c["builder"] for c in cards}
+        for _, x in filled:
+            if x["builder"] not in on_sheet:
+                bad.append(f"{x['builder']} is in a Rough but on no call sheet")
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
           ("rough", "The Rough", check_rough),
           ("ron", "Strategist: Ron's list", check_ron),
-          ("note", "Strategist: note and dashboard", check_note)]
+          ("note", "Strategist: note and dashboard", check_note),
+          ("facts", "One home per fact: Rough, arms, sheets", check_facts)]
 
 
 def run_checks(run, root, only=None):
@@ -328,6 +374,9 @@ def self_test():
     st["reps"][tag]["slots"] += [{"slot": 99, "status": "open"}]; json.dump(st, open(p, "w"))
     open(os.path.join(tmp, "ron-hubspot.md"), "a").write("\n| 99 | Example Homes (deal on HOLD) | Set deal owner to Ben Conte |  |\n")
     p = os.path.join(tmp, "priorities.md"); open(p, "w").write(open(p).read().replace("## Blocked / flagged", "## Notes", 1))
+    with open(os.path.join(tmp, "cadence-arms.csv"), "a", encoding="utf-8") as f_:   # an arms row for a builder in no Rough
+        f_.write("2026-12-01,Ben Conte,99,Planted Builder,Nowhere,1,loop,no,planted\n")
+    st_ = json.load(open(os.path.join(tmp, "rough-state.json"))); st_["date"] = os.path.basename(tmp); json.dump(st_, open(os.path.join(tmp, "rough-state.json"), "w"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     ok = True
     for key, label, _ in CHECKS:

@@ -177,5 +177,32 @@
       "file": ".claude/agents/scoreboard.md",
       "text": "The Rough (15 builders per rep, rolling"
     }
+  ],
+  "code_copies": [
+    {
+      "files": "scripts/*.py",
+      "except": [
+        "scripts/facts.py"
+      ],
+      "pattern": "=\\s*120,\\s*143|\\b(PLAT_TO_PERMIT|PLAN_TO_APPROVAL|LEAD|STALE)\\s*=\\s*\\d",
+      "why": "the call-window lengths live in rules/prioritization.json call_window, read through scripts/facts.py (2026-12-02)"
+    },
+    {
+      "files": "scripts/*.py",
+      "except": [
+        "scripts/facts.py"
+      ],
+      "pattern": "unmapped-entities\\.csv\\\"\\)\\)\\)|DROPPED\\s*=\\s*\\{",
+      "why": "held names are read through scripts/facts.py held_names() (2026-12-02)"
+    },
+    {
+      "files": "scripts/*.py",
+      "except": [
+        "scripts/facts.py",
+        "scripts/rough.py"
+      ],
+      "pattern": "open\\([^)]*cadence-arms\\.csv\\\"[^)]*\\\"w\\\"",
+      "why": "cadence-arms.csv is written from rough-state.json by rough.py only (2026-12-02)"
+    }
   ]
 }
