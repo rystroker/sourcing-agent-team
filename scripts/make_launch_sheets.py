@@ -746,9 +746,20 @@ def main():
         # card leads with that project; the window uses the plat-date rule (facts.window), the same answer as the Call List.
         _pon = WR.F.plat_dates()
         _best = {}
+        # Ryan 2026-12-02: the board's picks and the call sheets "always need to be aligned": a builder in a Rough leads with
+        # its Rough slot's project (rough-state.json), the same project its call sheet shows.
+        _slotp = {}
+        _rsp = os.path.join(ROOT, "runs", RUN, "rough-state.json")
+        if os.path.exists(_rsp):
+            for _rv in json.load(open(_rsp, encoding="utf-8")).get("reps", {}).values():
+                for _sl in _rv.get("slots", []):
+                    if _sl.get("builder") and _sl.get("project"):
+                        _slotp[_sl["builder"]] = _sl["project"]
         for _r in cand_all:
             _g, _k, _v = WR.F.window(_r, TODAY, _pon)
             _key = (0 if _g in WR.F.IN_WINDOW else 1, _g, _k)
+            if _r["builder"] in _slotp:
+                _key = (-1 if _r["project"] == _slotp[_r["builder"]] else 2,) + _key
             if _r["builder"] not in _best or _key < _best[_r["builder"]][0]:
                 _best[_r["builder"]] = (_key, _g, _v, _r)
         ranking = [{"builder": b_, "key": r_["key"], "group": WR.GROUPS[g_], "verdict": v_}

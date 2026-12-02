@@ -1275,3 +1275,4 @@ Became: Mike's link carries the shared sheet; Ben's link points to it (`rules/re
 - Ryan: "yes add the daily history pull - also update the artifact to show the PICKS"
 - History: `scripts/pull_history.py` (`--plan`, the printed HubSpot queries, `--build`), step 1a of the morning run. Activity since the last pull for builders already pulled; whole history for builders new to a Rough.
 - Board: each rep's current Rough (rough-state.json) shows as their picks; rebuilt and republished every morning (`make_launch_sheets.py --date <today>`, rules/rep-pages.json).
+- Ryan, same day: "do the picks in this artifact reflect the list in their call sheets? because those two always need to be aligned". The board's picks come from rough-state.json and a picked builder leads with its Rough slot's project, as its call sheet does; `scripts/check_picks.py` fails the morning run on any difference.

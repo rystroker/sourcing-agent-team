@@ -49,7 +49,9 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    `python3 -I scripts/make_callsheets_from_picks.py --out runs/<today>/call-sheets` (rebuilds Ben's and Mike's call sheets
    from the newest `rough-state.json`, so builders the refill added today get a sheet; a dated copy, never over an earlier
    day's file), then `python3 -I scripts/make_launch_sheets.py --date <today>` (the allocation board on the newest sheet,
-   charted at today, each rep's Rough shown as their picks; writes `runs/<today>/launch/`), then, unless `rules/workers.json` has `outreach_prep.paused` true, `python3 -I scripts/brief_facts.py
+   charted at today, each rep's Rough shown as their picks; writes `runs/<today>/launch/`), then
+   `python3 -I scripts/check_picks.py --date <today>` (Ryan, 2026-12-02: the board's picks and the call sheets "always need to
+   be aligned"; a difference exits 1 and leads **Blocked / flagged**, and the board is not republished), then, unless `rules/workers.json` has `outreach_prep.paused` true, `python3 -I scripts/brief_facts.py
    --sheet runs/<today>/call-sheets/ben.html --sheet runs/<today>/call-sheets/mike.html --out runs/<today>/briefs --rough
    runs/<today>/rough-state.json` (the briefs re-rendered
    from the rebuilt sheets; a builder added today gets its first-email draft from Outreach Prep on the next run). A line
