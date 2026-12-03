@@ -64,6 +64,10 @@ def main():
     picks = read_picks(a.picks)
     where = {s["builder"]: (t, s) for t, rep in st["reps"].items() for s in rep["slots"] if s.get("status") == "filled"}
     cands = {R.norm(c["builder"]): c for c in R.load_candidates(os.path.join(run, "call-list.csv"), None, today)}
+    # A pick is Ryan's judgment: a builder the refill's gates would skip (loan screen, contact on record) still loads
+    # from its Call List row, with the lead project; held names are still refused below.
+    for r in csv.DictReader(open(os.path.join(run, "call-list.csv"), encoding="utf-8")):
+        cands.setdefault(R.norm(r["builder"]), R.candidate_from_call_list(r))
     plan, problems = [], []
 
     def remove(tag, s, why):
