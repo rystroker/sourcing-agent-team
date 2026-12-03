@@ -1,0 +1,59 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-03",
+ "due": [
+  {
+   "builder": "BUILD RALEIGH, LLC",
+   "filing": "plan filed 2025-12-18 (350 days ago)",
+   "kind": "email",
+   "project": "DSLC- POWELL COTTAGE COURT",
+   "step": "Step 2 of 6: Day 3 email"
+  },
+  {
+   "builder": "Level Up Contracting",
+   "filing": "plan filed 2025-12-16 (352 days ago)",
+   "kind": "call",
+   "project": "82 Sumner Ave Townhomes",
+   "step": "Step 1 of 6: Day 1 call"
+  }
+ ],
+ "overdue": [
+  {
+   "builder": "Ascot Homes",
+   "filing": "plat recorded 2026-07-22 (134 days ago)",
+   "kind": "call",
+   "project": "The Haven",
+   "step": "Step 1 of 6: Day 1 call, 2 business days late"
+  },
+  {
+   "builder": "Northway Homes",
+   "filing": "plan filed 2025-06-01 (550 days ago)",
+   "kind": "call",
+   "project": "Northway at Grier Meadows",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "BUILD RALEIGH, LLC",
+   "filing": "plan filed 2025-12-18 (350 days ago)",
+   "kind": "call",
+   "project": "DSLC- POWELL COTTAGE COURT",
+   "step": "Step 1 of 6: Day 1 call, 2 business days late"
+  },
+  {
+   "builder": "Caruso Homes",
+   "filing": "plat recorded 2025-12-16 (352 days ago)",
+   "kind": "call",
+   "project": "Copia Pines",
+   "step": "Step 1 of 6: Day 1 call, 2 business days late"
+  },
+  {
+   "builder": "RiverWILD",
+   "filing": "plat recorded 2025-12-17 (351 days ago)",
+   "kind": "call",
+   "project": "Sommerset Pond",
+   "step": "Step 1 of 6: Day 1 call, 2 business days late"
+  }
+ ],
+ "sample": false
+}

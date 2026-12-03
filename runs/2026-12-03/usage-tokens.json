@@ -1,0 +1,8 @@
+{
+ "entries": [
+  {"agent": "gtm-strategist (Fable)", "step": "reading, connector checks, the Rough, history pull, checks and retry, rep pages, Strategist pass, Ryan's note, Ron's list, dashboard", "tokens": "see session meter below", "how_measured": "scripts/session_usage.py"},
+  {"agent": "builder-prioritization", "step": "Call List, master ranking, new leads", "tokens": 122549, "how_measured": "subagent_tokens in the task notification"},
+  {"agent": "scoreboard", "step": "Scoreboard pull, build, render, engagement, ARM pulls", "tokens": 130707, "how_measured": "subagent_tokens in the task notification"},
+  {"agent": "outreach-prep", "step": "hooks.csv, 7 unsent first-email drafts, email-drafts.md", "tokens": 73761, "how_measured": "subagent_tokens in the task notification"}
+ ]
+}

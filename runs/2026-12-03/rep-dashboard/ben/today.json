@@ -1,0 +1,66 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-03",
+ "due": [
+  {
+   "builder": "Better Path Homes",
+   "filing": "plat recorded 2026-03-30 (248 days ago)",
+   "kind": "call",
+   "project": "Better Path Subdivision (Kerr St NW)",
+   "step": "Step 1 of 6: Day 1 call"
+  },
+  {
+   "builder": "Hopper Communities",
+   "filing": "plan filed 2026-09-30 (64 days ago)",
+   "kind": "email",
+   "project": "Sam Newell PCO Concept Plan",
+   "step": "Step 2 of 6: Day 3 email"
+  },
+  {
+   "builder": "TRIPLE A HOMES INC",
+   "filing": "plat recorded 2026-04-13 (234 days ago)",
+   "kind": "email",
+   "project": "Summit Terrace",
+   "step": "Step 2 of 6: Day 3 email"
+  },
+  {
+   "builder": "Niblock Homes",
+   "filing": "plat recorded 2025-12-23 (345 days ago)",
+   "kind": "email",
+   "project": "Cordera",
+   "step": "Step 2 of 6: Day 3 email"
+  },
+  {
+   "builder": "Sangster Investments",
+   "filing": "plat recorded 2026-04-06 (241 days ago)",
+   "kind": "call",
+   "project": "Church Street N Townhomes (unit 5)",
+   "step": "Step 1 of 6: Day 1 call"
+  }
+ ],
+ "overdue": [
+  {
+   "builder": "Hopper Communities",
+   "filing": "plan filed 2026-09-30 (64 days ago)",
+   "kind": "call",
+   "project": "Sam Newell PCO Concept Plan",
+   "step": "Step 1 of 6: Day 1 call, 2 business days late"
+  },
+  {
+   "builder": "TRIPLE A HOMES INC",
+   "filing": "plat recorded 2026-04-13 (234 days ago)",
+   "kind": "call",
+   "project": "Summit Terrace",
+   "step": "Step 1 of 6: Day 1 call, 2 business days late"
+  },
+  {
+   "builder": "Niblock Homes",
+   "filing": "plat recorded 2025-12-23 (345 days ago)",
+   "kind": "call",
+   "project": "Cordera",
+   "step": "Step 1 of 6: Day 1 call, 2 business days late"
+  }
+ ],
+ "sample": false
+}
