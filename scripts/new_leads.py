@@ -68,6 +68,11 @@ def emit(snap, rd, leads, out):
         if kind == "unmapped":
             continue
         b = o["builder_matched"] if not o["builder_matched"].startswith("new builder") else re.sub(r"\s*\(.*?\)\s*", " ", l.get("builder", "")).strip()
+        # Keenan's tab names the builder behind the entity (builder_confidence, builder_basis), which is what the held-name
+        # rule waits for (Ryan, 2026-12-01: "Filter these out unless we can map them to a builder"). A confirmed builder is
+        # shown without its legal suffix, so it is not held as a bare LLC; the entity stays in builder_entity.
+        if (l.get("builder_confidence") or "").strip().lower() == "confirmed":
+            b = re.sub(r"[,\s]+\b(llc|l\.l\.c\.?|inc\.?|lp|ltd)\b\.?$", "", b, flags=re.I).strip() or b
         date = iso(l.get("signal_date"))
         sub = {"review": "Plans in review", "approved": "Plan approved"}.get(kind, "")
         row = {c: "" for c in cols}
