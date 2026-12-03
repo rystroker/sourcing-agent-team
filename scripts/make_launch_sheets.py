@@ -587,8 +587,8 @@ h1,.file h2{color:var(--ink)}
 <div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
-<section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="msg" role="status"></span></div>
-<p><small>Ryan sends the picks on. Both call sheets are rebuilt from the picks, so they will change from what you saw before, and the owner changes go to Ron.</small></p>
+<section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
+<p><small>When Ryan says go, Claude loads the shared picks into each rep's Rough and rebuilds both call sheets. Nothing reaches a call sheet before that.</small></p>
 <textarea id="out" readonly aria-label="Picks to copy"></textarea></section>
 <script>
 const D=__DATA__, BANDS=__BANDS__, CAP=15;
@@ -599,7 +599,23 @@ let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}
 let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false};
 const key=r=>r.sheet_builder;
 function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
-function save(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
+function save0(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
+/* Shared picks (Ryan, 2026-12-03: "B, build the shared picks"): every pick is a document in the board's db, so all
+   viewers see the same picks and Claude reads them to load the Rough on Ryan's word. Without the db the page works as
+   before, with picks kept in this browser only. */
+const RUN="__RUN__",COL="picks_"+RUN.replace(/-/g,""),OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID="",SYNC={};
+const did=k=>k.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,140);
+function pmsg(t){const m=document.getElementById("share");if(m)m.textContent=t}
+function save(){save0();push()}
+async function push(){if(!DB)return;for(const r of D){const k=key(r),v=(k in P)?P[k]:"";if((k in SYNC?SYNC[k]:"")===v)continue;SYNC[k]=v;
+try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:v,at:new Date().toISOString(),by:UID||""})}catch(e){pmsg("A pick was not saved for everyone ("+((e&&e.code)||"error")+"); it stays in this browser.")}}}
+(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){pmsg("Picks are saved in this browser only.");return}
+try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
+const t=setTimeout(()=>pmsg("Shared picks have not loaded yet; picks stay in this browser for now."),10000);
+db.collection(COL).onSnapshot(sn=>{clearTimeout(t);if(!DB){DB=db;P={};preset();SYNC=Object.assign({},P)}
+sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK){P[x.builder]=x.pick;SYNC[x.builder]=x.pick}});
+save0();draw();pmsg("Picks are shared: everyone who opens this board sees the same picks.")},
+e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
 function count(w){return D.filter(r=>P[key(r)]===w).length}
 function bar(){const done=D.filter(r=>P[key(r)]).length;
 document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${w}: ${count(w)} of ${CAP} <small>(${k} already ${w}'s)</small></div>`}).join("")+`<div class="tally">Decided: ${done} of ${D.length}</div><button class="btn ghost" id="clear2">${armed?"Click again to clear":"Clear all choices"}</button>`;
@@ -1017,6 +1033,7 @@ def main():
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
         page = page.replace("(${k} already ${w}'s)", "(${k} in ${w}'s Rough today)")
     page = page.replace("The Rough · allocation · Monday 2026-11-30", "The Rough · allocation · " + (_dt.date.fromisoformat(RUN).strftime("%A ") + RUN))
+    page = page.replace("__RUN__", RUN)
     if RUN != "2026-11-30":
         try:
             _ts = _dt.datetime.strptime(HUB_AS_OF, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc) - _dt.timedelta(hours=5)

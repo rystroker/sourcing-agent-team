@@ -1,0 +1,132 @@
+#!/usr/bin/env python3 -I
+"""Load the board's shared picks into each rep's Rough, on Ryan's word (Ryan, 2026-12-03: "B, build the shared picks").
+Stdlib only, no model, no HubSpot call.
+
+    python3 -I scripts/load_picks.py --date 2026-12-03 --picks runs/2026-12-03/launch/picks.json            # dry run
+    python3 -I scripts/load_picks.py --date 2026-12-03 --picks runs/2026-12-03/launch/picks.json --apply --quote "Ryan's words"
+
+--picks is the board's db collection picks_<yyyymmdd>, read with ArtifactData list and saved as JSON: a list of
+{"builder", "pick"} (extra fields ignored; a {"documents": [...]} or {"docs": [...]} wrapper is accepted, with each
+document's fields at the top or under "data").
+  * Ben / Mike: the builder takes an open slot in that rep's Rough (moved if it sits in the other rep's), with the
+    project the refill would give it (rough.load_candidates: the call list row, in-window project attached).
+  * Pass, or a pick cleared to "": a builder now in a Rough leaves it (listed under the rep's "removed", not an exit).
+  * A builder with no pick document: unchanged.
+Edits runs/<date>/rough-state.json in place (same day's state) and rewrites rough-status.md and cadence-arms.csv.
+Then rebuild the call sheets and the board (the /daily skill's 1a, 1a2, 1b, with the HubSpot pulls first).
+"""
+import argparse, csv, json, os, sys
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rough as R
+
+TAG = {"Ben": "ben", "Mike": "mike"}
+
+
+def read_picks(path):
+    raw = json.load(open(path, encoding="utf-8"))
+    if isinstance(raw, dict):
+        raw = raw.get("documents") or raw.get("docs") or raw.get("items") or list(raw.values())
+    out = {}
+    for d in raw:
+        d = d.get("data", d) if isinstance(d, dict) else {}
+        b, p = d.get("builder"), d.get("pick")
+        if isinstance(b, str) and p in ("Ben", "Mike", "Pass", ""):
+            out[b] = p
+    return out
+
+
+def write_mirrors(st, run, today):
+    R.write_status(os.path.join(run, "rough-status.md"), st, today)
+    arms = [{"date_assigned": s.get("entered") or st["date"], "rep": R.sb.REPS[t][0] if t in R.sb.REPS else t,
+             "position_in_hand": s.get("slot"), "builder": s["builder"], "project": s.get("project", ""),
+             "hubspot_company_id": s.get("company_id") or "not in HubSpot", "arm": s.get("arm", ""),
+             "refill": "yes" if s.get("refill") else "no", "source": "rough-state.json (rough.py)"}
+            for t in st["reps"] for s in st["reps"][t]["slots"] if s.get("status") == "filled"]
+    with open(os.path.join(run, "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(arms[0])); w.writeheader(); w.writerows(arms)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--picks", required=True)
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--quote", default="", help="Ryan's exact words approving the load (required with --apply)")
+    a = ap.parse_args()
+    if a.apply and not a.quote.strip():
+        sys.exit("--apply needs --quote with Ryan's words")
+    today = date.fromisoformat(a.date)
+    run = os.path.join(ROOT, "runs", a.date)
+    st = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    picks = read_picks(a.picks)
+    where = {s["builder"]: (t, s) for t, rep in st["reps"].items() for s in rep["slots"] if s.get("status") == "filled"}
+    cands = {R.norm(c["builder"]): c for c in R.load_candidates(os.path.join(run, "call-list.csv"), None, today)}
+    plan, problems = [], []
+
+    def remove(tag, s, why):
+        rep = st["reps"][tag]
+        rep.setdefault("removed", []).append({"builder": s["builder"], "company_id": s.get("company_id"), "slot": s["slot"],
+                                              "entered": s.get("entered"), "touches": s.get("touches", 0), "removed_on": a.date,
+                                              "by": "Ryan Stroker", "quote": a.quote, "why": why})
+        n = s["slot"]; s.clear(); s.update({"slot": n, "status": "open", "vacated_on": a.date})
+
+    for b, p in sorted(picks.items()):
+        cur = where.get(b)
+        if p in ("Pass", "") and cur:
+            plan.append(f"remove  {b} from {cur[0]}'s Rough ({p or 'pick cleared'})")
+            if a.apply:
+                remove(cur[0], cur[1], "board pick: " + (p or "cleared"))
+        elif p in TAG:
+            tag = TAG[p]
+            if cur and cur[0] == tag:
+                continue
+            c = cands.get(R.norm(b))
+            if not c:
+                problems.append(f"{b}: picked for {p} but not on today's Call List, so it has no project to attach; not added")
+                continue
+            if R.F.is_held(b):
+                problems.append(f"{b}: a held name (not a builder, or not yet mapped); not added")
+                continue
+            if cur:
+                plan.append(f"move    {b} from {cur[0]}'s Rough to {tag}'s")
+                if a.apply:
+                    remove(cur[0], cur[1], f"board pick moved it to {p}")
+            rep = st["reps"][tag]
+            opens = [s for s in rep["slots"] if s.get("status") == "open"]
+            if not opens:
+                problems.append(f"{b}: picked for {p} but {p}'s Rough has no open slot (15 filled); not added")
+                continue
+            plan.append(f"add     {b} to {tag}'s Rough: {c.get('project') or 'project not named'}")
+            if a.apply:
+                slot = opens[0]; n = slot["slot"]
+                rep["entry_seq"] = rep.get("entry_seq", 0) + 1
+                slot.clear()
+                slot.update({"slot": n, "status": "filled", "builder": c["builder"], "key": c["key"], "company_id": c["company_id"],
+                             "owner": c["owner"], "entered": a.date, "loop_start": R.next_workday(today).isoformat(),
+                             "arm": "loop" if rep["entry_seq"] % 2 == 1 else "control", "seq": rep["entry_seq"],
+                             "project": c["project"], "site_code": c["site_code"], "metro": c["metro"], "type": c["type"],
+                             "filed": c["filed"], "lots": c["lots"], "flag": c["flag"], "noLoan": c["noLoan"],
+                             "p_financed": c["p_financed"], "why": "Ryan's pick on the allocation board", "refill": False,
+                             "project_set_by": f"Ryan's pick on the allocation board ({a.date})", "from_warm_list": False})
+                R.slot_progress(slot, [], today)
+                rep["slots"].sort(key=lambda s: s["slot"])
+                where[b] = (tag, slot)
+    print("\n".join(plan) or "no change: the picks match the Rough")
+    for p in problems:
+        print("NOT LOADED: " + p)
+    if a.apply and plan:
+        st.setdefault("flags", []).append(f"board picks loaded on Ryan's word ({a.date}): {len(plan)} change(s)")
+        json.dump(st, open(os.path.join(run, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+        write_mirrors(st, run, today)
+        for t, rep in st["reps"].items():
+            print(f"  {t}: {sum(1 for s in rep['slots'] if s.get('status') == 'filled')}/{rep.get('allowed', 15)} filled")
+    elif not a.apply:
+        print("(dry run: nothing written; add --apply --quote \"<Ryan's words>\" to load)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
