@@ -279,7 +279,8 @@ def project_fields(b, r):
         stage = f"Building · {max(_hp or 0, _hs or 0)} of {_lots} lots" if _lots else f"Building · {max(_hp or 0, _hs or 0)} lots"
     else:   # one home for the label (facts.stage_label, Ryan 2026-12-03)
         stage = WR.F.stage_label(dict(r, substage=ar["substage"] or r.get("substage", "")), RUN_DATE, _PLAT_ON)
-    return {"project": r["project"], "market": x["market"], "lots": _lots if _lots is not None else "", "h1": h1, "h2": h2, "ask": ask,
+    return {"hl4": M.hl4(r, x, ar, RUN_DATE, _PLAT_ON),
+            "project": r["project"], "market": x["market"], "lots": _lots if _lots is not None else "", "h1": h1, "h2": h2, "ask": ask,
             "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage}
 # Keenan's "just new project leads" tab (Ryan, 2026-12-02: live): a builder that came in through it has no card on the
 # allocation board, so its card is built from the run's candidates.csv and the tab's named contacts.

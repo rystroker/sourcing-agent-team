@@ -171,6 +171,27 @@ def _mo(d):
     return d.strftime("%b '%y")
 
 
+def latest_step(r, plat_on=None):
+    """(kind, date or None) of the project's latest dated step, the same reading stage_label and window use:
+    "plan in review", "plan approved", "plat in review", "platted", or "building"."""
+    key = (r.get("site_code", "").strip(), r.get("builder", "").strip())
+    d = _d(r.get("entered_date_iso"))
+    rv = _d(r.get("plat_review_on")) or _d(review_dates().get(key, ""))
+    if r.get("stage", "").strip() == "Building homes":
+        return "building", d
+    if "plan filed" in r.get("type", ""):
+        sub = (r.get("substage") or "").strip()
+        if sub == "Plans in review":
+            return "plan in review", d
+        if sub == "Plan approved":
+            return "plan approved", d
+        return ("plat in review", rv) if rv else ("plan approved", None)
+    pd_ = _d((plat_on if plat_on is not None else plat_dates()).get(key, ""))
+    if pd_:
+        return "platted", pd_
+    return ("plat in review", rv) if rv else ("platted", None)
+
+
 def stage_label(r, today=None, plat_on=None):
     """The stage column on the board and the call sheets: the project's latest DATED step and its month, or
     "no date" only when no step has a date on Keenan's sheet (Ryan's four dates, email to Keenan 2026-12-02).

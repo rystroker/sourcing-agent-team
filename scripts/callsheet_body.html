@@ -40,6 +40,7 @@ a.ph.call{color:var(--accent);text-decoration:none;border-bottom:1.5px solid cur
 #file{padding:12px 14px}
 #file h2{font-size:18px;margin:0}#file .sub{margin:2px 0 8px;font-size:13px}
 #file .hl{height:auto!important;min-height:0!important;padding:8px 12px;margin:0 0 4px;font-size:15px;line-height:1.35;display:block}
+#file .hl.hl4{font-weight:600}#file .hl4 .hlbig{font-size:22px;line-height:1.25;margin-bottom:4px}
 #file .hl small{margin-top:3px}
 /* Ryan 2026-12-02: the headline box is light yellow */
 :root{--hl-bg:#FFF6CC}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hl-bg:#3A3414}}:root[data-theme="dark"]{--hl-bg:#3A3414}
@@ -122,7 +123,7 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?`<div class="otab fund"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}<span class="mob"> lots</span></td><td>${e(String(o.stage).replace("Platted, no homes started","Platted, 0 started").replace(/Building: (\d+) of (\d+) started/,"Building $1/$2").replace("Plan approved","Plan OK"))}</td><td>${e(smy(o.date).replace("Plat recorded","Plat").replace("Filed","Filed"))}</td><td>${e(smy(o.window).replace(/ lots with no permit or sale/," unstarted").replace("no date on record","no date"))}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`:"None on record.";
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
 document.getElementById("file").innerHTML=`<h2>${cur+1}. ${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span>${r.hs?`<a class="hslink" href="${e(r.hs)}" target="_blank" rel="noopener">HubSpot ↗</a>`:""}</h2><div class="sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${since}
-<div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Topic: ${e(r.ask)}</small></div>
+${r.hl4?`<div class="hl hl4"><div class="hlbig">${e(r.hl4[0])}</div><div>${e(r.hl4[1])}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`:`<div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Topic: ${e(r.ask)}</small></div>`}
 ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${(r.chart||"").replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
 <div class="row"><div>Project address</div><div>${e(r.addr).replace(/^Not on record \(plan filed\)\. Map searches the project name in (.*)$/,"Not on record (plan filed) · $1")} · <a class="maplink" href="${e(r.map)}" target="_blank" rel="noopener">${e(r.map_label||"Open in Google Maps")}</a></div></div>
 <div class="row"><div>HubSpot</div><div>${hsline}</div></div>

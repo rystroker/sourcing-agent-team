@@ -14,14 +14,15 @@
  "flags": [
   "mike: callbacks not on record (CB1 pull missing or capped)",
   "ben: callbacks not on record (CB1 pull missing or capped)",
-  "removed on Ryan's word (2026-12-03): America Intownhomes, Better Path Homes, City Choice Homes, DIO Custom Homes, Level Up Contracting, Olympia & Wright Homes, Sangster Investments, TruForge Homes"
+  "removed on Ryan's word (2026-12-03): America Intownhomes, Better Path Homes, City Choice Homes, DIO Custom Homes, Level Up Contracting, Olympia & Wright Homes, Sangster Investments, TruForge Homes",
+  "board picks loaded on Ryan's word (2026-12-03): 5 change(s)"
  ],
  "previous_state": "runs/2026-12-02/rough-state.json",
  "reps": {
   "ben": {
    "allowed": 15,
    "callbacks": null,
-   "entry_seq": 14,
+   "entry_seq": 17,
    "exited": [
     {
      "arm": "loop",
@@ -383,9 +384,99 @@
      "why": "plan filed 2026-07-25 (129 days ago), 12 lots"
     },
     {
+     "arm": "loop",
+     "builder": "Ben Stout Construction",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "company_id": "",
+     "day": 1,
+     "emails": 0,
+     "entered": "2026-12-03",
+     "filed": "2026-09-15",
+     "flag": "new name (create in HubSpot); bank line in metro: Town Bank 4000000 refinance Robeson 2026-10-19 (not Harnett;: ask about the line; loan screen unsure",
+     "from_warm_list": false,
+     "key": "P-37085-10040|Ben Stout Construction",
+     "last_touch": null,
+     "loop_start": "2026-12-03",
+     "lots": "5",
+     "metro": "Raleigh / Harnett",
+     "noLoan": false,
+     "owner": "",
+     "p_financed": "0.6",
+     "plays": [
+      {
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-03",
+       "kind": "call",
+       "label": "Step 1 of 6: Day 1 call",
+       "status": "due",
+       "step": 1
+      },
+      {
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-07",
+       "kind": "email",
+       "label": "Step 2 of 6: Day 3 email",
+       "status": "upcoming",
+       "step": 2
+      },
+      {
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-10",
+       "kind": "call",
+       "label": "Step 3 of 6: Day 6 call",
+       "status": "upcoming",
+       "step": 3
+      },
+      {
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Step 4 of 6: Day 8 email",
+       "status": "upcoming",
+       "step": 4
+      },
+      {
+       "day": 11,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-17",
+       "kind": "call",
+       "label": "Step 5 of 6: Day 11 call",
+       "status": "upcoming",
+       "step": 5
+      },
+      {
+       "day": 14,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-22",
+       "kind": "email",
+       "label": "Step 6 of 6: Day 14 email",
+       "status": "upcoming",
+       "step": 6
+      }
+     ],
+     "project": "Sandhills Real Estate Development",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-03)",
+     "refill": false,
+     "seq": 15,
+     "site_code": "P-37085-10040",
      "slot": 3,
-     "status": "open",
-     "vacated_on": "2026-12-03"
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
     },
     {
      "arm": "control",
@@ -952,14 +1043,194 @@
      "why": "plat recorded 2025-12-23 (343 days ago), 25 lots"
     },
     {
+     "arm": "control",
+     "builder": "JR Homes",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "company_id": "",
+     "day": 1,
+     "emails": 0,
+     "entered": "2026-12-03",
+     "filed": "2026-10-05",
+     "flag": "re-queued; new; call now; new name (create in HubSpot); loan screen unsure",
+     "from_warm_list": false,
+     "key": "NL-86AA4C1A|JR Homes",
+     "last_touch": null,
+     "loop_start": "2026-12-03",
+     "lots": "14",
+     "metro": "Charlotte / Union",
+     "noLoan": false,
+     "owner": "",
+     "p_financed": "0.07",
+     "plays": [
+      {
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-03",
+       "kind": "call",
+       "label": "Step 1 of 6: Day 1 call",
+       "status": "control",
+       "step": 1
+      },
+      {
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-07",
+       "kind": "email",
+       "label": "Step 2 of 6: Day 3 email",
+       "status": "control",
+       "step": 2
+      },
+      {
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-10",
+       "kind": "call",
+       "label": "Step 3 of 6: Day 6 call",
+       "status": "control",
+       "step": 3
+      },
+      {
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Step 4 of 6: Day 8 email",
+       "status": "control",
+       "step": 4
+      },
+      {
+       "day": 11,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-17",
+       "kind": "call",
+       "label": "Step 5 of 6: Day 11 call",
+       "status": "control",
+       "step": 5
+      },
+      {
+       "day": 14,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-22",
+       "kind": "email",
+       "label": "Step 6 of 6: Day 14 email",
+       "status": "control",
+       "step": 6
+      }
+     ],
+     "project": "Chateau Estates",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-03)",
+     "refill": false,
+     "seq": 16,
+     "site_code": "NL-86AA4C1A",
      "slot": 10,
-     "status": "open",
-     "vacated_on": "2026-12-03"
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
     },
     {
+     "arm": "loop",
+     "builder": "TruForge Homes",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "company_id": "",
+     "day": 1,
+     "emails": 0,
+     "entered": "2026-12-03",
+     "filed": "2026-08-24",
+     "flag": "builder not on Builders tab; new; call now; new name (create in HubSpot); loan screen unsure",
+     "from_warm_list": false,
+     "key": "NL-EA9AAC43|TruForge Homes",
+     "last_touch": null,
+     "loop_start": "2026-12-03",
+     "lots": "5",
+     "metro": "Charlotte / Cabarrus",
+     "noLoan": false,
+     "owner": "",
+     "p_financed": "0.29",
+     "plays": [
+      {
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-03",
+       "kind": "call",
+       "label": "Step 1 of 6: Day 1 call",
+       "status": "due",
+       "step": 1
+      },
+      {
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-07",
+       "kind": "email",
+       "label": "Step 2 of 6: Day 3 email",
+       "status": "upcoming",
+       "step": 2
+      },
+      {
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-10",
+       "kind": "call",
+       "label": "Step 3 of 6: Day 6 call",
+       "status": "upcoming",
+       "step": 3
+      },
+      {
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Step 4 of 6: Day 8 email",
+       "status": "upcoming",
+       "step": 4
+      },
+      {
+       "day": 11,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-17",
+       "kind": "call",
+       "label": "Step 5 of 6: Day 11 call",
+       "status": "upcoming",
+       "step": 5
+      },
+      {
+       "day": 14,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-22",
+       "kind": "email",
+       "label": "Step 6 of 6: Day 14 email",
+       "status": "upcoming",
+       "step": 6
+      }
+     ],
+     "project": "Olympia & Wright at Wilkinson (141 Wilkinson Ct SE)",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-03)",
+     "refill": false,
+     "seq": 17,
+     "site_code": "NL-EA9AAC43",
      "slot": 11,
-     "status": "open",
-     "vacated_on": "2026-12-03"
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plat recorded",
+     "why": "Ryan's pick on the allocation board"
     },
     {
      "slot": 12,
@@ -984,7 +1255,7 @@
   "mike": {
    "allowed": 15,
    "callbacks": null,
-   "entry_seq": 14,
+   "entry_seq": 16,
    "exited": [
     {
      "arm": "loop",
@@ -2079,14 +2350,194 @@
      "why": "plat recorded 2023-04-24 (1317 days ago), 11 lots"
     },
     {
+     "arm": "loop",
+     "builder": "America Intownhomes",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "company_id": "59044887659",
+     "day": 1,
+     "emails": 0,
+     "entered": "2026-12-03",
+     "filed": "2026-04-17",
+     "flag": "re-queued; bank line in metro: Regions Bank $60,000,000 extension 2026-05-05 (with Austin M: ask about the line; loan screen unsure",
+     "from_warm_list": false,
+     "key": "P-48201-00145|America Intownhomes",
+     "last_touch": null,
+     "loop_start": "2026-12-03",
+     "lots": "6",
+     "metro": "Houston / Harris",
+     "noLoan": false,
+     "owner": "Michael Lipman",
+     "p_financed": "0.6",
+     "plays": [
+      {
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-03",
+       "kind": "call",
+       "label": "Step 1 of 6: Day 1 call",
+       "status": "due",
+       "step": 1
+      },
+      {
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-07",
+       "kind": "email",
+       "label": "Step 2 of 6: Day 3 email",
+       "status": "upcoming",
+       "step": 2
+      },
+      {
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-10",
+       "kind": "call",
+       "label": "Step 3 of 6: Day 6 call",
+       "status": "upcoming",
+       "step": 3
+      },
+      {
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Step 4 of 6: Day 8 email",
+       "status": "upcoming",
+       "step": 4
+      },
+      {
+       "day": 11,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-17",
+       "kind": "call",
+       "label": "Step 5 of 6: Day 11 call",
+       "status": "upcoming",
+       "step": 5
+      },
+      {
+       "day": 14,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-22",
+       "kind": "email",
+       "label": "Step 6 of 6: Day 14 email",
+       "status": "upcoming",
+       "step": 6
+      }
+     ],
+     "project": "Mid Lane Reserve",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-03)",
+     "refill": false,
+     "seq": 15,
+     "site_code": "P-48201-00145",
      "slot": 11,
-     "status": "open",
-     "vacated_on": "2026-12-03"
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
     },
     {
+     "arm": "control",
+     "builder": "City Choice Homes",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "company_id": "36267256757",
+     "day": 1,
+     "emails": 0,
+     "entered": "2026-12-03",
+     "filed": "2026-02-06",
+     "flag": "re-queued; lost a deal before (disposition: Lost deal): ask why; known builder: 5 - Pipeline; Elementix entity not found",
+     "from_warm_list": false,
+     "key": "P-48201-00141|City Choice Homes",
+     "last_touch": null,
+     "loop_start": "2026-12-03",
+     "lots": "55",
+     "metro": "Houston / Harris",
+     "noLoan": false,
+     "owner": "488628763",
+     "p_financed": "0.5",
+     "plays": [
+      {
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-03",
+       "kind": "call",
+       "label": "Step 1 of 6: Day 1 call",
+       "status": "control",
+       "step": 1
+      },
+      {
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-07",
+       "kind": "email",
+       "label": "Step 2 of 6: Day 3 email",
+       "status": "control",
+       "step": 2
+      },
+      {
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-10",
+       "kind": "call",
+       "label": "Step 3 of 6: Day 6 call",
+       "status": "control",
+       "step": 3
+      },
+      {
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Step 4 of 6: Day 8 email",
+       "status": "control",
+       "step": 4
+      },
+      {
+       "day": 11,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-17",
+       "kind": "call",
+       "label": "Step 5 of 6: Day 11 call",
+       "status": "control",
+       "step": 5
+      },
+      {
+       "day": 14,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-22",
+       "kind": "email",
+       "label": "Step 6 of 6: Day 14 email",
+       "status": "control",
+       "step": 6
+      }
+     ],
+     "project": "Tanglewood Manor",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-03)",
+     "refill": false,
+     "seq": 16,
+     "site_code": "P-48201-00141",
      "slot": 12,
-     "status": "open",
-     "vacated_on": "2026-12-03"
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
     },
     {
      "slot": 13,
