@@ -13,6 +13,8 @@ Reads:  runs/<date>/rough-approved.json     the Strategist writes it ONLY after 
         runs/<date>/scoreboard-raw/         K1 (emails), K2 (calls), CB1 (callbacks) TSVs the Scoreboard already pulled
         runs/<date>/rough-events.csv        optional: company_id,builder,event,date,note   event = reply | engaged |
                                             meeting | disqualified | callback (HubSpot facts the Strategist copies in)
+        rules/rough-approved.json refill_paused  {"value": true, ...}: progress and exits are still recorded, but no
+                                            open slot is filled (Ryan, 2026-12-03)
 Writes: runs/<date>/rough-state.json, runs/<date>/rough-status.md   (--out-dir to redirect, for dry runs)
 
 RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth; README "The Rough")
@@ -611,9 +613,13 @@ def run(a):
             rep["allowed"] = g["new_allowed"]
             rep["last_growth"] = today.isoformat()
 
-    # ---- 3. refill in rank order
-    cands = load_candidates(a.call_list or os.path.join(run_dir, "call-list.csv"), a.warm_list, today)
-    if not cands:
+    # ---- 3. refill in rank order (skipped while Ryan has the refill paused, rules/rough-approved.json refill_paused;
+    #         Ryan, 2026-12-03: remove the automatic fills "so I can go through with Ben and Mike")
+    paused = (approval.get("refill_paused") or {}).get("value") is True
+    cands = [] if paused else load_candidates(a.call_list or os.path.join(run_dir, "call-list.csv"), a.warm_list, today)
+    if paused:
+        flags.append(f"refill paused by Ryan since {approval['refill_paused'].get('since')}: open slots stay open")
+    elif not cands:
         flags.append("no ranked candidates (call-list.csv missing or empty): nothing to fill")
     taken_ids, taken_names = set(), set()
     for tag in REPS:

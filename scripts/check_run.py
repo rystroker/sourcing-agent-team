@@ -135,8 +135,12 @@ def check_rough(run, root):
             want = "loop" if s.get("seq", 1) % 2 == 1 else "control"
             if s.get("arm") != want:
                 bad.append(f"{tag}: {s['builder']} entry {s.get('seq')} should be {want}, is {s.get('arm')}")
+        if (st.get("approval", {}).get("refill_paused") or {}).get("value") is True:
+            for s in filled:
+                if s.get("entered") == st.get("date") and not s.get("project_set_by"):
+                    bad.append(f"{tag}: {s['builder']} was filled today while the refill is paused (Ryan, 2026-12-03)")
         if seed:
-            gone = {x["builder"] for x in rep.get("exited", [])}
+            gone = {x["builder"] for x in rep.get("exited", [])} | {x["builder"] for x in rep.get("removed", [])}
             for s in seed["reps"].get(tag, {}).get("slots", []):
                 if s["status"] == "filled" and s["builder"] not in {x["builder"] for x in filled} | gone:
                     bad.append(f"{tag}: Ryan's pick {s['builder']} is no longer in the Rough and has no recorded exit")
