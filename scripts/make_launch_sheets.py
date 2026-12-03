@@ -661,7 +661,7 @@ const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false};
+let cur=0;const open={1:true,1.3:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false};
 const key=r=>r.sheet_builder;
 function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
 function save0(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
@@ -1100,6 +1100,31 @@ def main():
                 c["note"] = ((c.get("note") or "") + " Contacts from Keenan's new project leads tab ("
                              + _lcp[-1].split(os.sep)[-2] + "); how the builder was confirmed: "
                              + (_lc[c["sheet_builder"]][0].get("builder_basis") or "not on record") + ".").strip()
+    if RUN != "2026-11-30":
+        # Ryan, 2026-12-03: "change "In the Window" to "Priority Projects" / only show those with a clear loan check /
+        # add another group called "Priority UNCLEAR LOAN" / add another group called "Priority LOAN IN PLACE"".
+        # LOAN IN PLACE: the loan screen found an open construction loan on the card's own project (decisions-loan.csv
+        # decision "drop", or the Call List's recorded_loan drop). UNCLEAR: anything but CLEAR (UNSURE, NO DATA,
+        # NO ENTITY, NOT RUN).
+        _drop = set()
+        _dlp = os.path.join(ROOT, "runs", RUN, "decisions-loan.csv")
+        for _r in (_c.DictReader(open(_dlp, encoding="utf-8")) if os.path.exists(_dlp) else []):
+            if (_r.get("decision") or "").strip() == "drop":
+                _drop.add(_r["key"].strip())
+        _cdp = os.path.join(ROOT, "runs", RUN, "candidates.csv")
+        for _r in (_c.DictReader(open(_cdp, encoding="utf-8")) if os.path.exists(_cdp) else []):
+            if (_r.get("drop_reason") or "").strip() == "recorded_loan":
+                _drop.add(_r["key"].strip())
+        BANDS[1], BANDS[1.3], BANDS[1.6] = "Priority Projects", "Priority UNCLEAR LOAN", "Priority LOAN IN PLACE"
+        for c in board:
+            if c.get("band") != 1:
+                continue
+            if (c.get("key") or "").strip() in _drop:
+                c["band"], c["group_label"], c["loan_check"] = 1.6, BANDS[1.6], "IN PLACE"
+            elif c.get("loan_check") != "CLEAR":
+                c["band"], c["group_label"] = 1.3, BANDS[1.3]
+            else:
+                c["group_label"] = BANDS[1]
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
