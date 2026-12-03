@@ -33,7 +33,7 @@ Key formats: a project key is `site_code|builder` (both trimmed). Builder names 
 
 ## Step 1. Qualifying projects (which projects count at all)
 
-Take every `projects.csv` row whose `metro` is in `rules.json` `market_order`. A row **qualifies** unless one of these drops it, checked in this order:
+Take every `projects.csv` row whose `metro` is in `rules.json` `market_order`. Work out each row's tier (below) first, because drop 3 is skipped for tier 4b rows. A row **qualifies** unless one of these drops it, checked in this order:
 
 | Order | Drop when | Why |
 |---|---|---|
@@ -41,13 +41,13 @@ Take every `projects.csv` row whose `metro` is in `rules.json` `market_order`. A
 | 2 | Its builder has a non-blank `excluded` on `builders.csv` | Keenan excluded it on purpose (balance-sheet, build-to-rent). |
 | 3 | `lots` (commas stripped) is blank or under `lot_band.min` (5); no upper limit | Buy box: "drop the project size to a min of 5 homes"; "larger than 75 lots is still in our scope" (Ryan, 2026-11-30). Exception: the land row in tier 4b below skips this check. |
 | 4 | Type and stage match no tier (below) | Only these stages can need a loan now or soon. |
-| 5 | Building homes and `homes_permitted / lots >= 0.5` | Once most homes are permitted, the construction capital is already in place. |
+| 5 | Building homes and `homes_permitted / lots >= 0.5` (a blank `homes_permitted` or `homes_sold` counts as 0, here and in Step 2) | Once most homes are permitted, the construction capital is already in place. |
 
 Tiers that qualify (exact `type` / `stage` strings):
 - **Tier 1:** `Project (subdivided)` + `Lots planned or platted, no homes started`.
 - **Tier 3:** `Project (plan filed)` + `Lots planned or platted, no homes started`.
 - **Tier 4a:** `Project (subdivided)` or `Project (plan filed)` + `Building homes`, with homes_permitted / lots under 0.5. Check the drop in row 5 first.
-- **Tier 4b:** `Builder land (not subdivided)` whose `tract_of_site` equals the `site_code` of a "buy-box site". A buy-box site is an in-market row with 5+ lots, type subdivided or plan filed, stage `Lots planned or platted, no homes started`, and a builder that is not excluded.
+- **Tier 4b:** `Builder land (not subdivided)` whose `tract_of_site` equals the `site_code` of a "buy-box site". A buy-box site is an in-market row with 5+ lots, type subdivided or plan filed, stage `Lots planned or platted, no homes started`, and a builder that is not excluded. The site may belong to any builder, and it counts even if drop 1 removes it.
 
 **Check:** 534 qualifying projects.
 
@@ -58,12 +58,14 @@ Avenue One's call is timed from the project's **latest dated step**: plan in rev
 | Project | Step | Its date (only this column) |
 |---|---|---|
 | `stage` = `Building homes` | Building | `entered_stage_on`, the first permit or sale |
-| type `Project (plan filed)`, `note` contains `lead stage: Plans in review` | Plan in review | `entered_stage_on` (the filing) |
-| type plan filed, `note` lead stage = `Plan approved` | Plan approved | `entered_stage_on` (on new leads, the approval date) |
+| type `Project (plan filed)`, lead stage = `Plans in review` | Plan in review | `entered_stage_on` (the filing) |
+| type plan filed, lead stage = `Plan approved` | Plan approved | `entered_stage_on` (on new leads, the approval date) |
 | type plan filed, any other lead stage (e.g. `Site work permitted`, `Bonding / platting lots`) or none | Plat in review if `plat_review_on` is dated, else **Plan approved with no date** | `plat_review_on` |
 | any other type (subdivided, builder land) | Platted if `plat_recorded_on` is dated, else Plat in review if `plat_review_on` is dated, else **Platted with no date** | `plat_recorded_on`, else `plat_review_on` |
 
-The lead stage is the text after `lead stage:` in `note`, up to the next `;`.
+The lead stage is the text after `lead stage:` in `note`, up to the next `;`, trimmed, compared exactly. No `lead stage:` in `note` means no lead stage.
+
+A plan-filed row whose lead stage is anything else (`Site work permitted`, `Bonding / platting lots`, none) and has no dated `plat_review_on` is **Plan approved with no date**, whatever the lead stage says.
 
 **Plat date rule:** a platted project's date is `plat_recorded_on` only, never `entered_stage_on` and never `first_lot_deed_on`. A lot deed is a sale, not the plat (Ryan, 2026-11-29 and 2026-11-30).
 
@@ -77,7 +79,7 @@ Dates accept `YYYY-MM-DD`, `MM/DD/YYYY`, `MM/DD/YY`, `YYYY-MM-DD HH:MM:SS`, `DD-
 - Plat review to plat recorded: **24 days**, the median on Keenan's sheet.
 
 ### Window group per project (1 to 5), with a tie-break key
-Let `d` be the step's date and `age = today − d` in days.
+Let `d` be the step's date and `age = today − d` in days. A date after today gives a negative age; apply the rules as written (it lands in group 4). The reason texts below are for reading only and are not in the output.
 
 **Platted project with date `d`, or plat in review with date `rv`** (for plat in review, use `d = rv + 24`, an estimated record date):
 - opens = d + 30, closes = d + 120.
@@ -113,23 +115,27 @@ Why "no date" is its own outcome: "no date means no window"; it is never guessed
 
 A builder with several qualifying projects is shown by one: its lead project.
 - Pick the project with the smallest tuple `(in_window ? 0 : 1, group, key)`, where in_window means group 1, 2 or 4.
-- If the builder is in `rough-slots.csv`, put `0` in front of that tuple for the project named there (matched on project name) and `2` in front for its other projects. The board then shows the same project as the rep's call sheet (Ryan, 2026-12-02: the board and call sheets "always need to be aligned").
-- Ties: highest recency first, then most lots, then project name. Recency = max(0, 730 − days since `entered_stage_on`) (`rules.json` `priority_score.recency_zero_days`); a blank `entered_stage_on` scores 0. This is the only place `entered_stage_on` is read for a platted project: it breaks ties and never sets a step date.
+- If the builder is in `rough-slots.csv`, put `0` in front of that tuple for the project named there (exact trimmed match on `project`) and `2` in front for its other projects. The board then shows the same project as the rep's call sheet (Ryan, 2026-12-02: the board and call sheets "always need to be aligned").
+- Ties: highest recency first, then most lots, then project name A to Z. Recency = max(0, 730 − days since `entered_stage_on`) (`rules.json` `priority_score.recency_zero_days`); a blank `entered_stage_on` scores 0. This is the only place `entered_stage_on` is read for a platted project: it breaks ties and never sets a step date.
 
 ## Step 4. The group (checked in this order; the first match wins)
 
 | Order | Group (exact label) | Test | Why |
 |---|---|---|---|
-| A | **Not a builder, or not yet mapped to one** | Lead-project builders only (not the Step 5 rows). In order: (1) `parent-builder-map.csv` has the name with class `builder` and confidence high or medium → **stop, not this group**. (2) Class `developer`, `land_banker` or `other` → this group. (3) The name is in `not-a-builder.csv` → this group. (4) The name matches `\b(llc\|l\.l\.c\|lp\|l\.p\|llp\|ltd\|lllp)\b` (case-insensitive), does NOT match `home\|builder\|build\|construct\|communit\|residential\|custom\|develop\|design\|propert\|realty\|craft\|contract` (case-insensitive), and has no row in `hubspot-companies.csv` → this group. | "When not a clear Builder Name, and if it has an LLC, likely that it's an SPV for a land banking partnership. Filter these out unless we can map them to a builder" (Ryan, 2026-12-01). Nonprofits and land developers are not borrowers for this product. |
+| A | **Not a builder, or not yet mapped to one** | Lead-project builders only (not the Step 5 rows), including new-lead builders. Match the trimmed name to `entity_on_sheet`. Any other parent-map row (e.g. class `builder` with confidence low, or class `not_found`) goes on to test (3). In order: (1) `parent-builder-map.csv` has the name with class `builder` and confidence high or medium → **stop, not this group**. (2) Class `developer`, `land_banker` or `other` → this group. (3) The name is in `not-a-builder.csv` → this group. (4) The name matches the entity pattern, does NOT match the builder-word pattern (both below the table), and has no row in `hubspot-companies.csv` → this group. | "When not a clear Builder Name, and if it has an LLC, likely that it's an SPV for a land banking partnership. Filter these out unless we can map them to a builder" (Ryan, 2026-12-01). Nonprofits and land developers are not borrowers for this product. |
 | B | **Active Projects in Construction** | Lead project in window group 3 | Building lot by lot. Calling needs more certainty that no loan is in place (Ryan, 2026-12-03). |
 | C | **Probably too late** | Group 5 and the reason does not start with "no date" (stale plat, plan over 12 months, over half the homes started) | Ryan, 2026-11-30: "Projects that are clearly past the window, deprioritize ... do not remove." |
 | D | **No date on record** | Group 5 with reason "no date on record" | No date, no window. Keenan was asked for the four dates on 2026-12-02. |
 | E | Priority (split in Step 6) | Group 1, 2 or 4 | Timely: "we are only prioritizing prospects who are timely" (Ryan, 2026-11-30). |
 
+Test A (4) patterns, case-insensitive, on the trimmed name (`|` is alternation):
+- Entity: `\b(llc|l\.l\.c|lp|l\.p|llp|ltd|lllp)\b`
+- Builder words: `home|builder|build|construct|communit|residential|custom|develop|design|propert|realty|craft|contract`
+
 ## Step 5. Builders with no qualifying project
 
-Every `builders.csv` builder with a blank `excluded` that has no qualifying project still gets a row. Ryan, 2026-11-30: "Include those in the allocation but flag them."
-- If the builder has at least one row in `undated-builders.csv` whose project (site_code + builder) has no `plat_review_on` in `projects.csv`:
+Every `builders.csv` builder with a blank `excluded` that has no qualifying project still gets a row. A builder with a qualifying project never gets a Step 5 row, even if it is in `undated-builders.csv`. Ryan, 2026-11-30: "Include those in the allocation but flag them."
+- If the builder has at least one row in `undated-builders.csv` whose key (`site_code|builder`) has no `projects.csv` row with a dated `plat_review_on` (a key missing from `projects.csv` counts as no date):
   - group **No date on record**; stage name `No date`.
 - Otherwise:
   - group **Dated, but no live project of 5+ lots in scope**; stage name `Out of scope`.
@@ -142,7 +148,7 @@ Every `builders.csv` builder with a blank `excluded` that has no qualifying proj
 
 ## Step 6. Priority split by loan check (group E only)
 1. The lead project's key has `decision` = `drop` in `loan-decisions.csv` → **Priority LOAN IN PLACE**.
-   - Loan check = the lender with the most loans in `mortgage_detail`. Loans are split on `||`; the lender is the 2nd `;` field with any `( … )` removed; ties go to the first seen. Add ` +N` when N other lenders are listed. With no lender, write `lender not on record`.
+   - Loan check = the lender with the most loans in `mortgage_detail`. Loans are split on `||`; the lender is the 2nd `;` field with any `( … )` removed, trimmed and with runs of spaces collapsed, compared case-sensitively; ties go to the first seen. Add ` +N` when N other lenders are listed. With no lender, write `lender not on record`.
    - Why: the rep sees who already lends (Ryan, 2026-12-03: "show the Lender").
 2. Else map the builder's `loan_screened`:
    - yes → `CLEAR`; unsure → `UNSURE`; no data → `NO DATA`; no entity → `NO ENTITY`.
@@ -159,9 +165,9 @@ What the loan checks mean:
 
 ## Step 7. Stage name and months (every lead-project row)
 - Stage name = the step from Step 2: `Plan in review`, `Plan approved`, `Plat in review`, `Platted` or `Building`. A step with no date keeps its name.
-- Months = whole months since the step's date, **rounded up**: `ceil(days × 12 / 365)`, with days = max(0, today − date), and 0 when days = 0. Blank when there is no date.
+- Months = whole months since the step's date, **rounded up**: `ceil(days × 12 / 365)`, in integer arithmetic (`(days × 12 + 364) // 365`), with days = max(0, today − date), and 0 when days = 0. Blank when there is no date.
   - Plat in review uses the **review** date for months, not the estimated record date.
-- Lots = the lead project's `lots` as a whole number.
+- Lots = the lead project's `lots` as a whole number (commas stripped); blank if `lots` is blank.
 
 ## Output contract
 Write `rebuilt-board.csv` with one row per builder and these columns, in this order:
@@ -177,3 +183,7 @@ Check: 1,395 rows (1,386 from `builders.csv`, 9 new-lead builders).
 Build as written, and list these as concerns, not changes:
 - `undated-builders.csv` is a frozen list from 2026-12-02, not recomputed from today's sheet.
 - Loan check is per builder, but LOAN IN PLACE is per lead project.
+- LOAN IN PLACE is empty today: all 13 `drop` keys are leads in groups B, C or D, or non-lead projects. Either expected, or the decisions were keyed to an earlier lead choice.
+- A rough slot outranks timing: Northway Homes is pinned to a no-date project and shows "No date on record", though it has a Building lot-by-lot project.
+- Test A (4) sends confirmed owner-builder new leads SSC LLC and Deep Roots Group LLC to "Not a builder".
+- Tier 4b and drop 2 never fire on today's inputs, so neither is tested by the 1,395-row check.
