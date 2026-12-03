@@ -3,7 +3,7 @@
 Written for an LLM that will rebuild this logic as a database. Read all of it before building.
 
 ## Bottom line
-- One row per builder on Keenan's sheet: 1,493 builders minus the ones Keenan excluded.
+- One row per builder: every `builders.csv` builder with a blank `excluded`, plus every builder that has a qualifying project but no `builders.csv` row (new leads; their site codes start with `NL-`). **Check: 1,395 rows.**
 - Each row gets exactly one **group**, a **lead project**, a **stage name**, **months since the latest dated step**, and, for the three Priority groups, a **loan check**.
 - The groups decide who a sales rep calls. Avenue One lends to builders at the moment they need capital, so the board ranks builders by **timing on the public record**, never by relationship or size.
 
@@ -114,7 +114,7 @@ Why "no date" is its own outcome: "no date means no window"; it is never guessed
 A builder with several qualifying projects is shown by one: its lead project.
 - Pick the project with the smallest tuple `(in_window ? 0 : 1, group, key)`, where in_window means group 1, 2 or 4.
 - If the builder is in `rough-slots.csv`, put `0` in front of that tuple for the project named there (matched on project name) and `2` in front for its other projects. The board then shows the same project as the rep's call sheet (Ryan, 2026-12-02: the board and call sheets "always need to be aligned").
-- Ties: newest step date first, then most lots, then project name.
+- Ties: highest recency first, then most lots, then project name. Recency = max(0, 730 − days since `entered_stage_on`) (`rules.json` `priority_score.recency_zero_days`); a blank `entered_stage_on` scores 0. This is the only place `entered_stage_on` is read for a platted project: it breaks ties and never sets a step date.
 
 ## Step 4. The group (checked in this order; the first match wins)
 
@@ -134,7 +134,10 @@ Every `builders.csv` builder with a blank `excluded` that has no qualifying proj
 - Otherwise:
   - group **Dated, but no live project of 5+ lots in scope**; stage name `Out of scope`.
   - Why: these builders have dated projects, but every project is old, sold out, built out or under 5 lots. "No date" would be untrue for them (2026-12-02).
-- For both: lead project blank, months blank, lots = `lots_all` as a whole number.
+- For both: months blank; lots = `lots_all` as a whole number; lead project = the first of these that matches, read from `builders.csv`:
+  1. `projects_2_4`, `projects_5_9`, `projects_10_75`, `projects_76_plus` and `projects_no_lot_count` are all 0 → `no project of 2 or more lots on the sheet`
+  2. `projects_lots_planned_platted` and `projects_building` are both 0 → `no live project (sold out, built out or stalled)`
+  3. Otherwise → `no live project of 5 or more lots`
 - Step 4 row A does not apply to these rows.
 
 ## Step 6. Priority split by loan check (group E only)
@@ -165,11 +168,12 @@ Write `rebuilt-board.csv` with one row per builder and these columns, in this or
 
 `builder, group, lead_project, lots, stage_name, months, loan_check`
 
+Check: 1,395 rows (1,386 from `builders.csv`, 9 new-lead builders).
+
 - `group` is one of the eight exact labels above.
-- `loan_check` is filled only for the three Priority groups.
+- `loan_check` is filled on every row. Priority LOAN IN PLACE rows show the lender (Step 6, item 1). Every other row, including Step 5 rows, shows the builder's `loan_screened` mapped as in Step 6, item 2, and is blank when the builder is not in `loan-screen.csv`. A `drop` decision changes only group E rows.
 
 ## Known open questions
 Build as written, and list these as concerns, not changes:
 - `undated-builders.csv` is a frozen list from 2026-12-02, not recomputed from today's sheet.
 - Loan check is per builder, but LOAN IN PLACE is per lead project.
-- The Step 3 tie-break is approximate.
