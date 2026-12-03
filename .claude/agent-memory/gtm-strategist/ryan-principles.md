@@ -1432,3 +1432,7 @@ Built: rules/prioritization.json loan_screen.refresh (new Priority project scree
 ## 2026-12-03 — Sangster deed; one app
 Ryan: "yes, unlock the Sangster deed - add a link to the allocation artifact taking me to the Call Sheets at the very top. Combine the Call Sheet and the Rough Allocation under one artifact as if this was a SAAS application and I can toggle between different modules"
 Unlock refused by Elementix: "Document unlocks are turned off for your organization. You can turn them on in Settings → Document Unlocks." The free record added: Builders Capital, business purpose, $1.7M, 409 Church St N only, open, matures 2056; Sangster stays unsure. Built scripts/make_app.py: the board URL now holds the app (Allocation | Call Sheets).
+
+## 2026-12-03 — App polish; old links
+Ryan: "yes, point the old link to the app. Clean up the top section of this so that this appears to be a formal application that an expert product design would prouct launch, ready for consumer intuitive usage. Focus on workflow and seamless visual formatting"
+Built: one brand nav (logo, Sourcing, module tabs, data date), one header per module (title and status left, controls right; allocation instructions under "How it works"). Old call sheet links now point to the app.

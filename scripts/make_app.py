@@ -11,7 +11,7 @@ styles are scoped to the module's container; the script runs with a `document` t
 hears keys only while its module is open, so the two pages' ids (#file, #list) and names (draw, bar) cannot collide.
 #allocation and #call-sheets open a module directly. Stdlib only.
 """
-import argparse, os, re, sys
+import argparse, datetime as _dt, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = [("allocation", "Allocation", os.path.join("launch", "allocation.html")),
@@ -64,17 +64,20 @@ def scope_css(css, scope):
 
 
 SHELL_CSS = """
-:root{color-scheme:light dark;--app-bg:light-dark(#ffffff,#0f1115);--app-ink:light-dark(#14161b,#eef0f4);--app-mut:light-dark(#5b6170,#a5abb8);--app-line:light-dark(#e3e6ec,#2a2e37);--app-acc:light-dark(#1f5eff,#7ea2ff);--app-tab:light-dark(#f3f5f8,#191c22)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-body{background:var(--app-bg);color:var(--app-ink);margin:0}
-.appbar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(2vw,16px,env(safe-area-inset-right,0px)) 10px max(2vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--app-line);background:var(--app-bg);font:600 15px/1.2 Inter,system-ui,sans-serif}
-.appbar .brand{font:700 16px "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;color:var(--app-ink);white-space:nowrap}
-.appbar nav{display:flex;gap:4px;background:var(--app-tab);border:1px solid var(--app-line);border-radius:10px;padding:3px}
-.appbar nav a{color:var(--app-mut);text-decoration:none;padding:7px 14px;border-radius:7px;min-height:36px;display:flex;align-items:center}
-.appbar nav a[aria-current=page]{background:var(--app-bg);color:var(--app-ink);box-shadow:0 0 0 1px var(--app-line)}
-.appbar nav a:hover{color:var(--app-ink)}.appbar nav a:focus-visible{outline:2px solid var(--app-acc);outline-offset:1px}
-.appbar .run{margin-left:auto;font-weight:500;font-size:13px;color:var(--app-mut);white-space:nowrap}
-@media(max-width:600px){.appbar .run{display:none}}
+:root{color-scheme:light;--app-bar:#0073E6;--app-bar-2:#0062C4;--app-on:#ffffff;--app-bg:#F3F4F6}
+body{background:var(--app-bg);margin:0}
+.appbar{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;min-height:56px;background:var(--app-bar);color:var(--app-on);
+ padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font:500 14px/1.2 Inter,system-ui,sans-serif}
+.appbar .logo{height:22px;width:auto;display:block}
+.appbar .brand{font:700 16px "Space Grotesk",Inter,sans-serif}
+.appbar .prod{font:600 15px "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;padding-left:16px;border-left:1px solid rgba(255,255,255,.4)}
+.appbar nav{display:flex;align-self:stretch;gap:4px;margin-left:12px}
+.appbar nav a{display:flex;align-items:center;padding:0 14px;color:rgba(255,255,255,.78);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.appbar nav a:hover{color:#fff;background:var(--app-bar-2)}
+.appbar nav a[aria-current=page]{color:#fff;border-bottom-color:#fff}
+.appbar nav a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.appbar .run{margin-left:auto;font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap}
+@media(max-width:700px){.appbar{gap:0 14px;padding-top:10px}.appbar .run{display:none}.appbar .prod{padding-left:12px}.appbar nav{margin-left:0;width:100%;min-height:44px}.appbar nav a{flex:1;justify-content:center}}
 """
 
 SHELL_JS = """
@@ -94,17 +97,85 @@ addEventListener("hashchange",()=>show(location.hash.slice(1)));
 """
 
 
+LOGO = re.compile(r'<img src="(data:image/[^"]+)" alt="Avenue One">')
+
+
+def restyle(mid, body):
+    """The module's own top becomes one header: title and status left, controls right (Ryan, 2026-12-03: "appears to
+    be a formal application ... Focus on workflow and seamless visual formatting"). Ids and classes the module's script
+    uses are kept, so its logic is untouched."""
+    if mid == "call-sheets":
+        m = re.search(r'<div class="a1bar">(.*?<div class="fresh">.*?</div>)</div>\s*<div class="top">(.*?)</div>\s*(?=<div class="ws">)', body, re.S)
+        if m:
+            ctl = re.sub(r'<img [^>]*>|<span class="ttl">[^<]*</span>', "", m.group(1))
+            head = (f'<header class="mhead"><div class="mh-l">{m.group(2)}</div><div class="mh-r">{ctl}</div></header>')
+            body = body[:m.start()] + head + body[m.end():]
+    if mid == "allocation":
+        m = re.search(r'<div class="top"><h1>(.*?)</h1><p>(.*?)</p></div>\s*<div class="bar" id="bar"></div>', body, re.S)
+        if m:
+            day = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d{4}-\d{2}-\d{2})", m.group(1))
+            hs = re.search(r"<b>(HubSpot as of [^<]*?)\.?</b>\s*", m.group(2))
+            help_ = re.sub(r"<b>HubSpot as of [^<]*</b>\s*", "", m.group(2))
+            nice = (_dt.date.fromisoformat(day.group(2)).strftime("%A, %b %-d") if day else "")
+            sub = " · ".join(x for x in (nice, (hs.group(1) if hs else "")) if x)
+            head = (f'<header class="mhead"><div class="mh-l"><h1>Rough allocation</h1><p class="mh-sub">{sub}</p></div>'
+                    f'<div class="mh-r"><div class="bar" id="bar"></div></div>'
+                    f'<details class="mh-help"><summary>How it works</summary><p>{help_}</p></details></header>')
+            body = body[:m.start()] + head + body[m.end():]
+    return body
+
+
+MODULE_CSS = """
+#m-{m}{padding-top:0!important}
+#m-{m} .mhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;background:var(--panel);border-bottom:1px solid var(--line);
+ margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 16px calc(-1*max(16px,env(safe-area-inset-left,0px)));
+ padding:16px max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px))}
+#m-{m} .mh-l{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 320px}
+#m-{m} .mh-l h1{font:600 22px/1.2 var(--f-head);letter-spacing:-.01em;color:var(--fg);margin:0}
+#m-{m} .mh-l p{margin:0;color:var(--muted);font-size:13.5px}
+#m-{m} .mh-r{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-left:auto}
+#m-{m} .mh-help{flex:1 0 100%;font-size:13.5px;color:var(--muted)}
+#m-{m} .mh-help summary{cursor:pointer;font-weight:600;color:var(--accent);width:max-content;list-style:none}
+#m-{m} .mh-help summary::-webkit-details-marker{display:none}
+#m-{m} .mh-help summary::before{content:"ⓘ ";font-weight:400}
+#m-{m} .mh-help p{margin:6px 0 0;max-width:110ch}
+"""
+
+CS_CSS = """
+#m-call-sheets .mh-r .sw{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px;gap:2px}
+#m-call-sheets .mh-r .swb{color:var(--muted);border:0!important;border-radius:6px;padding:6px 14px;font:600 13px var(--f-body)}
+#m-call-sheets .mh-r .swb[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,19,23,.08)}
+#m-call-sheets .mh-r .swb:focus-visible,#m-call-sheets .mh-r .rfb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#m-call-sheets .mh-r .fresh{margin:0;width:auto;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+#m-call-sheets .mh-r .rfb{color:var(--accent);border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 12px}
+#m-call-sheets #viewing{order:3}
+"""
+
+AL_CSS = """
+#m-allocation .mh-r .bar{border:0;background:none;padding:0;margin:0;gap:8px}
+#m-allocation .mh-r .tally{font:600 13px var(--f-body);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+#m-allocation .mh-r .tally small{color:var(--muted)}
+#m-allocation .mh-r .btn{font-size:13px;padding:6px 12px}
+#m-allocation #reset{display:none}
+"""
+
+
 def build(date):
     run = os.path.join(ROOT, "runs", date)
     links, css, mods, js = [], [SHELL_CSS], [], []
     for mid, label, rel in MODULES:
         s = open(os.path.join(run, rel), encoding="utf-8").read()
         st, sc, ln, body = split_page(s)
+        lg = LOGO.search(body)
+        if lg and not globals().get("_LOGO"):
+            globals()["_LOGO"] = lg.group(1)
+        body = restyle(mid, body)
         for l in ln:
             if l not in links:
                 links.append(l)
         scope = f"#m-{mid}"
         css.append(f"{scope}{{min-height:60vh}}" + "".join(scope_css(x, scope) for x in st))
+        css.append(MODULE_CSS.replace("{m}", mid) + (CS_CSS if mid == "call-sheets" else AL_CSS))
         mods.append(f'<section id="m-{mid}" class="module" aria-label="{label}" hidden>{body}</section>')
         js.append("(function(document){\n" + "\n".join(sc) + f'\n}})(mkDoc("{mid}"));')
     ids = [m[0] for m in MODULES]
@@ -113,8 +184,9 @@ def build(date):
             'show(h||s||"allocation")}')
     page = ("<title>Avenue One Sourcing</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"
-            f'<header class="appbar"><span class="brand">Avenue One · Sourcing</span><nav aria-label="Modules">{nav}</nav>'
-            f'<span class="run">Run {date}</span></header>\n' + "\n".join(mods) +
+            f'<header class="appbar">' + (f'<img class="logo" src="{globals()["_LOGO"]}" alt="Avenue One">' if globals().get("_LOGO") else '<span class="brand">Avenue One</span>') +
+            f'<span class="prod">Sourcing</span><nav aria-label="Modules">{nav}</nav>'
+            f'<span class="run">Data as of {_dt.date.fromisoformat(date).strftime("%a, %b %-d, %Y")}</span></header>\n' + "\n".join(mods) +
             "\n<script>\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(run, "launch", "app.html")
     open(out, "w", encoding="utf-8").write(page)

@@ -71,7 +71,9 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    `python3 -I scripts/make_app.py --date <today>` writes `runs/<today>/launch/app.html`, both modules under one top bar.
    Publish it to the board's URL (https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz), omitting `capabilities` so the
    stored set (db for picks, user, HubSpot search_crm_objects for live call dates) carries forward. The two pages stay
-   the one home for their own logic; never edit app.html by hand.
+   the one home for their own logic; never edit app.html by hand. The old call sheet links (https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi and
+   Ben's https://claude.ai/artifact/4Rvzwa6wTPMvf29goBZKDb) are pointer pages to the app's #call-sheets since 2026-12-03
+   (Ryan: "yes, point the old link to the app"): never publish a call sheet to them again.
 1a3. **Fridays: the flow table (PLAN.md section 4; Ryan, 2026-12-03: "yes, build it for tomorrow").** After the Scoreboard
    and 1b, `python3 -I scripts/flow_table.py --date <today>` writes `runs/<today>/flow-table.md` and `.json`: the count
    at each stage from Keenan's sheet to a Deal, against the last table, and the narrowest stage. Put the table and its
