@@ -693,7 +693,7 @@ return idx.sort((a,b)=>{const ba=BO[D[a].band],bb=BO[D[b].band];if(ba!==bb)retur
 const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}" aria-pressed="${S.k===k}" title="${k==="rank"?"Back to rank order":"Sort by "+l.toLowerCase()+(S.k===k?"; click again to reverse":"")}">${l}${S.k===k&&k!=="rank"?(S.d>0?" ↑":" ↓"):""}</button>`;
 function list(){let h="",b=0;order().forEach(i=>{const r=D[i];if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span class="lc${r.loan_check==="CLEAR"?" ok":""}" title="Loan check: CLEAR = screened, no construction loan on record covering the project">${e(r.loan_check||"")}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span class="lc${r.loan_check==="CLEAR"?" ok":""}" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${e(r.loan_check||"")}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
 document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
@@ -1106,11 +1106,20 @@ def main():
         # LOAN IN PLACE: the loan screen found an open construction loan on the card's own project (decisions-loan.csv
         # decision "drop", or the Call List's recorded_loan drop). UNCLEAR: anything but CLEAR (UNSURE, NO DATA,
         # NO ENTITY, NOT RUN).
-        _drop = set()
+        _drop, _LENDER = set(), {}
         _dlp = os.path.join(ROOT, "runs", RUN, "decisions-loan.csv")
         for _r in (_c.DictReader(open(_dlp, encoding="utf-8")) if os.path.exists(_dlp) else []):
             if (_r.get("decision") or "").strip() == "drop":
                 _drop.add(_r["key"].strip())
+                # Ryan, 2026-12-03: "show the Lender where it currently says "IN PLACE"": the lenders on the recorded
+                # loans, most loans first (decisions-loan.csv mortgage_detail: "date; lender; amount; county; address" || ...)
+                _cnt = {}
+                for _m in (_r.get("mortgage_detail") or "").split("||"):
+                    _f = [x.strip() for x in _m.split(";")]
+                    if len(_f) > 1 and _f[1]:
+                        _l = re.sub(r"\s*\(.*?\)", "", _f[1]).strip() or _f[1]
+                        _cnt[_l] = _cnt.get(_l, 0) + 1
+                _LENDER[_r["key"].strip()] = [l for l, _n in sorted(_cnt.items(), key=lambda kv: -kv[1])]
         _cdp = os.path.join(ROOT, "runs", RUN, "candidates.csv")
         for _r in (_c.DictReader(open(_cdp, encoding="utf-8")) if os.path.exists(_cdp) else []):
             if (_r.get("drop_reason") or "").strip() == "recorded_loan":
@@ -1120,7 +1129,10 @@ def main():
             if c.get("band") != 1:
                 continue
             if (c.get("key") or "").strip() in _drop:
-                c["band"], c["group_label"], c["loan_check"] = 1.6, BANDS[1.6], "IN PLACE"
+                _ls = _LENDER.get((c.get("key") or "").strip()) or []
+                c["band"], c["group_label"] = 1.6, BANDS[1.6]
+                c["loan_check"] = (_ls[0] + (f" +{len(_ls) - 1}" if len(_ls) > 1 else "")) if _ls else "lender not on record"
+                c["lenders"] = _ls
             elif c.get("loan_check") != "CLEAR":
                 c["band"], c["group_label"] = 1.3, BANDS[1.3]
             else:

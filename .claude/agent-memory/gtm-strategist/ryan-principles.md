@@ -1408,3 +1408,8 @@ Became: the panel review is in `runs/2026-12-03/panel-building-loans.md`; all si
 ## 2026-12-03 · "In the window" becomes three Priority groups by loan check
 Said: "change "In the Window" to "Priority Projects" / only show those with a clear loan check / add another group called "Priority UNCLEAR LOAN" / add another group called "Priority LOAN IN PLACE""
 Became: on the board, builders with a project in its call window split three ways: Priority Projects (loan check CLEAR, 10), Priority UNCLEAR LOAN (UNSURE, NO DATA, NO ENTITY or not run, 15), Priority LOAN IN PLACE (the loan screen found an open loan on the card's own project, 1: Caruso Homes, 8 lot loans from George Mason Mortgage / United Bank on Copia Pines' 36 lots). All three start open. Thread's note: Caruso's loans cover 8 of 36 lots, under the 75% rule that drops a row from the Call List; it is shown as LOAN IN PLACE because the screen found loans on this project, per Ryan's 2026-12-03 rule that a project already building needs more certainty.
+
+## 2026-12-03 · Loan in place shows the lender; Caruso stays
+Said: "keep banner, and show the Lender where it currently says "IN PLACE" in all instances for that group.  what does UNSURE vs. NO ENTITY mean?"
+Prompted by: the question whether to pass Caruso Homes (in Mike's Rough; 8 recorded lot loans on Copia Pines).
+Became: in the Priority LOAN IN PLACE group the loan check cell names the lender with the most recorded loans on the project (others counted as "+N"; all listed on hover); Caruso shows George Mason Mortgage. Thread's reading: "keep banner" keeps the LOAN IN PLACE group and leaves Caruso in Mike's Rough (no pass).
