@@ -650,7 +650,10 @@ h1,.file h2{color:var(--ink)}
 .hl.hl4{height:auto!important;display:block!important;font-weight:600}.hl4 .hlbig{font-size:22px;line-height:1.25;margin-bottom:4px;text-transform:none}
 /* loan check panel, bottom right (Ryan, 2026-12-03) */
 .rcol{position:sticky;top:8px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 16px);min-width:0}
-.rcol>.file{position:static;max-height:none;overflow-y:auto;min-height:0}.rcol>#file{flex:1 1 60%}.rcol>.loanp{flex:0 1 40%}
+.rcol{gap:0}.rcol>.file{position:static;max-height:none;overflow-y:auto;min-height:60px}.rcol>#file{flex:0 0 var(--top,60%)}.rcol>.loanp{flex:1 1 0}
+.split{flex:0 0 12px;cursor:row-resize;position:relative;touch-action:none}.split::after{content:"";position:absolute;left:50%;top:4px;width:48px;height:4px;margin-left:-24px;border-radius:2px;background:var(--line)}
+.split:hover::after,.split:focus-visible::after,.split.drag::after{background:var(--accent)}.split:focus-visible{outline:none}
+@media (max-width:760px){.split{display:none}.rcol>#file{flex:none}}
 @media (max-width:760px){.rcol{position:static;height:auto}.rcol>.file{overflow:visible}}
 .loanp h3{margin:0 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .loanp .lbig{font-size:18px;font-weight:700;margin-bottom:4px}.loanp .lbig.ok{color:var(--accent)}
@@ -661,7 +664,7 @@ h1,.file h2{color:var(--ink)}
 </style>
 <div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
-<div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><div class="rcol"><article class="file" id="file" aria-live="polite"></article><aside class="file loanp" id="loan" aria-label="Loan check" aria-live="polite"></aside></div></div>
+<div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><div class="rcol"><article class="file" id="file" aria-live="polite"></article><div class="split" id="split" role="separator" aria-orientation="horizontal" aria-label="Drag to resize the two panels" tabindex="0"></div><aside class="file loanp" id="loan" aria-label="Loan check" aria-live="polite"></aside></div></div>
 <section style="margin-top:14px"><div class="acts"><button class="btn ghost" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
 <p><small>Each pick saves the moment you make it, for everyone. Picks reach the call sheets when Ryan tells Claude to load them; the load is recorded in each rep's Rough.</small></p></section>
 <script>
@@ -734,9 +737,19 @@ const nr=v=>/^not on record$/.test(v)?`<span class="nr">not on record</span>`:e(
 const ln=L.loans.length?`<h3 style="margin-top:10px">Loans found (${L.loans.length})</h3><table>${L.loans.map(x=>`<tr><td>${e(x[0]||"")}${x[2]?" · "+e(x[2]):""}</td><td>${e(x[1]||"")}${x.length>3?"<br><small>"+e(x.slice(3).join(" · "))+"</small>":""}</td></tr>`).join("")}</table>`:"";
 el.innerHTML=`<h3>Loan check</h3><div class="lbig${L.label==="CLEAR"?" ok":""}">${e(L.label)}</div>
 <small>${e(L.project)}${L.other?" · checked on this project, not the one shown above":""}${L.decision?" · screen: "+e(L.decision):""}</small>
-<p class="lsum"><b>Why:</b> ${e(L.summary||"not on record")}</p>${L.settle?`<p class="lset"><b>What would make it clear:</b> ${e(L.settle)}</p>`:""}
+${L.found?`<p class="lsum"><b>${e(L.found)}</b><br>${e(L.meaning||"")}</p>`:`<p class="lsum">${e(L.summary||"not on record")}</p>`}${L.settle?`<p class="lset"><b>What would make it clear:</b> ${e(L.settle)}</p>`:""}
 ${L.checks.length?`<table>${L.checks.map(c=>`<tr><td>${e(c[0])}</td><td>${nr(c[1])}</td></tr>`).join("")}</table>`:""}${ln}
 ${L.source?`<p><small>Source: ${e(L.source)}</small></p>`:""}`}
+/* Ryan, 2026-12-03: drag the line between the two right panels; both always fit inside the window */
+(()=>{const sp=document.getElementById("split"),rc=sp&&sp.parentElement;if(!sp)return;
+const set=f=>{f=Math.min(.85,Math.max(.15,f));rc.style.setProperty("--top",(f*100).toFixed(1)+"%");try{localStorage.setItem("split",f)}catch(_){}};
+try{const f=+localStorage.getItem("split");if(f)set(f)}catch(_){}
+const fit=()=>{if(innerWidth<=760){rc.style.height="";return}const t=Math.max(8,rc.getBoundingClientRect().top);rc.style.height=Math.max(240,innerHeight-t-8)+"px"};
+addEventListener("scroll",fit,{passive:true});addEventListener("resize",fit);setTimeout(fit,0);
+let on=false;const mv=ev=>{if(!on)return;const r=rc.getBoundingClientRect();set((ev.clientY-r.top)/r.height)};
+sp.addEventListener("pointerdown",ev=>{on=true;sp.classList.add("drag");sp.setPointerCapture(ev.pointerId);ev.preventDefault()});
+sp.addEventListener("pointermove",mv);sp.addEventListener("pointerup",()=>{on=false;sp.classList.remove("drag")});
+sp.addEventListener("keydown",ev=>{if(ev.key!=="ArrowUp"&&ev.key!=="ArrowDown")return;const cur_=parseFloat(getComputedStyle(rc).getPropertyValue("--top"))/100||.6;set(cur_+(ev.key==="ArrowUp"?-.05:.05));ev.preventDefault();ev.stopPropagation()})})();
 function draw(){open[D[cur].band]=true;bar();list();file();bul();loan();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
@@ -1164,6 +1177,10 @@ def main():
         # List project the builder's loan check was run on (decisions-loan.csv, Elementix).
         _DL = {(_r.get("key") or "").strip(): _r for _r in (_c.DictReader(open(_dlp, encoding="utf-8")) if os.path.exists(_dlp) else [])}
         _PN = {(_r.get("key") or "").strip(): _r.get("project", "") for _r in (_c.DictReader(open(_cdp, encoding="utf-8")) if os.path.exists(_cdp) else [])}
+        # Ryan, 2026-12-03: "Make the description intuitive and concise": the plain two-line reading of each screen
+        # (what was found / what it means) and the document that would settle it, from the newest loan-clarity.csv.
+        _lcs = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "loan-clarity.csv"))) if p_.split(os.sep)[-2] <= RUN]
+        _LC = {(_r.get("key") or "").strip(): _r for _r in (_c.DictReader(open(_lcs[-1], encoding="utf-8")) if _lcs else [])}
         def _v(x):
             x = (x or "").strip()
             return x if x else "not on record"
@@ -1196,6 +1213,13 @@ def main():
                 ["Bank lines (talking point, never counts as financed)", _v(d.get("bank_facilities"))],
             ]
             lp["loans"] = [[y.strip() for y in x.split(";")] for x in (d.get("mortgage_detail") or "").split("||") if x.strip()]
+            pl = _LC.get(k)
+            if pl:
+                lp["found"], lp["meaning"] = (pl.get("found") or "").strip(), (pl.get("meaning") or "").strip()
+                st_ = (pl.get("what_would_make_it_clear") or "").strip()
+                if st_:
+                    ids = (pl.get("document_ids") or "").strip()
+                    lp["settle"] = st_ + (f" ({pl['county'].strip()} doc {ids})" if ids and not ids.startswith("not on record") else "") + (f" · who: {pl['who'].strip()}" if (pl.get("who") or "").strip() else "")
             c["loanp"] = lp
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
