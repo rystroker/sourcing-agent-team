@@ -637,7 +637,7 @@ h1,.file h2{color:var(--ink)}
 .grp{display:inline-block;font:600 12px var(--f-body);border:1.5px solid var(--muted);border-radius:4px;padding:1px 7px;margin:0 6px 8px 0;color:var(--fg)}
 .grp.k{border-color:var(--accent);color:var(--accent)}
 .sortb{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;white-space:nowrap}.thead .sortb{overflow:visible}.sortb:hover{color:var(--fg)}.sortb[aria-pressed="true"]{color:var(--accent)}.sortb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-.trow .lc{font-size:11px;font-weight:600;color:var(--muted)}.trow .mo{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.trow .lc{font-size:11px;font-weight:600;color:var(--muted)}.trow .mo{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}.trow .st{text-align:center}
 /* stage progression in greys (Ryan, 2026-12-03), early to late: plan in review, plan approved, plat in review, platted, building */
 :root{--sg1:#F1F2F4;--sg1t:#4A5163;--sg2:#DADCE1;--sg2t:#343946;--sg3:#B3B8C6;--sg3t:#23262F;--sg4:#6B7285;--sg4t:#FFFFFF;--sg5:#2E323C;--sg5t:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg1:#2A2D35;--sg1t:#B3B8C6;--sg2:#3A3E48;--sg2t:#D0D3DC;--sg3:#5A6070;--sg3t:#F3F4F6;--sg4:#A3A9B8;--sg4t:#111317;--sg5:#E3E5EA;--sg5t:#111317}}
@@ -653,9 +653,8 @@ h1,.file h2{color:var(--ink)}
 <div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
-<section style="margin-top:14px"><div class="acts"><button class="btn" id="copy">Copy the picks</button><button class="btn ghost" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
-<p><small>When Ryan says go, Claude loads the shared picks into each rep's Rough and rebuilds both call sheets. Nothing reaches a call sheet before that.</small></p>
-<textarea id="out" readonly aria-label="Picks to copy"></textarea></section>
+<section style="margin-top:14px"><div class="acts"><button class="btn ghost" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
+<p><small>Each pick saves the moment you make it, for everyone. Picks reach the call sheets when Ryan tells Claude to load them; the load is recorded in each rep's Rough.</small></p></section>
 <script>
 const D=__DATA__, BANDS=__BANDS__, CAP=15;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -686,7 +685,7 @@ function count(w){return D.filter(r=>P[key(r)]===w).length}
 function bar(){const done=D.filter(r=>P[key(r)]).length;
 document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${w}: ${count(w)} of ${CAP} <small>(${k} already ${w}'s)</small></div>`}).join("")+`<div class="tally">Decided: ${done} of ${D.length}</div><button class="btn ghost" id="clear2">${armed?"Click again to clear":"Clear all choices"}</button>`;
 document.getElementById("clear2").onclick=clearAll;
-document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
+(document.getElementById("out")||{}).value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
 let S={k:"rank",d:1};const PO={Ben:0,Mike:1,Pass:2};
 function order(){const idx=D.map((r,i)=>i);if(S.k==="rank")return idx;const BO={};D.forEach((r,i)=>{if(!(r.band in BO))BO[r.band]=i});
 const v=i=>{const r=D[i];return S.k==="stage"?((r.stage_rank||9)*1000+(r.months==null?999:r.months)):S.k==="market"?String(r.market||""):S.k==="lots"?(+r.lots||0):(P[key(r)] in PO?PO[P[key(r)]]:9)};
@@ -728,8 +727,6 @@ document.getElementById("list").addEventListener("click",ev=>{const s=ev.target.
 document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();
 if(k==="b")pick("Ben");else if(k==="m")pick("Mike");else if(k==="p")pick("Pass");else if(k==="j"){const O=order(),p=O.indexOf(cur);cur=O[Math.min(O.length-1,p+1)];draw()}else if(k==="k"){const O=order(),p=O.indexOf(cur);cur=O[Math.max(0,p-1)];draw()}});
-document.getElementById("copy").onclick=()=>{const t=document.getElementById("out");const done=()=>{document.getElementById("msg").textContent="Copied."};
-(navigator.clipboard?navigator.clipboard.writeText(t.value).then(done):Promise.reject()).catch(()=>{t.focus();t.select();document.getElementById("msg").textContent="Select all and copy."})};
 function clearAll(ev){if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};D.forEach(r=>{if(r.kept)P[key(r)]=""});save();armed=false;const r=document.getElementById("reset");if(r)r.textContent="Clear all picks";draw()}
 document.getElementById("reset").onclick=clearAll;
 preset();draw();

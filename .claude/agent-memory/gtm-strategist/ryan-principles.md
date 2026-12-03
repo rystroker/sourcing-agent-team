@@ -1391,3 +1391,7 @@ Became: the board's Stage column shows one of seven names (Plan in review, Plan 
 ## 2026-12-03 · Grey stage chips; the Friday flow table goes live
 Said: "use grey color variations instead of blue"; and, of the Friday flow table, "yes, build it for tomorrow"
 Became: the stage chips run from light to dark grey as a project moves from plan in review to building. `scripts/flow_table.py` writes `runs/<date>/flow-table.md` and `.json` (Keenan's builders, qualifying project, call window, direct contact, loan check CLEAR, in a Rough, touched and engaged this week from HubSpot history, then Project submissions, Capital Review and Deals month to date from the Scoreboard's HubSpot queries), against the last table, with the narrowest stage. The /daily skill runs it on Fridays (step 1a3) and puts it at the top of Ryan's note. Dry run on 2026-12-03: narrowest stage is qualifying project (253) to call window (32), 13%.
+
+## 2026-12-03 · No "copy the picks"; Stage and Months centered
+Said: "remove the "copy the picks" section as this should now flow through to the call sheets and be recoreded.  instead of "copy the picks" do we need to "save picks" ?"; then "horizontally center the Months column as well as the stage column"
+Became: the copy button and the picks text box are gone; each pick saves the moment it is made (no save button), and a load into the Roughs is recorded in rough-state.json. The board's Stage and Mo. columns are centered.
