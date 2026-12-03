@@ -317,13 +317,33 @@ def check_facts(run, root):
     return bad
 
 
+def check_hubspot_fresh(run, root):
+    """Ryan, 2026-12-03: "that is absolutely critical upon any update of this artifcat / dashboard". No board or call
+    sheet is published on HubSpot data from another day: the history pull and the board pull must both be today's."""
+    bad, day = [], os.path.basename(run.rstrip(os.sep))
+    hp = os.path.join(run, "raw", "history", "plan.json")
+    if not os.path.exists(hp):
+        bad.append("HubSpot history pull not run today (raw/history/plan.json missing)")
+    else:
+        pl = json.load(open(hp, encoding="utf-8"))
+        if pl.get("not_read") or "read" not in pl:
+            bad.append("HubSpot history pull incomplete: " + ", ".join(pl.get("not_read") or ["--build not run"]))
+    bp = os.path.join(run, "launch", "board-hubspot.json")
+    if not os.path.exists(bp):
+        bad.append("board HubSpot pull not run today (launch/board-hubspot.json missing; scripts/pull_board_hubspot.py)")
+    elif json.load(open(bp, encoding="utf-8")).get("_date") != day:
+        bad.append("launch/board-hubspot.json is not from today's pull")
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
           ("rough", "The Rough", check_rough),
           ("ron", "Strategist: Ron's list", check_ron),
           ("note", "Strategist: note and dashboard", check_note),
-          ("facts", "One home per fact: Rough, arms, sheets", check_facts)]
+          ("facts", "One home per fact: Rough, arms, sheets", check_facts),
+          ("hubspot", "HubSpot fresh: history and board pulled today", check_hubspot_fresh)]
 
 
 def run_checks(run, root, only=None):
@@ -363,8 +383,13 @@ def self_test():
     IGNORE_PAUSE = True
     tmp = os.path.join(tempfile.mkdtemp(prefix="check-run-"), os.path.basename(src))
     shutil.copytree(src, tmp, ignore=shutil.ignore_patterns("scoreboard-raw", "dryruns", "launch", "*.html", "*.xlsx"))
+    os.makedirs(os.path.join(tmp, "launch"), exist_ok=True)   # a clean HubSpot pull for the base case
+    json.dump({"_date": os.path.basename(tmp)}, open(os.path.join(tmp, "launch", "board-hubspot.json"), "w"))
+    os.makedirs(os.path.join(tmp, "raw", "history"), exist_ok=True)
+    json.dump({"read": ["emails-new"], "not_read": []}, open(os.path.join(tmp, "raw", "history", "plan.json"), "w"))
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
     # plant
+    json.dump({"_date": "1999-01-01"}, open(os.path.join(tmp, "launch", "board-hubspot.json"), "w"))   # yesterday's pull
     cl = rd(os.path.join(tmp, "call-list.csv")); r0 = next(r for r in cl if r["section"] == "ranked")
     r0["entered_stage_on"] = "not on record"; r0["loan_screened"] = "no"
     with open(os.path.join(tmp, "call-list.csv"), "w", newline="", encoding="utf-8") as f:

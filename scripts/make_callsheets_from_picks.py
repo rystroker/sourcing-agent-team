@@ -79,14 +79,14 @@ def others_of(builder, lead, market):
         if "plan filed" not in r["type"] and r["stage"].strip() != "Building homes" and _PLAT_ON:
             d = _PLAT_ON.get((r.get("site_code", "").strip(), r["builder"].strip()), "")   # plat date only, never a deed date
         if "plan filed" in r["type"]:
-            sub = (r.get("substage") or "").strip()
-            stage = "Plan in review" if sub == "Plans in review" else ("Plan approved" + (f" ({sub.lower()})" if sub else ""))
-            when = ("Filed " + _mon(d)) if d else "no date"
+            lab = WR.F.stage_label(r, M.TODAY, _PLAT_ON)   # one home (Ryan 2026-12-03): the latest dated step
+            stage, _, when = lab.partition(" · ")
         elif r["stage"].strip() == "Building homes":
             st = max(WR.num(r.get("homes_permitted")) or 0, WR.num(r.get("homes_sold")) or 0)
             stage, when = f"Building: {st} of {lots} started", ("Plat recorded " + _mon(d)) if d else "no date"
         else:
-            stage, when = "Platted, no homes started", ("Plat recorded " + _mon(d)) if d else "no date"
+            lab = WR.F.stage_label(r, M.TODAY, _PLAT_ON)
+            stage, when = ("Platted, no homes started", "Plat recorded " + _mon(d)) if d else (lab.split(" · ")[0], lab.split(" · ")[1])
         g, k, v = WR.F.window(r, M.TODAY, _PLAT_ON)   # plat-date rule (facts.py)
         v = re.sub(r"\d{4}-\d{2}-\d{2}", lambda m: _mon(m.group(0)), v)
         out.append({"name": re.sub(r"\s*(\\n|\n)\s*", " ", r["project"]), "lots": lots, "stage": stage, "date": when, "window": v, "_g": (g, k),
@@ -275,12 +275,10 @@ def project_fields(b, r):
             return _dt.date.fromisoformat(str(s).strip()).strftime("%b '%y")
         except ValueError:
             return "no date"
-    if x["type"] == "plan filed":
-        stage = f"Plan in review · {_md(x['filed'])}" if ar["substage"] == "Plans in review" else "Plan approved · no date"
-    elif x["stage"] == "Building homes":
+    if x["stage"] == "Building homes":
         stage = f"Building · {max(_hp or 0, _hs or 0)} of {_lots} lots" if _lots else f"Building · {max(_hp or 0, _hs or 0)} lots"
-    else:
-        stage = f"Platted · {_md(x['filed'])}"
+    else:   # one home for the label (facts.stage_label, Ryan 2026-12-03)
+        stage = WR.F.stage_label(dict(r, substage=ar["substage"] or r.get("substage", "")), RUN_DATE, _PLAT_ON)
     return {"project": r["project"], "market": x["market"], "lots": _lots if _lots is not None else "", "h1": h1, "h2": h2, "ask": ask,
             "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage}
 # Keenan's "just new project leads" tab (Ryan, 2026-12-02: live): a builder that came in through it has no card on the

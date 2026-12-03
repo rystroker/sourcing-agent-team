@@ -36,7 +36,7 @@ Why now: construction financing typically arrives with the first permits.
 **Their other projects**
 - Bentwinds Bluffs: 8 lots · Building: 1 of 8 started · Plat recorded May 2026 · call window open since May 2026; 7 of 8 lots with no permit or sale
 - Carriage Farm: 6 lots · Platted, no homes started · Plat recorded Sep 2021 · call window plat 63 months old, nothing started
-- Hilltop Bluffs: 9 lots · Platted, no homes started · no date · call window no date on record
+- Hilltop Bluffs: 9 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - Blake Massengill, President (builder's website), (919) 460-7880, info@massengilldesignbuild.com

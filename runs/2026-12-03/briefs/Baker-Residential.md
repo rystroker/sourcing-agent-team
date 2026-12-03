@@ -39,7 +39,7 @@ No exact plat or permit date on record, so there is no time chart for this build
 - This project is about a $8.2M loan (25 homes × $435K × 75%; the $435K home price is a placeholder).
 
 **Their other projects**
-- Atwater Station: 92 lots · Platted, no homes started · no date · call window no date on record
+- Atwater Station: 92 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - Christopher Baker, President, +1 631-374-8747, cbaker@bakerresidential.com

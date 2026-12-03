@@ -49,7 +49,7 @@ Why now: construction financing typically arrives with the first permits.
 **Their other projects**
 - Cumberland (Niblock), plats 109-94 and 109-95: 47 lots · Platted, no homes started · Plat recorded Jun 2026 · call window 58 days past typical first permit, no permit on record
 - Adalyn Park: 40 lots · Building: 13 of 40 started · Plat recorded May 2025 · call window open since May 2025; 27 of 40 lots with no permit or sale
-- Brigman Crossing; Century Communities Southeast, LLC: 24 lots · Plan in review · Filed Jun 2022 · call window in review over 12 months (filed Jun 2022)
+- Brigman Crossing; Century Communities Southeast, LLC: 24 lots · Plan in review · filed Jun '22 · call window in review over 12 months (filed Jun 2022)
 - Brighton Park: 44 lots · Platted, no homes started · Plat recorded Mar 2025 · call window plat 20 months old, nothing started
 - Red Hill: 71 lots · Platted, no homes started · Plat recorded Dec 2021 · call window plat 60 months old, nothing started
 - Cumberland: 120 lots · Platted, no homes started · Plat recorded Dec 2021 · call window plat 60 months old, nothing started

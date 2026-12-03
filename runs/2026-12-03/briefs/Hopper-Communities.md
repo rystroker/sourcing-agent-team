@@ -52,19 +52,19 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 - This project is about a $6.5M loan (20 homes × $435K × 75%; the $435K home price is a placeholder).
 
 **Their other projects**
-- Hollis Road Site: 15 lots · Plan in review · Filed Feb 2026 · call window still in review, 137 days past typical approval
+- Hollis Road Site: 15 lots · Plan in review · filed Feb '26 · call window still in review, 137 days past typical approval
 - CARDINAL LANDING RTAP: 96 lots · Building: 7 of 96 started · Plat recorded Oct 2026 · call window open since Oct 2026; 89 of 96 lots with no permit or sale
 - ROUNTREE TOWNHOMES: 41 lots · Building: 16 of 41 started · Plat recorded Oct 2024 · call window open since Oct 2024; 25 of 41 lots with no permit or sale
-- Mountain Park Village: 14 lots · Plan approved (site work permitted) · Filed Jul 2026 · call window plan approved (site work permitted); construction window opens at the plat
-- BUCKLEY TERRACES: 32 lots · Plan approved (site work permitted) · Filed Jul 2026 · call window plan approved (site work permitted); construction window opens at the plat
-- Sherron Creek-CD Only: 114 lots · Plan in review · Filed Aug 2021 · call window in review over 12 months (filed Aug 2021)
+- Sherron Creek-CD Only: 114 lots · Plan in review · filed Aug '21 · call window in review over 12 months (filed Aug 2021)
 - NORMAN PARK: 29 lots · Platted, no homes started · Plat recorded Aug 2011 · call window plat 185 months old, nothing started
-- Plat 171-269-271 (Court): 13 lots · Platted, no homes started · no date · call window no date on record
-- Fergus Crossing: 5 lots · Platted, no homes started · no date · call window no date on record
-- HOOD RD: 37 lots · Platted, no homes started · no date · call window no date on record
-- TILLEY MANOR: 33 lots · Platted, no homes started · no date · call window no date on record
-- Stonewater Bay: 12 lots · Platted, no homes started · no date · call window no date on record
-- Mooreland Oaks: 5 lots · Platted, no homes started · no date · call window no date on record
+- Mountain Park Village: 14 lots · Plan approved · no date · call window no date on record: plan approved, approval date not on record
+- BUCKLEY TERRACES: 32 lots · Plan approved · no date · call window no date on record: plan approved, approval date not on record
+- Plat 171-269-271 (Court): 13 lots · Platted · no date · call window no date on record
+- Fergus Crossing: 5 lots · Platted · no date · call window no date on record
+- HOOD RD: 37 lots · Platted · no date · call window no date on record
+- TILLEY MANOR: 33 lots · Platted · no date · call window no date on record
+- Stonewater Bay: 12 lots · Platted · no date · call window no date on record
+- Mooreland Oaks: 5 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - Marcus Hughes, Vice President, +1 704-737-7933, mhughes@hoppercommunities.com

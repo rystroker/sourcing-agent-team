@@ -35,7 +35,7 @@ Why now: after the plat, construction financing typically arrives with the first
 - This project is about a $1.6M loan (5 homes × $435K × 75%; the $435K home price is a placeholder).
 
 **Their other projects**
-- Land 2020, INC: 6 lots · Plan approved (bonding / platting lots) · Filed Jan 2026 · call window plan approved (bonding / platting lots); construction window opens at the plat
+- Land 2020, INC: 6 lots · Plat in review · Jan '26 · call window plat in review Jan 2026 (review date equals the filing date: confirm with Keenan), recording est. Feb 2026: 178 days past typical first permit, no permit on record
 
 **Who to call**
 - Frank Weaver, Chairman, Weaver Homes / Weaver Companies, (910) 988-8800, efw@weavercompanies.com

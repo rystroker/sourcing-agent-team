@@ -49,8 +49,8 @@ Why now: construction financing typically arrives with the first permits.
 - The Highlands: 21 lots · Platted, no homes started · Plat recorded Mar 2025 · call window plat 21 months old, nothing started
 - Madeley Creek Preserve: 9 lots · Platted, no homes started · Plat recorded Sep 2024 · call window plat 26 months old, nothing started
 - Timber Hollow: 10 lots · Platted, no homes started · Plat recorded Dec 2021 · call window plat 60 months old, nothing started
-- Townes On Leesville: 23 lots · Platted, no homes started · no date · call window no date on record
-- Stonewood Ii: 7 lots · Platted, no homes started · no date · call window no date on record
+- Townes On Leesville: 23 lots · Platted · no date · call window no date on record
+- Stonewood Ii: 7 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - Mitchell Gordon, Principal / CFO, +1 407-963-6105 (mobile +1 407-267-4616), mgordon@carusohomes.com

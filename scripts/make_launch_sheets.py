@@ -764,8 +764,13 @@ def main():
                 _best[_r["builder"]] = (_key, _g, _v, _r)
         ranking = [{"builder": b_, "key": r_["key"], "group": WR.GROUPS[g_], "verdict": v_}
                    for b_, (k_, g_, v_, r_) in sorted(_best.items(), key=lambda kv: (kv[1][0], kv[0].lower()))]
-    hp_ = os.path.join(OUT, "board-hubspot.json")
+    # HubSpot facts pulled with this update (scripts/pull_board_hubspot.py; Ryan, 2026-12-03: HubSpot first on any
+    # update). Today's file if it exists; else the newest earlier one, and the page says how old it is.
+    _hps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")))
+            if p_.split(os.sep)[-3] <= RUN]
+    hp_ = _hps[-1] if _hps else os.path.join(OUT, "board-hubspot.json")
     HUB = json.load(open(hp_, encoding="utf-8")) if os.path.exists(hp_) else {}
+    HUB_AS_OF = HUB.get("_pulled_at") or (hp_.split(os.sep)[-3] if _hps else "")
     GNUM = {v: k for k, v in WR.GROUPS.items()}
     BANDS = {1: "In the window", 2: "Just past the window, nothing started", 3: "Active Projects in Construction",
              4: "Between windows · plan approved, plat next", 5: "No date on record", 6: "Probably too late", 7: "Not a builder, or not yet mapped to one"}
@@ -791,7 +796,9 @@ def main():
             card = dict(rc)
             card["fund"] = rc["fund"] if (rc.get("sheet_project") or "") == r["project"] else NO_FUND
             card["hist"] = True
-            card["owner"] = rc.get("current_owner") or hub.get("owner") or ""
+            card["owner"] = hub.get("owner") or rc.get("current_owner") or ""   # today's HubSpot pull wins
+            if hub.get("last_outreach"):
+                card["last_outreach"] = hub["last_outreach"]
             if not card["must"]:
                 card["must"] = STD_MUST
         else:
@@ -825,15 +832,14 @@ def main():
             except ValueError:
                 return "no date"
         _sort_sub = 3
+        # One home for the label (facts.stage_label, Ryan 2026-12-03): the latest dated step, "no date" only when none is dated.
+        _lab = WR.F.stage_label(dict(r, substage=_sub or r.get("substage", "")), TODAY, _pon)
         if x["type"] == "plan filed":
-            if _sub == "Plans in review":
-                _stage, _sort_sub = f"Plan in review · {_md(x['filed'])}", 2
-            else:  # approved (site work or bonding): the approval date is not on the sheet, only the filing date
-                _stage, _sort_sub = "Plan approved · no date", 1
+            _stage, _sort_sub = _lab, (2 if _sub == "Plans in review" else 1)
         elif (x.get("stage") or "").strip() == "Building homes":
             _stage = f"Building · {max(_hp or 0, _hs or 0)} of {_lots} lots" if _lots else f"Building · {max(_hp or 0, _hs or 0)} lots"
         else:
-            _stage = f"Platted · {_md(x['filed'])}"
+            _stage = _lab
             _v = row["verdict"]
             _past = re.match(r"(\d+) days past", _v)
             _sort_sub = 0 if (_v.startswith("in the window") or (_past and int(_past.group(1)) <= 60)) else 3
@@ -885,10 +891,16 @@ def main():
     # Agent Architecture thread, 2026-12-02: on the newer sheets about half of this band has a dated 5+ lot project that is old,
     # sold out or built out, so "No date on record" is untrue for them. Name what is true per builder: the builders whose
     # 5+ lot projects have no date (the list sent to Keenan) stay "No date on record"; the rest read "No project of 5+ lots in scope".
-    _up = os.path.join(ROOT, "runs", RUN, "keenan", "undated-builders.csv")
-    if RUN != "2026-11-30" and os.path.exists(_up):
-        _und = {}
+    # The newest list on or before this run (it was read only on the day it was written, so from 2026-12-03 every
+    # out-of-scope builder fell back to "No date on record"); a project Keenan's sheet now dates by plat review leaves it.
+    _ups = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "keenan", "undated-builders.csv")))
+            if p_.split(os.sep)[-3] <= RUN]
+    _up = _ups[-1] if _ups else ""
+    if RUN != "2026-11-30" and _up:
+        _und, _rev = {}, WR.F.review_dates()
         for _r in _c2.DictReader(open(_up, encoding="utf-8")):
+            if (_r.get("site_code", "").strip(), _r["builder"].strip()) in _rev:
+                continue
             _und.setdefault(_r["builder"].strip(), []).append(_r)
         BANDS[5] = "No date on record"
         BANDS[8] = "Dated, but no live project of 5+ lots in scope"   # Ryan 2026-12-02: keep these out of "No date on record"
@@ -971,6 +983,13 @@ def main():
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
         page = page.replace("(${k} already ${w}'s)", "(${k} in ${w}'s Rough today)")
     page = page.replace("The Rough · allocation · Monday 2026-11-30", "The Rough · allocation · " + (_dt.date.fromisoformat(RUN).strftime("%A ") + RUN))
+    if RUN != "2026-11-30":
+        try:
+            _ts = _dt.datetime.strptime(HUB_AS_OF, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc) - _dt.timedelta(hours=5)
+            _asof = _ts.strftime("%b %-d, %-I:%M %p") + " ET"
+        except (ValueError, NameError, TypeError):
+            _asof = "not pulled today"
+        page = page.replace("<p>Every builder on Keenan's list", f"<p><b>HubSpot as of {_asof}.</b> Every builder on Keenan's list", 1)
     os.makedirs(BOARD_OUT, exist_ok=True)
     with open(os.path.join(BOARD_OUT, "allocation.html"), "w", encoding="utf-8") as fh:
         fh.write(page)

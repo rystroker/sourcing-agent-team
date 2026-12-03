@@ -49,9 +49,9 @@ Why now: after the plat, construction financing typically arrives with the first
 
 **Their other projects**
 - MOUNTAIN ISLAND: 9 lots · Building: 2 of 9 started · Plat recorded Jul 2025 · call window open since Jul 2025; 7 of 9 lots with no permit or sale
-- Northway at Kentberry: 11 lots · Plan in review · Filed Jul 2025 · call window in review over 12 months (filed Jul 2025)
-- Northway @ Huffstettler: 8 lots · Platted, no homes started · no date · call window no date on record
-- Jenkins Heights: 6 lots · Platted, no homes started · no date · call window no date on record
+- Northway at Kentberry: 11 lots · Plan in review · filed Jul '25 · call window in review over 12 months (filed Jul 2025)
+- Northway @ Huffstettler: 8 lots · Platted · no date · call window no date on record
+- Jenkins Heights: 6 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - Cyrus Mojdehi, President, (858) 354-1479, cyrus@northwayhomes.com

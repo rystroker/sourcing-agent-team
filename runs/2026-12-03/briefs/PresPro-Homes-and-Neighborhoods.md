@@ -45,7 +45,7 @@ Probably too late: over half the lots already have a permit or sale, so most of 
 - Grand Sabana: 9 lots · Platted, no homes started · Plat recorded Apr 2020 · call window plat 80 months old, nothing started
 - Prosperity Place: 10 lots · Platted, no homes started · Plat recorded Feb 2019 · call window plat 95 months old, nothing started
 - Poplar Cove: 21 lots · Platted, no homes started · Plat recorded Oct 2018 · call window plat 99 months old, nothing started
-- N. Scruggs Street & W. Walnut Avenue: 9 lots · Platted, no homes started · no date · call window no date on record
+- N. Scruggs Street & W. Walnut Avenue: 9 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - John Lambert, Chief Revenue Officer, +16263162050, john.lambert@prespro.com

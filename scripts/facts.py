@@ -167,6 +167,32 @@ def window(r, today, plat_on=None):
     return place(r, today)
 
 
+def _mo(d):
+    return d.strftime("%b '%y")
+
+
+def stage_label(r, today=None, plat_on=None):
+    """The stage column on the board and the call sheets: the project's latest DATED step and its month, or
+    "no date" only when no step has a date on Keenan's sheet (Ryan's four dates, email to Keenan 2026-12-02).
+    Building rows return None (the callers show homes started)."""
+    if r.get("stage", "").strip() == "Building homes":
+        return None
+    key = (r.get("site_code", "").strip(), r.get("builder", "").strip())
+    d = _d(r.get("entered_date_iso"))
+    rv = _d(r.get("plat_review_on")) or _d(review_dates().get(key, ""))
+    if "plan filed" in r.get("type", ""):
+        sub = (r.get("substage") or "").strip()
+        if sub == "Plans in review":
+            return f"Plan in review · filed {_mo(d)}" if d else "Plan in review · no date"
+        if sub == "Plan approved":
+            return f"Plan approved · {_mo(d)}" if d else "Plan approved · no date"
+        return f"Plat in review · {_mo(rv)}" if rv else "Plan approved · no date"
+    pd_ = _d((plat_on if plat_on is not None else plat_dates()).get(key, ""))
+    if pd_:
+        return f"Platted · {_mo(pd_)}"
+    return f"Plat in review · {_mo(rv)}" if rv else "Platted · no date"
+
+
 def builder_window(groups):
     g = set(groups)
     return "in window" if g & IN_WINDOW else ("infill" if g & INFILL else "not in a window")

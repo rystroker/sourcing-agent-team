@@ -47,9 +47,9 @@ Why now: construction financing typically arrives with the first permits.
 - Longleaf Village: 34 lots · Platted, no homes started · Plat recorded Aug 2025 · call window plat 15 months old, nothing started
 - Marin Woods Ph 1: 14 lots · Platted, no homes started · Plat recorded Aug 2023 · call window plat 40 months old, nothing started
 - East River Ph 1: 15 lots · Platted, no homes started · Plat recorded Oct 2019 · call window plat 86 months old, nothing started
-- Riverwood Ranch North: 5 lots · Platted, no homes started · no date · call window no date on record
-- Maggie Way Ph 3C: 16 lots · Platted, no homes started · no date · call window no date on record
-- Riverwood Ranch Phases 2A,2B And 2D: 10 lots · Platted, no homes started · no date · call window no date on record
+- Riverwood Ranch North: 5 lots · Platted · no date · call window no date on record
+- Maggie Way Ph 3C: 16 lots · Platted · no date · call window no date on record
+- Riverwood Ranch Phases 2A,2B And 2D: 10 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - Zach Stewart, President, +1 919-291-1736, zach@staywild.com

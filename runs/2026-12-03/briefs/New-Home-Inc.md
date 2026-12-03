@@ -53,7 +53,7 @@ Why now: construction financing typically arrives with the first permits.
 - The Preserve At Cattail Ph 2: 11 lots · Building: 2 of 11 started · Plat recorded May 2026 · call window open since May 2026; 9 of 11 lots with no permit or sale
 - The Preserve At Cattail Ph 1: 9 lots · Building: 3 of 9 started · Plat recorded Oct 2025 · call window open since Oct 2025; 6 of 9 lots with no permit or sale
 - Parkers Landing Ph 2: 18 lots · Platted, no homes started · Plat recorded Jul 2025 · call window plat 16 months old, nothing started
-- The Peninsula At Cattail Ph 2: 6 lots · Platted, no homes started · no date · call window no date on record
+- The Peninsula At Cattail Ph 2: 6 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - Matt Riley, Owner/Partner, +19192394747 ext 104, matt.riley@newhomeinc.com

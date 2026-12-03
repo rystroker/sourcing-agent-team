@@ -45,6 +45,15 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    file). Then `python3 -I scripts/pull_history.py --build --date <today>` writes `runs/<today>/builder-history.csv`, which
    1b reads. If a query cannot run, still run `--build`: it exits 1, carries the previous pull forward and prints
    "NOT PULLED TODAY: …", which goes on **Blocked / flagged** ("call-sheet history is from <date>").
+1a2. **Board HubSpot pull (Ryan, 2026-12-03: "that is absolutely critical upon any update of this artifcat / dashboard").**
+   Right after 1a: `python3 -I scripts/pull_board_hubspot.py --plan --date <today>` prints three queries (owners, last
+   contacted and deals, contacts) for every board builder with a HubSpot company. Run each with `query_crm_data`
+   (`verbosityLevel: "LOW"`) and save the result's "Dataset TSV" block, header included, verbatim with Write to
+   `runs/<today>/raw/board-hubspot/<name>.tsv`. Then `--build` writes `runs/<today>/launch/board-hubspot.json`, which the
+   board reads (it shows "HubSpot as of <time>"). If a query cannot run, `--build` writes nothing and exits 1; the
+   `check_run.py` "HubSpot fresh" check then fails and no page is republished (1c). **The same rule holds for any update
+   outside the morning run:** before a call sheet, the board or a dashboard is rebuilt and republished, run 1a and 1a2
+   again in that session.
 1b. **Call sheets and briefs follow the Rough (Ryan, 2026-12-02: "approved, add the rebuild step").** Right after `rough.py`,
    first rebuild the allocation board on today's data: `python3 -I scripts/make_launch_sheets.py --date <today>` (writes
    `runs/<today>/launch/`; Keenan's new leads appear where they rank), then:
