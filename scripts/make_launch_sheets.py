@@ -581,6 +581,7 @@ h1,.file h2{color:var(--ink)}
 .tag{display:block;font-size:11.5px;color:var(--muted)}
 .grp{display:inline-block;font:600 12px var(--f-body);border:1.5px solid var(--muted);border-radius:4px;padding:1px 7px;margin:0 6px 8px 0;color:var(--fg)}
 .grp.k{border-color:var(--accent);color:var(--accent)}
+.sortb{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;white-space:nowrap}.thead .sortb{overflow:visible}.sortb:hover{color:var(--fg)}.sortb[aria-pressed="true"]{color:var(--accent)}.sortb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
 <div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
@@ -604,10 +605,15 @@ function bar(){const done=D.filter(r=>P[key(r)]).length;
 document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${w}: ${count(w)} of ${CAP} <small>(${k} already ${w}'s)</small></div>`}).join("")+`<div class="tally">Decided: ${done} of ${D.length}</div><button class="btn ghost" id="clear2">${armed?"Click again to clear":"Clear all choices"}</button>`;
 document.getElementById("clear2").onclick=clearAll;
 document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
-function list(){let h="",b=0;D.forEach((r,i)=>{if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
+let S={k:"rank",d:1};const PO={Ben:0,Mike:1,Pass:2};
+function order(){const idx=D.map((r,i)=>i);if(S.k==="rank")return idx;const BO={};D.forEach((r,i)=>{if(!(r.band in BO))BO[r.band]=i});
+const v=i=>{const r=D[i];return S.k==="market"?String(r.market||""):S.k==="lots"?(+r.lots||0):(P[key(r)] in PO?PO[P[key(r)]]:9)};
+return idx.sort((a,b)=>{const ba=BO[D[a].band],bb=BO[D[b].band];if(ba!==bb)return ba-bb;const x=v(a),y=v(b);if(S.k==="pick"&&(x===9||y===9))return x===y?a-b:(x===9?1:-1);const c=typeof x==="string"?x.localeCompare(y):x-y;return c?c*S.d:a-b})}
+const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}" aria-pressed="${S.k===k}" title="${k==="rank"?"Back to rank order":"Sort by "+l.toLowerCase()+(S.k===k?"; click again to reverse":"")}">${l}${S.k===k&&k!=="rank"?(S.d>0?" ↑":" ↓"):""}</button>`;
+function list(){let h="",b=0;order().forEach(i=>{const r=D[i];if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
 if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st">${e(r.stage_short)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
-document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016"><span>#</span><span>Builder</span><span class="lt">Lots</span><span class="st">Stage</span><span class="mk">Market</span><span class="ct">Contact</span><span>Pick</span></div>`+h}
+document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}<span class="st">Stage</span>${sh("market","Market","mk")}<span class="ct">Contact</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
@@ -633,12 +639,13 @@ function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>
 const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;
 const tag=el.tagName==="P"?"div":null;el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 function draw(){open[D[cur].band]=true;bar();list();file();bul();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
-function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{P[k]=w;if(cur<D.length-1)cur++}save();draw()}
+function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});
+document.getElementById("list").addEventListener("click",ev=>{const s=ev.target.closest(".sortb");if(!s)return;const k=s.dataset.s;if(k==="rank"){S={k:"rank",d:1}}else if(S.k===k){S.d=-S.d}else{S={k,d:k==="lots"?-1:1}}list()});
 document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();
-if(k==="b")pick("Ben");else if(k==="m")pick("Mike");else if(k==="p")pick("Pass");else if(k==="j"){cur=Math.min(D.length-1,cur+1);draw()}else if(k==="k"){cur=Math.max(0,cur-1);draw()}});
+if(k==="b")pick("Ben");else if(k==="m")pick("Mike");else if(k==="p")pick("Pass");else if(k==="j"){const O=order(),p=O.indexOf(cur);cur=O[Math.min(O.length-1,p+1)];draw()}else if(k==="k"){const O=order(),p=O.indexOf(cur);cur=O[Math.max(0,p-1)];draw()}});
 document.getElementById("copy").onclick=()=>{const t=document.getElementById("out");const done=()=>{document.getElementById("msg").textContent="Copied."};
 (navigator.clipboard?navigator.clipboard.writeText(t.value).then(done):Promise.reject()).catch(()=>{t.focus();t.select();document.getElementById("msg").textContent="Select all and copy."})};
 function clearAll(ev){if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};D.forEach(r=>{if(r.kept)P[key(r)]=""});save();armed=false;const r=document.getElementById("reset");if(r)r.textContent="Clear all picks";draw()}
