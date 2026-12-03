@@ -152,7 +152,8 @@ def hl4(r, x, area, today, plat_on=None):
     noun = {"platted": "PLATS", "building": "PLATS", "plat in review": "LOTS IN PLAT REVIEW",
             "plan approved": "LOTS · PLAN APPROVED", "plan in review": "LOTS · PLAN IN REVIEW"}[kind]
     if d:
-        m = max(0, (today.year - d.year) * 12 + today.month - d.month - (1 if today.day < d.day else 0))
+        _days = max(0, (today - d).days)
+        m = -(-_days * 12 // 365) if _days else 0   # whole months, rounded up (the board's Mo. column)
         ago = "This month" if m == 0 else f"{m} Month{'s' if m != 1 else ''} Ago"
         when = FULL_MONTHS[d.month - 1] + f" {d.year}" + (" (plat review)" if kind == "plat in review" else "")
     else:
@@ -161,6 +162,22 @@ def hl4(r, x, area, today, plat_on=None):
     county = (x.get("market") or "").split("/")[-1].strip()
     st = "SC" if county in SC_COUNTIES else STATE.get(metro, "")
     return [f"{lots} {noun} | {ago}", when, place_name(x, area), f"{metro}, {st}" if st else metro]
+
+
+# Ryan, 2026-12-03: the stage column is the stage name only, one consistent name per step, colored by how far the
+# project has moved; the date is its own column, whole months since the most recent filing, rounded up.
+STAGE_ORDER = ["Plan in review", "Plan approved", "Plat in review", "Platted", "Building"]
+
+
+def stage_cols(r, today, plat_on=None):
+    kind, d = _F.latest_step(r, plat_on)
+    name = {"plan in review": "Plan in review", "plan approved": "Plan approved", "plat in review": "Plat in review",
+            "platted": "Platted", "building": "Building"}[kind]
+    months = None
+    if d:
+        days = max(0, (today - d).days)
+        months = -(-days * 12 // 365) if days else 0   # whole months, rounded up
+    return {"stage_name": name, "stage_rank": STAGE_ORDER.index(name) + 1, "months": months}
 
 
 def headline(x, area):
@@ -599,13 +616,13 @@ h1,.file h2{color:var(--ink)}
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 168px 60px 78px 74px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:30px minmax(0,1fr) 34px 112px 34px 60px 66px 86px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
 .thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:760px){.trow{grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1.1fr) 62px 34px;gap:5px}.trow .mk{display:none}.trow .st,.trow .ct{white-space:normal}.bandbtn>span:first-child{white-space:normal}}
+@media (max-width:760px){.trow{grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1.1fr) 26px 62px 34px;gap:5px}.trow .mk{display:none}.trow .st,.trow .ct{white-space:normal}.bandbtn>span:first-child{white-space:normal}}
 .tcpill{display:inline-block;font:700 14px var(--f-body);padding:5px 12px;border-radius:999px;border:2px solid var(--fg);background:var(--panel);color:var(--fg);margin:6px 0 2px}
 .tcpill.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
 .tc{display:block;margin:2px 0}.tc text{font-family:var(--f-body)}
@@ -620,7 +637,15 @@ h1,.file h2{color:var(--ink)}
 .grp{display:inline-block;font:600 12px var(--f-body);border:1.5px solid var(--muted);border-radius:4px;padding:1px 7px;margin:0 6px 8px 0;color:var(--fg)}
 .grp.k{border-color:var(--accent);color:var(--accent)}
 .sortb{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;white-space:nowrap}.thead .sortb{overflow:visible}.sortb:hover{color:var(--fg)}.sortb[aria-pressed="true"]{color:var(--accent)}.sortb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-.trow .lc{font-size:11px;font-weight:600;color:var(--muted)}.trow .lc.ok{color:var(--accent)}
+.trow .lc{font-size:11px;font-weight:600;color:var(--muted)}.trow .mo{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+/* stage progression, early to late: plan in review, plan approved, plat in review, platted, building */
+:root{--sg1:#E5F2FF;--sg1t:#004080;--sg2:#B3D8FF;--sg2t:#00264D;--sg3:#66B2FF;--sg3t:#00172E;--sg4:#0073E6;--sg4t:#FFFFFF;--sg5:#004080;--sg5t:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg1:#0B2A4A;--sg1t:#CFE6FF;--sg2:#12406E;--sg2t:#E5F2FF;--sg3:#1F5FA3;--sg3t:#FFFFFF;--sg4:#4CA6FF;--sg4t:#00172E;--sg5:#B3D8FF;--sg5t:#00172E}}
+:root[data-theme="dark"]{--sg1:#0B2A4A;--sg1t:#CFE6FF;--sg2:#12406E;--sg2t:#E5F2FF;--sg3:#1F5FA3;--sg3t:#FFFFFF;--sg4:#4CA6FF;--sg4t:#00172E;--sg5:#B3D8FF;--sg5t:#00172E}
+.item.trow .sg,.sg{display:inline-block;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
+.item.trow .sg1,.sg1{background:var(--sg1);color:var(--sg1t);border-color:transparent}.item.trow .sg2,.sg2{background:var(--sg2);color:var(--sg2t);border-color:transparent}
+.item.trow .sg3,.sg3{background:var(--sg3);color:var(--sg3t);border-color:transparent}.item.trow .sg4,.sg4{background:var(--sg4);color:var(--sg4t);border-color:transparent}
+.item.trow .sg5,.sg5{background:var(--sg5);color:var(--sg5t);border-color:transparent}.trow .lc.ok{color:var(--accent)}
 @media (max-width:760px){.trow .lc{display:none}}
 .hl.hl4{height:auto!important;display:block!important;font-weight:600}.hl4 .hlbig{font-size:22px;line-height:1.25;margin-bottom:4px;text-transform:none}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
@@ -664,13 +689,13 @@ document.getElementById("clear2").onclick=clearAll;
 document.getElementById("out").value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
 let S={k:"rank",d:1};const PO={Ben:0,Mike:1,Pass:2};
 function order(){const idx=D.map((r,i)=>i);if(S.k==="rank")return idx;const BO={};D.forEach((r,i)=>{if(!(r.band in BO))BO[r.band]=i});
-const v=i=>{const r=D[i];return S.k==="market"?String(r.market||""):S.k==="lots"?(+r.lots||0):(P[key(r)] in PO?PO[P[key(r)]]:9)};
+const v=i=>{const r=D[i];return S.k==="stage"?((r.stage_rank||9)*1000+(r.months==null?999:r.months)):S.k==="market"?String(r.market||""):S.k==="lots"?(+r.lots||0):(P[key(r)] in PO?PO[P[key(r)]]:9)};
 return idx.sort((a,b)=>{const ba=BO[D[a].band],bb=BO[D[b].band];if(ba!==bb)return ba-bb;const x=v(a),y=v(b);if(S.k==="pick"&&(x===9||y===9))return x===y?a-b:(x===9?1:-1);const c=typeof x==="string"?x.localeCompare(y):x-y;return c?c*S.d:a-b})}
 const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}" aria-pressed="${S.k===k}" title="${k==="rank"?"Back to rank order":"Sort by "+l.toLowerCase()+(S.k===k?"; click again to reverse":"")}">${l}${S.k===k&&k!=="rank"?(S.d>0?" ↑":" ↓"):""}</button>`;
 function list(){let h="",b=0;order().forEach(i=>{const r=D[i];if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st">${e(r.stage_short)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span class="lc${r.loan_check==="CLEAR"?" ok":""}" title="Loan check: CLEAR = screened, no construction loan on record covering the project">${e(r.loan_check||"")}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
-document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}<span class="st">Stage</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span class="lc${r.loan_check==="CLEAR"?" ok":""}" title="Loan check: CLEAR = screened, no construction loan on record covering the project">${e(r.loan_check||"")}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
+document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
@@ -916,6 +941,7 @@ def main():
             _sort_sub = 0 if (_v.startswith("in the window") or (_past and int(_past.group(1)) <= 60)) else 3
         card.update({"lots": _lots if _lots is not None else "", "stage_short": _stage, "_sub": _sort_sub if band == 1 else 0})
         card.update({"hl4": hl4(r, x, ar, TODAY, _pon), "loan_check": LOAN_CHECK.get(b, "")})
+        card.update(stage_cols(r, TODAY, _pon))
         card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),
                      "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
                      "contact_tag": ("phone" if any(c.get("phone") for c in card["contacts"]) else "email only" if any(c.get("email") for c in card["contacts"])
@@ -953,7 +979,7 @@ def main():
         extra7.append({
             "builder": name, "sheet_builder": name, "band": 5, "group_label": BANDS[5] + " · out of scope", "verdict": "out of scope: " + why, "oos": True,
             "project": why, "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
-            "lots": int(nl), "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
+            "lots": int(nl), "stage_name": "Out of scope", "stage_rank": 7, "months": None, "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
             "h1": f"Out of scope: {why}.",
             "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lot{'s' if int(nl) != 1 else ''} since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
             "ask": "what they are building now and how big", "chart": '<p class="tcnote">No live project of 5 or more lots on Keenan\'s sheet, so there is no time chart.</p>',
@@ -983,6 +1009,7 @@ def main():
                 c["group_label"], c["verdict"] = "No date on record", f"no date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots undated (list sent to Keenan)"
                 c["h1"] = f"No date on record: {n_} project{'s' if n_ != 1 else ''} of 5+ lots ({l_} lots) with no plat or filing date on Keenan's sheet."
                 c["stage_short"] = "No date on record"
+                c["stage_name"], c["stage_rank"] = "No date", 6
             else:
                 c["band"], c["group_label"] = 8, BANDS[8]
     extra7.sort(key=lambda c: c.pop("_sort"))
