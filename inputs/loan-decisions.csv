@@ -1,0 +1,94 @@
+key,builder,decision,mortgage_detail
+S-48039-00094|DSLD Homes,DSLD Homes,keep,
+S-48201-00630|McVaugh Custom Homes,McVaugh Custom Homes,keep,
+S-48201-00459|EHT OF TEXAS,EHT OF TEXAS,keep,
+S-48339-00092|Partners in Building,Partners in Building,keep,
+S-48339-00277|First America Homes,First America Homes,keep,
+S-48339-00213|Newmark Homes,Newmark Homes,keep,
+S-37097-00179|North State Development (with Madison Simmons Homes & Communities),North State Development (with Madison Simmons Homes & Communities),drop,"2026-09-16; George Mason Mortgage (United Bank); $260,925; Iredell; 118 HONEYCOMB CT, STATESVILLE NC 28625 || 2026-09-16; George Mason Mortgage (United Bank); $259,400; Iredell; 124 HONEYCOMB CT, STATESVILLE NC 28625 || 2026-07-14; George Mason Mortgage (United Bank); $1,038,670; Iredell; 133/118/115/124/126 HONEYCOMB CT, STATESVILLE NC 28625"
+P-48201-00259|Robuck Homes,Robuck Homes,unsure,
+P-48201-00206|Stoneworks,Stoneworks,unsure,
+P-48201-00141|City Choice Homes,City Choice Homes,unsure,
+P-37119-00420|Hopper Communities,Hopper Communities,keep,
+P-37119-00097|Northway Homes,Northway Homes,unsure,"2026-06-05; Regions Bank; $20,000,000; Mecklenburg; 8811 MOORES CHAPEL RD, CHARLOTTE NC 28214 (NORTHWAY HOMES 2026 LLC; same ZIP as Kentberry Dr) || 2026-01-21; Ameris Bank; $50,000,000; Mecklenburg; 1535 LISBON LN + 8 others, CHARLOTTE NC || 2025-10-06; Regions Bank; $20,000,000; Mecklenburg; 2715-2727 CAPITOL DR, CHARLOTTE NC 28208"
+S-48339-00232|J. Patrick Homes,J. Patrick Homes,keep,
+S-48339-00082|Sanders Custom Builder,Sanders Custom Builder,keep,
+S-48039-00043|CW-Audubon LLC,CW-Audubon LLC,keep,
+S-48339-00082|Gracepoint Homes,Gracepoint Homes,drop,"2026-10-07; Citizens State Bank; $525,000; Montgomery; 26711 ALDERBROOK AVE, MONTGOMERY TX 77316 || 2026-11-10; The MINT National Bank; $656,227; Montgomery; no address on record || 2026-07-29; Frost Bank; $6,000,000; Montgomery; 25243 and 25204 PLEASANT RETREAT CT, MONTGOMERY TX 77356"
+S-48039-00168|HOWARD STREET CONDOS LP,HOWARD STREET CONDOS LP,keep,
+S-48157-00277|Psalms Fine Homes,Psalms Fine Homes,drop,"2026-09-29; HML Investments; $1,197,000; Fort Bend; 4738 SUNSET CIR, SUGAR LAND TX 77479 || 2026-09-28; HML Investments; $1,071,188; Fort Bend; 4742 SUNSET CIR, SUGAR LAND TX 77479 || 2026-04-01; Roc Capital / Roc360; $1,865,509; Fort Bend; 4706, 4615 and 4619 SUNSET CIR, SUGAR LAND TX 77479"
+S-48339-00381|HCH SANTA FE LLC,HCH SANTA FE LLC,unsure,"2025-09-25; International Bank of Commerce; $12,000,000; Montgomery; no property address on record || 2026-03-27; International Bank of Commerce; $12,000,000; Montgomery; 15 lots on Gary Cooper Way / Jesse James Dr, Splendora TX 77372 (other site, 0.11 deg away)"
+S-48339-00089|Ravenna Homes,Ravenna Homes,keep,
+S-48201-00240|Risewell Homes,Risewell Homes,keep,
+S-48201-00798|Sullivan Brothers Family of Companies,Sullivan Brothers Family of Companies,keep,
+S-48201-00966|MTY Builders,MTY Builders,drop,"2026-09-29; Guaranty Bank & Trust; $1,735,802; Harris; 8666-8677 SCRANTON OAKS, HOUSTON, TX 77075 (8 lots) || 2025-09-09; Brick City Capital; $228,750; Harris; 8670 EASTHAVEN BLVD, HOUSTON, TX 77075 (one of 9 same-day lot loans) || 2025-09-09; Brick City Capital; $230,250; Harris; 8674 EASTHAVEN BLVD, HOUSTON, TX 77075"
+S-48339-00366|Clarity Homes,Clarity Homes,keep,
+S-48201-01201|Riverway Homes,Riverway Homes,keep,
+S-37097-00097|Windstone Crossing Inc,Windstone Crossing Inc,keep,
+S-37119-00746|Four Corners of Charlotte,Four Corners of Charlotte,keep,
+S-37119-00635|Accent Homes,Accent Homes,keep,
+S-45091-00103|CANNON VILLAGE TMT LP,CANNON VILLAGE TMT LP,keep,
+S-37159-00084|Prespro Homes,Prespro Homes,keep,
+S-45091-00059|Homes by Christopher,Homes by Christopher,drop,"2026-05-20; Bank of York; $1,088,000; York; 3111 MEADOWCREST DR, CLOVER, SC 29710 || 2026-05-08; ARTHUR STATE BANK; $480,000; York; 3111 MEADOWCREST DR, CLOVER, SC 29710 || 2026-02-26; ARTHUR STATE BANK; $510,921; York; 3155 MEADOWCREST DR, CLOVER, SC 29710"
+S-37119-00194|Kinger Development Group (Kinger Homes),Kinger Development Group (Kinger Homes),drop,"2025-12-19; Renovo Financial; $4,540,000; Mecklenburg; 5105/5109/5125 DOLLY WAY, MATTHEWS, NC (3 lots) || 2026-05-29; Renovo Financial; $4,025,000; Mecklenburg; 5028/5113/5122/5129 DOLLY WAY + 6025 ALENA DR, MATTHEWS, NC (5 lots) || 2026-05-22; Lima One Capital; $707,584; Mecklenburg; 5019 DOLLY WAY, MATTHEWS, NC (one of 5 same-day lot loans)"
+S-45091-00244|PresPro Homes & Neighborhoods,PresPro Homes & Neighborhoods,keep,"2026-11-09; Avila Real Estate Capital; $16,000,000; York; 546 FRANK ST + 525 OATES ST, ROCK HILL, SC 29730 || 2026-08-14; Bank OZK; $10,000,000; York; 415-450 MINT ST, ROCK HILL, SC 29730 || 2026-05-28; Farmers & Merchants Bank; $213,750; York; 884 FURR ST, ROCK HILL, SC 29730"
+S-37159-00978|Spencer Lane Construction,Spencer Lane Construction,keep,
+S-37097-00111|Caruso Homes,Caruso Homes,drop,"2025-07-29; George Mason Mortgage; $93,750; Iredell; 110 ROLLING MEADOWS DR, MOORESVILLE, NC || 2025-07-29; George Mason Mortgage; $101,250; Iredell; 124 ROLLING MEADOWS DR, MOORESVILLE, NC || 2026-01-30; George Mason Mortgage; $75,000; Iredell; 113 ROLLING MEADOWS DR, MOORESVILLE, NC"
+S-37097-00108|Niblock Homes,Niblock Homes,keep,
+S-37071-00118|Brookline Homes,Brookline Homes,drop,"2025-12-17; First National Bank; $12,000,000; Gaston; 234 HAMRICK RD + 535 TATES TRL + 613 BANTER LN, CRAMERTON, NC 28032 || 2026-03-31; First National Bank in Pinckneyville; $6,000,000; Gaston; 534 TATES TRL, CRAMERTON, NC 28032 || 2026-06-30; First National Bank; $6,000,000; Gaston; 532 TATES TRL, CRAMERTON, NC 28032"
+S-37179-00118|Grand living Homes,Grand living Homes,drop,"2026-02-24; Builders Capital; $1,124,900; Union; 1005 COURTNEY LN, WAXHAW, NC 28173 || 2025-04-29; Builders Capital; $885,000; Union; 1016 COURTNEY LN, WAXHAW, NC 28173"
+S-37179-00034|Victory Builders of America,Victory Builders of America,drop,"2026-01-28; Lima One Capital; $326,225; Union; 2407 PLYLER MILL RD, MONROE, NC 28112 || 2025-08-12; Lima One Capital; $331,850; Union; 2601 PLYLER MILL RD, MONROE, NC 28112 || 2025-06-24; BUFFALO CREEK INVESTMENTS, INC.; $250,000; Union; 2509 PLYLER MILL RD, MONROE, NC 28112"
+S-48201-00564|America Intownhomes,America Intownhomes,drop,"2026-09-04; US Bank; $570,000; Harris County TX; 0 LAKE KOLBE LN, HOUSTON 77080 (vacant land, business purpose) || 2026-11-12; Southside Bank; $770,000; Harris County TX; 0 KATY ST, HOUSTON 77007 (vacant land) || 2026-09-10; US Bank; $4,500,000; Harris County TX; 1907 BELLMEADE ST, HOUSTON 77019 (single family)"
+S-48167-00226|BHD HOMES LLC,BHD HOMES LLC,drop,"2025-10-13; HomeTown Bank; $1,721,000; Galveston County TX; 3417/3421/3513 81ST ST and 8136/8140 STEWART RD, GALVESTON 77551 || 2025-02-21; HomeTown Bank; $1,200,000; Galveston County TX; 3501 81ST ST, GALVESTON 77551 || 2024-11-01; HomeTown Bank; $1,405,000; Galveston County TX; 3509 81ST ST and 8120 STEWART RD, GALVESTON"
+S-48201-01071|City Choice Homes,City Choice Homes,keep,
+S-48157-00121|Charleston CMI Ltd,Charleston CMI Ltd,keep,
+S-48039-00063|Savannah Plantation Homes,Savannah Plantation Homes,keep,
+S-48039-00052|Terrenos Houston,Terrenos Houston,keep,
+S-48339-00016|LOOMIS HOMES INC,LOOMIS HOMES INC,keep,
+S-48339-00076|FURLONG INC,FURLONG INC,keep,
+S-48339-00016|GICOR INC,GICOR INC,keep,"2018-09-13; SERGIO COMPO (individual); $6,000; Montgomery County TX; no property address on record (purchase-money note)"
+S-37097-00199|Nest Homes,Nest Homes,unsure,"2025-03-13; Upright / FTF Lending; $333,000; Iredell County NC; 220 SUGAR HILL RD, TROUTMAN 28166 (single family, extension) || 2026-02-05; Upright / FTF Lending; $175,000; Cleveland County NC; 864 W MARION ST, SHELBY 28150 || 2026-01-30; Churchill Real Estate; $441,750; Davie County NC; 159 RUFFIN ST, MOCKSVILLE 27028 (in foreclosure)"
+S-37179-00187|H & H Homes,H & H Homes,keep,
+S-45091-00107|Hopper Communities,Hopper Communities,drop,"2022-03-28; Flagstar Bank; $14,760,000; York County SC; 1855 CRICKET RUN, YORK 29745 (purchase, open) || 2022-03-28; D.R. Horton; $4,538,880; York County SC; no address (satisfied 2025-10-08) || 2022-03-28; Triad Business Bank; $3,865,690; York County SC; co-borrower HC FERGUS CROSSING SITE DEVELOPMENT LLC (satisfied 2025-02-14)"
+S-45091-00042|Wjh LLC,Wjh LLC,keep,"2021-12-21; Century Complete; $100,000; Laurens County SC; PINEHAVEN ST, LAURENS 29360 (commercial lot) || 2019-01-30; Paramount Residential Mortgage Group; $134,891; Spartanburg County SC; 276 GOLDEN LEAF LN, INMAN 29349 (single house, satisfied 2021-01-11)"
+S-45057-00037|Essex Homes,Essex Homes,unsure,"2020-02-13; United Community Bank; $20,000,000; Anderson County SC; 106 VILLAGE MAIN, ANDERSON 29621 || 2020-02-13; COGENT BANK; $35,000,000; Anderson County SC; 110/114 VILLAGE MAIN, ANDERSON 29621 || 2020-02-11; COGENT BANK; $25,000,000; York County SC; 422/428 WILLOW TREE DR, ROCK HILL 29732"
+S-45091-00056|NW Lake Wylie,NW Lake Wylie,keep,
+P-37119-00040|Niblock Homes,Niblock Homes,keep,
+S-48157-00132|Newmark Homes,Newmark Homes,unsure,"2026-09-23; Toll-GTIS Property Owner LLC (Sienna developer vendor's lien); $0; Fort Bend; no address on record || 2026-09-22; Trustmark Bank; $0; Fort Bend; no address on record || 2026-09-17; Trustmark Bank (refinance); $13,500,000; Fort Bend; no address on record"
+S-48167-00029|Partners in Building,Partners in Building,keep,"2026-06-15; HW SW PHASE 1 LLC (developer vendor's lien, 4 lots); $0; Galveston; Stable Sands Way, League City || 2026-03-18; US Bank; $342,000; Galveston; 722 and 730 Stable Sands Way, League City || 2026-03-17; HW SW PHASE 1 LLC (developer vendor's lien); $0; Galveston; no address on record"
+P-48201-00253|Robuck Homes,Robuck Homes,unsure,
+P-37119-00281|Hopper Communities,Hopper Communities,keep,
+S-37101-05310|McKee Homes,McKee Homes,keep,"2026-07-30; Regions Bank; $20,000,000; Johnston; 22 CARTERET CT, CLAYTON NC 27527 || 2026-06-30; First National Bank; $4,000,000; Johnston; 52/44/48/70/74 WATAUGA WAY, CLAYTON NC 27527 || 2026-04-22; Regions Bank; $20,000,000; Johnston; 84 WATAUGA WAY, CLAYTON NC 27527"
+S-13117-00185|Suwanee Preserve,Suwanee Preserve,unsure,"2026-02-28; SUWANEE LENDER (Englewood NJ address); $2,100,000; Forsyth GA; 17 lots on SKY LN incl. 3565, 3575, 3580, 3585, 3590, 3595, 3625-3670; 36-month, unsatisfied; PRE-FILING || 2025-08-19; HomeTrust Bank; $1,151,764; 3615 SKY LN; satisfied 2026-09-04 || 2025-05-27; HomeTrust Bank; $1,071,860 / $1,056,645 / $1,066,460; 3570, 3620, 3610 SKY LN; satisfied 2026-05-13 to 2026-05-29 || 2024-10-17; HomeTrust Bank; $1,594,520; 3550 ALEXANDER CIR; satisfied 2026-03-13"
+S-48491-00134|GFO Home,GFO Home,keep,"2026-10-16; Prosperity Bank; $660,275; Williamson; 304/308/112/108 UPHILL DR + 719 S HEMINGWAY LOOP, LIBERTY HILL TX 78642 || 2026-10-16; Prosperity Bank; $660,275; Williamson; 312/316/320 UPHILL DR + 725/729 S HEMINGWAY LOOP, LIBERTY HILL TX 78642"
+S-48491-00258|Risewell Homes,Risewell Homes,keep,
+S-37085-05091|Ascot Homes,Ascot Homes,unsure,"2026-10-23; First Bank; $2,430,000; Harnett; no address/coords; refinance || 2026-09-02; First Bank; $1,771,875; Granville; no address/coords; purchase"
+S-37085-00039|NEW HOME INC LLC,NEW HOME INC LLC,unsure,"2026-10-29; First National Bank; $9,000,000; Johnston; 292 PRESERVE DR, BENSON || 2026-09-30; First Federal Bank; $325,463; Harnett; 85 RUTH CIR, FUQUAY VARINA || 2026-09-30; First Federal Bank; $351,010; Harnett; 97 SUNSET RIDGE DR, FUQUAY VARINA (6-address parcel) || 2026-08-26; OBLOCK Holdings; $300,000; Harnett; 66 FOLDED WINGS TRL, BROADWAY || 2026-08-20; First National Bank in Pinckneyville; $9,000,000; Johnston; no address || 2026-08-07; OBLOCK Holdings; $575,000; Harnett; 33/43/53/63/73 WADING TRL, LILLINGTON || 2026-07-31; First National Bank in Pinckneyville; $9,000,000; Harnett; no address"
+P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS,PRECISION CUSTOM HOMES & RENOVATIONS,keep,
+S-37085-00003|JSJ Builders,JSJ Builders,keep,"2026-10-28; United Community Bank; $60,000; Harnett; 619 S 4TH ST, SPRING LAKE || 2026-10-22; First National Bank; $4,000,000; Johnston; no address"
+S-37135-00029|GARMAN HOMES LLC,GARMAN HOMES LLC,keep,"2026-07-21; First National Bank in Pinckneyville; $20,000,000 (recorded); Orange; 1106/1102/1105 PINHOOK LN, MEBANE NC 27302"
+S-37101-00036|Scott Lee Homes,Scott Lee Homes,keep,"2025-05-20; United Community Bank; $2,700,000; Johnston; 181 BIG PINE RD, CLAYTON NC 27520"
+S-37037-00054|HOMES BY DICKERSON INC,HOMES BY DICKERSON INC,unsure,"2026-09-02; Regions Bank; $40,000,000 (recorded); Chatham; 75 WANDERING WAY, PITTSBORO NC 27312"
+S-48339-00082|Newmark Homes,Newmark Homes,keep,
+S-48201-00509|STONEMANOR HOMES,STONEMANOR HOMES,keep,2026-04-20;Transamerica;283637;VIA ISA LN refinance||2026-04-20;Transamerica;269862;VIA ISA LN refinance||2026-04-20;Transamerica;269862;VIA ISA LN refinance||2026-04-20;Transamerica;267107;VIA ISA LN refinance||2026-04-20;Transamerica;283637;VIA CAMI LN purchase (deed consideration 354500)||2026-04-20;Transamerica;269862;VIA CAMI LN refinance||2026-04-20;Transamerica;267107;VIA CAMI LN refinance||2026-04-20;Transamerica;283637;LA PAU LN purchase (deed consideration 0)
+P-48201-00145|America Intownhomes,America Intownhomes,unsure,2026-11-12;Southside Bank;770000;0 Katy St Houston||2026-10-27;Flagstar Bank;9585000;1 Fluor Daniel Dr Sugar Land||2026-09-10;US Bank;4500000;1907 Bellmeade St Houston||2026-09-04;US Bank;570000;0 Lake Kolbe Ln Houston||2026-07-30;Southside Bank;415000;11067 Chatterton Dr Houston||2026-06-04;Southside Bank;1865000;Lamelia Ln/Roblynn Ln Houston||2026-05-14;US Bank;416250;0 Katy St Houston (extension)||2026-05-05;Regions Bank;60000000;0 Cottage Grove Lake Dr Houston (with Austin Modern Lofts LLC; extension)||2026-04-21;US Bank;885000;0 Katy St Houston
+S-48339-00354|Caruso Homes,Caruso Homes,keep,
+P-37085-10040|Ben Stout Construction,Ben Stout Construction,unsure,"2026-10-29;Paragon Bank;187500;Harnett County, no address or coordinates, 13-month term, purchase||2026-10-19;Town Bank;4000000;Robeson County refinance, no address||2026-10-19;Lima One Capital;209250;Robeson County purchase||2026-10-19;Lima One Capital;206250;Robeson County refinance||2026-10-16;First Bank;300000;7031 Carter Smith Ln Stedman, Cumberland County refinance"
+P-37085-00071|WEAVER HOMES,WEAVER HOMES,keep,
+S-37037-00068|TRIPLE A HOMES INC,TRIPLE A HOMES INC,keep,
+S-37101-10198|RiverWILD,RiverWILD,keep,"2026-04-15;First National Bank in Pinckneyville;2000000;1134 MUDHAM RD, Wendell, vacant land purchase by RIVERWILD HOMES LLC, no satisfaction on record"
+P-37119-00120|JR Homes,JR Homes,unsure,
+S-37119-00549|DESIGNER CONSTRUCTION,DESIGNER CONSTRUCTION,keep,
+S-37025-00078|Niblock Homes,Niblock Homes,keep,
+S-48491-00129|Stylecraft,Stylecraft,keep,2026-01-29;City Bank;1320000;246 Gus Loop (satisfied 2026-10-07)||2026-04-24;City Bank;1080000;133 and 101 Hector Loop (satisfied 2026-10-07)||2026-07-22;City Bank;960000;212 Gus Loop (satisfied 2026-10-07)
+NL-B547F3B5|SSC LLC,SSC LLC,keep,
+NL-86AA4C1A|JR Homes,JR Homes,keep,
+NL-EA9AAC43|TruForge Homes,TruForge Homes,keep,
+NL-D4AF6717|Level Up Contracting,Level Up Contracting,keep,
+NL-D991C7A8|Deep Roots Group LLC,Deep Roots Group LLC,keep,
+NL-3EDC68DC|DIO Custom Homes,DIO Custom Homes,keep,
+NL-92DC3D59|Niblock Homes,Niblock Homes,unsure,
+NL-932DA5A3|Sangster Investments,Sangster Investments,unsure,
+NL-A1F3339B|Better Path Homes,Better Path Homes,unsure,
+NL-A5CF123B|Olympia & Wright Homes,Olympia & Wright Homes,unsure,
+P-37063-10005|DURHAM BUILDING CO LLC,DURHAM BUILDING CO LLC,unsure,
