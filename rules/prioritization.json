@@ -284,6 +284,14 @@
    "decided": "Ryan, 2026-11-28: 'yes' to 'Construction loans only' (option 1 of runs/2026-11-28/dryruns/confidence-framework.md)",
    "why": "A lot loan funds the land, not the house; a bank line is a talking point, not proof the project is funded. Removing a builder that still needs capital is the expensive mistake."
   },
+  "refresh": {
+   "value": {"new_priority": "same update", "unsure_recheck_days": 1, "clear_recheck_days": 7, "shallow_is_unscreened": true},
+   "since": "2026-12-03",
+   "by": "Ryan",
+   "quote": "when we added the new deals from Keenan, we instructired a refresh on HubSpot, but not on Elementix. Make sure that Elementix is added to that daily refresh when Priority Projects are added.",
+   "rule": "Every Priority project on the board (its lead project) has an Elementix loan screen before the board or a call sheet is republished: a project new to Priority is screened in the same update; an unsure or no-entity screen is re-checked every run; a clear screen is re-checked after 7 days; a screen that only counted loans without reading them ('rows not read') counts as not screened. Wake County has no mortgage data and is exempt (flagged NO DATA). The 1 and 7 days are the Strategist's defaults, for Ryan to change.",
+   "home": "scripts/board_loan_queue.py writes runs/<date>/loan-refresh-queue.csv; scripts/check_run.py check 'elementix' fails while the queue holds an unscreened Priority project."
+  },
   "trigger": {
    "value": "call_window",
    "since": "2026-12-01",

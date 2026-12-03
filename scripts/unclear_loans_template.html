@@ -1,0 +1,83 @@
+<title>Unclear loan checks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a to-do list for Ryan, grouped by what clears each check
+   IDEA a clerk's request slip: each unclear check names the one record that settles it
+   PICTURE one full-width bar of the 21 checks, split by who can clear them
+   COLOUR white, black, vermilion for "we can do it now"; greys for the rest
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT title and finding, bar, filters, then the list; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#14110f,#f3efec);--mut:light-dark(#5d5753,#b3aca7);--line:light-dark(#e6e1dd,#33292a);--acc:light-dark(#e23d12,#ff6a3d);--k1:light-dark(#14110f,#f3efec);--k2:light-dark(#6b6460,#a39b96);--k3:light-dark(#b0a8a3,#6b6360);--k4:light-dark(#d9d3cf,#463d3b);--chip:light-dark(#f4f1ee,#221a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:800 clamp(34px,5vw,52px)/1.05 "Sofia Sans Condensed",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.lede{font-size:18px;max-width:62ch;margin:0 0 22px}
+.lede b{color:var(--acc)}
+.bar{display:flex;height:56px;border-radius:4px;overflow:hidden;margin-bottom:8px}
+.bar div{display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:6px 18px;font-size:14px;margin-bottom:22px}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.f{font:600 14px "Instrument Sans",sans-serif;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dl{margin-left:auto;background:var(--acc);color:#fff;border-color:var(--acc)}
+.msg{font-size:14px;color:var(--mut);min-height:20px;margin-bottom:6px}
+.grp{margin:26px 0 8px;font-size:20px;font-weight:700;display:flex;gap:10px;align-items:baseline}
+.grp small{font-weight:400;color:var(--mut);font-size:14px}
+.card{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,1.1fr);gap:8px 22px}
+.card .b{font-weight:700}.card .p{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:3px;padding:1px 6px;margin-top:4px;background:var(--chip);color:var(--mut)}
+.tag.pri{background:var(--acc);color:#fff}
+.found{font-weight:600}.mean{color:var(--mut)}
+.fix{border-left:3px solid var(--acc);padding-left:10px}
+.fix .doc{font-weight:700;overflow-wrap:anywhere}.fix .who{font-size:14px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:26px;max-width:75ch}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr)}.dl{margin-left:0}}
+</style>
+<div class="band">
+<h1>Unclear loan checks</h1>
+<p class="lede" id="lede"></p>
+<div class="bar" id="bar" role="img"></div>
+<div class="legend" id="legend"></div>
+<div class="tools" id="tools"></div>
+<div class="msg" id="msg" role="status"></div>
+<div id="list"></div>
+<p class="note">Source: the loan screen (Elementix recorded mortgages, checked 2026-11-27 to 2026-12-03), runs/2026-12-03/decisions-loan.csv; plain readings and fixes in runs/2026-12-03/loan-clarity.csv. Not listed: the 4 Wake County builders on the board marked NO DATA. Wake has no mortgage records in Elementix, so no single document clears them; that waits for Keenan's mortgage system (Ryan, 2026-12-01). Board as of 2026-12-03.</p>
+</div>
+<script>
+{
+const D=__DATA__;const CSV=__CSV__;
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K=[
+ {k:"Read loans in Elementix",t:"We can clear these now",d:"Read loans already in Elementix",c:"var(--acc)",fg:"#fff"},
+ {k:"County document",t:"One county document each",d:"A deed of trust or plat we can look up",c:"var(--k1)",fg:"var(--bg)"},
+ {k:"Legal entity name",t:"Keenan: the builder's legal name",d:"Or HubSpot",c:"var(--k2)",fg:"#fff"},
+ {k:"Parcel APN / address",t:"Keenan: parcel or address",d:"The plan has no location",c:"var(--k3)",fg:"var(--ink)"},
+ {k:"Rule decision",t:"Ryan: a rule",d:"No document settles it",c:"var(--k4)",fg:"var(--ink)"}];
+const n=k=>D.filter(r=>r.kind===k).length;
+const pri=r=>/^Priority/.test(r.board_group);
+document.getElementById("lede").innerHTML=`${D.length} loan checks are unclear. <b>${n(K[0].k)} we can clear now</b> by reading loans already in Elementix; ${n(K[1].k)} need one county document each; ${n(K[2].k)+n(K[3].k)} need a name or parcel from Keenan; ${n(K[4].k)} needs your rule. ${D.filter(pri).length} are Priority builders on the board.`;
+document.getElementById("bar").setAttribute("aria-label",K.map(x=>x.t+": "+n(x.k)).join("; "));
+document.getElementById("bar").innerHTML=K.map(x=>`<div style="flex:${n(x.k)};background:${x.c};color:${x.fg}" title="${e(x.t)}">${n(x.k)}</div>`).join("");
+document.getElementById("legend").innerHTML=K.map(x=>`<div><span style="background:${x.c}"></span><b>${e(x.t)}</b> · ${n(x.k)}<br><small style="color:var(--mut)">${e(x.d)}</small></div>`).join("");
+let F="all";
+const tools=()=>{document.getElementById("tools").innerHTML=[["all","All "+D.length],["pri","Priority only "+D.filter(pri).length]].map(([k,l])=>`<button class="f" data-f="${k}" aria-pressed="${F===k}">${e(l)}</button>`).join("")+`<button class="f dl" id="dl">Download list (CSV)</button>`};
+const list=()=>{const rows=D.filter(r=>F==="all"||pri(r));
+document.getElementById("list").innerHTML=K.map(x=>{const g=rows.filter(r=>r.kind===x.k);if(!g.length)return"";
+return `<div class="grp">${e(x.t)} <small>${g.length}</small></div>`+g.map(r=>`<div class="card"><div><div class="b">${e(r.builder)}</div><div class="p">${e(r.project)}${r.county&&r.county!=="see project"?" · "+e(r.county):""}</div><span class="tag${pri(r)?" pri":""}">${e(r.board_group)}</span> <span class="tag">${e(r.result)}</span></div>
+<div><div class="found">${e(r.found)}</div><div class="mean">${e(r.meaning)}</div></div>
+<div class="fix"><div class="doc">${e(r.what_would_make_it_clear)}</div>${r.document_ids?`<div>Document: ${e(r.document_ids)}</div>`:""}<div class="who">Who: ${e(r.who)}</div></div></div>`).join("")}).join("")};
+const draw=()=>{tools();list()};
+document.getElementById("tools").addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;
+if(b.id==="dl"){const m=document.getElementById("msg");try{const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;
+if(!dl){m.textContent="Downloads are not available in this view.";return}
+await dl.save({filename:"unclear-loan-checks-2026-12-03.csv",data:new Blob([CSV],{type:"text/csv"})});m.textContent="Saved."}
+catch(err){m.textContent=err&&err.code==="declined"?"Download cancelled.":"The download did not complete ("+((err&&err.code)||"error")+")."}return}
+F=b.dataset.f;draw()});
+draw();
+}
+</script>

@@ -336,6 +336,19 @@ def check_hubspot_fresh(run, root):
     return bad
 
 
+
+def check_elementix_fresh(run, root):
+    """Ryan, 2026-12-03: "Make sure that Elementix is added to that daily refresh when Priority Projects are added".
+    Every Priority project on the board has a usable Elementix loan screen (scripts/board_loan_queue.py): none new to
+    Priority and unscreened, none whose loans were only counted. Wake (no mortgage data) is exempt."""
+    if not os.path.exists(os.path.join(run, "launch", "allocation.html")):
+        return []
+    import importlib.util as _u
+    sp = _u.spec_from_file_location("board_loan_queue", os.path.join(root, "scripts", "board_loan_queue.py"))
+    m = _u.module_from_spec(sp); sp.loader.exec_module(m)
+    return [f"Priority project with no usable Elementix screen: {r['builder']} · {r['project']} ({r['why']})"
+            for r in m.queue(os.path.basename(run.rstrip(os.sep)), run) if r["blocking"] == "yes"]
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -343,7 +356,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("ron", "Strategist: Ron's list", check_ron),
           ("note", "Strategist: note and dashboard", check_note),
           ("facts", "One home per fact: Rough, arms, sheets", check_facts),
-          ("hubspot", "HubSpot fresh: history and board pulled today", check_hubspot_fresh)]
+          ("hubspot", "HubSpot fresh: history and board pulled today", check_hubspot_fresh),
+          ("elementix", "Elementix: every Priority project loan-screened", check_elementix_fresh)]
 
 
 def run_checks(run, root, only=None):
@@ -387,7 +401,13 @@ def self_test():
     json.dump({"_date": os.path.basename(tmp)}, open(os.path.join(tmp, "launch", "board-hubspot.json"), "w"))
     os.makedirs(os.path.join(tmp, "raw", "history"), exist_ok=True)
     json.dump({"read": ["emails-new"], "not_read": []}, open(os.path.join(tmp, "raw", "history", "plan.json"), "w"))
+    _dk = next((r["key"] for r in rd(os.path.join(tmp, "decisions-loan.csv")) if r.get("decision") == "keep"), "") \
+        if os.path.exists(os.path.join(tmp, "decisions-loan.csv")) else ""
+    def _board(k):   # one Priority card for the Elementix check: screened (base) or with no screen (plant)
+        open(os.path.join(tmp, "launch", "allocation.html"), "w").write("const D=" + json.dumps([{"band": 1, "key": k, "sheet_builder": "Test", "project": "Test"}]) + ";")
+    _board(_dk)
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    _board("X-00000|Planted builder")
     # plant
     json.dump({"_date": "1999-01-01"}, open(os.path.join(tmp, "launch", "board-hubspot.json"), "w"))   # yesterday's pull
     cl = rd(os.path.join(tmp, "call-list.csv")); r0 = next(r for r in cl if r["section"] == "ranked")

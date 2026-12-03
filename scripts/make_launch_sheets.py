@@ -1158,6 +1158,17 @@ def main():
             if (_r.get("drop_reason") or "").strip() == "recorded_loan":
                 _drop.add(_r["key"].strip())
         BANDS[1], BANDS[1.3], BANDS[1.6] = "Priority Projects", "Priority UNCLEAR LOAN", "Priority LOAN IN PLACE"
+        # Ryan, 2026-12-03 (Elementix refresh): the label is the screen of the project the card shows, when that project
+        # has one; the builder's Call List screen only when it has none (Newmark and Niblock showed one project's CLEAR or
+        # UNSURE beside another project).
+        _LEAD = {}
+        for _r in (_c.DictReader(open(_dlp, encoding="utf-8")) if os.path.exists(_dlp) else []):
+            _LEAD[(_r.get("key") or "").strip()] = ("CLEAR" if _r.get("decision") == "keep" else
+                                                     "UNSURE" if (_r.get("entity_name_matched") or "").strip() else "NO ENTITY") \
+                if _r.get("decision") in ("keep", "unsure") else None
+        for c in board:
+            if c.get("band") == 1 and _LEAD.get((c.get("key") or "").strip()):
+                c["loan_check"] = _LEAD[c["key"].strip()]
         for c in board:
             if c.get("band") != 1:
                 continue
@@ -1187,7 +1198,7 @@ def main():
         for c in board:
             if c.get("band") not in (1, 1.3, 1.6):
                 continue
-            k = c["key"] if c["band"] == 1.6 else (CL_KEY.get(c["sheet_builder"]) or c["key"])
+            k = c["key"] if (c["band"] == 1.6 or c["key"] in _DL) else (CL_KEY.get(c["sheet_builder"]) or c["key"])
             d = _DL.get(k)
             lp = {"label": c.get("loan_check") or "NOT RUN", "project": _PN.get(k, "") or c["project"], "other": k != c["key"]}
             if not d:

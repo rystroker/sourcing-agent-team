@@ -52,8 +52,19 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    `runs/<today>/raw/board-hubspot/<name>.tsv`. Then `--build` writes `runs/<today>/launch/board-hubspot.json`, which the
    board reads (it shows "HubSpot as of <time>"). If a query cannot run, `--build` writes nothing and exits 1; the
    `check_run.py` "HubSpot fresh" check then fails and no page is republished (1c). **The same rule holds for any update
-   outside the morning run:** before a call sheet, the board or a dashboard is rebuilt and republished, run 1a and 1a2
-   again in that session.
+   outside the morning run:** before a call sheet, the board or a dashboard is rebuilt and republished, run 1a, 1a2 and
+   1a4 again in that session.
+1a4. **Elementix refresh for Priority projects (Ryan, 2026-12-03: "Make sure that Elementix is added to that daily refresh
+   when Priority Projects are added").** After the board is built and before it, a call sheet or a dashboard is
+   published: `python3 -I scripts/board_loan_queue.py --date <today>` writes `runs/<today>/loan-refresh-queue.csv`, every
+   Priority project (the board card's lead project) that needs an Elementix loan check now: new to Priority with no
+   screen; loans counted but not read; unsure (re-checked every run); clear but older than 7 days
+   (`rules/prioritization.json` `loan_screen.refresh`). Screen each with the four checks (who, where, still open, kind;
+   construction loans on 3/4 of the lots drop it), READING the loans, not only counting them; append or replace its row in
+   `runs/<today>/decisions-loan.csv` (source "Elementix, checked <today>") and its plain two lines and fix in
+   `runs/<today>/loan-clarity.csv`. Then rebuild the board. Wake County is exempt (no mortgage data). `check_run.py`
+   "Elementix" fails while a Priority project has no usable screen, and nothing is republished (1c). This applies
+   whenever Keenan's new leads or a midday update add Priority projects, not only in the morning.
 1a3. **Fridays: the flow table (PLAN.md section 4; Ryan, 2026-12-03: "yes, build it for tomorrow").** After the Scoreboard
    and 1b, `python3 -I scripts/flow_table.py --date <today>` writes `runs/<today>/flow-table.md` and `.json`: the count
    at each stage from Keenan's sheet to a Deal, against the last table, and the narrowest stage. Put the table and its
