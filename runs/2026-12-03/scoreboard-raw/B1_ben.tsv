@@ -1,0 +1,75 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 72 of 72 total results. [window set: 2026-12-03 = 2026-12-02 file plus jr homes of alabama llc (first emailed 2026-12-02) from the 2026-12-03 tail pull; other tail companies already present or pre-window]
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+Unassigned	2026-10-26T17:40:16Z	Unassigned
+center creek capital group	2026-10-08T19:14:48Z	9127786061
+information management network	2026-11-03T16:35:16.941Z	9150293279
+piedmont residential	2026-10-31T14:05:48.269Z	17253890422
+anchor loans	2026-10-07T19:34:39Z	17682212985
+encore finance	2026-10-14T18:22:39Z	18003574052
+dsld homes	2026-10-28T18:57:11.157Z	18925512234
+mty builders	2026-11-24T18:02:25.057Z	19797255012
+brighton homes	2026-10-26T16:01:52Z	20622558468
+jackson becker communities	2026-10-06T15:08:30Z	21134974356
+beauxwright	2026-10-06T21:51:31Z	21136363804
+traton homes	2026-10-28T18:39:03.455Z	21136576369
+stoneworks building group,	2026-10-07T21:24:59Z	21468796524
+dalamar homes	2026-11-04T14:59:20.009Z	22831272813
+harpeth valley homes	2026-10-14T16:48:47Z	25107117655
+i fund cities	2026-10-13T13:45:09Z	27098610571
+royster commercial real estate	2026-10-22T18:54:32Z	28279916299
+jsj builders	2026-10-21T15:32:32Z	29214346911
+john houston homes	2026-10-26T17:36:29Z	30629812827
+informa plc	2026-11-03T16:35:16.941Z	30761861236
+deluxeton homes	2026-11-17T17:53:55.984Z	31441044760
+setanta development capital	2026-10-20T14:03:50Z	31544989261
+southwyck homes	2026-11-18T16:49:13.383Z	35376042924
+riverway homes	2026-11-23T17:34:54.862Z	36311530405
+center park homes	2026-11-05T01:48:49.754Z	36370820200
+banner residential	2026-11-05T01:48:49.754Z	38656436226
+valor communities	2026-10-26T19:09:27Z	38702401863
+skyline homes	2026-11-23T17:42:05.748Z	39089917359
+roots	2026-10-19T13:39:13Z	39089917510
+hughston homes	2026-11-18T14:36:55.228Z	39101599317
+roots real estate	2026-11-12T23:46:24.767Z	39505265202
+your business	2026-11-16T13:37:58Z	41413477293
+bluscape homes	2026-11-17T18:13:45.586Z	42616664170
+loudermilk homes	2026-11-18T14:44:45.475Z	43251208863
+apollo global management	2026-10-30T14:13:23.315Z	45165131032
+grand homes	2026-10-26T16:55:21Z	45216075059
+oakwood strategic capital llc	2026-11-10T21:41:45.119Z	45366948725
+new peak construction	2026-10-07T18:03:34Z	50631438935
+kdm development	2026-10-14T17:07:29Z	50795994908
+dacasa homes	2026-11-24T21:02:43.717Z	53548401427
+park street homes	2026-11-24T21:07:09.227Z	53700863348
+lnd homes	2026-10-14T17:09:47Z	54150679342
+landmark 24 homes	2026-10-07T19:34:39Z	54596537861
+urrly	2026-11-04T13:22:06.306Z	55519988613
+center street lending	2026-10-05T13:59:49Z	56468489890
+Unassigned	2026-10-20T21:22:42Z	56608405396
+sylvan road	2026-11-10T15:26:44.022Z	57101812655
+growth homes	2026-11-17T22:16:42.704Z	57671414032
+shenandoah homes	2026-10-26T16:06:36Z	58470907552
+equilibrium advisory partners, llc	2026-11-05T01:48:49.754Z	58534812567
+alcoa properties llc	2026-10-08T14:50:55.227Z	59033859900
+heatherland homes llc	2026-11-18T14:25:51.858Z	59044727186
+l&l construction group	2026-10-08T15:05:09.647Z	59071986784
+vennterra	2026-10-28T16:56:54.520Z	60132033704
+legacy home builders	2026-10-27T15:14:00Z	60135336817
+apex ai	2026-10-27T22:00:14.297Z	60181316702
+avenue one	2026-10-05T13:59:49Z	60370376830
+nova casa	2026-11-03T15:03:39.074Z	60516665646
+recon property group	2026-11-04T18:21:04.042Z	60587617968
+Unassigned	2026-11-04T18:38:43.511Z	60596078244
+arey properties	2026-11-10T16:23:59.012Z	60604906241
+brookridge capital	2026-11-10T21:41:45.119Z	60949285233
+cornerstone homes	2026-11-17T18:00:15.457Z	61081585029
+anchor homes construction	2026-11-17T19:42:56.886Z	61120003642
+cmllcs.com	2026-11-17T19:45:06.235Z	61126327732
+sandcastle homes	2026-11-30T17:36:09.486Z	53545187162
+veer development	2026-11-30T18:10:26.813Z	61770317589
+lgi homes	2026-12-01T15:23:18.747Z	17682205445
+blandford homes	2026-12-01T18:52:23.529Z	21136307526
+scott communities	2026-12-01T18:51:33.914Z	31385767760
+centennial homes	2026-12-01T14:27:44.323Z	56848781414
+jr homes of alabama llc	2026-12-02T16:58:43.516Z	31650454351

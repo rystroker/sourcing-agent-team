@@ -66,10 +66,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "America Intownhomes": {
@@ -85,10 +85,10 @@
    "decision": "match",
    "confidence": "0.85",
    "drop": "",
-   "reason": "adjudicated by agent: Kolbe Farms is an InTown Homes community in Houston; record entity America Intownhomes LLC is its project LLC [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: Kolbe Farms is an InTown Homes community in Houston; record entity America Intownhomes LLC is its project LLC [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Arcada Homes LLC": {
@@ -123,10 +123,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Ashlyn Homes": {
@@ -178,10 +178,29 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: no Belmont company in HubSpot; Reserve Builders is a different name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: no Belmont company in HubSpot; Reserve Builders is a different name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "BELMONT RESIDENTIAL LLC": {
+  "hubspot": {
+   "builder": "BELMONT RESIDENTIAL LLC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "BHD HOMES LLC": {
@@ -215,10 +234,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: searched \"Build Raleigh\" on COMPANY, 0 results; name-rule candidate rejected [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: searched \"Build Raleigh\" on COMPANY, 0 results; name-rule candidate rejected [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Baker Residential": {
@@ -234,10 +253,29 @@
    "decision": "match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "company name equals builder_entity [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder_entity [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Barringer Homes": {
+  "hubspot": {
+   "builder": "Barringer Homes",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Bayway Homes": {
@@ -271,10 +309,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Blackburn Group Llc": {
@@ -290,10 +328,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Bounty Construction": {
@@ -309,10 +347,29 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Braswell Custom Homes": {
+  "hubspot": {
+   "builder": "Braswell Custom Homes",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Broadstreet Homes": {
@@ -347,10 +404,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "CANNON VILLAGE TMT LP": {
@@ -366,10 +423,10 @@
    "decision": "no match",
    "confidence": "0.8",
    "drop": "",
-   "reason": "adjudicated by agent: candidates \"The Village\" / \"Village Homes\" share only a generic word [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: candidates \"The Village\" / \"Village Homes\" share only a generic word [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "CARROLL CONSTRUCTION HOMES": {
@@ -385,10 +442,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "CATES BUILDING INC": {
@@ -404,10 +461,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "CEBRA GROVE LP": {
@@ -459,10 +516,10 @@
    "decision": "no match",
    "confidence": "0.8",
    "drop": "",
-   "reason": "adjudicated by agent: project LLC (Fort Bend / Brazoria TX); Audubon Communities and Audubon are Atlanta companies [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: project LLC (Fort Bend / Brazoria TX); Audubon Communities and Audubon are Atlanta companies [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Caruso Homes": {
@@ -478,10 +535,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Champion Heavens Builders": {
@@ -552,10 +609,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "hubspot_engaged_or_later",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Clarity Homes": {
@@ -571,10 +628,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Classica Homes": {
@@ -590,10 +647,29 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Colebrooke Custom Homes": {
+  "hubspot": {
+   "builder": "Colebrooke Custom Homes",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Contempo Builder": {
@@ -609,10 +685,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Copper Builders": {
@@ -628,10 +704,29 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "hubspot_engaged_or_later",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Cp Ml 2024-Trm-SFR LLC": {
+  "hubspot": {
+   "builder": "Cp Ml 2024-Trm-SFR LLC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Cross Custom Homes": {
@@ -688,6 +783,25 @@
    "source": "HubSpot, checked 2026-11-27"
   }
  },
+ "DESIGNER CONSTRUCTION": {
+  "hubspot": {
+   "builder": "DESIGNER CONSTRUCTION",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
  "DSLD Homes": {
   "hubspot": {
    "builder": "DSLD Homes",
@@ -701,10 +815,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "hubspot_engaged_or_later",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "David Patterson Homes": {
@@ -720,10 +834,10 @@
    "decision": "no match",
    "confidence": "0.8",
    "drop": "",
-   "reason": "adjudicated by agent: only candidates are Patterson Homes (Highland UT) and Patterson Company LLC, other builders [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: only candidates are Patterson Homes (Highland UT) and Patterson Company LLC, other builders [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Debo Homes": {
@@ -794,10 +908,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "EL & TAYLORS LLC": {
@@ -813,10 +927,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "ENTERRA HOMES": {
@@ -892,6 +1006,25 @@
    "source": "HubSpot, checked 2026-11-27"
   }
  },
+ "Empire Communities (Empire Homes) / SouthCraft": {
+  "hubspot": {
+   "builder": "Empire Communities (Empire Homes) / SouthCraft",
+   "hubspot_company_id": "21134891127",
+   "hubspot_name": "The Empire Group, LLC",
+   "lifecyclestage": "lead",
+   "lifecycle_label": "1 - Known",
+   "owner": "",
+   "notes_last_contacted": "2024-07-25T16:10:39.242Z",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.83",
+   "drop": "",
+   "reason": "name overlaps The Empire Group, LLC / EMPIRE COMMUNITIES / Empire Homes; Jev no_match p=0.83 (candidate rejected; search HubSpot by other names before accepting no match) [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
  "Essex Homes": {
   "hubspot": {
    "builder": "Essex Homes",
@@ -905,10 +1038,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: only HubSpot candidates are a California REIT and a college [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: only HubSpot candidates are a California REIT and a college [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Evans Coghill Homes  II": {
@@ -924,10 +1057,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: no Evans Coghill in HubSpot; Evans Properties is a different company [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: no Evans Coghill in HubSpot; Evans Properties is a different company [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Exeter Building Company": {
@@ -943,10 +1076,10 @@
    "decision": "no match",
    "confidence": "0.85",
    "drop": "",
-   "reason": "adjudicated by agent: EQT Exeter is a Pennsylvania investor; no HubSpot company for Exeter Building Co (Wake NC) [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: EQT Exeter is a Pennsylvania investor; no HubSpot company for Exeter Building Co (Wake NC) [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "FRANKEL HOMES LTD": {
@@ -998,10 +1131,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Fleming Homes": {
@@ -1017,10 +1150,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Four Corners of Charlotte": {
@@ -1036,10 +1169,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Frontier Custom Builders": {
@@ -1073,10 +1206,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "GEMSTONE HOMES LLC": {
@@ -1111,10 +1244,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "GICOR INC": {
@@ -1148,10 +1281,29 @@
    "decision": "no match",
    "confidence": "0.8",
    "drop": "",
-   "reason": "adjudicated by agent: candidates are Tradition Homes (TX), Tradition Homes (NC, Kernersville), Grand Traditions (Fallbrook CA, DQ): none is Grand Tradition LLC of Wake / Orange [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: candidates are Tradition Homes (TX), Tradition Homes (NC, Kernersville), Grand Traditions (Fallbrook CA, DQ): none is Grand Tradition LLC of Wake / Orange [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Gammon Communities": {
+  "hubspot": {
+   "builder": "Gammon Communities",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Giddens Homes": {
@@ -1167,10 +1319,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Gracemark Homes": {
@@ -1204,10 +1356,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Grand living Homes": {
@@ -1223,10 +1375,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Graywood Companies": {
@@ -1316,10 +1468,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "HHHunt": {
@@ -1335,10 +1487,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "HMH Lifestyles LP": {
@@ -1359,6 +1511,25 @@
    "source": "HubSpot, checked 2026-11-27"
   }
  },
+ "HOMES BY ATH LLC": {
+  "hubspot": {
+   "builder": "HOMES BY ATH LLC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
  "HOMES BY DICKERSON INC": {
   "hubspot": {
    "builder": "HOMES BY DICKERSON INC",
@@ -1372,10 +1543,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "HOWARD STREET CONDOS LP": {
@@ -1391,10 +1562,29 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Heritage Homes (Lake Jackson)": {
+  "hubspot": {
+   "builder": "Heritage Homes (Lake Jackson)",
+   "hubspot_company_id": "19401536415",
+   "hubspot_name": "HERITAGE GROUP HOMES LLC",
+   "lifecyclestage": "marketingqualifiedlead",
+   "lifecycle_label": "2 - Sales Ready",
+   "owner": "",
+   "notes_last_contacted": "2024-06-05T18:33:04.803Z",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.85",
+   "drop": "",
+   "reason": "name overlaps HERITAGE GROUP HOMES LLC / Heritage Homes / Heritage Builders; Jev no_match p=0.85 (candidate rejected; search HubSpot by other names before accepting no match) [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Herzog Homes": {
@@ -1428,10 +1618,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Hopper Communities": {
@@ -1447,10 +1637,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Houston Habitat for Humanity": {
@@ -1466,10 +1656,10 @@
    "decision": "no match",
    "confidence": "0.85",
    "drop": "",
-   "reason": "adjudicated by agent: the HubSpot Habitat for Humanity record is the Atlanta affiliate [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: the HubSpot Habitat for Humanity record is the Atlanta affiliate [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "ICG Homes, LLC": {
@@ -1485,10 +1675,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "INDIE HEIGHTS SFR 46 LLC": {
@@ -1540,10 +1730,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "JR Homes": {
@@ -1559,10 +1749,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "JSJ Builders": {
@@ -1578,10 +1768,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "hubspot_engaged_or_later",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "JW Collection": {
@@ -1597,10 +1787,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "JWC MH LLC": {
@@ -1616,10 +1806,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Jamestown Estate Homes": {
@@ -1658,6 +1848,25 @@
    "source": "HubSpot, checked 2026-11-27"
   }
  },
+ "John R. McCormick Contracting": {
+  "hubspot": {
+   "builder": "John R. McCormick Contracting",
+   "hubspot_company_id": "30629812827",
+   "hubspot_name": "John Houston Homes",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "Ben Conte",
+   "notes_last_contacted": "2026-10-26T17:36:29Z",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.98",
+   "drop": "",
+   "reason": "name overlaps John Houston Homes / McCormick Development Corp / McCormick Development Corp; Jev no_match p=0.98 (candidate rejected; search HubSpot by other names before accepting no match) [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
  "Jones Homes Usa": {
   "hubspot": {
    "builder": "Jones Homes Usa",
@@ -1689,10 +1898,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "KM Homes": {
@@ -1708,10 +1917,10 @@
    "decision": "match",
    "confidence": "0.86",
    "drop": "",
-   "reason": "2 HubSpot companies share this name; Jev match p=0.86 [from cache] [from cache] [from cache] [from cache]",
+   "reason": "2 HubSpot companies share this name; Jev match p=0.86 [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Kendall Homes": {
@@ -1750,6 +1959,25 @@
    "source": "HubSpot, checked 2026-11-27"
   }
  },
+ "Key Builders Inc": {
+  "hubspot": {
+   "builder": "Key Builders Inc",
+   "hubspot_company_id": "29963107253",
+   "hubspot_name": "Key Builders LLC",
+   "lifecyclestage": "marketingqualifiedlead",
+   "lifecycle_label": "2 - Sales Ready",
+   "owner": "488628763",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
  "Kickerillo Companies": {
   "hubspot": {
    "builder": "Kickerillo Companies",
@@ -1781,10 +2009,10 @@
    "decision": "match",
    "confidence": "0.86",
    "drop": "",
-   "reason": "name overlaps KINGER DEVELOPMENT & INVESTMENTS LLC; Jev match p=0.86 [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "name overlaps KINGER DEVELOPMENT & INVESTMENTS LLC; Jev match p=0.86 [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Knotts Builders": {
@@ -1800,10 +2028,29 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "LAWRENCE HOMES": {
+  "hubspot": {
+   "builder": "LAWRENCE HOMES",
+   "hubspot_company_id": "17254339714",
+   "hubspot_name": "LAWRENCE HOMES LLC",
+   "lifecyclestage": "marketingqualifiedlead",
+   "lifecycle_label": "2 - Sales Ready",
+   "owner": "Michael Lipman",
+   "notes_last_contacted": "2025-06-13T20:52:04.610Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "LEGACY CUSTOM HOMES INC": {
@@ -1819,10 +2066,10 @@
    "decision": "match",
    "confidence": "0.85",
    "drop": "",
-   "reason": "adjudicated by agent: Legacy Custom Homes, legacycustomhomes.com, Raleigh NC (lead; owner id 530798717 is not in the owner map); the second Legacy Custom Homes (legacyhomesoc.com) has no city [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: Legacy Custom Homes, legacycustomhomes.com, Raleigh NC (lead; owner id 530798717 is not in the owner map); the second Legacy Custom Homes (legacyhomesoc.com) has no city [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "LILIUM HOMES INC": {
@@ -1838,10 +2085,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "LNR AIV LLC": {
@@ -1947,10 +2194,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "MAJ Permits Inc.": {
@@ -1984,10 +2231,29 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Madison Simmons Homes": {
+  "hubspot": {
+   "builder": "Madison Simmons Homes",
+   "hubspot_company_id": "21136576376",
+   "hubspot_name": "Madison Development Corporation",
+   "lifecyclestage": "164524984",
+   "lifecycle_label": "Disqualified",
+   "owner": "488628763",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "name overlaps Madison Development Corporation / Simmons Homes; Jev no_match p=0.95 (candidate rejected; search HubSpot by other names before accepting no match) [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Marbella Homes LLC": {
@@ -2022,10 +2288,29 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Massengill Design-Build": {
+  "hubspot": {
+   "builder": "Massengill Design-Build",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "McKee Homes": {
@@ -2041,10 +2326,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "McKinley Homes": {
@@ -2060,10 +2345,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "McVaugh Custom Homes": {
@@ -2098,10 +2383,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Meeting Street Homes & Communities": {
@@ -2136,10 +2421,10 @@
    "decision": "match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: exact name, one HubSpot company by that name (Raleigh NC, DQ, Ben) [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: exact name, one HubSpot company by that name (Raleigh NC, DQ, Ben) [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "NSR-HTC": {
@@ -2173,10 +2458,29 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: no HubSpot company with this name; Wylie Holdings is in Pittsburgh [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: no HubSpot company with this name; Wylie Holdings is in Pittsburgh [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "National Home Corporation": {
+  "hubspot": {
+   "builder": "National Home Corporation",
+   "hubspot_company_id": "18079801431",
+   "hubspot_name": "National Home Corp",
+   "lifecyclestage": "marketingqualifiedlead",
+   "lifecycle_label": "2 - Sales Ready",
+   "owner": "Michael Lipman",
+   "notes_last_contacted": "2026-06-24T17:49:27.854Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Nest Homes": {
@@ -2210,10 +2514,10 @@
    "decision": "match",
    "confidence": "0.85",
    "drop": "",
-   "reason": "adjudicated by agent: same name as NEW HOME INC LLC (Raleigh NC, newhomeinc.com); sheet carries two spellings, a line for Keenan [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: same name as NEW HOME INC LLC (Raleigh NC, newhomeinc.com); sheet carries two spellings, a line for Keenan [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "NewStyle Communities": {
@@ -2229,10 +2533,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Newmark Homes": {
@@ -2248,10 +2552,10 @@
    "decision": "match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "company name equals builder_entity [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder_entity [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Niblock Homes": {
@@ -2267,10 +2571,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "North State Development (with Madison Simmons Homes & Communities)": {
@@ -2286,10 +2590,10 @@
    "decision": "match",
    "confidence": "0.85",
    "drop": "",
-   "reason": "adjudicated by agent: HubSpot has North State Development, LLC in Cornelius NC, next to the Iredell County project [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: HubSpot has North State Development, LLC in Cornelius NC, next to the Iredell County project [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Northway Homes": {
@@ -2305,10 +2609,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "hubspot_engaged_or_later",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "OAKLAWN PROJECT I LLC": {
@@ -2343,10 +2647,60 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "P & C Homes LLC": {
+  "hubspot": {
+   "builder": "P & C Homes LLC",
+   "hubspot_company_id": "28880985392",
+   "hubspot_name": "P and C Homes",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "Ben Conte",
+   "notes_last_contacted": "2025-04-30T21:08:02.780Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "P-37085-00071|WEAVER HOMES": {
+  "loan": {
+   "key": "P-37085-00071|WEAVER HOMES",
+   "builder": "WEAVER HOMES",
+   "builder_entity": "WEAVER HOMES",
+   "state": "NC",
+   "entity_id": "8212b3b6-87c4-5ac4-9716-90c32a445e49",
+   "entity_name_matched": "WEAVER HOMES",
+   "match_method": "match_entity exact",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2026-07-23",
+   "mortgages_since_count": "0",
+   "site_check_method": "plan row, no lat/lon, address or APN: searched project name as an address (1 search), no hit naming the project",
+   "site_check_result": "no site-level check possible (no loan found at entity level)",
+   "related_entities_checked": "co-occurring entities: none",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "none found",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "Entity found; 0 mortgages since 2026-07-23; no related entities. Plan row with no lat/lon, address or APN, so no site-level check was possible (project-name address search found nothing); keep at the 0.8 floor.",
+   "source": "Elementix, checked 2026-12-01",
+   "method": "v3",
+   "loan_pattern": "",
+   "lots_financed": "0",
+   "loan_pattern_note": "no recorded loan found at entity level",
+   "loan_kind": "",
+   "still_open": "",
+   "date": "2026-12-03"
   }
  },
  "P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS": {
@@ -2377,7 +2731,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "P-37119-00040|Niblock Homes": {
@@ -2408,7 +2762,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "P-37119-00281|Hopper Communities": {
@@ -2439,7 +2793,7 @@
    "loan_pattern_note": "Builder forms a per-project LLC ('HC <project> LLC'); re-screen for an 'HC Mountain Park' LLC on later runs, and run get_address_transactions once a parcel address or APN is on record.",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "P-37119-00420|Hopper Communities": {
@@ -2470,7 +2824,26 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "POMONA HD SPECIALTY LLC": {
+  "hubspot": {
+   "builder": "POMONA HD SPECIALTY LLC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "PRECISION CUSTOM HOMES & RENOVATIONS": {
@@ -2486,10 +2859,29 @@
    "decision": "match",
    "confidence": "0.85",
    "drop": "",
-   "reason": "adjudicated by agent: Precision Custom Homes, domain precisioncustomhomesnc.com, project in Harnett NC; other Precision companies are other states or not builders [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: Precision Custom Homes, domain precisioncustomhomesnc.com, project in Harnett NC; other Precision companies are other states or not builders [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "PROJECT HOMES LLC": {
+  "hubspot": {
+   "builder": "PROJECT HOMES LLC",
+   "hubspot_company_id": "18600984383",
+   "hubspot_name": "PROJECT BAY LLC",
+   "lifecyclestage": "164524984",
+   "lifecycle_label": "Disqualified",
+   "owner": "",
+   "notes_last_contacted": "2025-06-05T14:34:06.131Z",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.89",
+   "drop": "",
+   "reason": "name overlaps PROJECT BAY LLC / The Code Project; Jev no_match p=0.89 (candidate rejected; search HubSpot by other names before accepting no match) [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Pacesetter Homes": {
@@ -2505,10 +2897,10 @@
    "decision": "match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: Pacesetter Homes Texas, Pflugerville TX; project in Williamson TX [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: Pacesetter Homes Texas, Pflugerville TX; project in Williamson TX [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Partners in Building": {
@@ -2524,10 +2916,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Patrick Malloy Communities": {
@@ -2543,10 +2935,10 @@
    "decision": "match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: Malloy Patrick Communities (pmcommunities.com), word order swapped, same builder [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: Malloy Patrick Communities (pmcommunities.com), word order swapped, same builder [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Peachtree Residential": {
@@ -2562,10 +2954,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Peltier Builders": {
@@ -2599,10 +2991,48 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "PoP Homes": {
+  "hubspot": {
+   "builder": "PoP Homes",
+   "hubspot_company_id": "22290534973",
+   "hubspot_name": "PoP Homes",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "Ben Conte",
+   "notes_last_contacted": "2025-08-20T20:00:18.700Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "Poythress Construction Co., Inc.": {
+  "hubspot": {
+   "builder": "Poythress Construction Co., Inc.",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "PresPro Homes & Neighborhoods": {
@@ -2618,10 +3048,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "hubspot_engaged_or_later",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Prespro Homes": {
@@ -2637,10 +3067,10 @@
    "decision": "match",
    "confidence": "0.86",
    "drop": "",
-   "reason": "same core words as PresPro Custom Homes; Jev match p=0.86 [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "same core words as PresPro Custom Homes; Jev match p=0.86 [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Prez Enterprises": {
@@ -2674,10 +3104,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Psalms Fine Homes": {
@@ -2693,10 +3123,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Quintessa Homes": {
@@ -2773,6 +3203,25 @@
    "source": "HubSpot, checked 2026-11-27"
   }
  },
+ "Raleigh Custom Homes Inc.": {
+  "hubspot": {
+   "builder": "Raleigh Custom Homes Inc.",
+   "hubspot_company_id": "17254262139",
+   "hubspot_name": "RALEIGH CUSTOM HOMES INC",
+   "lifecyclestage": "164524984",
+   "lifecycle_label": "Disqualified",
+   "owner": "Michael Lipman",
+   "notes_last_contacted": "2024-10-24T14:22:18.709Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
  "Ravenna Homes": {
   "hubspot": {
    "builder": "Ravenna Homes",
@@ -2786,10 +3235,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Risewell Homes": {
@@ -2805,10 +3254,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "RiverWILD": {
@@ -2824,10 +3273,29 @@
    "decision": "match",
    "confidence": "0.8",
    "drop": "",
-   "reason": "adjudicated by agent: two RiverWild companies in Clayton NC (Working, Ben; and Recycle, no owner): matched to the Working one; the duplicate is a line for Ron [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: two RiverWild companies in Clayton NC (Working, Ben; and Recycle, no owner): matched to the Working one; the duplicate is a line for Ron [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Rivermont Homes": {
+  "hubspot": {
+   "builder": "Rivermont Homes",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache]",
+   "source": "HubSpot, checked 2026-12-02",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "Riverway Homes": {
@@ -2843,10 +3311,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Robuck Homes": {
@@ -2862,10 +3330,129 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "hubspot_engaged_or_later",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Rock Service Station, LLC": {
+  "hubspot": {
+   "builder": "Rock Service Station, LLC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "Rockhaven Homes": {
+  "hubspot": {
+   "builder": "Rockhaven Homes",
+   "hubspot_company_id": "31367822616",
+   "hubspot_name": "Rockhaven Homes",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "488628763",
+   "notes_last_contacted": "2026-07-17T01:16:51.315Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache]",
+   "source": "HubSpot, checked 2026-12-02",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "Ronnie Rock LLC": {
+  "hubspot": {
+   "builder": "Ronnie Rock LLC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache]",
+   "source": "HubSpot, checked 2026-12-02",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "S-37025-00078|Niblock Homes": {
+  "loan": {
+   "key": "S-37025-00078|Niblock Homes",
+   "builder": "Niblock Homes",
+   "builder_entity": "NIBLOCK RICHARDSON DEVELOPMENT II LLC",
+   "state": "NC",
+   "entity_id": "0993a8f3-be02-5469-be75-80477ce9a2e0",
+   "entity_name_matched": "NIBLOCK RICHARDSON DEVELOPMENT II LLC",
+   "match_method": "match_entity exact",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2025-12-23",
+   "mortgages_since_count": "0",
+   "site_check_method": "bounds box +/-0.012 deg: entity mortgages and deeds; match_address 244 Colton Pl NE then get_address_transactions (mortgage) from 2025-12-23",
+   "site_check_result": "entity 0 mortgages in box; address 0 mortgages; 3 deeds in box (2 lots 429 and 464 Voyager Ln NE to NIBLOCK HOMES LLC, 2026-06-29 and 2026-09-04, cash; common area to Cordera HOA, 2025-12-30)",
+   "related_entities_checked": "NIBLOCK HOMES LLC, NIBLOCK ADALYN PARK DEVELOPMENT LLC (site box mortgages since 2025-12-23)",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "none seen at site (NIBLOCK HOMES LLC has 294 lifetime mortgages elsewhere, none in this box since 2025-12-23)",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.9",
+   "reason": "Entity found; no recorded mortgage since 2025-12-23 for the entity, its two sister LLCs, or the site address; lots deeded to NIBLOCK HOMES LLC (checked, no loan in box). Not checked: sisters other than the two named, and loans not tied to the box or address.",
+   "source": "Elementix, checked 2026-12-01",
+   "method": "v3",
+   "loan_pattern": "",
+   "lots_financed": "0",
+   "loan_pattern_note": "",
+   "loan_kind": "",
+   "still_open": "",
+   "date": "2026-12-03"
+  }
+ },
+ "S-37037-00068|TRIPLE A HOMES INC": {
+  "loan": {
+   "key": "S-37037-00068|TRIPLE A HOMES INC",
+   "builder": "TRIPLE A HOMES INC",
+   "builder_entity": "TRIPLE A HOMES INC",
+   "state": "NC",
+   "entity_id": "b4d6660a-2754-59ba-a1e5-7eac132b4985",
+   "entity_name_matched": "TRIPLE A HOMES INC",
+   "match_method": "match_entity exact",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2026-04-13",
+   "mortgages_since_count": "0",
+   "site_check_method": "entity mortgages and deeds in a 0.012 degree bounds box around lat/lon; match_address on 100 Southbury DR returned none",
+   "site_check_result": "0 entity mortgages and 0 entity deeds in box since 2026-04-13; no address match so no address-level transactions check; any-borrower mortgage search by box not possible with the tools (entity-scoped only)",
+   "related_entities_checked": "TRIPILE A HOMES INC (misspelled variant, 3 shared principals, 0 mortgages, 1 deed, not screened further)",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "none found",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "Entity found; 0 mortgages since 2026-04-13, none in the site box, no deeds in the box, related variant entity has 0 mortgages. Address 100 Southbury DR did not match in Elementix and a bounds search by any other borrower was not possible, so the site check is entity-scoped only; keep at 0.8.",
+   "source": "Elementix, checked 2026-12-01",
+   "method": "v3",
+   "loan_pattern": "",
+   "lots_financed": "0",
+   "loan_pattern_note": "no recorded loan found at entity or site-box level",
+   "loan_kind": "",
+   "still_open": "",
+   "date": "2026-12-03"
   }
  },
  "S-37071-00118|Brookline Homes": {
@@ -2896,7 +3483,7 @@
    "loan_pattern_note": "$12M First National Bank loan on the tract plus two $6M follow-ons [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37085-00003|JSJ Builders": {
@@ -2927,7 +3514,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37097-00097|Windstone Crossing Inc": {
@@ -2958,7 +3545,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37097-00108|Niblock Homes": {
@@ -2989,7 +3576,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37097-00111|Caruso Homes": {
@@ -3020,7 +3607,7 @@
    "loan_pattern_note": "eight lot loans ~$75-100k each (George Mason Mortgage / United Bank) [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37097-00179|North State Development (with Madison Simmons Homes & Communities)": {
@@ -3051,7 +3638,7 @@
    "loan_pattern_note": "lot and construction loans ~$260k each plus one 5-lot loan, George Mason Mortgage (United Bank) [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37101-00036|Scott Lee Homes": {
@@ -3082,7 +3669,7 @@
    "loan_pattern_note": "$2,700,000 refinance with one address named (181 Big Pine Rd), far above one lot ($560,000 sale); the builder's other loans are $250k to $1.5M on 1 to 6 addresses each; lots covered beyond the 1 named is not on record [classified by agent 2026-11-28] [option 1 applied 2026-11-28 on Ryan's decision: only open construction loans count as financed; this loan is not one]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37101-05310|McKee Homes": {
@@ -3113,7 +3700,38 @@
    "loan_pattern_note": "Regions Bank $20M facility recorded per lot (2 site lots seen; its full lot coverage is not on record) plus First National Bank $4M on 5 lots = 7 of 20 lots with a recorded loan; mortgage_detail lists only in-bounds rows [classified by agent 2026-11-28] [option 1 applied 2026-11-28 on Ryan's decision: only open construction loans count as financed; this loan is not one]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "S-37101-10198|RiverWILD": {
+  "loan": {
+   "key": "S-37101-10198|RiverWILD",
+   "builder": "RiverWILD",
+   "builder_entity": "STRICKLAND HINTON LLC",
+   "state": "NC",
+   "entity_id": "4bd4d997-9249-52e9-be45-955354810407",
+   "entity_name_matched": "STRICKLAND HINTON LLC",
+   "match_method": "match_entity exact",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2025-12-17",
+   "mortgages_since_count": "0",
+   "site_check_method": "entity deeds and mortgages in a 0.012 degree bounds box; followed the land sale to the buyer entity RIVERWILD HOMES LLC and screened its mortgages in the box",
+   "site_check_result": "1 deed in box: STRICKLAND HINTON LLC sold vacant land at 1134 Mudham Rd, Wendell to RIVERWILD HOMES LLC 2026-04-15 for 400000; buyer recorded a 2000000 purchase mortgage the same day at the same coordinates (about 0.0013 degrees from the site). Record names the address, not this project's lots.",
+   "related_entities_checked": "STRICKLAND HINTON LLC co-occurring: none; RIVERWILD HOMES LLC (a9718d48-061b-50e8-add0-1be453eab7e9, found from the deed)",
+   "related_mortgages_on_site": "1",
+   "bank_facilities": "none found",
+   "mortgage_detail": "2026-04-15;First National Bank in Pinckneyville;2000000;1134 MUDHAM RD, Wendell, vacant land purchase by RIVERWILD HOMES LLC, no satisfaction on record",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "Land loan, not a construction loan: a 2000000 purchase mortgage (First National Bank in Pinckneyville, bank, 2026-04-15) by the builder's own RIVERWILD HOMES LLC on vacant land at the site, no satisfaction on record. Per the option 1 rule a land loan ranks with a loan intel flag, not a drop. No construction loans found. The record names the address, not the project's 21 lots, and loan term is not recorded.",
+   "source": "Elementix, checked 2026-12-01",
+   "method": "v3",
+   "loan_pattern": "project-facility",
+   "lots_financed": "0",
+   "loan_pattern_note": "land acquisition loan 2000000 on the site parcel; no per-lot construction loans found",
+   "loan_kind": "lot_or_land",
+   "still_open": "unknown",
+   "date": "2026-12-03"
   }
  },
  "S-37119-00194|Kinger Development Group (Kinger Homes)": {
@@ -3144,7 +3762,38 @@
    "loan_pattern_note": "Mostly one loan per house ($707k-$885k each) from five lenders, plus three lot-cluster loans from Renovo Financial (3, 3 and 5 lots; $2.28M, $4.54M, $4.03M). Two of the per-lot loans were satisfied in Nov 2026 as homes closed. 6 further loans since the date have no address and may also sit on this site.",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "S-37119-00549|DESIGNER CONSTRUCTION": {
+  "loan": {
+   "key": "S-37119-00549|DESIGNER CONSTRUCTION",
+   "builder": "DESIGNER CONSTRUCTION",
+   "builder_entity": "DESIGNER CONSTRUCTION",
+   "state": "NC",
+   "entity_id": "9fb035c0-d10e-5c6b-87d3-1f8351b8d647",
+   "entity_name_matched": "DESIGNER CONSTRUCTION CORP",
+   "match_method": "match_entity exact (designator tolerance: CORP)",
+   "match_confidence": "0.85",
+   "entered_date_iso": "2026-01-05",
+   "mortgages_since_count": "0",
+   "site_check_method": "bounds box +/-0.012 deg around lat/lon: entity mortgages and entity deeds (counts); no address/APN on row so no any-borrower address check",
+   "site_check_result": "0 mortgages, 0 deeds in box since 2026-01-05",
+   "related_entities_checked": "co-occurring: TANK PROPERTIES LLC (1 mortgage lifetime, not named for builder or project, not checked at site)",
+   "related_mortgages_on_site": "0 (sister not site-checked)",
+   "bank_facilities": "none seen",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "Entity matched only via designator tolerance (CORP) and no any-borrower address check was possible; entity has 0 recorded mortgages since 2026-01-05 anywhere in NC and none in the site box. No recorded loan found at entity and site-box level.",
+   "source": "Elementix, checked 2026-12-01",
+   "method": "v3",
+   "loan_pattern": "",
+   "lots_financed": "0",
+   "loan_pattern_note": "",
+   "loan_kind": "",
+   "still_open": "",
+   "date": "2026-12-03"
   }
  },
  "S-37119-00635|Accent Homes": {
@@ -3175,7 +3824,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37119-00746|Four Corners of Charlotte": {
@@ -3206,7 +3855,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37135-00029|GARMAN HOMES LLC": {
@@ -3237,7 +3886,7 @@
    "loan_pattern_note": "one bank loan recorded at $20,000,000 against 3 named lots (1106, 1102, 1105 Pinhook Ln), First National Bank in Pinckneyville; the amount is far above 3 lots (linked land price $0 / $357,500 on the other filing) so the amount may be a facility ceiling; lots covered beyond the 3 named is not on record [classified by agent 2026-11-28] [option 1 applied 2026-11-28 on Ryan's decision: only open construction loans count as financed; this loan is not one]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37159-00084|Prespro Homes": {
@@ -3268,7 +3917,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37159-00978|Spencer Lane Construction": {
@@ -3299,7 +3948,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37179-00034|Victory Builders of America": {
@@ -3330,7 +3979,7 @@
    "loan_pattern_note": "five construction loans ~$250-330k each on single lots (Lima One Capital) [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37179-00118|Grand living Homes": {
@@ -3361,7 +4010,7 @@
    "loan_pattern_note": "two Builders Capital construction loans on single lots; 13 of 16 lots deeded to Toll Southeast [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-37179-00187|H & H Homes": {
@@ -3392,7 +4041,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-45091-00042|Wjh LLC": {
@@ -3423,7 +4072,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-45091-00056|NW Lake Wylie": {
@@ -3454,7 +4103,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-45091-00059|Homes by Christopher": {
@@ -3485,7 +4134,7 @@
    "loan_pattern_note": "four purchase/construction loans on single lots (Arthur State Bank, Bank of York) [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-45091-00103|CANNON VILLAGE TMT LP": {
@@ -3516,7 +4165,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-45091-00107|Hopper Communities": {
@@ -3547,7 +4196,7 @@
    "loan_pattern_note": "$14.76M Flagstar purchase loan and a site-development loan recorded on the plat date by the single-project LLC [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-45091-00244|PresPro Homes & Neighborhoods": {
@@ -3578,7 +4227,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48039-00043|CW-Audubon LLC": {
@@ -3609,7 +4258,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48039-00052|Terrenos Houston": {
@@ -3640,7 +4289,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48039-00063|Savannah Plantation Homes": {
@@ -3671,7 +4320,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48039-00094|DSLD Homes": {
@@ -3702,7 +4351,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48039-00168|HOWARD STREET CONDOS LP": {
@@ -3733,7 +4382,7 @@
    "loan_pattern_note": "No builder loans. One parcel in the box was sold to an unrelated LLC after the plat and that buyer financed it; whether that parcel is one of the 10 Palm Point lots is not on record.",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48157-00121|Charleston CMI Ltd": {
@@ -3764,7 +4413,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48157-00277|Psalms Fine Homes": {
@@ -3795,7 +4444,7 @@
    "loan_pattern_note": "twelve private-money construction loans ~$1.0-1.2M each (HML Investments, Roc Capital) [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48167-00029|Partners in Building": {
@@ -3826,7 +4475,7 @@
    "loan_pattern_note": "Nearby, not on site: per-lot / 2-lot-cluster US Bank loans ($187k-$1.5M each, builder-wide in 2026) plus developer vendor's liens on lot takedowns from HW SW Phase 1 LLC. If Legacy turns out to be the Stable Sands Way section, 2 of 22 lots carry a US Bank loan and 5 are already sold as finished homes.",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48167-00226|BHD HOMES LLC": {
@@ -3857,7 +4506,7 @@
    "loan_pattern_note": "three HomeTown Bank loans $1.2-1.7M on clusters of adjacent lots covering the 12-lot project [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48201-00240|Risewell Homes": {
@@ -3888,7 +4537,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48201-00459|EHT OF TEXAS": {
@@ -3919,7 +4568,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48201-00564|America Intownhomes": {
@@ -3950,7 +4599,7 @@
    "loan_pattern_note": "one $570k business-purpose loan on a vacant Lake Kolbe Ln parcel (US Bank); could be a lot or land loan, not placeable to a lot count [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48201-00630|McVaugh Custom Homes": {
@@ -3981,7 +4630,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48201-00798|Sullivan Brothers Family of Companies": {
@@ -4012,7 +4661,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48201-00966|MTY Builders": {
@@ -4043,7 +4692,7 @@
    "loan_pattern_note": "one $1.7M Guaranty Bank loan on 8 lots plus 9 same-day Brick City Capital lot loans [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48201-01071|City Choice Homes": {
@@ -4074,7 +4723,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48201-01201|Riverway Homes": {
@@ -4105,7 +4754,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48339-00016|GICOR INC": {
@@ -4136,7 +4785,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48339-00076|FURLONG INC": {
@@ -4167,7 +4816,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48339-00082|Gracepoint Homes": {
@@ -4198,7 +4847,38 @@
    "loan_pattern_note": "one $525k house loan on the site street (Citizens State Bank); a $6M Frost Bank loan is on another street [classified by agent 2026-11-27]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "S-48339-00082|Newmark Homes": {
+  "loan": {
+   "key": "S-48339-00082|Newmark Homes",
+   "builder": "Newmark Homes",
+   "builder_entity": "NEWMARK HOMES HOUSTON",
+   "state": "TX",
+   "entity_id": "772c20f1-b122-5085-b1d3-89e535e8a9cb",
+   "entity_name_matched": "NEWMARK HOMES HOUSTON",
+   "match_method": "match_entity exact",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2026-08-20",
+   "mortgages_since_count": "0",
+   "site_check_method": "lat/lon bounds box (+/-0.012 deg) on the entity's mortgages and deeds; no address or APN on the row",
+   "site_check_result": "0 mortgages and 0 deeds in the box since 2026-08-20; any-borrower box search not possible (bounds filter is entity-scoped)",
+   "related_entities_checked": "none (no co-occurring entities returned)",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "none seen (entity has 0 mortgages since date)",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "Entity found, 0 mortgages since 2026-08-20 and none in the site box; no sister LLCs on record. Site-level check limited to the entity's own bounds box (no address/APN, no any-borrower search), so 0.8 not 0.9. A loan under another borrower name at the site would not show.",
+   "source": "Elementix, checked 2026-12-01",
+   "method": "v3",
+   "loan_pattern": "none",
+   "lots_financed": "0",
+   "loan_pattern_note": "no recorded loan found at entity and site-box level",
+   "loan_kind": "",
+   "still_open": "",
+   "date": "2026-12-03"
   }
  },
  "S-48339-00082|Sanders Custom Builder": {
@@ -4229,7 +4909,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48339-00089|Ravenna Homes": {
@@ -4260,7 +4940,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48339-00092|Partners in Building": {
@@ -4291,7 +4971,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48339-00213|Newmark Homes": {
@@ -4322,7 +5002,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48339-00232|J. Patrick Homes": {
@@ -4353,7 +5033,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48339-00277|First America Homes": {
@@ -4384,7 +5064,38 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "S-48339-00354|Caruso Homes": {
+  "loan": {
+   "key": "S-48339-00354|Caruso Homes",
+   "builder": "Caruso Homes",
+   "builder_entity": "MRP HDFB LLC",
+   "state": "TX",
+   "entity_id": "dd340688-7ea2-57ed-9f8b-ae02a50befbb",
+   "entity_name_matched": "MRP HDFB LLC",
+   "match_method": "match_entity exact",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2025-12-16",
+   "mortgages_since_count": "0",
+   "site_check_method": "match_address on 10036 COPIA LN, MONTGOMERY TX 77316 (exact) then get_address_transactions since 2025-12-16; also lat/lon bounds box on the entity's mortgages and deeds",
+   "site_check_result": "address: 1 record since 2025-12-16, a deed 2026-10-20 (Beazer Homes Texas LP to MRP HDFB LLC, amount 0); no mortgage at the address; entity box: 0 mortgages, 0 deeds",
+   "related_entities_checked": "none (no co-occurring entities returned)",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "none seen",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.9",
+   "reason": "Entity found; 0 mortgages since 2025-12-16 at entity, site box and site address level (address match exact). Only record at the address is the 2026-10-20 deed from Beazer Homes Texas LP to MRP HDFB LLC, no loan recorded with it. No sister LLCs on record. Note: the Caruso Homes to MRP HDFB link is from the sheet's builder_entity.",
+   "source": "Elementix, checked 2026-12-01",
+   "method": "v3",
+   "loan_pattern": "none",
+   "lots_financed": "0",
+   "loan_pattern_note": "no recorded loan found at entity, box and address level",
+   "loan_kind": "",
+   "still_open": "",
+   "date": "2026-12-03"
   }
  },
  "S-48339-00366|Clarity Homes": {
@@ -4415,7 +5126,38 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "S-48491-00129|Stylecraft": {
+  "loan": {
+   "key": "S-48491-00129|Stylecraft",
+   "builder": "Stylecraft",
+   "builder_entity": "STYLECRAFT CENTRAL TEXAS LP",
+   "state": "TX",
+   "entity_id": "d39900f9-ee76-516b-86f4-3449d550f2ff",
+   "entity_name_matched": "STYLECRAFT CENTRAL TEXAS LP",
+   "match_method": "match_entity exact",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2025-12-11",
+   "mortgages_since_count": "8",
+   "site_check_method": "bounds box +/-0.012 deg: entity mortgages (3 in box, rows read) and deeds (19 count, not read); match_address 101 Hector Loop then get_address_transactions (mortgage) from 2025-12-11",
+   "site_check_result": "3 City Bank loans in box, all on Gus Loop / Hector Loop lots, all satisfied 2026-10-07; address 101 Hector Loop itself: 0 mortgages",
+   "related_entities_checked": "STYLECRAFT BUILDERS INC (site box mortgages since 2025-12-11); STYLECRAFT FALCON POINTE LP, 1983 LAND INVESTMENTS, RANIER & SON not checked at site",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "City Bank, College Station (3 per-lot loans, all repaid); no open line found",
+   "mortgage_detail": "2026-01-29;City Bank;1320000;246 Gus Loop (satisfied 2026-10-07)||2026-04-24;City Bank;1080000;133 and 101 Hector Loop (satisfied 2026-10-07)||2026-07-22;City Bank;960000;212 Gus Loop (satisfied 2026-10-07)",
+   "decision": "keep",
+   "confidence": "0.9",
+   "reason": "Three per-lot City Bank loans tie to this site (street names match; one names 101 Hector Loop) but all show a satisfaction on 2026-10-07, so none is open; 3 of 71 lots touched even if open, far below three quarters. Rank with loan intel: Stylecraft finances lot by lot with City Bank. Not checked: other 5 entity mortgages outside the box; 19 deeds in box not read.",
+   "source": "Elementix, checked 2026-12-01",
+   "method": "v3",
+   "loan_pattern": "per-lot",
+   "lots_financed": "0",
+   "loan_pattern_note": "3 per-lot City Bank loans on this site, all repaid 2026-10-07; 0 of 71 lots open-financed",
+   "loan_kind": "construction",
+   "still_open": "no",
+   "date": "2026-12-03"
   }
  },
  "S-48491-00134|GFO Home": {
@@ -4446,7 +5188,7 @@
    "loan_pattern_note": "two 5-lot purchase loans, $660,275 each (about $132k a lot), Prosperity Bank; 10 of 11 lots, covers over three quarters [classified by agent 2026-11-28] [option 1 applied 2026-11-28 on Ryan's decision: only open construction loans count as financed; this loan is not one]",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "S-48491-00258|Risewell Homes": {
@@ -4477,7 +5219,7 @@
    "loan_pattern_note": "",
    "loan_kind": "",
    "still_open": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "SF Custom Homes": {
@@ -4511,10 +5253,29 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "STONEMANOR HOMES": {
+  "hubspot": {
+   "builder": "STONEMANOR HOMES",
+   "hubspot_company_id": "43372527259",
+   "hubspot_name": "StoneManor Homes",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "Ben Conte",
+   "notes_last_contacted": "2026-04-01T15:48:09.748Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "SZQ Properties": {
@@ -4548,10 +5309,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Savannah Plantation Homes": {
@@ -4603,10 +5364,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Scott Lee Homes": {
@@ -4622,10 +5383,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Signorelli Company": {
@@ -4641,10 +5402,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Sitterle Homes": {
@@ -4660,10 +5421,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "hubspot_engaged_or_later",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Spencer Lane Construction": {
@@ -4679,10 +5440,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Springs at Westport": {
@@ -4734,10 +5495,10 @@
    "decision": "match",
    "confidence": "0.85",
    "drop": "hubspot_engaged_or_later",
-   "reason": "adjudicated by agent: Stoneworks Building Group is in Houston, same city as the Walthall Manors plan [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: Stoneworks Building Group is in Houston, same city as the Walthall Manors plan [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Streetman Homes": {
@@ -4753,10 +5514,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Stylecraft": {
@@ -4772,10 +5533,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-30",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Sullivan Brothers Family of Companies": {
@@ -4791,10 +5552,10 @@
    "decision": "match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "company name equals builder_entity [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder_entity [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Suwanee Preserve": {
@@ -4810,10 +5571,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "TIPLER Group": {
@@ -4847,10 +5608,29 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "TRIPLE A HOMES INC": {
+  "hubspot": {
+   "builder": "TRIPLE A HOMES INC",
+   "hubspot_company_id": "25182864790",
+   "hubspot_name": "Triple A Homes",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "Ben Conte",
+   "notes_last_contacted": "2026-06-23T20:36:40.221Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "TX Best Home Builders": {
@@ -4902,10 +5682,10 @@
    "decision": "match",
    "confidence": "0.8",
    "drop": "",
-   "reason": "adjudicated by agent: Thomas Construction and Rennovation in Gastonia NC (Charlotte metro); likely the same small builder with a spelling difference [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: Thomas Construction and Rennovation in Gastonia NC (Charlotte metro); likely the same small builder with a spelling difference [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Tshh, LLC": {
@@ -4921,10 +5701,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Tybeck Homes": {
@@ -4976,10 +5756,48 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "adjudicated by agent: searched \"United Family Homes\" on COMPANY, 0 results; name-rule candidate rejected [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: searched \"United Family Homes\" on COMPANY, 0 results; name-rule candidate rejected [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "WARDSON CONSTRUCTION INC": {
+  "hubspot": {
+   "builder": "WARDSON CONSTRUCTION INC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "WEAVER HOMES": {
+  "hubspot": {
+   "builder": "WEAVER HOMES",
+   "hubspot_company_id": "56012774916",
+   "hubspot_name": "Weaver Homes",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "Michael Lipman",
+   "notes_last_contacted": "2026-07-28T17:14:17.109Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
   }
  },
  "WESTWOOD HOMES": {
@@ -5013,10 +5831,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-28",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Wilson Family Builders": {
@@ -5032,10 +5850,10 @@
    "decision": "no match",
    "confidence": "0.85",
    "drop": "",
-   "reason": "adjudicated by agent: HubSpot Wilson records are individuals or other states [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "adjudicated by agent: HubSpot Wilson records are individuals or other states [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "Wjh LLC": {
@@ -5051,10 +5869,10 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "no HubSpot company with this name or entity name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "ZOOM HOMES LLC": {
@@ -5070,10 +5888,10 @@
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
-   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
+   "reason": "company name equals builder name [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache] [from cache]",
    "source": "HubSpot, checked 2026-11-27",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
  "highland homes": {
@@ -5114,6 +5932,86 @@
    "none": 0.64
   },
   "threshold": 0.9
+ },
+ "hubspot_match|NL-B9A65042|Brookwood Home Building & Remodeling|29945705899": {
+  "choice": "match",
+  "decided_on": "2026-12-03",
+  "dry_run": false,
+  "evidence": "Jev jev-1.14.0: match at p=0.89 (threshold 0.8)",
+  "gated": "auto",
+  "input_hash": "d8ccfbeeeca12291",
+  "input_tokens": 557,
+  "jev_confidence": 0.83,
+  "key": "NL-B9A65042|Brookwood Home Building & Remodeling|29945705899",
+  "kind": "hubspot_match",
+  "model": "jev-1.14.0",
+  "p_choice": 0.89,
+  "probabilities": {
+   "match": 0.89,
+   "no_match": 0.01,
+   "unsure": 0.1
+  },
+  "threshold": 0.8
+ },
+ "hubspot_match|NL-D4AF6717|Level Up Contracting|60370446771": {
+  "choice": "no_match",
+  "decided_on": "2026-12-03",
+  "dry_run": false,
+  "evidence": "Jev jev-1.14.0: no_match at p=0.95 (threshold 0.8)",
+  "gated": "auto",
+  "input_hash": "f00e499e70da3d00",
+  "input_tokens": 538,
+  "jev_confidence": 0.92,
+  "key": "NL-D4AF6717|Level Up Contracting|60370446771",
+  "kind": "hubspot_match",
+  "model": "jev-1.14.0",
+  "p_choice": 0.95,
+  "probabilities": {
+   "match": 0.0,
+   "no_match": 0.95,
+   "unsure": 0.05
+  },
+  "threshold": 0.8
+ },
+ "hubspot_match|NL-D991C7A8|Deep Roots Group LLC|39089917510": {
+  "choice": "no_match",
+  "decided_on": "2026-12-03",
+  "dry_run": false,
+  "evidence": "Jev jev-1.14.0: no_match at p=0.96 (threshold 0.8)",
+  "gated": "auto",
+  "input_hash": "78ef6260b67db2f1",
+  "input_tokens": 540,
+  "jev_confidence": 0.94,
+  "key": "NL-D991C7A8|Deep Roots Group LLC|39089917510",
+  "kind": "hubspot_match",
+  "model": "jev-1.14.0",
+  "p_choice": 0.96,
+  "probabilities": {
+   "match": 0.0,
+   "no_match": 0.96,
+   "unsure": 0.04
+  },
+  "threshold": 0.8
+ },
+ "hubspot_match|P-37063-10005|DURHAM BUILDING CO LLC|17253967715": {
+  "choice": "no_match",
+  "decided_on": "2026-12-03",
+  "dry_run": false,
+  "evidence": "Jev jev-1.14.0: no_match at p=0.95 (threshold 0.8)",
+  "gated": "auto",
+  "input_hash": "6235f206e5a0d908",
+  "input_tokens": 554,
+  "jev_confidence": 0.92,
+  "key": "P-37063-10005|DURHAM BUILDING CO LLC|17253967715",
+  "kind": "hubspot_match",
+  "model": "jev-1.14.0",
+  "p_choice": 0.95,
+  "probabilities": {
+   "match": 0.0,
+   "no_match": 0.95,
+   "unsure": 0.05
+  },
+  "threshold": 0.8
  },
  "hubspot_match|P-37085-10015|PRECISION CUSTOM HOMES & RENOVATIONS|31197305698": {
   "choice": "match",
@@ -5955,6 +6853,25 @@
   },
   "threshold": 0.8
  },
+ "metropolitan group": {
+  "hubspot": {
+   "builder": "metropolitan group",
+   "hubspot_company_id": "23905693312",
+   "hubspot_name": "METROPOLITAN HOMES, INC.",
+   "lifecyclestage": "164524984",
+   "lifecycle_label": "Disqualified",
+   "owner": "Ben Conte",
+   "notes_last_contacted": "2025-08-13T16:04:03.822Z",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "same core words as METROPOLITAN HOMES, INC.; Jev no_match p=0.9 (candidate rejected; search HubSpot by other names before accepting no match) [from cache] [from cache]",
+   "source": "HubSpot, checked 2026-12-01",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
  "refute|A|haiku-A|Apollo insights, citing MarketBetter 202": {
   "choice": "refuted",
   "decided_on": "2026-11-27",
@@ -6235,28 +7152,9 @@
   },
   "threshold": 0.7
  },
- "WEAVER HOMES": {
+ "SSC LLC": {
   "hubspot": {
-   "builder": "WEAVER HOMES",
-   "hubspot_company_id": "56012774916",
-   "hubspot_name": "Weaver Homes",
-   "lifecyclestage": "1191618385",
-   "lifecycle_label": "3 - Working",
-   "owner": "Michael Lipman",
-   "notes_last_contacted": "2026-07-28T17:14:17.109Z",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Massengill Design-Build": {
-  "hubspot": {
-   "builder": "Massengill Design-Build",
+   "builder": "SSC LLC",
    "hubspot_company_id": "",
    "hubspot_name": "",
    "lifecyclestage": "",
@@ -6267,53 +7165,15 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
+   "reason": "no HubSpot company with this name or entity name",
+   "source": "HubSpot, checked 2026-12-03",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
- "STONEMANOR HOMES": {
+ "TruForge Homes": {
   "hubspot": {
-   "builder": "STONEMANOR HOMES",
-   "hubspot_company_id": "43372527259",
-   "hubspot_name": "StoneManor Homes",
-   "lifecyclestage": "1191618385",
-   "lifecycle_label": "3 - Working",
-   "owner": "Ben Conte",
-   "notes_last_contacted": "2026-04-01T15:48:09.748Z",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "TRIPLE A HOMES INC": {
-  "hubspot": {
-   "builder": "TRIPLE A HOMES INC",
-   "hubspot_company_id": "25182864790",
-   "hubspot_name": "Triple A Homes",
-   "lifecyclestage": "1191618385",
-   "lifecycle_label": "3 - Working",
-   "owner": "Ben Conte",
-   "notes_last_contacted": "2026-06-23T20:36:40.221Z",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "DESIGNER CONSTRUCTION": {
-  "hubspot": {
-   "builder": "DESIGNER CONSTRUCTION",
+   "builder": "TruForge Homes",
    "hubspot_company_id": "",
    "hubspot_name": "",
    "lifecyclestage": "",
@@ -6324,752 +7184,386 @@
    "decision": "no match",
    "confidence": "0.9",
    "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
+   "reason": "no HubSpot company with this name or entity name",
+   "source": "HubSpot, checked 2026-12-03",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
   }
  },
- "Rock Service Station, LLC": {
+ "Sangster Investments": {
   "hubspot": {
-   "builder": "Rock Service Station, LLC",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Raleigh Custom Homes Inc.": {
-  "hubspot": {
-   "builder": "Raleigh Custom Homes Inc.",
-   "hubspot_company_id": "17254262139",
-   "hubspot_name": "RALEIGH CUSTOM HOMES INC",
-   "lifecyclestage": "164524984",
-   "lifecycle_label": "Disqualified",
-   "owner": "Michael Lipman",
-   "notes_last_contacted": "2024-10-24T14:22:18.709Z",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Poythress Construction Co., Inc.": {
-  "hubspot": {
-   "builder": "Poythress Construction Co., Inc.",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Braswell Custom Homes": {
-  "hubspot": {
-   "builder": "Braswell Custom Homes",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "WARDSON CONSTRUCTION INC": {
-  "hubspot": {
-   "builder": "WARDSON CONSTRUCTION INC",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Empire Communities (Empire Homes) / SouthCraft": {
-  "hubspot": {
-   "builder": "Empire Communities (Empire Homes) / SouthCraft",
-   "hubspot_company_id": "21134891127",
-   "hubspot_name": "The Empire Group, LLC",
+   "builder": "Sangster Investments",
+   "hubspot_company_id": "39089855536",
+   "hubspot_name": "Sangster Investments, LLC",
    "lifecyclestage": "lead",
    "lifecycle_label": "1 - Known",
    "owner": "",
-   "notes_last_contacted": "2024-07-25T16:10:39.242Z",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.83",
-   "drop": "",
-   "reason": "name overlaps The Empire Group, LLC / EMPIRE COMMUNITIES / Empire Homes; Jev no_match p=0.83 (candidate rejected; search HubSpot by other names before accepting no match) [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "LAWRENCE HOMES": {
-  "hubspot": {
-   "builder": "LAWRENCE HOMES",
-   "hubspot_company_id": "17254339714",
-   "hubspot_name": "LAWRENCE HOMES LLC",
-   "lifecyclestage": "marketingqualifiedlead",
-   "lifecycle_label": "2 - Sales Ready",
-   "owner": "Michael Lipman",
-   "notes_last_contacted": "2025-06-13T20:52:04.610Z",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Colebrooke Custom Homes": {
-  "hubspot": {
-   "builder": "Colebrooke Custom Homes",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Heritage Homes (Lake Jackson)": {
-  "hubspot": {
-   "builder": "Heritage Homes (Lake Jackson)",
-   "hubspot_company_id": "19401536415",
-   "hubspot_name": "HERITAGE GROUP HOMES LLC",
-   "lifecyclestage": "marketingqualifiedlead",
-   "lifecycle_label": "2 - Sales Ready",
-   "owner": "",
-   "notes_last_contacted": "2024-06-05T18:33:04.803Z",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.85",
-   "drop": "",
-   "reason": "name overlaps HERITAGE GROUP HOMES LLC / Heritage Homes / Heritage Builders; Jev no_match p=0.85 (candidate rejected; search HubSpot by other names before accepting no match) [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "HOMES BY ATH LLC": {
-  "hubspot": {
-   "builder": "HOMES BY ATH LLC",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "POMONA HD SPECIALTY LLC": {
-  "hubspot": {
-   "builder": "POMONA HD SPECIALTY LLC",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "PROJECT HOMES LLC": {
-  "hubspot": {
-   "builder": "PROJECT HOMES LLC",
-   "hubspot_company_id": "18600984383",
-   "hubspot_name": "PROJECT BAY LLC",
-   "lifecyclestage": "164524984",
-   "lifecycle_label": "Disqualified",
-   "owner": "",
-   "notes_last_contacted": "2025-06-05T14:34:06.131Z",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.89",
-   "drop": "",
-   "reason": "name overlaps PROJECT BAY LLC / The Code Project; Jev no_match p=0.89 (candidate rejected; search HubSpot by other names before accepting no match) [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Cp Ml 2024-Trm-SFR LLC": {
-  "hubspot": {
-   "builder": "Cp Ml 2024-Trm-SFR LLC",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "P & C Homes LLC": {
-  "hubspot": {
-   "builder": "P & C Homes LLC",
-   "hubspot_company_id": "28880985392",
-   "hubspot_name": "P and C Homes",
-   "lifecyclestage": "1191618385",
-   "lifecycle_label": "3 - Working",
-   "owner": "Ben Conte",
-   "notes_last_contacted": "2025-04-30T21:08:02.780Z",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "metropolitan group": {
-  "hubspot": {
-   "builder": "metropolitan group",
-   "hubspot_company_id": "23905693312",
-   "hubspot_name": "METROPOLITAN HOMES, INC.",
-   "lifecyclestage": "164524984",
-   "lifecycle_label": "Disqualified",
-   "owner": "Ben Conte",
-   "notes_last_contacted": "2025-08-13T16:04:03.822Z",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "same core words as METROPOLITAN HOMES, INC.; Jev no_match p=0.9 (candidate rejected; search HubSpot by other names before accepting no match) [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "BELMONT RESIDENTIAL LLC": {
-  "hubspot": {
-   "builder": "BELMONT RESIDENTIAL LLC",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Madison Simmons Homes": {
-  "hubspot": {
-   "builder": "Madison Simmons Homes",
-   "hubspot_company_id": "21136576376",
-   "hubspot_name": "Madison Development Corporation",
-   "lifecyclestage": "164524984",
-   "lifecycle_label": "Disqualified",
-   "owner": "488628763",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "name overlaps Madison Development Corporation / Simmons Homes; Jev no_match p=0.95 (candidate rejected; search HubSpot by other names before accepting no match) [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Key Builders Inc": {
-  "hubspot": {
-   "builder": "Key Builders Inc",
-   "hubspot_company_id": "29963107253",
-   "hubspot_name": "Key Builders LLC",
-   "lifecyclestage": "marketingqualifiedlead",
-   "lifecycle_label": "2 - Sales Ready",
-   "owner": "488628763",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "John R. McCormick Contracting": {
-  "hubspot": {
-   "builder": "John R. McCormick Contracting",
-   "hubspot_company_id": "30629812827",
-   "hubspot_name": "John Houston Homes",
-   "lifecyclestage": "1191618385",
-   "lifecycle_label": "3 - Working",
-   "owner": "Ben Conte",
-   "notes_last_contacted": "2026-10-26T17:36:29Z",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.98",
-   "drop": "",
-   "reason": "name overlaps John Houston Homes / McCormick Development Corp / McCormick Development Corp; Jev no_match p=0.98 (candidate rejected; search HubSpot by other names before accepting no match) [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "PoP Homes": {
-  "hubspot": {
-   "builder": "PoP Homes",
-   "hubspot_company_id": "22290534973",
-   "hubspot_name": "PoP Homes",
-   "lifecyclestage": "1191618385",
-   "lifecycle_label": "3 - Working",
-   "owner": "Ben Conte",
-   "notes_last_contacted": "2025-08-20T20:00:18.700Z",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Gammon Communities": {
-  "hubspot": {
-   "builder": "Gammon Communities",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Barringer Homes": {
-  "hubspot": {
-   "builder": "Barringer Homes",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "National Home Corporation": {
-  "hubspot": {
-   "builder": "National Home Corporation",
-   "hubspot_company_id": "18079801431",
-   "hubspot_name": "National Home Corp",
-   "lifecyclestage": "marketingqualifiedlead",
-   "lifecycle_label": "2 - Sales Ready",
-   "owner": "Michael Lipman",
-   "notes_last_contacted": "2026-06-24T17:49:27.854Z",
-   "open_deals": "",
-   "decision": "match",
-   "confidence": "0.95",
-   "drop": "",
-   "reason": "company name equals builder name [from cache]",
-   "source": "HubSpot, checked 2026-12-01",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "S-48339-00082|Newmark Homes": {
-  "loan": {
-   "key": "S-48339-00082|Newmark Homes",
-   "builder": "Newmark Homes",
-   "builder_entity": "NEWMARK HOMES HOUSTON",
-   "state": "TX",
-   "entity_id": "772c20f1-b122-5085-b1d3-89e535e8a9cb",
-   "entity_name_matched": "NEWMARK HOMES HOUSTON",
-   "match_method": "match_entity exact",
-   "match_confidence": "1.0",
-   "entered_date_iso": "2026-08-20",
-   "mortgages_since_count": "0",
-   "site_check_method": "lat/lon bounds box (+/-0.012 deg) on the entity's mortgages and deeds; no address or APN on the row",
-   "site_check_result": "0 mortgages and 0 deeds in the box since 2026-08-20; any-borrower box search not possible (bounds filter is entity-scoped)",
-   "related_entities_checked": "none (no co-occurring entities returned)",
-   "related_mortgages_on_site": "0",
-   "bank_facilities": "none seen (entity has 0 mortgages since date)",
-   "mortgage_detail": "",
-   "decision": "keep",
-   "confidence": "0.8",
-   "reason": "Entity found, 0 mortgages since 2026-08-20 and none in the site box; no sister LLCs on record. Site-level check limited to the entity's own bounds box (no address/APN, no any-borrower search), so 0.8 not 0.9. A loan under another borrower name at the site would not show.",
-   "source": "Elementix, checked 2026-12-01",
-   "method": "v3",
-   "loan_pattern": "none",
-   "lots_financed": "0",
-   "loan_pattern_note": "no recorded loan found at entity and site-box level",
-   "loan_kind": "",
-   "still_open": "",
-   "date": "2026-12-02"
-  }
- },
- "S-48339-00354|Caruso Homes": {
-  "loan": {
-   "key": "S-48339-00354|Caruso Homes",
-   "builder": "Caruso Homes",
-   "builder_entity": "MRP HDFB LLC",
-   "state": "TX",
-   "entity_id": "dd340688-7ea2-57ed-9f8b-ae02a50befbb",
-   "entity_name_matched": "MRP HDFB LLC",
-   "match_method": "match_entity exact",
-   "match_confidence": "1.0",
-   "entered_date_iso": "2025-12-16",
-   "mortgages_since_count": "0",
-   "site_check_method": "match_address on 10036 COPIA LN, MONTGOMERY TX 77316 (exact) then get_address_transactions since 2025-12-16; also lat/lon bounds box on the entity's mortgages and deeds",
-   "site_check_result": "address: 1 record since 2025-12-16, a deed 2026-10-20 (Beazer Homes Texas LP to MRP HDFB LLC, amount 0); no mortgage at the address; entity box: 0 mortgages, 0 deeds",
-   "related_entities_checked": "none (no co-occurring entities returned)",
-   "related_mortgages_on_site": "0",
-   "bank_facilities": "none seen",
-   "mortgage_detail": "",
-   "decision": "keep",
-   "confidence": "0.9",
-   "reason": "Entity found; 0 mortgages since 2025-12-16 at entity, site box and site address level (address match exact). Only record at the address is the 2026-10-20 deed from Beazer Homes Texas LP to MRP HDFB LLC, no loan recorded with it. No sister LLCs on record. Note: the Caruso Homes to MRP HDFB link is from the sheet's builder_entity.",
-   "source": "Elementix, checked 2026-12-01",
-   "method": "v3",
-   "loan_pattern": "none",
-   "lots_financed": "0",
-   "loan_pattern_note": "no recorded loan found at entity, box and address level",
-   "loan_kind": "",
-   "still_open": "",
-   "date": "2026-12-02"
-  }
- },
- "P-37085-00071|WEAVER HOMES": {
-  "loan": {
-   "key": "P-37085-00071|WEAVER HOMES",
-   "builder": "WEAVER HOMES",
-   "builder_entity": "WEAVER HOMES",
-   "state": "NC",
-   "entity_id": "8212b3b6-87c4-5ac4-9716-90c32a445e49",
-   "entity_name_matched": "WEAVER HOMES",
-   "match_method": "match_entity exact",
-   "match_confidence": "1.0",
-   "entered_date_iso": "2026-07-23",
-   "mortgages_since_count": "0",
-   "site_check_method": "plan row, no lat/lon, address or APN: searched project name as an address (1 search), no hit naming the project",
-   "site_check_result": "no site-level check possible (no loan found at entity level)",
-   "related_entities_checked": "co-occurring entities: none",
-   "related_mortgages_on_site": "0",
-   "bank_facilities": "none found",
-   "mortgage_detail": "",
-   "decision": "keep",
-   "confidence": "0.8",
-   "reason": "Entity found; 0 mortgages since 2026-07-23; no related entities. Plan row with no lat/lon, address or APN, so no site-level check was possible (project-name address search found nothing); keep at the 0.8 floor.",
-   "source": "Elementix, checked 2026-12-01",
-   "method": "v3",
-   "loan_pattern": "",
-   "lots_financed": "0",
-   "loan_pattern_note": "no recorded loan found at entity level",
-   "loan_kind": "",
-   "still_open": "",
-   "date": "2026-12-02"
-  }
- },
- "S-37037-00068|TRIPLE A HOMES INC": {
-  "loan": {
-   "key": "S-37037-00068|TRIPLE A HOMES INC",
-   "builder": "TRIPLE A HOMES INC",
-   "builder_entity": "TRIPLE A HOMES INC",
-   "state": "NC",
-   "entity_id": "b4d6660a-2754-59ba-a1e5-7eac132b4985",
-   "entity_name_matched": "TRIPLE A HOMES INC",
-   "match_method": "match_entity exact",
-   "match_confidence": "1.0",
-   "entered_date_iso": "2026-04-13",
-   "mortgages_since_count": "0",
-   "site_check_method": "entity mortgages and deeds in a 0.012 degree bounds box around lat/lon; match_address on 100 Southbury DR returned none",
-   "site_check_result": "0 entity mortgages and 0 entity deeds in box since 2026-04-13; no address match so no address-level transactions check; any-borrower mortgage search by box not possible with the tools (entity-scoped only)",
-   "related_entities_checked": "TRIPILE A HOMES INC (misspelled variant, 3 shared principals, 0 mortgages, 1 deed, not screened further)",
-   "related_mortgages_on_site": "0",
-   "bank_facilities": "none found",
-   "mortgage_detail": "",
-   "decision": "keep",
-   "confidence": "0.8",
-   "reason": "Entity found; 0 mortgages since 2026-04-13, none in the site box, no deeds in the box, related variant entity has 0 mortgages. Address 100 Southbury DR did not match in Elementix and a bounds search by any other borrower was not possible, so the site check is entity-scoped only; keep at 0.8.",
-   "source": "Elementix, checked 2026-12-01",
-   "method": "v3",
-   "loan_pattern": "",
-   "lots_financed": "0",
-   "loan_pattern_note": "no recorded loan found at entity or site-box level",
-   "loan_kind": "",
-   "still_open": "",
-   "date": "2026-12-02"
-  }
- },
- "S-37101-10198|RiverWILD": {
-  "loan": {
-   "key": "S-37101-10198|RiverWILD",
-   "builder": "RiverWILD",
-   "builder_entity": "STRICKLAND HINTON LLC",
-   "state": "NC",
-   "entity_id": "4bd4d997-9249-52e9-be45-955354810407",
-   "entity_name_matched": "STRICKLAND HINTON LLC",
-   "match_method": "match_entity exact",
-   "match_confidence": "1.0",
-   "entered_date_iso": "2025-12-17",
-   "mortgages_since_count": "0",
-   "site_check_method": "entity deeds and mortgages in a 0.012 degree bounds box; followed the land sale to the buyer entity RIVERWILD HOMES LLC and screened its mortgages in the box",
-   "site_check_result": "1 deed in box: STRICKLAND HINTON LLC sold vacant land at 1134 Mudham Rd, Wendell to RIVERWILD HOMES LLC 2026-04-15 for 400000; buyer recorded a 2000000 purchase mortgage the same day at the same coordinates (about 0.0013 degrees from the site). Record names the address, not this project's lots.",
-   "related_entities_checked": "STRICKLAND HINTON LLC co-occurring: none; RIVERWILD HOMES LLC (a9718d48-061b-50e8-add0-1be453eab7e9, found from the deed)",
-   "related_mortgages_on_site": "1",
-   "bank_facilities": "none found",
-   "mortgage_detail": "2026-04-15;First National Bank in Pinckneyville;2000000;1134 MUDHAM RD, Wendell, vacant land purchase by RIVERWILD HOMES LLC, no satisfaction on record",
-   "decision": "keep",
-   "confidence": "0.8",
-   "reason": "Land loan, not a construction loan: a 2000000 purchase mortgage (First National Bank in Pinckneyville, bank, 2026-04-15) by the builder's own RIVERWILD HOMES LLC on vacant land at the site, no satisfaction on record. Per the option 1 rule a land loan ranks with a loan intel flag, not a drop. No construction loans found. The record names the address, not the project's 21 lots, and loan term is not recorded.",
-   "source": "Elementix, checked 2026-12-01",
-   "method": "v3",
-   "loan_pattern": "project-facility",
-   "lots_financed": "0",
-   "loan_pattern_note": "land acquisition loan 2000000 on the site parcel; no per-lot construction loans found",
-   "loan_kind": "lot_or_land",
-   "still_open": "unknown",
-   "date": "2026-12-02"
-  }
- },
- "S-37119-00549|DESIGNER CONSTRUCTION": {
-  "loan": {
-   "key": "S-37119-00549|DESIGNER CONSTRUCTION",
-   "builder": "DESIGNER CONSTRUCTION",
-   "builder_entity": "DESIGNER CONSTRUCTION",
-   "state": "NC",
-   "entity_id": "9fb035c0-d10e-5c6b-87d3-1f8351b8d647",
-   "entity_name_matched": "DESIGNER CONSTRUCTION CORP",
-   "match_method": "match_entity exact (designator tolerance: CORP)",
-   "match_confidence": "0.85",
-   "entered_date_iso": "2026-01-05",
-   "mortgages_since_count": "0",
-   "site_check_method": "bounds box +/-0.012 deg around lat/lon: entity mortgages and entity deeds (counts); no address/APN on row so no any-borrower address check",
-   "site_check_result": "0 mortgages, 0 deeds in box since 2026-01-05",
-   "related_entities_checked": "co-occurring: TANK PROPERTIES LLC (1 mortgage lifetime, not named for builder or project, not checked at site)",
-   "related_mortgages_on_site": "0 (sister not site-checked)",
-   "bank_facilities": "none seen",
-   "mortgage_detail": "",
-   "decision": "keep",
-   "confidence": "0.8",
-   "reason": "Entity matched only via designator tolerance (CORP) and no any-borrower address check was possible; entity has 0 recorded mortgages since 2026-01-05 anywhere in NC and none in the site box. No recorded loan found at entity and site-box level.",
-   "source": "Elementix, checked 2026-12-01",
-   "method": "v3",
-   "loan_pattern": "",
-   "lots_financed": "0",
-   "loan_pattern_note": "",
-   "loan_kind": "",
-   "still_open": "",
-   "date": "2026-12-02"
-  }
- },
- "S-37025-00078|Niblock Homes": {
-  "loan": {
-   "key": "S-37025-00078|Niblock Homes",
-   "builder": "Niblock Homes",
-   "builder_entity": "NIBLOCK RICHARDSON DEVELOPMENT II LLC",
-   "state": "NC",
-   "entity_id": "0993a8f3-be02-5469-be75-80477ce9a2e0",
-   "entity_name_matched": "NIBLOCK RICHARDSON DEVELOPMENT II LLC",
-   "match_method": "match_entity exact",
-   "match_confidence": "1.0",
-   "entered_date_iso": "2025-12-23",
-   "mortgages_since_count": "0",
-   "site_check_method": "bounds box +/-0.012 deg: entity mortgages and deeds; match_address 244 Colton Pl NE then get_address_transactions (mortgage) from 2025-12-23",
-   "site_check_result": "entity 0 mortgages in box; address 0 mortgages; 3 deeds in box (2 lots 429 and 464 Voyager Ln NE to NIBLOCK HOMES LLC, 2026-06-29 and 2026-09-04, cash; common area to Cordera HOA, 2025-12-30)",
-   "related_entities_checked": "NIBLOCK HOMES LLC, NIBLOCK ADALYN PARK DEVELOPMENT LLC (site box mortgages since 2025-12-23)",
-   "related_mortgages_on_site": "0",
-   "bank_facilities": "none seen at site (NIBLOCK HOMES LLC has 294 lifetime mortgages elsewhere, none in this box since 2025-12-23)",
-   "mortgage_detail": "",
-   "decision": "keep",
-   "confidence": "0.9",
-   "reason": "Entity found; no recorded mortgage since 2025-12-23 for the entity, its two sister LLCs, or the site address; lots deeded to NIBLOCK HOMES LLC (checked, no loan in box). Not checked: sisters other than the two named, and loans not tied to the box or address.",
-   "source": "Elementix, checked 2026-12-01",
-   "method": "v3",
-   "loan_pattern": "",
-   "lots_financed": "0",
-   "loan_pattern_note": "",
-   "loan_kind": "",
-   "still_open": "",
-   "date": "2026-12-02"
-  }
- },
- "S-48491-00129|Stylecraft": {
-  "loan": {
-   "key": "S-48491-00129|Stylecraft",
-   "builder": "Stylecraft",
-   "builder_entity": "STYLECRAFT CENTRAL TEXAS LP",
-   "state": "TX",
-   "entity_id": "d39900f9-ee76-516b-86f4-3449d550f2ff",
-   "entity_name_matched": "STYLECRAFT CENTRAL TEXAS LP",
-   "match_method": "match_entity exact",
-   "match_confidence": "1.0",
-   "entered_date_iso": "2025-12-11",
-   "mortgages_since_count": "8",
-   "site_check_method": "bounds box +/-0.012 deg: entity mortgages (3 in box, rows read) and deeds (19 count, not read); match_address 101 Hector Loop then get_address_transactions (mortgage) from 2025-12-11",
-   "site_check_result": "3 City Bank loans in box, all on Gus Loop / Hector Loop lots, all satisfied 2026-10-07; address 101 Hector Loop itself: 0 mortgages",
-   "related_entities_checked": "STYLECRAFT BUILDERS INC (site box mortgages since 2025-12-11); STYLECRAFT FALCON POINTE LP, 1983 LAND INVESTMENTS, RANIER & SON not checked at site",
-   "related_mortgages_on_site": "0",
-   "bank_facilities": "City Bank, College Station (3 per-lot loans, all repaid); no open line found",
-   "mortgage_detail": "2026-01-29;City Bank;1320000;246 Gus Loop (satisfied 2026-10-07)||2026-04-24;City Bank;1080000;133 and 101 Hector Loop (satisfied 2026-10-07)||2026-07-22;City Bank;960000;212 Gus Loop (satisfied 2026-10-07)",
-   "decision": "keep",
-   "confidence": "0.9",
-   "reason": "Three per-lot City Bank loans tie to this site (street names match; one names 101 Hector Loop) but all show a satisfaction on 2026-10-07, so none is open; 3 of 71 lots touched even if open, far below three quarters. Rank with loan intel: Stylecraft finances lot by lot with City Bank. Not checked: other 5 entity mortgages outside the box; 19 deeds in box not read.",
-   "source": "Elementix, checked 2026-12-01",
-   "method": "v3",
-   "loan_pattern": "per-lot",
-   "lots_financed": "0",
-   "loan_pattern_note": "3 per-lot City Bank loans on this site, all repaid 2026-10-07; 0 of 71 lots open-financed",
-   "loan_kind": "construction",
-   "still_open": "no",
-   "date": "2026-12-02"
-  }
- },
- "Ronnie Rock LLC": {
-  "hubspot": {
-   "builder": "Ronnie Rock LLC",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name",
-   "source": "HubSpot, checked 2026-12-02",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Rivermont Homes": {
-  "hubspot": {
-   "builder": "Rivermont Homes",
-   "hubspot_company_id": "",
-   "hubspot_name": "",
-   "lifecyclestage": "",
-   "lifecycle_label": "",
-   "owner": "",
-   "notes_last_contacted": "",
-   "open_deals": "",
-   "decision": "no match",
-   "confidence": "0.9",
-   "drop": "",
-   "reason": "no HubSpot company with this name or entity name",
-   "source": "HubSpot, checked 2026-12-02",
-   "adjudicated": "",
-   "date": "2026-12-02"
-  }
- },
- "Rockhaven Homes": {
-  "hubspot": {
-   "builder": "Rockhaven Homes",
-   "hubspot_company_id": "31367822616",
-   "hubspot_name": "Rockhaven Homes",
-   "lifecyclestage": "1191618385",
-   "lifecycle_label": "3 - Working",
-   "owner": "488628763",
-   "notes_last_contacted": "2026-07-17T01:16:51.315Z",
+   "notes_last_contacted": "2025-01-16T17:31:36.376Z",
    "open_deals": "",
    "decision": "match",
    "confidence": "0.95",
    "drop": "",
    "reason": "company name equals builder name",
-   "source": "HubSpot, checked 2026-12-02",
+   "source": "HubSpot, checked 2026-12-03",
    "adjudicated": "",
-   "date": "2026-12-02"
+   "date": "2026-12-03"
+  }
+ },
+ "Better Path Homes": {
+  "hubspot": {
+   "builder": "Better Path Homes",
+   "hubspot_company_id": "39089794081",
+   "hubspot_name": "Better Path Homes",
+   "lifecyclestage": "customer",
+   "lifecycle_label": "6 - Customer",
+   "owner": "Ben Conte",
+   "notes_last_contacted": "2026-09-28T16:30:00Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "hubspot_engaged_or_later",
+   "reason": "company name equals builder name",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "Olympia & Wright Homes": {
+  "hubspot": {
+   "builder": "Olympia & Wright Homes",
+   "hubspot_company_id": "20564796596",
+   "hubspot_name": "Olympia & Wright Homes",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "Ben Conte",
+   "notes_last_contacted": "2026-02-23T21:56:28.507Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.95",
+   "drop": "",
+   "reason": "company name equals builder name",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "Level Up Contracting": {
+  "hubspot": {
+   "builder": "Level Up Contracting",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "adjudicated by agent: searched Level Up; none",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "yes",
+   "date": "2026-12-03"
+  }
+ },
+ "Deep Roots Group LLC": {
+  "hubspot": {
+   "builder": "Deep Roots Group LLC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "adjudicated by agent: searched Deep Roots; none",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "yes",
+   "date": "2026-12-03"
+  }
+ },
+ "New Life Developers": {
+  "hubspot": {
+   "builder": "New Life Developers",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "Brookwood Home Building & Remodeling": {
+  "hubspot": {
+   "builder": "Brookwood Home Building & Remodeling",
+   "hubspot_company_id": "29945705899",
+   "hubspot_name": "Brookwood",
+   "lifecyclestage": "marketingqualifiedlead",
+   "lifecycle_label": "2 - Sales Ready",
+   "owner": "488628763",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.89",
+   "drop": "",
+   "reason": "name overlaps Brookwood / Brookwood; Jev match p=0.89",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "Red Dirt Properties of NC": {
+  "hubspot": {
+   "builder": "Red Dirt Properties of NC",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "DIO Custom Homes": {
+  "hubspot": {
+   "builder": "DIO Custom Homes",
+   "hubspot_company_id": "",
+   "hubspot_name": "",
+   "lifecyclestage": "",
+   "lifecycle_label": "",
+   "owner": "",
+   "notes_last_contacted": "",
+   "open_deals": "",
+   "decision": "no match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "no HubSpot company with this name or entity name",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "",
+   "date": "2026-12-03"
+  }
+ },
+ "DURHAM BUILDING CO LLC": {
+  "hubspot": {
+   "builder": "DURHAM BUILDING CO LLC",
+   "hubspot_company_id": "61846616928",
+   "hubspot_name": "Durham Building Co LLC",
+   "lifecyclestage": "1191618385",
+   "lifecycle_label": "3 - Working",
+   "owner": "Michael Lipman",
+   "notes_last_contacted": "2026-12-01T17:32:11.089Z",
+   "open_deals": "",
+   "decision": "match",
+   "confidence": "0.9",
+   "drop": "",
+   "reason": "adjudicated by agent: found as Durham Building Co LLC (search 'Durham Building', created 2026-12-01)",
+   "source": "HubSpot, checked 2026-12-03",
+   "adjudicated": "yes",
+   "date": "2026-12-03"
+  }
+ },
+ "NL-B547F3B5|SSC LLC": {
+  "loan": {
+   "key": "NL-B547F3B5|SSC LLC",
+   "builder": "SSC LLC",
+   "builder_entity": "SSC LLC",
+   "state": "NC",
+   "entity_id": "7cb3ea6e-a167-5711-9f25-6210a1a299c6",
+   "entity_name_matched": "SSC LLC",
+   "match_method": "entity id from the new-leads tab elementix_url",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2026-12-15",
+   "mortgages_since_count": "0",
+   "site_check_method": "entity count since the date only; lead has no coordinates, address or APN, so no site-box check was possible",
+   "site_check_result": "0 loans",
+   "related_entities_checked": "not checked",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "No mortgages on the entity since the signal date (a future agenda date).",
+   "source": "Elementix, checked 2026-12-03",
+   "method": "v3",
+   "loan_pattern": "unsure",
+   "lots_financed": "0",
+   "loan_pattern_note": "",
+   "loan_kind": "",
+   "still_open": "unknown",
+   "date": "2026-12-03"
+  }
+ },
+ "NL-86AA4C1A|JR Homes": {
+  "loan": {
+   "key": "NL-86AA4C1A|JR Homes",
+   "builder": "JR Homes",
+   "builder_entity": "JR HOMES OF NORTH CAROLINA LLC",
+   "state": "NC",
+   "entity_id": "66301b34-eb17-5419-836c-6e5741490c3f",
+   "entity_name_matched": "JR HOMES OF NORTH CAROLINA LLC",
+   "match_method": "match_entity exact",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2026-10-05",
+   "mortgages_since_count": "0",
+   "site_check_method": "entity count since the date only; lead has no coordinates, address or APN, so no site-box check was possible",
+   "site_check_result": "0 loans",
+   "related_entities_checked": "not checked",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "No mortgages on the entity since 2026-10-05.",
+   "source": "Elementix, checked 2026-12-03",
+   "method": "v3",
+   "loan_pattern": "unsure",
+   "lots_financed": "0",
+   "loan_pattern_note": "",
+   "loan_kind": "",
+   "still_open": "unknown",
+   "date": "2026-12-03"
+  }
+ },
+ "NL-EA9AAC43|TruForge Homes": {
+  "loan": {
+   "key": "NL-EA9AAC43|TruForge Homes",
+   "builder": "TruForge Homes",
+   "builder_entity": "TruForge Homes (Gaddis Bros Property Holdings)",
+   "state": "NC",
+   "entity_id": "022c0774-f244-5f6b-819f-9f8947c47164",
+   "entity_name_matched": "TruForge Homes (Gaddis Bros Property Holdings)",
+   "match_method": "entity id from the new-leads tab elementix_url",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2026-08-24",
+   "mortgages_since_count": "4",
+   "site_check_method": "entity count since the date only; lead has no coordinates, address or APN, so no site-box check was possible",
+   "site_check_result": "4 loans on other addresses (Rowan County / Kannapolis); 4 of 4 read",
+   "related_entities_checked": "not checked",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "4 Pinnacle Bank loans since 2026-08-24, first page read: all on Salisbury / Kannapolis lots (Scottsdale Dr, Tanglewood Dr), not the Wilkinson Ct site.",
+   "source": "Elementix, checked 2026-12-03",
+   "method": "v3",
+   "loan_pattern": "unsure",
+   "lots_financed": "0",
+   "loan_pattern_note": "",
+   "loan_kind": "",
+   "still_open": "unknown",
+   "date": "2026-12-03"
+  }
+ },
+ "NL-D4AF6717|Level Up Contracting": {
+  "loan": {
+   "key": "NL-D4AF6717|Level Up Contracting",
+   "builder": "Level Up Contracting",
+   "builder_entity": "Level Up Contracting",
+   "state": "NC",
+   "entity_id": "f56f1052-7317-57d5-aba9-e473be3f5f88",
+   "entity_name_matched": "Level Up Contracting",
+   "match_method": "entity id from the new-leads tab elementix_url",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2025-12-16",
+   "mortgages_since_count": "1",
+   "site_check_method": "entity count since the date only; lead has no coordinates, address or APN, so no site-box check was possible",
+   "site_check_result": "1 loan read, other address",
+   "related_entities_checked": "not checked",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "One loan since 2025-12-16, on 716 Grandview Dr NE, Concord (single-family purchase loan), not the Sumner Ave site.",
+   "source": "Elementix, checked 2026-12-03",
+   "method": "v3",
+   "loan_pattern": "unsure",
+   "lots_financed": "0",
+   "loan_pattern_note": "",
+   "loan_kind": "",
+   "still_open": "unknown",
+   "date": "2026-12-03"
+  }
+ },
+ "NL-D991C7A8|Deep Roots Group LLC": {
+  "loan": {
+   "key": "NL-D991C7A8|Deep Roots Group LLC",
+   "builder": "Deep Roots Group LLC",
+   "builder_entity": "Deep Roots Group LLC",
+   "state": "NC",
+   "entity_id": "0d2ea7d0-880c-52f0-b1f9-075d2b0a80b8",
+   "entity_name_matched": "Deep Roots Group LLC",
+   "match_method": "entity id from the new-leads tab elementix_url",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2025-08-04",
+   "mortgages_since_count": "1",
+   "site_check_method": "entity count since the date only; lead has no coordinates, address or APN, so no site-box check was possible",
+   "site_check_result": "1 loan read, other address",
+   "related_entities_checked": "not checked",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "One loan since 2025-08-04, a Castano Design Build 12-month private loan on a Charlotte address (6210 River Cabin Ln), not Riverbrook (Union).",
+   "source": "Elementix, checked 2026-12-03",
+   "method": "v3",
+   "loan_pattern": "unsure",
+   "lots_financed": "0",
+   "loan_pattern_note": "",
+   "loan_kind": "",
+   "still_open": "unknown",
+   "date": "2026-12-03"
+  }
+ },
+ "NL-3EDC68DC|DIO Custom Homes": {
+  "loan": {
+   "key": "NL-3EDC68DC|DIO Custom Homes",
+   "builder": "DIO Custom Homes",
+   "builder_entity": "DIO Custom Homes (RF Property Holdings LLC)",
+   "state": "NC",
+   "entity_id": "abc6831c-ced7-5469-b05a-8099962b3053",
+   "entity_name_matched": "DIO Custom Homes (RF Property Holdings LLC)",
+   "match_method": "entity id from the new-leads tab elementix_url",
+   "match_confidence": "1.0",
+   "entered_date_iso": "2025-03-20",
+   "mortgages_since_count": "0",
+   "site_check_method": "entity count since the date only; lead has no coordinates, address or APN, so no site-box check was possible",
+   "site_check_result": "0 loans",
+   "related_entities_checked": "not checked",
+   "related_mortgages_on_site": "0",
+   "bank_facilities": "",
+   "mortgage_detail": "",
+   "decision": "keep",
+   "confidence": "0.8",
+   "reason": "No mortgages on the entity since 2025-03-20 (the tab notes private-money loans on other homes under related names; not read).",
+   "source": "Elementix, checked 2026-12-03",
+   "method": "v3",
+   "loan_pattern": "unsure",
+   "lots_financed": "0",
+   "loan_pattern_note": "",
+   "loan_kind": "",
+   "still_open": "unknown",
+   "date": "2026-12-03"
   }
  }
 }
