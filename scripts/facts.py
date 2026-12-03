@@ -19,6 +19,7 @@ RULES = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encod
 CW = RULES["call_window"]
 PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD, STALE = (CW["plat_to_first_permit_days"], CW["plan_to_approval_days"],
                                                  CW["lead_days"], CW["stale_days"])
+REVIEW_TO_RECORD = CW["plat_review_to_record_days"]
 GROUPS = {1: "In the window", 2: "Just past, nothing started (under 12 months)", 3: "Open, building lot by lot",
           4: "Not yet open, or between windows", 5: "Outside any window (triage only)"}
 IN_WINDOW = {1, 2, 4}   # groups that count as "in window" for the refill and the loan screen (Ryan, 2026-11-30 / 12-01)
@@ -56,16 +57,47 @@ def plat_dates():
     return out
 
 
-def place(r, today):
-    """(group, sort_key, verdict) for one candidate project, from its entered_date_iso as given."""
+def _d(v):
     try:
-        d = dt.date.fromisoformat((r.get("entered_date_iso") or "").strip())
+        return dt.date.fromisoformat((v or "").strip()[:10])
     except ValueError:
-        return 5, (9, 0), "no date on record"
+        return None
+
+
+def _plat(d, today, label):
+    """The plat window from a recorded (or estimated) plat date d: the 90 days before the typical first permit."""
     age = (today - d).days
+    opens, close = d + dt.timedelta(PLAT_TO_PERMIT - LEAD), d + dt.timedelta(PLAT_TO_PERMIT)
+    if today < opens:
+        return 4, (0, (opens - today).days), f"{label}opens {opens}"
+    if today <= close:
+        return 1, (0, (close - today).days), f"{label}in the window, {(close - today).days} days to typical first permit"
+    if age <= STALE:
+        return 2, (0, age), f"{label}{(today - close).days} days past typical first permit, no permit on record"
+    return 5, (7, age), f"{label}plat {age // 30} months old, nothing started"
+
+
+def _review(rv, today, filed):
+    """Plat in review (Ryan's 2026-12-02 email to Keenan: "Plat in review: a construction loan is coming"): timed as a
+    plat that records REVIEW_TO_RECORD days later (median on Keenan's sheet), labelled as an estimate."""
+    est = rv + dt.timedelta(REVIEW_TO_RECORD)
+    flag = " (review date equals the filing date: confirm with Keenan)" if filed and filed == rv else ""
+    g, k, v = _plat(est, today, f"plat in review {rv}{flag}, recording est. {est}: ")
+    return g, k, v
+
+
+def place(r, today):
+    """(group, sort_key, verdict) for one candidate project. Four dated signals (Ryan's email to Keenan, 2026-12-02):
+    plan filed, plan approved, plat in review, plat recorded. A project is timed from its latest dated step; a step
+    with no date gives no window ("no date on record"), never a guess (Ryan, 2026-12-03: "a")."""
+    d = _d(r.get("entered_date_iso"))
+    rv = _d(r.get("plat_review_on"))
     lots = num(r.get("lots_n")) or num(r.get("lots")) or 0
-    plan = "plan filed" in r["type"]
-    if r["stage"].strip() == "Building homes":
+    plan = "plan filed" in r.get("type", "")
+    if r.get("stage", "").strip() == "Building homes":
+        if d is None:
+            return 5, (9, 0), "no date on record"
+        age = (today - d).days
         hp, hs = num(r.get("homes_permitted")) or 0, num(r.get("homes_sold")) or 0
         started = max(hp, hs)
         if lots and started * 2 < lots:
@@ -73,8 +105,23 @@ def place(r, today):
         return 5, (5, age), f"over half started ({started} of {lots})"
     if plan:
         sub = (r.get("substage") or "").strip()
+        if sub == "Plan approved":
+            # Keenan's new-leads tab: the signal date of an approved lead IS the approval date. An AD&C loan typically
+            # closes at approval; the construction loan follows the plat, whose date is not on record yet.
+            if d is None:
+                return 5, (8, 0), "no date on record: plan approved, approval date not on record"
+            age = (today - d).days
+            if age <= STALE:
+                return 2, (1, age), f"plan approved {d} ({age} days ago); AD&C typically closes at approval; plat not on record"
+            return 5, (6, age), f"plan approved {d}, over 12 months ago; plat not on record"
         if sub != "Plans in review":
-            return 4, (1, age), f"plan approved ({sub.lower() or 'step not on record'}); construction window opens at the plat"
+            # approved on the main sheet (bonding, site work permitted): no approval date field on the sheet
+            if rv:
+                return _review(rv, today, d)
+            return 5, (8, 0), "no date on record: plan approved, approval date not on record"
+        if d is None:
+            return 5, (9, 0), "no date on record"
+        age = (today - d).days
         opens, close = d + dt.timedelta(PLAN_TO_APPROVAL - LEAD), d + dt.timedelta(PLAN_TO_APPROVAL)
         if today < opens:
             return 4, (0, (opens - today).days), f"opens {opens}"
@@ -83,20 +130,39 @@ def place(r, today):
         if today <= close:
             return 1, (0, (close - today).days), f"in the window, {(close - today).days} days to typical approval"
         return 1, (1, age), f"still in review, {(today - close).days} days past typical approval"
-    opens, close = d + dt.timedelta(PLAT_TO_PERMIT - LEAD), d + dt.timedelta(PLAT_TO_PERMIT)
-    if today < opens:
-        return 4, (0, (opens - today).days), f"opens {opens}"
-    if today <= close:
-        return 1, (0, (close - today).days), f"in the window, {(close - today).days} days to typical first permit"
-    if age <= STALE:
-        return 2, (0, age), f"{(today - close).days} days past typical first permit, no permit on record"
-    return 5, (7, age), f"plat {age // 30} months old, nothing started"
+    if d is not None:
+        return _plat(d, today, "")
+    if rv:
+        return _review(rv, today, None)
+    return 5, (9, 0), "no date on record"
+
+
+_REVIEW_CACHE = None
+
+
+def review_dates():
+    """{(site_code, builder): plat review date} from the newest sheet snapshot (Keenan's plat_review_on column)."""
+    global _REVIEW_CACHE
+    if _REVIEW_CACHE is None:
+        _REVIEW_CACHE = {}
+        snaps = sorted(x for x in os.listdir(os.path.join(ROOT, "data")) if x.startswith("sheet-")) if os.path.isdir(os.path.join(ROOT, "data")) else []
+        if snaps:
+            p = os.path.join(ROOT, "data", snaps[-1], "projects.csv")
+            if os.path.exists(p):
+                for r in rd(p):
+                    v = (r.get("plat_review_on") or "").strip()[:10]
+                    if v:
+                        _REVIEW_CACHE[(r.get("site_code", "").strip(), r.get("builder", "").strip())] = v
+    return _REVIEW_CACHE
 
 
 def window(r, today, plat_on=None):
     """place() with the plat-date rule applied: a platted, not-yet-building row is dated by plat_recorded_on only."""
+    key = (r.get("site_code", "").strip(), r.get("builder", "").strip())
+    if plat_on is not None and not (r.get("plat_review_on") or "").strip():
+        r = dict(r, plat_review_on=review_dates().get(key, ""))
     if plat_on and "plan filed" not in r.get("type", "") and r.get("stage", "").strip() != "Building homes":
-        d = plat_on.get((r.get("site_code", "").strip(), r.get("builder", "").strip()), "")
+        d = plat_on.get(key, "")
         r = dict(r, entered_date_iso=d if len(d) == 10 and d[4] == "-" else "")
     return place(r, today)
 
@@ -205,7 +271,17 @@ def self_test():
     plat = {"type": "plat recorded", "stage": "Platted", "entered_date_iso": (t - dt.timedelta(PLAT_TO_PERMIT - LEAD + 1)).isoformat()}
     eq(place(plat, t)[0], 1, "plat inside its window")
     eq(window(dict(plat, site_code="X", builder="B"), t, {("X", "B"): ""})[0], 5, "plat date blank means no date, never a deed date")
-    eq(place({"type": "plan filed", "stage": "", "substage": "Approved", "entered_date_iso": "2026-01-01"}, t)[0], 4, "plan approved")
+    eq(place({"type": "plan filed", "stage": "", "substage": "Bonding / platting lots", "entered_date_iso": "2026-01-01"}, t)[0], 5,
+       "plan approved with no dated later step: no date on record")
+    rv = (t - dt.timedelta(REVIEW_TO_RECORD + PLAT_TO_PERMIT - LEAD + 1)).isoformat()
+    eq(place({"type": "plan filed", "stage": "", "substage": "Bonding / platting lots", "entered_date_iso": "2025-01-01",
+              "plat_review_on": rv}, t)[0], 1, "plat in review times the project")
+    eq(place({"type": "plat recorded", "stage": "Platted", "entered_date_iso": "", "plat_review_on": rv}, t)[0], 1,
+       "undated plat with a review date is timed from the review")
+    eq(place({"type": "plan filed", "stage": "", "substage": "Plan approved", "entered_date_iso": "2026-06-01"}, t)[0], 2,
+       "dated approval (new-leads tab) within 12 months")
+    eq(place({"type": "plan filed", "stage": "", "substage": "Plan approved", "entered_date_iso": "2025-03-20"}, t)[0], 5,
+       "dated approval over 12 months ago")
     eq(builder_window([5, 3]), "infill", "infill")
     eq(builder_window([5, 2]), "in window", "just past counts as in window")
     eq(reachable("1", {"1": (False, True)}), True, "email alone is reachable")

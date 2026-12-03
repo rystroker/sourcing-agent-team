@@ -598,6 +598,8 @@
   "plan_to_approval_days": 143,
   "lead_days": 90,
   "stale_days": 365,
+  "plat_review_to_record_days": 24,
+  "plat_review_source": "Median days from plat review to plat recorded on Keenan's sheet (800 projects with both dates, 2026-12-03 snapshot; middle half 11 to 85). Plat in review is one of Ryan's four dated signals (email to Keenan, 2026-12-02); used from 2026-12-03 (Ryan: \"a, and organize the projects with this new approach\"). A plan approved with no dated later step is no date on record.",
   "since": "2026-11-30",
   "by": "Ryan",
   "source": "Medians, Charlotte area: plat to first permit 120 days (39 builder-platted projects of 10 to 70 lots); plan filed to approval 143 days (no n on record); the 90-day lead is Ryan's assumption (\"assuming 90 days prior to that is when they start having conversations with capital\"); stale after 365 days.",
