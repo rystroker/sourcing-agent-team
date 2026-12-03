@@ -1395,3 +1395,7 @@ Became: the stage chips run from light to dark grey as a project moves from plan
 ## 2026-12-03 · No "copy the picks"; Stage and Months centered
 Said: "remove the "copy the picks" section as this should now flow through to the call sheets and be recoreded.  instead of "copy the picks" do we need to "save picks" ?"; then "horizontally center the Months column as well as the stage column"
 Became: the copy button and the picks text box are gone; each pick saves the moment it is made (no save button), and a load into the Roughs is recorded in rough-state.json. The board's Stage and Mo. columns are centered.
+
+## 2026-12-03 · Builder column tightened
+Said: "tighten the builder column so there is not so much white space between builder and lots.  size to about 35 characters max."
+Became: the board's Builder column is capped at 24ch (about 35 average characters at 13px; median name 19, 95th percentile 31); longer names end in an ellipsis with the full name on hover.
