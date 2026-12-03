@@ -11,3 +11,4 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Strategist: Ron's list | pass | 0 |
 | Strategist: note and dashboard | pass | 0 |
 | One home per fact: Rough, arms, sheets | pass | 0 |
+| HubSpot fresh: history and board pulled today | pass | 0 |
