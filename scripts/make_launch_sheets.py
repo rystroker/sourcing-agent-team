@@ -603,7 +603,7 @@ function save0(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}
 /* Shared picks (Ryan, 2026-12-03: "B, build the shared picks"): every pick is a document in the board's db, so all
    viewers see the same picks and Claude reads them to load the Rough on Ryan's word. Without the db the page works as
    before, with picks kept in this browser only. */
-const RUN="__RUN__",COL="picks_"+RUN.replace(/-/g,""),OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID="",SYNC={};
+const RUN="__RUN__",COL="picks",OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID="",SYNC={};
 const did=k=>k.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,140);
 function pmsg(t){const m=document.getElementById("share");if(m)m.textContent=t}
 function save(){save0();push()}

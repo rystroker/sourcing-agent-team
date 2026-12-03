@@ -5,7 +5,7 @@ Stdlib only, no model, no HubSpot call.
     python3 -I scripts/load_picks.py --date 2026-12-03 --picks runs/2026-12-03/launch/picks.json            # dry run
     python3 -I scripts/load_picks.py --date 2026-12-03 --picks runs/2026-12-03/launch/picks.json --apply --quote "Ryan's words"
 
---picks is the board's db collection picks_<yyyymmdd>, read with ArtifactData list and saved as JSON: a list of
+--picks is the board's db collection "picks" (one collection that outlives the morning republish), read with ArtifactData list and saved as JSON: a list of
 {"builder", "pick"} (extra fields ignored; a {"documents": [...]} or {"docs": [...]} wrapper is accepted, with each
 document's fields at the top or under "data").
   * Ben / Mike: the builder takes an open slot in that rep's Rough (moved if it sits in the other rep's), with the
