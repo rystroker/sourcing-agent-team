@@ -1349,3 +1349,7 @@ Became: `scripts/new_leads.py` applies the mapping and the same gates as every b
 Said: "1"
 Prompted by: "go live? 1 yes: tomorrow's 6:02 run reads the tab, the 9 fill open slots, and the call sheets, board, briefs and your note update together (recommended); 2 yes, but drop Pinnacle's Mills Harris (the 2023 approval); 3 not yet."
 Became: from the 2026-12-03 run the tab is read every morning and its leads go through the same path as Keenan's other projects. (Thread's note, reported to Ryan: Pinnacle will not fill under the current Call List, because its lead project is a stale 2017 plat; the call sheets and the board need the Strategist thread's scripts to show new builders, asked of that thread.)
+
+## 2026-12-03 · Agent Architecture v1.2 hands off to v1.3
+Said: "given the context window,  want to hand this off to another thread, Agent Architecture v1.3"
+Became: `HANDOFF-agent-architecture-v1.3.md` holds the state, the owed list, the open questions and the lessons; v1.3 is the one build thread.
