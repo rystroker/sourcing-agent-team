@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-03T16:09:07Z",
+ "_pulled_at": "2026-12-03T17:09:56Z",
  "_date": "2026-12-03",
  "Accent Homes": {
   "hubspot_company_id": "42473555539",
@@ -3289,6 +3289,32 @@
   "contacts_with_phone": 0,
   "contacts_with_email_only": 0,
   "note": ""
+ },
+ "WEAVER HOMES": {
+  "hubspot_company_id": "57101861239",
+  "owner": "",
+  "contacts": [
+   {
+    "name": "Frank Weaver",
+    "title": "Chairman, Weaver Homes / Weaver Companies; mobile and email from Elementix contact lookup 2026-12-01",
+    "phone": "(910) 988-8800",
+    "email": "efw@weavercompanies.com"
+   },
+   {
+    "name": "Charles Blackwell",
+    "title": "Vice President (NC SOS)",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Main line",
+    "title": "weaver-homes.com, Fayetteville office",
+    "phone": "910-630-2100",
+    "email": "info@weaver-homes.com"
+   }
+  ],
+  "note": "HubSpot company 57101861239 was not returned on 2026-12-03 (merged or deleted?): ask Ron. Contacts as of 2026-11-30.",
+  "carried_from": "2026-11-30"
  },
  "Waterford Homes": {
   "hubspot_company_id": "42470000000",

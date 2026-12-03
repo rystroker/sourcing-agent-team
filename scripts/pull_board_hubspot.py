@@ -122,6 +122,9 @@ def build(date):
         c = co.get(i)
         if not c:
             nohit.append(b)
+            if prev.get(b):   # keep what was on record, and say why it is not today's
+                out[b] = dict(prev[b], note=f"HubSpot company {i} was not returned on {date} (merged or deleted?): ask Ron. "
+                                            "Contacts as of 2026-11-30.", carried_from="2026-11-30")
             continue
         ks = []
         for p_ in people.get(i, []):

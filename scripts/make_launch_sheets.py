@@ -977,6 +977,33 @@ def main():
         _miss = sorted(set(INROUGH) - {c["sheet_builder"] for c in board})
         if _miss:
             print("IN A ROUGH BUT NOT ON THE BOARD: " + ", ".join(_miss))
+    if RUN != "2026-11-30":
+        # Ryan, 2026-12-03: "use any info that Keenan has to include". A card with no contact takes the named contacts
+        # from Keenan's new-leads tab (the newest runs/<d>/new-leads-contacts.csv on or before this run), as the call
+        # sheets do, so the board and the call sheets show the same people.
+        _lcp = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "new-leads-contacts.csv"))) if p_.split(os.sep)[-2] <= RUN]
+        _lc = {}
+        for _lr in (_c2.DictReader(open(_lcp[-1], encoding="utf-8")) if _lcp else []):
+            _lc.setdefault(_lr["builder"].strip(), []).append(_lr)
+        for c in board:
+            if c.get("contacts") or c["sheet_builder"] not in _lc:
+                continue
+            ks, seen = [], set()
+            for _lr in _lc[c["sheet_builder"]]:
+                for _i in ("1", "2"):
+                    nm = (_lr.get(f"contact_{_i}_name") or "").strip()
+                    if not nm or nm in seen:
+                        continue
+                    seen.add(nm)
+                    ks.append({"name": nm, "title": (_lr.get(f"contact_{_i}_title") or "").strip() or "title not on record",
+                               "phone": (_lr.get(f"contact_{_i}_phones") or "").split(";")[0].strip(),
+                               "email": (_lr.get(f"contact_{_i}_emails") or "").split(";")[0].strip()})
+            if ks:
+                c["contacts"] = ks
+                c["contact_tag"] = "phone" if any(k["phone"] for k in ks) else "email only" if any(k["email"] for k in ks) else c["contact_tag"]
+                c["note"] = ((c.get("note") or "") + " Contacts from Keenan's new project leads tab ("
+                             + _lcp[-1].split(os.sep)[-2] + "); how the builder was confirmed: "
+                             + (_lc[c["sheet_builder"]][0].get("builder_basis") or "not on record") + ".").strip()
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
