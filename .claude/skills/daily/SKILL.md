@@ -54,6 +54,10 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    `check_run.py` "HubSpot fresh" check then fails and no page is republished (1c). **The same rule holds for any update
    outside the morning run:** before a call sheet, the board or a dashboard is rebuilt and republished, run 1a and 1a2
    again in that session.
+1a3. **Fridays: the flow table (PLAN.md section 4; Ryan, 2026-12-03: "yes, build it for tomorrow").** After the Scoreboard
+   and 1b, `python3 -I scripts/flow_table.py --date <today>` writes `runs/<today>/flow-table.md` and `.json`: the count
+   at each stage from Keenan's sheet to a Deal, against the last table, and the narrowest stage. Put the table and its
+   narrowest stage at the top of Ryan's note. Any day may run it; Friday's is the one that picks the next module.
 1b. **Call sheets and briefs follow the Rough (Ryan, 2026-12-02: "approved, add the rebuild step").** Right after `rough.py`,
    first rebuild the allocation board on today's data: `python3 -I scripts/make_launch_sheets.py --date <today>` (writes
    `runs/<today>/launch/`; Keenan's new leads appear where they rank), then:
