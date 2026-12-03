@@ -1,4 +1,4 @@
-# Draft SPEC.md edits (for approval, not yet applied)
+# SPEC.md edits (applied 2026-12-03)
 
 ## Bottom line
 - With all four edits applied, a scratch copy of the rebuild matches the live board on **all 1,395 rows**: group, lead project, lots, stage name, months and loan check.
