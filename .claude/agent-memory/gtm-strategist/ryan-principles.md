@@ -1413,3 +1413,8 @@ Became: on the board, builders with a project in its call window split three way
 Said: "keep banner, and show the Lender where it currently says "IN PLACE" in all instances for that group.  what does UNSURE vs. NO ENTITY mean?"
 Prompted by: the question whether to pass Caruso Homes (in Mike's Rough; 8 recorded lot loans on Copia Pines).
 Became: in the Priority LOAN IN PLACE group the loan check cell names the lender with the most recorded loans on the project (others counted as "+N"; all listed on hover); Caruso shows George Mason Mortgage. Thread's reading: "keep banner" keeps the LOAN IN PLACE group and leaves Caruso in Mike's Rough (no pass).
+
+## 2026-12-03 — Loan check panel on the board
+Ryan: "create a third panel in the bottom right corner that address infomation around the loan check. If Unsure, give all the necessary fields that you'd normally check to see if it is "clear" and give a summary of why ith"
+Built: the board's bottom-right panel shows, for every Priority row, the loan check, why (the screen's reason), what would make it clear, the checks (who borrowed, loans since filing, on this site, related LLCs, kind, still open, lots covered, bank lines) and the loans found. Found while building: a board card kept an older project's key, so Caruso Homes read LOAN IN PLACE from its NC project while showing its TX project; the card now carries its lead project's key (Caruso: CLEAR on Copia Pines).
+Ryan (same day, on the Keenan handoff): "he's going to upload this spec to an LLM, so assume that is the viewer"; "yes, create a new thread that will attempt to re-create this output, assuming we use the same underlying file that Keenan delivered". Blind rebuild branch: rebuild-test-2026-12-03 (spec v0 + inputs only).

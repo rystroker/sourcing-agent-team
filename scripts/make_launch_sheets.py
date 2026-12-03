@@ -648,11 +648,20 @@ h1,.file h2{color:var(--ink)}
 .item.trow .sg5,.sg5{background:var(--sg5);color:var(--sg5t);border-color:transparent}.trow .lc.ok{color:var(--accent)}
 @media (max-width:760px){.trow .lc{display:none}}
 .hl.hl4{height:auto!important;display:block!important;font-weight:600}.hl4 .hlbig{font-size:22px;line-height:1.25;margin-bottom:4px;text-transform:none}
+/* loan check panel, bottom right (Ryan, 2026-12-03) */
+.rcol{position:sticky;top:8px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 16px);min-width:0}
+.rcol>.file{position:static;max-height:none;overflow-y:auto;min-height:0}.rcol>#file{flex:1 1 60%}.rcol>.loanp{flex:0 1 40%}
+@media (max-width:760px){.rcol{position:static;height:auto}.rcol>.file{overflow:visible}}
+.loanp h3{margin:0 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.loanp .lbig{font-size:18px;font-weight:700;margin-bottom:4px}.loanp .lbig.ok{color:var(--accent)}
+.loanp .lsum{margin:4px 0 8px}.loanp .lset{margin:0 0 8px;padding:6px 8px;border-left:3px solid var(--line);background:var(--bg)}
+.loanp table{width:100%;border-collapse:collapse;font-size:12.5px}.loanp td{border-top:1px solid var(--line);padding:4px 6px;vertical-align:top;overflow-wrap:anywhere}
+.loanp td:first-child{width:38%;color:var(--muted);font-weight:600}.loanp .nr{color:var(--muted);font-style:italic}.loanp small{color:var(--muted)}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
 <div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
-<div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><article class="file" id="file" aria-live="polite"></article></div>
+<div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><div class="rcol"><article class="file" id="file" aria-live="polite"></article><aside class="file loanp" id="loan" aria-label="Loan check" aria-live="polite"></aside></div></div>
 <section style="margin-top:14px"><div class="acts"><button class="btn ghost" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
 <p><small>Each pick saves the moment you make it, for everyone. Picks reach the call sheets when Ryan tells Claude to load them; the load is recorded in each rep's Rough.</small></p></section>
 <script>
@@ -719,7 +728,16 @@ ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</spa
 function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
 const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;
 const tag=el.tagName==="P"?"div":null;el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
-function draw(){open[D[cur].band]=true;bar();list();file();bul();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+function loan(){const r=D[cur],el=document.getElementById("loan");if(!el)return;const L=r.loanp;
+if(!L){el.innerHTML=`<h3>Loan check</h3><p>${r.band>1.6?"Run only for Priority projects (a project in its call window).":"No loan screen record."}</p>`;return}
+const nr=v=>/^not on record$/.test(v)?`<span class="nr">not on record</span>`:e(v);
+const ln=L.loans.length?`<h3 style="margin-top:10px">Loans found (${L.loans.length})</h3><table>${L.loans.map(x=>`<tr><td>${e(x[0]||"")}${x[2]?" · "+e(x[2]):""}</td><td>${e(x[1]||"")}${x.length>3?"<br><small>"+e(x.slice(3).join(" · "))+"</small>":""}</td></tr>`).join("")}</table>`:"";
+el.innerHTML=`<h3>Loan check</h3><div class="lbig${L.label==="CLEAR"?" ok":""}">${e(L.label)}</div>
+<small>${e(L.project)}${L.other?" · checked on this project, not the one shown above":""}${L.decision?" · screen: "+e(L.decision):""}</small>
+<p class="lsum"><b>Why:</b> ${e(L.summary||"not on record")}</p>${L.settle?`<p class="lset"><b>What would make it clear:</b> ${e(L.settle)}</p>`:""}
+${L.checks.length?`<table>${L.checks.map(c=>`<tr><td>${e(c[0])}</td><td>${nr(c[1])}</td></tr>`).join("")}</table>`:""}${ln}
+${L.source?`<p><small>Source: ${e(L.source)}</small></p>`:""}`}
+function draw(){open[D[cur].band]=true;bar();list();file();bul();loan();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});
@@ -859,9 +877,10 @@ def main():
     HUB_AS_OF = HUB.get("_pulled_at") or (hp_.split(os.sep)[-3] if _hps else "")
     # Ryan, 2026-12-03: a "LOAN CHECK" column, "CLEAR" when the builder passes the loan screen (the Call List's
     # loan_screened: yes = screened, no site-tied construction loan covering three quarters of the lots).
-    LOAN_CHECK = {}
+    LOAN_CHECK, CL_KEY = {}, {}
     _clp = os.path.join(ROOT, "runs", RUN, "call-list.csv")
     for _r in (_c.DictReader(open(_clp, encoding="utf-8")) if os.path.exists(_clp) else []):
+        CL_KEY[_r["builder"]] = (_r.get("key") or "").strip()
         LOAN_CHECK[_r["builder"]] = {"yes": "CLEAR", "unsure": "UNSURE", "no data": "NO DATA",
                                      "no entity": "NO ENTITY"}.get((_r.get("loan_screened") or "").strip(), "NOT RUN")
     GNUM = {v: k for k, v in WR.GROUPS.items()}
@@ -939,6 +958,7 @@ def main():
         card.update({"lots": _lots if _lots is not None else "", "stage_short": _stage, "_sub": _sort_sub if band == 1 else 0})
         card.update({"hl4": hl4(r, x, ar, TODAY, _pon), "loan_check": LOAN_CHECK.get(b, "")})
         card.update(stage_cols(r, TODAY, _pon))
+        card["key"] = r["key"]   # the lead project's key; a rich card carried its 11-28 project's key (found 2026-12-03)
         card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),
                      "band": band, "group_label": BANDS[band], "verdict": row["verdict"], "sheet_builder": b,
                      "contact_tag": ("phone" if any(c.get("phone") for c in card["contacts"]) else "email only" if any(c.get("email") for c in card["contacts"])
@@ -1137,6 +1157,46 @@ def main():
                 c["band"], c["group_label"] = 1.3, BANDS[1.3]
             else:
                 c["group_label"] = BANDS[1]
+    if RUN != "2026-11-30":
+        # Ryan, 2026-12-03: "create a third panel in the bottom right corner that address infomation around the loan check.
+        # If Unsure, give all the necessary fields that you'd normally check to see if it is "clear" and give a summary of
+        # why". The record shown is the one the label comes from: the lead project's drop for LOAN IN PLACE, else the Call
+        # List project the builder's loan check was run on (decisions-loan.csv, Elementix).
+        _DL = {(_r.get("key") or "").strip(): _r for _r in (_c.DictReader(open(_dlp, encoding="utf-8")) if os.path.exists(_dlp) else [])}
+        _PN = {(_r.get("key") or "").strip(): _r.get("project", "") for _r in (_c.DictReader(open(_cdp, encoding="utf-8")) if os.path.exists(_cdp) else [])}
+        def _v(x):
+            x = (x or "").strip()
+            return x if x else "not on record"
+        for c in board:
+            if c.get("band") not in (1, 1.3, 1.6):
+                continue
+            k = c["key"] if c["band"] == 1.6 else (CL_KEY.get(c["sheet_builder"]) or c["key"])
+            d = _DL.get(k)
+            lp = {"label": c.get("loan_check") or "NOT RUN", "project": _PN.get(k, "") or c["project"], "other": k != c["key"]}
+            if not d:
+                lp["summary"] = ("This county has no mortgage records in Elementix, so the project cannot be screened. It stays eligible, flagged (Ryan, 2026-12-01)."
+                                 if lp["label"] == "NO DATA" else "No loan screen record for this project.")
+                lp["checks"], lp["loans"], lp["settle"], lp["source"] = [], [], "", ""
+                c["loanp"] = lp
+                continue
+            why = (d.get("reason") or "").strip()
+            m = re.split(r"\s*(?:Settled by:|Would settle it:|Would settle:)\s*", why, maxsplit=1)
+            lp["summary"], lp["settle"] = m[0], (m[1] if len(m) > 1 else "")
+            lp["decision"] = f'{d.get("decision", "")} (confidence {d.get("confidence", "")})'
+            lp["source"] = (d.get("source") or "").strip()
+            since = (d.get("entered_date_iso") or "").strip()
+            lp["checks"] = [
+                ["Who borrowed: the builder's legal entity", _v(d.get("entity_name_matched")) + (f' · {d["match_method"]}, confidence {d.get("match_confidence", "")}' if (d.get("match_method") or "").strip() else "")],
+                ["Loans on that entity since the filing" + (f" ({since})" if since else ""), _v(d.get("mortgages_since_count"))],
+                ["Where: is a loan on this site?", _v(d.get("site_check_result")) + (f' · method: {d["site_check_method"]}' if (d.get("site_check_method") or "").strip() else "")],
+                ["Related LLCs checked", _v(d.get("related_entities_checked")) + (f' · loans on the site: {d["related_mortgages_on_site"]}' if (d.get("related_mortgages_on_site") or "").strip() else "")],
+                ["Kind: construction loan, or lot / land / A&D / bank line", " · ".join(x for x in ((d.get("loan_kind") or "").strip(), (d.get("loan_pattern") or "").strip(), (d.get("loan_pattern_note") or "").strip()) if x) or "not on record"],
+                ["Still open?", _v(d.get("still_open"))],
+                ["Lots covered (3/4 or more = already financed)", (f'{d["lots_financed"].strip()} of {c.get("lots") or "?"} lots' if (d.get("lots_financed") or "").strip() else "not on record")],
+                ["Bank lines (talking point, never counts as financed)", _v(d.get("bank_facilities"))],
+            ]
+            lp["loans"] = [[y.strip() for y in x.split(";")] for x in (d.get("mortgage_detail") or "").split("||") if x.strip()]
+            c["loanp"] = lp
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
