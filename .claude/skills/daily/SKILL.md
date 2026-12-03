@@ -65,6 +65,13 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    `runs/<today>/loan-clarity.csv`. Then rebuild the board. Wake County is exempt (no mortgage data). `check_run.py`
    "Elementix" fails while a Priority project has no usable screen, and nothing is republished (1c). This applies
    whenever Keenan's new leads or a midday update add Priority projects, not only in the morning.
+1a5. **The sourcing app (Ryan, 2026-12-03: "Combine the Call Sheet and the Rough Allocation under one artifact as if this
+   was a SAAS application").** After the board (`make_launch_sheets.py --date <today>`) and the call sheets
+   (`make_callsheets_from_picks.py --out runs/<today>/call-sheets`) are rebuilt and the checks pass:
+   `python3 -I scripts/make_app.py --date <today>` writes `runs/<today>/launch/app.html`, both modules under one top bar.
+   Publish it to the board's URL (https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz), omitting `capabilities` so the
+   stored set (db for picks, user, HubSpot search_crm_objects for live call dates) carries forward. The two pages stay
+   the one home for their own logic; never edit app.html by hand.
 1a3. **Fridays: the flow table (PLAN.md section 4; Ryan, 2026-12-03: "yes, build it for tomorrow").** After the Scoreboard
    and 1b, `python3 -I scripts/flow_table.py --date <today>` writes `runs/<today>/flow-table.md` and `.json`: the count
    at each stage from Keenan's sheet to a Deal, against the last table, and the narrowest stage. Put the table and its
