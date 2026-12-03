@@ -19,4 +19,4 @@
 - Only 23 Priority rows from 1,386; most builders are Out of scope.
 - 20 builders in projects.csv are not in builders.csv; they get no row.
 - All 58 plan-filed projects are stage "Lots planned…"; the Building plan-filed path is never used.
-- Spec is otherwise sufficient; 24 judgment calls logged in `spec-questions.md`.
+- 24 judgment calls logged in `spec-questions.md`. Match against the live board: see `comparison.md` (1,385 of 1,386 shared rows match; 9 board rows missing).
