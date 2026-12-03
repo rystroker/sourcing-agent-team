@@ -17,9 +17,9 @@ Why now: construction financing typically arrives with the first permits.
 **History**
 - Last reply, Feb 2025 · Debra Nagle, New Home Sales Specialist: Debra Nagle's team said they built 174 homes last year, all in communities, $300k-$500k; only a Lillington NC community had floor plans that might work; they might refer debt after passing along our information.
 - 11 logged · 1 replies, connected calls or meetings · last 2026-12-02
-- 2026-12-02 · Email · from us · Ben Conte · 108 Knotts Loop Lillington, NC 27546
-- 2026-12-02 · Email · from us · Ben Conte · 108 Knotts Loop Lillington, NC 27546
 - 2026-12-02 · Email · from us · Ben Conte · Financing for Milton West, Parkers Landing and Cattail
+- 2026-12-02 · Email · from us · Ben Conte · 108 Knotts Loop Lillington, NC 27546
+- 2026-12-02 · Email · from us · Ben Conte · 108 Knotts Loop Lillington, NC 27546
 - 2026-12-02 · Call · from us · Ben Conte · Call with Dallas Poulk · No answer
 - 2026-12-02 · Call · from us · Ben Conte · Call with Matt Riley · Left voicemail
 - 2025-08-26 · Email · from us · Ben Conte · Re: Builder-Focused Lending Backed by Institutional Capital

@@ -14,7 +14,9 @@ Why now: construction financing typically arrives with the first permits.
 
 **HubSpot:** HubSpot company: Robert Massengill (Massengill Design-Build) · owner: Michael Lipman
 
-**History:** Nothing logged in HubSpot for this builder.
+**History**
+- 1 logged · 0 replies, connected calls or meetings · last 2026-12-03
+- 2026-12-03 · Email · from us · Michael Lipman · Reconnecting / Wake County Construction
 
 **Know this**
 - Blake Massengill was added to HubSpot on 2026-12-01 under the company 'Robert Massengill' (Massengill Design-Build)
