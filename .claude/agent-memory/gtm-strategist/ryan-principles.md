@@ -1399,3 +1399,8 @@ Became: the copy button and the picks text box are gone; each pick saves the mom
 ## 2026-12-03 · Builder column tightened
 Said: "tighten the builder column so there is not so much white space between builder and lots.  size to about 35 characters max."
 Became: the board's Builder column is capped at 24ch (about 35 average characters at 13px; median name 19, 95th percentile 31); longer names end in an ellipsis with the full name on hover.
+
+## 2026-12-03 · Building projects need more loan certainty before a call
+Said: "If building is already happening, we need to have more certainty that there are no loans against the project in order to take the time to call.  Ask the expert panel for their feedback on all of this"
+Prompted by: the question why "Probably too late" (over half started, or a stale filing) sits apart from "Active Projects in Construction" (building, under half started).
+Became: the panel review is in `runs/2026-12-03/panel-building-loans.md`; all six voices agree a Building project needs a stronger check than today's CLEAR (the lots still to build carry no open loan, no tract loan or bank line covers the site, the builder owns those lots). Today 21 of 89 Active builders are CLEAR on the weaker screen; 56 were never screened. How the rule changes is Ryan's next decision.
