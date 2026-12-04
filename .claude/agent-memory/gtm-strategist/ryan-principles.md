@@ -1479,3 +1479,8 @@ Became: every item on the HubSpot Implementation list carries a status; Ron revi
 Said: "yes, approve both lists"
 Prompted by: the dashboard thread's two lists. Ryan's decisions: (1) fill the 7 open Rough slots (Ben 4, Mike 3) from SSC, Level Up, Olympia & Wright, Newmark, Better Path, holding Sangster (loan unclear); (2) ask Gavin why NovaCasa_BellaBrooke is on HOLD. HubSpot Implementation (Ron, Fridays 3 pm; status, since, checked): HOLD needs a reason; owner-to-blank 1,298; merge Weaver's two records; create callback date, call outcome and cadence arm properties; fix "Massengill Deisgn and Build"; JR Homes lifecycle Done.
 Became: the first change to the page: the two lists go at the top; the Radar copy stays below, unchanged. Each item shows its data date and source.
+
+## 2026-12-04 · The GTM Strategist Dashboard links to every Sourcing tab and looks like the Sourcing app at the top; only Ryan has its link
+Said: "The GTM Strategist dashboard needs to have access to all of the Avenue One Sourcng dashboard tabs. Only I will have the link to the GTM Dashboard, ben and mike will not"; then "yes, go with A - but I want the top to look just like the Avenue One Sourcing Dashboard".
+Prompted by: the thread's options (A links to the app's tabs; B copy the tabs into the page).
+Became: the page opens with the Sourcing app's blue bar (logo, "Sourcing", tabs): "GTM Strategist" current, then Allocation, Call Sheets, Scoreboard, Flow, each opening that tab of the app. The page stays private to Ryan; the app stays shared with the org.

@@ -5,11 +5,12 @@ Page: https://claude.ai/artifact/4DS3Ynxqw8nUVD2kENpnak (a Dashboard artifact, e
 **Job (Ryan, 2026-12-04):** Ryan's decision page, with data dates, very simple. Scoreboard and Flow (Avenue One Sourcing app) say how the team is doing; this page says what Ryan approves today.
 
 ## Current page (v1.1, 2026-12-04)
-- Top: two lists from the `decisions` dataset (`v1.1/decisions.json`, uploaded as a fixed file):
+- Very top: the Avenue One blue bar, same as the Sourcing app (logo, "Sourcing", tabs). "GTM Strategist" is the current tab; Allocation, Call Sheets, Scoreboard and Flow link to the app (https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz) in a new tab. No Data health chip. Ryan, 2026-12-04: only Ryan has this page's link.
+- Then: two lists from the `decisions` dataset (`v1.1/decisions.json`, uploaded as a fixed file):
   - **Your decisions**: only items with a Strategist recommendation; each with data date and source.
   - **HubSpot Implementation**: for Ron or others; Ron works it Fridays 3 pm ET. Status To do / Done / Blocked (who it waits on). Done items drop off the following Friday. An item goes on only after a read-only HubSpot check shows it is not already true.
 - Below: the Builder Stage Radar copy, unchanged (data frozen at 24 Nov 2026).
-- `v1.1/index.html` is the page's index.html as written 2026-12-04 (store version 6).
+- `v1.1/index.html` is the page's index.html as written 2026-12-04 (store version 7).
 - Updating the lists: rewrite `decisions.json`, upload it as an asset, point `datasets/decisions` at the new blob (if_version), delete the old blob. Not yet in the morning run.
 
 ## Withdrawn (v1.0, 2026-12-02)
