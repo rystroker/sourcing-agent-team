@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "built_at": "2026-12-04T17:42:45Z",
+ "built_at": "2026-12-04T17:48:24Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -53,7 +53,7 @@
     "Newest plan filed: Nov 11, 2026",
     "Newest lead added: Oct 5, 2026",
     "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), Fort Bend (Houston) (last Nov 2024), Rowan (Charlotte) (last Feb 2025), Harris (Houston) (last Apr 2025), Gaston (Charlotte) (last May 2025), Williamson (Austin) (last Jul 2025), Forsyth (Atlanta) (last Nov 2025), Galveston (Houston) (last Nov 2025) and more.",
-    "4 projects have a filing date in the future (latest Dec 15, 2026). Keenan to confirm each is a typo or a scheduled date."
+    "2 new leads are scheduled ahead (e.g. on a council agenda); see the new leads tab."
    ],
    "newest": {
     "plat": "2026-09-17",
@@ -61,7 +61,7 @@
     "plan": "2026-11-11",
     "lead": "2026-10-05"
    },
-   "future_dated": 4,
+   "future_dated": 0,
    "lagging_counties": [
     "Brazoria (Houston)",
     "Fort Bend (Houston)",

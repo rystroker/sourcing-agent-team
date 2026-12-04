@@ -1448,3 +1448,7 @@ Built: scripts/engagement_rate.py (engaged ÷ attempted Homebuilder companies si
 ## 2026-12-04 — Data health meter
 Ryan: "show a data health meter at the top of the application, showing the latest refresh from HubSpot, from Keenan's sheet (public filiings feed and Elementix. how would you suggest we implement this?" then "how would you improve the plan, and why, from the lens of myself sitting next to a product designer and workflow specialist" (plan v2 approved).
 Built: scripts/data_health.py, rules/data_health.json, the chip and panel in make_app.py, check_run "Data health", pull_sheet step 1b (Keenan's last edit from Drive). Principle: refresh failures (ours) block; sources behind (Keenan, counties) are amber with an owner. 12-04: HubSpot ok, Elementix ok (23 of 27, 4 Wake), sheet ok (Keenan last edit Dec 2), county filings behind (newest plat Sep 17, 11 weeks; Harris none since Apr 2025; 4 future-dated filings).
+
+## 2026-12-04 — Note to Keenan on plats
+Ryan: "yes, draft it" then "before this is drafted, did you see Keenan's most recent update to the file including the new tab?"
+Checked: the sheet's last edit is still Dec 2 (the "just new project leads" tab, pulled daily). Its newest plat is Aug 24 (Cabarrus), so the plat gap stands; its Dec 15 dates are scheduled (Concord council agenda) and "Land purchase 2/26" is explained in signal_date_basis, so those questions came out of the draft. Gmail draft r-1239754261018549811 to Keenan (unsent). The meter now counts new-lead plats and no longer flags scheduled lead dates.

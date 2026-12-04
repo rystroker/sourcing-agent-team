@@ -124,10 +124,17 @@ def filings(date, cur):
         good = [d for d in vals if d and d <= today]
         future.extend(d for d in vals if d and d > today)
         return max(good) if good else None
-    plat = newest([day(r.get("plat_recorded_on")) for r in p])
-    review = newest([day(r.get("plat_review_on")) for r in p])
-    plan = newest([day(r.get("entered_stage_on")) for r in p if "plan filed" in r.get("type", "")])
-    lead = newest([day(r.get("signal_date")) for r in leads])
+    # new-lead rows (site_code NL-...) mirror Keenan's new-leads tab, whose signal_date_basis explains a future date
+    # (e.g. "on Concord council agenda"): those are scheduled, not errors (Ryan, 2026-12-04, on the new tab)
+    own = [r for r in p if not r.get("site_code", "").startswith("NL-")]
+    plat = newest([day(r.get("plat_recorded_on")) for r in own] +
+                  [day(r.get("signal_date")) for r in leads if "plat recorded" in (r.get("stage") or "").lower()])
+    review = newest([day(r.get("plat_review_on")) for r in own])
+    plan = newest([day(r.get("entered_stage_on")) for r in own if "plan filed" in r.get("type", "")])
+    errs = len(future)
+    lead_days = [day(r.get("signal_date")) for r in leads]
+    lead = max((d for d in lead_days if d and d <= today), default=None)
+    scheduled = sorted({(r.get("builder", ""), r.get("project", "")) for r, d in zip(leads, lead_days) if d and d > today})
     by_county = {}
     for r in p:
         d = day(r.get("plat_recorded_on"))
@@ -143,7 +150,9 @@ def filings(date, cur):
         lab = lambda c: f"{c} (none since {by_county[c].year})" if (today - by_county[c]).days > 5 * 365 else f"{c} (last {by_county[c].strftime('%b %Y')})"
         detail.append("No new plat on Keenan's sheet in over 60 days: " + ", ".join(lab(c) for c in lagging[:8]) + (" and more" if len(lagging) > 8 else "") + ".")
     if future:
-        detail.append(f"{len(future)} project{'s have' if len(future) != 1 else ' has'} a filing date in the future (latest {max(future).strftime('%b %-d, %Y')}). Keenan to confirm each is a typo or a scheduled date.")
+        detail.append(f"{len(future)} project date{'s are' if len(future) != 1 else ' is'} in the future (latest {max(future).strftime('%b %-d, %Y')}). Keenan to confirm each is a typo or a scheduled date.")
+    if scheduled:
+        detail.append(f"{len(scheduled)} new lead{'s are' if len(scheduled) != 1 else ' is'} scheduled ahead (e.g. on a council agenda); see the new leads tab.")
     ok = gap is not None and gap <= R["plat_ok_days"]
     return {"status": "ok" if ok else "warn", "headline": (f"Newest plat {gap // 7} weeks old" if gap is not None and gap > 13 else f"Newest plat {gap} days old" if gap is not None else "No plat dates on record"),
             "detail": detail, "newest": {"plat": plat and plat.isoformat(), "review": review and review.isoformat(),
