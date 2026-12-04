@@ -73,6 +73,11 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    queries; run each with `query_crm_data` (LOW) and save its Dataset TSV under the printed `# query:` line with the tool's
    "Showing N of N" as `# footer:` to `runs/<today>/raw/engagement-rate/<name>.tsv`; then `--build` writes
    `runs/<today>/engagement-rate.json` (it exits 1 and the tab shows the last good day if a pull is missing). Then
+   Then the data health meter (Ryan, 2026-12-04): `python3 -I scripts/data_health.py --date <today>` writes
+   `runs/<today>/data-health.json` (thresholds and owners in `rules/data_health.json`); `make_app.py` puts it in the top
+   bar. Each source that is behind (Keenan's sheet, county filings) goes at the top of Ryan's note as one line: what,
+   owner, fix. A failed refresh of our own (HubSpot, Elementix) fails `check_run.py` "Data health" and nothing is
+   republished. Keenan's last edit comes from the sheet pull (`scripts/pull_sheet.md` step 1b).
    `python3 -I scripts/scoreboard_page.py --date <today>` and `python3 -I scripts/flow_page.py --date <today>` (the
    Scoreboard and Flow tabs, Ryan 2026-12-04: "two separate tabs"; Flow shows the newest Friday table), then
    `python3 -I scripts/make_app.py --date <today>` writes `runs/<today>/launch/app.html`: Allocation, Call Sheets,

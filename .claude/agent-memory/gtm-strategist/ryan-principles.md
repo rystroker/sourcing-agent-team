@@ -1444,3 +1444,7 @@ Built: scripts/scoreboard_page.py and scripts/flow_page.py, wrapped by make_app.
 ## 2026-12-04 — Goal-comparable engagement rate
 Ryan: "yes, add the goal-comparable engagement rate"
 Built: scripts/engagement_rate.py (engaged ÷ attempted Homebuilder companies since 2025-05-01, the method behind the 33% / 40% goals and the 23% baseline; self-test reproduces 11-27: Ben 25.2%, Michael 16.4%), seeded from the 11-27 raw pulls plus 4 small daily HubSpot queries. 2026-12-04: Ben 24.9% (100 of 402), Michael 16.3% (61 of 374), together 20.7%. On the Scoreboard tab with goal lines and a by-quarter table.
+
+## 2026-12-04 — Data health meter
+Ryan: "show a data health meter at the top of the application, showing the latest refresh from HubSpot, from Keenan's sheet (public filiings feed and Elementix. how would you suggest we implement this?" then "how would you improve the plan, and why, from the lens of myself sitting next to a product designer and workflow specialist" (plan v2 approved).
+Built: scripts/data_health.py, rules/data_health.json, the chip and panel in make_app.py, check_run "Data health", pull_sheet step 1b (Keenan's last edit from Drive). Principle: refresh failures (ours) block; sources behind (Keenan, counties) are amber with an owner. 12-04: HubSpot ok, Elementix ok (23 of 27, 4 Wake), sheet ok (Keenan last edit Dec 2), county filings behind (newest plat Sep 17, 11 weeks; Harris none since Apr 2025; 4 future-dated filings).

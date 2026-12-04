@@ -1,0 +1,53 @@
+{
+ "_about": "Thresholds, owners and fixes for the data health meter (scripts/data_health.py). Ryan, 2026-12-04: \"show a data health meter at the top of the application\"; plan v2 approved the same day. Change values here, not in code.",
+ "sources": {
+  "hubspot": {
+   "label": "HubSpot",
+   "kind": "refresh",
+   "ok_hours": 6,
+   "warn_hours": 24,
+   "owner": "Claude's morning run",
+   "fix": "Re-run today's HubSpot refresh. If a pull fails, nothing publishes.",
+   "affects": [
+    "call-sheets",
+    "scoreboard",
+    "allocation"
+   ],
+   "affects_text": "Call Sheets, Scoreboard, contacts on Allocation"
+  },
+  "sheet": {
+   "label": "Keenan's sheet",
+   "kind": "source",
+   "quiet_days": 7,
+   "owner": "Keenan",
+   "fix": "Ask Keenan whether new filings are coming; nothing on the sheet has changed in a week.",
+   "affects": [
+    "allocation",
+    "flow"
+   ],
+   "affects_text": "Allocation, Flow"
+  },
+  "filings": {
+   "label": "County filings",
+   "kind": "source",
+   "plat_ok_days": 30,
+   "owner": "Keenan",
+   "fix": "Ask Keenan to load the latest plat index for the counties listed.",
+   "affects": [
+    "allocation",
+    "flow"
+   ],
+   "affects_text": "which builders can reach the call window (Allocation, Flow)"
+  },
+  "elementix": {
+   "label": "Elementix",
+   "kind": "refresh",
+   "owner": "Claude's morning run",
+   "fix": "Re-run today's Elementix loan checks. A Priority project with no check already blocks publishing.",
+   "affects": [
+    "allocation"
+   ],
+   "affects_text": "loan checks on Allocation"
+  }
+ }
+}

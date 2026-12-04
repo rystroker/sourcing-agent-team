@@ -349,6 +349,20 @@ def check_elementix_fresh(run, root):
     return [f"Priority project with no usable Elementix screen: {r['builder']} · {r['project']} ({r['why']})"
             for r in m.queue(os.path.basename(run.rstrip(os.sep)), run) if r["blocking"] == "yes"]
 
+
+def check_data_health(run, root):
+    """Ryan, 2026-12-04 (data health meter, plan v2): the meter must be built for the run, and none of our own refreshes
+    (HubSpot, Elementix) may have failed. A source that is behind (Keenan's sheet, county filings) is not a finding here:
+    it goes to the top of Ryan's note with its owner and fix (/daily step 1a5)."""
+    p = os.path.join(run, "data-health.json")
+    if not os.path.exists(os.path.join(run, "launch", "allocation.html")):
+        return []
+    if not os.path.exists(p):
+        return ["data-health.json not built (scripts/data_health.py --date <today>)"]
+    h = json.load(open(p, encoding="utf-8"))
+    return [f"{v.get('label', k)} refresh failed: {v.get('headline', '')}" for k, v in (h.get("sources") or {}).items()
+            if v.get("kind") == "refresh" and v.get("status") == "fail"]
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -357,7 +371,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("note", "Strategist: note and dashboard", check_note),
           ("facts", "One home per fact: Rough, arms, sheets", check_facts),
           ("hubspot", "HubSpot fresh: history and board pulled today", check_hubspot_fresh),
-          ("elementix", "Elementix: every Priority project loan-screened", check_elementix_fresh)]
+          ("elementix", "Elementix: every Priority project loan-screened", check_elementix_fresh),
+          ("health", "Data health: our refreshes ran", check_data_health)]
 
 
 def run_checks(run, root, only=None):
@@ -406,7 +421,10 @@ def self_test():
     def _board(k):   # one Priority card for the Elementix check: screened (base) or with no screen (plant)
         open(os.path.join(tmp, "launch", "allocation.html"), "w").write("const D=" + json.dumps([{"band": 1, "key": k, "sheet_builder": "Test", "project": "Test"}]) + ";")
     _board(_dk)
+    _hp = os.path.join(tmp, "data-health.json")
+    json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "ok"}}}, open(_hp, "w"))
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "fail", "headline": "Last pulled 30 hours ago"}}}, open(_hp, "w"))   # stale pull
     _board("X-00000|Planted builder")
     # plant
     json.dump({"_date": "1999-01-01"}, open(os.path.join(tmp, "launch", "board-hubspot.json"), "w"))   # yesterday's pull

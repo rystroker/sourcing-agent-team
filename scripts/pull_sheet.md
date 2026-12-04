@@ -12,6 +12,9 @@ Connector: Google Sheets, prefix `mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__`, 
 
 1. Get the row counts: `get_spreadsheet` with
    `fields: ["sheets.properties.title","sheets.properties.gridProperties"]`.
+1b. Keenan's last edit, for the data health meter (Ryan, 2026-12-04): Google Drive `get_file_metadata` on the sheet id
+   (`excludeContentSnippets: true`; read-only) and save `{"modifiedTime": ..., "pulled_at": <now, UTC>}` to
+   `data/sheet-<YYYY-MM-DD>/raw/meta.json` once the folder exists.
 2. Make `data/sheet-<YYYY-MM-DD>/raw/` (today's date, US Eastern). One folder per pull;
    never overwrite an earlier day's folder.
 3. Pull each tab in ranges of 500 rows with `get_values`, e.g.

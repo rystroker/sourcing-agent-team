@@ -79,6 +79,25 @@ body{background:var(--app-bg);margin:0}
 .appbar nav a[aria-current=page]{color:#fff;border-bottom-color:#fff}
 .appbar nav a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .appbar .run{margin-left:auto;font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap}
+.dh{margin-left:auto;position:relative}
+.dhchip{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.dhchip:hover{background:rgba(255,255,255,.2)}.dhchip:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dhi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 13px/1 Inter,sans-serif;background:#fff;color:#0F7B4F}
+.dhchip[data-s=warn] .dhi{color:#B45309}.dhchip[data-s=fail] .dhi{background:#C2410C;color:#fff}
+.dhpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(440px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:#fff;color:#111317;border:1px solid #D0D3DC;border-radius:12px;box-shadow:0 12px 32px rgba(17,19,23,.18);padding:14px 16px;font:400 13.5px/1.45 Inter,system-ui,sans-serif}
+.dhtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dhtop b{font:600 15px "Space Grotesk",Inter,sans-serif}
+.dhx{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#4A5163;width:32px;height:32px;border-radius:6px}.dhx:focus-visible{outline:2px solid #0073E6}
+.dhr{border-top:1px solid #E3E6EC;padding:10px 0}.dhr.dim{opacity:.6}
+.dhh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dhh .dhi{background:#E6F4EC;color:#0F7B4F}
+.dhr[data-s=warn] .dhh .dhi{background:#FEF3C7;color:#B45309}.dhr[data-s=fail] .dhh .dhi{background:#C2410C;color:#fff}
+.dhs{color:#4A5163}.dhm{color:#4A5163;font-size:12.5px;margin:2px 0 0 28px}
+.dhr ul{margin:4px 0 0 28px;padding-left:14px}.dhr li{margin:1px 0}
+.dhfix{margin:6px 0 0 28px;background:#FFF6CC;border-radius:6px;padding:6px 8px}
+.dhstrip{border-top:1px solid #E3E6EC;padding-top:10px;margin-top:2px}.dhsh{font-weight:600;color:#4A5163;font-size:12.5px;margin-bottom:4px}
+.dhstrip table{border-collapse:collapse;font-size:12.5px}.dhstrip td{padding:2px 6px 2px 0}.dhstrip td.dd{color:#4A5163;font-size:11px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#D0D3DC}.dot[data-s=ok]{background:#0F7B4F}.dot[data-s=warn]{background:#F59E0B}.dot[data-s=fail]{background:#C2410C}
+.dhnote{color:#4A5163;font-size:12px;margin:10px 0 0}
+@media(max-width:700px){.dh{position:static;margin-left:auto;order:2}.appbar nav{order:3}.dhpanel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);left:16px;right:16px;width:auto;max-height:calc(100vh - 96px)}.dhchip .dht{max-width:9em;overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:700px){.appbar{gap:0 14px;padding-top:10px}.appbar .run{display:none}.appbar .prod{padding-left:12px}.appbar nav{margin-left:0;width:100%;min-height:44px}.appbar nav a{flex:1;justify-content:center}}
 """
 
@@ -94,7 +113,7 @@ const v=Reflect.get(t,p);return typeof v==="function"?v.bind(t):v}})}
 function show(id){const ids=__IDS__;if(!ids.includes(id))id=ids[0];APP.active=id;
 ids.forEach(k=>{document.getElementById("m-"+k).hidden=k!==id;const a=document.querySelector('.appbar a[data-m="'+k+'"]');if(a){if(k===id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}});
 try{localStorage.setItem("app-module",id)}catch(_){}
-dispatchEvent(new Event("resize"))}
+dispatchEvent(new Event("resize"));if(typeof HEALTH!=="undefined")HEALTH.render(id)}
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 """
 
@@ -162,6 +181,46 @@ AL_CSS = """
 """
 
 
+def _health(run):
+    """runs/<date>/data-health.json (scripts/data_health.py), as JSON safe inside a script; null when not built."""
+    p = os.path.join(run, "data-health.json")
+    import json as _j
+    return _j.dumps(_j.load(open(p, encoding="utf-8")) if os.path.exists(p) else None).replace("<", "\\u003c")
+
+
+HEALTH_JS = r"""
+/* Data health meter (Ryan, 2026-12-04; plan v2): one status for the open tab, a panel with each source, what it
+   affects and who fixes it. refresh = our pipeline (fail blocks publishing); source = upstream behind (warn, an owner). */
+const HEALTH=(()=>{const H=__HEALTH__;const chip=document.getElementById("dhchip"),panel=document.getElementById("dhpanel");
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON={ok:"✓",warn:"!",fail:"×"},RANK={ok:0,warn:1,fail:2},ORDER=["hubspot","elementix","sheet","filings"];
+let tab="allocation";
+function live(k,v){if(k!=="hubspot"||!v.at||v.status==="fail")return v.status;const h=(Date.now()-Date.parse(v.at))/36e5;
+return h>H.hubspot_warn_hours?"fail":h>H.hubspot_ok_hours?"warn":"ok"}
+function age(at){if(!at)return"";const m=Math.round((Date.now()-Date.parse(at))/6e4);return m<60?m+" min ago":Math.round(m/60)+" h ago"}
+function render(t){if(t)tab=t;if(!chip)return;
+if(!H){chip.dataset.s="warn";chip.querySelector(".dhi").textContent="!";chip.querySelector(".dht").textContent="Data health not on record";panel.innerHTML="<p>The data health check did not run for this build.</p>";return}
+const S=H.sources,inTab=ORDER.filter(k=>(S[k].affects||[]).includes(tab));
+const st=k=>live(k,S[k]);const bad=inTab.filter(k=>st(k)!=="ok");const worst=inTab.reduce((a,k)=>RANK[st(k)]>RANK[a]?st(k):a,"ok");
+chip.dataset.s=worst;chip.querySelector(".dhi").textContent=ICON[worst];
+chip.querySelector(".dht").textContent=worst==="ok"?"Data OK":worst==="fail"?"Refresh failed":`${bad.length} need${bad.length===1?"s":""} attention`;
+chip.title=inTab.map(k=>`${S[k].label}: ${S[k].headline}`).join("\n");
+const row=k=>{const v=S[k],s=st(k),here=inTab.includes(k);return `<div class="dhr${here?"":" dim"}" data-s="${s}"><div class="dhh"><span class="dhi" aria-hidden="true">${ICON[s]}</span><b>${e(v.label)}</b><span class="dhs">${e(v.headline)}${k==="hubspot"&&v.at?" · "+age(v.at):""}</span></div>
+<div class="dhm">Affects ${e(v.affects_text)}${here?"":" (not this tab)"} · ${v.kind==="refresh"?"updated by the morning run":"data from Keenan"} · owner: ${e(v.owner)}</div>
+<ul>${(v.detail||[]).map(d=>`<li>${e(d)}</li>`).join("")}</ul>${v.fix?`<p class="dhfix"><b>Fix:</b> ${e(v.fix)}</p>`:""}</div>`};
+const strip=`<div class="dhstrip"><div class="dhsh">Last ${H.history.length} day${H.history.length===1?"":"s"}</div><table><tbody>${ORDER.map(k=>`<tr><td>${e(S[k].label)}</td>${H.history.map(h=>`<td><span class="dot" data-s="${h.status[k]||"none"}" title="${e(h.date)}: ${e(h.status[k]||"not on record")}"></span></td>`).join("")}</tr>`).join("")}<tr><td></td>${H.history.map(h=>`<td class="dd">${e(h.date.slice(5).replace("-","/"))}</td>`).join("")}</tr></tbody></table></div>`;
+panel.innerHTML=`<div class="dhtop"><b>Data health</b><button type="button" class="dhx" aria-label="Close">×</button></div>${[...inTab,...ORDER.filter(k=>!inTab.includes(k))].map(row).join("")}${strip}<p class="dhnote">Checked ${e(new Date(H.built_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}))} ET. × means a morning refresh failed and nothing new is published. ! means data from Keenan is behind; the row names who fixes it.</p>`;
+panel.querySelector(".dhx").onclick=close}
+function open_(){panel.hidden=false;chip.setAttribute("aria-expanded","true");render();(panel.querySelector(".dhx")||panel).focus()}
+function close(){panel.hidden=true;chip.setAttribute("aria-expanded","false");chip.focus()}
+if(chip){chip.onclick=()=>panel.hidden?open_():close();
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!panel.hidden){ev.stopPropagation();close()}},true);
+document.addEventListener("click",ev=>{if(!panel.hidden&&!ev.target.closest(".dh"))close()});
+setInterval(()=>render(),60000)}
+return {render}})();
+"""
+
+
 def build(date):
     run = os.path.join(ROOT, "runs", date)
     links, css, mods, js = [], [SHELL_CSS], [], []
@@ -188,8 +247,9 @@ def build(date):
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"
             f'<header class="appbar">' + (f'<img class="logo" src="{globals()["_LOGO"]}" alt="Avenue One">' if globals().get("_LOGO") else '<span class="brand">Avenue One</span>') +
             f'<span class="prod">Sourcing</span><nav aria-label="Modules">{nav}</nav>'
-            f'<span class="run">Data as of {_dt.date.fromisoformat(date).strftime("%a, %b %-d, %Y")}</span></header>\n' + "\n".join(mods) +
-            "\n<script>\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
+            f'<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
+            f'<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div></header>\n' + "\n".join(mods) +
+            "\n<script>\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(run, "launch", "app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out
