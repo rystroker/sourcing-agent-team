@@ -22,7 +22,6 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 22290318925	Ben Conte (404745642)	1
 22290319017	Ben Conte (404745642)	1
 25182674963	Ben Conte (404745642)	1
-25182864790	Ben Conte (404745642)	1
 29213116252	Christopher Hubler (488628763)	1
 29214346911	Ben Conte (404745642)	1
 29263974914	Christopher Hubler (488628763)	1
@@ -80,3 +79,4 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 61846616676	Michael Lipman (81820750)	1
 61846616928	Michael Lipman (81820750)	1
 61846618006	Ben Conte (404745642)	1
+25182864790	Ben Conte (404745642)	1

@@ -1436,3 +1436,7 @@ Unlock refused by Elementix: "Document unlocks are turned off for your organizat
 ## 2026-12-03 — App polish; old links
 Ryan: "yes, point the old link to the app. Clean up the top section of this so that this appears to be a formal application that an expert product design would prouct launch, ready for consumer intuitive usage. Focus on workflow and seamless visual formatting"
 Built: one brand nav (logo, Sourcing, module tabs, data date), one header per module (title and status left, controls right; allocation instructions under "How it works"). Old call sheet links now point to the app.
+
+## 2026-12-04 — Scoreboard and Flow tabs
+Ryan: "I think we were running a "friday flow" - where is that?" (it ran in the 12-04 morning run, in files only). "Would a Friday Flow tab replace the need for a scoreboard tab?" (no: different jobs). "two separate tabs; show me the plan and outline for each of them" — plan approved; visibility: "Everyone, both reps".
+Built: scripts/scoreboard_page.py and scripts/flow_page.py, wrapped by make_app.py; UX Lead gate applied (plain flags, no partial-month deltas, pull-through labelled as entries not the same deals, lenders can appear in cadence until tagged). Found: rough-loop-touches.csv missed JR Homes' 12-02 connected call (JR, Ben Stout, TruForge have no HubSpot company id in the Rough); the tab counts Rough touches from the HubSpot history pull as well.

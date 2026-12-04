@@ -68,7 +68,10 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
 1a5. **The sourcing app (Ryan, 2026-12-03: "Combine the Call Sheet and the Rough Allocation under one artifact as if this
    was a SAAS application").** After the board (`make_launch_sheets.py --date <today>`) and the call sheets
    (`make_callsheets_from_picks.py --out runs/<today>/call-sheets`) are rebuilt and the checks pass:
-   `python3 -I scripts/make_app.py --date <today>` writes `runs/<today>/launch/app.html`, both modules under one top bar.
+   `python3 -I scripts/scoreboard_page.py --date <today>` and `python3 -I scripts/flow_page.py --date <today>` (the
+   Scoreboard and Flow tabs, Ryan 2026-12-04: "two separate tabs"; Flow shows the newest Friday table), then
+   `python3 -I scripts/make_app.py --date <today>` writes `runs/<today>/launch/app.html`: Allocation, Call Sheets,
+   Scoreboard and Flow under one top bar.
    Publish it to the board's URL (https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz), omitting `capabilities` so the
    stored set (db for picks, user, HubSpot search_crm_objects for live call dates) carries forward. The two pages stay
    the one home for their own logic; never edit app.html by hand. The old call sheet links (https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi and

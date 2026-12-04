@@ -15,7 +15,9 @@ import argparse, datetime as _dt, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = [("allocation", "Allocation", os.path.join("launch", "allocation.html")),
-           ("call-sheets", "Call Sheets", os.path.join("call-sheets", "shared.html"))]
+           ("call-sheets", "Call Sheets", os.path.join("call-sheets", "shared.html")),
+           ("scoreboard", "Scoreboard", os.path.join("launch", "scoreboard.html")),   # scripts/scoreboard_page.py (Ryan, 2026-12-04)
+           ("flow", "Flow", os.path.join("launch", "flow.html"))]                      # scripts/flow_page.py (Ryan, 2026-12-04)
 
 
 def split_page(s):
@@ -175,7 +177,7 @@ def build(date):
                 links.append(l)
         scope = f"#m-{mid}"
         css.append(f"{scope}{{min-height:60vh}}" + "".join(scope_css(x, scope) for x in st))
-        css.append(MODULE_CSS.replace("{m}", mid) + (CS_CSS if mid == "call-sheets" else AL_CSS))
+        css.append(MODULE_CSS.replace("{m}", mid) + {"call-sheets": CS_CSS, "allocation": AL_CSS}.get(mid, ""))
         mods.append(f'<section id="m-{mid}" class="module" aria-label="{label}" hidden>{body}</section>')
         js.append("(function(document){\n" + "\n".join(sc) + f'\n}})(mkDoc("{mid}"));')
     ids = [m[0] for m in MODULES]
