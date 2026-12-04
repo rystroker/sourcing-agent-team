@@ -1,0 +1,26 @@
+# Ron's HubSpot list, 2026-12-04
+
+One line per change: builder, what to change, why. Nothing here was written to HubSpot by the agents in this run. This list is a file for Ryan to pass on; the agents do not message Ron. Ron's changes go as one dated weekly batch (Ryan, 2026-11-28); urgent items are marked.
+
+## Blocked / flagged
+- No contacts to load: Skip Tracing is on hold.
+- No pull-backs today: no loop has passed its clock (the first 15-business-day clock ends 2026-12-21).
+- Three Rough builders are tracked with no HubSpot company id (line 3). This unattended run writes nothing to HubSpot; until the ids are on the Rough, their touches read "not logged".
+- The owner-to-blank master list is due to go blank today, Friday 2026-12-04, by default, through Ryan's access (line 6). Not applied by this run: an unattended run writes nothing to HubSpot.
+- Source for lines 1 to 4, HubSpot, 2026-12-04: the Scoreboard's ARM pulls on the Rough company ids since 2026-11-30 (`scoreboard-raw/ARM-E.tsv`, `ARM-C.tsv`; query text in each file's first line), the history pull (`raw/history/calls-new.tsv`, `emails-new.tsv`) and the board pull (`raw/board-hubspot/`).
+
+| # | Builder / record | What to change | Why |
+|---|---|---|---|
+| 1 (urgent) | Weaver Homes (Mike Lipman's Rough) | Three ids are in play: 56012774916 (no touch), 61859839855 (Michael's 2026-12-01 email) and 57101861239 (the id in the Rough files; HubSpot does not return it, again today in the board pull). Confirm which record is the builder and merge the duplicates | The Rough tracks an id HubSpot does not return, so the split test can score Weaver as untouched (carried from 2026-12-02) |
+| 2 (urgent) | Company properties `callback_date` (date), `call_outcome` (dropdown) and `cadence_arm` (Loop / Control) | Create on COMPANY, or name the properties to use | None exists (Scoreboard CB1 returns an error): callbacks cannot be counted, and the split-test arm lives only in a file (carried) |
+| 3 (urgent) | TruForge Homes, Ben Stout Construction (Ben Conte's Rough) | No action for Ron: the agents create the company and its contact, with the rep as owner, after a duplicate check, in an attended session (Ryan, 2026-12-01). Listed so Ron knows two new records will appear | In Ben's Rough since 2026-12-03 by Ryan's picks; no HubSpot company matched (`call-list.md`, "new name"), so no touch on them can be read |
+| 4 | JR Homes (31650454351; Ben Conte's Rough) | Confirm the lifecycle stage reads 4 - Engaged and the Engaged date is set. Confirm 31650454351 is the record to track | Ben logged a connected call on 2026-12-02 (history pull, disposition Connected) and an email the same day. Ryan picked JR Homes back into Ben's Rough on 2026-12-03; the Rough file carries no company id for it, while the history pull reads it on 31650454351. Scoreboard X7: a "JR Homes of Alabama" record is Engaged with no outreach-attempted date; merge if it is the same builder |
+| 5 | Sangster Investments (39089855536), Better Path Homes (39089794081), Olympia & Wright Homes (20564796596) | No change now: all three left the Rough on 2026-12-03 (Ryan removed the automatic fills). Leave owners as they are | Carried line closed: no owner change is pending on them |
+| 6 | The owner-to-blank master list (1,298 companies; `runs/2026-12-01/owner-to-blank-master.xlsx`) | No action for Ron unless Ryan asks: all go to no owner today, Friday 2026-12-04, by default, through Ryan's access | Ryan, 2026-12-01: "The default is all of these builder go to Blank". Not applied by this run; it needs an attended session with Ryan's yes |
+| 7 | Massengill Design-Build (30631757861; Mike Lipman's Rough) | Rename the company from "Robert Massengill" to Massengill Design-Build | The name does not match the builder, so the Call List cannot match it (carried) |
+| 8 | Concept 8 Llc (Ben Conte's Rough) | Confirm company 39089794103 "Concept Eight" is the same builder | Call List match below the gate again today ("HubSpot match unsure"); Ben sent two emails on that record on 2026-12-03 |
+| 9 | Windstone Crossing Inc; Victory Builders of America; Upright Builders; Brandywine Homes; CW Audubon Two; Lob West | Confirm each HubSpot match (candidates in `decisions-hubspot.csv`) | Match below the gate; ranked with the flag |
+| 10 | Company id 60790990962 (no name) | Add the company name, or merge into the right record | Michael's sent emails sit on it (Scoreboard, Activity logged; carried from 2026-11-29) |
+| 11 | Glenwood Homes, Broadtail Homes (Ben) | Confirm the lifecycle stage; both are 4 - Engaged with nothing logged | Scoreboard X6, carried |
+| 12 | Deal properties: county stage at first touch, county filing date, loan-need date; a required Lost reason; a required reason when a deal is parked | Create (carried from `CLAUDE.md` Open items) | The closed loop needs the fields. Today's case: NovaCasa_BellaBrooke_RDU moved from LOI Issued to HOLD with no reason on record (Scoreboard D3, D8) |
+| 13 | SSC (Keenan's new-leads tab; behind it Stancil Services) and Deep Roots Group | No action for Ron yet: neither is in HubSpot and neither is in a Rough. A company is created only when Ryan picks one | Call List today: SSC ranks first with a project in its call window (plan dated 2026-12-15, 15 lots); not in HubSpot (searched today) |

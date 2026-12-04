@@ -1,0 +1,66 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-04",
+ "due": [
+  {
+   "builder": "Northway Homes",
+   "filing": "plan filed 2025-06-01 (551 days ago)",
+   "kind": "email",
+   "project": "Northway at Grier Meadows",
+   "step": "Step 2 of 6: Day 3 email"
+  }
+ ],
+ "overdue": [
+  {
+   "builder": "Ascot Homes",
+   "filing": "plat recorded 2026-07-22 (135 days ago)",
+   "kind": "call",
+   "project": "The Haven",
+   "step": "Step 1 of 6: Day 1 call, 3 business days late"
+  },
+  {
+   "builder": "Northway Homes",
+   "filing": "plan filed 2025-06-01 (551 days ago)",
+   "kind": "call",
+   "project": "Northway at Grier Meadows",
+   "step": "Step 1 of 6: Day 1 call, 2 business days late"
+  },
+  {
+   "builder": "BUILD RALEIGH, LLC",
+   "filing": "plan filed 2025-12-18 (351 days ago)",
+   "kind": "call",
+   "project": "DSLC- POWELL COTTAGE COURT",
+   "step": "Step 1 of 6: Day 1 call, 3 business days late"
+  },
+  {
+   "builder": "BUILD RALEIGH, LLC",
+   "filing": "plan filed 2025-12-18 (351 days ago)",
+   "kind": "email",
+   "project": "DSLC- POWELL COTTAGE COURT",
+   "step": "Step 2 of 6: Day 3 email, 1 business day late"
+  },
+  {
+   "builder": "Caruso Homes",
+   "filing": "plat recorded 2025-12-16 (353 days ago)",
+   "kind": "call",
+   "project": "Copia Pines",
+   "step": "Step 1 of 6: Day 1 call, 3 business days late"
+  },
+  {
+   "builder": "RiverWILD",
+   "filing": "plat recorded 2025-12-17 (352 days ago)",
+   "kind": "call",
+   "project": "Sommerset Pond",
+   "step": "Step 1 of 6: Day 1 call, 3 business days late"
+  },
+  {
+   "builder": "America Intownhomes",
+   "filing": "plan filed 2026-04-17 (231 days ago)",
+   "kind": "call",
+   "project": "Mid Lane Reserve",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  }
+ ],
+ "sample": false
+}

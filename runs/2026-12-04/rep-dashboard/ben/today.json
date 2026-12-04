@@ -1,0 +1,65 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-04",
+ "due": [],
+ "overdue": [
+  {
+   "builder": "Ben Stout Construction",
+   "filing": "plan filed 2026-09-15 (80 days ago)",
+   "kind": "call",
+   "project": "Sandhills Real Estate Development",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  },
+  {
+   "builder": "Hopper Communities",
+   "filing": "plan filed 2026-09-30 (65 days ago)",
+   "kind": "call",
+   "project": "Sam Newell PCO Concept Plan",
+   "step": "Step 1 of 6: Day 1 call, 3 business days late"
+  },
+  {
+   "builder": "Hopper Communities",
+   "filing": "plan filed 2026-09-30 (65 days ago)",
+   "kind": "email",
+   "project": "Sam Newell PCO Concept Plan",
+   "step": "Step 2 of 6: Day 3 email, 1 business day late"
+  },
+  {
+   "builder": "TRIPLE A HOMES INC",
+   "filing": "plat recorded 2026-04-13 (235 days ago)",
+   "kind": "call",
+   "project": "Summit Terrace",
+   "step": "Step 1 of 6: Day 1 call, 3 business days late"
+  },
+  {
+   "builder": "TRIPLE A HOMES INC",
+   "filing": "plat recorded 2026-04-13 (235 days ago)",
+   "kind": "email",
+   "project": "Summit Terrace",
+   "step": "Step 2 of 6: Day 3 email, 1 business day late"
+  },
+  {
+   "builder": "Niblock Homes",
+   "filing": "plat recorded 2025-12-23 (346 days ago)",
+   "kind": "call",
+   "project": "Cordera",
+   "step": "Step 1 of 6: Day 1 call, 3 business days late"
+  },
+  {
+   "builder": "Niblock Homes",
+   "filing": "plat recorded 2025-12-23 (346 days ago)",
+   "kind": "email",
+   "project": "Cordera",
+   "step": "Step 2 of 6: Day 3 email, 1 business day late"
+  },
+  {
+   "builder": "TruForge Homes",
+   "filing": "plat recorded 2026-08-24 (102 days ago)",
+   "kind": "call",
+   "project": "Olympia & Wright at Wilkinson (141 Wilkinson Ct SE)",
+   "step": "Step 1 of 6: Day 1 call, 1 business day late"
+  }
+ ],
+ "sample": false
+}
