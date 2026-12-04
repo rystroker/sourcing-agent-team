@@ -10,10 +10,13 @@ Writes runs/<date>/launch/scoreboard.html. Every number is from HubSpot (ground 
 "not on record", an unapproved target "not approved". Stdlib only, no connector call.
 """
 import argparse, csv, datetime as dt, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rough_kpi as RK   # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONNECTED = {"Connected", "Verified Contact", "Left live message"}
-REPS = [("ben", "Ben Conte", "Ben"), ("mike", "Michael Lipman", "Mike")]
+REPS = [("ben", "Ben Conte", "Ben"), ("mike", "Michael Lipman", "Mike")]   # HubSpot name; shown as "Mike" (see SHOW)
+SHOW = {"Michael Lipman": "Mike Lipman"}
 
 
 def jl(p):
@@ -42,6 +45,8 @@ def build(date):
         t = re.sub(r"[^.;]*callbacks not on record \(CB1[^)]*\)[^.;]*", "Callbacks are not tracked yet: HubSpot has no callback date field", t)
         t = re.sub(r"\s*\((?:[^()]*\.(?:csv|json|md)[^()]*|[A-Z]{1,3}\d[\w, -]*)\)", "", t)
         t = re.sub(r"\b(\d{4})-(\d{2})-(\d{2})\b", lambda m: dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3))).strftime("%b %-d"), t)
+        t = re.sub(r"\bMichael Lipman\b", "Mike Lipman", t)
+        t = re.sub(r"\bMichael\b", "Mike", t)   # one name across the app (UX Lead, 2026-12-04)
         return re.sub(r"\s{2,}", " ", t).strip()
     out = {"date": date, "generated_at": sb.get("generated_at", ""), "periods": sb.get("periods", {}),
            "targets": sb.get("targets", {}), "blocked": plain((sb.get("notes") or {}).get("blocked", "")),
@@ -75,9 +80,8 @@ def build(date):
             rate.append({"month": m, "engaged": a, "emailed": b, "pct": round(100 * a / b) if a is not None and b else None})
         rows = [x for x in loop if x["rep"].split()[-1] == name.split()[-1]]   # "Mike Lipman" / "Michael Lipman"
         rough_names = [b for b, t in members.items() if t == tag]
-        engaged = sorted({h["builder"] for h in hist if h["builder"] in rough_names and h["date"] >= wk and (
-            (h["kind"] == "email" and h["direction"] == "in") or (h["kind"] == "call" and h.get("outcome") in CONNECTED)
-            or h["kind"] == "meeting")})
+        # one home with the Call Sheets (scripts/rough_kpi.py; Ryan, 2026-12-04): Rough builders engaged this Mon-Sun week
+        engaged = [x["builder"] for x in RK.engaged_this_week(st, tag, today)]
         slots = (st.get("reps") or {}).get(tag, {}).get("slots", [])
         entered = {sl["builder"]: (sl.get("entered") or wk) for sl in slots if sl.get("status") == "filled"}
         # touches and Day-1 calls from the HubSpot history pull (builder-history.csv); the loop file missed some
@@ -90,15 +94,16 @@ def build(date):
         loop_touched = {x["builder"] for x in rows if (x.get(tkey) or "none logged") != "none logged"}
         loop_called = {x["builder"] for x in rows if re.search(r"Day 1 call due [^|]*: logged", x.get(skey) or "")}
         called = {b for b, hh in hs.items() if any(h["kind"] == "call" for h in hh)} | (loop_called & set(entered))
-        late = sorted(({"builder": x["builder"], "project": x["project"], "days": int(x["max_days_late"] or 0), "arm": x["arm"],
-                        "next": x["next_step"]}
-                       for x in rows if (x.get("max_days_late") or "0").isdigit() and int(x["max_days_late"]) >= 2),
+        # late from the Rough's own loop status, the same numbers the Call Sheets show (UX Lead, 2026-12-04)
+        late = sorted(({"builder": sl["builder"], "project": sl.get("project", ""), "days": ls["days_late"], "arm": sl.get("arm", ""),
+                        "next": ls["next_label"]}
+                       for sl in slots if sl.get("status") == "filled" for ls in [RK.loop_status(sl, today)] if ls["days_late"] >= 2),
                       key=lambda y: (-y["days"], y["builder"]))
         cad = r.get("cadence_rows") or []
         order = {"touches short": 0, "calls short": 1}
         tsr = ((ts.get("reps") or {}).get(tag) or {})
         out["reps"][tag] = {
-            "name": name, "short": short, "periods": r.get("periods", {}), "last_working_day": r.get("last_working_day", {}),
+            "name": SHOW.get(name, name), "short": short, "periods": r.get("periods", {}), "last_working_day": r.get("last_working_day", {}),
             "last_call_logged": r.get("last_call_logged") or "not on record", "cadence": r.get("cadence_summary", {}),
             "cadence_rows": sorted(cad, key=lambda c: (order.get(c.get("status"), 2), c.get("calls", 0), c.get("touches", 0),
                                                        c.get("last_touch", "")))[:8],
@@ -114,6 +119,25 @@ def build(date):
                                            "team": er["team"], "reps": {t: {k: v for k, v in r.items()} for t, r in er["reps"].items()}}
     out["time_split_window"] = ts.get("window")
     out["time_split_target"] = ts.get("target")
+    # The late count in "Needs attention" comes from the same Rough state as the Call Sheets, not the 6 am notes
+    lates = {t: out["reps"][t]["rough"]["late"] for t, _n, _s in REPS}
+    keep = lambda t_: not re.search(r"business days late|Day-1 call", t_ or "")
+    out["blocked"] = " ".join(x for x in re.split(r"(?<=\.)\s+", out["blocked"] or "") if keep(x)).strip()
+    n_late = sum(len(v) for v in lates.values())
+    if n_late:
+        out["blocked"] = (f"{n_late} Rough builder{'s are' if n_late != 1 else ' is'} 2 or more business days late on a loop step "
+                          f"(Ben {len(lates['ben'])}, Mike {len(lates['mike'])}). " + out["blocked"]).strip()
+    out["flags"] = [f for f in out["flags"] if not f.startswith("Loop late")] + [
+        f"Loop late (2+ business days): {('Ben Conte' if t == 'ben' else 'Mike Lipman')}: {x['builder']}, {x['next']}, {x['days']} business days late"
+        for t in ("ben", "mike") for x in lates[t]]
+    # The KPI (Ryan, 2026-12-04): "If a builder starts in the rough, and then is engaged in a given week, that weekly
+    # count is what we're going to highlight". This week and last week, per rep, from scripts/rough_kpi.py.
+    prev_run = sorted(p_ for p_ in __import__("glob").glob(os.path.join(ROOT, "runs", "*", "rough-state.json"))
+                      if p_.split(os.sep)[-2] <= date)
+    out["kpi"] = {"week": [d_.isoformat() for d_ in RK.week_of(today)],
+                  "last_week": [d_.isoformat() for d_ in RK.week_of(today - dt.timedelta(days=7))],
+                  "reps": {tag: {"this": RK.engaged_this_week(st, tag, today),
+                                 "last": RK.engaged_this_week(st, tag, today - dt.timedelta(days=7))} for tag, _n, _s in REPS}}
     return out
 
 
@@ -185,6 +209,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="seg" id="repsw" role="group" aria-label="Rep"></div><div class="seg" id="persw" role="group" aria-label="Period"></div></div></header>
 <div id="flag"></div>
+<section class="sec" id="s-kpi"></section>
 <section class="sec" id="s-out"></section>
 <section class="sec" id="s-eng"></section>
 <section class="sec" id="s-rough"></section>
@@ -275,7 +300,15 @@ document.getElementById("s-split").innerHTML=`<h2>Split test: Loop vs Control</h
 ${S.comparison==null?`<div class="banner">${e(S.comparison_note||"Too early to compare.")} Counts only; nothing is concluded yet.</div>`:""}`}
 function sources(){const Q=D.query_refs||{};
 document.getElementById("s-src").innerHTML=`<details class="src"><summary>Data gaps and sources</summary><ul>${(D.gaps||[]).map(g=>`<li>${e(g)}</li>`).join("")}</ul><p>${e(D.check)}</p><ul>${Object.entries(Q).map(([k,q])=>`<li>${e(k.replace(/_/g," "))}: HubSpot queries ${e([].concat(q).join(", "))}</li>`).join("")}</ul><p>Full detail: runs/${e(D.date)}/scoreboard.md</p></details>`}
-function draw(){head();flag();outcomes();engagement();rough();cadence();activity();split();sources()}
+function kpi(){const K=D.kpi;const el=document.getElementById("s-kpi");if(!K){el.innerHTML="";return}
+const n=r=>K.reps[r]?K.reps[r].this.length:0,l=r=>K.reps[r]?K.reps[r].last.length:0;
+const tot=shown().reduce((a,r)=>a+n(r),0),ltot=shown().reduce((a,r)=>a+l(r),0);
+const names=shown().flatMap(r=>(K.reps[r]?K.reps[r].this:[]).map(x=>`${e(x.builder)} <small>(${e(D.reps[r].short)}, ${e(dshort(x.date))})</small>`));
+el.innerHTML=`<h2>Rough builders engaged this week</h2><p class="note">Builders who started in the Rough and engaged (a reply, a connected call, a meeting, or HubSpot Engaged) between ${e(dshort(K.week[0]))} and ${e(dshort(K.week[1]))}. They move to My Projects.</p>
+<div class="kpis">${(rep==="team"?["team",...REPS]:[rep]).map(r=>{const t=r==="team"?REPS.reduce((a,x)=>a+n(x),0):n(r),lt=r==="team"?REPS.reduce((a,x)=>a+l(x),0):l(r);
+return `<div class="kpi"><div class="l">${r==="team"?"Ben + Mike":e(D.reps[r].short)}</div><div class="v">${t}</div><div class="s">last week: ${lt}</div></div>`}).join("")}</div>
+${names.length?`<p style="margin:10px 0 0">${names.join(" · ")}</p>`:""}`}
+function draw(){head();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources()}
 draw();
 }
 </script>
@@ -289,7 +322,9 @@ def main():
     data = build(a.date)
     out = os.path.join(ROOT, "runs", a.date, "launch", "scoreboard.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w", encoding="utf-8").write(PAGE.replace("__DATA__", json.dumps(data).replace("<", "\\u003c")))
+    # one name across the app (UX Lead, 2026-12-04): HubSpot says "Michael Lipman", the reps' switch says "Mike"
+    js = json.dumps(data).replace('"name": "Michael Lipman"', '"name": "Mike Lipman"').replace("Ben and Michael", "Ben and Mike")
+    open(out, "w", encoding="utf-8").write(PAGE.replace("__DATA__", js.replace("<", "\\u003c")))
     print(out)
     return 0
 

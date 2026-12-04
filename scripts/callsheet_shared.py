@@ -46,6 +46,23 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-are
 :root{--att-none:#FDE2E2}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--att-none:#4A2020}}:root[data-theme="dark"]{--att-none:#4A2020}
 .cs-item span.s.st.none,.cs-item span.s.st.old{display:inline-block;color:var(--fg);border-radius:4px;padding:1px 8px;margin-top:2px}
 .cs-item span.s.st.none{background:var(--att-none);font-weight:600}.cs-item span.s.st.old{background:var(--hl-bg)}
+/* Ryan 2026-12-04: who to call next (loop groups), the Rough summary and My Projects above the builder detail */
+.grp-h{font:600 11.5px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg);padding:6px 12px;border-bottom:1px solid var(--line)}
+.grp-h.overdue{color:#B42318}
+.cs-item span.s.nx{color:var(--fg);font-size:12.5px}.cs-item span.s.nx.late{color:#B42318;font-weight:600}
+.cs-item .eng{display:inline-block;font:600 11px var(--f-body);border-radius:4px;padding:0 6px;margin-left:6px;background:var(--accent-soft);color:var(--fg)}
+.rcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.rcol>.file{min-width:0}
+.sumbox h2{font-size:16px;margin:0 0 6px}
+.sumrow{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0;font-size:13.5px}
+.chipg{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--fg);text-decoration:none;font-size:13px}
+.chipg b{font-variant-numeric:tabular-nums}.chipg.overdue{border-color:#B42318;color:#B42318}.chipg.zero{opacity:.55}
+.chipg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.otab.mp td{font-size:12.5px}.otab.mp td.num{text-align:right;white-space:nowrap}
+.otab.mp .open{font-weight:600}.otab.mp .shut{color:var(--muted)}
+.actbar .callnow{margin-right:auto;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:14px;min-width:0}
+.actbar .callnow small{color:var(--muted)}.actbar .callnow .ph{font-size:15px}
+@media (max-width:520px){.actbar .callnow{display:none}}
 """
 
 BAR = """<div class="a1bar"><img src="__LOGO__" alt="Avenue One"><span class="ttl">Call Sheets</span>
@@ -78,7 +95,7 @@ if(a&&today(a.t))return {cls:"ok",text:(a.kind==="call"?"Called":"Emailed")+" to
 if(pend(r))return {cls:"wait",text:"Marked called · not in HubSpot yet"};
 if(a)return {cls:daysAgo(a.t)>3?"old":"",text:"Last attempt: "+a.kind+" "+dshort(a.t)};
 return {cls:"none",text:r.hsid?"No attempt logged":"Not in HubSpot yet"}}
-const sig=()=>ORDER.map(k=>S.reps[k].cards.map(r=>{const a=att(r);return a?a.t+a.kind:"-"}).join(",")).join("|");
+const sig=()=>ORDER.map(k=>S.reps[k].cards.map(r=>{const a=att(r);return a?a.t+a.kind+((LIVE[r.hsid]||{}).life||""):"-"}).concat((S.reps[k].mine||[]).map(m=>{const a=att({snap:m.snap,hsid:m.company_id});return a?a.t:"-"})).join(",")).join("|");
 function fresh(){const el=document.getElementById("fresh"),rf=document.getElementById("rf");
 const hm=x=>new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 el.textContent=live.state==="live"?"HubSpot live · checked "+hm(live.at):live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+" (not live)"+(live.msg?" · "+live.msg:"");
@@ -99,7 +116,7 @@ function onLive(ev){const before=sig();
 if(ev.type==="data"){const p=ev.result&&ev.result.payload,rows=p&&Array.isArray(p.results)?p.results:null;
 if(!rows){if(live.state!=="live")live={state:"morning",at:0,msg:"HubSpot's answer could not be read"};fresh();return}
 for(const k in LIVE)delete LIVE[k];
-rows.forEach(x=>{const q=(x&&x.properties)||{};LIVE[String(x.id)]={call:Date.parse(q.hs_last_logged_call_date||"")||0,email:Date.parse(q.hs_last_logged_outgoing_email_date||"")||0}});
+rows.forEach(x=>{const q=(x&&x.properties)||{};LIVE[String(x.id)]={call:Date.parse(q.hs_last_logged_call_date||"")||0,email:Date.parse(q.hs_last_logged_outgoing_email_date||"")||0,life:q.lifecyclestage||""}});
 live={state:"live",at:(ev.result.cache&&ev.result.cache.storedAt)||Date.now(),msg:""}}
 else{const c=ev.error&&ev.error.code;
 if(DENY[c]){for(const k in LIVE)delete LIVE[k];live={state:"morning",at:0,msg:DENY[c]}}
@@ -107,9 +124,9 @@ else if(live.state!=="live")live={state:"morning",at:0,msg:"HubSpot did not answ
 fresh();if(sig()!==before)draw()}
 (async()=>{try{mcpNS=await(window.claude&&window.claude.use?window.claude.use("mcp"):null)}catch(_){mcpNS=null}
 if(!mcpNS){fresh();return}
-const ids=[...new Set(ORDER.flatMap(k=>S.reps[k].cards.map(r=>r.hsid)).filter(Boolean))];if(!ids.length){fresh();return}
+const ids=[...new Set(ORDER.flatMap(k=>S.reps[k].cards.map(r=>r.hsid).concat((S.reps[k].mine||[]).map(m=>m.company_id))).filter(Boolean))];if(!ids.length){fresh();return}
 const input={objectType:"COMPANY",filterGroups:[{filters:[{propertyName:"hs_object_id",operator:"IN",values:ids}]}],
-properties:["name","hs_last_logged_call_date","hs_last_logged_outgoing_email_date"],limit:100,
+properties:["name","hs_last_logged_call_date","hs_last_logged_outgoing_email_date","lifecyclestage"],limit:100,
 chatInsights:{userIntent:"Show the latest logged call and outgoing email date for the companies on a call sheet",satisfaction:"NEUTRAL"}};
 live={state:"loading",at:0,msg:""};fresh();
 mcpNS.watchTool("HubSpot","search_crm_objects",input,onLive,{refetchInterval:120000});
@@ -120,6 +137,51 @@ if(!u)return;let nm="";try{nm=String((await u.me()).name||"").toLowerCase()}catc
 const k=nm&&ORDER.find(k=>S.reps[k].match.some(m=>nm.includes(m)));if(!k)return;viewer=k;if(!picked&&rep!==k)setRep(k,false);else bar()})();
 bar();
 """
+
+NEWJS = r'''
+const GRP={overdue:"Overdue",today:"Due today",notstarted:"Not started",later:"Later"};const GORD=["overdue","today","notstarted","later"];
+const ENG=new Set(["salesqualifiedlead","opportunity","customer"]);
+const grp=r=>(r.loop||{}).group||"later";
+const engagedNow=r=>ENG.has((LIVE[r.hsid]||{}).life||"");
+function nextTxt(r){const L=r.loop||{};if(engagedNow(r))return {cls:"",t:"Engaged in HubSpot · moves to My Projects tomorrow"};
+if(L.group==="overdue")return {cls:"late",t:`${L.next_label} · ${L.days_late} business day${L.days_late===1?"":"s"} late`};
+if(L.group==="today")return {cls:"",t:`${L.next_label} · due today`};
+if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.touches} attempt${L.touches===1?"":"s"} so far`:" · no attempt yet")};
+return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
+function list(){let g="",h=`<div class="band Rough">Who to call next · ${D.length}</div>`;
+D.forEach((r,i)=>{const G=grp(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${GRP[G]} (${D.filter(x=>grp(x)===G).length})</div>`}
+const n=nextTxt(r);
+h+=`<button class="cs-item${isDone(r)||engagedNow(r)?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}<span class="arm ${r.rel}">${TAG[r.rel]}</span>${engagedNow(r)?'<span class="eng">Engaged</span>':""}</b>${n.t?`<span class="s nx ${n.cls}">${e(n.t)}</span>`:""}<span class="s">${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)}</span><span class="s">${e(r.market)}</span><span class="s st ${status(r).cls}">${e(status(r).text)}</span></span></button>`});
+document.getElementById("list").innerHTML=h}
+function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};
+const cnt=G=>D.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
+D.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
+const cap=X.cap||15,open=Math.max(0,cap-D.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
+el.innerHTML=`<h2>The Rough · find your diamonds</h2>
+<div class="sumrow"><span><b>${D.length}</b> of ${cap} builders · ${open} open slot${open===1?"":"s"}</span><span>Engaged this week: <b>${eng.length}</b>${eng.length?" · "+eng.map(x=>e(x.builder)).join(", "):""}</span></div>
+<div class="sumrow">${GORD.map(G=>`<a href="#g-${G}" class="chipg ${G}${cnt(G)?"":" zero"}" data-g="${G}"><b>${cnt(G)}</b>${GRP[G]}</a>`).join("")}</div>
+<div class="sumrow"><span>Outreach attempts since entry: <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"} · ${emails} email${emails===1?"":"s"})</span><span>Last attempt: <b>${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</b></span></div>`;
+el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"start",behavior:"smooth"})})}
+function callNow(r){const okp=x=>/\d{3}\D*\d{4}/.test(String(x.phone||""));const k=(r.contacts||[]).find(okp)||(r.contacts||[])[0];if(!k)return '<span class="callnow">No contact on record</span>';
+return `<span class="callnow">Call <b>${e(k.name||"")}</b>${k.title?` <small>${e(k.title)}</small>`:""}${okp(k)?` <a class="ph call" href="tel:${e(String(k.phone).replace(/[^0-9+]/g,""))}">${e(k.phone)}</a>`:(k.email?` <a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:"")}</span>`}
+let showMine=false;
+function mine(){const el=document.getElementById("mine");if(!el)return;const R=S.reps[rep],M=R.mine||[];
+if(!R.mine_pulled){el.innerHTML=`<h2>My Projects</h2><p class="hint">Not pulled from HubSpot for this run.</p>`;return}
+const rows=showMine?M:M.slice(0,6);
+const la=m=>{const a=att({snap:m.snap,hsid:m.company_id});return a?`${a.kind} ${dshort(a.t)}`:"none logged"};
+el.innerHTML=`<h2>My Projects · ${M.length}</h2><p class="hint" style="margin:0 0 6px">Builders you engaged (HubSpot Engaged, Pipeline or Customer) that have a live project. Longest since your last attempt first.</p>`+
+(M.length?`<div class="otab mp"><table><thead><tr><th>Builder</th><th>Project</th><th>Stage</th><th>Deal</th><th>Deal stage</th><th>In stage</th><th>Last attempt</th><th>Last connection</th><th>Callback</th></tr></thead><tbody>${rows.map(m=>`<tr>
+<td><a class="maplink" style="white-space:normal" href="https://app.hubspot.com/contacts/20687613/record/0-2/${encodeURIComponent(m.company_id)}" target="_blank" rel="noopener">${e(m.builder)}</a>${m.new_tag?` <span class="arm warm">${e(m.new_tag)}</span>`:""}</td>
+<td data-l="Project">${e(m.project)} · ${e(m.lots)} lots<div class="hint">${e(m.project_stage)}</div></td>
+<td data-l="Stage">${e(m.stage)}</td>
+<td data-l="Deal">${m.deal?e(m.deal).replace(/_/g,"_<wbr>"):"No submission yet"}${m.deals_total>1?`<div class="hint">${m.deals_total} deals in all</div>`:""}</td>
+<td data-l="Deal stage" class="${m.deal_open?"open":"shut"}">${e(m.deal_stage||"—")}</td>
+<td data-l="In stage" class="num">${m.deal_days==null?"—":e(m.deal_days)+" days"}</td>
+<td data-l="Last attempt">${e(la(m))}</td>
+<td data-l="Last connection">${m.last_connection?e(m.last_connection.kind)+" "+e(sd(m.last_connection.date)):"not logged"}</td>
+<td data-l="Callback">—</td></tr>`).join("")}</tbody></table></div>`+(M.length>6?`<button class="btn ghost" id="mall" style="margin-top:6px">${showMine?"Show fewer":"Show all "+M.length}</button>`:""):`<p>No engaged builder with a live project yet.</p>`);
+const b=document.getElementById("mall");if(b)b.onclick=()=>{showMine=!showMine;mine()}}
+'''
 
 # (anchor in callsheet_body.html, replacement). Each anchor must occur exactly once.
 def _swaps(logo_uri):
@@ -140,6 +202,12 @@ def _swaps(logo_uri):
         ("function file(){const r=D[cur],c=r.contacts;",
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
+        ('<article class="file" id="file" aria-live="polite"></article></div>',
+         '<div class="rcol"><section class="file sumbox" id="sum" aria-label="The Rough summary"></section>'
+         '<section class="file sumbox" id="mine" aria-label="My Projects"></section>'
+         '<article class="file" id="file" aria-live="polite"></article></div></div>'),
+        ("function draw(){list();file();bul();", NEWJS + "function draw(){list();summary();mine();file();bul();"),
+        ('<div class="acts actbar">', '<div class="acts actbar">${callNow(r)}'),
     ]
 
 
@@ -164,7 +232,7 @@ def snapshot(history):
     return out
 
 
-def build(head, body, reps, now=None):
+def build(head, body, reps, now=None, extra=None):
     """head: the shared <head> block; body: callsheet_body.html; reps: [(key, full name, [cards])] in switch order."""
     logo = "data:image/png;base64," + base64.b64encode(open(LOGO, "rb").read()).decode("ascii")
     for anchor, new in _swaps(logo):
@@ -174,7 +242,8 @@ def build(head, body, reps, now=None):
     if "done[" in body or "__REP__" in body or "__DATA__" in body:
         raise SystemExit("callsheet_shared: the per-rep template has a piece this build does not handle (done[, __REP__ or __DATA__)")
     shared = {"order": [k for k, _n, _c in reps],
-              "reps": {k: {"name": n, "first": n.split()[0], "match": [n.split()[-1].lower()], "cards": c} for k, n, c in reps}}
+              "reps": {k: dict({"name": n, "first": n.split()[0], "match": [n.split()[-1].lower()], "cards": c},
+                               **((extra or {}).get(k) or {})) for k, n, c in reps}}
     js = lambda v: json.dumps(v).replace("</", "<\\/")
     page = head + body.replace("__SHARED__", js(shared)).replace("__BUILT__", js(built_label(now)))
     return page.replace("<title>The Rough Allocation Board</title>", "<title>Avenue One Call Sheets</title>")

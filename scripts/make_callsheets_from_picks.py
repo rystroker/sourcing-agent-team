@@ -319,6 +319,17 @@ def lead_card(n, slot_project):
 
 MISSING = []
 arms = []
+# Ryan 2026-12-04: the list is "who to call next" by loop status (most overdue first), with a Rough summary and My Projects
+# above the builder detail. One home for those numbers: scripts/rough_kpi.py (the Scoreboard reads the same helper).
+_spk = importlib.util.spec_from_file_location("rough_kpi", os.path.join(ROOT, "scripts", "rough_kpi.py"))
+RK = importlib.util.module_from_spec(_spk); _spk.loader.exec_module(RK)
+_RUN_DIR = os.path.join(ROOT, "runs", RUN_DATE.isoformat())
+_MR_ID, _MR_NAME, _MR_KEY = RK.master(_RUN_DIR)
+SLOTS = {(k, sl["builder"]): sl for k in REPS for sl in ((_st.get("reps", {}).get(k, {}) or {}).get("slots") or [])
+         if sl.get("status") == "filled" and sl.get("builder")} if _states else {}
+MINE = RK.my_projects(_RUN_DIR, RUN_DATE) or {}
+EXTRA = {k: {"rough": RK.summary(_st, k, RUN_DATE) if _states else {"cap": 15, "engaged": []}, "mine": MINE.get(k, []),
+             "mine_pulled": bool(MINE)} for k in REPS}
 _sps = importlib.util.spec_from_file_location("css_", os.path.join(ROOT, "scripts", "callsheet_shared.py"))
 CSS_ = importlib.util.module_from_spec(_sps); _sps.loader.exec_module(CSS_)
 SHARED = {}  # rep key -> (name, cards written about the rep by name), for the one shared page
@@ -398,6 +409,9 @@ for rep, hand in HANDS.items():
         sc.update({k: c[k] for k in ("history", "lenders", "lend_meta", "comps", "implied", "others", "more")})
         sc["hsid"] = hsid if hsid.isdigit() else ""
         sc["snap"] = CSS_.snapshot(sc["history"])
+        _slot = SLOTS.get((first.lower(), n)) or {}
+        sc["loop"] = RK.loop_status(_slot, RUN_DATE) if _slot else {"group": "later", "days_late": 0, "next_label": "", "next_due": ""}
+        sc["rank"] = RK.rank_of(_slot or n, _MR_NAME, _MR_KEY)
         shared_cards.append(sc)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],
@@ -405,7 +419,8 @@ for rep, hand in HANDS.items():
                      "loop_terms": LOOP if arm == "loop" else "what the rep would have done; log every touch",
                      "source": "Ryan's email 'First Focus list for Nov 30th', 2026-11-30 21:07 UTC"})
     cards.sort(key=lambda c: c["bucket"] != "Warm")
-    shared_cards.sort(key=lambda c: c["bucket"] != "Warm")
+    # who to call next (Ryan, 2026-12-04): overdue first (most days late), due today, not started, later; ties by rank
+    shared_cards.sort(key=lambda c: (RK.GROUPS.index(c["loop"]["group"]), -int(c["loop"].get("days_late") or 0), c["rank"]))
     SHARED[first.lower()] = (rep, shared_cards)
     # Ryan 2026-12-01: each project on the call sheet carries everything the allocation board shows, with the call-window
     # chart, the project address with a Google Maps link, and today's contacts and HubSpot company mapping.
@@ -421,7 +436,7 @@ _out = _sys_cs.argv[_sys_cs.argv.index("--out") + 1] if "--out" in _sys_cs.argv 
 _order = [k for k in ("mike", "ben") if k in SHARED] + [k for k in SHARED if k not in ("mike", "ben")]
 if _order:
     open(os.path.join(_out, "shared.html"), "w", encoding="utf-8").write(
-        CSS_.build(HEAD, SHEET_BODY, [(k, SHARED[k][0], SHARED[k][1]) for k in _order]))
+        CSS_.build(HEAD, SHEET_BODY, [(k, SHARED[k][0], SHARED[k][1]) for k in _order], extra=EXTRA))
     _pages = {p_["rep"]: p_["url"] for p_ in json.load(open(os.path.join(ROOT, "rules", "rep-pages.json"), encoding="utf-8"))["pages"]}
     if "Mike Lipman" in _pages and "ben" in SHARED:
         open(os.path.join(_out, "ben-moved.html"), "w", encoding="utf-8").write(CSS_.moved(HEAD, "Ben Conte", _pages["Mike Lipman"]))

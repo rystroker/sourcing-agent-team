@@ -19,7 +19,7 @@ Writes: runs/<date>/rough-state.json, runs/<date>/rough-status.md   (--out-dir t
 
 RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth; README "The Rough")
   * Slots: 15 per rep. A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
-    on or after its entry: it moves to the Corral), is DISQUALIFIED, gets a CALLBACK date (CB1), or FINISHES its 6
+    on or after its entry, or a HubSpot lifecycle of Engaged or later: it moves to My Projects, Ryan 2026-12-04), is DISQUALIFIED, gets a CALLBACK date (CB1), or FINISHES its 6
     touches (Control arm also leaves when its 15-business-day window closes). Only activity dated BEFORE the run date
     counts, so a slot vacated on day N is refilled on the morning of day N+1.
   * Refill: next ranked candidate not already in any rep's slots and never allocated before. A candidate owned by a
@@ -230,6 +230,24 @@ def days_since(filed, today):
     return (today - d).days if d else None
 
 
+ENGAGED_PLUS = {"salesqualifiedlead", "opportunity", "customer"}   # 4 - Engaged, 5 - Pipeline, 6 - Customer
+ENGAGED_PLUS_LABELS = ("4 - engaged", "5 - pipeline", "6 - customer")
+
+
+def load_lifecycle(path):
+    """runs/<date>/rough-lifecycle.csv (company_id, lifecyclestage, engaged_date): the Rough companies' HubSpot lifecycle,
+    read-only, pulled each morning. Ryan, 2026-12-04: "Any company lifecycle stage that is engaged or further along does
+    not qualify for the "loop" or the Rough." Missing file: {} (no lifecycle exits, flagged)."""
+    if not path or not os.path.exists(path):
+        return None
+    out = {}
+    for r in csv.DictReader(open(path, encoding="utf-8")):
+        cid = (r.get("company_id") or "").strip()
+        if cid:
+            out[cid] = {"stage": (r.get("lifecyclestage") or "").strip(), "engaged": parse_day((r.get("engaged_date") or "")[:10])}
+    return out
+
+
 def candidate_from_call_list(r):
     cid = (r.get("hubspot_company_id") or "").strip()
     return {"builder": r["builder"], "key": r.get("key") or (r.get("site_code", "") + "|" + r["builder"]),
@@ -237,7 +255,7 @@ def candidate_from_call_list(r):
             "project": r.get("project", ""), "site_code": r.get("site_code", ""), "metro": r.get("market", "") or r.get("metro", ""),
             "type": r.get("type", ""), "filed": r.get("entered_stage_on", ""), "lots": r.get("lots", ""),
             "flag": r.get("flag", ""), "noLoan": no_loan(r), "p_financed": r.get("p_financed", ""),
-            "known_builder": "known builder" in (r.get("flag", "").lower())}
+            "known_builder": "known builder" in (r.get("flag", "").lower()), "hs_stage": r.get("HubSpot stage", "")}
 
 
 def candidate_from_warm(r):
@@ -553,6 +571,10 @@ def run(a):
         if cbs[tag] is None:
             flags.append(f"{tag}: callbacks not on record (CB1 pull missing or capped)")
 
+    life = load_lifecycle(a.lifecycle or os.path.join(run_dir, "rough-lifecycle.csv"))
+    if life is None:
+        flags.append("rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)")
+        life = {}
     # ---- 1. progress and leaves
     by_co = {}
     for e in activity or []:
@@ -580,7 +602,13 @@ def run(a):
                 reason, ev_date = "disqualified" + (": " + dq[0]["note"] if dq[0]["note"] else ""), dq[0]["date"]
             elif eng or conn:
                 first = min([x["date"] for x in eng] + [e["date"] for e in conn])
-                reason, ev_date = "engaged: moves to the Corral", first
+                reason, ev_date = "engaged: moves to My Projects", first
+            elif life and s.get("company_id") in life and life[s["company_id"]]["stage"] in ENGAGED_PLUS:
+                # HubSpot lifecycle Engaged or later (Ryan, 2026-12-04): leaves the Rough for My Projects
+                ed = life[s["company_id"]]["engaged"]
+                reason = ("engaged (HubSpot lifecycle): moves to My Projects" if ed and ed >= entered
+                          else "Engaged or later at entry: moves to My Projects")
+                ev_date = ed if ed and ed >= entered else today
             elif cb:
                 reason, ev_date = "callback " + cb["callback_date"].isoformat(), cb["callback_date"]
             elif s["touches"] >= 6:
@@ -634,6 +662,9 @@ def run(a):
             break
         if norm(c["builder"]) in taken_names or (c["company_id"] and c["company_id"] in taken_ids):
             continue
+        if (c.get("hs_stage") or "").lower().startswith(ENGAGED_PLUS_LABELS) or \
+                (c["company_id"] in life and life[c["company_id"]]["stage"] in ENGAGED_PLUS):
+            continue   # Engaged or later never takes a slot (Ryan, 2026-12-04); it belongs in My Projects
         own = owner_rep(c["owner"])
         if own:
             tgt = own if own in active_tags and open_by.get(own) else None
@@ -742,6 +773,7 @@ def main():
     ap.add_argument("--prev-state", default=None)
     ap.add_argument("--raw", default=None, help="folder with the K1/K2/CB1 TSVs (default <run-dir>/scoreboard-raw)")
     ap.add_argument("--events", default=None)
+    ap.add_argument("--lifecycle", default=None, help="company_id,lifecyclestage,engaged_date CSV (default <run-dir>/rough-lifecycle.csv)")
     ap.add_argument("--rules", default=os.path.join(ROOT, "rules", "prioritization.json"))
     sys.exit(run(ap.parse_args()))
 

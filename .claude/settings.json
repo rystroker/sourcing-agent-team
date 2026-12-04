@@ -110,7 +110,9 @@
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_person_entities",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_address",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_filter_options",
-      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_usage"
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_usage",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
     ]
   },
   "hooks": {
