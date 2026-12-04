@@ -1,11 +1,16 @@
 # GTM Strategist Dashboard (Ryan's morning view)
 
-Page: https://claude.ai/artifact/4DS3Ynxqw8nUVD2kENpnak (a Dashboard artifact; these files are the copies of its page).
-Content approved by Ryan 2026-12-02 (`ryan-principles.md`, "GTM Strategist Dashboard content approved"); steps 1-4 built 2026-12-02.
+Page: https://claude.ai/artifact/4DS3Ynxqw8nUVD2kENpnak (a Dashboard artifact, edited through its store with ArtifactData).
 
-- Data: `runs/<date>/strategist-board.json` from `scripts/strategist_board.py`, uploaded as one file; nine datasets
-  (`board_*`) read its parts through loaders. HubSpot deal counts (`hs_deals`) are a live query read with the viewer's access.
-- Daily refresh (step 5, not wired yet; needs Ryan's OK and the Architecture thread, `daily.js` is theirs):
-  build the board file, run `--check`, upload it to the artifact, point the nine `board_*` datasets at the new file, delete the old file.
+**Job (Ryan, 2026-12-04):** Ryan's decision page, with data dates, very simple. Scoreboard and Flow (Avenue One Sourcing app) say how the team is doing; this page says what Ryan approves today.
 
-**Withdrawn 2026-12-02** (Ryan: "I approved it by mistake"). The page is back to the Radar copy; these files are kept for reference only and are not on the page.
+## Current page (v1.1, 2026-12-04)
+- Top: two lists from the `decisions` dataset (`v1.1/decisions.json`, uploaded as a fixed file):
+  - **Your decisions**: only items with a Strategist recommendation; each with data date and source.
+  - **HubSpot Implementation**: for Ron or others; Ron works it Fridays 3 pm ET. Status To do / Done / Blocked (who it waits on). Done items drop off the following Friday. An item goes on only after a read-only HubSpot check shows it is not already true.
+- Below: the Builder Stage Radar copy, unchanged (data frozen at 24 Nov 2026).
+- `v1.1/index.html` is the page's index.html as written 2026-12-04 (store version 6).
+- Updating the lists: rewrite `decisions.json`, upload it as an asset, point `datasets/decisions` at the new blob (if_version), delete the old blob. Not yet in the morning run.
+
+## Withdrawn (v1.0, 2026-12-02)
+The seven-section build (`strategist_board.py`, the board files here) was withdrawn by Ryan ("I approved it by mistake"). Kept for reference only; not on the page.

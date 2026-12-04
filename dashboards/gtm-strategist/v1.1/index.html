@@ -1,0 +1,383 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<link rel="stylesheet" href="bx.css">
+<div class="bx" id="radar">
+<header class="top" id="header">
+<div>
+<h1 id="title">GTM Strategist Dashboard</h1>
+<p class="sub" id="takeaway" data-read lang="en"><b class="dash-skeleton" data-draw="sum" data-source="summary" data-field="builders_new3" data-row="0">—</b> builders have homes that entered a new stage in the last 3 months (<b class="dash-skeleton" data-draw="sum" data-source="summary" data-field="projects_new3" data-row="0">—</b> projects, <b class="dash-skeleton" data-draw="sum" data-source="summary" data-field="homes_new3" data-row="0">—</b> homes), the window where a builder most likely needs capital. <b class="dash-skeleton" data-draw="sum" data-source="summary" data-field="projects_new3_stalled" data-row="0">—</b> of those projects have just stalled.</p>
+</div>
+<div class="stats" id="stats">
+<span><b class="dash-skeleton" data-draw="sum" data-source="summary" data-field="builders_target" data-row="0">—</b> builders with homes in progress</span>
+<span><b class="dash-skeleton" data-draw="sum" data-source="summary" data-field="active_projects" data-row="0">—</b> active projects</span>
+<span><b class="dash-skeleton" data-draw="sum" data-source="summary" data-field="stalled_projects" data-row="0">—</b> stalled</span>
+<span><b class="dash-skeleton" data-draw="sum" data-source="summary" data-field="target_not_in_hubspot" data-row="0">—</b> not in HubSpot</span>
+<span>Data as of 24 Nov 2026</span>
+</div>
+</header>
+<section class="dq" id="decisions" aria-label="Decisions and HubSpot changes">
+<style>
+.dq{display:grid;gap:var(--cds-gap-md);margin:0 0 var(--cds-gap-lg)}
+.dq .dqc{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.dq h2{font-size:var(--cds-font-size-heading);margin:0 0 2px}
+.dq .dqn{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm)}
+.dq .dqw{overflow-x:auto}
+.dq table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.dq th{text-align:left;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);padding:4px 10px 4px 0;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.dq td{padding:6px 10px 6px 0;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.dq td.dqs,.dq td.dqd{white-space:nowrap;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.dq td.dqk{font-weight:var(--cds-font-weight-medium)}
+.dq .st{display:inline-block;border-radius:4px;padding:1px 8px;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);border:1px solid var(--color-border-line)}
+.dq .st.todo{color:var(--color-warn);border-color:var(--color-warn)}
+.dq .st.done{color:var(--color-ok);border-color:var(--color-ok)}
+.dq .st.blocked{color:var(--color-bad);border-color:var(--color-bad)}
+</style>
+<div class="dqc" id="decisions-ryan">
+<h2>Your decisions</h2>
+<p class="dqn">Only items the GTM Strategist has a recommendation on.</p>
+<div class="dqw"><table data-source="decisions" data-row-key="id">
+<thead><tr><th data-field="n">#</th><th data-field="item">Decision</th><th data-field="call">Strategist recommends</th><th data-field="as_of">Data as of</th><th data-field="source">Source</th></tr></thead>
+<tbody data-draw="dq-ryan"></tbody>
+</table></div>
+</div>
+<div class="dqc" id="decisions-hubspot">
+<h2>HubSpot Implementation</h2>
+<p class="dqn">For Ron or others. Ron works the latest list every Friday at 3 pm ET. Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>
+<div class="dqw"><table data-source="decisions" data-row-key="id">
+<thead><tr><th data-field="n">#</th><th data-field="item">Change</th><th data-field="call">Status</th><th data-field="since">Since</th><th data-field="as_of">Checked in HubSpot</th><th data-field="source">Source</th></tr></thead>
+<tbody data-draw="dq-hubspot"></tbody>
+</table></div>
+</div>
+</section>
+<script>
+(function(){
+  const cols={ryan:['n','item','call','as_of','source'],hubspot:['n','item','call','since','as_of','source']};
+  const span={ryan:5,hubspot:6};
+  function fill(list){
+    return (tb)=>{
+      const d=dash.data('decisions');
+      tb.replaceChildren();
+      if(d.status!=='ok'){
+        const tr=document.createElement('tr'),td=document.createElement('td');
+        td.colSpan=span[list];td.textContent=d.status==='error'?'Could not load this list.':'—';
+        tr.appendChild(td);tb.appendChild(tr);return;
+      }
+      d.data.filter(r=>r.list===list).forEach(r=>{
+        const tr=document.createElement('tr');tr.dataset.key=r.id;
+        cols[list].forEach(c=>{
+          const td=document.createElement('td');
+          if(c==='n')td.className='dqk';
+          if(c==='as_of'||c==='since'||c==='source')td.className='dqd';
+          if(list==='hubspot'&&c==='call'){
+            const b=document.createElement('span');
+            b.className='st '+String(r.call||'').toLowerCase().replace(/[^a-z]/g,'');
+            b.textContent=r.call;td.appendChild(b);
+          } else td.textContent=r[c]??'';
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+    };
+  }
+  dash.draw('dq-ryan',fill('ryan'));
+  dash.draw('dq-hubspot',fill('hubspot'));
+})();
+</script>
+<div class="filters" role="search" id="filters">
+<div class="chips" id="metros" aria-label="Metro">
+<button class="chip" type="button" data-metro="" aria-pressed="true">All metros</button>
+<button class="chip" type="button" data-metro="Atlanta" aria-pressed="false">Atlanta<span class="n" data-draw="metro-n" data-metro="Atlanta" data-source="metro_counts" data-field="builders" data-where="metro=Atlanta"></span></button>
+<button class="chip" type="button" data-metro="Austin" aria-pressed="false">Austin<span class="n" data-draw="metro-n" data-metro="Austin" data-source="metro_counts" data-field="builders" data-where="metro=Austin"></span></button>
+<button class="chip" type="button" data-metro="Charlotte" aria-pressed="false">Charlotte<span class="n" data-draw="metro-n" data-metro="Charlotte" data-source="metro_counts" data-field="builders" data-where="metro=Charlotte"></span></button>
+<button class="chip" type="button" data-metro="Houston" aria-pressed="false">Houston<span class="n" data-draw="metro-n" data-metro="Houston" data-source="metro_counts" data-field="builders" data-where="metro=Houston"></span></button>
+<button class="chip" type="button" data-metro="Raleigh" aria-pressed="false">Raleigh<span class="n" data-draw="metro-n" data-metro="Raleigh" data-source="metro_counts" data-field="builders" data-where="metro=Raleigh"></span></button>
+</div>
+<span class="sep"></span>
+<select class="bx-sel" id="f-age" aria-label="New to a stage">
+<option value="">New to a stage: any time</option>
+<option value="3">New to a stage: last 3 months</option>
+<option value="6">New to a stage: last 6 months</option>
+<option value="12">New to a stage: last 12 months</option>
+</select>
+<select class="bx-sel" id="f-stage" aria-label="Has projects in stage">
+<option value="">Any stage</option>
+<option value="Land">Land</option>
+<option value="Lots ready">Lots ready</option>
+<option value="Building">Building</option>
+<option value="Stalled">Stalled</option>
+<option value="Sold out">Sold out</option>
+<option value="Built out">Built out</option>
+</select>
+<select class="bx-sel" id="f-hs" aria-label="HubSpot status">
+<option value="">HubSpot: any status</option>
+<option value="Not in HubSpot">Not in HubSpot</option>
+<option value="Unconfirmed match">Unconfirmed match</option>
+<option value="__open">Open (Known to Pipeline)</option>
+<option value="1 - Known">1 - Known</option>
+<option value="2 - Sales Ready">2 - Sales Ready</option>
+<option value="3 - Working">3 - Working</option>
+<option value="4 - Engaged">4 - Engaged</option>
+<option value="5 - Pipeline">5 - Pipeline</option>
+<option value="6 - Customer">6 - Customer</option>
+<option value="Recycle">Recycle</option>
+<option value="Disqualified">Disqualified</option>
+</select>
+<select class="bx-sel" id="f-owner" data-draw="owners" aria-label="HubSpot owner"></select>
+<select class="bx-sel" id="f-conf" aria-label="Match confidence">
+<option value="">Match: any</option>
+<option value="High">Match: High</option>
+<option value="Medium">Match: Medium</option>
+<option value="Low">Match: Low</option>
+<option value="No match">No match</option>
+</select>
+<label class="tog"><input type="checkbox" id="f-inv" checked> Only builders with homes in progress</label>
+<label class="tog"><input type="checkbox" id="f-excl"> Include balance-sheet builders</label>
+<label class="tog"><input type="checkbox" id="f-sold" checked> Hide sold-out projects</label>
+<input type="search" id="f-q" placeholder="Search builder, project, company or HubSpot name" aria-label="Search">
+<button class="btn sm" type="button" id="f-reset">Reset filters</button>
+</div>
+<details class="legend" id="definitions">
+<summary>ⓘ How stages, “stalled” and time in stage are worked out</summary>
+<div class="lg" data-read lang="en">
+<div>
+<h3>Stages</h3>
+<dl>
+<dt>Land</dt><dd>The builder owns a 2.5–50 acre parcel with no lots yet. The clock starts at the latest deed, usually the purchase. Homes are estimated at 4 per acre.</dd>
+<dt>Lots ready</dt><dd>A plan with a lot count is filed or approved, or the plat is recorded, and no home has a permit or sale yet. The clock starts at the plat recording (else the first lot deed; for plans, the first filing).</dd>
+<dt>Building</dt><dd>At least one permit or sale, the latest within the last 12 months, and under 95% of lots sold. The clock starts at the first permit or sale.</dd>
+<dt>Stalled</dt><dd>Permits or sales exist, but none in the last 12 to 36 months, and under 95% of lots are sold. The clock starts 12 months after the last permit or sale.</dd>
+<dt>Sold out</dt><dd>95% or more of the lots sold. The clock starts at the sale that reached 95%.</dd>
+<dt>Built out</dt><dd>No permit or sale in 3+ years and under 95% recorded as sold; usually finished, with the remaining sales missing from the records.</dd>
+</dl>
+</div>
+<div>
+<h3>Reading a stalled project</h3>
+<ul>
+<li>“Last permit/sale” is 12 months before the stage date, and “Months since activity” counts from it.</li>
+<li>% sold below 95% is what keeps it out of Sold out; at 36 months with no activity it becomes Built out.</li>
+<li>“Permitted, not sold” shows homes started but not closed; “Lots not permitted” shows lots never started.</li>
+<li>Where a county publishes few permits (for example Chatham, Franklin, York, Union), the stage is read from sales only, and the project says so.</li>
+<li>Every project carries a plain-words “Why this stage” line built from these numbers.</li>
+</ul>
+</div>
+<div>
+<h3>Time in stage and HubSpot</h3>
+<ul>
+<li>Homes in stage: land at 4 per acre, lots ready at the lot count, building and stalled at lots minus homes sold.</li>
+<li>“Homes new to stage ≤3 mo” adds up homes in land, lots ready, building or stalled whose stage began in the last 3 months. Builders open ranked by it.</li>
+<li>121 of 174 lots-ready projects and 333 of 811 land parcels have no stage date, so their age shows as “Date unknown”.</li>
+<li>Click a builder to see one card per stage: homes in stage, projects, months in stage (newest–oldest), homes new in the last 3 months, and a bar splitting homes by time in stage. Pick a card to list that stage’s projects in the bottom pane; the stage stays picked as you move between builders. Sold-out projects are hidden by default.</li>
+<li>HubSpot status comes from a fuzzy name match against 6,519 companies read 24 Nov 2026. Lifecycle and owner show only for High (90+) and Medium (82–89) matches; Low matches show as “Unconfirmed match”.</li>
+</ul>
+</div>
+</div>
+</details>
+<div class="ws" id="workspace">
+<section class="gsec" id="builders" aria-label="Builders">
+<div class="gtool">
+<h2>Builders</h2>
+<span class="cnt" data-draw="bcount"></span>
+<span class="hint">Click a builder to see its stages, then pick a stage to list its projects below · ↑ ↓ to move, → to open · drag headers to reorder or their edges to resize · shift-click to add a sort · type under a header to filter (e.g. &gt;10, 5-20, !blank)</span>
+<button class="btn sm" type="button" data-colbtn="b" aria-expanded="false">Columns</button>
+<button class="btn sm" type="button" data-resetgrid="b">Reset layout</button>
+<div class="colpick" data-grid="b" hidden>
+<div class="cp-head">
+<input type="search" class="cp-q" placeholder="Find a column" aria-label="Find a column">
+<button class="btn sm" type="button" data-cp="all">Show all</button>
+<button class="btn sm" type="button" data-cp="def">Defaults</button>
+<button class="btn sm" type="button" data-cp="close">Done</button>
+</div>
+<div class="cp-list" data-draw="colpick" data-grid="b"></div>
+</div>
+</div>
+<p class="err" id="bgrid-error" hidden>The builder data didn’t load. Reopen the dashboard, or check Sources.</p>
+<div class="gbox dash-skeleton" data-draw="bgrid" data-source="builder_view builders hubspot_matches projects project_view" data-fetchpriority="high"></div>
+</section>
+<div class="split" id="split" role="separator" aria-orientation="horizontal" aria-label="Resize the project pane" tabindex="0" hidden></div>
+<section class="pane closed" id="projects" aria-label="Projects">
+<div class="gtool">
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" type="button" data-tab="sel" aria-selected="true">Selected stage</button>
+<button class="tab" role="tab" type="button" data-tab="all" aria-selected="false">All filtered projects</button>
+</div>
+<span class="crumb" data-draw="pcount" data-source="projects project_view"></span>
+<span class="hint" id="hint-closed">Choose a builder above, then one of its stages, to list those projects here.</span>
+<span class="hint" id="hint-pick" hidden>Pick one of its stages above to list those projects here.</span>
+<span class="hint" id="hint-open" hidden>Click a project for its full record and why it is in its stage</span>
+<button class="btn sm pact" type="button" id="grp-toggle" aria-pressed="true" hidden>Group by stage</button>
+<button class="btn sm pact" type="button" data-colbtn="p" aria-expanded="false">Columns</button>
+<button class="btn sm pact" type="button" data-resetgrid="p">Reset layout</button>
+<button class="btn sm ptog" type="button" id="pane-toggle" aria-expanded="false" aria-controls="pane-body"><span class="chev" aria-hidden="true">▴</span><span class="t-o">Open</span><span class="t-c">Hide</span></button>
+<div class="colpick" data-grid="p" hidden>
+<div class="cp-head">
+<input type="search" class="cp-q" placeholder="Find a column" aria-label="Find a column">
+<button class="btn sm" type="button" data-cp="all">Show all</button>
+<button class="btn sm" type="button" data-cp="def">Defaults</button>
+<button class="btn sm" type="button" data-cp="close">Done</button>
+</div>
+<div class="cp-list" data-draw="colpick" data-grid="p"></div>
+</div>
+</div>
+<div class="pane-body" id="pane-body">
+<div class="pgbox">
+<p class="empty" id="pane-empty-b">Choose a builder above, then one of its stages.</p>
+<p class="empty" id="pane-empty-s" hidden>Pick a stage in the open builder above to list its projects here.</p>
+<div data-draw="pgrid" data-source="projects project_view"></div>
+</div>
+<aside class="rec" id="record" aria-label="Project record">
+<p class="empty" id="rec-empty">Click a project to see every field and why it is in its stage.</p>
+<div data-draw="prec" data-source="projects project_view"></div>
+</aside>
+</div>
+</section>
+</div>
+<p class="note" id="sources-note">Builder and project data: Google Sheet “builders and projects for Elington”, as of 24 Nov 2026. HubSpot: company records read 24 Nov 2026 and fuzzy-matched to builders. Column layout, widths and sorts are remembered in this browser.</p>
+<div class="bx-cols" hidden>
+<span data-word="norows">No rows match these filters.</span>
+<span data-word="showmore">Show 300 more</span>
+<span data-word="open">Open ↗</span>
+<span data-word="yes">Yes</span>
+<span data-word="no">No</span>
+<span data-word="filter">Filter</span>
+<span data-word="numhint">&gt;5, 1-10</span>
+<span data-word="datehint">&gt;2026-01</span>
+<span data-word="texthint">contains…</span>
+<span data-word="showprojects">Show stages</span>
+<span data-word="hideprojects">Hide stages</span>
+<span data-word="allowners">HubSpot owner: any</span>
+<span data-word="noowner">No HubSpot owner</span>
+<span data-word="g-project">project</span>
+<span data-word="g-projects">projects</span>
+<span data-word="g-homes">homes in stage</span>
+<span data-word="g-newest">newest</span>
+<span data-word="g-oldest">oldest</span>
+<span data-word="g-mo">mo</span>
+<span data-word="g-undated">undated</span>
+<span data-word="ru-all">All stages</span>
+<span data-word="ru-homes">homes</span>
+<span data-word="ru-inprog">homes in progress</span>
+<span data-word="ru-new3">new ≤3 mo</span>
+<span data-word="ru-none">No projects</span>
+<span data-word="ru-pick">Pick a stage to list its projects in the pane below</span>
+<span data-word="ru-label">Stages for</span>
+<span data-word="ru-bar">Homes by time in stage</span>
+<span data-word="lg-a3">≤3 mo</span>
+<span data-word="lg-a6">3–6 mo</span>
+<span data-word="lg-a12">6–12 mo</span>
+<span data-word="lg-a24">1–2 yrs</span>
+<span data-word="lg-aold">2+ yrs</span>
+<span data-word="lg-aunk">undated</span>
+<span data-word="stage-land">Land</span>
+<span data-word="stage-lots-ready">Lots ready</span>
+<span data-word="stage-building">Building</span>
+<span data-word="stage-stalled">Stalled</span>
+<span data-word="stage-built-out">Built out</span>
+<span data-word="stage-sold-out">Sold out</span>
+<span data-word="sep">›</span>
+<b data-g="b" data-src="builders">Builders tab</b>
+<b data-g="b" data-src="builder_view">Time in stage</b>
+<b data-g="b" data-src="hubspot_matches">HubSpot match</b>
+<b data-g="p" data-src="projects">Projects &amp; land tab</b>
+<b data-g="p" data-src="project_view">Stage timing and reasons</b>
+<i data-g="b" data-k="builder" data-t="name" data-src="builders" data-w="210" data-on title="The home builder, under its parent brand where known">Builder</i>
+<i data-g="b" data-k="hubspot_status" data-t="hs" data-src="hubspot_matches" data-w="138" data-on title="Lifecycle stage of the matched HubSpot company; Not in HubSpot or Unconfirmed match otherwise">HubSpot status</i>
+<i data-g="b" data-k="homes_new_3mo" data-t="int" data-src="builder_view" data-w="104" data-on title="Homes in land, lots ready, building or stalled whose stage began in the last 3 months">New ≤3 mo</i>
+<i data-g="b" data-k="new3_detail" data-t="text" data-src="builder_view" data-w="190" data-on title="The homes new to a stage in the last 3 months, by stage">New ≤3 mo by stage</i>
+<i data-g="b" data-k="homes_new_6mo" data-t="int" data-src="builder_view" data-w="88" data-on title="Homes whose stage began in the last 6 months">New ≤6 mo</i>
+<i data-g="b" data-k="homes_new_12mo" data-t="int" data-src="builder_view" data-w="94" data-on title="Homes whose stage began in the last 12 months">New ≤12 mo</i>
+<i data-g="b" data-k="newest_stage_start" data-t="date" data-src="builder_view" data-w="112" data-on title="Most recent stage start across the builder's land, lots ready, building and stalled projects">Newest stage start</i>
+<i data-g="b" data-k="newest_stage_months" data-t="dec1" data-src="builder_view" data-w="96" data-on title="Months since the newest stage start">Months since</i>
+<i data-g="b" data-k="newest_stage_project" data-t="text" data-src="builder_view" data-w="220" data-on title="Stage and project of the newest stage start">Newest stage change</i>
+<i data-g="b" data-k="homes_inventory_total" data-t="int" data-src="builders" data-w="96" data-on title="Land + lots ready + building + stalled, in homes (Builders tab)">Inventory</i>
+<i data-g="b" data-k="homes_land" data-t="int" data-src="builders" data-w="84" data-on title="Homes the builder's land could hold, at 4 per acre">Land homes</i>
+<i data-g="b" data-k="homes_lots_planned_platted" data-t="int" data-src="builders" data-w="96" data-on title="Lots in projects that have not started building">Lots ready</i>
+<i data-g="b" data-k="homes_building" data-t="int" data-src="builders" data-w="88" data-on title="Lots still to sell in projects that are building">Building</i>
+<i data-g="b" data-k="homes_stalled" data-t="int" data-src="builders" data-w="84" data-on title="Lots still to sell in stalled projects">Stalled</i>
+<i data-g="b" data-k="avg_mo_building" data-t="dec1" data-src="builder_view" data-w="104" data-on title="Average months in Building, weighted by homes left">Avg mo building</i>
+<i data-g="b" data-k="avg_mo_stalled" data-t="dec1" data-src="builder_view" data-w="100" data-on title="Average months in Stalled, weighted by homes left">Avg mo stalled</i>
+<i data-g="b" data-k="avg_mo_lots" data-t="dec1" data-src="builder_view" data-w="108" title="Average months in Lots ready, weighted by lots (dated projects only)">Avg mo lots ready</i>
+<i data-g="b" data-k="avg_mo_land" data-t="dec1" data-src="builder_view" data-w="92" title="Average months since the land deed, weighted by homes (dated parcels only)">Avg mo land</i>
+<i data-g="b" data-k="active_10_75" data-t="int" data-src="builders" data-w="80" data-on title="Projects still underway: lots ready + building + stalled">Active projects</i>
+<i data-g="b" data-k="projects_land" data-t="int" data-src="builders" data-w="80" data-on title="Unsubdivided parcels (2.5–50 acres) the builder owns">Land parcels</i>
+<i data-g="b" data-k="projects_stalled" data-t="int" data-src="builders" data-w="84" data-on title="Projects in the stage Stalled">Stalled projects</i>
+<i data-g="b" data-k="metros" data-t="text" data-src="builders" data-w="150" data-on title="Metros where the builder has new homes since 2016">Metros</i>
+<i data-g="b" data-k="last_year" data-t="text" data-src="builders" data-w="84" data-on title="Year of the builder's most recent permit or sale">Last year active</i>
+<i data-g="b" data-k="hubspot_owner" data-t="text" data-src="hubspot_matches" data-w="124" data-on title="HubSpot company owner (High and Medium matches)">Owner</i>
+<i data-g="b" data-k="hubspot_last_contacted" data-t="date" data-src="hubspot_matches" data-w="108" data-on title="HubSpot last contacted date (High and Medium matches)">Last contacted</i>
+<i data-g="b" data-k="match_confidence" data-t="conf" data-src="hubspot_matches" data-w="90" data-on title="High 90–100, Medium 82–89, Low 72–81">Match</i>
+<i data-g="b" data-k="hubspot_company" data-t="text" data-src="hubspot_matches" data-w="180" data-on title="The HubSpot company the builder matched">HubSpot company</i>
+<i data-g="b" data-k="hubspot_url" data-t="link" data-src="hubspot_matches" data-w="82" data-on title="Open the HubSpot company record">HubSpot</i>
+<i data-g="b" data-k="match_score" data-t="int" data-src="hubspot_matches" data-w="80" title="Fuzzy-match score, 0–100">Match score</i>
+<i data-g="b" data-k="match_reason" data-t="text" data-src="hubspot_matches" data-w="260" title="What the match rests on">Match reason</i>
+<i data-g="b" data-k="next_best_hubspot_company" data-t="text" data-src="hubspot_matches" data-w="180" title="Second-best HubSpot candidate">Next-best HubSpot company</i>
+<i data-g="b" data-k="next_best_score" data-t="int" data-src="hubspot_matches" data-w="80" title="Score of the second-best candidate">Next-best score</i>
+<i data-g="b" data-k="other_likely_duplicate_records" data-t="int" data-src="hubspot_matches" data-w="92" title="Other HubSpot records that look like the same company">Possible duplicates</i>
+<i data-g="b" data-k="hubspot_domain" data-t="text" data-src="hubspot_matches" data-w="160" title="Matched company's website domain">HubSpot domain</i>
+<i data-g="b" data-k="hubspot_state" data-t="text" data-src="hubspot_matches" data-w="80" title="Matched company's state or HQ market">HubSpot state</i>
+<i data-g="b" data-k="hubspot_sub_type" data-t="text" data-src="hubspot_matches" data-w="130" title="Matched company's sub-type in HubSpot">HubSpot sub-type</i>
+<i data-g="b" data-k="hubspot_record_id" data-t="text" data-src="hubspot_matches" data-w="120" title="HubSpot company record id">HubSpot record id</i>
+<i data-g="b" data-k="closest_hubspot_name" data-t="text" data-src="hubspot_matches" data-w="180" title="No match only: the nearest HubSpot name found, scored below 72, so treated as a different company">Closest HubSpot name (no match)</i>
+<i data-g="b" data-k="n_new3_projects" data-t="int" data-src="builder_view" data-w="92" title="Projects whose stage began in the last 3 months">Projects new ≤3 mo</i>
+<i data-g="b" data-k="new3_land" data-t="int" data-src="builder_view" data-w="84" title="Land homes whose deed is in the last 3 months">New land ≤3 mo</i>
+<i data-g="b" data-k="new3_lots" data-t="int" data-src="builder_view" data-w="84" title="Lots platted or planned in the last 3 months">New lots ≤3 mo</i>
+<i data-g="b" data-k="new3_building" data-t="int" data-src="builder_view" data-w="92" title="Homes left in projects that started building in the last 3 months">New starts ≤3 mo</i>
+<i data-g="b" data-k="new3_stalled" data-t="int" data-src="builder_view" data-w="92" title="Homes left in projects that stalled in the last 3 months">Newly stalled ≤3 mo</i>
+<i data-g="b" data-k="homes_active" data-t="int" data-src="builder_view" data-w="96" title="Homes in land, lots ready, building and stalled, from the Projects &amp; land tab">Homes in progress</i>
+<i data-g="b" data-k="active_projects_n" data-t="int" data-src="builder_view" data-w="96" title="Projects and parcels in land, lots ready, building or stalled">Projects in progress</i>
+<i data-g="b" data-k="homes_date_unknown" data-t="int" data-src="builder_view" data-w="96" title="Homes whose stage has no date in the records">Homes, date unknown</i>
+<i data-g="b" data-k="counties" data-t="text" data-src="builders" data-w="200" title="Counties where the builder has new homes since 2016">Counties</i>
+<i data-g="b" data-k="projects_10_75" data-t="int" data-src="builders" data-w="80" title="Projects with 10 to 75 lots, any stage">Projects 10–75</i>
+<i data-g="b" data-k="projects_lots_planned_platted" data-t="int" data-src="builders" data-w="84" title="Projects in the stage Lots ready">Lots-ready projects</i>
+<i data-g="b" data-k="projects_building" data-t="int" data-src="builders" data-w="84" title="Projects in the stage Building">Building projects</i>
+<i data-g="b" data-k="projects_sold_out" data-t="int" data-src="builders" data-w="84" title="Projects in the stage Sold out (track record)">Sold-out projects</i>
+<i data-g="b" data-k="projects_built_out_inactive" data-t="int" data-src="builders" data-w="88" title="Projects in the stage Built out (track record)">Built-out projects</i>
+<i data-g="b" data-k="pct_land" data-t="pct100" data-src="builders" data-w="70" title="Share of inventory that is land">% land</i>
+<i data-g="b" data-k="pct_lots_planned_platted" data-t="pct100" data-src="builders" data-w="84" title="Share of inventory in lots not yet started">% lots ready</i>
+<i data-g="b" data-k="pct_building" data-t="pct100" data-src="builders" data-w="80" title="Share of inventory in projects that are building">% building</i>
+<i data-g="b" data-k="pct_stalled" data-t="pct100" data-src="builders" data-w="76" title="Share of inventory in stalled projects">% stalled</i>
+<i data-g="b" data-k="projects_all" data-t="int" data-src="builders" data-w="80" title="All projects of any size since 2016">All projects</i>
+<i data-g="b" data-k="lots_all" data-t="int" data-src="builders" data-w="80" title="All new-home lots since 2016">All lots</i>
+<i data-g="b" data-k="first_year" data-t="text" data-src="builders" data-w="80" title="Year of the builder's first permit or sale">First year active</i>
+<i data-g="b" data-k="excluded" data-t="text" data-src="builders" data-w="240" title="Blank means in the buy box; otherwise why it is left out">Excluded because</i>
+<i data-g="b" data-k="sheet_row" data-t="text" data-src="builders" data-w="70" title="Row in the Builders tab of the Google Sheet">Sheet row</i>
+<i data-g="p" data-k="project" data-t="name" data-src="projects" data-w="210" data-on data-in title="The development's name">Project</i>
+<i data-g="p" data-k="builder" data-t="text" data-src="projects" data-w="170" data-on title="The home builder, under its parent brand where known">Builder</i>
+<i data-g="p" data-k="stage_short" data-t="stage" data-src="project_view" data-w="96" data-on data-in title="Land, Lots ready, Building, Stalled, Sold out or Built out">Stage</i>
+<i data-g="p" data-k="stage_age" data-t="age" data-src="project_view" data-w="100" data-on data-in title="How long the project has been in its stage">Stage age</i>
+<i data-g="p" data-k="entered_stage_on" data-t="date" data-src="projects" data-w="104" data-on data-in title="Date the project entered its current stage">Stage started</i>
+<i data-g="p" data-k="months_in_stage" data-t="dec1" data-src="projects" data-w="84" data-on data-in title="Months from the stage start to 24 Nov 2026">Months in stage</i>
+<i data-g="p" data-k="units_in_stage" data-t="int" data-src="project_view" data-w="84" data-on data-in title="Land at 4 homes per acre; lots ready at the lot count; building and stalled at lots minus homes sold">Homes in stage</i>
+<i data-g="p" data-k="lots" data-t="int" data-src="projects" data-w="64" data-on data-in title="Lots the builder has in the project">Lots</i>
+<i data-g="p" data-k="homes_permitted" data-t="int" data-src="projects" data-w="84" data-on title="Lots with a building permit">Permitted</i>
+<i data-g="p" data-k="homes_sold" data-t="int" data-src="projects" data-w="64" data-on data-in title="Lots where the finished home sold to its first buyer">Sold</i>
+<i data-g="p" data-k="pct_sold" data-t="pct" data-src="project_view" data-w="70" data-on data-in title="Homes sold over lots">% sold</i>
+<i data-g="p" data-k="last_activity" data-t="date" data-src="project_view" data-w="112" data-on data-in title="Stalled: 12 months before the stage date. Built out: the stage date.">Last permit/sale</i>
+<i data-g="p" data-k="months_since_activity" data-t="dec1" data-src="project_view" data-w="96" data-on title="Months since the last permit or sale (stalled and built out)">Months since activity</i>
+<i data-g="p" data-k="sales_pace" data-t="dec2" data-src="project_view" data-w="84" data-on title="Building: homes sold per month since the first permit or sale">Sales / month</i>
+<i data-g="p" data-k="why" data-t="why" data-src="project_view" data-w="420" data-on data-in title="Plain-words reason the project is in its stage">Why this stage</i>
+<i data-g="p" data-k="county" data-t="text" data-src="projects" data-w="96" data-on data-in title="County">County</i>
+<i data-g="p" data-k="metro" data-t="text" data-src="projects" data-w="88" data-on title="Metro area">Metro</i>
+<i data-g="p" data-k="acres" data-t="dec2" data-src="projects" data-w="72" data-on title="Size of the project or parcel in acres">Acres</i>
+<i data-g="p" data-k="months_to_sell_out" data-t="dec1" data-src="project_view" data-w="96" title="Building: homes left divided by sales per month">Months to sell out</i>
+<i data-g="p" data-k="permitted_not_sold" data-t="int" data-src="project_view" data-w="96" title="Permitted homes not yet sold">Permitted, not sold</i>
+<i data-g="p" data-k="lots_not_permitted" data-t="int" data-src="project_view" data-w="96" title="Lots with no permit">Lots not permitted</i>
+<i data-g="p" data-k="stage_from_sales_only" data-t="bool" data-src="project_view" data-w="96" title="The county publishes few permits, so the stage is read from sales">Stage from sales only</i>
+<i data-g="p" data-k="stage" data-t="text" data-src="projects" data-w="200" title="Stage as written in the sheet">Stage (full)</i>
+<i data-g="p" data-k="type" data-t="text" data-src="projects" data-w="180" title="Project (subdivided), Project (plan filed) or Builder land (not subdivided)">Type</i>
+<i data-g="p" data-k="builder_entity" data-t="text" data-src="projects" data-w="200" title="The company name on the records">Builder entity</i>
+<i data-g="p" data-k="style" data-t="text" data-src="projects" data-w="90" title="subdivision, infill or infill_area">Style</i>
+<i data-g="p" data-k="address" data-t="text" data-src="projects" data-w="180" title="Street address">Address</i>
+<i data-g="p" data-k="site_code" data-t="text" data-src="projects" data-w="120" title="Permanent site ID">Site code</i>
+<i data-g="p" data-k="parcel_apn" data-t="text" data-src="projects" data-w="110" title="County parcel number (land rows)">Parcel APN</i>
+<i data-g="p" data-k="land_use" data-t="text" data-src="projects" data-w="150" title="County land-use code (land rows)">Land use</i>
+<i data-g="p" data-k="tract_of_site" data-t="text" data-src="projects" data-w="120" title="If this parcel is the parent tract of an existing site, that site's code">Tract of site</i>
+<i data-g="p" data-k="note" data-t="text" data-src="projects" data-w="240" title="Caveats on the row">Note</i>
+<i data-g="p" data-k="lat" data-t="text" data-src="projects" data-w="90" title="Latitude">Lat</i>
+<i data-g="p" data-k="lon" data-t="text" data-src="projects" data-w="90" title="Longitude">Lon</i>
+<i data-g="p" data-k="builder_projects_in_list" data-t="int" data-src="projects" data-w="90" title="How many projects this builder has on the tab">Builder's projects</i>
+<i data-g="p" data-k="sheet_row" data-t="text" data-src="projects" data-w="70" title="Row in the Projects &amp; land tab of the Google Sheet">Sheet row</i>
+</div>
+</div>
+<script src="calc.js"></script>
+<script src="grid.js"></script>
+<script src="app.js"></script>
