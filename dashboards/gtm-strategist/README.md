@@ -1,5 +1,14 @@
 # GTM Strategist Dashboard (Ryan's morning view)
 
+**Since 2026-12-04 (Ryan: "go with A, but add the Radar as a Tab that only the GTM Strategist has"):** Ryan's page is a
+private copy of the Sourcing app, https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S (only Ryan can open it). Tabs:
+Allocation, Call Sheets, Scoreboard, Flow (the same module pages as the shared app, same run), Radar (Builder Stage Radar,
+`radar/`, data frozen 24 Nov 2026) and the yellow GTM Strategist button at the far right (his decisions and the HubSpot
+Implementation list). Built by `scripts/make_gtm_app.py --date <d>` to `runs/<d>/launch/gtm-app.html`; it imports
+make_app.py and never changes the shared app. Republish: Artifact publish of that file to the URL above.
+Not yet in the morning run: the Agent Architecture thread owns /daily; until a step is added, it is rebuilt by hand.
+The Dashboard artifact below (4DS3Ynxqw8nUVD2kENpnak) is the previous home, kept until Ryan says otherwise.
+
 Page: https://claude.ai/artifact/4DS3Ynxqw8nUVD2kENpnak (a Dashboard artifact, edited through its store with ArtifactData).
 
 **Job (Ryan, 2026-12-04):** Ryan's decision page, with data dates, very simple. Scoreboard and Flow (Avenue One Sourcing app) say how the team is doing; this page says what Ryan approves today.
