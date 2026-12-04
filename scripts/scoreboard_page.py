@@ -159,7 +159,7 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .erow .et{position:relative;height:22px;background:var(--k-surface-2);border-radius:4px}
 .erow .et i{position:absolute;left:0;top:0;bottom:0;background:var(--k-neutral);border-radius:4px}
 .erow .et .g1,.erow .et .g2{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:1px}
-.erow .et .g1{background:var(--k-warn-line)}.erow .et .g2{background:var(--k-ok)}
+.erow .et .g1{background:var(--k-text-2)}.erow .et .g2{background:var(--k-ok)}
 .erow .ev{font:600 20px var(--k-f-num);text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.erow{grid-template-columns:minmax(0,1fr) 4em}.erow .et{grid-column:1/-1}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--k-text-2);margin-top:6px}
@@ -214,10 +214,10 @@ seg("repsw",[["team","Team"],["ben","Ben"],["mike","Mike"]],rep,k=>{rep=k;save()
 seg("persw",Object.entries(PER),per,k=>{per=k;save();draw()})}
 function save(){try{localStorage.setItem("sb-rep",rep);localStorage.setItem("sb-per",per)}catch(_){}}
 function flag(){const el=document.getElementById("s-att");if(!D.blocked&&!D.flags.length){el.hidden=true;return}el.hidden=false;
-const sent=String(D.blocked||"").split(/(?<=\.)\s+(?=[A-Z0-9])/).map(x=>x.trim()).filter(Boolean);
+const sent=String(D.blocked||"").split(/(?<=\.)\s+(?=[A-Z0-9])/).map(x=>x.trim()).filter(Boolean).flatMap(t=>/^Gaps:\s*\(1\)/.test(t)?t.replace(/^Gaps:\s*/,"").split(/;?\s*\(\d\)\s*/).map(x=>x.trim().replace(/[;.]$/,"")).filter(Boolean).map(x=>"Data gap: "+x.charAt(0).toLowerCase()+x.slice(1)+"."):[t]);
 const tone=t=>/not tracked/i.test(t)?"neutral":/gap/i.test(t)?"warn":/late|0 calls|not logged/i.test(t)?"bad":"warn";
 const lab=t=>/late/i.test(t)?"Late":/not tracked/i.test(t)?"Not tracked":/gap/i.test(t)?"Data gap":"Check";
-el.innerHTML=`<h2>Needs attention</h2><p class="k-cn">What to act on today, most urgent first.</p><ul class="k-list">${sent.map(t=>`<li>${Kit.chip(lab(t),tone(t))}<span>${e(t)}</span></li>`).join("")}</ul>${D.flags.length?`<details><summary>${D.flags.length} detail${D.flags.length===1?"":"s"}</summary><ul class="k-list" style="margin-top:6px">${D.flags.map(f=>`<li>${Kit.chip(/^Loop late/.test(f)?"Late":"Note",/^Loop late/.test(f)?"bad":"neutral")}<span>${e(f.replace(/^Loop late \(2\+ business days\): /,""))}</span></li>`).join("")}</ul></details>`:""}`}
+el.innerHTML=`<h2>Needs attention</h2><p class="k-cn">What to act on today, most urgent first.</p><ul class="k-list">${sent.map(t=>`<li>${Kit.chip(lab(t),tone(t))}<span>${e(t.replace(/^Data gap: (.)/,(m,c)=>c.toUpperCase()))}</span></li>`).join("")}</ul>${D.flags.length?`<details><summary>${D.flags.length} detail${D.flags.length===1?"":"s"}</summary><ul class="k-list" style="margin-top:6px">${D.flags.map(f=>`<li>${Kit.chip(/^Loop late/.test(f)?"Late":"Note",/^Loop late/.test(f)?"bad":"neutral")}<span>${e(f.replace(/^Loop late \(2\+ business days\): /,""))}</span></li>`).join("")}</ul></details>`:""}`}
 function outcomes(){const H=D.headline,T=D.targets||{},tgt=T.project_submissions_month_per_rep;
 const subs=sum("submissions"),crRep=sum("capital_review");const tgtN=tgt?tgt*shown().length:null;
 const cm=H.capital_review_this_month,lm=H.capital_review_last_month,dm=H.deals_loi_this_month,dl=H.deals_loi_last_month;
@@ -245,7 +245,7 @@ const reps=shown().map(r=>{const x=R.reps[r];return bar(x.pct,x.name,`${x.engage
 const qs=[...new Set(shown().flatMap(r=>R.reps[r].by_quarter_of_first_touch.map(q=>q.quarter)))].sort();
 const cell=(r,q)=>{const y=R.reps[r].by_quarter_of_first_touch.find(z=>z.quarter===q);return y?`${y.pct==null?"":y.pct+"%"} <small>(${y.engaged}/${y.attempted})</small>`:"—"};
 el.innerHTML=`<h2>Engagement rate vs goal</h2><p class="k-cn">Builders who replied or met ÷ builders the rep has attempted since ${dshort(R.since)} ${R.since.slice(0,4)}. Expectation ${G.expectation}%, gold standard ${G.gold}%. Measured the same way as the goals were set; builders someone else engaged first are left out.</p>
-<div class="ebars">${reps}</div><div class="legend"><span><i style="background:var(--k-neutral)"></i>engagement rate</span><span><i style="background:var(--k-warn-line)"></i>${G.expectation}% expectation</span><span><i style="background:var(--k-ok)"></i>${G.gold}% gold standard</span></div>
+<div class="ebars">${reps}</div><div class="legend"><span><i style="background:var(--k-neutral)"></i>engagement rate</span><span><i style="background:var(--k-text-2)"></i>${G.expectation}% expectation</span><span><i style="background:var(--k-ok)"></i>${G.gold}% gold standard</span></div>
 <h3>By when the builder was first attempted</h3><p class="k-cn">Recent quarters are still young: builders often reply months after the first touch.</p>
 <div class="k-tw"><table class="k-table"><thead><tr><th>First attempted</th>${shown().map(r=>`<th class="n">${e(R.reps[r].name)}</th>`).join("")}</tr></thead><tbody>${qs.map(q=>`<tr><td>${e(q)}</td>${shown().map(r=>`<td class="n">${cell(r,q)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
 function rough(){const cards=shown().map(r=>{const R=D.reps[r],X=R.rough;return `<div class="repcard"><h3>${e(R.name)}</h3>
@@ -282,9 +282,9 @@ const tot=shown().reduce((a,r)=>a+n(r),0),ltot=shown().reduce((a,r)=>a+l(r),0);
 const names=shown().flatMap(r=>(K.reps[r]?K.reps[r].this:[]).map(x=>`${e(x.builder)} <small>(${e(D.reps[r].short)}, ${e(dshort(x.date))})</small>`));
 el.innerHTML=`<h2>Rough builders engaged this week</h2><p class="k-cn">Builders who started in the Rough and engaged (a reply, a connected call, a meeting, or HubSpot Engaged) between ${e(dshort(K.week[0]))} and ${e(dshort(K.week[1]))}. They move to My Projects.</p>
 <div class="k-tiles">${(rep==="team"?["team",...REPS]:[rep]).map(r=>{const t=r==="team"?REPS.reduce((a,x)=>a+n(x),0):n(r),lt=r==="team"?REPS.reduce((a,x)=>a+l(x),0):l(r);
-return TL(r==="team"?"Ben + Mike":Kit.rep(D.reps[r].short),t,`last week: ${lt}`)}).join("")}</div>
+return TL(r==="team"?'<span class="k-rep"><i aria-hidden="true">+</i>Ben + Mike</span>':Kit.rep(D.reps[r].short),t,`last week: ${lt}`)}).join("")}</div>
 ${names.length?`<p style="margin:12px 0 0;font-size:13.5px">${names.join(" · ")}</p>`:""}`}
-function draw(){head();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources()}
+function draw(){head();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
 </script>

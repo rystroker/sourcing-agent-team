@@ -209,7 +209,8 @@ function bh(r,o){o=o||{};const sc=splitChart(r.chart);
  const chips=[o.chips||"",sc.pill?chip(sc.pill,windowTone(sc.pill)):(r.group_label?chip(r.group_label,"neutral"):"")].filter(Boolean).join("");
  return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
 <div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:sc.chart}}
-return {MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
+return {datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 """
 
 

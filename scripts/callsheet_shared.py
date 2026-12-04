@@ -51,6 +51,8 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-are
 .cs-item span.s.nx{color:var(--fg);font-size:12.5px}.cs-item span.s.nx.late{color:var(--k-bad);font-weight:600}
 .ws>.rcol{display:flex;flex-direction:column;gap:12px;min-width:0;position:static;height:auto}
 .ws>.rcol>.file{min-width:0;min-height:0;max-height:none;overflow:visible;flex:none}
+/* phone-first (UX Lead gate, 2026-12-04): the open builder and its Call button come first; the queue follows */
+@media (max-width:760px){.ws>.rcol{order:-1}.ws>.rcol>#file{order:-1}}
 .sumbox{padding:12px 16px}
 .sumbox h2{font-size:15px;margin:0}
 .sumrow{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--k-text-2)}

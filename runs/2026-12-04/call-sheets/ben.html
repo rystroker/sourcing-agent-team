@@ -126,7 +126,8 @@ function bh(r,o){o=o||{};const sc=splitChart(r.chart);
  const chips=[o.chips||"",sc.pill?chip(sc.pill,windowTone(sc.pill)):(r.group_label?chip(r.group_label,"neutral"):"")].filter(Boolean).join("");
  return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
 <div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:sc.chart}}
-return {MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
+return {datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 /*KIT-JS-END*/</script>
 <style>
 /* Day Sheet: the week's list on the left, the selected builder's file on the right */
@@ -200,7 +201,7 @@ small{color:var(--muted)}
 .item.trow .sg1,.sg1{background:var(--sg1);color:var(--sg1t);border-color:transparent}.item.trow .sg2,.sg2{background:var(--sg2);color:var(--sg2t);border-color:transparent}
 .item.trow .sg3,.sg3{background:var(--sg3);color:var(--sg3t);border-color:transparent}.item.trow .sg4,.sg4{background:var(--sg4);color:var(--sg4t);border-color:transparent}
 .item.trow .sg5,.sg5{background:var(--sg5);color:var(--sg5t);border-color:transparent}
-@media (max-width:760px){.trow .lc{display:none}.trow .k-rep{padding:2px;gap:0;font-size:0}.trow .k-rep i{font-size:10px}}
+@media (max-width:760px){.trow .lc{display:none}.item.trow span.k-rep{padding:2px;gap:0;font-size:0}.item.trow span.k-rep i{font-size:10px}}
 /* loan check panel, bottom right (Ryan, 2026-12-03) */
 .rcol{position:sticky;top:8px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 16px);min-width:0}
 .rcol{gap:0}.rcol>.file{position:static;max-height:none;overflow-y:auto;min-height:60px}.rcol>#file{flex:0 0 var(--top,60%)}.rcol>.loanp{flex:1 1 0}
@@ -335,7 +336,7 @@ ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg><
 <div class="row"><div>How they fund today</div><div>${funding(r)}</div></div>
 <div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
-<div class="acts actbar">${r.hs?`<a class="k-btn k-sm" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="k-btn k-sm" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button><button class="k-btn k-sm" id="next" ${cur>=D.length-1?"disabled":""}>Next builder →</button></div>
+<div class="acts actbar">${r.hs?`<a class="k-btn k-sm" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="k-btn k-sm" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button><button class="k-btn k-sm k-primary" id="next" ${cur>=D.length-1?"disabled":""}>Next builder →</button></div>
 <p class="hint" style="margin:6px 0 0">Sources: county records (Keenan's sheet), HubSpot, recorded loans. If one is wrong, the builder knows best.</p>`;
 document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()};
 document.getElementById("next").onclick=()=>{if(cur<D.length-1){cur++;showAll=false;showAllL=false;draw();document.getElementById("file").scrollIntoView({behavior:"smooth"})}};
@@ -347,7 +348,7 @@ if(!d&&!q&&(ch===";"||(/[.!?]/.test(ch)&&/\s/.test(t[i+1]||"")&&/[A-Z<]/.test(t[
 function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
 const parts=split(el.innerHTML).map(x=>x.trim().replace(/^./,m=>m.toUpperCase())).filter(Boolean);if(parts.length<3)return;
 el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
-function draw(){list();file();bul();document.querySelectorAll("#file .tcwrap").forEach(w=>{if(w.scrollWidth>w.clientWidth){const s=w.querySelector("svg"),tx=[...(s?s.querySelectorAll("text"):[])].find(x=>/TODAY/.test(x.textContent));w.scrollLeft=tx?Math.max(0,tx.getBBox().x*(s.getBoundingClientRect().width/(s.viewBox.baseVal.width||s.getBoundingClientRect().width))-w.clientWidth/2):w.scrollWidth-w.clientWidth}})}
+function draw(){list();file();bul();Kit.datesIn(document.getElementById("file"));document.querySelectorAll("#file .tcwrap").forEach(w=>{if(w.scrollWidth>w.clientWidth){const s=w.querySelector("svg"),tx=[...(s?s.querySelectorAll("text"):[])].find(x=>/TODAY/.test(x.textContent));w.scrollLeft=tx?Math.max(0,tx.getBBox().x*(s.getBoundingClientRect().width/(s.viewBox.baseVal.width||s.getBoundingClientRect().width))-w.clientWidth/2):w.scrollWidth-w.clientWidth}})}
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;showAll=false;showAllL=false;draw();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"){cur=Math.max(0,cur-1)}else return;draw()});
 draw();

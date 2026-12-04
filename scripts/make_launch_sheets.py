@@ -733,7 +733,7 @@ let on=false;const mv=ev=>{if(!on)return;const r=rc.getBoundingClientRect();set(
 sp.addEventListener("pointerdown",ev=>{on=true;sp.classList.add("drag");sp.setPointerCapture(ev.pointerId);ev.preventDefault()});
 sp.addEventListener("pointermove",mv);sp.addEventListener("pointerup",()=>{on=false;sp.classList.remove("drag")});
 sp.addEventListener("keydown",ev=>{if(ev.key!=="ArrowUp"&&ev.key!=="ArrowDown")return;const cur_=parseFloat(getComputedStyle(rc).getPropertyValue("--top"))/100||.6;set(cur_+(ev.key==="ArrowUp"?-.05:.05));ev.preventDefault();ev.stopPropagation()})})();
-function draw(){open[D[cur].band]=true;bar();list();file();bul();loan();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+function draw(){open[D[cur].band]=true;bar();list();file();bul();loan();Kit.datesIn(document.getElementById("file"));Kit.datesIn(document.getElementById("loan"));const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});

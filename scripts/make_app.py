@@ -102,8 +102,6 @@ body{background:var(--k-bg);margin:0}
 .dhnote{color:var(--k-text-2);font-size:12px;margin:10px 0 0}
 @media(max-width:700px){.dh{position:static;margin-left:auto;order:2}.appbar nav{order:3}.dhpanel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);left:16px;right:16px;width:auto;max-height:calc(100vh - 96px)}.dhchip .dht{max-width:9em;overflow:hidden;text-overflow:ellipsis}}
 @media(max-width:700px){.appbar{gap:0 14px;padding-top:10px}.appbar .run{display:none}.appbar .prod{padding-left:12px}.appbar nav{margin-left:0;width:100%;min-height:44px;overflow-x:auto;scrollbar-width:none}.appbar nav a{flex:1 0 auto;justify-content:center;white-space:nowrap;padding:0 10px}}
-#m-allocation .mh-r .tally{flex-wrap:nowrap}
-@media(max-width:700px){#m-allocation .mh-r .tally+.tally{padding-left:0;border-left:0}}
 """
 
 SHELL_JS = """
@@ -184,6 +182,8 @@ AL_CSS = """
 #m-allocation .mh-r .tally{white-space:nowrap;display:flex;align-items:center;gap:6px}
 #m-allocation .mh-r .tally+.tally{padding-left:14px;border-left:1px solid var(--k-border)}
 #m-allocation #reset{display:none}
+#m-allocation .mh-r .tally{flex-wrap:nowrap}
+@media(max-width:700px){#m-allocation .mh-r{flex-direction:column;align-items:flex-start;margin-left:0;gap:6px}#m-allocation .mh-r .bar{flex-direction:column;align-items:flex-start}#m-allocation .mh-r .tally+.tally{padding-left:0;border-left:0}}
 """
 
 

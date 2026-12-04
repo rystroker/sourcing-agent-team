@@ -88,6 +88,7 @@ const sh=s=>SHORT[s]||s;
 const SRC=r=>/builders\.csv/.test(r.source)?"Keenan's sheet":/candidates/.test(r.source)?"Keenan's sheet, 5+ lots, plat or plan":/call_window/.test(r.source)?"Call window from the filing dates":/allocation/.test(r.source)?"HubSpot and Keenan's new-leads tab":/loan_screened/.test(r.source)?"Elementix loan check":/rough-state/.test(r.source)?"Ben's and Mike's Roughs":/history/.test(r.source)?"HubSpot":/scoreboard/.test(r.source)?"HubSpot, from the Scoreboard":r.source;
 if(!C){document.getElementById("s-find").innerHTML=`<p class="empty">No flow table on record yet. The first one is written on a Friday morning run.</p>`;["s-fun","s-drop","s-week","s-wow"].forEach(i=>document.getElementById(i).hidden=true)}
 else{
+document.querySelectorAll(".k-card").forEach(c=>setTimeout(()=>Kit.datesIn(c),0));
 document.getElementById("sub").textContent=`Week of ${dshort(C.week_of)} · Keenan's sheet to a Deal, whole team`;
 document.getElementById("upd").textContent=`Updated Fridays · this table ${dshort(C.date)}`+(C.previous?` · last ${dshort(C.previous.split("/")[1])}`:"");
 const N=C.narrowest;const pct=(a,b)=>a?Math.round(100*b/a):null;
