@@ -124,22 +124,12 @@ def build(date):
     run = os.path.join(ROOT, "runs", date)
     mods_def = [(m, l, open(os.path.join(run, r), encoding="utf-8").read()) for m, l, r in A.MODULES]
     mods_def += [("radar", "Radar", radar_page()), ("gtm", "GTM Strategist", gtm_page(date))]
-    links, css, mods, js = [], [A.SHELL_CSS, GTM_BTN_CSS], [], []
+    links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, GTM_BTN_CSS], [], []
     logo = None
     for mid, label, s in mods_def:
-        st, sc, ln, body = A.split_page(s)
-        lg = A.LOGO.search(body)
-        if lg and not logo:
-            logo = lg.group(1)
-        body = A.restyle(mid, body)
-        for l in ln:
-            if l not in links:
-                links.append(l)
-        scope = f"#m-{mid}"
-        css.append(f"{scope}{{min-height:60vh}}" + "".join(A.scope_css(x, scope) for x in st))
-        css.append(A.MODULE_CSS.replace("{m}", mid) + {"call-sheets": A.CS_CSS, "allocation": A.AL_CSS}.get(mid, ""))
-        mods.append(f'<section id="m-{mid}" class="module" aria-label="{label}" hidden>{body}</section>')
-        js.append("(function(document){\n" + "\n".join(sc) + f'\n}})(mkDoc("{mid}"));')
+        c, sec, j, lg = A.module(mid, label, s, links)
+        logo = logo or lg
+        css.append(c); mods.append(sec); js.append(j)
     ids = [m[0] for m in mods_def]
     nav = "".join(f'<a href="#{m}" data-m="{m}">{l}</a>' for m, l, _ in mods_def if m != "gtm")
     boot = ('{show(location.hash.slice(1)||"gtm");scrollTo(0,0)}\n'
@@ -151,7 +141,7 @@ def build(date):
             '<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
             '<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div>'
             '<a class="gtmbtn" href="#gtm" data-m="gtm">GTM Strategist</a></header>\n' + "\n".join(mods) +
-            "\n<script>\n" + A.HEALTH_JS.replace("__HEALTH__", A._health(run)) + "\n" +
+            "\n<script>\n" + A.UI.KIT_JS + "\n" + A.HEALTH_JS.replace("__HEALTH__", A._health(run)) + "\n" +
             A.SHELL_JS.replace("__IDS__", json.dumps(ids)).replace("try{localStorage.setItem(\"app-module\",id)}catch(_){}", "") +
             "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(run, "launch", "gtm-app.html")

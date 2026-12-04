@@ -13,6 +13,9 @@ hears keys only while its module is open, so the two pages' ids (#file, #list) a
 """
 import argparse, datetime as _dt, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ui_kit as UI  # noqa: E402  the one component set (Ryan, 2026-12-04); emitted once, unscoped, by this shell
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES = [("allocation", "Allocation", os.path.join("launch", "allocation.html")),
            ("call-sheets", "Call Sheets", os.path.join("call-sheets", "shared.html")),
@@ -66,39 +69,41 @@ def scope_css(css, scope):
 
 
 SHELL_CSS = """
-:root{color-scheme:light;--app-bar:#0073E6;--app-bar-2:#0062C4;--app-on:#ffffff;--app-bg:#F3F4F6}
-body{background:var(--app-bg);margin:0}
-.appbar{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;min-height:56px;background:var(--app-bar);color:var(--app-on);
- padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font:500 14px/1.2 Inter,system-ui,sans-serif}
+body{background:var(--k-bg);margin:0}
+.appbar{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;min-height:56px;background:var(--k-brand);color:#fff;
+ padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font:500 14px/1.2 var(--k-f-body)}
 .appbar .logo{height:22px;width:auto;display:block}
-.appbar .brand{font:700 16px "Space Grotesk",Inter,sans-serif}
-.appbar .prod{font:600 15px "Space Grotesk",Inter,sans-serif;letter-spacing:.01em;padding-left:16px;border-left:1px solid rgba(255,255,255,.4)}
+.appbar .brand{font:700 16px var(--k-f-body)}
+.appbar .prod{font:600 15px var(--k-f-body);letter-spacing:.01em;padding-left:16px;border-left:1px solid rgba(255,255,255,.4)}
 .appbar nav{display:flex;align-self:stretch;gap:4px;margin-left:12px}
-.appbar nav a{display:flex;align-items:center;padding:0 14px;color:rgba(255,255,255,.78);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;border-top:3px solid transparent}
-.appbar nav a:hover{color:#fff;background:var(--app-bar-2)}
-.appbar nav a[aria-current=page]{color:#fff;border-bottom-color:#fff}
-.appbar nav a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.appbar nav a{display:flex;align-items:center;padding:0 14px;color:rgba(255,255,255,.8);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;border-top:3px solid transparent;outline:none;-webkit-tap-highlight-color:transparent;background:none}
+.appbar nav a:hover{color:#fff;background:var(--k-brand-2)}
+.appbar nav a[aria-current=page],.appbar nav a[aria-current=page]:hover,.appbar nav a[aria-current=page]:focus,.appbar nav a[aria-current=page]:active{color:#fff;border-bottom-color:#fff;background:none;box-shadow:none;outline:none}
+.appbar nav a:focus{outline:none}
+.appbar nav a:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:6px}
 .appbar .run{margin-left:auto;font-size:13px;color:rgba(255,255,255,.85);white-space:nowrap}
 .dh{margin-left:auto;position:relative}
-.dhchip{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.dhchip{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 12px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:600 13px var(--k-f-body);cursor:pointer;white-space:nowrap}
 .dhchip:hover{background:rgba(255,255,255,.2)}.dhchip:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.dhi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 13px/1 Inter,sans-serif;background:#fff;color:#0F7B4F}
-.dhchip[data-s=warn] .dhi{color:#B45309}.dhchip[data-s=fail] .dhi{background:#C2410C;color:#fff}
-.dhpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(440px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:#fff;color:#111317;border:1px solid #D0D3DC;border-radius:12px;box-shadow:0 12px 32px rgba(17,19,23,.18);padding:14px 16px;font:400 13.5px/1.45 Inter,system-ui,sans-serif}
-.dhtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dhtop b{font:600 15px "Space Grotesk",Inter,sans-serif}
-.dhx{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#4A5163;width:32px;height:32px;border-radius:6px}.dhx:focus-visible{outline:2px solid #0073E6}
-.dhr{border-top:1px solid #E3E6EC;padding:10px 0}.dhr.dim{opacity:.6}
-.dhh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dhh .dhi{background:#E6F4EC;color:#0F7B4F}
-.dhr[data-s=warn] .dhh .dhi{background:#FEF3C7;color:#B45309}.dhr[data-s=fail] .dhh .dhi{background:#C2410C;color:#fff}
-.dhs{color:#4A5163}.dhm{color:#4A5163;font-size:12.5px;margin:2px 0 0 28px}
+.dhi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 13px/1 var(--k-f-body);background:#fff;color:var(--k-ok)}
+.dhchip[data-s=warn] .dhi{color:var(--k-warn)}.dhchip[data-s=fail] .dhi{background:var(--k-bad);color:#fff}
+.dhpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(440px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:var(--k-surface);color:var(--k-text);border:1px solid var(--k-border);border-radius:12px;box-shadow:0 12px 32px rgba(17,19,23,.18);padding:14px 16px;font:400 13.5px/1.45 var(--k-f-body)}
+.dhtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dhtop b{font:600 15px var(--k-f-body)}
+.dhx{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--k-text-2);width:32px;height:32px;border-radius:6px}.dhx:focus-visible{outline:2px solid var(--k-action)}
+.dhr{border-top:1px solid var(--k-border);padding:10px 0}.dhr.dim{opacity:.6}
+.dhh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dhh .dhi{background:var(--k-ok-soft);color:var(--k-ok)}
+.dhr[data-s=warn] .dhh .dhi{background:var(--k-warn-soft);color:var(--k-warn)}.dhr[data-s=fail] .dhh .dhi{background:var(--k-bad);color:#fff}
+.dhs{color:var(--k-text-2)}.dhm{color:var(--k-text-2);font-size:12.5px;margin:2px 0 0 28px}
 .dhr ul{margin:4px 0 0 28px;padding-left:14px}.dhr li{margin:1px 0}
-.dhfix{margin:6px 0 0 28px;background:#FFF6CC;border-radius:6px;padding:6px 8px}
-.dhstrip{border-top:1px solid #E3E6EC;padding-top:10px;margin-top:2px}.dhsh{font-weight:600;color:#4A5163;font-size:12.5px;margin-bottom:4px}
-.dhstrip table{border-collapse:collapse;font-size:12.5px}.dhstrip td{padding:2px 6px 2px 0}.dhstrip td.dd{color:#4A5163;font-size:11px}
-.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#D0D3DC}.dot[data-s=ok]{background:#0F7B4F}.dot[data-s=warn]{background:#F59E0B}.dot[data-s=fail]{background:#C2410C}
-.dhnote{color:#4A5163;font-size:12px;margin:10px 0 0}
+.dhfix{margin:6px 0 0 28px;background:var(--k-highlight);border-radius:6px;padding:6px 8px}
+.dhstrip{border-top:1px solid var(--k-border);padding-top:10px;margin-top:2px}.dhsh{font-weight:600;color:var(--k-text-2);font-size:12.5px;margin-bottom:4px}
+.dhstrip table{border-collapse:collapse;font-size:12.5px}.dhstrip td{padding:2px 6px 2px 0}.dhstrip td.dd{color:var(--k-text-2);font-size:11px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--k-border)}.dot[data-s=ok]{background:var(--k-ok)}.dot[data-s=warn]{background:var(--k-warn-line)}.dot[data-s=fail]{background:var(--k-bad)}
+.dhnote{color:var(--k-text-2);font-size:12px;margin:10px 0 0}
 @media(max-width:700px){.dh{position:static;margin-left:auto;order:2}.appbar nav{order:3}.dhpanel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);left:16px;right:16px;width:auto;max-height:calc(100vh - 96px)}.dhchip .dht{max-width:9em;overflow:hidden;text-overflow:ellipsis}}
-@media(max-width:700px){.appbar{gap:0 14px;padding-top:10px}.appbar .run{display:none}.appbar .prod{padding-left:12px}.appbar nav{margin-left:0;width:100%;min-height:44px}.appbar nav a{flex:1;justify-content:center}}
+@media(max-width:700px){.appbar{gap:0 14px;padding-top:10px}.appbar .run{display:none}.appbar .prod{padding-left:12px}.appbar nav{margin-left:0;width:100%;min-height:44px;overflow-x:auto;scrollbar-width:none}.appbar nav a{flex:1 0 auto;justify-content:center;white-space:nowrap;padding:0 10px}}
+#m-allocation .mh-r .tally{flex-wrap:nowrap}
+@media(max-width:700px){#m-allocation .mh-r .tally+.tally{padding-left:0;border-left:0}}
 """
 
 SHELL_JS = """
@@ -115,6 +120,7 @@ ids.forEach(k=>{document.getElementById("m-"+k).hidden=k!==id;const a=document.q
 try{localStorage.setItem("app-module",id)}catch(_){}
 dispatchEvent(new Event("resize"));if(typeof HEALTH!=="undefined")HEALTH.render(id)}
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
+document.addEventListener("click",ev=>{const a=ev.target.closest(".appbar nav a");if(a&&ev.detail)requestAnimationFrame(()=>a.blur())});
 """
 
 
@@ -137,9 +143,9 @@ def restyle(mid, body):
             day = re.search(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d{4}-\d{2}-\d{2})", m.group(1))
             hs = re.search(r"<b>(HubSpot as of [^<]*?)\.?</b>\s*", m.group(2))
             help_ = re.sub(r"<b>HubSpot as of [^<]*</b>\s*", "", m.group(2))
-            nice = (_dt.date.fromisoformat(day.group(2)).strftime("%A, %b %-d") if day else "")
+            nice = (_dt.date.fromisoformat(day.group(2)).strftime("%A, ") + UI.date(day.group(2)) if day else "")
             sub = " · ".join(x for x in (nice, (hs.group(1) if hs else "")) if x)
-            head = (f'<header class="mhead"><div class="mh-l"><h1>Rough allocation</h1><p class="mh-sub">{sub}</p></div>'
+            head = (f'<header class="mhead"><div class="mh-l"><h1>Allocation</h1><p class="mh-sub">{sub}</p></div>'
                     f'<div class="mh-r"><div class="bar" id="bar"></div></div>'
                     f'<details class="mh-help"><summary>How it works</summary><p>{help_}</p></details></header>')
             body = body[:m.start()] + head + body[m.end():]
@@ -152,31 +158,31 @@ MODULE_CSS = """
  margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 16px calc(-1*max(16px,env(safe-area-inset-left,0px)));
  padding:16px max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px))}
 #m-{m} .mh-l{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 320px}
-#m-{m} .mh-l h1{font:600 22px/1.2 var(--f-head);letter-spacing:-.01em;color:var(--fg);margin:0}
+#m-{m} .mh-l h1{font:600 22px/1.2 var(--k-f-body);letter-spacing:-.01em;color:var(--k-text);margin:0}
 #m-{m} .mh-l p{margin:0;color:var(--muted);font-size:13.5px}
 #m-{m} .mh-r{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-left:auto}
 #m-{m} .mh-help{flex:1 0 100%;font-size:13.5px;color:var(--muted)}
-#m-{m} .mh-help summary{cursor:pointer;font-weight:600;color:var(--accent);width:max-content;list-style:none}
+#m-{m} .mh-help summary{cursor:pointer;font-weight:600;color:var(--k-action);width:max-content;list-style:none}
 #m-{m} .mh-help summary::-webkit-details-marker{display:none}
 #m-{m} .mh-help summary::before{content:"ⓘ ";font-weight:400}
 #m-{m} .mh-help p{margin:6px 0 0;max-width:110ch}
 """
 
 CS_CSS = """
-#m-call-sheets .mh-r .sw{border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:2px;gap:2px}
-#m-call-sheets .mh-r .swb{color:var(--muted);border:0!important;border-radius:6px;padding:6px 14px;font:600 13px var(--f-body)}
-#m-call-sheets .mh-r .swb[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,19,23,.08)}
+#m-call-sheets .mh-r .sw{border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface-2);padding:2px;gap:2px}
+#m-call-sheets .mh-r .swb{color:var(--k-text-2);border:0!important;border-radius:6px;padding:0 12px;min-height:30px;font:600 13px var(--k-f-body)}
+#m-call-sheets .mh-r .swb span{color:var(--k-text-3)}
+#m-call-sheets .mh-r .swb[aria-pressed="true"]{background:var(--k-surface);color:var(--k-text);box-shadow:0 0 0 1px var(--k-border),0 1px 2px rgba(17,19,23,.06)}
 #m-call-sheets .mh-r .swb:focus-visible,#m-call-sheets .mh-r .rfb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #m-call-sheets .mh-r .fresh{margin:0;width:auto;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
-#m-call-sheets .mh-r .rfb{color:var(--accent);border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 12px}
+#m-call-sheets .mh-r .rfb{color:var(--k-action);border:1px solid var(--k-border-2);background:var(--k-surface);border-radius:var(--k-r-md);min-height:30px;padding:0 10px}
 #m-call-sheets #viewing{order:3}
 """
 
 AL_CSS = """
 #m-allocation .mh-r .bar{border:0;background:none;padding:0;margin:0;gap:8px}
-#m-allocation .mh-r .tally{font:600 13px var(--f-body);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
-#m-allocation .mh-r .tally small{color:var(--muted)}
-#m-allocation .mh-r .btn{font-size:13px;padding:6px 12px}
+#m-allocation .mh-r .tally{white-space:nowrap;display:flex;align-items:center;gap:6px}
+#m-allocation .mh-r .tally+.tally{padding-left:14px;border-left:1px solid var(--k-border)}
 #m-allocation #reset{display:none}
 """
 
@@ -221,24 +227,34 @@ return {render}})();
 """
 
 
+def module(mid, label, s, links):
+    """One module page -> (scoped css, section, script, logo). The kit is taken out (the shell emits it once)."""
+    s, _had = UI.lift(s)
+    st, sc, ln, body = split_page(s)
+    lg = LOGO.search(body)
+    body = restyle(mid, body)
+    for l in ln:
+        if l not in links and "fonts.googleapis" not in l:
+            links.append(l)
+    scope = f"#m-{mid}"
+    css = (f"{scope}{{min-height:60vh}}" + "".join(scope_css(x, scope) for x in st)
+           + MODULE_CSS.replace("{m}", mid) + {"call-sheets": CS_CSS, "allocation": AL_CSS}.get(mid, ""))
+    sec = f'<section id="m-{mid}" class="module" aria-label="{label}" hidden>{body}</section>'
+    return css, sec, "(function(document){\n" + "\n".join(sc) + f'\n}})(mkDoc("{mid}"));', (lg.group(1) if lg else None)
+
+
+def kit_css():
+    return UI.TOKENS_CSS + UI.COMPONENT_CSS
+
+
 def build(date):
     run = os.path.join(ROOT, "runs", date)
-    links, css, mods, js = [], [SHELL_CSS], [], []
+    links, css, mods, js = [UI.FONTS], [kit_css(), SHELL_CSS], [], []
     for mid, label, rel in MODULES:
-        s = open(os.path.join(run, rel), encoding="utf-8").read()
-        st, sc, ln, body = split_page(s)
-        lg = LOGO.search(body)
+        c, sec, j, lg = module(mid, label, open(os.path.join(run, rel), encoding="utf-8").read(), links)
         if lg and not globals().get("_LOGO"):
-            globals()["_LOGO"] = lg.group(1)
-        body = restyle(mid, body)
-        for l in ln:
-            if l not in links:
-                links.append(l)
-        scope = f"#m-{mid}"
-        css.append(f"{scope}{{min-height:60vh}}" + "".join(scope_css(x, scope) for x in st))
-        css.append(MODULE_CSS.replace("{m}", mid) + {"call-sheets": CS_CSS, "allocation": AL_CSS}.get(mid, ""))
-        mods.append(f'<section id="m-{mid}" class="module" aria-label="{label}" hidden>{body}</section>')
-        js.append("(function(document){\n" + "\n".join(sc) + f'\n}})(mkDoc("{mid}"));')
+            globals()["_LOGO"] = lg
+        css.append(c); mods.append(sec); js.append(j)
     ids = [m[0] for m in MODULES]
     nav = "".join(f'<a href="#{m}" data-m="{m}">{l}</a>' for m, l, _ in MODULES)
     boot = ('{let h=location.hash.slice(1),s="";try{s=localStorage.getItem("app-module")||""}catch(_){}'
@@ -249,7 +265,7 @@ def build(date):
             f'<span class="prod">Sourcing</span><nav aria-label="Modules">{nav}</nav>'
             f'<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
             f'<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div></header>\n' + "\n".join(mods) +
-            "\n<script>\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
+            "\n<script>\n" + UI.KIT_JS + "\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
     out = os.path.join(run, "launch", "app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out

@@ -28,7 +28,9 @@ PORTAL = "20687613"
 ALIAS = {"Mike": ["Michael Lipman", "Michael"]}  # HubSpot names Mike as Michael Lipman
 LOOP = "6 attempts in 15 business days, at least 3 logged calls, 2 to 3 business days apart"
 s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
-HEAD = s[:s.index('<div class="top">')]
+# The page head (styles, the kit) is today's board template, not the 30 Nov file: one component set across the app
+# (scripts/ui_kit.py; Ryan, 2026-12-04). The 30 Nov board above still supplies the cards.
+HEAD = M.DRAFT[:M.DRAFT.index('<div class="top">')]
 SHEET_BODY = open(os.path.join(ROOT, "scripts", "callsheet_body.html"), encoding="utf-8").read()
 i = s.find("const D=") + 8
 D, _ = json.JSONDecoder().raw_decode(s[i:])
@@ -272,7 +274,7 @@ def project_fields(b, r):
     _lots, _hp, _hs = n_(lots), n_(r.get("homes_permitted")), n_(r.get("homes_sold"))
     def _md(s):
         try:
-            return _dt.date.fromisoformat(str(s).strip()).strftime("%b '%y")
+            return M.UI.date(str(s).strip()[:7])   # one date formatter (scripts/ui_kit.py)
         except ValueError:
             return "no date"
     if x["stage"] == "Building homes":
