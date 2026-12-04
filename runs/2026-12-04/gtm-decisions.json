@@ -1,0 +1,82 @@
+[
+ {
+  "id": "D1",
+  "list": "ryan",
+  "n": "1",
+  "item": "7 open Rough slots (Ben 4, Mike 3). 6 builders are in their call window but not in a Rough.",
+  "call": "Fill from SSC, Level Up, Olympia & Wright, Newmark, Better Path. Hold Sangster (loan unclear).",
+  "as_of": "HubSpot Dec 4; Keenan's sheet Dec 1",
+  "source": "Morning run Dec 4 (dashboard.md)",
+  "since": ""
+ },
+ {
+  "id": "D2",
+  "list": "ryan",
+  "n": "2",
+  "item": "NovaCasa_BellaBrooke_RDU (Ben, the month's only Project) is on HOLD with no reason.",
+  "call": "Ask Gavin why, this week.",
+  "as_of": "HubSpot Dec 4, 3 pm",
+  "source": "HubSpot deal 68837055927",
+  "since": ""
+ },
+ {
+  "id": "H1",
+  "list": "hubspot",
+  "n": "1",
+  "item": "Make a reason required before a deal can move to HOLD.",
+  "call": "To do",
+  "since": "Dec 4",
+  "as_of": "\u2013",
+  "source": "Ryan, Dec 4"
+ },
+ {
+  "id": "H2",
+  "list": "hubspot",
+  "n": "2",
+  "item": "Set owner to blank on the 1,298 companies on the list (runs/2026-12-01/owner-to-blank-master.xlsx).",
+  "call": "To do",
+  "since": "Dec 1",
+  "as_of": "Dec 1 list",
+  "source": "Ryan, Dec 1"
+ },
+ {
+  "id": "H3",
+  "list": "hubspot",
+  "n": "3",
+  "item": "Weaver Homes: merge the two records, 56012774916 and 61859839855.",
+  "call": "To do",
+  "since": "Dec 2",
+  "as_of": "HubSpot Dec 4",
+  "source": "HubSpot companies"
+ },
+ {
+  "id": "H4",
+  "list": "hubspot",
+  "n": "4",
+  "item": "Create company properties: callback date, call outcome, cadence arm.",
+  "call": "To do",
+  "since": "Dec 2 or earlier",
+  "as_of": "HubSpot Dec 4",
+  "source": "Scoreboard pull Dec 4"
+ },
+ {
+  "id": "H5",
+  "list": "hubspot",
+  "n": "5",
+  "item": "Fix the company name typo: \"Massengill Deisgn and Build\" to \"Design\".",
+  "call": "To do",
+  "since": "Dec 4",
+  "as_of": "HubSpot Dec 4",
+  "source": "HubSpot company 30631757861"
+ },
+ {
+  "id": "H6",
+  "list": "hubspot",
+  "n": "\u2013",
+  "item": "JR Homes: lifecycle stage Engaged.",
+  "call": "Done",
+  "since": "Dec 2",
+  "as_of": "HubSpot Dec 4",
+  "source": "HubSpot company 31650454351"
+ }
+]

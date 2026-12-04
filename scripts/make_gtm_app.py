@@ -11,9 +11,10 @@ Adds two modules built here:
   radar  the Builder Stage Radar (dashboards/gtm-strategist/radar/: its page, scripts and the three data files frozen at
          24 Nov 2026), run through a small stand-in for the dashboard runtime (dash.data / calc / draw, d3 format/group/
          min/max), so the Radar's own code is unchanged;
-  gtm    Ryan's decisions and the HubSpot Implementation list (runs/<date>/gtm-decisions.json if present, else
-         dashboards/gtm-strategist/v1.1/decisions.json).
-Writes runs/<date>/launch/gtm-app.html. Published only to Ryan's private artifact; never to the shared app's link.
+  gtm    Ryan's decisions and the HubSpot Implementation list (the newest runs/<d>/gtm-decisions.json on or before
+         the date, written by the Strategist each morning; the page says when it is not today's).
+Writes runs/<date>/launch/gtm-app.html. make_app.py calls build() every time it writes app.html, so the two
+always come from the same run (Ryan, 2026-12-04: "both dashboards should always be in lock step"). Published only to Ryan's private artifact; never to the shared app's link.
 make_app.py is imported, not changed. Stdlib only.
 """
 import argparse, html, json, os, re, sys
@@ -78,8 +79,10 @@ td.k{font-weight:600}td.d{white-space:nowrap;color:var(--muted);font-size:12.5px
 
 
 def gtm_page(date):
-    p = os.path.join(ROOT, "runs", date, "gtm-decisions.json")
-    src = p if os.path.exists(p) else DECISIONS_DEFAULT
+    import glob
+    found = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "gtm-decisions.json")) if x.split(os.sep)[-2] <= date)
+    src = found[-1] if found else DECISIONS_DEFAULT
+    as_of = src.split(os.sep)[-2] if found else "2026-12-04"
     rows = json.load(open(src, encoding="utf-8"))
     e = lambda v: html.escape(str(v if v is not None else ""))
 
@@ -102,7 +105,7 @@ def gtm_page(date):
     hub = table("hubspot", [("n", "#"), ("item", "Change"), ("call", "Status"), ("since", "Since"), ("as_of", "Checked in HubSpot"), ("source", "Source")])
     rel = os.path.relpath(src, ROOT)
     return (f"<style>{GTM_CSS}</style>\n"
-            f'<header class="mhead"><div class="mh-l"><h1>GTM Strategist</h1><p>Only Ryan has this link. Lists as of {e(date)} ({e(rel)}).</p></div></header>\n'
+            f'<header class="mhead"><div class="mh-l"><h1>GTM Strategist</h1><p>Only Ryan has this link. Lists as of {e(as_of)}{"" if as_of == date else " (not refreshed today)"} ({e(rel)}).</p></div></header>\n'
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>')

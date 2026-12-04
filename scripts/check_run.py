@@ -363,6 +363,23 @@ def check_data_health(run, root):
     return [f"{v.get('label', k)} refresh failed: {v.get('headline', '')}" for k, v in (h.get("sources") or {}).items()
             if v.get("kind") == "refresh" and v.get("status") == "fail"]
 
+
+def check_gtm_lockstep(run, root):
+    """Ryan, 2026-12-04: "both dashboards should always be in lock step". Whenever the shared app is built, Ryan's
+    private copy (scripts/make_gtm_app.py) is built from the same run, no older than it, with today's GTM lists."""
+    app = os.path.join(run, "launch", "app.html")
+    if not os.path.exists(app):
+        return []
+    gtm = os.path.join(run, "launch", "gtm-app.html")
+    out = []
+    if not os.path.exists(gtm):
+        out.append("gtm-app.html not built: Ryan's private app is out of step (make_app.py builds both)")
+    elif os.path.getmtime(gtm) < os.path.getmtime(app):
+        out.append("gtm-app.html is older than app.html: rebuild with make_app.py and publish both")
+    if not os.path.exists(os.path.join(run, "gtm-decisions.json")):
+        out.append("gtm-decisions.json not written: Ryan's GTM lists show an earlier day")
+    return out
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -372,7 +389,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("facts", "One home per fact: Rough, arms, sheets", check_facts),
           ("hubspot", "HubSpot fresh: history and board pulled today", check_hubspot_fresh),
           ("elementix", "Elementix: every Priority project loan-screened", check_elementix_fresh),
-          ("health", "Data health: our refreshes ran", check_data_health)]
+          ("health", "Data health: our refreshes ran", check_data_health),
+          ("gtm", "Ryan's private app in lock step", check_gtm_lockstep)]
 
 
 def run_checks(run, root, only=None):
@@ -423,7 +441,11 @@ def self_test():
     _board(_dk)
     _hp = os.path.join(tmp, "data-health.json")
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "ok"}}}, open(_hp, "w"))
+    for _f in ("app.html", "gtm-app.html"):   # both apps built from this run (lock step), base case
+        open(os.path.join(tmp, "launch", _f), "w").write("<title>t</title>")
+    json.dump([], open(os.path.join(tmp, "gtm-decisions.json"), "w"))
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    os.remove(os.path.join(tmp, "launch", "gtm-app.html"))   # plant: the shared app rebuilt without Ryan's copy
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "fail", "headline": "Last pulled 30 hours ago"}}}, open(_hp, "w"))   # stale pull
     _board("X-00000|Planted builder")
     # plant

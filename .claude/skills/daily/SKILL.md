@@ -84,7 +84,16 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    Scoreboard and Flow under one top bar.
    Publish it to the board's URL (https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz), omitting `capabilities` so the
    stored set (db for picks, user, HubSpot search_crm_objects for live call dates) carries forward. The two pages stay
-   the one home for their own logic; never edit app.html by hand. The old call sheet links (https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi and
+   the one home for their own logic; never edit app.html by hand.
+   **Ryan's private copy, in lock step (Ryan, 2026-12-04: "this should be refreshed on the same schedule as the A1
+   Sourcing Dashboard. both dashboards should always be in lock step").** `make_app.py` also writes
+   `runs/<today>/launch/gtm-app.html` (scripts/make_gtm_app.py: the same four tabs plus Radar and GTM Strategist). Before
+   it, the Strategist writes `runs/<today>/gtm-decisions.json` (shape: `dashboards/gtm-strategist/v1.1/decisions.json`):
+   Ryan's decisions, only items with a Strategist recommendation, each with data date and source; and the HubSpot
+   Implementation list for Ron with status To do / Done / Blocked, each item checked read-only in HubSpot first (already
+   true = Done or off; Done items drop the following Friday). Every time app.html is published to the board's URL,
+   publish gtm-app.html to https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S in the same response (omit `capabilities`),
+   and never one without the other. It is private to Ryan: never share it or send its link to a rep. The old call sheet links (https://claude.ai/artifact/SEa7re7z2LZ8VCiSpHQsHi and
    Ben's https://claude.ai/artifact/4Rvzwa6wTPMvf29goBZKDb) are pointer pages to the app's #call-sheets since 2026-12-03
    (Ryan: "yes, point the old link to the app"): never publish a call sheet to them again.
 1a3. **Fridays: the flow table (PLAN.md section 4; Ryan, 2026-12-03: "yes, build it for tomorrow").** After the Scoreboard

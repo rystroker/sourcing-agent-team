@@ -260,6 +260,11 @@ def main():
     ap.add_argument("--date", required=True)
     a = ap.parse_args()
     print(build(a.date))
+    # Ryan's private copy is built from the same run every time, never one without the other (Ryan, 2026-12-04:
+    # "this should be refreshed on the same schedule ... both dashboards should always be in lock step").
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import make_gtm_app
+    print(make_gtm_app.build(a.date))
     return 0
 
 

@@ -6,7 +6,7 @@ Allocation, Call Sheets, Scoreboard, Flow (the same module pages as the shared a
 `radar/`, data frozen 24 Nov 2026) and the yellow GTM Strategist button at the far right (his decisions and the HubSpot
 Implementation list). Built by `scripts/make_gtm_app.py --date <d>` to `runs/<d>/launch/gtm-app.html`; it imports
 make_app.py and never changes the shared app. Republish: Artifact publish of that file to the URL above.
-Not yet in the morning run: the Agent Architecture thread owns /daily; until a step is added, it is rebuilt by hand.
+In lock step with the shared app (Ryan, 2026-12-04): make_app.py builds both; /daily step 1a publishes both; check_run.py "Ryan's private app in lock step" fails a run that does not. The Strategist writes runs/<d>/gtm-decisions.json each morning.
 The Dashboard artifact below (4DS3Ynxqw8nUVD2kENpnak) is the previous home, kept until Ryan says otherwise.
 
 Page: https://claude.ai/artifact/4DS3Ynxqw8nUVD2kENpnak (a Dashboard artifact, edited through its store with ArtifactData).
