@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file]
-# footer: Showing 98 of 98 total results [merged 2026-12-03: rows to 2026-12-01 carried from 2026-12-02 file, rows from 2026-12-02 re-pulled]
+# footer: Showing 109 of 109 total results [merged 2026-12-04: rows to 2026-12-02 carried from 2026-12-03 file, rows from 2026-12-03 re-pulled]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121404466704	2026-11-18	Unassigned
 Unassigned	121941920342	2026-11-23	Unassigned
@@ -99,3 +99,14 @@ NEW HOME INC LLC	122446778504	2026-12-02	19238114686
 JR Homes of Alabama LLC	122495187456	2026-12-02	31650454351
 Bridgetower	122490936221	2026-12-02	45228462596
 ARK Homes	122492829224	2026-12-02	60369826838
+Unassigned	122675217064	2026-12-03	Unassigned
+i Fund Cities	122649243925	2026-12-03	27098610571
+i Fund Cities	122653164715	2026-12-03	27098610571
+Rocklyn Homes	122645996348	2026-12-03	29281366343
+Precision Custom Homes	122672155707	2026-12-03	31197305698
+Concept Eight	122670444428	2026-12-03	39089794103
+Concept Eight	122672724298	2026-12-03	39089794103
+Bridgetower	122646015875	2026-12-03	45228462596
+Center Street Lending	122648582180	2026-12-03	56468489890
+ARK Homes	122643985930	2026-12-03	60369826838
+ARK Homes	122645647667	2026-12-03	60369826838

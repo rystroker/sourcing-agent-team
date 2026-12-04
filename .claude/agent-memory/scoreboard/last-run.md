@@ -10,3 +10,5 @@ WSTART = 2026-10-05 (this week's Monday 2026-11-30 minus 8 weeks) until Monday 2
 
 **Why:** the delta against the previous day needs a real earlier file; never overwrite it.
 **How to apply:** use [[scoreboard-queries-that-worked]]; keep only dates here, never data.
+
+Update: last run **2026-12-04** (Friday, unattended; previous 2026-12-03). WSTART still 2026-10-05.
