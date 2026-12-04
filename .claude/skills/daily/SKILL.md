@@ -68,6 +68,11 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
 1a5. **The sourcing app (Ryan, 2026-12-03: "Combine the Call Sheet and the Rough Allocation under one artifact as if this
    was a SAAS application").** After the board (`make_launch_sheets.py --date <today>`) and the call sheets
    (`make_callsheets_from_picks.py --out runs/<today>/call-sheets`) are rebuilt and the checks pass:
+   First the goal-comparable engagement rate (Ryan, 2026-12-04: "yes, add the goal-comparable engagement rate"), after
+   the Scoreboard has pulled its engagement files: `python3 -I scripts/engagement_rate.py --plan --date <today>` prints 4
+   queries; run each with `query_crm_data` (LOW) and save its Dataset TSV under the printed `# query:` line with the tool's
+   "Showing N of N" as `# footer:` to `runs/<today>/raw/engagement-rate/<name>.tsv`; then `--build` writes
+   `runs/<today>/engagement-rate.json` (it exits 1 and the tab shows the last good day if a pull is missing). Then
    `python3 -I scripts/scoreboard_page.py --date <today>` and `python3 -I scripts/flow_page.py --date <today>` (the
    Scoreboard and Flow tabs, Ryan 2026-12-04: "two separate tabs"; Flow shows the newest Friday table), then
    `python3 -I scripts/make_app.py --date <today>` writes `runs/<today>/launch/app.html`: Allocation, Call Sheets,

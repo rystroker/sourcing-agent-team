@@ -1440,3 +1440,7 @@ Built: one brand nav (logo, Sourcing, module tabs, data date), one header per mo
 ## 2026-12-04 — Scoreboard and Flow tabs
 Ryan: "I think we were running a "friday flow" - where is that?" (it ran in the 12-04 morning run, in files only). "Would a Friday Flow tab replace the need for a scoreboard tab?" (no: different jobs). "two separate tabs; show me the plan and outline for each of them" — plan approved; visibility: "Everyone, both reps".
 Built: scripts/scoreboard_page.py and scripts/flow_page.py, wrapped by make_app.py; UX Lead gate applied (plain flags, no partial-month deltas, pull-through labelled as entries not the same deals, lenders can appear in cadence until tagged). Found: rough-loop-touches.csv missed JR Homes' 12-02 connected call (JR, Ben Stout, TruForge have no HubSpot company id in the Rough); the tab counts Rough touches from the HubSpot history pull as well.
+
+## 2026-12-04 — Goal-comparable engagement rate
+Ryan: "yes, add the goal-comparable engagement rate"
+Built: scripts/engagement_rate.py (engaged ÷ attempted Homebuilder companies since 2025-05-01, the method behind the 33% / 40% goals and the 23% baseline; self-test reproduces 11-27: Ben 25.2%, Michael 16.4%), seeded from the 11-27 raw pulls plus 4 small daily HubSpot queries. 2026-12-04: Ben 24.9% (100 of 402), Michael 16.3% (61 of 374), together 20.7%. On the Scoreboard tab with goal lines and a by-quarter table.

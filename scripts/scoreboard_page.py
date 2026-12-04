@@ -106,6 +106,12 @@ def build(date):
             "rough": {"slots": len(entered), "cap": 15,
                       "touched": sum(1 for b in entered if hs.get(b) or b in loop_touched), "day1": len(called & set(entered)),
                       "late": late, "engaged": engaged}}
+    # goal-comparable engagement rate (scripts/engagement_rate.py; Ryan, 2026-12-04)
+    import glob as _g
+    ers = sorted(p_ for p_ in _g.glob(os.path.join(ROOT, "runs", "*", "engagement-rate.json")) if p_.split(os.sep)[-2] <= date)
+    er = jl(ers[-1]) if ers else None
+    out["eng_rate"] = None if not er else {"date": er["date"], "since": er["since"], "goals": er["goals_pct"], "baseline": er["baseline"],
+                                           "team": er["team"], "reps": {t: {k: v for k, v in r.items()} for t, r in er["reps"].items()}}
     out["time_split_window"] = ts.get("window")
     out["time_split_target"] = ts.get("target")
     return out
@@ -156,6 +162,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rate .t .g1,.rate .t .g2{position:absolute;top:-3px;bottom:-3px;width:2px}
 .rate .t .g1{background:var(--warm)}.rate .t .g2{background:var(--ok)}
 .rate .x{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.erow{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 4.5em;gap:12px;align-items:center;padding:6px 0}
+.erow .en small{display:block;color:var(--muted);font-size:12px}
+.erow .et{position:relative;height:22px;background:var(--bg);border-radius:4px}
+.erow .et i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px}
+.erow .et .g1,.erow .et .g2{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:1px}
+.erow .et .g1{background:var(--warm)}.erow .et .g2{background:var(--ok)}
+.erow .ev{font:600 20px var(--f-head);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.erow{grid-template-columns:minmax(0,1fr) 4em}.erow .et{grid-column:1/-1}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .repgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
@@ -223,8 +237,16 @@ document.getElementById("s-out").innerHTML=`<h2>The score: projects to capital</
 <div class="bars" role="img" aria-label="Capital Review by month">${months.map((m,i)=>`<div class="b${i===months.length-1?" cur":""}"><span>${H.capital_review_by_month[m]??""}</span><i style="height:${100*(H.capital_review_by_month[m]||0)/mx}%"></i></div>`).join("")}</div>
 <div class="blab">${months.map(m=>`<span>${mon(m)}</span>`).join("")}</div></div>
 <div><div style="font-weight:600;font-size:13px;color:var(--muted)">This month's deals</div>${deals.length?deals.map(d=>`<div class="deal"><b>${e(d.deal)}</b><span>${e(d.owner)}</span><span>entered ${e(dshort(d.entered))}</span><span class="chip${/HOLD/i.test(d.stage)?" hold":""}">now ${e(d.stage)}</span></div>`).join(""):`<p class="empty">None this month.</p>`}</div></div>`}
-function engagement(){const rows=shown().map(r=>{const R=D.reps[r];return `<div style="margin-bottom:8px"><b>${e(R.name)}</b>${R.engagement.map(x=>`<div class="rate"><span>${e(mon(x.month))}</span><div class="t" title="${x.engaged??"?"} of ${x.emailed??"?"}"><i style="width:${Math.min(100,x.pct||0)}%"></i></div><span class="x">${x.pct==null?NR:x.pct+"%"} · ${x.engaged??"?"} of ${x.emailed??"?"}</span></div>`).join("")}</div>`}).join("");
-document.getElementById("s-eng").innerHTML=`<h2>Engagement rate</h2><p class="note">Each month: builders whose first-ever reply or meeting came that month ÷ builders the rep emailed that month. A monthly reading; the 33% expectation and 40% gold standard are measured on every builder a rep has ever attempted, so they are not drawn here.</p>${rows}`}
+function engagement(){const R=D.eng_rate,el=document.getElementById("s-eng");
+if(!R){el.innerHTML=`<h2>Engagement rate</h2><p class="empty">${NR}: the daily engagement pull did not run.</p>`;return}
+const G=R.goals,B=R.baseline;const bar=(pct,lab,sub)=>`<div class="erow"><div class="en"><b>${e(lab)}</b><small>${e(sub)}</small></div><div class="et" role="img" aria-label="${e(lab)} ${pct}% against ${G.expectation}% and ${G.gold}%"><i style="width:${Math.min(100,(pct||0)/50*100)}%"></i><span class="g1" style="left:${G.expectation/50*100}%"></span><span class="g2" style="left:${G.gold/50*100}%"></span></div><div class="ev">${pct==null?NR:pct+"%"}</div></div>`;
+const reps=shown().map(r=>{const x=R.reps[r];return bar(x.pct,x.name,`${x.engaged} of ${x.attempted} builders · was ${B[r]}% on ${dshort(B.date)}`)}).join("")+(rep==="team"?bar(R.team.pct,"Ben + Mike",`${R.team.engaged} of ${R.team.attempted}`):"");
+const qs=[...new Set(shown().flatMap(r=>R.reps[r].by_quarter_of_first_touch.map(q=>q.quarter)))].sort();
+const cell=(r,q)=>{const y=R.reps[r].by_quarter_of_first_touch.find(z=>z.quarter===q);return y?`${y.pct==null?"":y.pct+"%"} <small>(${y.engaged}/${y.attempted})</small>`:"—"};
+el.innerHTML=`<h2>Engagement rate vs goal</h2><p class="note">Builders who replied or met ÷ builders the rep has attempted since ${dshort(R.since)} ${R.since.slice(0,4)}. Expectation ${G.expectation}%, gold standard ${G.gold}%. Measured the same way as the goals were set; builders someone else engaged first are left out.</p>
+<div class="ebars">${reps}</div><div class="legend"><span><i style="background:var(--accent)"></i>engagement rate</span><span><i style="background:var(--warm)"></i>${G.expectation}% expectation</span><span><i style="background:var(--ok)"></i>${G.gold}% gold standard</span></div>
+<h3 style="font:600 14px var(--f-head);margin:16px 0 4px">By when the builder was first attempted</h3><p class="note">Recent quarters are still young: builders often reply months after the first touch.</p>
+<div class="tw"><table><thead><tr><th>First attempted</th>${shown().map(r=>`<th class="n">${e(R.reps[r].name)}</th>`).join("")}</tr></thead><tbody>${qs.map(q=>`<tr><td>${e(q)}</td>${shown().map(r=>`<td class="n">${cell(r,q)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
 function rough(){const cards=shown().map(r=>{const R=D.reps[r],X=R.rough;return `<div class="repcard"><h3>${e(R.name)}</h3>
 <div class="stat"><div><b>${X.slots}</b><span>of ${X.cap} slots</span></div><div><b>${X.touched}</b><span>touched</span></div><div><b>${X.day1}</b><span>Day-1 call logged</span></div><div><b>${X.late.length}</b><span>2+ days late</span></div><div><b>${X.engaged.length}</b><span>engaged this week</span></div></div>
 ${X.late.length?`<ul class="late">${X.late.map(l=>`<li><b>${e(l.builder)}</b> · ${l.days} business days late · next: ${e(iso(l.next))}</li>`).join("")}</ul>`:`<p class="empty">No builder 2 or more business days late.</p>`}
