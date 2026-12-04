@@ -1,0 +1,9 @@
+kind,key,choice,p_choice,jev_confidence,gated,mode,act,threshold,cached,dry_run,model,input_tokens,agent,evidence
+hubspot_match,P-37183-30015|Concept 8 Llc|29863267955,no_match,0.53,0.3,escalate,live,False,0.8,True,False,jev-1.14.0,549,builder-prioritization,Jev jev-1.14.0: no_match at p=0.53 (threshold 0.8)
+hubspot_match,NL-D991C7A8|Deep Roots Group|39089917510,no_match,0.97,0.96,auto,live,True,0.8,False,False,jev-1.14.0,539,builder-prioritization,Jev jev-1.14.0: no_match at p=0.97 (threshold 0.8)
+hubspot_match,S-37097-00097|Windstone Crossing Inc|28698614529,unsure,0.42,0.13,escalate,live,False,0.8,True,False,jev-1.14.0,535,builder-prioritization,Jev jev-1.14.0: unsure at p=0.42 (threshold 0.8)
+hubspot_match,S-37183-05082|Upright Builders|44080099642,no_match,0.66,0.49,escalate,live,False,0.8,True,False,jev-1.14.0,534,builder-prioritization,Jev jev-1.14.0: no_match at p=0.66 (threshold 0.8)
+hubspot_match,S-37069-00084|BRANDYWINE HOMES INC|20360460341,match,0.56,0.34,escalate,live,False,0.8,True,False,jev-1.14.0,539,builder-prioritization,Jev jev-1.14.0: match at p=0.56 (threshold 0.8)
+hubspot_match,S-48339-00089|CW Audubon Two LLC|20360332371,no_match,0.69,0.53,escalate,live,False,0.8,True,False,jev-1.14.0,534,builder-prioritization,Jev jev-1.14.0: no_match at p=0.69 (threshold 0.8)
+hubspot_match,S-48201-00343|Lob West Inc|22273676353,unsure,0.58,0.37,escalate,live,False,0.8,True,False,jev-1.14.0,524,builder-prioritization,Jev jev-1.14.0: unsure at p=0.58 (threshold 0.8)
+hubspot_match,S-37179-00034|Victory Builders of America|26963481626,no_match,0.72,0.58,escalate,live,False,0.8,True,False,jev-1.14.0,551,builder-prioritization,Jev jev-1.14.0: no_match at p=0.72 (threshold 0.8)

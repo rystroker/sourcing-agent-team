@@ -1,0 +1,6 @@
+# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' ORDER BY hs_timestamp DESC LIMIT 3
+# footer: Showing 3 of 1336 total results. [re-pulled 2026-12-03]
+Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
+NEW HOME INC LLC	122446465864	2026-12-02	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
+JR Homes of Alabama LLC	122450614022	2026-12-02	Outbound (OUTBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7
+NEW HOME INC LLC	122446242652	2026-12-02	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
