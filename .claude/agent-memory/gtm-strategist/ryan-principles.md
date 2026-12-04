@@ -1485,3 +1485,6 @@ Said: "The GTM Strategist dashboard needs to have access to all of the Avenue On
 Prompted by: the thread's options (A links to the app's tabs; B copy the tabs into the page).
 Became: the page opens with the Sourcing app's blue bar (logo, "Sourcing", tabs): "GTM Strategist" current, then Allocation, Call Sheets, Scoreboard, Flow, each opening that tab of the app. The page stays private to Ryan; the app stays shared with the org.
 Ryan (same day): "put the GTM Strategist tab to the far right so both Dashboard look the same at the top. Give the GTM Button a light yellow button box". Done: the nav now matches the app's four tabs; "GTM Strategist" is a light-yellow (#FFF6CC) button at the bar's right edge.
+## 2026-12-04 — Static export
+Ryan: "this needs to run as a static dashboard, not connected to outside links. all values need to be "pasted" and not dynamic for this export"
+Built: scripts/make_static.py writes runs/<date>/launch/sourcing-static-<date>.html from app.html (the live app is unchanged): no fonts or links (HubSpot buttons and "Open in ..." labels removed, other links plain text), shared picks pasted from picks-snapshot.json, clock frozen at export time, no browser storage or connector, pick / clear / Mark called / refresh hidden, a banner stating the export time. Verified with zero outside requests.
