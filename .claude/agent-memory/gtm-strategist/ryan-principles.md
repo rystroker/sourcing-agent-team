@@ -1452,3 +1452,4 @@ Built: scripts/data_health.py, rules/data_health.json, the chip and panel in mak
 ## 2026-12-04 — Note to Keenan on plats
 Ryan: "yes, draft it" then "before this is drafted, did you see Keenan's most recent update to the file including the new tab?"
 Checked: the sheet's last edit is still Dec 2 (the "just new project leads" tab, pulled daily). Its newest plat is Aug 24 (Cabarrus), so the plat gap stands; its Dec 15 dates are scheduled (Concord council agenda) and "Land purchase 2/26" is explained in signal_date_basis, so those questions came out of the draft. Gmail draft r-1239754261018549811 to Keenan (unsent). The meter now counts new-lead plats and no longer flags scheduled lead dates.
+Ryan (same day): "yes, and give him context" — the draft now explains the app, why plat dates drive the call window (window opens ~30 days after a plat, closes ~120), the numbers, and that the Dec 15 and Pinnacle dates need nothing. Still unsent; Ryan sends.
