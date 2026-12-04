@@ -1474,3 +1474,8 @@ Became: no stricter loan check for Building projects is specced or handed to Kee
 Said: "each week, on Friday at 3pm, Ron will check the most recent implementation rules and make those adjustments - so each rule needs a status on it." Then "Why does #5 need to be confirmed?"
 Prompted by: the dashboard thread's draft HubSpot Implementation list (item 5: confirm JR Homes reads Engaged).
 Became: every item on the HubSpot Implementation list carries a status; Ron reviews the latest list Fridays 3 pm ET and makes the changes. Checked in HubSpot 2026-12-04: JR Homes of Alabama LLC (31650454351) is already lifecycle Engaged (entered 2026-12-02, owner Ben), so item 5 needed no confirming: it was carried on Ron's list without a check. Lesson: before an item goes on Ron's list, check HubSpot read-only; if it is already true, it is not an item.
+
+## 2026-12-04 · Content approved: two lists at the top of the GTM Strategist Dashboard
+Said: "yes, approve both lists"
+Prompted by: the dashboard thread's two lists. Ryan's decisions: (1) fill the 7 open Rough slots (Ben 4, Mike 3) from SSC, Level Up, Olympia & Wright, Newmark, Better Path, holding Sangster (loan unclear); (2) ask Gavin why NovaCasa_BellaBrooke is on HOLD. HubSpot Implementation (Ron, Fridays 3 pm; status, since, checked): HOLD needs a reason; owner-to-blank 1,298; merge Weaver's two records; create callback date, call outcome and cadence arm properties; fix "Massengill Deisgn and Build"; JR Homes lifecycle Done.
+Became: the first change to the page: the two lists go at the top; the Radar copy stays below, unchanged. Each item shows its data date and source.
