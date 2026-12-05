@@ -1526,3 +1526,7 @@ Became: blue only on the top bar, links and buttons; charts in grey; green, ambe
 Said: "Keep"
 Prompted by: decision 2 of 2 on the component-set rebuild (recommended: keep the four shared tabs, reps open on Call Sheets; option: separate homes for reps and the manager).
 Became: one app, four tabs for everyone (Allocation stays visible for picking together); a first visit with no #tab and no remembered tab opens Call Sheets, which already opens on the viewer's own list. Ryan's private app is unchanged (opens on GTM Strategist). Revisit separate homes only if watching Ben and Mike shows the other tabs get in their way.
+
+## 2026-12-05 · The component-set rebuild ships
+Said: "Yes, ship it"
+Became: HubSpot history pulled first (3 new rows, Triple A Homes, Dec 4); runs/2026-12-04 rebuilt; branch ui-kit-2026-12-04 merged to main; the shared app (v66) and Ryan's private app (v4) published in the same response, capabilities carried forward; shared picks read back from the db after publishing (26 docs: Ben 11, Mike 11, Pass 4). Checks: check_run --test PASS; --date fails only on the 9 stale briefs already failing on main.
