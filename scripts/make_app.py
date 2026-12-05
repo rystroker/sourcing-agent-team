@@ -257,8 +257,10 @@ def build(date):
         css.append(c); mods.append(sec); js.append(j)
     ids = [m[0] for m in MODULES]
     nav = "".join(f'<a href="#{m}" data-m="{m}">{l}</a>' for m, l, _ in MODULES)
+    # a first visit opens on Call Sheets, the rep's job (Ryan, 2026-12-05: "Keep" the four shared tabs, reps open on
+    # Call Sheets); a link with #tab or the tab last opened in this browser still wins
     boot = ('{let h=location.hash.slice(1),s="";try{s=localStorage.getItem("app-module")||""}catch(_){}'
-            'show(h||s||"allocation")}')
+            'show(h||s||"call-sheets")}')
     page = ("<title>Avenue One Sourcing</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"
             f'<header class="appbar">' + (f'<img class="logo" src="{globals()["_LOGO"]}" alt="Avenue One">' if globals().get("_LOGO") else '<span class="brand">Avenue One</span>') +

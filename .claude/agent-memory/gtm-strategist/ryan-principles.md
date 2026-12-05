@@ -1521,3 +1521,8 @@ Became (built on branch ui-kit-2026-12-04, not published): scripts/ui_kit.py is 
 Said: "Yes"
 Prompted by: decision 1 of 2 on the component-set rebuild (recommended and built: near-monochrome; option: color-led).
 Became: blue only on the top bar, links and buttons; charts in grey; green, amber and red only for status; reps in neutral chips. The tokens in scripts/ui_kit.py stay as built. Not a yes to publish: the branch ui-kit-2026-12-04 waits for decision 2 and Ryan's yes to ship.
+
+## 2026-12-05 · Four shared tabs stay; the app opens on Call Sheets
+Said: "Keep"
+Prompted by: decision 2 of 2 on the component-set rebuild (recommended: keep the four shared tabs, reps open on Call Sheets; option: separate homes for reps and the manager).
+Became: one app, four tabs for everyone (Allocation stays visible for picking together); a first visit with no #tab and no remembered tab opens Call Sheets, which already opens on the viewer's own list. Ryan's private app is unchanged (opens on GTM Strategist). Revisit separate homes only if watching Ben and Mike shows the other tabs get in their way.
