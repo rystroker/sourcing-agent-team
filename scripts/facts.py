@@ -168,7 +168,11 @@ def window(r, today, plat_on=None):
 
 
 def _mo(d):
-    return d.strftime("%b '%y")
+    """The month of a dated step, through the app's one date formatter (scripts/ui_kit.py): 'Jul 2026'."""
+    if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import ui_kit
+    return ui_kit.date(d.isoformat()[:7])
 
 
 def latest_step(r, plat_on=None):

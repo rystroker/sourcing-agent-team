@@ -1,0 +1,298 @@
+#!/usr/bin/env python3 -I
+"""The Sourcing app's one component set (Ryan, 2026-12-04: "this is critical"; "I care about format. Look at the colors,
+the font, the visual consistency, the organization of the intel groupings, considering how a user works and what they
+need"). Every page builder imports this file; a look changes here, once, and every tab follows.
+
+    import ui_kit as UI
+    page = UI.head("Allocation") + UI.style() + "<style>/* page layout only */</style>" + body + "<script>" + UI.script() + ...
+
+What is here, and nowhere else:
+  1. Tokens: color, type scale, spacing, radius. Blue only for navigation and actions; green, amber and red only for
+     status; reps get neutral identity chips. Inter for text, Space Grotesk for display numbers.
+  2. Builder header (name; project · lots · market; headline box; window chip; HubSpot link): Kit.bh() in JS.
+  3. Status chip: Kit.chip(label, tone) / chip(); tones ok, warn, bad, neutral.
+  4. Rep chip: Kit.rep(name) / rep().
+  5. Stat tile: Kit.tile() / tile().
+  6. Section card: Kit.card() / card().
+  7. Data table: the .k-table class.
+  8. Buttons: .k-btn (secondary) and .k-btn.k-primary; Kit.btn().
+  9. One date formatter: "Dec 4" this year, "Jul 2025" otherwise (a month alone is always "Jul 2025"): Kit.date() / date().
+
+The app shell (scripts/make_app.py) lifts the kit out of each page (between the KIT markers) and emits it once,
+unscoped, so a module's own CSS holds layout only. A page opened on its own carries its own copy. Stdlib only.
+
+    python3 -I scripts/ui_kit.py --test      self-test of the date formatter and the helpers
+"""
+import datetime as _dt, html as _html, re, sys
+
+FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700'
+         '&family=Space+Grotesk:wght@500;600;700&display=swap">')
+CSS_START, CSS_END = "/*KIT-CSS-START*/", "/*KIT-CSS-END*/"
+JS_START, JS_END = "/*KIT-JS-START*/", "/*KIT-JS-END*/"
+
+# ---- 1. Tokens --------------------------------------------------------------------------------------------------
+LIGHT = {
+    "bg": "#F4F5F7", "surface": "#FFFFFF", "surface-2": "#F7F8FA", "zebra": "#F7F8FA",
+    "text": "#111317", "text-2": "#4A5163", "text-3": "#6B7285", "border": "#DADDE3", "border-2": "#B3B8C6",
+    # blue: navigation and actions only
+    "brand": "#0073E6", "brand-2": "#0062C4", "action": "#0062C4", "action-hover": "#004F9E", "action-soft": "#E8F1FC",
+    # status only
+    "ok": "#0F7B4F", "ok-soft": "#E6F4EC", "warn": "#8A5300", "warn-soft": "#FEF3C7", "warn-line": "#F0B429",
+    "bad": "#B42318", "bad-soft": "#FDECEA",
+    "neutral": "#343946", "neutral-soft": "#EEF0F3",
+    # the one highlight: the builder's headline box (Ryan, 2026-12-02: "the headline box is light yellow")
+    "highlight": "#FFF6CC", "highlight-line": "#E9D98A",
+}
+DARK = {
+    "bg": "#111317", "surface": "#1B1E25", "surface-2": "#23262F", "zebra": "#20232B",
+    "text": "#F3F4F6", "text-2": "#B3B8C6", "text-3": "#8C93A3", "border": "#343946", "border-2": "#4A5163",
+    "brand": "#0073E6", "brand-2": "#0062C4", "action": "#6CB4FF", "action-hover": "#9CCBFF", "action-soft": "#0E2A48",
+    "ok": "#5FD39A", "ok-soft": "#123A28", "warn": "#F5C451", "warn-soft": "#3A2E0E", "warn-line": "#8A6A12",
+    "bad": "#FF8A80", "bad-soft": "#45191A",
+    "neutral": "#D0D3DC", "neutral-soft": "#2A2E37",
+    "highlight": "#3A3414", "highlight-line": "#5C5224",
+}
+SCALE = {"fs-xs": "12px", "fs-sm": "13px", "fs-md": "14px", "fs-lg": "16px", "fs-xl": "20px", "fs-2xl": "28px",
+         "sp-1": "4px", "sp-2": "8px", "sp-3": "12px", "sp-4": "16px", "sp-5": "24px", "sp-6": "32px",
+         "r-sm": "4px", "r-md": "8px", "r-lg": "12px", "r-pill": "999px",
+         "f-body": "Inter,system-ui,-apple-system,'Segoe UI',sans-serif",
+         "f-num": "'Space Grotesk',Inter,system-ui,sans-serif"}
+# The names each page used before the kit, pointed at the tokens, so no page keeps a palette of its own.
+LEGACY = {"bg": "bg", "panel": "surface", "fg": "text", "muted": "text-2", "line": "border", "accent": "action",
+          "accent-soft": "action-soft", "warm": "warn-line", "warm-soft": "surface-2", "on-warm": "text", "ink": "text",
+          "hl-bg": "highlight", "zebra": "zebra", "bad": "bad", "ok": "ok", "att-none": "bad-soft", "bar": "brand",
+          "on-bar": "surface", "f-head": "f-num", "f-body": "f-body"}
+
+
+def _vars(d):
+    return ";".join(f"--k-{k}:{v}" for k, v in d.items())
+
+
+TOKENS_CSS = (
+    ":root{color-scheme:light;" + _vars(LIGHT) + ";" + _vars(SCALE) + ";"
+    + ";".join(f"--{old}:var(--k-{new})" for old, new in LEGACY.items()) + "}"
+    + '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;' + _vars(DARK) + "}}"
+    + ':root[data-theme="dark"]{color-scheme:dark;' + _vars(DARK) + "}"
+)
+
+# ---- 2-8. Components ----------------------------------------------------------------------------------------------
+COMPONENT_CSS = r"""
+body{background:var(--k-bg);color:var(--k-text);font:400 var(--k-fs-md)/1.5 var(--k-f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--k-f-body);font-weight:600;letter-spacing:-.01em;color:var(--k-text);margin:0}
+.k-num{font-family:var(--k-f-num);font-variant-numeric:tabular-nums}
+.k-label{font:600 var(--k-fs-xs)/1.3 var(--k-f-body);color:var(--k-text-2);letter-spacing:0;text-transform:none}
+.k-muted{color:var(--k-text-2)}
+a.k-link,.k-link{color:var(--k-action);text-decoration:none;font-weight:600}
+a.k-link:hover{text-decoration:underline}
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--k-action);outline-offset:2px}
+/* 3. status chip: green, amber, red only mean status; neutral is a plain label */
+.k-chip{display:inline-flex;align-items:center;gap:6px;font:600 var(--k-fs-xs)/1 var(--k-f-body);letter-spacing:0;text-transform:none;
+ border-radius:var(--k-r-pill);padding:4px 9px;white-space:nowrap;vertical-align:middle;background:var(--k-neutral-soft);color:var(--k-neutral);border:0}
+.k-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.k-chip[data-tone=neutral]::before,.k-chip:not([data-tone])::before{display:none}
+.k-chip[data-tone=ok]{background:var(--k-ok-soft);color:var(--k-ok)}
+.k-chip[data-tone=warn]{background:var(--k-warn-soft);color:var(--k-warn)}
+.k-chip[data-tone=bad]{background:var(--k-bad-soft);color:var(--k-bad)}
+.k-chip.k-lg{font-size:var(--k-fs-sm);padding:6px 12px}
+/* 4. rep chip: a neutral identity, the same for every rep */
+.k-rep{display:inline-flex;align-items:center;gap:6px;font:600 var(--k-fs-xs)/1 var(--k-f-body);color:var(--k-text);
+ background:var(--k-surface);border:1px solid var(--k-border);border-radius:var(--k-r-pill);padding:2px 9px 2px 2px;white-space:nowrap;vertical-align:middle}
+.k-rep i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--k-neutral);color:var(--k-surface);font:700 10px/1 var(--k-f-body);font-style:normal}
+/* 5. stat tile: a number to read, never a button */
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--k-sp-3)}
+.k-tile{background:var(--k-surface-2);border-radius:var(--k-r-md);padding:var(--k-sp-3) var(--k-sp-4);min-width:0}
+.k-tile .k-tl{font:600 var(--k-fs-sm)/1.3 var(--k-f-body);color:var(--k-text-2)}
+.k-tile .k-tv{font:600 var(--k-fs-2xl)/1.15 var(--k-f-num);font-variant-numeric:tabular-nums;margin:6px 0 2px;color:var(--k-text)}
+.k-tile .k-ts{font-size:var(--k-fs-xs);color:var(--k-text-2)}
+.k-tile.k-sm .k-tv{font-size:var(--k-fs-xl);margin:2px 0 0}
+.k-meter{height:6px;background:var(--k-border);border-radius:3px;overflow:hidden;margin-top:8px}.k-meter>i,.k-meter>div{display:block;height:100%;background:var(--k-neutral)}
+/* 6. section card: one titled block of intel */
+.k-card{background:var(--k-surface);border:1px solid var(--k-border);border-radius:var(--k-r-lg);padding:var(--k-sp-4) var(--k-sp-5);margin:0 0 var(--k-sp-4);min-width:0}
+.k-card>.k-ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 var(--k-sp-3)}
+.k-card>.k-ch h2{font:600 var(--k-fs-lg)/1.3 var(--k-f-body);margin:0}
+.k-card>.k-ch .k-cn{flex:1 0 100%;color:var(--k-text-2);font-size:var(--k-fs-sm);margin:0}
+.k-card>.k-ch .k-ca{margin-left:auto}
+.k-card>h2{font:600 var(--k-fs-lg)/1.3 var(--k-f-body);margin:0 0 2px}
+.k-card>h3{font:600 var(--k-fs-md)/1.3 var(--k-f-body);margin:var(--k-sp-4) 0 4px}
+.k-card>.k-cn,.k-cn{color:var(--k-text-2);font-size:var(--k-fs-sm);margin:0 0 var(--k-sp-3)}
+.k-card.k-tight{padding:var(--k-sp-3) var(--k-sp-4)}
+details.k-card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font:600 var(--k-fs-lg)/1.3 var(--k-f-body)}
+details.k-card>summary::-webkit-details-marker{display:none}
+details.k-card>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--k-text-2);border-bottom:2px solid var(--k-text-2);transform:rotate(45deg);margin:0 4px 3px auto;transition:transform .15s}
+details.k-card[open]>summary{margin-bottom:var(--k-sp-3)}
+details.k-card[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:var(--k-text-2)}
+/* a list of items that need someone: one line each, a chip in front */
+.k-list{list-style:none;margin:0;padding:0}
+.k-list>li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--k-border)}
+.k-list>li:first-child{border-top:0;padding-top:0}
+.k-list>li>.k-chip{flex:none}
+/* 7. data table */
+.k-tw{overflow-x:auto}
+.k-table{width:100%;border-collapse:collapse;font-size:var(--k-fs-sm)}
+.k-table th{font:600 var(--k-fs-xs)/1.3 var(--k-f-body);color:var(--k-text-2);text-align:left;text-transform:none;letter-spacing:0;padding:6px 10px 6px 0;border-bottom:1px solid var(--k-border);white-space:nowrap;vertical-align:bottom}
+.k-table td{padding:7px 10px 7px 0;border-bottom:1px solid var(--k-border);vertical-align:top}
+.k-table tr:last-child td{border-bottom:0}
+.k-table .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 8. buttons: secondary by default, one primary per screen */
+.k-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--k-r-md);
+ font:600 var(--k-fs-sm)/1 var(--k-f-body);text-decoration:none;cursor:pointer;white-space:nowrap;
+ background:var(--k-surface);color:var(--k-action);border:1px solid var(--k-border-2)}
+.k-btn:hover{border-color:var(--k-action);background:var(--k-action-soft)}
+.k-btn.k-primary,.k-btn[aria-pressed=true]{background:var(--k-action);border-color:var(--k-action);color:#fff}
+.k-btn.k-primary:hover{background:var(--k-action-hover);border-color:var(--k-action-hover)}
+.k-btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
+.k-btn.k-sm{min-height:30px;padding:0 10px;font-size:var(--k-fs-xs)}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+/* segmented control: a switch between views (rep, period) */
+.k-seg{display:inline-flex;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface-2);padding:2px;gap:2px}
+.k-seg button{font:600 var(--k-fs-sm)/1 var(--k-f-body);color:var(--k-text-2);background:none;border:0;border-radius:6px;padding:0 12px;min-height:30px;cursor:pointer;white-space:nowrap}
+.k-seg button[aria-pressed=true]{background:var(--k-surface);color:var(--k-text);box-shadow:0 0 0 1px var(--k-border),0 1px 2px rgba(17,19,23,.06)}
+.k-seg button span{font-weight:500;color:var(--k-text-3);margin-left:4px;font-variant-numeric:tabular-nums}
+/* 2. builder header: identical on Allocation and Call Sheets */
+.k-bh{margin:0 0 var(--k-sp-3)}
+.k-bh .k-bh-top{display:flex;align-items:flex-start;gap:8px 12px;flex-wrap:wrap}
+.k-bh h2{font:600 var(--k-fs-xl)/1.25 var(--k-f-body);margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.k-bh h2 .k-rank{color:var(--k-text-3);font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}
+.k-bh .k-bh-sub{color:var(--k-text-2);font-size:var(--k-fs-sm);margin:2px 0 0}
+.k-bh .k-bh-chips{display:flex;flex-wrap:wrap;gap:6px;margin:var(--k-sp-2) 0 0}
+.k-hl{background:var(--k-highlight);border:1px solid var(--k-highlight-line);border-radius:var(--k-r-md);padding:12px 16px;margin:var(--k-sp-3) 0 0;color:var(--k-text)}
+.k-hl .k-hlbig{font:600 var(--k-fs-xl)/1.25 var(--k-f-num);margin:0 0 4px}
+.k-hl div{font-weight:600;font-size:var(--k-fs-md);line-height:1.4}
+.k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
+/* who to call: the first thing under the header on a call sheet */
+.k-who{display:grid;gap:8px;margin:var(--k-sp-3) 0 0}
+.k-who .k-wp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface)}
+.k-who .k-wp b{font-weight:600}.k-who .k-wp .k-wt{color:var(--k-text-2);font-size:var(--k-fs-sm)}
+.k-who .k-wp .k-wm{grid-column:1/-1;font-size:var(--k-fs-sm);overflow-wrap:anywhere}
+.k-who .k-wa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:520px){.k-who .k-wp{grid-template-columns:minmax(0,1fr)}.k-who .k-wa{justify-content:stretch}.k-who .k-wa .k-btn{flex:1}}
+"""
+
+
+def style():
+    """The kit as one <style> block; make_app.py lifts it out of each module and emits it once."""
+    return "<style>" + CSS_START + TOKENS_CSS + COMPONENT_CSS + CSS_END + "</style>"
+
+
+# ---- JS helpers (the same names as the Python ones below) ---------------------------------------------------------
+KIT_JS = r"""
+var Kit=(function(){
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* 9. one date formatter: "Dec 4" this year, "Jul 2025" otherwise; a month alone is "Jul 2025" */
+function date(v,o){if(v==null||v==="")return (o&&o.none)||"";let y,m,d;
+ if(typeof v==="number"||v instanceof Date){const t=new Date(v);if(isNaN(t))return "";y=t.getFullYear();m=t.getMonth()+1;d=t.getDate()}
+ else{const s=String(v),x=/^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s);if(!x)return s;y=+x[1];m=+x[2];d=x[3]?+x[3]:null}
+ const now=(o&&o.now)?new Date(o.now):new Date();
+ return d&&y===now.getFullYear()?MO[m-1]+" "+d:MO[m-1]+" "+y}
+/* a moment, in Eastern time: "Dec 4, 6:09 am ET" */
+function stamp(v){const t=new Date(v);if(isNaN(t))return "";const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(t).forEach(x=>p[x.type]=x.value);
+ return `${date(`${p.year}-${p.month}-${p.day}`)}, ${p.hour}:${p.minute} ${String(p.dayPeriod||"").toLowerCase()} ET`}
+/* every ISO date inside a sentence, through the same formatter */
+const dates=s=>String(s??"").replace(/\b\d{4}-\d{2}-\d{2}\b/g,x=>date(x));
+const chip=(label,tone,cls)=>`<span class="k-chip${cls?" "+cls:""}"${tone&&tone!=="neutral"?` data-tone="${tone}"`:""}>${e(label)}</span>`;
+const rep=n=>{const s=String(n||"").trim();return s?`<span class="k-rep"><i aria-hidden="true">${e(s[0].toUpperCase())}</i>${e(s.split(/\s+/)[0])}</span>`:""};
+const tile=(label,value,sub,o)=>`<div class="k-tile${o&&o.sm?" k-sm":""}"><div class="k-tl">${label}</div><div class="k-tv">${value}</div>${sub?`<div class="k-ts">${sub}</div>`:""}${o&&o.meter!=null?`<div class="k-meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,o.meter))}%"></i></div>`:""}</div>`;
+const card=(title,body,o)=>{o=o||{};const h=`<div class="k-ch"><h2>${title}</h2>${o.action?`<span class="k-ca">${o.action}</span>`:""}${o.note?`<p class="k-cn">${o.note}</p>`:""}</div>`;
+ return `<section class="k-card${o.cls?" "+o.cls:""}"${o.id?` id="${o.id}"`:""}>${title?h:""}${body}</section>`};
+const btn=(label,o)=>{o=o||{};const c="k-btn"+(o.primary?" k-primary":"")+(o.sm?" k-sm":"");
+ return o.href?`<a class="${c}" href="${e(o.href)}"${/^https?:/.test(o.href)?' target="_blank" rel="noopener"':""}>${label}</a>`:`<button type="button" class="${c}"${o.id?` id="${o.id}"`:""}${o.disabled?" disabled":""}>${label}</button>`};
+/* window chip: the call-window status the chart states, as a status chip */
+function windowTone(t){t=String(t||"");return /^In the window|open|Call window/i.test(t)?"ok":/past|late|closed|passed/i.test(t)?"warn":"neutral"}
+function splitChart(html){const m=/<div class="tcpill[^"]*">([\s\S]*?)<\/div>/.exec(html||"");
+ return m?{pill:m[1].replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'"),chart:(html||"").replace(m[0],"")}:{pill:"",chart:html||""}}
+/* 2. builder header: name; project · lots · market; chips; headline box; HubSpot link. One home for both tabs. */
+function bh(r,o){o=o||{};const sc=splitChart(r.chart);
+ const hl=r.hl4?`<div class="k-hl"><div class="k-hlbig">${e(r.hl4[0])}</div><div>${e(dates(r.hl4[1]))}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`
+  :`<div class="k-hl"><div>${e(r.h1)}</div>${!r.h2||/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}${r.ask?`<small>Topic: ${e(r.ask)}</small>`:""}</div>`;
+ const chips=[o.chips||"",sc.pill?chip(sc.pill,windowTone(sc.pill)):(r.group_label?chip(r.group_label,"neutral"):"")].filter(Boolean).join("");
+ return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
+<div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:sc.chart}}
+function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
+return {datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+"""
+
+
+def script():
+    """The kit's JS, for inside a page's <script>; make_app.py lifts it out and runs it once, before every module."""
+    return JS_START + KIT_JS + JS_END
+
+
+def head(title):
+    return f'<title>{_html.escape(title)}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n{FONTS}\n'
+
+
+# ---- Python helpers (server-rendered pages) ---------------------------------------------------------------------
+MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def date(v, today=None):
+    """'Dec 4' this year, 'Jul 2025' otherwise; a month alone ('2026-07') is 'Jul 2026'."""
+    if v in (None, ""):
+        return ""
+    if isinstance(v, _dt.datetime):
+        v = v.date()
+    if isinstance(v, _dt.date):
+        y, m, d = v.year, v.month, v.day
+    else:
+        x = re.match(r"(\d{4})-(\d{2})(?:-(\d{2}))?", str(v))
+        if not x:
+            return str(v)
+        y, m, d = int(x.group(1)), int(x.group(2)), (int(x.group(3)) if x.group(3) else None)
+    today = today or _dt.date.today()
+    return f"{MO[m - 1]} {d}" if d and y == today.year else f"{MO[m - 1]} {y}"
+
+
+def stamp(t, tz="ET"):
+    """A moment: 'Dec 4, 6:09 am ET' (t is already in Eastern time)."""
+    return f"{date(t.date())}, {t.hour % 12 or 12}:{t.minute:02d} {'am' if t.hour < 12 else 'pm'} {tz}"
+
+
+def esc(s):
+    return _html.escape(str(s if s is not None else ""), quote=True)
+
+
+def chip(label, tone="neutral"):
+    return f'<span class="k-chip"{"" if tone == "neutral" else f" data-tone={chr(34)}{tone}{chr(34)}"}>{esc(label)}</span>'
+
+
+def rep(name):
+    n = str(name or "").strip()
+    return f'<span class="k-rep"><i aria-hidden="true">{esc(n[:1].upper())}</i>{esc(n.split()[0])}</span>' if n else ""
+
+
+def tile(label, value, sub=""):
+    return (f'<div class="k-tile"><div class="k-tl">{label}</div><div class="k-tv">{value}</div>'
+            + (f'<div class="k-ts">{sub}</div>' if sub else "") + "</div>")
+
+
+def card(title, body, note="", id_=""):
+    head_ = f'<div class="k-ch"><h2>{title}</h2>' + (f'<p class="k-cn">{note}</p>' if note else "") + "</div>"
+    return f'<section class="k-card"{f" id={chr(34)}{id_}{chr(34)}" if id_ else ""}>{head_ if title else ""}{body}</section>'
+
+
+def lift(page):
+    """(page without the kit, found?): make_app.py takes the kit out of a module so the shell emits it once."""
+    p = re.sub(r"<style>" + re.escape(CSS_START) + r".*?" + re.escape(CSS_END) + r"</style>", "", page, flags=re.S)
+    p = re.sub(re.escape(JS_START) + r".*?" + re.escape(JS_END), "", p, flags=re.S)
+    return p, p != page
+
+
+def _test():
+    t = _dt.date(2026, 12, 4)
+    cases = [("2026-12-04", "Dec 4"), ("2026-11-30", "Nov 30"), ("2025-07-17", "Jul 2025"), ("2026-07", "Jul 2026"),
+             (_dt.date(2027, 1, 2), "Jan 2027"), ("", ""), ("not on record", "not on record")]
+    bad = [(v, date(v, t), w) for v, w in cases if date(v, t) != w]
+    assert stamp(_dt.datetime(2026, 12, 4, 18, 8)) == "Dec 4, 6:08 pm ET", stamp(_dt.datetime(2026, 12, 4, 18, 8))
+    assert chip("CLEAR", "ok") == '<span class="k-chip" data-tone="ok">CLEAR</span>', chip("CLEAR", "ok")
+    assert 'class="k-rep"' in rep("Mike Lipman") and ">Mike<" in rep("Mike Lipman")
+    assert lift("a" + style() + "<script>" + script() + "x</script>")[0] == "a<script>x</script>"
+    for v, got, want in bad:
+        print(f"FAIL date({v!r}) = {got!r}, want {want!r}")
+    print("ui_kit self-test:", "PASS" if not bad else "FAIL")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(_test() if "--test" in sys.argv else 0)

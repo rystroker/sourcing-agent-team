@@ -9,7 +9,10 @@ in the Day Sheet layout (list left, builder file right). Stdlib only.
 
     python3 -I scripts/make_launch_sheets.py
 """
-import glob, html, json, os, re
+import glob, html, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ui_kit as UI  # noqa: E402  the app's one component set (Ryan, 2026-12-04)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "runs", "2026-11-28", "rep-dashboard")
@@ -155,7 +158,7 @@ def hl4(r, x, area, today, plat_on=None):
         _days = max(0, (today - d).days)
         m = -(-_days * 12 // 365) if _days else 0   # whole months, rounded up (the board's Mo. column)
         ago = "This month" if m == 0 else f"{m} Month{'s' if m != 1 else ''} Ago"
-        when = FULL_MONTHS[d.month - 1] + f" {d.year}" + (" (plat review)" if kind == "plat in review" else "")
+        when = UI.date(d.isoformat()[:7]) + (" (plat review)" if kind == "plat in review" else "")
     else:
         ago, when = "Date not on record", "No date on record"
     metro = (x.get("market") or "").split("/")[0].strip()
@@ -262,7 +265,7 @@ def _d(v):
 
 
 def _fmt(d, year=False):
-    return f"{MONTHS[d.month - 1]} {d.day}" + (f", {d.year}" if year or d.year != TODAY.year else "")
+    return UI.date(d, TODAY)   # one date formatter (scripts/ui_kit.py)
 
 
 def _span(n):
@@ -286,10 +289,10 @@ def _bar(start, end, zones, today_lbl="TODAY", mark=None):
             out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" style="fill:var(--bg);stroke:var(--line)" stroke-width="1.5"/>')
             tcol, bold = "var(--muted)", "500"
         elif kind == "win":
-            out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" style="fill:var(--accent)"/>')
+            out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" style="fill:var(--k-ok)"/>')
             tcol, bold = "var(--panel)", "700"
         elif kind == "arrow":
-            out.append(f'<polygon points="{x0:.0f},44 {x1 - 20:.0f},44 {x1:.0f},64 {x1 - 20:.0f},84 {x0:.0f},84" style="fill:var(--accent)"/>')
+            out.append(f'<polygon points="{x0:.0f},44 {x1 - 20:.0f},44 {x1:.0f},64 {x1 - 20:.0f},84 {x0:.0f},84" style="fill:var(--k-ok)"/>')
             tcol, bold = "var(--panel)", "700"
         else:
             out.append(f'<rect x="{x0:.0f}" y="44" width="{w:.0f}" height="40" fill="url(#hz)" style="stroke:var(--line)" stroke-width="1.5"/>')
@@ -312,15 +315,15 @@ def _bar(start, end, zones, today_lbl="TODAY", mark=None):
         out.append(f'<line x1="{X(m):.0f}" y1="86" x2="{X(m):.0f}" y2="92" style="stroke:var(--muted)" stroke-width="1.5"/>'
                    f'<text x="{X(m):.0f}" y="106" font-size="11.5" text-anchor="middle" style="fill:var(--muted)">{lab}</text>')
     t = X(TODAY)
-    out.append(f'<polygon points="{t - 8:.0f},28 {t + 8:.0f},28 {t:.0f},42" style="fill:var(--warm)"/>'
-               f'<line x1="{t:.0f}" y1="42" x2="{t:.0f}" y2="86" style="stroke:var(--warm)" stroke-width="5"/>'
+    out.append(f'<polygon points="{t - 8:.0f},28 {t + 8:.0f},28 {t:.0f},42" style="fill:var(--k-text)"/>'
+               f'<line x1="{t:.0f}" y1="42" x2="{t:.0f}" y2="86" style="stroke:var(--k-text)" stroke-width="5"/>'
                f'<text x="{min(max(t, 70), 650):.0f}" y="20" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--fg)">{today_lbl} · {_fmt(TODAY)}</text>')
     if mark:  # Ryan 2026-11-30: show where the filing record we reference falls on the timeline
         md, ml = mark
         x = X(md)
         anchor = "start" if x < 120 else ("end" if x > 600 else "middle")
-        out.append(f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="112" style="stroke:var(--warm)" stroke-width="4" stroke-dasharray="8 6"/>'
-                   f'<rect x="{x - 5:.0f}" y="111" width="10" height="10" transform="rotate(45 {x:.0f} 116)" style="fill:var(--warm)"/>'
+        out.append(f'<line x1="{x:.0f}" y1="40" x2="{x:.0f}" y2="112" style="stroke:var(--k-text-2)" stroke-width="4" stroke-dasharray="8 6"/>'
+                   f'<rect x="{x - 5:.0f}" y="111" width="10" height="10" transform="rotate(45 {x:.0f} 116)" style="fill:var(--k-text-2)"/>'
                    f'<text x="{x + (9 if anchor == "start" else -9 if anchor == "end" else 0):.0f}" y="130" font-size="12.5" font-weight="700" text-anchor="{anchor}" style="fill:var(--fg)">{esc(ml)}</text>')
     return "".join(out) + "</svg>"
 
@@ -516,24 +519,20 @@ TEMPLATE = r"""<title>__REP__'s Call Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 /* Day Sheet: the week's list on the left, the selected builder's file on the right */
-:root{--bg:#f6f7f5;--panel:#ffffff;--fg:#1c2421;--muted:#5d6a64;--line:#dfe4e0;--accent:#1f6f54;--accent-soft:#e3f0ea;--warm:#9a5b13;--warm-soft:#f7ecdd;
---f-body:Inter,system-ui,-apple-system,Segoe UI,sans-serif;--f-head:"Space Grotesk",Inter,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--panel:#1a211e;--fg:#e6ece9;--muted:#9aa8a1;--line:#2c3632;--accent:#5cc49b;--accent-soft:#1f3b30;--warm:#e0a45c;--warm-soft:#3a2c1b;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121715;--panel:#1a211e;--fg:#e6ece9;--muted:#9aa8a1;--line:#2c3632;--accent:#5cc49b;--accent-soft:#1f3b30;--warm:#e0a45c;--warm-soft:#3a2c1b;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
-h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0}
+/* color, type, chips, buttons: scripts/ui_kit.py (the kit block above); this block is layout only */
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
+h1,h2,h3{text-wrap:balance;margin:0}
 h1{font-size:22px}
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:12px}
 .top p{margin:0;color:var(--muted)}
 .goal{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
-.goal h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.goal h3{font-size:12px;color:var(--muted);margin-bottom:4px}
 .goal ol,.goal ul{margin:0;padding-left:18px}
 .ws{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
 .list{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:sticky;top:8px;max-height:calc(100vh - 24px);overflow-y:auto}
 @media (max-width:760px){.list{position:static;max-height:none}}
-.band{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--line)}
-.band.Warm{color:var(--warm);background:var(--warm-soft)}.band.Rough{color:var(--accent);background:var(--accent-soft)}
+.band{font:600 13px var(--k-f-body);padding:9px 12px;border-bottom:1px solid var(--line);color:var(--k-text);background:var(--k-surface-2)}
 .item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;color:var(--fg);font:inherit;cursor:pointer}
 .item:hover{background:var(--bg)}.item[aria-current="true"]{background:var(--accent-soft)}
 .item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -541,8 +540,6 @@ h1{font-size:22px}
 .item b{display:block;font-weight:600;overflow-wrap:anywhere}.item span{color:var(--muted);font-size:13px}
 .item.done b{text-decoration:line-through;color:var(--muted)}
 .file{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px;min-width:0}
-.hl{background:var(--accent-soft);border-radius:8px;padding:12px 14px;margin:0 0 6px;font:600 17px/1.4 var(--f-head)}
-.hl small{display:block;font:500 13px var(--f-body);margin-top:6px}
 .file h2{font-size:20px}.sub{color:var(--muted);margin:2px 0 12px}
 .row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid var(--line)}
 @media (max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
@@ -551,9 +548,6 @@ h1{font-size:22px}
 .ph{font-variant-numeric:tabular-nums;font-weight:600;user-select:all}
 .heads{background:var(--warm-soft);color:var(--fg);border-radius:6px;padding:8px 10px;margin:4px 0 8px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btn{font:600 13px var(--f-body);padding:8px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--panel);text-decoration:none;cursor:pointer}
-.btn.ghost{background:none;color:var(--accent)}
-.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 small{color:var(--muted)}
 </style>
 <div class="top"><h1>__REP__ · this week's calls</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next year. <b>After:</b> log the call and one outcome word.</p></div>
@@ -595,49 +589,39 @@ list();file();
 """
 
 
+TEMPLATE = TEMPLATE.replace('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">\n<style>',
+                            UI.FONTS + "\n" + UI.style() + "\n<script>" + UI.script() + "</script>\n<style>", 1)
 DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call Sheet</title>", "<title>The Rough Allocation Board</title>") + r"""<style>
-:root{--bg:#F3F4F6;--panel:#ffffff;--fg:#111317;--muted:#4A5163;--line:#D0D3DC;--accent:#0073E6;--accent-soft:#E5F2FF;--warm:#FA803D;--warm-soft:#E8E9EE;--on-warm:#111317;--ink:#004080}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--panel:#23262F;--fg:#F3F4F6;--muted:#B3B8C6;--line:#343946;--accent:#4CA6FF;--accent-soft:#002952;--warm:#FA803D;--warm-soft:#343946;--on-warm:#111317;--ink:#B3D8FF}}
-:root[data-theme="dark"]{--bg:#111317;--panel:#23262F;--fg:#F3F4F6;--muted:#B3B8C6;--line:#343946;--accent:#4CA6FF;--accent-soft:#002952;--warm:#FA803D;--warm-soft:#343946;--on-warm:#111317;--ink:#B3D8FF}
-h1,.file h2{color:var(--ink)}
-.chip.Mike,.btn.mike{color:var(--on-warm)!important}
-/* Ryan 2026-11-30: the headline box has a thin black outline and is the exact same size for every builder */
-.hl{border:1px solid var(--fg);height:148px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.hl small{margin-top:6px}
-@media (max-width:760px){.hl{height:206px}}
 .blt{margin:2px 0 0;padding-left:18px}.blt li{margin:1px 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
-.tally{font:600 15px var(--f-head)}.tally small{font:400 12px var(--f-body)}
-.chip{font:600 11px var(--f-body);border-radius:10px;padding:1px 8px;margin-left:6px;background:var(--line);color:var(--fg);white-space:nowrap}
-.chip.Ben{background:var(--accent);color:var(--panel)}.chip.Mike{background:var(--warm);color:var(--panel)}
+.tally{font:500 13px var(--k-f-body);color:var(--k-text-2)}.tally b{font:600 15px var(--k-f-num);color:var(--k-text)}.tally small{font:400 12px var(--k-f-body)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .ws>.file{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto}
 @media (max-width:760px){.ws>.file{position:static;max-height:none}}
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:30px minmax(0,24ch) 34px 112px 34px 60px 66px 86px 44px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:30px minmax(0,24ch) 34px 112px 34px 60px 54px 86px 64px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
-.thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 11px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
+.thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:760px){.trow{grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1.1fr) 26px 62px 34px;gap:5px}.trow .mk{display:none}.trow .st,.trow .ct{white-space:normal}.bandbtn>span:first-child{white-space:normal}}
-.tcpill{display:inline-block;font:700 14px var(--f-body);padding:5px 12px;border-radius:999px;border:2px solid var(--fg);background:var(--panel);color:var(--fg);margin:6px 0 2px}
-.tcpill.on{border-color:var(--accent);background:var(--accent);color:var(--panel)}
+.tcpill{display:inline-block;font:600 12px var(--k-f-body);padding:4px 10px;border-radius:var(--k-r-pill);background:var(--k-neutral-soft);color:var(--k-neutral);margin:6px 0 2px}
+.tcpill.on{background:var(--k-ok-soft);color:var(--k-ok)}
 .tc{display:block;margin:2px 0}.tc text{font-family:var(--f-body)}
-.tccap{margin:4px 0 0}.tccap b{color:var(--accent)}.tcnote{margin:2px 0 0;color:var(--muted);font-size:13px}
+.tccap{margin:4px 0 0}.tccap b{color:var(--k-text)}.tcnote{margin:2px 0 0;color:var(--muted);font-size:13px}
 .tcmeter{display:flex;align-items:center;gap:10px;margin:6px 0 2px;font-weight:600}.tcmeter>div:last-child{white-space:nowrap}
-.tcm{flex:1;height:14px;border:1.5px solid var(--muted);border-radius:3px;overflow:hidden}.tcm div{height:100%;background:var(--accent)}
-.pick .btn{font-size:15px;padding:10px 18px}.btn.pk{background:var(--panel);color:var(--accent);border-color:var(--accent)}.btn.pk.on{background:var(--accent);color:var(--panel);outline:none}.pick{margin:0 0 12px}.btn.mike{background:var(--warm);border-color:var(--warm)}
-.btn.on{outline:3px solid var(--fg);outline-offset:2px}
-.bandbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font:600 12px var(--f-body);letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;background:var(--accent-soft);color:var(--accent)}
-.bandbtn.late{background:var(--bg);color:var(--muted)}.bandbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tcm{flex:1;height:14px;border:1.5px solid var(--muted);border-radius:3px;overflow:hidden}.tcm div{height:100%;background:var(--k-ok)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.pick .k-btn{min-height:40px;padding:0 16px;font-size:14px}
+.bandbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font:600 13px var(--k-f-body);padding:9px 12px;background:var(--k-surface-2);color:var(--k-text)}
+.bandbtn>span:last-child{color:var(--k-action);font-size:12px}
+.bandbtn.late{color:var(--k-text-2)}.bandbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .tag{display:block;font-size:11.5px;color:var(--muted)}
-.grp{display:inline-block;font:600 12px var(--f-body);border:1.5px solid var(--muted);border-radius:4px;padding:1px 7px;margin:0 6px 8px 0;color:var(--fg)}
-.grp.k{border-color:var(--accent);color:var(--accent)}
+
 .sortb{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;white-space:nowrap}.thead .sortb{overflow:visible}.sortb:hover{color:var(--fg)}.sortb[aria-pressed="true"]{color:var(--accent)}.sortb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-.trow .lc{font-size:11px;font-weight:600;color:var(--muted)}.trow .mo{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}.trow .st{text-align:center}
+.trow .lc .k-chip{font-size:11px;padding:2px 7px}.trow .mo{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}.trow .st{text-align:center}
 /* stage progression in greys (Ryan, 2026-12-03), early to late: plan in review, plan approved, plat in review, platted, building */
 :root{--sg1:#F1F2F4;--sg1t:#4A5163;--sg2:#DADCE1;--sg2t:#343946;--sg3:#B3B8C6;--sg3t:#23262F;--sg4:#6B7285;--sg4t:#FFFFFF;--sg5:#2E323C;--sg5t:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg1:#2A2D35;--sg1t:#B3B8C6;--sg2:#3A3E48;--sg2t:#D0D3DC;--sg3:#5A6070;--sg3t:#F3F4F6;--sg4:#A3A9B8;--sg4t:#111317;--sg5:#E3E5EA;--sg5t:#111317}}
@@ -645,9 +629,8 @@ h1,.file h2{color:var(--ink)}
 .item.trow .sg,.sg{display:inline-block;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
 .item.trow .sg1,.sg1{background:var(--sg1);color:var(--sg1t);border-color:transparent}.item.trow .sg2,.sg2{background:var(--sg2);color:var(--sg2t);border-color:transparent}
 .item.trow .sg3,.sg3{background:var(--sg3);color:var(--sg3t);border-color:transparent}.item.trow .sg4,.sg4{background:var(--sg4);color:var(--sg4t);border-color:transparent}
-.item.trow .sg5,.sg5{background:var(--sg5);color:var(--sg5t);border-color:transparent}.trow .lc.ok{color:var(--accent)}
-@media (max-width:760px){.trow .lc{display:none}}
-.hl.hl4{height:auto!important;display:block!important;font-weight:600}.hl4 .hlbig{font-size:22px;line-height:1.25;margin-bottom:4px;text-transform:none}
+.item.trow .sg5,.sg5{background:var(--sg5);color:var(--sg5t);border-color:transparent}
+@media (max-width:760px){.trow .lc{display:none}.item.trow span.k-rep{padding:2px;gap:0;font-size:0}.item.trow span.k-rep i{font-size:10px}}
 /* loan check panel, bottom right (Ryan, 2026-12-03) */
 .rcol{position:sticky;top:8px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 16px);min-width:0}
 .rcol{gap:0}.rcol>.file{position:static;max-height:none;overflow-y:auto;min-height:60px}.rcol>#file{flex:0 0 var(--top,60%)}.rcol>.loanp{flex:1 1 0}
@@ -655,8 +638,7 @@ h1,.file h2{color:var(--ink)}
 .split:hover::after,.split:focus-visible::after,.split.drag::after{background:var(--accent)}.split:focus-visible{outline:none}
 @media (max-width:760px){.split{display:none}.rcol>#file{flex:none}}
 @media (max-width:760px){.rcol{position:static;height:auto}.rcol>.file{overflow:visible}}
-.loanp h3{margin:0 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.loanp .lbig{font-size:18px;font-weight:700;margin-bottom:4px}.loanp .lbig.ok{color:var(--accent)}
+.loanp h3{margin:0 0 8px;font:600 15px var(--k-f-body);color:var(--k-text);display:flex;gap:8px;align-items:center}
 .loanp .lsum{margin:4px 0 8px}.loanp .lset{margin:0 0 8px;padding:6px 8px;border-left:3px solid var(--line);background:var(--bg)}
 .loanp table{width:100%;border-collapse:collapse;font-size:12.5px}.loanp td{border-top:1px solid var(--line);padding:4px 6px;vertical-align:top;overflow-wrap:anywhere}
 .loanp td:first-child{width:38%;color:var(--muted);font-weight:600}.loanp .nr{color:var(--muted);font-style:italic}.loanp small{color:var(--muted)}
@@ -665,13 +647,15 @@ h1,.file h2{color:var(--ink)}
 <div class="top"><h1>The Rough · allocation · Monday 2026-11-30</h1><p>Every builder on Keenan's list, in call-window order; <b>*</b> after the lot count = out of scope: no live project of 5 or more lots on Keenan's sheet (lots shown are the builder's total since 2016). Decide together: Ben, Mike or pass. Each rep takes up to 15; the rest stay in the pool. Pass = nobody takes it now. Keys: <b>B</b>, <b>M</b>, <b>P</b>, and <b>J</b> / <b>K</b> to move.</p></div>
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><div class="rcol"><article class="file" id="file" aria-live="polite"></article><div class="split" id="split" role="separator" aria-orientation="horizontal" aria-label="Drag to resize the two panels" tabindex="0"></div><aside class="file loanp" id="loan" aria-label="Loan check" aria-live="polite"></aside></div></div>
-<section style="margin-top:14px"><div class="acts"><button class="btn ghost" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
+<section style="margin-top:14px"><div class="acts"><button class="k-btn" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
 <p><small>Each pick saves the moment you make it, for everyone. Picks reach the call sheets when Ryan tells Claude to load them; the load is recorded in each rep's Rough.</small></p></section>
 <script>
 const D=__DATA__, BANDS=__BANDS__, CAP=15;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const mon=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+d.slice(0,4):(d||"");
+const mon=d=>Kit.date(d);
+/* loan check as a status chip: clear is green, a loan in place red, anything unsettled amber */
+const LTONE=(l,r)=>l==="CLEAR"?"ok":(r&&r.band===1.6)||/IN PLACE/.test(l||"")?"bad":l?"warn":"neutral";
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
 let cur=0;const open={1:true,1.3:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false};
 const key=r=>r.sheet_builder;
@@ -695,7 +679,7 @@ save0();draw();pmsg("Picks are shared: everyone who opens this board sees the sa
 e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
 function count(w){return D.filter(r=>P[key(r)]===w).length}
 function bar(){const done=D.filter(r=>P[key(r)]).length;
-document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${w}: ${count(w)} of ${CAP} <small>(${k} already ${w}'s)</small></div>`}).join("")+`<div class="tally">Decided: ${done} of ${D.length}</div><button class="btn ghost" id="clear2">${armed?"Click again to clear":"Clear all choices"}</button>`;
+document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${Kit.rep(w)} <b>${count(w)}</b> of ${CAP} <small>(${k} in the Rough today)</small></div>`}).join("")+`<div class="tally">Decided <b>${done}</b> of ${D.length}</div><button class="k-btn k-sm" id="clear2">${armed?"Click again to clear":"Clear all choices"}</button>`;
 document.getElementById("clear2").onclick=clearAll;
 (document.getElementById("out")||{}).value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
 let S={k:"rank",d:1};const PO={Ben:0,Mike:1,Pass:2};
@@ -705,7 +689,7 @@ return idx.sort((a,b)=>{const ba=BO[D[a].band],bb=BO[D[b].band];if(ba!==bb)retur
 const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}" aria-pressed="${S.k===k}" title="${k==="rank"?"Back to rank order":"Sort by "+l.toLowerCase()+(S.k===k?"; click again to reverse":"")}">${l}${S.k===k&&k!=="rank"?(S.d>0?" ↑":" ↓"):""}</button>`;
 function list(){let h="",b=0;order().forEach(i=>{const r=D[i];if(r.band!==b){b=r.band;const n=D.filter(x=>x.band===b).length;
 h+=`<button class="bandbtn${b>4?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span class="lc${r.loan_check==="CLEAR"?" ok":""}" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${e(r.loan_check||"")}</span><span>${P[key(r)]?`<span class="chip ${P[key(r)]}">${P[key(r)]}</span>`:""}</span></button>`});
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}</span><span>${P[key(r)]?(P[key(r)]==="Pass"?Kit.chip("Pass","neutral"):Kit.rep(P[key(r)])):""}</span></button>`});
 document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
@@ -716,9 +700,8 @@ const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spok
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
-document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="btn pk${p===w?" on":""}" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div><h2>${cur+1}. ${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}${r.owner?` · HubSpot owner: ${e(r.owner)}`:""}</div>
-${r.hl4?`<div class="hl hl4"><div class="hlbig">${e(r.hl4[0])}</div><div>${e(r.hl4[1])}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`:`<div class="hl"><div>${e(r.h1)}</div>${/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}<small>Ask about: ${e(r.ask)}</small></div>`}
-${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</span></div>`}${r.chart||""}
+const BH=Kit.bh(r,{rank:cur+1});
+document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${r.owner?`<div class="k-muted" style="font-size:13px;margin:-4px 0 8px">HubSpot owner: ${e(r.owner)}</div>`:""}${BH.chart}
 <div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
 <div class="row"><div>Last time they replied</div><div>${last}</div></div>
 <div class="row"><div>Our last attempt</div><div>${r.hist?att:"No history read yet."}</div></div>
@@ -726,7 +709,7 @@ ${/tcpill/.test(r.chart||"")?"":`<div><span class="grp">${e(r.group_label)}</spa
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div>
-<div class="acts">${r.hs?`<a class="btn ghost" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:`<span class="tcnote">No HubSpot record linked.</span>`}</div>`}
+<div class="acts">${r.hs?`<a class="k-btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:`<span class="tcnote">No HubSpot record linked.</span>`}</div>`}
 // Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
 function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
 const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;
@@ -735,7 +718,7 @@ function loan(){const r=D[cur],el=document.getElementById("loan");if(!el)return;
 if(!L){el.innerHTML=`<h3>Loan check</h3><p>${r.band>1.6?"Run only for Priority projects (a project in its call window).":"No loan screen record."}</p>`;return}
 const nr=v=>/^not on record$/.test(v)?`<span class="nr">not on record</span>`:e(v);
 const ln=L.loans.length?`<h3 style="margin-top:10px">Loans found (${L.loans.length})</h3><table>${L.loans.map(x=>`<tr><td>${e(x[0]||"")}${x[2]?" · "+e(x[2]):""}</td><td>${e(x[1]||"")}${x.length>3?"<br><small>"+e(x.slice(3).join(" · "))+"</small>":""}</td></tr>`).join("")}</table>`:"";
-el.innerHTML=`<h3>Loan check</h3><div class="lbig${L.label==="CLEAR"?" ok":""}">${e(L.label)}</div>
+el.innerHTML=`<h3>Loan check ${Kit.chip(L.label,LTONE(L.label,r),"k-lg")}</h3>
 <small>${e(L.project)}${L.other?" · checked on this project, not the one shown above":""}${L.decision?" · screen: "+e(L.decision):""}</small>
 ${L.found?`<p class="lsum"><b>${e(L.found)}</b><br>${e(L.meaning||"")}</p>`:`<p class="lsum">${e(L.summary||"not on record")}</p>`}${L.settle?`<p class="lset"><b>What would make it clear:</b> ${e(L.settle)}</p>`:""}
 ${L.checks.length?`<table>${L.checks.map(c=>`<tr><td>${e(c[0])}</td><td>${nr(c[1])}</td></tr>`).join("")}</table>`:""}${ln}
@@ -750,7 +733,7 @@ let on=false;const mv=ev=>{if(!on)return;const r=rc.getBoundingClientRect();set(
 sp.addEventListener("pointerdown",ev=>{on=true;sp.classList.add("drag");sp.setPointerCapture(ev.pointerId);ev.preventDefault()});
 sp.addEventListener("pointermove",mv);sp.addEventListener("pointerup",()=>{on=false;sp.classList.remove("drag")});
 sp.addEventListener("keydown",ev=>{if(ev.key!=="ArrowUp"&&ev.key!=="ArrowDown")return;const cur_=parseFloat(getComputedStyle(rc).getPropertyValue("--top"))/100||.6;set(cur_+(ev.key==="ArrowUp"?-.05:.05));ev.preventDefault();ev.stopPropagation()})})();
-function draw(){open[D[cur].band]=true;bar();list();file();bul();loan();const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+function draw(){open[D[cur].band]=true;bar();list();file();bul();loan();Kit.datesIn(document.getElementById("file"));Kit.datesIn(document.getElementById("loan"));const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});
@@ -953,7 +936,7 @@ def main():
         def _md(v):
             try:
                 d = _dt.date.fromisoformat(str(v).strip())
-                return d.strftime("%b '%y")
+                return UI.date(d.isoformat()[:7])
             except ValueError:
                 return "no date"
         _sort_sub = 3
@@ -1242,7 +1225,7 @@ def main():
     if RUN != "2026-11-30":
         try:
             _ts = _dt.datetime.strptime(HUB_AS_OF, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc) - _dt.timedelta(hours=5)
-            _asof = _ts.strftime("%b %-d, %-I:%M %p") + " ET"
+            _asof = UI.stamp(_ts)
         except (ValueError, NameError, TypeError):
             _asof = "not pulled today"
         page = page.replace("<p>Every builder on Keenan's list", f"<p><b>HubSpot as of {_asof}.</b> Every builder on Keenan's list", 1)

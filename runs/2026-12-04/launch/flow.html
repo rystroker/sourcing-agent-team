@@ -1,57 +1,171 @@
-<title>Friday Flow</title>
+<title>Flow</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
-<style>
-:root{--bg:#F3F4F6;--panel:#ffffff;--fg:#111317;--muted:#4A5163;--line:#D0D3DC;--accent:#0073E6;--accent-soft:#E5F2FF;--warm:#FA803D;--warm-soft:#FFF1E8;--bad:#C2410C;--ok:#0F7B4F;--hl-bg:#FFF6CC;
---f-body:Inter,system-ui,-apple-system,Segoe UI,sans-serif;--f-head:"Space Grotesk",Inter,system-ui,sans-serif}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>/*KIT-CSS-START*/:root{color-scheme:light;--k-bg:#F4F5F7;--k-surface:#FFFFFF;--k-surface-2:#F7F8FA;--k-zebra:#F7F8FA;--k-text:#111317;--k-text-2:#4A5163;--k-text-3:#6B7285;--k-border:#DADDE3;--k-border-2:#B3B8C6;--k-brand:#0073E6;--k-brand-2:#0062C4;--k-action:#0062C4;--k-action-hover:#004F9E;--k-action-soft:#E8F1FC;--k-ok:#0F7B4F;--k-ok-soft:#E6F4EC;--k-warn:#8A5300;--k-warn-soft:#FEF3C7;--k-warn-line:#F0B429;--k-bad:#B42318;--k-bad-soft:#FDECEA;--k-neutral:#343946;--k-neutral-soft:#EEF0F3;--k-highlight:#FFF6CC;--k-highlight-line:#E9D98A;--k-fs-xs:12px;--k-fs-sm:13px;--k-fs-md:14px;--k-fs-lg:16px;--k-fs-xl:20px;--k-fs-2xl:28px;--k-sp-1:4px;--k-sp-2:8px;--k-sp-3:12px;--k-sp-4:16px;--k-sp-5:24px;--k-sp-6:32px;--k-r-sm:4px;--k-r-md:8px;--k-r-lg:12px;--k-r-pill:999px;--k-f-body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;--k-f-num:'Space Grotesk',Inter,system-ui,sans-serif;--bg:var(--k-bg);--panel:var(--k-surface);--fg:var(--k-text);--muted:var(--k-text-2);--line:var(--k-border);--accent:var(--k-action);--accent-soft:var(--k-action-soft);--warm:var(--k-warn-line);--warm-soft:var(--k-surface-2);--on-warm:var(--k-text);--ink:var(--k-text);--hl-bg:var(--k-highlight);--zebra:var(--k-zebra);--bad:var(--k-bad);--ok:var(--k-ok);--att-none:var(--k-bad-soft);--bar:var(--k-brand);--on-bar:var(--k-surface);--f-head:var(--k-f-num);--f-body:var(--k-f-body)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--k-bg:#111317;--k-surface:#1B1E25;--k-surface-2:#23262F;--k-zebra:#20232B;--k-text:#F3F4F6;--k-text-2:#B3B8C6;--k-text-3:#8C93A3;--k-border:#343946;--k-border-2:#4A5163;--k-brand:#0073E6;--k-brand-2:#0062C4;--k-action:#6CB4FF;--k-action-hover:#9CCBFF;--k-action-soft:#0E2A48;--k-ok:#5FD39A;--k-ok-soft:#123A28;--k-warn:#F5C451;--k-warn-soft:#3A2E0E;--k-warn-line:#8A6A12;--k-bad:#FF8A80;--k-bad-soft:#45191A;--k-neutral:#D0D3DC;--k-neutral-soft:#2A2E37;--k-highlight:#3A3414;--k-highlight-line:#5C5224}}:root[data-theme="dark"]{color-scheme:dark;--k-bg:#111317;--k-surface:#1B1E25;--k-surface-2:#23262F;--k-zebra:#20232B;--k-text:#F3F4F6;--k-text-2:#B3B8C6;--k-text-3:#8C93A3;--k-border:#343946;--k-border-2:#4A5163;--k-brand:#0073E6;--k-brand-2:#0062C4;--k-action:#6CB4FF;--k-action-hover:#9CCBFF;--k-action-soft:#0E2A48;--k-ok:#5FD39A;--k-ok-soft:#123A28;--k-warn:#F5C451;--k-warn-soft:#3A2E0E;--k-warn-line:#8A6A12;--k-bad:#FF8A80;--k-bad-soft:#45191A;--k-neutral:#D0D3DC;--k-neutral-soft:#2A2E37;--k-highlight:#3A3414;--k-highlight-line:#5C5224}
+body{background:var(--k-bg);color:var(--k-text);font:400 var(--k-fs-md)/1.5 var(--k-f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--k-f-body);font-weight:600;letter-spacing:-.01em;color:var(--k-text);margin:0}
+.k-num{font-family:var(--k-f-num);font-variant-numeric:tabular-nums}
+.k-label{font:600 var(--k-fs-xs)/1.3 var(--k-f-body);color:var(--k-text-2);letter-spacing:0;text-transform:none}
+.k-muted{color:var(--k-text-2)}
+a.k-link,.k-link{color:var(--k-action);text-decoration:none;font-weight:600}
+a.k-link:hover{text-decoration:underline}
+:where(a,button,[tabindex]):focus-visible{outline:2px solid var(--k-action);outline-offset:2px}
+/* 3. status chip: green, amber, red only mean status; neutral is a plain label */
+.k-chip{display:inline-flex;align-items:center;gap:6px;font:600 var(--k-fs-xs)/1 var(--k-f-body);letter-spacing:0;text-transform:none;
+ border-radius:var(--k-r-pill);padding:4px 9px;white-space:nowrap;vertical-align:middle;background:var(--k-neutral-soft);color:var(--k-neutral);border:0}
+.k-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.k-chip[data-tone=neutral]::before,.k-chip:not([data-tone])::before{display:none}
+.k-chip[data-tone=ok]{background:var(--k-ok-soft);color:var(--k-ok)}
+.k-chip[data-tone=warn]{background:var(--k-warn-soft);color:var(--k-warn)}
+.k-chip[data-tone=bad]{background:var(--k-bad-soft);color:var(--k-bad)}
+.k-chip.k-lg{font-size:var(--k-fs-sm);padding:6px 12px}
+/* 4. rep chip: a neutral identity, the same for every rep */
+.k-rep{display:inline-flex;align-items:center;gap:6px;font:600 var(--k-fs-xs)/1 var(--k-f-body);color:var(--k-text);
+ background:var(--k-surface);border:1px solid var(--k-border);border-radius:var(--k-r-pill);padding:2px 9px 2px 2px;white-space:nowrap;vertical-align:middle}
+.k-rep i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--k-neutral);color:var(--k-surface);font:700 10px/1 var(--k-f-body);font-style:normal}
+/* 5. stat tile: a number to read, never a button */
+.k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--k-sp-3)}
+.k-tile{background:var(--k-surface-2);border-radius:var(--k-r-md);padding:var(--k-sp-3) var(--k-sp-4);min-width:0}
+.k-tile .k-tl{font:600 var(--k-fs-sm)/1.3 var(--k-f-body);color:var(--k-text-2)}
+.k-tile .k-tv{font:600 var(--k-fs-2xl)/1.15 var(--k-f-num);font-variant-numeric:tabular-nums;margin:6px 0 2px;color:var(--k-text)}
+.k-tile .k-ts{font-size:var(--k-fs-xs);color:var(--k-text-2)}
+.k-tile.k-sm .k-tv{font-size:var(--k-fs-xl);margin:2px 0 0}
+.k-meter{height:6px;background:var(--k-border);border-radius:3px;overflow:hidden;margin-top:8px}.k-meter>i,.k-meter>div{display:block;height:100%;background:var(--k-neutral)}
+/* 6. section card: one titled block of intel */
+.k-card{background:var(--k-surface);border:1px solid var(--k-border);border-radius:var(--k-r-lg);padding:var(--k-sp-4) var(--k-sp-5);margin:0 0 var(--k-sp-4);min-width:0}
+.k-card>.k-ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 var(--k-sp-3)}
+.k-card>.k-ch h2{font:600 var(--k-fs-lg)/1.3 var(--k-f-body);margin:0}
+.k-card>.k-ch .k-cn{flex:1 0 100%;color:var(--k-text-2);font-size:var(--k-fs-sm);margin:0}
+.k-card>.k-ch .k-ca{margin-left:auto}
+.k-card>h2{font:600 var(--k-fs-lg)/1.3 var(--k-f-body);margin:0 0 2px}
+.k-card>h3{font:600 var(--k-fs-md)/1.3 var(--k-f-body);margin:var(--k-sp-4) 0 4px}
+.k-card>.k-cn,.k-cn{color:var(--k-text-2);font-size:var(--k-fs-sm);margin:0 0 var(--k-sp-3)}
+.k-card.k-tight{padding:var(--k-sp-3) var(--k-sp-4)}
+details.k-card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font:600 var(--k-fs-lg)/1.3 var(--k-f-body)}
+details.k-card>summary::-webkit-details-marker{display:none}
+details.k-card>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--k-text-2);border-bottom:2px solid var(--k-text-2);transform:rotate(45deg);margin:0 4px 3px auto;transition:transform .15s}
+details.k-card[open]>summary{margin-bottom:var(--k-sp-3)}
+details.k-card[open]>summary::after{transform:rotate(-135deg);margin-bottom:-3px}
+details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:var(--k-text-2)}
+/* a list of items that need someone: one line each, a chip in front */
+.k-list{list-style:none;margin:0;padding:0}
+.k-list>li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--k-border)}
+.k-list>li:first-child{border-top:0;padding-top:0}
+.k-list>li>.k-chip{flex:none}
+/* 7. data table */
+.k-tw{overflow-x:auto}
+.k-table{width:100%;border-collapse:collapse;font-size:var(--k-fs-sm)}
+.k-table th{font:600 var(--k-fs-xs)/1.3 var(--k-f-body);color:var(--k-text-2);text-align:left;text-transform:none;letter-spacing:0;padding:6px 10px 6px 0;border-bottom:1px solid var(--k-border);white-space:nowrap;vertical-align:bottom}
+.k-table td{padding:7px 10px 7px 0;border-bottom:1px solid var(--k-border);vertical-align:top}
+.k-table tr:last-child td{border-bottom:0}
+.k-table .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 8. buttons: secondary by default, one primary per screen */
+.k-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--k-r-md);
+ font:600 var(--k-fs-sm)/1 var(--k-f-body);text-decoration:none;cursor:pointer;white-space:nowrap;
+ background:var(--k-surface);color:var(--k-action);border:1px solid var(--k-border-2)}
+.k-btn:hover{border-color:var(--k-action);background:var(--k-action-soft)}
+.k-btn.k-primary,.k-btn[aria-pressed=true]{background:var(--k-action);border-color:var(--k-action);color:#fff}
+.k-btn.k-primary:hover{background:var(--k-action-hover);border-color:var(--k-action-hover)}
+.k-btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
+.k-btn.k-sm{min-height:30px;padding:0 10px;font-size:var(--k-fs-xs)}
+@media (pointer:coarse){.k-btn{min-height:44px}}
+/* segmented control: a switch between views (rep, period) */
+.k-seg{display:inline-flex;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface-2);padding:2px;gap:2px}
+.k-seg button{font:600 var(--k-fs-sm)/1 var(--k-f-body);color:var(--k-text-2);background:none;border:0;border-radius:6px;padding:0 12px;min-height:30px;cursor:pointer;white-space:nowrap}
+.k-seg button[aria-pressed=true]{background:var(--k-surface);color:var(--k-text);box-shadow:0 0 0 1px var(--k-border),0 1px 2px rgba(17,19,23,.06)}
+.k-seg button span{font-weight:500;color:var(--k-text-3);margin-left:4px;font-variant-numeric:tabular-nums}
+/* 2. builder header: identical on Allocation and Call Sheets */
+.k-bh{margin:0 0 var(--k-sp-3)}
+.k-bh .k-bh-top{display:flex;align-items:flex-start;gap:8px 12px;flex-wrap:wrap}
+.k-bh h2{font:600 var(--k-fs-xl)/1.25 var(--k-f-body);margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.k-bh h2 .k-rank{color:var(--k-text-3);font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}
+.k-bh .k-bh-sub{color:var(--k-text-2);font-size:var(--k-fs-sm);margin:2px 0 0}
+.k-bh .k-bh-chips{display:flex;flex-wrap:wrap;gap:6px;margin:var(--k-sp-2) 0 0}
+.k-hl{background:var(--k-highlight);border:1px solid var(--k-highlight-line);border-radius:var(--k-r-md);padding:12px 16px;margin:var(--k-sp-3) 0 0;color:var(--k-text)}
+.k-hl .k-hlbig{font:600 var(--k-fs-xl)/1.25 var(--k-f-num);margin:0 0 4px}
+.k-hl div{font-weight:600;font-size:var(--k-fs-md);line-height:1.4}
+.k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
+/* who to call: the first thing under the header on a call sheet */
+.k-who{display:grid;gap:8px;margin:var(--k-sp-3) 0 0}
+.k-who .k-wp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface)}
+.k-who .k-wp b{font-weight:600}.k-who .k-wp .k-wt{color:var(--k-text-2);font-size:var(--k-fs-sm)}
+.k-who .k-wp .k-wm{grid-column:1/-1;font-size:var(--k-fs-sm);overflow-wrap:anywhere}
+.k-who .k-wa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:520px){.k-who .k-wp{grid-template-columns:minmax(0,1fr)}.k-who .k-wa{justify-content:stretch}.k-who .k-wa .k-btn{flex:1}}
+/*KIT-CSS-END*/</style><style>
+/* layout only: color, type, cards, tiles, tables and chips are scripts/ui_kit.py */
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
-.sec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 14px}
-.sec>h2{font:600 17px/1.25 var(--f-head);margin:0 0 2px}.sec>.note{color:var(--muted);font-size:13px;margin:0 0 12px}
-.finding{font:600 20px/1.35 var(--f-head);margin:0}
-.finding b{color:var(--bad)}
-.fsub{color:var(--muted);margin:6px 0 0}
+body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.finding{font:600 20px/1.35 var(--k-f-body);margin:0}
+.finding b{color:var(--k-bad);font-family:var(--k-f-num)}
+.fsub{color:var(--k-text-2);margin:6px 0 0}
 .fun{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em 5em;gap:6px 12px;align-items:center}
-.fun .lab{font-size:13.5px}.fun .lab small{display:block;color:var(--muted);font-size:11.5px}
-.fun .track{height:26px;background:var(--bg);border-radius:4px;position:relative}
-.fun .track i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px;min-width:3px}
-.fun .row.narrow .track i{background:var(--bad)}
-.fun .num{font:600 18px var(--f-head);text-align:right;font-variant-numeric:tabular-nums}
-.fun .pct{font-size:12.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fun .lab{font-size:13.5px}.fun .lab small{display:block;color:var(--k-text-2);font-size:12px}
+.fun .track{height:26px;background:var(--k-surface-2);border-radius:4px;position:relative}
+.fun .track i{position:absolute;left:0;top:0;bottom:0;background:var(--k-neutral);border-radius:4px;min-width:3px}
+.fun .row.narrow .track i{background:var(--k-bad)}
+.fun .num{font:600 18px var(--k-f-num);text-align:right;font-variant-numeric:tabular-nums}
+.fun .pct{font-size:12.5px;color:var(--k-text-2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fun .row{display:contents}
-.fun .row.narrow .pct{color:var(--bad);font-weight:700}
-.fun .gap{grid-column:1/-1;height:0;border-top:1px dashed var(--line);margin:4px 0}
+.fun .row.narrow .pct{color:var(--k-bad);font-weight:700}
+.fun .gap{grid-column:1/-1;height:0;border-top:1px dashed var(--k-border);margin:4px 0}
 @media(max-width:600px){.fun{grid-template-columns:minmax(0,1fr) 4.5em 4.2em}.fun .track{grid-column:1/-1;order:0}.fun .lab{grid-column:1/2}}
-.drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.drop{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.drop b{display:block;font:600 26px var(--f-head);font-variant-numeric:tabular-nums}.drop span{font-size:13px;color:var(--muted)}
-.drop a{font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.kpi .l{font-size:13px;color:var(--muted);font-weight:600}
-.kpi .v{font:600 28px/1.1 var(--f-head);margin:4px 0 2px;font-variant-numeric:tabular-nums}.kpi .s{font-size:12px;color:var(--muted)}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{font:600 12px var(--f-body);color:var(--muted);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:7px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.up{color:var(--ok)}.dn{color:var(--bad)}
-.banner{background:var(--hl-bg);border-radius:6px;padding:8px 12px;font-size:13px}
+.k-tile a{font-size:12.5px}
+.up{color:var(--k-ok)}.dn{color:var(--k-bad)}
+.banner{background:var(--k-surface-2);border-radius:var(--k-r-md);padding:8px 12px;font-size:13px}
 .spark{width:120px;height:28px;display:block}
-.empty{color:var(--muted);font-style:italic}
+.empty{color:var(--k-text-2);font-style:italic}
 </style>
-<header class="mhead"><div class="mh-l"><h1>Friday Flow</h1><p class="mh-sub" id="sub"></p></div><div class="mh-r"><span class="mh-sub" id="upd"></span></div></header>
-<section class="sec" id="s-find"></section>
-<section class="sec" id="s-fun"></section>
-<section class="sec" id="s-drop"></section>
-<section class="sec" id="s-week"></section>
-<section class="sec" id="s-wow"></section>
-<section class="sec" id="s-trend" hidden></section>
+<header class="mhead"><div class="mh-l"><h1>Flow</h1><p class="mh-sub" id="sub"></p></div><div class="mh-r"><span class="mh-sub" id="upd"></span></div></header>
+<section class="k-card" id="s-find"></section>
+<section class="k-card" id="s-fun"></section>
+<section class="k-card" id="s-drop"></section>
+<section class="k-card" id="s-week"></section>
+<section class="k-card" id="s-wow"></section>
+<section class="k-card" id="s-trend" hidden></section>
 <script>
+/*KIT-JS-START*/
+var Kit=(function(){
+const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* 9. one date formatter: "Dec 4" this year, "Jul 2025" otherwise; a month alone is "Jul 2025" */
+function date(v,o){if(v==null||v==="")return (o&&o.none)||"";let y,m,d;
+ if(typeof v==="number"||v instanceof Date){const t=new Date(v);if(isNaN(t))return "";y=t.getFullYear();m=t.getMonth()+1;d=t.getDate()}
+ else{const s=String(v),x=/^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s);if(!x)return s;y=+x[1];m=+x[2];d=x[3]?+x[3]:null}
+ const now=(o&&o.now)?new Date(o.now):new Date();
+ return d&&y===now.getFullYear()?MO[m-1]+" "+d:MO[m-1]+" "+y}
+/* a moment, in Eastern time: "Dec 4, 6:09 am ET" */
+function stamp(v){const t=new Date(v);if(isNaN(t))return "";const p={};new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit",hour:"numeric",minute:"2-digit",hour12:true}).formatToParts(t).forEach(x=>p[x.type]=x.value);
+ return `${date(`${p.year}-${p.month}-${p.day}`)}, ${p.hour}:${p.minute} ${String(p.dayPeriod||"").toLowerCase()} ET`}
+/* every ISO date inside a sentence, through the same formatter */
+const dates=s=>String(s??"").replace(/\b\d{4}-\d{2}-\d{2}\b/g,x=>date(x));
+const chip=(label,tone,cls)=>`<span class="k-chip${cls?" "+cls:""}"${tone&&tone!=="neutral"?` data-tone="${tone}"`:""}>${e(label)}</span>`;
+const rep=n=>{const s=String(n||"").trim();return s?`<span class="k-rep"><i aria-hidden="true">${e(s[0].toUpperCase())}</i>${e(s.split(/\s+/)[0])}</span>`:""};
+const tile=(label,value,sub,o)=>`<div class="k-tile${o&&o.sm?" k-sm":""}"><div class="k-tl">${label}</div><div class="k-tv">${value}</div>${sub?`<div class="k-ts">${sub}</div>`:""}${o&&o.meter!=null?`<div class="k-meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,o.meter))}%"></i></div>`:""}</div>`;
+const card=(title,body,o)=>{o=o||{};const h=`<div class="k-ch"><h2>${title}</h2>${o.action?`<span class="k-ca">${o.action}</span>`:""}${o.note?`<p class="k-cn">${o.note}</p>`:""}</div>`;
+ return `<section class="k-card${o.cls?" "+o.cls:""}"${o.id?` id="${o.id}"`:""}>${title?h:""}${body}</section>`};
+const btn=(label,o)=>{o=o||{};const c="k-btn"+(o.primary?" k-primary":"")+(o.sm?" k-sm":"");
+ return o.href?`<a class="${c}" href="${e(o.href)}"${/^https?:/.test(o.href)?' target="_blank" rel="noopener"':""}>${label}</a>`:`<button type="button" class="${c}"${o.id?` id="${o.id}"`:""}${o.disabled?" disabled":""}>${label}</button>`};
+/* window chip: the call-window status the chart states, as a status chip */
+function windowTone(t){t=String(t||"");return /^In the window|open|Call window/i.test(t)?"ok":/past|late|closed|passed/i.test(t)?"warn":"neutral"}
+function splitChart(html){const m=/<div class="tcpill[^"]*">([\s\S]*?)<\/div>/.exec(html||"");
+ return m?{pill:m[1].replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'"),chart:(html||"").replace(m[0],"")}:{pill:"",chart:html||""}}
+/* 2. builder header: name; project · lots · market; chips; headline box; HubSpot link. One home for both tabs. */
+function bh(r,o){o=o||{};const sc=splitChart(r.chart);
+ const hl=r.hl4?`<div class="k-hl"><div class="k-hlbig">${e(r.hl4[0])}</div><div>${e(dates(r.hl4[1]))}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`
+  :`<div class="k-hl"><div>${e(r.h1)}</div>${!r.h2||/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}${r.ask?`<small>Topic: ${e(r.ask)}</small>`:""}</div>`;
+ const chips=[o.chips||"",sc.pill?chip(sc.pill,windowTone(sc.pill)):(r.group_label?chip(r.group_label,"neutral"):"")].filter(Boolean).join("");
+ return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
+<div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:sc.chart}}
+function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
+return {datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+/*KIT-JS-END*/
 {
 const D={"date": "2026-12-04", "current": {"date": "2026-12-04", "week_of": "2026-11-30", "previous": null, "rows": [{"stage": "Builders on Keenan's sheet", "count": 1493, "source": "data/sheet-2026-12-04/builders.csv", "period": "now", "last": null}, {"stage": "With a qualifying project (5+ lots, plat or plan)", "count": 253, "source": "candidates.csv", "period": "now", "last": null}, {"stage": "Project in its call window", "count": 27, "source": "call-list.csv call_window", "period": "now", "last": null}, {"stage": "\u2026with a direct contact on record", "count": 27, "source": "launch/allocation.html contacts (HubSpot + Keenan's tab)", "period": "now", "last": null}, {"stage": "\u2026loan check CLEAR", "count": 18, "source": "call-list.csv loan_screened = yes", "period": "now", "last": null}, {"stage": "In a rep's Rough", "count": 23, "source": "rough-state.json", "period": "now", "last": null}, {"stage": "Rough builders touched (call or email logged)", "count": 11, "source": "builder-history.csv (HubSpot)", "period": "week of 2026-11-30", "last": null}, {"stage": "Rough builders engaged (reply, connected call, meeting)", "count": 1, "source": "builder-history.csv (HubSpot)", "period": "week of 2026-11-30", "last": null}, {"stage": "Project submissions (New Submission)", "count": 1, "source": "scoreboard-data.json D2 (HubSpot)", "period": "December to date", "last": null}, {"stage": "Projects to Capital Review", "count": 1, "source": "scoreboard-data.json D1 (HubSpot)", "period": "December to date", "last": null}, {"stage": "Deals (LOI Issued)", "count": 1, "source": "scoreboard-data.json D7 (HubSpot)", "period": "December to date", "last": null}], "narrowest": ["With a qualifying project (5+ lots, plat or plan)", "Project in its call window", 253, 27]}, "history": [{"date": "2026-12-04", "rows": [{"stage": "Builders on Keenan's sheet", "count": 1493, "source": "data/sheet-2026-12-04/builders.csv", "period": "now", "last": null}, {"stage": "With a qualifying project (5+ lots, plat or plan)", "count": 253, "source": "candidates.csv", "period": "now", "last": null}, {"stage": "Project in its call window", "count": 27, "source": "call-list.csv call_window", "period": "now", "last": null}, {"stage": "\u2026with a direct contact on record", "count": 27, "source": "launch/allocation.html contacts (HubSpot + Keenan's tab)", "period": "now", "last": null}, {"stage": "\u2026loan check CLEAR", "count": 18, "source": "call-list.csv loan_screened = yes", "period": "now", "last": null}, {"stage": "In a rep's Rough", "count": 23, "source": "rough-state.json", "period": "now", "last": null}, {"stage": "Rough builders touched (call or email logged)", "count": 11, "source": "builder-history.csv (HubSpot)", "period": "week of 2026-11-30", "last": null}, {"stage": "Rough builders engaged (reply, connected call, meeting)", "count": 1, "source": "builder-history.csv (HubSpot)", "period": "week of 2026-11-30", "last": null}, {"stage": "Project submissions (New Submission)", "count": 1, "source": "scoreboard-data.json D2 (HubSpot)", "period": "December to date", "last": null}, {"stage": "Projects to Capital Review", "count": 1, "source": "scoreboard-data.json D1 (HubSpot)", "period": "December to date", "last": null}, {"stage": "Deals (LOI Issued)", "count": 1, "source": "scoreboard-data.json D7 (HubSpot)", "period": "December to date", "last": null}]}], "drops": [{"group": "Active Projects in Construction", "count": 90}, {"group": "Probably too late", "count": 82}, {"group": "No date on record", "count": 30}, {"group": "Not a builder, or not yet mapped to one", "count": 24}], "in_window_board": 27, "qualifying_board": 253};
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const NR="not on record";const v=x=>x==null?`<span class="empty">${NR}</span>`:e(x.toLocaleString("en-US"));
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const dshort=d=>/^\d{4}-\d{2}-\d{2}/.test(d||"")?MO[+d.slice(5,7)-1]+" "+(+d.slice(8,10)):(d||"");
+const dshort=d=>Kit.date(d);
 const C=D.current;
 const SHORT={"With a qualifying project (5+ lots, plat or plan)":"With a qualifying project","Project in its call window":"In its call window",
 "…with a direct contact on record":"With a direct contact","…loan check CLEAR":"Loan check clear"};
@@ -59,6 +173,7 @@ const sh=s=>SHORT[s]||s;
 const SRC=r=>/builders\.csv/.test(r.source)?"Keenan's sheet":/candidates/.test(r.source)?"Keenan's sheet, 5+ lots, plat or plan":/call_window/.test(r.source)?"Call window from the filing dates":/allocation/.test(r.source)?"HubSpot and Keenan's new-leads tab":/loan_screened/.test(r.source)?"Elementix loan check":/rough-state/.test(r.source)?"Ben's and Mike's Roughs":/history/.test(r.source)?"HubSpot":/scoreboard/.test(r.source)?"HubSpot, from the Scoreboard":r.source;
 if(!C){document.getElementById("s-find").innerHTML=`<p class="empty">No flow table on record yet. The first one is written on a Friday morning run.</p>`;["s-fun","s-drop","s-week","s-wow"].forEach(i=>document.getElementById(i).hidden=true)}
 else{
+document.querySelectorAll(".k-card").forEach(c=>setTimeout(()=>Kit.datesIn(c),0));
 document.getElementById("sub").textContent=`Week of ${dshort(C.week_of)} · Keenan's sheet to a Deal, whole team`;
 document.getElementById("upd").textContent=`Updated Fridays · this table ${dshort(C.date)}`+(C.previous?` · last ${dshort(C.previous.split("/")[1])}`:"");
 const N=C.narrowest;const pct=(a,b)=>a?Math.round(100*b/a):null;
@@ -67,25 +182,25 @@ document.getElementById("s-find").innerHTML=N?`<p class="finding">${e(sh(N[0]))}
 <p class="fsub">This is the biggest loss, so it is what we fix next.${D.drops.length&&N[1]==="Project in its call window"?` Of the ${drops} builders that drop here, ${D.drops.map(d=>`${d.count} ${d.group==="Active Projects in Construction"?"are already building":d.group==="Probably too late"?"are probably too late":d.group==="No date on record"?"have no date on record":"are not a builder or not yet mapped"}`).join(", ")}.`:""}</p>`:`<p class="empty">Narrowest step ${NR}.</p>`;
 const now=C.rows.filter(r=>r.period==="now");const mx=Math.max(1,...now.map(r=>r.count||0));
 const rough=r=>/Rough/.test(r.stage);
-document.getElementById("s-fun").innerHTML=`<h2>The funnel</h2><p class="note">Each bar is a count today; the % is how many carry through from the bar above. The red step is the narrowest.</p>
+document.getElementById("s-fun").innerHTML=`<h2>The funnel</h2><p class="k-cn">Each bar is a count today; the % is how many carry through from the bar above. The red step is the narrowest.</p>
 <div class="fun">${now.map((r,i)=>{const p=i&&!rough(r)?pct(now[i-1].count,r.count):null;const nar=N&&r.stage===N[1];
 return `${rough(r)?`<div class="gap"></div>`:""}<div class="row${nar?" narrow":""}"><div class="lab">${e(sh(r.stage))}<small>${e(SRC(r))}</small></div><div class="track"><i style="width:${100*(r.count||0)/mx}%"></i></div><div class="num">${v(r.count)}</div><div class="pct">${rough(r)?"own count":p==null?"":p+"% kept"}</div></div>`}).join("")}</div>
-<p class="note" style="margin-top:10px">The Rough is counted on its own: it includes builders picked before their loan check or with an unclear one, so it can be larger than the line above.</p>`;
-document.getElementById("s-drop").innerHTML=N&&N[1]==="Project in its call window"?`<h2>Why builders drop between qualifying and the call window</h2><p class="note">Of ${v(D.qualifying_board)} builders with a qualifying project, ${v(D.in_window_board)} are in their call window. The rest, by their group on the Allocation tab. Probably too late: the window has passed (plat or plan over 12 months old, or over half the homes started).</p>
-<div class="drops">${D.drops.map(d=>`<div class="drop"><b>${v(d.count)}</b><span>${e(d.group)}</span><br><a href="#allocation">See them on Allocation →</a></div>`).join("")}</div>`:"";
+<p class="k-cn" style="margin-top:10px">The Rough is counted on its own: it includes builders picked before their loan check or with an unclear one, so it can be larger than the line above.</p>`;
+document.getElementById("s-drop").innerHTML=N&&N[1]==="Project in its call window"?`<h2>Why builders drop between qualifying and the call window</h2><p class="k-cn">Of ${v(D.qualifying_board)} builders with a qualifying project, ${v(D.in_window_board)} are in their call window. The rest, by their group on the Allocation tab. Probably too late: the window has passed (plat or plan over 12 months old, or over half the homes started).</p>
+<div class="k-tiles">${D.drops.map(d=>Kit.tile(e(d.group),v(d.count),`<a class="k-link" href="#allocation">See them on Allocation →</a>`)).join("")}</div>`:"";
 if(!document.getElementById("s-drop").innerHTML)document.getElementById("s-drop").hidden=true;
 const wk=C.rows.filter(r=>r.period!=="now");
-document.getElementById("s-week").innerHTML=`<h2>Activity and outcomes</h2><p class="note">Rough builders this week, from the HubSpot history pull; outcomes month to date, from the Scoreboard.</p>
-<div class="kpis">${wk.map(r=>`<div class="kpi"><div class="l">${e(r.stage)}</div><div class="v">${v(r.count)}</div><div class="s">${e(r.period)}</div></div>`).join("")}</div>`;
+document.getElementById("s-week").innerHTML=`<h2>Activity and outcomes</h2><p class="k-cn">Rough builders this week, from the HubSpot history pull; outcomes month to date, from the Scoreboard.</p>
+<div class="k-tiles">${wk.map(r=>Kit.tile(e(r.stage),v(r.count),e(r.period))).join("")}</div>`;
 const H=D.history;
 if(H.length<2){document.getElementById("s-wow").innerHTML=`<h2>Week over week</h2><div class="banner">This is the first table. The change from last Friday shows from the next Friday run.</div>`}
 else{const P=H[H.length-2];const pv={};P.rows.forEach(r=>pv[r.stage]=r.count);
-document.getElementById("s-wow").innerHTML=`<h2>Week over week</h2><p class="note">${dshort(C.date)} against ${dshort(P.date)}.</p><div class="tw"><table><thead><tr><th>Stage</th><th class="n">This Friday</th><th class="n">Last Friday</th><th class="n">Change</th></tr></thead><tbody>${C.rows.map(r=>{const a=r.count,b=pv[r.stage];const d=a==null||b==null?null:a-b;
+document.getElementById("s-wow").innerHTML=`<h2>Week over week</h2><p class="k-cn">${dshort(C.date)} against ${dshort(P.date)}.</p><div class="k-tw"><table class="k-table"><thead><tr><th>Stage</th><th class="n">This Friday</th><th class="n">Last Friday</th><th class="n">Change</th></tr></thead><tbody>${C.rows.map(r=>{const a=r.count,b=pv[r.stage];const d=a==null||b==null?null:a-b;
 return `<tr><td>${e(sh(r.stage))}</td><td class="n">${v(a)}</td><td class="n">${v(b)}</td><td class="n ${d>0?"up":d<0?"dn":""}">${d==null?NR:(d>0?"+":"")+d}</td></tr>`}).join("")}</tbody></table></div>`}
 if(H.length>=3){const T=document.getElementById("s-trend");T.hidden=false;
-T.innerHTML=`<h2>Trend</h2><p class="note">Each stage across Fridays.</p><div class="tw"><table><tbody>${C.rows.map(r=>{const ys=H.map(h=>(h.rows.find(x=>x.stage===r.stage)||{}).count).filter(y=>y!=null);
+T.innerHTML=`<h2>Trend</h2><p class="k-cn">Each stage across Fridays.</p><div class="k-tw"><table class="k-table"><tbody>${C.rows.map(r=>{const ys=H.map(h=>(h.rows.find(x=>x.stage===r.stage)||{}).count).filter(y=>y!=null);
 if(ys.length<2)return "";const lo=Math.min(...ys),hi=Math.max(...ys),sp=hi-lo||1;const pts=ys.map((y,i)=>`${(i*118/(ys.length-1)+1).toFixed(1)},${(26-(y-lo)*24/sp).toFixed(1)}`).join(" ");
-return `<tr><td>${e(sh(r.stage))}</td><td><svg class="spark" viewBox="0 0 120 28" aria-hidden="true"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/></svg></td><td class="n">${v(ys[ys.length-1])}</td></tr>`}).join("")}</tbody></table></div>`}
+return `<tr><td>${e(sh(r.stage))}</td><td><svg class="spark" viewBox="0 0 120 28" aria-hidden="true"><polyline fill="none" stroke="var(--k-neutral)" stroke-width="2" points="${pts}"/></svg></td><td class="n">${v(ys[ys.length-1])}</td></tr>`}).join("")}</tbody></table></div>`}
 }
 }
 </script>
