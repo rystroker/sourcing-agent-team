@@ -66,6 +66,10 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 /* Ryan, 2026-12-06: Call Sheets lines up with Allocation: one-line rows, the Rough strip in the header, loop status on top */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
 .lcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+/* Ryan, 2026-12-06: "split the Rough and My Projects so they both can have 50% of the left side of the page": two equal cards,
+   each scrolling inside itself, the column pinned like Allocation's detail */
+@media (min-width:761px){.lcol{position:sticky;top:8px;height:calc(100vh - 96px)}.lcol>#list{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
+.lcol .cs-card{flex:1 1 0;min-height:0;overflow-y:auto;margin:0}}
 .cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(120px,1fr) 34px 112px 38px 80px 128px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .cs-head{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .cs-head .r,.cs-row .lt,.cs-row .mo{text-align:right}.cs-head .c,.cs-row .mo{text-align:center}
