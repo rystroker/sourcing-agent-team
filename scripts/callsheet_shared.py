@@ -176,7 +176,9 @@ if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.tou
 return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
 function list(){let g="",h=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span class="hx">Next step</span><span>Due</span><span class="hx">Last</span></div>`;
 const short=t=>String(t||"").replace(/^Step (\d+) of (\d+): Day \d+ /,"$1/$2 ").replace("Your own cadence","Own cadence");
-D.forEach((r,i)=>{const G=grp(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${GRP[G]} <span>(${D.filter(x=>grp(x)===G).length})</span></div>`}
+/* Ryan, 2026-12-06 ("A"): two groups, ranked top to bottom: Action now (overdue, due today, not started; most late first) and Coming up */
+const Q=r=>grp(r)==="later"?"next":"now",QN={now:"Action now",next:"Coming up"};
+D.forEach((r,i)=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${D.filter(x=>Q(x)===G).length})</span></div>`}
 const L=r.loop||{},a=att(r);const due=engagedNow(r)?"engaged":L.group==="overdue"?`${L.days_late}d late`:L.group==="today"?"today":L.next_due?sd(L.next_due):"—";
 h+=`<button class="cs-row${isDone(r)||engagedNow(r)?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(nextTxt(r).t)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="nx hx">${e(short(L.next_label))}</span><span class="due${L.group==="overdue"?" late":""}">${e(due)}</span><span class="la hx${a?"":" none"}">${a?e(dshort(a.t)):"none"}</span></button>`});
 document.getElementById("list").innerHTML=h}
@@ -187,7 +189,7 @@ const cnt=G=>D.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 D.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
 const cap=X.cap||15,open=Math.max(0,cap-D.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
 const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<D.length?" in":""}"></i>`).join("");
-el.className="rsum";el.innerHTML=`<div class="rs-row"><span class="rs-dots" role="img" aria-label="${D.length} of ${cap} in the Rough, ${open} open">${dots}</span><span><b>${open}</b> open · <a href="#g-overdue" class="chipg${cnt("overdue")?" late":""}" data-g="overdue"><b>${cnt("overdue")}</b> overdue</a> · <a href="#g-today" class="chipg" data-g="today"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
+el.className="rsum";el.innerHTML=`<div class="rs-row"><span class="rs-dots" role="img" aria-label="${D.length} of ${cap} in the Rough, ${open} open">${dots}</span><span><b>${open}</b> open · <a href="#g-now" class="chipg${cnt("overdue")?" late":""}" data-g="now"><b>${cnt("overdue")}</b> overdue</a> · <a href="#g-now" class="chipg" data-g="now"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
 <div class="rs-row"><span>Attempts <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"}) · last ${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</span></div>`;
 {const hr=document.querySelector(".mh-r"),sw=document.getElementById("sw");if(hr&&el.parentNode!==hr)hr.insertBefore(el,sw&&sw.parentNode===hr?sw.nextSibling:hr.firstChild)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}
