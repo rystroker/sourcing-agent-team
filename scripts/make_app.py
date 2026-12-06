@@ -190,24 +190,31 @@ MODULE_CSS = """
 #m-{m} .mh-al{align-items:flex-start;padding-top:12px;padding-bottom:12px}#m-{m} .mh-al .mh-l{flex:1 1 280px}
 #m-{m} .mh-subrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}#m-{m} .mh-subrow .mh-help{flex:0 1 auto}
 #m-{m} .mh-subrow .mh-help[open]{flex:1 0 100%}
-#m-{m} .rs{display:grid;gap:6px}#m-{m} .rs-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--k-text-2);white-space:nowrap}
-#m-{m} .rs-row .k-rep{min-width:64px}#m-{m} .rs-dots{display:inline-flex;gap:3px}
-#m-{m} .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}
-#m-{m} .rs-d.in{background:#004080;border-color:#004080}#m-{m} .rs-d.add{background:#0073E6;border-color:#0073E6}
+#m-{m} .rs{display:grid;gap:6px}
+/* Ryan, 2026-12-06: "line up the status meters on both pages": one grid for Allocation and Call Sheets */
+#m-{m} .rs-row{display:grid;grid-template-columns:76px 214px 330px;align-items:center;column-gap:10px;font-size:13px;color:var(--k-text-2);white-space:nowrap}
+#m-{m} .rs-row .k-rep{justify-self:start}#m-{m} .rs-row .rs-span{grid-column:2 / 4;overflow:hidden;text-overflow:ellipsis}
+#m-{m} .rs-dots{display:inline-flex;gap:3px}
+#m-{m} .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}#m-{m} .rs-d.in{background:#004080;border-color:#004080}#m-{m} .rs-d.add{background:#0073E6;border-color:#0073E6}
+#m-{m} .meter,#m-{m} .mh-al .mh-r .bar{display:grid;grid-template-columns:auto 118px;align-items:center;gap:14px}
+#m-{m} .rs-chip{justify-self:start}
 #m-{m} .rs-t b{font:600 14px var(--k-f-num);color:var(--k-text)}
-#m-{m} .mh-al .mh-r .bar{display:flex;align-items:center;gap:14px}
-@media(max-width:700px){#m-{m} .rs-row{white-space:normal;flex-wrap:wrap}}
+@media(max-width:1100px){#m-{m} .rs-row{grid-template-columns:76px 214px auto;white-space:normal}#m-{m} .meter,#m-{m} .mh-al .mh-r .bar{grid-template-columns:auto}}
+@media(max-width:700px){#m-{m} .rs-row{display:flex;flex-wrap:wrap;gap:6px 10px}}
+#m-{m} .mh-titlerow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#m-{m} .mh-l .fresh{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center;margin:2px 0 0}
 """
 
 CS_CSS = """
-#m-call-sheets .mh-r .sw{border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface-2);padding:2px;gap:2px}
-#m-call-sheets .mh-r .swb{color:var(--k-text-2);border:0!important;border-radius:6px;padding:0 12px;min-height:30px;font:600 13px var(--k-f-body)}
-#m-call-sheets .mh-r .swb span{color:var(--k-text-3)}
-#m-call-sheets .mh-r .swb[aria-pressed="true"]{background:var(--k-surface);color:var(--k-text);box-shadow:0 0 0 1px var(--k-border),0 1px 2px rgba(17,19,23,.06)}
-#m-call-sheets .mh-r .swb:focus-visible,#m-call-sheets .mh-r .rfb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#m-call-sheets .sw{border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface-2);padding:2px;gap:2px}
+#m-call-sheets .swb{color:var(--k-text-2);border:0!important;border-radius:6px;padding:0 12px;min-height:30px;font:600 13px var(--k-f-body)}
+#m-call-sheets .swb span{color:var(--k-text-3)}
+#m-call-sheets .swb[aria-pressed="true"]{background:var(--k-surface);color:var(--k-text);box-shadow:0 0 0 1px var(--k-border),0 1px 2px rgba(17,19,23,.06)}
+#m-call-sheets .swb:focus-visible,#m-call-sheets .mh-r .rfb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #m-call-sheets .mh-r .fresh{margin:0;width:auto;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
 #m-call-sheets .mh-r .rfb{color:var(--k-action);border:1px solid var(--k-border-2);background:var(--k-surface);border-radius:var(--k-r-md);min-height:30px;padding:0 10px}
 #m-call-sheets #viewing{order:3}
+#m-call-sheets .mh-subrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}#m-call-sheets .mh-subrow .mh-help{flex:0 1 auto}#m-call-sheets .mh-subrow .mh-help[open]{flex:1 0 100%}
+#m-call-sheets .mhead{align-items:flex-start;padding-top:12px;padding-bottom:12px}#m-call-sheets .swb{background:none;cursor:pointer}#m-call-sheets .sw{display:inline-flex}
 """
 
 AL_CSS = """

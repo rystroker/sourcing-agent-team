@@ -85,7 +85,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .grp-h span{color:var(--k-text-2);font-weight:500}
 @media (max-width:760px){.cs-head,.cs-row{grid-template-columns:22px minmax(100px,1fr) 30px 92px 30px 66px 110px}}
 .rsum{display:grid;gap:4px;font-size:13px;color:var(--k-text-2)}
-.rsum .rs-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rsum b{font:600 14px var(--k-f-num);color:var(--k-text)}
+.rsum b{font:600 14px var(--k-f-num);color:var(--k-text)}
 .rsum .rs-dots{display:inline-flex;gap:3px}.rsum .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}
 .rsum .rs-d.in{background:#004080;border-color:#004080}.rsum .late{color:var(--k-bad)}
 .rsum a{color:inherit;text-decoration:none}.rsum a:hover{text-decoration:underline}
@@ -215,9 +215,12 @@ const cnt=G=>DR.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 DR.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
 const cap=X.cap||15,open=Math.max(0,cap-DR.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
 const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<DR.length?" in":""}"></i>`).join("");
-el.className="rsum";el.innerHTML=`<div class="rs-row"><span class="rs-dots" role="img" aria-label="${DR.length} of ${cap} in the Rough, ${open} open">${dots}</span><span><b>${open}</b> open · <a href="#g-now" class="chipg${cnt("overdue")?" late":""}" data-g="now"><b>${cnt("overdue")}</b> overdue</a> · <a href="#g-now" class="chipg" data-g="now"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
-<div class="rs-row"><span>Attempts <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"}) · last ${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</span></div>`;
-{const hr=document.querySelector(".mh-r"),sw=document.getElementById("sw");if(hr&&el.parentNode!==hr)hr.insertBefore(el,sw&&sw.parentNode===hr?sw.nextSibling:hr.firstChild)}
+el.className="rsum meter";el.innerHTML=`<div class="rs"><div class="rs-row" role="img" aria-label="${e(R.first)}: ${DR.length} of ${cap} in the Rough, ${open} open">${Kit.rep(R.first)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open · <a href="#g-now" class="chipg${cnt("overdue")?" late":""}" data-g="now"><b>${cnt("overdue")}</b> overdue</a> · <a href="#g-now" class="chipg" data-g="now"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
+<div class="rs-row"><span></span><span class="rs-span">Attempts <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"}) · last ${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</span></div></div>
+<span class="rs-chip">${R.paused?Kit.chip("Refill paused","warn"):""}</span>`;
+{const ml=document.querySelector(".mh-l"),sw=document.getElementById("sw"),fr=document.querySelector(".fresh"),h=document.getElementById("who");
+ if(ml&&sw&&h&&!ml.querySelector(".mh-titlerow")){const tr=document.createElement("div");tr.className="mh-titlerow";h.parentNode.insertBefore(tr,h);tr.appendChild(h);tr.appendChild(sw);const sr=document.createElement("div");sr.className="mh-subrow";tr.after(sr);if(fr)sr.appendChild(fr);const hp=ml.querySelector(".mh-help");if(hp)sr.appendChild(hp)}}
+{const hr=document.querySelector(".mh-r");if(hr&&el.parentNode!==hr)hr.insertBefore(el,hr.firstChild)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}
 function callNow(r){const okp=x=>/\d{3}\D*\d{4}/.test(String(x.phone||""));const k=(r.contacts||[]).find(okp)||(r.contacts||[])[0];if(!k)return '<span class="callnow">No contact on record</span>';
 return `<span class="callnow">Call <b>${e(k.name||"")}</b>${k.title?` <small>${e(k.title)}</small>`:""}${okp(k)?` <a class="ph call" href="tel:${e(String(k.phone).replace(/[^0-9+]/g,""))}">${e(k.phone)}</a>`:(k.email?` <a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:"")}</span>`}

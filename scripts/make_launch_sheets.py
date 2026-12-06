@@ -713,7 +713,7 @@ const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filt
 const used=Math.min(CAP,inR+add),open=CAP-used,eng=(RS[t]||{}).engaged||0;
 const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<inR?" in":i<inR+add?" add":""}"></i>`).join("");
 return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough, ${add} just allocated, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${add?` · <b>${add}</b> just allocated`:""} · <b>${eng}</b> engaged this week</span></div>`}
-function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>${RS.paused?`<span class="k-chip" data-tone="warn" title="Ryan paused the automatic refill on ${RS.paused_since||""}">Refill paused</span>`:""}`;
+function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div><span class="rs-chip">${RS.paused?`<span class="k-chip" data-tone="warn" title="Ryan paused the automatic refill on ${RS.paused_since||""}">Refill paused</span>`:""}</span>`;
 const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
 
 (document.getElementById("out")||{}).value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
