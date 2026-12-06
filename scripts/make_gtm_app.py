@@ -140,7 +140,7 @@ def triage_section(date):
             f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Nothing here reaches the reps until you approve it. '
             f'Suggested: approve {c["Approve"]} (Keenan graded good, our checks pass), verify {c["Verify"]} (good: verify, or a check to clear), '
             f'held {c["Hold"]} (Keenan held, or a check fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
-    js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
     return head, js
 
 
