@@ -297,7 +297,15 @@ def project_fields(b, r):
         stage = WR.F.stage_label(dict(r, substage=ar["substage"] or r.get("substage", "")), RUN_DATE, _PLAT_ON)
     return {"hl4": M.hl4(r, x, ar, RUN_DATE, _PLAT_ON),
             "project": r["project"], "market": x["market"], "lots": _lots if _lots is not None else "", "h1": h1, "h2": h2, "ask": ask,
-            "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage}
+            "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage,
+            **M.stage_cols(r, RUN_DATE, _PLAT_ON), "ll": _ll(r)}   # Ryan, 2026-12-06: the list's stage tag and month count, the map's X
+def _ll(r):
+    try:
+        return [round(float(r["lat"]), 5), round(float(r["lon"]), 5)] if (r.get("lat") or "").strip() and (r.get("lon") or "").strip() else None
+    except (ValueError, KeyError):
+        return None
+
+
 # Keenan's "just new project leads" tab (Ryan, 2026-12-02: live): a builder that came in through it has no card on the
 # allocation board, so its card is built from the run's candidates.csv and the tab's named contacts.
 _LEADC = {}

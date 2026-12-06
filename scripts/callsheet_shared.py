@@ -63,6 +63,30 @@ details.sumbox>summary::-webkit-details-marker{display:none}
 details.sumbox>summary::after{content:"Show";margin-left:auto;font:600 12px var(--k-f-body);color:var(--k-action)}
 details.sumbox[open]>summary::after{content:"Hide"}
 details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
+/* Ryan, 2026-12-06: Call Sheets lines up with Allocation: one-line rows, the Rough strip in the header, loop status on top */
+.ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.lcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(120px,1fr) 34px 112px 38px minmax(0,96px) 70px 58px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.cs-head{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
+.cs-head .r,.cs-row .lt,.cs-row .mo{text-align:right}.cs-head .c,.cs-row .mo{text-align:center}
+.cs-row{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font-family:inherit;cursor:pointer}
+.cs-row:hover{background:var(--bg)}.cs-row[aria-current="true"]{background:var(--accent-soft)}.cs-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cs-row>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cs-row .n{color:var(--muted);font-variant-numeric:tabular-nums}.cs-row b{font-weight:600}.cs-row .lt{font-weight:600;font-variant-numeric:tabular-nums}
+.cs-row .mo{font-weight:600;font-variant-numeric:tabular-nums}.cs-row .nx{color:var(--k-text-2)}.cs-row .due.late{color:var(--k-bad);font-weight:600}
+.cs-row .la{color:var(--k-text-2)}.cs-row .la.none{color:var(--k-bad)}.cs-row.done b{text-decoration:line-through;color:var(--muted)}
+.cs-row .sg{display:inline-block;width:100%;max-width:112px;box-sizing:border-box;text-align:center;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;overflow:hidden;text-overflow:ellipsis}
+.sg1{background:#F1F2F4;color:#4A5163}.sg2{background:#DADCE1;color:#343946}.sg3{background:#B3B8C6;color:#23262F}.sg4{background:#6B7285;color:#fff}.sg5{background:#2E323C;color:#fff}
+.grp-h{font:600 13px var(--k-f-body);color:var(--k-text);background:var(--k-surface-2);padding:7px 10px}
+.grp-h span{color:var(--k-text-2);font-weight:500}
+@media (max-width:1180px){.cs-head,.cs-row{grid-template-columns:22px minmax(110px,1fr) 32px 104px 34px 64px}.cs-head .hx,.cs-row .hx{display:none}}
+.rsum{display:grid;gap:4px;font-size:13px;color:var(--k-text-2)}
+.rsum .rs-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rsum b{font:600 14px var(--k-f-num);color:var(--k-text)}
+.rsum .rs-dots{display:inline-flex;gap:3px}.rsum .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}
+.rsum .rs-d.in{background:#004080;border-color:#004080}.rsum .late{color:var(--k-bad)}
+.rsum a{color:inherit;text-decoration:none}.rsum a:hover{text-decoration:underline}
+.loopbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--k-border)}
+.loopbar .k-label{margin-right:4px}
 .otab.mp td{font-size:12.5px}.otab.mp td.num{text-align:right;white-space:nowrap}
 .otab.mp .open{font-weight:600}.otab.mp .shut{color:var(--muted)}
 """
@@ -150,17 +174,23 @@ if(L.group==="overdue")return {cls:"late",t:`${L.next_label} · ${L.days_late} b
 if(L.group==="today")return {cls:"",t:`${L.next_label} · due today`};
 if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.touches} attempt${L.touches===1?"":"s"} so far`:" · no attempt yet")};
 return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
-function list(){let g="",h=`<div class="band Rough">Who to call next · ${D.length}</div>`;
-D.forEach((r,i)=>{const G=grp(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${Kit.chip(GRP[G],GTONE[G])}<span>${D.filter(x=>grp(x)===G).length}</span></div>`}
-const n=nextTxt(r);
-h+=`<button class="cs-item${isDone(r)||engagedNow(r)?" done":""}" data-i="${i}" aria-current="${i===cur}"><span class="n">${i+1}</span><span><b>${e(r.builder)}${relChip(r)}${engagedNow(r)?Kit.chip("Engaged","ok"):""}</b>${n.t?`<span class="s nx ${n.cls}">${e(n.t)}</span>`:""}<span class="s">${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)}</span><span class="s">${e(r.market)}</span><span class="s st ${status(r).cls}">${e(status(r).text)}</span></span></button>`});
+function list(){let g="",h=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span class="hx">Next step</span><span>Due</span><span class="hx">Last</span></div>`;
+const short=t=>String(t||"").replace(/^Step (\d+) of (\d+): Day \d+ /,"$1/$2 ").replace("Your own cadence","Own cadence");
+D.forEach((r,i)=>{const G=grp(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${GRP[G]} <span>(${D.filter(x=>grp(x)===G).length})</span></div>`}
+const L=r.loop||{},a=att(r);const due=engagedNow(r)?"engaged":L.group==="overdue"?`${L.days_late}d late`:L.group==="today"?"today":L.next_due?sd(L.next_due):"—";
+h+=`<button class="cs-row${isDone(r)||engagedNow(r)?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(nextTxt(r).t)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="nx hx">${e(short(L.next_label))}</span><span class="due${L.group==="overdue"?" late":""}">${e(due)}</span><span class="la hx${a?"":" none"}">${a?e(dshort(a.t)):"none"}</span></button>`});
 document.getElementById("list").innerHTML=h}
+function loopBar(r,chips){const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":L.group==="overdue"?"bad":L.group==="today"?"warn":"neutral";
+return `<section class="loopbar" aria-label="Loop status"><span class="k-label">Loop status</span>${n.t?Kit.chip(n.t,tone):""}${chips||""}</section>`}
 function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};
 const cnt=G=>D.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 D.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
 const cap=X.cap||15,open=Math.max(0,cap-D.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
-el.innerHTML=`<div class="sumrow"><h2>The Rough</h2><span><b>${D.length}</b> of ${cap} · ${open} open</span>${GORD.map(G=>`<a href="#g-${G}" class="k-chip chipg${cnt(G)?"":" zero"}"${cnt(G)&&GTONE[G]!=="neutral"?` data-tone="${GTONE[G]}"`:""} data-g="${G}">${cnt(G)} ${GRP[G].toLowerCase()}</a>`).join("")}<span>Engaged this week <b>${eng.length}</b>${eng.length?" · "+eng.map(x=>e(x.builder)).join(", "):""}</span><span>Attempts <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"})</span><span>Last attempt <b>${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</b></span></div>`;
-el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"start",behavior:"smooth"})})}
+const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<D.length?" in":""}"></i>`).join("");
+el.className="rsum";el.innerHTML=`<div class="rs-row"><span class="rs-dots" role="img" aria-label="${D.length} of ${cap} in the Rough, ${open} open">${dots}</span><span><b>${open}</b> open · <a href="#g-overdue" class="chipg${cnt("overdue")?" late":""}" data-g="overdue"><b>${cnt("overdue")}</b> overdue</a> · <a href="#g-today" class="chipg" data-g="today"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
+<div class="rs-row"><span>Attempts <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"}) · last ${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</span></div>`;
+{const hr=document.querySelector(".mh-r"),sw=document.getElementById("sw");if(hr&&el.parentNode!==hr)hr.insertBefore(el,sw&&sw.parentNode===hr?sw.nextSibling:hr.firstChild)}
+el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}
 function callNow(r){const okp=x=>/\d{3}\D*\d{4}/.test(String(x.phone||""));const k=(r.contacts||[]).find(okp)||(r.contacts||[])[0];if(!k)return '<span class="callnow">No contact on record</span>';
 return `<span class="callnow">Call <b>${e(k.name||"")}</b>${k.title?` <small>${e(k.title)}</small>`:""}${okp(k)?` <a class="ph call" href="tel:${e(String(k.phone).replace(/[^0-9+]/g,""))}">${e(k.phone)}</a>`:(k.email?` <a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:"")}</span>`}
 let showMine=false;
@@ -202,9 +232,11 @@ def _swaps(logo_uri):
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
         ('<article class="file" id="file" aria-live="polite"></article></div>',
-         '<div class="rcol"><section class="file sumbox" id="sum" aria-label="The Rough summary"></section>'
-         '<details class="file sumbox" id="mine" aria-label="My Projects"></details>'
+         '<div class="rcol"><section id="sum" aria-label="The Rough"></section>'
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),
+        ('<div class="ws"><nav class="list" id="list" aria-label="Builders"></nav>',
+         '<div class="ws"><div class="lcol"><nav class="list" id="list" aria-label="Builders"></nav>'
+         '<details class="file sumbox" id="mine" aria-label="My Projects"></details></div>'),
         ("function draw(){list();file();bul();", NEWJS + "function draw(){list();summary();mine();file();bul();"),
     ]
 
