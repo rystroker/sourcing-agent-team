@@ -171,6 +171,7 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-hl .k-mapw a{font:600 12px var(--k-f-body);color:var(--k-action);text-decoration:none;white-space:nowrap}
 .k-hl .k-mapw a:hover{text-decoration:underline}.k-hl .k-mapw .k-noaddr{font:500 12px var(--k-f-body);color:var(--k-text-2);white-space:nowrap}.k-hl .k-mapw a.k-mapa{display:block;line-height:0}
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
+.k-map .k-city circle{fill:#FFE666;stroke:#004080}.k-map .k-city text{font-family:Inter,system-ui,sans-serif;font-weight:700;fill:#111317;paint-order:stroke;stroke:#FFFFFF;stroke-linejoin:round}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .tcv{margin:0 0 6px;font-size:var(--k-fs-md);line-height:1.45;color:var(--k-text)}.tcv b{font-weight:700}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
@@ -229,8 +230,12 @@ function splitChart(html){const m=/<div class="tcpill[^"]*">([\s\S]*?)<\/div>/.e
 /* 2. builder header: name; project · lots · market; chips; headline box; HubSpot link. One home for both tabs. */
 const GEO=__GEO__;
 const STAGE={"PLATS":"Platted","LOTS IN PLAT REVIEW":"Plat in review","LOTS · PLAN APPROVED":"Plan approved","LOTS · PLAN IN REVIEW":"Plan in review"};
+/* Ryan, 2026-12-06: a yellow dot for each focus market, labelled with its airport code (CLT, RDU, IAH, AUS, ATL) */
 function map(county,st){const G=GEO[st];if(!G)return "";const c=String(county||"").split(/,\s*/).find(n=>G.counties[n]);
- return `<svg class="k-map" viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="${e(c?c+" County, "+st:st)}"><path class="k-st" d="${G.state}"/>${c?`<path class="k-co" d="${G.counties[c]}"/>`:""}</svg>`}
+ const C=G.cities||[],w=+G.w,h=+G.h,u=1/Math.min(200/(w+12),110/(h+16));   /* svg units per screen px: same dot and label size on every state */
+ const pins=C.map(([k,x,y,sd])=>{const R=4.5*u,f=11*u,g=R+3*u,L=sd==="l"?[x-g,y+f*.36,"end"]:sd==="b"?[x,y+R+f,"middle"]:sd==="t"?[x,y-R-3*u,"middle"]:[x+g,y+f*.36,"start"];
+  return `<g class="k-city"><circle cx="${x}" cy="${y}" r="${R.toFixed(2)}" stroke-width="${(1.2*u).toFixed(2)}"/><text x="${L[0].toFixed(1)}" y="${L[1].toFixed(1)}" text-anchor="${L[2]}" font-size="${f.toFixed(2)}" stroke-width="${(3*u).toFixed(2)}">${e(k)}</text></g>`}).join("");
+ return `<svg class="k-map" viewBox="-6 -8 ${w+12} ${h+16}" overflow="visible" role="img" aria-label="${e((c?c+" County, ":"")+st+(C.length?" · "+C.map(x=>x[0]).join(", "):""))}"><path class="k-st" d="${G.state}"/>${c?`<path class="k-co" d="${G.counties[c]}"/>`:""}${pins}</svg>`}
 /* Ryan, 2026-12-06: "the name of the project as the header, then the # of Units. Then the next line shows the date and #
    of months ago"; the state in light blue with the county in royal blue to the right */
 /* the project on Google: satellite view by default (are roads and lots in?), Street View at the county's map point */
