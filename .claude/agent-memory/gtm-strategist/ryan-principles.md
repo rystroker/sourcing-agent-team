@@ -1545,3 +1545,7 @@ Became: v1 is not written. v0 and the blind rebuild (1,385 of 1,386 rows) stay i
 ## 2026-12-06 · CLAUDE.md holds the rule in force; how to talk to Ryan goes in it
 Ryan: "I want to Improve the Claude.md file" → picked A (keep each rule's current version, move history out) → "yes and also Incorporate these guidelines" (WHO I AM, DEFAULTS, SHOW DON'T TELL, HELP MY MEMORY, DECISIONS, TASKS & UPDATES, AVOID).
 Became (branch claude/handoff-decisions-2026-12-06, not on main): CLAUDE.md rewritten from 523 lines / 44,501 chars to 356 lines / 26,836 chars (-40%). New section "How to talk to Ryan" binds every agent. Dated history removed (it lives here); the full prior file is kept verbatim at reference/claude-md-full-2026-12-06.md. Open items became a table with owner and default; settled ones (lot band, cadence, bank facilities, openers, briefs pause) moved into Definitions. check_alignment 0 findings, --test PASS; tool_guard --check OK.
+
+## 2026-12-06 · "How to talk to Ryan" stays inline in CLAUDE.md
+Ryan: "should the section near the top just be a link to an MD file?" → "a" (keep inline; not an @import, not a plain link).
+Became: no change to CLAUDE.md; the section stays in the file every agent loads.
