@@ -169,7 +169,7 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-hl .k-map{flex:none;width:200px;height:auto;max-height:110px}
 .k-hl .k-mapw{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
 .k-hl .k-mapw a{font:600 12px var(--k-f-body);color:var(--k-action);text-decoration:none;white-space:nowrap}
-.k-hl .k-mapw a:hover{text-decoration:underline}.k-hl .k-mapw a.k-mapa{display:block;line-height:0}
+.k-hl .k-mapw a:hover{text-decoration:underline}.k-hl .k-mapw .k-noaddr{font:500 12px var(--k-f-body);color:var(--k-text-2);white-space:nowrap}.k-hl .k-mapw a.k-mapa{display:block;line-height:0}
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
@@ -243,10 +243,13 @@ function street(r,addr,town){if(addr)return addr;const a=String(r.addr_street||r
  const p=/\(([^)]*)\)/.exec(a);let s=(p?p[1]:a.split(",")[0]).trim();
  const t=String(town||"").trim();if(t&&s.toUpperCase().endsWith(" "+t.toUpperCase()))s=s.slice(0,-t.length-1);   /* the town is on the same line */
  return s.replace(/\b([A-Z])([A-Z]+)\b/g,(m,x,y)=>x+y.toLowerCase())}
-function mapBlock(r,county,st,o){const svg=map(county,st);const L=mapLinks(r);if(!L)return svg;
+/* Ryan, 2026-12-06: "If there is no exact address, there don't link to anything, Instead clarify there Is no current address".
+   An exact address or the county's map point links; a search never does. */
+function mapBlock(r,county,st,o){const svg=map(county,st);const L=mapLinks(r);
+ if(!L||L.kind==="search")return `<div class="k-mapw">${svg}<span class="k-noaddr">No address on record yet</span></div>`;
  const tap=k=>` data-maptap="${k}" data-b="${e(r.sheet_builder||r.builder)}" data-rep="${e(o.rep||"")}" target="_blank" rel="noopener"`;
- return `<div class="k-mapw">${svg?`<a class="k-mapa" href="${e(L.sat)}"${tap(L.kind==="search"?"search":"open")} aria-label="Open the project on Google Maps">${svg}</a>`:""}
-<a href="${e(L.sat)}"${tap(L.kind==="search"?"search":"open")}>${L.kind==="search"?"Search map ↗":"Open map ↗"}</a>${L.sv?`<a href="${e(L.sv)}"${tap("streetview")}>Street View ↗</a>`:""}</div>`}
+ return `<div class="k-mapw">${svg?`<a class="k-mapa" href="${e(L.sat)}"${tap("open")} aria-label="Open the project on Google Maps">${svg}</a>`:""}
+<a href="${e(L.sat)}"${tap("open")}>Open map ↗</a>${L.sv?`<a href="${e(L.sv)}"${tap("streetview")}>Street View ↗</a>`:""}</div>`}
 function bh(r,o){o=o||{};const sc=splitChart(r.chart);
  const hl=r.hl4&&hlx(r)?hlx(r,o):r.hl4?`<div class="k-hl"><div class="k-hlbig">${e(r.hl4[0])}</div><div>${e(dates(r.hl4[1]))}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`
   :`<div class="k-hl"><div>${e(r.h1)}</div>${!r.h2||/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}${r.ask?`<small>Topic: ${e(r.ask)}</small>`:""}</div>`;
