@@ -1533,3 +1533,7 @@ Became: HubSpot history pulled first (3 new rows, Triple A Homes, Dec 4); runs/2
 
 ## 2026-12-06 — Archive the Agent Architecture thread
 Ryan: "can this thread be archived?" Open items moved to runs/2026-12-06/thread-handoff-agent-architecture.md before archiving.
+
+## 2026-12-06 · Plat note to Keenan is dropped
+Ryan: "c" (asked: redraft the plat note with a deadline and Mecklenburg and Wake first, redraft as is, or drop it).
+Became: no new draft. The old draft r4438697362229945605 was already gone from Drafts and never sent (the Dec 2 thread holds only Ryan's original message). The plat-date ask to Keenan is closed in this thread; the legal-name asks for Stoneworks, City Choice Homes and Robuck Homes need another route.
