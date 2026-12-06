@@ -330,10 +330,14 @@ def _window_words(opens, close, filed, typical, was_due, what):
     if TODAY <= close:
         n = (close - TODAY).days
         return f"In the window · {n} day{'' if n == 1 else 's'} left", f"{typical} around {_fmt(close)}, and the loan comes with them." if what == "first permits" else f"{typical}, around {_fmt(close)}."
+    # Ryan, 2026-12-06 ("Does this statement make sense given what we know"): past the typical date but inside 12 months the
+    # board keeps the project in the window (nothing on record says it moved on), so the line says that, not "closed"
+    if (TODAY - filed).days <= 365:
+        if what == "first permits":
+            return "In the window · no permit on record yet", f"{was_due} around {_fmt(close)}, and none is on record. Ask if the loan is set."
+        return "In review · no approval on record yet", f"{was_due} around {_fmt(close)}. Ask where approval stands and how they will fund the site work."
     ago = _span((TODAY - close).days)
-    ago = ago if not ago.endswith(" days") or int(ago.split()[0]) < 14 else f"{round(int(ago.split()[0]) / 7)} weeks"
-    head = f"Window closed {ago} ago" if (TODAY - filed).days <= 365 else f"{ago.capitalize()} past the window"
-    return head, f"{was_due} around {_fmt(close)}. Ask if the loan is set."
+    return f"{ago.capitalize()} past the window", f"{was_due} around {_fmt(close)}. Ask if the loan is set."
 
 
 def time_chart(x, area):
@@ -397,6 +401,16 @@ def time_chart(x, area):
                            (TODAY - _dt.timedelta(days=1), bend, "arrow", "Call window", "Call window")])
         return (pill("In the window · construction loan next", True) +
                 _verdict("In the window", f"the plan is approved ({'site work permitted' if sub.startswith('Site') else 'bonding'}), so the construction loan comes next.") + bsvg)
+    if plan and ((x.get("substage") or "").strip() or sub) == "Plan approved":
+        # entered_stage_on is the approval date (facts.py: an approved lead's signal date IS the approval date)
+        astart = d - _dt.timedelta(days=25)
+        aend = max(TODAY + _dt.timedelta(days=60), d + _dt.timedelta(days=240))
+        asvg = _bar(astart, aend, mark=(d, f"Plan approved {_fmt(d)} · county record"),
+                    zones=[(astart, d, "not", "", ""), (d, aend, "arrow", "Call window", "Call window")])
+        fresh = (TODAY - d).days <= 365
+        return (pill(f"In the window · plan approved {_fmt(d)}" if fresh else "Approved over 12 months ago", fresh) +
+                _verdict("In the window · no permit on record yet" if fresh else "Approved over 12 months ago, no permit on record",
+                         f"the plan was approved {_fmt(d)}; the AD&C loan is usually set at approval. Ask if the loan is set.") + asvg)
     if plan:
         if TODAY > close:
             p = pill(f"In the window · plan filed {_fmt(d)}", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
