@@ -95,7 +95,8 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
-/* who to call: the first thing under the header on a call sheet */
+/* who to call: the last block of a builder's detail, after the project research (Ryan, 2026-12-06) */
+.k-whoend{border-top:1px solid var(--k-border);margin-top:var(--k-sp-4);padding-top:var(--k-sp-2)}
 .k-who{display:grid;gap:8px;margin:var(--k-sp-3) 0 0}
 .k-who .k-wp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface)}
 .k-who .k-wp b{font-weight:600}.k-who .k-wp .k-wt{color:var(--k-text-2);font-size:var(--k-fs-sm)}
@@ -377,7 +378,6 @@ const oth=r.others.length?`<div class="otab fund"><table><thead><tr><th>Project<
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
 const BH=Kit.bh(r,{rank:cur+1,chips:relChip(r)+since+STATUS,rep:typeof rep!=="undefined"?rep:""});
 document.getElementById("file").innerHTML=`${BH.html}
-${who}
 ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
 <div class="row"><div>HubSpot</div><div>${hsline}</div></div>
 <div class="row"><div>History</div><div>${r.spoke?`<div style="margin:0 0 4px"><b>Last reply ${e(sd(r.spoke.date))}${r.spoke.who?", "+e(r.spoke.who):""}:</b> ${e(r.spoke.gist)}</div>`:""}${hist}</div></div>
@@ -385,6 +385,7 @@ ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg><
 <div class="row"><div>How they fund today</div><div>${funding(r)}</div></div>
 <div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="k-whoend">${who}</div>
 <div class="acts actbar">${r.hs?`<a class="k-btn k-sm" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="k-btn k-sm" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button><button class="k-btn k-sm k-primary" id="next" ${cur>=D.length-1?"disabled":""}>Next builder →</button></div>
 <p class="hint" style="margin:6px 0 0">Sources: county records (Keenan's sheet), HubSpot, recorded loans. If one is wrong, the builder knows best.</p>`;
 document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()};

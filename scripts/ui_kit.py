@@ -173,7 +173,8 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
-/* who to call: the first thing under the header on a call sheet */
+/* who to call: the last block of a builder's detail, after the project research (Ryan, 2026-12-06) */
+.k-whoend{border-top:1px solid var(--k-border);margin-top:var(--k-sp-4);padding-top:var(--k-sp-2)}
 .k-who{display:grid;gap:8px;margin:var(--k-sp-3) 0 0}
 .k-who .k-wp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface)}
 .k-who .k-wp b{font-weight:600}.k-who .k-wp .k-wt{color:var(--k-text-2);font-size:var(--k-fs-sm)}
