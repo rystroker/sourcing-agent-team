@@ -171,11 +171,13 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-hl .k-mapw a{font:600 12px var(--k-f-body);color:var(--k-action);text-decoration:none;white-space:nowrap}
 .k-hl .k-mapw a:hover{text-decoration:underline}.k-hl .k-mapw .k-noaddr{font:500 12px var(--k-f-body);color:var(--k-text-2);white-space:nowrap}.k-hl .k-mapw a.k-mapa{display:block;line-height:0}
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
+.k-map .k-city circle{fill:#FFE666;stroke:#004080}.k-map .k-city text{font-family:Inter,system-ui,sans-serif;font-weight:700;fill:#111317;paint-order:stroke;stroke:#FFFFFF;stroke-linejoin:round}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .tcv{margin:0 0 6px;font-size:var(--k-fs-md);line-height:1.45;color:var(--k-text)}.tcv b{font-weight:700}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
 /* a builder's detail reads as one story (Ryan, 2026-12-06): The project, The builder, Our history, then Who to call */
 .k-sec{font:600 var(--k-fs-md)/1.3 var(--k-f-body);color:var(--k-text);margin:var(--k-sp-5) 0 var(--k-sp-2);padding-top:var(--k-sp-3);border-top:1px solid var(--k-border)}
+.k-sec.k-sec-gap{min-height:1.3em}
 .k-sec.k-sec0{margin-top:var(--k-sp-3);padding-top:0;border-top:0}
 .k-whoend{margin-top:0}
 /* long tables and lists show their first 3 rows; "Show all" opens the rest */
@@ -229,8 +231,12 @@ function splitChart(html){const m=/<div class="tcpill[^"]*">([\s\S]*?)<\/div>/.e
 /* 2. builder header: name; project · lots · market; chips; headline box; HubSpot link. One home for both tabs. */
 const GEO=__GEO__;
 const STAGE={"PLATS":"Platted","LOTS IN PLAT REVIEW":"Plat in review","LOTS · PLAN APPROVED":"Plan approved","LOTS · PLAN IN REVIEW":"Plan in review"};
+/* Ryan, 2026-12-06: a yellow dot for each focus market, labelled with its airport code (CLT, RDU, IAH, AUS, ATL) */
 function map(county,st){const G=GEO[st];if(!G)return "";const c=String(county||"").split(/,\s*/).find(n=>G.counties[n]);
- return `<svg class="k-map" viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="${e(c?c+" County, "+st:st)}"><path class="k-st" d="${G.state}"/>${c?`<path class="k-co" d="${G.counties[c]}"/>`:""}</svg>`}
+ const C=G.cities||[],w=+G.w,h=+G.h,u=1/Math.min(200/(w+12),110/(h+16));   /* svg units per screen px: same dot and label size on every state */
+ const pins=C.map(([k,x,y,sd])=>{const R=4.5*u,f=11*u,g=R+3*u,L=sd==="l"?[x-g,y+f*.36,"end"]:sd==="b"?[x,y+R+f,"middle"]:sd==="t"?[x,y-R-3*u,"middle"]:[x+g,y+f*.36,"start"];
+  return `<g class="k-city"><circle cx="${x}" cy="${y}" r="${R.toFixed(2)}" stroke-width="${(1.2*u).toFixed(2)}"/><text x="${L[0].toFixed(1)}" y="${L[1].toFixed(1)}" text-anchor="${L[2]}" font-size="${f.toFixed(2)}" stroke-width="${(3*u).toFixed(2)}">${e(k)}</text></g>`}).join("");
+ return `<svg class="k-map" viewBox="-6 -8 ${w+12} ${h+16}" overflow="visible" role="img" aria-label="${e((c?c+" County, ":"")+st+(C.length?" · "+C.map(x=>x[0]).join(", "):""))}"><path class="k-st" d="${G.state}"/>${c?`<path class="k-co" d="${G.counties[c]}"/>`:""}${pins}</svg>`}
 /* Ryan, 2026-12-06: "the name of the project as the header, then the # of Units. Then the next line shows the date and #
    of months ago"; the state in light blue with the county in royal blue to the right */
 /* the project on Google: satellite view by default (are roads and lots in?), Street View at the county's map point */
@@ -271,7 +277,7 @@ function bh(r,o){o=o||{};const sc=splitChart(r.chart);
  const hl=r.hl4&&hlx(r)?hlx(r,o):r.hl4?`<div class="k-hl"><div class="k-hlbig">${e(r.hl4[0])}</div><div>${e(dates(r.hl4[1]))}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`
   :`<div class="k-hl"><div>${e(r.h1)}</div>${!r.h2||/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}${r.ask?`<small>Topic: ${e(r.ask)}</small>`:""}</div>`;
  const chips=o.chips||"";   /* the call-window chip is gone: the timeline under the header shows it (Ryan, 2026-12-06) */
- const why=sc.chart&&sc.chart.trim()?`<h3 class="k-sec">Why now</h3>${sc.chart}`:"";   /* Ryan, 2026-12-06: Why now right after the project box */
+ const why=sc.chart&&sc.chart.trim()?`<div class="k-sec k-sec-gap" aria-hidden="true"></div>${sc.chart}`:"";   /* Ryan, 2026-12-06: no "Why now" words, keep the row */   /* Ryan, 2026-12-06: Why now right after the project box */
  return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
 ${r.hl4&&hlx(r)?"":`<div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>`}${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:why}}
 function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
