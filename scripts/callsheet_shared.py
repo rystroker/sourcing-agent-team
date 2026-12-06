@@ -183,16 +183,19 @@ const ENG=new Set(["salesqualifiedlead","opportunity","customer"]);
 const grp=r=>(r.loop||{}).group||"later";
 const engagedNow=r=>ENG.has((LIVE[r.hsid]||{}).life||"");
 function nextTxt(r){const L=r.loop||{};if(engagedNow(r))return {cls:"",t:"Engaged in HubSpot · moves to My Projects tomorrow"};
-if(L.group==="overdue")return {cls:"late",t:`${L.next_label} · ${L.days_late} business day${L.days_late===1?"":"s"} late`};
-if(L.group==="today")return {cls:"",t:`${L.next_label} · due today`};
+/* Ryan, 2026-12-06 ("switch the status column too"): lateness is live: business days only, 12-hour buffer (Kit.bizLate) */
+const lv=L.arm==="loop"?Kit.bizLate(L.next_due):0;
+if(lv>0)return {cls:"late",t:`${L.next_label} · ${lv} business day${lv===1?"":"s"} late`};
+if(L.group==="overdue"||L.group==="today")return {cls:"",t:`${L.next_label} · due ${L.next_due&&L.next_due.slice(0,10)===new Date().toISOString().slice(0,10)?"today":sd(L.next_due)}`};
 if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.touches} attempt${L.touches===1?"":"s"} so far`:" · no attempt yet")};
 return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
 /* Ryan, 2026-12-06: "there are three sections "The Rough" "My Projects" and "Project Details". Each should have It's own card
    ... a royal blue sub-header that stays at the top": the list is two cards, each with a pinned royal blue header */
 function list(){const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`;
 const QN={now:"Action now",next:"Coming up"};const Q=r=>grp(r)==="later"?"next":"now";
-const row=(r,i)=>{const L=r.loop||{};const due=r.my?((r.myp||{}).stage||"Engaged"):engagedNow(r)?"engaged":L.group==="overdue"?`${L.days_late}d late`:L.group==="today"?"today":L.group==="notstarted"?"not started":L.next_due?sd(L.next_due):"—";
-return `<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${L.group==="overdue"?" late":""}">${e(due)}</span>${lastAct(r)}</button>`};
+const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"?Kit.bizLate(L.next_due):0;
+const due=r.my?((r.myp||{}).stage||"Engaged"):engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
+return `<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${lv>0?" late":""}">${e(due)}</span>${lastAct(r)}</button>`};
 const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub">The Rough <span>${R.length}</span></div>${head}`;
 R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
 if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
@@ -207,7 +210,7 @@ const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in pare
 return t?`<span class="la" title="${e(dd)} day${dd===1?"":"s"} ago">${e(String(k||"").toLowerCase())} ${e(dshort(t))} (${e(dd)}d)</span>`:`<span class="la none">none logged</span>`}
 function myBar(r){const m=r.myp||{},lc=m.last_connection;
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Project</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):Kit.chip("No submission yet","warn")}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
-function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":L.group==="overdue"?"bad":L.group==="today"?"warn":"neutral";
+function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":n.cls==="late"?"bad":L.group==="overdue"||L.group==="today"?"warn":"neutral";
 const t=String(n.t||"").replace(/^Step (\d+) of (\d+): /,"Step $1 of $2 · ").replace(/ (\d+) business days? late$/,(m,d)=>` ${d} workday${d==="1"?"":"s"} late`);
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">The Rough</span>${t?Kit.chip(t,tone):""}${extra||""}</section>`}
 function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>!r.my);

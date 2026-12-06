@@ -208,9 +208,10 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
  const o=c.classList.toggle("k-open");b.textContent=o?"Show the top 3":"Show all "+b.dataset.n});
 /* Ryan, 2026-12-06: a loop builder is late once its play's due day has passed plus a 12-hour buffer, weekends not counted:
    the deadline is noon of the next business day after the due date (due Friday: late after Monday noon) */
-function lateDue(due,now){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(due||""));if(!m)return false;const d=new Date(+m[1],+m[2]-1,+m[3]);
- do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);d.setHours(12,0,0,0);return (now||Date.now())>d.getTime()}
-return {top3,map,lateDue,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+function bizLate(due,now){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(due||""));if(!m)return 0;const d=new Date(+m[1],+m[2]-1,+m[3]),t=now||Date.now();let n=0;
+ for(let i=0;i<400;i++){do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);d.setHours(12,0,0,0);if(t>d.getTime())n++;else break}return n}   /* business-day noons passed since the due day */
+function lateDue(due,now){return bizLate(due,now)>0}
+return {bizLate,top3,map,lateDue,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 /*KIT-JS-END*/</script>
 <style>
 /* Day Sheet: the week's list on the left, the selected builder's file on the right */
