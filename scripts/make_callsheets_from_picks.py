@@ -326,6 +326,8 @@ arms = []
 _spk = importlib.util.spec_from_file_location("rough_kpi", os.path.join(ROOT, "scripts", "rough_kpi.py"))
 RK = importlib.util.module_from_spec(_spk); _spk.loader.exec_module(RK)
 _RUN_DIR = os.path.join(ROOT, "runs", RUN_DATE.isoformat())
+_lp = os.path.join(_RUN_DIR, "rough-lifecycle.csv")   # HubSpot lifecycle of the Rough companies (scripts/rough.py reads it too)
+LIFE = {row["company_id"]: row["lifecyclestage"] for row in csv.DictReader(open(_lp, encoding="utf-8"))} if os.path.exists(_lp) else {}
 _MR_ID, _MR_NAME, _MR_KEY = RK.master(_RUN_DIR)
 SLOTS = {(k, sl["builder"]): sl for k in REPS for sl in ((_st.get("reps", {}).get(k, {}) or {}).get("slots") or [])
          if sl.get("status") == "filled" and sl.get("builder")} if _states else {}
@@ -412,6 +414,9 @@ for rep, hand in HANDS.items():
         sc["hsid"] = hsid if hsid.isdigit() else ""
         sc["snap"] = CSS_.snapshot(sc["history"])
         _slot = SLOTS.get((first.lower(), n)) or {}
+        # Ryan, 2026-12-06: the call sheet shows the HubSpot lifecycle stage and only this sequence's attempts
+        sc["life"] = LIFE.get(sc["hsid"], "")
+        sc["entered"] = _slot.get("entered", "")
         sc["loop"] = RK.loop_status(_slot, RUN_DATE) if _slot else {"group": "later", "days_late": 0, "next_label": "", "next_due": ""}
         sc["rank"] = RK.rank_of(_slot or n, _MR_NAME, _MR_KEY)
         shared_cards.append(sc)

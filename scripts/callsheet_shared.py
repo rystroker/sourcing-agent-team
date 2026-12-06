@@ -192,7 +192,7 @@ def _swaps(logo_uri):
         ('class="cs-item${done[r.sheet_builder]?" done":""}"', 'class="cs-item${isDone(r)?" done":""}"'),
         ('<span class="s">${e(r.market)}</span></span></button>',
          '<span class="s">${e(r.market)}</span><span class="s st ${status(r).cls}">${e(status(r).text)}</span></span></button>'),
-        ('${since}\n', '${since.replace(/<\\/div>$/,Kit.chip(status(r).text,{ok:"ok",wait:"warn",old:"warn",none:"bad"}[status(r).cls]||"neutral")+"</div>")}\n'),
+        ('const STATUS="";', 'const STATUS=Kit.chip(status(r).text,{ok:"ok",wait:"warn",old:"warn",none:"bad"}[status(r).cls]||"neutral");'),
         ('<button class="k-btn k-sm" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button>',
          '<button class="k-btn k-sm" id="mark" ${logged(r)?"disabled":""}>${logged(r)?"Logged in HubSpot":pend(r)?"Undo called":"Mark called"}</button>'),
         ('document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()};',

@@ -98,15 +98,19 @@ const H=r.history||[],nIn=H.filter(conn).length;
 const G=groups(H);
 const hist=H.length?`<div class="hint">${H.length} logged · ${nIn} ${nIn===1?"connection":"connections"} (shaded: a reply, connected call or meeting) · attempts with no reply are added up between them</div><div class="otab hist"><table><thead><tr><th>Date</th><th>Type</th><th>Rep</th><th>Subject or call</th><th>Outcome</th></tr></thead><tbody>${G.slice(0,showAll?G.length:8).map(x=>x.grp?grow(x):hrow(x)).join("")}</tbody></table></div>${G.length>8?`<button class="k-btn k-sm" id="hall" style="margin-top:4px;padding:4px 10px;font-size:12px">${showAll?"Show the latest 8":"Show all "+G.length}</button>`:""}`:"Nothing logged in HubSpot for this builder.";
 const LC=H.find(conn);const dsl=LC?Math.floor((Date.now()-new Date(LC.date+"T12:00:00"))/864e5):null;
-const since=`<div class="k-bh-chips">`+(LC?Kit.chip(`${dsl} days since last connection (${sd(LC.date)}, ${KIND[LC.kind]||LC.kind}${LC.direction==="in"?" from them":""})`,"neutral"):Kit.chip(`No connection on record · ${plural(H.length,"attempt")} logged`,"neutral"))+`</div>`;
+/* Ryan, 2026-12-06: the tags on one row; only the attempts of the current sequence; the HubSpot lifecycle stage in place of "no connection on record" */
+const LIFE={lead:"Known",marketingqualifiedlead:"Sales Ready","1191618385":"Working",salesqualifiedlead:"Engaged",opportunity:"Pipeline",customer:"Customer","1395504544":"Recycle","164524984":"Disqualified"};
+const lifeNow=(typeof LIVE!=="undefined"&&(LIVE[r.hsid]||{}).life)||r.life||"";
+const nT=(r.loop||{}).touches||0;
+const since=(lifeNow?Kit.chip("HubSpot: "+(LIFE[lifeNow]||lifeNow),"neutral"):"")+Kit.chip(`${plural(nT,"attempt")}${r.entered?" since "+sd(r.entered):" this sequence"}`,nT?"neutral":"warn");
+const STATUS="";
 const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?`<div class="otab fund"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}<span class="mob"> lots</span></td><td>${e(String(o.stage).replace("Platted, no homes started","Platted, 0 started").replace(/Building: (\d+) of (\d+) started/,"Building $1/$2").replace("Plan approved","Plan OK"))}</td><td>${e(smy(o.date).replace("Plat recorded","Plat").replace("Filed","Filed"))}</td><td>${e(smy(o.window).replace(/ lots with no permit or sale/," unstarted").replace("no date on record","no date"))}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`:"None on record.";
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
-const BH=Kit.bh(r,{rank:cur+1,chips:relChip(r)});
-document.getElementById("file").innerHTML=`${BH.html.replace(/<div class="k-hl">/,`${since}
-<div class="k-hl">`)}
+const BH=Kit.bh(r,{rank:cur+1,chips:relChip(r)+since+STATUS});
+document.getElementById("file").innerHTML=`${BH.html}
 ${who}
 ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
 <div class="row"><div>Project address</div><div>${e(r.addr).replace(/^Not on record \(plan filed\)\. Map searches the project name in (.*)$/,"Not on record (plan filed) · $1")} · <a class="maplink" href="${e(r.map)}" target="_blank" rel="noopener">${e(r.map_label||"Open in Google Maps")}</a></div></div>
