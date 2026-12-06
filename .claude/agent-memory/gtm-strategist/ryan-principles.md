@@ -1549,3 +1549,7 @@ Became (branch claude/handoff-decisions-2026-12-06, not on main): CLAUDE.md rewr
 ## 2026-12-06 · "How to talk to Ryan" stays inline in CLAUDE.md
 Ryan: "should the section near the top just be a link to an MD file?" → "a" (keep inline; not an @import, not a plain link).
 Became: no change to CLAUDE.md; the section stays in the file every agent loads.
+
+## 2026-12-06 · Ryan's style rules flow to every Claude surface
+Ryan: "now I want those ryan-principles to flow through to the rest of my Claude applications."
+Became: three homes for the "How to talk to Ryan" rules: claude.ai profile preferences (already set), this repo's CLAUDE.md, and ~/.claude/CLAUDE.md on Ryan's Mac (created 2026-12-06 from the CLAUDE.md section; loads in every Claude Code project there). A change to the rules is made in all three.
