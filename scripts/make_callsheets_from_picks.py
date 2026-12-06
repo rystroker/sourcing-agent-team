@@ -43,6 +43,15 @@ SHEET = {}
 for _r in csv.DictReader(open(_snap, encoding="utf-8")):
     SHEET.setdefault((_r["builder"], _r["project"]), _r)
 TX = {"Harris", "Montgomery", "Fort Bend", "Brazoria", "Galveston", "Williamson", "Travis", "Hays", "Waller", "Liberty", "Chambers"}
+# Where a filed plan is, when Keenan's sheet has no address: research/project-locations.csv (Elementix lookups,
+# 2026-12-06, each row with its source). Keenan's sheet stays the home; a row here is used only where the sheet has none.
+def _project_locations():
+    import csv as _c, os as _o
+    p = _o.path.join(ROOT, "research", "project-locations.csv")
+    return {(r["builder"], r["project"]): r for r in _c.DictReader(open(p, encoding="utf-8"))} if _o.path.exists(p) else {}
+PLOC = _project_locations()
+
+
 def place_of(builder, project, market):
     row = SHEET.get((builder, project), {})
     county = (row.get("county") or (market.split(" / ")[-1] if " / " in market else "")).strip()
@@ -54,6 +63,11 @@ def place_of(builder, project, market):
         return full, "https://www.google.com/maps/search/?api=1&query=" + _u.quote(full)
     if lat and lon:
         return f"No street address on record; map pin from the county record ({county} County, {st})", f"https://www.google.com/maps/search/?api=1&query={lat},{lon}"
+    loc = PLOC.get((builder, project))
+    if loc and loc["kind"] == "address":
+        return loc["query"], "https://www.google.com/maps/search/?api=1&query=" + _u.quote(loc["query"])   # source: research/project-locations.csv
+    if loc and loc["kind"] == "street":
+        return f"Not on record (plan filed). Map searches {loc['query']}", "https://www.google.com/maps/search/?api=1&query=" + _u.quote(loc["query"])
     q = f"{project}, {county} County, {st}"
     return f"Not on record (plan filed). Map searches the project name in {county} County, {st}", "https://www.google.com/maps/search/?api=1&query=" + _u.quote(q)
 # Their other projects (Ryan, 2026-12-01: a table with unit count, stage and date): every other candidate project of the
@@ -326,6 +340,8 @@ arms = []
 _spk = importlib.util.spec_from_file_location("rough_kpi", os.path.join(ROOT, "scripts", "rough_kpi.py"))
 RK = importlib.util.module_from_spec(_spk); _spk.loader.exec_module(RK)
 _RUN_DIR = os.path.join(ROOT, "runs", RUN_DATE.isoformat())
+_lp = os.path.join(_RUN_DIR, "rough-lifecycle.csv")   # HubSpot lifecycle of the Rough companies (scripts/rough.py reads it too)
+LIFE = {row["company_id"]: row["lifecyclestage"] for row in csv.DictReader(open(_lp, encoding="utf-8"))} if os.path.exists(_lp) else {}
 _MR_ID, _MR_NAME, _MR_KEY = RK.master(_RUN_DIR)
 SLOTS = {(k, sl["builder"]): sl for k in REPS for sl in ((_st.get("reps", {}).get(k, {}) or {}).get("slots") or [])
          if sl.get("status") == "filled" and sl.get("builder")} if _states else {}
@@ -412,6 +428,9 @@ for rep, hand in HANDS.items():
         sc["hsid"] = hsid if hsid.isdigit() else ""
         sc["snap"] = CSS_.snapshot(sc["history"])
         _slot = SLOTS.get((first.lower(), n)) or {}
+        # Ryan, 2026-12-06: the call sheet shows the HubSpot lifecycle stage and only this sequence's attempts
+        sc["life"] = LIFE.get(sc["hsid"], "")
+        sc["entered"] = _slot.get("entered", "")
         sc["loop"] = RK.loop_status(_slot, RUN_DATE) if _slot else {"group": "later", "days_late": 0, "next_label": "", "next_due": ""}
         sc["rank"] = RK.rank_of(_slot or n, _MR_NAME, _MR_KEY)
         shared_cards.append(sc)

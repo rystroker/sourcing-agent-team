@@ -100,6 +100,10 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    and 1b, `python3 -I scripts/flow_table.py --date <today>` writes `runs/<today>/flow-table.md` and `.json`: the count
    at each stage from Keenan's sheet to a Deal, against the last table, and the narrowest stage. Put the table and its
    narrowest stage at the top of Ryan's note. Any day may run it; Friday's is the one that picks the next module.
+   **Fridays, map taps (Ryan, 2026-12-06: "put the count in my Friday note").** Read the shared app's db collection
+   `map_opens` (ArtifactData `list`, url https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz, page with `query.cursor`) and
+   put one line under the flow table: map opens this Mon-Sun week and last week, by list (Ben, Mike; Allocation taps as
+   "Allocation"), and how many distinct builders. Opens only, never a viewer's id or name. Not on the Scoreboard (ground rule 7).
 1b. **Call sheets and briefs follow the Rough (Ryan, 2026-12-02: "approved, add the rebuild step").** Right after `rough.py`,
    first rebuild the allocation board on today's data: `python3 -I scripts/make_launch_sheets.py --date <today>` (writes
    `runs/<today>/launch/`; Keenan's new leads appear where they rank), then:

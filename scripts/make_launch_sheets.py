@@ -948,6 +948,34 @@ def main():
             _sort_sub = 0 if (_v.startswith("in the window") or (_past and int(_past.group(1)) <= 60)) else 3
         card.update({"lots": _lots if _lots is not None else "", "stage_short": _stage, "_sub": _sort_sub if band == 1 else 0})
         card.update({"hl4": hl4(r, x, ar, TODAY, _pon), "loan_check": LOAN_CHECK.get(b, "")})
+        # where the project is, for the headline map's link (Ryan, 2026-12-06): a street address, else the county's map
+        # point, else a search of the project name in its county (Keenan's sheet; labelled by kind, never as an address)
+        import urllib.parse as _uq
+        _cty = (x.get("county") or str(x.get("market") or "").split(" / ")[-1]).strip()
+        _st = "SC" if _cty in SC_COUNTIES else STATE.get(str(x.get("metro") or str(x.get("market") or "").split(" / ")[0]).strip(), "")
+        if "_PLOC" not in globals():
+            import csv as _csvl
+            _lp = os.path.join(ROOT, "research", "project-locations.csv")
+            globals()["_PLOC"] = {(q["builder"], q["project"]): q for q in _csvl.DictReader(open(_lp, encoding="utf-8"))} if os.path.exists(_lp) else {}
+        if "_PROJ" not in globals():   # Keenan's sheet rows by key: the board's own row carries no address or map point
+            import csv as _csvp
+            globals()["_PROJ"] = {(q["site_code"].strip() + "|" + q["builder"].strip()): q for q in
+                                  _csvp.DictReader(open(os.path.join(ROOT, "data", SNAP, "projects.csv"), newline="", encoding="utf-8"))}
+        _kr = _PROJ.get(str(r.get("key") or ""), {})
+        _ad, _la, _lo = ((x.get("address") or _kr.get("address") or "").strip(), (x.get("lat") or _kr.get("lat") or "").strip(),
+                         (x.get("lon") or _kr.get("lon") or "").strip())
+        _pa = re.search(r"\(([^)]*\d[^)]*)\)", str(x.get("project") or ""))   # new leads carry the street in the project name
+        _ad = _ad or (_pa.group(1).strip() if _pa else "")
+        _loc = _PLOC.get((str(r.get("sheet_builder") or x.get("builder") or ""), str(x.get("project") or "")), {}) if not (_ad or (_la and _lo)) else {}
+        if _loc.get("kind") == "address":
+            _ad = _loc["label"]
+        _q, _k = ((_ad if re.search(r"\b(NC|SC|TX|GA)\b", _ad) else f"{_ad}, {_cty} County, {_st}"), "address") if _ad else \
+                 ((f"{_la},{_lo}", "pin") if _la and _lo else (f"{x.get('project', '')}, {_cty} County, {_st}", "search"))
+        if _loc.get("kind") == "address":
+            _q = _loc["query"]
+        elif _loc.get("kind") == "street":
+            _q = _loc["query"]
+        card.update({"map": "https://www.google.com/maps/search/?api=1&query=" + _uq.quote(_q), "map_kind": _k, "addr_street": _ad})
         card.update(stage_cols(r, TODAY, _pon))
         card["key"] = r["key"]   # the lead project's key; a rich card carried its 11-28 project's key (found 2026-12-03)
         card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),

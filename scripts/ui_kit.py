@@ -158,10 +158,20 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-bh h2{font:600 var(--k-fs-xl)/1.25 var(--k-f-body);margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .k-bh h2 .k-rank{color:var(--k-text-3);font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}
 .k-bh .k-bh-sub{color:var(--k-text-2);font-size:var(--k-fs-sm);margin:2px 0 0}
-.k-bh .k-bh-chips{display:flex;flex-wrap:wrap;gap:6px;margin:var(--k-sp-2) 0 0}
+.k-bh .k-bh-chips{display:flex;flex-wrap:nowrap;gap:6px;margin:var(--k-sp-2) 0 0;overflow-x:auto;scrollbar-width:none}
+.k-bh .k-bh-chips::-webkit-scrollbar{display:none}
 .k-hl{background:var(--k-surface);border:1px solid var(--k-border);border-left:4px solid var(--k-highlight-line);border-radius:var(--k-r-md);padding:12px 16px;margin:var(--k-sp-3) 0 0;color:var(--k-brand-ink)}
 .k-hl .k-hlbig{font:600 var(--k-fs-xl)/1.25 var(--k-f-num);margin:0 0 4px}
 .k-hl div{font-weight:600;font-size:var(--k-fs-md);line-height:1.4}
+.k-hl.k-hlx{display:flex;align-items:center;gap:16px}.k-hl .k-hlt{flex:1 1 auto;min-width:0}
+.k-hl .k-hlbig .k-hlu{font-weight:500;color:var(--k-text-2);white-space:nowrap}
+.k-hl .k-hlw{color:var(--k-text);font-weight:600}.k-hl .k-hlp{color:var(--k-text-2);font-weight:500}
+.k-hl .k-map{flex:none;width:200px;height:auto;max-height:110px}
+.k-hl .k-mapw{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
+.k-hl .k-mapw a{font:600 12px var(--k-f-body);color:var(--k-action);text-decoration:none;white-space:nowrap}
+.k-hl .k-mapw a:hover{text-decoration:underline}.k-hl .k-mapw .k-noaddr{font:500 12px var(--k-f-body);color:var(--k-text-2);white-space:nowrap}.k-hl .k-mapw a.k-mapa{display:block;line-height:0}
+.k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
+@media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
 /* who to call: the first thing under the header on a call sheet */
 .k-who{display:grid;gap:8px;margin:var(--k-sp-3) 0 0}
@@ -179,6 +189,10 @@ def style():
 
 
 # ---- JS helpers (the same names as the Python ones below) ---------------------------------------------------------
+import json as _json, os as _os
+_GEO = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "reference", "geo", "county-shapes.json")
+GEO_JSON = _json.dumps({k: v for k, v in _json.load(open(_GEO, encoding="utf-8")).items() if not k.startswith("_")}) if _os.path.exists(_GEO) else "{}"
+
 KIT_JS = r"""
 var Kit=(function(){
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -206,12 +220,42 @@ function windowTone(t){t=String(t||"");return /^In the window|open|Call window/i
 function splitChart(html){const m=/<div class="tcpill[^"]*">([\s\S]*?)<\/div>/.exec(html||"");
  return m?{pill:m[1].replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'"),chart:(html||"").replace(m[0],"")}:{pill:"",chart:html||""}}
 /* 2. builder header: name; project · lots · market; chips; headline box; HubSpot link. One home for both tabs. */
+const GEO=__GEO__;
+const STAGE={"PLATS":"Platted","LOTS IN PLAT REVIEW":"Plat in review","LOTS · PLAN APPROVED":"Plan approved","LOTS · PLAN IN REVIEW":"Plan in review"};
+function map(county,st){const G=GEO[st];if(!G)return "";const c=String(county||"").split(/,\s*/).find(n=>G.counties[n]);
+ return `<svg class="k-map" viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="${e(c?c+" County, "+st:st)}"><path class="k-st" d="${G.state}"/>${c?`<path class="k-co" d="${G.counties[c]}"/>`:""}</svg>`}
+/* Ryan, 2026-12-06: "the name of the project as the header, then the # of Units. Then the next line shows the date and #
+   of months ago"; the state in light blue with the county in royal blue to the right */
+/* the project on Google: satellite view by default (are roads and lots in?), Street View at the county's map point */
+function mapLinks(r){const q=(/[?&]query=([^&]+)/.exec(r.map||"")||[])[1];if(!q)return null;const qq=decodeURIComponent(q);
+ const kind=r.map_kind||(/^Not on record/.test(r.addr||"")?"search":/^-?\d+\.\d+,\s*-?\d+\.\d+$/.test(qq)?"pin":"address");
+ return {kind,sat:"https://www.google.com/maps?t=k&q="+encodeURIComponent(qq),
+  sv:kind==="pin"?"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint="+encodeURIComponent(qq.replace(/\s/g,"")):""}}
+function hlx(r,o){o=o||{};const m=/^(\S+) (.+?) \| (.+)$/.exec(r.hl4[0]||"");if(!m)return "";
+ const lots=m[1],stage=STAGE[m[2]]||m[2].toLowerCase(),ago=m[3].toLowerCase();
+ const when=String(r.hl4[1]||"").replace(/ \(plat review\)$/,"");const nodate=/^No date/i.test(when);
+ const pm=/^(.*?)\s*\(([^)]*)\)\s*$/.exec(r.project||"");const name=pm?pm[1]:r.project,addr=pm?pm[2]:"";
+ const st=(/,\s*([A-Z]{2})$/.exec(r.hl4[3]||"")||[])[1]||"",county=String(r.market||"").split(" / ").pop();
+ return `<div class="k-hl k-hlx"><div class="k-hlt"><div class="k-hlbig">${e(name)} <span class="k-hlu">· ${e(lots)} lots</span></div>
+<div class="k-hlw">${e(stage)} ${nodate?"· date not on record":e(dates(when))+" · "+e(ago)}</div>
+<div class="k-hlp">${[street(r,addr,r.hl4[2]),r.hl4[2],r.hl4[3]].filter(Boolean).map(e).join(" · ")}</div></div>${mapBlock(r,county,st,o)}</div>`}
+function street(r,addr,town){if(addr)return addr;const a=String(r.addr_street||r.addr||"");if(!a||/^(Not on record|No street)/.test(a))return "";
+ const p=/\(([^)]*)\)/.exec(a);let s=(p?p[1]:a.split(",")[0]).trim();
+ const t=String(town||"").trim();if(t&&s.toUpperCase().endsWith(" "+t.toUpperCase()))s=s.slice(0,-t.length-1);   /* the town is on the same line */
+ return s.replace(/\b([A-Z])([A-Z]+)\b/g,(m,x,y)=>x+y.toLowerCase())}
+/* Ryan, 2026-12-06: "If there is no exact address, there don't link to anything, Instead clarify there Is no current address".
+   An exact address or the county's map point links; a search never does. */
+function mapBlock(r,county,st,o){const svg=map(county,st);const L=mapLinks(r);
+ if(!L||L.kind==="search")return `<div class="k-mapw">${svg}<span class="k-noaddr">No address on record yet</span></div>`;
+ const tap=k=>` data-maptap="${k}" data-b="${e(r.sheet_builder||r.builder)}" data-rep="${e(o.rep||"")}" target="_blank" rel="noopener"`;
+ return `<div class="k-mapw">${svg?`<a class="k-mapa" href="${e(L.sat)}"${tap("open")} aria-label="Open the project on Google Maps">${svg}</a>`:""}
+<a href="${e(L.sat)}"${tap("open")}>Open map ↗</a>${L.sv?`<a href="${e(L.sv)}"${tap("streetview")}>Street View ↗</a>`:""}</div>`}
 function bh(r,o){o=o||{};const sc=splitChart(r.chart);
- const hl=r.hl4?`<div class="k-hl"><div class="k-hlbig">${e(r.hl4[0])}</div><div>${e(dates(r.hl4[1]))}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`
+ const hl=r.hl4&&hlx(r)?hlx(r,o):r.hl4?`<div class="k-hl"><div class="k-hlbig">${e(r.hl4[0])}</div><div>${e(dates(r.hl4[1]))}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`
   :`<div class="k-hl"><div>${e(r.h1)}</div>${!r.h2||/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}${r.ask?`<small>Topic: ${e(r.ask)}</small>`:""}</div>`;
  const chips=o.chips||"";   /* the call-window chip is gone: the timeline under the header shows it (Ryan, 2026-12-06) */
  return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
-<div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:sc.chart}}
+${r.hl4&&hlx(r)?"":`<div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>`}${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:sc.chart}}
 function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
 function tel(p){const m=String(p||"").match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)return "";let d=m[0].replace(/[^\d+]/g,"");if(!d.startsWith("+"))d=(d.length===10?"+1":"+")+d;return d}
 /* Who to call: name, title, tap-to-call, email. o.primary=false keeps Call secondary where another action leads (Allocation's pick) */
@@ -219,8 +263,11 @@ function who(c,o){o=o||{};let first=o.primary!==false;
  const person=k=>{const h=k.phone?tel(k.phone):"";const p=h&&first;if(p)first=false;
   return `<div class="k-wp"><div><b>${e(k.name)}</b>${k.title?` <span class="k-wt">${e(k.title)}</span>`:""}</div><div class="k-wa">${h?`<a class="k-btn${p?" k-primary":""} ph" href="tel:${e(h)}">Call ${e(k.phone)}</a>`:`<span class="k-muted" style="font-size:13px">No phone on record</span>`}${k.email?`<a class="k-btn" href="mailto:${e(k.email)}">Email</a>`:""}</div>${k.email?`<div class="k-wm k-muted">${e(k.email)}</div>`:""}</div>`};
  return `<section class="k-who" aria-label="Who to call"><div class="k-label">Who to call</div>${c&&c.length?c.slice(0,2).map(person).join("")+(c.length>2?`<details><summary class="k-link" style="cursor:pointer;font-size:13px">${c.length-2} more contact${c.length===3?"":"s"}</summary><div class="k-who">${c.slice(2).map(person).join("")}</div></details>`:""):`<p class="k-muted" style="margin:0">${e(o.empty||"No contact on record. Finding one is the first step.")}</p>`}</section>`}
-return {who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+return {map,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 """
+
+
+KIT_JS = KIT_JS.replace("__GEO__", GEO_JSON)
 
 
 def script():
