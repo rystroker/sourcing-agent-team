@@ -360,7 +360,13 @@ def check_data_health(run, root):
     if not os.path.exists(p):
         return ["data-health.json not built (scripts/data_health.py --date <today>)"]
     h = json.load(open(p, encoding="utf-8"))
-    return [f"{v.get('label', k)} refresh failed: {v.get('headline', '')}" for k, v in (h.get("sources") or {}).items()
+    # Ryan, 2026-12-06 ("a"): the meter must be rebuilt after every HubSpot pull, or the page ages the old pull time
+    # live and shows "Refresh failed" while the pull itself worked
+    bh = os.path.join(run, "launch", "board-hubspot.json")
+    pulled = (json.load(open(bh, encoding="utf-8")).get("_pulled_at") or "") if os.path.exists(bh) else ""
+    stale = [f"data-health.json built {h.get('built_at') or 'with no time'}, before the HubSpot pull at {pulled}: "
+             "re-run scripts/data_health.py --date <today>, then make_app.py"] if pulled and (h.get("built_at") or "") < pulled else []
+    return stale + [f"{v.get('label', k)} refresh failed: {v.get('headline', '')}" for k, v in (h.get("sources") or {}).items()
             if v.get("kind") == "refresh" and v.get("status") == "fail"]
 
 
