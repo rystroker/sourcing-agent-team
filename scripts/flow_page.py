@@ -37,7 +37,22 @@ def build(date):
     for c in cards:
         groups[c["group_label"]] = groups.get(c["group_label"], 0) + 1
     drops = [{"group": g, "count": groups.get(g, 0)} for g in DROP_ORDER if groups.get(g)]
-    return {"date": date, "current": cur, "history": [{"date": h["date"], "rows": h["rows"]} for h in hist],
+    # Builders that can't be called today, by what would make them callable (Ryan, 2026-12-06: "C - and regroup them in
+    # the Flow section"). Every board card outside the Priority groups, in board rank order.
+    def row(c):
+        return [c.get("builder", ""), c.get("market", ""), c.get("lots", ""), c.get("stage_short", ""), c.get("verdict", "")]
+    allc = board(run)
+    nc = [
+        {"key": "keenan", "title": "Waiting on Keenan", "note": "A date or a builder mapping on his sheet would put these in front of a rep.",
+         "parts": [["No date on record", [row(c) for c in allc if c.get("band") == 5]],
+                   ["Not a builder, or not yet mapped to one", [row(c) for c in allc if c.get("band") == 7]]]},
+        {"key": "passed", "title": "Window passed", "note": "Financing has likely happened; a new filing by the same builder brings them back.",
+         "parts": [["Already building", [row(c) for c in allc if c.get("band") == 3]],
+                   ["Probably too late", [row(c) for c in allc if c.get("band") == 6]]]},
+        {"key": "scope", "title": "Out of scope", "note": "No live project of 5 or more lots on Keenan's sheet: sold out, built out, stalled or too small.",
+         "parts": [["No live project of 5+ lots", [row(c) for c in allc if c.get("band") == 8]]]},
+    ]
+    return {"notcall": nc, "date": date, "current": cur, "history": [{"date": h["date"], "rows": h["rows"]} for h in hist],
             "drops": drops, "in_window_board": sum(v for k, v in groups.items() if k.startswith("Priority")),
             "qualifying_board": len(cards)}
 
@@ -64,6 +79,8 @@ body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px
 .up{color:var(--k-ok)}.dn{color:var(--k-bad)}
 .banner{background:var(--k-surface-2);border-radius:var(--k-r-md);padding:8px 12px;font-size:13px}
 .spark{width:120px;height:28px;display:block}
+details.nc{border-top:1px solid var(--k-border);padding:8px 0}details.nc>summary{cursor:pointer;font-weight:600;font-size:13.5px}
+details.nc .nc-tw{max-height:420px;overflow:auto;margin-top:6px}
 .empty{color:var(--k-text-2);font-style:italic}
 </style>
 <header class="mhead"><div class="mh-l"><h1>Flow</h1><p class="mh-sub" id="sub"></p></div><div class="mh-r"><span class="mh-sub" id="upd"></span></div></header>
@@ -101,8 +118,11 @@ document.getElementById("s-fun").innerHTML=`<h2>The funnel</h2><p class="k-cn">E
 <div class="fun">${now.map((r,i)=>{const p=i&&!rough(r)?pct(now[i-1].count,r.count):null;const nar=N&&r.stage===N[1];
 return `${rough(r)?`<div class="gap"></div>`:""}<div class="row${nar?" narrow":""}"><div class="lab">${e(sh(r.stage))}<small>${e(SRC(r))}</small></div><div class="track"><i style="width:${100*(r.count||0)/mx}%"></i></div><div class="num">${v(r.count)}</div><div class="pct">${rough(r)?"own count":p==null?"":p+"% kept"}</div></div>`}).join("")}</div>
 <p class="k-cn" style="margin-top:10px">The Rough is counted on its own: it includes builders picked before their loan check or with an unclear one, so it can be larger than the line above.</p>`;
-document.getElementById("s-drop").innerHTML=N&&N[1]==="Project in its call window"?`<h2>Why builders drop between qualifying and the call window</h2><p class="k-cn">Of ${v(D.qualifying_board)} builders with a qualifying project, ${v(D.in_window_board)} are in their call window. The rest, by their group on the Allocation tab. Probably too late: the window has passed (plat or plan over 12 months old, or over half the homes started).</p>
-<div class="k-tiles">${D.drops.map(d=>Kit.tile(e(d.group),v(d.count),`<a class="k-link" href="#allocation">See them on Allocation →</a>`)).join("")}</div>`:"";
+{const G=D.notcall||[],n=g=>g.parts.reduce((a,p)=>a+p[1].length,0),tot=G.reduce((a,g)=>a+n(g),0);
+const tab=rows=>`<div class="k-tw nc-tw"><table class="k-table"><thead><tr><th>Builder</th><th>Market</th><th class="n">Lots</th><th>Stage</th><th>Why</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${e(r[0])}</td><td>${e(r[1])}</td><td class="n">${e(r[2])}</td><td>${e(r[3])}</td><td class="k-muted">${e(Kit.dates(r[4]))}</td></tr>`).join("")}</tbody></table></div>`;
+document.getElementById("s-drop").innerHTML=G.length?`<h2>Not callable today: ${v(tot)} builders</h2><p class="k-cn">Everyone on Keenan's list outside the Priority groups on Allocation, grouped by what would make them callable.</p>
+<div class="k-tiles">${G.map(g=>Kit.tile(e(g.title),v(n(g)),e(g.note))).join("")}</div>
+${G.map(g=>`<h3 class="k-sec">${e(g.title)} · ${v(n(g))}</h3>${g.parts.map(p=>`<details class="nc"><summary>${e(p[0])} <span class="k-muted">${v(p[1].length)}</span></summary>${tab(p[1])}</details>`).join("")}`).join("")}`:"";}
 if(!document.getElementById("s-drop").innerHTML)document.getElementById("s-drop").hidden=true;
 const wk=C.rows.filter(r=>r.period!=="now");
 document.getElementById("s-week").innerHTML=`<h2>Activity and outcomes</h2><p class="k-cn">Rough builders this week, from the HubSpot history pull; outcomes month to date, from the Scoreboard.</p>

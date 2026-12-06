@@ -1579,3 +1579,5 @@ Became (branch research-first-2026-12-06, not published): Who to call is the las
 ## 2026-12-06 · Allocated builders move to the bottom
 Said: "Once a builder Is allocated on the allocation page, It needs to move to an \"Allocated\" section at the very bottom."
 Became (branch allocated-section-2026-12-06, not published): a Ben or Mike pick leaves its group for "Allocated" at the very bottom (Ben first, then Mike, by rank); a Pass stays in its group. Group counts exclude allocated builders.
+
+2026-12-06 · Ryan: "C - and regroup them in the Flow section" (options: A fold into one section, B regroup on Allocation, C take them off Allocation). Became: Allocation lists only the Priority groups and Allocated, with a line pointing to Flow. Flow's "Not callable today" section regroups the other 1,368: Waiting on Keenan 328 (no date 304, not mapped 24), Window passed 172 (building 90, too late 82), Out of scope 868; each part opens to its builder list. Shipped with the Allocated section.
