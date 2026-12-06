@@ -350,6 +350,28 @@ def check_elementix_fresh(run, root):
             for r in m.queue(os.path.basename(run.rstrip(os.sep)), run) if r["blocking"] == "yes"]
 
 
+def check_priority_dates(run, root):
+    """Ryan, 2026-12-06 ("A, and add the check"), after a partial sheet snapshot hid every plat date: every Priority project
+    on the board carries its dated signal (a month count), and the newest full snapshot still has plat dates. Undated
+    projects belong on Flow ("Waiting on Keenan"), never in a Priority group."""
+    p = os.path.join(run, "launch", "allocation.html")
+    if not os.path.exists(p):
+        return []
+    s = open(p, encoding="utf-8").read()
+    i = s.find("const D=")
+    if i < 0:
+        return ["allocation.html has no board data (const D=)"]
+    D, _ = json.JSONDecoder().raw_decode(s[i + 8:])
+    out = [f"Priority project with no date: {c.get('sheet_builder') or c.get('builder')} · {c.get('project', '')} (group {c.get('band')})"
+           for c in D if c.get("band") in (1, 1.3, 1.6) and c.get("months") is None]
+    import importlib.util as _u
+    sp = _u.spec_from_file_location("facts", os.path.join(root, "scripts", "facts.py"))
+    F_ = _u.module_from_spec(sp); sp.loader.exec_module(F_)
+    if not any(v for v in F_.plat_dates().values()):
+        out.append("the newest full sheet snapshot has no plat dates (data/sheet-<date>/projects.csv)")
+    return out
+
+
 def check_data_health(run, root):
     """Ryan, 2026-12-04 (data health meter, plan v2): the meter must be built for the run, and none of our own refreshes
     (HubSpot, Elementix) may have failed. A source that is behind (Keenan's sheet, county filings) is not a finding here:
@@ -395,6 +417,7 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("facts", "One home per fact: Rough, arms, sheets", check_facts),
           ("hubspot", "HubSpot fresh: history and board pulled today", check_hubspot_fresh),
           ("elementix", "Elementix: every Priority project loan-screened", check_elementix_fresh),
+          ("dates", "Priority dates: every Priority project dated", check_priority_dates),
           ("health", "Data health: our refreshes ran", check_data_health),
           ("gtm", "Ryan's private app in lock step", check_gtm_lockstep)]
 
@@ -442,8 +465,8 @@ def self_test():
     json.dump({"read": ["emails-new"], "not_read": []}, open(os.path.join(tmp, "raw", "history", "plan.json"), "w"))
     _dk = next((r["key"] for r in rd(os.path.join(tmp, "decisions-loan.csv")) if r.get("decision") == "keep"), "") \
         if os.path.exists(os.path.join(tmp, "decisions-loan.csv")) else ""
-    def _board(k):   # one Priority card for the Elementix check: screened (base) or with no screen (plant)
-        open(os.path.join(tmp, "launch", "allocation.html"), "w").write("const D=" + json.dumps([{"band": 1, "key": k, "sheet_builder": "Test", "project": "Test"}]) + ";")
+    def _board(k, months=3):   # one Priority card: screened and dated (base), or no screen and no date (plant)
+        open(os.path.join(tmp, "launch", "allocation.html"), "w").write("const D=" + json.dumps([{"band": 1, "key": k, "sheet_builder": "Test", "project": "Test", "months": months}]) + ";")
     _board(_dk)
     _hp = os.path.join(tmp, "data-health.json")
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "ok"}}}, open(_hp, "w"))
@@ -453,7 +476,7 @@ def self_test():
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
     os.remove(os.path.join(tmp, "launch", "gtm-app.html"))   # plant: the shared app rebuilt without Ryan's copy
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "fail", "headline": "Last pulled 30 hours ago"}}}, open(_hp, "w"))   # stale pull
-    _board("X-00000|Planted builder")
+    _board("X-00000|Planted builder", None)
     # plant
     json.dump({"_date": "1999-01-01"}, open(os.path.join(tmp, "launch", "board-hubspot.json"), "w"))   # yesterday's pull
     cl = rd(os.path.join(tmp, "call-list.csv")); r0 = next(r for r in cl if r["section"] == "ranked")

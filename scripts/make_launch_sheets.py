@@ -626,7 +626,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 :root{--sg1:#F1F2F4;--sg1t:#4A5163;--sg2:#DADCE1;--sg2t:#343946;--sg3:#B3B8C6;--sg3t:#23262F;--sg4:#6B7285;--sg4t:#FFFFFF;--sg5:#2E323C;--sg5t:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg1:#2A2D35;--sg1t:#B3B8C6;--sg2:#3A3E48;--sg2t:#D0D3DC;--sg3:#5A6070;--sg3t:#F3F4F6;--sg4:#A3A9B8;--sg4t:#111317;--sg5:#E3E5EA;--sg5t:#111317}}
 :root[data-theme="dark"]{--sg1:#2A2D35;--sg1t:#B3B8C6;--sg2:#3A3E48;--sg2t:#D0D3DC;--sg3:#5A6070;--sg3t:#F3F4F6;--sg4:#A3A9B8;--sg4t:#111317;--sg5:#E3E5EA;--sg5t:#111317}
-.item.trow .sg,.sg{display:inline-block;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
+.item.trow .sg,.sg{display:inline-block;width:100%;max-width:112px;box-sizing:border-box;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
 .item.trow .sg1,.sg1{background:var(--sg1);color:var(--sg1t);border-color:transparent}.item.trow .sg2,.sg2{background:var(--sg2);color:var(--sg2t);border-color:transparent}
 .item.trow .sg3,.sg3{background:var(--sg3);color:var(--sg3t);border-color:transparent}.item.trow .sg4,.sg4{background:var(--sg4);color:var(--sg4t);border-color:transparent}
 .item.trow .sg5,.sg5{background:var(--sg5);color:var(--sg5t);border-color:transparent}
@@ -653,7 +653,7 @@ details.k-more>summary::-webkit-details-marker{display:none}details.k-more>summa
 <section style="margin-top:14px"><div class="acts"><button class="k-btn" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
 <p><small>Each pick saves the moment you make it, for everyone. Picks reach the call sheets when Ryan tells Claude to load them; the load is recorded in each rep's Rough.</small></p></section>
 <script>
-const D=__DATA__, BANDS=__BANDS__, CAP=15;
+const D=__DATA__, BANDS=__BANDS__, CAP=15, RS=__RS__;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>Kit.date(d);
@@ -689,9 +689,17 @@ sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof 
 save0();draw();pmsg("Picks are shared: everyone who opens this board sees the same picks.")},
 e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
 function count(w){return D.filter(r=>P[key(r)]===w).length}
-function bar(){const done=D.filter(r=>P[key(r)]).length;
-document.getElementById("bar").innerHTML=["Ben","Mike"].map(w=>{const k=D.filter(r=>r.kept===w).length;return `<div class="tally">${Kit.rep(w)} <b>${count(w)}</b> of ${CAP} <small>(${k} in the Rough today)</small></div>`}).join("")+`<div class="tally">Decided <b>${D.filter(r=>callable(r)&&P[key(r)]).length}</b> of ${D.filter(callable).length}</div><button class="k-btn k-sm" id="clear2">${armed?"Click again to clear":"Clear all choices"}</button>`;
-document.getElementById("clear2").onclick=clearAll;
+/* Ryan, 2026-12-06 ("use B, and each time a user Is allocted from the main panel, the slot strip reflects the totals"):
+   one 15-dot strip per rep. Dark = in the Rough today; royal blue = allocated here, loads into the Rough on Ryan's word;
+   open = an empty slot. A builder that left the Rough (engaged, removed) is not counted again. */
+function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
+const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filter(r=>P[key(r)]===w&&r.kept!==w&&!gone.has(key(r))).length;
+const used=Math.min(CAP,inR+add),open=CAP-used,eng=(RS[t]||{}).engaged||0;
+const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<inR?" in":i<inR+add?" add":""}"></i>`).join("");
+return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough, ${add} just allocated, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${add?` · <b>${add}</b> just allocated`:""} · <b>${eng}</b> engaged this week</span></div>`}
+function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>${RS.paused?`<span class="k-chip" data-tone="warn" title="Ryan paused the automatic refill on ${RS.paused_since||""}">Refill paused</span>`:""}`;
+const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
+
 (document.getElementById("out")||{}).value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
 let S={k:"rank",d:1};const PO={Ben:0,Mike:1,Pass:2};
 function order(){const idx=D.map((r,i)=>i).filter(i=>callable(D[i]));const BO={};D.forEach((r,i)=>{const b=eb(r);if(!(b in BO))BO[b]=b===AL?1e9:i});
@@ -774,6 +782,30 @@ NOT_A_BUILDER = {"Houston Habitat for Humanity": "a nonprofit (Ryan, 2026-12-01)
 # Keenan refreshed the sheet 2026-11-30 1:54pm ET: plat dates linked, every project of 2+ lots, plat_recorded_on separate
 SNAP = "sheet-2026-11-30" if RUN == "2026-11-30" else ([os.path.basename(d) for d in sorted(glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??")))
                                                          if os.path.basename(d) <= "sheet-" + RUN and os.path.exists(os.path.join(d, "projects.csv"))] or ["sheet-2026-11-30"])[-1]  # newest snapshot on or before the run date
+
+
+def rough_strip():
+    """The Allocation header's slot strip (Ryan, 2026-12-06, option B): per rep, builders that left the Rough (not counted
+    again when picked), engaged this week (scripts/rough_kpi.py, the Scoreboard's count) and whether the refill is paused."""
+    out = {"paused": False}
+    try:
+        st = json.load(open(os.path.join(ROOT, "runs", RUN, "rough-state.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return out
+    import importlib.util as _u
+    _sp = _u.spec_from_file_location("rough_kpi", os.path.join(ROOT, "scripts", "rough_kpi.py"))
+    K = _u.module_from_spec(_sp); _sp.loader.exec_module(K)
+    day = _dt.date.fromisoformat(RUN)
+    for tag, r in (st.get("reps") or {}).items():
+        now = {x.get("builder", "") for x in (r.get("slots") or []) if x.get("status") == "filled"}
+        gone = [x.get("builder", "") for k in ("exited", "removed") for x in (r.get(k) or [])]
+        out[tag] = {"gone": sorted({g for g in gone if g and g not in now}), "engaged": len(K.engaged_this_week(st, tag, day))}
+    try:
+        rp = json.load(open(os.path.join(ROOT, "rules", "rough-approved.json"), encoding="utf-8")).get("refill_paused") or {}
+        out["paused"], out["paused_since"] = bool(rp.get("value")), rp.get("since", "")
+    except (OSError, ValueError):
+        pass
+    return out
 
 
 def main():
@@ -1262,7 +1294,7 @@ def main():
                     lp["settle"] = st_ + (f" ({pl['county'].strip()} doc {ids})" if ids and not ids.startswith("not on record") else "") + (f" · who: {pl['who'].strip()}" if (pl.get("who") or "").strip() else "")
             c["loanp"] = lp
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
-    page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS))
+    page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__RS__", json.dumps(rough_strip()))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
         page = page.replace("(${k} already ${w}'s)", "(${k} in ${w}'s Rough today)")

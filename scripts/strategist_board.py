@@ -96,7 +96,7 @@ def build(date):
     rs = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
     pri = open(os.path.join(run, "priorities.md"), encoding="utf-8").read() if os.path.exists(os.path.join(run, "priorities.md")) else ""
     ron = open(os.path.join(run, "ron-hubspot.md"), encoding="utf-8").read() if os.path.exists(os.path.join(run, "ron-hubspot.md")) else ""
-    snaps = sorted(d for d in os.listdir(os.path.join(ROOT, "data")) if d.startswith("sheet-")) if os.path.isdir(os.path.join(ROOT, "data")) else []
+    snaps = sorted(d for d in os.listdir(os.path.join(ROOT, "data")) if d.startswith("sheet-") and os.path.exists(os.path.join(ROOT, "data", d, "builders.csv"))) if os.path.isdir(os.path.join(ROOT, "data")) else []   # skip partial pulls
     sheet_builders = len(rd(os.path.join(ROOT, "data", snaps[-1], "builders.csv"))) if snaps else None
     raw = os.path.join(run, "scoreboard-raw")
     replied = set(tsv_companies(os.path.join(raw, "ARM-R.tsv"))) | set(tsv_companies(os.path.join(raw, "ARM-M.tsv")))
