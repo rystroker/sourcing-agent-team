@@ -100,6 +100,11 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    and 1b, `python3 -I scripts/flow_table.py --date <today>` writes `runs/<today>/flow-table.md` and `.json`: the count
    at each stage from Keenan's sheet to a Deal, against the last table, and the narrowest stage. Put the table and its
    narrowest stage at the top of Ryan's note. Any day may run it; Friday's is the one that picks the next module.
+   **Passed builders (Ryan, 2026-12-06: "If they are PASSed, take them off of the Priority Projects and add to the GTM
+   Strategist tab for friday clean up").** Before `make_app.py`, read the shared app's db collection `picks` (ArtifactData
+   `list`) and write `runs/<today>/launch/picks-snapshot.json` as {builder: pick}; the GTM Strategist tab lists every
+   "Pass" from it. On Ryan's word on Friday, clear a pass by setting that pick to "" in the db (the builder returns to
+   Allocation).
    **Fridays, map taps (Ryan, 2026-12-06: "put the count in my Friday note").** Read the shared app's db collection
    `map_opens` (ArtifactData `list`, url https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz, page with `query.cursor`) and
    put one line under the flow table: map opens this Mon-Sun week and last week, by list (Ben, Mike; Allocation taps as

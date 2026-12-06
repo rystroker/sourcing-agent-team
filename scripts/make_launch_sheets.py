@@ -655,7 +655,9 @@ let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}
 let cur=0;const open={1:true,1.3:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:true};
 /* Ryan, 2026-12-06: "Once a builder Is allocated on the allocation page, It needs to move to an "Allocated" section at the
    very bottom." A Ben or Mike pick leaves its group for Allocated; a Pass stays where it is. */
-const AL=99;const eb=r=>(P[key(r)]==="Ben"||P[key(r)]==="Mike")?AL:r.band;
+const AL=99,PS=98;const eb=r=>(P[key(r)]==="Ben"||P[key(r)]==="Mike")?AL:P[key(r)]==="Pass"?PS:r.band;
+/* Ryan, 2026-12-06: "If they are PASSed, take them off of the Priority Projects and add to the GTM Strategist tab for
+   friday clean up". A Pass leaves the list; Ryan's GTM Strategist tab lists it for the Friday clean-up. */
 /* Ryan, 2026-12-06 ("C - and regroup them in the Flow section"): Allocation lists only builders that can be picked today
    (the Priority groups) and the Allocated; the rest are on the Flow tab, grouped by what would make them callable. */
 const CALL=new Set([1,1.3,1.6,AL]);const callable=r=>CALL.has(eb(r));
@@ -692,7 +694,8 @@ const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}
 function list(){let h="",b=0;order().forEach(i=>{const r=D[i];if(eb(r)!==b){b=eb(r);const n=D.filter(x=>eb(x)===b).length;
 h+=`<button class="bandbtn${b>4&&b!==AL?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${b===AL?"Allocated":e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
 if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}</span><span>${P[key(r)]?(P[key(r)]==="Pass"?Kit.chip("Pass","neutral"):Kit.rep(P[key(r)])):""}</span></button>`});
-h+=`<div class="k-muted" style="padding:12px;font-size:13px">${D.filter(r=>!callable(r)).length.toLocaleString("en-US")} builders that can't be called today are on the <a class="k-link" href="#flow">Flow tab</a>, grouped by what would make them callable.</div>`;
+{const ps=D.filter(r=>eb(r)===PS).length;
+h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed builder${ps===1?"":"s"} wait${ps===1?"s":""} for Ryan's Friday clean-up. `:""}${D.filter(r=>!callable(r)&&eb(r)!==PS).length.toLocaleString("en-US")} builders that can't be called today are on the <a class="k-link" href="#flow">Flow tab</a>, grouped by what would make them callable.</div>`}
 document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};

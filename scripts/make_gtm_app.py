@@ -61,7 +61,7 @@ def radar_page():
 
 
 GTM_CSS = """
-body{--bg:#F3F4F6;--panel:#ffffff;--fg:#111317;--muted:#4A5163;--line:#D0D3DC;--accent:#0073E6;--ok:#0F7B4F;--warn:#B45309;--bad:#C2410C;
+body{--bg:var(--k-bg);--panel:var(--k-surface);--fg:var(--k-text);--muted:var(--k-text-2);--line:var(--k-border);--accent:var(--k-action);--ok:var(--k-ok);--warn:var(--k-warn);--bad:var(--k-bad);
 --f-body:Inter,system-ui,-apple-system,Segoe UI,sans-serif;--f-head:"Space Grotesk",Inter,system-ui,sans-serif;
 background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-body);padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 14px}
@@ -76,6 +76,34 @@ td.k{font-weight:600}td.d{white-space:nowrap;color:var(--muted);font-size:12.5px
 .st.todo{color:var(--warn);border-color:var(--warn)}.st.done{color:var(--ok);border-color:var(--ok)}.st.blocked{color:var(--bad);border-color:var(--bad)}
 @media(max-width:700px){thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid var(--line);padding:6px 0}td{border:0;padding:2px 0}td.d{white-space:normal}}
 """
+
+
+def passed_section(date):
+    """Builders passed on Allocation, for Ryan's Friday clean-up (Ryan, 2026-12-06). This page cannot read the shared
+    app's picks live (they live in that page's database), so it reads the newest picks snapshot on or before the run
+    date: runs/<date>/launch/picks-snapshot.json, refreshed from the shared picks before the private app is built."""
+    import glob
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    snaps = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "picks-snapshot.json")) if x.split(os.sep)[-3] <= date)
+    if not snaps:
+        return '<section class="card" id="friday-cleanup"><h2>Friday clean-up: passed builders</h2><p class="note">No picks snapshot on record.</p></section>'
+    picks = json.load(open(snaps[-1], encoding="utf-8"))
+    passed = sorted(b for b, w in picks.items() if w == "Pass")
+    al = os.path.join(ROOT, "runs", date, "launch", "allocation.html")
+    cards = {}
+    if os.path.exists(al):
+        s = open(al, encoding="utf-8").read()
+        i = s.find("const D=")
+        cards = {c.get("sheet_builder"): c for c in json.JSONDecoder().raw_decode(s[i + 8:])[0]} if i >= 0 else {}
+    as_of = snaps[-1].split(os.sep)[-3]
+    rows = "".join(f'<tr><td>{e(b)}</td><td>{e(cards.get(b, {}).get("project", "not on record"))}</td><td>{e(cards.get(b, {}).get("market", ""))}</td>'
+                   f'<td>{e(cards.get(b, {}).get("stage_short", ""))}</td><td>{e(cards.get(b, {}).get("loan_check", "") or "not run")}</td>'
+                   f'<td>{e(cards.get(b, {}).get("group_label", ""))}</td></tr>' for b in passed)
+    body = (f'<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Stage</th><th>Loan check</th><th>Group</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>') if passed else '<p class="note">No builder is passed.</p>'
+    return (f'<section class="card" id="friday-cleanup"><h2>Friday clean-up: passed builders · {len(passed)}</h2>'
+            f'<p class="note">Passed on Allocation, so they are off the Priority groups. Each Friday: keep the pass, or tell Claude to clear it and the '
+            f'builder returns to Allocation. Shared picks as of {e(as_of)}.</p>{body}</section>')
 
 
 def gtm_page(date):
@@ -108,7 +136,8 @@ def gtm_page(date):
             f'<header class="mhead"><div class="mh-l"><h1>GTM Strategist</h1><p>Only Ryan has this link. Lists as of {e(as_of)}{"" if as_of == date else " (not refreshed today)"} ({e(rel)}).</p></div></header>\n'
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
-            f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>')
+            f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
+            + passed_section(date))
 
 
 GTM_BTN_CSS = """

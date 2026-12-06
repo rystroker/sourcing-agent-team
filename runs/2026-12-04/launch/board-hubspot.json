@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-04T17:15:39Z",
+ "_pulled_at": "2026-12-06T18:26:22Z",
  "_date": "2026-12-04",
  "Accent Homes": {
   "hubspot_company_id": "42473555539",
@@ -22,7 +22,7 @@
  "America Intownhomes": {
   "hubspot_company_id": "59044887659",
   "hubspot_company_name": "InTown Homes",
-  "owner": "Michael Lipman",
+  "owner": "no owner",
   "last_outreach": "2026-07-30",
   "open_or_past_deals": 0,
   "contacts": [
@@ -346,7 +346,7 @@
  "Brookline Homes": {
   "hubspot_company_id": "22273101139",
   "hubspot_company_name": "Brookline Homes",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2026-07-08",
   "open_or_past_deals": 0,
   "contacts": [
@@ -411,7 +411,7 @@
  "CATES BUILDING INC": {
   "hubspot_company_id": "30623722333",
   "hubspot_company_name": "Cates Building",
-  "owner": "Christopher Hubler",
+  "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
   "contacts": [],
@@ -765,14 +765,14 @@
   "hubspot_company_id": "61846618006",
   "hubspot_company_name": "DESIGNER CONSTRUCTION",
   "owner": "Ben Conte",
-  "last_outreach": "",
+  "last_outreach": "2026-12-04",
   "open_or_past_deals": 0,
   "contacts": [
    {
     "name": "Kris Axhoj",
     "title": "President and Owner",
-    "phone": "(704) 995-7313",
-    "email": "krisaxhoj@gmail.com"
+    "phone": "+17049957313",
+    "email": "kris@axhoj.com"
    }
   ],
   "contacts_with_phone": 1,
@@ -980,7 +980,7 @@
  "Fleming Homes": {
   "hubspot_company_id": "17254275469",
   "hubspot_company_name": "FLEMING HOMES LLC",
-  "owner": "Christopher Hubler",
+  "owner": "no owner",
   "last_outreach": "2024-08-27",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1004,7 +1004,7 @@
  "Four Corners of Charlotte": {
   "hubspot_company_id": "17254256248",
   "hubspot_company_name": "FOUR CORNERS OF CHARLOTTE LLC",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2025-07-29",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1022,7 +1022,7 @@
  "GARMAN HOMES LLC": {
   "hubspot_company_id": "19100250774",
   "hubspot_company_name": "Garman Homes",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2026-04-16",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1088,7 +1088,7 @@
  "Gracepoint Homes": {
   "hubspot_company_id": "35147584072",
   "hubspot_company_name": "Gracepoint Homes",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2026-04-01",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1159,7 +1159,7 @@
  "HHHunt": {
   "hubspot_company_id": "21134891134",
   "hubspot_company_name": "HHHunt",
-  "owner": "Michael Lipman",
+  "owner": "no owner",
   "last_outreach": "2026-07-08",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1260,7 +1260,7 @@
  "Homes by Christopher": {
   "hubspot_company_id": "29213116252",
   "hubspot_company_name": "Homes By Christopher Llc",
-  "owner": "Christopher Hubler",
+  "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
   "contacts": [],
@@ -1325,7 +1325,7 @@
  "ICG Homes, LLC": {
   "hubspot_company_id": "31195592889",
   "hubspot_company_name": "ICG Homes",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2025-10-28",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1355,7 +1355,7 @@
  "J. Patrick Homes": {
   "hubspot_company_id": "39314243106",
   "hubspot_company_name": "J Patrick Homes",
-  "owner": "Michael Lipman",
+  "owner": "no owner",
   "last_outreach": "2026-03-30",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1469,7 +1469,7 @@
  "JW Collection": {
   "hubspot_company_id": "56468437158",
   "hubspot_company_name": "JW Collection",
-  "owner": "Michael Lipman",
+  "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1534,7 +1534,7 @@
  "MTY Builders": {
   "hubspot_company_id": "19797255012",
   "hubspot_company_name": "MTY Builders",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2026-11-24",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1611,7 +1611,7 @@
  "McKee Homes": {
   "hubspot_company_id": "19100356782",
   "hubspot_company_name": "MCKEE HOMES LLC",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2026-05-12",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1773,7 +1773,7 @@
  "Mcgee Huntley": {
   "hubspot_company_id": "29948915298",
   "hubspot_company_name": "McGee-Huntley",
-  "owner": "Christopher Hubler",
+  "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
   "contacts": [
@@ -1910,7 +1910,7 @@
  "Newmark Homes": {
   "hubspot_company_id": "31380946806",
   "hubspot_company_name": "Newmark Homes Houston",
-  "owner": "Michael Lipman",
+  "owner": "no owner",
   "last_outreach": "2026-06-22",
   "open_or_past_deals": 0,
   "contacts": [
@@ -2120,7 +2120,7 @@
  "North State Development (with Madison Simmons Homes & Communities)": {
   "hubspot_company_id": "56463451251",
   "hubspot_company_name": "North State Development, LLC",
-  "owner": "Michael Lipman",
+  "owner": "no owner",
   "last_outreach": "2026-07-13",
   "open_or_past_deals": 0,
   "contacts": [
@@ -2222,7 +2222,7 @@
  "Pacesetter Homes": {
   "hubspot_company_id": "39337849150",
   "hubspot_company_name": "Pacesetter Homes Texas",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2025-09-15",
   "open_or_past_deals": 0,
   "contacts": [
@@ -2581,7 +2581,7 @@
  "RES NC RESTORATION LLC": {
   "hubspot_company_id": "19100000128",
   "hubspot_company_name": "RES-NC RESTORATION LLC",
-  "owner": "Christopher Hubler",
+  "owner": "no owner",
   "last_outreach": "2024-08-14",
   "open_or_past_deals": 0,
   "contacts": [
@@ -2881,7 +2881,7 @@
  "Scott Felder Homes": {
   "hubspot_company_id": "38285809731",
   "hubspot_company_name": "Scott Felder Homes",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2026-04-28",
   "open_or_past_deals": 0,
   "contacts": [
@@ -2976,7 +2976,7 @@
  "Signorelli Company": {
   "hubspot_company_id": "60369826890",
   "hubspot_company_name": "Signorelli Company",
-  "owner": "Christopher Hubler",
+  "owner": "no owner",
   "last_outreach": "2026-07-07",
   "open_or_past_deals": 0,
   "contacts": [
@@ -3048,7 +3048,7 @@
  "Sitterle Homes": {
   "hubspot_company_id": "31375001207",
   "hubspot_company_name": "Sitterle Homes",
-  "owner": "Michael Lipman",
+  "owner": "no owner",
   "last_outreach": "2026-02-03",
   "open_or_past_deals": 1,
   "contacts": [
@@ -3132,7 +3132,7 @@
  "Spencer Lane Construction": {
   "hubspot_company_id": "22290318925",
   "hubspot_company_name": "Spencer Lane Construction",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "2025-07-28",
   "open_or_past_deals": 0,
   "contacts": [
@@ -3282,7 +3282,7 @@
  "Thomas Construction & Restoration": {
   "hubspot_company_id": "29958317668",
   "hubspot_company_name": "Thomas Construction and Rennovation",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
   "contacts": [],
