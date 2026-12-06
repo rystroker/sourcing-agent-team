@@ -13,5 +13,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One home per fact: Rough, arms, sheets | pass | 0 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
 | Elementix: every Priority project loan-screened | pass | 0 |
+| Priority dates: every Priority project dated | pass | 0 |
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
