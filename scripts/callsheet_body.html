@@ -96,7 +96,9 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(`<div class="otab fund"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}<span class="mob"> lots</span></td><td>${e(String(o.stage).replace("Platted, no homes started","Platted, 0 started").replace(/Building: (\d+) of (\d+) started/,"Building $1/$2").replace("Plan approved","Plan OK"))}</td><td>${e(smy(o.date).replace("Plat recorded","Plat").replace("Filed","Filed"))}</td><td>${e(smy(o.window).replace(/ lots with no permit or sale/," unstarted").replace("no date on record","no date"))}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`,r.others.length):"None on record.";
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
 const BH=Kit.bh(r,{rank:cur+1,rep:typeof rep!=="undefined"?rep:""});   /* Ryan, 2026-12-06: the header matches Allocation; the chips sit in the loop status bar */
-const LB=typeof loopBar==="function"?loopBar(r,relChip(r)+since+STATUS):`<div class="loopbar">${relChip(r)+since+STATUS}</div>`;
+const HOT=new Set(["salesqualifiedlead","opportunity","customer","1395504544","164524984"]);
+const lifeTag=lifeNow&&HOT.has(lifeNow)?Kit.chip("HubSpot: "+(LIFE[lifeNow]||lifeNow),lifeNow==="164524984"?"bad":"ok"):"";
+const LB=typeof loopBar==="function"?loopBar(r,STATUS+relChip(r)+lifeTag):`<div class="loopbar">${relChip(r)+since+STATUS}</div>`;
 document.getElementById("file").innerHTML=`${LB}${BH.html}
 ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
 <h3 class="k-sec">The builder</h3>
@@ -121,7 +123,7 @@ function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>
 const parts=split(el.innerHTML).map(x=>x.trim().replace(/^./,m=>m.toUpperCase())).filter(Boolean);if(parts.length<3)return;
 el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 function draw(){list();file();bul();Kit.datesIn(document.getElementById("file"));document.querySelectorAll("#file .tcwrap").forEach(w=>{if(w.scrollWidth>w.clientWidth){const s=w.querySelector("svg"),tx=[...(s?s.querySelectorAll("text"):[])].find(x=>/TODAY/.test(x.textContent));w.scrollLeft=tx?Math.max(0,tx.getBBox().x*(s.getBoundingClientRect().width/(s.viewBox.baseVal.width||s.getBoundingClientRect().width))-w.clientWidth/2):w.scrollWidth-w.clientWidth}})}
-document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;showAll=false;showAllL=false;draw();{const f=document.getElementById("file");if(f&&f.getBoundingClientRect().top<0)f.scrollIntoView({behavior:"smooth"})}if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item,.cs-row");if(!b)return;cur=+b.dataset.i;showAll=false;showAllL=false;draw();{const f=document.getElementById("file");if(f&&f.getBoundingClientRect().top<0)f.scrollIntoView({behavior:"smooth"})}if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"){cur=Math.max(0,cur-1)}else return;draw()});
 draw();
 </script>

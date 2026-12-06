@@ -361,8 +361,11 @@ CSS_ = importlib.util.module_from_spec(_sps); _sps.loader.exec_module(CSS_)
 SHARED = {}  # rep key -> (name, cards written about the rep by name), for the one shared page
 for rep, hand in HANDS.items():
     first = rep.split()[0]
-    cards, shared_cards = [], []
-    for pos, n, arm, slot_project in hand:
+    cards, shared_cards, mine_cards = [], [], []
+    # Ryan, 2026-12-06: "the my projects section should mirror the Action Now section template with all of the project Into
+    # appearing on the right panel": each My Projects builder gets the same card as a Rough builder (shared page only)
+    MYROW = {m["builder"]: m for m in MINE.get(first.lower(), [])}
+    for pos, n, arm, slot_project in list(hand) + [(0, b_, "mine", MYROW[b_].get("project") or None) for b_ in MYROW if by.get(b_)]:
         r = by.get(n) or lead_card(n, slot_project)   # a builder from Keenan's new leads tab has no board card yet
         if r is None:
             MISSING.append((rep, n))  # in the Rough but not on the allocation board: no card data to show
@@ -373,7 +376,7 @@ for rep, hand in HANDS.items():
             if _row["project"] != r["project"]:
                 c["fund"] = NO_FUND   # the board's funding line was for its own lead project
             c.update(project_fields(n, _row))
-        elif slot_project and slot_project != r["project"]:
+        elif slot_project and slot_project != r["project"] and arm != "mine":
             MISSING.append((rep, f"{n} / {slot_project} (slot project not in the run's candidates; card shows {r['project']})"))
         c["bucket"] = "Warm" if r.get("kept") == first else "Rough"
         # Ryan 2026-12-01: "remove "Loop" or "Control". instead, just put "New" if the account is not warm." The arm stays
@@ -431,7 +434,8 @@ for rep, hand in HANDS.items():
         c["implied"] = IMPLIED.get((n, c["project"]))
         c["others"] = others_of(n, c["project"], c.get("market", ""))
         c["more"] = 0
-        cards.append(c)
+        if arm != "mine":
+            cards.append(c)
         sc.update({k: c[k] for k in ("history", "lenders", "lend_meta", "comps", "implied", "others", "more")})
         sc["hsid"] = hsid if hsid.isdigit() else ""
         sc["snap"] = CSS_.snapshot(sc["history"])
@@ -441,6 +445,12 @@ for rep, hand in HANDS.items():
         sc["entered"] = _slot.get("entered", "")
         sc["loop"] = RK.loop_status(_slot, RUN_DATE) if _slot else {"group": "later", "days_late": 0, "next_label": "", "next_due": ""}
         sc["rank"] = RK.rank_of(_slot or n, _MR_NAME, _MR_KEY)
+        if arm == "mine":
+            sc.update({"my": True, "myp": MYROW.get(n, {}), "loop": {"group": "mine", "days_late": 0, "next_label": "", "next_due": ""}})
+            _ms = (MYROW.get(n) or {}).get("snap") or {}   # the My Projects pull carries the latest call and email dates
+            sc["snap"] = {k: max((sc.get("snap") or {}).get(k) or "", _ms.get(k) or "") for k in set(sc.get("snap") or {}) | set(_ms)}
+            mine_cards.append(sc)
+            continue
         shared_cards.append(sc)
         hid = (r.get("hs") or "").rstrip("/").split("/")[-1] if r.get("hs") else ""
         arms.append({"date_assigned": "2026-11-30", "rep": rep, "position_in_hand": pos, "board_group": r["group_label"],
@@ -450,7 +460,7 @@ for rep, hand in HANDS.items():
     cards.sort(key=lambda c: c["bucket"] != "Warm")
     # who to call next (Ryan, 2026-12-04): overdue first (most days late), due today, not started, later; ties by rank
     shared_cards.sort(key=lambda c: (RK.GROUPS.index(c["loop"]["group"]), -int(c["loop"].get("days_late") or 0), c["rank"]))
-    SHARED[first.lower()] = (rep, shared_cards)
+    SHARED[first.lower()] = (rep, shared_cards + mine_cards)
     # Ryan 2026-12-01: each project on the call sheet carries everything the allocation board shows, with the call-window
     # chart, the project address with a Google Maps link, and today's contacts and HubSpot company mapping.
     page = HEAD.replace("The Rough Allocation Board", f"{rep}'s Call Sheet") + SHEET_BODY.replace("__REP__", M.esc(rep)).replace("__DATA__", json.dumps(cards).replace("</", "<\\/"))

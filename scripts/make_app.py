@@ -125,6 +125,20 @@ try{const u=await c.use("user");uid=u?((await u.id())||""):""}catch(_){}
 document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest("a[data-maptap]");if(!a)return;
 db.collection("map_opens").add({builder:String(a.dataset.b||"").slice(0,140),kind:a.dataset.maptap,tab:APP.active,list:a.dataset.rep||"",by:uid,at:new Date().toISOString()}).catch(()=>{})},true)}catch(_){}})();
 document.addEventListener("click",ev=>{const a=ev.target.closest(".appbar nav a");if(a&&ev.detail)requestAnimationFrame(()=>a.blur())});
+/* Ryan, 2026-12-06: "I want the top section to be the same size for both tabs so that when I toggle, the grey section below
+   starts at the same place, no matter the size of the window". Allocation and Call Sheets headers take the taller natural
+   height of the two, re-measured on resize, on a tab switch and whenever a header's content changes. */
+const HEADS=(()=>{const ids=["allocation","call-sheets"];let busy=false,t=0;
+function measure(){if(busy)return;busy=true;const H=ids.map(k=>document.querySelector("#m-"+k+" .mhead")).filter(Boolean);if(H.length<2){busy=false;return}
+const vis=document.querySelector(".module:not([hidden])"),w=vis?vis.getBoundingClientRect().width:innerWidth;
+const hs=H.map(h=>{const m=h.closest(".module"),was=m.hidden;if(was){m.hidden=false;m.style.cssText+=";position:absolute;visibility:hidden;left:0;top:0;box-sizing:border-box;width:"+w+"px"}
+h.style.minHeight="";const v=h.getBoundingClientRect().height;if(was){m.hidden=true;m.style.position=m.style.visibility=m.style.left=m.style.top=m.style.width=m.style.boxSizing=""}return v});
+const mx=Math.ceil(Math.max(...hs));H.forEach(h=>{h.style.minHeight=mx+"px";h.style.boxSizing="border-box"});busy=false}
+function soon(){clearTimeout(t);t=setTimeout(measure,60)}
+addEventListener("resize",soon);addEventListener("load",soon);
+const mo=new MutationObserver(()=>{if(!busy)soon()});
+setTimeout(()=>{ids.forEach(k=>{const h=document.querySelector("#m-"+k+" .mhead");if(h)mo.observe(h,{childList:true,subtree:true,characterData:true})});measure()},0);
+return {measure}})();
 """
 
 

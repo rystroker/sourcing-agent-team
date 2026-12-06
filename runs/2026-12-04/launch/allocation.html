@@ -170,7 +170,7 @@ ${place(r,addr,county)}</div>${mapBlock(r,county,st,o)}</div>`}
 /* Ryan, 2026-12-06: "put the county and city on the same line, after the address line" and a space after the date line */
 const SFX=/^(DR|DRIVE|LN|LANE|LOOP|RD|ROAD|ST|STREET|AVE|AVENUE|CT|COURT|WAY|BLVD|PKWY|TRL|TRAIL|CIR|CIRCLE|PL|PLACE|HWY|TER|PT|RUN|PASS|XING|SQ|BND|CV|PATH|ROW|SE|SW|NE|NW|N|S|E|W)$/i;
 function place(r,addr,county){const raw=String(r.addr_street||r.addr||"");let city="";
- const st=street(r,addr,"");const a=/,\s*[A-Z]{2}\b/.test(raw)?raw.split(",")[0].trim().split(/\s+/):[];
+ const st=street(r,addr,"");const a=st&&/,\s*[A-Z]{2}\b/.test(raw)?raw.split(",")[0].trim().split(/\s+/):[];   /* no street on record: no town to read */
  if(a.length>2){let k=-1;a.forEach((w,i)=>{if(i>0&&i<a.length-1&&SFX.test(w))k=i});if(k>0)city=a.slice(k+1).join(" ")}
  const tc=title(city),t2=String(r.hl4[2]||"");const cty=/County$/.test(t2)?t2:(county?county+" County":"");
  const town=tc||(!/County$/.test(t2)?t2:"");let line1=st;if(line1&&String(r.project||"").toUpperCase().startsWith(line1.toUpperCase()))line1="";   /* a project name is not an address */if(tc&&line1.toUpperCase().endsWith(" "+tc.toUpperCase()))line1=line1.slice(0,-tc.length-1);
