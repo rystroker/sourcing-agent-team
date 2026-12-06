@@ -66,7 +66,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 /* Ryan, 2026-12-06: Call Sheets lines up with Allocation: one-line rows, the Rough strip in the header, loop status on top */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
 .lcol{display:flex;flex-direction:column;gap:12px;min-width:0}
-.cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(120px,1fr) 34px 112px 38px 80px 104px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(120px,1fr) 34px 112px 38px 80px 128px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .cs-head{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .cs-head .r,.cs-row .lt,.cs-row .mo{text-align:right}.cs-head .c,.cs-row .mo{text-align:center}
 .cs-row{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font-family:inherit;cursor:pointer}
@@ -79,7 +79,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .sg1{background:#F1F2F4;color:#4A5163}.sg2{background:#DADCE1;color:#343946}.sg3{background:#B3B8C6;color:#23262F}.sg4{background:#6B7285;color:#fff}.sg5{background:#2E323C;color:#fff}
 .grp-h{font:600 13px var(--k-f-body);color:var(--k-text);background:var(--k-surface-2);padding:7px 10px}
 .grp-h span{color:var(--k-text-2);font-weight:500}
-@media (max-width:760px){.cs-head,.cs-row{grid-template-columns:22px minmax(100px,1fr) 30px 92px 30px 66px 88px}}
+@media (max-width:760px){.cs-head,.cs-row{grid-template-columns:22px minmax(100px,1fr) 30px 92px 30px 66px 110px}}
 .rsum{display:grid;gap:4px;font-size:13px;color:var(--k-text-2)}
 .rsum .rs-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rsum b{font:600 14px var(--k-f-num);color:var(--k-text)}
 .rsum .rs-dots{display:inline-flex;gap:3px}.rsum .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}
@@ -190,7 +190,8 @@ document.getElementById("list").innerHTML=h}
    My projects": Rough = our last attempt (call or email); My Projects = the latest contact either way (attempt or connection) */
 function lastAct(r){const a=att(r);let k=a?a.kind:"",t=a?a.t:0;
 if(r.my){const lc=(r.myp||{}).last_connection;const lt=lc&&lc.date?Date.parse(lc.date):0;if(lt&&lt>=t){k=lc.kind;t=lt}}
-return t?`<span class="la">${e(String(k||"").toLowerCase())} ${e(dshort(t))}</span>`:`<span class="la none">none logged</span>`}
+const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in parentheses */
+return t?`<span class="la" title="${e(dd)} day${dd===1?"":"s"} ago">${e(String(k||"").toLowerCase())} ${e(dshort(t))} (${e(dd)}d)</span>`:`<span class="la none">none logged</span>`}
 function myBar(r){const m=r.myp||{},lc=m.last_connection;
 return `<section class="loopbar" aria-label="My Project status"><span class="lb-l">My Project</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):Kit.chip("No submission yet","warn")}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
 function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":L.group==="overdue"?"bad":L.group==="today"?"warn":"neutral";
