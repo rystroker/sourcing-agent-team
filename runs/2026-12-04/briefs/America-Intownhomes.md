@@ -5,25 +5,13 @@ Mid Lane Reserve · 6 lots · Houston / Harris
 Plan approved (county record shows bonding). Not platted yet.  
 Topic: construction financing for the homes  
 In the window · construction loan next  
-Why now: after the plat, construction financing typically arrives with the first permits.  
-- Plan filed Apr 17, 2026.
-- The county record shows bonding, so the plan is approved
-- An AD&C loan typically closes at approval.
-- The approval date is not on record, so the window shows as open now.
-- Plat not recorded on the sheet (30 Nov)
-- Status not confirmed.
+Why now: the plan is approved (bonding), so the construction loan comes next.  
 
-**Project address:** Not on record (plan filed). Map searches the project name in Harris County, TX
+**Project address:** Not on record (plan filed). Map searches Mid Ln, Houston, TX 77027
 
-**HubSpot:** In HubSpot · owner: Michael Lipman
-
-**History**
-- 3 logged · 0 replies, connected calls or meetings · last 2026-07-30
-- 2026-07-30 · Email · from us · Daniele Colbertaldo · Re: AD&C Financing for InTown Homes
-- 2026-07-01 · Email · from us · Daniele Colbertaldo · AD&C Financing for InTown Homes
-- 2025-09-11 · Email · from us · Michael Lipman · Texas New Construction Opportunities
-
-**Know this:** Every phone on record is the company main line.
+**Their other projects**
+- Rh Eleventh Street: 37 lots · Building: 5 of 37 started · Plat recorded Jun 2025 · call window open since Jun 2025; 32 of 37 lots with no permit or sale
+- Kolbe Farms: 23 lots · Platted, no homes started · Plat recorded Mar 2016 · call window plat 130 months old, nothing started
 
 **How they fund today**
 - Regions Bank: 4 loans, total $1332.5M, latest May 2026 ($60M), Dallas, Harris, Tarrant, still open 4
@@ -39,9 +27,15 @@ Why now: after the plat, construction financing typically arrives with the first
 - Alpa Investments_402 Adams Phase 2_HOU: 6 homes, Houston, TX, construction loan, lender Center Street, Lost/Dead (LOI Aug 2026), lost after terms, loan $1.9M; same market (Houston); related loan type; similar size
 - This project is about a $2M loan (6 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**Their other projects**
-- Rh Eleventh Street: 37 lots · Building: 5 of 37 started · Plat recorded Jun 2025 · call window open since Jun 2025; 32 of 37 lots with no permit or sale
-- Kolbe Farms: 23 lots · Platted, no homes started · Plat recorded Mar 2016 · call window plat 130 months old, nothing started
+**HubSpot:** In HubSpot · owner: Michael Lipman
+
+**History**
+- 3 logged · 0 replies, connected calls or meetings · last 2026-07-30
+- 2026-07-30 · Email · from us · Daniele Colbertaldo · Re: AD&C Financing for InTown Homes
+- 2026-07-01 · Email · from us · Daniele Colbertaldo · AD&C Financing for InTown Homes
+- 2025-09-11 · Email · from us · Michael Lipman · Texas New Construction Opportunities
+
+**Know this:** Every phone on record is the company main line.
 
 **Who to call**
 - Katie Bullivant, Company Owner, +1 713-961-3877, katieb@intown-homes.com

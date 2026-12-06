@@ -173,7 +173,13 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
-/* who to call: the first thing under the header on a call sheet */
+/* a builder's detail reads as one story (Ryan, 2026-12-06): The project, The builder, Our history, then Who to call */
+.k-sec{font:600 var(--k-fs-md)/1.3 var(--k-f-body);color:var(--k-text);margin:var(--k-sp-5) 0 var(--k-sp-2);padding-top:var(--k-sp-3);border-top:1px solid var(--k-border)}
+.k-sec.k-sec0{margin-top:var(--k-sp-3);padding-top:0;border-top:0}
+.k-whoend{margin-top:0}
+/* long tables and lists show their first 3 rows; "Show all" opens the rest */
+.k-cut:not(.k-open) tbody tr:nth-child(n+4),.k-cut:not(.k-open)>div:nth-child(n+4){display:none}
+.k-showall{margin-top:4px}
 .k-who{display:grid;gap:8px;margin:var(--k-sp-3) 0 0}
 .k-who .k-wp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface)}
 .k-who .k-wp b{font-weight:600}.k-who .k-wp .k-wt{color:var(--k-text-2);font-size:var(--k-fs-sm)}
@@ -262,8 +268,12 @@ function tel(p){const m=String(p||"").match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)re
 function who(c,o){o=o||{};let first=o.primary!==false;
  const person=k=>{const h=k.phone?tel(k.phone):"";const p=h&&first;if(p)first=false;
   return `<div class="k-wp"><div><b>${e(k.name)}</b>${k.title?` <span class="k-wt">${e(k.title)}</span>`:""}</div><div class="k-wa">${h?`<a class="k-btn${p?" k-primary":""} ph" href="tel:${e(h)}">Call ${e(k.phone)}</a>`:`<span class="k-muted" style="font-size:13px">No phone on record</span>`}${k.email?`<a class="k-btn" href="mailto:${e(k.email)}">Email</a>`:""}</div>${k.email?`<div class="k-wm k-muted">${e(k.email)}</div>`:""}</div>`};
- return `<section class="k-who" aria-label="Who to call"><div class="k-label">Who to call</div>${c&&c.length?c.slice(0,2).map(person).join("")+(c.length>2?`<details><summary class="k-link" style="cursor:pointer;font-size:13px">${c.length-2} more contact${c.length===3?"":"s"}</summary><div class="k-who">${c.slice(2).map(person).join("")}</div></details>`:""):`<p class="k-muted" style="margin:0">${e(o.empty||"No contact on record. Finding one is the first step.")}</p>`}</section>`}
-return {map,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+ return `<section class="k-who" aria-label="Who to call"><h3 class="k-sec">Who to call</h3>${c&&c.length?c.slice(0,2).map(person).join("")+(c.length>2?`<details><summary class="k-link" style="cursor:pointer;font-size:13px">${c.length-2} more contact${c.length===3?"":"s"}</summary><div class="k-who">${c.slice(2).map(person).join("")}</div></details>`:""):`<p class="k-muted" style="margin:0">${e(o.empty||"No contact on record. Finding one is the first step.")}</p>`}</section>`}
+/* the first 3 rows of a table or list, and a button for the rest */
+function top3(html,n){if(!(n>3))return html;return `<div class="k-cut">${html}</div><button type="button" class="k-btn k-sm k-showall" data-n="${n}">Show all ${n}</button>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest(".k-showall");if(!b)return;const c=b.previousElementSibling;if(!c)return;
+ const o=c.classList.toggle("k-open");b.textContent=o?"Show the top 3":"Show all "+b.dataset.n});
+return {top3,map,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 """
 
 

@@ -4,29 +4,12 @@ Summit Terrace · 9 lots · Raleigh / Chatham
 9 platted lots in Chatham County, plat recorded Apr 2026  
 Topic: construction financing  
 In the window · no permit identified yet  
-Why now: construction financing typically arrives with the first permits.  
-- Plat recorded Apr 13, 2026.
-- Typical first permit: Aug 11, 2026.
-- Call window: May 13 to Aug 11, the 90 days before the typical first permit.
-- Almost no plat starts building after 18 months.
+Why now: first permits typically start around Aug 11, and financing arrives with them.  
 
 **Project address:** 100 Southbury DR, Chatham County, NC
 
-**HubSpot:** In HubSpot · owner: Ben Conte
-
-**History**
-- 12 logged · 1 replies, connected calls or meetings · last 2026-06-23
-- 2026-06-23 · Email · from us · Ben Conte · New Homebuilder Finance Program
-- 2025-09-24 · Email · from us · Ben Conte · New Construction Lending Program
-- 2025-08-05 · Email · from us · Ben Conte · Builder-Focused Lending Backed by Institutional Capital
-- 2025-07-31 · Email · from us · Ben Conte · Builder-Focused Lending Backed by Institutional Capital
-- 2025-03-19 · Email · from us · Ben Conte · Re: BTR oppoirtunity
-- 2025-03-19 · Email · from them · Ben Conte · Re: BTR oppoirtunity
-- 2024-11-22 · Email · from us · Ben Conte · BTR oppoirtunity
-- 2024-11-22 · Call · from us · Ben Conte · Call with Gerry Felton · Voice message confirmed
-- +4 older entries on the call sheet
-
-**Know this:** Matched 2026-11-30 by name and town (Apex NC).
+**Their other projects**
+- Ryans Crossing: 7 lots · Building: 4 of 7 started · Plat recorded Jun 2023 · call window over half started (4 of 7)
 
 **How they fund today**
 - The Central Trust Bank: 2 loans, total $1.9M, latest Feb 2026 ($873K), Chatham, still open 1
@@ -38,8 +21,21 @@ Why now: construction financing typically arrives with the first permits.
 - NovaCasa_BellaBrooke_RDU: 19 homes, Broadway, NC, AD&C loan, lender Center Street Lending; i Fund Cities, LOI Issued (LOI Dec 2026), loan $2.5M; same market (Raleigh-Durham); related loan type; near in size
 - This project is about a $2.9M loan (9 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**Their other projects**
-- Ryans Crossing: 7 lots · Building: 4 of 7 started · Plat recorded Jun 2023 · call window over half started (4 of 7)
+**HubSpot:** In HubSpot · owner: Ben Conte
+
+**History**
+- 15 logged · 1 replies, connected calls or meetings · last 2026-06-23
+- 2026-06-23 · Email · from us · Ben Conte · New Homebuilder Finance Program
+- 2025-09-24 · Email · from us · Ben Conte · New Construction Lending Program
+- 2025-08-05 · Email · from us · Ben Conte · Builder-Focused Lending Backed by Institutional Capital
+- 2025-07-31 · Email · from us · Ben Conte · Builder-Focused Lending Backed by Institutional Capital
+- 2025-03-19 · Email · from us · Ben Conte · Re: BTR oppoirtunity
+- 2025-03-19 · Email · from them · Ben Conte · Re: BTR oppoirtunity
+- 2024-11-22 · Email · from us · Ben Conte · BTR oppoirtunity
+- 2024-11-22 · Call · from us · Ben Conte · Call with Gerry Felton · Voice message confirmed
+- +7 older entries on the call sheet
+
+**Know this:** Matched 2026-11-30 by name and town (Apex NC).
 
 **Who to call**
 - Dan Morse, President, +19198009951, dan@tripleahomes.org

@@ -150,8 +150,13 @@ RENDER = {"Who to call": r_who, "Project address": r_addr, "HubSpot": r_hubspot,
 
 
 def template_labels():
+    """The call sheet's sections, in its order. Rows are read by their label; two blocks are not rows (Ryan, 2026-12-06):
+    the project's address sits in the headline box under "The project", and Who to call closes the detail."""
     body = open(BODY, encoding="utf-8").read()
-    return [x.replace("&#x27;", "'") for x in re.findall(r'<div class="row"><div>([^<]+)</div>', body)]
+    out = []
+    for m in re.finditer(r'<div class="row"><div>([^<]+)</div>|(The project</h3>)|(<div class="k-whoend">)', body):
+        out.append(m.group(1).replace("&#x27;", "'") if m.group(1) else "Project address" if m.group(2) else "Who to call")
+    return out
 
 
 SECTIONS = template_labels()

@@ -4,24 +4,13 @@ The Haven · 11 lots · Raleigh / Harnett
 11 platted lots in Fuquay-Varina, plat recorded Jul 2026  
 Topic: construction financing  
 In the window · no permit identified yet  
-Why now: construction financing typically arrives with the first permits.  
-- Plat recorded Jul 22, 2026.
-- Typical first permit: Nov 19, 2026.
-- Call window: Aug 21 to Nov 19, the 90 days before the typical first permit.
-- Almost no plat starts building after 18 months.
+Why now: first permits typically start around Nov 19, and financing arrives with them.  
 
 **Project address:** 18 SANCTUARY DR FUQUAY-VARINA, NC 27526
 
-**HubSpot:** In HubSpot · owner: Michael Lipman
-
-**History**
-- 4 logged · 0 replies, connected calls or meetings · last 2026-12-01
-- 2026-12-01 · Email · from us · Michael Lipman · Reconnecting / Raleigh Construction
-- 2026-06-25 · Email · from us · Michael Lipman · Reconnect / NC Construction
-- 2026-03-24 · Email · from us · Michael Lipman · Fayetteville New Construction
-- 2025-05-23 · Email · from us ·  · Let's Connect at Zonda Dealmakers - Raleigh
-
-**Know this:** The only phone is COO James Hindmarsh; Managing Owner Colin Webster has none.
+**Their other projects**
+- Anderson Creek , Anderson Creek Club: 18 lots · Building: 3 of 18 started · Plat recorded Sep 2026 · call window open since Sep 2026; 15 of 18 lots with no permit or sale
+- Anderson Creek: 5 lots · Building: 2 of 5 started · Plat recorded Jul 2026 · call window open since Jul 2026; 3 of 5 lots with no permit or sale
 
 **How they fund today**
 - First Bank: 4 loans, total $24.2M, latest Oct 2026 ($2.4M), Granville, Harnett, Hoke, still open 3
@@ -33,9 +22,16 @@ Why now: construction financing typically arrives with the first permits.
 - NovaCasa_BellaBrooke_RDU: 19 homes, Broadway, NC, AD&C loan, lender Center Street Lending; i Fund Cities, LOI Issued (LOI Dec 2026), loan $2.5M; same market (Raleigh-Durham); related loan type; similar size
 - This project is about a $3.6M loan (11 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**Their other projects**
-- Anderson Creek , Anderson Creek Club: 18 lots · Building: 3 of 18 started · Plat recorded Sep 2026 · call window open since Sep 2026; 15 of 18 lots with no permit or sale
-- Anderson Creek: 5 lots · Building: 2 of 5 started · Plat recorded Jul 2026 · call window open since Jul 2026; 3 of 5 lots with no permit or sale
+**HubSpot:** In HubSpot · owner: Michael Lipman
+
+**History**
+- 4 logged · 0 replies, connected calls or meetings · last 2026-12-01
+- 2026-12-01 · Email · from us · Michael Lipman · Reconnecting / Raleigh Construction
+- 2026-06-25 · Email · from us · Michael Lipman · Reconnect / NC Construction
+- 2026-03-24 · Email · from us · Michael Lipman · Fayetteville New Construction
+- 2025-05-23 · Email · from us ·  · Let's Connect at Zonda Dealmakers - Raleigh
+
+**Know this:** The only phone is COO James Hindmarsh; Managing Owner Colin Webster has none.
 
 **Who to call**
 - James Hindmarsh, Chief Operating Officer, +1 210-995-0154, james@ascotgrp.com

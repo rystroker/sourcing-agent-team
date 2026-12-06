@@ -4,21 +4,25 @@ Cordera · 25 lots · Charlotte / Cabarrus
 25 platted lots in Cabarrus County, plat recorded Dec 2025  
 Topic: construction financing  
 In the window · no permit identified yet  
-Why now: construction financing typically arrives with the first permits.  
-- Plat recorded Dec 23, 2025.
-- Typical first permit: Apr 22, 2026.
-- Call window: Jan 22 to Apr 22, the 90 days before the typical first permit.
-- Almost no plat starts building after 18 months.
+Why now: first permits typically start around Apr 22, and financing arrives with them.  
 
 **Project address:** 244 COLTON PL NE, Cabarrus County, NC
 
-**HubSpot:** In HubSpot · owner: Ben Conte
-
-**History**
-- 1 logged · 0 replies, connected calls or meetings · last 2026-06-17
-- 2026-06-17 · Email · from us · Ben Conte · New Homebuilder Finance Program
-
-**Know this:** Nothing on record.
+**Their other projects**
+- Cumberland (Niblock), plats 109-94 and 109-95: 47 lots · Platted, no homes started · Plat recorded Jun 2026 · call window 59 days past typical first permit, no permit on record
+- Adalyn Park: 40 lots · Building: 13 of 40 started · Plat recorded May 2025 · call window open since May 2025; 27 of 40 lots with no permit or sale
+- Brigman Crossing; Century Communities Southeast, LLC: 24 lots · Plan in review · filed Jun 2022 · call window in review over 12 months (filed Jun 2022)
+- Brighton Park: 44 lots · Platted, no homes started · Plat recorded Mar 2025 · call window plat 20 months old, nothing started
+- Red Hill: 71 lots · Platted, no homes started · Plat recorded Dec 2021 · call window plat 60 months old, nothing started
+- Cumberland: 120 lots · Platted, no homes started · Plat recorded Dec 2021 · call window plat 60 months old, nothing started
+- Olde Homestead: 36 lots · Platted, no homes started · Plat recorded Apr 2021 · call window plat 68 months old, nothing started
+- Kensley: 25 lots · Platted, no homes started · Plat recorded Nov 2019 · call window plat 85 months old, nothing started
+- Addison Park: 53 lots · Platted, no homes started · Plat recorded Sep 2019 · call window plat 87 months old, nothing started
+- Woodbridge: 46 lots · Platted, no homes started · Plat recorded Jan 2018 · call window plat 108 months old, nothing started
+- Hunton Forest: 20 lots · Platted, no homes started · Plat recorded Aug 2017 · call window plat 113 months old, nothing started
+- Bedford Farms: 98 lots · Platted, no homes started · Plat recorded Feb 2017 · call window plat 119 months old, nothing started
+- Overbrook Manor: 16 lots · Platted, no homes started · Plat recorded Feb 2017 · call window plat 119 months old, nothing started
+- Kensington: 19 lots · Platted, no homes started · Plat recorded Jan 2015 · call window plat 144 months old, nothing started
 
 **How they fund today**
 - Pinnacle Financial Partners: 9 loans, total not on record, latest Jun 2026 (not on record), Iredell, still open 9
@@ -46,21 +50,13 @@ Why now: construction financing typically arrives with the first permits.
 - StrongLast_OldeLiberty_RDU: 13 homes, Franklinton, NC, construction loan, lender Center Street Lending, Lost/Dead (LOI Mar 2026), lost after terms, loan $4.5M; same state; same loan type; similar size
 - This project is about a $8.2M loan (25 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**Their other projects**
-- Cumberland (Niblock), plats 109-94 and 109-95: 47 lots · Platted, no homes started · Plat recorded Jun 2026 · call window 59 days past typical first permit, no permit on record
-- Adalyn Park: 40 lots · Building: 13 of 40 started · Plat recorded May 2025 · call window open since May 2025; 27 of 40 lots with no permit or sale
-- Brigman Crossing; Century Communities Southeast, LLC: 24 lots · Plan in review · filed Jun '22 · call window in review over 12 months (filed Jun 2022)
-- Brighton Park: 44 lots · Platted, no homes started · Plat recorded Mar 2025 · call window plat 20 months old, nothing started
-- Red Hill: 71 lots · Platted, no homes started · Plat recorded Dec 2021 · call window plat 60 months old, nothing started
-- Cumberland: 120 lots · Platted, no homes started · Plat recorded Dec 2021 · call window plat 60 months old, nothing started
-- Olde Homestead: 36 lots · Platted, no homes started · Plat recorded Apr 2021 · call window plat 68 months old, nothing started
-- Kensley: 25 lots · Platted, no homes started · Plat recorded Nov 2019 · call window plat 85 months old, nothing started
-- Addison Park: 53 lots · Platted, no homes started · Plat recorded Sep 2019 · call window plat 87 months old, nothing started
-- Woodbridge: 46 lots · Platted, no homes started · Plat recorded Jan 2018 · call window plat 108 months old, nothing started
-- Hunton Forest: 20 lots · Platted, no homes started · Plat recorded Aug 2017 · call window plat 113 months old, nothing started
-- Bedford Farms: 98 lots · Platted, no homes started · Plat recorded Feb 2017 · call window plat 119 months old, nothing started
-- Overbrook Manor: 16 lots · Platted, no homes started · Plat recorded Feb 2017 · call window plat 119 months old, nothing started
-- Kensington: 19 lots · Platted, no homes started · Plat recorded Jan 2015 · call window plat 144 months old, nothing started
+**HubSpot:** In HubSpot · owner: Ben Conte
+
+**History**
+- 1 logged · 0 replies, connected calls or meetings · last 2026-06-17
+- 2026-06-17 · Email · from us · Ben Conte · New Homebuilder Finance Program
+
+**Know this:** Nothing on record.
 
 **Who to call**
 - Chad Little, VP of Sales and Marketing, +1 704-201-4668, clittle@niblockhomes.com

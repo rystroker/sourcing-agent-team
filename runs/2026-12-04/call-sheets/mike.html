@@ -95,7 +95,13 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
-/* who to call: the first thing under the header on a call sheet */
+/* a builder's detail reads as one story (Ryan, 2026-12-06): The project, The builder, Our history, then Who to call */
+.k-sec{font:600 var(--k-fs-md)/1.3 var(--k-f-body);color:var(--k-text);margin:var(--k-sp-5) 0 var(--k-sp-2);padding-top:var(--k-sp-3);border-top:1px solid var(--k-border)}
+.k-sec.k-sec0{margin-top:var(--k-sp-3);padding-top:0;border-top:0}
+.k-whoend{margin-top:0}
+/* long tables and lists show their first 3 rows; "Show all" opens the rest */
+.k-cut:not(.k-open) tbody tr:nth-child(n+4),.k-cut:not(.k-open)>div:nth-child(n+4){display:none}
+.k-showall{margin-top:4px}
 .k-who{display:grid;gap:8px;margin:var(--k-sp-3) 0 0}
 .k-who .k-wp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface)}
 .k-who .k-wp b{font-weight:600}.k-who .k-wp .k-wt{color:var(--k-text-2);font-size:var(--k-fs-sm)}
@@ -172,8 +178,12 @@ function tel(p){const m=String(p||"").match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)re
 function who(c,o){o=o||{};let first=o.primary!==false;
  const person=k=>{const h=k.phone?tel(k.phone):"";const p=h&&first;if(p)first=false;
   return `<div class="k-wp"><div><b>${e(k.name)}</b>${k.title?` <span class="k-wt">${e(k.title)}</span>`:""}</div><div class="k-wa">${h?`<a class="k-btn${p?" k-primary":""} ph" href="tel:${e(h)}">Call ${e(k.phone)}</a>`:`<span class="k-muted" style="font-size:13px">No phone on record</span>`}${k.email?`<a class="k-btn" href="mailto:${e(k.email)}">Email</a>`:""}</div>${k.email?`<div class="k-wm k-muted">${e(k.email)}</div>`:""}</div>`};
- return `<section class="k-who" aria-label="Who to call"><div class="k-label">Who to call</div>${c&&c.length?c.slice(0,2).map(person).join("")+(c.length>2?`<details><summary class="k-link" style="cursor:pointer;font-size:13px">${c.length-2} more contact${c.length===3?"":"s"}</summary><div class="k-who">${c.slice(2).map(person).join("")}</div></details>`:""):`<p class="k-muted" style="margin:0">${e(o.empty||"No contact on record. Finding one is the first step.")}</p>`}</section>`}
-return {map,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+ return `<section class="k-who" aria-label="Who to call"><h3 class="k-sec">Who to call</h3>${c&&c.length?c.slice(0,2).map(person).join("")+(c.length>2?`<details><summary class="k-link" style="cursor:pointer;font-size:13px">${c.length-2} more contact${c.length===3?"":"s"}</summary><div class="k-who">${c.slice(2).map(person).join("")}</div></details>`:""):`<p class="k-muted" style="margin:0">${e(o.empty||"No contact on record. Finding one is the first step.")}</p>`}</section>`}
+/* the first 3 rows of a table or list, and a button for the rest */
+function top3(html,n){if(!(n>3))return html;return `<div class="k-cut">${html}</div><button type="button" class="k-btn k-sm k-showall" data-n="${n}">Show all ${n}</button>`}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest(".k-showall");if(!b)return;const c=b.previousElementSibling;if(!c)return;
+ const o=c.classList.toggle("k-open");b.textContent=o?"Show the top 3":"Show all "+b.dataset.n});
+return {top3,map,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 /*KIT-JS-END*/</script>
 <style>
 /* Day Sheet: the week's list on the left, the selected builder's file on the right */
@@ -338,11 +348,11 @@ const lname=s=>{const p=String(s||"").trim().split(/\s+/);return p.length>1?p[p.
 const usd=n=>n==null?"not on record":"$"+(n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":Math.round(n/1e3)+"K");
 const MOS=d=>/^\d{4}-\d{2}/.test(d||"")?Kit.date(String(d).slice(0,7)):"no date";
 function comps(r){if(!r.comps||!r.comps.length)return "No similar Avenue One deal on record. Don't cite one.";
-return `<div class="otab fund"><table><thead><tr><th>Deal</th><th>Homes</th><th>Where</th><th>Type</th><th>Lender</th><th>Stage</th><th>Loan</th><th>Similar on</th></tr></thead><tbody>${r.comps.map(c=>`<tr><td><a class="maplink" href="${e(c.url)}" target="_blank" rel="noopener" style="white-space:normal">${e(c.name).replace(/_/g,"_<wbr>")}</a></td><td class="num" data-l="Homes">${e(c.units)}<span class="mob"> homes</span></td><td data-l="Where">${e(c.place)}</td><td data-l="Type">${e(String(c.product).replace(/ loan$/,"").replace(/^./,m=>m.toUpperCase()))}</td><td data-l="Lender">${e(c.lender)}${c.lender_kind==="linked"?` <small>(from the HubSpot deal)</small>`:""}</td><td data-l="Stage">${e(c.stage.replace("Lost/Dead","Lost").replace("Funded - ","Funded "))} · LOI ${e(sm(c.loi))}${/older/.test(c.flags)?" · older":""}</td><td class="num" data-l="Loan">${e(usd(c.loan))}</td><td data-l="Similar on">${e(String(c.why).replace(/same market \(([^)]*)\)/,"$1").replace(/same state/,"state").replace(/same (related )?loan type/,"loan type").replace(/related loan type/,"related type").replace(/; /g," · "))}</td></tr>`).join("")}</tbody></table></div>
+return Kit.top3(`<div class="otab fund"><table><thead><tr><th>Deal</th><th>Homes</th><th>Where</th><th>Type</th><th>Lender</th><th>Stage</th><th>Loan</th><th>Similar on</th></tr></thead><tbody>${r.comps.map(c=>`<tr><td><a class="maplink" href="${e(c.url)}" target="_blank" rel="noopener" style="white-space:normal">${e(c.name).replace(/_/g,"_<wbr>")}</a></td><td class="num" data-l="Homes">${e(c.units)}<span class="mob"> homes</span></td><td data-l="Where">${e(c.place)}</td><td data-l="Type">${e(String(c.product).replace(/ loan$/,"").replace(/^./,m=>m.toUpperCase()))}</td><td data-l="Lender">${e(c.lender)}${c.lender_kind==="linked"?` <small>(from the HubSpot deal)</small>`:""}</td><td data-l="Stage">${e(c.stage.replace("Lost/Dead","Lost").replace("Funded - ","Funded "))} · LOI ${e(sm(c.loi))}${/older/.test(c.flags)?" · older":""}</td><td class="num" data-l="Loan">${e(usd(c.loan))}</td><td data-l="Similar on">${e(String(c.why).replace(/same market \(([^)]*)\)/,"$1").replace(/same state/,"state").replace(/same (related )?loan type/,"loan type").replace(/related loan type/,"related type").replace(/; /g," · "))}</td></tr>`).join("")}</tbody></table></div>`,r.comps.length)+`
 <div class="hint">This project ≈ ${e(usd(r.implied))} loan (${e(r.lots)} × $435K placeholder price × 75%).</div>`}
 function funding(r){const L=r.lenders;
-const LL=L?(showAllL?L:L.slice(0,5)):L;
-const tab=L&&L.length?`<div class="otab fund"><table><thead><tr><th>Lender</th><th>Loans</th><th>Total</th><th>Latest</th><th>Counties</th><th>Open</th></tr></thead><tbody>${LL.map(l=>`<tr><td>${e(l.lender)}</td><td class="num" data-l="Loans">${e(l.loan_count)}<span class="mob"> loans</span></td><td class="num" data-l="Total">${+l.total_amount?e(usd(+l.total_amount)):"not on record"}</td><td data-l="Latest">${e(sm(l.latest_date))}${+l.latest_amount?" "+e(usd(+l.latest_amount)):""}</td><td data-l="Counties">${e(String(l.counties||"").replace(/;/g,", "))}</td><td class="num" data-l="Open">${e(l.still_open_count||"not on record")}<span class="mob"> open</span></td></tr>`).join("")}</tbody></table></div>${L.length>5?`<button class="k-btn k-sm" id="lall" style="margin-top:4px;padding:4px 10px;font-size:12px">${showAllL?"Show the top 5":"Show all "+L.length+" lenders"}</button>`:""}`:(L?`No recorded loans since Dec 2024 for ${e((r.lend_meta||{}).entity||"the builder")} (Elementix). Loans recorded to other entities may not show here.`:"");
+const LL=L?(showAllL?L:L.slice(0,3)):L;
+const tab=L&&L.length?`<div class="otab fund"><table><thead><tr><th>Lender</th><th>Loans</th><th>Total</th><th>Latest</th><th>Counties</th><th>Open</th></tr></thead><tbody>${LL.map(l=>`<tr><td>${e(l.lender)}</td><td class="num" data-l="Loans">${e(l.loan_count)}<span class="mob"> loans</span></td><td class="num" data-l="Total">${+l.total_amount?e(usd(+l.total_amount)):"not on record"}</td><td data-l="Latest">${e(sm(l.latest_date))}${+l.latest_amount?" "+e(usd(+l.latest_amount)):""}</td><td data-l="Counties">${e(String(l.counties||"").replace(/;/g,", "))}</td><td class="num" data-l="Open">${e(l.still_open_count||"not on record")}<span class="mob"> open</span></td></tr>`).join("")}</tbody></table></div>${L.length>3?`<button class="k-btn k-sm" id="lall" style="margin-top:4px">${showAllL?"Show the top 3":"Show all "+L.length+" lenders"}</button>`:""}`:(L?`No recorded loans since Dec 2024 for ${e((r.lend_meta||{}).entity||"the builder")} (Elementix). Loans recorded to other entities may not show here.`:"");
 const M=r.lend_meta;const src=M?`<div class="hint">Elementix mortgages since Dec 2024 · borrower: ${e(M.entity)}${M.partial?` · ${e(M.partial)}`:""} · a re-recorded credit line counts each time</div>`:"";
 return [tab,src,r.fund?`<div style="margin-top:3px">${e(r.fund)}</div>`:""].filter(Boolean).join("")}
 function file(){const r=D[cur],c=r.contacts;
@@ -373,18 +383,20 @@ const STATUS="";
 const last=r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:(r.hist?"The builder has never replied.":"No reply on record."+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
-const oth=r.others.length?`<div class="otab fund"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}<span class="mob"> lots</span></td><td>${e(String(o.stage).replace("Platted, no homes started","Platted, 0 started").replace(/Building: (\d+) of (\d+) started/,"Building $1/$2").replace("Plan approved","Plan OK"))}</td><td>${e(smy(o.date).replace("Plat recorded","Plat").replace("Filed","Filed"))}</td><td>${e(smy(o.window).replace(/ lots with no permit or sale/," unstarted").replace("no date on record","no date"))}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`:"None on record.";
+const oth=r.others.length?Kit.top3(`<div class="otab fund"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}<span class="mob"> lots</span></td><td>${e(String(o.stage).replace("Platted, no homes started","Platted, 0 started").replace(/Building: (\d+) of (\d+) started/,"Building $1/$2").replace("Plan approved","Plan OK"))}</td><td>${e(smy(o.date).replace("Plat recorded","Plat").replace("Filed","Filed"))}</td><td>${e(smy(o.window).replace(/ lots with no permit or sale/," unstarted").replace("no date on record","no date"))}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`,r.others.length):"None on record.";
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
 const BH=Kit.bh(r,{rank:cur+1,chips:relChip(r)+since+STATUS,rep:typeof rep!=="undefined"?rep:""});
-document.getElementById("file").innerHTML=`${BH.html}
-${who}
+document.getElementById("file").innerHTML=`${BH.html.replace(/<div class="k-hl/,'<h3 class="k-sec k-sec0">The project</h3><div class="k-hl')}
 ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
+<h3 class="k-sec">The builder</h3>
+<div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="row"><div>How they fund today</div><div>${funding(r)}</div></div>
+<div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
+<h3 class="k-sec">Our history</h3>
 <div class="row"><div>HubSpot</div><div>${hsline}</div></div>
 <div class="row"><div>History</div><div>${r.spoke?`<div style="margin:0 0 4px"><b>Last reply ${e(sd(r.spoke.date))}${r.spoke.who?", "+e(r.spoke.who):""}:</b> ${e(r.spoke.gist)}</div>`:""}${hist}</div></div>
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
-<div class="row"><div>How they fund today</div><div>${funding(r)}</div></div>
-<div class="row"><div>Deals like this one</div><div>${comps(r)}</div></div>
-<div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="k-whoend">${who}</div>
 <div class="acts actbar">${r.hs?`<a class="k-btn k-sm" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:""}<button class="k-btn k-sm" id="mark">${done[r.sheet_builder]?"Undo called":"Mark called"}</button><button class="k-btn k-sm k-primary" id="next" ${cur>=D.length-1?"disabled":""}>Next builder →</button></div>
 <p class="hint" style="margin:6px 0 0">Sources: county records (Keenan's sheet), HubSpot, recorded loans. If one is wrong, the builder knows best.</p>`;
 document.getElementById("mark").onclick=()=>{const k=r.sheet_builder;done[k]=!done[k];try{localStorage.setItem("called",JSON.stringify(done))}catch(_){}draw()};
@@ -398,7 +410,7 @@ function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>
 const parts=split(el.innerHTML).map(x=>x.trim().replace(/^./,m=>m.toUpperCase())).filter(Boolean);if(parts.length<3)return;
 el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 function draw(){list();file();bul();Kit.datesIn(document.getElementById("file"));document.querySelectorAll("#file .tcwrap").forEach(w=>{if(w.scrollWidth>w.clientWidth){const s=w.querySelector("svg"),tx=[...(s?s.querySelectorAll("text"):[])].find(x=>/TODAY/.test(x.textContent));w.scrollLeft=tx?Math.max(0,tx.getBBox().x*(s.getBoundingClientRect().width/(s.viewBox.baseVal.width||s.getBoundingClientRect().width))-w.clientWidth/2):w.scrollWidth-w.clientWidth}})}
-document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;showAll=false;showAllL=false;draw();if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;showAll=false;showAllL=false;draw();{const f=document.getElementById("file");if(f&&f.getBoundingClientRect().top<0)f.scrollIntoView({behavior:"smooth"})}if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"){cur=Math.max(0,cur-1)}else return;draw()});
 draw();
 </script>

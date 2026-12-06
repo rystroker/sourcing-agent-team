@@ -8,6 +8,19 @@ No exact plat or permit date on record, so there is no time chart for this build
 
 **Project address:** 613 CABLE CT, Wake County, NC
 
+**Their other projects**
+- Atwater Station: 92 lots · Platted · no date · call window no date on record
+
+**How they fund today**
+- Third Coast Bank SSB: 1 loans, total $25M, latest Jan 2026 ($25M), Wake, still open 1
+- Recorded mortgages since Dec 2024 (Elementix), borrower on record: BAKER RESIDENTIAL OF THE CAROL (also checked BAKER RESIDENTIAL OF THE CAROLINAS LLC, BAKER RESIDENTIAL LLC, BAKER RESIDENTIAL LP). A credit line re-recorded counts once per recording.
+- Loans on this project itself: no mortgage data for Wake County. Sep 2025: uses 3rd Coast Bank for vertical at prime, frustrated with its covenants.
+
+**Deals like this one**
+- StrongLast_OldeLiberty_RDU: 13 homes, Franklinton, NC, construction loan, lender Center Street Lending, Lost/Dead (LOI Mar 2026), lost after terms, loan $4.5M; same market (Raleigh-Durham); same loan type; similar size
+- OnTop_HowellFarm_RDU: 11 homes, Raleigh-Durham, construction loan, lender J.P. Morgan, Lost/Dead (LOI Sep 2025), older; lost after terms, loan $3.1M; same market (Raleigh-Durham); same loan type; near in size
+- This project is about a $8.2M loan (25 homes × $435K × 75%; the $435K home price is a placeholder).
+
 **HubSpot:** In HubSpot · owner: Michael Lipman
 
 **History**
@@ -27,19 +40,6 @@ No exact plat or permit date on record, so there is no time chart for this build
 - The 2025-09-25 call is the last stated need.
 - Your 2026-04-22 tear sheet has no reply logged.
 - Parc At Bradley Farm (Wake, undated): mortgage check not possible.
-
-**How they fund today**
-- Third Coast Bank SSB: 1 loans, total $25M, latest Jan 2026 ($25M), Wake, still open 1
-- Recorded mortgages since Dec 2024 (Elementix), borrower on record: BAKER RESIDENTIAL OF THE CAROL (also checked BAKER RESIDENTIAL OF THE CAROLINAS LLC, BAKER RESIDENTIAL LLC, BAKER RESIDENTIAL LP). A credit line re-recorded counts once per recording.
-- Loans on this project itself: no mortgage data for Wake County. Sep 2025: uses 3rd Coast Bank for vertical at prime, frustrated with its covenants.
-
-**Deals like this one**
-- StrongLast_OldeLiberty_RDU: 13 homes, Franklinton, NC, construction loan, lender Center Street Lending, Lost/Dead (LOI Mar 2026), lost after terms, loan $4.5M; same market (Raleigh-Durham); same loan type; similar size
-- OnTop_HowellFarm_RDU: 11 homes, Raleigh-Durham, construction loan, lender J.P. Morgan, Lost/Dead (LOI Sep 2025), older; lost after terms, loan $3.1M; same market (Raleigh-Durham); same loan type; near in size
-- This project is about a $8.2M loan (25 homes × $435K × 75%; the $435K home price is a placeholder).
-
-**Their other projects**
-- Atwater Station: 92 lots · Platted · no date · call window no date on record
 
 **Who to call**
 - Christopher Baker, President, +1 631-374-8747, cbaker@bakerresidential.com
