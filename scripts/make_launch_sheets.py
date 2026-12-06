@@ -563,6 +563,8 @@ h1{font-size:22px}
 .heads{background:var(--warm-soft);color:var(--fg);border-radius:6px;padding:8px 10px;margin:4px 0 8px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 small{color:var(--muted)}
+.item.trow span.ck,.trow .ck{text-align:center;font:700 15px/1 var(--k-f-body);overflow:visible}.item.trow span.ck.y{color:var(--k-ok)}.item.trow span.ck.n{color:var(--k-bad)}
+.thead .ct{text-align:center}
 </style>
 <div class="top"><h1>__REP__ · this week's calls</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next year. <b>After:</b> log the call and one outcome word.</p></div>
 <div class="ws"><nav class="list" id="list" aria-label="Builders"></nav><article class="file" id="file" aria-live="polite"></article></div>
@@ -613,9 +615,9 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .ws>.file{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto}
 @media (max-width:760px){.ws>.file{position:static;max-height:none}}
 /* the builder list is a tight table: one row per builder, one field per cell */
-.ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}
+.ws{grid-template-columns:minmax(0,45%) minmax(0,1fr)}   /* Ryan, 2026-12-06: 45/55 on both tabs */
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:30px minmax(0,24ch) 34px 112px 34px 60px 54px 86px 64px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:24px minmax(0,1fr) 30px 96px 30px 58px 50px 80px 58px;gap:6px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
@@ -640,7 +642,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 :root{--sg1:#F1F2F4;--sg1t:#4A5163;--sg2:#DADCE1;--sg2t:#343946;--sg3:#B3B8C6;--sg3t:#23262F;--sg4:#6B7285;--sg4t:#FFFFFF;--sg5:#2E323C;--sg5t:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg1:#2A2D35;--sg1t:#B3B8C6;--sg2:#3A3E48;--sg2t:#D0D3DC;--sg3:#5A6070;--sg3t:#F3F4F6;--sg4:#A3A9B8;--sg4t:#111317;--sg5:#E3E5EA;--sg5t:#111317}}
 :root[data-theme="dark"]{--sg1:#2A2D35;--sg1t:#B3B8C6;--sg2:#3A3E48;--sg2t:#D0D3DC;--sg3:#5A6070;--sg3t:#F3F4F6;--sg4:#A3A9B8;--sg4t:#111317;--sg5:#E3E5EA;--sg5t:#111317}
-.item.trow .sg,.sg{display:inline-block;width:100%;max-width:112px;box-sizing:border-box;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
+.item.trow .sg,.sg{display:inline-block;width:100%;max-width:96px;box-sizing:border-box;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
 .item.trow .sg1,.sg1{background:var(--sg1);color:var(--sg1t);border-color:transparent}.item.trow .sg2,.sg2{background:var(--sg2);color:var(--sg2t);border-color:transparent}
 .item.trow .sg3,.sg3{background:var(--sg3);color:var(--sg3t);border-color:transparent}.item.trow .sg4,.sg4{background:var(--sg4);color:var(--sg4t);border-color:transparent}
 .item.trow .sg5,.sg5{background:var(--sg5);color:var(--sg5t);border-color:transparent}
@@ -708,10 +710,11 @@ function count(w){return D.filter(r=>P[key(r)]===w).length}
    open = an empty slot. A builder that left the Rough (engaged, removed) is not counted again. */
 function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
 const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filter(r=>P[key(r)]===w&&r.kept!==w&&!gone.has(key(r))).length;
-const used=Math.min(CAP,inR+add),open=CAP-used,eng=(RS[t]||{}).engaged||0;
-const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<inR?" in":i<inR+add?" add":""}"></i>`).join("");
-return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough, ${add} just allocated, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${add?` · <b>${add}</b> just allocated`:""} · <b>${eng}</b> engaged this week</span></div>`}
-function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>${RS.paused?`<span class="k-chip" data-tone="warn" title="Ryan paused the automatic refill on ${RS.paused_since||""}">Refill paused</span>`:""}`;
+const used=Math.min(CAP,inR+add),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
+const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&Kit.lateDue(DU[r.sheet_builder])).length);
+const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":""}"></i>`).join("");
+return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough (${late} late), ${add} just allocated, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${late?` · <b class="lt-y">${late}</b> late`:""}${add?` · <b>${add}</b> just allocated`:""} · <b>${eng}</b> engaged this week</span></div>`}
+function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
 const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
 
 (document.getElementById("out")||{}).value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
@@ -723,7 +726,7 @@ if(S.k==="rank"){if(ba===1e9){const pa=PO[P[key(D[a])]],pb=PO[P[key(D[b])]];if(p
 const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}" aria-pressed="${S.k===k}" title="${k==="rank"?"Back to rank order":"Sort by "+l.toLowerCase()+(S.k===k?"; click again to reverse":"")}">${l}${S.k===k&&k!=="rank"?(S.d>0?" ↑":" ↓"):""}</button>`;
 function list(){let h="",b=0;order().forEach(i=>{const r=D[i];if(eb(r)!==b){b=eb(r);const n=D.filter(x=>eb(x)===b).length;
 h+=`<button class="bandbtn${b>4&&b!==AL?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${b===AL?"Allocated":e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct">${e(cinfo(r))}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}</span><span>${P[key(r)]?(P[key(r)]==="Pass"?Kit.chip("Pass","neutral"):Kit.rep(P[key(r)])):""}</span></button>`});
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct ck ${cinfo(r)==="NO"?"n":"y"}" title="${e(cinfo(r)==="NO"?"No phone or email on record":"Contact on record: "+cinfo(r).replace("YES","phone and email").replace("phone and email, no email","phone, no email").replace("phone and email, no phone","email, no phone"))}">${cinfo(r)==="NO"?"✕":"✓"}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}</span><span>${P[key(r)]?(P[key(r)]==="Pass"?Kit.chip("Pass","neutral"):Kit.rep(P[key(r)])):""}</span></button>`});
 {const ps=D.filter(r=>eb(r)===PS).length;
 h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed builder${ps===1?"":"s"} wait${ps===1?"s":""} for Ryan's Friday clean-up. `:""}${D.filter(r=>!callable(r)&&eb(r)!==PS).length.toLocaleString("en-US")} builders that can't be called today are on the <a class="k-link" href="#flow">Flow tab</a>, grouped by what would make them callable.</div>`}
 document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
@@ -813,7 +816,9 @@ def rough_strip():
     for tag, r in (st.get("reps") or {}).items():
         now = {x.get("builder", "") for x in (r.get("slots") or []) if x.get("status") == "filled"}
         gone = [x.get("builder", "") for k in ("exited", "removed") for x in (r.get(k) or [])]
-        out[tag] = {"gone": sorted({g for g in gone if g and g not in now}), "engaged": len(K.engaged_this_week(st, tag, day))}
+        out[tag] = {"gone": sorted({g for g in gone if g and g not in now}), "engaged": len(K.engaged_this_week(st, tag, day)),
+                    "due": {x.get("builder", ""): K.loop_status(x, day).get("next_due", "") for x in (r.get("slots") or [])
+                            if x.get("status") == "filled" and x.get("arm") == "loop"}}   # loop builders only: the dots turn yellow when late
     try:
         rp = json.load(open(os.path.join(ROOT, "rules", "rough-approved.json"), encoding="utf-8")).get("refill_paused") or {}
         out["paused"], out["paused_since"] = bool(rp.get("value")), rp.get("since", "")
