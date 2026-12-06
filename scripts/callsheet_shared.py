@@ -64,13 +64,13 @@ details.sumbox>summary::after{content:"Show";margin-left:auto;font:600 12px var(
 details.sumbox[open]>summary::after{content:"Hide"}
 details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 /* Ryan, 2026-12-06: Call Sheets lines up with Allocation: one-line rows, the Rough strip in the header, loop status on top */
-.ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.ws{grid-template-columns:minmax(0,45%) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
 .lcol{display:flex;flex-direction:column;gap:12px;min-width:0}
 /* Ryan, 2026-12-06: "split the Rough and My Projects so they both can have 50% of the left side of the page": two equal cards,
    each scrolling inside itself, the column pinned like Allocation's detail */
 @media (min-width:761px){.lcol{position:sticky;top:8px;height:calc(100vh - 96px)}.lcol>#list{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
 .lcol .cs-card{flex:1 1 0;min-height:0;overflow-y:auto;margin:0}}
-.cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(120px,1fr) 34px 112px 38px 80px 128px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(110px,1fr) 30px 96px 30px 74px 124px;gap:6px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .cs-head{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .cs-head .r,.cs-row .lt,.cs-row .mo{text-align:right}.cs-head .c,.cs-row .mo{text-align:center}
 .cs-row{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font-family:inherit;cursor:pointer}
@@ -79,7 +79,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .cs-row .n{color:var(--muted);font-variant-numeric:tabular-nums}.cs-row b{font-weight:600}.cs-row .lt{font-weight:600;font-variant-numeric:tabular-nums}
 .cs-row .mo{font-weight:600;font-variant-numeric:tabular-nums}.cs-row .nx{color:var(--k-text-2)}.cs-row .due.late{color:var(--k-bad);font-weight:600}
 .cs-row .la{color:var(--k-text-2)}.cs-row .la.none{color:var(--k-bad)}.cs-row.done b{text-decoration:line-through;color:var(--muted)}
-.cs-row .sg{display:inline-block;width:100%;max-width:112px;box-sizing:border-box;text-align:center;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;overflow:hidden;text-overflow:ellipsis}
+.cs-row .sg{display:inline-block;width:100%;max-width:96px;box-sizing:border-box;text-align:center;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;overflow:hidden;text-overflow:ellipsis}
 .sg1{background:#F1F2F4;color:#4A5163}.sg2{background:#DADCE1;color:#343946}.sg3{background:#B3B8C6;color:#23262F}.sg4{background:#6B7285;color:#fff}.sg5{background:#2E323C;color:#fff}
 .grp-h{font:600 13px var(--k-f-body);color:var(--k-text);background:var(--k-surface-2);padding:7px 10px}
 .grp-h span{color:var(--k-text-2);font-weight:500}
