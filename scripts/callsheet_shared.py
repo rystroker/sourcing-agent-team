@@ -179,7 +179,7 @@ const short=t=>String(t||"").replace(/^Step (\d+) of (\d+): Day \d+ /,"$1/$2 ").
 /* Ryan, 2026-12-06 ("A"): two groups, ranked top to bottom: Action now (overdue, due today, not started; most late first) and Coming up */
 const Q=r=>grp(r)==="later"?"next":"now",QN={now:"Action now",next:"Coming up"};
 D.forEach((r,i)=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${D.filter(x=>Q(x)===G).length})</span></div>`}
-const L=r.loop||{},a=att(r);const due=engagedNow(r)?"engaged":L.group==="overdue"?`${L.days_late}d late`:L.group==="today"?"today":L.next_due?sd(L.next_due):"—";
+const L=r.loop||{},a=att(r);const due=engagedNow(r)?"engaged":L.group==="overdue"?`${L.days_late}d late`:L.group==="today"?"today":L.group==="notstarted"?"not started":L.next_due?sd(L.next_due):"—";
 h+=`<button class="cs-row${isDone(r)||engagedNow(r)?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(nextTxt(r).t)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="nx hx">${e(short(L.next_label))}</span><span class="due${L.group==="overdue"?" late":""}">${e(due)}</span><span class="la hx${a?"":" none"}">${a?e(dshort(a.t)):"none"}</span></button>`});
 document.getElementById("list").innerHTML=h}
 function loopBar(r,chips){const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":L.group==="overdue"?"bad":L.group==="today"?"warn":"neutral";
