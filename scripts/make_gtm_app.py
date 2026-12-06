@@ -59,44 +59,71 @@ TRIAGE_CSS = """
 #triage .tg-tog{all:unset;cursor:pointer;color:var(--k-action);font-size:12px;font-weight:600}
 #triage .tg-msg{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0}
 #triage tr.tg-done td{opacity:.55}
+#triage tr.tg-gh td{background:var(--k-surface-2);border-top:2px solid var(--k-border)}
+#triage .tg-ghi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#triage .tg-ghi>b{font-size:14px}#triage .tg-ghi>span{color:var(--k-text-2);font-size:12.5px}
+#triage .tg-ghi .k-btn{margin-left:auto}
+#triage .tg-gb{font-size:13px;color:var(--k-text-2);display:flex;align-items:center;gap:6px}#triage .tg-gb select{font:inherit;color:var(--k-text);background:var(--k-surface);border:1px solid var(--k-border-2);border-radius:6px;min-height:32px;padding:0 8px}
 """
 
 TRIAGE_JS = r"""
 (function(){const T=__TRIAGE__,R=T.rows,root=document.getElementById("triage");if(!root)return;
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const did=k=>String(k).replace(/[^A-Za-z0-9_\-.~:@+]/g,"_").slice(0,200);
-const V={Approve:"Approve",Hold:"Hold",Out:"Not a fit"};let D={},DB=null,UID="",view="Approve",metro="",open={},lim={};
+const did=k=>String(k).replace(/[^A-Za-z0-9_.~:@+-]/g,"_").slice(0,200);
+const V={Approve:"Approve",Hold:"Hold",Out:"Not a fit"};
+/* Ryan, 2026-12-06: "allow the ability to group by common stage or filiing"; the loan check is the next step, started by
+   the Sales Manager per group ("Do not run a loan check yet"): a request is saved for Claude, nothing runs from the page */
+const GB={window:["Why now",r=>r.window,r=>r.order],stage:["Keenan's stage",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
+let D={},Q={},DB=null,UID="",view="Approve",metro="",gb="window",open={},lim={},shut={};
 try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
 function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
 function tone(k){return k==="Finished lots"?"ok":k==="Land development"?"neutral":"warn"}
+function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"bad":/UNSURE|UNCLEAR|NO /i.test(l)?"warn":"neutral"}
+function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:Q[r.id]?"Requested":"Not run"}
 function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro))}
-function draw(){const all=R.length,dec=k=>R.filter(r=>D[r.id]===k).length;
-const mets=[...new Set(R.filter(r=>r.suggest===view).map(r=>r.metro))].sort();
-const L=rows(),n=lim[view]||40;
-root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${T.counts[k]}</span></button>`).join("")}</div>
-<div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
-<span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span></div>
-<div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Keenan's grade</th><th>Our checks</th><th>HubSpot</th><th>Your call</th></tr></thead><tbody>
-${L.slice(0,n).map(r=>{const d=D[r.id]||"";return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
+function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
 <td>${e(r.metro)}<span class="tg-p">${e(r.county)}</span></td><td>${Kit.chip(r.kind,tone(r.kind))}<span class="tg-p">${e(r.window)}</span></td>
-<td class="tg-d">${e(r.date?Kit.date?Kit.date(r.date):r.date:"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
+<td class="tg-d">${e(r.date?Kit.date(r.date):"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
 <td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.checks.length?e(r.checks.join("; ")):"none"}</td>
+<td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${r.loan_note?`<small>${e(r.loan_note)}</small>`:""}</td>
 <td>${r.hubspot_url&&/^https:\/\//.test(r.hubspot_url)?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener">Open ↗</a>`:"not in HubSpot"}</td>
 <td><div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div></td></tr>
-${open[r.id]?`<tr class="tg-more"><td colspan="9"><b>Address:</b> ${e(r.address||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}</td></tr>`:""}`}).join("")||`<tr><td colspan="9">No leads here.</td></tr>`}
-</tbody></table></div>${L.length>n?`<button type="button" class="k-btn k-sm" data-lim="1" style="margin-top:8px">Show all ${L.length}</button>`:""}`;}
+${open[r.id]?`<tr class="tg-more"><td colspan="10"><b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}</td></tr>`:""}`}
+function draw(){const all=R.length,dec=k=>R.filter(r=>D[r.id]===k).length;
+const mets=[...new Set(R.filter(r=>r.suggest===view).map(r=>r.metro))].sort();
+const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});
+const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
+const body=groups.map(([k,g])=>{const n=lim[view+gb+k]||25,run=g.rows.filter(r=>r.loan&&r.loan!=="Not run").length,req=g.rows.filter(r=>loanOf(r)==="Requested").length,todo=g.rows.filter(r=>loanOf(r)==="Not run");
+const sk=view+gb+k,closed=!!shut[sk];
+return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"} · loan check: ${run} run, ${req} requested, ${todo.length} not run</span>
+${todo.length?`<button type="button" class="k-btn k-sm" data-req="${e(k)}">Request loan check (${todo.length})</button>`:""}</div></td></tr>`+
+(closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="10"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
+root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${T.counts[k]}</span></button>`).join("")}</div>
+<div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
+<label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
+<span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span></div>
+<div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Keenan's grade</th><th>Our checks</th><th>Loan check</th><th>HubSpot</th><th>Your call</th></tr></thead><tbody>
+${body||`<tr><td colspan="10">No leads here.</td></tr>`}</tbody></table></div>`;}
+root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
-if(b.dataset.lim){lim[view]=1e9;draw();return}if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
+if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
+if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
+if(b.dataset.req!=null){const k=b.dataset.req,gk=GB[gb][1],ids=rows().filter(r=>gk(r)===k&&loanOf(r)==="Not run").map(r=>r.id);if(!ids.length)return;
+if(!DB){msg("A loan check request needs the saved store, which is not available here; tell Claude in chat instead.");return}
+const at=new Date().toISOString();ids.forEach(i=>Q[i]=at);draw();
+DB.collection("loan_requests").doc(did(gb+"-"+k+"-"+at)).set({group_by:GB[gb][0],group:k,view,metro:metro||"All",ids,at,by:UID,status:"requested"})
+.then(()=>msg(`Loan check requested for ${ids.length} lead${ids.length===1?"":"s"} (${k}). Claude runs it on your word and the results fill this column.`))
+.catch(er=>{ids.forEach(i=>delete Q[i]);draw();msg("The request was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.v){const id=b.dataset.id,v=D[id]===b.dataset.v?"":b.dataset.v;if(v)D[id]=v;else delete D[id];try{localStorage.setItem("triage",JSON.stringify(D))}catch(_){}draw();
 const r=R.find(x=>x.id===id)||{};if(DB)DB.collection("triage").doc(did(id)).set({id,decision:v,builder:r.builder||"",project:r.project||"",at:new Date().toISOString(),by:UID}).catch(er=>msg("A choice was not saved ("+((er&&er.code)||"error")+"); it stays in this browser."))}});
 draw();
-(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){msg("Choices are saved in this browser only.");return}
+(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){msg("Choices are saved in this browser only. Loan check requests need the saved store.");return}
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
-const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);
-db.collection("triage").onSnapshot(sn=>{clearTimeout(t);DB=db;D={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision});
+const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);DB=db;
+db.collection("triage").onSnapshot(sn=>{clearTimeout(t);D={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision});
 draw();msg("Choices are saved for Claude to read. Approved leads reach Allocation only when you tell Claude to load them.")},
-er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")})}catch(_){msg("Choices are saved in this browser only.")}})();
+er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")});
+db.collection("loan_requests").onSnapshot(sn=>{Q={};sn.docs.forEach(d=>{const x=d.data()||{};if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"})});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
 })();
 """
 

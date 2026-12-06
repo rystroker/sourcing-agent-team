@@ -40,7 +40,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1567",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11517480",
@@ -74,7 +76,9 @@
 "source": "plat review (nc_harnett_projects); case SUB2611-0005",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:508130",
@@ -108,7 +112,9 @@
 "source": "land disturbance (nc_wake_sec_permits); case SEC-169533-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2574292",
@@ -142,7 +148,9 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC262855",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1675468",
@@ -176,7 +184,9 @@
 "source": "bond (nc_mecklenburg_luesa_accela); case BND-500276; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2712501",
@@ -210,7 +220,9 @@
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case ECP-500121; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1649959",
@@ -244,7 +256,9 @@
 "source": "utility extension (nc_charlotte_accela); case CW-2026-00072; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=CW-2026-00072",
 "loaded_on": "2026-11-03",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2574254",
@@ -278,7 +292,9 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC261788",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6724566",
@@ -312,7 +328,9 @@
 "source": "stormwater permit (tx_tceq_txr15_summary_fort_bend); case TXR1569YQ; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1569YQ&lgl_id=32970777&pita_id=32970780&phys_id=32970779&princ_id=935585422003238&affil_role=2&reg_ent_id=292455782026174&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2502283",
@@ -346,7 +364,9 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC261678",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650362",
@@ -380,7 +400,9 @@
 "source": "stormwater permit (nc_deq_ncg01_cocs_noi); case NCC261609; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4511620&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-03",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2502308",
@@ -414,7 +436,9 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC261577",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1676257",
@@ -448,7 +472,9 @@
 "source": "stormwater permit (nc_deq_ncg01_cocs_noi); case NCC261514; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4496365&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:504993",
@@ -482,7 +508,9 @@
 "source": "other plan (nc_wake_mor_plans); case COMBO-26-0102",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:14880695",
@@ -516,7 +544,9 @@
 "source": "other plan (nc_wake_fuquay_dev); case Summerdale II#52",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1675738",
@@ -550,7 +580,9 @@
 "source": "other plan (nc_mecklenburg_luesa_accela); case SUB-441582-R003; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1674727",
@@ -584,7 +616,9 @@
 "source": "other plan (nc_mecklenburg_luesa_accela); case CSP-500150; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6591897",
@@ -618,7 +652,9 @@
 "source": "other plan (tx_fort_bend_proposed_dev); case 6639",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19399255",
@@ -652,7 +688,9 @@
 "source": "sketch plan (nc_orange_plans); case SUB26-0062",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve"
+"suggest": "Approve",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11269547",
@@ -688,7 +726,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11438072",
@@ -722,7 +762,9 @@
 "source": "plat (nc_harnett_developments); case DS-04685-001-002; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04685-001-002",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10009651",
@@ -758,7 +800,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10024355",
@@ -792,7 +836,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1579",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x4e59914f39",
@@ -826,7 +872,9 @@
 "source": "Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2025-00087; County CLaRIS plat dates + parcels, plat 111-7",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10023688",
@@ -862,7 +910,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025656",
@@ -898,7 +948,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:10639132",
@@ -934,7 +986,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11529161",
@@ -970,7 +1024,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025658",
@@ -1006,7 +1062,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025647",
@@ -1042,7 +1100,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "xc411f7d4ad",
@@ -1076,7 +1136,9 @@
 "source": "County CLaRIS plat dates + parcels, plat 109-94/109-95",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x8838ee130b",
@@ -1110,7 +1172,9 @@
 "source": "County CLaRIS plat dates + parcels, plat 109-9",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x204b9e8c76",
@@ -1144,7 +1208,9 @@
 "source": "County CLaRIS plat dates + parcels, plat 109-13; Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2024-00086",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x725a84e15b",
@@ -1178,7 +1244,9 @@
 "source": "County CLaRIS plat dates + parcels, plat 106-36",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "xc0a643171e",
@@ -1212,7 +1280,9 @@
 "source": "County CLaRIS plat dates + parcels, plat 105-101",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x52e901297b",
@@ -1246,7 +1316,9 @@
 "source": "County CLaRIS plat dates + parcels, plat 105-93",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10311573",
@@ -1282,7 +1354,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10314658",
@@ -1318,7 +1392,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10314669",
@@ -1354,7 +1430,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10312983",
@@ -1391,7 +1469,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:7079546",
@@ -1425,7 +1505,9 @@
 "source": "plat review (tx_harris_commissioners_court); case 26-6699; https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=48722&GUID=549C8DB6-0932-4AD4-A7DD-A1C7777AF251",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11529258",
@@ -1461,7 +1543,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10313227",
@@ -1498,7 +1582,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:508137",
@@ -1534,7 +1620,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24137020",
@@ -1570,7 +1658,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10311602",
@@ -1606,7 +1696,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:7078641",
@@ -1640,7 +1732,9 @@
 "source": "plat review (tx_harris_commissioners_court); case 26-5039; https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=47062&GUID=18559A44-C43D-409C-A1C6-B4E6CCE891CB",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x49ef6c661b",
@@ -1674,7 +1768,9 @@
 "source": "Mount Pleasant P&Z packets 22 Jun, 24 Aug and 26 Oct 2026 (mtpleasantnc.gov)",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1676325",
@@ -1708,7 +1804,9 @@
 "source": "plat review (nc_mecklenburg_luesa_accela); case 26TMP-086500; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-03",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2715264",
@@ -1744,7 +1842,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24075229",
@@ -1780,7 +1880,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:13796712",
@@ -1816,7 +1918,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24202803",
@@ -1852,7 +1956,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:7075450",
@@ -1889,7 +1995,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484350",
@@ -1925,7 +2033,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11500627",
@@ -1961,7 +2071,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:18503586",
@@ -1998,7 +2110,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1408175",
@@ -2034,7 +2148,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24202625",
@@ -2070,7 +2186,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2711199",
@@ -2106,7 +2224,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1674735",
@@ -2140,7 +2260,9 @@
 "source": "bond (nc_mecklenburg_luesa_accela); case BND-500273; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10315572",
@@ -2177,7 +2299,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1408173",
@@ -2213,7 +2337,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24136885",
@@ -2250,7 +2376,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24136886",
@@ -2287,7 +2415,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24075252",
@@ -2323,7 +2453,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1408166",
@@ -2357,7 +2489,9 @@
 "source": "land disturbance (nc_wake_sec_permits); case SEC-167184-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:10699066",
@@ -2391,7 +2525,9 @@
 "source": "preliminary plan (nc_chatham_legistar); case 26-0365; https://chathamnc.legistar.com/LegislationDetail.aspx?ID=8734&GUID=B3CAF039-C3EE-4EA1-8A62-C0AAC3FB78D5",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1649947",
@@ -2428,7 +2564,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2571977",
@@ -2462,7 +2600,9 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC261959",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484100",
@@ -2498,7 +2638,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:477677",
@@ -2534,7 +2676,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24075171",
@@ -2571,7 +2715,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11528909",
@@ -2607,7 +2753,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11528834",
@@ -2643,7 +2791,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2574048",
@@ -2677,7 +2827,9 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC261660",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1675423",
@@ -2711,7 +2863,9 @@
 "source": "stormwater permit (nc_deq_ncg01_cocs_noi); case NCC261480; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4492990&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-17",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "xc1b3b95aa0",
@@ -2745,7 +2899,9 @@
 "source": "Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2026-00008",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x9340e7dbca",
@@ -2779,7 +2935,9 @@
 "source": "Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2025-00094",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x030027452b",
@@ -2813,7 +2971,9 @@
 "source": "Union County Residential Developments map layer (Evolve file 20232960)",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x5398d74a5a",
@@ -2847,7 +3007,9 @@
 "source": "Union County Residential Developments map layer (Evolve file 20232630)",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "xcd92766a83",
@@ -2881,7 +3043,9 @@
 "source": "Union County Residential Developments map layer (Evolve file n/a)",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x80e4cc841e",
@@ -2915,7 +3079,9 @@
 "source": "Union County Residential Developments map layer (Evolve file 20260156)",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x59b49bb399",
@@ -2949,7 +3115,9 @@
 "source": "Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2026-00089 (2026-12-15 agenda)",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10010732",
@@ -2983,7 +3151,9 @@
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1857",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10083168",
@@ -3019,7 +3189,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10027385",
@@ -3055,7 +3227,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449711",
@@ -3092,7 +3266,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484340",
@@ -3128,7 +3304,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1980338",
@@ -3164,7 +3342,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2716871",
@@ -3198,7 +3378,9 @@
 "source": "other plan (nc_mecklenburg_luesa_accela); case SUB-500090; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-03",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650778",
@@ -3234,7 +3416,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2714007; pi:2716536",
@@ -3270,7 +3454,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650757",
@@ -3307,7 +3493,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x880d780387",
@@ -3341,7 +3529,9 @@
 "source": "Union County Residential Developments map layer (Evolve file 20201193)",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4934479",
@@ -3377,7 +3567,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484450",
@@ -3413,7 +3605,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10010412",
@@ -3447,7 +3641,9 @@
 "source": "other plan (tx_houston_plat_tracker_plans); case 2026-1444",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650716",
@@ -3481,7 +3677,9 @@
 "source": "other plan (nc_charlotte_accela); case 2021-156; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00579",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:6699335",
@@ -3517,7 +3715,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651023",
@@ -3554,7 +3754,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484236",
@@ -3590,7 +3792,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4934347",
@@ -3626,7 +3830,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11271190",
@@ -3662,7 +3868,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:12720075",
@@ -3699,7 +3907,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4934323",
@@ -3736,7 +3946,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x27286f0621",
@@ -3772,7 +3984,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:477593",
@@ -3808,7 +4022,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "xedce94c035",
@@ -3842,7 +4058,9 @@
 "source": "Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2025-00075",
 "loaded_on": "",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x5f9dc82b83",
@@ -3878,7 +4096,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10018407",
@@ -3912,7 +4132,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1712",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Verify"
+"suggest": "Verify",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:508159",
@@ -3948,7 +4170,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10017471",
@@ -3984,7 +4208,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026528",
@@ -4020,7 +4246,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026501",
@@ -4056,7 +4284,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11269607",
@@ -4092,7 +4322,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025708",
@@ -4129,7 +4361,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11270004",
@@ -4165,7 +4399,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026350",
@@ -4201,7 +4437,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11438128",
@@ -4237,7 +4475,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11269822",
@@ -4274,7 +4514,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11517041",
@@ -4308,7 +4550,9 @@
 "source": "plat (nc_harnett_developments); case DS-04723-001-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04723-001-001",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025650",
@@ -4344,7 +4588,9 @@
 "checks": [
 "may not be a home builder"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025232",
@@ -4380,7 +4626,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10023629",
@@ -4414,7 +4662,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1491",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10022176",
@@ -4450,7 +4700,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026205",
@@ -4486,7 +4738,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:10639138",
@@ -4522,7 +4776,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026370",
@@ -4558,7 +4814,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6733051",
@@ -4594,7 +4852,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11268264",
@@ -4628,7 +4888,9 @@
 "source": "plat (nc_harnett_developments); case DS-00147-006-002; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-00147-006-002",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10022365",
@@ -4662,7 +4924,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1197",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026291",
@@ -4698,7 +4962,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10021124",
@@ -4734,7 +5000,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10013949",
@@ -4770,7 +5038,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1451351",
@@ -4806,7 +5076,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6724873",
@@ -4842,7 +5114,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026167",
@@ -4876,7 +5150,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1251",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025688",
@@ -4913,7 +5189,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10018843",
@@ -4947,7 +5225,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1268",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10022686",
@@ -4981,7 +5261,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1232",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "xbfbfbbfb15",
@@ -5017,7 +5299,9 @@
 "checks": [
 "4 lots, under 5"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19551195",
@@ -5053,7 +5337,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:7080990",
@@ -5089,7 +5375,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10315876",
@@ -5126,7 +5414,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10039640",
@@ -5160,7 +5450,9 @@
 "source": "plat review (tx_houston_pc_plats_montgomery); case 2026-1771; https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94113/OriginalFiles/CS_21209___BENDERS_GROVEr2_11-1-26.pdf?sv=2021-08-06&se=2051-11-01T17%3A57%3A33Z&sr=b&sp=r&sig=%2BDqXsZEDaEXZ%2F7vYCDj2VfcQO6rutiRvNWkcQ76ydG0%3D",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10312747",
@@ -5197,7 +5489,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2714205",
@@ -5233,7 +5527,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1454113",
@@ -5267,7 +5563,9 @@
 "source": "plat review (nc_wake_dev_plans); case PLG-006963-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1408275",
@@ -5303,7 +5601,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24132311",
@@ -5337,7 +5637,9 @@
 "source": "plat review (nc_durham_dev_cases); case S2600306",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:7080904",
@@ -5373,7 +5675,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11731102",
@@ -5409,7 +5713,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11730963",
@@ -5445,7 +5751,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6738403",
@@ -5481,7 +5789,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10313634",
@@ -5517,7 +5827,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10313421",
@@ -5554,7 +5866,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24202760",
@@ -5591,7 +5905,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2709776",
@@ -5625,7 +5941,9 @@
 "source": "plat review (nc_mecklenburg_luesa_accela); case 26TMP-119995; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19399458",
@@ -5661,7 +5979,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10011445",
@@ -5697,7 +6017,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:23996343",
@@ -5733,7 +6055,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10315810",
@@ -5770,7 +6094,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10315833",
@@ -5807,7 +6133,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1408273",
@@ -5843,7 +6171,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:7080753",
@@ -5879,7 +6209,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1408203",
@@ -5913,7 +6245,9 @@
 "source": "land disturbance (nc_wake_sec_permits); case SEC-184843-2026",
 "loaded_on": "2026-12-04",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:483603",
@@ -5947,7 +6281,9 @@
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0011-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24202826",
@@ -5983,7 +6319,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19399487",
@@ -6019,7 +6357,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11269817",
@@ -6053,7 +6393,9 @@
 "source": "plat (nc_harnett_developments); case DS-04645-001-002; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04645-001-002",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19550019",
@@ -6089,7 +6431,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24075137",
@@ -6125,7 +6469,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:523782",
@@ -6159,7 +6505,9 @@
 "source": "land disturbance (nc_wake_sec_permits); case SEC-182080-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24137031",
@@ -6196,7 +6544,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11520097",
@@ -6233,7 +6583,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2574296",
@@ -6269,7 +6621,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:508129",
@@ -6305,7 +6659,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:831879",
@@ -6339,7 +6695,9 @@
 "source": "stormwater permit (nc_wake_ncg01); case NCC263173",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:23996378; pi_raleigh:23996246",
@@ -6373,7 +6731,9 @@
 "source": "plat review (nc_durham_dev_cases); case S2600318; also filed as 3332A S Alston Detached Rowhouses (Plan approved)",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1649971",
@@ -6409,7 +6769,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2573960",
@@ -6443,7 +6805,9 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC262994",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:477419",
@@ -6479,7 +6843,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1675216",
@@ -6513,7 +6879,9 @@
 "source": "bond (nc_mecklenburg_luesa_accela); case 26TMP-153450; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:987975",
@@ -6549,7 +6917,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2713338",
@@ -6585,7 +6955,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2712201",
@@ -6621,7 +6993,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:506210",
@@ -6657,7 +7031,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:507923",
@@ -6691,7 +7067,9 @@
 "source": "land disturbance (nc_wake_sec_permits); case SEC-181243-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1408238",
@@ -6727,7 +7105,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2712485",
@@ -6763,7 +7143,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x6f971bd870",
@@ -6799,7 +7181,9 @@
 "checks": [
 "3 lots, under 5"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1649970",
@@ -6835,7 +7219,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1674958",
@@ -6869,7 +7255,9 @@
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case FLD-500616; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:10699073",
@@ -6905,7 +7293,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24136710",
@@ -6941,7 +7331,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10314634",
@@ -6977,7 +7369,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1675464",
@@ -7013,7 +7407,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650484",
@@ -7047,7 +7443,9 @@
 "source": "utility extension (nc_deq_sewer_extensions); case WQ0047808; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4679167&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2574062",
@@ -7081,7 +7479,9 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC262634",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1666569",
@@ -7117,7 +7517,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1666554",
@@ -7153,7 +7555,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10315699",
@@ -7190,7 +7594,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11516745",
@@ -7226,7 +7632,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650502",
@@ -7262,7 +7670,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19550038",
@@ -7299,7 +7709,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2713317",
@@ -7333,7 +7745,9 @@
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case FLD-500605; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1667867",
@@ -7367,7 +7781,9 @@
 "source": "bond (nc_mecklenburg_luesa_accela); case BND-500269; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11528887",
@@ -7404,7 +7820,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10311572",
@@ -7440,7 +7858,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10314161",
@@ -7476,7 +7896,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24136992",
@@ -7512,7 +7934,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:507935",
@@ -7548,7 +7972,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11510688",
@@ -7585,7 +8011,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10314757",
@@ -7622,7 +8050,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1652147",
@@ -7658,7 +8088,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11502798",
@@ -7695,7 +8127,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10315729",
@@ -7733,7 +8167,9 @@
 "held name",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484341",
@@ -7767,7 +8203,9 @@
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0003-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24071085",
@@ -7801,7 +8239,9 @@
 "source": "plat review (nc_durham_dev_cases); case S2600196",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2709688",
@@ -7835,7 +8275,9 @@
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case 26TMP-107000; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6724854",
@@ -7871,7 +8313,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11499988",
@@ -7908,7 +8352,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1674966",
@@ -7942,7 +8388,9 @@
 "source": "land disturbance (nc_deq_application_tracker); case 20260881 Ver 1",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650481",
@@ -7976,7 +8424,9 @@
 "source": "stormwater permit (nc_deq_ncg01_cocs_noi); case NCC261819; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4543979&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24070961",
@@ -8010,7 +8460,9 @@
 "source": "plat review (nc_durham_dev_cases); case S2600172",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11500804",
@@ -8047,7 +8499,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:11530489",
@@ -8083,7 +8537,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:508144",
@@ -8117,7 +8573,9 @@
 "source": "land disturbance (nc_wake_sec_permits); case SEC-156429-2025",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651984",
@@ -8154,7 +8612,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2573986",
@@ -8190,7 +8650,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1676551",
@@ -8226,7 +8688,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:508140",
@@ -8262,7 +8726,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1675119",
@@ -8298,7 +8764,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1649912",
@@ -8334,7 +8802,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1674917",
@@ -8370,7 +8840,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19589512",
@@ -8407,7 +8879,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:483421",
@@ -8441,7 +8915,9 @@
 "source": "land disturbance (nc_wake_ral_plan_areas); case SPR-0181-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19550052",
@@ -8475,7 +8951,9 @@
 "source": "land disturbance (nc_orange_ldp); case LDP26-0041",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651124",
@@ -8511,7 +8989,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:502376",
@@ -8545,7 +9025,9 @@
 "source": "stormwater permit (nc_wake_ncg01); case NCC261576",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11269372",
@@ -8581,7 +9063,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24075060",
@@ -8617,7 +9101,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484319",
@@ -8653,7 +9139,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1674739",
@@ -8689,7 +9177,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24073103",
@@ -8725,7 +9215,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651123",
@@ -8761,7 +9253,9 @@
 "checks": [
 "may not be a home builder"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11437955",
@@ -8795,7 +9289,9 @@
 "source": "stormwater permit (nc_harnett_ncg01); case NCC261491",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "x4caf0bb330",
@@ -8831,7 +9327,9 @@
 "checks": [
 "4 lots, under 5"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10083176",
@@ -8867,7 +9365,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:12744454",
@@ -8904,7 +9404,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "xf7410dbd3c",
@@ -8940,7 +9442,9 @@
 "checks": [
 "3 lots, under 5"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026904",
@@ -8974,7 +9478,9 @@
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1793",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025281",
@@ -9010,7 +9516,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026296",
@@ -9044,7 +9552,9 @@
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1874",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10083241",
@@ -9080,7 +9590,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10011668",
@@ -9114,7 +9626,9 @@
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1850",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10023593",
@@ -9150,7 +9664,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10010958",
@@ -9186,7 +9702,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10018859",
@@ -9222,7 +9740,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10019507",
@@ -9258,7 +9778,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025579",
@@ -9294,7 +9816,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10016774",
@@ -9330,7 +9854,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026348",
@@ -9366,7 +9892,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026858",
@@ -9402,7 +9930,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026910",
@@ -9438,7 +9968,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10083225",
@@ -9475,7 +10007,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026535; pi:10026498",
@@ -9511,7 +10045,9 @@
 "checks": [
 "may not be a home builder"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026288",
@@ -9548,7 +10084,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449356",
@@ -9584,7 +10122,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449927",
@@ -9620,7 +10160,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4928441",
@@ -9657,7 +10199,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24074959",
@@ -9693,7 +10237,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449272",
@@ -9730,7 +10276,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19550784",
@@ -9766,7 +10314,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24292667",
@@ -9802,7 +10352,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:24294427",
@@ -9838,7 +10390,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1451051",
@@ -9875,7 +10429,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484292",
@@ -9911,7 +10467,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4923482",
@@ -9948,7 +10506,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10026586",
@@ -9984,7 +10544,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484477",
@@ -10020,7 +10582,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:483194",
@@ -10054,7 +10618,9 @@
 "source": "construction plan (nc_wake_ral_dev_plans); case ASR-0093-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449652",
@@ -10090,7 +10656,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484474",
@@ -10126,7 +10694,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449881",
@@ -10162,7 +10732,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:6615654",
@@ -10196,7 +10768,9 @@
 "source": "construction plan (nc_wake_cary_dev); case 27-DP-4190; https://townofcary.geocivix.com/secure/project/?projectid=2471126",
 "loaded_on": "2026-11-19",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:502412",
@@ -10232,7 +10806,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:502508",
@@ -10268,7 +10844,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650786",
@@ -10304,7 +10882,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651447",
@@ -10340,7 +10920,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1450404",
@@ -10376,7 +10958,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449728",
@@ -10412,7 +10996,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1649972",
@@ -10448,7 +11034,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651446",
@@ -10484,7 +11072,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449358",
@@ -10520,7 +11110,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650777",
@@ -10556,7 +11148,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:1408270",
@@ -10593,7 +11187,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651445",
@@ -10629,7 +11225,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449698",
@@ -10665,7 +11263,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2711111",
@@ -10701,7 +11301,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10019126",
@@ -10737,7 +11339,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1452342",
@@ -10774,7 +11378,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650763",
@@ -10810,7 +11416,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1450750",
@@ -10847,7 +11455,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650762",
@@ -10883,7 +11493,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651444",
@@ -10919,7 +11531,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650056",
@@ -10953,7 +11567,9 @@
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00673; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00673",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650324",
@@ -10989,7 +11605,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449242",
@@ -11026,7 +11644,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4934505",
@@ -11063,7 +11683,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484175",
@@ -11099,7 +11721,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650754",
@@ -11135,7 +11759,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484005",
@@ -11171,7 +11797,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651442",
@@ -11207,7 +11835,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650745",
@@ -11243,7 +11873,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650743",
@@ -11279,7 +11911,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484345",
@@ -11315,7 +11949,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:502411",
@@ -11351,7 +11987,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:15734853",
@@ -11388,7 +12026,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651440",
@@ -11424,7 +12064,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1980335",
@@ -11460,7 +12102,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650734",
@@ -11496,7 +12140,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:483798",
@@ -11532,7 +12178,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:14950015",
@@ -11568,7 +12216,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4929277",
@@ -11604,7 +12254,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1454240",
@@ -11640,7 +12292,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1456659",
@@ -11676,7 +12330,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2709521",
@@ -11712,7 +12368,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1980333",
@@ -11748,7 +12406,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4934458",
@@ -11785,7 +12445,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1450790",
@@ -11821,7 +12483,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1451197",
@@ -11857,7 +12521,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449937",
@@ -11893,7 +12559,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651948",
@@ -11929,7 +12597,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:831893",
@@ -11965,7 +12635,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650722",
@@ -12001,7 +12673,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651437",
@@ -12037,7 +12711,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651436",
@@ -12073,7 +12749,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1451101",
@@ -12109,7 +12787,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449792",
@@ -12145,7 +12825,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650029",
@@ -12179,7 +12861,9 @@
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00589; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00589",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4923321",
@@ -12216,7 +12900,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1456664",
@@ -12252,7 +12938,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19550785",
@@ -12288,7 +12976,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10010357",
@@ -12324,7 +13014,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650709",
@@ -12360,7 +13052,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650708",
@@ -12396,7 +13090,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:503893",
@@ -12430,7 +13126,9 @@
 "source": "construction plan (nc_wake_ral_plan_areas); case SPR-0231-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484436",
@@ -12467,7 +13165,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1452587",
@@ -12503,7 +13203,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449911",
@@ -12540,7 +13242,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:21607198",
@@ -12577,7 +13281,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1454009",
@@ -12613,7 +13319,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449964",
@@ -12649,7 +13357,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4934392",
@@ -12685,7 +13395,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10024238",
@@ -12721,7 +13433,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4931536",
@@ -12757,7 +13471,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650689",
@@ -12793,7 +13509,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650531",
@@ -12827,7 +13545,9 @@
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00526; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00526",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1451165",
@@ -12863,7 +13583,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1453889",
@@ -12899,7 +13621,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1649939",
@@ -12935,7 +13659,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651431",
@@ -12971,7 +13697,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650092",
@@ -13005,7 +13733,9 @@
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00515; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00515",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651028",
@@ -13041,7 +13771,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650684",
@@ -13077,7 +13809,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:2538778",
@@ -13111,7 +13845,9 @@
 "source": "construction plan (nc_johnston_clayton_dev); case 2026-085-SPCD",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650096",
@@ -13145,7 +13881,9 @@
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00503; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00503",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484146",
@@ -13181,7 +13919,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:477597",
@@ -13218,7 +13958,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6724867",
@@ -13254,7 +13996,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4929544",
@@ -13290,7 +14034,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:19550786",
@@ -13326,7 +14072,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10111785",
@@ -13362,7 +14110,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4934351",
@@ -13398,7 +14148,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:2709675",
@@ -13434,7 +14186,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651428",
@@ -13470,7 +14224,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:15079047",
@@ -13506,7 +14262,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1450098",
@@ -13543,7 +14301,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025267",
@@ -13579,7 +14339,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1449466",
@@ -13615,7 +14377,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:508156",
@@ -13651,7 +14415,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:7236685",
@@ -13687,7 +14453,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651424",
@@ -13723,7 +14491,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484411",
@@ -13760,7 +14530,9 @@
 "may not be a home builder",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651423",
@@ -13796,7 +14568,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651421",
@@ -13832,7 +14606,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651422",
@@ -13868,7 +14644,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1649934",
@@ -13904,7 +14682,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1481187",
@@ -13941,7 +14721,9 @@
 "lot count not on record",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651015",
@@ -13977,7 +14759,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:484265",
@@ -14013,7 +14797,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650641",
@@ -14049,7 +14835,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1651418",
@@ -14085,7 +14873,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:988003",
@@ -14121,7 +14911,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650638",
@@ -14157,7 +14949,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:4928541",
@@ -14193,7 +14987,9 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:1650634",
@@ -14229,7 +15025,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11268601",
@@ -14265,7 +15063,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025501",
@@ -14301,7 +15101,9 @@
 "checks": [
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10009978",
@@ -14335,7 +15137,9 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1634",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:10639127",
@@ -14371,7 +15175,9 @@
 "checks": [
 "Plat recorded, past the window"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11269603",
@@ -14407,7 +15213,9 @@
 "checks": [
 "Plat recorded, past the window"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:505808",
@@ -14444,7 +15252,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025376",
@@ -14481,7 +15291,9 @@
 "lot count not on record",
 "Plat recorded, past the window"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6592135",
@@ -14518,7 +15330,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:505582",
@@ -14555,7 +15369,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:12717170; pi:10113830",
@@ -14593,7 +15409,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025301",
@@ -14629,7 +15447,9 @@
 "checks": [
 "Plat recorded, past the window"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:6733013",
@@ -14666,7 +15486,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025314",
@@ -14703,7 +15525,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025420",
@@ -14740,7 +15564,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025070",
@@ -14778,7 +15604,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10021720",
@@ -14815,7 +15643,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025421",
@@ -14851,7 +15681,9 @@
 "checks": [
 "Plat recorded, past the window"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025245",
@@ -14887,7 +15719,9 @@
 "checks": [
 "Plat recorded, past the window"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi:10025373",
@@ -14923,7 +15757,9 @@
 "checks": [
 "Plat recorded, past the window"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 },
 {
 "id": "pi_raleigh:11268823",
@@ -14960,7 +15796,9 @@
 "Plat recorded, past the window",
 "no contact on record"
 ],
-"suggest": "Hold"
+"suggest": "Hold",
+"loan": "Not run",
+"loan_note": ""
 }
 ]
 }

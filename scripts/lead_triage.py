@@ -153,9 +153,20 @@ def main():
     ap.add_argument("--date", required=True, help="the run date (runs/<date>/)")
     a = ap.parse_args()
     held = F.held_names()
+    # loan check results for leads, once Ryan has asked for them (Ryan, 2026-12-06: "Do not run a loan check yet. Allow the
+    # Sales Manager to Initiate that step"): runs/<d>/lead-loan-checks.csv (id, result, lender, checked_on, note), newest wins
+    loans = {}
+    for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-loan-checks.csv"))):
+        if p_.split(os.sep)[-2] <= a.date:
+            for r in csv.DictReader(open(p_, newline="", encoding="utf-8")):
+                loans[r["id"]] = r
     rough = {F.norm(s["builder"]): tag for tag, slots in F.rough_members(a.date).items() for s in slots}
     out = [triage_row(l, "new", a.snap, held, rough) for l in load(a.snap, "new-leads")]
     out += [triage_row(l, "held", a.snap, held, rough) for l in load(a.snap, "held-leads")]
+    for r in out:
+        x = loans.get(r["id"], {})
+        r["loan"] = x.get("result", "") or "Not run"
+        r["loan_note"] = "; ".join(v for v in (x.get("lender", ""), x.get("checked_on", "") and "checked " + x["checked_on"], x.get("note", "")) if v)
     seen = {}
     for r in out:   # the same lead id twice keeps the first (Keenan's tab order)
         seen.setdefault(r["id"], r)
