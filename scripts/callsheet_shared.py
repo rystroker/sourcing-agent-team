@@ -66,7 +66,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 /* Ryan, 2026-12-06: Call Sheets lines up with Allocation: one-line rows, the Rough strip in the header, loop status on top */
 .ws{grid-template-columns:minmax(0,50%) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
 .lcol{display:flex;flex-direction:column;gap:12px;min-width:0}
-.cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(120px,1fr) 34px 112px 38px 86px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(120px,1fr) 34px 112px 38px 80px 104px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .cs-head{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .cs-head .r,.cs-row .lt,.cs-row .mo{text-align:right}.cs-head .c,.cs-row .mo{text-align:center}
 .cs-row{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font-family:inherit;cursor:pointer}
@@ -79,7 +79,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .sg1{background:#F1F2F4;color:#4A5163}.sg2{background:#DADCE1;color:#343946}.sg3{background:#B3B8C6;color:#23262F}.sg4{background:#6B7285;color:#fff}.sg5{background:#2E323C;color:#fff}
 .grp-h{font:600 13px var(--k-f-body);color:var(--k-text);background:var(--k-surface-2);padding:7px 10px}
 .grp-h span{color:var(--k-text-2);font-weight:500}
-@media (max-width:760px){.cs-head,.cs-row{grid-template-columns:22px minmax(110px,1fr) 32px 100px 32px 74px}}
+@media (max-width:760px){.cs-head,.cs-row{grid-template-columns:22px minmax(100px,1fr) 30px 92px 30px 66px 88px}}
 .rsum{display:grid;gap:4px;font-size:13px;color:var(--k-text-2)}
 .rsum .rs-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rsum b{font:600 14px var(--k-f-num);color:var(--k-text)}
 .rsum .rs-dots{display:inline-flex;gap:3px}.rsum .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}
@@ -175,17 +175,22 @@ if(L.group==="overdue")return {cls:"late",t:`${L.next_label} · ${L.days_late} b
 if(L.group==="today")return {cls:"",t:`${L.next_label} · due today`};
 if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.touches} attempt${L.touches===1?"":"s"} so far`:" · no attempt yet")};
 return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
-function list(){let g="",h=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span></div>`;
+function list(){let g="",h=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`;
 const short=t=>String(t||"").replace(/^Step (\d+) of (\d+): Day \d+ /,"$1/$2 ").replace("Your own cadence","Own cadence");
 /* Ryan, 2026-12-06 ("A"): two groups, ranked top to bottom: Action now (overdue, due today, not started; most late first) and Coming up */
 const Q=r=>r.my?"mine":grp(r)==="later"?"next":"now",QN={now:"Action now",next:"Coming up",mine:"My Projects"};
 D.forEach((r,i)=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${D.filter(x=>Q(x)===G).length})</span></div>`}
 const L=r.loop||{};const due=r.my?((r.myp||{}).stage||"Engaged"):engagedNow(r)?"engaged":L.group==="overdue"?`${L.days_late}d late`:L.group==="today"?"today":L.group==="notstarted"?"not started":L.next_due?sd(L.next_due):"—";
-h+=`<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(nextTxt(r).t)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${L.group==="overdue"?" late":""}">${e(due)}</span></button>`});
+h+=`<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(nextTxt(r).t)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${L.group==="overdue"?" late":""}">${e(due)}</span>${lastAct(r)}</button>`});
 document.getElementById("list").innerHTML=h}
 /* Ryan, 2026-12-06: one row; "Loop Status" in white on royal blue; then only what changes the call: the step and how late, the
    last attempt, New or Warm, and the HubSpot stage only when it matters (Engaged or later, Recycle, Disqualified). The attempt
    count is dropped: the step number already says it. */
+/* Ryan, 2026-12-06: "Add a Last Action column showing the last effort to the Rough group and last comms with the engaged
+   My projects": Rough = our last attempt (call or email); My Projects = the latest contact either way (attempt or connection) */
+function lastAct(r){const a=att(r);let k=a?a.kind:"",t=a?a.t:0;
+if(r.my){const lc=(r.myp||{}).last_connection;const lt=lc&&lc.date?Date.parse(lc.date):0;if(lt&&lt>=t){k=lc.kind;t=lt}}
+return t?`<span class="la">${e(String(k||"").toLowerCase())} ${e(dshort(t))}</span>`:`<span class="la none">none logged</span>`}
 function myBar(r){const m=r.myp||{},lc=m.last_connection;
 return `<section class="loopbar" aria-label="My Project status"><span class="lb-l">My Project</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):Kit.chip("No submission yet","warn")}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
 function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":L.group==="overdue"?"bad":L.group==="today"?"warn":"neutral";

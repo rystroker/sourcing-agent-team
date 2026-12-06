@@ -447,6 +447,8 @@ for rep, hand in HANDS.items():
         sc["rank"] = RK.rank_of(_slot or n, _MR_NAME, _MR_KEY)
         if arm == "mine":
             sc.update({"my": True, "myp": MYROW.get(n, {}), "loop": {"group": "mine", "days_late": 0, "next_label": "", "next_due": ""}})
+            _ms = (MYROW.get(n) or {}).get("snap") or {}   # the My Projects pull carries the latest call and email dates
+            sc["snap"] = {k: max((sc.get("snap") or {}).get(k) or "", _ms.get(k) or "") for k in set(sc.get("snap") or {}) | set(_ms)}
             mine_cards.append(sc)
             continue
         shared_cards.append(sc)
