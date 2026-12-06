@@ -1045,6 +1045,10 @@ def main():
         elif _loc.get("kind") == "street":
             _q = _loc["query"]
         card.update({"map": "https://www.google.com/maps/search/?api=1&query=" + _uq.quote(_q), "map_kind": _k, "addr_street": _ad})
+        try:   # Ryan, 2026-12-06: a red X at the project's location on the state map (Keenan's lat/lon: centre of the site)
+            card["ll"] = [round(float(_la), 5), round(float(_lo), 5)] if _la and _lo else None
+        except ValueError:
+            card["ll"] = None
         card.update(stage_cols(r, TODAY, _pon))
         card["key"] = r["key"]   # the lead project's key; a rich card carried its 11-28 project's key (found 2026-12-03)
         card.update({"project": r["project"], "market": x["market"], "h1": h1, "h2": h2, "ask": ask, "chart": time_chart(x, ar),

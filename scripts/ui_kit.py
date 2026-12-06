@@ -171,6 +171,7 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-hl .k-mapw a{font:600 12px var(--k-f-body);color:var(--k-action);text-decoration:none;white-space:nowrap}
 .k-hl .k-mapw a:hover{text-decoration:underline}.k-hl .k-mapw .k-noaddr{font:500 12px var(--k-f-body);color:var(--k-text-2);white-space:nowrap}.k-hl .k-mapw a.k-mapa{display:block;line-height:0}
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
+.k-map .k-x path{fill:none;stroke-linecap:round}.k-map .k-xh{stroke:#FFFFFF}.k-map .k-xr{stroke:#D92D20}
 .k-map .k-city circle{fill:#FFE666;stroke:#004080}.k-map .k-city text{font-family:Inter,system-ui,sans-serif;font-weight:700;fill:#111317;paint-order:stroke;stroke:#FFFFFF;stroke-linejoin:round}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .tcv{margin:0 0 6px;font-size:var(--k-fs-md);line-height:1.45;color:var(--k-text)}.tcv b{font-weight:700}
@@ -232,11 +233,15 @@ function splitChart(html){const m=/<div class="tcpill[^"]*">([\s\S]*?)<\/div>/.e
 const GEO=__GEO__;
 const STAGE={"PLATS":"Platted","LOTS IN PLAT REVIEW":"Plat in review","LOTS · PLAN APPROVED":"Plan approved","LOTS · PLAN IN REVIEW":"Plan in review"};
 /* Ryan, 2026-12-06: a yellow dot for each focus market, labelled with its airport code (CLT, RDU, IAH, AUS, ATL) */
-function map(county,st){const G=GEO[st];if(!G)return "";const c=String(county||"").split(/,\s*/).find(n=>G.counties[n]);
+function map(county,st,ll){const G=GEO[st];if(!G)return "";const c=String(county||"").split(/,\s*/).find(n=>G.counties[n]);
  const C=G.cities||[],w=+G.w,h=+G.h,u=1/Math.min(200/(w+12),110/(h+16));   /* svg units per screen px: same dot and label size on every state */
  const pins=C.map(([k,x,y,sd])=>{const R=4.5*u,f=11*u,g=R+3*u,L=sd==="l"?[x-g,y+f*.36,"end"]:sd==="b"?[x,y+R+f,"middle"]:sd==="t"?[x,y-R-3*u,"middle"]:[x+g,y+f*.36,"start"];
   return `<g class="k-city"><circle cx="${x}" cy="${y}" r="${R.toFixed(2)}" stroke-width="${(1.2*u).toFixed(2)}"/><text x="${L[0].toFixed(1)}" y="${L[1].toFixed(1)}" text-anchor="${L[2]}" font-size="${f.toFixed(2)}" stroke-width="${(3*u).toFixed(2)}">${e(k)}</text></g>`}).join("");
- return `<svg class="k-map" viewBox="-6 -8 ${w+12} ${h+16}" overflow="visible" role="img" aria-label="${e((c?c+" County, ":"")+st+(C.length?" · "+C.map(x=>x[0]).join(", "):""))}"><path class="k-st" d="${G.state}"/>${c?`<path class="k-co" d="${G.counties[c]}"/>`:""}${pins}</svg>`}
+ /* Ryan, 2026-12-06: no county shading; a red X at the project (its coordinates, else the county's centre), drawn on top of the airport dots and codes */
+ let X=null;const pj=G.proj;if(pj&&ll&&isFinite(ll[0])&&isFinite(ll[1])){const px=pj[0]*ll[1]+pj[1],py=pj[2]*ll[0]+pj[3];if(px>-6&&px<w+6&&py>-8&&py<h+8)X=[px,py]}
+ if(!X&&c&&G.cc&&G.cc[c])X=G.cc[c];
+ const a=5*u,xm=X?`<g class="k-x"><path d="M${(X[0]-a).toFixed(1)},${(X[1]-a).toFixed(1)}L${(X[0]+a).toFixed(1)},${(X[1]+a).toFixed(1)}M${(X[0]+a).toFixed(1)},${(X[1]-a).toFixed(1)}L${(X[0]-a).toFixed(1)},${(X[1]+a).toFixed(1)}" class="k-xh" stroke-width="${(5.5*u).toFixed(2)}"/><path d="M${(X[0]-a).toFixed(1)},${(X[1]-a).toFixed(1)}L${(X[0]+a).toFixed(1)},${(X[1]+a).toFixed(1)}M${(X[0]+a).toFixed(1)},${(X[1]-a).toFixed(1)}L${(X[0]-a).toFixed(1)},${(X[1]+a).toFixed(1)}" class="k-xr" stroke-width="${(2.6*u).toFixed(2)}"/></g>`:"";
+ return `<svg class="k-map" viewBox="-6 -8 ${w+12} ${h+16}" overflow="visible" role="img" aria-label="${e((c?"Project in "+c+" County, ":"")+st+(C.length?" · "+C.map(x=>x[0]).join(", "):""))}"><path class="k-st" d="${G.state}"/>${pins}${xm}</svg>`}
 /* Ryan, 2026-12-06: "the name of the project as the header, then the # of Units. Then the next line shows the date and #
    of months ago"; the state in light blue with the county in royal blue to the right */
 /* the project on Google: satellite view by default (are roads and lots in?), Street View at the county's map point */
@@ -268,7 +273,7 @@ function street(r,addr,town){if(addr)return addr;const a=String(r.addr_street||r
  return s.replace(/\b([A-Z])([A-Z]+)\b/g,(m,x,y)=>x+y.toLowerCase())}
 /* Ryan, 2026-12-06: "If there is no exact address, there don't link to anything, Instead clarify there Is no current address".
    An exact address or the county's map point links; a search never does. */
-function mapBlock(r,county,st,o){const svg=map(county,st);const L=mapLinks(r);
+function mapBlock(r,county,st,o){const svg=map(county,st,r.ll);const L=mapLinks(r);
  if(!L||L.kind==="search")return `<div class="k-mapw">${svg}<span class="k-noaddr">No address on record yet</span></div>`;
  const tap=k=>` data-maptap="${k}" data-b="${e(r.sheet_builder||r.builder)}" data-rep="${e(o.rep||"")}" target="_blank" rel="noopener"`;
  return `<div class="k-mapw">${svg?`<a class="k-mapa" href="${e(L.sat)}"${tap("open")} aria-label="Open the project on Google Maps">${svg}</a>`:""}
