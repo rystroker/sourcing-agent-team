@@ -1530,3 +1530,6 @@ Became: one app, four tabs for everyone (Allocation stays visible for picking to
 ## 2026-12-05 · The component-set rebuild ships
 Said: "Yes, ship it"
 Became: HubSpot history pulled first (3 new rows, Triple A Homes, Dec 4); runs/2026-12-04 rebuilt; branch ui-kit-2026-12-04 merged to main; the shared app (v66) and Ryan's private app (v4) published in the same response, capabilities carried forward; shared picks read back from the db after publishing (26 docs: Ben 11, Mike 11, Pass 4). Checks: check_run --test PASS; --date fails only on the 9 stale briefs already failing on main.
+
+## 2026-12-06 — Archive the Agent Architecture thread
+Ryan: "can this thread be archived?" Open items moved to runs/2026-12-06/thread-handoff-agent-architecture.md before archiving.
