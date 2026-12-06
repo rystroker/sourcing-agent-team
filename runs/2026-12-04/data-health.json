@@ -1,15 +1,15 @@
 {
  "date": "2026-12-04",
- "built_at": "2026-12-06T18:52:39Z",
+ "built_at": "2026-12-06T20:40:19Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-06T18:26:22Z",
+   "at": "2026-12-06T20:40:01Z",
    "headline": "Fresh",
    "detail": [
-    "Allocation and Call Sheets: pulled 1:26 PM ET",
+    "Allocation and Call Sheets: pulled 3:40 PM ET",
     "Scoreboard: pulled 6:09 AM ET",
     "Engagement rate: pulled today",
     "Call Sheets also check HubSpot live every 2 minutes while open."
@@ -92,7 +92,7 @@
   },
   "elementix": {
    "status": "ok",
-   "headline": "23 of 27 Priority projects checked",
+   "headline": "21 of 25 Priority projects checked",
    "detail": [
     "The other 4 are in Wake County, which has no mortgage data on record.",
     "Checks dated Nov 28 to Dec 4."

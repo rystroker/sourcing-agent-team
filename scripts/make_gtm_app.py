@@ -47,7 +47,104 @@ params:()=>({}),setParams(){},resetParams(){},setLink(){},onData:f=>f()}})();
 """
 
 
-def radar_page():
+TRIAGE_CSS = """
+#triage{margin:0 0 18px}#triage .k-card{margin:0}
+#triage .tg-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 12px}
+#triage .tg-tally{font-size:13px;color:var(--k-text-2)}#triage .tg-tally b{font:600 15px var(--k-f-num);color:var(--k-text)}
+#triage .tg-row td{vertical-align:top}#triage .tg-b{font-weight:600}#triage .tg-p{display:block;color:var(--k-text-2);font-size:12.5px}
+#triage .tg-d{white-space:nowrap}#triage .tg-d small,#triage .tg-g small{display:block;color:var(--k-text-2);font-size:12px;white-space:normal}
+#triage .tg-acts{display:flex;gap:4px;flex-wrap:nowrap}#triage .tg-acts .k-btn{min-height:30px;padding:0 9px;font-size:12px}
+#triage .tg-acts .k-btn[data-v=Hold][aria-pressed=true],#triage .tg-acts .k-btn[data-v=Out][aria-pressed=true]{background:var(--k-neutral);border-color:var(--k-neutral)}
+#triage .tg-more{background:var(--k-surface-2)}#triage .tg-more td{font-size:12.5px;color:var(--k-text-2)}#triage .tg-more b{color:var(--k-text)}
+#triage .tg-tog{all:unset;cursor:pointer;color:var(--k-action);font-size:12px;font-weight:600}
+#triage .tg-msg{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0}
+#triage tr.tg-done td{opacity:.55}
+#triage tr.tg-gh td{background:var(--k-surface-2);border-top:2px solid var(--k-border)}
+#triage .tg-ghi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#triage .tg-ghi>b{font-size:14px}#triage .tg-ghi>span{color:var(--k-text-2);font-size:12.5px}
+#triage .tg-ghi .k-btn{margin-left:auto}
+#triage .tg-gb{font-size:13px;color:var(--k-text-2);display:flex;align-items:center;gap:6px}#triage .tg-gb select{font:inherit;color:var(--k-text);background:var(--k-surface);border:1px solid var(--k-border-2);border-radius:6px;min-height:32px;padding:0 8px}
+"""
+
+TRIAGE_JS = r"""
+(function(){const T=__TRIAGE__,R=T.rows,root=document.getElementById("triage");if(!root)return;
+const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const did=k=>String(k).replace(/[^A-Za-z0-9_.~:@+-]/g,"_").slice(0,200);
+const V={Approve:"Approve",Hold:"Hold",Out:"Not a fit"};
+/* Ryan, 2026-12-06: "allow the ability to group by common stage or filiing"; the loan check is the next step, started by
+   the Sales Manager per group ("Do not run a loan check yet"): a request is saved for Claude, nothing runs from the page */
+const GB={window:["Why now",r=>r.window,r=>r.order],stage:["Keenan's stage",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
+let D={},Q={},DB=null,UID="",view="Approve",metro="",gb="window",open={},lim={},shut={};
+try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
+function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
+function tone(k){return k==="Finished lots"?"ok":k==="Land development"?"neutral":"warn"}
+function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"bad":/UNSURE|UNCLEAR|NO /i.test(l)?"warn":"neutral"}
+function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:Q[r.id]?"Requested":"Not run"}
+function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro))}
+function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
+<td>${e(r.metro)}<span class="tg-p">${e(r.county)}</span></td><td>${Kit.chip(r.kind,tone(r.kind))}<span class="tg-p">${e(r.window)}</span></td>
+<td class="tg-d">${e(r.date?Kit.date(r.date):"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
+<td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.checks.length?e(r.checks.join("; ")):"none"}</td>
+<td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${r.loan_note?`<small>${e(r.loan_note)}</small>`:""}</td>
+<td>${r.hubspot_url&&/^https:\/\//.test(r.hubspot_url)?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener">Open ↗</a>`:"not in HubSpot"}</td>
+<td><div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div></td></tr>
+${open[r.id]?`<tr class="tg-more"><td colspan="10"><b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}</td></tr>`:""}`}
+function draw(){const all=R.length,dec=k=>R.filter(r=>D[r.id]===k).length;
+const mets=[...new Set(R.filter(r=>r.suggest===view).map(r=>r.metro))].sort();
+const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});
+const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
+const body=groups.map(([k,g])=>{const n=lim[view+gb+k]||25,run=g.rows.filter(r=>r.loan&&r.loan!=="Not run").length,req=g.rows.filter(r=>loanOf(r)==="Requested").length,todo=g.rows.filter(r=>loanOf(r)==="Not run");
+const sk=view+gb+k,closed=!!shut[sk];
+return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"} · loan check: ${run} run, ${req} requested, ${todo.length} not run</span>
+${todo.length?`<button type="button" class="k-btn k-sm" data-req="${e(k)}">Request loan check (${todo.length})</button>`:""}</div></td></tr>`+
+(closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="10"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
+root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${T.counts[k]}</span></button>`).join("")}</div>
+<div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
+<label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
+<span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span></div>
+<div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Keenan's grade</th><th>Our checks</th><th>Loan check</th><th>HubSpot</th><th>Your call</th></tr></thead><tbody>
+${body||`<tr><td colspan="10">No leads here.</td></tr>`}</tbody></table></div>`;}
+root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
+root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
+if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
+if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
+if(b.dataset.req!=null){const k=b.dataset.req,gk=GB[gb][1],ids=rows().filter(r=>gk(r)===k&&loanOf(r)==="Not run").map(r=>r.id);if(!ids.length)return;
+if(!DB){msg("A loan check request needs the saved store, which is not available here; tell Claude in chat instead.");return}
+const at=new Date().toISOString();ids.forEach(i=>Q[i]=at);draw();
+DB.collection("loan_requests").doc(did(gb+"-"+k+"-"+at)).set({group_by:GB[gb][0],group:k,view,metro:metro||"All",ids,at,by:UID,status:"requested"})
+.then(()=>msg(`Loan check requested for ${ids.length} lead${ids.length===1?"":"s"} (${k}). Claude runs it on your word and the results fill this column.`))
+.catch(er=>{ids.forEach(i=>delete Q[i]);draw();msg("The request was not saved ("+((er&&er.code)||"error")+").")});return}
+if(b.dataset.v){const id=b.dataset.id,v=D[id]===b.dataset.v?"":b.dataset.v;if(v)D[id]=v;else delete D[id];try{localStorage.setItem("triage",JSON.stringify(D))}catch(_){}draw();
+const r=R.find(x=>x.id===id)||{};if(DB)DB.collection("triage").doc(did(id)).set({id,decision:v,builder:r.builder||"",project:r.project||"",at:new Date().toISOString(),by:UID}).catch(er=>msg("A choice was not saved ("+((er&&er.code)||"error")+"); it stays in this browser."))}});
+draw();
+(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){msg("Choices are saved in this browser only. Loan check requests need the saved store.");return}
+try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
+const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);DB=db;
+db.collection("triage").onSnapshot(sn=>{clearTimeout(t);D={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision});
+draw();msg("Choices are saved for Claude to read. Approved leads reach Allocation only when you tell Claude to load them.")},
+er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")});
+db.collection("loan_requests").onSnapshot(sn=>{Q={};sn.docs.forEach(d=>{const x=d.data()||{};if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"})});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
+})();
+"""
+
+
+def triage_section(date):
+    """Ryan, 2026-12-06: Keenan's new leads are triaged on the Radar before any reaches Allocation."""
+    import glob
+    found = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "lead-triage.json")) if x.split(os.sep)[-2] <= date)
+    if not found:
+        return "", ""
+    t = json.load(open(found[-1], encoding="utf-8"))
+    c = t["counts"]
+    head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan</h2>'
+            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Nothing here reaches the reps until you approve it. '
+            f'Suggested: approve {c["Approve"]} (Keenan graded good, our checks pass), verify {c["Verify"]} (good: verify, or a check to clear), '
+            f'held {c["Hold"]} (Keenan held, or a check fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
+    js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/"))
+    return head, js
+
+
+def radar_page(date=None):
     idx = open(os.path.join(RADAR, "index.html"), encoding="utf-8").read()
     idx = re.sub(r'<meta[^>]*>|<link[^>]*href="bx\.css"[^>]*>|<script src="[^"]*"></script>', "", idx)
     css = open(os.path.join(RADAR, "bx.css"), encoding="utf-8").read()
@@ -57,7 +154,10 @@ def radar_page():
         data[k] = d["rows"] if isinstance(d, dict) else d
     shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
     code = "\n".join(open(os.path.join(RADAR, f), encoding="utf-8").read() for f in ("calc.js", "grid.js", "app.js"))
-    return f"<style>{css}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script>"
+    th, tj = triage_section(date) if date else ("", "")
+    if th:   # the triage card sits above the Radar's own page, inside the same tab
+        idx = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + th, idx, count=1) if re.search(r"<body", idx) else th + idx
+    return f"<style>{css}\n{TRIAGE_CSS}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n{tj}\n</script>"
 
 
 GTM_CSS = """
@@ -106,6 +206,23 @@ def passed_section(date):
             f'builder returns to Allocation. Shared picks as of {e(as_of)}.</p>{body}</section>')
 
 
+def filings_section(date):
+    """Ryan, 2026-12-06: the County filings health "can also be sent to the GTM Strategist tabs as this Is behind the
+    scenes": it left the top-right meter and is a card here (data-health.json, sources.filings)."""
+    p = os.path.join(ROOT, "runs", date, "data-health.json")
+    if not os.path.exists(p):
+        return ""
+    v = (json.load(open(p, encoding="utf-8")).get("sources") or {}).get("filings")
+    if not v:
+        return ""
+    e = lambda x: html.escape(str(x if x is not None else ""))
+    tone = {"ok": "ok", "warn": "warn", "fail": "bad"}.get(v.get("status"), "neutral")
+    li = "".join(f"<li>{e(d)}</li>" for d in v.get("detail") or [])
+    return (f'<section class="card" id="county-filings"><h2>County filings <span class="k-chip" data-tone="{tone}">{e(v.get("headline"))}</span></h2>'
+            f'<p class="note">Affects {e(v.get("affects_text"))} · data from Keenan · owner: {e(v.get("owner"))}. Behind the scenes, so it is here, not in the reps\' data health meter.</p>'
+            f'<ul>{li}</ul>' + (f'<p class="note"><b>Fix:</b> {e(v.get("fix"))}</p>' if v.get("fix") else "") + '</section>')
+
+
 def gtm_page(date):
     import glob
     found = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "gtm-decisions.json")) if x.split(os.sep)[-2] <= date)
@@ -137,7 +254,7 @@ def gtm_page(date):
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + passed_section(date))
+            + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """
@@ -152,7 +269,8 @@ GTM_BTN_CSS = """
 def build(date):
     run = os.path.join(ROOT, "runs", date)
     mods_def = [(m, l, open(os.path.join(run, r), encoding="utf-8").read()) for m, l, r in A.MODULES]
-    mods_def += [("radar", "Radar", radar_page()), ("gtm", "GTM Strategist", gtm_page(date))]
+    mods_def = [(m, l, s.replace('const db=c&&c.use?await c.use("db"):null;', 'const db=null;') if m == "allocation" else s) for m, l, s in mods_def]
+    mods_def += [("radar", "Radar", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
     links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, GTM_BTN_CSS], [], []
     logo = None
     for mid, label, s in mods_def:

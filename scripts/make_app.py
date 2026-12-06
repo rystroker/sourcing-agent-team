@@ -205,7 +205,7 @@ HEALTH_JS = r"""
    affects and who fixes it. refresh = our pipeline (fail blocks publishing); source = upstream behind (warn, an owner). */
 const HEALTH=(()=>{const H=__HEALTH__;const chip=document.getElementById("dhchip"),panel=document.getElementById("dhpanel");
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ICON={ok:"✓",warn:"!",fail:"×"},RANK={ok:0,warn:1,fail:2},ORDER=["hubspot","elementix","sheet","filings"];
+const ICON={ok:"✓",warn:"!",fail:"×"},RANK={ok:0,warn:1,fail:2},ORDER=["hubspot","elementix","sheet"];   /* County filings left the meter for the GTM tab (Ryan, 2026-12-06: "behind the scenes") */
 let tab="allocation";
 function live(k,v){if(k!=="hubspot"||!v.at||v.status==="fail")return v.status;const h=(Date.now()-Date.parse(v.at))/36e5;
 return h>H.hubspot_warn_hours?"fail":h>H.hubspot_ok_hours?"warn":"ok"}
