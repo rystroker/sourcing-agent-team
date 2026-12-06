@@ -134,7 +134,7 @@ def build(date):
     nav = "".join(f'<a href="#{m}" data-m="{m}">{l}</a>' for m, l, _ in mods_def if m != "gtm")
     boot = ('{show(location.hash.slice(1)||"gtm");scrollTo(0,0)}\n'
             'addEventListener("hashchange",()=>requestAnimationFrame(()=>scrollTo(0,0)));')  # a tab id can match an element id (the Radar's #radar)
-    page = ("<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
+    page = ("<meta charset=\"utf-8\">\n<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"
             '<header class="appbar">' + (f'<img class="logo" src="{logo}" alt="Avenue One">' if logo else '<span class="brand">Avenue One</span>') +
             f'<span class="prod">Sourcing</span><nav aria-label="Modules">{nav}</nav>'

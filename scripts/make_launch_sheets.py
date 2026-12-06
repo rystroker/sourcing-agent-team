@@ -366,10 +366,9 @@ def time_chart(x, area):
                  f'<div>{n_done} of {lots} lots {what}</div></div>')
         return (pill((f"In the window · sales on record for {n_done} of {lots} lots" + ("; permits not on record" if no_data else "") if use_sales
                       else f"In the window · no permit identified on {left} of {lots} lots") if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) + svg + meter +
-                (f'<p class="tccap"><b>Why now:</b> building has started, and financing typically arrives lot by lot, with each permit.</p>' if open_ else
-                 f'<p class="tccap"><b>Probably too late:</b> over half the lots already have a permit or sale, so most of the financing has likely happened.</p>') +
-                f'<p class="tcnote">{first}: {_fmt(d, True)}. The window stays open until about half the lots have a permit or sale. The exact plat date is not on record.'
-                + (" Building permits are not on record for this county." if no_data else "") + '</p>')
+                (f'<p class="tccap"><b>Why now:</b> building has started, and financing arrives lot by lot, with each permit.'
+                 + (" Permits are not on record for this county." if no_data else "") + '</p>' if open_ else
+                 '<p class="tccap"><b>Probably too late:</b> over half the lots already have a permit or sale.</p>'))
     lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
     close = d + _dt.timedelta(days=lead_days)
     opens = close - _dt.timedelta(days=LEAD)
@@ -389,27 +388,20 @@ def time_chart(x, area):
                     zones=[(bstart, d, "not", "Before", "Before"), (d, TODAY - _dt.timedelta(days=1), "not", "Plan approved (date not on record)", "Approved"),
                            (TODAY - _dt.timedelta(days=1), bend, "arrow", "Window open now (approval date not on record)", "Open now")])
         return (pill("In the window · construction loan next", True) + bsvg +
-                '<p class="tccap"><b>Why now:</b> after the plat, construction financing typically arrives with the first permits.</p>'
-                f'<p class="tcnote">Plan filed {_fmt(d, True)}. The county record shows {"site work permitted" if sub.startswith("Site") else "bonding"}, so the plan is approved; '
-                'an AD&amp;C loan typically closes at approval. '
-                + ("Plat not recorded on the sheet (30 Nov); status not confirmed.</p>" if (TODAY - d).days > 365
-                   else "The approval date is not on record, so the window shows as open now. Plat not recorded on the sheet (30 Nov); status not confirmed.</p>" if (TODAY - d).days > 180
-                   else "The approval date is not on record, so the window shows as open now.</p>"))
+                f'<p class="tccap"><b>Why now:</b> the plan is approved ({"site work permitted" if sub.startswith("Site") else "bonding"}), so the construction loan comes next.</p>')
     if plan:
         if TODAY > close:
             p = pill(f"In the window · plan filed {_fmt(d)}", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
         pad = d - _dt.timedelta(days=25)
         svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical approval date", "Past")],
                    mark=(d, f"Plan filed {_fmt(d)} (county record)"))
-        return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval and is negotiated before it.</p>'
-                f'<p class="tcnote">Plan filed {_fmt(d, True)}. Typical approval: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before typical approval. Time from approval to plat is not measured.</p>')
+        return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval, around {_fmt(close)}.</p>')
     pad = d - _dt.timedelta(days=25)
     svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical first permit", "Past")],
                mark=(d, f"Plat recorded {_fmt(d)} (county record)"))
-    late = " This plat is past 18 months, and almost no plat starts building after that." if (TODAY - d).days > 548 else " Almost no plat starts building after 18 months."
-    return (p + svg + f'<p class="tccap"><b>Why now:</b> construction financing typically arrives with the first permits.'
-            + (" Building permits are not on record for this county." if no_data else "") + '</p>'
-            f'<p class="tcnote">Plat recorded {_fmt(d, True)}. Typical first permit: {_fmt(close, True)}. Call window: {_fmt(opens)} to {_fmt(close)}, the 90 days before the typical first permit.{late}</p>')
+    return (p + svg + f'<p class="tccap"><b>Why now:</b> first permits typically start around {_fmt(close)}, and financing arrives with them.'
+            + (" Permits are not on record for this county." if no_data else "")
+            + (" Past 18 months: few plats start building after that." if (TODAY - d).days > 548 else "") + '</p>')
 
 
 
@@ -634,6 +626,9 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 /* loan check panel, bottom right (Ryan, 2026-12-03) */
 .rcol{position:sticky;top:8px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 16px);min-width:0}
 .rcol{gap:0}.rcol>.file{position:static;max-height:none;overflow-y:auto;min-height:60px}.rcol>#file{flex:0 0 var(--top,60%)}.rcol>.loanp{flex:1 1 0}
+.rcol.noloan>#file{flex:1 1 auto}.rcol.noloan>.split,.rcol.noloan>.loanp{display:none}
+details.k-more{border-top:1px solid var(--k-border);margin-top:6px;padding-top:8px}details.k-more>summary{cursor:pointer;font:600 13px var(--k-f-body);color:var(--k-action);list-style:none}
+details.k-more>summary::-webkit-details-marker{display:none}details.k-more>summary::before{content:"+ "}details.k-more[open]>summary::before{content:"− "}
 .split{flex:0 0 12px;cursor:row-resize;position:relative;touch-action:none}.split::after{content:"";position:absolute;left:50%;top:4px;width:48px;height:4px;margin-left:-24px;border-radius:2px;background:var(--line)}
 .split:hover::after,.split:focus-visible::after,.split.drag::after{background:var(--accent)}.split:focus-visible{outline:none}
 @media (max-width:760px){.split{display:none}.rcol>#file{flex:none}}
@@ -702,19 +697,19 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 const BH=Kit.bh(r,{rank:cur+1});
 document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${r.owner?`<div class="k-muted" style="font-size:13px;margin:-4px 0 8px">HubSpot owner: ${e(r.owner)}</div>`:""}${BH.chart}
-<div class="row"><div>Who to call</div><div class="ppl">${ppl}</div></div>
-<div class="row"><div>Last time they replied</div><div>${last}</div></div>
-<div class="row"><div>Our last attempt</div><div>${r.hist?att:"No history read yet."}</div></div>
-<div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
+${Kit.who(c,{primary:false,empty:r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":""})}
+${r.hist&&(r.spoke||r.attempt)?`<div class="row"><div>History</div><div><div>Last reply: ${r.spoke?last:"none on record"}</div><div>Last attempt: ${att}</div></div></div>`:""}
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<details class="k-more"><summary>More: what to know, other projects, what a submission needs</summary>
+<div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
-<div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div>
-<div class="acts">${r.hs?`<a class="k-btn" href="${e(r.hs)}" target="_blank" rel="noopener">Open in HubSpot</a>`:`<span class="tcnote">No HubSpot record linked.</span>`}</div>`}
+<div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div></details>`}
 // Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
 function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
 const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;
 const tag=el.tagName==="P"?"div":null;el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 function loan(){const r=D[cur],el=document.getElementById("loan");if(!el)return;const L=r.loanp;
+const clear=(L&&L.label==="CLEAR")||(!L&&r.loan_check==="CLEAR")||(r.band>1.6&&!L);const rc=el.parentElement;rc.classList.toggle("noloan",clear);if(clear){el.innerHTML="";return}
 if(!L){el.innerHTML=`<h3>Loan check</h3><p>${r.band>1.6?"Run only for Priority projects (a project in its call window).":"No loan screen record."}</p>`;return}
 const nr=v=>/^not on record$/.test(v)?`<span class="nr">not on record</span>`:e(v);
 const ln=L.loans.length?`<h3 style="margin-top:10px">Loans found (${L.loans.length})</h3><table>${L.loans.map(x=>`<tr><td>${e(x[0]||"")}${x[2]?" · "+e(x[2]):""}</td><td>${e(x[1]||"")}${x.length>3?"<br><small>"+e(x.slice(3).join(" · "))+"</small>":""}</td></tr>`).join("")}</table>`:"";

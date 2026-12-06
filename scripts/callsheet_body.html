@@ -82,10 +82,7 @@ return [tab,src,r.fund?`<div style="margin-top:3px">${e(r.fund)}</div>`:""].filt
 function file(){const r=D[cur],c=r.contacts;
 const tel=p=>{const m=String(p).match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)return "";let d=m[0].replace(/[^\d+]/g,"");if(!d.startsWith("+"))d=(d.length===10?"+1":"+")+d;return d};
 const ph=p=>{if(!p)return "<span>no phone</span>";const h=tel(p);return h?`<a class="ph call" href="tel:${e(h)}">${e(p)}</a>`:`<span>${e(p)}</span>`};
-let firstCall=true;
-const person=k=>{const h=k.phone?tel(k.phone):"";const p=h&&firstCall;if(p)firstCall=false;
-return `<div class="k-wp"><div><b>${e(k.name)}</b>${k.title?` <span class="k-wt">${e(k.title)}</span>`:""}</div><div class="k-wa">${h?`<a class="k-btn${p?" k-primary":""} ph" href="tel:${e(h)}">Call ${e(k.phone)}</a>`:(k.phone&&!/not on record/i.test(k.phone)?`<span>${e(k.phone)}</span>`:`<span class="k-muted" style="font-size:13px">No phone on record</span>`)}${k.email?`<a class="k-btn" href="mailto:${e(k.email)}">Email</a>`:""}</div>${k.email?`<div class="k-wm k-muted">${e(k.email)}</div>`:""}</div>`};
-const who=`<section class="k-who" aria-label="Who to call"><div class="k-label">Who to call</div>${c.length?c.slice(0,2).map(person).join("")+(c.length>2?`<details><summary class="k-link" style="cursor:pointer;font-size:13px">${c.length-2} more contact${c.length===3?"":"s"}</summary><div class="k-who">${c.slice(2).map(person).join("")}</div></details>`:""):`<p class="k-muted" style="margin:0">No contact on record. Finding one is the first step.</p>`}</section>`;
+const who=Kit.who(c);
 const KIND={call:"Call",email:"Email",meeting:"Meeting"};
 const hrow=h=>`<tr class="${conn(h)?"reply":""}"><td>${e(sd(h.date))}</td><td>${h.direction==="in"?"<b>← ":""}${KIND[h.kind]||e(h.kind)}${h.direction==="in"?"</b>":""}</td><td>${e(lname(h.who))}</td><td>${e(h.what)}</td><td>${e(h.outcome)}</td></tr>`;
 const auto=h=>/^(automatic reply|auto(matic)?[- ]?reply|out of (the )?office|undeliverable|accepted:|declined:|tentative(ly accepted)?:|invitation:|updated invitation|canceled( event)?:|cancelled( event)?:|new event:)/i.test((h.what||"").trim());
