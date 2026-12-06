@@ -261,7 +261,7 @@ def build(date):
     # Call Sheets); a link with #tab or the tab last opened in this browser still wins
     boot = ('{let h=location.hash.slice(1),s="";try{s=localStorage.getItem("app-module")||""}catch(_){}'
             'show(h||s||"call-sheets")}')
-    page = ("<title>Avenue One Sourcing</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
+    page = ("<meta charset=\"utf-8\">\n<title>Avenue One Sourcing</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"
             f'<header class="appbar">' + (f'<img class="logo" src="{globals()["_LOGO"]}" alt="Avenue One">' if globals().get("_LOGO") else '<span class="brand">Avenue One</span>') +
             f'<span class="prod">Sourcing</span><nav aria-label="Modules">{nav}</nav>'

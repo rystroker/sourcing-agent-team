@@ -36,21 +36,24 @@ LIGHT = {
     "text": "#111317", "text-2": "#4A5163", "text-3": "#6B7285", "border": "#DADDE3", "border-2": "#B3B8C6",
     # blue: navigation and actions only
     "brand": "#0073E6", "brand-2": "#0062C4", "action": "#0062C4", "action-hover": "#004F9E", "action-soft": "#E8F1FC",
-    # status only
-    "ok": "#0F7B4F", "ok-soft": "#E6F4EC", "warn": "#8A5300", "warn-soft": "#FEF3C7", "warn-line": "#F0B429",
+    # status only. "ok" is Avenue One Dark Blue on Blue 50 (Ryan, 2026-12-06: "the green color does not work with the
+    # Avenue One system, change the greens to an appropriate hue of blue"); a status is a pale pill with a dot, a button
+    # a solid or outlined Primary Blue rectangle, so the two still read apart.
+    "ok": "#004080", "ok-soft": "#E5F2FF", "warn": "#8A5300", "warn-soft": "#FEF3C7", "warn-line": "#F0B429",
     "bad": "#B42318", "bad-soft": "#FDECEA",
     "neutral": "#343946", "neutral-soft": "#EEF0F3",
-    # the one highlight: the builder's headline box (Ryan, 2026-12-02: "the headline box is light yellow")
-    "highlight": "#FFF6CC", "highlight-line": "#E9D98A",
+    # the one accent: Avenue One Yellow, as a bar on the builder's headline box, never a fill (brand guide; Ryan,
+    # 2026-12-06: the filled box was "not crisp"). "highlight" stays a pale fill for the data-health fix line only.
+    "highlight": "#FFF6CC", "highlight-line": "#FFE666", "brand-ink": "#004080",
 }
 DARK = {
     "bg": "#111317", "surface": "#1B1E25", "surface-2": "#23262F", "zebra": "#20232B",
     "text": "#F3F4F6", "text-2": "#B3B8C6", "text-3": "#8C93A3", "border": "#343946", "border-2": "#4A5163",
     "brand": "#0073E6", "brand-2": "#0062C4", "action": "#6CB4FF", "action-hover": "#9CCBFF", "action-soft": "#0E2A48",
-    "ok": "#5FD39A", "ok-soft": "#123A28", "warn": "#F5C451", "warn-soft": "#3A2E0E", "warn-line": "#8A6A12",
+    "ok": "#80C0FF", "ok-soft": "#002952", "warn": "#F5C451", "warn-soft": "#3A2E0E", "warn-line": "#8A6A12",
     "bad": "#FF8A80", "bad-soft": "#45191A",
     "neutral": "#D0D3DC", "neutral-soft": "#2A2E37",
-    "highlight": "#3A3414", "highlight-line": "#5C5224",
+    "highlight": "#3A3414", "highlight-line": "#FFE666", "brand-ink": "#B3D8FF",
 }
 SCALE = {"fs-xs": "12px", "fs-sm": "13px", "fs-md": "14px", "fs-lg": "16px", "fs-xl": "20px", "fs-2xl": "28px",
          "sp-1": "4px", "sp-2": "8px", "sp-3": "12px", "sp-4": "16px", "sp-5": "24px", "sp-6": "32px",
@@ -156,7 +159,7 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-bh h2 .k-rank{color:var(--k-text-3);font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}
 .k-bh .k-bh-sub{color:var(--k-text-2);font-size:var(--k-fs-sm);margin:2px 0 0}
 .k-bh .k-bh-chips{display:flex;flex-wrap:wrap;gap:6px;margin:var(--k-sp-2) 0 0}
-.k-hl{background:var(--k-highlight);border:1px solid var(--k-highlight-line);border-radius:var(--k-r-md);padding:12px 16px;margin:var(--k-sp-3) 0 0;color:var(--k-text)}
+.k-hl{background:var(--k-surface);border:1px solid var(--k-border);border-left:4px solid var(--k-highlight-line);border-radius:var(--k-r-md);padding:12px 16px;margin:var(--k-sp-3) 0 0;color:var(--k-brand-ink)}
 .k-hl .k-hlbig{font:600 var(--k-fs-xl)/1.25 var(--k-f-num);margin:0 0 4px}
 .k-hl div{font-weight:600;font-size:var(--k-fs-md);line-height:1.4}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
@@ -206,11 +209,17 @@ function splitChart(html){const m=/<div class="tcpill[^"]*">([\s\S]*?)<\/div>/.e
 function bh(r,o){o=o||{};const sc=splitChart(r.chart);
  const hl=r.hl4?`<div class="k-hl"><div class="k-hlbig">${e(r.hl4[0])}</div><div>${e(dates(r.hl4[1]))}</div><div>${e(r.hl4[2])}</div><div>${e(r.hl4[3])}</div></div>`
   :`<div class="k-hl"><div>${e(r.h1)}</div>${!r.h2||/permit history not checked|^no identified building permits yet|^building permits are not on record for this county\.$/i.test(r.h2)?"":`<div>${e(r.h2)}</div>`}${r.ask?`<small>Topic: ${e(r.ask)}</small>`:""}</div>`;
- const chips=[o.chips||"",sc.pill?chip(sc.pill,windowTone(sc.pill)):(r.group_label?chip(r.group_label,"neutral"):"")].filter(Boolean).join("");
+ const chips=o.chips||"";   /* the call-window chip is gone: the timeline under the header shows it (Ryan, 2026-12-06) */
  return {html:`<header class="k-bh"><div class="k-bh-top"><h2>${o.rank!=null?`<span class="k-rank">${o.rank}.</span>`:""}${e(r.builder)}</h2>${r.hs?btn("HubSpot ↗",{href:r.hs,sm:true}):""}</div>
 <div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:sc.chart}}
 function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
-return {datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+function tel(p){const m=String(p||"").match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)return "";let d=m[0].replace(/[^\d+]/g,"");if(!d.startsWith("+"))d=(d.length===10?"+1":"+")+d;return d}
+/* Who to call: name, title, tap-to-call, email. o.primary=false keeps Call secondary where another action leads (Allocation's pick) */
+function who(c,o){o=o||{};let first=o.primary!==false;
+ const person=k=>{const h=k.phone?tel(k.phone):"";const p=h&&first;if(p)first=false;
+  return `<div class="k-wp"><div><b>${e(k.name)}</b>${k.title?` <span class="k-wt">${e(k.title)}</span>`:""}</div><div class="k-wa">${h?`<a class="k-btn${p?" k-primary":""} ph" href="tel:${e(h)}">Call ${e(k.phone)}</a>`:`<span class="k-muted" style="font-size:13px">No phone on record</span>`}${k.email?`<a class="k-btn" href="mailto:${e(k.email)}">Email</a>`:""}</div>${k.email?`<div class="k-wm k-muted">${e(k.email)}</div>`:""}</div>`};
+ return `<section class="k-who" aria-label="Who to call"><div class="k-label">Who to call</div>${c&&c.length?c.slice(0,2).map(person).join("")+(c.length>2?`<details><summary class="k-link" style="cursor:pointer;font-size:13px">${c.length-2} more contact${c.length===3?"":"s"}</summary><div class="k-who">${c.slice(2).map(person).join("")}</div></details>`:""):`<p class="k-muted" style="margin:0">${e(o.empty||"No contact on record. Finding one is the first step.")}</p>`}</section>`}
+return {who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 """
 
 
