@@ -297,7 +297,7 @@ def build(date):
     page = ("<meta charset=\"utf-8\">\n<title>Avenue One Sourcing</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"
             f'<header class="appbar">' + (f'<img class="logo" src="{globals()["_LOGO"]}" alt="Avenue One">' if globals().get("_LOGO") else '<span class="brand">Avenue One</span>') +
-            f'<span class="prod">Sourcing</span><nav aria-label="Modules">{nav}</nav>'
+            f'<span class="prod">Builder Coverage</span><nav aria-label="Modules">{nav}</nav>'
             f'<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
             f'<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div></header>\n' + "\n".join(mods) +
             "\n<script>\n" + UI.KIT_JS + "\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")

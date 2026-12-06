@@ -284,7 +284,7 @@ def build(date):
     page = ("<meta charset=\"utf-8\">\n<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
             "\n<style>" + "\n".join(css).replace("</", "<\\/") + "</style>\n"
             '<header class="appbar">' + (f'<img class="logo" src="{logo}" alt="Avenue One">' if logo else '<span class="brand">Avenue One</span>') +
-            f'<span class="prod">Sourcing</span><nav aria-label="Modules">{nav}</nav>'
+            f'<span class="prod">Builder Coverage</span><nav aria-label="Modules">{nav}</nav>'
             '<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
             '<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div>'
             '<a class="gtmbtn" href="#gtm" data-m="gtm">GTM Strategist</a></header>\n' + "\n".join(mods) +
