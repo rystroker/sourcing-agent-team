@@ -123,7 +123,7 @@ function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>
 const parts=split(el.innerHTML).map(x=>x.trim().replace(/^./,m=>m.toUpperCase())).filter(Boolean);if(parts.length<3)return;
 el.innerHTML=`<ul class="blt">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 function draw(){list();file();bul();Kit.datesIn(document.getElementById("file"));document.querySelectorAll("#file .tcwrap").forEach(w=>{if(w.scrollWidth>w.clientWidth){const s=w.querySelector("svg"),tx=[...(s?s.querySelectorAll("text"):[])].find(x=>/TODAY/.test(x.textContent));w.scrollLeft=tx?Math.max(0,tx.getBBox().x*(s.getBoundingClientRect().width/(s.viewBox.baseVal.width||s.getBoundingClientRect().width))-w.clientWidth/2):w.scrollWidth-w.clientWidth}})}
-document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item");if(!b)return;cur=+b.dataset.i;showAll=false;showAllL=false;draw();{const f=document.getElementById("file");if(f&&f.getBoundingClientRect().top<0)f.scrollIntoView({behavior:"smooth"})}if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".cs-item,.cs-row");if(!b)return;cur=+b.dataset.i;showAll=false;showAllL=false;draw();{const f=document.getElementById("file");if(f&&f.getBoundingClientRect().top<0)f.scrollIntoView({behavior:"smooth"})}if(innerWidth<=760)document.getElementById("file").scrollIntoView({behavior:"smooth"})});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea"))return;if(ev.key==="j"){cur=Math.min(D.length-1,cur+1)}else if(ev.key==="k"){cur=Math.max(0,cur-1)}else return;draw()});
 draw();
 </script>
