@@ -9,7 +9,6 @@
 .cs-item .k-chip{margin-left:6px;padding:2px 7px}
 .maplink{font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1.5px solid currentColor;white-space:nowrap}
 .maplink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ws{grid-template-columns:minmax(0,340px) minmax(0,1fr)}@media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
 .actbar{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--panel);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);z-index:5;justify-content:flex-end;box-shadow:0 -2px 8px rgba(0,0,0,.08)}
 body{padding-bottom:80px}
 @media (max-width:520px){.actbar{gap:6px;flex-wrap:nowrap}.actbar .k-btn{flex:1;padding:0 6px}}
@@ -31,23 +30,10 @@ a.mail{color:var(--k-action);text-decoration:none}
 .otab.deals td::before{content:attr(data-l) ": ";color:var(--muted);font-size:12px;font-weight:600}.otab.deals td:first-child::before{content:""}
 .otab.deals{overflow-x:visible}.otab.deals td,.otab.deals td.num{text-align:left;padding:2px 0;white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;box-sizing:border-box}.otab.deals table{table-layout:fixed;min-width:0}}
 .otab td.num{font-variant-numeric:tabular-nums;text-align:right;padding-right:14px}
-/* dense detail pane */
-#file{padding:12px 14px}
-#file .k-who{margin:0 0 var(--k-sp-3)}#file .k-who>.k-label{margin:0 0 2px}
-#file .row{grid-template-columns:118px minmax(0,1fr);gap:2px 12px;padding:5px 0;font-size:13.5px;line-height:1.4}
-#file .row>div:first-child{font-size:12px}
-#file .row ul.blt,#file .row ul{margin:0;padding-left:16px}
-#file .tcpill{margin:4px 0 0;font-size:12.5px;padding:3px 10px}
-#file .tc{max-height:120px}
-#file .tccap,#file .tcnote{font-size:12.5px;margin:2px 0 0}
-#file .tccap ul.blt,#file .tcnote ul.blt{columns:2;column-gap:24px;margin:0}#file .tccap li,#file .tcnote li{break-inside:avoid}
-@media (max-width:760px){#file .tccap ul.blt,#file .tcnote ul.blt{columns:1}}
-#file .otab table{font-size:12.5px}#file .otab th,#file .otab td{padding:3px 8px 3px 0}#file .otab th{font-size:12px}
-#file .acts{margin-top:0}
+/* Ryan, 2026-12-06: the detail pane matches Allocation (same type size, label column and spacing; no zebra rows) */
 .hint{color:var(--muted);font-size:12px}
-/* Ryan 2026-12-02: alternate a slight grey on list rows and detail sections (--zebra is a kit token) */
-.cs-item:nth-of-type(even):not([aria-current="true"]){background:var(--zebra)}
-#file .row:nth-of-type(even){background:var(--zebra)}#file .row{padding-left:6px;padding-right:6px;border-radius:4px}
+#file .row ul.blt,#file .row ul{margin:0;padding-left:16px}
+#file .otab table{font-size:13px}
 /* history: connections, and the attempts rolled up between them */
 .otab.hist tr.agg td{color:var(--muted)}
 @media (max-width:520px){#file svg.tc text{font-size:19px}}
@@ -109,8 +95,9 @@ const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.at
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(`<div class="otab fund"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}<span class="mob"> lots</span></td><td>${e(String(o.stage).replace("Platted, no homes started","Platted, 0 started").replace(/Building: (\d+) of (\d+) started/,"Building $1/$2").replace("Plan approved","Plan OK"))}</td><td>${e(smy(o.date).replace("Plat recorded","Plat").replace("Filed","Filed"))}</td><td>${e(smy(o.window).replace(/ lots with no permit or sale/," unstarted").replace("no date on record","no date"))}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`,r.others.length):"None on record.";
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
-const BH=Kit.bh(r,{rank:cur+1,chips:relChip(r)+since+STATUS,rep:typeof rep!=="undefined"?rep:""});
-document.getElementById("file").innerHTML=`${BH.html}
+const BH=Kit.bh(r,{rank:cur+1,rep:typeof rep!=="undefined"?rep:""});   /* Ryan, 2026-12-06: the header matches Allocation; the chips sit in the loop status bar */
+const LB=typeof loopBar==="function"?loopBar(r,relChip(r)+since+STATUS):`<div class="loopbar">${relChip(r)+since+STATUS}</div>`;
+document.getElementById("file").innerHTML=`${LB}${BH.html}
 ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>

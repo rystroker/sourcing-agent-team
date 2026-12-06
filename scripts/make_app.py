@@ -139,7 +139,9 @@ def restyle(mid, body):
         m = re.search(r'<div class="a1bar">(.*?<div class="fresh">.*?</div>)</div>\s*<div class="top">(.*?)</div>\s*(?=<div class="ws">)', body, re.S)
         if m:
             ctl = re.sub(r'<img [^>]*>|<span class="ttl">[^<]*</span>', "", m.group(1))
-            head = (f'<header class="mhead"><div class="mh-l">{m.group(2)}</div><div class="mh-r">{ctl}</div></header>')
+            # Ryan, 2026-12-06: like Allocation, the title stays on one line and the goal sits under "How it works"
+            left = re.sub(r'<p><b>Goal:</b>(.*?)</p>', lambda g: '<details class="mh-help"><summary>How it works</summary><p><b>Goal:</b>' + g.group(1) + '</p></details>', m.group(2), count=1, flags=re.S)
+            head = (f'<header class="mhead"><div class="mh-l">{left}</div><div class="mh-r">{ctl}</div></header>')
             body = body[:m.start()] + head + body[m.end():]
     if mid == "allocation":
         m = re.search(r'<div class="top"><h1>(.*?)</h1><p>(.*?)</p></div>\s*<div class="bar" id="bar"></div>', body, re.S)
