@@ -149,9 +149,10 @@ def restyle(mid, body):
             help_ = re.sub(r"<b>HubSpot as of [^<]*</b>\s*", "", m.group(2))
             nice = (_dt.date.fromisoformat(day.group(2)).strftime("%A, ") + UI.date(day.group(2)) if day else "")
             sub = " · ".join(x for x in (nice, (hs.group(1) if hs else "")) if x)
-            head = (f'<header class="mhead"><div class="mh-l"><h1>Allocation</h1><p class="mh-sub">{sub}</p></div>'
-                    f'<div class="mh-r"><div class="bar" id="bar"></div></div>'
-                    f'<details class="mh-help"><summary>How it works</summary><p>{help_}</p></details></header>')
+            # Ryan, 2026-12-06: one row (title, date, How it works) beside the Rough slot strips; Clear all moves into the help
+            head = (f'<header class="mhead mh-al"><div class="mh-l"><h1>Allocation</h1><div class="mh-subrow"><p class="mh-sub">{sub}</p>'
+                    f'<details class="mh-help"><summary>How it works</summary><p>{help_}</p><p><button type="button" class="k-btn k-sm" id="clear2">Clear all choices</button></p></details></div></div>'
+                    f'<div class="mh-r"><div class="bar" id="bar"></div></div></header>')
             body = body[:m.start()] + head + body[m.end():]
     return body
 
@@ -170,6 +171,16 @@ MODULE_CSS = """
 #m-{m} .mh-help summary::-webkit-details-marker{display:none}
 #m-{m} .mh-help summary::before{content:"ⓘ ";font-weight:400}
 #m-{m} .mh-help p{margin:6px 0 0;max-width:110ch}
+#m-{m} .mh-al{align-items:flex-start;padding-top:12px;padding-bottom:12px}#m-{m} .mh-al .mh-l{flex:1 1 280px}
+#m-{m} .mh-subrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}#m-{m} .mh-subrow .mh-help{flex:0 1 auto}
+#m-{m} .mh-subrow .mh-help[open]{flex:1 0 100%}
+#m-{m} .rs{display:grid;gap:6px}#m-{m} .rs-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--k-text-2);white-space:nowrap}
+#m-{m} .rs-row .k-rep{min-width:64px}#m-{m} .rs-dots{display:inline-flex;gap:3px}
+#m-{m} .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}
+#m-{m} .rs-d.in{background:#004080;border-color:#004080}#m-{m} .rs-d.add{background:#0073E6;border-color:#0073E6}
+#m-{m} .rs-t b{font:600 14px var(--k-f-num);color:var(--k-text)}
+#m-{m} .mh-al .mh-r .bar{display:flex;align-items:center;gap:14px}
+@media(max-width:700px){#m-{m} .rs-row{white-space:normal;flex-wrap:wrap}}
 """
 
 CS_CSS = """
