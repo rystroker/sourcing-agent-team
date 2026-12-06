@@ -4,13 +4,17 @@ Olympia & Wright at Wilkinson (141 Wilkinson Ct SE) · 5 lots · Charlotte / Cab
 5 platted lots in Cabarrus County, plat recorded Aug 2026  
 Topic: construction financing  
 In the window · 18 days left  
-Why now: construction financing typically arrives with the first permits.  
-- Plat recorded Aug 24, 2026.
-- Typical first permit: Dec 22, 2026.
-- Call window: Sep 23 to Dec 22, the 90 days before the typical first permit.
-- Almost no plat starts building after 18 months.
+Why now: first permits typically start around Dec 22, and financing arrives with them.  
 
 **Project address:** Olympia & Wright at Wilkinson (141 Wilkinson Ct SE), Cabarrus County, NC
+
+**Their other projects**
+- Gaddis Gardens (N. Main Street Infill, SUB 2025-01), 816 N. Main St: 17 lots · Plan approved · Jun 2026 · call window plan approved Jun 2026 (165 days ago); AD&C typically closes at approval; plat not on record
+
+**How they fund today**
+- Loans on this project itself: not checked.
+
+**Deals like this one:** No similar Avenue One deal on record. Don't cite one.
 
 **HubSpot:** Not in HubSpot yet.
 
@@ -23,14 +27,6 @@ Why now: construction financing typically arrives with the first permits.
 - Jason Gaddis runs TruForge Homes.
 - An email marked (risky) is unverified.
 - Jason Gaddis: VP, Gaddis Bros Property Holdings.
-
-**How they fund today**
-- Loans on this project itself: not checked.
-
-**Deals like this one:** No similar Avenue One deal on record. Don't cite one.
-
-**Their other projects**
-- Gaddis Gardens (N. Main Street Infill, SUB 2025-01), 816 N. Main St: 17 lots · Plan approved · Jun '26 · call window plan approved Jun 2026 (165 days ago); AD&C typically closes at approval; plat not on record
 
 **Who to call**
 - Jason Gaddis, President/CEO, TruForge Homes, 704-438-7090, jgaddis@truforgehomes.com

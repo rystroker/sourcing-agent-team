@@ -5,25 +5,11 @@ DSLC - 1017 TRAILWOOD SUBDIVISION · 7 lots · Raleigh / Wake
 Plans in review; no approval on record.  
 Topic: an AD&C loan (land, development and construction in one)  
 In the window · 86 days left  
-Why now: an AD&C loan typically closes at plan approval and is negotiated before it.  
-- Plan filed Oct 8, 2026.
-- Typical approval: Feb 28, 2027.
-- Call window: Nov 30 to Feb 28, 2027, the 90 days before typical approval.
-- Time from approval to plat is not measured.
+Why now: an AD&C loan typically closes at plan approval, around Feb 2027.  
 
-**Project address:** Not on record (plan filed). Map searches the project name in Wake County, NC
+**Project address:** 1017 Trailwood Dr, Raleigh, NC 27606
 
-**HubSpot:** In HubSpot · owner: Ben Conte
-
-**History**
-- 5 logged · 0 replies, connected calls or meetings · last 2026-12-03
-- 2026-12-03 · Email · from us · Ben Conte · Re: New Homebuilder Finance Program
-- 2026-12-03 · Email · from us · Ben Conte · Re: New Homebuilder Finance Program
-- 2026-09-21 · Email · from us · Ben Conte · New Homebuilder Finance Program
-- 2025-09-02 · Email · from us ·  · Homebuilder Financing for Concept Eight
-- 2025-02-25 · Call · from us · Michael MacNeil · Call with Concept Eight · Left voicemail
-
-**Know this:** Matched 2026-11-30 by name and town (Concept Eight, Apex NC).
+**Their other projects:** None on record.
 
 **How they fund today**
 - Providence Bank: 3 loans, total $11.9M, latest Jun 2026 ($3.5M), Wake, still open 2
@@ -41,7 +27,17 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 - StrongLast_OldeLiberty_RDU: 13 homes, Franklinton, NC, construction loan, lender Center Street Lending, Lost/Dead (LOI Mar 2026), lost after terms, loan $4.5M; same market (Raleigh-Durham); related loan type; similar size
 - This project is about a $2.3M loan (7 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**Their other projects:** None on record.
+**HubSpot:** In HubSpot · owner: Ben Conte
+
+**History**
+- 5 logged · 0 replies, connected calls or meetings · last 2026-12-03
+- 2026-12-03 · Email · from us · Ben Conte · Re: New Homebuilder Finance Program
+- 2026-12-03 · Email · from us · Ben Conte · Re: New Homebuilder Finance Program
+- 2026-09-21 · Email · from us · Ben Conte · New Homebuilder Finance Program
+- 2025-09-02 · Email · from us ·  · Homebuilder Financing for Concept Eight
+- 2025-02-25 · Call · from us · Michael MacNeil · Call with Concept Eight · Left voicemail
+
+**Know this:** Matched 2026-11-30 by name and town (Concept Eight, Apex NC).
 
 **Who to call**
 - Shawn Donovan, President, no phone, shawn@concepteight.com

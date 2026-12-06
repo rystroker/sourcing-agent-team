@@ -559,7 +559,7 @@ function file(){const r=D[cur];const c=r.contacts;
 const call=c.length?`<b>${e(c[0].name)}</b>, ${e(c[0].title)} · <span class="ph">${e(c[0].phone)}</span>${c[1]?`<br><small>Backup: ${e(c[1].name)} · <span class="ph">${e(c[1].phone)}</span></small>`:""}`:"No phone on record.";
 const last=(r.spoke?`${e(mon(r.spoke.date))}: ${e(r.spoke.gist)}`:"No conversation on record: treat as new.")+`<br><small>${r.attempt?`Our last attempt: ${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}.`:"No attempt on record."}</small>`;
 const know=[r.heads,r.note].filter(Boolean).join(" ");
-const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
+const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join(""),r.others.length)+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 document.getElementById("file").innerHTML=`<h2>${e(r.builder)}</h2><div class="sub">${e(r.project)} · ${e(r.market)}</div>
 <div class="hl"><div>${e(r.h1)}</div><div>${e(r.h2)}</div><small>Ask about: ${e(r.ask)}</small></div>
 <div class="row"><div>Call</div><div>${call}</div></div>
@@ -694,14 +694,17 @@ const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>$
 const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):((r.contact_tag==="not in HubSpot"?"Not in HubSpot: no history.":r.contact_tag==="not matched"?"Not matched to HubSpot yet.":"No history read yet. Check HubSpot.")+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
-const oth=r.others.length?r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join("")+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
+const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join(""),r.others.length)+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 const BH=Kit.bh(r,{rank:cur+1});
-document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${r.owner?`<div class="k-muted" style="font-size:13px;margin:-4px 0 8px">HubSpot owner: ${e(r.owner)}</div>`:""}${BH.chart}
-${r.hist&&(r.spoke||r.attempt)?`<div class="row"><div>History</div><div><div>Last reply: ${r.spoke?last:"none on record"}</div><div>Last attempt: ${att}</div></div></div>`:""}
-<div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
-<details class="k-more"><summary>More: what to know, other projects, what a submission needs</summary>
-<div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
+document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html.replace(/<div class="k-hl/,'<h3 class="k-sec k-sec0">The project</h3><div class="k-hl')}${BH.chart}
+<h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
+<div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
+<h3 class="k-sec">Our history</h3>
+${r.owner?`<div class="row"><div>HubSpot owner</div><div>${e(r.owner)}</div></div>`:""}
+${r.hist&&(r.spoke||r.attempt)?`<div class="row"><div>History</div><div><div>Last reply: ${r.spoke?last:"none on record"}</div><div>Last attempt: ${att}</div></div></div>`:""}
+<div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
+<details class="k-more"><summary>More: what a submission needs</summary>
 <div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div></details>
 <div class="k-whoend">${Kit.who(c,{primary:false,empty:r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":""})}</div>`}
 // Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
@@ -728,7 +731,8 @@ let on=false;const mv=ev=>{if(!on)return;const r=rc.getBoundingClientRect();set(
 sp.addEventListener("pointerdown",ev=>{on=true;sp.classList.add("drag");sp.setPointerCapture(ev.pointerId);ev.preventDefault()});
 sp.addEventListener("pointermove",mv);sp.addEventListener("pointerup",()=>{on=false;sp.classList.remove("drag")});
 sp.addEventListener("keydown",ev=>{if(ev.key!=="ArrowUp"&&ev.key!=="ArrowDown")return;const cur_=parseFloat(getComputedStyle(rc).getPropertyValue("--top"))/100||.6;set(cur_+(ev.key==="ArrowUp"?-.05:.05));ev.preventDefault();ev.stopPropagation()})})();
-function draw(){open[D[cur].band]=true;bar();list();file();bul();loan();Kit.datesIn(document.getElementById("file"));Kit.datesIn(document.getElementById("loan"));const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+let lastCur=-1;
+function draw(){open[D[cur].band]=true;bar();list();file();bul();loan();if(cur!==lastCur){lastCur=cur;const f=document.getElementById("file");if(f)f.scrollTop=0}Kit.datesIn(document.getElementById("file"));Kit.datesIn(document.getElementById("loan"));const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&D[cur].band===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});

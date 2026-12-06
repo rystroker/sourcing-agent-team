@@ -1573,3 +1573,5 @@ Became (branch headline-map-2026-12-06): tapping the state map or "Open map ↗"
 ## 2026-12-06 · Research first, Who to call last
 Said: "the \"who to call\" should not preceed the project research for the user. Put the Who to call at the bottom after the user fully understand the project."
 Became (branch research-first-2026-12-06, not published): Who to call is the last block of a builder's detail on Allocation and Call Sheets. Supersedes the 2026-12-04 brief item (a) "Who to call moves to the top under the builder header".
+
+2026-12-06 · Ryan: "Build 1, 3, 4 and 6, then ship it all together". Became: the builder detail reads The project (headline box, timeline), The builder (other projects first, then funding, then similar deals), Our history (HubSpot, history, know this), then Who to call; long tables and lists show their first 3 rows with "Show all"; a new builder opens at the top of its detail. Briefs follow the same order and keep the address and Who to call (scripts/brief_facts.py reads the two non-row blocks). Shipped with the Who-to-call move.
