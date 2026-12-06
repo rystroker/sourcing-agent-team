@@ -110,7 +110,7 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(`<div class="otab fund"><table><thead><tr><th>Project</th><th>Lots</th><th>Stage</th><th>Date</th><th>Window</th><th></th></tr></thead><tbody>${r.others.map(o=>`<tr><td>${e(o.name)}</td><td class="num">${e(o.lots)}<span class="mob"> lots</span></td><td>${e(String(o.stage).replace("Platted, no homes started","Platted, 0 started").replace(/Building: (\d+) of (\d+) started/,"Building $1/$2").replace("Plan approved","Plan OK"))}</td><td>${e(smy(o.date).replace("Plat recorded","Plat").replace("Filed","Filed"))}</td><td>${e(smy(o.window).replace(/ lots with no permit or sale/," unstarted").replace("no date on record","no date"))}</td><td><a class="maplink" href="${e(o.map)}" target="_blank" rel="noopener">Map</a></td></tr>`).join("")}</tbody></table></div>`,r.others.length):"None on record.";
 const hsline=r.hs?(r.hs_name?e(r.hs_name):"In HubSpot")+(r.owner?` · owner ${e(lname(r.owner))}`:""):"Not in HubSpot yet.";
 const BH=Kit.bh(r,{rank:cur+1,chips:relChip(r)+since+STATUS,rep:typeof rep!=="undefined"?rep:""});
-document.getElementById("file").innerHTML=`${BH.html.replace(/<div class="k-hl/,'<h3 class="k-sec k-sec0">The project</h3><div class="k-hl')}
+document.getElementById("file").innerHTML=`${BH.html}
 ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
