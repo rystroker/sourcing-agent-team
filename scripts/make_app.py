@@ -118,6 +118,12 @@ ids.forEach(k=>{document.getElementById("m-"+k).hidden=k!==id;const a=document.q
 try{localStorage.setItem("app-module",id)}catch(_){}
 dispatchEvent(new Event("resize"));if(typeof HEALTH!=="undefined")HEALTH.render(id)}
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
+/* Map taps (Ryan, 2026-12-06): one record per tap in the db collection "map_opens" (builder, kind, tab, whose list, viewer id,
+   time). Works only where the page has the db (the shared app); the private app records nothing. */
+(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;let uid="";
+try{const u=await c.use("user");uid=u?((await u.id())||""):""}catch(_){}
+document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest("a[data-maptap]");if(!a)return;
+db.collection("map_opens").add({builder:String(a.dataset.b||"").slice(0,140),kind:a.dataset.maptap,tab:APP.active,list:a.dataset.rep||"",by:uid,at:new Date().toISOString()}).catch(()=>{})},true)}catch(_){}})();
 document.addEventListener("click",ev=>{const a=ev.target.closest(".appbar nav a");if(a&&ev.detail)requestAnimationFrame(()=>a.blur())});
 """
 
