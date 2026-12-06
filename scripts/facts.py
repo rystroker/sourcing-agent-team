@@ -43,10 +43,17 @@ def norm(s):
 
 
 # ---------------------------------------------------------------- the call window
+def _full_snaps():
+    """Sheet snapshots that hold the Projects tab. A partial pull (e.g. data/sheet-2026-12-06, the lead tabs only) must not
+    hide every plat date (it did on 2026-12-06: the board lost its plat dates and 12 builders changed groups)."""
+    d = os.path.join(ROOT, "data")
+    return sorted(x for x in os.listdir(d) if x.startswith("sheet-") and os.path.exists(os.path.join(d, x, "projects.csv"))) if os.path.isdir(d) else []
+
+
 def plat_dates():
     """{(site_code, builder): plat recorded date} from the newest sheet snapshot. The call window for a platted,
     not-yet-building project reads this date only, never a lot-deed date (Ryan, 2026-11-29 and 2026-11-30)."""
-    snaps = sorted(d for d in os.listdir(os.path.join(ROOT, "data")) if d.startswith("sheet-")) if os.path.isdir(os.path.join(ROOT, "data")) else []
+    snaps = _full_snaps()
     out = {}
     if snaps:
         p = os.path.join(ROOT, "data", snaps[-1], "projects.csv")
@@ -145,7 +152,7 @@ def review_dates():
     global _REVIEW_CACHE
     if _REVIEW_CACHE is None:
         _REVIEW_CACHE = {}
-        snaps = sorted(x for x in os.listdir(os.path.join(ROOT, "data")) if x.startswith("sheet-")) if os.path.isdir(os.path.join(ROOT, "data")) else []
+        snaps = _full_snaps()
         if snaps:
             p = os.path.join(ROOT, "data", snaps[-1], "projects.csv")
             if os.path.exists(p):

@@ -484,7 +484,7 @@ def main():
         agreement = f"eval not run ({e})"
 
     # three random-row check against the snapshot
-    snaps = sorted(d for d in os.listdir(os.path.join(ROOT, "data")) if d.startswith("sheet-"))
+    snaps = sorted(d for d in os.listdir(os.path.join(ROOT, "data")) if d.startswith("sheet-") and os.path.exists(os.path.join(ROOT, "data", d, "projects.csv")))   # skip partial pulls
     snap_rows = rd(os.path.join(ROOT, "data", snaps[-1], "projects.csv")) if snaps else []
     on_sheet = {(r["site_code"].strip(), r["builder"].strip(), r["project"].strip()): r for r in snap_rows}
     rng = random.Random(a.date); checks = []
