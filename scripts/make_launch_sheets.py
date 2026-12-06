@@ -710,10 +710,11 @@ function count(w){return D.filter(r=>P[key(r)]===w).length}
    open = an empty slot. A builder that left the Rough (engaged, removed) is not counted again. */
 function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
 const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filter(r=>P[key(r)]===w&&r.kept!==w&&!gone.has(key(r))).length;
-const used=Math.min(CAP,inR+add),open=CAP-used,eng=(RS[t]||{}).engaged||0;
-const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<inR?" in":i<inR+add?" add":""}"></i>`).join("");
-return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough, ${add} just allocated, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${add?` · <b>${add}</b> just allocated`:""} · <b>${eng}</b> engaged this week</span></div>`}
-function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div><span class="rs-chip">${RS.paused?`<span class="k-chip" data-tone="warn" title="Ryan paused the automatic refill on ${RS.paused_since||""}">Refill paused</span>`:""}</span>`;
+const used=Math.min(CAP,inR+add),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
+const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&Kit.lateDue(DU[r.sheet_builder])).length);
+const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":""}"></i>`).join("");
+return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough (${late} late), ${add} just allocated, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${late?` · <b class="lt-y">${late}</b> late`:""}${add?` · <b>${add}</b> just allocated`:""} · <b>${eng}</b> engaged this week</span></div>`}
+function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
 const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
 
 (document.getElementById("out")||{}).value=["Ben","Mike","Pass"].map(w=>w+": "+(D.filter(r=>P[key(r)]===w).map(key).join("; ")||"none")).join("\n")+"\nNot decided: "+D.filter(r=>!P[key(r)]).length+" builders"}
@@ -815,7 +816,9 @@ def rough_strip():
     for tag, r in (st.get("reps") or {}).items():
         now = {x.get("builder", "") for x in (r.get("slots") or []) if x.get("status") == "filled"}
         gone = [x.get("builder", "") for k in ("exited", "removed") for x in (r.get(k) or [])]
-        out[tag] = {"gone": sorted({g for g in gone if g and g not in now}), "engaged": len(K.engaged_this_week(st, tag, day))}
+        out[tag] = {"gone": sorted({g for g in gone if g and g not in now}), "engaged": len(K.engaged_this_week(st, tag, day)),
+                    "due": {x.get("builder", ""): K.loop_status(x, day).get("next_due", "") for x in (r.get("slots") or [])
+                            if x.get("status") == "filled" and x.get("arm") == "loop"}}   # loop builders only: the dots turn yellow when late
     try:
         rp = json.load(open(os.path.join(ROOT, "rules", "rough-approved.json"), encoding="utf-8")).get("refill_paused") or {}
         out["paused"], out["paused_since"] = bool(rp.get("value")), rp.get("since", "")

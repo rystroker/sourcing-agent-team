@@ -214,10 +214,11 @@ function summary(){const el=document.getElementById("sum");if(!el)return;const R
 const cnt=G=>DR.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 DR.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
 const cap=X.cap||15,open=Math.max(0,cap-DR.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
-const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<DR.length?" in":""}"></i>`).join("");
-el.className="rsum meter";el.innerHTML=`<div class="rs"><div class="rs-row" role="img" aria-label="${e(R.first)}: ${DR.length} of ${cap} in the Rough, ${open} open">${Kit.rep(R.first)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open · <a href="#g-now" class="chipg${cnt("overdue")?" late":""}" data-g="now"><b>${cnt("overdue")}</b> overdue</a> · <a href="#g-now" class="chipg" data-g="now"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
+const late=DR.filter(r=>(r.loop||{}).arm==="loop"&&Kit.lateDue((r.loop||{}).next_due)).length;
+const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<late?" late":k<DR.length?" in":""}"></i>`).join("");
+el.className="rsum meter";el.innerHTML=`<div class="rs"><div class="rs-row" role="img" aria-label="${e(R.first)}: ${DR.length} of ${cap} in the Rough, ${open} open">${Kit.rep(R.first)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open · <a href="#g-now" class="chipg" data-g="now"><b class="lt-y">${late}</b> late</a> · <a href="#g-now" class="chipg" data-g="now"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
 <div class="rs-row"><span></span><span class="rs-span">Attempts <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"}) · last ${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</span></div></div>
-<span class="rs-chip">${R.paused?Kit.chip("Refill paused","warn"):""}</span>`;
+`;
 {const ml=document.querySelector(".mh-l"),sw=document.getElementById("sw"),fr=document.querySelector(".fresh"),h=document.getElementById("who");
  if(ml&&sw&&h&&!ml.querySelector(".mh-titlerow")){const tr=document.createElement("div");tr.className="mh-titlerow";h.parentNode.insertBefore(tr,h);tr.appendChild(h);tr.appendChild(sw);const sr=document.createElement("div");sr.className="mh-subrow";tr.after(sr);if(fr)sr.appendChild(fr);const hp=ml.querySelector(".mh-help");if(hp)sr.appendChild(hp)}}
 {const hr=document.querySelector(".mh-r");if(hr&&el.parentNode!==hr)hr.insertBefore(el,hr.firstChild)}

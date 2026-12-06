@@ -178,6 +178,28 @@ td.k{font-weight:600}td.d{white-space:nowrap;color:var(--muted);font-size:12.5px
 """
 
 
+def refill_section(date):
+    """Ryan, 2026-12-06: "remove the refills paused on both, that Is something that can go to the GTM Strategist tab"."""
+    try:
+        rp = json.load(open(os.path.join(ROOT, "rules", "rough-approved.json"), encoding="utf-8")).get("refill_paused") or {}
+    except (OSError, ValueError):
+        return ""
+    if not rp.get("value"):
+        return ""
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    opens = []
+    try:
+        st = json.load(open(os.path.join(ROOT, "runs", date, "rough-state.json"), encoding="utf-8"))
+        for tag, r in (st.get("reps") or {}).items():
+            n = sum(1 for x in (r.get("slots") or []) if x.get("status") == "filled")
+            opens.append(f"{tag.title()} {15 - n} open")
+    except (OSError, ValueError):
+        pass
+    return (f'<section class="card" id="refill"><h2>Rough refill: paused <span class="k-chip" data-tone="warn">since {e(rp.get("since"))}</span></h2>'
+            f'<p class="note">{e(rp.get("by", "Ryan"))} paused the automatic refill; open slots stay open until you allocate or lift the pause. '
+            f'{e(" · ".join(opens))}.</p><p class="note">Lift it by telling Claude "lift the refill pause".</p></section>')
+
+
 def passed_section(date):
     """Builders passed on Allocation, for Ryan's Friday clean-up (Ryan, 2026-12-06). This page cannot read the shared
     app's picks live (they live in that page's database), so it reads the newest picks snapshot on or before the run
@@ -254,7 +276,7 @@ def gtm_page(date):
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + passed_section(date) + filings_section(date))
+            + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """
