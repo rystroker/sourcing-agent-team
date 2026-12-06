@@ -303,21 +303,11 @@ def _bar(start, end, zones, today_lbl="TODAY", mark=None):
                 out.append(f'<rect x="{x0 + w / 2 - len(lbl) * 3.6 - 8:.0f}" y="54" width="{len(lbl) * 7.2 + 16:.0f}" height="20" rx="3" style="fill:var(--panel)"/>')
             out.append(f'<text x="{x0 + w / 2:.0f}" y="69" font-size="13" font-weight="{bold}" text-anchor="middle" style="fill:{tcol}">{esc(lbl)}</text>')
     # Ryan 2026-12-02: TODAY and the filing record lines are orange (--warm) and 2x thick
-    # month ticks: at most 9
-    months, m = [], _dt.date(start.year, start.month, 1)
-    while m <= end:
-        if m >= start:
-            months.append(m)
-        m = _dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
-    step = max(1, -(-len(months) // 9))
-    for i, m in enumerate(months[::step]):
-        lab = MONTHS[m.month - 1] + (f" '{str(m.year)[2:]}" if (i == 0 or m.month <= step) and total > 300 else "")
-        out.append(f'<line x1="{X(m):.0f}" y1="86" x2="{X(m):.0f}" y2="92" style="stroke:var(--muted)" stroke-width="1.5"/>'
-                   f'<text x="{X(m):.0f}" y="106" font-size="11.5" text-anchor="middle" style="fill:var(--muted)">{lab}</text>')
+    # no month ticks (Ryan, 2026-12-06, Why now option A): three markers only, the plat, the call window, today
     t = X(TODAY)
     out.append(f'<polygon points="{t - 8:.0f},28 {t + 8:.0f},28 {t:.0f},42" style="fill:var(--k-text)"/>'
                f'<line x1="{t:.0f}" y1="42" x2="{t:.0f}" y2="86" style="stroke:var(--k-text)" stroke-width="5"/>'
-               f'<text x="{min(max(t, 70), 650):.0f}" y="20" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--fg)">{today_lbl} · {_fmt(TODAY)}</text>')
+               f'<text x="{min(max(t, 70), 650):.0f}" y="20" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--fg)">Today · {_fmt(TODAY)}</text>')
     if mark:  # Ryan 2026-11-30: show where the filing record we reference falls on the timeline
         md, ml = mark
         x = X(md)
@@ -326,6 +316,24 @@ def _bar(start, end, zones, today_lbl="TODAY", mark=None):
                    f'<rect x="{x - 5:.0f}" y="111" width="10" height="10" transform="rotate(45 {x:.0f} 116)" style="fill:var(--k-text-2)"/>'
                    f'<text x="{x + (9 if anchor == "start" else -9 if anchor == "end" else 0):.0f}" y="130" font-size="12.5" font-weight="700" text-anchor="{anchor}" style="fill:var(--fg)">{esc(ml)}</text>')
     return "".join(out) + "</svg>"
+
+
+def _verdict(head, body):
+    """Ryan, 2026-12-06 (Why now, option A): one bold line that says what the bar shows, above it."""
+    return f'<p class="tcv"><b>{esc(head)}:</b> {esc(body)}</p>'
+
+
+def _window_words(opens, close, filed, typical, was_due, what):
+    """The verdict for a plat or plan window: (headline, line). Same facts the bar shows, in words."""
+    if TODAY < opens:
+        return f"Opens in {_span((opens - TODAY).days)}", f"{typical} around {_fmt(close)}; the call window opens {_fmt(opens)}."
+    if TODAY <= close:
+        n = (close - TODAY).days
+        return f"In the window · {n} day{'' if n == 1 else 's'} left", f"{typical} around {_fmt(close)}, and the loan comes with them." if what == "first permits" else f"{typical}, around {_fmt(close)}."
+    ago = _span((TODAY - close).days)
+    ago = ago if not ago.endswith(" days") or int(ago.split()[0]) < 14 else f"{round(int(ago.split()[0]) / 7)} weeks"
+    head = f"Window closed {ago} ago" if (TODAY - filed).days <= 365 else f"{ago.capitalize()} past the window"
+    return head, f"{was_due} around {_fmt(close)}. Ask if the loan is set."
 
 
 def time_chart(x, area):
@@ -359,16 +367,16 @@ def time_chart(x, area):
         start = d - _dt.timedelta(days=72)
         end = max(d + _dt.timedelta(days=201), TODAY + _dt.timedelta(days=60))
         first = "First building permit" if (hp and not hs) else "First permit or sale"
-        svg = _bar(start, end, mark=(d, f"{first} {_fmt(d)} (county record)"), zones=[(start, d, "not", "Before the first permit", "Before"),
-                                (d, end, "arrow", f"Call window · open since {_fmt(d)} · stays open, lot by lot", f"Call window · open since {_fmt(d)}") if open_
-                                else (d, end, "past", f"Building since {_fmt(d)} · over half the lots started", "Over half the lots started")])
+        svg = _bar(start, end, mark=(d, f"{first.replace('First building permit', 'First permit')} {_fmt(d)} · county record"), zones=[(start, d, "not", "", ""),
+                                (d, end, "arrow", "Call window · lot by lot", "Call window") if open_
+                                else (d, end, "past", "Over half the lots started", "Over half started")])
         meter = (f'<div class="tcmeter"><div class="tcm"><div style="width:{max(1.5, 100 * n_done / lots):.1f}%"></div></div>'
                  f'<div>{n_done} of {lots} lots {what}</div></div>')
         return (pill((f"In the window · sales on record for {n_done} of {lots} lots" + ("; permits not on record" if no_data else "") if use_sales
-                      else f"In the window · no permit identified on {left} of {lots} lots") if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) + svg + meter +
-                (f'<p class="tccap"><b>Why now:</b> building has started, and financing arrives lot by lot, with each permit.'
-                 + (" Permits are not on record for this county." if no_data else "") + '</p>' if open_ else
-                 '<p class="tccap"><b>Probably too late:</b> over half the lots already have a permit or sale.</p>'))
+                      else f"In the window · no permit identified on {left} of {lots} lots") if open_ else f"Past the window · {n_done} of {lots} lots {what}", open_) +
+                (_verdict("Building, lot by lot", f"{n_done} of {lots} lots {what}; financing arrives with each permit."
+                          + (" Permits are not on record for this county." if no_data else "")) if open_ else
+                 _verdict("Probably too late", "over half the lots already have a permit or sale.")) + svg + meter)
     lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
     close = d + _dt.timedelta(days=lead_days)
     opens = close - _dt.timedelta(days=LEAD)
@@ -379,29 +387,29 @@ def time_chart(x, area):
         p = pill(f"In the window · {(close - TODAY).days} days left", True)
     else:
         p = pill("In the window · " + ("permits not on record for this county" if no_data else "no permit identified yet"), True) if (TODAY - d).days <= 365 else pill(f"{_span((TODAY - close).days).capitalize()} past the window", False)
-    win = f"Call window · {_fmt(opens)} to {_fmt(close)}"
+    win = "Call window"
     sub = (area.get("substage") or "").strip()
     if plan and sub in ("Site work permitted", "Bonding / platting lots"):
         bstart = d - _dt.timedelta(days=20)
         bend = max(TODAY + _dt.timedelta(days=150), d + _dt.timedelta(days=240))
-        bsvg = _bar(bstart, bend, mark=(d, f"Plan filed {_fmt(d)} (county record)"),
-                    zones=[(bstart, d, "not", "Before", "Before"), (d, TODAY - _dt.timedelta(days=1), "not", "Plan approved (date not on record)", "Approved"),
-                           (TODAY - _dt.timedelta(days=1), bend, "arrow", "Window open now (approval date not on record)", "Open now")])
-        return (pill("In the window · construction loan next", True) + bsvg +
-                f'<p class="tccap"><b>Why now:</b> the plan is approved ({"site work permitted" if sub.startswith("Site") else "bonding"}), so the construction loan comes next.</p>')
+        bsvg = _bar(bstart, bend, mark=(d, f"Plan filed {_fmt(d)} · county record"),
+                    zones=[(bstart, d, "not", "", ""), (d, TODAY - _dt.timedelta(days=1), "not", "Approved (date not on record)", "Approved"),
+                           (TODAY - _dt.timedelta(days=1), bend, "arrow", "Call window", "Call window")])
+        return (pill("In the window · construction loan next", True) +
+                _verdict("In the window", f"the plan is approved ({'site work permitted' if sub.startswith('Site') else 'bonding'}), so the construction loan comes next.") + bsvg)
     if plan:
         if TODAY > close:
             p = pill(f"In the window · plan filed {_fmt(d)}", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
         pad = d - _dt.timedelta(days=25)
-        svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical approval date", "Past")],
-                   mark=(d, f"Plan filed {_fmt(d)} (county record)"))
-        return (p + svg + f'<p class="tccap"><b>Why now:</b> an AD&amp;C loan typically closes at plan approval, around {_fmt(close)}.</p>')
+        svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "", ""), (opens, close, "win", win, "Window"), (close, end, "past", "", "")],
+                   mark=(d, f"Plan filed {_fmt(d)} · county record"))
+        return p + _verdict(*_window_words(opens, close, d, "an AD&C loan typically closes at plan approval", "approval was due", "plan approval")) + svg
     pad = d - _dt.timedelta(days=25)
-    svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "Not yet", "Not yet"), (opens, close, "win", win, "Call window"), (close, end, "past", "Past the typical first permit", "Past")],
-               mark=(d, f"Plat recorded {_fmt(d)} (county record)"))
-    return (p + svg + f'<p class="tccap"><b>Why now:</b> first permits typically start around {_fmt(close)}, and financing arrives with them.'
-            + (" Permits are not on record for this county." if no_data else "")
-            + (" Past 18 months: few plats start building after that." if (TODAY - d).days > 548 else "") + '</p>')
+    svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "", ""), (opens, close, "win", win, "Window"), (close, end, "past", "", "")],
+               mark=(d, f"Plat {_fmt(d)} · county record"))
+    h, b_ = _window_words(opens, close, d, "first permits typically start", "first permits were due", "first permits")
+    b_ += (" Permits are not on record for this county." if no_data else "") + (" Past 18 months: few plats start building after that." if (TODAY - d).days > 548 else "")
+    return p + _verdict(h, b_) + svg
 
 
 
@@ -652,7 +660,7 @@ const mon=d=>Kit.date(d);
 /* loan check as a status chip: clear is green, a loan in place red, anything unsettled amber */
 const LTONE=(l,r)=>l==="CLEAR"?"ok":(r&&r.band===1.6)||/IN PLACE/.test(l||"")?"bad":l?"warn":"neutral";
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,1.3:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:true};
+let cur=0;const open={1:true,1.3:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
 /* Ryan, 2026-12-06: "Once a builder Is allocated on the allocation page, It needs to move to an "Allocated" section at the
    very bottom." A Ben or Mike pick leaves its group for Allocated; a Pass stays where it is. */
 const AL=99,PS=98;const eb=r=>(P[key(r)]==="Ben"||P[key(r)]==="Mike")?AL:P[key(r)]==="Pass"?PS:r.band;
@@ -707,7 +715,7 @@ const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.at
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join(""),r.others.length)+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 const BH=Kit.bh(r,{rank:cur+1});
-document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html.replace(/<div class="k-hl/,'<h3 class="k-sec k-sec0">The project</h3><div class="k-hl')}${BH.chart}
+document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
@@ -743,10 +751,10 @@ sp.addEventListener("pointerdown",ev=>{on=true;sp.classList.add("drag");sp.setPo
 sp.addEventListener("pointermove",mv);sp.addEventListener("pointerup",()=>{on=false;sp.classList.remove("drag")});
 sp.addEventListener("keydown",ev=>{if(ev.key!=="ArrowUp"&&ev.key!=="ArrowDown")return;const cur_=parseFloat(getComputedStyle(rc).getPropertyValue("--top"))/100||.6;set(cur_+(ev.key==="ArrowUp"?-.05:.05));ev.preventDefault();ev.stopPropagation()})})();
 let lastCur=-1;
-function draw(){open[eb(D[cur])]=true;bar();list();file();bul();loan();if(cur!==lastCur){lastCur=cur;const f=document.getElementById("file");if(f)f.scrollTop=0}Kit.datesIn(document.getElementById("file"));Kit.datesIn(document.getElementById("loan"));const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+function draw(){if(eb(D[cur])===AL&&!alOk){const j=order().find(i=>eb(D[i])!==AL);if(j!=null)cur=j}open[eb(D[cur])]=true;bar();list();file();bul();loan();if(cur!==lastCur){lastCur=cur;const f=document.getElementById("file");if(f)f.scrollTop=0}Kit.datesIn(document.getElementById("file"));Kit.datesIn(document.getElementById("loan"));const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&eb(D[cur])===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
-document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;draw()});
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;alOk=true;draw()});
 document.getElementById("list").addEventListener("click",ev=>{const s=ev.target.closest(".sortb");if(!s)return;const k=s.dataset.s;if(k==="rank"){S={k:"rank",d:1}}else if(S.k===k){S.d=-S.d}else{S={k,d:k==="lots"?-1:1}}list()});
 document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();

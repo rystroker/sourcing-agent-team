@@ -151,10 +151,10 @@ RENDER = {"Who to call": r_who, "Project address": r_addr, "HubSpot": r_hubspot,
 
 def template_labels():
     """The call sheet's sections, in its order. Rows are read by their label; two blocks are not rows (Ryan, 2026-12-06):
-    the project's address sits in the headline box under "The project", and Who to call closes the detail."""
+    the project's address sits in the headline box (BH.html; the "The project" heading was removed 2026-12-06), and Who to call closes the detail."""
     body = open(BODY, encoding="utf-8").read()
     out = []
-    for m in re.finditer(r'<div class="row"><div>([^<]+)</div>|(The project</h3>)|(<div class="k-whoend">)', body):
+    for m in re.finditer(r'<div class="row"><div>([^<]+)</div>|(\$\{BH\.html\})|(<div class="k-whoend">)', body):
         out.append(m.group(1).replace("&#x27;", "'") if m.group(1) else "Project address" if m.group(2) else "Who to call")
     return out
 
@@ -168,7 +168,7 @@ def why_now(c):
         return [c["group_label"]] if c.get("group_label") else []
     pill = re.search(r'class="tcpill[^"]*">(.*?)</div>', t, re.S)
     out = [strip_tags(pill.group(1))] if pill else []
-    for kind, txt in re.findall(r'<p class="tc(cap|note)">(.*?)</p>', t, re.S):
+    for kind, txt in re.findall(r'<p class="tc(v|cap|note)">(.*?)</p>', t, re.S):
         b = bullets(strip_tags(txt))
         out += [b] if isinstance(b, str) else [f"- {x}" for x in b]
     return out
