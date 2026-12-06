@@ -85,8 +85,9 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .rsum .rs-dots{display:inline-flex;gap:3px}.rsum .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}
 .rsum .rs-d.in{background:#004080;border-color:#004080}.rsum .late{color:var(--k-bad)}
 .rsum a{color:inherit;text-decoration:none}.rsum a:hover{text-decoration:underline}
-.loopbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--k-border)}
-.loopbar .k-label{margin-right:4px}
+.loopbar{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;background:var(--k-surface-2);border:1px solid var(--k-border);border-radius:var(--k-r-md);padding:6px;margin:0 0 14px}
+.loopbar::-webkit-scrollbar{display:none}.loopbar>*{flex:none}
+.loopbar .lb-l{background:#0073E6;color:#FFFFFF;font:600 13px/1 var(--k-f-body);padding:7px 12px;border-radius:6px;white-space:nowrap}
 .otab.mp td{font-size:12.5px}.otab.mp td.num{text-align:right;white-space:nowrap}
 .otab.mp .open{font-weight:600}.otab.mp .shut{color:var(--muted)}
 """
@@ -182,8 +183,12 @@ D.forEach((r,i)=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-$
 const L=r.loop||{},a=att(r);const due=engagedNow(r)?"engaged":L.group==="overdue"?`${L.days_late}d late`:L.group==="today"?"today":L.group==="notstarted"?"not started":L.next_due?sd(L.next_due):"—";
 h+=`<button class="cs-row${isDone(r)||engagedNow(r)?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(nextTxt(r).t)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="nx hx">${e(short(L.next_label))}</span><span class="due${L.group==="overdue"?" late":""}">${e(due)}</span><span class="la hx${a?"":" none"}">${a?e(dshort(a.t)):"none"}</span></button>`});
 document.getElementById("list").innerHTML=h}
-function loopBar(r,chips){const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":L.group==="overdue"?"bad":L.group==="today"?"warn":"neutral";
-return `<section class="loopbar" aria-label="Loop status"><span class="k-label">Loop status</span>${n.t?Kit.chip(n.t,tone):""}${chips||""}</section>`}
+/* Ryan, 2026-12-06: one row; "Loop Status" in white on royal blue; then only what changes the call: the step and how late, the
+   last attempt, New or Warm, and the HubSpot stage only when it matters (Engaged or later, Recycle, Disqualified). The attempt
+   count is dropped: the step number already says it. */
+function loopBar(r,extra){const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":L.group==="overdue"?"bad":L.group==="today"?"warn":"neutral";
+const t=String(n.t||"").replace(/^Step (\d+) of (\d+): /,"Step $1 of $2 · ").replace(/ (\d+) business days? late$/,(m,d)=>` ${d} workday${d==="1"?"":"s"} late`);
+return `<section class="loopbar" aria-label="Loop status"><span class="lb-l">Loop Status</span>${t?Kit.chip(t,tone):""}${extra||""}</section>`}
 function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};
 const cnt=G=>D.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 D.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
