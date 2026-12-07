@@ -31,7 +31,7 @@ Started 2026-12-07 06:02 ET. Finished 2026-12-07 about 06:45 ET.
 | 3. Outreach Prep | agent not started: no builder new to a Rough or the Call List since 2026-12-04, so no first-email draft owed; briefs re-rendered by script |
 | 3. Lead triage, picks snapshot | done: 419 leads (Approve 19, Verify 92, Hold 308); picks unchanged; Radar triage and loan requests empty |
 | 3. Worker checks (check_run.py) | 12 of 12 pass (the first run failed only because priorities.md was not yet written) |
-| 3. Republish the app | done: shared app version 81 and Ryan's private app version 19, together, no force |
+| 3. Republish the app | done: shared app version 82 and the private app version 20, together, no force (81 and 19 were built before the blue-header merge shipped from another session at 11:13 UTC and were replaced) |
 | 3. rep_dashboard_feed, time_split, merge_decisions, strategist_status, strategist_conversion, flow_table, strategist_usage | done |
 | 3. Rep dashboard database push | skipped: no per-rep dashboard is published |
 | 3. Research subagents, refute.py, rule dry runs | not run: no new rule row on the dashboard |

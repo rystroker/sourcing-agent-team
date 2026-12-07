@@ -78,7 +78,7 @@ Also for you:
 
 Done on Ron's list: the owner-to-blank list reads applied (40 of 40 sampled companies are Unassigned today).
 
-Rep pages: the sourcing app was republished to the board link (version 81) and your private app in the same step (version 19), after 12 of 12 checks passed. The two old call sheet links stay as pointers (`rep-pages.md`).
+Rep pages: the sourcing app was republished to the board link (version 82) and your private app in the same step (version 20), rebuilt on the blue-header merge shipped at 11:13 UTC during the run, after 12 of 12 checks passed. The two old call sheet links stay as pointers (`rep-pages.md`).
 
 Tokens: 841,801 fresh tokens for the session when the meter ran (`usage.md`), under the 5M ceiling.
 

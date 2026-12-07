@@ -247,6 +247,12 @@ h1{font-size:22px}
 small{color:var(--muted)}
 .item.trow span.ck,.trow .ck{text-align:center;font:700 15px/1 var(--k-f-body);overflow:visible}.item.trow span.ck.y{color:var(--k-ok)}.item.trow span.ck.n{color:var(--k-bad)}
 .thead .ct{text-align:center}
+.al-sub{position:sticky;top:0;z-index:3;display:flex;align-items:baseline;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);padding:9px 12px;border-radius:7px 7px 0 0}
+.al-sub span{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85}
+.loopbar{position:sticky;top:-16px;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;background:#0073E6;color:#FFFFFF;border-radius:7px 7px 0 0;padding:8px 12px;margin:-16px -18px 14px}
+.loopbar::-webkit-scrollbar{display:none}.loopbar>*{flex:none}
+.loopbar .lb-l{font:600 14px/1.2 var(--k-f-body);color:#FFFFFF;white-space:nowrap}
+.loopbar .lb-k{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;white-space:nowrap;padding-right:4px;border-right:1px solid rgba(255,255,255,.4);margin-right:2px}
 </style>
 <div class="top"><h1>Mike Lipman · this week's calls</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next year. <b>After:</b> log the call and one outcome word.</p></div>
 <div class="ws"><nav class="list" id="list" aria-label="Builders"></nav><article class="file" id="file" aria-live="polite"></article></div>
