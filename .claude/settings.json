@@ -156,7 +156,15 @@
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_document",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_api_documentation",
       "mcp__b135d343-d360-45fb-a005-5515b7ae9438__search_api_documentation",
-      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_more_tools"
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_more_tools",
+      "mcp__Elementrix__get_contact_info",
+      "mcp__Elementrix__get_contact_status",
+      "mcp__Elementrix__get_entity_associated_people",
+      "mcp__Elementrix__get_company_people",
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_contact_info",
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_contact_status",
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_entity_associated_people",
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__get_company_people"
     ]
   },
   "hooks": {

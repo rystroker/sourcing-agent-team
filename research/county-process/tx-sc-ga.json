@@ -1,0 +1,192 @@
+{
+ "researched_on": "2026-12-07",
+ "state_rules": {
+  "TX": [
+   {
+    "text": "In unincorporated areas the Commissioners Court must approve a plat by an order entered in its minutes.",
+    "source_url": "https://tcss.legis.texas.gov/resources/lg/pdf/lg.232.pdf"
+   },
+   {
+    "text": "A county must approve, condition or deny a complete plat application within 30 days, or it is deemed approved.",
+    "source_url": "https://tcss.legis.texas.gov/resources/lg/pdf/lg.232.pdf"
+   },
+   {
+    "text": "A city must act on a plat within 30 days of filing, or it is deemed approved.",
+    "source_url": "https://tcss.legis.texas.gov/resources/lg/pdf/lg.212.pdf"
+   },
+   {
+    "text": "The county may require a bond before subdividing; cash or a letter of credit can replace it.",
+    "source_url": "https://tcss.legis.texas.gov/resources/lg/pdf/lg.232.pdf"
+   }
+  ],
+  "SC": [
+   {
+    "text": "Plats that create new lot lines need city or county planning approval before recording at the York Register of Deeds.",
+    "source_url": "https://www.yorkcountygov.com/FAQ.aspx?QID=206"
+   }
+  ],
+  "GA": []
+ },
+ "counties": {
+  "Harris": {
+   "state": "TX",
+   "recorder": "Harris County Clerk (official map records)",
+   "recorder_url": "https://www.cclerk.hctx.net/",
+   "approver": {
+    "text": "Outside any city ETJ, Harris County Platting alone approves; in an ETJ the city approves first, then the county.",
+    "source_url": "https://oce.harriscountytx.gov/Services/Platting"
+   },
+   "steps": {
+    "plat_in_review": {
+     "text": "Pre-recordation is the first review stage, checking county rules and the city's ETJ rules.",
+     "source_url": "https://oce.harriscountytx.gov/Services/Platting"
+    },
+    "plat_recorded": {
+     "text": "After the County Engineer signs and Commissioners' Court acts, the plat is filed in the official map records.",
+     "source_url": "https://oce.harriscountytx.gov/Services/Permits/Platting/Recordation"
+    }
+   },
+   "bonding": {
+    "text": "Harris requires financial surety, paid to the county, as part of the recordation package.",
+    "source_url": "https://oce.harriscountytx.gov/Services/Permits/Platting/Recordation"
+   },
+   "deadline": {
+    "text": "If city approval expires before the plat reaches Commissioners' Court, it goes back to the city for a new application.",
+    "source_url": "https://oce.harriscountytx.gov/Services/Platting"
+   }
+  },
+  "Montgomery": {
+   "state": "TX",
+   "recorder": "Montgomery County Clerk",
+   "recorder_url": "https://www.mctx.org/departments/departments_d_-_f/engineering/plat_submittals.php",
+   "approver": {
+    "text": "The Commissioners Court gives final plat approval, then the plat goes to the County Clerk for recording.",
+    "source_url": "https://www.mctx.org/Development%20Regulations%20-%20Adopted%203-4-2025%20(incorporating%20amendments%204-9-2026).pdf"
+   },
+   "steps": {
+    "plat_in_review": {
+     "text": "A plat application stays valid for one year from the original submittal.",
+     "source_url": "https://www.mctx.org/Development%20Regulations%20-%20Adopted%203-4-2025%20(incorporating%20amendments%204-9-2026).pdf"
+    }
+   },
+   "bonding": {
+    "text": "The plat application offers a surety bond, a letter of credit, or another financial guarantee approved by the County Attorney.",
+    "source_url": "https://cms1files.revize.com/montgomerycountytx/Final%20Plat%20Application%2008282019.pdf"
+   },
+   "deadline": {
+    "text": "Construction plans expire unless the plat goes in for recording within 365 days of the latest plan approval.",
+    "source_url": "https://www.mctx.org/Development%20Regulations%20-%20Adopted%203-4-2025%20(incorporating%20amendments%204-9-2026).pdf"
+   }
+  },
+  "Fort Bend": {
+   "state": "TX",
+   "recorder": "Fort Bend County Clerk",
+   "recorder_url": "https://www.fortbendcountytx.gov/government/departments/engineering/development",
+   "approver": {
+    "text": "The Commissioners' Court must approve plats by order; the County Engineer signs first, and the Drainage District Engineer approves drainage.",
+    "source_url": "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section2GeneralPolicy.pdf"
+   },
+   "steps": {
+    "plat_recorded": {
+     "text": "The plat must be filed and recorded with the Fort Bend County Clerk.",
+     "source_url": "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section2GeneralPolicy.pdf"
+    },
+    "plat_in_review": {
+     "text": "No construction until the Court approves and the Clerk records the plat, unless the Precinct Commissioner okays an early start.",
+     "source_url": "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section2GeneralPolicy.pdf"
+    }
+   },
+   "bonding": {
+    "text": "An owner must post a bond before subdividing, or cash or a letter of credit in its place.",
+    "source_url": "https://www.fortbendcountytx.gov/sites/default/files/document-central/document-central/engineering-documents/regulations-subdivisions/Section2GeneralPolicy.pdf"
+   }
+  },
+  "Brazoria": {
+   "state": "TX",
+   "recorder": "Brazoria County Clerk",
+   "recorder_url": "https://www.brazoriacountyclerktx.gov/departments/recording-department/plat-regulations",
+   "approver": {
+    "text": "Plats must be approved before recording by the city (LGC 212.047) or the Commissioners' Court (LGC 232.002).",
+    "source_url": "https://brazoriacountyclerktx.gov/home/showpublisheddocument/12688/637898709643230000"
+   }
+  },
+  "Galveston": {
+   "state": "TX",
+   "recorder": "Galveston County Clerk (Map Records)",
+   "recorder_url": "https://www.galvestoncountytx.gov/our-county/county-clerk/real-property",
+   "approver": {
+    "text": "The County Engineer's Platting office administers the subdivision rules for unincorporated areas.",
+    "source_url": "https://www.galvestoncountytx.gov/county-offices/engineering-floodplain-right-of-way/platting-right-of-way/new-subdivisions-replats"
+   },
+   "steps": {}
+  },
+  "Williamson": {
+   "state": "TX",
+   "recorder": "Williamson County Clerk",
+   "approver": {
+    "text": "After Commissioners Court approves the final plat, the owner submits it to the County Clerk for recording.",
+    "source_url": "https://public.destinyhosted.com/wilcodocs/2025/COM/20250304_1888/36286_2025-02-27_-_Proposed_Subdivision_Regulations_-_redline_amendments_highlighted.pdf"
+   },
+   "steps": {
+    "plan_approved": {
+     "text": "An approved preliminary plat is required before a final plat; it lapses if no final plat follows in five years.",
+     "source_url": "https://public.destinyhosted.com/wilcodocs/2025/COM/20250304_1888/36286_2025-02-27_-_Proposed_Subdivision_Regulations_-_redline_amendments_highlighted.pdf"
+    },
+    "plat_recorded": {
+     "text": "Recording a preliminary plat is unlawful; only the Court-approved final plat gets recorded.",
+     "source_url": "https://public.destinyhosted.com/wilcodocs/2025/COM/20250304_1888/36286_2025-02-27_-_Proposed_Subdivision_Regulations_-_redline_amendments_highlighted.pdf"
+    }
+   },
+   "deadline": {
+    "text": "Final plat approval expires if not recorded within five years; the Court may grant one six-month extension.",
+    "source_url": "https://public.destinyhosted.com/wilcodocs/2025/COM/20250304_1888/36286_2025-02-27_-_Proposed_Subdivision_Regulations_-_redline_amendments_highlighted.pdf"
+   }
+  },
+  "York": {
+   "state": "SC",
+   "recorder": "York County Register of Deeds (Clerk of Court's office)",
+   "recorder_url": "https://www.yorkcountysc.gov/174/Register-of-Deeds",
+   "approver": {
+    "text": "The county planning director or Planning Commission must approve a subdivision plat before it can be filed or recorded.",
+    "source_url": "https://www.yorkcountygov.com/965/Chapter-154-Land-Development-Code"
+   },
+   "steps": {
+    "plan_filed": {
+     "text": "Preliminary plat approval is not approval of the construction plan or final plat; those are reviewed later.",
+     "source_url": "https://www.yorkcountysc.gov/DocumentCenter/View/664/Preliminary-Plat-Application-11_27_2023"
+    }
+   },
+   "bonding": {
+    "text": "Only a deferred sidewalk bond is allowed at final plat; the guarantee is a cashier's check or letter of credit to York County.",
+    "source_url": "https://codelibrary.amlegal.com/codes/yorkcounty/latest/yorkco_sc/0-0-0-7105"
+   },
+   "deadline": {
+    "text": "Minor subdivision and exempt plats must be recorded within 30 days of approval.",
+    "source_url": "https://codelibrary.amlegal.com/codes/yorkcounty/latest/yorkco_sc/0-0-0-7105"
+   }
+  },
+  "Forsyth": {
+   "state": "GA",
+   "recorder": "Clerk of Superior Court of Forsyth County",
+   "recorder_url": "https://www.forsythco.com/Portals/0/Documents/CommunityDevelopment/UDC/udc_020_ch18.pdf",
+   "approver": {
+    "text": "A plat cannot be recorded with the Superior Court Clerk until approved under the county's subdivision chapter.",
+    "source_url": "https://www.forsythco.com/Portals/0/Documents/CommunityDevelopment/UDC/udc_020_ch18.pdf"
+   },
+   "steps": {
+    "plan_approved": {
+     "text": "Major subdivisions go: sketch plat, then construction plans and land disturbance permit, then final plat.",
+     "source_url": "https://www.forsythco.com/Portals/0/Documents/CommunityDevelopment/UDC/udc_020_ch18.pdf"
+    },
+    "plat_in_review": {
+     "text": "Construction plan approval does not approve the final plat or allow it to be recorded.",
+     "source_url": "https://www.forsythco.com/Portals/0/Documents/CommunityDevelopment/UDC/udc_020_ch18.pdf"
+    }
+   },
+   "bonding": {
+    "text": "Final plat can be approved once improvements are inspected, or an improvement guarantee is posted.",
+    "source_url": "https://www.forsythco.com/Portals/0/Documents/CommunityDevelopment/UDC/udc_020_ch18.pdf"
+   }
+  }
+ }
+}

@@ -210,8 +210,19 @@ def main():
         cp = os.path.join(rd, "new-leads-contacts.csv")
         con = list(csv.DictReader(open(cp, newline="", encoding="utf-8"))) if os.path.exists(cp) else []
         con = [r for r in con if r.get("site_code") not in codes]
+        # Ryan, 2026-12-07 (option B, not a standing rule): a cleared lead with no contact can get one from an Elementix
+        # contact unlock, saved by Claude to runs/<d>/lead-contacts-elementix.csv (by lead id); Keenan's contacts come first
+        ex = {}
+        for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):
+            if p_.split(os.sep)[-2] <= a.date:
+                ex.update({x["id"]: x for x in csv.DictReader(open(p_, newline="", encoding="utf-8"))})
         for r, lead, t, res in load:
-            con.append({"builder": r["builder"], "site_code": r["site_code"], "project": r["project"], **{k: lead.get(k, "") for k in CONTACT_COLS[3:]}})
+            c_ = {k: lead.get(k, "") for k in CONTACT_COLS[3:]}
+            x = ex.get(t["id"])
+            if x and not any((c_.get(f"contact_{i}_{k}") or "").strip() for i in "12" for k in ("phones", "emails")):
+                c_.update({k: x.get(k, "") for k in CONTACT_COLS[3:11]})
+                c_["builder_basis"] = ((c_.get("builder_basis") or "") + "; " if c_.get("builder_basis") else "") + f"contacts: {x.get('source', 'Elementix')}"
+            con.append({"builder": r["builder"], "site_code": r["site_code"], "project": r["project"], **c_})
         with open(cp, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(con[0].keys()), extrasaction="ignore"); w.writeheader(); w.writerows(con)
     if a.merge and load and not a.dry_run:

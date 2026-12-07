@@ -1,0 +1,153 @@
+{
+ "researched_on": "2026-12-07",
+ "state_rules": {
+  "NC": [
+   {
+    "text": "A subdivision plat cannot be filed or recorded until the local government has approved it (NCGS 160D-803).",
+    "source_url": "https://ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_160D/Article_8.html"
+   },
+   {
+    "text": "A town or county may take a bond or other guarantee up to 125% of estimated completion cost (NCGS 160D-804.1).",
+    "source_url": "https://ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_160D/Article_8.html"
+   }
+  ]
+ },
+ "counties": {
+  "Wake": {
+   "state": "NC",
+   "recorder": "Wake County Register of Deeds",
+   "recorder_url": "https://www.wake.gov/departments-government/register-deeds",
+   "approver": {
+    "text": "Towns approve plats inside their limits; in Raleigh's ETJ, Planning approves before the Register of Deeds.",
+    "source_url": "https://www.raleighnc.gov/node/39546"
+   },
+   "steps": {
+    "plat_recorded": {
+     "text": "Wake's Register of Deeds takes plats and subdivision maps by eRecording, since 2021-09-01.",
+     "source_url": "https://www.wake.gov/departments-government/register-deeds/recording-and-real-estate/benefits-erecording"
+    }
+   },
+   "deadline": {
+    "text": "Raleigh: a plat must be recorded by day 14 after the review officer certifies, or it is re-authorized.",
+    "source_url": "https://www.raleighnc.gov/node/39546"
+   }
+  },
+  "Durham": {
+   "state": "NC",
+   "approver": {
+    "text": "The Planning Director (City-County Planning) approves the final plat before it is recorded.",
+    "source_url": "https://udo.durhamnc.gov/udo/3_06_Subdivision%20Review.htm"
+   },
+   "steps": {
+    "plan_filed": {
+     "text": "Durham requires a preliminary plat before any final plat, except smaller exempt projects.",
+     "source_url": "https://udo.durhamnc.gov/udo/3_06_Subdivision%20Review.htm"
+    }
+   },
+   "bonding": {
+    "text": "A final plat can be approved with unfinished infrastructure if a performance guarantee is attached.",
+    "source_url": "https://udo.durhamnc.gov/udo/3_06_Subdivision%20Review.htm"
+   },
+   "deadline": {
+    "text": "The subdivider has 180 days after approval to record the final plat, or approval is void.",
+    "source_url": "https://udo.durhamnc.gov/udo/3_06_Subdivision%20Review.htm"
+   }
+  },
+  "Johnston": {
+   "state": "NC",
+   "recorder": "Johnston County Register of Deeds",
+   "bonding": {
+    "text": "County signs the plat before utilities are accepted with a bond, letter of credit or cash of at least $10,000.",
+    "source_url": "https://johnstonnc.gov/utilities/content.cfm?pageid=300"
+   }
+  },
+  "Harnett": {
+   "state": "NC",
+   "recorder": "Harnett County Register of Deeds",
+   "approver": {
+    "text": "Each reviewing department signs off; once all approve, the final plat can be recorded.",
+    "source_url": "https://harnett.org/planning/"
+   },
+   "steps": {
+    "plat_in_review": {
+     "text": "Major plats go to all county departments; the Development Review Board gives final approval.",
+     "source_url": "https://www.harnett.org/planning/downloads/major-cert.pdf"
+    }
+   },
+   "deadline": {
+    "text": "Major plat approval is subject to recording within thirty days of the Development Review Board date.",
+    "source_url": "https://www.harnett.org/planning/downloads/major-cert.pdf"
+   }
+  },
+  "Chatham": {
+   "state": "NC"
+  },
+  "Orange": {
+   "state": "NC",
+   "recorder": "Orange County Register of Deeds",
+   "approver": {
+    "text": "Planning, Erosion Control and Land Records must all sign the final plat before it is recorded.",
+    "source_url": "https://www.orangecountync.gov/DocumentCenter/View/21366/Expedited-Minor-Subdivision-Review-Process-Information-and-Checklist"
+   },
+   "steps": {
+    "plat_recorded": {
+     "text": "The final plat is the map recorded with the Orange County Register of Deeds, which sets the lots.",
+     "source_url": "https://www.orangecountync.gov/DocumentCenter/View/21366/Expedited-Minor-Subdivision-Review-Process-Information-and-Checklist"
+    }
+   }
+  },
+  "Mecklenburg": {
+   "state": "NC",
+   "recorder": "Mecklenburg County Register of Deeds",
+   "approver": {
+    "text": "County Land Development and the town both approve the plat; the surveyor or owner then takes it to the Register of Deeds.",
+    "source_url": "https://stormwaterservices.mecknc.gov/land-development/plat-review"
+   },
+   "steps": {
+    "plat_in_review": {
+     "text": "Utilities and NCDOT also sign where they apply; the mylar goes to County Land Development first.",
+     "source_url": "https://stormwaterservices.mecknc.gov/land-development/plat-review"
+    }
+   }
+  },
+  "Cabarrus": {
+   "state": "NC",
+   "recorder": "Cabarrus County Register of Deeds",
+   "recorder_url": "https://www.cabarruscounty.us/Government/Departments/Register-of-Deeds/Document-Handling",
+   "approver": {
+    "text": "Major subdivisions need Planning and Zoning Commission approval; minor ones are approved by staff.",
+    "source_url": "https://www.cabarruscounty.us/files/assets/public/v/1/planning-and-development/planning-and-zoning/documents/chapter12-development-ordinance.pdf"
+   },
+   "steps": {
+    "plat_recorded": {
+     "text": "No zoning permit issues for new lots in a major subdivision until the plat is approved and recorded.",
+     "source_url": "https://www.cabarruscounty.us/files/assets/public/v/1/planning-and-development/planning-and-zoning/documents/chapter12-development-ordinance.pdf"
+    }
+   }
+  },
+  "Union": {
+   "state": "NC"
+  },
+  "Iredell": {
+   "state": "NC"
+  },
+  "Rowan": {
+   "state": "NC",
+   "recorder": "Rowan County Register of Deeds",
+   "approver": {
+    "text": "The Subdivision Administrator or Commissioners must approve a final plat before the Register of Deeds records it.",
+    "source_url": "https://www.rowancountync.gov/DocumentCenter/View/7413/Subdivision-Ordinance-PDF"
+   },
+   "steps": {
+    "plan_approved": {
+     "text": "After preliminary plat approval, the final plat is due within 24 months, plus one 12-month extension.",
+     "source_url": "https://www.rowancountync.gov/DocumentCenter/View/7413/Subdivision-Ordinance-PDF"
+    }
+   },
+   "bonding": {
+    "text": "A bond or letter of credit at 1.25x cost lets a final plat be approved before improvements; 12 months to finish.",
+    "source_url": "https://www.rowancountync.gov/DocumentCenter/View/7413/Subdivision-Ordinance-PDF"
+   }
+  }
+ }
+}
