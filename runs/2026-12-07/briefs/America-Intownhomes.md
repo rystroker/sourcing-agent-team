@@ -30,7 +30,8 @@ In the window: the plan is approved (bonding), so the construction loan comes ne
 **HubSpot:** In HubSpot · owner: Michael Lipman
 
 **History**
-- 3 logged · 0 replies, connected calls or meetings · last 2026-07-30
+- 4 logged · 0 replies, connected calls or meetings · last 2026-12-07
+- 2026-12-07 · Email · from us · Michael Lipman · Reconnecting / Houston Construction
 - 2026-07-30 · Email · from us · Daniele Colbertaldo · Re: AD&C Financing for InTown Homes
 - 2026-07-01 · Email · from us · Daniele Colbertaldo · AD&C Financing for InTown Homes
 - 2025-09-11 · Email · from us · Michael Lipman · Texas New Construction Opportunities

@@ -259,6 +259,7 @@ _cands_today = list(csv.DictReader(open(_cp_today, encoding="utf-8"))) if os.pat
 if _cands_today:
     CANDS = [r for r in _cands_today if r["status"] == "candidate"]
 CAND_BY = {(r["builder"], r["project"]): r for r in (_cands_today or CANDS)}
+CAND_KEY = {r.get("key"): r for r in (_cands_today or CANDS) if r.get("key")}   # two projects can share a name (Deer Run Estates)
 AREAS = json.load(open(os.path.join(L, "areas.json"), encoding="utf-8")) if os.path.exists(os.path.join(L, "areas.json")) else {}
 for _k, _v in (json.load(open(os.path.join(L, "areas-local.json"), encoding="utf-8")) if os.path.exists(os.path.join(L, "areas-local.json")) else {}).items():
     if _k in AREAS and _v.get("area") and _v.get("confidence") != "low":   # same overlay as the board (Ryan, 2026-11-29)
@@ -374,7 +375,8 @@ for rep, hand in HANDS.items():
             MISSING.append((rep, n))  # in the Rough but not on the allocation board: no card data to show
             continue
         c = dict(r)
-        _row = CAND_BY.get((n, slot_project or r["project"]))
+        _sl = SLOTS.get((first.lower(), n)) or {}
+        _row = CAND_KEY.get(_sl.get("key")) if arm != "mine" and _sl.get("key") in CAND_KEY else CAND_BY.get((n, slot_project or r["project"]))
         if _row:
             if _row["project"] != r["project"]:
                 c["fund"] = NO_FUND   # the board's funding line was for its own lead project
