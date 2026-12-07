@@ -39,7 +39,8 @@ skips the check and goes to Allocation as "No address" until Keenan adds lat/lon
 it); write `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`; result CLEAR, LOAN IN PLACE or
 UNCLEAR) and set each matching `loan_requests` doc to `status: "done"` with `result` and `done_at`. Builder Prioritization then
 runs `scripts/load_approved.py` (its agent file, step 1). After the run, `scripts/lead_triage.py` shows each approved lead's
-place on the Radar ("On Allocation" or "Stays on the Radar"). If the db cannot be read, say so in Blocked / flagged and load
+place on the Radar ("On Allocation" or "Stays on the Radar"). Then `python3 -I scripts/progress_log.py --date <today>` (after the loader and after `load_picks.py`)
+appends each lead's new step to `data/progress-log.csv`, the Lead journey on the GTM Strategist tab (Ryan, 2026-12-07). If the db cannot be read, say so in Blocked / flagged and load
 from the newest earlier `radar-triage.json`.
 
 **Worker checks (full mode since 2026-12-02; Ryan, 2026-12-01: "yes").** After the specialists, the scripts and `rough.py`

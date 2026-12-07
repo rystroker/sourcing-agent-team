@@ -175,8 +175,10 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
   where, still open, kind (`reference/decisions.md`).
 - **When it runs:** only when a project is in its call window (plat or plan), or a rep picks an infill builder. The
   rest show "not screened" and cannot fill a Rough slot (`scripts/check_rough_screen.py`).
-- Board groups for in-window builders: Priority Projects (CLEAR), Priority UNCLEAR LOAN, Priority LOAN IN PLACE (shows
-  the lender).
+- Board groups for in-window builders (Ryan, 2026-12-07, "A: 3 groups"): Priority Projects (CLEAR, plus passes flagged
+  NO ADDRESS, ENTITY MATCH, NO DATA, LOAN INTEL: no loan found on the builder's site), Priority UNCLEAR (a loan found on or
+  near the site, type unreadable), Priority LOAN IN PLACE (shows the lender). A plan-stage lead with no address or
+  coordinates skips the check ("NO ADDRESS") until Keenan adds lat/long.
 - Wake County has no mortgage records: its builders rank and are eligible, flagged "no mortgage data".
 
 **The Rough, the Corral and the Loop**
