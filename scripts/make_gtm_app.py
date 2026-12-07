@@ -167,10 +167,14 @@ def radar_page(date=None):
         data[k] = d["rows"] if isinstance(d, dict) else d
     shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
     code = "\n".join(open(os.path.join(RADAR, f), encoding="utf-8").read() for f in ("calc.js", "grid.js", "app.js"))
+    # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"
+    return f"<style>{css}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script>"
+
+
+def signal_radar_page(date):
+    """The Signal Radar tab: Keenan's leads to triage (the Builder Stage Radar moved to Signal Explorer)."""
     th, tj = triage_section(date) if date else ("", "")
-    if th:   # the triage card sits above the Radar's own page, inside the same tab
-        idx = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + th, idx, count=1) if re.search(r"<body", idx) else th + idx
-    return f"<style>{css}\n{TRIAGE_CSS}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n{tj}\n</script>"
+    return f"<style>{TRIAGE_CSS}</style>\n{th or '<p>No lead triage file for this run.</p>'}\n<script>\n{tj}\n</script>"
 
 
 GTM_CSS = """
@@ -300,6 +304,11 @@ GTM_BTN_CSS = """
 .appbar .gtmbtn:hover{background:#FFEFA3}.appbar .gtmbtn[aria-current=page]{border-color:#111317}
 .appbar .gtmbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .appbar .dh{margin-left:auto}.appbar .dh+.gtmbtn{margin-left:0}
+/* Ryan, 2026-12-07: the GTM-only tabs share the GTM Strategist button's pale yellow, so every yellow item is GTM-only */
+.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{background:#FFF6CC;color:#111317;border-radius:8px;margin:0 2px;align-self:center;min-height:34px;display:inline-flex;align-items:center;padding:0 12px;border:2px solid transparent}
+.appbar nav a[data-m=radar]:hover,.appbar nav a[data-m=explorer]:hover{background:#FFEFA3}
+.appbar nav a[data-m=radar][aria-current=page],.appbar nav a[data-m=explorer][aria-current=page]{border-color:#111317;color:#111317!important;background:#FFF6CC!important}
+.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{color:#111317!important}
 @media(max-width:700px){.appbar .gtmbtn{order:2}.appbar nav{overflow-x:auto;flex-wrap:nowrap}.appbar nav a{flex:0 0 auto}}
 """
 
@@ -308,7 +317,7 @@ def build(date):
     run = os.path.join(ROOT, "runs", date)
     mods_def = [(m, l, open(os.path.join(run, r), encoding="utf-8").read()) for m, l, r in A.MODULES]
     mods_def = [(m, l, s.replace('const db=c&&c.use?await c.use("db"):null;', 'const db=null;') if m == "allocation" else s) for m, l, s in mods_def]
-    mods_def += [("radar", "Signal Radar", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
+    mods_def += [("radar", "Signal Radar", signal_radar_page(date)), ("explorer", "Signal Explorer", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
     links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, GTM_BTN_CSS], [], []
     logo = None
     for mid, label, s in mods_def:
