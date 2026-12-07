@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-07T20:36:13Z",
+ "_pulled_at": "2026-12-07T21:03:24Z",
  "_date": "2026-12-07",
  "Accent Homes": {
   "hubspot_company_id": "42473555539",
@@ -2876,6 +2876,30 @@
   ],
   "contacts_with_phone": 3,
   "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "Sangster Investments": {
+  "hubspot_company_id": "39089855536",
+  "hubspot_company_name": "Sangster Investments",
+  "owner": "no owner",
+  "last_outreach": "2025-01-16",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "John Sangster",
+    "title": "Real Estate Developer",
+    "phone": "+1 501-258-4898",
+    "email": ""
+   },
+   {
+    "name": "Sangster Doobay",
+    "title": "",
+    "phone": "",
+    "email": ""
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Scott Felder Homes": {

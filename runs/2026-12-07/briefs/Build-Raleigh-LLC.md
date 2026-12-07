@@ -23,7 +23,9 @@ In review · no approval on record yet: approval was due around May 10. Ask wher
 
 **HubSpot:** HubSpot company: Build Raleigh LLC · owner: Michael Lipman
 
-**History:** Nothing logged in HubSpot for this builder.
+**History**
+- 1 logged · 0 replies, connected calls or meetings · last 2026-12-07
+- 2026-12-07 · Email · from us · Michael Lipman · Reconnecting / Raleigh Construction
 
 **Know this**
 - Contacts found 2026-11-30 from public records (NC Secretary of State from public records, builder websites, directories)

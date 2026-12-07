@@ -1,0 +1,6 @@
+Record ID [hs_object_id]	Activity date [hs_timestamp]	Call Title [hs_call_title]	Activity assigned to [hubspot_owner_id]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]	Company [hs_object_id]
+84551366981	2025-07-29	Call with Jake Glidewell	Audley Clarke (551358022)	Outbound (OUTBOUND)	96643d3f-e3ca-4ffb-803f-adbbfe5731fb	31380946806
+84551357023	2025-07-29	Call with Stephanie Lampe	Audley Clarke (551358022)	Outbound (OUTBOUND)	96643d3f-e3ca-4ffb-803f-adbbfe5731fb	31380946806
+84194069149	2025-07-24	Call with Perry Shrimplin	Audley Clarke (551358022)	Outbound (OUTBOUND)	17b47fee-58de-441e-a44c-c6300d46f273	31380946806
+82378051197	2025-06-30	Call with Stephanie Lampe	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	31380946806
+82377762378	2025-06-30	Call with Jake Glidewell	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	31380946806

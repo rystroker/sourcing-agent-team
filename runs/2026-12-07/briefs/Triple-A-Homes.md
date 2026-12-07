@@ -25,8 +25,8 @@ In the window · no permit on record yet: first permits were due around Aug 11, 
 
 **History**
 - 15 logged · 1 replies, connected calls or meetings · last 2026-12-04
-- 2026-12-04 · Email · from us · Ben Conte · Re: BTR oppoirtunity
 - 2026-12-04 · Email · from us · Ben Conte · Re: New Homebuilder Finance Program
+- 2026-12-04 · Email · from us · Ben Conte · Re: BTR oppoirtunity
 - 2026-12-04 · Call · from us · Ben Conte · Call with Gerry Felton · No answer
 - 2026-06-23 · Email · from us · Ben Conte · New Homebuilder Finance Program
 - 2025-09-24 · Email · from us · Ben Conte · New Construction Lending Program
