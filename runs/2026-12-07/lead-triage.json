@@ -80,11 +80,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "no construction loan on the site; Pace Land Development LLC has a $399k private land loan on Briggs Rd; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = TL HARDIN GROUP LLC (exact match) and its plat owner PACE LAND DEVELOPMENT LLC (related by shared principals per the lead); where = TL Hardin has no Harnett County loan since Jun 2024, all 9 of its loans are in Moore County (Vass, Southern Pines); Pace Land Development borrowed $399,000 on 2026-08-28 against BRIGGS RD, Cameron 28326 (the site street), 24-month term to 2028-08-28, lender GARNER DOUGLAS (private individual), deed $420k; still open / kind = open, but a land purchase loan (vacant rural land), not construction, so it does not count against the 5 lots. Intel: TL Hardin finances finished homes in Moore County with The Fidelity Bank (open $286.5k on 660 Titmouse Ct, $328.5k on 308 Chestnut Dr) and Lumbee Guaranty Bank; Fidelity loans are refinances recorded after the build.",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi_raleigh:508130",
@@ -119,11 +119,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "open Farmers & Merchants loans on 3 of 17 lots (about 18%); below the 75% line; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = RALEIGH CUSTOM HOMES INC (exact match; borrower on every loan below); where = lots on Reserve Ln bought from PREMIERE HOMES II INC: 2101 Reserve Ln $2.0M Farmers & Merchants Bank recorded 2026-05-06 (maturity 2027-05-10, deed $675k), 2128 Reserve Ln $450k recorded 2026-09-21, 2137 Reserve Ln $399.5k recorded 2026-09-21 (maturity 2027-10-10, deed $650k); 2100 Reserve Ln itself shows only a BOST CONSTRUCTION loan (a different builder, Town Bank $393.8k, 2026-03-13); still open / kind = all three show no satisfaction and are flagged purchase, kind (lot vs construction) not stated; even if all three are construction loans they cover 3 of 17 lots, about 18%, under 75%. Wake does return mortgage records. Intel: lender is Farmers & Merchants Bank, also Park National, North State Bank, Piedmont Federal, Central Trust, Bank OZK and HomeTrust on this builder's Raleigh single-family loans.",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi_raleigh:2574292",
@@ -158,11 +158,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "no site-tied loan; JSJ Builders Inc borrows from United Community Bank and First National Bank lenders; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = JSJ BUILDERS INC (287 mortgages); JSJ BUILDERS LLC has 1 old loan; where = no mortgage within about 5 km of the site point (35.65583, -78.30926) since Jun 2024; 10 Johnston loans since Jun 2024 were listed, none on the site; four have no address or only a parcel number (Selma parcel 12O08026Q $471.5k and 12O08026 $122.3k, both United Community Bank land purchases recorded 2026-11-24/25 with deed $163k each; a $4.0M First National Bank loan recorded 2026-10-22 with deed $300k and no address), all land purchase loans (vacant land), which are not construction and so do not fail the screen even if they sit on the site; still open / kind = nothing on the site to test as construction. Intel: $8.0M First National Bank in Pinckneyville land purchase loan on Yardley Dr, Smithfield (2026-02-11) and United Community Bank lot loans on Tuskegee Dr and Yardley Dr (2025-2026).",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi:1675468",
@@ -197,11 +197,11 @@
 "loaded_on": "2026-11-05",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "no loan on the site; South Creek Construction Inc borrows from United Bank (George Mason Mortgage) and Epic Loan Holdings; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SOUTH CREEK CONSTRUCTION INC (7 mortgages since Jun 2024); land side Forestyle LLC and Bluestream Partners LLC also checked; where = no recorded document at 18841 Davidson-Concord Rd, Davidson since Jun 2024 (address matched exactly); no loan found for any of the three entities on the site; still open / kind = nothing on the site to test. Other loans elsewhere (intel): open George Mason Mortgage (United Bank) $3,000,000 2026-03-20 on 13021 McCord Rd and $1,000,000 2025-09-16 on 14909 Black Farms Rd Huntersville; open Epic Loan Holdings $500,000 x2 2026-10-08 (17532 Sail View Dr Cornelius, 14925 Black Farms Rd); Builders Capital and Metrolina Loan Holdings loans satisfied. Land side: Forestyle LLC has an open $2,500,000 United Bank refinance 2026-10-08 on 11536 Dublin Crescent Rd Cornelius and 18375 Barnhardt Rd Davidson, not tied to the site and a land loan, so it would not fail the screen. Bluestream loans are 2016 and satisfied.",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi:2712501",
@@ -236,11 +236,11 @@
 "loaded_on": "2026-11-05",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
+"loan": "UNCLEAR",
+"loan_note": "cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = NORTHWAY HOMES LLC (87 mortgages since Jun 2024, 26 open) matched; related NORTHWAY HOMES 2025 LLC and 2026 LLC exist and were not screened; where = NOT TESTABLE: Blacksmith Simple EC plan has no address on record and no parcel; Elementix address search for Blacksmith found no Mecklenburg site; still open / kind = not tested because no loan could be tied to the site. Missing: street address or APN. Intel: Regions Bank $30,000,000 recorded 2026-10-27, open, refinance, co-borrowers Northway Homes LLC and Northway Homes 2025 LLC, secured on 5 addresses (1912 St Paul St, 14019 and 14025 Woodstar Rd Matthews, 600 E Woodlawn Rd Charlotte); reads as a bank line, not a construction loan on this site.",
 "placed": "Radar",
-"placed_why": "loan check queued"
+"placed_why": "loan check UNCLEAR: stays on the Radar (cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere)"
 },
 {
 "id": "pi:1649959",
@@ -275,11 +275,11 @@
 "loaded_on": "2026-11-03",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "partial only: Genesis Capital $3.9M open on 19 addresses incl. Hayden Way (19 of 46 lots, 41%); checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = KINGER HOMES LLC matched (Kinger Development Group is the parent name; Kinger Development & Investments LLC also checked); where = project address has no house number, so tested by street: Hayden Way, Matthews 28105 appears on one loan, Genesis Capital $3,900,000 recorded 2026-04-07 (Mecklenburg doc 2026034721) secured on 19 addresses: 2000, 2001, 2013, 2015, 2024 Hayden Way plus 10 on Ridgeview Rd and 4 on Boyd Dr; still open / kind = no satisfaction; kind not determinable (private-money refinance, blanket on 19 parcels), treated as possible construction at most. Even if all 19 parcels are project lots, coverage is 19 of 46 = 41%, under 75%, so the project stays on the list; the Ridgeview and Boyd parcels may not be project lots. Missing: parcel list for Towns at Hayden Way. Other open loans elsewhere (intel): Dolly Way, Alena Dr, Torga Trl and Goldie Ln in Matthews with Renovo Financial, Lima One Capital, Conquest Funds, Builders Capital and United Bank.",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi_raleigh:2574254",
@@ -314,11 +314,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "no site-tied loan; RiverWILD Homes LLC borrows from United Community Bank and North State Bank; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = RIVERWILD HOMES LLC (41 mortgages; lead name 'RiverWILD', RIVERWILD LLC has no loans); where = no mortgage within about 6 km of the site point (35.50353, -78.23412) except a $400k United Community Bank loan on W Coulter Ct, Selma, satisfied 2026-07-31; 9 open Johnston loans since Jun 2025 were listed, none on the site: Macie Meadows Dr Kenly, E Clydes Point Way and Cardovia Way Wendell, W Saltgrass Ln Smithfield, Mudham Rd Wendell; two have no address ($800k United Community Bank refinance and $289.5k North State Bank refinance, both 2026-07-15), which at most cover a fraction of 44 lots; still open / kind = no construction loan tied to the site. Intel: main lenders North State Bank (lot purchases and construction-size loans in Kenly) and United Community Bank; $2.0M First National Bank in Pinckneyville land purchase on Mudham Rd, Wendell (2026-04-15).",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi:6724566",
@@ -392,11 +392,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
+"loan": "UNCLEAR",
+"loan_note": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SCOTT LEE HOMES INC (exact match, 322 mortgages); where = $2.7M United Community Bank mortgage recorded 2025-05-20 on 181 Big Pine Rd, Clayton, about 80 m from the site point (35.59596, -78.48801); the same address was sold by Scott Lee Homes to a household on 2026-05-18; whether the loan is a blanket over Big Pine 2 lots is not on the record; still open / kind = no satisfaction recorded, 12-month term matured 2026-05-15, so open or extended/unrecorded payoff cannot be told; flagged refinance, kind (blanket lot/land/A&D vs construction) not stated. Other Scott Lee ZIP 27520 open loan: 196 Cozy Brook Ct $300k United Community Bank, 2025-01-23, matured 2026-01-20. Missing: lot list covered by the $2.7M loan and its kind.",
 "placed": "Radar",
-"placed_why": "loan check queued"
+"placed_why": "loan check UNCLEAR: stays on the Radar (open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown)"
 },
 {
 "id": "pi:1650362",
@@ -431,11 +431,11 @@
 "loaded_on": "2026-11-03",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
+"loan": "UNCLEAR",
+"loan_note": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = FOUR CORNERS OF CHARLOTTE LLC (716 mortgages, 195 open since Jun 2024) matched by name; related entities RP LLC, II LLC, III LLC not screened; where = NOT TESTABLE: Hirva Rose has no address, parcel or subdivision on record, and Elementix address search for the name found nothing; still open / kind = not tested because no loan could be tied to the site. Missing: street address or parcel (APN) for Hirva Rose. Intel: latest open loans are small single-house loans in Charlotte (Kiavi $300k extension 8116 Harriett Ave and $230k 401 Skyland Ave, Anchor Loans $84k 344 Nance Rd, all Nov 2026); this builder finances flips and infill with private money.",
 "placed": "Radar",
-"placed_why": "loan check queued"
+"placed_why": "loan check UNCLEAR: stays on the Radar (cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere)"
 },
 {
 "id": "pi_raleigh:2502308",
@@ -470,11 +470,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
+"loan": "UNCLEAR",
+"loan_note": "open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = NEW HOME INC LLC (exact name match, 97 mortgages); where = deed and $10.0M Town Bank mortgage recorded 2026-06-05 (deed from CHEYENNE DEVELOPERS LLC, $1.0M) cover 1637 and 1628 Meadowfern Pl, same street as the site, recorded in Wake County while the lead lists Johnston; whether those lots are Phase 3 lots 81-88 is not on the record; still open / kind = no satisfaction, no maturity date, flagged refinance, so open, but construction vs lot/land/blanket line cannot be told (document unlocks are off). Missing: lot-level tie to lots 81-88 and loan kind. If it is a construction facility on the 8 lots the result would be LOAN IN PLACE (Town Bank). Intel: earlier OBLOCK HOLDINGS purchase loans on Maxine St and Melvin St, Willow Spring (2024), superseded.",
 "placed": "Radar",
-"placed_why": "loan check queued"
+"placed_why": "loan check UNCLEAR: stays on the Radar (open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown)"
 },
 {
 "id": "pi:1676257",
@@ -509,11 +509,11 @@
 "loaded_on": "2026-11-05",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
+"loan": "UNCLEAR",
+"loan_note": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = MONTEREY BAY CONSTRUCTION CHARLOTTE LLC matched (27 mortgages, 17 since Jun 2024); where = no recorded document at 9600 Hambright Rd, Huntersville since Jun 2024 (address matched exactly; project is only 'near' it), BUT three open Mecklenburg loans carry no property address in Elementix: Ascent Developer Solutions $1,875,000 recorded 2026-08-28 (purchase) and two Ascent assignments of $296,250 each recorded 2026-09-16, so they cannot be tied to or excluded from Ferguson Farms; still open / kind = all three show no satisfaction; kind not determinable (Ascent is private money). Missing: property address or parcel on those three Mecklenburg loans (a county record pull would settle it). Other open loans elsewhere: Ascent $1,820,000 recorded 2026-09-28 at 7828 Midnight Farm Rd Huntersville (a different address); Truist Bank $8,000,000 2026-07-14 on 123 Hunt Camp Trl Davidson (Iredell County, co-borrower Monterey Bay Construction Raleigh LLC); Copper Pine Partners and Ascent lot loans in Davidson (Iredell), several satisfied or superseded. Southcraft, also named on site, not screened.",
 "placed": "Radar",
-"placed_why": "loan check queued"
+"placed_why": "loan check UNCLEAR: stays on the Radar (cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist)"
 },
 {
 "id": "pi_raleigh:504993",
@@ -548,11 +548,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "no loan on the site; Caruso entities borrow from Flagstar Bank and a mortgage banker elsewhere; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Caruso Homes matched to CARUSO HOMES 2016 NC LLC, CARUSO HOMES OF NORTH CAROLINA, CARUSO HOMES ON YOUR LOT NC 1 LLC (separate Charlotte entities not used); where = 109 Green Dr (Wake, Morrisville 27560) has only a 2018 deed to JNDM PROPERTIES LLC and no mortgage; none of the Caruso entities has a Wake loan since Jun 2024; still open / kind = nothing on the site to test. Wake does return mortgage records in Elementix, so this is a real check, not a no-data default. Intel: CARUSO HOMES OF NORTH CAROLINA has an open $30.0M Flagstar Bank refinance recorded 2026-06-08 in Franklin County, no address on the record (borrower line of credit, not site-tied); CARUSO HOMES ON YOUR LOT NC 1 LLC borrowed $329k from George Mason Mortgage for 113 Hogan Dr, Garner (Johnston), superseded.",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi_raleigh:14880695",
@@ -587,11 +587,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "no loan on the site; Robuck Homes Triangle LLC borrows from Pinnacle Bank and United Community Bank; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = ROBUCK HOMES TRIANGLE LLC (33 mortgages, Falls of Neuse Rd Raleigh) and ROBUCK HOMES INC (1 old loan); where = 131 Coley Farm Rd is not an address in Elementix; Coley Farm Rd, Fuquay-Varina 27526 has deeds only (DR Horton Madden West, Lane family), no mortgage; Robuck Triangle has no loan in ZIP 27526 since Jun 2024; still open / kind = nothing on the site to test. Wake does return mortgage records. Site match is by street and ZIP only because the address is missing. Intel: open $30.0M Pinnacle Bank refinance recorded 2026-09-15 in Wake covering 14 lots on Dupree Meadow Dr and Kennebec Crossing Dr, Angier (a different subdivision); open $15.0M Pinnacle land purchase on Victoria Ridge Dr, Selma (Johnston, 2026-07-29) and $15.0M Pinnacle on Kennebec Church Rd, Angier (Harnett, 2026-01-09); United Community Bank loans in New Hanover and Orange; the $15.0M United Community Bank loan recorded 2026-01-22 in Orange has no address.",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi:1675738",
@@ -626,11 +626,11 @@
 "loaded_on": "2026-11-17",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "no loan found in Mint Hill; Kinger Homes LLC borrows from Lima One, Builders Capital, Conquest Funds and others in Matthews; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = KINGER HOMES LLC (73 mortgages since Jun 2024, 42 open) and KINGER DEVELOPMENT & INVESTMENTS LLC (listed as owner on the filing; 2 loans since Jun 2024); where = 3401 Dan Hood Rd did not match any address in Elementix, so the site was tested by city: 0 Kinger Homes loans recorded in Mint Hill since Jun 2024 (all 22 open loans in Matthews and Mint Hill are in Matthews); Kinger Development's loans are at Berryhill Towns Dr, Charlotte 28270; still open / kind = nothing in Mint Hill to test. Confidence lower than an address match; a loan recorded with no city would be missed. Intel: open Matthews loans elsewhere: Genesis Capital $3.9M, Renovo Financial $4.54M, $4.025M and $2.28M, Lima One Capital, Builders Capital, Conquest Funds, United Bank (George Mason); Kinger Development & Investments has an open First Community Bank $700,000 (2025-04-29) on 6109 Berryhill Towns Dr.",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi:1674727",
@@ -665,11 +665,11 @@
 "loaded_on": "2026-11-17",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"placed": "Radar",
-"placed_why": "loan check queued"
+"loan": "CLEAR",
+"loan_note": "no loan on the site; Impression Homes LLC borrows from private lenders in Iredell County, none open; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = IMPRESSION HOMES LLC (4 mortgages since Jun 2024); where = no recorded document at 19438 Smith Cir, Cornelius since Jun 2024 (address matched exactly; it is also Impression's own borrower address) and no Mecklenburg loan for this entity; still open / kind = nothing on the site to test. Other loans elsewhere (intel): all four are Iredell County and closed out: Arpin Properties $200,000 and $500,000 (Still Creek Dr, Mooresville) satisfied 2026-05 and 2026-01; Cathy Grotke $18,869 satisfied 2025-05; Aristotle Omega $400,000 (149 Pinewood St, Troutman) superseded. Related LLCs not screened.",
+"placed": "Allocation",
+"placed_why": "approved and loan check CLEAR"
 },
 {
 "id": "pi:6591897",
@@ -743,11 +743,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
+"loan": "UNCLEAR",
+"loan_note": "cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = lead builder 'Family Building Company' has no exact entity; closest are FAMILY BUILDING CO II LLC (182 mortgages, name similarity 0.82) and FAMILY BUILDING CO LLC (2 mortgages, none since Jun 2024); match not confirmed; where = site has no street address (sketch plan SUB26-0062, Orange); county-filtered count for Orange County since Jun 2024 is 0 for Family Building Co II LLC, but the county filter is known to miss loans and 136 recent loans were not all paged; still open / kind = nothing found to test. Missing: confirmed entity, parcel or address for the sketch plan. Plan stage only, so a construction loan is not expected yet.",
 "placed": "Radar",
-"placed_why": "loan check queued"
+"placed_why": "loan check UNCLEAR: stays on the Radar (cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC)"
 },
 {
 "id": "pi_raleigh:11269547",

@@ -66,13 +66,15 @@ def project_row(cols, lead, t, metro, ll):
     plan filed -> plans in review, dated by the filing."""
     order = t["order"]
     d = LT.iso(lead.get("plat_recorded_on")) if order in (1, 5, 8) else ""
-    if order in (2, 3):
-        d = LT.iso(lead.get("plan_approved_on")) or (LT.iso(lead.get("signal_date")) if order == 3 else "")
+    if order == 2:   # plat in review: timed from the review date (facts.place, the plat-review path)
+        d = LT.iso(lead.get("plat_review_on")) or LT.iso(lead.get("signal_date"))
+    if order == 3:
+        d = LT.iso(lead.get("plan_approved_on")) or LT.iso(lead.get("signal_date"))
     if order == 4:
         d = LT.iso(lead.get("plan_filed_on")) or LT.iso(lead.get("first_filed")) or LT.iso(lead.get("signal_date"))
     plat = order in (1, 5, 8)
-    sub = "" if plat else ("Plans in review" if order == 4 else "Plan approved")
-    rv = LT.iso(lead.get("plat_review_on")) if order == 2 else ""
+    sub = "" if plat or order == 2 else ("Plans in review" if order == 4 else "Plan approved")
+    rv = d if order == 2 else ""
     addr = (lead.get("site_address") or "").strip()
     row = {c: "" for c in cols}
     row.update({"type": "Project (subdivided)" if plat else "Project (plan filed)", "metro": metro, "county": lead.get("county", ""),
