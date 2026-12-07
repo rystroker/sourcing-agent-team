@@ -31,6 +31,8 @@ s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
 # The page head (styles, the kit) is today's board template, not the 30 Nov file: one component set across the app
 # (scripts/ui_kit.py; Ryan, 2026-12-04). The 30 Nov board above still supplies the cards.
 HEAD = M.DRAFT[:M.DRAFT.index('<div class="top">')]
+_ci = importlib.util.spec_from_file_location("county_info", os.path.join(ROOT, "scripts", "county_info.py"))
+CI = importlib.util.module_from_spec(_ci); _ci.loader.exec_module(CI)
 SHEET_BODY = open(os.path.join(ROOT, "scripts", "callsheet_body.html"), encoding="utf-8").read()
 i = s.find("const D=") + 8
 D, _ = json.JSONDecoder().raw_decode(s[i:])
@@ -298,7 +300,8 @@ def project_fields(b, r):
     return {"hl4": M.hl4(r, x, ar, RUN_DATE, _PLAT_ON),
             "project": r["project"], "market": x["market"], "lots": _lots if _lots is not None else "", "h1": h1, "h2": h2, "ask": ask,
             "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage,
-            **M.stage_cols(r, RUN_DATE, _PLAT_ON), "ll": _ll(r)}   # Ryan, 2026-12-06: the list's stage tag and month count, the map's X
+            **M.stage_cols(r, RUN_DATE, _PLAT_ON), "ll": _ll(r),   # Ryan, 2026-12-06: the list's stage tag and month count, the map's X
+            "county_info": CI.info(r.get("county", ""))}   # Ryan, 2026-12-07: county recorder notes, grey box at the bottom
 def _ll(r):
     try:
         return [round(float(r["lat"]), 5), round(float(r["lon"]), 5)] if (r.get("lat") or "").strip() and (r.get("lon") or "").strip() else None
