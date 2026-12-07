@@ -19,6 +19,18 @@ specialists, run your scripts first (`scripts/strategist_status.py`,
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
+**Radar approvals (Ryan, 2026-12-07: "once they are approved on the radar, kick them automatically to the loan check. Those
+that don't clear the loan check, keep them on the radar tab, they don't pass to the allocation tab").** Before Builder
+Prioritization: read the private app's db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S) with `ArtifactData` `list`,
+collections `triage` and `loan_requests`, and save the triage docs to `runs/<today>/radar-triage.json`
+(`{"pulled","source","docs":[{id, decision, builder, project, at, by}]}`). Every lead with decision Approve and no result in
+`runs/*/lead-loan-checks*.csv` gets the Elementix loan check (four checks; construction loans covering 75%+ of the lots fail
+it); write `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`; result CLEAR, LOAN IN PLACE or
+UNCLEAR) and set each matching `loan_requests` doc to `status: "done"` with `result` and `done_at`. Builder Prioritization then
+runs `scripts/load_approved.py` (its agent file, step 1). After the run, `scripts/lead_triage.py` shows each approved lead's
+place on the Radar ("On Allocation" or "Stays on the Radar"). If the db cannot be read, say so in Blocked / flagged and load
+from the newest earlier `radar-triage.json`.
+
 **Worker checks (full mode since 2026-12-02; Ryan, 2026-12-01: "yes").** After the specialists, the scripts and `rough.py`
 (step 1 of the Rough block below), and before `rep_dashboard_feed.py`, the dashboard push and Ryan's note, run
 `python3 -I scripts/check_run.py --date <today>`. If The Rough still fails after its retry, skip the rep dashboard feed and push. It checks every Worker's output by code and

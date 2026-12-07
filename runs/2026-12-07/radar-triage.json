@@ -1,0 +1,158 @@
+{
+"pulled": "2026-12-07",
+"source": "private app db collection triage",
+"docs": [
+{
+"id": "pi_raleigh:504993",
+"at": "2026-12-07T11:23:27.348Z",
+"builder": "Caruso Homes",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Green Drive Development"
+},
+{
+"id": "pi:1650362",
+"at": "2026-12-07T11:23:23.975Z",
+"builder": "Four Corners of Charlotte",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Hirva Rose"
+},
+{
+"id": "pi:2712501",
+"at": "2026-12-07T11:23:19.694Z",
+"builder": "Northway Homes",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Blacksmith Simple EC plan"
+},
+{
+"id": "pi_raleigh:2502308",
+"at": "2026-12-07T11:23:24.558Z",
+"builder": "NEW HOME INC LLC",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Fish Hawk Ranch- Phase 3, Lots 81-88"
+},
+{
+"id": "pi:1676257",
+"at": "2026-12-07T11:23:25.176Z",
+"builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Ferguson Farms Farmhouse Cluster - Future Lot 9"
+},
+{
+"id": "pi_raleigh:11517480",
+"at": "2026-12-07T11:23:09.799Z",
+"builder": "TL Hardin Group",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "TL Hardin"
+},
+{
+"id": "pi:1675468",
+"at": "2026-12-07T11:23:17.576Z",
+"builder": "South Creek Construction (Bluestream Partners)",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Bailey's Forest Ph 1 Map 1"
+},
+{
+"id": "pi_raleigh:19399255",
+"at": "2026-12-07T11:23:30.977Z",
+"builder": "Family Building Company",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Subdivision - Regulated SUB26-0062"
+},
+{
+"id": "pi_raleigh:14880695",
+"at": "2026-12-07T11:23:27.924Z",
+"builder": "Robuck Homes",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Summerdale II"
+},
+{
+"id": "pi:1675738",
+"at": "2026-12-07T11:23:28.476Z",
+"builder": "Kinger Homes",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Dan Hood Subdivision"
+},
+{
+"id": "pi:1649959",
+"at": "2026-12-07T11:23:20.278Z",
+"builder": "Kinger Development Group (Kinger Homes)",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Towns at Hayden Way"
+},
+{
+"id": "pi_raleigh:508130",
+"at": "2026-12-07T11:23:14.665Z",
+"builder": "Raleigh Custom Homes Inc.",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "2101 RESERVE LN RALEIGH 27606"
+},
+{
+"id": "pi:1674727",
+"at": "2026-12-07T11:23:30.257Z",
+"builder": "Impression Homes",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "The Reserve At Smith Circle"
+},
+{
+"id": "pi_raleigh:2502283",
+"at": "2026-12-07T11:23:23.274Z",
+"builder": "Scott Lee Homes",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Big Pine 2"
+},
+{
+"id": "pi:6591897",
+"at": "2026-12-07T11:23:29.663Z",
+"builder": "Partners in Building",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Deer Run Estates"
+},
+{
+"id": "pi:10020720",
+"at": "2026-12-07T11:23:05.015Z",
+"builder": "Riverway Homes",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Estates at Knoll Street replat no 1"
+},
+{
+"id": "pi:6724566",
+"at": "2026-12-07T11:23:22.548Z",
+"builder": "Cross Custom Homes",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "FULSHEAR ROSE ESTATES"
+},
+{
+"id": "pi_raleigh:2574254",
+"at": "2026-12-07T11:23:21.879Z",
+"builder": "RiverWILD",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Country Store Meadows Subdivision"
+},
+{
+"id": "pi_raleigh:2574292",
+"at": "2026-12-07T11:23:16.144Z",
+"builder": "JSJ Builders",
+"by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+"decision": "Approve",
+"project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )"
+}
+]
+}
