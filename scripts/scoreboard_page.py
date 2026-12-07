@@ -139,7 +139,72 @@ def build(date):
                   "last_week": [d_.isoformat() for d_ in RK.week_of(today - dt.timedelta(days=7))],
                   "reps": {tag: {"this": RK.engaged_this_week(st, tag, today),
                                  "last": RK.engaged_this_week(st, tag, today - dt.timedelta(days=7))} for tag, _n, _s in REPS}}
+    out["attention"] = attention(out, sb, date)
     return out
+
+
+def attention(out, sb, date):
+    """Needs attention as typed items, not sentences (Ryan, 2026-12-07: "everything In the Needs Attention ... should be
+    visually determined Intuitively"). Each item: kind, owner, title, count, data, action, source. Chips and visuals come
+    from kind; an item with nothing in it is left out. Every number is from HubSpot (ground rule 7)."""
+    items, notes = [], (sb.get("notes") or {}).get("blocked", "") or ""
+    late = {t: out["reps"][t]["rough"]["late"] for t, _n, _s in REPS}
+    n = sum(len(v) for v in late.values())
+    if n:
+        items.append({"kind": "late_loop", "owner": "Reps", "title": "Late loop steps", "count": n,
+                      "data": {t: late[t] for t, _n, _s in REPS},
+                      "action": "Log the overdue Day 1 calls today; the builder's call sheet shows the step.",
+                      "source": "HubSpot calls and emails since each builder entered the Rough"})
+    mtd = {t: (out["reps"][t]["periods"].get("month_to_date") or {}) for t, _n, _s in REPS}
+    if any(m.get("emails_sent") is not None for m in mtd.values()):
+        items.append({"kind": "logging_gap", "owner": "Reps", "title": "Calls vs emails this month",
+                      "count": sum((m.get("calls_outbound") or 0) for m in mtd.values()),
+                      "data": {t: {"calls": mtd[t].get("calls_outbound"), "emails": mtd[t].get("emails_sent"),
+                                   "rough": out["reps"][t]["rough"]["slots"]} for t, _n, _s in REPS},
+                      "action": "Log every call in HubSpot; the Loop needs at least 3 logged calls per builder.",
+                      "source": "HubSpot logged calls and emails, month to date"})
+    holds = [d for d in (out["headline"].get("deals_this_month") or []) if (d.get("stage") or "").upper() == "HOLD"]
+    if holds:
+        tip = {d["deal"]: next((f for f in out["flags"] if f.startswith(d["deal"])), "") for d in holds}
+        items.append({"kind": "hold_no_reason", "owner": "Ryan", "title": "Deals on HOLD with no reason", "count": len(holds),
+                      "data": [{"deal": d["deal"], "owner": SHOW.get(d.get("owner", ""), d.get("owner", "")), "entered": d.get("entered", ""),
+                                "note": tip.get(d["deal"], "")} for d in holds],
+                      "action": "Ask the owner for the HOLD reason; Ron records it (a deal cannot go to HOLD without one).",
+                      "source": "HubSpot Builder Deal Pipeline, stage history"})
+    cc = sb.get("cross_checks") or {}
+    prev = jl(os.path.join(ROOT, "runs", sb.get("previous_run") or "", "scoreboard-data.json")) if sb.get("previous_run") else None
+    pc = (prev or {}).get("cross_checks") or {}
+    rows = [("Engaged, no outreach-attempted date", "engaged_no_outreach_date"), ("Engaged, no engaged date", "engaged_no_engaged_date"),
+            ("Engaged, nothing logged", "engaged_nothing_logged"), ("Outreach date set, nothing logged", "outreach_date_set_nothing_logged"),
+            ("Companies with an outreach date", "outreach_date_set_total")]
+    tab = []
+    for label, k in rows:
+        now = {t: (cc.get(t) or {}).get(k) for t, _n, _s in REPS}
+        was = {t: (pc.get(t) or {}).get(k) for t, _n, _s in REPS}
+        if all(v is None for v in now.values()):
+            continue
+        moved = any(was[t] is not None and now[t] is not None and was[t] != now[t] for t in now)
+        if any(now.values()) or moved:
+            tab.append({"label": label, "now": now, "was": was, "neutral": k == "outreach_date_set_total"})
+    last = {t: (cc.get(t) or {}).get("latest_outreach_attempted_date") for t, _n, _s in REPS}
+    if tab:
+        items.append({"kind": "data_check", "owner": "Ron", "title": "HubSpot fields to check", "count": len(tab),
+                      "data": {"rows": tab, "since": sb.get("previous_run") or "", "latest_outreach": last},
+                      "action": "Ron: fill the missing Engaged dates; find what changed the outreach-date counts since " + UI.date(sb.get("previous_run") or date) + ".",
+                      "source": "HubSpot company properties"})
+    nt = []
+    if re.search(r"callback", notes, re.I) or any("callback" in g.lower() for g in out["gaps"]):
+        nt.append({"what": "Callbacks", "why": "HubSpot has no callback date field"})
+    if re.search(r"texts are not logged", notes, re.I):
+        nt.append({"what": "Texts", "why": "not logged anywhere"})
+    if nt:
+        items.append({"kind": "not_tracked", "owner": "Ron", "title": "Not tracked yet", "count": len(nt), "data": nt,
+                      "action": "Ron: add the callback date field (on his HubSpot list).", "source": "HubSpot properties"})
+    m = re.search(r"Decision for Ryan:\s*([^.]*)", notes)
+    if m and m.group(1).strip().lower() not in ("", "none"):
+        items.append({"kind": "decision", "owner": "Ryan", "title": "Decision for you", "count": 1, "data": m.group(1).strip(),
+                      "action": "Decide in the Strategist dashboard.", "source": "Strategist note"})
+    return items
 
 
 PAGE = UI.head("Scoreboard") + UI.style() + r"""<style>
@@ -175,6 +240,26 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 .empty{color:var(--k-text-2);font-style:italic}
 .up{color:var(--k-ok)}.dn{color:var(--k-bad)}
 #s-att .k-list li{font-size:13.5px}
+.at-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 4px}
+.at-tile{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:var(--k-r-md);border:1px solid var(--k-border);border-left:4px solid var(--k-border-2);text-decoration:none;color:var(--k-text)}
+.at-tile span{font-size:12px;color:var(--k-text-2)}.at-tile b{font:600 18px var(--k-f-num)}
+.at-tile.t-bad{border-left-color:#D92D20}.at-tile.t-warn{border-left-color:#F0B429}.at-tile.t-neutral{border-left-color:var(--k-border-2)}
+.at-blk{border-top:1px solid var(--k-border);padding:12px 0 10px}
+.at-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.at-h b{font-size:14px}.at-own{margin-left:auto;font-size:12px;color:var(--k-text-2);font-weight:600}
+.at-row{display:flex;align-items:center;gap:12px;padding:4px 0;font-size:13.5px;flex-wrap:wrap}
+.at-rep{display:inline-flex;align-items:center;gap:6px;min-width:84px}.at-rep b{font:600 16px var(--k-f-num)}
+.at-dots{display:flex;flex-wrap:wrap;gap:6px}
+.at-dot{display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 6px;border-radius:999px;background:var(--k-surface-2);font-size:12.5px}
+.at-dot i{width:10px;height:10px;border-radius:50%;background:#F0B429;flex:none}.at-dot.d4 i,.at-dot.d5 i{background:#D92D20}
+.at-dot em{font-style:normal;color:var(--k-text-2);font-variant-numeric:tabular-nums}
+.at-key{display:flex;gap:12px;margin-top:4px}.at-key .at-dot{background:none;padding:0;font-size:11.5px;color:var(--k-text-2)}
+.at-bars{display:flex;flex-direction:column;gap:4px;flex:1 1 260px;max-width:520px}
+.at-bar{position:relative;height:20px;background:var(--k-surface-2);border-radius:4px}
+.at-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;min-width:3px}.at-bar i.c{background:#0073E6}.at-bar i.m{background:var(--k-border-2)}
+.at-bar b{position:relative;padding-left:8px;font-size:12px;line-height:20px;font-weight:600}
+.at-need{font-size:12px;color:var(--k-text-2)}
+.at-t{font-size:13px}.at-neu .at-up,.at-neu .at-dn{color:var(--k-text-2)}.at-t td,.at-t th{padding:5px 8px}.at-up{color:#D92D20;font-weight:600}.at-dn{color:var(--k-ok);font-weight:600}
+.at-do{font-size:13px;margin-top:6px}.at-src{display:block;font-size:11.5px;color:var(--k-text-3)}
 #s-att details{margin-top:6px;font-size:13px}#s-att summary{cursor:pointer;color:var(--k-action);font-weight:600}
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
@@ -213,11 +298,30 @@ document.getElementById("sub").textContent=(g&&!isNaN(g)?"HubSpot as of "+Kit.st
 seg("repsw",[["team","Team"],["ben","Ben"],["mike","Mike"]],rep,k=>{rep=k;save();draw()});
 seg("persw",Object.entries(PER),per,k=>{per=k;save();draw()})}
 function save(){try{localStorage.setItem("sb-rep",rep);localStorage.setItem("sb-per",per)}catch(_){}}
-function flag(){const el=document.getElementById("s-att");if(!D.blocked&&!D.flags.length){el.hidden=true;return}el.hidden=false;
-const sent=String(D.blocked||"").split(/(?<=\.)\s+(?=[A-Z0-9])/).map(x=>x.trim()).filter(Boolean).flatMap(t=>/^Gaps:\s*\(1\)/.test(t)?t.replace(/^Gaps:\s*/,"").split(/;?\s*\(\d\)\s*/).map(x=>x.trim().replace(/[;.]$/,"")).filter(Boolean).map(x=>"Data gap: "+x.charAt(0).toLowerCase()+x.slice(1)+"."):[t]);
-const tone=t=>/not tracked/i.test(t)?"neutral":/gap/i.test(t)?"warn":/late|0 calls|not logged/i.test(t)?"bad":"warn";
-const lab=t=>/late/i.test(t)?"Late":/not tracked/i.test(t)?"Not tracked":/gap/i.test(t)?"Data gap":"Check";
-el.innerHTML=`<h2>Needs attention</h2><p class="k-cn">What to act on today, most urgent first.</p><ul class="k-list">${sent.map(t=>`<li>${Kit.chip(lab(t),tone(t))}<span>${e(t.replace(/^Data gap: (.)/,(m,c)=>c.toUpperCase()))}</span></li>`).join("")}</ul>${D.flags.length?`<details><summary>${D.flags.length} detail${D.flags.length===1?"":"s"}</summary><ul class="k-list" style="margin-top:6px">${D.flags.map(f=>`<li>${Kit.chip(/^Loop late/.test(f)?"Late":"Note",/^Loop late/.test(f)?"bad":"neutral")}<span>${e(f.replace(/^Loop late \(2\+ business days\): /,""))}</span></li>`).join("")}</ul></details>`:""}`}
+/* Ryan, 2026-12-07: "everything In the Needs Attention ... should be visually determined Intuitively": typed items from
+   scoreboard_page.attention(), one visual per kind, a tile row on top, a "Do:" line and an owner chip on every block */
+const AK={late_loop:["Late","bad"],logging_gap:["Logging","warn"],hold_no_reason:["HOLD","bad"],data_check:["Check","warn"],not_tracked:["Not tracked","neutral"],decision:["Decide","bad"]};
+const RN={ben:"Ben",mike:"Mike"};
+function reps(){return rep==="team"?["ben","mike"]:[rep]}
+function attLate(a){const mx=Math.max(1,...reps().flatMap(t=>(a.data[t]||[]).map(x=>x.days)));
+return reps().map(t=>{const L=a.data[t]||[];return `<div class="at-row"><span class="at-rep">${Kit.rep(RN[t])}<b>${L.length}</b></span><span class="at-dots">${L.length?L.map(x=>`<span class="at-dot d${Math.min(x.days,5)}" title="${e(x.builder)} · ${e(x.next)} · ${x.days} business days late"><i></i>${e(x.builder)} <em>${x.days}d</em></span>`).join(""):'<span class="empty">none late</span>'}</span></div>`}).join("")+
+`<div class="at-key"><span class="at-dot d2"><i></i>2–3 business days</span><span class="at-dot d4"><i></i>4+ business days</span></div>`}
+function attLog(a){const mx=Math.max(1,...reps().map(t=>Math.max(a.data[t].calls||0,a.data[t].emails||0)));
+return reps().map(t=>{const d=a.data[t],c=d.calls||0,m=d.emails||0,need=3*(d.rough||0);
+return `<div class="at-row"><span class="at-rep">${Kit.rep(RN[t])}</span><span class="at-bars"><span class="at-bar"><i class="c" style="width:${100*c/mx}%"></i><b>${c} call${c===1?"":"s"}</b></span><span class="at-bar"><i class="m" style="width:${100*m/mx}%"></i><b>${m} emails</b></span></span><span class="at-need">${need?`Loop: ${need}+ calls for ${d.rough} builders`:""}</span></div>`}).join("")}
+function attHold(a){return a.data.filter(d=>rep==="team"||d.owner.startsWith(RN[rep])).map(d=>`<div class="at-row" title="${e(d.note)}"><span class="at-rep">${Kit.chip("HOLD","bad")}</span><span><b>${e(d.deal)}</b> · ${e(d.owner)} · on HOLD since ${e(Kit.date(d.entered))} · <span class="empty">no reason on record</span></span></div>`).join("")}
+function attCheck(a){const R=reps(),ar=(n,w)=>w==null||n==null||n===w?"":n<w?`<span class="at-dn">▼ ${w-n}</span>`:`<span class="at-up">▲ ${n-w}</span>`;
+return `<table class="k-table at-t"><thead><tr><th>Field</th>${R.map(t=>`<th class="n">${RN[t]}</th>`).join("")}<th>Since ${e(Kit.date(a.data.since))}</th></tr></thead><tbody>${a.data.rows.map(r=>`<tr class="${r.neutral?"at-neu":""}"><td>${e(r.label)}</td>${R.map(t=>`<td class="n"><b>${r.now[t]==null?"–":r.now[t]}</b></td>`).join("")}<td>${R.map(t=>{const x=ar(r.now[t],r.was[t]);return x?`${RN[t]} ${x}`:""}).filter(Boolean).join(" · ")||'<span class="empty">no change</span>'}</td></tr>`).join("")}
+<tr><td>Latest outreach-attempted date</td>${R.map(t=>`<td class="n">${a.data.latest_outreach[t]?e(Kit.date(a.data.latest_outreach[t])):"–"}</td>`).join("")}<td><span class="empty">no longer being filled</span></td></tr></tbody></table>`}
+function attNT(a){return `<div class="at-row">${a.data.map(x=>`<span title="${e(x.why)}">${Kit.chip(x.what,"neutral")}</span>`).join(" ")}<span class="empty">${a.data.map(x=>x.what+": "+x.why).join(" · ")}</span></div>`}
+const AV={late_loop:attLate,logging_gap:attLog,hold_no_reason:attHold,data_check:attCheck,not_tracked:attNT,decision:a=>`<div class="at-row">${e(a.data)}</div>`};
+function tileTxt(a){if(a.kind==="logging_gap"){const R=reps();return `${R.reduce((s,t)=>s+(a.data[t].calls||0),0)} calls · ${R.reduce((s,t)=>s+(a.data[t].emails||0),0)} emails`}
+if(a.kind==="late_loop")return `${reps().reduce((s,t)=>s+(a.data[t]||[]).length,0)} builders`;return String(a.count)}
+function flag(){const el=document.getElementById("s-att"),A=(D.attention||[]).filter(a=>a.kind!=="late_loop"||reps().some(t=>(a.data[t]||[]).length));
+if(!A.length){el.hidden=true;return}el.hidden=false;
+el.innerHTML=`<h2>Needs attention</h2><p class="k-cn">Most urgent first. Each block says what to do and who does it.</p>
+<div class="at-tiles">${A.map(a=>`<a class="at-tile t-${AK[a.kind][1]}" href="#at-${a.kind}"><span>${e(a.title)}</span><b>${e(tileTxt(a))}</b></a>`).join("")}</div>
+${A.map(a=>`<div class="at-blk" id="at-${a.kind}"><div class="at-h">${Kit.chip(AK[a.kind][0],AK[a.kind][1])}<b>${e(a.title)}</b><span class="at-own">Owner: ${e(a.owner)}</span></div>${AV[a.kind](a)}<div class="at-do"><b>Do:</b> ${e(a.action)} <span class="at-src">Source: ${e(a.source)}</span></div></div>`).join("")}`}
 function outcomes(){const H=D.headline,T=D.targets||{},tgt=T.project_submissions_month_per_rep;
 const subs=sum("submissions"),crRep=sum("capital_review");const tgtN=tgt?tgt*shown().length:null;
 const cm=H.capital_review_this_month,lm=H.capital_review_last_month,dm=H.deals_loi_this_month,dl=H.deals_loi_last_month;
@@ -275,7 +379,7 @@ document.getElementById("s-split").innerHTML=`<h2>Split test: Loop vs Control</h
 <div class="k-tw"><table class="k-table"><thead><tr><th>Arm</th>${K.map(([,l])=>`<th class="n">${l}</th>`).join("")}</tr></thead><tbody>${["loop","control"].map(a=>`<tr><td>${a==="loop"?"Loop":"Control"}</td>${K.map(([k])=>`<td class="n">${v((A[a]||{})[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
 ${S.comparison==null?`<div class="banner">${e(S.comparison_note||"Too early to compare.")} Counts only; nothing is concluded yet.</div>`:""}`}
 function sources(){const Q=D.query_refs||{};
-document.getElementById("s-src").innerHTML=`<details class="src"><summary>Data gaps and sources</summary><ul>${(D.gaps||[]).map(g=>`<li>${e(g)}</li>`).join("")}</ul><p>${e(D.check)}</p><ul>${Object.entries(Q).map(([k,q])=>`<li>${e(k.replace(/_/g," "))}: HubSpot queries ${e([].concat(q).join(", "))}</li>`).join("")}</ul><p>Full detail: runs/${e(D.date)}/scoreboard.md</p></details>`}
+document.getElementById("s-src").innerHTML=`<details class="src"><summary>Data gaps and sources</summary><ul>${(D.gaps||[]).concat((D.flags||[]).filter(f=>!/^Loop late/.test(f))).map(g=>`<li>${e(g)}</li>`).join("")}</ul><p>${e(D.check)}</p><ul>${Object.entries(Q).map(([k,q])=>`<li>${e(k.replace(/_/g," "))}: HubSpot queries ${e([].concat(q).join(", "))}</li>`).join("")}</ul><p>Full detail: runs/${e(D.date)}/scoreboard.md</p></details>`}
 function kpi(){const K=D.kpi;const el=document.getElementById("s-kpi");if(!K){el.innerHTML="";return}
 const n=r=>K.reps[r]?K.reps[r].this.length:0,l=r=>K.reps[r]?K.reps[r].last.length:0;
 const tot=shown().reduce((a,r)=>a+n(r),0),ltot=shown().reduce((a,r)=>a+l(r),0);

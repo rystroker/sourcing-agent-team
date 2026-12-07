@@ -103,6 +103,23 @@ def check_scoreboard(run, root):
         bad.append(f"headline shows last month {m.group(1)}, the data file says {h.get('capital_review_last_month')}")
     if d.get("run_date") and d["run_date"] != os.path.basename(os.path.normpath(run)) and not run.startswith(tempfile.gettempdir()):
         bad.append(f"data file is for {d['run_date']}, not this run")
+    # Needs attention is typed items (Ryan, 2026-12-07: "visually determined Intuitively"): each has a known kind, an owner,
+    # an action and a source, so no block shows without who acts and where the number came from
+    sp = os.path.join(run, "launch", "scoreboard.html")
+    if os.path.exists(sp):
+        m = re.search(r"const D=(\{.*?\});\n", open(sp, encoding="utf-8").read(), flags=re.S)
+        try:
+            att = json.loads(m.group(1)).get("attention") if m else None
+        except ValueError:
+            att = None
+        if att is None:
+            bad.append("scoreboard page has no Needs attention items (D.attention)")
+        else:
+            kinds = {"late_loop", "logging_gap", "hold_no_reason", "data_check", "not_tracked", "decision"}
+            for it in att:
+                miss = [k for k in ("owner", "action", "source") if not str(it.get(k) or "").strip()]
+                if it.get("kind") not in kinds or miss:
+                    bad.append(f"Needs attention item '{it.get('title', '?')}': kind {it.get('kind')!r}, missing {miss}")
     return bad
 
 

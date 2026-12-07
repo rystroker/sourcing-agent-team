@@ -139,6 +139,13 @@ Engaged builders with no Engaged date), then anything in HubSpot's data model th
 in `CLAUDE.md` impossible to measure as written. At most one decision for Ryan. Put wording changes
 for `CLAUDE.md` or `reference/hubspot.md` in `NOTES-for-build.md` (they are not your files).
 
+**The app's "Needs attention" is built from your data fields, not this paragraph** (Ryan, 2026-12-07: "everything In
+the Needs Attention ... should be visually determined Intuitively"; `scripts/scoreboard_page.py` `attention()`): late loop
+steps from the Rough state, calls vs emails from `reps.<rep>.periods.month_to_date`, HOLD deals from
+`headline.deals_this_month`, field checks from `cross_checks` (compared with `previous_run`), and "not tracked" from
+`gaps`. So keep those fields complete and correctly named. End the paragraph with "Decision for Ryan: <one line or none>";
+the page shows it as a block only when it is not "none".
+
 ## Check before output (write what you found into `notes.check`)
 
 - Every number ties to a query ID listed under "Queries" and in `reference/scoreboard-queries.md`,
