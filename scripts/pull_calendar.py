@@ -98,6 +98,10 @@ def main():
     mp = os.path.join(run, "master-ranking.csv")
     if os.path.exists(mp):
         ours |= {str(r.get("hubspot_company_id") or "") for r in csv.DictReader(open(mp, newline="", encoding="utf-8"))} - {""}
+    # our board's name for a HubSpot company ("Axhoj Enterprises" is Designer Construction on the board)
+    rev = {}
+    if os.path.exists(bp):
+        rev = {str(v.get("hubspot_company_id")): k for k, v in json.load(open(bp, encoding="utf-8")).items() if isinstance(v, dict) and v.get("hubspot_company_id")}
     my = os.path.join(run, "raw", "my-projects", "companies.csv")
     deal_co = {}
     dp = os.path.join(run, "raw", "my-projects", "deals.csv")
@@ -117,7 +121,7 @@ def main():
                 for x in wins.get(kind, []):
                     if x.get("owner") == oid and x.get("day") == k:
                         tracked = x["id"] in ours if kind == "engaged" else True
-                        w.append({"kind": kind, "name": x["name"], "tracked": tracked})
+                        w.append({"kind": kind, "name": rev.get(x["id"]) or x["name"], "hubspot_name": x["name"], "tracked": tracked})
             rows[k] = {"calls": src[tag]["calls"].get(k, 0), "emails": src[tag]["emails"].get(k, 0),
                        "replies": src[tag]["replies"].get(k, 0), "meetings": src[tag]["meetings"].get(k, 0), "wins": w}
         out["reps"][tag] = rows

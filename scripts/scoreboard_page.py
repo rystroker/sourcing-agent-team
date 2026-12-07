@@ -242,18 +242,23 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 .up{color:var(--k-ok)}.dn{color:var(--k-bad)}
 #s-att .k-list li{font-size:13.5px}
 .cl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}.cl-head h2{margin:0}
-.cl-key{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--k-text-2)}.cl-key .cl-star{position:static;margin-left:10px}
+.cl-key{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--k-text-2)}.cl-key .cl-stars{margin-left:12px;font-size:13px}
 .cl-sw{display:inline-block;width:34px;height:10px;border-radius:3px;background:linear-gradient(90deg,#E8F2FD,#0073E6)}
-.cl-wrap{overflow-x:auto;margin-top:8px}.cl{border-collapse:separate;border-spacing:4px;width:100%;min-width:900px;table-layout:fixed}
-.cl th{font:600 11.5px var(--k-f-body);color:var(--k-text-2);text-align:center;padding:0 2px}.cl .cl-r{width:70px;text-align:left}
-.cl .cl-gap{border-left:14px solid transparent;background-clip:padding-box}
-.cl-c{position:relative;height:46px;text-align:center;border-radius:6px;font:600 17px var(--k-f-num);font-variant-numeric:tabular-nums}
-.cl-c.s0{background:#FFFFFF;border:1px dashed var(--k-border-2);color:var(--k-text-3)}
+.cl-wrap{overflow-x:auto;margin-top:8px}.cl{border-collapse:separate;border-spacing:4px 3px;width:100%;min-width:960px;table-layout:fixed}
+.cl th{font:600 11.5px var(--k-f-body);color:var(--k-text-2);text-align:center;padding:0 2px}.cl .cl-r{width:66px;text-align:left}
+.cl .cl-l{width:108px;text-align:right;font:500 11.5px var(--k-f-body);color:var(--k-text-2);padding-right:6px}
+.cl .cl-gap{border-left:12px solid var(--panel,#fff)}
+.cl-c{height:40px;text-align:center;border-radius:6px;font:600 16px var(--k-f-num);font-variant-numeric:tabular-nums}
+.cl-c.s0{background:#FFFFFF;box-shadow:inset 0 0 0 1px var(--k-border-2);color:var(--k-text-3)}
 .cl-c.s1{background:#E8F2FD;color:#0B3A6E}.cl-c.s2{background:#B9D9F7;color:#0B3A6E}.cl-c.s3{background:#5FA8EE;color:#FFFFFF}.cl-c.s4{background:#0073E6;color:#FFFFFF}
 .cl-c.cl-h{background:var(--k-surface-2);color:var(--k-text-3);font:500 12px var(--k-f-body)}
-.cl-star{position:absolute;top:3px;right:6px;font-style:normal;font-size:12px;color:#0073E6}.cl-c.s3 .cl-star,.cl-c.s4 .cl-star{color:#FFFFFF}
-.cl .cl-tot{width:190px;text-align:left;font-size:12.5px;color:var(--k-text-2);padding-left:10px}.cl td.cl-tot b{font:600 15px var(--k-f-num);color:var(--k-text)}
-.cl-wins{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0;line-height:1.6}.cl-wins b{color:var(--k-text)}
+.cl-e0{height:30px;border-radius:6px;background:var(--k-surface-2)}
+.cl-e1{height:30px;border-radius:6px;background:#E3F6EC;box-shadow:inset 0 0 0 1.5px #12B76A;text-align:center}
+.cl-stars{color:#079455;font-size:16px;letter-spacing:2px;font-weight:700}
+.cl-rg td,.cl-rg th{padding-bottom:10px}
+.cl .cl-tot{width:170px;text-align:left;font-size:12.5px;color:var(--k-text-2);padding-left:10px}.cl td.cl-tot b{font:600 15px var(--k-f-num);color:var(--k-text)}.cl td.cl-tot b.cl-g{color:#079455}
+.cl-none{color:var(--k-text-3)}
+.cl-wins{font-size:12.5px;color:var(--k-text-2);margin:6px 0 0;line-height:1.6}.cl-wins b{color:#079455}
 .cl-src{font-size:11.5px;color:var(--k-text-3);margin:4px 0 0}
 .at-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 4px}
 .at-tile{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:var(--k-r-md);border:1px solid var(--k-border);border-left:4px solid var(--k-border-2);text-decoration:none;color:var(--k-text)}
@@ -407,24 +412,28 @@ ${names.length?`<p style="margin:12px 0 0;font-size:13.5px">${names.join(" · ")
 /* Ryan, 2026-12-07: "a rolling weekly calendar that shows Mike and Ben's accomplishments or efforts over the course of the
    prior weeks (2 weeks max)": rows = reps, columns = the last 10 business days in two weeks, effort on top, wins below */
 function cal(){const el=document.getElementById("s-cal"),C=D.calendar;if(!C){el.hidden=true;return}el.hidden=false;
-/* Ryan, 2026-12-07: "too many colors and objects" -> one number (touches, Ryan's "B"), one blue in 4 steps, one star for a
-   win on a builder on our list; details on hover; win names in one line under the grid (UX Lead + GTM Strategist input) */
-const R=(rep==="team"?["ben","mike"]:[rep]),NM={ben:"Ben",mike:"Mike"},days=C.days,wk=[days.slice(0,5),days.slice(5)];
-const tch=v=>(v.calls||0)+(v.emails||0),our=v=>v.wins.filter(w=>w.tracked),mx=Math.max(1,...R.flatMap(t=>days.map(d=>tch(C.reps[t][d]))));
+/* Ryan, 2026-12-07: "visually show effort and then engagement. Two separate measurements, per rep. And when there is a NEW
+   ENGAGEMENT, that is what we want to highlight ... he should get stars for those". Per rep two rows: Effort (touches, one
+   blue in 4 steps) and New engagements (one green star per builder on our list entering Engaged; empty otherwise). */
+const R=(rep==="team"?["ben","mike"]:[rep]),NM={ben:"Ben",mike:"Mike"},days=C.days;
+const tch=v=>(v.calls||0)+(v.emails||0),eng=v=>v.wins.filter(w=>w.tracked&&w.kind==="engaged"),mx=Math.max(1,...R.flatMap(t=>days.map(d=>tch(C.reps[t][d]))));
 const dl=d=>{const x=new Date(d+"T12:00:00");return x.toLocaleDateString("en-US",{weekday:"short"})+" "+(x.getMonth()+1)+"/"+x.getDate()};
-const KIND={engaged:"engaged",submitted:"Project submission",capital_review:"Capital Review"};
-const step=n=>n<=0?0:Math.min(4,Math.ceil(4*n/mx));
-const cell=(t,d)=>{const v=C.reps[t][d],h=C.holidays[d];if(h)return `<td class="cl-c cl-h" title="${e(h)}">Holiday</td>`;
-const n=tch(v),W=our(v),tip=`${dl(d)} · ${NM[t]}: ${v.calls} call${v.calls===1?"":"s"}, ${v.emails} email${v.emails===1?"":"s"}, ${v.replies} repl${v.replies===1?"y":"ies"}, ${v.meetings} meeting${v.meetings===1?"":"s"}`+(W.length?" · Wins: "+W.map(w=>w.name+" ("+KIND[w.kind]+")").join(", "):"");
-return `<td class="cl-c s${step(n)}${n?"":" cl-z"}" title="${e(tip)}"><b>${n}</b>${W.length?`<i class="cl-star" aria-label="win">★</i>`:""}</td>`};
-const sum=(t,k)=>days.reduce((a,d)=>a+(C.reps[t][d][k]||0),0),wins=t=>days.reduce((a,d)=>a+our(C.reps[t][d]).length,0);
-const line=R.flatMap(t=>days.flatMap(d=>{const W=our(C.reps[t][d]);if(!W.length)return [];const g={};W.forEach(w=>{(g[w.name]=g[w.name]||[]).push(KIND[w.kind])});
-return [`<span><b>${NM[t]}, ${dl(d)}:</b> ${Object.entries(g).map(([n,k])=>e(n)+" ("+k.join(", ")+")").join(", ")}</span>`]}));
-el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i class="cl-sw"></i>darker = more touches (calls + emails)<i class="cl-star">★</i>= win on a builder on our list</span></div>
-<div class="cl-wrap"><table class="cl"><thead><tr><th></th>${wk.map((w,i)=>w.map((d,j)=>`<th${i===1&&j===0?' class="cl-gap"':""}>${dl(d)}</th>`).join("")).join("")}<th class="cl-tot">2 weeks</th></tr></thead>
-<tbody>${R.map(t=>`<tr><th class="cl-r">${Kit.rep(NM[t])}</th>${wk.map((w,i)=>w.map((d,j)=>cell(t,d).replace('<td class="','<td class="'+(i===1&&j===0?"cl-gap ":""))).join("")).join("")}<td class="cl-tot"><b>${sum(t,"calls")+sum(t,"emails")}</b> touches · ☎ ${sum(t,"calls")} · ★ ${wins(t)}</td></tr>`).join("")}</tbody></table></div>
-${line.length?`<p class="cl-wins"><b>Wins</b> ${line.join(" · ")}</p>`:'<p class="cl-wins">No wins on builders on our list in these two weeks.</p>'}
-<p class="cl-src">HubSpot: effort from the morning Scoreboard pull; wins pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}. Hover a day for calls, emails, replies and meetings.</p>`}
+const step=n=>n<=0?0:Math.min(4,Math.ceil(4*n/mx)),gap=d=>d===days[5]?" cl-gap":"";
+const effort=(t,d)=>{const v=C.reps[t][d],h=C.holidays[d];if(h)return `<td class="cl-c cl-h${gap(d)}" title="${e(h)}">Holiday</td>`;const n=tch(v);
+return `<td class="cl-c s${step(n)}${gap(d)}" title="${e(`${dl(d)} · ${NM[t]}: ${v.calls} call${v.calls===1?"":"s"}, ${v.emails} email${v.emails===1?"":"s"}, ${v.replies} repl${v.replies===1?"y":"ies"}, ${v.meetings} meeting${v.meetings===1?"":"s"}`)}"><b>${n}</b></td>`};
+const engaged=(t,d)=>{const v=C.reps[t][d],E=eng(v);if(C.holidays[d])return `<td class="cl-e0 cl-hx${gap(d)}"></td>`;
+return E.length?`<td class="cl-e1${gap(d)}" title="${e(dl(d)+" · New engagement: "+E.map(w=>w.name).join(", "))}"><span class="cl-stars">${E.length<=3?"★".repeat(E.length):"★ ×"+E.length}</span></td>`:`<td class="cl-e0${gap(d)}"></td>`};
+const sum=(t,k)=>days.reduce((a,d)=>a+(C.reps[t][d][k]||0),0),ne=t=>days.reduce((a,d)=>a+eng(C.reps[t][d]).length,0);
+const lastWk=t=>days.slice(5).reduce((a,d)=>a+eng(C.reps[t][d]).length,0);
+const names=R.flatMap(t=>days.flatMap(d=>eng(C.reps[t][d]).map(w=>`<span><b>★ ${e(w.name)}</b> · ${NM[t]}, ${dl(d)}</span>`)));
+const deals=R.flatMap(t=>days.flatMap(d=>{const g={};C.reps[t][d].wins.filter(w=>w.kind!=="engaged").forEach(w=>{(g[w.name]=g[w.name]||[]).push(w.kind==="submitted"?"Project submission":"Capital Review")});return Object.entries(g).map(([n,k])=>`${e(n)} (${k.join(" and ")}, ${NM[t]}, ${dl(d)})`)}));
+el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i class="cl-sw"></i>Effort: darker = more touches (calls + emails)<span class="cl-stars">★</span>= a new engagement (a builder on our list reached Engaged)</span></div>
+<div class="cl-wrap"><table class="cl"><thead><tr><th></th><th></th>${days.map(d=>`<th class="${gap(d).trim()}">${dl(d)}</th>`).join("")}<th class="cl-tot">2 weeks</th></tr></thead>
+<tbody>${R.map(t=>`<tr class="cl-rf"><th class="cl-r" rowspan="2">${Kit.rep(NM[t])}</th><th class="cl-l">Effort</th>${days.map(d=>effort(t,d)).join("")}<td class="cl-tot"><b>${sum(t,"calls")+sum(t,"emails")}</b> touches · ☎ ${sum(t,"calls")}</td></tr>
+<tr class="cl-rg"><th class="cl-l">New engagements</th>${days.map(d=>engaged(t,d)).join("")}<td class="cl-tot">${ne(t)?`<b class="cl-g">★ ${ne(t)}</b> new · ${lastWk(t)} last week`:'<span class="cl-none">none yet</span>'}</td></tr>`).join("")}</tbody></table></div>
+${names.length?`<p class="cl-wins">${names.join(" · ")}</p>`:'<p class="cl-wins">No new engagements on builders on our list in these two weeks.</p>'}
+${deals.length?`<p class="cl-wins">Also: ${deals.join(" · ")}</p>`:""}
+<p class="cl-src">HubSpot: effort from the morning Scoreboard pull; engagements = companies on our builder list entering Engaged (pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}). Hover a day for details.</p>`}
 function draw(){head();cal();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
