@@ -50,9 +50,15 @@ def hubspot(date, run, now):
     R = RULES["hubspot"]
     bh, sb, er = jl(os.path.join(run, "launch", "board-hubspot.json")), jl(os.path.join(run, "scoreboard-data.json")), \
         jl(os.path.join(run, "engagement-rate.json"))
+    mp = jl(os.path.join(run, "raw", "my-projects", "pulled.json"))
+    hp = jl(os.path.join(run, "raw", "history", "plan.json"))
     parts = [("Allocation and Call Sheets", bh and bh.get("_date") == date and ts(bh.get("_pulled_at"))),
              ("Scoreboard", sb and sb.get("run_date") == date and ts(sb.get("generated_at")))]
-    missing = [n for n, t in parts if not t]
+    # Ryan, 2026-12-07 ("why is the 'DATA OK' If I'm also seeing this"): every section that shows HubSpot data has a pull
+    # the meter watches; one missing today turns the meter red and names the section
+    extra = [("My Projects", mp and mp.get("date") == date and ts(mp.get("pulled_at"))),
+             ("Call Sheets history", bool(hp) and "read" in hp and not hp.get("not_read"))]
+    missing = [n for n, t in parts + extra if not t]
     # the board pull is judged by age (it is refreshed before every update); the Scoreboard is a once-a-day report,
     # judged by whether it was pulled today
     oldest = parts[0][1] or None
@@ -60,6 +66,7 @@ def hubspot(date, run, now):
     status = "fail" if missing or age_h is None or age_h > R["warn_hours"] else "warn" if age_h > R["ok_hours"] else "ok"
     detail = [f"{n}: pulled {t.astimezone(dt.timezone(dt.timedelta(hours=-5))).strftime('%-I:%M %p ET')}" if t else f"{n}: not pulled today"
               for n, t in parts]
+    detail += [f"{n}: {'pulled today' if t else 'not pulled today'}" for n, t in extra]
     detail.append("Engagement rate: pulled today" if er and er.get("date") == date else "Engagement rate: not pulled today (the Scoreboard shows the last good day)")
     detail.append("Call Sheets also check HubSpot live every 2 minutes while open.")
     return {"status": status, "at": oldest.strftime("%Y-%m-%dT%H:%M:%SZ") if oldest else None,

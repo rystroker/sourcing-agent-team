@@ -350,6 +350,9 @@ def check_hubspot_fresh(run, root):
         bad.append("board HubSpot pull not run today (launch/board-hubspot.json missing; scripts/pull_board_hubspot.py)")
     elif json.load(open(bp, encoding="utf-8")).get("_date") != day:
         bad.append("launch/board-hubspot.json is not from today's pull")
+    mp = os.path.join(run, "raw", "my-projects", "pulled.json")   # Ryan, 2026-12-07: My Projects has its own pull
+    if not os.path.exists(mp) or json.load(open(mp, encoding="utf-8")).get("date") != day:
+        bad.append("My Projects pull not run today (raw/my-projects/pulled.json; scripts/pull_my_projects.py)")
     return bad
 
 
@@ -507,6 +510,8 @@ def self_test():
     json.dump({"_date": os.path.basename(tmp)}, open(os.path.join(tmp, "launch", "board-hubspot.json"), "w"))
     os.makedirs(os.path.join(tmp, "raw", "history"), exist_ok=True)
     json.dump({"read": ["emails-new"], "not_read": []}, open(os.path.join(tmp, "raw", "history", "plan.json"), "w"))
+    os.makedirs(os.path.join(tmp, "raw", "my-projects"), exist_ok=True)
+    json.dump({"date": os.path.basename(tmp)}, open(os.path.join(tmp, "raw", "my-projects", "pulled.json"), "w"))
     _dk = next((r["key"] for r in rd(os.path.join(tmp, "decisions-loan.csv")) if r.get("decision") == "keep"), "") \
         if os.path.exists(os.path.join(tmp, "decisions-loan.csv")) else ""
     def _board(k, months=3):   # one Priority card: screened and dated (base), or no screen and no date (plant)
@@ -523,6 +528,7 @@ def self_test():
     _board("X-00000|Planted builder", None)
     # plant
     json.dump({"_date": "1999-01-01"}, open(os.path.join(tmp, "launch", "board-hubspot.json"), "w"))   # yesterday's pull
+    os.remove(os.path.join(tmp, "raw", "my-projects", "pulled.json"))   # My Projects not pulled
     cl = rd(os.path.join(tmp, "call-list.csv")); r0 = next(r for r in cl if r["section"] == "ranked")
     r0["entered_stage_on"] = "not on record"; r0["loan_screened"] = "no"
     with open(os.path.join(tmp, "call-list.csv"), "w", newline="", encoding="utf-8") as f:
