@@ -1,0 +1,92 @@
+[
+ {
+  "id": "D1",
+  "list": "ryan",
+  "n": "1",
+  "item": "16 open Rough slots (Ben 10, Mike 6). Keenan's Projects and Builders tabs are unchanged since Dec 1; his lead tabs are unchanged since Dec 5 (122 new, 297 held).",
+  "call": "Fill from SSC, Newmark, Level Up today (loan check clear). Then triage the 19 'Approve' leads on the Radar and request their loan checks. Hold Sangster (loan unclear).",
+  "as_of": "Keenan's sheet pulled Dec 7 (last edit Dec 5); HubSpot Dec 7",
+  "source": "Morning run Dec 7 (priorities.md)",
+  "since": "Dec 4"
+ },
+ {
+  "id": "D2",
+  "list": "ryan",
+  "n": "2",
+  "item": "12 of 14 Rough builders have no day-1 call logged, 2 to 4 business days late (Ben 4 of 5, Mike 8 of 9). Mike's last logged call is Dec 1.",
+  "call": "Speak to both reps today, before they get more builders.",
+  "as_of": "HubSpot Dec 7, 6:15 am ET",
+  "source": "HubSpot calls and emails on the Rough companies since Dec 1 (rough-loop-touches.csv)",
+  "since": "Dec 4"
+ },
+ {
+  "id": "D3",
+  "list": "ryan",
+  "n": "3",
+  "item": "NovaCasa_BellaBrooke_RDU (Ben, December's only Project) is still on HOLD with no reason.",
+  "call": "Ask Gavin why, this week.",
+  "as_of": "HubSpot Dec 7",
+  "source": "HubSpot deal 68837055927",
+  "since": "Dec 4"
+ },
+ {
+  "id": "H1",
+  "list": "hubspot",
+  "n": "1",
+  "item": "Make a reason required before a deal can move to HOLD.",
+  "call": "To do",
+  "since": "Dec 4",
+  "as_of": "not checkable through the connector",
+  "source": "Ryan, Dec 4"
+ },
+ {
+  "id": "H2",
+  "list": "hubspot",
+  "n": "2",
+  "item": "Set owner to blank on the 1,298 companies on the list (runs/2026-12-01/owner-to-blank-master.xlsx).",
+  "call": "Done",
+  "since": "Dec 1",
+  "as_of": "HubSpot Dec 7: 40 of 40 sampled companies read Unassigned",
+  "source": "HubSpot companies, sample of 40 ids from the list"
+ },
+ {
+  "id": "H3",
+  "list": "hubspot",
+  "n": "3",
+  "item": "Weaver Homes: merge the two records, 56012774916 and 61859839855.",
+  "call": "To do",
+  "since": "Dec 2",
+  "as_of": "HubSpot Dec 7: both records still exist",
+  "source": "HubSpot companies"
+ },
+ {
+  "id": "H4",
+  "list": "hubspot",
+  "n": "4",
+  "item": "Create company properties: callback date, call outcome, cadence arm.",
+  "call": "To do",
+  "since": "Dec 2 or earlier",
+  "as_of": "HubSpot Dec 7: none exists ('Latest Call Outcome' does)",
+  "source": "HubSpot company properties, Dec 7"
+ },
+ {
+  "id": "H5",
+  "list": "hubspot",
+  "n": "5",
+  "item": "Fix the company name typo: \"Massengill Deisgn and Build\" to \"Design\".",
+  "call": "To do",
+  "since": "Dec 4",
+  "as_of": "HubSpot Dec 7",
+  "source": "HubSpot company 30631757861"
+ },
+ {
+  "id": "H6",
+  "list": "hubspot",
+  "n": "6",
+  "item": "TruForge Homes (Ben's Rough): no HubSpot company, so no touch on it can be read.",
+  "call": "To do",
+  "since": "Dec 3",
+  "as_of": "HubSpot Dec 7",
+  "source": "rough-state.json; Call List match"
+ }
+]

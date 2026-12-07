@@ -1,0 +1,34 @@
+{
+ "entries": [
+  {
+   "agent": "gtm-strategist (Fable)",
+   "step": "reading, connector checks, sheet pull, the Rough, history pull, board rebuild, checks, app republish, Strategist pass, Ryan's note, Ron's list, dashboard",
+   "tokens": "see session meter below",
+   "how_measured": "scripts/session_usage.py"
+  },
+  {
+   "agent": "builder-prioritization",
+   "step": "Call List, master ranking, new leads",
+   "tokens": 65836,
+   "how_measured": "subagent_tokens in the task notification"
+  },
+  {
+   "agent": "scoreboard",
+   "step": "Scoreboard pull, build, render",
+   "tokens": 136633,
+   "how_measured": "subagent_tokens in the task notification"
+  },
+  {
+   "agent": "claude (Sonnet)",
+   "step": "board HubSpot pull and engagement-rate pull",
+   "tokens": 128252,
+   "how_measured": "subagent_tokens in the task notification"
+  },
+  {
+   "agent": "builder-prioritization",
+   "step": "Elementix re-check of 4 Priority projects",
+   "tokens": 51083,
+   "how_measured": "subagent_tokens in the task notification"
+  }
+ ]
+}

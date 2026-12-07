@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-07",
+ "files": [
+  {
+   "rep": "ben",
+   "file": "runs/2026-12-07/rep-dashboard/ben/today.json",
+   "collection": "today",
+   "doc_id": "ben"
+  },
+  {
+   "rep": "ben",
+   "file": "runs/2026-12-07/rep-dashboard/ben/hand.json",
+   "collection": "hand",
+   "doc_id": "ben"
+  },
+  {
+   "rep": "ben",
+   "file": "runs/2026-12-07/rep-dashboard/ben/corral.json",
+   "collection": "corral",
+   "doc_id": "ben"
+  },
+  {
+   "rep": "mike",
+   "file": "runs/2026-12-07/rep-dashboard/mike/today.json",
+   "collection": "today",
+   "doc_id": "mike"
+  },
+  {
+   "rep": "mike",
+   "file": "runs/2026-12-07/rep-dashboard/mike/hand.json",
+   "collection": "hand",
+   "doc_id": "mike"
+  },
+  {
+   "rep": "mike",
+   "file": "runs/2026-12-07/rep-dashboard/mike/corral.json",
+   "collection": "corral",
+   "doc_id": "mike"
+  }
+ ],
+ "skipped": [
+  "ben: comparables (no comparables.csv for 2026-12-07)",
+  "mike: comparables (no comparables.csv for 2026-12-07)"
+ ]
+}

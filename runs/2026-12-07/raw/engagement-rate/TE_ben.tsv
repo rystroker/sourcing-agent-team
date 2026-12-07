@@ -1,0 +1,2 @@
+# query: SELECT COMPANY.hs_object_id, COUNT(*), MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-05' AND hs_timestamp < '2026-12-08' GROUP BY COMPANY.hs_object_id
+# footer: Showing 0 of 0 total results.

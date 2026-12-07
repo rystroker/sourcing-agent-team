@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-07",
+ "week_of": "2026-12-07",
+ "previous": "runs/2026-12-04/flow-table.json",
+ "rows": [
+  {
+   "stage": "Builders on Keenan's sheet",
+   "count": 1493,
+   "source": "data/sheet-2026-12-07/builders.csv",
+   "period": "now",
+   "last": 1493
+  },
+  {
+   "stage": "With a qualifying project (5+ lots, plat or plan)",
+   "count": 253,
+   "source": "candidates.csv",
+   "period": "now",
+   "last": 253
+  },
+  {
+   "stage": "Project in its call window",
+   "count": 27,
+   "source": "call-list.csv call_window",
+   "period": "now",
+   "last": 27
+  },
+  {
+   "stage": "\u2026with a direct contact on record",
+   "count": 27,
+   "source": "launch/allocation.html contacts (HubSpot + Keenan's tab)",
+   "period": "now",
+   "last": 27
+  },
+  {
+   "stage": "\u2026loan check CLEAR",
+   "count": 17,
+   "source": "call-list.csv loan_screened = yes",
+   "period": "now",
+   "last": 18
+  },
+  {
+   "stage": "In a rep's Rough",
+   "count": 14,
+   "source": "rough-state.json",
+   "period": "now",
+   "last": 23
+  },
+  {
+   "stage": "Rough builders touched (call or email logged)",
+   "count": 0,
+   "source": "builder-history.csv (HubSpot)",
+   "period": "week of 2026-12-07",
+   "last": 11
+  },
+  {
+   "stage": "Rough builders engaged (reply, connected call, meeting)",
+   "count": 0,
+   "source": "builder-history.csv (HubSpot)",
+   "period": "week of 2026-12-07",
+   "last": 1
+  },
+  {
+   "stage": "Project submissions (New Submission)",
+   "count": 1,
+   "source": "scoreboard-data.json D2 (HubSpot)",
+   "period": "December to date",
+   "last": 1
+  },
+  {
+   "stage": "Projects to Capital Review",
+   "count": 1,
+   "source": "scoreboard-data.json D1 (HubSpot)",
+   "period": "December to date",
+   "last": 1
+  },
+  {
+   "stage": "Deals (LOI Issued)",
+   "count": 1,
+   "source": "scoreboard-data.json D7 (HubSpot)",
+   "period": "December to date",
+   "last": 1
+  }
+ ],
+ "narrowest": [
+  "With a qualifying project (5+ lots, plat or plan)",
+  "Project in its call window",
+  253,
+  27
+ ]
+}
