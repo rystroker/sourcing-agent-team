@@ -56,7 +56,9 @@ def hubspot(date, run, now):
              ("Scoreboard", sb and sb.get("run_date") == date and ts(sb.get("generated_at")))]
     # Ryan, 2026-12-07 ("why is the 'DATA OK' If I'm also seeing this"): every section that shows HubSpot data has a pull
     # the meter watches; one missing today turns the meter red and names the section
+    cp = jl(os.path.join(run, "raw", "calendar", "pulled.json"))
     extra = [("My Projects", mp and mp.get("date") == date and ts(mp.get("pulled_at"))),
+             ("Scoreboard calendar", bool(cp) and cp.get("date") == date),
              ("Call Sheets history", bool(hp) and "read" in hp and not hp.get("not_read"))]
     missing = [n for n, t in parts + extra if not t]
     # the board pull is judged by age (it is refreshed before every update); the Scoreboard is a once-a-day report,

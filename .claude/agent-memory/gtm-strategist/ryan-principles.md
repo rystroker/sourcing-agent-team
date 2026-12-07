@@ -1699,3 +1699,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-07: Names and aligned heads
 - Quotes: "Call the Radar tab 'Signal Radar'"; "add 'NEW PROSPECTS' to the left of 'The Rough'" (Allocation and Call Sheets); "change 'My Projects' to 'MY ENGAGED BUILDERS'"; titles and "How it works" "perfectly aligned ... In the same position"; "The Rough" and Project Status headers the same height on both.
 - Became: tab "Signal Radar"; a NEW PROSPECTS tag before The Rough; "My Engaged Builders" everywhere a person reads it (code names stay my/mine); both heads use one title row (36px) and "How it works" leads the second row (title 24,73; How it works 24,106 on both tabs); The Rough and Project Status headers fixed at 38px on both.
+
+## 2026-12-07: Scoreboard 2-week calendar
+- Quote: "at the top of the scoreboard, what If we have a rolling weekly calednar that shows Mike and Ben's accomplishments or efforts over the course of the prior weeks (2 weeks max)". Plan approved.
+- Became: card "Last 2 weeks" at the top of the Scoreboard: rows Ben / Mike (rep switch filters), the 10 business days before today in two weeks plus a week total; each day: calls, emails, replies, meetings, then win chips (★ engaged, ▲ submitted, ◆ Capital Review; grey = not a builder on our list). Shade = touches; red = workday with nothing logged; gold edge = a win on our list. `scripts/pull_calendar.py` (effort from the Scoreboard pull; wins from 3 read-only queries); watched by the meter and "HubSpot fresh".

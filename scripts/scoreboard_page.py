@@ -140,6 +140,7 @@ def build(date):
                   "reps": {tag: {"this": RK.engaged_this_week(st, tag, today),
                                  "last": RK.engaged_this_week(st, tag, today - dt.timedelta(days=7))} for tag, _n, _s in REPS}}
     out["attention"] = attention(out, sb, date)
+    out["calendar"] = jl(os.path.join(run, "calendar.json"))   # Ryan, 2026-12-07: the rolling 2-week calendar (pull_calendar.py)
     return out
 
 
@@ -240,6 +241,17 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 .empty{color:var(--k-text-2);font-style:italic}
 .up{color:var(--k-ok)}.dn{color:var(--k-bad)}
 #s-att .k-list li{font-size:13.5px}
+.cl-wrap{overflow-x:auto}.cl{border-collapse:separate;border-spacing:4px;width:100%;min-width:980px;table-layout:fixed}
+.cl th{font:600 11.5px var(--k-f-body);color:var(--k-text-2);text-align:left;padding:0 4px}.cl th.cl-th{color:var(--k-text)}.cl .cl-r{width:70px}
+.cl-c{vertical-align:top;height:74px;padding:6px;border-radius:6px;background:rgba(0,115,230,var(--a));border:1px solid var(--k-border);font-size:12px}
+.cl-c.cl-z{background:#FDECEC;border-color:#F5C2C0}.cl-c.cl-w{border-top:3px solid #F0B429}.cl-c.cl-h{background:var(--k-surface-2);color:var(--k-text-3);font-style:italic}
+.cl-e{display:flex;flex-wrap:wrap;gap:2px 8px;font-variant-numeric:tabular-nums;font-weight:600;color:var(--k-text)}
+.cl-none{color:#B42318;font-size:11.5px}
+.cl-win{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px;padding:1px 6px;border-radius:999px;background:#FFF4D6;color:#7A5200;font-size:11px;font-weight:600}
+.cl-win.cl-g{background:var(--k-surface-2);color:var(--k-text-3);font-weight:500}
+.cl-t{vertical-align:top;padding:6px;font-size:12px;background:var(--k-surface);border:1px solid var(--k-border-2);border-radius:6px}.cl-t small{color:var(--k-text-2)}
+.cl-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--k-text-2);margin-top:6px;align-items:center}.cl-key .cl-win{margin:0}
+.cl-src{font-size:11.5px;color:var(--k-text-3);margin:6px 0 0}
 .at-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 4px}
 .at-tile{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:var(--k-r-md);border:1px solid var(--k-border);border-left:4px solid var(--k-border-2);text-decoration:none;color:var(--k-text)}
 .at-tile span{font-size:12px;color:var(--k-text-2)}.at-tile b{font:600 18px var(--k-f-num)}
@@ -264,6 +276,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Rep"></div><div class="k-seg" id="persw" role="group" aria-label="Period"></div></div></header>
+<section class="k-card" id="s-cal" hidden></section>
 <section class="k-card" id="s-att" hidden></section>
 <section class="k-card" id="s-kpi"></section>
 <section class="k-card" id="s-out"></section>
@@ -388,7 +401,23 @@ el.innerHTML=`<h2>Rough builders engaged this week</h2><p class="k-cn">Builders 
 <div class="k-tiles">${(rep==="team"?["team",...REPS]:[rep]).map(r=>{const t=r==="team"?REPS.reduce((a,x)=>a+n(x),0):n(r),lt=r==="team"?REPS.reduce((a,x)=>a+l(x),0):l(r);
 return TL(r==="team"?'<span class="k-rep"><i aria-hidden="true">+</i>Ben + Mike</span>':Kit.rep(D.reps[r].short),t,`last week: ${lt}`)}).join("")}</div>
 ${names.length?`<p style="margin:12px 0 0;font-size:13.5px">${names.join(" · ")}</p>`:""}`}
-function draw(){head();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
+/* Ryan, 2026-12-07: "a rolling weekly calendar that shows Mike and Ben's accomplishments or efforts over the course of the
+   prior weeks (2 weeks max)": rows = reps, columns = the last 10 business days in two weeks, effort on top, wins below */
+function cal(){const el=document.getElementById("s-cal"),C=D.calendar;if(!C){el.hidden=true;return}el.hidden=false;
+const R=(rep==="team"?["ben","mike"]:[rep]),NM={ben:"Ben",mike:"Mike"},days=C.days,wk=[days.slice(0,5),days.slice(5)];
+const tch=v=>(v.calls||0)+(v.emails||0),mx=Math.max(1,...R.flatMap(t=>days.map(d=>tch(C.reps[t][d]))));
+const dl=d=>{const x=new Date(d+"T12:00:00");return x.toLocaleDateString("en-US",{weekday:"short"})+" "+(x.getMonth()+1)+"/"+x.getDate()};
+const W={engaged:["★","Engaged"],submitted:["▲","Submitted"],capital_review:["◆","Capital Review"]};
+const cell=(t,d)=>{const v=C.reps[t][d],h=C.holidays[d];if(h)return `<td class="cl-c cl-h"><span>${e(h)}</span></td>`;const n=tch(v);
+const win=v.wins.length,gold=v.wins.some(w=>w.tracked);return `<td class="cl-c${n===0&&!win?" cl-z":""}${gold?" cl-w":""}" style="--a:${n?Math.max(.08,n/mx*.55).toFixed(2):0}">${n?`<div class="cl-e"><span title="calls">☎ ${v.calls}</span><span title="emails sent">✉ ${v.emails}</span>${v.replies?`<span title="replies (incoming emails)">↩ ${v.replies}</span>`:""}${v.meetings?`<span title="meetings">👥 ${v.meetings}</span>`:""}</div>`:(win?"":'<div class="cl-none">nothing logged</div>')}${v.wins.map(w=>`<span class="cl-win ${w.tracked?"":"cl-g"}" title="${e(W[w.kind][1]+": "+w.name+(w.tracked?"":" (not a builder on our list)"))}">${W[w.kind][0]} ${e(w.name)}</span>`).join("")}</td>`};
+const tot=(t,ds)=>{const s=k=>ds.reduce((a,d)=>a+((C.reps[t][d]||{})[k]||0),0),w=k=>ds.reduce((a,d)=>a+C.reps[t][d].wins.filter(x=>x.kind===k&&(k!=="engaged"||x.tracked)).length,0);
+return `<td class="cl-t"><b>☎ ${s("calls")}</b> · ✉ ${s("emails")}<br><small>★ ${w("engaged")} · ▲ ${w("submitted")} · ◆ ${w("capital_review")}</small></td>`};
+el.innerHTML=`<h2>Last 2 weeks</h2><p class="k-cn">Each business day per rep: effort on top, wins below. Darker = more touches; red = a workday with nothing logged; gold edge = a win on a builder on our list.</p>
+<div class="cl-wrap"><table class="cl"><thead><tr><th></th>${wk.map((w,i)=>w.map(d=>`<th>${dl(d)}</th>`).join("")+`<th class="cl-th">Week of ${dl(w[0]).split(" ")[1]}</th>`).join("")}</tr></thead>
+<tbody>${R.map(t=>`<tr><th class="cl-r">${Kit.rep(NM[t])}</th>${wk.map(w=>w.map(d=>cell(t,d)).join("")+tot(t,w)).join("")}</tr>`).join("")}</tbody></table></div>
+<div class="cl-key"><span>☎ calls</span><span>✉ emails sent</span><span>↩ replies</span><span class="cl-win">★ engaged</span><span class="cl-win">▲ submitted</span><span class="cl-win">◆ Capital Review</span><span class="cl-win cl-g">★ grey = not a builder on our list</span></div>
+<p class="cl-src">Source: HubSpot. Effort from the morning Scoreboard pull; wins pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}. Week totals count only builders on our list.</p>`}
+function draw(){head();cal();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
 </script>
