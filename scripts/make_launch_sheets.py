@@ -565,9 +565,9 @@ h1{font-size:22px}
 small{color:var(--muted)}
 .item.trow span.ck,.trow .ck{text-align:center;font:700 15px/1 var(--k-f-body);overflow:visible}.item.trow span.ck.y{color:var(--k-ok)}.item.trow span.ck.n{color:var(--k-bad)}
 .thead .ct{text-align:center}
-.al-sub{position:sticky;top:0;z-index:3;display:flex;align-items:baseline;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);padding:9px 12px;border-radius:7px 7px 0 0}
+.al-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
 .al-sub span{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85}
-.loopbar{position:sticky;top:-16px;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;background:#0073E6;color:#FFFFFF;border-radius:7px 7px 0 0;padding:8px 12px;margin:-16px -18px 14px}
+.loopbar{position:sticky;top:-16px;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;background:#0073E6;color:#FFFFFF;border-radius:7px 7px 0 0;margin:-16px -18px 14px;height:38px;box-sizing:border-box;padding:0 12px}
 .loopbar::-webkit-scrollbar{display:none}.loopbar>*{flex:none}
 .loopbar .lb-l{font:600 14px/1.2 var(--k-f-body);color:#FFFFFF;white-space:nowrap}
 .loopbar .lb-k{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;white-space:nowrap;padding-right:4px;border-right:1px solid rgba(255,255,255,.4);margin-right:2px}
@@ -742,7 +742,7 @@ h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed 
 /* Ryan, 2026-12-07: "add the same blue header ... as well as the section on the left. call the section on the left The Rough" */
 const toGo=D.filter(r=>callable(r)&&eb(r)!==AL&&eb(r)!==PS).length;
 const pend=pending();
-document.getElementById("list").innerHTML=`<div class="al-sub">The Rough <span>${toGo} to allocate</span>${pend.length?`<button type="button" class="relbtn" id="release" title="Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
+document.getElementById("list").innerHTML=`<div class="al-sub"><em class="np">New Prospects</em>The Rough <span>${toGo} to allocate</span>${pend.length?`<button type="button" class="relbtn" id="release" title="Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
@@ -1352,13 +1352,13 @@ def main():
     _rk = _iu.spec_from_file_location("rough_kpi", os.path.join(ROOT, "scripts", "rough_kpi.py"))
     _RK = _iu.module_from_spec(_rk); _rk.loader.exec_module(_RK)
     _mine = {m["builder"]: tag for tag, ms in (_RK.my_projects(os.path.join(ROOT, "runs", RUN), TODAY) or {}).items() for m in ms}
-    BANDS[9] = "Engaged: in a rep's My Projects"
+    BANDS[9] = "Engaged: in a rep's My Engaged Builders"
     _mine_id = {str(m.get("company_id")): tag for tag, ms in (_RK.my_projects(os.path.join(ROOT, "runs", RUN), TODAY) or {}).items() for m in ms}
     for c in board:
         t_ = _mine.get(c["sheet_builder"]) or _mine_id.get(str(c.get("hs") or "").rstrip("/").split("/")[-1])
         if t_ and not c.get("kept"):
             c["band"], c["group_label"] = 9, BANDS[9]
-            c["heads"] = (f"Engaged: in {t_.title()}'s My Projects, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
+            c["heads"] = (f"Engaged: in {t_.title()}'s My Engaged Builders, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__RS__", json.dumps(rough_strip()))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')

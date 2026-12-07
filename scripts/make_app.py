@@ -166,7 +166,7 @@ def restyle(mid, body):
             nice = (_dt.date.fromisoformat(day.group(2)).strftime("%A, ") + UI.date(day.group(2)) if day else "")
             sub = " · ".join(x for x in (nice, (hs.group(1) if hs else "")) if x)
             # Ryan, 2026-12-06: one row (title, date, How it works) beside the Rough slot strips; Clear all moves into the help
-            head = (f'<header class="mhead mh-al"><div class="mh-l"><h1>Allocation</h1><div class="mh-subrow"><p class="mh-sub">{sub}</p>'
+            head = (f'<header class="mhead mh-al"><div class="mh-l"><div class="mh-titlerow"><h1>Allocation</h1></div><div class="mh-subrow"><p class="mh-sub">{sub}</p>'
                     f'<details class="mh-help"><summary>How it works</summary><p>{help_}</p><p><button type="button" class="k-btn k-sm" id="clear2">Clear all choices</button></p></details></div></div>'
                     f'<div class="mh-r"><div class="bar" id="bar"></div></div></header>')
             body = body[:m.start()] + head + body[m.end():]
@@ -201,7 +201,10 @@ MODULE_CSS = """
 #m-{m} .rs-t b{font:600 14px var(--k-f-num);color:var(--k-text)}
 @media(max-width:1100px){#m-{m} .rs-row{grid-template-columns:76px 214px auto;white-space:normal}#m-{m} .meter,#m-{m} .mh-al .mh-r .bar{grid-template-columns:auto}}
 @media(max-width:700px){#m-{m} .rs-row{display:flex;flex-wrap:wrap;gap:6px 10px}}
-#m-{m} .mh-titlerow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#m-{m} .mh-l .fresh{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center;margin:2px 0 0}
+#m-{m} .mh-titlerow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:36px}
+/* Ryan, 2026-12-07: "The header 'Call Sheets' and 'Allocation' ... should be perfectly aligned with the HOW IT WORKS In the
+   same position": same title row height on both tabs, and "How it works" leads the second row (the date follows it) */
+#m-{m} .mh-subrow .mh-help{order:-1}#m-{m} .mh-subrow{min-height:20px}#m-{m} .mh-subrow .fresh{margin:0!important}#m-{m} .mh-l .fresh{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center;margin:2px 0 0}
 """
 
 CS_CSS = """
