@@ -623,7 +623,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,45%) minmax(0,1fr)}   /* Ryan, 2026-12-06: 45/55 on both tabs */
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:24px minmax(0,1fr) 30px 96px 30px 58px 50px 80px 64px;gap:6px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:24px minmax(0,1fr) 30px 96px 30px 58px 50px 104px 64px;gap:6px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
@@ -686,7 +686,7 @@ const mon=d=>Kit.date(d);
 /* loan check as a status chip: clear is green, a loan in place red, anything unsettled amber */
 const LTONE=(l,r)=>l==="CLEAR"?"ok":(r&&r.band===1.6)||/IN PLACE/.test(l||"")?"bad":l?"warn":"neutral";
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,1.3:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
+let cur=0;const open={1:true,1.3:true,1.4:true,1.5:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
 /* Ryan, 2026-12-06: "Once a builder Is allocated on the allocation page, It needs to move to an "Allocated" section at the
    very bottom." A Ben or Mike pick leaves its group for Allocated; a Pass stays where it is. */
 const AL=99,PS=98;const eb=r=>(P[key(r)]==="Ben"||P[key(r)]==="Mike")?AL:P[key(r)]==="Pass"?PS:r.band;
@@ -694,7 +694,7 @@ const AL=99,PS=98;const eb=r=>(P[key(r)]==="Ben"||P[key(r)]==="Mike")?AL:P[key(r
    friday clean up". A Pass leaves the list; Ryan's GTM Strategist tab lists it for the Friday clean-up. */
 /* Ryan, 2026-12-06 ("C - and regroup them in the Flow section"): Allocation lists only builders that can be picked today
    (the Priority groups) and the Allocated; the rest are on the Flow tab, grouped by what would make them callable. */
-const CALL=new Set([1,1.3,1.6,AL]);const callable=r=>CALL.has(eb(r));
+const CALL=new Set([1,1.3,1.4,1.5,1.6,AL]);const callable=r=>CALL.has(eb(r));
 const key=r=>r.sheet_builder;
 function preset(){D.forEach(r=>{if(r.kept&&!(key(r) in P))P[key(r)]=r.kept})}
 function save0(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}}
@@ -1270,15 +1270,32 @@ def main():
         for _r in (_c.DictReader(open(_cdp, encoding="utf-8")) if os.path.exists(_cdp) else []):
             if (_r.get("drop_reason") or "").strip() == "recorded_loan":
                 _drop.add(_r["key"].strip())
-        BANDS[1], BANDS[1.3], BANDS[1.6] = "Priority Projects", "Priority UNCLEAR LOAN", "Priority LOAN IN PLACE"
+        # Ryan, 2026-12-07: "instead of 'unsure' change to 'No Address' ... If there is a problem with the Entity Match, say
+        # 'entity match' and group those together": the unclear group splits by what blocks the screen
+        BANDS[1], BANDS[1.3], BANDS[1.4], BANDS[1.5], BANDS[1.6] = ("Priority Projects", "Priority NO ADDRESS", "Priority ENTITY MATCH",
+                                                                   "Priority LOAN UNCLEAR", "Priority LOAN IN PLACE")
+        def _code(r):
+            """CLEAR, NO ADDRESS (no parcel, address or coordinates to test the site), ENTITY MATCH (the borrowing entity is
+            not confirmed), LOAN UNCLEAR (a loan is on record near the site, its kind or lot coverage unknown)."""
+            if (r.get("status_code") or "").strip():
+                return r["status_code"].strip()
+            if r.get("decision") == "keep":
+                return "CLEAR"
+            if r.get("decision") != "unsure":
+                return None
+            mm, em = (r.get("match_method") or "").lower(), (r.get("entity_name_matched") or "").strip()
+            if not em or mm.startswith("none") or "search-weak" in mm:
+                return "ENTITY MATCH"
+            sc = ((r.get("site_check_method") or "") + " " + (r.get("reason") or "")).lower()
+            if sc.startswith("none") or any(w in sc for w in ("no site", "no coordinates", "no address", "not possible", "no street address")):
+                return "NO ADDRESS"
+            return "LOAN UNCLEAR"
         # Ryan, 2026-12-03 (Elementix refresh): the label is the screen of the project the card shows, when that project
         # has one; the builder's Call List screen only when it has none (Newmark and Niblock showed one project's CLEAR or
         # UNSURE beside another project).
         _LEAD = {}
         for _r in (_c.DictReader(open(_dlp, encoding="utf-8")) if os.path.exists(_dlp) else []):
-            _LEAD[(_r.get("key") or "").strip()] = ("CLEAR" if _r.get("decision") == "keep" else
-                                                     "UNSURE" if (_r.get("entity_name_matched") or "").strip() else "NO ENTITY") \
-                if _r.get("decision") in ("keep", "unsure") else None
+            _LEAD[(_r.get("key") or "").strip()] = _code(_r)
         for c in board:
             if c.get("band") == 1 and _LEAD.get((c.get("key") or "").strip()):
                 c["loan_check"] = _LEAD[c["key"].strip()]
@@ -1291,7 +1308,10 @@ def main():
                 c["loan_check"] = (_ls[0] + (f" +{len(_ls) - 1}" if len(_ls) > 1 else "")) if _ls else "lender not on record"
                 c["lenders"] = _ls
             elif c.get("loan_check") != "CLEAR":
-                c["band"], c["group_label"] = 1.3, BANDS[1.3]
+                _b = {"NO ADDRESS": 1.3, "ENTITY MATCH": 1.4, "NO ENTITY": 1.4}.get(c.get("loan_check") or "", 1.5)
+                if c.get("loan_check") in ("NO ENTITY", "UNSURE"):
+                    c["loan_check"] = {"NO ENTITY": "ENTITY MATCH", "UNSURE": "LOAN UNCLEAR"}[c["loan_check"]]
+                c["band"], c["group_label"] = _b, BANDS[_b]
             else:
                 c["group_label"] = BANDS[1]
     if RUN != "2026-11-30":
@@ -1309,7 +1329,7 @@ def main():
             x = (x or "").strip()
             return x if x else "not on record"
         for c in board:
-            if c.get("band") not in (1, 1.3, 1.6):
+            if c.get("band") not in (1, 1.3, 1.4, 1.5, 1.6):
                 continue
             k = c["key"] if (c["band"] == 1.6 or c["key"] in _DL) else (CL_KEY.get(c["sheet_builder"]) or c["key"])
             d = _DL.get(k)

@@ -32,7 +32,7 @@
 "hubspot_id": "36311530405",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/36311530405",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "ben",
 "phone": false,
 "email": false,
 "address": "8902 EVE WILLOW DR, HOUSTON, TX 77080",
@@ -45,7 +45,8 @@
 "loan_note": "no loan on the site; Riverway Builders LLC borrows from Hancock Whitney Bank; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Riverway Homes company and RIVERWAY BUILDERS LLC; where = no mortgage recorded at 8902 Eve Willow Dr or in ZIP 77080 since Jun 2024; still open / kind = nothing on the site to test. Other Riverway Builders loans are elsewhere in Harris: Hancock Whitney $10M land purchase Sep 2026 (Woolen Mill / Shepherd Heights, 77091), $613K Apr 2026 and $500K Mar 2026; Huntington $1.7M Jun 2026 (77004); RPDC $391K Aug 2026 (77007). Elementix's company roll-up also lists other borrowers (e.g. Cityside Homes LLC); not counted. New lots on the replat may not carry addresses yet: recheck before the first permits.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11517480",
@@ -71,7 +72,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "mike",
 "phone": true,
 "email": true,
 "address": "BRIGGS RD CAMERON, NC 28326 (no house number)",
@@ -84,7 +85,8 @@
 "loan_note": "no construction loan on the site; Pace Land Development LLC has a $399k private land loan on Briggs Rd; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = TL HARDIN GROUP LLC (exact match) and its plat owner PACE LAND DEVELOPMENT LLC (related by shared principals per the lead); where = TL Hardin has no Harnett County loan since Jun 2024, all 9 of its loans are in Moore County (Vass, Southern Pines); Pace Land Development borrowed $399,000 on 2026-08-28 against BRIGGS RD, Cameron 28326 (the site street), 24-month term to 2028-08-28, lender GARNER DOUGLAS (private individual), deed $420k; still open / kind = open, but a land purchase loan (vacant rural land), not construction, so it does not count against the 5 lots. Intel: TL Hardin finances finished homes in Moore County with The Fidelity Bank (open $286.5k on 660 Titmouse Ct, $328.5k on 308 Chestnut Dr) and Lumbee Guaranty Bank; Fidelity loans are refinances recorded after the build.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi_raleigh:508130",
@@ -123,7 +125,8 @@
 "loan_note": "open Farmers & Merchants loans on 3 of 17 lots (about 18%); below the 75% line; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = RALEIGH CUSTOM HOMES INC (exact match; borrower on every loan below); where = lots on Reserve Ln bought from PREMIERE HOMES II INC: 2101 Reserve Ln $2.0M Farmers & Merchants Bank recorded 2026-05-06 (maturity 2027-05-10, deed $675k), 2128 Reserve Ln $450k recorded 2026-09-21, 2137 Reserve Ln $399.5k recorded 2026-09-21 (maturity 2027-10-10, deed $650k); 2100 Reserve Ln itself shows only a BOST CONSTRUCTION loan (a different builder, Town Bank $393.8k, 2026-03-13); still open / kind = all three show no satisfaction and are flagged purchase, kind (lot vs construction) not stated; even if all three are construction loans they cover 3 of 17 lots, about 18%, under 75%. Wake does return mortgage records. Intel: lender is Farmers & Merchants Bank, also Park National, North State Bank, Piedmont Federal, Central Trust, Bank OZK and HomeTrust on this builder's Raleigh single-family loans.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2574292",
@@ -162,7 +165,8 @@
 "loan_note": "no site-tied loan; JSJ Builders Inc borrows from United Community Bank and First National Bank lenders; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = JSJ BUILDERS INC (287 mortgages); JSJ BUILDERS LLC has 1 old loan; where = no mortgage within about 5 km of the site point (35.65583, -78.30926) since Jun 2024; 10 Johnston loans since Jun 2024 were listed, none on the site; four have no address or only a parcel number (Selma parcel 12O08026Q $471.5k and 12O08026 $122.3k, both United Community Bank land purchases recorded 2026-11-24/25 with deed $163k each; a $4.0M First National Bank loan recorded 2026-10-22 with deed $300k and no address), all land purchase loans (vacant land), which are not construction and so do not fail the screen even if they sit on the site; still open / kind = nothing on the site to test as construction. Intel: $8.0M First National Bank in Pinckneyville land purchase loan on Yardley Dr, Smithfield (2026-02-11) and United Community Bank lot loans on Tuskegee Dr and Yardley Dr (2025-2026).",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi:1675468",
@@ -188,7 +192,7 @@
 "hubspot_id": "56020387354",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/56020387354",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "mike",
 "phone": true,
 "email": true,
 "address": "18841 DAVIDSON-CONCORD RD, Mecklenburg County, NC",
@@ -201,7 +205,8 @@
 "loan_note": "no loan on the site; South Creek Construction Inc borrows from United Bank (George Mason Mortgage) and Epic Loan Holdings; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SOUTH CREEK CONSTRUCTION INC (7 mortgages since Jun 2024); land side Forestyle LLC and Bluestream Partners LLC also checked; where = no recorded document at 18841 Davidson-Concord Rd, Davidson since Jun 2024 (address matched exactly); no loan found for any of the three entities on the site; still open / kind = nothing on the site to test. Other loans elsewhere (intel): open George Mason Mortgage (United Bank) $3,000,000 2026-03-20 on 13021 McCord Rd and $1,000,000 2025-09-16 on 14909 Black Farms Rd Huntersville; open Epic Loan Holdings $500,000 x2 2026-10-08 (17532 Sail View Dr Cornelius, 14925 Black Farms Rd); Builders Capital and Metrolina Loan Holdings loans satisfied. Land side: Forestyle LLC has an open $2,500,000 United Bank refinance 2026-10-08 on 11536 Dublin Crescent Rd Cornelius and 18375 Barnhardt Rd Davidson, not tied to the site and a land loan, so it would not fail the screen. Bluestream loans are 2016 and satisfied.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi:2712501",
@@ -236,11 +241,12 @@
 "loaded_on": "2026-11-05",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "NO ADDRESS",
 "loan_note": "cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = NORTHWAY HOMES LLC (87 mortgages since Jun 2024, 26 open) matched; related NORTHWAY HOMES 2025 LLC and 2026 LLC exist and were not screened; where = NOT TESTABLE: Blacksmith Simple EC plan has no address on record and no parcel; Elementix address search for Blacksmith found no Mecklenburg site; still open / kind = not tested because no loan could be tied to the site. Missing: street address or APN. Intel: Regions Bank $30,000,000 recorded 2026-10-27, open, refinance, co-borrowers Northway Homes LLC and Northway Homes 2025 LLC, secured on 5 addresses (1912 St Paul St, 14019 and 14025 Woodstar Rd Matthews, 600 E Woodlawn Rd Charlotte); reads as a bank line, not a construction loan on this site.",
-"placed": "Radar",
-"placed_why": "loan check UNCLEAR: stays on the Radar (cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere)"
+"placed": "Allocation",
+"placed_why": "approved and loan check NO ADDRESS",
+"site_known": false
 },
 {
 "id": "pi:1649959",
@@ -279,7 +285,8 @@
 "loan_note": "partial only: Genesis Capital $3.9M open on 19 addresses incl. Hayden Way (19 of 46 lots, 41%); checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = KINGER HOMES LLC matched (Kinger Development Group is the parent name; Kinger Development & Investments LLC also checked); where = project address has no house number, so tested by street: Hayden Way, Matthews 28105 appears on one loan, Genesis Capital $3,900,000 recorded 2026-04-07 (Mecklenburg doc 2026034721) secured on 19 addresses: 2000, 2001, 2013, 2015, 2024 Hayden Way plus 10 on Ridgeview Rd and 4 on Boyd Dr; still open / kind = no satisfaction; kind not determinable (private-money refinance, blanket on 19 parcels), treated as possible construction at most. Even if all 19 parcels are project lots, coverage is 19 of 46 = 41%, under 75%, so the project stays on the list; the Ridgeview and Boyd parcels may not be project lots. Missing: parcel list for Towns at Hayden Way. Other open loans elsewhere (intel): Dolly Way, Alena Dr, Torga Trl and Goldie Ln in Matthews with Renovo Financial, Lima One Capital, Conquest Funds, Builders Capital and United Bank.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2574254",
@@ -318,7 +325,8 @@
 "loan_note": "no site-tied loan; RiverWILD Homes LLC borrows from United Community Bank and North State Bank; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = RIVERWILD HOMES LLC (41 mortgages; lead name 'RiverWILD', RIVERWILD LLC has no loans); where = no mortgage within about 6 km of the site point (35.50353, -78.23412) except a $400k United Community Bank loan on W Coulter Ct, Selma, satisfied 2026-07-31; 9 open Johnston loans since Jun 2025 were listed, none on the site: Macie Meadows Dr Kenly, E Clydes Point Way and Cardovia Way Wendell, W Saltgrass Ln Smithfield, Mudham Rd Wendell; two have no address ($800k United Community Bank refinance and $289.5k North State Bank refinance, both 2026-07-15), which at most cover a fraction of 44 lots; still open / kind = no construction loan tied to the site. Intel: main lenders North State Bank (lot purchases and construction-size loans in Kenly) and United Community Bank; $2.0M First National Bank in Pinckneyville land purchase on Mudham Rd, Wendell (2026-04-15).",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi:6724566",
@@ -353,11 +361,12 @@
 "loaded_on": "2026-11-16",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "ENTITY MATCH",
 "loan_note": "cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = only CROSS CUSTOM HOMES LLC (TX, 9fbcde9b) found by name; its 9 loans since Jun 2024 are all Parker, Hood and Tarrant-area (Weatherford, Granbury, Fort Worth) with borrower address 1802 Martin Dr, Weatherford, so a link to the Fulshear stormwater applicant is not confirmed (the Cross Custom Homes company roll-up 63b8f190 also carries unrelated borrowers and was not used); where = 32526 Hunt Rd, Fulshear 77441 has no Elementix address record (nearest 32526 Hunt Rd is in Brookshire 77423, a different ZIP, residential lots sold by Long Lake Ltd, not this site) and no site, plat or subdivision record for Fulshear Rose Estates was found; the entity has 0 loans in Fort Bend County or ZIP 77441 since Jun 2024; still open / kind = nothing on the site to test. Missing: confirmation that the Houston-area builder is CROSS CUSTOM HOMES LLC (or a related Fort Bend LLC), and a parcel or APN for the site. Intel: entity borrows short-term (12 to 24 months) from PrimeLending (PlainsCapital) and Community Bank & Trust in DFW, for homes and lots.",
-"placed": "Radar",
-"placed_why": "loan check UNCLEAR: stays on the Radar (cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend)"
+"placed": "Allocation",
+"placed_why": "approved and loan check ENTITY MATCH",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2502283",
@@ -392,11 +401,12 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "LOAN UNCLEAR",
 "loan_note": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SCOTT LEE HOMES INC (exact match, 322 mortgages); where = $2.7M United Community Bank mortgage recorded 2025-05-20 on 181 Big Pine Rd, Clayton, about 80 m from the site point (35.59596, -78.48801); the same address was sold by Scott Lee Homes to a household on 2026-05-18; whether the loan is a blanket over Big Pine 2 lots is not on the record; still open / kind = no satisfaction recorded, 12-month term matured 2026-05-15, so open or extended/unrecorded payoff cannot be told; flagged refinance, kind (blanket lot/land/A&D vs construction) not stated. Other Scott Lee ZIP 27520 open loan: 196 Cozy Brook Ct $300k United Community Bank, 2025-01-23, matured 2026-01-20. Missing: lot list covered by the $2.7M loan and its kind.",
-"placed": "Radar",
-"placed_why": "loan check UNCLEAR: stays on the Radar (open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown)"
+"placed": "Allocation",
+"placed_why": "approved and loan check LOAN UNCLEAR",
+"site_known": true
 },
 {
 "id": "pi:1650362",
@@ -431,11 +441,12 @@
 "loaded_on": "2026-11-03",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "NO ADDRESS",
 "loan_note": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = FOUR CORNERS OF CHARLOTTE LLC (716 mortgages, 195 open since Jun 2024) matched by name; related entities RP LLC, II LLC, III LLC not screened; where = NOT TESTABLE: Hirva Rose has no address, parcel or subdivision on record, and Elementix address search for the name found nothing; still open / kind = not tested because no loan could be tied to the site. Missing: street address or parcel (APN) for Hirva Rose. Intel: latest open loans are small single-house loans in Charlotte (Kiavi $300k extension 8116 Harriett Ave and $230k 401 Skyland Ave, Anchor Loans $84k 344 Nance Rd, all Nov 2026); this builder finances flips and infill with private money.",
-"placed": "Radar",
-"placed_why": "loan check UNCLEAR: stays on the Radar (cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere)"
+"placed": "Allocation",
+"placed_why": "approved and loan check NO ADDRESS",
+"site_known": false
 },
 {
 "id": "pi_raleigh:2502308",
@@ -470,11 +481,12 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "LOAN UNCLEAR",
 "loan_note": "open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = NEW HOME INC LLC (exact name match, 97 mortgages); where = deed and $10.0M Town Bank mortgage recorded 2026-06-05 (deed from CHEYENNE DEVELOPERS LLC, $1.0M) cover 1637 and 1628 Meadowfern Pl, same street as the site, recorded in Wake County while the lead lists Johnston; whether those lots are Phase 3 lots 81-88 is not on the record; still open / kind = no satisfaction, no maturity date, flagged refinance, so open, but construction vs lot/land/blanket line cannot be told (document unlocks are off). Missing: lot-level tie to lots 81-88 and loan kind. If it is a construction facility on the 8 lots the result would be LOAN IN PLACE (Town Bank). Intel: earlier OBLOCK HOLDINGS purchase loans on Maxine St and Melvin St, Willow Spring (2024), superseded.",
-"placed": "Radar",
-"placed_why": "loan check UNCLEAR: stays on the Radar (open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown)"
+"placed": "Allocation",
+"placed_why": "approved and loan check LOAN UNCLEAR",
+"site_known": true
 },
 {
 "id": "pi:1676257",
@@ -509,11 +521,12 @@
 "loaded_on": "2026-11-05",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "LOAN UNCLEAR",
 "loan_note": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = MONTEREY BAY CONSTRUCTION CHARLOTTE LLC matched (27 mortgages, 17 since Jun 2024); where = no recorded document at 9600 Hambright Rd, Huntersville since Jun 2024 (address matched exactly; project is only 'near' it), BUT three open Mecklenburg loans carry no property address in Elementix: Ascent Developer Solutions $1,875,000 recorded 2026-08-28 (purchase) and two Ascent assignments of $296,250 each recorded 2026-09-16, so they cannot be tied to or excluded from Ferguson Farms; still open / kind = all three show no satisfaction; kind not determinable (Ascent is private money). Missing: property address or parcel on those three Mecklenburg loans (a county record pull would settle it). Other open loans elsewhere: Ascent $1,820,000 recorded 2026-09-28 at 7828 Midnight Farm Rd Huntersville (a different address); Truist Bank $8,000,000 2026-07-14 on 123 Hunt Camp Trl Davidson (Iredell County, co-borrower Monterey Bay Construction Raleigh LLC); Copper Pine Partners and Ascent lot loans in Davidson (Iredell), several satisfied or superseded. Southcraft, also named on site, not screened.",
-"placed": "Radar",
-"placed_why": "loan check UNCLEAR: stays on the Radar (cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist)"
+"placed": "Allocation",
+"placed_why": "approved and loan check LOAN UNCLEAR",
+"site_known": true
 },
 {
 "id": "pi_raleigh:504993",
@@ -552,7 +565,8 @@
 "loan_note": "no loan on the site; Caruso entities borrow from Flagstar Bank and a mortgage banker elsewhere; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Caruso Homes matched to CARUSO HOMES 2016 NC LLC, CARUSO HOMES OF NORTH CAROLINA, CARUSO HOMES ON YOUR LOT NC 1 LLC (separate Charlotte entities not used); where = 109 Green Dr (Wake, Morrisville 27560) has only a 2018 deed to JNDM PROPERTIES LLC and no mortgage; none of the Caruso entities has a Wake loan since Jun 2024; still open / kind = nothing on the site to test. Wake does return mortgage records in Elementix, so this is a real check, not a no-data default. Intel: CARUSO HOMES OF NORTH CAROLINA has an open $30.0M Flagstar Bank refinance recorded 2026-06-08 in Franklin County, no address on the record (borrower line of credit, not site-tied); CARUSO HOMES ON YOUR LOT NC 1 LLC borrowed $329k from George Mason Mortgage for 113 Hogan Dr, Garner (Johnston), superseded.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi_raleigh:14880695",
@@ -591,7 +605,8 @@
 "loan_note": "no loan on the site; Robuck Homes Triangle LLC borrows from Pinnacle Bank and United Community Bank; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = ROBUCK HOMES TRIANGLE LLC (33 mortgages, Falls of Neuse Rd Raleigh) and ROBUCK HOMES INC (1 old loan); where = 131 Coley Farm Rd is not an address in Elementix; Coley Farm Rd, Fuquay-Varina 27526 has deeds only (DR Horton Madden West, Lane family), no mortgage; Robuck Triangle has no loan in ZIP 27526 since Jun 2024; still open / kind = nothing on the site to test. Wake does return mortgage records. Site match is by street and ZIP only because the address is missing. Intel: open $30.0M Pinnacle Bank refinance recorded 2026-09-15 in Wake covering 14 lots on Dupree Meadow Dr and Kennebec Crossing Dr, Angier (a different subdivision); open $15.0M Pinnacle land purchase on Victoria Ridge Dr, Selma (Johnston, 2026-07-29) and $15.0M Pinnacle on Kennebec Church Rd, Angier (Harnett, 2026-01-09); United Community Bank loans in New Hanover and Orange; the $15.0M United Community Bank loan recorded 2026-01-22 in Orange has no address.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi:1675738",
@@ -617,7 +632,7 @@
 "hubspot_id": "20360324871",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/20360324871",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "mike",
 "phone": false,
 "email": false,
 "address": "near 3401 DAN HOOD RD MINT HILL, NC",
@@ -630,7 +645,8 @@
 "loan_note": "no loan found in Mint Hill; Kinger Homes LLC borrows from Lima One, Builders Capital, Conquest Funds and others in Matthews; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = KINGER HOMES LLC (73 mortgages since Jun 2024, 42 open) and KINGER DEVELOPMENT & INVESTMENTS LLC (listed as owner on the filing; 2 loans since Jun 2024); where = 3401 Dan Hood Rd did not match any address in Elementix, so the site was tested by city: 0 Kinger Homes loans recorded in Mint Hill since Jun 2024 (all 22 open loans in Matthews and Mint Hill are in Matthews); Kinger Development's loans are at Berryhill Towns Dr, Charlotte 28270; still open / kind = nothing in Mint Hill to test. Confidence lower than an address match; a loan recorded with no city would be missed. Intel: open Matthews loans elsewhere: Genesis Capital $3.9M, Renovo Financial $4.54M, $4.025M and $2.28M, Lima One Capital, Builders Capital, Conquest Funds, United Bank (George Mason); Kinger Development & Investments has an open First Community Bank $700,000 (2025-04-29) on 6109 Berryhill Towns Dr.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi:1674727",
@@ -656,7 +672,7 @@
 "hubspot_id": "17254236760",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/17254236760",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "ben",
 "phone": false,
 "email": false,
 "address": "19438 SMITH CR CORNELIUS, NC",
@@ -669,7 +685,8 @@
 "loan_note": "no loan on the site; Impression Homes LLC borrows from private lenders in Iredell County, none open; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = IMPRESSION HOMES LLC (4 mortgages since Jun 2024); where = no recorded document at 19438 Smith Cir, Cornelius since Jun 2024 (address matched exactly; it is also Impression's own borrower address) and no Mecklenburg loan for this entity; still open / kind = nothing on the site to test. Other loans elsewhere (intel): all four are Iredell County and closed out: Arpin Properties $200,000 and $500,000 (Still Creek Dr, Mooresville) satisfied 2026-05 and 2026-01; Cathy Grotke $18,869 satisfied 2025-05; Aristotle Omega $400,000 (149 Pinewood St, Troutman) superseded. Related LLCs not screened.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi:6591897",
@@ -695,7 +712,7 @@
 "hubspot_id": "35134229784",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/35134229784",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "ben",
 "phone": false,
 "email": false,
 "address": "3103 Bowser RD, Weston Lakes, TX 77441",
@@ -708,7 +725,8 @@
 "loan_note": "no loan on the site; Partners in Building LP borrows from US Bank and Veritex Community Bank; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Partners in Building company (adb6caf2; borrower PARTNERS IN BUILDING LP, Houston, 414 recorded mortgages) and related entities incl. TOWN & COUNTRY VENTURES LLC (confirmed link); where = 3103 Bowser Rd matched exactly in Elementix (shown as Fulshear 77441) and has only 2016-2017 personal transactions (Kelly) with no builder loan; no Partners in Building loan on Bowser Rd or on Deer Run Estates in ZIP 77441 since Jun 2024 (6 loans in the ZIP, all on Water Ash Way and Westgate Ln); still open / kind = nothing on the site to test (0 of 41 lots covered). Intel: PIB LP has 5 loans in 77441 on single homes elsewhere in Fulshear (US Bank 2025-05, 2025-12 satisfied 2026-07 and 2026-11-12 $1.14M; Veritex 2025-04 and 2024-10) = spec-home refinance, not site. Related TOWN & COUNTRY VENTURES LLC has an open $2.0M NewFirst National Bank loan recorded 2025-01-30 on a commercial Bowser Rd parcel in Fulshear (purchase/land; not tied to the 3103 address; land loan, does not fail the screen). PIB has 40 loans in Fort Bend since Jun 2024, none matched to this site.",
 "placed": "Allocation",
-"placed_why": "approved and loan check CLEAR"
+"placed_why": "approved and loan check CLEAR",
+"site_known": true
 },
 {
 "id": "pi_raleigh:19399255",
@@ -743,11 +761,12 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "ENTITY MATCH",
 "loan_note": "cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = lead builder 'Family Building Company' has no exact entity; closest are FAMILY BUILDING CO II LLC (182 mortgages, name similarity 0.82) and FAMILY BUILDING CO LLC (2 mortgages, none since Jun 2024); match not confirmed; where = site has no street address (sketch plan SUB26-0062, Orange); county-filtered count for Orange County since Jun 2024 is 0 for Family Building Co II LLC, but the county filter is known to miss loans and 136 recent loans were not all paged; still open / kind = nothing found to test. Missing: confirmed entity, parcel or address for the sketch plan. Plan stage only, so a construction loan is not expected yet.",
-"placed": "Radar",
-"placed_why": "loan check UNCLEAR: stays on the Radar (cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC)"
+"placed": "Allocation",
+"placed_why": "approved and loan check ENTITY MATCH",
+"site_known": false
 },
 {
 "id": "pi_raleigh:11269547",
@@ -788,7 +807,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11438072",
@@ -827,7 +847,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10009651",
@@ -868,7 +889,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10024355",
@@ -907,7 +929,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x4e59914f39",
@@ -946,7 +969,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10023688",
@@ -987,7 +1011,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025656",
@@ -1028,7 +1053,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:10639132",
@@ -1069,7 +1095,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11529161",
@@ -1110,7 +1137,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025658",
@@ -1151,7 +1179,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025647",
@@ -1192,7 +1221,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "xc411f7d4ad",
@@ -1231,7 +1261,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "x8838ee130b",
@@ -1257,7 +1288,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "ben",
 "phone": true,
 "email": true,
 "address": "",
@@ -1270,7 +1301,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "x204b9e8c76",
@@ -1309,7 +1341,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x725a84e15b",
@@ -1348,7 +1381,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "xc0a643171e",
@@ -1387,7 +1421,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "x52e901297b",
@@ -1426,7 +1461,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10311573",
@@ -1452,7 +1488,7 @@
 "hubspot_id": "36311530405",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/36311530405",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "ben",
 "phone": false,
 "email": false,
 "address": "23534 CANNONDALE LOOP, MONTGOMERY, TX 77316",
@@ -1467,7 +1503,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10314658",
@@ -1508,7 +1545,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10314669",
@@ -1549,7 +1587,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10312983",
@@ -1591,7 +1630,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:7079546",
@@ -1630,7 +1670,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11529258",
@@ -1671,7 +1712,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10313227",
@@ -1713,7 +1755,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:508137",
@@ -1754,7 +1797,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24137020",
@@ -1795,7 +1839,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10311602",
@@ -1836,7 +1881,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:7078641",
@@ -1875,7 +1921,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x49ef6c661b",
@@ -1914,7 +1961,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1676325",
@@ -1953,7 +2001,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2715264",
@@ -1994,7 +2043,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24075229",
@@ -2035,7 +2085,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:13796712",
@@ -2076,7 +2127,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24202803",
@@ -2117,7 +2169,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:7075450",
@@ -2159,7 +2212,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484350",
@@ -2200,7 +2254,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11500627",
@@ -2241,7 +2296,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:18503586",
@@ -2283,7 +2339,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:1408175",
@@ -2324,7 +2381,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24202625",
@@ -2365,7 +2423,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2711199",
@@ -2406,7 +2465,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1674735",
@@ -2445,7 +2505,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:10315572",
@@ -2487,7 +2548,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:1408173",
@@ -2528,7 +2590,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24136885",
@@ -2570,7 +2633,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24136886",
@@ -2612,7 +2676,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24075252",
@@ -2653,7 +2718,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:1408166",
@@ -2692,7 +2758,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:10699066",
@@ -2731,7 +2798,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1649947",
@@ -2773,7 +2841,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2571977",
@@ -2812,7 +2881,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484100",
@@ -2853,7 +2923,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:477677",
@@ -2894,7 +2965,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24075171",
@@ -2936,7 +3008,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11528909",
@@ -2977,7 +3050,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11528834",
@@ -3018,7 +3092,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2574048",
@@ -3057,7 +3132,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1675423",
@@ -3096,7 +3172,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "xc1b3b95aa0",
@@ -3135,7 +3212,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x9340e7dbca",
@@ -3161,7 +3239,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "ben",
 "phone": true,
 "email": true,
 "address": "82 Sumner Ave, Concord, NC",
@@ -3174,7 +3252,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x030027452b",
@@ -3213,7 +3292,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "x5398d74a5a",
@@ -3252,7 +3332,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "xcd92766a83",
@@ -3291,7 +3372,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "x80e4cc841e",
@@ -3330,7 +3412,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "x59b49bb399",
@@ -3369,7 +3452,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10010732",
@@ -3408,7 +3492,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10083168",
@@ -3449,7 +3534,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10027385",
@@ -3490,7 +3576,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449711",
@@ -3532,7 +3619,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484340",
@@ -3573,7 +3661,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1980338",
@@ -3614,7 +3703,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2716871",
@@ -3653,7 +3743,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650778",
@@ -3694,7 +3785,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2714007; pi:2716536",
@@ -3735,7 +3827,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650757",
@@ -3777,7 +3870,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x880d780387",
@@ -3816,7 +3910,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:4934479",
@@ -3857,7 +3952,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484450",
@@ -3898,7 +3994,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10010412",
@@ -3937,7 +4034,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650716",
@@ -3976,7 +4074,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:6699335",
@@ -4017,7 +4116,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651023",
@@ -4059,7 +4159,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484236",
@@ -4100,7 +4201,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4934347",
@@ -4141,7 +4243,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11271190",
@@ -4182,7 +4285,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:12720075",
@@ -4224,7 +4328,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4934323",
@@ -4266,7 +4371,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x27286f0621",
@@ -4307,7 +4413,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:477593",
@@ -4348,7 +4455,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "xedce94c035",
@@ -4374,7 +4482,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "ben",
 "phone": true,
 "email": true,
 "address": "902 Pine Circle Dr NW, Concord, NC",
@@ -4387,7 +4495,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x5f9dc82b83",
@@ -4428,7 +4537,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10018407",
@@ -4467,7 +4577,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:508159",
@@ -4508,7 +4619,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10017471",
@@ -4549,7 +4661,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026528",
@@ -4590,7 +4703,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026501",
@@ -4631,7 +4745,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11269607",
@@ -4672,7 +4787,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025708",
@@ -4714,7 +4830,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11270004",
@@ -4755,7 +4872,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026350",
@@ -4796,7 +4914,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11438128",
@@ -4837,7 +4956,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11269822",
@@ -4879,7 +4999,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11517041",
@@ -4918,7 +5039,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025650",
@@ -4959,7 +5081,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025232",
@@ -5000,7 +5123,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10023629",
@@ -5039,7 +5163,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10022176",
@@ -5080,7 +5205,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026205",
@@ -5121,7 +5247,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:10639138",
@@ -5162,7 +5289,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026370",
@@ -5203,7 +5331,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:6733051",
@@ -5244,7 +5373,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11268264",
@@ -5283,7 +5413,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10022365",
@@ -5322,7 +5453,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026291",
@@ -5363,7 +5495,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10021124",
@@ -5404,7 +5537,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10013949",
@@ -5445,7 +5579,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1451351",
@@ -5486,7 +5621,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:6724873",
@@ -5527,7 +5663,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026167",
@@ -5566,7 +5703,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025688",
@@ -5608,7 +5746,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10018843",
@@ -5647,7 +5786,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10022686",
@@ -5686,7 +5826,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "xbfbfbbfb15",
@@ -5727,7 +5868,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:19551195",
@@ -5768,7 +5910,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:7080990",
@@ -5809,7 +5952,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10315876",
@@ -5851,7 +5995,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:10039640",
@@ -5877,7 +6022,7 @@
 "hubspot_id": "35134229784",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/35134229784",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "ben",
 "phone": false,
 "email": false,
 "address": "28019 SUMMERTON DR, SPRING, TX 77386",
@@ -5890,7 +6035,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10312747",
@@ -5932,7 +6078,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:2714205",
@@ -5973,7 +6120,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:1454113",
@@ -6012,7 +6160,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:1408275",
@@ -6053,7 +6202,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24132311",
@@ -6092,7 +6242,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:7080904",
@@ -6133,7 +6284,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11731102",
@@ -6174,7 +6326,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11730963",
@@ -6215,7 +6368,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:6738403",
@@ -6256,7 +6410,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:10313634",
@@ -6297,7 +6452,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10313421",
@@ -6339,7 +6495,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24202760",
@@ -6381,7 +6538,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2709776",
@@ -6420,7 +6578,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:19399458",
@@ -6461,7 +6620,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10011445",
@@ -6502,7 +6662,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:23996343",
@@ -6543,7 +6704,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10315810",
@@ -6585,7 +6747,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10315833",
@@ -6627,7 +6790,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:1408273",
@@ -6668,7 +6832,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:7080753",
@@ -6709,7 +6874,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:1408203",
@@ -6748,7 +6914,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:483603",
@@ -6787,7 +6954,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24202826",
@@ -6828,7 +6996,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:19399487",
@@ -6869,7 +7038,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11269817",
@@ -6908,7 +7078,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:19550019",
@@ -6949,7 +7120,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24075137",
@@ -6990,7 +7162,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:523782",
@@ -7029,7 +7202,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24137031",
@@ -7071,7 +7245,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11520097",
@@ -7113,7 +7288,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2574296",
@@ -7154,7 +7330,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:508129",
@@ -7195,7 +7372,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:831879",
@@ -7234,7 +7412,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:23996378; pi_raleigh:23996246",
@@ -7273,7 +7452,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1649971",
@@ -7314,7 +7494,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2573960",
@@ -7353,7 +7534,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:477419",
@@ -7394,7 +7576,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1675216",
@@ -7433,7 +7616,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:987975",
@@ -7474,7 +7658,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2713338",
@@ -7515,7 +7700,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2712201",
@@ -7556,7 +7742,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:506210",
@@ -7597,7 +7784,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:507923",
@@ -7636,7 +7824,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:1408238",
@@ -7677,7 +7866,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2712485",
@@ -7718,7 +7908,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x6f971bd870",
@@ -7759,7 +7950,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1649970",
@@ -7800,7 +7992,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1674958",
@@ -7839,7 +8032,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:10699073",
@@ -7880,7 +8074,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24136710",
@@ -7921,7 +8116,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10314634",
@@ -7962,7 +8158,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1675464",
@@ -8003,7 +8200,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650484",
@@ -8042,7 +8240,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:2574062",
@@ -8081,7 +8280,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1666569",
@@ -8122,7 +8322,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1666554",
@@ -8163,7 +8364,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10315699",
@@ -8205,7 +8407,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:11516745",
@@ -8246,7 +8449,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650502",
@@ -8287,7 +8491,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:19550038",
@@ -8329,7 +8534,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2713317",
@@ -8368,7 +8574,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1667867",
@@ -8407,7 +8614,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11528887",
@@ -8449,7 +8657,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10311572",
@@ -8490,7 +8699,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10314161",
@@ -8531,7 +8741,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:24136992",
@@ -8572,7 +8783,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:507935",
@@ -8613,7 +8825,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11510688",
@@ -8655,7 +8868,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10314757",
@@ -8697,7 +8911,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1652147",
@@ -8738,7 +8953,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11502798",
@@ -8780,7 +8996,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10315729",
@@ -8823,7 +9040,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:484341",
@@ -8862,7 +9080,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24071085",
@@ -8901,7 +9120,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2709688",
@@ -8940,7 +9160,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:6724854",
@@ -8981,7 +9202,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11499988",
@@ -9023,7 +9245,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1674966",
@@ -9062,7 +9285,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650481",
@@ -9101,7 +9325,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:24070961",
@@ -9140,7 +9365,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11500804",
@@ -9182,7 +9408,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:11530489",
@@ -9223,7 +9450,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:508144",
@@ -9262,7 +9490,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651984",
@@ -9304,7 +9533,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2573986",
@@ -9345,7 +9575,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1676551",
@@ -9386,7 +9617,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:508140",
@@ -9427,7 +9659,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1675119",
@@ -9468,7 +9701,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1649912",
@@ -9509,7 +9743,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1674917",
@@ -9550,7 +9785,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:19589512",
@@ -9592,7 +9828,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:483421",
@@ -9631,7 +9868,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:19550052",
@@ -9670,7 +9908,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651124",
@@ -9711,7 +9950,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:502376",
@@ -9750,7 +9990,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11269372",
@@ -9791,7 +10032,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24075060",
@@ -9832,7 +10074,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484319",
@@ -9873,7 +10116,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1674739",
@@ -9914,7 +10158,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:24073103",
@@ -9955,7 +10200,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651123",
@@ -9996,7 +10242,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:11437955",
@@ -10035,7 +10282,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "x4caf0bb330",
@@ -10076,7 +10324,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10083176",
@@ -10117,7 +10366,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:12744454",
@@ -10159,7 +10409,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "xf7410dbd3c",
@@ -10200,7 +10451,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026904",
@@ -10239,7 +10491,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025281",
@@ -10280,7 +10533,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:10026296",
@@ -10319,7 +10573,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10083241",
@@ -10360,7 +10615,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10011668",
@@ -10399,7 +10655,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10023593",
@@ -10440,7 +10697,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10010958",
@@ -10481,7 +10739,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10018859",
@@ -10522,7 +10781,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10019507",
@@ -10563,7 +10823,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025579",
@@ -10604,7 +10865,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10016774",
@@ -10645,7 +10907,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026348",
@@ -10686,7 +10949,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026858",
@@ -10727,7 +10991,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026910",
@@ -10768,7 +11033,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10083225",
@@ -10810,7 +11076,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026535; pi:10026498",
@@ -10851,7 +11118,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026288",
@@ -10893,7 +11161,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1449356",
@@ -10934,7 +11203,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449927",
@@ -10975,7 +11245,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4928441",
@@ -11017,7 +11288,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24074959",
@@ -11058,7 +11330,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449272",
@@ -11100,7 +11373,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:19550784",
@@ -11141,7 +11415,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24292667",
@@ -11182,7 +11457,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:24294427",
@@ -11223,7 +11499,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1451051",
@@ -11265,7 +11542,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484292",
@@ -11306,7 +11584,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4923482",
@@ -11348,7 +11627,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10026586",
@@ -11389,7 +11669,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484477",
@@ -11430,7 +11711,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:483194",
@@ -11469,7 +11751,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449652",
@@ -11510,7 +11793,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484474",
@@ -11551,7 +11835,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449881",
@@ -11592,7 +11877,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:6615654",
@@ -11631,7 +11917,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:502412",
@@ -11672,7 +11959,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:502508",
@@ -11713,7 +12001,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650786",
@@ -11754,7 +12043,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1651447",
@@ -11795,7 +12085,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1450404",
@@ -11836,7 +12127,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449728",
@@ -11877,7 +12169,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1649972",
@@ -11918,7 +12211,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651446",
@@ -11959,7 +12253,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449358",
@@ -12000,7 +12295,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650777",
@@ -12041,7 +12337,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:1408270",
@@ -12083,7 +12380,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651445",
@@ -12124,7 +12422,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449698",
@@ -12165,7 +12464,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2711111",
@@ -12206,7 +12506,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10019126",
@@ -12247,7 +12548,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1452342",
@@ -12289,7 +12591,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650763",
@@ -12330,7 +12633,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1450750",
@@ -12372,7 +12676,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650762",
@@ -12413,7 +12718,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1651444",
@@ -12454,7 +12760,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650056",
@@ -12493,7 +12800,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1650324",
@@ -12534,7 +12842,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1449242",
@@ -12576,7 +12885,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4934505",
@@ -12618,7 +12928,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484175",
@@ -12659,7 +12970,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650754",
@@ -12700,7 +13012,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484005",
@@ -12741,7 +13054,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651442",
@@ -12782,7 +13096,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650745",
@@ -12823,7 +13138,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650743",
@@ -12864,7 +13180,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484345",
@@ -12905,7 +13222,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:502411",
@@ -12946,7 +13264,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:15734853",
@@ -12988,7 +13307,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651440",
@@ -13029,7 +13349,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1980335",
@@ -13070,7 +13391,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650734",
@@ -13111,7 +13433,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:483798",
@@ -13152,7 +13475,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:14950015",
@@ -13193,7 +13517,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4929277",
@@ -13234,7 +13559,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1454240",
@@ -13275,7 +13601,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1456659",
@@ -13316,7 +13643,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2709521",
@@ -13357,7 +13685,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1980333",
@@ -13398,7 +13727,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4934458",
@@ -13440,7 +13770,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1450790",
@@ -13481,7 +13812,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1451197",
@@ -13522,7 +13854,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449937",
@@ -13563,7 +13896,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651948",
@@ -13604,7 +13938,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:831893",
@@ -13645,7 +13980,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650722",
@@ -13686,7 +14022,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651437",
@@ -13727,7 +14064,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651436",
@@ -13768,7 +14106,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1451101",
@@ -13809,7 +14148,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449792",
@@ -13850,7 +14190,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650029",
@@ -13876,7 +14217,7 @@
 "hubspot_id": "20360324871",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/20360324871",
 "on_call_sheet": "",
-"in_rough": "",
+"in_rough": "mike",
 "phone": false,
 "email": false,
 "address": "no address on record (see source link)",
@@ -13889,7 +14230,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:4923321",
@@ -13931,7 +14273,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1456664",
@@ -13972,7 +14315,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:19550785",
@@ -14013,7 +14357,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10010357",
@@ -14054,7 +14399,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650709",
@@ -14095,7 +14441,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1650708",
@@ -14136,7 +14483,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:503893",
@@ -14175,7 +14523,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484436",
@@ -14217,7 +14566,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1452587",
@@ -14258,7 +14608,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449911",
@@ -14300,7 +14651,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:21607198",
@@ -14342,7 +14694,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1454009",
@@ -14383,7 +14736,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449964",
@@ -14424,7 +14778,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4934392",
@@ -14465,7 +14820,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10024238",
@@ -14506,7 +14862,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4931536",
@@ -14547,7 +14904,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650689",
@@ -14588,7 +14946,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1650531",
@@ -14627,7 +14986,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1451165",
@@ -14668,7 +15028,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1453889",
@@ -14709,7 +15070,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1649939",
@@ -14750,7 +15112,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651431",
@@ -14791,7 +15154,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1650092",
@@ -14830,7 +15194,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1651028",
@@ -14871,7 +15236,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650684",
@@ -14912,7 +15278,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:2538778",
@@ -14951,7 +15318,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650096",
@@ -14990,7 +15358,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:484146",
@@ -15031,7 +15400,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:477597",
@@ -15073,7 +15443,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:6724867",
@@ -15114,7 +15485,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4929544",
@@ -15155,7 +15527,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:19550786",
@@ -15196,7 +15569,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:10111785",
@@ -15237,7 +15611,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4934351",
@@ -15278,7 +15653,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:2709675",
@@ -15319,7 +15695,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1651428",
@@ -15360,7 +15737,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:15079047",
@@ -15401,7 +15779,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1450098",
@@ -15443,7 +15822,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025267",
@@ -15484,7 +15864,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1449466",
@@ -15525,7 +15906,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:508156",
@@ -15566,7 +15948,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:7236685",
@@ -15607,7 +15990,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651424",
@@ -15648,7 +16032,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi_raleigh:484411",
@@ -15690,7 +16075,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651423",
@@ -15731,7 +16117,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651421",
@@ -15772,7 +16159,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651422",
@@ -15813,7 +16201,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1649934",
@@ -15854,7 +16243,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1481187",
@@ -15896,7 +16286,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1651015",
@@ -15937,7 +16328,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:484265",
@@ -15978,7 +16370,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650641",
@@ -16019,7 +16412,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:1651418",
@@ -16060,7 +16454,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:988003",
@@ -16101,7 +16496,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650638",
@@ -16142,7 +16538,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:4928541",
@@ -16183,7 +16580,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:1650634",
@@ -16224,7 +16622,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11268601",
@@ -16265,7 +16664,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025501",
@@ -16306,7 +16706,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10009978",
@@ -16345,7 +16746,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:10639127",
@@ -16386,7 +16788,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11269603",
@@ -16427,7 +16830,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:505808",
@@ -16469,7 +16873,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025376",
@@ -16511,7 +16916,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": false
 },
 {
 "id": "pi:6592135",
@@ -16553,7 +16959,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:505582",
@@ -16595,7 +17002,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:12717170; pi:10113830",
@@ -16638,7 +17046,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025301",
@@ -16679,7 +17088,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:6733013",
@@ -16721,7 +17131,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025314",
@@ -16763,7 +17174,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025420",
@@ -16805,7 +17217,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025070",
@@ -16848,7 +17261,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10021720",
@@ -16890,7 +17304,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025421",
@@ -16931,7 +17346,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025245",
@@ -16972,7 +17388,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi:10025373",
@@ -17013,7 +17430,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 },
 {
 "id": "pi_raleigh:11268823",
@@ -17055,7 +17473,8 @@
 "loan_note": "",
 "loan_detail": "",
 "placed": "",
-"placed_why": ""
+"placed_why": "",
+"site_known": true
 }
 ]
 }

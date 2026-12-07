@@ -30,11 +30,13 @@
 "id": "pi:1650362",
 "builder": "Four Corners of Charlotte",
 "project": "Hirva Rose",
-"loan": "UNCLEAR",
+"loan": "NO ADDRESS",
 "lender": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "loan check UNCLEAR: stays on the Radar (cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere)"
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-B71F8C17",
+"builder_on_board": "Four Corners of Charlotte"
 },
 {
 "id": "pi:1674727",
@@ -76,21 +78,25 @@
 "id": "pi:1676257",
 "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
 "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-"loan": "UNCLEAR",
+"loan": "LOAN UNCLEAR",
 "lender": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "loan check UNCLEAR: stays on the Radar (cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist)"
+"where": "Allocation",
+"why": "approved and loan check LOAN UNCLEAR",
+"site_code": "NL-BAAB8970",
+"builder_on_board": "Arthur Rutenberg Homes franchise"
 },
 {
 "id": "pi:2712501",
 "builder": "Northway Homes",
 "project": "Blacksmith Simple EC plan",
-"loan": "UNCLEAR",
+"loan": "NO ADDRESS",
 "lender": "cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "loan check UNCLEAR: stays on the Radar (cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere)"
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-1E1D7BFB",
+"builder_on_board": "Northway Homes"
 },
 {
 "id": "pi:6591897",
@@ -108,11 +114,13 @@
 "id": "pi:6724566",
 "builder": "Cross Custom Homes",
 "project": "FULSHEAR ROSE ESTATES",
-"loan": "UNCLEAR",
+"loan": "ENTITY MATCH",
 "lender": "cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "loan check UNCLEAR: stays on the Radar (cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend)"
+"where": "Allocation",
+"why": "approved and loan check ENTITY MATCH",
+"site_code": "NL-444F8925",
+"builder_on_board": "Cross Custom Homes"
 },
 {
 "id": "pi_raleigh:11517480",
@@ -142,31 +150,37 @@
 "id": "pi_raleigh:19399255",
 "builder": "Family Building Company",
 "project": "Subdivision - Regulated SUB26-0062",
-"loan": "UNCLEAR",
+"loan": "ENTITY MATCH",
 "lender": "cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "loan check UNCLEAR: stays on the Radar (cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC)"
+"where": "Allocation",
+"why": "approved and loan check ENTITY MATCH",
+"site_code": "NL-963E09EF",
+"builder_on_board": "Family Building Company"
 },
 {
 "id": "pi_raleigh:2502283",
 "builder": "Scott Lee Homes",
 "project": "Big Pine 2",
-"loan": "UNCLEAR",
+"loan": "LOAN UNCLEAR",
 "lender": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "loan check UNCLEAR: stays on the Radar (open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown)"
+"where": "Allocation",
+"why": "approved and loan check LOAN UNCLEAR",
+"site_code": "NL-755C6957",
+"builder_on_board": "Scott Lee Homes"
 },
 {
 "id": "pi_raleigh:2502308",
 "builder": "NEW HOME INC LLC",
 "project": "Fish Hawk Ranch- Phase 3, Lots 81-88",
-"loan": "UNCLEAR",
+"loan": "LOAN UNCLEAR",
 "lender": "open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "loan check UNCLEAR: stays on the Radar (open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown)"
+"where": "Allocation",
+"why": "approved and loan check LOAN UNCLEAR",
+"site_code": "NL-7330A68E",
+"builder_on_board": "NEW HOME INC"
 },
 {
 "id": "pi_raleigh:2574254",

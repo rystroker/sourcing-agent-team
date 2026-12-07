@@ -178,6 +178,10 @@ def main():
         x = placed.get(r["id"], {})
         r["placed"] = x.get("where", "")
         r["placed_why"] = x.get("why", "")
+        if x.get("loan") and x.get("loan") != "Not run":
+            r["loan"] = x["loan"]   # the status code (CLEAR, NO ADDRESS, ENTITY MATCH, LOAN UNCLEAR, LOAN IN PLACE)
+        a_ = (r.get("address") or "").strip()
+        r["site_known"] = bool(re.search(r"-?\d+\.\d+,\s*-?\d+\.\d+", a_)) or (bool(a_) and not a_.lower().startswith("no "))
     seen = {}
     for r in out:   # the same lead id twice keeps the first (Keenan's tab order)
         seen.setdefault(r["id"], r)

@@ -42,7 +42,7 @@ def queue(date, run=None):
     county = {r["key"]: r["county"].strip() for r in csv.DictReader(open(cp, encoding="utf-8"))} if os.path.exists(cp) else {}
     out = []
     for c in board(run):
-        if c.get("band") not in (1, 1.3, 1.6):
+        if c.get("band") not in (1, 1.3, 1.4, 1.5, 1.6):
             continue
         k = (c.get("key") or "").strip()
         if county.get(k) in NO_DATA:
