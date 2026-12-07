@@ -25,7 +25,9 @@ import rough as R
 TAG = {"Ben": "ben", "Mike": "mike"}
 
 
-def read_picks(path):
+def read_picks(path, released_only=False):
+    """{builder: pick}. released_only (Ryan, 2026-12-07: picks are released from the board before they reach the Call
+    Sheets): only Ben / Mike picks carrying released_at and no loaded_at; Pass and cleared picks are left alone."""
     raw = json.load(open(path, encoding="utf-8"))
     if isinstance(raw, dict):
         raw = raw.get("documents") or raw.get("docs") or raw.get("items") or list(raw.values())
@@ -33,6 +35,8 @@ def read_picks(path):
     for d in raw:
         d = d.get("data", d) if isinstance(d, dict) else {}
         b, p = d.get("builder"), d.get("pick")
+        if released_only and not (p in ("Ben", "Mike") and d.get("released_at") and not d.get("loaded_at")):
+            continue
         if isinstance(b, str) and p in ("Ben", "Mike", "Pass", ""):
             out[b] = p
     return out
@@ -54,6 +58,7 @@ def main():
     ap.add_argument("--date", required=True)
     ap.add_argument("--picks", required=True)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--released-only", action="store_true", help="load only picks Ryan released on the board (released_at set, not yet loaded)")
     ap.add_argument("--quote", default="", help="Ryan's exact words approving the load (required with --apply)")
     a = ap.parse_args()
     if a.apply and not a.quote.strip():
@@ -61,7 +66,7 @@ def main():
     today = date.fromisoformat(a.date)
     run = os.path.join(ROOT, "runs", a.date)
     st = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
-    picks = read_picks(a.picks)
+    picks = read_picks(a.picks, a.released_only)
     where = {s["builder"]: (t, s) for t, rep in st["reps"].items() for s in rep["slots"] if s.get("status") == "filled"}
     cands = {R.norm(c["builder"]): c for c in R.load_candidates(os.path.join(run, "call-list.csv"), None, today)}
     # A pick is Ryan's judgment: a builder the refill's gates would skip (loan screen, contact on record) still loads

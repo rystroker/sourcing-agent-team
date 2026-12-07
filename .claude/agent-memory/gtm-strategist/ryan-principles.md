@@ -1690,3 +1690,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Quote: "why is the 'DATA OK' If I'm also seeing this" (My Projects: "Not pulled from HubSpot for this run").
 - Cause: the My Projects pull was a one-off on Dec 4; the meter watched only the board and Scoreboard pulls.
 - Became: `scripts/pull_my_projects.py` (plan/build, read-only), run with every board pull (daily SKILL 1a2); `data_health.py` lists My Projects and Call Sheets history and goes red naming any section not pulled today; `check_run.py` "HubSpot fresh" requires the My Projects pull.
+
+## 2026-12-07: Pick in the Pick column, release to Call Sheets
+- Quote: "In the allocation tab, the sales mgr needs the ability to select ben or mike - and show that In the PICK column, before those picks are released to the CALL SHEETs TAB." Then "A: Queue, load next update".
+- Became: B / M buttons in each row's Pick column (dashed = picked, not released); "Release N picks to Call Sheets" in The Rough header writes released_at on each pick doc; released picks show solid with a clock until loaded. The morning run (or a session) loads them with `load_picks.py --released-only --apply` and sets loaded_at (daily SKILL "Released picks"). Unreleased picks never load. `check_picks.py` now ignores My Projects cards.
