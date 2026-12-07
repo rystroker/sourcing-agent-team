@@ -1346,6 +1346,19 @@ def main():
                     lp["settle"] = st_ + (f" ({pl['county'].strip()} doc {ids})" if ids and not ids.startswith("not on record") else "") + (f" · who: {pl['who'].strip()}" if (pl.get("who") or "").strip() else "")
             c["loanp"] = lp
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
+    # CLAUDE.md: "Engaged or later never enters the Rough." A builder in a rep's My Projects (owned, Engaged or later, with a
+    # live project; scripts/rough_kpi.py my_projects) is not allocatable: it leaves the Priority groups for the Flow tab
+    # (Ryan, 2026-12-07: "fix the flag" -- Ben Stout and JR Homes showed as allocatable while in Ben's My Projects).
+    _rk = _iu.spec_from_file_location("rough_kpi", os.path.join(ROOT, "scripts", "rough_kpi.py"))
+    _RK = _iu.module_from_spec(_rk); _rk.loader.exec_module(_RK)
+    _mine = {m["builder"]: tag for tag, ms in (_RK.my_projects(os.path.join(ROOT, "runs", RUN), TODAY) or {}).items() for m in ms}
+    BANDS[9] = "Engaged: in a rep's My Projects"
+    _mine_id = {str(m.get("company_id")): tag for tag, ms in (_RK.my_projects(os.path.join(ROOT, "runs", RUN), TODAY) or {}).items() for m in ms}
+    for c in board:
+        t_ = _mine.get(c["sheet_builder"]) or _mine_id.get(str(c.get("hs") or "").rstrip("/").split("/")[-1])
+        if t_ and not c.get("kept"):
+            c["band"], c["group_label"] = 9, BANDS[9]
+            c["heads"] = (f"Engaged: in {t_.title()}'s My Projects, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__RS__", json.dumps(rough_strip()))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
