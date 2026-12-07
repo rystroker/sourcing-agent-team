@@ -337,7 +337,9 @@ let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks-2026-12-07
 let cur=0;const open={1:true,1.3:true,1.4:true,1.5:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
 /* Ryan, 2026-12-06: "Once a builder Is allocated on the allocation page, It needs to move to an "Allocated" section at the
    very bottom." A Ben or Mike pick leaves its group for Allocated; a Pass stays where it is. */
-const AL=99,PS=98;const eb=r=>(P[key(r)]==="Ben"||P[key(r)]==="Mike")?AL:P[key(r)]==="Pass"?PS:r.band;
+/* Ryan, 2026-12-07: "I just clicked 'B' ... they seemed to disappear ... That should not happen until I release the picks":
+   a Ben or Mike pick stays in its group (dashed in the Pick column) until it is released or already in that rep's Rough */
+const AL=99,PS=98;const eb=r=>{const k=key(r),p=P[k];if(p==="Ben"||p==="Mike")return (r.kept===p||(typeof REL!=="undefined"&&REL[k]))?AL:r.band;return p==="Pass"?PS:r.band};
 /* Ryan, 2026-12-06: "If they are PASSed, take them off of the Priority Projects and add to the GTM Strategist tab for
    friday clean up". A Pass leaves the list; Ryan's GTM Strategist tab lists it for the Friday clean-up. */
 /* Ryan, 2026-12-06 ("C - and regroup them in the Flow section"): Allocation lists only builders that can be picked today

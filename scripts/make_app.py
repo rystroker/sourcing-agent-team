@@ -154,7 +154,8 @@ def restyle(mid, body):
         if m:
             ctl = re.sub(r'<img [^>]*>|<span class="ttl">[^<]*</span>', "", m.group(1))
             # Ryan, 2026-12-06: like Allocation, the title stays on one line and the goal sits under "How it works"
-            left = re.sub(r'<p><b>Goal:</b>(.*?)</p>', lambda g: '<details class="mh-help"><summary>How it works</summary><p><b>Goal:</b>' + g.group(1) + '</p></details>', m.group(2), count=1, flags=re.S)
+            # Ryan, 2026-12-07: "Remove the How it works button"
+            left = re.sub(r'<p><b>Goal:</b>(.*?)</p>', '', m.group(2), count=1, flags=re.S)
             head = (f'<header class="mhead"><div class="mh-l">{left}</div><div class="mh-r">{ctl}</div></header>')
             body = body[:m.start()] + head + body[m.end():]
     if mid == "allocation":
@@ -167,7 +168,7 @@ def restyle(mid, body):
             sub = " · ".join(x for x in (nice, (hs.group(1) if hs else "")) if x)
             # Ryan, 2026-12-06: one row (title, date, How it works) beside the Rough slot strips; Clear all moves into the help
             head = (f'<header class="mhead mh-al"><div class="mh-l"><div class="mh-titlerow"><h1>Allocation</h1></div><div class="mh-subrow"><p class="mh-sub">{sub}</p>'
-                    f'<details class="mh-help"><summary>How it works</summary><p>{help_}</p><p><button type="button" class="k-btn k-sm" id="clear2">Clear all choices</button></p></details></div></div>'
+                    f'</div></div>'
                     f'<div class="mh-r"><div class="bar" id="bar"></div></div></header>')
             body = body[:m.start()] + head + body[m.end():]
     return body
