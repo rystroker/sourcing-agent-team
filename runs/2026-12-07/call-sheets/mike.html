@@ -271,10 +271,14 @@ small{color:var(--muted)}
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,45%) minmax(0,1fr)}   /* Ryan, 2026-12-06: 45/55 on both tabs */
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:24px minmax(0,1fr) 30px 96px 30px 58px 50px 80px 58px;gap:6px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:24px minmax(0,1fr) 30px 96px 30px 58px 50px 80px 64px;gap:6px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
+.pq-g{display:inline-flex;gap:4px}.pq{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:6px;border:1px dashed var(--k-border-2,#9AA3AF);color:var(--muted);font:700 11px/1 var(--k-f-body);cursor:pointer;background:var(--panel)}
+.pq:hover{border-style:solid;color:var(--fg)}.pq.on{border:1.5px dashed #0073E6;color:#0073E6;background:#E8F2FD}
+.pkst{display:inline-flex;align-items:center;gap:3px}.pkst em{font-style:normal;color:#0073E6;font-size:12px}.pkst.rel .k-rep i{background:#0073E6}
+.relbtn{margin-left:auto;background:#FFFFFF;color:#0073E6;border:0;border-radius:6px;font:600 12px/1 var(--k-f-body);padding:6px 10px;cursor:pointer}.relbtn:hover{background:#E8F2FD}
 .thead{position:sticky;top:35px;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:760px){.trow{grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1.1fr) 26px 62px 34px;gap:5px}.trow .mk{display:none}.trow .st,.trow .ct{white-space:normal}.bandbtn>span:first-child{white-space:normal}}

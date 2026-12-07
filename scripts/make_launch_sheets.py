@@ -623,10 +623,14 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 /* the builder list is a tight table: one row per builder, one field per cell */
 .ws{grid-template-columns:minmax(0,45%) minmax(0,1fr)}   /* Ryan, 2026-12-06: 45/55 on both tabs */
 @media (max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
-.trow{display:grid;grid-template-columns:24px minmax(0,1fr) 30px 96px 30px 58px 50px 80px 58px;gap:6px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
+.trow{display:grid;grid-template-columns:24px minmax(0,1fr) 30px 96px 30px 58px 50px 80px 64px;gap:6px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
+.pq-g{display:inline-flex;gap:4px}.pq{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:6px;border:1px dashed var(--k-border-2,#9AA3AF);color:var(--muted);font:700 11px/1 var(--k-f-body);cursor:pointer;background:var(--panel)}
+.pq:hover{border-style:solid;color:var(--fg)}.pq.on{border:1.5px dashed #0073E6;color:#0073E6;background:#E8F2FD}
+.pkst{display:inline-flex;align-items:center;gap:3px}.pkst em{font-style:normal;color:#0073E6;font-size:12px}.pkst.rel .k-rep i{background:#0073E6}
+.relbtn{margin-left:auto;background:#FFFFFF;color:#0073E6;border:0;border-radius:6px;font:600 12px/1 var(--k-f-body);padding:6px 10px;cursor:pointer}.relbtn:hover{background:#E8F2FD}
 .thead{position:sticky;top:35px;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:760px){.trow{grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1.1fr) 26px 62px 34px;gap:5px}.trow .mk{display:none}.trow .st,.trow .ct{white-space:normal}.bandbtn>span:first-child{white-space:normal}}
@@ -673,7 +677,7 @@ details.k-more>summary::-webkit-details-marker{display:none}details.k-more>summa
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><div class="rcol"><article class="file" id="file" aria-live="polite"></article><div class="split" id="split" role="separator" aria-orientation="horizontal" aria-label="Drag to resize the two panels" tabindex="0"></div><aside class="file loanp" id="loan" aria-label="Loan check" aria-live="polite"></aside></div></div>
 <section style="margin-top:14px"><div class="acts"><button class="k-btn" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
-<p><small>Each pick saves the moment you make it, for everyone. Picks reach the call sheets when Ryan tells Claude to load them; the load is recorded in each rep's Rough.</small></p></section>
+<p><small>Each pick saves the moment you make it, for everyone. Pick Ben or Mike in the Pick column (dashed = not released). Release sends them to the Call Sheets at the next update (6:02 am, or when Claude rebuilds); the load is recorded in each rep's Rough.</small></p></section>
 <script>
 const D=__DATA__, BANDS=__BANDS__, CAP=15, RS=__RS__;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -697,17 +701,17 @@ function save0(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}
 /* Shared picks (Ryan, 2026-12-03: "B, build the shared picks"): every pick is a document in the board's db, so all
    viewers see the same picks and Claude reads them to load the Rough on Ryan's word. Without the db the page works as
    before, with picks kept in this browser only. */
-const RUN="__RUN__",COL="picks",OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID="",SYNC={};
+const RUN="__RUN__",COL="picks",OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID="",SYNC={},REL={};
 const did=k=>k.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,140);
 function pmsg(t){const m=document.getElementById("share");if(m)m.textContent=t}
 function save(){save0();push()}
-async function push(){if(!DB)return;for(const r of D){const k=key(r),v=(k in P)?P[k]:"";if((k in SYNC?SYNC[k]:"")===v)continue;SYNC[k]=v;
+async function push(){if(!DB)return;for(const r of D){const k=key(r),v=(k in P)?P[k]:"";if((k in SYNC?SYNC[k]:"")===v)continue;SYNC[k]=v;delete REL[k];
 try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:v,at:new Date().toISOString(),by:UID||""})}catch(e){pmsg("A pick was not saved for everyone ("+((e&&e.code)||"error")+"); it stays in this browser.")}}}
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){pmsg("Picks are saved in this browser only.");return}
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>pmsg("Shared picks have not loaded yet; picks stay in this browser for now."),10000);
 db.collection(COL).onSnapshot(sn=>{clearTimeout(t);if(!DB){DB=db;P={};preset();SYNC=Object.assign({},P)}
-sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK){P[x.builder]=x.pick;SYNC[x.builder]=x.pick}});
+REL={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK){P[x.builder]=x.pick;SYNC[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")}}});
 save0();draw();pmsg("Picks are shared: everyone who opens this board sees the same picks.")},
 e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
 function count(w){return D.filter(r=>P[key(r)]===w).length}
@@ -732,12 +736,13 @@ if(S.k==="rank"){if(ba===1e9){const pa=PO[P[key(D[a])]],pb=PO[P[key(D[b])]];if(p
 const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}" aria-pressed="${S.k===k}" title="${k==="rank"?"Back to rank order":"Sort by "+l.toLowerCase()+(S.k===k?"; click again to reverse":"")}">${l}${S.k===k&&k!=="rank"?(S.d>0?" ↑":" ↓"):""}</button>`;
 function list(){let h="",b=0;order().forEach(i=>{const r=D[i];if(eb(r)!==b){b=eb(r);const n=D.filter(x=>eb(x)===b).length;
 h+=`<button class="bandbtn${b>4&&b!==AL?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${b===AL?"Allocated":e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct ck ${cinfo(r)==="NO"?"n":"y"}" title="${e(cinfo(r)==="NO"?"No phone or email on record":"Contact on record: "+cinfo(r).replace("YES","phone and email").replace("phone and email, no email","phone, no email").replace("phone and email, no phone","email, no phone"))}">${cinfo(r)==="NO"?"✕":"✓"}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}</span><span>${P[key(r)]?(P[key(r)]==="Pass"?Kit.chip("Pass","neutral"):Kit.rep(P[key(r)])):""}</span></button>`});
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct ck ${cinfo(r)==="NO"?"n":"y"}" title="${e(cinfo(r)==="NO"?"No phone or email on record":"Contact on record: "+cinfo(r).replace("YES","phone and email").replace("phone and email, no email","phone, no email").replace("phone and email, no phone","email, no phone"))}">${cinfo(r)==="NO"?"✕":"✓"}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}</span><span class="pkcell">${pickCell(r)}</span></button>`});
 {const ps=D.filter(r=>eb(r)===PS).length;
 h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed builder${ps===1?"":"s"} wait${ps===1?"s":""} for Ryan's Friday clean-up. `:""}${D.filter(r=>!callable(r)&&eb(r)!==PS).length.toLocaleString("en-US")} builders that can't be called today are on the <a class="k-link" href="#flow">Flow tab</a>, grouped by what would make them callable.</div>`}
 /* Ryan, 2026-12-07: "add the same blue header ... as well as the section on the left. call the section on the left The Rough" */
 const toGo=D.filter(r=>callable(r)&&eb(r)!==AL&&eb(r)!==PS).length;
-document.getElementById("list").innerHTML=`<div class="al-sub">The Rough <span>${toGo} to allocate</span></div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
+const pend=pending();
+document.getElementById("list").innerHTML=`<div class="al-sub">The Rough <span>${toGo} to allocate</span>${pend.length?`<button type="button" class="relbtn" id="release" title="Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
@@ -787,9 +792,23 @@ sp.addEventListener("pointermove",mv);sp.addEventListener("pointerup",()=>{on=fa
 sp.addEventListener("keydown",ev=>{if(ev.key!=="ArrowUp"&&ev.key!=="ArrowDown")return;const cur_=parseFloat(getComputedStyle(rc).getPropertyValue("--top"))/100||.6;set(cur_+(ev.key==="ArrowUp"?-.05:.05));ev.preventDefault();ev.stopPropagation()})})();
 let lastCur=-1;
 function draw(){if(eb(D[cur])===AL&&!alOk){const j=order().find(i=>eb(D[i])!==AL);if(j!=null)cur=j}open[eb(D[cur])]=true;bar();list();file();bul();loan();if(cur!==lastCur){lastCur=cur;const f=document.getElementById("file");if(f)f.scrollTop=0}Kit.datesIn(document.getElementById("file"));Kit.datesIn(document.getElementById("loan"));const a=document.querySelector('.item[aria-current="true"]');if(a&&a.scrollIntoView)a.scrollIntoView({block:"nearest"})}
+/* Ryan, 2026-12-07: "the sales mgr needs the ability to select ben or mike - and show that In the PICK column, before those
+   picks are released to the CALL SHEETs TAB" ("A": released picks load at the next update). Pending = picked here, not yet
+   released (dashed); Released = waiting for the next update (solid, clock); In Rough = loaded. */
+function pending(){return D.filter(r=>{const k=key(r),p=P[k];return (p==="Ben"||p==="Mike")&&r.kept!==p&&!REL[k]})}
+function pickCell(r){const k=key(r),p=P[k]||"";if(p==="Pass")return Kit.chip("Pass","neutral");
+if((p==="Ben"||p==="Mike")&&r.kept===p)return `<span class="pkst in" title="In ${p}'s Rough">${Kit.rep(p)}</span>`;
+if((p==="Ben"||p==="Mike")&&REL[k])return `<span class="pkst rel" title="Released ${e(String(REL[k].r).slice(0,10))}: loads into ${p}'s Rough at the next update">${Kit.rep(p)}<em>◷</em></span>`;
+return `<span class="pq-g" role="group" aria-label="Pick a rep">${["Ben","Mike"].map(w=>`<span class="pq${p===w?" on":""}" role="button" tabindex="0" data-pq="${w}" aria-pressed="${p===w}" title="${p===w?"Picked for "+w+", not released yet: click to undo":"Pick for "+w}">${w[0]}</span>`).join("")}</span>`}
+function quick(i,w){const k=key(D[i]);if(P[k]===w)delete P[k];else P[k]=w;save();draw()}
+async function release(){const L=pending();if(!L.length)return;if(!DB){pmsg("Release needs the shared store, which is not available here; tell Claude in chat instead.");return}
+const at=new Date().toISOString();L.forEach(r=>REL[key(r)]={r:at,l:""});draw();let bad=0;
+for(const r of L){const k=key(r);try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:P[k],at,by:UID||"",released_at:at,released_by:UID||""})}catch(_){bad++;delete REL[k]}}
+draw();pmsg(bad?`${bad} release${bad===1?"":"s"} not saved; try again.`:`Released ${L.length} pick${L.length===1?"":"s"}: they load into the reps' Roughs and Call Sheets at the next update.`)}
 function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&eb(D[cur])===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
-document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;alOk=true;draw()});
+document.getElementById("list").addEventListener("click",ev=>{if(ev.target.closest("#release")){release();return}const q=ev.target.closest(".pq");if(q){const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq);return}const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;alOk=true;draw()});
+document.getElementById("list").addEventListener("keydown",ev=>{const q=ev.target.closest(".pq");if(q&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();ev.stopPropagation();const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq)}});
 document.getElementById("list").addEventListener("click",ev=>{const s=ev.target.closest(".sortb");if(!s)return;const k=s.dataset.s;if(k==="rank"){S={k:"rank",d:1}}else if(S.k===k){S.d=-S.d}else{S={k,d:k==="lots"?-1:1}}list()});
 document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();
@@ -1327,6 +1346,19 @@ def main():
                     lp["settle"] = st_ + (f" ({pl['county'].strip()} doc {ids})" if ids and not ids.startswith("not on record") else "") + (f" · who: {pl['who'].strip()}" if (pl.get("who") or "").strip() else "")
             c["loanp"] = lp
     board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
+    # CLAUDE.md: "Engaged or later never enters the Rough." A builder in a rep's My Projects (owned, Engaged or later, with a
+    # live project; scripts/rough_kpi.py my_projects) is not allocatable: it leaves the Priority groups for the Flow tab
+    # (Ryan, 2026-12-07: "fix the flag" -- Ben Stout and JR Homes showed as allocatable while in Ben's My Projects).
+    _rk = _iu.spec_from_file_location("rough_kpi", os.path.join(ROOT, "scripts", "rough_kpi.py"))
+    _RK = _iu.module_from_spec(_rk); _rk.loader.exec_module(_RK)
+    _mine = {m["builder"]: tag for tag, ms in (_RK.my_projects(os.path.join(ROOT, "runs", RUN), TODAY) or {}).items() for m in ms}
+    BANDS[9] = "Engaged: in a rep's My Projects"
+    _mine_id = {str(m.get("company_id")): tag for tag, ms in (_RK.my_projects(os.path.join(ROOT, "runs", RUN), TODAY) or {}).items() for m in ms}
+    for c in board:
+        t_ = _mine.get(c["sheet_builder"]) or _mine_id.get(str(c.get("hs") or "").rstrip("/").split("/")[-1])
+        if t_ and not c.get("kept"):
+            c["band"], c["group_label"] = 9, BANDS[9]
+            c["heads"] = (f"Engaged: in {t_.title()}'s My Projects, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__RS__", json.dumps(rough_strip()))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')

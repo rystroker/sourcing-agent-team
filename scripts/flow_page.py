@@ -51,6 +51,8 @@ def build(date):
                    ["Probably too late", [row(c) for c in allc if c.get("band") == 6]]]},
         {"key": "scope", "title": "Out of scope", "note": "No live project of 5 or more lots on Keenan's sheet: sold out, built out, stalled or too small.",
          "parts": [["No live project of 5+ lots", [row(c) for c in allc if c.get("band") == 8]]]},
+        {"key": "engaged", "title": "Already engaged", "note": "In a rep's My Projects (owned, Engaged or later): worked there, never dealt into the Rough.",
+         "parts": [["In a rep's My Projects", [row(c) for c in allc if c.get("band") == 9]]]},
     ]
     return {"notcall": nc, "date": date, "current": cur, "history": [{"date": h["date"], "rows": h["rows"]} for h in hist],
             "drops": drops, "in_window_board": sum(v for k, v in groups.items() if k.startswith("Priority")),

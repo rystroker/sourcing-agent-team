@@ -19,6 +19,16 @@ specialists, run your scripts first (`scripts/strategist_status.py`,
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
+**Released picks (Ryan, 2026-12-07: "the sales mgr needs the ability to select ben or mike - and show that In the PICK
+column, before those picks are released to the CALL SHEETs TAB"; "A": they load at the next update).** Right after
+`rough.py` (step 1 of the Rough block): read the shared app's db collection `picks` (ArtifactData `list`, url
+https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz) to `runs/<today>/launch/picks.json`, then
+`python3 -I scripts/load_picks.py --date <today> --picks runs/<today>/launch/picks.json --released-only --apply --quote "Released on the Allocation board by Ryan (<released_at>)"`.
+Only Ben / Mike picks with `released_at` and no `loaded_at` load; picks not released stay on the board. Then set
+`loaded_at` on each loaded pick document (ArtifactData `batch`, pinned to the version read) so it is not loaded twice,
+and carry on with the call sheets rebuild (1b). Problems the script prints (no open slot, not on the Call List, held name)
+go on Blocked / flagged.
+
 **Radar approvals (Ryan, 2026-12-07: "once they are approved on the radar, kick them automatically to the loan check. Those
 that don't clear the loan check, keep them on the radar tab, they don't pass to the allocation tab").** Before Builder
 Prioritization: read the private app's db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S) with `ArtifactData` `list`,

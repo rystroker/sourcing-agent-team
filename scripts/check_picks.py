@@ -19,7 +19,7 @@ S = data(os.path.join(ROOT, "runs", a.date, "call-sheets", "shared.html"), "S")
 out = []
 for key, rep in S["reps"].items():
     first = rep["first"]
-    cards = {c["sheet_builder"]: c for c in rep["cards"]}
+    cards = {c["sheet_builder"]: c for c in rep["cards"] if not c.get("my")}   # My Projects are not board picks (engaged, owned)
     picks = {b for b, c in board.items() if c["kept"] == first}
     out += [f"{first}: on the call sheet, not a pick on the board: {b}" for b in sorted(set(cards) - picks)]
     out += [f"{first}: a pick on the board, not on the call sheet: {b}" for b in sorted(picks - set(cards))]
