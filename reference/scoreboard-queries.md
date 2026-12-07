@@ -412,3 +412,11 @@ by owner, unowned Homebuilder `SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WH
 GROUP BY hubspot_owner_id` (the row named "Unassigned"), and open deals by deal owner (`opendeals_by_owner.tsv`: `SELECT hubspot_owner_id,
 dealstage, COUNT(*) FROM DEAL WHERE pipeline = '791216433' AND hubspot_owner_id IN (...) AND dealstage NOT IN ('1158225593','1158225664')
 GROUP BY hubspot_owner_id, dealstage`).
+
+## Calendar (Ryan, 2026-12-07; `scripts/pull_calendar.py`)
+Effort per day reuses C1, E1, E2 and M1. Wins, last 10 business days (`{START}` = the first day shown):
+```sql
+SELECT hs_object_id, name, hubspot_owner_id, hs_v2_date_entered_salesqualifiedlead FROM COMPANY WHERE hs_v2_date_entered_salesqualifiedlead >= '{START}' AND hubspot_owner_id IN ('81820750', '404745642') LIMIT 200
+SELECT hs_object_id, dealname, hubspot_owner_id, hs_v2_date_entered_1158225588 FROM DEAL WHERE pipeline = '791216433' AND hubspot_owner_id IN ('81820750', '404745642') AND hs_v2_date_entered_1158225588 >= '{START}' LIMIT 200
+SELECT hs_object_id, dealname, hubspot_owner_id, hs_v2_date_entered_1322133851 FROM DEAL WHERE pipeline = '791216433' AND hubspot_owner_id IN ('81820750', '404745642') AND hs_v2_date_entered_1322133851 >= '{START}' LIMIT 200
+```

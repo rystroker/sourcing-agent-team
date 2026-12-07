@@ -78,7 +78,10 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    1a4 again in that session, plus the My Projects pull (Ryan, 2026-12-07: "why is the 'DATA OK' If I'm also seeing
    this"): `python3 -I scripts/pull_my_projects.py --plan --date <today>`, run its two read-only queries (save the
    companies result's raw JSON to `runs/<today>/raw/my-projects/companies.json` and the deals "Dataset TSV" to
-   `deals.tsv`), then `--build`. Without it the Call Sheets show "My Projects: not pulled" and the meter turns red. Then re-run `scripts/data_health.py --date <today>` before `make_app.py` (Ryan, 2026-12-06: "a"):
+   `deals.tsv`), then `--build`. Without it the Call Sheets show "My Projects: not pulled" and the meter turns red.
+   After the Scoreboard pull, the Scoreboard's 2-week calendar (Ryan, 2026-12-07: "a rolling weekly calendar that shows Mike
+   and Ben's accomplishments or efforts"): `python3 -I scripts/pull_calendar.py --plan --date <today>`, run its three
+   read-only win queries and save them as `runs/<today>/raw/calendar/wins.json` (shape in the printout), then `--build`. Then re-run `scripts/data_health.py --date <today>` before `make_app.py` (Ryan, 2026-12-06: "a"):
    the page ages the meter's HubSpot time live, so a meter built before the pull shows "Refresh failed"; `check_run.py`
    "Data health" fails until it is rebuilt.
 1a4. **Elementix refresh for Priority projects (Ryan, 2026-12-03: "Make sure that Elementix is added to that daily refresh
