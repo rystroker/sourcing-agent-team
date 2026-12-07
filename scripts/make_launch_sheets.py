@@ -629,6 +629,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
 .pq-g{display:inline-flex;gap:4px}.pq{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:6px;border:1px dashed var(--k-border-2,#9AA3AF);color:var(--muted);font:700 11px/1 var(--k-f-body);cursor:pointer;background:var(--panel)}
 .pq:hover{border-style:solid;color:var(--fg)}.pq.on{border:1.5px dashed #0073E6;color:#0073E6;background:#E8F2FD}
+.pq.pq-no,.pk.pq-no{background:#D92D20!important;border:1.5px solid #D92D20!important;color:#FFFFFF!important;transition:none}
 .pkst{display:inline-flex;align-items:center;gap:3px}.pkst em{font-style:normal;color:#0073E6;font-size:12px}.pkst.rel .k-rep i{background:#0073E6}
 .relbtn{margin-left:auto;background:#FFFFFF;color:#0073E6;border:0;border-radius:6px;font:600 12px/1 var(--k-f-body);padding:6px 10px;cursor:pointer}.relbtn:hover{background:#E8F2FD}
 .thead{position:sticky;top:35px;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
@@ -720,8 +721,14 @@ function count(w){return D.filter(r=>P[key(r)]===w).length}
 /* Ryan, 2026-12-06 ("use B, and each time a user Is allocted from the main panel, the slot strip reflects the totals"):
    one 15-dot strip per rep. Dark = in the Rough today; royal blue = allocated here, loads into the Rough on Ryan's word;
    open = an empty slot. A builder that left the Rough (engaged, removed) is not counted again. */
+/* Ryan, 2026-12-07: "when I select 'B' ... show the circles 'filling up' in the meter ... I should not be able to choose more
+   than are available up top"; "A: Block it". Picked-here counts until it is loaded (or skipped at the load). */
+function slots(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
+const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filter(r=>{const k=key(r);return P[k]===w&&r.kept!==w&&!(typeof REL!=="undefined"&&REL[k]&&REL[k].l)}).length;
+return {inR,add,open:Math.max(0,CAP-inR-add)}}
+function noRoom(el){if(!el)return;el.classList.add("pq-no");setTimeout(()=>el.classList.toggle("pq-no",false),650);pmsg("No open slot: that rep's Rough is full (15 of 15 with today's picks).")}
 function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
-const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filter(r=>P[key(r)]===w&&r.kept!==w&&!gone.has(key(r))).length;
+const {inR,add}=slots(w);
 const used=Math.min(CAP,inR+add),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
 const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&Kit.lateDue(DU[r.sheet_builder])).length);
 const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":""}"></i>`).join("");
@@ -802,15 +809,15 @@ function pickCell(r){const k=key(r),p=P[k]||"";if(p==="Pass")return Kit.chip("Pa
 if((p==="Ben"||p==="Mike")&&r.kept===p)return `<span class="pkst in" title="In ${p}'s Rough">${Kit.rep(p)}</span>`;
 if((p==="Ben"||p==="Mike")&&REL[k])return `<span class="pkst rel" title="Released ${e(String(REL[k].r).slice(0,10))}: loads into ${p}'s Rough at the next update">${Kit.rep(p)}<em>◷</em></span>`;
 return `<span class="pq-g" role="group" aria-label="Pick a rep">${["Ben","Mike"].map(w=>`<span class="pq${p===w?" on":""}" role="button" tabindex="0" data-pq="${w}" aria-pressed="${p===w}" title="${p===w?"Picked for "+w+", not released yet: click to undo":"Pick for "+w}">${w[0]}</span>`).join("")}</span>`}
-function quick(i,w){const k=key(D[i]);if(P[k]===w)delete P[k];else P[k]=w;save();draw()}
+function quick(i,w,el){const k=key(D[i]);if(P[k]===w)delete P[k];else{if(slots(w).open<=0){noRoom(el);return}P[k]=w}save();draw()}
 async function release(){const L=pending();if(!L.length)return;if(!DB){pmsg("Release needs the shared store, which is not available here; tell Claude in chat instead.");return}
 const at=new Date().toISOString();L.forEach(r=>REL[key(r)]={r:at,l:""});draw();let bad=0;
 for(const r of L){const k=key(r);try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:P[k],at,by:UID||"",released_at:at,released_by:UID||""})}catch(_){bad++;delete REL[k]}}
 draw();pmsg(bad?`${bad} release${bad===1?"":"s"} not saved; try again.`:`Released ${L.length} pick${L.length===1?"":"s"}: they load into the reps' Roughs and Call Sheets at the next update.`)}
-function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
+function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{if((w==="Ben"||w==="Mike")&&slots(w).open<=0){noRoom(document.querySelector('#file .pk[data-w="'+w+'"]'));return}const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&eb(D[cur])===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
-document.getElementById("list").addEventListener("click",ev=>{if(ev.target.closest("#release")){release();return}const q=ev.target.closest(".pq");if(q){const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq);return}const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;alOk=true;draw()});
-document.getElementById("list").addEventListener("keydown",ev=>{const q=ev.target.closest(".pq");if(q&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();ev.stopPropagation();const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq)}});
+document.getElementById("list").addEventListener("click",ev=>{if(ev.target.closest("#release")){release();return}const q=ev.target.closest(".pq");if(q){const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq,q);return}const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;alOk=true;draw()});
+document.getElementById("list").addEventListener("keydown",ev=>{const q=ev.target.closest(".pq");if(q&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();ev.stopPropagation();const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq,q)}});
 document.getElementById("list").addEventListener("click",ev=>{const s=ev.target.closest(".sortb");if(!s)return;const k=s.dataset.s;if(k==="rank"){S={k:"rank",d:1}}else if(S.k===k){S.d=-S.d}else{S={k,d:k==="lots"?-1:1}}list()});
 document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();
@@ -1386,6 +1393,16 @@ def main():
         if t_ and not c.get("kept"):
             c["band"], c["group_label"] = 9, BANDS[9]
             c["heads"] = (f"Engaged: in {t_.title()}'s My Engaged Builders, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
+    # Same rule from the HubSpot lifecycle pulled for released picks (launch/picks-lifecycle.json, read-only): a builder at
+    # Engaged / Pipeline / Customer was skipped at the load, so it is not offered again (City Choice, 2026-12-07).
+    _lp = os.path.join(ROOT, "runs", RUN, "launch", "picks-lifecycle.json")
+    _life = json.load(open(_lp, encoding="utf-8")).get("builders", {}) if os.path.exists(_lp) else {}
+    _LATE = {"salesqualifiedlead": "Engaged", "opportunity": "Pipeline", "customer": "Customer"}
+    for c in board:
+        lc_ = (_life.get(c["sheet_builder"]) or _life.get(c.get("builder", "")) or ["", ""])[0]
+        if lc_ in _LATE and not c.get("kept") and c.get("band") != 9:
+            c["band"], c["group_label"] = 9, BANDS[9]
+            c["heads"] = (f"Engaged or later: HubSpot lifecycle {_LATE[lc_]}, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__RS__", json.dumps(rough_strip()))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
