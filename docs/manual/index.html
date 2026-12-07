@@ -1,0 +1,284 @@
+<title>Builder Coverage Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an internal product guide, calm and exact
+   IDEA the app's own manual: same blue bar, same chips, real screens with numbered callouts
+   PICTURE annotated screenshots of each tab; a flow diagram of the daily loop for Ron
+   COLOUR white ground, ink #0f1a2a, Primary Blue #0073E6 bars, Dark Blue #004080 marks, Avenue One Yellow #FFE666 accent only
+   TYPE Space Grotesk for titles and numbers + Inter text
+   LAYOUT full-width screenshot, callout key beside it on a laptop, under it on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#0f1a2a,#e8eef7);--mute:light-dark(#5b6676,#9fb0c6);--line:light-dark(#e3e8ef,#24324a);--soft:light-dark(#f3f6fa,#141e2e);--blue:#0073E6;--dark:light-dark(#004080,#7fb8ff);--yel:#FFE666;--red:#D92D20;--amber:#F0B429}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:clamp(32px,5vw,48px);margin:0 0 10px}
+h2{font-size:clamp(24px,3.2vw,32px);margin:0 0 8px}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.bar{background:var(--blue);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding-block:12px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--blue);z-index:6}
+.bar .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.bar b{font-size:18px}
+.bar a{color:#fff;text-decoration:none;font-weight:500;opacity:.9}
+.bar a:hover{opacity:1;text-decoration:underline}
+.hero{border-bottom:1px solid var(--line)}
+.lead{font-size:19px;color:var(--mute);max-width:62ch}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.part{display:block;border:1px solid var(--line);border-radius:12px;padding:18px;text-decoration:none;color:var(--ink);background:var(--soft)}
+.part .tag{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;margin-bottom:8px}
+.part p{color:var(--mute);margin:0}
+.sec-head{background:var(--blue);color:#fff}
+.sec-head p{color:#e5f2ff;font-size:18px}
+.shot{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:22px 0 8px}
+.frame{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);align-self:start}
+.frame img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#004080;color:#fff;font:700 15px/26px Inter,sans-serif;text-align:center;border:2px solid var(--yel);box-shadow:0 0 0 2px #fff}
+@media(max-width:600px){.pin{width:22px;height:22px;font-size:12px;line-height:18px}}
+.key{list-style:none;padding:0;margin:0;display:grid;gap:14px 22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.key li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.key .n{width:26px;height:26px;border-radius:50%;background:#004080;color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center;border:2px solid var(--yel);box-sizing:content-box}
+.key b{display:block}
+.key span{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.card.soft{background:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:12px}
+.steps li::before{content:counter(s);font:700 26px/44px "Space Grotesk",sans-serif;color:var(--dark);text-align:center;border:2px solid var(--dark);border-radius:50%;width:44px;height:44px}
+.steps b{display:block;font-size:17px}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.c-blue{background:#E5F2FF;color:#004080}
+.c-grey{background:#6b7280;color:#fff}
+.c-pale{background:#e5e7eb;color:#374151}
+.c-amb{background:#FFF4CC;color:#8a5a00}
+.c-red{background:#FDE8E6;color:#B42318}
+.c-todo{background:#fff;color:#8a5a00;border-color:#d99a00}
+.c-done{background:#fff;color:#004080;border-color:#004080}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:20px 0;counter-reset:f}
+.st{position:relative;padding:14px 14px 14px 14px;border:1px solid var(--line);background:var(--soft);margin:0 14px 14px 0;border-radius:10px}
+.st::after{content:"→";position:absolute;right:-14px;top:50%;transform:translate(50%,-50%);color:var(--dark);font-weight:700}
+.st:last-child::after{content:""}
+.st .who{font-size:12px;font-weight:700;color:#fff;background:var(--dark);border-radius:999px;padding:1px 8px;display:inline-block;margin-bottom:6px}
+.st.ron{background:#FFF9D6;border-color:#E6C800}
+.st.ron .who{background:#8a5a00}
+.st b{display:block;font-size:15px}
+.st span{font-size:13px;color:var(--mute)}
+.ron-line{color:var(--ink)}
+.check{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.check li::before{content:"☐ ";color:var(--dark);font-weight:700}
+.note{border-left:4px solid var(--yel);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.big{font:700 clamp(36px,5vw,52px)/1 "Space Grotesk",sans-serif;color:var(--dark)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin:18px 0}
+.stats div span{display:block;color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.st::after{content:"↓";right:50%;top:auto;bottom:-14px;transform:translate(50%,50%)}.st{margin-right:0}}
+</style>
+
+<div class="bar band"><div class="wrap"><b>Builder Coverage Guide</b><a href="#reps">Part 1 · Reps</a><a href="#ron">Part 2 · Ron</a><a href="#legend">What the colours mean</a></div></div>
+
+<section class="band hero"><div class="wrap">
+<h1>Builder Coverage: one place to find, call and land builder projects</h1>
+<p class="lead">Every morning the app shows each rep the builders whose project needs a loan right now, everything known about that project, and who to call. One job: turn a recorded plat or filed plan into a project the Capital Team sees.</p>
+<p style="color:var(--mute);font-size:14px">Best read on a computer: the screens below are the real app, Dec 7 build.</p>
+<div class="stats">
+<div><div class="big">15</div><span>builders in your Rough at a time</span></div>
+<div><div class="big">6</div><span>touches in 15 business days, 3+ of them calls</span></div>
+<div><div class="big">10</div><span>Project submissions a month per rep (goal)</span></div>
+<div><div class="big">6:02</div><span>am ET: the app refreshes on weekdays</span></div>
+</div>
+<div class="parts">
+<a class="part" href="#reps"><span class="tag">Part 1 · Reps</span><h3>Your day in the app</h3><p>Call Sheets, the Loop, what every chip means, how you earn new builders.</p></a>
+<a class="part" href="#ron"><span class="tag">Part 2 · Ron</span><h3>How the workflow comes together</h3><p>The daily loop end to end, the GTM Strategist page and your Friday HubSpot list.</p></a>
+</div>
+</div></section>
+
+<section class="band sec-head" id="reps"><div class="wrap">
+<h2>Part 1 · For the reps: find your diamonds</h2>
+<p>The app does the digging: county filings, loan checks, HubSpot history. You spend your time on the call.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Why this is worth your time</h2>
+<div class="cols">
+<div class="card soft"><h3>Finished lots: call now</h3><p>The county recorded the final plat. Roads and utilities are in, so the builder needs a construction loan now. These lead your list.</p></div>
+<div class="card soft"><h3>Plan filed: call soon</h3><p>The builder filed a plan and is about to put in roads and utilities. They need a development or AD&amp;C loan soon.</p></div>
+<div class="card soft"><h3>Only timely builders</h3><p>No relationship calls. A builder reaches you only with a live project of 5+ lots in its call window and a loan check run.</p></div>
+</div>
+<p><b>Your score is outcomes:</b> Project submissions, Capital Review, Deals. Logging calls is hygiene, but it's also how the app knows where you are.</p>
+
+<h2 style="margin-top:28px">Your day in 6 steps</h2>
+<ol class="steps">
+<li><div><b>Open Call Sheets and pick your name</b>Mike | Ben switch, top left. Check the Data OK chip in the top bar: HubSpot was pulled today.</div></li>
+<li><div><b>Work "Action now" from the top</b>Overdue first, then due today, then not started. The Status column says how late ("4d late") or when it's due.</div></li>
+<li><div><b>Read the project before you dial</b>Headline box, the call window bar, the builder's other projects and how they fund today. Who to call is last on purpose.</div></li>
+<li><div><b>Make the call</b>Goal: a live project for capital. Find out where it stands, how they fund it, what's next.</div></li>
+<li><div><b>Log it in HubSpot with the outcome</b>Use "Open in HubSpot". "Mark called" is only your own reminder in this browser until HubSpot shows the call.</div></li>
+<li><div><b>Next builder →</b>Then glance at Coming up and My Projects, your engaged builders with a live project.</div></li>
+</ol>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Call Sheets: your daily list</h2>
+<p>Left: who to work. Right: everything about the builder you picked.</p>
+<div class="shot">
+<div class="frame"><img src="img/callsheets.png" alt="Call Sheets tab, Mike's list with Ascot Homes open" width="2880" height="1800">
+<span class="pin" style="left:21.5%;top:9.6%">1</span><span class="pin" style="left:51.5%;top:8.8%">2</span><span class="pin" style="left:10.5%;top:19.6%">3</span><span class="pin" style="left:38.5%;top:19.6%">4</span><span class="pin" style="left:28%;top:65%">5</span><span class="pin" style="left:97.3%;top:19.6%">6</span><span class="pin" style="left:75%;top:31%">7</span><span class="pin" style="left:97.5%;top:63.6%">8</span><span class="pin" style="left:73.5%;top:97%">9</span></div>
+<ol class="key">
+<li><span class="n">1</span><div><b>Mike | Ben</b><span>Your list. "HubSpot as of" is when the data was last pulled.</span></div></li>
+<li><span class="n">2</span><div><b>Your 15 slots</b><span>Each dot is a Rough slot. Yellow = late, dark blue = active, empty = open. Attempts and your last attempt sit under it.</span></div></li>
+<li><span class="n">3</span><div><b>The Rough</b><span>Your new prospects: Action now (overdue, due today, not started), then Coming up.</span></div></li>
+<li><span class="n">4</span><div><b>Status and Last action</b><span>"4d late", "not started" or the due date. Last action shows your last call or email and days since; red "none logged" means nothing in HubSpot.</span></div></li>
+<li><span class="n">5</span><div><b>My Projects</b><span>Builders already engaged with you on a live project. Same detail panel.</span></div></li>
+<li><span class="n">6</span><div><b>Project Status bar</b><span>Loop step ("Step 1 of 6 · Day 1 call"), how late, last attempt, New or Warm (see the colour key).</span></div></li>
+<li><span class="n">7</span><div><b>Headline box</b><span>Lots, project, filing date, address. The red X on the state map is the project; yellow dots are our markets. "Open map" goes to satellite view.</span></div></li>
+<li><span class="n">8</span><div><b>Call window</b><span>One line tells you why now; the bar shows the filing, the window and today.</span></div></li>
+<li><span class="n">9</span><div><b>Open in HubSpot · Mark called · Next builder</b><span>Always at the bottom of the screen.</span></div></li>
+</ol>
+</div>
+<div class="note">Scroll the right panel for the rest: <b>The builder</b> (other projects, how they fund today), <b>Our history</b>, <b>Who to call</b> (click a number to call), then the grey <b>county box</b>: what this filing step means in that county.</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The Loop: 6 touches, 15 business days</h2>
+<p>Every new builder in your Rough gets the same rhythm. At least 3 touches are calls logged in HubSpot with a disposition. Each touch ties back to the builder's own filing.</p>
+<div class="scroll"><table>
+<thead><tr><th>Day</th><th>1</th><th>3</th><th>6</th><th>8</th><th>11</th><th>14</th></tr></thead>
+<tbody><tr><td>Touch</td><td><span class="chip c-blue">Call</span></td><td><span class="chip c-pale">Email</span></td><td><span class="chip c-blue">Call</span></td><td><span class="chip c-pale">Email</span></td><td><span class="chip c-blue">Call</span></td><td><span class="chip c-pale">Email</span></td></tr></tbody>
+</table></div>
+<div class="cols">
+<div class="card"><h3>When is a step "late"?</h3><p>Noon of the next business day after it's due. Weekends don't count: a Friday step turns late Monday at noon.</p></div>
+<div class="card"><h3>How a builder leaves the Rough</h3><p>They reply (moves to My Projects), you disqualify with a reason, they give a callback date, or 6 touches are done. No reply: back in the queue after 14 quiet days.</p></div>
+<div class="card"><h3>How you earn builders</h3><p>Each builder who engages earns you a refill of that slot. The Rough stays at 15. Engage more, see more new projects.</p></div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>Allocation: where your builders come from</h2>
+<p>Ryan deals builders here, ranked by how urgently the project needs a loan. You can watch what is coming to you.</p>
+<div class="shot">
+<div class="frame"><img src="img/allocation.png" alt="Allocation tab with Riverway Homes open" width="2880" height="1800">
+<span class="pin" style="left:52%;top:10.4%">1</span><span class="pin" style="left:36.2%;top:19.6%">2</span><span class="pin" style="left:41.5%;top:19.6%">3</span></div>
+<ol class="key">
+<li><span class="n">1</span><div><b>Slot strip</b><span>Each rep's 15 slots: open, late, engaged this week.</span></div></li>
+<li><span class="n">2</span><div><b>Loan check</b><span>CLEAR = no construction loan found on these lots.</span></div></li>
+<li><span class="n">3</span><div><b>Pick: B = Ben, M = Mike</b><span>Dashed = picked, not released yet. Solid = released; lands on your Call Sheets at the next update.</span></div></li>
+</ol>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Scoreboard and Flow: how we're doing</h2>
+<div class="cols">
+<div class="card"><h3>Scoreboard</h3><p>Every number comes from HubSpot. Switch Team / Ben / Mike and Yesterday / Week / Month. <b>Needs attention</b> leads: each block has an owner and a "Do:" line.</p></div>
+<div class="card"><h3>Flow</h3><p>The funnel from Keenan's 1,493 builders to your Rough, updated Fridays. The red step is where we lose the most. Builders not callable today are grouped by what would make them callable.</p></div>
+</div>
+<div class="shot">
+<div class="frame"><img src="img/scoreboard.png" alt="Scoreboard tab with Needs attention" width="2880" height="1800">
+<span class="pin" style="left:62%;top:10.6%">1</span><span class="pin" style="left:13%;top:19.9%">2</span><span class="pin" style="left:38%;top:47.8%">3</span></div>
+<ol class="key">
+<li><span class="n">1</span><div><b>Whose numbers, which period</b><span>Team, Ben or Mike; yesterday, week or month to date.</span></div></li>
+<li><span class="n">2</span><div><b>Needs attention</b><span>Most urgent first, each with an owner: Reps, Ryan or Ron.</span></div></li>
+<li><span class="n">3</span><div><b>Do:</b><span>The one action that clears the block.</span></div></li>
+</ol>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)" id="legend"><div class="wrap">
+<h2>What the colours mean</h2>
+<div class="scroll"><table>
+<thead><tr><th>You see</th><th>It means</th></tr></thead>
+<tbody>
+<tr><td><span class="chip c-grey">Platted</span></td><td>Final plat recorded: finished lots, construction loan now.</td></tr>
+<tr><td><span class="chip c-pale">Plan approved</span> <span class="chip c-pale">Plan in review</span> <span class="chip c-pale">Plat in review</span></td><td>Earlier filing steps: development or AD&amp;C loan soon.</td></tr>
+<tr><td><span class="chip c-blue">● CLEAR</span></td><td>Loan check found no construction loan covering these lots.</td></tr>
+<tr><td><span class="chip c-amb">● UNSURE</span> <span class="chip c-amb">● NO ENTITY</span></td><td>The loan check couldn't confirm. Ask how they fund it.</td></tr>
+<tr><td><span class="chip c-red">● 4 workdays late</span> <span style="color:#D92D20;font-weight:600">4d late</span></td><td>A loop step is past due (business days).</td></tr>
+<tr><td><span class="dot" style="background:#F0B429"></span><span class="dot" style="background:#004080"></span><span class="dot" style="border:1.5px solid #9aa4b2"></span></td><td>Slot strip: late · in the Rough · open. On Allocation, royal blue = allocated and waiting to load.</td></tr>
+<tr><td><span class="chip c-pale">New</span> <span class="chip c-pale">Warm</span></td><td>New = no engagement yet. Warm = the builder engaged with us in the last 9 months.</td></tr>
+<tr><td><span class="chip" style="background:#0073E6;color:#fff">17 lots</span></td><td>Lots on this project.</td></tr>
+<tr><td><b style="color:#D92D20">✕</b> on a map</td><td>Where the project is. Yellow dots with airport codes (CLT, RDU, IAH, AUS, ATL) are our markets.</td></tr>
+<tr><td><span class="chip c-blue">✓ Data OK</span></td><td>Today's HubSpot pull worked. If it turns red, tell Ryan.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band sec-head" id="ron"><div class="wrap">
+<h2>Part 2 · For Ron: how the workflow comes together</h2>
+<p>The agents prepare every HubSpot change. You make the ones only you can, in one batch every Friday at 3 pm ET.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>The daily loop, end to end</h2>
+<p>Each box is one step and who owns it. Your step is in yellow.</p>
+<div class="flow">
+<div class="st"><span class="who">Keenan</span><b>County filings</b><span>Builders and projects sheet: plats, plans, leads</span></div>
+<div class="st"><span class="who">Claude · 6:02 am</span><b>Morning run</b><span>Pulls HubSpot, ranks builders, runs loan checks</span></div>
+<div class="st"><span class="who">Ryan</span><b>Ryan allocates</b><span>Approves new leads, deals builders to Ben or Mike</span></div>
+<div class="st"><span class="who">Reps</span><b>Call Sheets</b><span>Call, email, log every touch in HubSpot</span></div>
+<div class="st"><span class="who">Claude</span><b>Scoreboard + GTM Strategist</b><span>Reads HubSpot, lists decisions and HubSpot fixes</span></div>
+<div class="st ron"><span class="who">Ron · Fri 3 pm</span><b>HubSpot Implementation</b><span>Makes the week's changes; next run checks them</span></div>
+</div>
+<div class="note"><b>Why it matters to you:</b> the app reads only HubSpot. A wrong owner, a missing field or a deal on HOLD with no reason shows up as a wrong number on the Scoreboard and a wrong list for a rep.</div>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>The GTM Strategist page (sales manager's dashboard)</h2>
+<p>Ryan's page in the app. It holds his decisions and your HubSpot list, each with its data date and source. Today only Ryan has the link, so he sends you the list each Friday.</p>
+<div class="shot">
+<div class="frame"><img src="img/gtm.png" alt="GTM Strategist page with decisions, HubSpot Implementation and Friday clean-up" width="2880" height="3242">
+<span class="pin" style="left:12.5%;top:11%">1</span><span class="pin" style="left:18.5%;top:35.9%">2</span><span class="pin" style="left:36.8%;top:41.3%">3</span><span class="pin" style="left:60.5%;top:39.4%">4</span><span class="pin" style="left:25%;top:58.8%">5</span><span class="pin" style="left:24%;top:66.9%">6</span><span class="pin" style="left:24.5%;top:81%">7</span></div>
+<ol class="key">
+<li><span class="n">1</span><div><b>Your decisions</b><span>Ryan's list: only items the Strategist has a recommendation on.</span></div></li>
+<li><span class="n">2</span><div><b>HubSpot Implementation</b><span class="ron-line"><b>Your list.</b> One line per change: what, since when, source.</span></div></li>
+<li><span class="n">3</span><div><b>Status</b><span><span class="chip c-todo">To do</span> <span class="chip c-done">Done</span> or Blocked (with who it waits on). Done items drop off the next Friday.</span></div></li>
+<li><span class="n">4</span><div><b>Checked in HubSpot</b><span>The morning run re-reads HubSpot, read-only. If a fix is already true, it isn't on your list.</span></div></li>
+<li><span class="n">5</span><div><b>Rough refill</b><span>Whether open rep slots refill automatically.</span></div></li>
+<li><span class="n">6</span><div><b>Friday clean-up</b><span>Builders Ryan passed on; he keeps or clears each pass.</span></div></li>
+<li><span class="n">7</span><div><b>County filings</b><span>How fresh Keenan's plat data is, by county.</span></div></li>
+</ol>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Your Friday at 3 pm</h2>
+<div class="cols">
+<div class="card">
+<h3>Checklist</h3>
+<ul class="check">
+<li>Open this week's HubSpot Implementation list from Ryan.</li>
+<li>Before a bulk change, export the records you'll touch, so it can be undone.</li>
+<li>Work every <span class="chip c-todo">To do</span>. Urgent items are flagged.</li>
+<li>If you can't finish one, tell Ryan who it waits on: it shows as Blocked.</li>
+<li>Check the Scoreboard "HubSpot fields to check" block: it names you as owner.</li>
+</ul>
+</div>
+<div class="card">
+<h3>What happens after</h3>
+<p>The next morning run re-reads HubSpot and flips finished items to <span class="chip c-done">Done</span>. A week later they drop off.</p>
+<p>The Strategist then checks the effect on the Scoreboard and the reps' lists.</p>
+</div>
+</div>
+<h3 style="margin-top:20px">Who may change what in HubSpot</h3>
+<div class="scroll"><table>
+<thead><tr><th>Change</th><th>Who</th></tr></thead>
+<tbody>
+<tr><td>Create a company or contact for a builder on a rep's approved list (after a duplicate check)</td><td>Agents</td></tr>
+<tr><td>A rep's own Loop sequence: steps, enrolment, Loop fields</td><td>Agents, once you approve the permissions</td></tr>
+<tr><td>Change an existing company's owner</td><td>Ryan's yes; you or Ryan's access</td></tr>
+<tr><td>Everything else: merges, properties, lifecycle, owners to blank, HOLD reasons, lender tags</td><td><b>Ron</b>, Friday batch</td></tr>
+</tbody></table></div>
+<div class="note">Agents never send an email, place a call or contact a builder, lender or rep. Every HubSpot write beyond the first two rows above comes to you as one line: builder, what to change, why.</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Screens from the Dec 7, 2026 build. Questions or something looks wrong: tell Ryan.</div></footer>
