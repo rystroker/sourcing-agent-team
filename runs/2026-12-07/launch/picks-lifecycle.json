@@ -1,0 +1,9 @@
+{"pulled_at": "2026-12-07T21:05:00Z", "source": "HubSpot query_crm_data (read-only): COMPANY lifecyclestage, hubspot_owner_id for the released picks' company ids",
+ "builders": {"Ben Stout Construction": ["opportunity", "404745642"], "City Choice Homes": ["opportunity", "488628763"],
+  "DESIGNER CONSTRUCTION": ["salesqualifiedlead", "404745642"], "JR Homes": ["salesqualifiedlead", "404745642"],
+  "NEW HOME INC LLC": ["salesqualifiedlead", "404745642"], "Newmark Homes": ["marketingqualifiedlead", ""],
+  "Northway Homes": ["customer", "81820750"], "PRECISION CUSTOM HOMES & RENOVATIONS": ["salesqualifiedlead", "404745642"],
+  "Partners in Building": ["1191618385", "81820750"], "Riverway Homes": ["1191618385", "404745642"],
+  "Stoneworks": ["customer", "404745642"], "Kinger Homes": ["1191618385", "404745642"],
+  "Impression Homes": ["164524984", ""], "Robuck Homes": ["salesqualifiedlead", "488628763"],
+  "Raleigh Custom Homes": ["164524984", ""], "South Creek Construction": ["lead", ""]}}

@@ -74,6 +74,23 @@ def main():
     for r in csv.DictReader(open(os.path.join(run, "call-list.csv"), encoding="utf-8")):
         cands.setdefault(R.norm(r["builder"]), R.candidate_from_call_list(r))
     plan, problems = [], []
+    # CLAUDE.md: "Engaged or later never enters the Rough" (Ryan, 2026-12-07: the 20 released picks). A builder in either
+    # rep's My Engaged Builders, or at HubSpot lifecycle Engaged / Pipeline / Customer (launch/picks-lifecycle.json, a
+    # read-only pull), is skipped and listed; it already lives under My Engaged Builders or with its HubSpot owner.
+    import rough_kpi as RK
+    engaged = {m["builder"]: t for t, ms in (RK.my_projects(run, today) or {}).items() for m in ms}
+    lp = os.path.join(run, "launch", "picks-lifecycle.json")
+    life = json.load(open(lp, encoding="utf-8")).get("builders", {}) if os.path.exists(lp) else {}
+    LATE = {"salesqualifiedlead": "Engaged", "opportunity": "Pipeline", "customer": "Customer"}
+    skipped = []
+    for b in list(picks):
+        lc = (life.get(b) or ["", ""])[0]
+        if picks[b] in TAG and (b in engaged or lc in LATE):
+            why = f"in {engaged[b].title()}'s My Engaged Builders" if b in engaged else f"HubSpot lifecycle {LATE[lc]}"
+            skipped.append((b, picks[b], why)); problems.append(f"{b}: picked for {picks[b]}, not added: Engaged or later ({why})")
+            del picks[b]
+        elif lc == "164524984":
+            problems.append(f"{b}: HubSpot company is Disqualified with no owner; added on Ryan's pick (Ron: review the lifecycle)")
 
     def remove(tag, s, why):
         rep = st["reps"][tag]
