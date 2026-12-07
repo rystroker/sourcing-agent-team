@@ -565,6 +565,12 @@ h1{font-size:22px}
 small{color:var(--muted)}
 .item.trow span.ck,.trow .ck{text-align:center;font:700 15px/1 var(--k-f-body);overflow:visible}.item.trow span.ck.y{color:var(--k-ok)}.item.trow span.ck.n{color:var(--k-bad)}
 .thead .ct{text-align:center}
+.al-sub{position:sticky;top:0;z-index:3;display:flex;align-items:baseline;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);padding:9px 12px;border-radius:7px 7px 0 0}
+.al-sub span{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85}
+.loopbar{position:sticky;top:-16px;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;background:#0073E6;color:#FFFFFF;border-radius:7px 7px 0 0;padding:8px 12px;margin:-16px -18px 14px}
+.loopbar::-webkit-scrollbar{display:none}.loopbar>*{flex:none}
+.loopbar .lb-l{font:600 14px/1.2 var(--k-f-body);color:#FFFFFF;white-space:nowrap}
+.loopbar .lb-k{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;white-space:nowrap;padding-right:4px;border-right:1px solid rgba(255,255,255,.4);margin-right:2px}
 </style>
 <div class="top"><h1>__REP__ · this week's calls</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next year. <b>After:</b> log the call and one outcome word.</p></div>
 <div class="ws"><nav class="list" id="list" aria-label="Builders"></nav><article class="file" id="file" aria-live="polite"></article></div>
@@ -621,7 +627,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
-.thead{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
+.thead{position:sticky;top:35px;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .bandbtn{padding:6px 10px}.bandbtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:760px){.trow{grid-template-columns:20px minmax(0,1fr) 32px minmax(0,1.1fr) 26px 62px 34px;gap:5px}.trow .mk{display:none}.trow .st,.trow .ct{white-space:normal}.bandbtn>span:first-child{white-space:normal}}
 .tcpill{display:inline-block;font:600 12px var(--k-f-body);padding:4px 10px;border-radius:var(--k-r-pill);background:var(--k-neutral-soft);color:var(--k-neutral);margin:6px 0 2px}
@@ -729,7 +735,9 @@ h+=`<button class="bandbtn${b>4&&b!==AL?" late":""}" data-band="${b}" aria-expan
 if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st"><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||r.stage_short)}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct ck ${cinfo(r)==="NO"?"n":"y"}" title="${e(cinfo(r)==="NO"?"No phone or email on record":"Contact on record: "+cinfo(r).replace("YES","phone and email").replace("phone and email, no email","phone, no email").replace("phone and email, no phone","email, no phone"))}">${cinfo(r)==="NO"?"✕":"✓"}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}</span><span>${P[key(r)]?(P[key(r)]==="Pass"?Kit.chip("Pass","neutral"):Kit.rep(P[key(r)])):""}</span></button>`});
 {const ps=D.filter(r=>eb(r)===PS).length;
 h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed builder${ps===1?"":"s"} wait${ps===1?"s":""} for Ryan's Friday clean-up. `:""}${D.filter(r=>!callable(r)&&eb(r)!==PS).length.toLocaleString("en-US")} builders that can't be called today are on the <a class="k-link" href="#flow">Flow tab</a>, grouped by what would make them callable.</div>`}
-document.getElementById("list").innerHTML=`<div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
+/* Ryan, 2026-12-07: "add the same blue header ... as well as the section on the left. call the section on the left The Rough" */
+const toGo=D.filter(r=>callable(r)&&eb(r)!==AL&&eb(r)!==PS).length;
+document.getElementById("list").innerHTML=`<div class="al-sub">The Rough <span>${toGo} to allocate</span></div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
@@ -740,7 +748,9 @@ const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.at
 const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join(""),r.others.length)+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 const BH=Kit.bh(r,{rank:cur+1});
-document.getElementById("file").innerHTML=`<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
+const pk=P[key(r)]||"",ST=pk==="Ben"||pk==="Mike"?Kit.chip((r.kept===pk?"In ":"Allocated to ")+pk+(r.kept===pk?"'s Rough":""),"ok"):pk==="Pass"?Kit.chip("Passed","neutral"):Kit.chip("Not allocated","warn");
+const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}</section>`;
+document.getElementById("file").innerHTML=`${SB}<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
