@@ -34,11 +34,13 @@ that don't clear the loan check, keep them on the radar tab, they don't pass to 
 Prioritization: read the private app's db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S) with `ArtifactData` `list`,
 collections `triage` and `loan_requests`, and save the triage docs to `runs/<today>/radar-triage.json`
 (`{"pulled","source","docs":[{id, decision, builder, project, at, by}]}`). Every lead with decision Approve and no result in
-`runs/*/lead-loan-checks*.csv` gets the Elementix loan check (four checks; construction loans covering 75%+ of the lots fail
+`runs/*/lead-loan-checks*.csv` and a street address or coordinates (Ryan, 2026-12-07: a plan-stage lead with neither
+skips the check and goes to Allocation as "No address" until Keenan adds lat/long) gets the Elementix loan check (four checks; construction loans covering 75%+ of the lots fail
 it); write `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`; result CLEAR, LOAN IN PLACE or
 UNCLEAR) and set each matching `loan_requests` doc to `status: "done"` with `result` and `done_at`. Builder Prioritization then
 runs `scripts/load_approved.py` (its agent file, step 1). After the run, `scripts/lead_triage.py` shows each approved lead's
-place on the Radar ("On Allocation" or "Stays on the Radar"). If the db cannot be read, say so in Blocked / flagged and load
+place on the Radar ("On Allocation" or "Stays on the Radar"). Then `python3 -I scripts/progress_log.py --date <today>` (after the loader and after `load_picks.py`)
+appends each lead's new step to `data/progress-log.csv`, the Lead journey on the GTM Strategist tab (Ryan, 2026-12-07). If the db cannot be read, say so in Blocked / flagged and load
 from the newest earlier `radar-triage.json`.
 
 **Worker checks (full mode since 2026-12-02; Ryan, 2026-12-01: "yes").** After the specialists, the scripts and `rough.py`

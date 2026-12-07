@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import lead_triage as LT  # noqa: E402
 
-LOAN_COLS = ["key", "builder", "builder_entity", "state", "entity_id", "entity_name_matched", "match_method", "match_confidence",
+LOAN_COLS = ["status_code", "key", "builder", "builder_entity", "state", "entity_id", "entity_name_matched", "match_method", "match_confidence",
              "entered_date_iso", "mortgages_since_count", "site_check_method", "site_check_result", "related_entities_checked",
              "related_mortgages_on_site", "bank_facilities", "mortgage_detail", "decision", "confidence", "reason", "source",
              "method", "loan_pattern", "lots_financed", "loan_pattern_note", "loan_kind", "still_open"]
@@ -51,6 +51,26 @@ def loan_results(date):
 def site_code(lead):
     """The same site code scripts/new_leads.py gives a lead, so a lead on both tabs is one row."""
     return "NL-" + hashlib.md5((lead.get("county", "") + "|" + lead.get("project", "")).encode()).hexdigest()[:8].upper()
+
+
+def site_known(t):
+    """A street address or coordinates to test the site with (a plan-stage lead often has neither)."""
+    a = (t.get("address") or "").strip()
+    return bool(re.search(r"-?\d+\.\d+,\s*-?\d+\.\d+", a)) or (bool(a) and not a.lower().startswith("no "))
+
+
+def status_code(result, res, t):
+    """UNCLEAR, split by what blocks it (Ryan, 2026-12-07): ENTITY MATCH, NO ADDRESS or LOAN UNCLEAR."""
+    if result == "CLEAR":
+        return "CLEAR"
+    txt = ((res.get("lender") or "") + " " + (res.get("note") or "")).lower()
+    if "cannot match builder entity" in txt or "match not confirmed" in txt or "entity not found" in txt:
+        return "ENTITY MATCH"
+    if "cannot rule out" in txt or "no property address" in txt or "no address in elementix" in txt:
+        return "LOAN INTEL"   # county loans that can't be placed: no loan tied to this site
+    if not site_known(t):
+        return "NO ADDRESS"
+    return "UNCLEAR"
 
 
 def builder_name(b):
@@ -84,7 +104,7 @@ def project_row(cols, lead, t, metro, ll):
                 "plat_source": "Keenan's lead tab (plat_recorded_on)" if plat else "",
                 "lots": str(t["lots"]) if t["lots"] != "" else "", "homes_permitted": "0", "homes_sold": "0", "site_code": site_code(lead),
                 "address": "" if addr.lower().startswith("no ") else addr, "lat": ll[0], "lon": ll[1],
-                "note": (f"lead stage: {sub}; " if sub else "") + f"approved on the Radar; loan check CLEAR; from Keenan's lead tab "
+                "note": (f"lead stage: {sub}; " if sub else "") + f"approved on the Radar; loan check done; from Keenan's lead tab "
                         f"(lead {t['id']}): {lead.get('call_window') or lead.get('stage', '')}; source {lead.get('source', '')}"})
     return row
 
@@ -159,18 +179,31 @@ def main():
                 "loan": result or "Not run", "lender": res.get("lender", ""), "checked_on": res.get("checked_on", "")}
         if not (t and lead):
             line.update(where="Radar", why="lead not on Keenan's tabs any more: not loaded")
+        elif not result and not site_known(t):
+            # Ryan, 2026-12-07: "when a loan check is requested, skip the check due to the fact there is no address, until
+            # Keenan implements a way to match them" -- it goes to Allocation as NO ADDRESS, no Elementix check
+            result = "NO ADDRESS"
+            line.update(loan="NO ADDRESS", why="no address or coordinates: loan check skipped until Keenan adds lat/long")
         elif not result:
             line.update(where="Radar", why="loan check queued")
-        elif result != "CLEAR":
+        elif result in ("LOAN IN PLACE", "DROP"):
             line.update(where="Radar", why=f"loan check {result}: stays on the Radar" + (f" ({res['lender']})" if res.get("lender") else ""))
-        elif t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
+        else:
+            result = status_code(result, res, t)
+            line.update(loan=result)
+        if line.get("where"):
+            pass
+        if line.get("where"):
+            report.append(line)
+            continue
+        if t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
             line.update(where="Radar", why=f"loan check CLEAR, but {t['lots'] or 'no'} lots on record (buy box is {LT.MIN_LOTS}+): not loaded")
         else:
             m = re.search(r"(-?\d+\.\d+),\s*(-?\d+\.\d+)", t.get("address") or "")
             metro = max(metro_of.get(t["county"], {t["metro"]: 1}).items(), key=lambda kv: kv[1])[0]
             row = project_row(cols, lead, t, metro, (m.group(1), m.group(2)) if m else ("", ""))
-            line.update(where="Allocation", why="approved and loan check CLEAR", site_code=row["site_code"], builder_on_board=row["builder"])
-            load.append((row, lead, t, res))
+            line.update(where="Allocation", why="approved and loan check " + result, site_code=row["site_code"], builder_on_board=row["builder"])
+            load.append((row, lead, t, dict(res, result=result)))
         report.append(line)
 
     # one builder, two names on Keenan's tab ("Kinger Development Group (Kinger Homes)" beside "Kinger Homes"): the name in
@@ -200,12 +233,14 @@ def main():
                         "builder_entity": r["builder_entity"], "state": STATE.get(r["metro"], "NC"), "match_method": "lead loan check",
                         "entity_id": f"lead:{t['id']}", "entity_name_matched": "see mortgage_detail (who =)",
                         "entered_date_iso": r["entered_stage_on"], "site_check_method": "lead loan check (four checks)",
-                        "site_check_result": "no construction loan covering the lots", "decision": "keep", "confidence": "0.9",
-                        "reason": f"Radar lead {t['id']}: loan check CLEAR {res.get('checked_on', '')}; {res.get('lender', '')}",
+                        "site_check_result": "no construction loan covering the lots" if res["result"] == "CLEAR" else res["result"].lower(),
+                        "decision": "keep" if res["result"] == "CLEAR" else "unsure", "confidence": "0.9" if res["result"] == "CLEAR" else "0.5",
+                        "status_code": res["result"],
+                        "reason": f"Radar lead {t['id']}: loan check {res['result']} {res.get('checked_on', '')}; {res.get('lender', '')}",
                         "mortgage_detail": res.get("note", ""), "source": f"Elementix, checked {res.get('checked_on', '')}",
                         "method": "v3", "loan_kind": "none on site", "still_open": ""})
         with open(dp, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=list(dec[0].keys()) if dec else LOAN_COLS, extrasaction="ignore"); w.writeheader(); w.writerows(dec)
+            w = csv.DictWriter(f, fieldnames=(list(dec[0].keys()) + [c for c in LOAN_COLS if c not in dec[0]]) if dec else LOAN_COLS, extrasaction="ignore"); w.writeheader(); w.writerows(dec)
         # Keenan's contacts for the loaded leads (the board and call sheets read the newest new-leads-contacts.csv)
         cp = os.path.join(rd, "new-leads-contacts.csv")
         con = list(csv.DictReader(open(cp, newline="", encoding="utf-8"))) if os.path.exists(cp) else []

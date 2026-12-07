@@ -128,8 +128,8 @@ def triage_row(l, tab, today, held, rough):
         sug = "Hold"
     elif blocking:
         sug = "Hold"
-    elif grade == "good" and not checks:
-        sug = "Approve"
+    elif grade == "good" and not [c for c in checks if c != "no contact on record"]:
+        sug = "Approve"   # Ryan, 2026-12-07 ("A"): a missing phone or email alone does not hold a good lead back
     else:
         sug = "Verify"
     norm = F.norm(re.sub(r"\(.*?\)", " ", b))
@@ -178,6 +178,10 @@ def main():
         x = placed.get(r["id"], {})
         r["placed"] = x.get("where", "")
         r["placed_why"] = x.get("why", "")
+        if x.get("loan") and x.get("loan") != "Not run":
+            r["loan"] = x["loan"]   # the status code (CLEAR, NO ADDRESS, ENTITY MATCH, LOAN UNCLEAR, LOAN IN PLACE)
+        a_ = (r.get("address") or "").strip()
+        r["site_known"] = bool(re.search(r"-?\d+\.\d+,\s*-?\d+\.\d+", a_)) or (bool(a_) and not a_.lower().startswith("no "))
     seen = {}
     for r in out:   # the same lead id twice keeps the first (Keenan's tab order)
         seen.setdefault(r["id"], r)

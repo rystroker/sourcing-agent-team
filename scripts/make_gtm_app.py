@@ -79,13 +79,14 @@ let D={},Q={},DB=null,UID="",view="Approve",metro="",gb="window",open={},lim={},
 try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
 function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
 function tone(k){return k==="Finished lots"?"ok":k==="Land development"?"neutral":"warn"}
-function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"bad":/UNSURE|UNCLEAR|NO /i.test(l)?"warn":"neutral"}
+function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"bad":/UNSURE|UNCLEAR|NO |ENTITY|address/i.test(l)?"warn":"neutral"}
 /* Ryan, 2026-12-07: "once they are approved on the radar, kick them automatically to the loan check. Those that don't clear
    the loan check, keep them on the radar tab": Approve queues the loan check; CLEAR goes to Allocation on the next load */
-function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:(Q[r.id]||D[r.id]==="Approve")?"Requested":"Not run"}
+/* Ryan, 2026-12-07: a plan-stage lead with no address or coordinates skips the loan check ("No address") until Keenan adds lat/long */
+function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:!r.site_known?"No address":(Q[r.id]||D[r.id]==="Approve")?"Requested":"Not run"}
 function placeHtml(r){if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
 if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
-if(/^CLEAR/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
+if(!/IN PLACE|DROP/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
 return `<small class="tg-stay">Stays on the Signal Radar</small>`}
 /* Ryan, 2026-12-07 ("A"): leads that reached Allocation leave the working list for a collapsed "Sent to Allocation" group */
 function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro)&&r.placed!=="Allocation")}
@@ -93,13 +94,14 @@ function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d
 <td>${e(r.metro)}<span class="tg-p">${e(r.county)}</span></td><td>${Kit.chip(r.kind,tone(r.kind))}<span class="tg-p">${e(r.window)}</span></td>
 <td class="tg-d">${e(r.date?Kit.date(r.date):"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
 <td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.checks.length?e(r.checks.join("; ")):"none"}</td>
-<td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${placeHtml(r)}${r.loan_note?`<small>${e(r.loan_note)}</small>`:""}</td>
+<td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${placeHtml(r)}</td>
 <td>${r.hubspot_url&&/^https:\/\//.test(r.hubspot_url)?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener">Open ↗</a>`:"not in HubSpot"}</td>
 <td><div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div></td></tr>
 ${open[r.id]?`<tr class="tg-more"><td colspan="10"><b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
-function sentHtml(){const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
-return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved, loan check CLEAR</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
-function draw(){const all=R.length,dec=k=>R.filter(r=>D[r.id]===k).length;
+/* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
+function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
+return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
+function draw(){const all=R.filter(r=>r.placed!=="Allocation").length,dec=k=>R.filter(r=>D[r.id]===k&&r.placed!=="Allocation").length;
 const mets=[...new Set(R.filter(r=>r.suggest===view).map(r=>r.metro))].sort();
 const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});
 const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
@@ -108,7 +110,7 @@ const sk=view+gb+k,closed=!!shut[sk];
 return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"} · loan check: ${run} run, ${req} requested, ${todo.length} not run</span>
 ${todo.length?`<button type="button" class="k-btn k-sm" data-req="${e(k)}">Request loan check (${todo.length})</button>`:req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`+
 (closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="10"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
-root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${T.counts[k]}</span></button>`).join("")}</div>
+root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${R.filter(r=>r.suggest===k&&r.placed!=="Allocation").length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span></div>
@@ -127,7 +129,7 @@ DB.collection("loan_requests").doc(did(gb+"-"+k+"-"+at)).set({group_by:GB[gb][0]
 .catch(er=>{ids.forEach(i=>delete Q[i]);draw();msg("The request was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.v){const id=b.dataset.id,v=D[id]===b.dataset.v?"":b.dataset.v;if(v)D[id]=v;else delete D[id];try{localStorage.setItem("triage",JSON.stringify(D))}catch(_){}draw();
 const r=R.find(x=>x.id===id)||{},at=new Date().toISOString();if(DB){DB.collection("triage").doc(did(id)).set({id,decision:v,builder:r.builder||"",project:r.project||"",at,by:UID}).catch(er=>msg("A choice was not saved ("+((er&&er.code)||"error")+"); it stays in this browser."));
-if(v==="Approve"&&(!r.loan||r.loan==="Not run")&&!Q[id]){Q[id]=at;DB.collection("loan_requests").doc(did("approve-"+id)).set({group_by:"Approved",group:r.builder||id,view,metro:r.metro||"All",ids:[id],at,by:UID,status:"requested"})
+if(v==="Approve"&&r.site_known&&(!r.loan||r.loan==="Not run")&&!Q[id]){Q[id]=at;DB.collection("loan_requests").doc(did("approve-"+id)).set({group_by:"Approved",group:r.builder||id,view,metro:r.metro||"All",ids:[id],at,by:UID,status:"requested"})
 .then(()=>msg(`Approved: ${r.builder||"lead"} is queued for its loan check. If it clears, it goes to Allocation; if not, it stays here.`)).catch(()=>{delete Q[id];draw()})}}}});
 draw();
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){msg("Choices are saved in this browser only. Loan check requests need the saved store.");return}
@@ -150,7 +152,7 @@ def triage_section(date):
     t = json.load(open(found[-1], encoding="utf-8"))
     c = t["counts"]
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan</h2>'
-            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve queues a lead\'s loan check; only leads that clear it reach Allocation, the rest stay here. '
+            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve sends a lead to Allocation with its loan status: CLEAR, No address (check skipped until Keenan adds lat/long), Entity match or Loan unclear; a loan in place stays here. '
             f'Suggested: approve {c["Approve"]} (Keenan graded good, our checks pass), verify {c["Verify"]} (good: verify, or a check to clear), '
             f'held {c["Hold"]} (Keenan held, or a check fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
@@ -248,6 +250,51 @@ def passed_section(date):
             f'builder returns to Allocation. Shared picks as of {e(as_of)}.</p>{body}</section>')
 
 
+def journey_section(date):
+    """Ryan, 2026-12-07: "Keep a log or record of the projects that have made it through these checks and progressed to
+    Allocation tab and eventually Call Sheets" (data/progress-log.csv, scripts/progress_log.py)."""
+    import importlib.util as iu
+    sp = iu.spec_from_file_location("progress_log", os.path.join(ROOT, "scripts", "progress_log.py"))
+    PL = iu.module_from_spec(sp); sp.loader.exec_module(PL)
+    J = PL.journey()
+    if not J:
+        return ""
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    stages = [("approved", "Approved"), ("loan checked", "Loan check"), ("on Allocation", "Allocation"), ("released", "Released"), ("in Rough", "Call Sheet")]
+    n = {k: sum(1 for j in J.values() if k in j["stages"]) for k, _ in stages}
+    funnel = " → ".join(f"<b>{n[k]}</b> {lab}" for k, lab in stages)
+    def cell(j, k):
+        v = j["stages"].get(k)
+        if k == "in Rough" and not v and "not added" in j["stages"]:
+            return f'<td class="note">not added: {e(j["stages"]["not added"][1])}</td>'
+        return f'<td>{e(v[0][5:]) + (" · " + e(v[1]) if k in ("loan checked",) else "")}</td>' if v else '<td class="note">·</td>'
+    rows = "".join(f'<tr><td>{e(j["builder"])}<br><span class="note">{e(j["project"])}</span></td>' + "".join(cell(j, k) for k, _ in stages) + "</tr>"
+                   for _id, j in sorted(J.items(), key=lambda kv: (-len(kv[1]["stages"]), kv[1]["builder"])))
+    return (f'<section class="card" id="journey"><h2>Lead journey · {len(J)} leads</h2><p class="note">Every Signal Radar lead you approved and how far it got: {funnel}. '
+            f'One record per step, kept in data/progress-log.csv.</p><div class="tw"><table><thead><tr><th>Builder · project</th>'
+            + "".join(f"<th>{lab}</th>" for _, lab in stages) + f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
+
+
+def keenan_section(date):
+    """Ryan, 2026-12-07 ("A: 3 groups"): NO ADDRESS and ENTITY MATCH pass to Priority Projects with a flag; the facts
+    Keenan can supply are listed here so they are not forgotten."""
+    al = os.path.join(ROOT, "runs", date, "launch", "allocation.html")
+    if not os.path.exists(al):
+        return ""
+    s = open(al, encoding="utf-8").read()
+    i = s.find("const D=")
+    cards = json.JSONDecoder().raw_decode(s[i + 8:])[0] if i >= 0 else []
+    need = {"NO ADDRESS": "lat/long or parcel number (PIN)", "ENTITY MATCH": "legal borrowing entity (LLC name)"}
+    rows = [c for c in cards if c.get("loan_check") in need and 1 <= (c.get("band") or 0) < 2]
+    if not rows:
+        return ""
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    body = "".join(f'<tr><td>{e(c["sheet_builder"])}</td><td>{e(c.get("project", ""))}</td><td>{e(c.get("market", ""))}</td><td>{e(c["loan_check"])}</td><td>{e(need[c["loan_check"]])}</td></tr>' for c in rows)
+    return (f'<section class="card" id="keenan"><h2>Waiting on Keenan · {len(rows)}</h2><p class="note">These pass to Priority Projects with a flag (no loan found on the builder), '
+            f'but the loan check cannot test the site until Keenan adds the missing fact. Note for Keenan: research/keenan-note-plan-geo-2026-12-07.md.</p>'
+            f'<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Flag</th><th>Keenan adds</th></tr></thead><tbody>{body}</tbody></table></div></section>')
+
+
 def filings_section(date):
     """Ryan, 2026-12-06: the County filings health "can also be sent to the GTM Strategist tabs as this Is behind the
     scenes": it left the top-right meter and is a card here (data-health.json, sources.filings)."""
@@ -296,7 +343,7 @@ def gtm_page(date):
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + refill_section(date) + passed_section(date) + filings_section(date))
+            + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """

@@ -386,7 +386,7 @@ def check_priority_dates(run, root):
         return ["allocation.html has no board data (const D=)"]
     D, _ = json.JSONDecoder().raw_decode(s[i + 8:])
     out = [f"Priority project with no date: {c.get('sheet_builder') or c.get('builder')} · {c.get('project', '')} (group {c.get('band')})"
-           for c in D if c.get("band") in (1, 1.3, 1.6) and c.get("months") is None]
+           for c in D if c.get("band") in (1, 1.3, 1.4, 1.5, 1.6) and c.get("months") is None]
     import importlib.util as _u
     sp = _u.spec_from_file_location("facts", os.path.join(root, "scripts", "facts.py"))
     F_ = _u.module_from_spec(sp); sp.loader.exec_module(F_)

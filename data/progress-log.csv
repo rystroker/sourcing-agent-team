@@ -1,0 +1,80 @@
+date,lead_id,builder,project,stage,detail,source
+2026-12-07,pi_raleigh:504993,Caruso Homes,Green Drive Development,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:504993,Caruso Homes,Green Drive Development,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:504993,Caruso Homes,Green Drive Development,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-01,pi_raleigh:504993,Caruso Homes,Green Drive Development,in Rough,Mike's Rough and Call Sheet: Copia Pines,runs/2026-12-07/rough-state.json
+2026-12-07,pi:1650362,Four Corners of Charlotte,Hirva Rose,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:1650362,Four Corners of Charlotte,Hirva Rose,loan checked,NO ADDRESS,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1650362,Four Corners of Charlotte,Hirva Rose,on Allocation,approved and loan check NO ADDRESS,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:2712501,Northway Homes,Blacksmith Simple EC plan,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:2712501,Northway Homes,Blacksmith Simple EC plan,loan checked,NO ADDRESS,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:2712501,Northway Homes,Blacksmith Simple EC plan,on Allocation,approved and loan check NO ADDRESS,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:2712501,Northway Homes,Blacksmith Simple EC plan,released,picked for Mike,shared app picks
+2026-12-07,pi_raleigh:2502308,NEW HOME INC LLC,"Fish Hawk Ranch- Phase 3, Lots 81-88",approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:2502308,NEW HOME INC LLC,"Fish Hawk Ranch- Phase 3, Lots 81-88",loan checked,UNCLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:2502308,NEW HOME INC LLC,"Fish Hawk Ranch- Phase 3, Lots 81-88",on Allocation,approved and loan check UNCLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1676257,Arthur Rutenberg Homes franchise (Monterey Bay Construction),Ferguson Farms Farmhouse Cluster - Future Lot 9,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:1676257,Arthur Rutenberg Homes franchise (Monterey Bay Construction),Ferguson Farms Farmhouse Cluster - Future Lot 9,loan checked,LOAN INTEL,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1676257,Arthur Rutenberg Homes franchise (Monterey Bay Construction),Ferguson Farms Farmhouse Cluster - Future Lot 9,on Allocation,approved and loan check LOAN INTEL,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:11517480,TL Hardin Group,TL Hardin,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:11517480,TL Hardin Group,TL Hardin,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:11517480,TL Hardin Group,TL Hardin,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:11517480,TL Hardin Group,TL Hardin,released,picked for Mike,shared app picks
+2026-12-07,pi_raleigh:11517480,TL Hardin Group,TL Hardin,in Rough,Mike's Rough and Call Sheet: TL Hardin,runs/2026-12-07/rough-state.json
+2026-12-07,pi:1675468,South Creek Construction (Bluestream Partners),Bailey's Forest Ph 1 Map 1,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:1675468,South Creek Construction (Bluestream Partners),Bailey's Forest Ph 1 Map 1,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1675468,South Creek Construction (Bluestream Partners),Bailey's Forest Ph 1 Map 1,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1675468,South Creek Construction (Bluestream Partners),Bailey's Forest Ph 1 Map 1,released,picked for Mike,shared app picks
+2026-12-07,pi:1675468,South Creek Construction (Bluestream Partners),Bailey's Forest Ph 1 Map 1,in Rough,Mike's Rough and Call Sheet: Bailey's Forest Ph 1 Map 1,runs/2026-12-07/rough-state.json
+2026-12-07,pi_raleigh:19399255,Family Building Company,Subdivision - Regulated SUB26-0062,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:19399255,Family Building Company,Subdivision - Regulated SUB26-0062,loan checked,ENTITY MATCH,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:19399255,Family Building Company,Subdivision - Regulated SUB26-0062,on Allocation,approved and loan check ENTITY MATCH,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:14880695,Robuck Homes,Summerdale II,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:14880695,Robuck Homes,Summerdale II,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:14880695,Robuck Homes,Summerdale II,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:14880695,Robuck Homes,Summerdale II,released,picked for Ben,shared app picks
+2026-12-07,pi:1675738,Kinger Homes,Dan Hood Subdivision,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:1675738,Kinger Homes,Dan Hood Subdivision,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1675738,Kinger Homes,Dan Hood Subdivision,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1675738,Kinger Homes,Dan Hood Subdivision,released,picked for Mike,shared app picks
+2026-12-07,pi:1675738,Kinger Homes,Dan Hood Subdivision,in Rough,Mike's Rough and Call Sheet: Dan Hood Subdivision,runs/2026-12-07/rough-state.json
+2026-12-07,pi:1649959,Kinger Development Group (Kinger Homes),Towns at Hayden Way,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:1649959,Kinger Development Group (Kinger Homes),Towns at Hayden Way,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1649959,Kinger Development Group (Kinger Homes),Towns at Hayden Way,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1649959,Kinger Development Group (Kinger Homes),Towns at Hayden Way,released,picked for Mike,shared app picks
+2026-12-07,pi:1649959,Kinger Development Group (Kinger Homes),Towns at Hayden Way,in Rough,Mike's Rough and Call Sheet: Dan Hood Subdivision,runs/2026-12-07/rough-state.json
+2026-12-07,pi_raleigh:508130,Raleigh Custom Homes Inc.,2101 RESERVE LN RALEIGH 27606,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:508130,Raleigh Custom Homes Inc.,2101 RESERVE LN RALEIGH 27606,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:508130,Raleigh Custom Homes Inc.,2101 RESERVE LN RALEIGH 27606,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:508130,Raleigh Custom Homes Inc.,2101 RESERVE LN RALEIGH 27606,released,picked for Mike,shared app picks
+2026-12-07,pi_raleigh:508130,Raleigh Custom Homes Inc.,2101 RESERVE LN RALEIGH 27606,in Rough,Mike's Rough and Call Sheet: 2101 RESERVE LN RALEIGH 27606,runs/2026-12-07/rough-state.json
+2026-12-07,pi:1674727,Impression Homes,The Reserve At Smith Circle,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:1674727,Impression Homes,The Reserve At Smith Circle,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1674727,Impression Homes,The Reserve At Smith Circle,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:1674727,Impression Homes,The Reserve At Smith Circle,released,picked for Ben,shared app picks
+2026-12-07,pi:1674727,Impression Homes,The Reserve At Smith Circle,in Rough,Ben's Rough and Call Sheet: The Reserve At Smith Circle,runs/2026-12-07/rough-state.json
+2026-12-07,pi_raleigh:2502283,Scott Lee Homes,Big Pine 2,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:2502283,Scott Lee Homes,Big Pine 2,loan checked,UNCLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:2502283,Scott Lee Homes,Big Pine 2,on Allocation,approved and loan check UNCLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:6591897,Partners in Building,Deer Run Estates,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:6591897,Partners in Building,Deer Run Estates,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:6591897,Partners in Building,Deer Run Estates,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:6591897,Partners in Building,Deer Run Estates,released,picked for Ben,shared app picks
+2026-12-07,pi:6591897,Partners in Building,Deer Run Estates,in Rough,Ben's Rough and Call Sheet: Deer Run Estates,runs/2026-12-07/rough-state.json
+2026-12-07,pi:10020720,Riverway Homes,Estates at Knoll Street replat no 1,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:10020720,Riverway Homes,Estates at Knoll Street replat no 1,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:10020720,Riverway Homes,Estates at Knoll Street replat no 1,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:10020720,Riverway Homes,Estates at Knoll Street replat no 1,released,picked for Ben,shared app picks
+2026-12-07,pi:10020720,Riverway Homes,Estates at Knoll Street replat no 1,in Rough,Ben's Rough and Call Sheet: Estates at Knoll Street replat no 1,runs/2026-12-07/rough-state.json
+2026-12-07,pi:6724566,Cross Custom Homes,FULSHEAR ROSE ESTATES,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi:6724566,Cross Custom Homes,FULSHEAR ROSE ESTATES,loan checked,ENTITY MATCH,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:6724566,Cross Custom Homes,FULSHEAR ROSE ESTATES,on Allocation,approved and loan check ENTITY MATCH,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:2574254,RiverWILD,Country Store Meadows Subdivision,approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:2574254,RiverWILD,Country Store Meadows Subdivision,loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:2574254,RiverWILD,Country Store Meadows Subdivision,on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-01,pi_raleigh:2574254,RiverWILD,Country Store Meadows Subdivision,in Rough,Mike's Rough and Call Sheet: Sommerset Pond,runs/2026-12-07/rough-state.json
+2026-12-07,pi_raleigh:2574292,JSJ Builders,Earp Farm East Subdivision ( Lots # 1 thru 13 ),approved,approved on the Signal Radar,runs/2026-12-07/radar-triage.json
+2026-12-07,pi_raleigh:2574292,JSJ Builders,Earp Farm East Subdivision ( Lots # 1 thru 13 ),loan checked,CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi_raleigh:2574292,JSJ Builders,Earp Farm East Subdivision ( Lots # 1 thru 13 ),on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
+2026-12-07,pi:2712501,Northway Homes,Blacksmith Simple EC plan,not added,Engaged or later: in Mike's My Engaged Builders,shared app picks
+2026-12-07,pi_raleigh:14880695,Robuck Homes,Summerdale II,not added,Engaged or later: HubSpot lifecycle Engaged (owner departed),shared app picks

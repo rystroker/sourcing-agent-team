@@ -175,7 +175,7 @@ def elementix(date, run):
     if not os.path.exists(os.path.join(run, "launch", "allocation.html")):
         return {"status": "fail", "headline": "Board not built today", "detail": []}
     queue = q.queue(date, run)
-    cards = [c for c in q.board(run) if c.get("band") in (1, 1.3, 1.6)]
+    cards = [c for c in q.board(run) if c.get("band") in (1, 1.3, 1.4, 1.5, 1.6)]
     dl = {r["key"].strip(): r for r in rd(os.path.join(run, "decisions-loan.csv"))}
     cn = {r["key"]: r["county"].strip() for r in rd(os.path.join(run, "candidates.csv"))}
     nodata = sum(1 for c in cards if cn.get((c.get("key") or "").strip()) in q.NO_DATA)
