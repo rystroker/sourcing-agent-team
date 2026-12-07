@@ -18,71 +18,79 @@
 "id": "pi:1649959",
 "builder": "Kinger Development Group (Kinger Homes)",
 "project": "Towns at Hayden Way",
-"loan": "Not run",
-"lender": "",
-"checked_on": "",
-"where": "Radar",
-"why": "loan check queued"
+"loan": "CLEAR",
+"lender": "partial only: Genesis Capital $3.9M open on 19 addresses incl. Hayden Way (19 of 46 lots, 41%)",
+"checked_on": "2026-12-07",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-C1E54791",
+"builder_on_board": "Kinger Homes"
 },
 {
 "id": "pi:1650362",
 "builder": "Four Corners of Charlotte",
 "project": "Hirva Rose",
-"loan": "Not run",
-"lender": "",
-"checked_on": "",
+"loan": "UNCLEAR",
+"lender": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere",
+"checked_on": "2026-12-07",
 "where": "Radar",
-"why": "loan check queued"
+"why": "loan check UNCLEAR: stays on the Radar (cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere)"
 },
 {
 "id": "pi:1674727",
 "builder": "Impression Homes",
 "project": "The Reserve At Smith Circle",
-"loan": "Not run",
-"lender": "",
-"checked_on": "",
-"where": "Radar",
-"why": "loan check queued"
+"loan": "CLEAR",
+"lender": "no loan on the site; Impression Homes LLC borrows from private lenders in Iredell County, none open",
+"checked_on": "2026-12-07",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E8A694FD",
+"builder_on_board": "Impression Homes"
 },
 {
 "id": "pi:1675468",
 "builder": "South Creek Construction (Bluestream Partners)",
 "project": "Bailey's Forest Ph 1 Map 1",
-"loan": "Not run",
-"lender": "",
-"checked_on": "",
-"where": "Radar",
-"why": "loan check queued"
+"loan": "CLEAR",
+"lender": "no loan on the site; South Creek Construction Inc borrows from United Bank (George Mason Mortgage) and Epic Loan Holdings",
+"checked_on": "2026-12-07",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-57BBFD28",
+"builder_on_board": "South Creek Construction"
 },
 {
 "id": "pi:1675738",
 "builder": "Kinger Homes",
 "project": "Dan Hood Subdivision",
-"loan": "Not run",
-"lender": "",
-"checked_on": "",
-"where": "Radar",
-"why": "loan check queued"
+"loan": "CLEAR",
+"lender": "no loan found in Mint Hill; Kinger Homes LLC borrows from Lima One, Builders Capital, Conquest Funds and others in Matthews",
+"checked_on": "2026-12-07",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-96CACF97",
+"builder_on_board": "Kinger Homes"
 },
 {
 "id": "pi:1676257",
 "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
 "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-"loan": "Not run",
-"lender": "",
-"checked_on": "",
+"loan": "UNCLEAR",
+"lender": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist",
+"checked_on": "2026-12-07",
 "where": "Radar",
-"why": "loan check queued"
+"why": "loan check UNCLEAR: stays on the Radar (cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist)"
 },
 {
 "id": "pi:2712501",
 "builder": "Northway Homes",
 "project": "Blacksmith Simple EC plan",
-"loan": "Not run",
-"lender": "",
-"checked_on": "",
+"loan": "UNCLEAR",
+"lender": "cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere",
+"checked_on": "2026-12-07",
 "where": "Radar",
-"why": "loan check queued"
+"why": "loan check UNCLEAR: stays on the Radar (cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere)"
 },
 {
 "id": "pi:6591897",

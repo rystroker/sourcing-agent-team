@@ -171,6 +171,18 @@ def main():
             load.append((row, lead, t, res))
         report.append(line)
 
+    # one builder, two names on Keenan's tab ("Kinger Development Group (Kinger Homes)" beside "Kinger Homes"): the name in
+    # brackets wins when another loaded lead, or a builder already on the sheet, goes by it
+    names = {r["builder"].lower() for r, *_ in load} | {p_["builder"].lower() for p_ in proj}
+    for r, lead, t, res in load:
+        m_ = re.search(r"\(([^)]+)\)", lead.get("builder") or "")
+        alt = builder_name(m_.group(1)) if m_ else ""
+        if alt and alt.lower() in names and alt.lower() != r["builder"].lower():
+            r["builder"] = next((p_["builder"] for p_ in proj if p_["builder"].lower() == alt.lower()), alt)
+    for line in report:
+        x = next((r for r, lead, t, res in load if t["id"] == line["id"]), None)
+        if x:
+            line["builder_on_board"] = x["builder"]
     if not a.dry_run and load:
         codes = {r["site_code"] for r, *_ in load}
         proj = [r for r in proj if r.get("site_code") not in codes] + [r for r, *_ in load]
