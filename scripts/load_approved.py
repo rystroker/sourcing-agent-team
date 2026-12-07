@@ -66,9 +66,11 @@ def status_code(result, res, t):
     txt = ((res.get("lender") or "") + " " + (res.get("note") or "")).lower()
     if "cannot match builder entity" in txt or "match not confirmed" in txt or "entity not found" in txt:
         return "ENTITY MATCH"
+    if "cannot rule out" in txt or "no property address" in txt or "no address in elementix" in txt:
+        return "LOAN INTEL"   # county loans that can't be placed: no loan tied to this site
     if not site_known(t):
         return "NO ADDRESS"
-    return "LOAN UNCLEAR"
+    return "UNCLEAR"
 
 
 def builder_name(b):

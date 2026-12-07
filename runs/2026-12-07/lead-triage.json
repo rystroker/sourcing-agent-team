@@ -401,11 +401,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "LOAN UNCLEAR",
+"loan": "UNCLEAR",
 "loan_note": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SCOTT LEE HOMES INC (exact match, 322 mortgages); where = $2.7M United Community Bank mortgage recorded 2025-05-20 on 181 Big Pine Rd, Clayton, about 80 m from the site point (35.59596, -78.48801); the same address was sold by Scott Lee Homes to a household on 2026-05-18; whether the loan is a blanket over Big Pine 2 lots is not on the record; still open / kind = no satisfaction recorded, 12-month term matured 2026-05-15, so open or extended/unrecorded payoff cannot be told; flagged refinance, kind (blanket lot/land/A&D vs construction) not stated. Other Scott Lee ZIP 27520 open loan: 196 Cozy Brook Ct $300k United Community Bank, 2025-01-23, matured 2026-01-20. Missing: lot list covered by the $2.7M loan and its kind.",
 "placed": "Allocation",
-"placed_why": "approved and loan check LOAN UNCLEAR",
+"placed_why": "approved and loan check UNCLEAR",
 "site_known": true
 },
 {
@@ -481,11 +481,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "LOAN UNCLEAR",
+"loan": "UNCLEAR",
 "loan_note": "open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = NEW HOME INC LLC (exact name match, 97 mortgages); where = deed and $10.0M Town Bank mortgage recorded 2026-06-05 (deed from CHEYENNE DEVELOPERS LLC, $1.0M) cover 1637 and 1628 Meadowfern Pl, same street as the site, recorded in Wake County while the lead lists Johnston; whether those lots are Phase 3 lots 81-88 is not on the record; still open / kind = no satisfaction, no maturity date, flagged refinance, so open, but construction vs lot/land/blanket line cannot be told (document unlocks are off). Missing: lot-level tie to lots 81-88 and loan kind. If it is a construction facility on the 8 lots the result would be LOAN IN PLACE (Town Bank). Intel: earlier OBLOCK HOLDINGS purchase loans on Maxine St and Melvin St, Willow Spring (2024), superseded.",
 "placed": "Allocation",
-"placed_why": "approved and loan check LOAN UNCLEAR",
+"placed_why": "approved and loan check UNCLEAR",
 "site_known": true
 },
 {
@@ -521,11 +521,11 @@
 "loaded_on": "2026-11-05",
 "checks": [],
 "suggest": "Approve",
-"loan": "LOAN UNCLEAR",
+"loan": "LOAN INTEL",
 "loan_note": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = MONTEREY BAY CONSTRUCTION CHARLOTTE LLC matched (27 mortgages, 17 since Jun 2024); where = no recorded document at 9600 Hambright Rd, Huntersville since Jun 2024 (address matched exactly; project is only 'near' it), BUT three open Mecklenburg loans carry no property address in Elementix: Ascent Developer Solutions $1,875,000 recorded 2026-08-28 (purchase) and two Ascent assignments of $296,250 each recorded 2026-09-16, so they cannot be tied to or excluded from Ferguson Farms; still open / kind = all three show no satisfaction; kind not determinable (Ascent is private money). Missing: property address or parcel on those three Mecklenburg loans (a county record pull would settle it). Other open loans elsewhere: Ascent $1,820,000 recorded 2026-09-28 at 7828 Midnight Farm Rd Huntersville (a different address); Truist Bank $8,000,000 2026-07-14 on 123 Hunt Camp Trl Davidson (Iredell County, co-borrower Monterey Bay Construction Raleigh LLC); Copper Pine Partners and Ascent lot loans in Davidson (Iredell), several satisfied or superseded. Southcraft, also named on site, not screened.",
 "placed": "Allocation",
-"placed_why": "approved and loan check LOAN UNCLEAR",
+"placed_why": "approved and loan check LOAN INTEL",
 "site_known": true
 },
 {

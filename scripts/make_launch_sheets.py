@@ -684,7 +684,7 @@ const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>Kit.date(d);
 /* loan check as a status chip: clear is green, a loan in place red, anything unsettled amber */
-const LTONE=(l,r)=>l==="CLEAR"?"ok":(r&&r.band===1.6)||/IN PLACE/.test(l||"")?"bad":l?"warn":"neutral";
+const LTONE=(l,r)=>l==="CLEAR"?"ok":(r&&r.band===1.6)||/IN PLACE/.test(l||"")?"bad":/^(NO ADDRESS|ENTITY MATCH|NO DATA|LOAN INTEL)$/.test(l||"")?"neutral":l?"warn":"neutral";
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
 let cur=0;const open={1:true,1.3:true,1.4:true,1.5:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
 /* Ryan, 2026-12-06: "Once a builder Is allocated on the allocation page, It needs to move to an "Allocated" section at the
@@ -1274,11 +1274,14 @@ def main():
         # 'entity match' and group those together": the unclear group splits by what blocks the screen
         BANDS[1], BANDS[1.3], BANDS[1.4], BANDS[1.5], BANDS[1.6] = ("Priority Projects", "Priority NO ADDRESS", "Priority ENTITY MATCH",
                                                                    "Priority LOAN UNCLEAR", "Priority LOAN IN PLACE")
+        # Ryan, 2026-12-07 ("A: 3 groups", after the UX Lead and GTM Strategist panel): Priority Projects holds CLEAR and the
+        # passes with a small flag (NO ADDRESS, ENTITY MATCH, NO DATA, LOAN INTEL: no loan found on the builder's site);
+        # UNCLEAR = a loan found on or near the site whose type or lot coverage can't be read; LOAN IN PLACE unchanged.
+        BANDS[1.5] = "Priority UNCLEAR"
         def _code(r):
-            """CLEAR, NO ADDRESS (no parcel, address or coordinates to test the site), ENTITY MATCH (the borrowing entity is
-            not confirmed), LOAN UNCLEAR (a loan is on record near the site, its kind or lot coverage unknown)."""
-            if (r.get("status_code") or "").strip():
-                return r["status_code"].strip()
+            sc_ = (r.get("status_code") or "").strip()
+            if sc_:
+                return {"LOAN UNCLEAR": "UNCLEAR"}.get(sc_, sc_)
             if r.get("decision") == "keep":
                 return "CLEAR"
             if r.get("decision") != "unsure":
@@ -1286,13 +1289,14 @@ def main():
             mm, em = (r.get("match_method") or "").lower(), (r.get("entity_name_matched") or "").strip()
             if not em or mm.startswith("none") or "search-weak" in mm:
                 return "ENTITY MATCH"
-            sc = ((r.get("site_check_method") or "") + " " + (r.get("reason") or "")).lower()
-            if sc.startswith("none") or any(w in sc for w in ("no site", "no coordinates", "no address", "not possible", "no street address")):
+            if (r.get("loan_kind") or "").lower().startswith("unsure"):
+                return "UNCLEAR"   # a loan was found; its kind can't be read (Sangster's Builders Capital loan)
+            why = ((r.get("site_check_method") or "") + " " + (r.get("reason") or "")).lower()
+            if ("before the" in why and "filing" in why) or "no property address" in why or "cannot rule out" in why:
+                return "LOAN INTEL"
+            if why.startswith("none") or any(w in why for w in ("no site", "no coordinates", "no address", "not possible", "no street address")):
                 return "NO ADDRESS"
-            return "LOAN UNCLEAR"
-        # Ryan, 2026-12-03 (Elementix refresh): the label is the screen of the project the card shows, when that project
-        # has one; the builder's Call List screen only when it has none (Newmark and Niblock showed one project's CLEAR or
-        # UNSURE beside another project).
+            return "UNCLEAR"
         _LEAD = {}
         for _r in (_c.DictReader(open(_dlp, encoding="utf-8")) if os.path.exists(_dlp) else []):
             _LEAD[(_r.get("key") or "").strip()] = _code(_r)
@@ -1308,10 +1312,11 @@ def main():
                 c["loan_check"] = (_ls[0] + (f" +{len(_ls) - 1}" if len(_ls) > 1 else "")) if _ls else "lender not on record"
                 c["lenders"] = _ls
             elif c.get("loan_check") != "CLEAR":
-                _b = {"NO ADDRESS": 1.3, "ENTITY MATCH": 1.4, "NO ENTITY": 1.4}.get(c.get("loan_check") or "", 1.5)
-                if c.get("loan_check") in ("NO ENTITY", "UNSURE"):
-                    c["loan_check"] = {"NO ENTITY": "ENTITY MATCH", "UNSURE": "LOAN UNCLEAR"}[c["loan_check"]]
-                c["band"], c["group_label"] = _b, BANDS[_b]
+                c["loan_check"] = {"NO ENTITY": "ENTITY MATCH", "UNSURE": "UNCLEAR", "LOAN UNCLEAR": "UNCLEAR"}.get(c.get("loan_check"), c.get("loan_check"))
+                if c.get("loan_check") in ("NO ADDRESS", "ENTITY MATCH", "NO DATA", "LOAN INTEL"):
+                    c["group_label"] = BANDS[1]   # passes, flagged in the Loan check column
+                else:
+                    c["band"], c["group_label"] = 1.5, BANDS[1.5]
             else:
                 c["group_label"] = BANDS[1]
     if RUN != "2026-11-30":
