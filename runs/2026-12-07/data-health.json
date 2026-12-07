@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "built_at": "2026-12-07T15:16:01Z",
+ "built_at": "2026-12-07T15:35:38Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -11,6 +11,8 @@
    "detail": [
     "Allocation and Call Sheets: pulled 6:13 AM ET",
     "Scoreboard: pulled 6:09 AM ET",
+    "My Projects: pulled today",
+    "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
     "Call Sheets also check HubSpot live every 2 minutes while open."
    ],

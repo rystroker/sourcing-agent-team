@@ -65,7 +65,10 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    board reads (it shows "HubSpot as of <time>"). If a query cannot run, `--build` writes nothing and exits 1; the
    `check_run.py` "HubSpot fresh" check then fails and no page is republished (1c). **The same rule holds for any update
    outside the morning run:** before a call sheet, the board or a dashboard is rebuilt and republished, run 1a, 1a2 and
-   1a4 again in that session. Then re-run `scripts/data_health.py --date <today>` before `make_app.py` (Ryan, 2026-12-06: "a"):
+   1a4 again in that session, plus the My Projects pull (Ryan, 2026-12-07: "why is the 'DATA OK' If I'm also seeing
+   this"): `python3 -I scripts/pull_my_projects.py --plan --date <today>`, run its two read-only queries (save the
+   companies result's raw JSON to `runs/<today>/raw/my-projects/companies.json` and the deals "Dataset TSV" to
+   `deals.tsv`), then `--build`. Without it the Call Sheets show "My Projects: not pulled" and the meter turns red. Then re-run `scripts/data_health.py --date <today>` before `make_app.py` (Ryan, 2026-12-06: "a"):
    the page ages the meter's HubSpot time live, so a meter built before the pull shows "Refresh failed"; `check_run.py`
    "Data health" fails until it is rebuilt.
 1a4. **Elementix refresh for Priority projects (Ryan, 2026-12-03: "Make sure that Elementix is added to that daily refresh
