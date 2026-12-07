@@ -185,7 +185,7 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
 
 | Term | Rule |
 |---|---|
-| The Rough | a rep's new prospects: 15 active at a time, rolling. Does not grow. A slot opens when a builder engages (→ Corral), is disqualified, gets a callback date or finishes 6 touches; the next ranked, screened builder with a phone or email for a non-Disqualified contact fills it next morning. "Find your diamonds." Code keeps `hand_*` |
+| The Rough | a rep's new prospects: 15 active at a time, rolling. Does not grow. A slot opens when a builder engages (→ Corral) and the rep answers the engagement check on the Call Sheets tab (project right? how will they fund it? loan kind), is disqualified, gets a callback date or finishes 6 touches; the next ranked, screened builder with a phone or email for a non-Disqualified contact fills it next morning. "Find your diamonds." Code keeps `hand_*` |
 | Earning | reps earn new builders as they successfully engage with builders in the Rough; an engagement earns a refill of that slot. No daily cap |
 | The Corral | builders a rep already has a relationship with. Time split tracked: Rough share target 55% now, 65% from 2027-04-01, 75% from 2027-07-01 |
 | Allocation | only the Strategist approves an allocation (via Ryan). Which builders go on a list under Ryan's rules is the Strategist's call: decide, apply, report in one line |
@@ -295,6 +295,7 @@ Each agent flags these in its output until filled. Use the default meanwhile.
 | Recency window | Ryan | 24 months; revisit after 2 weeks of calls on 12–24-month rows |
 | HubSpot data model: 3 deal properties, true first-touch timestamp, required Lost reason (142 of 155 lost have none), 22 deals in HOLD, call-note template; reps must log calls | Ron | — |
 | Confirm Capital Review stage dates are real before the count is a target | Gavin | — |
+| Engagement check answers (Ryan, 2026-12-07, "A") live in the shared app db `engage_checks` until Keenan's closed-loop capture ships | Keenan | interim; field spec in `research/stage-timing/build-plan.md` |
 
 ## Models, cost and typed decisions
 

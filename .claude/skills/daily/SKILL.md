@@ -19,6 +19,13 @@ specialists, run your scripts first (`scripts/strategist_status.py`,
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
+**Engagement checks (Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement";
+storage "A").** Before `rough.py`: read the shared app's db collection `engage_checks` (ArtifactData `list`, url
+https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz) to `runs/<today>/launch/engage-checks.json` (`{"docs": [...]}`; an empty
+list if none). `rough.py` locks the slot of a builder that left for an engagement (from 2026-12-08) and opens it once an
+answer is on file. Locked slots stay on the rep's Call Sheet as "Quick check" cards; `check_run.py` fails a slot opened
+with no answer. Answers are read, never edited or deleted.
+
 **Released picks (Ryan, 2026-12-07: "the sales mgr needs the ability to select ben or mike - and show that In the PICK
 column, before those picks are released to the CALL SHEETs TAB"; "A": they load at the next update).** Right after
 `rough.py` (step 1 of the Rough block): read the shared app's db collection `picks` (ArtifactData `list`, url

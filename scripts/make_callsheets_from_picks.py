@@ -359,7 +359,12 @@ SLOTS = {(k, sl["builder"]): sl for k in REPS for sl in ((_st.get("reps", {}).ge
          if sl.get("status") == "filled" and sl.get("builder")} if _states else {}
 MINE = RK.my_projects(_RUN_DIR, RUN_DATE) or {}
 EXTRA = {k: {"rough": RK.summary(_st, k, RUN_DATE) if _states else {"cap": 15, "engaged": []}, "mine": MINE.get(k, []),
-             "mine_pulled": bool(MINE), "paused": bool((json.load(open(os.path.join(ROOT, "rules", "rough-approved.json"), encoding="utf-8")).get("refill_paused") or {}).get("value"))} for k in REPS}
+             "mine_pulled": bool(MINE),
+             # Ryan, 2026-12-07 (engagement check): slots locked until the rep answers the check (scripts/rough.py)
+             "checks": [{"builder": sl.get("builder", ""), "company_id": str(sl.get("company_id") or ""), "project": sl.get("project", ""),
+                         "lots": sl.get("lots", ""), "stage": sl.get("type", ""), "slot": sl.get("slot"), "locked_on": sl.get("locked_on", "")}
+                        for sl in (((_st.get("reps", {}).get(k, {}) or {}).get("slots") or []) if _states else []) if sl.get("status") == "locked"],
+             "paused": bool((json.load(open(os.path.join(ROOT, "rules", "rough-approved.json"), encoding="utf-8")).get("refill_paused") or {}).get("value"))} for k in REPS}
 _sps = importlib.util.spec_from_file_location("css_", os.path.join(ROOT, "scripts", "callsheet_shared.py"))
 CSS_ = importlib.util.module_from_spec(_sps); _sps.loader.exec_module(CSS_)
 SHARED = {}  # rep key -> (name, cards written about the rep by name), for the one shared page

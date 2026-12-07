@@ -46,3 +46,16 @@ outcome; per stage, outcome counts.
 Bonding score to 1.0 (needs the cycle measured from step 2), the maturity flag as a rule-3
 change (needs step 1's `note_maturing`), Keenan's plat index for the undated plats
 (`undated-plats.md`), and the rest of `critical-intel.md`.
+
+
+## Engagement check (Ryan, 2026-12-07): fields for Keenan's capture
+
+Asked once per builder when HubSpot moves it to Engaged; the rep's Rough slot stays locked until answered. Interim home: the
+shared app db collection `engage_checks` (Ryan chose "A"). Move these into the closed-loop capture as-is:
+
+| Field | Values |
+|---|---|
+| q1 Is this project right? | Did not ask yet · Yes, as shown · Theirs, details off · Not theirs / no project |
+| q2 How will they fund it? | Did not ask yet · Needs a loan · Has a loan · Self-funded |
+| q2b What kind of loan? (only after Needs / Has a loan) | Construction (finished lots) · A,D&C (land + build) · Land development only · Bank line |
+| company_id, builder, project, rep, by, at | HubSpot company id; the project on the call sheet; who answered and when |

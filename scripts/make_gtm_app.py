@@ -275,6 +275,58 @@ def journey_section(date):
             + "".join(f"<th>{lab}</th>" for _, lab in stages) + f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
 
 
+def intel_section(date):
+    """Ryan, 2026-12-07: the engagement check ("the rep can validate data from our intelligence"). Each answer from the
+    Call Sheets tab (runs/<date>/launch/engage-checks.json, the db collection engage_checks) set against what we said:
+    the project on the call sheet (Q1) and the loan check (Q2, Q2b). Shows the pattern and each rep's "did not ask" rate."""
+    pj = os.path.join(ROOT, "runs", date, "launch", "engage-checks.json")
+    docs = [d.get("data", d) for d in (json.load(open(pj, encoding="utf-8")).get("docs", []) if os.path.exists(pj) else [])]
+    docs = [x for x in docs if x.get("q1") or x.get("q2")]
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    if not docs:
+        return ('<section class="card" id="intel"><h2>Intel check · 0 answers</h2><p class="note">When HubSpot moves a Rough builder to '
+                'Engaged, the rep answers 2 questions on the Call Sheets tab before the slot reopens: is the project right, and how '
+                'will they fund it. Answers show here, set against our project and loan check. None yet.</p></section>')
+    st = {}
+    try:
+        st = json.load(open(os.path.join(ROOT, "runs", date, "rough-state.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    ours = {}
+    for t, r in (st.get("reps") or {}).items():
+        for x in (r.get("exited") or []) + (r.get("slots") or []):
+            if x.get("builder"):
+                read = "LOAN FLAG" if x.get("flag") else ("CLEAR" if x.get("noLoan") else "not screened")
+                ours[str(x.get("company_id") or "")] = ours[x["builder"]] = read
+    def verdict(x, read):
+        q1, q2 = x.get("q1", ""), x.get("q2", "")
+        if q1.startswith("Not theirs"):
+            return ("miss", "project wrong")
+        if q2 == "Has a loan" and read == "CLEAR":
+            return ("miss", "loan missed")
+        if q2 in ("Did not ask yet", "") or q1 in ("Did not ask yet", ""):
+            return ("open", "not asked")
+        return ("ok", "confirmed" if q1 == "Yes, as shown" else "details off")
+    from collections import Counter
+    by_rep = Counter(x.get("rep", "") for x in docs)
+    dna = Counter(x.get("rep", "") for x in docs if "Did not ask yet" in (x.get("q1"), x.get("q2")))
+    vc = Counter()
+    rows = ""
+    for x in sorted(docs, key=lambda x: x.get("at", ""), reverse=True):
+        read = ours.get(str(x.get("company_id") or "")) or ours.get(x.get("builder", "")) or "not on record"
+        k, lab = verdict(x, read); vc[k] += 1
+        rows += (f'<tr><td>{e(x.get("builder"))}<br><span class="note">{e(x.get("project"))}</span></td><td>{e(str(x.get("rep", "")).title())}</td>'
+                 f'<td>{e(x.get("q1"))}</td><td>{e(read)}</td><td>{e(x.get("q2"))}{(" · " + e(x["q2b"])) if x.get("q2b") else ""}</td>'
+                 f'<td><span class="ich {k}">{e(lab)}</span></td><td>{e(str(x.get("at", ""))[:10])}</td></tr>')
+    rates = " · ".join(f"{e(str(t).title())}: {dna[t]} of {n} not asked" for t, n in sorted(by_rep.items()))
+    return (f'<section class="card" id="intel"><h2>Intel check · {len(docs)} answers</h2><p class="note"><b>{vc["ok"]}</b> confirmed · '
+            f'<b>{vc["miss"]}</b> we got wrong · <b>{vc["open"]}</b> not asked yet. {rates}. Stored in the app until Keenan\'s outcome capture ships.</p>'
+            '<style>.ich{font:600 11.5px var(--k-f-body);padding:2px 7px;border-radius:10px;background:#F2F4F7}.ich.ok{background:#E7F6EC;color:#05603A}'
+            '.ich.miss{background:#FEE4E2;color:#B42318}.ich.open{background:#FEF0C7;color:#93370D}</style>'
+            '<div class="tw"><table><thead><tr><th>Builder · project</th><th>Rep</th><th>Project right?</th><th>Our loan check</th>'
+            f'<th>How they fund it</th><th>Result</th><th>Answered</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+
+
 def keenan_section(date):
     """Ryan, 2026-12-07 ("A: 3 groups"): NO ADDRESS and ENTITY MATCH pass to Priority Projects with a flag; the facts
     Keenan can supply are listed here so they are not forgotten."""
@@ -343,7 +395,7 @@ def gtm_page(date):
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
+            + intel_section(date) + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """

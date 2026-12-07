@@ -69,7 +69,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 /* Ryan, 2026-12-06: "split the Rough and My Projects so they both can have 50% of the left side of the page": two equal cards,
    each scrolling inside itself, the column pinned like Allocation's detail */
 @media (min-width:761px){.lcol{position:sticky;top:8px;height:calc(100vh - 96px)}.lcol>#list{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
-.lcol .cs-card{flex:1 1 0;min-height:0;overflow-y:auto;margin:0}}
+.lcol .cs-card{flex:1 1 0;min-height:0;overflow-y:auto;margin:0}.lcol .cs-card.eck{flex:0 0 auto;max-height:none;overflow:visible}}
 .cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(110px,1fr) 30px 96px 30px 74px 124px;gap:6px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .cs-head{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .cs-head .r,.cs-row .lt,.cs-row .mo{text-align:right}.cs-head .c,.cs-row .mo{text-align:center}
@@ -93,6 +93,11 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
+.eck .cs-sub.eck-h{background:#B54708}.eck-i{padding:10px 12px;border-bottom:1px solid var(--line)}.eck-t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.eck-t b{font:600 14px var(--k-f-body)}
+.eck-n{margin:4px 0 8px;font:400 12.5px var(--k-f-body);color:var(--k-text-2,#475467)}.eck-q{display:flex;flex-direction:column;gap:4px;margin:0 0 8px}.eck-l{font:600 12.5px var(--k-f-body)}
+.eck-o{display:flex;flex-wrap:wrap;gap:6px}.eckb{border:1.5px solid var(--line);background:var(--k-surface,#FFF);color:var(--k-text);border-radius:6px;padding:5px 9px;font:500 12.5px var(--k-f-body);cursor:pointer}
+.eckb[aria-pressed="true"]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.eck-f{display:flex;gap:10px;align-items:center}
+.cs-row.lockrow{opacity:.6;cursor:default;background:var(--k-surface-2)}.lockrow .lk{grid-column:span 4;font:400 12px var(--k-f-body)}
 .cs-sub span{font:600 13px var(--k-f-num);color:#FFFFFF;opacity:.85}.cs-sub small{font:400 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;margin-left:4px}
 .cs-card .cs-head{top:35px}.cs-none{margin:0;padding:12px;color:var(--k-text-2)}
 .cs-card>:last-child{border-bottom:0;border-radius:0 0 8px 8px}
@@ -196,11 +201,43 @@ const QN={now:"Action now",next:"Coming up"};const Q=r=>grp(r)==="later"?"next":
 const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"?Kit.bizLate(L.next_due):0;
 const due=r.my?((r.myp||{}).stage||"Engaged"):engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
 return `<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${lv>0?" late":""}">${e(due)}</span>${lastAct(r)}</button>`};
-const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${head}`;
+const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=eckCard()+`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${head}`;
 R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
-if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
+if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=lockRows()+`</section>`;
 const mp=S.reps[rep].mine_pulled;h+=`<section class="cs-card" aria-label="My Engaged Builders"><div class="cs-sub">My Engaged Builders <span>${M.length}</span><small>engaged builders with a live project</small></div>`+(M.length?head+M.map(([r,i])=>row(r,i)).join(""):`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
 document.getElementById("list").innerHTML=h}
+
+/* Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement ... the rep can validate
+   data from our intelligence". HubSpot sets Engaged on its own; the slot stays locked until the rep answers. Two questions,
+   one tap each, "Did not ask yet" first; Q2b only after a loan answer ("What if they need an A,D&C loan?"). Answers go to
+   the shared db collection engage_checks (storage "A", Ryan's yes, until Keenan's capture ships). */
+const EQ=[["q1","Is this project right?",["Did not ask yet","Yes, as shown","Theirs, details off","Not theirs / no project"]],
+["q2","How will they fund it?",["Did not ask yet","Needs a loan","Has a loan","Self-funded"]],
+["q2b","What kind of loan?",["Construction (finished lots)","A,D&C (land + build)","Land development only","Bank line"]]];
+const LOANQ=new Set(["Needs a loan","Has a loan"]);
+let ECK={},EDB=null,EUID="",EDR={},ESAVED={};
+const eckey=x=>String(x.company_id||x.builder||"");
+const edid=k=>String(k).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x";
+function checksDue(){const L=(S.reps[rep].checks||[]).map(x=>Object.assign({},x));
+D.forEach(r=>{if(!r.my&&engagedNow(r)&&!L.some(x=>eckey(x)===String(r.hsid||r.builder)))L.push({builder:r.builder,company_id:r.hsid||"",project:r.project,lots:r.lots,stage:r.stage_name||String(r.stage_short||"").split(" · ")[0],live:true})});
+return L}
+function eckCard(){const L=checksDue().filter(x=>!ECK[eckey(x)]);if(!L.length)return "";
+return `<section class="cs-card eck" aria-label="Quick check"><div class="cs-sub eck-h">Quick check <span>${L.length}</span><small>answer to open the slot</small></div>`+L.map(x=>{const k=eckey(x),d=EDR[k]||{};
+const need=d.q1&&d.q2&&(!LOANQ.has(d.q2)||d.q2b);
+const q=([id,lab,opts])=>id==="q2b"&&!LOANQ.has(d.q2)?"":`<div class="eck-q"><span class="eck-l">${e(lab)}</span><span class="eck-o">${opts.map(o=>`<button type="button" class="eckb" data-k="${e(k)}" data-q="${id}" data-v="${e(o)}" aria-pressed="${d[id]===o}">${e(o)}</button>`).join("")}</span></div>`;
+return `<div class="eck-i"><div class="eck-t"><b>${e(x.builder)}</b><span class="hint">${e(x.project||"project not on record")}${x.lots?` · ${e(x.lots)} lots`:""}${x.stage?` · ${e(x.stage)}`:""}</span></div>
+<p class="eck-n">Answer to open this slot. ${e(x.builder)} is now in My Engaged Builders.</p>${EQ.map(q).join("")}
+<div class="eck-f"><button type="button" class="k-btn k-sm eck-save" data-k="${e(k)}" ${need?"":"disabled"}>Save answers</button><span class="hint" id="eckm-${edid(k)}">${EDB?"":"Saves only on the shared link."}</span></div></div>`}).join("")+`</section>`}
+function lockRows(){return (S.reps[rep].checks||[]).map(x=>`<div class="cs-row lockrow" aria-disabled="true"><span class="n">${e(x.slot||"")}</span><b>${ECK[eckey(x)]?"Slot opens tomorrow morning":"Slot opens after your answer"}</b><span class="lk">${e(x.builder)} engaged</span></div>`).join("")}
+async function eckSave(k){const x=checksDue().find(y=>eckey(y)===k),d=EDR[k]||{};if(!x)return;
+const doc={builder:x.builder,company_id:x.company_id||"",project:x.project||"",rep:rep,q1:d.q1,q2:d.q2,q2b:LOANQ.has(d.q2)?d.q2b:"",by:EUID,at:new Date().toISOString()};
+const m=document.getElementById("eckm-"+edid(k));if(!EDB){if(m)m.textContent="Not saved: open the shared Builder Coverage link.";return}
+try{await EDB.collection("engage_checks").doc(edid(k)).set(doc);ECK[k]=doc;draw()}catch(err){if(m)m.textContent="Not saved ("+((err&&err.code)||"error")+"). Try again."}}
+document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".eckb");if(b){ev.stopPropagation();const k=b.dataset.k,q=b.dataset.q;EDR[k]=EDR[k]||{};EDR[k][q]=b.dataset.v;if(q==="q2"&&!LOANQ.has(b.dataset.v))delete EDR[k].q2b;list();return}
+const sv=ev.target.closest(".eck-save");if(sv){ev.stopPropagation();eckSave(sv.dataset.k);return}
+if(ev.target.closest(".eck,.lockrow"))ev.stopPropagation()},true);
+(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):""}catch(_){}
+db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(x&&(x.q1||x.q2))n[String(x.company_id||x.builder||"")]=x});ECK=n;list()},()=>{})}catch(_){}})();
 
 /* Ryan, 2026-12-06: "Add a Last Action column showing the last effort to the Rough group and last comms with the engaged
    My projects": Rough = our last attempt (call or email); My Projects = the latest contact either way (attempt or connection) */

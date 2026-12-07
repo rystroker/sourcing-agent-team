@@ -196,7 +196,7 @@ MODULE_CSS = """
 #m-{m} .rs-row{display:grid;grid-template-columns:76px 214px 330px;align-items:center;column-gap:10px;font-size:13px;color:var(--k-text-2);white-space:nowrap}
 #m-{m} .rs-row .k-rep{justify-self:start}#m-{m} .rs-row .rs-span{grid-column:2 / 4;overflow:hidden;text-overflow:ellipsis}
 #m-{m} .rs-dots{display:inline-flex;gap:3px}
-#m-{m} .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}#m-{m} .rs-d.in{background:#004080;border-color:#004080}#m-{m} .rs-d.add{background:#0073E6;border-color:#0073E6}#m-{m} .rs-d.late{background:#F0B429;border-color:#C98A00}#m-{m} .rs-t b.lt-y{color:#8A5300}
+#m-{m} .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}#m-{m} .rs-d.in{background:#004080;border-color:#004080}#m-{m} .rs-d.add{background:#0073E6;border-color:#0073E6}#m-{m} .rs-d.late{background:#F0B429;border-color:#C98A00}#m-{m} .rs-d.lock{background:repeating-linear-gradient(45deg,#98A2B3 0 2px,#FFFFFF 2px 4px);border-color:#667085}#m-{m} .rs-t b.lt-y{color:#8A5300}
 #m-{m} .meter,#m-{m} .mh-al .mh-r .bar{display:grid;grid-template-columns:auto;align-items:center;gap:14px}
 #m-{m} .rs-chip{justify-self:start}
 #m-{m} .rs-t b{font:600 14px var(--k-f-num);color:var(--k-text)}

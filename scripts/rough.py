@@ -38,6 +38,10 @@ RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth
     fell due was logged (any date, with a disposition) AND at least 90% of all Loop plays that fell due were done on
     time. At least one play must have fallen due. Never shrinks. Ceiling rules daily_cap.hand_ceiling, else 115
     (assumptions A2: full-load capacity at 55% prospecting share), flagged when the default is used.
+  * ENGAGEMENT CHECK (Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement";
+    storage "A", the app db): from CHECK_FROM on, a builder that leaves for an engagement leaves its slot LOCKED, not open.
+    The slot counts as used and is not refilled until the rep answers the check on the Call Sheets tab (shared app db
+    collection engage_checks, pulled to runs/<date>/launch/engage-checks.json). Any answer opens it.
   * Missing data is "not on record": no K1/K2 pull (or capped at 500 rows) means no slot leaves on activity and the
     growth check reads "not on record".
 """
@@ -58,6 +62,23 @@ WINDOW_BD = 15
 ON_TIME_NEEDED = 0.90
 GROWTH_STEP = 5
 DEFAULT_CEILING = 115
+CHECK_FROM = date(2026, 12, 8)                   # engagements on or after the first run with the check are asked
+
+
+def load_checks(path):
+    """runs/<date>/launch/engage-checks.json (ArtifactData list of engage_checks): {company id or builder key: answer}."""
+    try:
+        j = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for d in j.get("docs", []):
+        x = d.get("data", d)
+        if x.get("q1") or x.get("q2"):
+            for k in (str(x.get("company_id") or ""), norm(x.get("builder") or "")):
+                if k:
+                    out[k] = x
+    return out
 TIE_ORDER = ["ben", "mike"]
 NOT_APPROVED = "allocation not approved: no slots filled"
 
@@ -575,6 +596,18 @@ def run(a):
     if life is None:
         flags.append("rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)")
         life = {}
+    checks = load_checks(a.checks or os.path.join(run_dir, "launch", "engage-checks.json"))
+    # ---- 0. a locked slot opens once the rep has answered its engagement check
+    for tag in REPS:
+        for s in reps[tag]["slots"]:
+            if s.get("status") == "locked":
+                ans = checks.get(str(s.get("company_id") or "")) or checks.get(norm(s.get("builder") or ""))
+                if ans:
+                    for r_ in reversed(reps[tag]["exited"]):
+                        if r_.get("builder") == s.get("builder"):
+                            r_["check"] = {k: ans.get(k, "") for k in ("q1", "q2", "q2b", "by", "at")}
+                            break
+                    n = s["slot"]; s.clear(); s.update({"slot": n, "status": "open", "vacated_on": today.isoformat(), "opened_by_check": True})
     # ---- 1. progress and leaves
     by_co = {}
     for e in activity or []:
@@ -621,7 +654,17 @@ def run(a):
                 rec.update({"left_on": today.isoformat(), "reason": reason, "event_date": ev_date.isoformat() if ev_date else None})
                 rep["exited"].append(rec)
                 left_today[tag].append(rec)
-                s.clear(); s.update({"slot": rec["slot"], "status": "open", "vacated_on": today.isoformat()})
+                s.clear()
+                ans_ = checks.get(str(rec.get("company_id") or "")) or checks.get(norm(rec.get("builder") or ""))
+                if ans_:
+                    rec["check"] = {k: ans_.get(k, "") for k in ("q1", "q2", "q2b", "by", "at")}
+                if reason.startswith("engaged") and (ev_date or today) >= CHECK_FROM and not ans_:
+                    s.update({"slot": rec["slot"], "status": "locked", "check": "pending", "locked_on": today.isoformat(),
+                              "builder": rec["builder"], "company_id": rec.get("company_id", ""), "project": rec.get("project", ""),
+                              "lots": rec.get("lots", ""), "type": rec.get("type", ""), "filed": rec.get("filed", ""),
+                              "site_code": rec.get("site_code", ""), "noLoan": rec.get("noLoan"), "flag": rec.get("flag", "")})
+                else:
+                    s.update({"slot": rec["slot"], "status": "open", "vacated_on": today.isoformat()})
             else:
                 if s["arm"] == "loop" and s["day"] > WINDOW_BD and s["touches"] < 6:
                     flags.append(f"{tag}: {s['builder']} is past day 15 with {s['touches']} of 6 touches (still in its slot)")
@@ -728,7 +771,7 @@ def run(a):
             w_ = csv.DictWriter(f_, fieldnames=list(arms[0])); w_.writeheader(); w_.writerows(arms)
     print(f"rough-state.json, rough-status.md and cadence-arms.csv written to {out_dir}")
     for t in REPS:
-        used = sum(1 for s in reps[t]["slots"] if s["status"] == "filled")
+        used = sum(1 for s in reps[t]["slots"] if s["status"] in ("filled", "locked"))
         print(f"  {t}: {used}/{reps[t]['allowed']} slots, left {len(left_today[t])}, filled {len(refill_log[t])}")
     return 0
 
@@ -740,7 +783,7 @@ def write_status(path, state, today):
          "| Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |",
          "|---|---|---|---|---|---|---|"]
     for t, rep in state["reps"].items():
-        used = sum(1 for s in rep["slots"] if s["status"] == "filled")
+        used = sum(1 for s in rep["slots"] if s["status"] in ("filled", "locked"))
         filled = [s for s in rep["slots"] if s["status"] == "filled" and s["entered"] == state["date"]]
         ref = sum(1 for s in filled if s.get("refill"))
         g = rep["growth_check"] or {}
@@ -758,6 +801,10 @@ def write_status(path, state, today):
         L += [f"### {rep['name']}: refills today", ""]
         L += [f"- slot {s['slot']}: {s['builder']} ({s['arm']}; {s['project']}; {s['metro']})" for s in rep["slots"]
               if s["status"] == "filled" and s["entered"] == state["date"]] or ["- none"]
+        lk = [s for s in rep["slots"] if s["status"] == "locked"]
+        if lk:
+            L += ["", f"Locked: waiting on {rep['name']}'s engagement check (Call Sheets tab):"]
+            L += [f"- slot {s['slot']}: {s['builder']} (engaged; locked since {s.get('locked_on', '')})" for s in lk]
         L.append("")
     open(path, "w", encoding="utf-8").write("\n".join(L))
 
@@ -773,6 +820,7 @@ def main():
     ap.add_argument("--prev-state", default=None)
     ap.add_argument("--raw", default=None, help="folder with the K1/K2/CB1 TSVs (default <run-dir>/scoreboard-raw)")
     ap.add_argument("--events", default=None)
+    ap.add_argument("--checks", default=None, help="engage_checks JSON (default <run-dir>/launch/engage-checks.json)")
     ap.add_argument("--lifecycle", default=None, help="company_id,lifecyclestage,engaged_date CSV (default <run-dir>/rough-lifecycle.csv)")
     ap.add_argument("--rules", default=os.path.join(ROOT, "rules", "prioritization.json"))
     sys.exit(run(ap.parse_args()))

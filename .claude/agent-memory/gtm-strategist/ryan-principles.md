@@ -1725,3 +1725,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-07: slot cap merged
 - Quote: "make sure that when I select 'B' ... show the circles 'filling up' ... I should not be able to choose more than are available" / "A: Block it" / "Merge it."
 - Became: Allocation picks fill the rep's meter; a pick past open slots flashes red and is refused. HubSpot lifecycle Engaged/Pipeline/Customer is not allocatable. On main (4790a9b).
+
+## 2026-12-07: engagement check gates the slot refill
+- Quotes: "add the final barrier to a rep freeing up a slot by virtue of a formal engagement. My vision is that the rep can validate data from our intelligence." / "The Rep doesn't 'mark' engaged, HubSpot automatically changes the Company Lifecycle stage." / "don't offer an unsure ... 'Did not ask yet'" / "Q2 assumes it was a project that needs a construction loan. What if they need an A,D&C loan?" / storage "I choose A".
+- Became: HubSpot Engaged locks the slot (rough.py, from 2026-12-08) until the rep answers on the Call Sheets tab: Q1 project right?, Q2 how will they fund it?, Q2b loan kind (construction / A,D&C / land development only / bank line). Any answer opens the slot. "What's next" stays in HubSpot. Answers in the shared app db `engage_checks` (interim exception to "no interim columns" until Keenan's capture). GTM tab "Intel check" sets answers against our project and loan check. Reviewed by the GTM Strategist and the UX Lead.

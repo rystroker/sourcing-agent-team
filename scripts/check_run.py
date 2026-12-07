@@ -457,6 +457,24 @@ def check_county_notes(run, root):
     return bad
 
 
+def check_engage(run, root):
+    """The engagement check (Ryan, 2026-12-07): a builder that left a Rough for an engagement on or after 2026-12-08 either
+    holds a locked slot (waiting on the rep) or has the rep's answers on its exit record. No slot opens without an answer."""
+    p = os.path.join(run, "rough-state.json")
+    st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    bad = []
+    for tag, r in (st.get("reps") or {}).items():
+        locked = {x.get("builder") for x in r.get("slots", []) if x.get("status") == "locked"}
+        for x in r.get("slots", []):
+            if x.get("status") == "locked" and (not x.get("builder") or x.get("check") != "pending"):
+                bad.append(f"{tag}: locked slot {x.get('slot')} has no builder or no pending check")
+        for x in r.get("exited", []):
+            if str(x.get("reason", "")).startswith("engaged") and str(x.get("left_on", "")) >= "2026-12-08" \
+                    and x.get("builder") not in locked and not (x.get("check") or {}).get("q1"):
+                bad.append(f"{tag}: {x.get('builder')} left for an engagement on {x.get('left_on')}; its slot opened with no answer from the rep")
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -469,7 +487,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("dates", "Priority dates: every Priority project dated", check_priority_dates),
           ("county", "County notes: every fact sourced, under 90 days old", check_county_notes),
           ("health", "Data health: our refreshes ran", check_data_health),
-          ("gtm", "Ryan's private app in lock step", check_gtm_lockstep)]
+          ("gtm", "Ryan's private app in lock step", check_gtm_lockstep),
+          ("engage", "Engagement checks: no slot opens without the rep's answer", check_engage)]
 
 
 def run_checks(run, root, only=None):
@@ -552,7 +571,9 @@ def self_test():
     os.makedirs(os.path.join(tmp, "county-process"), exist_ok=True)   # a county fact with no official source
     json.dump({"researched_on": os.path.basename(tmp), "counties": {"Nowhere": {"approver": {"text": "planted", "source_url": "http://x"}}}},
               open(os.path.join(tmp, "county-process", "planted.json"), "w"))
-    st_ = json.load(open(os.path.join(tmp, "rough-state.json"))); st_["date"] = os.path.basename(tmp); json.dump(st_, open(os.path.join(tmp, "rough-state.json"), "w"))
+    st_ = json.load(open(os.path.join(tmp, "rough-state.json"))); st_["date"] = os.path.basename(tmp)
+    st_["reps"][sorted(st_["reps"])[0]].setdefault("exited", []).append(   # an engaged builder whose slot opened unanswered
+        {"builder": "Planted Builder", "reason": "engaged: moves to My Projects", "left_on": "2099-01-01", "slot": 98}); json.dump(st_, open(os.path.join(tmp, "rough-state.json"), "w"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     ok = True
     for key, label, _ in CHECKS:

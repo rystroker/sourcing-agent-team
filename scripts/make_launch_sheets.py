@@ -717,6 +717,9 @@ db.collection(COL).onSnapshot(sn=>{clearTimeout(t);if(!DB){DB=db;P={};preset();S
 REL={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK){P[x.builder]=x.pick;SYNC[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")}}});
 save0();draw();pmsg("Picks are shared: everyone who opens this board sees the same picks.")},
 e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
+/* Engagement checks answered on the Call Sheets tab (db engage_checks) free a locked dot at once (Ryan, 2026-12-07). */
+let ECKA={};(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;
+db.collection("engage_checks").onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const x=d.data()||{};if(x.q1||x.q2){if(x.company_id)n[String(x.company_id)]=1;if(x.builder)n[x.builder]=1}});ECKA=n;draw()},()=>{})}catch(_){}})();
 function count(w){return D.filter(r=>P[key(r)]===w).length}
 /* Ryan, 2026-12-06 ("use B, and each time a user Is allocted from the main panel, the slot strip reflects the totals"):
    one 15-dot strip per rep. Dark = in the Rough today; royal blue = allocated here, loads into the Rough on Ryan's word;
@@ -725,14 +728,15 @@ function count(w){return D.filter(r=>P[key(r)]===w).length}
    than are available up top"; "A: Block it". Picked-here counts until it is loaded (or skipped at the load). */
 function slots(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
 const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filter(r=>{const k=key(r);return P[k]===w&&r.kept!==w&&!(typeof REL!=="undefined"&&REL[k]&&REL[k].l)}).length;
-return {inR,add,open:Math.max(0,CAP-inR-add)}}
+const lk=((RS[t]||{}).locked||[]).filter(([c,b])=>!(ECKA[c]||ECKA[b])).length;   /* engaged, waiting on the rep's check */
+return {inR,add,lk,open:Math.max(0,CAP-inR-add-lk)}}
 function noRoom(el){if(!el)return;el.classList.add("pq-no");setTimeout(()=>el.classList.toggle("pq-no",false),650);pmsg("No open slot: that rep's Rough is full (15 of 15 with today's picks).")}
 function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
-const {inR,add}=slots(w);
-const used=Math.min(CAP,inR+add),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
+const {inR,add,lk}=slots(w);
+const used=Math.min(CAP,inR+add+lk),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
 const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&Kit.lateDue(DU[r.sheet_builder])).length);
-const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":""}"></i>`).join("");
-return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough (${late} late), ${add} just allocated, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${late?` · <b class="lt-y">${late}</b> late`:""}${add?` · <b>${add}</b> just allocated`:""} · <b>${eng}</b> engaged this week</span></div>`}
+const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":i<inR+add+lk?" lock":""}"></i>`).join("");
+return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough (${late} late), ${add} just allocated, ${lk} waiting on a check, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${late?` · <b class="lt-y">${late}</b> late`:""}${add?` · <b>${add}</b> just allocated`:""}${lk?` · <b>${lk}</b> waiting on a check`:""} · <b>${eng}</b> engaged this week</span></div>`}
 function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
 const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
 
@@ -854,7 +858,8 @@ def rough_strip():
     for tag, r in (st.get("reps") or {}).items():
         now = {x.get("builder", "") for x in (r.get("slots") or []) if x.get("status") == "filled"}
         gone = [x.get("builder", "") for k in ("exited", "removed") for x in (r.get(k) or [])]
-        out[tag] = {"gone": sorted({g for g in gone if g and g not in now}), "engaged": len(K.engaged_this_week(st, tag, day)),
+        out[tag] = {"locked": [[str(x.get("company_id") or ""), x.get("builder", "")] for x in (r.get("slots") or []) if x.get("status") == "locked"],
+                    "gone": sorted({g for g in gone if g and g not in now}), "engaged": len(K.engaged_this_week(st, tag, day)),
                     "due": {x.get("builder", ""): K.loop_status(x, day).get("next_due", "") for x in (r.get("slots") or [])
                             if x.get("status") == "filled" and x.get("arm") == "loop"}}   # loop builders only: the dots turn yellow when late
     try:
