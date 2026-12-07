@@ -128,8 +128,8 @@ def triage_row(l, tab, today, held, rough):
         sug = "Hold"
     elif blocking:
         sug = "Hold"
-    elif grade == "good" and not checks:
-        sug = "Approve"
+    elif grade == "good" and not [c for c in checks if c != "no contact on record"]:
+        sug = "Approve"   # Ryan, 2026-12-07 ("A"): a missing phone or email alone does not hold a good lead back
     else:
         sug = "Verify"
     norm = F.norm(re.sub(r"\(.*?\)", " ", b))
