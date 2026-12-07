@@ -425,6 +425,32 @@ def check_gtm_lockstep(run, root):
         out.append("gtm-decisions.json not written: Ryan's GTM lists show an earlier day")
     return out
 
+def check_county_notes(run, root):
+    """County recorder profiles (research/county-process/*.json; Ryan, 2026-12-07): every shown fact has an https source
+    and every profile is under 90 days old. Counties with no profile yet are listed by county_info.py --coverage, not failed."""
+    import datetime as _dt
+    bad = []
+    src = os.path.join(run, "county-process") if os.path.isdir(os.path.join(run, "county-process")) else os.path.join(root, "research", "county-process")   # a run-local copy is the self-test's
+    for p in sorted(glob.glob(os.path.join(src, "*.json"))):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except ValueError as er:
+            bad.append(f"{os.path.basename(p)}: not valid JSON ({er})"); continue
+        on = d.get("researched_on", "")
+        try:
+            age = (_dt.date.fromisoformat(os.path.basename(os.path.normpath(run))) - _dt.date.fromisoformat(on)).days
+        except ValueError:
+            age = None
+        if age is None or age > 90:
+            bad.append(f"{os.path.basename(p)}: researched_on '{on}' missing or over 90 days old")
+        facts = [f for c in (d.get("counties") or {}).values() for f in [c.get("approver"), c.get("bonding"), c.get("deadline"), *(c.get("steps") or {}).values()] if f]
+        facts += [f for rules in (d.get("state_rules") or {}).values() for f in rules]
+        for f in facts:
+            if not str(f.get("source_url", "")).startswith("https://") or not (f.get("text") or "").strip():
+                bad.append(f"{os.path.basename(p)}: a fact without an https source or text: {str(f)[:80]}")
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -435,6 +461,7 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("hubspot", "HubSpot fresh: history and board pulled today", check_hubspot_fresh),
           ("elementix", "Elementix: every Priority project loan-screened", check_elementix_fresh),
           ("dates", "Priority dates: every Priority project dated", check_priority_dates),
+          ("county", "County notes: every fact sourced, under 90 days old", check_county_notes),
           ("health", "Data health: our refreshes ran", check_data_health),
           ("gtm", "Ryan's private app in lock step", check_gtm_lockstep)]
 
@@ -511,6 +538,9 @@ def self_test():
     p = os.path.join(tmp, "priorities.md"); open(p, "w").write(open(p).read().replace("## Blocked / flagged", "## Notes", 1))
     with open(os.path.join(tmp, "cadence-arms.csv"), "a", encoding="utf-8") as f_:   # an arms row for a builder in no Rough
         f_.write("2026-12-01,Ben Conte,99,Planted Builder,Nowhere,1,loop,no,planted\n")
+    os.makedirs(os.path.join(tmp, "county-process"), exist_ok=True)   # a county fact with no official source
+    json.dump({"researched_on": os.path.basename(tmp), "counties": {"Nowhere": {"approver": {"text": "planted", "source_url": "http://x"}}}},
+              open(os.path.join(tmp, "county-process", "planted.json"), "w"))
     st_ = json.load(open(os.path.join(tmp, "rough-state.json"))); st_["date"] = os.path.basename(tmp); json.dump(st_, open(os.path.join(tmp, "rough-state.json"), "w"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     ok = True

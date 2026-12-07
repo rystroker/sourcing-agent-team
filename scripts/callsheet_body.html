@@ -41,7 +41,7 @@ a.mail{color:var(--k-action);text-decoration:none}
 @media (max-width:520px){#file .row{grid-template-columns:minmax(0,1fr)}}
 /* county recorder notes: a small grey box at the bottom of the detail (Ryan, 2026-12-07) */
 .cty{margin:var(--k-sp-4,16px) 0 0;padding:10px 12px;background:var(--k-surface-2,#F3F4F6);border:1px solid var(--k-border,#E5E7EB);border-radius:var(--k-r-md,8px);font-size:12px;line-height:1.45;color:var(--k-text-2,#4B5563)}
-.cty .cty-h{font-weight:600;color:var(--k-text,#111317);margin:0 0 4px}
+.cty .cty-h{font-weight:600;color:var(--k-text,#111317);margin:0 0 4px}.cty .cty-h a{color:inherit}.cty .cty-now{margin:0 0 4px;color:var(--k-text,#111317)}
 .cty ul{margin:0;padding-left:16px}.cty li{margin:2px 0}.cty a{color:var(--k-action,#0073E6);text-decoration:none;font-weight:600}.cty a:hover{text-decoration:underline}
 .cty .cty-src{color:var(--k-text-3,#6B7280)}.cty>.cty-src{margin-top:4px}
 </style>
@@ -122,8 +122,9 @@ document.getElementById("next").onclick=()=>{if(cur<D.length-1){cur++;showAll=fa
 const ha=document.getElementById("hall");if(ha)ha.onclick=()=>{showAll=!showAll;draw()};const la=document.getElementById("lall");if(la)la.onclick=()=>{showAllL=!showAllL;draw()}}
 /* Ryan, 2026-12-07: "Important Inside Information about the county recorder process In the county where the filings are
    being pulled from ... a small section, In smaller font ... at the bottom of the Call Sheets project detail ... a grey box" */
-function countyBox(r){const c=r.county_info;if(!c)return "";const li=n=>`<li>${e(n.text)}${/^https:\/\//.test(n.source)?` <a href="${e(n.source)}" target="_blank" rel="noopener">source</a>`:` <span class="cty-src">(${e(n.source)})</span>`}</li>`;
-return `<div class="cty"><div class="cty-h">${e(c.county)} County recorder${c.recorder?` · ${e(c.recorder)}`:""}</div><ul>${c.notes.map(li).join("")}${c.data.map(li).join("")}</ul>${c.researched_on?`<div class="cty-src">County pages checked ${e(c.researched_on)}.</div>`:""}</div>`}
+function countyBox(r){const c=r.county_info;if(!c)return "";const src=s=>/^https:\/\//.test(s)?` <a href="${e(s)}" target="_blank" rel="noopener">source</a>`:` <span class="cty-src">(${e(s)})</span>`,li=n=>`<li>${e(n.text)}${src(n.source)}</li>`;
+const rec=c.recorder?(c.recorder_url?`<a href="${e(c.recorder_url)}" target="_blank" rel="noopener">${e(c.recorder)}</a>`:e(c.recorder)):"";
+return `<div class="cty"><div class="cty-h">${e(c.county)} County${rec?` · ${rec}`:""}</div>${c.step_label?`<div class="cty-now"><b>This filing: ${e(c.step_label)}.</b> ${c.lead?e(c.lead.text)+src(c.lead.source):'<span class="cty-src">No county note for this step yet.</span>'}</div>`:""}<ul>${c.notes.map(li).join("")}${c.data.map(li).join("")}</ul><div class="cty-src">${c.researched?`County pages checked ${e(Kit.date(c.researched_on))}.`:"County notes not researched yet: only our own data shows here."}</div></div>`}
 // Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
 // sentence ends and semicolons split, but never inside parentheses or quotes
 function split(t){const out=[];let d=0,q=false,b="";for(let i=0;i<t.length;i++){const ch=t[i];b+=ch;if(ch==="("||ch==="[")d++;else if((ch===")"||ch==="]")&&d)d--;else if(ch==="'"&&/\W/.test(t[i-1]||" ")&&/\w/.test(t[i+1]||""))q=true;else if(ch==="'"&&q&&!/\w/.test(t[i+1]||""))q=false;

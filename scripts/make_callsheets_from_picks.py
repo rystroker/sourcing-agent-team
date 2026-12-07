@@ -301,7 +301,7 @@ def project_fields(b, r):
             "project": r["project"], "market": x["market"], "lots": _lots if _lots is not None else "", "h1": h1, "h2": h2, "ask": ask,
             "chart": M.time_chart(x, ar), "band": band, "group_label": BANDS[band], "verdict": v, "stage_short": stage,
             **M.stage_cols(r, RUN_DATE, _PLAT_ON), "ll": _ll(r),   # Ryan, 2026-12-06: the list's stage tag and month count, the map's X
-            "county_info": CI.info(r.get("county", ""))}   # Ryan, 2026-12-07: county recorder notes, grey box at the bottom
+            "county_info": CI.info(r.get("county", ""), WR.F.latest_step(dict(r, substage=ar["substage"] or r.get("substage", "")), _PLAT_ON)[0])}   # Ryan, 2026-12-07: county recorder notes, grey box at the bottom
 def _ll(r):
     try:
         return [round(float(r["lat"]), 5), round(float(r["lon"]), 5)] if (r.get("lat") or "").strip() and (r.get("lon") or "").strip() else None
