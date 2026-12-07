@@ -1,0 +1,200 @@
+{
+"date": "2026-12-07",
+"triage": "runs/2026-12-07/radar-triage.json",
+"rows": [
+{
+"id": "pi:10020720",
+"builder": "Riverway Homes",
+"project": "Estates at Knoll Street replat no 1",
+"loan": "CLEAR",
+"lender": "no loan on the site; Riverway Builders LLC borrows from Hancock Whitney Bank",
+"checked_on": "2026-12-07",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-7ADDD948",
+"builder_on_board": "Riverway Homes"
+},
+{
+"id": "pi:1649959",
+"builder": "Kinger Development Group (Kinger Homes)",
+"project": "Towns at Hayden Way",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi:1650362",
+"builder": "Four Corners of Charlotte",
+"project": "Hirva Rose",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi:1674727",
+"builder": "Impression Homes",
+"project": "The Reserve At Smith Circle",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi:1675468",
+"builder": "South Creek Construction (Bluestream Partners)",
+"project": "Bailey's Forest Ph 1 Map 1",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi:1675738",
+"builder": "Kinger Homes",
+"project": "Dan Hood Subdivision",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi:1676257",
+"builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
+"project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi:2712501",
+"builder": "Northway Homes",
+"project": "Blacksmith Simple EC plan",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi:6591897",
+"builder": "Partners in Building",
+"project": "Deer Run Estates",
+"loan": "CLEAR",
+"lender": "no loan on the site; Partners in Building LP borrows from US Bank and Veritex Community Bank",
+"checked_on": "2026-12-07",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-802299C6",
+"builder_on_board": "Partners in Building"
+},
+{
+"id": "pi:6724566",
+"builder": "Cross Custom Homes",
+"project": "FULSHEAR ROSE ESTATES",
+"loan": "UNCLEAR",
+"lender": "cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend",
+"checked_on": "2026-12-07",
+"where": "Radar",
+"why": "loan check UNCLEAR: stays on the Radar (cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend)"
+},
+{
+"id": "pi_raleigh:11517480",
+"builder": "TL Hardin Group",
+"project": "TL Hardin",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi_raleigh:14880695",
+"builder": "Robuck Homes",
+"project": "Summerdale II",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi_raleigh:19399255",
+"builder": "Family Building Company",
+"project": "Subdivision - Regulated SUB26-0062",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi_raleigh:2502283",
+"builder": "Scott Lee Homes",
+"project": "Big Pine 2",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi_raleigh:2502308",
+"builder": "NEW HOME INC LLC",
+"project": "Fish Hawk Ranch- Phase 3, Lots 81-88",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi_raleigh:2574254",
+"builder": "RiverWILD",
+"project": "Country Store Meadows Subdivision",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi_raleigh:2574292",
+"builder": "JSJ Builders",
+"project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi_raleigh:504993",
+"builder": "Caruso Homes",
+"project": "Green Drive Development",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
+"id": "pi_raleigh:508130",
+"builder": "Raleigh Custom Homes Inc.",
+"project": "2101 RESERVE LN RALEIGH 27606",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+}
+]
+}

@@ -60,6 +60,12 @@ self-check. Run every script with `python3 -I`.
    `new-leads-contacts.csv`. The leads then go through `prioritize.py` and the loan check like any project; for a lead's
    loan check, use the Elementix entity in the tab's `elementix_url` column. If the tab is missing, say so in Blocked /
    flagged and carry on.
+   **Radar approvals (Ryan, 2026-12-07: "once they are approved on the radar, kick them automatically to the loan check.
+   Those that don't clear the loan check, keep them on the radar tab").** Right after `new_leads.py --emit` (which rewrites
+   the NL- rows), run `python3 -I scripts/load_approved.py --date <today>`. It loads only leads Ryan approved on the Radar
+   whose loan check is CLEAR (`runs/*/lead-loan-checks*.csv`) as NL- project rows, with a "keep" row on `decisions-loan.csv`
+   and Keenan's contacts; LOAN IN PLACE, UNCLEAR and not-yet-checked leads stay on the Radar. The Strategist saves
+   `runs/<today>/radar-triage.json` and runs the queued loan checks first (daily SKILL, "Radar approvals").
 2. **Rank.** The order is the urgency-first score in the rules file (recency and stage
    first, then unfinanced, lots in play; the relationship weight is 0, Ryan 2026-11-28), filings always ahead of
    Building-homes rows; see `rules/priority-framework.md`.

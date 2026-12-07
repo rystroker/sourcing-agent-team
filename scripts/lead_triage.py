@@ -154,9 +154,9 @@ def main():
     a = ap.parse_args()
     held = F.held_names()
     # loan check results for leads, once Ryan has asked for them (Ryan, 2026-12-06: "Do not run a loan check yet. Allow the
-    # Sales Manager to Initiate that step"): runs/<d>/lead-loan-checks.csv (id, result, lender, checked_on, note), newest wins
+    # Sales Manager to Initiate that step"): runs/<d>/lead-loan-checks*.csv (id, result, lender, checked_on, note), newest wins
     loans = {}
-    for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-loan-checks.csv"))):
+    for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-loan-checks*.csv"))):
         if p_.split(os.sep)[-2] <= a.date:
             for r in csv.DictReader(open(p_, newline="", encoding="utf-8")):
                 loans[r["id"]] = r
@@ -168,6 +168,16 @@ def main():
         r["loan"] = x.get("result", "") or "Not run"
         r["loan_note"] = "; ".join(v for v in (x.get("lender", ""), x.get("checked_on", "") and "checked " + x["checked_on"]) if v)
         r["loan_detail"] = x.get("note", "")   # the four checks, shown under "More"
+    # where each approved lead is (scripts/load_approved.py; Ryan, 2026-12-07: approved leads that clear the loan check go to
+    # Allocation, the rest stay on the Radar)
+    placed = {}
+    lp_ = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "radar-loaded.json"))) if p_.split(os.sep)[-2] <= a.date]
+    if lp_:
+        placed = {x["id"]: x for x in json.load(open(lp_[-1], encoding="utf-8"))["rows"]}
+    for r in out:
+        x = placed.get(r["id"], {})
+        r["placed"] = x.get("where", "")
+        r["placed_why"] = x.get("why", "")
     seen = {}
     for r in out:   # the same lead id twice keeps the first (Keenan's tab order)
         seen.setdefault(r["id"], r)

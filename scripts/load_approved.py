@@ -1,0 +1,216 @@
+#!/usr/bin/env python3 -I
+"""The Radar loader: approved leads that clear the loan check go to Allocation (Ryan, 2026-12-07: "once they are approved
+on the radar, kick them automatically to the loan check. Those that don't clear the loan check, keep them on the radar
+tab, they don't pass to the allocation tab. build the loader with those rules").
+
+Reads
+  runs/<d>/radar-triage.json        Ryan's calls on the Radar (the private app's db collection "triage", saved by Claude)
+  runs/<d>/lead-triage.json         the lead rows (scripts/lead_triage.py), newest on or before the date
+  data/sheet-<snap>/raw/*-leads-*   Keenan's lead tabs, verbatim (contacts, milestone dates)
+  runs/*/lead-loan-checks*.csv      loan check results (id, result, lender, checked_on, note), newest wins
+Rules
+  Approve + CLEAR                   -> loaded: a project row (site code NL-...) on the day's projects.csv, a "keep" row on
+                                       decisions-loan.csv, contacts on new-leads-contacts.csv. It then ranks like any project.
+  Approve + LOAN IN PLACE / UNCLEAR -> stays on the Radar with its result. Never loaded.
+  Approve + no result yet           -> stays on the Radar, "loan check queued".
+Writes runs/<d>/radar-loaded.json (one line per approved lead: where it is and why), which the Radar shows.
+Idempotent: run it after scripts/new_leads.py --emit every morning (emit rewrites the NL- rows).
+
+    python3 -I scripts/load_approved.py --date 2026-12-07
+Stdlib only."""
+import argparse, csv, glob, hashlib, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import lead_triage as LT  # noqa: E402
+
+LOAN_COLS = ["key", "builder", "builder_entity", "state", "entity_id", "entity_name_matched", "match_method", "match_confidence",
+             "entered_date_iso", "mortgages_since_count", "site_check_method", "site_check_result", "related_entities_checked",
+             "related_mortgages_on_site", "bank_facilities", "mortgage_detail", "decision", "confidence", "reason", "source",
+             "method", "loan_pattern", "lots_financed", "loan_pattern_note", "loan_kind", "still_open"]
+CONTACT_COLS = ["builder", "site_code", "project", "contact_1_name", "contact_1_title", "contact_1_phones", "contact_1_emails",
+                "contact_2_name", "contact_2_title", "contact_2_phones", "contact_2_emails", "builder_confidence", "builder_basis",
+                "elementix_url"]
+STATE = {"Houston": "TX", "Austin": "TX", "Atlanta": "GA"}
+
+
+def newest(pattern, date):
+    ps = [p for p in sorted(glob.glob(os.path.join(ROOT, pattern))) if p.split(os.sep)[-2] <= date]
+    return ps[-1] if ps else ""
+
+
+def loan_results(date):
+    out = {}
+    for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-loan-checks*.csv"))):
+        if p.split(os.sep)[-2] <= date:
+            for r in csv.DictReader(open(p, newline="", encoding="utf-8")):
+                out[r["id"]] = r
+    return out
+
+
+def site_code(lead):
+    """The same site code scripts/new_leads.py gives a lead, so a lead on both tabs is one row."""
+    return "NL-" + hashlib.md5((lead.get("county", "") + "|" + lead.get("project", "")).encode()).hexdigest()[:8].upper()
+
+
+def builder_name(b):
+    """'Kinger Development Group (Kinger Homes)' -> 'Kinger Development Group'; legal suffixes off (the entity keeps them)."""
+    b = re.sub(r"\s*\(.*?\)\s*", " ", b or "").strip()
+    b = re.sub(r"[,\s]+\b(llc|l\.l\.c\.?|inc\.?|lp|ltd)\b\.?$", "", b, flags=re.I).strip()
+    return b
+
+
+def project_row(cols, lead, t, metro, ll):
+    """One project row in Keenan's Projects & land shape. The call window follows Keenan's call_window (lead_triage.WINDOW):
+    plat recorded -> platted lots dated by the plat; plat in review / plan approved -> plan approved, dated by the approval;
+    plan filed -> plans in review, dated by the filing."""
+    order = t["order"]
+    d = LT.iso(lead.get("plat_recorded_on")) if order in (1, 5, 8) else ""
+    if order in (2, 3):
+        d = LT.iso(lead.get("plan_approved_on")) or (LT.iso(lead.get("signal_date")) if order == 3 else "")
+    if order == 4:
+        d = LT.iso(lead.get("plan_filed_on")) or LT.iso(lead.get("first_filed")) or LT.iso(lead.get("signal_date"))
+    plat = order in (1, 5, 8)
+    sub = "" if plat else ("Plans in review" if order == 4 else "Plan approved")
+    rv = LT.iso(lead.get("plat_review_on")) if order == 2 else ""
+    addr = (lead.get("site_address") or "").strip()
+    row = {c: "" for c in cols}
+    row.update({"type": "Project (subdivided)" if plat else "Project (plan filed)", "metro": metro, "county": lead.get("county", ""),
+                "project": lead.get("project", ""), "builder": builder_name(lead.get("builder")), "builder_entity": lead.get("builder", ""),
+                "stage": "Lots planned or platted, no homes started", "entered_stage_on": d,
+                "plat_recorded_on": d if plat else "", "plat_review_on": rv,
+                "plat_source": "Keenan's lead tab (plat_recorded_on)" if plat else "",
+                "lots": str(t["lots"]) if t["lots"] != "" else "", "homes_permitted": "0", "homes_sold": "0", "site_code": site_code(lead),
+                "address": "" if addr.lower().startswith("no ") else addr, "lat": ll[0], "lon": ll[1],
+                "note": (f"lead stage: {sub}; " if sub else "") + f"approved on the Radar; loan check CLEAR; from Keenan's lead tab "
+                        f"(lead {t['id']}): {lead.get('call_window') or lead.get('stage', '')}; source {lead.get('source', '')}"})
+    return row
+
+
+def merge_today(date, builders):
+    """Rebuild candidates.csv and call-list.csv in a scratch folder with the loaded rows, then swap in only the rows of the
+    loaded builders, so a mid-day load moves nothing else on today's board."""
+    import shutil, subprocess, tempfile
+    rd = os.path.join(ROOT, "runs", date)
+    rules = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+    markets = ",".join(rules.get("market_order") or [])
+    with tempfile.TemporaryDirectory() as tmp:
+        for f in glob.glob(os.path.join(rd, "*.csv")):
+            shutil.copy(f, tmp)
+        py = [sys.executable, "-I"]
+        subprocess.run(py + [os.path.join(ROOT, "scripts", "prioritize.py"), "--date", date, "--markets", markets,
+                             "--out", os.path.join(tmp, "candidates.csv")], check=True, capture_output=True)
+        out = os.path.join(tmp, "out"); os.makedirs(out)
+        subprocess.run(py + [os.path.join(ROOT, "scripts", "build_call_list.py"), "--date", date, "--markets", markets, "--run-dir", tmp,
+                             "--out-dir", out, "--no-cache-update"], check=True, capture_output=True)
+        for name, src in (("candidates.csv", os.path.join(tmp, "candidates.csv")), ("call-list.csv", os.path.join(out, "call-list.csv"))):
+            dst = os.path.join(rd, name)
+            raw_ = open(dst, newline="", encoding="utf-8").read()
+            eol = "\r\n" if "\r\n" in raw_[:5000] else "\n"
+            old = list(csv.reader(raw_.splitlines()))
+            head, bi = old[0], old[0].index("builder")
+            new = [r for r in csv.DictReader(open(src, newline="", encoding="utf-8")) if r["builder"] in builders]
+            rows = [r for r in old[1:] if r[bi] not in builders] + [[r.get(c, "") for c in head] for r in new]
+            with open(dst, "w", newline="", encoding="utf-8") as f:
+                w = csv.writer(f, lineterminator=eol); w.writerow(head); w.writerows(rows)
+            print(f"merged {len(new)} rows for {len(builders)} loaded builder(s) into runs/{date}/{name}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--snap", default="", help="the lead-tab snapshot (default: the one lead-triage.json names)")
+    ap.add_argument("--merge", action="store_true", help="mid-day load: after today's run, rebuild candidates and the Call List in a "
+                    "scratch folder and merge only the loaded builders' rows into today's files (the rest of the day's list stays as built)")
+    ap.add_argument("--dry-run", action="store_true", help="say what would load; write nothing but radar-loaded.json")
+    a = ap.parse_args()
+    rd = os.path.join(ROOT, "runs", a.date)
+    tp = newest("runs/*/radar-triage.json", a.date)
+    lp = newest("runs/*/lead-triage.json", a.date)
+    if not (tp and lp):
+        raise SystemExit("no radar-triage.json or lead-triage.json on or before this date: nothing to load")
+    calls = {d["id"]: d for d in json.load(open(tp, encoding="utf-8"))["docs"]}
+    lt = json.load(open(lp, encoding="utf-8"))
+    rows = {r["id"]: r for r in lt["rows"]}
+    snap = a.snap or lt["snap"]
+    raw = {}
+    for tab, kind in (("new", "new-leads"), ("held", "held-leads")):
+        for l in LT.load(snap, kind):
+            raw.setdefault(LT.lid(l, tab), l)
+    loans = loan_results(a.date)
+
+    pp = os.path.join(ROOT, "data", f"sheet-{a.date}", "projects.csv")
+    proj = list(csv.DictReader(open(pp, newline="", encoding="utf-8")))
+    cols = list(proj[0].keys())
+    metro_of = {}
+    for r in proj:
+        metro_of.setdefault(r["county"], {}).setdefault(r["metro"], 0)
+        metro_of[r["county"]][r["metro"]] += 1
+
+    report, load = [], []
+    for i, c in sorted(calls.items()):
+        if c.get("decision") != "Approve":
+            continue
+        t, lead, res = rows.get(i), raw.get(i), loans.get(i, {})
+        result = (res.get("result") or "").strip().upper()
+        line = {"id": i, "builder": c.get("builder") or (t or {}).get("builder", ""), "project": c.get("project") or (t or {}).get("project", ""),
+                "loan": result or "Not run", "lender": res.get("lender", ""), "checked_on": res.get("checked_on", "")}
+        if not (t and lead):
+            line.update(where="Radar", why="lead not on Keenan's tabs any more: not loaded")
+        elif not result:
+            line.update(where="Radar", why="loan check queued")
+        elif result != "CLEAR":
+            line.update(where="Radar", why=f"loan check {result}: stays on the Radar" + (f" ({res['lender']})" if res.get("lender") else ""))
+        elif t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
+            line.update(where="Radar", why=f"loan check CLEAR, but {t['lots'] or 'no'} lots on record (buy box is {LT.MIN_LOTS}+): not loaded")
+        else:
+            m = re.search(r"(-?\d+\.\d+),\s*(-?\d+\.\d+)", t.get("address") or "")
+            metro = max(metro_of.get(t["county"], {t["metro"]: 1}).items(), key=lambda kv: kv[1])[0]
+            row = project_row(cols, lead, t, metro, (m.group(1), m.group(2)) if m else ("", ""))
+            line.update(where="Allocation", why="approved and loan check CLEAR", site_code=row["site_code"], builder_on_board=row["builder"])
+            load.append((row, lead, t, res))
+        report.append(line)
+
+    if not a.dry_run and load:
+        codes = {r["site_code"] for r, *_ in load}
+        proj = [r for r in proj if r.get("site_code") not in codes] + [r for r, *_ in load]
+        with open(pp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(proj)
+        # the loan check as a screen decision, so the board reads the project as screened (CLEAR)
+        dp = os.path.join(rd, "decisions-loan.csv")
+        dec = list(csv.DictReader(open(dp, newline="", encoding="utf-8"))) if os.path.exists(dp) else []
+        keys = {f'{r["site_code"]}|{r["builder"]}' for r, *_ in load}
+        dec = [r for r in dec if r["key"] not in keys]
+        for r, lead, t, res in load:
+            dec.append({**{k: "" for k in LOAN_COLS}, "key": f'{r["site_code"]}|{r["builder"]}', "builder": r["builder"],
+                        "builder_entity": r["builder_entity"], "state": STATE.get(r["metro"], "NC"), "match_method": "lead loan check",
+                        "entity_id": f"lead:{t['id']}", "entity_name_matched": "see mortgage_detail (who =)",
+                        "entered_date_iso": r["entered_stage_on"], "site_check_method": "lead loan check (four checks)",
+                        "site_check_result": "no construction loan covering the lots", "decision": "keep", "confidence": "0.9",
+                        "reason": f"Radar lead {t['id']}: loan check CLEAR {res.get('checked_on', '')}; {res.get('lender', '')}",
+                        "mortgage_detail": res.get("note", ""), "source": f"Elementix, checked {res.get('checked_on', '')}",
+                        "method": "v3", "loan_kind": "none on site", "still_open": ""})
+        with open(dp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(dec[0].keys()) if dec else LOAN_COLS, extrasaction="ignore"); w.writeheader(); w.writerows(dec)
+        # Keenan's contacts for the loaded leads (the board and call sheets read the newest new-leads-contacts.csv)
+        cp = os.path.join(rd, "new-leads-contacts.csv")
+        con = list(csv.DictReader(open(cp, newline="", encoding="utf-8"))) if os.path.exists(cp) else []
+        con = [r for r in con if r.get("site_code") not in codes]
+        for r, lead, t, res in load:
+            con.append({"builder": r["builder"], "site_code": r["site_code"], "project": r["project"], **{k: lead.get(k, "") for k in CONTACT_COLS[3:]}})
+        with open(cp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(con[0].keys()), extrasaction="ignore"); w.writeheader(); w.writerows(con)
+    if a.merge and load and not a.dry_run:
+        merge_today(a.date, {r["builder"] for r, *_ in load})
+    os.makedirs(rd, exist_ok=True)
+    json.dump({"date": a.date, "triage": os.path.relpath(tp, ROOT), "rows": report},
+              open(os.path.join(rd, "radar-loaded.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    n = {k: sum(1 for r in report if r["where"] == k) for k in ("Allocation", "Radar")}
+    print(f"{len(report)} approved: {n['Allocation']} to Allocation, {n['Radar']} stay on the Radar"
+          + (" (dry run: nothing loaded)" if a.dry_run else "") + f"; runs/{a.date}/radar-loaded.json")
+    for r in report:
+        print(f"  {r['where']:<10} {r['builder'][:34]:<34} {r['why']}")
+
+
+if __name__ == "__main__":
+    main()

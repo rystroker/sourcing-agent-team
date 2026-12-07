@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-01.2",
+  "version": "2026-12-07.1",
   "approved": "Ryan, 2026-11-29: \"Do all 3\" (harness-paper check: deny rules, caps and meter, model pin)",
   "why": "Ground rules 1 and 2 (never send, never write to HubSpot) were prose only; the unattended cloud run is told never to ask for approval. These are the floor beneath every permission mode.",
   "how": [
@@ -23,6 +23,10 @@
     "Gmail": [
       "mcp__Gmail__",
       "mcp__123a550e-d600-4a05-9569-4c3a055ed50d__"
+    ],
+    "Elementix": [
+      "mcp__Elementrix__",
+      "mcp__b135d343-d360-45fb-a005-5515b7ae9438__"
     ]
   },
   "blocked": {
@@ -73,6 +77,15 @@
         "update_file",
         "trash_file",
         "share_file"
+      ]
+    },
+    "Elementix": {
+      "rule": "Ryan, 2026-12-07: \"Allowing Claude to use Get Entity Mortgages does not need an approval\": Elementix read tools run without a prompt (whole server allowed in settings.json); the four tools that spend credits, export or send something out stay blocked.",
+      "tools": [
+        "unlock_document",
+        "submit_contact_enrichment",
+        "create_export",
+        "send_feedback"
       ]
     }
   },

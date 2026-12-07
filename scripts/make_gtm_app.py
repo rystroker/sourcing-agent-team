@@ -63,6 +63,7 @@ TRIAGE_CSS = """
 #triage .tg-ghi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#triage .tg-ghi>b{font-size:14px}#triage .tg-ghi>span{color:var(--k-text-2);font-size:12.5px}
 #triage .tg-ghi .k-btn{margin-left:auto}
 #triage .tg-reqd,#triage .tg-reqd[disabled]{opacity:1;background:var(--k-neutral-soft);color:var(--k-text-2);border-color:var(--k-border);cursor:default}   /* Ryan, 2026-12-07: grey once requested */
+#triage small.tg-on{color:var(--k-ok);font-weight:700}#triage small.tg-stay{color:var(--k-warn);font-weight:700}   /* Ryan, 2026-12-07: where an approved lead went */
 #triage .tg-gb{font-size:13px;color:var(--k-text-2);display:flex;align-items:center;gap:6px}#triage .tg-gb select{font:inherit;color:var(--k-text);background:var(--k-surface);border:1px solid var(--k-border-2);border-radius:6px;min-height:32px;padding:0 8px}
 """
 
@@ -79,13 +80,19 @@ try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
 function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
 function tone(k){return k==="Finished lots"?"ok":k==="Land development"?"neutral":"warn"}
 function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"bad":/UNSURE|UNCLEAR|NO /i.test(l)?"warn":"neutral"}
-function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:Q[r.id]?"Requested":"Not run"}
+/* Ryan, 2026-12-07: "once they are approved on the radar, kick them automatically to the loan check. Those that don't clear
+   the loan check, keep them on the radar tab": Approve queues the loan check; CLEAR goes to Allocation on the next load */
+function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:(Q[r.id]||D[r.id]==="Approve")?"Requested":"Not run"}
+function placeHtml(r){if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
+if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
+if(/^CLEAR/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
+return `<small class="tg-stay">Stays on the Radar</small>`}
 function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro))}
 function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
 <td>${e(r.metro)}<span class="tg-p">${e(r.county)}</span></td><td>${Kit.chip(r.kind,tone(r.kind))}<span class="tg-p">${e(r.window)}</span></td>
 <td class="tg-d">${e(r.date?Kit.date(r.date):"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
 <td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.checks.length?e(r.checks.join("; ")):"none"}</td>
-<td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${r.loan_note?`<small>${e(r.loan_note)}</small>`:""}</td>
+<td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${placeHtml(r)}${r.loan_note?`<small>${e(r.loan_note)}</small>`:""}</td>
 <td>${r.hubspot_url&&/^https:\/\//.test(r.hubspot_url)?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener">Open ↗</a>`:"not in HubSpot"}</td>
 <td><div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div></td></tr>
 ${open[r.id]?`<tr class="tg-more"><td colspan="10"><b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
@@ -116,13 +123,15 @@ DB.collection("loan_requests").doc(did(gb+"-"+k+"-"+at)).set({group_by:GB[gb][0]
 .then(()=>msg(`Loan check requested for ${ids.length} lead${ids.length===1?"":"s"} (${k}). Claude runs it on your word and the results fill this column.`))
 .catch(er=>{ids.forEach(i=>delete Q[i]);draw();msg("The request was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.v){const id=b.dataset.id,v=D[id]===b.dataset.v?"":b.dataset.v;if(v)D[id]=v;else delete D[id];try{localStorage.setItem("triage",JSON.stringify(D))}catch(_){}draw();
-const r=R.find(x=>x.id===id)||{};if(DB)DB.collection("triage").doc(did(id)).set({id,decision:v,builder:r.builder||"",project:r.project||"",at:new Date().toISOString(),by:UID}).catch(er=>msg("A choice was not saved ("+((er&&er.code)||"error")+"); it stays in this browser."))}});
+const r=R.find(x=>x.id===id)||{},at=new Date().toISOString();if(DB){DB.collection("triage").doc(did(id)).set({id,decision:v,builder:r.builder||"",project:r.project||"",at,by:UID}).catch(er=>msg("A choice was not saved ("+((er&&er.code)||"error")+"); it stays in this browser."));
+if(v==="Approve"&&(!r.loan||r.loan==="Not run")&&!Q[id]){Q[id]=at;DB.collection("loan_requests").doc(did("approve-"+id)).set({group_by:"Approved",group:r.builder||id,view,metro:r.metro||"All",ids:[id],at,by:UID,status:"requested"})
+.then(()=>msg(`Approved: ${r.builder||"lead"} is queued for its loan check. If it clears, it goes to Allocation; if not, it stays here.`)).catch(()=>{delete Q[id];draw()})}}}});
 draw();
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){msg("Choices are saved in this browser only. Loan check requests need the saved store.");return}
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);DB=db;
 db.collection("triage").onSnapshot(sn=>{clearTimeout(t);D={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision});
-draw();msg("Choices are saved for Claude to read. Approved leads reach Allocation only when you tell Claude to load them.")},
+draw();msg("Approve queues a lead's loan check. Leads that clear go to Allocation; the rest stay here with the result.")},
 er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")});
 db.collection("loan_requests").onSnapshot(sn=>{Q={};sn.docs.forEach(d=>{const x=d.data()||{};if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"})});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
 })();
@@ -138,7 +147,7 @@ def triage_section(date):
     t = json.load(open(found[-1], encoding="utf-8"))
     c = t["counts"]
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan</h2>'
-            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Nothing here reaches the reps until you approve it. '
+            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve queues a lead\'s loan check; only leads that clear it reach Allocation, the rest stay here. '
             f'Suggested: approve {c["Approve"]} (Keenan graded good, our checks pass), verify {c["Verify"]} (good: verify, or a check to clear), '
             f'held {c["Hold"]} (Keenan held, or a check fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
