@@ -1,5 +1,5 @@
-# query: SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE sourcing_pipeline_outreach_attempted_date IS NOT NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id
+# query: X2 [pulled 2026-12-07]
 # footer: none
 Company owner	count
-Ben Conte (404745642)	323
-Michael Lipman (81820750)	251
+Ben Conte (404745642)	293
+Michael Lipman (81820750)	184

@@ -1,4 +1,4 @@
-# query: SELECT hubspot_owner_id, COUNT(*) FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND notes_last_contacted IS NULL AND hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id
+# query: X6 [pulled 2026-12-07]
 # footer: none
 Company owner	count
-Ben Conte (404745642)	2
+Ben Conte (404745642)	1

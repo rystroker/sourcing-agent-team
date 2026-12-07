@@ -1,11 +1,13 @@
-# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-03' AND hs_timestamp < '2026-12-05' GROUP BY COMPANY.hs_object_id, hubspot_owner_id
-# footer: Showing 14 of 14 total results.
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-03' AND hs_timestamp < '2026-12-08' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [re-pulled 2026-12-07, chunk widened to 12-08]
+# footer: Showing 16 of 16 total results.
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-12-03T16:10:50Z	Ben Conte (404745642)	19109070614
 2026-12-03T17:50:10Z	Jason Savage (98500079)	19109070614
 2026-12-03T18:46:25Z	Ryan Stroker (522778524)	19109070614
 2026-12-03T19:24:49Z	Michael Lipman (81820750)	19109070614
 2026-12-04T01:00:00Z	David Agee (82901291)	19109070614
+2026-12-04T15:56:17Z	Justin Martina (98062500)	19109070614
+2026-12-04T16:20:46Z	Ben Conte (404745642)	22831272813
 2026-12-03T19:59:30Z	Ben Conte (404745642)	39089794081
 2026-12-03T15:18:30Z	Michael Lipman (81820750)	39739680635
 2026-12-03T02:14:45Z	Ben Conte (404745642)	45228462596

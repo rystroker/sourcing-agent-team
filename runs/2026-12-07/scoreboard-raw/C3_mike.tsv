@@ -1,6 +1,6 @@
-# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3
+# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-07]
 # footer: Showing 3 of 37 total results.
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Baker Residential of the Carolinas	122340945329	2026-12-01	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 Flintrock Builders	117193283343	2026-09-21	Outbound (OUTBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7
-HistoryMaker Homes	113286013773	2026-07-20	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+Manuel Builders	113286115342	2026-07-20	Outbound (OUTBOUND)	9d9162e7-6cf3-4944-bf63-4dff82258764

@@ -1,4 +1,4 @@
-# query: SELECT hubspot_owner_id, MAX(sourcing_pipeline_outreach_attempted_date) FROM COMPANY WHERE hubspot_owner_id IN ('81820750', '404745642') GROUP BY hubspot_owner_id
+# query: X3 [pulled 2026-12-07]
 # footer: none
 Company owner	max outreach attempted date
 Michael Lipman (81820750)	2026-08-06
