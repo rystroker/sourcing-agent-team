@@ -86,7 +86,7 @@ function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:(Q[r.id]||D[r.id]===
 function placeHtml(r){if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
 if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
 if(/^CLEAR/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
-return `<small class="tg-stay">Stays on the Radar</small>`}
+return `<small class="tg-stay">Stays on the Signal Radar</small>`}
 /* Ryan, 2026-12-07 ("A"): leads that reached Allocation leave the working list for a collapsed "Sent to Allocation" group */
 function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro)&&r.placed!=="Allocation")}
 function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
@@ -308,7 +308,7 @@ def build(date):
     run = os.path.join(ROOT, "runs", date)
     mods_def = [(m, l, open(os.path.join(run, r), encoding="utf-8").read()) for m, l, r in A.MODULES]
     mods_def = [(m, l, s.replace('const db=c&&c.use?await c.use("db"):null;', 'const db=null;') if m == "allocation" else s) for m, l, s in mods_def]
-    mods_def += [("radar", "Radar", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
+    mods_def += [("radar", "Signal Radar", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
     links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, GTM_BTN_CSS], [], []
     logo = None
     for mid, label, s in mods_def:
