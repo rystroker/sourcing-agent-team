@@ -166,7 +166,8 @@ def main():
     for r in out:
         x = loans.get(r["id"], {})
         r["loan"] = x.get("result", "") or "Not run"
-        r["loan_note"] = "; ".join(v for v in (x.get("lender", ""), x.get("checked_on", "") and "checked " + x["checked_on"], x.get("note", "")) if v)
+        r["loan_note"] = "; ".join(v for v in (x.get("lender", ""), x.get("checked_on", "") and "checked " + x["checked_on"]) if v)
+        r["loan_detail"] = x.get("note", "")   # the four checks, shown under "More"
     seen = {}
     for r in out:   # the same lead id twice keeps the first (Keenan's tab order)
         seen.setdefault(r["id"], r)
