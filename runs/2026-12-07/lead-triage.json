@@ -41,8 +41,9 @@
 "loaded_on": "2026-11-16",
 "checks": [],
 "suggest": "Approve",
-"loan": "Not run",
-"loan_note": ""
+"loan": "CLEAR",
+"loan_note": "no loan on the site; Riverway Builders LLC borrows from Hancock Whitney Bank; checked 2026-12-07",
+"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Riverway Homes company and RIVERWAY BUILDERS LLC; where = no mortgage recorded at 8902 Eve Willow Dr or in ZIP 77080 since Jun 2024; still open / kind = nothing on the site to test. Other Riverway Builders loans are elsewhere in Harris: Hancock Whitney $10M land purchase Sep 2026 (Woolen Mill / Shepherd Heights, 77091), $613K Apr 2026 and $500K Mar 2026; Huntington $1.7M Jun 2026 (77004); RPDC $391K Aug 2026 (77007). Elementix's company roll-up also lists other borrowers (e.g. Cityside Homes LLC); not counted. New lots on the replat may not carry addresses yet: recheck before the first permits."
 },
 {
 "id": "pi_raleigh:11517480",
@@ -78,7 +79,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:508130",
@@ -114,7 +116,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2574292",
@@ -150,7 +153,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1675468",
@@ -186,7 +190,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2712501",
@@ -222,7 +227,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1649959",
@@ -258,7 +264,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2574254",
@@ -294,7 +301,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6724566",
@@ -330,7 +338,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2502283",
@@ -366,7 +375,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650362",
@@ -402,7 +412,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2502308",
@@ -438,7 +449,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1676257",
@@ -474,7 +486,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:504993",
@@ -510,7 +523,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:14880695",
@@ -546,7 +560,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1675738",
@@ -582,7 +597,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1674727",
@@ -618,7 +634,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6591897",
@@ -654,7 +671,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19399255",
@@ -690,7 +708,8 @@
 "checks": [],
 "suggest": "Approve",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11269547",
@@ -728,7 +747,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11438072",
@@ -764,7 +784,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10009651",
@@ -802,7 +823,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10024355",
@@ -838,7 +860,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x4e59914f39",
@@ -874,7 +897,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10023688",
@@ -912,7 +936,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025656",
@@ -950,7 +975,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:10639132",
@@ -988,7 +1014,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11529161",
@@ -1026,7 +1053,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025658",
@@ -1064,7 +1092,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025647",
@@ -1102,7 +1131,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "xc411f7d4ad",
@@ -1138,7 +1168,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x8838ee130b",
@@ -1174,7 +1205,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x204b9e8c76",
@@ -1210,7 +1242,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x725a84e15b",
@@ -1246,7 +1279,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "xc0a643171e",
@@ -1282,7 +1316,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x52e901297b",
@@ -1318,7 +1353,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10311573",
@@ -1356,7 +1392,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10314658",
@@ -1394,7 +1431,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10314669",
@@ -1432,7 +1470,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10312983",
@@ -1471,7 +1510,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:7079546",
@@ -1507,7 +1547,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11529258",
@@ -1545,7 +1586,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10313227",
@@ -1584,7 +1626,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:508137",
@@ -1622,7 +1665,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24137020",
@@ -1660,7 +1704,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10311602",
@@ -1698,7 +1743,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:7078641",
@@ -1734,7 +1780,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x49ef6c661b",
@@ -1770,7 +1817,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1676325",
@@ -1806,7 +1854,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2715264",
@@ -1844,7 +1893,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24075229",
@@ -1882,7 +1932,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:13796712",
@@ -1920,7 +1971,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24202803",
@@ -1958,7 +2010,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:7075450",
@@ -1997,7 +2050,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484350",
@@ -2035,7 +2089,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11500627",
@@ -2073,7 +2128,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:18503586",
@@ -2112,7 +2168,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1408175",
@@ -2150,7 +2207,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24202625",
@@ -2188,7 +2246,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2711199",
@@ -2226,7 +2285,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1674735",
@@ -2262,7 +2322,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10315572",
@@ -2301,7 +2362,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1408173",
@@ -2339,7 +2401,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24136885",
@@ -2378,7 +2441,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24136886",
@@ -2417,7 +2481,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24075252",
@@ -2455,7 +2520,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1408166",
@@ -2491,7 +2557,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:10699066",
@@ -2527,7 +2594,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1649947",
@@ -2566,7 +2634,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2571977",
@@ -2602,7 +2671,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484100",
@@ -2640,7 +2710,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:477677",
@@ -2678,7 +2749,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24075171",
@@ -2717,7 +2789,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11528909",
@@ -2755,7 +2828,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11528834",
@@ -2793,7 +2867,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2574048",
@@ -2829,7 +2904,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1675423",
@@ -2865,7 +2941,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "xc1b3b95aa0",
@@ -2901,7 +2978,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x9340e7dbca",
@@ -2937,7 +3015,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x030027452b",
@@ -2973,7 +3052,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x5398d74a5a",
@@ -3009,7 +3089,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "xcd92766a83",
@@ -3045,7 +3126,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x80e4cc841e",
@@ -3081,7 +3163,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x59b49bb399",
@@ -3117,7 +3200,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10010732",
@@ -3153,7 +3237,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10083168",
@@ -3191,7 +3276,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10027385",
@@ -3229,7 +3315,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449711",
@@ -3268,7 +3355,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484340",
@@ -3306,7 +3394,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1980338",
@@ -3344,7 +3433,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2716871",
@@ -3380,7 +3470,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650778",
@@ -3418,7 +3509,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2714007; pi:2716536",
@@ -3456,7 +3548,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650757",
@@ -3495,7 +3588,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x880d780387",
@@ -3531,7 +3625,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4934479",
@@ -3569,7 +3664,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484450",
@@ -3607,7 +3703,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10010412",
@@ -3643,7 +3740,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650716",
@@ -3679,7 +3777,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:6699335",
@@ -3717,7 +3816,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651023",
@@ -3756,7 +3856,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484236",
@@ -3794,7 +3895,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4934347",
@@ -3832,7 +3934,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11271190",
@@ -3870,7 +3973,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:12720075",
@@ -3909,7 +4013,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4934323",
@@ -3948,7 +4053,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x27286f0621",
@@ -3986,7 +4092,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:477593",
@@ -4024,7 +4131,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "xedce94c035",
@@ -4060,7 +4168,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x5f9dc82b83",
@@ -4098,7 +4207,8 @@
 ],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10018407",
@@ -4134,7 +4244,8 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:508159",
@@ -4172,7 +4283,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10017471",
@@ -4210,7 +4322,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026528",
@@ -4248,7 +4361,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026501",
@@ -4286,7 +4400,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11269607",
@@ -4324,7 +4439,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025708",
@@ -4363,7 +4479,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11270004",
@@ -4401,7 +4518,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026350",
@@ -4439,7 +4557,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11438128",
@@ -4477,7 +4596,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11269822",
@@ -4516,7 +4636,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11517041",
@@ -4552,7 +4673,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025650",
@@ -4590,7 +4712,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025232",
@@ -4628,7 +4751,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10023629",
@@ -4664,7 +4788,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10022176",
@@ -4702,7 +4827,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026205",
@@ -4740,7 +4866,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:10639138",
@@ -4778,7 +4905,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026370",
@@ -4816,7 +4944,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6733051",
@@ -4854,7 +4983,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11268264",
@@ -4890,7 +5020,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10022365",
@@ -4926,7 +5057,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026291",
@@ -4964,7 +5096,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10021124",
@@ -5002,7 +5135,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10013949",
@@ -5040,7 +5174,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1451351",
@@ -5078,7 +5213,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6724873",
@@ -5116,7 +5252,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026167",
@@ -5152,7 +5289,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025688",
@@ -5191,7 +5329,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10018843",
@@ -5227,7 +5366,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10022686",
@@ -5263,7 +5403,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "xbfbfbbfb15",
@@ -5301,7 +5442,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19551195",
@@ -5339,7 +5481,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:7080990",
@@ -5377,7 +5520,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10315876",
@@ -5416,7 +5560,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10039640",
@@ -5452,7 +5597,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10312747",
@@ -5491,7 +5637,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2714205",
@@ -5529,7 +5676,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1454113",
@@ -5565,7 +5713,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1408275",
@@ -5603,7 +5752,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24132311",
@@ -5639,7 +5789,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:7080904",
@@ -5677,7 +5828,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11731102",
@@ -5715,7 +5867,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11730963",
@@ -5753,7 +5906,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6738403",
@@ -5791,7 +5945,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10313634",
@@ -5829,7 +5984,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10313421",
@@ -5868,7 +6024,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24202760",
@@ -5907,7 +6064,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2709776",
@@ -5943,7 +6101,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19399458",
@@ -5981,7 +6140,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10011445",
@@ -6019,7 +6179,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:23996343",
@@ -6057,7 +6218,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10315810",
@@ -6096,7 +6258,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10315833",
@@ -6135,7 +6298,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1408273",
@@ -6173,7 +6337,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:7080753",
@@ -6211,7 +6376,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1408203",
@@ -6247,7 +6413,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:483603",
@@ -6283,7 +6450,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24202826",
@@ -6321,7 +6489,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19399487",
@@ -6359,7 +6528,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11269817",
@@ -6395,7 +6565,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19550019",
@@ -6433,7 +6604,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24075137",
@@ -6471,7 +6643,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:523782",
@@ -6507,7 +6680,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24137031",
@@ -6546,7 +6720,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11520097",
@@ -6585,7 +6760,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2574296",
@@ -6623,7 +6799,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:508129",
@@ -6661,7 +6838,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:831879",
@@ -6697,7 +6875,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:23996378; pi_raleigh:23996246",
@@ -6733,7 +6912,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1649971",
@@ -6771,7 +6951,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2573960",
@@ -6807,7 +6988,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:477419",
@@ -6845,7 +7027,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1675216",
@@ -6881,7 +7064,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:987975",
@@ -6919,7 +7103,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2713338",
@@ -6957,7 +7142,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2712201",
@@ -6995,7 +7181,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:506210",
@@ -7033,7 +7220,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:507923",
@@ -7069,7 +7257,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1408238",
@@ -7107,7 +7296,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2712485",
@@ -7145,7 +7335,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x6f971bd870",
@@ -7183,7 +7374,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1649970",
@@ -7221,7 +7413,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1674958",
@@ -7257,7 +7450,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:10699073",
@@ -7295,7 +7489,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24136710",
@@ -7333,7 +7528,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10314634",
@@ -7371,7 +7567,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1675464",
@@ -7409,7 +7606,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650484",
@@ -7445,7 +7643,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2574062",
@@ -7481,7 +7680,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1666569",
@@ -7519,7 +7719,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1666554",
@@ -7557,7 +7758,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10315699",
@@ -7596,7 +7798,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11516745",
@@ -7634,7 +7837,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650502",
@@ -7672,7 +7876,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19550038",
@@ -7711,7 +7916,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2713317",
@@ -7747,7 +7953,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1667867",
@@ -7783,7 +7990,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11528887",
@@ -7822,7 +8030,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10311572",
@@ -7860,7 +8069,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10314161",
@@ -7898,7 +8108,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24136992",
@@ -7936,7 +8147,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:507935",
@@ -7974,7 +8186,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11510688",
@@ -8013,7 +8226,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10314757",
@@ -8052,7 +8266,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1652147",
@@ -8090,7 +8305,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11502798",
@@ -8129,7 +8345,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10315729",
@@ -8169,7 +8386,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484341",
@@ -8205,7 +8423,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24071085",
@@ -8241,7 +8460,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2709688",
@@ -8277,7 +8497,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6724854",
@@ -8315,7 +8536,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11499988",
@@ -8354,7 +8576,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1674966",
@@ -8390,7 +8613,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650481",
@@ -8426,7 +8650,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24070961",
@@ -8462,7 +8687,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11500804",
@@ -8501,7 +8727,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:11530489",
@@ -8539,7 +8766,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:508144",
@@ -8575,7 +8803,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651984",
@@ -8614,7 +8843,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2573986",
@@ -8652,7 +8882,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1676551",
@@ -8690,7 +8921,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:508140",
@@ -8728,7 +8960,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1675119",
@@ -8766,7 +8999,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1649912",
@@ -8804,7 +9038,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1674917",
@@ -8842,7 +9077,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19589512",
@@ -8881,7 +9117,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:483421",
@@ -8917,7 +9154,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19550052",
@@ -8953,7 +9191,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651124",
@@ -8991,7 +9230,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:502376",
@@ -9027,7 +9267,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11269372",
@@ -9065,7 +9306,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24075060",
@@ -9103,7 +9345,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484319",
@@ -9141,7 +9384,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1674739",
@@ -9179,7 +9423,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24073103",
@@ -9217,7 +9462,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651123",
@@ -9255,7 +9501,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11437955",
@@ -9291,7 +9538,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "x4caf0bb330",
@@ -9329,7 +9577,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10083176",
@@ -9367,7 +9616,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:12744454",
@@ -9406,7 +9656,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "xf7410dbd3c",
@@ -9444,7 +9695,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026904",
@@ -9480,7 +9732,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025281",
@@ -9518,7 +9771,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026296",
@@ -9554,7 +9808,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10083241",
@@ -9592,7 +9847,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10011668",
@@ -9628,7 +9884,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10023593",
@@ -9666,7 +9923,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10010958",
@@ -9704,7 +9962,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10018859",
@@ -9742,7 +10001,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10019507",
@@ -9780,7 +10040,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025579",
@@ -9818,7 +10079,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10016774",
@@ -9856,7 +10118,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026348",
@@ -9894,7 +10157,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026858",
@@ -9932,7 +10196,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026910",
@@ -9970,7 +10235,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10083225",
@@ -10009,7 +10275,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026535; pi:10026498",
@@ -10047,7 +10314,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026288",
@@ -10086,7 +10354,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449356",
@@ -10124,7 +10393,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449927",
@@ -10162,7 +10432,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4928441",
@@ -10201,7 +10472,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24074959",
@@ -10239,7 +10511,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449272",
@@ -10278,7 +10551,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19550784",
@@ -10316,7 +10590,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24292667",
@@ -10354,7 +10629,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:24294427",
@@ -10392,7 +10668,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1451051",
@@ -10431,7 +10708,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484292",
@@ -10469,7 +10747,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4923482",
@@ -10508,7 +10787,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10026586",
@@ -10546,7 +10826,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484477",
@@ -10584,7 +10865,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:483194",
@@ -10620,7 +10902,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449652",
@@ -10658,7 +10941,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484474",
@@ -10696,7 +10980,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449881",
@@ -10734,7 +11019,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:6615654",
@@ -10770,7 +11056,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:502412",
@@ -10808,7 +11095,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:502508",
@@ -10846,7 +11134,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650786",
@@ -10884,7 +11173,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651447",
@@ -10922,7 +11212,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1450404",
@@ -10960,7 +11251,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449728",
@@ -10998,7 +11290,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1649972",
@@ -11036,7 +11329,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651446",
@@ -11074,7 +11368,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449358",
@@ -11112,7 +11407,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650777",
@@ -11150,7 +11446,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:1408270",
@@ -11189,7 +11486,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651445",
@@ -11227,7 +11525,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449698",
@@ -11265,7 +11564,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2711111",
@@ -11303,7 +11603,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10019126",
@@ -11341,7 +11642,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1452342",
@@ -11380,7 +11682,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650763",
@@ -11418,7 +11721,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1450750",
@@ -11457,7 +11761,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650762",
@@ -11495,7 +11800,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651444",
@@ -11533,7 +11839,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650056",
@@ -11569,7 +11876,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650324",
@@ -11607,7 +11915,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449242",
@@ -11646,7 +11955,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4934505",
@@ -11685,7 +11995,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484175",
@@ -11723,7 +12034,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650754",
@@ -11761,7 +12073,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484005",
@@ -11799,7 +12112,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651442",
@@ -11837,7 +12151,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650745",
@@ -11875,7 +12190,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650743",
@@ -11913,7 +12229,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484345",
@@ -11951,7 +12268,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:502411",
@@ -11989,7 +12307,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:15734853",
@@ -12028,7 +12347,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651440",
@@ -12066,7 +12386,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1980335",
@@ -12104,7 +12425,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650734",
@@ -12142,7 +12464,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:483798",
@@ -12180,7 +12503,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:14950015",
@@ -12218,7 +12542,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4929277",
@@ -12256,7 +12581,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1454240",
@@ -12294,7 +12620,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1456659",
@@ -12332,7 +12659,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2709521",
@@ -12370,7 +12698,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1980333",
@@ -12408,7 +12737,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4934458",
@@ -12447,7 +12777,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1450790",
@@ -12485,7 +12816,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1451197",
@@ -12523,7 +12855,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449937",
@@ -12561,7 +12894,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651948",
@@ -12599,7 +12933,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:831893",
@@ -12637,7 +12972,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650722",
@@ -12675,7 +13011,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651437",
@@ -12713,7 +13050,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651436",
@@ -12751,7 +13089,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1451101",
@@ -12789,7 +13128,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449792",
@@ -12827,7 +13167,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650029",
@@ -12863,7 +13204,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4923321",
@@ -12902,7 +13244,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1456664",
@@ -12940,7 +13283,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19550785",
@@ -12978,7 +13322,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10010357",
@@ -13016,7 +13361,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650709",
@@ -13054,7 +13400,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650708",
@@ -13092,7 +13439,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:503893",
@@ -13128,7 +13476,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484436",
@@ -13167,7 +13516,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1452587",
@@ -13205,7 +13555,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449911",
@@ -13244,7 +13595,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:21607198",
@@ -13283,7 +13635,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1454009",
@@ -13321,7 +13674,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449964",
@@ -13359,7 +13713,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4934392",
@@ -13397,7 +13752,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10024238",
@@ -13435,7 +13791,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4931536",
@@ -13473,7 +13830,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650689",
@@ -13511,7 +13869,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650531",
@@ -13547,7 +13906,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1451165",
@@ -13585,7 +13945,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1453889",
@@ -13623,7 +13984,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1649939",
@@ -13661,7 +14023,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651431",
@@ -13699,7 +14062,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650092",
@@ -13735,7 +14099,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651028",
@@ -13773,7 +14138,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650684",
@@ -13811,7 +14177,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:2538778",
@@ -13847,7 +14214,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650096",
@@ -13883,7 +14251,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484146",
@@ -13921,7 +14290,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:477597",
@@ -13960,7 +14330,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6724867",
@@ -13998,7 +14369,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4929544",
@@ -14036,7 +14408,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:19550786",
@@ -14074,7 +14447,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10111785",
@@ -14112,7 +14486,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4934351",
@@ -14150,7 +14525,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:2709675",
@@ -14188,7 +14564,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651428",
@@ -14226,7 +14603,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:15079047",
@@ -14264,7 +14642,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1450098",
@@ -14303,7 +14682,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025267",
@@ -14341,7 +14721,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1449466",
@@ -14379,7 +14760,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:508156",
@@ -14417,7 +14799,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:7236685",
@@ -14455,7 +14838,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651424",
@@ -14493,7 +14877,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484411",
@@ -14532,7 +14917,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651423",
@@ -14570,7 +14956,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651421",
@@ -14608,7 +14995,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651422",
@@ -14646,7 +15034,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1649934",
@@ -14684,7 +15073,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1481187",
@@ -14723,7 +15113,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651015",
@@ -14761,7 +15152,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:484265",
@@ -14799,7 +15191,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650641",
@@ -14837,7 +15230,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1651418",
@@ -14875,7 +15269,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:988003",
@@ -14913,7 +15308,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650638",
@@ -14951,7 +15347,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:4928541",
@@ -14989,7 +15386,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:1650634",
@@ -15027,7 +15425,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11268601",
@@ -15065,7 +15464,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025501",
@@ -15103,7 +15503,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10009978",
@@ -15139,7 +15540,8 @@
 "checks": [],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:10639127",
@@ -15177,7 +15579,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11269603",
@@ -15215,7 +15618,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:505808",
@@ -15254,7 +15658,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025376",
@@ -15293,7 +15698,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6592135",
@@ -15332,7 +15738,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:505582",
@@ -15371,7 +15778,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:12717170; pi:10113830",
@@ -15411,7 +15819,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025301",
@@ -15449,7 +15858,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:6733013",
@@ -15488,7 +15898,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025314",
@@ -15527,7 +15938,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025420",
@@ -15566,7 +15978,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025070",
@@ -15606,7 +16019,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10021720",
@@ -15645,7 +16059,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025421",
@@ -15683,7 +16098,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025245",
@@ -15721,7 +16137,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi:10025373",
@@ -15759,7 +16176,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 },
 {
 "id": "pi_raleigh:11268823",
@@ -15798,7 +16216,8 @@
 ],
 "suggest": "Hold",
 "loan": "Not run",
-"loan_note": ""
+"loan_note": "",
+"loan_detail": ""
 }
 ]
 }
