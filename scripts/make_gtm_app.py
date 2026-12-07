@@ -62,6 +62,7 @@ TRIAGE_CSS = """
 #triage tr.tg-gh td{background:var(--k-surface-2);border-top:2px solid var(--k-border)}
 #triage .tg-ghi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#triage .tg-ghi>b{font-size:14px}#triage .tg-ghi>span{color:var(--k-text-2);font-size:12.5px}
 #triage .tg-ghi .k-btn{margin-left:auto}
+#triage .tg-reqd,#triage .tg-reqd[disabled]{opacity:1;background:var(--k-neutral-soft);color:var(--k-text-2);border-color:var(--k-border);cursor:default}   /* Ryan, 2026-12-07: grey once requested */
 #triage .tg-gb{font-size:13px;color:var(--k-text-2);display:flex;align-items:center;gap:6px}#triage .tg-gb select{font:inherit;color:var(--k-text);background:var(--k-surface);border:1px solid var(--k-border-2);border-radius:6px;min-height:32px;padding:0 8px}
 """
 
@@ -95,7 +96,7 @@ const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].r
 const body=groups.map(([k,g])=>{const n=lim[view+gb+k]||25,run=g.rows.filter(r=>r.loan&&r.loan!=="Not run").length,req=g.rows.filter(r=>loanOf(r)==="Requested").length,todo=g.rows.filter(r=>loanOf(r)==="Not run");
 const sk=view+gb+k,closed=!!shut[sk];
 return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"} · loan check: ${run} run, ${req} requested, ${todo.length} not run</span>
-${todo.length?`<button type="button" class="k-btn k-sm" data-req="${e(k)}">Request loan check (${todo.length})</button>`:""}</div></td></tr>`+
+${todo.length?`<button type="button" class="k-btn k-sm" data-req="${e(k)}">Request loan check (${todo.length})</button>`:req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`+
 (closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="10"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
 root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${T.counts[k]}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
@@ -218,6 +219,9 @@ def passed_section(date):
         i = s.find("const D=")
         cards = {c.get("sheet_builder"): c for c in json.JSONDecoder().raw_decode(s[i + 8:])[0]} if i >= 0 else {}
     as_of = snaps[-1].split(os.sep)[-3]
+    # Ryan, 2026-12-07: "remove the two projects that are Priority Projects - that just means the Builder has already engaged
+    # with them": a pass on a Priority Projects builder is not a clean-up item
+    passed = [b for b in passed if cards.get(b, {}).get("band") != 1]
     rows = "".join(f'<tr><td>{e(b)}</td><td>{e(cards.get(b, {}).get("project", "not on record"))}</td><td>{e(cards.get(b, {}).get("market", ""))}</td>'
                    f'<td>{e(cards.get(b, {}).get("stage_short", ""))}</td><td>{e(cards.get(b, {}).get("loan_check", "") or "not run")}</td>'
                    f'<td>{e(cards.get(b, {}).get("group_label", ""))}</td></tr>' for b in passed)
