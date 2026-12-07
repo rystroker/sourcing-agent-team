@@ -1,0 +1,32 @@
+# query: SELECT name, hubspot_owner_id, engaged_date, notes_last_contacted FROM COMPANY WHERE lifecyclestage = 'salesqualifiedlead' AND hubspot_owner_id IN ('81820750', '404745642') AND (sourcing_pipeline_outreach_attempted_date IS NULL OR notes_last_contacted IS NULL) LIMIT 100
+# footer: none (row-level, re-pulled 2026-12-04, outreach-date column dropped; the outreach date is absent on every row returned; union of X4 and X6 so it can exceed X4)
+name	owner	engaged_date	notes_last_contacted
+Roofstock	Michael Lipman	2025-07-21	2026-07-15
+Mandrake Capital Partners, LLC	Ben Conte	2025-09-12	2026-09-22
+Google	Michael Lipman		2026-11-17
+Maymont Homes	Michael Lipman		2026-08-28
+RCM	Ben Conte		2024-08-26
+Precision Custom Homes	Ben Conte		2026-12-03
+Davis Homes	Ben Conte	2025-09-10	2026-05-18
+JR Homes of Alabama LLC	Ben Conte		2026-12-02
+Widewaters	Ben Conte	2025-09-03	2026-02-24
+Roots Real Estate	Michael Lipman		2026-11-30
+Your Business	Ben Conte		2026-11-30
+Glenwood Homes	Ben Conte		
+Broadtail Homes	Ben Conte		
+NHK Capital Partners	Ben Conte		2026-05-11
+Invest 5S	Ben Conte		2026-03-23
+Renovo	Ben Conte		2026-11-16
+Fairland Frontier	Ben Conte		2026-06-30
+Option One	Michael Lipman		2026-11-17
+The Beach Company	Ben Conte		2026-08-14
+Flint Development	Michael Lipman		2026-10-16
+Centennial Homes	Ben Conte		2026-12-01
+GEM Venture Partners	Michael Lipman		2026-12-03
+Equilibrium Advisory Partners, LLC	Ben Conte		2026-12-03
+Merino & Associates	Michael Lipman		2026-11-30
+BUILDI	Michael Lipman		2026-12-03
+ARK Homes	Ben Conte		2026-12-03
+(no name; drwinvestorscapital.com)	Ben Conte		2026-11-05
+BBE Law	Michael Lipman		2026-11-17
+cmllcs.com	Ben Conte		2026-11-19

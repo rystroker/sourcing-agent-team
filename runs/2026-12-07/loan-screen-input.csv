@@ -1,0 +1,20 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+S-48167-00124|EHT OF TEXAS,1,EHT OF TEXAS,EHT OF TEXAS,Houston,Galveston,TX,Townharbour Estates,S-48167-00124,Project (subdivided),2025-11-19,11,,"209 SEAWAY DR, LEAGUE CITY, TX 77565",29.5522183,-95.0610215
+S-13117-00140|KM Homes,1,KM Homes,KM Homes,Atlanta,Forsyth,GA,Glory Meadows,S-13117-00140,Project (subdivided),2025-11-05,17,,7970 GRAND MEADOW RUN,34.2427797,-83.9952065
+S-13117-00223|Streetman Homes,1,Streetman Homes,Epic Homes,Atlanta,Forsyth,GA,Parc At Post Road,S-13117-00223,Project (subdivided),2025-11-05,13,,5310 WEST PARC PL,34.1980726,-84.2220457
+S-48491-00293|Blackburn Group Llc,1,Blackburn Group Llc,CROSSING AT 1460 LLC,Austin,Williamson,TX,Junction At 1460 (Amd),S-48491-00293,Project (subdivided),2025-09-15,132,,"100 ARISTOCRAT DR, GEORGETOWN, TX  78626",30.5870869,-97.6519707
+S-48157-00221|Partners in Building,1,Partners in Building,Town & Country Ventures LLC,Houston,Fort Bend,TX,Deer Run Estates,S-48157-00221,Project (subdivided),2025-08-12,19,,,29.649526,-95.9421523
+NL-D991C7A8|Deep Roots Group,3,Deep Roots Group,"Deep Roots Group LLC (Daniel Owen, Christopher Castano; also Castano Design Build)",Charlotte,Union,NC,Riverbrook,NL-D991C7A8,Project (plan filed),2025-08-04,16,,Riverbrook,,
+NL-93395680|New Life Developers,1,New Life Developers,New Life Developers,Charlotte,Cabarrus,NC,Kannapolis SW Sect 4 (Plat A & B),NL-93395680,Project (subdivided),2025-07-31,9,,Kannapolis SW Sect 4 (Plat A & B),,
+NL-B9A65042|Brookwood Home Building & Remodeling,1,Brookwood Home Building & Remodeling,Brookwood Home Building & Remodeling,Charlotte,Cabarrus,NC,Hannah's Meadow Ph 1,NL-B9A65042,Project (subdivided),2025-07-18,18,,Hannah's Meadow Ph 1,,
+NL-AF733082|Red Dirt Properties of NC,1,Red Dirt Properties of NC,Red Dirt Properties of NC (owner-builder),Charlotte,Cabarrus,NC,Kathryn Dr SE Townhomes (832 & 836 Kathryn Dr),NL-AF733082,Project (subdivided),2025-07-17,10,,Kathryn Dr SE Townhomes (832 & 836 Kathryn Dr),,
+S-37101-10095|CARROLL CONSTRUCTION HOMES,1,CARROLL CONSTRUCTION HOMES,CARROLL CONSTRUCTION HOMES,Raleigh,Johnston,NC,Graham'S Place Ph 1,S-37101-10095,Project (subdivided),2025-06-11,9,,,35.4972563,-78.1389708
+S-37119-00599|KD RAYNA CHARLOTTE LLC,1,KD RAYNA CHARLOTTE LLC,KD RAYNA CHARLOTTE LLC,Charlotte,Mecklenburg,NC,RAYNA ESTATES TOWNHOMES,S-37119-00599,Project (subdivided),2025-05-27,41,,,35.2885542,-80.8325316
+S-48201-00951|Houston Habitat for Humanity,1,Houston Habitat for Humanity,HOUSTON HABITAT FOR HUMANITY,Houston,Harris,TX,Anderson Homes,S-48201-00951,Project (subdivided),2025-04-07,21,,,29.6063289,-95.4443195
+S-48339-00277|Signorelli Company,1,Signorelli Company,GRANGER PINES DEVELOPMENT CO LLC,Houston,Montgomery,TX,Granger Pines,S-48339-00277,Project (subdivided),2025-02-25,25,,"15514 GRANGER GREEN WAY, CONROE TX 77302",30.2341367,-95.3257816
+S-13117-00225|Ronnie Rock LLC,1,Ronnie Rock LLC,RONNIE ROCK LLC,Atlanta,Forsyth,GA,Timber Rock Manor,S-13117-00225,Project (subdivided),2025-02-18,8,,2255 TIMBER CLIFF LN,34.1305299,-84.1481839
+S-13117-00206|JW Collection,1,JW Collection,JWC MATHIS LLC,Atlanta,Forsyth,GA,Laurel View,S-13117-00206,Project (subdivided),2025-01-28,67,,3415 VERMILLION VIEW,34.0963366,-84.164714
+S-48201-01232|ZOOM HOMES LLC,1,ZOOM HOMES LLC,ZOOM HOMES LLC,Houston,Harris,TX,Tuskegee Estates,S-48201-01232,Project (subdivided),2025-01-27,17,,,29.8492817,-95.4265662
+S-37097-00178|Mcgee Huntley,1,Mcgee Huntley,AG EHC II MULTI STATE 2 LLC,Charlotte,Iredell,NC,Harris Farms Townhomes,S-37097-00178,Project (subdivided),2025-01-17,9,,102 ACTON PL,35.56143,-80.7925296
+S-48201-00673|Contempo Builder,1,Contempo Builder,Rl Del Papa LLC,Houston,Harris,TX,Palmi,S-48201-00673,Project (subdivided),2024-12-23,72,,"14206 LAURENTINA DR, HOUSTON, TX 77047",29.6002194,-95.40795
+S-37025-00151|Orleans Homes,1,Orleans Homes,JPO CHRISTENBURY LP,Charlotte,Cabarrus,NC,Christenbury Commons Townhomes,S-37025-00151,Project (subdivided),2024-12-12,21,,2092 BARROWCLIFFE DR NW,35.3808311,-80.7300465

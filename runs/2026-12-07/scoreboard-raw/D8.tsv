@@ -1,0 +1,14 @@
+# query: SELECT hs_object_id, dealname, hubspot_owner_id, dealstage, hs_v2_date_entered_1158225589, COMPANY.name FROM DEAL WHERE pipeline = '791216433' AND hs_v2_date_entered_1158225589 >= '2026-11-01'
+# footer: Showing 11 of 11 total results.
+Deal Name [dealname]	Deal Stage [dealstage]	Company name [name]	Deal [hs_object_id]	Deal owner [hubspot_owner_id]	Date entered "LOI Issued (Builder Deal Pipeline)" [hs_v2_date_entered_1158225589]
+Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	Anchor Loans	65162429248	Michael Lipman (81820750)	2026-11-04
+NewPeak_1203WildGinger_JAC	Funded - Active (1319909427)	Center Street Lending	66467765297	Ben Conte (404745642)	2026-11-04
+NewPeakConstruction_BirchBerryDr_JAC	Funded - Closed (1158225593)	Center Street Lending	65428755021	Ben Conte (404745642)	2026-11-09
+NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	Center Street Lending	68837055927	Ben Conte (404745642)	2026-12-01
+Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	Edgehill Real Estate Capital	65162429248	Michael Lipman (81820750)	2026-11-04
+NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	i Fund Cities	68837055927	Ben Conte (404745642)	2026-12-01
+NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	L&L Construction Group	68837055927	Ben Conte (404745642)	2026-12-01
+Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	LeoTerra Development	65162429248	Michael Lipman (81820750)	2026-11-04
+NewPeak_1203WildGinger_JAC	Funded - Active (1319909427)	New Peak Construction	66467765297	Ben Conte (404745642)	2026-11-04
+NewPeakConstruction_BirchBerryDr_JAC	Funded - Closed (1158225593)	New Peak Construction	65428755021	Ben Conte (404745642)	2026-11-09
+NovaCasa_BellaBrooke_RDU	HOLD (1387982883)	Nova Casa	68837055927	Ben Conte (404745642)	2026-12-01

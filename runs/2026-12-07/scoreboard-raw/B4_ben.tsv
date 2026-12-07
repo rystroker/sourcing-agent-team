@@ -1,0 +1,7 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum]
+# footer: Showing 3 of 3 total results. [2026-12-03: plus jr homes of alabama llc from tail pull]
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+kdm development	2026-10-14T16:58:06.911Z	50795994908
+lnd homes	2026-10-14T17:07:46.793Z	54150679342
+jr homes of alabama llc	2026-12-02T16:35:10.152Z	31650454351
+precision custom homes	2026-12-03T20:54:35.503Z	31197305698

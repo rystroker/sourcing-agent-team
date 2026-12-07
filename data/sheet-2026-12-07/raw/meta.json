@@ -1,0 +1,6 @@
+{
+ "modifiedTime": "2026-12-05T12:41:44.330Z",
+ "pulled_at": "2026-12-07T11:10:00Z",
+ "source": "Google Drive get_file_metadata + Sheets get_values (whole-tab ranges saved verbatim by code), sheet 1p0shdxbhwXp3C0J3iBIAMRSGACQuoVLor8Ja3DzmN6o",
+ "note": "Projects & land (A:AE, 7,869 rows) and Builders (A:AE, 1,494 rows) pulled whole and saved verbatim by code: cell for cell identical to data/sheet-2026-12-01. Lead tabs pulled whole to tab-just-new-project-leads.json (122 leads) and tab-held-leads.json (297): identical to data/sheet-2026-12-06. new-leads-00.json is a copy of data/sheet-2026-12-04/raw/new-leads-00.json (the 23 leads live on the board since 2026-12-02, all still on Keenan's tab with the same stage): the other 99 new leads wait on the Radar triage (Ryan, 2026-12-06) and are not emitted to Allocation."
+}
