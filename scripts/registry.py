@@ -13,8 +13,9 @@ Sources, all already on disk:
   - the Radar's HubSpot matches (High confidence only)
   - the board's HubSpot pull (runs/*/launch/board-hubspot.json)
   - every Rough (runs/*/rough-state.json: slots, exits, removals with company ids)
-A name and a HubSpot id seen together in one source belong to one builder. Two HubSpot ids on one builder are a
-HubSpot duplicate, listed by --dupes for Ron.
+A name and a HubSpot id seen together in one source belong to one builder. Two HubSpot ids under one name are NOT
+proof of a duplicate (2026-12-08: 4 of 5 such pairs were different companies with different domains); --dupes lists
+them as "same name, two records: check the domain" and the name stays ambiguous until a person settles it.
 
   python3 -I scripts/registry.py --test
 """
@@ -257,7 +258,7 @@ def self_test():
     assert R.resolve("TruForge Homes (Gaddis Bros Property Holdings)") == R.resolve(hubspot_id="62139887013")
     assert R.resolve("New Home Inc") == R.resolve("NEW HOME INC LLC")
     w = R.get(R.resolve("weaver homes"))
-    assert set(w["hubspot_company_ids"].split("|")) == {"57101861239", "61859839855"}, "two HubSpot ids = a HubSpot duplicate"
+    assert set(w["hubspot_company_ids"].split("|")) == {"57101861239", "61859839855"}, "two records under one name are listed for a check"
     assert R.resolve("Classic Homes") != R.resolve("Classica Homes"), "a fuzzy match never joins two sheet builders"
     ids = {r["builder_id"] for r in out}
     out2 = build(obs=obs + [("Brand New Builder", "", "sheet:projects")], path=p)
@@ -276,7 +277,7 @@ def main():
         out = build(a.date)
         multi = [r for r in out if "|" in r["hubspot_company_ids"]]
         print(f"{len(out)} builders in {os.path.relpath(REG, ROOT)}; {sum(1 for r in out if r['hubspot_company_ids'])} with a HubSpot id; "
-              f"{len(multi)} with more than one HubSpot id (HubSpot duplicates)")
+              f"{len(multi)} names with more than one HubSpot record (check the domains; not proof of a duplicate)")
     if a.dupes:
         for r in load():
             if "|" in r["hubspot_company_ids"]:
