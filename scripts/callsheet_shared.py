@@ -93,9 +93,12 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
-.eckbar{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px;height:auto!important;min-height:38px;padding-top:6px!important;padding-bottom:6px!important}.eck-qq{font:600 13px var(--k-f-body);color:#FFFFFF;margin:0 4px 0 6px}
-.eckb{border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#FFFFFF;border-radius:999px;padding:3px 10px;font:500 12.5px var(--k-f-body);cursor:pointer}
-.eckb:hover{background:rgba(255,255,255,.15)}.eckb[aria-pressed="true"]{background:#FFFFFF;color:#0073E6}.eckb.eck-a{background:rgba(255,255,255,.2);border-color:transparent}
+.eckbox{background:#FEF7C3;border:1.5px solid #F0B429;border-radius:8px;padding:10px 12px;margin:0 0 16px}
+.eck-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px}.eck-hd b{font:700 14px var(--k-f-body);color:#713B12}.eck-hd span{font:600 12.5px var(--k-f-body);color:#93370D}
+.eck-hd small{flex-basis:100%;font:400 12.5px var(--k-f-body);color:#713B12}.eck-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.eck-qq{font:600 13.5px var(--k-f-body);color:var(--k-text);margin:2px 0 6px}.eck-done{margin:0 0 8px}
+.eckb{border:1.5px solid #D0D5DD;background:#FFFFFF;color:var(--k-text);border-radius:999px;padding:4px 11px;font:500 12.5px var(--k-f-body);cursor:pointer}
+.eckb:hover{border-color:#0073E6}.eckb[aria-pressed="true"]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.eckb.eck-a{background:#FFFFFF;border-color:#F0B429;color:#713B12}
 .eck-coin{position:fixed;z-index:9999;width:40px;height:40px;pointer-events:none}.eck-coin b{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C2 0 18%,#FFD43B 19% 55%,#E0A800 56% 100%);box-shadow:0 0 0 2px #B07D00,0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:eckspin .3s linear infinite}
 .eck-coin i{font:800 15px/1 var(--k-f-num);font-style:normal;color:#7A5200}@keyframes eckspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.25)}}
 .eck-plus{position:fixed;z-index:9999;font:700 12px var(--k-f-body);color:#05603A;background:#E7F6EC;border-radius:10px;padding:2px 8px;pointer-events:none;animation:eckup 1.4s ease-out forwards}
@@ -225,11 +228,11 @@ const eckey=r=>String(r.hsid||r.company_id||r.builder||"");
 const needsCheck=r=>!!r&&!ECK[eckey(r)]&&(r.lock||(!r.my&&engagedNow(r)));
 const eqs=d=>EQ.filter(([id])=>id!=="q2b"||LOANQ.has(d.q2));
 const edone=d=>eqs(d).every(([id])=>d[id]);
-function eckBar(r){const k=eckey(r),d=EDR[k]=EDR[k]||{},Q=eqs(d);let at=EAT[k];if(at==null||at>=Q.length)at=Q.findIndex(([id])=>!d[id]);
+function eckSection(r){if(!needsCheck(r))return "";const k=eckey(r),d=EDR[k]=EDR[k]||{},Q=eqs(d);let at=EAT[k];if(at==null||at>=Q.length)at=Q.findIndex(([id])=>!d[id]);
 const done=Q.map(([id,lab],i)=>d[id]&&i!==at?`<button type="button" class="eckb eck-a" data-k="${e(k)}" data-go="${i}" title="Change: ${e(lab)}">✓ ${e(d[id])}</button>`:"").join("");
 const cur_=at>=0?Q[at]:null;
-const ask=cur_?`<span class="eck-qq">${e(cur_[1])}</span>`+cur_[2].map(o=>`<button type="button" class="eckb" data-k="${e(k)}" data-q="${cur_[0]}" data-v="${e(o)}" aria-pressed="${d[cur_[0]]===o}">${e(o)}</button>`).join(""):`<span class="eck-qq">All answered · press Save to open your slot</span>`;
-return `<section class="loopbar eckbar" aria-label="Quick check"><span class="lb-l">Quick check</span><span class="lb-k">${at>=0?`Question ${at+1} of ${Q.length}`:"Done"}</span>${done}${ask}</section>`}
+const ask=cur_?`<div class="eck-qq">${e(cur_[1])}</div><div class="eck-row">`+cur_[2].map(o=>`<button type="button" class="eckb" data-k="${e(k)}" data-q="${cur_[0]}" data-v="${e(o)}" aria-pressed="${d[cur_[0]]===o}">${e(o)}</button>`).join("")+`</div>`:`<div class="eck-qq">All answered · press Save answers (bottom right) to open your slot</div>`;
+return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>Quick check</b><span>${at>=0?`Question ${at+1} of ${Q.length}`:"All answered"}</span><small>HubSpot moved ${e(r.builder)} to Engaged. Answer every question, then Save, to open a slot.</small></div>${done?`<div class="eck-row eck-done">${done}</div>`:""}${ask}</section>`}
 function eckDecorate(){const r=D[cur],m=document.getElementById("mark");if(!m||!needsCheck(r))return;const k=eckey(r),ok=edone(EDR[k]||{});
 m.outerHTML=`<button class="k-btn k-sm k-primary" id="ecksave" ${ok?"":"disabled"} title="${ok?"Save and open a slot":"Answer every question to open a slot"}">Save answers</button>`;
 const n=document.getElementById("next");if(n)n.classList.remove("k-primary");
@@ -244,7 +247,7 @@ const doc={builder:r.builder,company_id:String(r.hsid||""),project:r.project||""
 if(!EDB){btn.textContent="Not saved: open the shared link";btn.disabled=true;return}
 try{await EDB.collection("engage_checks").doc(String(k).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x").set(doc)}catch(err){btn.textContent="Not saved, try again";return}
 const an=coin(btn);const fin=()=>{ECK[k]=doc;ECKPOP[rep]=1;draw();setTimeout(()=>{ECKPOP[rep]=0;summary()},1200)};if(an)an.finished.then(fin,fin);else fin()}
-document.addEventListener("click",ev=>{const b=ev.target.closest(".eckbar .eckb");if(!b)return;ev.stopPropagation();const k=b.dataset.k,d=EDR[k]=EDR[k]||{};
+document.addEventListener("click",ev=>{const b=ev.target.closest(".eckbox .eckb");if(!b)return;ev.stopPropagation();const k=b.dataset.k,d=EDR[k]=EDR[k]||{};
 if(b.dataset.go!=null){EAT[k]=+b.dataset.go;draw();return}
 d[b.dataset.q]=b.dataset.v;if(b.dataset.q==="q2"&&!LOANQ.has(b.dataset.v))delete d.q2b;EAT[k]=null;draw()},true);
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):""}catch(_){}
@@ -258,7 +261,7 @@ const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in pare
 return t?`<span class="la" title="${e(dd)} day${dd===1?"":"s"} ago">${e(String(k||"").toLowerCase())} ${e(dshort(t))} (${e(dd)}d)</span>`:`<span class="la none">none logged</span>`}
 function myBar(r){const m=r.myp||{},lc=m.last_connection;
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Engaged Builder</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):Kit.chip("No submission yet","warn")}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
-function loopBar(r,extra){if(needsCheck(r))return eckBar(r);if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":n.cls==="late"?"bad":L.group==="overdue"||L.group==="today"?"warn":"neutral";
+function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":n.cls==="late"?"bad":L.group==="overdue"||L.group==="today"?"warn":"neutral";
 const t=String(n.t||"").replace(/^Step (\d+) of (\d+): /,"Step $1 of $2 · ").replace(/ (\d+) business days? late$/,(m,d)=>` ${d} workday${d==="1"?"":"s"} late`);
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">The Rough</span>${t?Kit.chip(t,tone):""}${extra||""}</section>`}
 function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>!r.my&&!((r.lock||engagedNow(r))&&ECK[eckey(r)]));
@@ -314,6 +317,7 @@ def _swaps(logo_uri):
         ("function file(){const r=D[cur],c=r.contacts;",
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
+        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
         ('<article class="file" id="file" aria-live="polite"></article></div>',
          '<div class="rcol"><section id="sum" aria-label="The Rough"></section>'
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),
