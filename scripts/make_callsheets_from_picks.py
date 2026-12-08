@@ -375,6 +375,8 @@ for rep, hand in HANDS.items():
     # appearing on the right panel": each My Projects builder gets the same card as a Rough builder (shared page only)
     MYROW = {m["builder"]: m for m in MINE.get(first.lower(), [])}
     for pos, n, arm, slot_project in list(hand) + [(0, b_, "mine", MYROW[b_].get("project") or None) for b_ in MYROW if by.get(b_)]:
+        if arm == "lock" and n in MYROW and by.get(n):
+            continue   # shown once, in My Engaged Builders, with the check (Ryan, 2026-12-08)
         r = by.get(n) or lead_card(n, slot_project)   # a builder from Keenan's new leads tab has no board card yet
         if r is None:
             MISSING.append((rep, n))  # in the Rough but not on the allocation board: no card data to show
@@ -414,6 +416,8 @@ for rep, hand in HANDS.items():
         c["arm"] = arm
         if arm == "lock":   # engaged, waiting on the rep's engagement check (Ryan, 2026-12-08: "B")
             c["lock"] = True
+        if arm == "mine" and any(h[1] == n and h[2] == "lock" for h in hand):
+            c["lock"] = True   # the same builder's lock card is skipped below; its My Engaged card asks the check
         c["addr"], c["map"] = place_of(n, c["project"], c.get("market", ""))
         hsid = (r.get("hs") or "").rstrip("/").split("/")[-1]
         if hsid in HSNAME:

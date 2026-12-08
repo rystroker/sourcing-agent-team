@@ -68,7 +68,9 @@ WINDOW_BD = 15                                   # the growth check's window (gr
 ON_TIME_NEEDED = 0.90
 GROWTH_STEP = 5
 DEFAULT_CEILING = 115
-CHECK_FROM = date(2026, 12, 8)                   # engagements on or after the first run with the check are asked
+# Ryan, 2026-12-08: "If a rep engages, they still need to answer the questions in order to get a new slot": every
+# engagement since the Rough started (2026-12-01) is asked, earlier ones included.
+CHECK_FROM = date(2026, 12, 1)
 
 
 def load_checks(path):
@@ -631,6 +633,29 @@ def run(a):
                             r_["check"] = {k: ans.get(k, "") for k in ("q1", "q2", "q2b", "project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "by", "at") if ans.get(k) is not None}
                             break
                     n = s["slot"]; s.clear(); s.update({"slot": n, "status": "open", "vacated_on": today.isoformat(), "opened_by_check": True})
+    # ---- 0b. an engagement that left with no answer and no locked slot takes back an open slot until it is answered
+    for tag in REPS:
+        rep = reps[tag]
+        held = {x.get("builder") for x in rep["slots"] if x.get("status") == "locked"}
+        for x in rep.get("exited", []):
+            if not str(x.get("reason", "")).startswith("engaged") or str(x.get("left_on", "")) < CHECK_FROM.isoformat():
+                continue
+            if (x.get("check") or {}).get("financing") or (x.get("check") or {}).get("q1") or x.get("builder") in held:
+                continue
+            ans = checks.get(str(x.get("company_id") or "")) or checks.get(norm(x.get("builder") or ""))
+            if ans:
+                x["check"] = {k: ans.get(k, "") for k in ("project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "q1", "q2", "q2b", "by", "at") if ans.get(k) is not None}
+                continue
+            free = sorted((s_ for s_ in rep["slots"] if s_.get("status") == "open"), key=lambda s_: s_["slot"])
+            if not free:
+                flags.append(f"{tag}: {x.get('builder')} engaged with no answer, but no open slot to hold")
+                continue
+            s_ = free[0]; n = s_["slot"]; s_.clear()
+            s_.update({"slot": n, "status": "locked", "check": "pending", "locked_on": today.isoformat(), "builder": x.get("builder", ""),
+                       "company_id": x.get("company_id", ""), "project": x.get("project", ""), "lots": x.get("lots", ""), "type": x.get("type", ""),
+                       "filed": x.get("filed", ""), "site_code": x.get("site_code", ""), "noLoan": x.get("noLoan"), "flag": x.get("flag", ""),
+                       "held_back": True})
+            held.add(x.get("builder"))
     # ---- 1. progress and leaves
     by_co = {}
     for e in activity or []:
