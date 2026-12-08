@@ -256,6 +256,34 @@ def passed_section(date):
             f'builder returns to Allocation. Shared picks as of {e(as_of)}.</p>{body}</section>')
 
 
+def rough_log_section(date, S=None, today=None):
+    """Ryan, 2026-12-08: "A, build the Rough log on the GTM tab" (scripts/rough_log.py). Rebuilt on every build from the
+    newest rough-state.json and HubSpot pull; a live patch passes the app's card histories (S) for a fresher read."""
+    import importlib.util as iu
+    sp = iu.spec_from_file_location("rough_log", os.path.join(ROOT, "scripts", "rough_log.py"))
+    RL = iu.module_from_spec(sp); sp.loader.exec_module(RL)
+    st, hp = RL.newest("rough-state.json", date), RL.newest("builder-history.csv", date)
+    if not st:
+        return ""
+    H = RL.Hist().add_csv(hp).add_csv(RL.newest("rough-activity-hubspot.csv", today or date))
+    locks, eng, as_of = set(), {}, os.path.basename(os.path.dirname(hp)) if hp else "not pulled"
+    if S:
+        H.add_cards(S)
+        for rep, R_ in S.get("reps", {}).items():
+            for c in R_.get("cards", []):
+                if c.get("lock"):
+                    locks.add((rep, RL.R.norm(c.get("builder"))))
+            for m in R_.get("mine", []):
+                if m.get("engaged_date"):
+                    eng[(rep, RL.R.norm(m.get("builder")))] = m["engaged_date"]
+            for x in (R_.get("rough") or {}).get("engaged", []):
+                eng[(rep, RL.R.norm(x.get("builder")))] = x.get("date")
+        as_of = S.get("_pulled_at") or as_of
+    td = RL.R.parse_day(today or date)
+    rows = RL.build(json.load(open(st, encoding="utf-8")), H, td, RL.load_checks(date), locks, eng)
+    return RL.render(rows, as_of, f"slots from {os.path.relpath(st, ROOT)}")
+
+
 def journey_section(date):
     """Ryan, 2026-12-07: "Keep a log or record of the projects that have made it through these checks and progressed to
     Allocation tab and eventually Call Sheets" (data/progress-log.csv, scripts/progress_log.py)."""
@@ -412,7 +440,7 @@ def gtm_page(date):
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + intel_section(date) + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
+            + intel_section(date) + rough_log_section(date) + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """
