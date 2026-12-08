@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""The Verify rule: plain checks, no model (Ryan, 2026-12-08: "a logic that we can use going forward (that will not use
+Fable)"). Learned from the Expert Panel on 24 Verify leads; rules in rules/verify.json.
+
+Per lead it reads the triage row (lead-triage.json) and a facts row (loan result, HubSpot lifecycle / owner / lost deal,
+builder role, product, stage) gathered by scripts and the loan screen, and returns Approve / Clear path (fixes, owners) /
+Reconsider (codes).
+
+  python3 -I scripts/verify_rule.py --facts runs/2026-12-08/verify-facts-learn.csv --panel runs/2026-12-08/verify-panel-learn-1.csv runs/2026-12-08/verify-panel-learn-2.csv
+  python3 -I scripts/verify_rule.py --test     # self-test
+"""
+import argparse, csv, glob, json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RULES = json.load(open(os.path.join(ROOT, "rules", "verify.json"), encoding="utf-8"))
+yes = lambda v: str(v or "").strip().lower() in ("yes", "true", "1", "y")
+
+
+def lots_of(row, facts):
+    for v in (row.get("lots"), facts.get("lots_found")):
+        try:
+            n = int(str(v).split()[0])
+            if n > 0:
+                return n
+        except (ValueError, IndexError):
+            pass
+    return None
+
+
+def decide(row, facts):
+    """row: lead-triage row; facts: dict (see verify-facts-*.csv). -> (verdict, [codes], [(fix, owner)], [flags])"""
+    loan = (facts.get("loan_result") or row.get("loan") or "").strip().upper()
+    life = (facts.get("hs_lifecycle") or "").strip().lower()
+    owner = (facts.get("hs_owner") or "").strip()
+    role = (facts.get("builder_role") or "unknown").strip().lower()
+    lots = lots_of(row, facts)
+    codes, fixes, flags = [], [], []
+    if loan == "LOAN IN PLACE":
+        codes.append("LOAN_IN_PLACE")
+    if yes(facts.get("hs_engaged")) or yes(facts.get("hs_lost_deal")) or yes(facts.get("hs_owner_left")) \
+            or life in RULES["engaged_lifecycles"] or owner in RULES["departed_owners"]:
+        codes.append("ALREADY_ENGAGED_OR_OWNED")
+    if role == "developer":
+        codes.append("NOT_A_BUILDER")
+    if lots is not None and lots < RULES["min_lots"]:
+        codes.append("UNDER_5_LOTS")
+    if codes:
+        return "Reconsider", codes, [], flags
+    if role in ("land_entity", "unknown"):
+        codes.append("BUILDER_UNCONFIRMED"); fixes.append(("Name the builder on this filing", "Keenan"))
+    if loan == "UNCLEAR":
+        codes.append("LOAN_UNCLEAR"); fixes.append(("Read the loan record: on this project's lots, and what kind", "Claude"))
+    if lots is None:
+        codes.append("LOTS_UNKNOWN"); fixes.append(("Read the lot count from the plat or agenda", "Claude"))
+    if (facts.get("product") or "").lower() == "townhome" or str(facts.get("stage_is_plan_or_plat", "yes")).lower() == "no":
+        codes.append("PRODUCT_OR_STAGE"); fixes.append(("Confirm for-sale homes and a plan or plat stage", "Keenan"))
+    contact = facts.get("has_contact")
+    if contact in (None, ""):
+        contact = bool(row.get("phone") or row.get("email"))
+    if not yes(contact) and contact is not True:
+        codes.append("NO_CONTACT"); fixes.append(("Elementix contact lookup (10 a day)", "Claude"))
+    if loan == "NO ADDRESS":
+        flags.append("NO_ADDRESS")
+    if loan == "NO DATA":
+        flags.append("NO_DATA")
+    if owner and owner not in RULES["departed_owners"]:
+        flags.append(f"owned by {owner}")
+    return ("Clear path" if fixes else "Approve"), codes or ["OK"], fixes, flags
+
+
+def triage_rows():
+    p = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-triage.json")))[-1]
+    return {r["id"]: r for r in json.load(open(p, encoding="utf-8"))["rows"]}
+
+
+def self_test():
+    base = {"lots": "20", "phone": "x"}
+    f = {"loan_result": "CLEAR", "builder_role": "homebuilder", "product": "single-family", "stage_is_plan_or_plat": "yes"}
+    assert decide(base, f)[0] == "Approve"
+    assert decide(base, {**f, "hs_lifecycle": "opportunity"})[0] == "Reconsider"
+    assert decide(base, {**f, "hs_owner": "Christopher Hubler"})[0] == "Reconsider"
+    assert decide(base, {**f, "builder_role": "developer"})[0] == "Reconsider"
+    assert decide({"lots": "3", "phone": "x"}, f)[0] == "Reconsider"
+    assert decide(base, {**f, "loan_result": "LOAN IN PLACE"})[0] == "Reconsider"
+    assert decide(base, {**f, "loan_result": "UNCLEAR"})[0] == "Clear path"
+    assert decide({"lots": "", "phone": "x"}, f)[0] == "Clear path"
+    assert decide({"lots": "20"}, f)[0] == "Clear path"
+    assert decide(base, {**f, "product": "townhome"})[0] == "Clear path"
+    assert decide(base, {**f, "loan_result": "NO ADDRESS"})[:2] == ("Approve", ["OK"])
+    assert decide(base, {**f, "hs_lifecycle": "Working", "hs_owner": "Ben Conte"})[0] == "Approve"
+    print("verify_rule self-test: 12 passed")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--facts")
+    ap.add_argument("--panel", nargs="*", default=[])
+    ap.add_argument("--out")
+    ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    if a.test:
+        return self_test()
+    T = triage_rows()
+    panel = {}
+    for p in a.panel:
+        for r in csv.DictReader(open(p, encoding="utf-8")):
+            panel[r["id"]] = r["verdict"]
+    rows, match = [], 0
+    for f in csv.DictReader(open(a.facts, encoding="utf-8")):
+        v, codes, fixes, flags = decide(T.get(f["id"], {}), f)
+        pv = panel.get(f["id"], "")
+        match += (v == pv)
+        rows.append({"id": f["id"], "builder": f["builder"], "rule": v, "panel": pv, "agree": "yes" if v == pv else ("" if not pv else "NO"),
+                     "codes": ";".join(codes), "fixes": "; ".join(f"{x} ({o})" for x, o in fixes), "flags": ";".join(flags)})
+    for r in rows:
+        print(f'{r["agree"] or "-":3} {r["builder"][:30]:30} rule={r["rule"]:11} panel={r["panel"]:11} {r["codes"]}')
+    if panel:
+        print(f"agreement: {match} of {len(rows)}")
+    if a.out:
+        w = csv.DictWriter(open(a.out, "w", newline="", encoding="utf-8"), fieldnames=list(rows[0]))
+        w.writeheader(); w.writerows(rows)
+        print(os.path.relpath(a.out, ROOT))
+
+
+if __name__ == "__main__":
+    main()
