@@ -54,6 +54,8 @@ def loop_status(slot, today):
         nxt = next((p for p in plays if (_d(p["due"]) or today) >= today), None)
         return dict(base, group="notstarted" if touches == 0 else "later", days_late=0,
                     next_label="Your own cadence", next_due=nxt["due"] if nxt else "")
+    if touches == 0 or any(p.get("status") == "not started" for p in plays):   # Day 1 starts at the first attempt (Ryan, 2026-12-08)
+        return dict(base, group="notstarted", days_late=0, next_label="Day 1 call · starts with your first attempt", next_due="")
     over = [p for p in plays if p.get("status") == "overdue"]
     if over:
         p = over[0]

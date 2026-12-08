@@ -1737,3 +1737,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-08: Stage column as a timeline bar
 - Quotes: "Instead of grey labels, use the length of the label to convey a timeline, so it's clear which stage comes before the other" / "Shorten the names - so Plan (r) or Plan (a), the Plat (r) Plat (a) ... can the copy also go inside of the bars?" / "the smaller text is fine bc the bar is intuitive".
 - Became: Kit.stageBar (scripts/ui_kit.py): a 96px track (current column width), fill 40/54/68/82/96px for Plan (r) / Plan (a) / Plat (r) / Plat (a) / Building, 9px white name inside, blue scale light→dark, full name on hover; No date / Out of scope show a dash. Allocation and Call Sheets.
+
+## 2026-12-08: the Loop starts at the first effort
+- Quote: "with respect to the scheduled reach out and status for when a rep logs an effort - that timeline needs to begin upon the first effort. The issue is that if a rep doesn't begin on the day that a new prospect was assigned, they are always 1 day late with respect to the loop schedule, and that doesn't make sense."
+- Became: rough.py slot_progress counts Loop days 1,3,6,8,11,14 from the first logged call or email (slot.loop_started); before it every play is "not started", nothing is late, and the Control window also runs from the first attempt. rough_kpi.loop_status returns "not started" with no due date; Call Sheets status, late counts and the Allocation meter's yellow dots count only started loops. loop_start stays the planned start date (HubSpot Loop start date field).

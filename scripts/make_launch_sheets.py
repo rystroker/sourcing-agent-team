@@ -861,7 +861,7 @@ def rough_strip():
         out[tag] = {"locked": [[str(x.get("company_id") or ""), x.get("builder", "")] for x in (r.get("slots") or []) if x.get("status") == "locked"],
                     "gone": sorted({g for g in gone if g and g not in now}), "engaged": len(K.engaged_this_week(st, tag, day)),
                     "due": {x.get("builder", ""): K.loop_status(x, day).get("next_due", "") for x in (r.get("slots") or [])
-                            if x.get("status") == "filled" and x.get("arm") == "loop"}}   # loop builders only: the dots turn yellow when late
+                            if x.get("status") == "filled" and x.get("arm") == "loop" and int(x.get("touches") or 0) > 0}}   # loop builders that have started (Day 1 = first attempt, Ryan 2026-12-08): the dots turn yellow when late
     try:
         rp = json.load(open(os.path.join(ROOT, "rules", "rough-approved.json"), encoding="utf-8")).get("refill_paused") or {}
         out["paused"], out["paused_since"] = bool(rp.get("value")), rp.get("since", "")

@@ -27,8 +27,8 @@ RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth
     (ties: fewer filled, then Ben, then Michael). Candidates are never re-dealt after leaving; the 14-quiet-day
     re-queue goes through the Strategist's --requeue file, not through this script.
   * Arm: alternates per rep by entry order (1st entry Loop, 2nd Control, ...), set at entry, never changed.
-  * Loop plan (CLAUDE.md Cadence, Option A): 6 plays on loop days 1,3,6,8,11,14 (business days from the entry day;
-    an entry on a weekend/holiday starts on the next business day): call, email, call, email, call, email.
+  * Loop plan (CLAUDE.md Cadence, Option A): 6 plays on loop days 1,3,6,8,11,14, business days counted from the rep's
+    FIRST logged attempt (Ryan, 2026-12-08); before it the loop is "not started" and nothing is late.
   * A PLAY ON TIME = the play is done (a logged outbound call WITH a disposition for a call play; a sent, not bounced,
     email for an email play; texts are not counted, as on the Scoreboard) on or before its due business day.
     Call plays match the builder's logged calls in date order, email plays its logged emails in date order.
@@ -381,9 +381,14 @@ def load_candidates(call_list_path, warm_list_path, today=None):
 # ------------------------------------------------------------------ one slot's progress
 def slot_progress(slot, acts, today):
     """acts: this builder's activity events dated on/after entry and before today. Adds the progress fields."""
-    start = parse_day(slot["loop_start"])
-    sched = play_schedule(start)
     touches = [e for e in acts if not e["texted"]]
+    # Ryan, 2026-12-08: "that timeline needs to begin upon the first effort ... if a rep doesn't begin on the day that a new
+    # prospect was assigned, they are always 1 day late". Day 1 = the rep's first logged attempt (call or email); before
+    # it, the loop has not started and nothing is late. loop_start stays the planned start (HubSpot's Loop start date).
+    first = min((e["date"] for e in touches), default=None)
+    slot["loop_started"] = first.isoformat() if first else None
+    start = first or today
+    sched = play_schedule(start)
     calls = sorted([e for e in touches if e["kind"] == "call"], key=lambda e: e["date"])
     emails = sorted([e for e in touches if e["kind"] == "email"], key=lambda e: e["date"])
     good_calls = [e for e in calls if e["disposition"]]          # logged WITH a disposition
@@ -394,7 +399,7 @@ def slot_progress(slot, acts, today):
     slot["texts"] = sum(1 for e in acts if e["texted"])
     slot["last_touch"] = max((e["date"] for e in touches), default=None)
     slot["last_touch"] = slot["last_touch"].isoformat() if slot["last_touch"] else None
-    slot["day"] = bd_after(start, today) + 1 if today >= start else 0
+    slot["day"] = bd_after(start, today) + 1 if first and today >= start else 0
     plays, ci, ei = [], 0, 0
     for step, kind, day, due in sched:
         done = None
@@ -406,6 +411,8 @@ def slot_progress(slot, acts, today):
                 done = emails[ei]["date"]; ei += 1
         if slot["arm"] != "loop":
             status = "control"
+        elif not first:
+            status = "not started"
         elif done:
             status = "done on time" if done <= due else "done late"
         elif due == today:
@@ -647,8 +654,8 @@ def run(a):
             elif s["touches"] >= 6:
                 reason = "finished its 6 touches"
                 ev_date = max(e["date"] for e in acts if not e["texted"])
-            elif s["arm"] == "control" and bd_after(parse_day(s["loop_start"]), today) + 1 > WINDOW_BD:
-                reason, ev_date = "Control window closed (15 business days)", add_bd(parse_day(s["loop_start"]), WINDOW_BD)
+            elif s["arm"] == "control" and s.get("loop_started") and bd_after(parse_day(s["loop_started"]), today) + 1 > WINDOW_BD:
+                reason, ev_date = "Control window closed (15 business days from the first attempt)", add_bd(parse_day(s["loop_started"]), WINDOW_BD)
             if reason:
                 rec = {k: v for k, v in s.items() if k not in ("status",)}
                 rec.update({"left_on": today.isoformat(), "reason": reason, "event_date": ev_date.isoformat() if ev_date else None})

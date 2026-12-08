@@ -196,7 +196,7 @@ const grp=r=>(r.loop||{}).group||"later";
 const engagedNow=r=>ENG.has((LIVE[r.hsid]||{}).life||"");
 function nextTxt(r){const L=r.loop||{};if(engagedNow(r))return {cls:"",t:"Engaged in HubSpot · moves to My Engaged Builders tomorrow"};
 /* Ryan, 2026-12-06 ("switch the status column too"): lateness is live: business days only, 12-hour buffer (Kit.bizLate) */
-const lv=L.arm==="loop"?Kit.bizLate(L.next_due):0;
+const lv=L.arm==="loop"&&L.touches>0?Kit.bizLate(L.next_due):0;
 if(lv>0)return {cls:"late",t:`${L.next_label} · ${lv} business day${lv===1?"":"s"} late`};
 if(L.group==="overdue"||L.group==="today")return {cls:"",t:`${L.next_label} · due ${L.next_due&&L.next_due.slice(0,10)===new Date().toISOString().slice(0,10)?"today":sd(L.next_due)}`};
 if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.touches} attempt${L.touches===1?"":"s"} so far`:" · no attempt yet")};
@@ -205,8 +205,8 @@ return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
    ... a royal blue sub-header that stays at the top": the list is two cards, each with a pinned royal blue header */
 function list(){if(!ECKSEL[rep]){const i0=D.findIndex(needsCheck);if(i0>=0)cur=i0;ECKSEL[rep]=1}const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`;
 const QN={now:"Action now",next:"Coming up"};const Q=r=>grp(r)==="later"?"next":"now";
-const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"?Kit.bizLate(L.next_due):0;
-const due=r.my?((r.myp||{}).stage||"Engaged"):needsCheck(r)?"engaged · answer":r.lock?"engaged · done":engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
+const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"&&L.touches>0?Kit.bizLate(L.next_due):0;
+const due=r.my?((r.myp||{}).stage||"Engaged"):!needsCheck(r)&&!engagedNow(r)&&L.arm==="loop"&&!(L.touches>0)?"not started":needsCheck(r)?"engaged · answer":r.lock?"engaged · done":engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
 return `<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span>${Kit.stageBar(r.stage_rank,r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${lv>0?" late":""}">${e(due)}</span>${lastAct(r)}</button>`};
 const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${head}`;
 R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
@@ -295,7 +295,7 @@ function summary(){const el=document.getElementById("sum");if(!el)return;const R
 const cnt=G=>DR.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 DR.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
 const cap=X.cap||15,open=Math.max(0,cap-DR.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
-const late=DR.filter(r=>(r.loop||{}).arm==="loop"&&Kit.lateDue((r.loop||{}).next_due)).length;
+const late=DR.filter(r=>(r.loop||{}).arm==="loop"&&(r.loop||{}).touches>0&&Kit.lateDue((r.loop||{}).next_due)).length;
 const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<late?" late":k<DR.length?" in":""}${k===DR.length&&ECKPOP[rep]?" pop":""}"></i>`).join("");
 el.className="rsum meter";el.innerHTML=`<div class="rs"><div class="rs-row" role="img" aria-label="${e(R.first)}: ${DR.length} of ${cap} in the Rough, ${open} open">${Kit.rep(R.first)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open · <a href="#g-now" class="chipg" data-g="now"><b class="lt-y">${late}</b> late</a> · <a href="#g-now" class="chipg" data-g="now"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
 <div class="rs-row"><span></span><span class="rs-span">Attempts <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"}) · last ${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</span></div></div>
