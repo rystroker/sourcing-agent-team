@@ -45,31 +45,40 @@ def week_of(day):
 
 
 def loop_dots(slot):
-    """Ryan, 2026-12-08: one circle per Loop touch (7, the System Map sequence) in place of Last action and Status.
-    g = done on pace, r = missed or done late, y = Day 1 call not logged (the first attempt was an email), o = not yet
-    actioned (all empty = not started). Each carries its hover text: the action and its date (ISO; the page formats)."""
+    """Ryan, 2026-12-08: six circles per Rough builder, one per Loop day ("only 6 circles, bc the first day is both a call
+    and an email"): Day 1 (call + Email 1), Day 3 CEO reply, Day 5 call, Day 6 Email 2, Day 8 call, Day 10 Email 3.
+    g = done on pace, r = missed or done late, y = Day 1 with an email but no call logged, o = not yet actioned (all
+    empty = not started). Each carries its hover text: the action and its date (ISO; the page formats them)."""
     names = ["call", "Email 1", "CEO reply", "follow-up call", "Email 2", "follow-up call", "Email 3"]
     plays = (slot.get("plays") or [])[:7]
     if slot.get("arm") == "control":
         n = int(slot.get("touches") or 0)
-        return [["g" if i < n else "o", f"Attempt {i + 1} logged" if i < n else f"Attempt {i + 1}: your own cadence"] for i in range(len(plays) or 7)]
-    out = []
-    for p in plays:
+        return [["g" if i < n else "o", f"Attempt {i + 1} logged" if i < n else f"Attempt {i + 1}: your own cadence"] for i in range(6)]
+    if len(plays) < 2:
+        return []
+
+    def one(p):
         act = f"Day {p.get('day')} {names[p['step'] - 1] if 0 < p.get('step', 0) <= 7 else p.get('kind')}"
-        if p.get("status") == "email only":
-            out.append(["y", f"Day 1 call: no call logged (email {slot.get('loop_started') or ''})".replace(" ()", "")])
-        elif p.get("done"):
-            if p.get("status") == "done late":
-                out.append(["r", f"{act}: done late {p['done']} (due {p.get('due')})"])
-            else:
-                out.append(["g", f"{act}: done {p['done']}"])
-        elif p.get("status") == "overdue":
-            out.append(["r", f"{act}: missed (due {p.get('due')})"])
-        elif p.get("status") == "not started":
-            out.append(["o", f"{act}: not started"])
-        else:
-            out.append(["o", f"{act}: due {p.get('due')}"])
-    return out
+        if p.get("done"):
+            return ["r", f"{act}: done late {p['done']} (due {p.get('due')})"] if p.get("status") == "done late" else ["g", f"{act}: done {p['done']}"]
+        if p.get("status") == "overdue":
+            return ["r", f"{act}: missed (due {p.get('due')})"]
+        if p.get("status") == "not started":
+            return ["o", f"{act}: not started"]
+        return ["o", f"{act}: due {p.get('due')}"]
+
+    c, m = plays[0], plays[1]                     # Day 1: the call and Email 1 share one circle
+    if c.get("status") == "not started":
+        d1 = ["o", "Day 1 call + Email 1: not started"]
+    elif c.get("status") == "email only":
+        d1 = ["y", f"Day 1: Email 1 sent {m.get('done') or slot.get('loop_started') or ''} · no call logged"]
+    elif c.get("done") and m.get("done"):
+        d1 = ["g" if "late" not in (c.get("status", "") + m.get("status", "")) else "r", f"Day 1: call {c['done']} + Email 1 {m['done']}"]
+    elif c.get("done"):
+        d1 = ["r" if m.get("status") == "overdue" else "o", f"Day 1: call {c['done']} · Email 1 " + ("missed" if m.get("status") == "overdue" else f"due {m.get('due')}")]
+    else:
+        d1 = one(c)
+    return [d1] + [one(p) for p in plays[2:]]
 
 
 def loop_status(slot, today):
