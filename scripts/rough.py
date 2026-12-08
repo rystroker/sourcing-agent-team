@@ -343,7 +343,7 @@ def load_candidates(call_list_path, warm_list_path, today=None):
                 cands.append(candidate_from_warm(r))
     # Held names never fill a slot (Ryan, 2026-12-01): bare LLC / LP names not yet mapped to a builder, and names that
     # are not builders (the newest runs/*/launch/unmapped-entities.csv, written by make_launch_sheets.py).
-    held_ = set(F.held_names())   # one home: scripts/facts.py (the list for Keenan + rules/held-names.json)
+    held_ = set(F.held_names())   # one home: scripts/facts.py (the list for Keenan + rules/prioritization.json filters.held_names)
     # A builder fills a slot only with a phone or an email on record (Ryan, 2026-11-29 and 2026-11-30); phones.csv sits
     # beside the call list (an older file has no email column: phone only, as before).
     on_record_ = F.contacts_on_record(os.path.join(os.path.dirname(call_list_path), "phones.csv"))

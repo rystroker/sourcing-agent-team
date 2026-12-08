@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The Verify rule: plain checks, no model (Ryan, 2026-12-08: "a logic that we can use going forward (that will not use
-Fable)"). Learned from the Expert Panel on 24 Verify leads; rules in rules/verify.json.
+Fable)"). Learned from the Expert Panel on 24 Verify leads; rules in rules/prioritization.json (intake.verify).
 
 Per lead it reads the triage row (lead-triage.json) and a facts row (loan result, HubSpot lifecycle / owner / lost deal,
 builder role, product, stage) gathered by scripts and the loan screen, and returns Approve / Clear path (fixes, owners) /
@@ -12,7 +12,8 @@ Reconsider (codes).
 import argparse, csv, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RULES = json.load(open(os.path.join(ROOT, "rules", "verify.json"), encoding="utf-8"))
+_P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))   # the one home for every rule
+RULES = {**_P["intake"]["verify"], "min_lots": _P["lot_band"]["min"]}
 yes = lambda v: str(v or "").strip().lower() in ("yes", "true", "1", "y")
 
 

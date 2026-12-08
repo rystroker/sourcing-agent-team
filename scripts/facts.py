@@ -232,16 +232,16 @@ def builder_window(groups):
 
 # ---------------------------------------------------------------- held names
 def held_names():
-    """The newest held-name list (runs/*/launch/unmapped-entities.csv, the list sent to Keenan) plus rules/held-names.json
+    """The newest held-name list (runs/*/launch/unmapped-entities.csv, the list sent to Keenan) plus rules/prioritization.json filters.held_names
     (names Ryan or a thread held by hand, each with its reason)."""
     out = {}
     hp = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "launch", "unmapped-entities.csv")))
     if hp:
         for r in rd(hp[-1]):
             out[norm(r.get("entity_on_sheet", ""))] = "bare LLC / LP or not a builder, not yet mapped (list for Keenan)"
-    p = os.path.join(ROOT, "rules", "held-names.json")
+    p = os.path.join(ROOT, "rules", "prioritization.json")   # the one home for every rule (filters.held_names)
     if os.path.exists(p):
-        for x in json.load(open(p, encoding="utf-8")).get("held", []):
+        for x in json.load(open(p, encoding="utf-8")).get("filters", {}).get("held_names", {}).get("held", []):
             out[norm(x["name"])] = x.get("why", "held")
     out.pop("", None)
     return out

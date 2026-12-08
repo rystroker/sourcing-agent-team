@@ -330,6 +330,10 @@ Five levers keep cost down:
    subagents and workflows. Reset to 1.5x the largest of five metered runs (Ryan decides). Each specialist has a
    `maxTurns` cap and a `tools:` allowlist.
 
+**Prioritizing and filtering rules live in one place only:** `rules/prioritization.json` (ranking, loan screen, lead
+intake, triage, Verify, placement, held names). Every change is a row in `rules/prioritization-log.csv`
+(`scripts/rules_log.py --add`, with Ryan's words and the score before and after); the timeline is `rules/prioritization.md`
+(generated) and the Rules timeline card on the GTM tab. `check_run.py` fails an unlogged edit or a hard-coded rule.
 Every rule or wording change is scored against `evals/` before it goes live and logged in `rules/CHANGELOG.md` with
 the score before and after. `scripts/check_alignment.py` fails when a shared file carries a retired statement
 (`reference/alignment.json`).

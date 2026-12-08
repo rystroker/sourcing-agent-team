@@ -284,6 +284,13 @@ def rough_log_section(date, S=None, today=None):
     return RL.render(rows, as_of, f"slots from {os.path.relpath(st, ROOT)}")
 
 
+def rules_timeline_section():
+    """Ryan, 2026-12-08: "there must be a log kept with the changes, as well as a timeline" (scripts/rules_log.py)."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import rules_log as RLG
+    return RLG.timeline_html()
+
+
 def journey_section(date):
     """Ryan, 2026-12-07: "Keep a log or record of the projects that have made it through these checks and progressed to
     Allocation tab and eventually Call Sheets" (data/progress-log.csv, scripts/progress_log.py)."""
@@ -440,7 +447,7 @@ def gtm_page(date):
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + intel_section(date) + rough_log_section(date) + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
+            + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """

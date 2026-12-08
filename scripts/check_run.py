@@ -494,6 +494,27 @@ def check_triage_worked(run, root):
     return bad
 
 
+RULE_HOME = {"rules": os.path.join(ROOT, "rules", "prioritization.json"), "log": os.path.join(ROOT, "rules", "prioritization-log.csv"),
+             "scan": [os.path.join(ROOT, "scripts", f) for f in ("lead_triage.py", "verify_rule.py", "load_approved.py", "facts.py")]}
+HARD_CODED = ['"salesqualifiedlead"', '"164524984"', '"Christopher Hubler"', '"488628763"', "habitat for humanity", "held-names.json", "verify.json"]
+
+
+def check_rules(run, root):
+    """Ryan, 2026-12-08: "the rules MUST live in one place only ... and there must be a log kept with the changes, as well
+    as a timeline". Fails when rules/prioritization.json changed without a row in rules/prioritization-log.csv, or a script
+    that applies the lead rules holds one of them as a literal instead of reading the rules file."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import rules_log as RL
+    bad = RL.check(RULE_HOME["log"], RULE_HOME["rules"])
+    for f in RULE_HOME["scan"]:
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            code = line.split("#", 1)[0]
+            for lit in HARD_CODED:
+                if lit in code:
+                    bad.append(f"{os.path.basename(f)}:{i} hard-codes {lit}: read it from rules/prioritization.json")
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -508,7 +529,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("health", "Data health: our refreshes ran", check_data_health),
           ("gtm", "Ryan's private app in lock step", check_gtm_lockstep),
           ("engage", "Engagement checks: no slot opens without the rep's answer", check_engage),
-          ("triage", "Triage: no lead from a builder already worked", check_triage_worked)]
+          ("triage", "Triage: no lead from a builder already worked", check_triage_worked),
+          ("rules", "Rules: one home, every change logged", check_rules)]
 
 
 def run_checks(run, root, only=None):
@@ -596,6 +618,10 @@ def self_test():
     st_ = json.load(open(os.path.join(tmp, "rough-state.json"))); st_["date"] = os.path.basename(tmp)
     st_["reps"][sorted(st_["reps"])[0]].setdefault("exited", []).append(   # an engaged builder whose slot opened unanswered
         {"builder": "Planted Builder", "reason": "engaged: moves to My Projects", "left_on": "2099-01-01", "slot": 98}); json.dump(st_, open(os.path.join(tmp, "rough-state.json"), "w"))
+    _rl = os.path.join(os.path.dirname(tmp), "rules-plant"); os.makedirs(_rl, exist_ok=True)   # plant: an unlogged rules edit
+    shutil.copy(RULE_HOME["rules"], os.path.join(_rl, "p.json")); shutil.copy(RULE_HOME["log"], os.path.join(_rl, "l.csv"))
+    open(os.path.join(_rl, "p.json"), "a").write(" ")
+    RULE_HOME.update(rules=os.path.join(_rl, "p.json"), log=os.path.join(_rl, "l.csv"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     ok = True
     for key, label, _ in CHECKS:

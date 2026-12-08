@@ -19,7 +19,7 @@ BUL = """function bul(){document.querySelectorAll("#file .row>div:last-child").f
 const _file=file;file=function(){_file();bul()};
 """
 # Ryan 2026-12-01: a bare LLC with no builder behind it is filtered out until it maps to a builder.
-# Held names: one home, scripts/facts.py (rules/held-names.json + the list sent to Keenan); used for the PICKS fallback.
+# Held names: one home, scripts/facts.py (rules/prioritization.json filters.held_names + the list sent to Keenan); used for the PICKS fallback.
 DROPPED = None
 import datetime as _dt0
 _t = _dt0.date.today()

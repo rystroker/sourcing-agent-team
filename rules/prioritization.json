@@ -1,6 +1,6 @@
 {
- "_about": "Ranking rules for the Builder Prioritization agent. Seeded 2026-11-27, revised 2026-11-27 (v.2, approved by Ryan) from .claude/agents/builder-prioritization.md (Sourcing Agent Briefs v9). Every rule the Call List applies lives here; the agent file only says how to apply them. Changes need Ryan's yes and a line in rules/CHANGELOG.md.",
- "version": "2026-12-01.2",
+ "_about": "The one home for every prioritizing and filtering rule (Ryan, 2026-12-08: \"the rules MUST live in one place only, a source of truth for the prioritization and filtering\"; \"there must be a log kept with the changes, as well as a timeline\"). Every script reads its numbers, word lists and status lists from here; scripts/check_run.py fails a script that hard-codes one. Every change needs Ryan's yes and a row in rules/prioritization-log.csv (scripts/rules_log.py); the human view and timeline are generated into rules/prioritization.md. Seeded 2026-11-27 (v.2 approved by Ryan) from Sourcing Agent Briefs v9.",
+ "version": "2026-12-08.1",
  "lot_band": {
   "min": 5,
   "max": null,
@@ -285,7 +285,12 @@
    "why": "A lot loan funds the land, not the house; a bank line is a talking point, not proof the project is funded. Removing a builder that still needs capital is the expensive mistake."
   },
   "refresh": {
-   "value": {"new_priority": "same update", "unsure_recheck_days": 1, "clear_recheck_days": 7, "shallow_is_unscreened": true},
+   "value": {
+    "new_priority": "same update",
+    "unsure_recheck_days": 1,
+    "clear_recheck_days": 7,
+    "shallow_is_unscreened": true
+   },
    "since": "2026-12-03",
    "by": "Ryan",
    "quote": "when we added the new deals from Keenan, we instructired a refresh on HubSpot, but not on Elementix. Make sure that Elementix is added to that daily refresh when Priority Projects are added.",
@@ -612,5 +617,141 @@
   "by": "Ryan",
   "source": "Medians, Charlotte area: plat to first permit 120 days (39 builder-platted projects of 10 to 70 lots); plan filed to approval 143 days (no n on record); the 90-day lead is Ryan's assumption (\"assuming 90 days prior to that is when they start having conversations with capital\"); stale after 365 days.",
   "home": "scripts/facts.py reads these; no script carries its own copy (moved here 2026-12-02, PLAN.md section 1 step 2)."
+ },
+ "intake": {
+  "_about": "Keenan's lead tabs → Radar triage → Verify → loan check → Allocation. Stages in funnel order (scripts/lead_triage.py, verify_rule.py, load_approved.py).",
+  "worked": {
+   "rule": "A filing from a builder someone already works is not a lead: it joins that builder's card (in a Rough or on a call sheet) or goes to owner cleanup. Match by HubSpot company id, then by name.",
+   "since": "2026-12-08",
+   "by": "Ryan",
+   "quote": "no because going forward this should not happen if done correctly. creating an 'already in rough' is a bandaid",
+   "hubspot_match_confidence": "High",
+   "engaged_status_words": [
+    "engaged",
+    "customer",
+    "opportunity",
+    "evangelist",
+    "recycle"
+   ],
+   "engaged_lifecycles": [
+    "salesqualifiedlead",
+    "opportunity",
+    "customer"
+   ],
+   "disqualified_lifecycle": "164524984",
+   "lost_disposition": "Lost deal",
+   "departed_owners": {
+    "Christopher Hubler": "488628763",
+    "Daniele Colbertaldo": "85613306"
+   },
+   "engagement_status_engaged": "Engaged"
+  },
+  "triage": {
+   "rule": "Suggest Hold for Keenan's held tab, grade hold, or a blocking check; Approve for grade good with no check other than a missing contact; else Verify.",
+   "approve_grade": "good",
+   "hold_grade": "hold",
+   "non_blocking_checks": [
+    "lot count not on record",
+    "no contact on record"
+   ],
+   "approve_ignores": [
+    "no contact on record"
+   ],
+   "approve_ignores_since": "2026-12-07",
+   "approve_ignores_quote": "A (a missing phone or email alone does not hold a good lead back)",
+   "past_windows": [
+    "Past",
+    "Unmapped"
+   ],
+   "not_a_builder_patterns": [
+    "nonprofit",
+    "habitat for humanity",
+    "land partners",
+    "land bank",
+    "master.plan(ned)? developer"
+   ],
+   "not_a_builder_note": "regular expressions, case-insensitive, matched against the builder name and Keenan's target_fit"
+  },
+  "verify": {
+   "status": "draft: not live until Ryan approves (scored on the 10 held-back test leads first)",
+   "source": "Ryan, 2026-12-08: \"use 82 examples to determine a logic that we can use going forward (that will not use Fable)\". Learned from the Expert Panel on 24 Verify leads (runs/2026-12-08/verify-panel-learn-*.csv).",
+   "reconsider": [
+    {
+     "code": "LOAN_IN_PLACE",
+     "if": "loan_result == LOAN IN PLACE",
+     "why": "open construction loans cover 75%+ of the lots"
+    },
+    {
+     "code": "NOT_A_BUILDER",
+     "if": "builder_role == developer",
+     "why": "land developer, not a homebuilder"
+    },
+    {
+     "code": "UNDER_5_LOTS",
+     "if": "lots known and < min_lots",
+     "why": "outside the buy box"
+    }
+   ],
+   "clear_path": [
+    {
+     "code": "BUILDER_UNCONFIRMED",
+     "if": "builder_role in (land_entity, unknown)",
+     "fix": "Name the builder on this filing",
+     "owner": "Keenan"
+    },
+    {
+     "code": "LOAN_UNCLEAR",
+     "if": "loan_result == UNCLEAR",
+     "fix": "Read the loan record: is it on this project's lots, and what kind",
+     "owner": "Claude"
+    },
+    {
+     "code": "LOTS_UNKNOWN",
+     "if": "no lot count on the sheet or found",
+     "fix": "Read the lot count from the plat or agenda",
+     "owner": "Claude"
+    },
+    {
+     "code": "PRODUCT_OR_STAGE",
+     "if": "product == townhome or stage is not a plan or plat",
+     "fix": "Confirm for-sale homes and a plan or plat stage",
+     "owner": "Keenan"
+    },
+    {
+     "code": "NO_CONTACT",
+     "if": "no phone or email on Keenan's tab or in HubSpot",
+     "fix": "Elementix contact lookup (10 a day)",
+     "owner": "Claude"
+    }
+   ],
+   "flags_only": [
+    "NO_ADDRESS (passes, loan check skipped until Keenan adds lat/long)",
+    "NO_DATA (Wake County: no mortgage records)",
+    "owned by an active rep (route to that rep)"
+   ],
+   "pass_threshold_test": 8,
+   "upstream": "Builders already worked (Rough, call sheet, HubSpot Engaged / Lost deal / departed owner / deal / Disqualified) are attached to their record by scripts/lead_triage.py and never reach this rule (Ryan, 2026-12-08).",
+   "version": "2026-12-08.2-draft",
+   "min_lots_from": "lot_band.min"
+  },
+  "placement": {
+   "rule": "An approved lead whose loan check clears goes to Allocation with its status; lots blank or under lot_band.min stays on the Radar; no phone or email (Keenan's tab or HubSpot) after the Elementix lookup goes to Needs contact.",
+   "since": "2026-12-08",
+   "by": "Ryan",
+   "quote": "But If there Is no contact Identified, It should go back to the Signal Radar holding tank",
+   "contact_lookups_per_day": 10
+  }
+ },
+ "filters": {
+  "held_names": {
+   "_about": "Names held by hand: never fill a Rough slot and get no call sheet until mapped to a builder. scripts/facts.py reads this file together with the newest runs/*/launch/unmapped-entities.csv (the list sent to Keenan).",
+   "held": [
+    {
+     "name": "Rock Service Station, LLC",
+     "why": "bare LLC, no builder found behind it (Ryan, 2026-12-01)",
+     "since": "2026-12-01"
+    }
+   ]
+  }
  }
 }

@@ -16,7 +16,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import facts as F  # noqa: E402
 
-MIN_LOTS = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["lot_band"]["min"]
+P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))   # the one home for every rule
+MIN_LOTS = P["lot_band"]["min"]
+TRI, WK = P["intake"]["triage"], P["intake"]["worked"]
 HEADER = ["county", "jurisdiction", "project", "builder", "builder_confidence", "builder_basis", "stage", "signal_date",
           "signal_date_basis", "first_filed", "builder_land_date", "lots", "new_to_our_list", "target_fit", "contact_1_name",
           "contact_1_title", "contact_1_phones", "contact_1_emails", "contact_2_name", "contact_2_title", "contact_2_phones",
@@ -37,7 +39,7 @@ WINDOW = {
     "plat recorded: before window": ("Finished lots", 5, "Plat recorded, window not open yet"),
     "plat recorded: after window": ("Past", 8, "Plat recorded, past the window"),
 }
-NOT_A_BUILDER = re.compile(r"nonprofit|habitat for humanity|land partners|land bank|master.plan(ned)? developer", re.I)
+NOT_A_BUILDER = re.compile("|".join(TRI["not_a_builder_patterns"]), re.I)
 
 
 def load(snap, kind):
@@ -98,9 +100,9 @@ def hubspot_id(v):
     return m.group(1) if m else ""
 
 
-ENGAGED_STATUS = re.compile(r"engaged|customer|opportunity|evangelist|recycle", re.I)
-DEPARTED = ("Christopher Hubler", "Daniele Colbertaldo")
-DEPARTED_IDS = ("488628763", "85613306")
+ENGAGED_STATUS = re.compile("|".join(WK["engaged_status_words"]), re.I)
+DEPARTED = tuple(WK["departed_owners"])
+DEPARTED_IDS = tuple(WK["departed_owners"].values())
 
 
 def worked_index(date):
@@ -130,7 +132,7 @@ def worked_index(date):
     if os.path.exists(hm):
         d = json.load(open(hm, encoding="utf-8"))
         for x in (d["rows"] if isinstance(d, dict) else d):
-            if x.get("match_confidence") != "High":
+            if x.get("match_confidence") != WK["hubspot_match_confidence"]:
                 continue
             if (x.get("hubspot_owner") or "") in DEPARTED:
                 put(x.get("hubspot_record_id"), x.get("builder"), "owner cleanup", f"HubSpot owner {x['hubspot_owner']} has left")
@@ -144,13 +146,13 @@ def worked_index(date):
             lc, why = x.get("lifecyclestage", ""), ""
             if x.get("owner_id") in DEPARTED_IDS:
                 why = "HubSpot owner has left"
-            elif x.get("lead_disposition") == "Lost deal":
+            elif x.get("lead_disposition") == WK["lost_disposition"]:
                 why = "HubSpot Lost deal"
-            elif (x.get("engagement_status") or "") == "Engaged" or lc in ("salesqualifiedlead", "opportunity", "customer"):
+            elif (x.get("engagement_status") or "") == WK["engagement_status_engaged"] or lc in WK["engaged_lifecycles"]:
                 why = "HubSpot Engaged"
             elif x.get("deals"):
                 why = "has a Builder Deal Pipeline record"
-            elif lc == "164524984":
+            elif lc == WK["disqualified_lifecycle"]:
                 why = "HubSpot Disqualified"
             if why:
                 by_id[str(cid)] = ("owner cleanup", why)
@@ -185,7 +187,7 @@ def triage_row(l, tab, today, held, rough):
         checks.append("lot count not on record")
     elif lots < MIN_LOTS:
         checks.append(f"{lots} lots, under {MIN_LOTS}")
-    if kind in ("Past", "Unmapped"):
+    if kind in TRI["past_windows"]:
         checks.append(words)
     if NOT_A_BUILDER.search(b + " " + (l.get("target_fit") or "")):
         checks.append("may not be a home builder")
@@ -194,12 +196,12 @@ def triage_row(l, tab, today, held, rough):
     if not (phone or email) and not hs:
         checks.append("no contact on record")
     grade = (l.get("lead_grade") or "").strip()
-    blocking = [c for c in checks if c not in ("lot count not on record", "no contact on record")]
-    if tab == "held" or grade == "hold":
+    blocking = [c for c in checks if c not in TRI["non_blocking_checks"]]
+    if tab == "held" or grade == TRI["hold_grade"]:
         sug = "Hold"
     elif blocking:
         sug = "Hold"
-    elif grade == "good" and not [c for c in checks if c != "no contact on record"]:
+    elif grade == TRI["approve_grade"] and not [c for c in checks if c not in TRI["approve_ignores"]]:
         sug = "Approve"   # Ryan, 2026-12-07 ("A"): a missing phone or email alone does not hold a good lead back
     else:
         sug = "Verify"
