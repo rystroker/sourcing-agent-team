@@ -244,8 +244,8 @@ if _states:
     _st = json.load(open(_states[-1], encoding="utf-8"))
     STATE_SRC = os.path.relpath(_states[-1], ROOT)
     for _k, _rep in REPS.items():
-        _slots = [sl for sl in (_st.get("reps", {}).get(_k, {}).get("slots") or []) if sl.get("builder") and sl.get("status") == "filled"]
-        HANDS[_rep] = [(sl.get("slot"), sl["builder"], sl.get("arm") or "", sl.get("project") or "") for sl in sorted(_slots, key=lambda x: x.get("slot") or 0)]
+        _slots = [sl for sl in (_st.get("reps", {}).get(_k, {}).get("slots") or []) if sl.get("builder") and sl.get("status") in ("filled", "locked")]
+        HANDS[_rep] = [(sl.get("slot"), sl["builder"], "lock" if sl.get("status") == "locked" else (sl.get("arm") or ""), sl.get("project") or "") for sl in sorted(_slots, key=lambda x: x.get("slot") or 0)]
 if not HANDS:
     HANDS = {rep: [(pos, n, "loop" if pos % 2 else "control", "") for pos, n in enumerate(names, 1) if not WR.F.is_held(n)] for rep, names in PICKS.items()}
     STATE_SRC = "PICKS (Ryan's 2026-11-30 email)"
@@ -356,7 +356,7 @@ _lp = os.path.join(_RUN_DIR, "rough-lifecycle.csv")   # HubSpot lifecycle of the
 LIFE = {row["company_id"]: row["lifecyclestage"] for row in csv.DictReader(open(_lp, encoding="utf-8"))} if os.path.exists(_lp) else {}
 _MR_ID, _MR_NAME, _MR_KEY = RK.master(_RUN_DIR)
 SLOTS = {(k, sl["builder"]): sl for k in REPS for sl in ((_st.get("reps", {}).get(k, {}) or {}).get("slots") or [])
-         if sl.get("status") == "filled" and sl.get("builder")} if _states else {}
+         if sl.get("status") in ("filled", "locked") and sl.get("builder")} if _states else {}
 MINE = RK.my_projects(_RUN_DIR, RUN_DATE) or {}
 EXTRA = {k: {"rough": RK.summary(_st, k, RUN_DATE) if _states else {"cap": 15, "engaged": []}, "mine": MINE.get(k, []),
              "mine_pulled": bool(MINE),
@@ -412,6 +412,8 @@ for rep, hand in HANDS.items():
             if c.get(k):
                 c[k] = dict(c[k], gist=you(c[k].get("gist")), who=re.sub(rf"\b{first}\b", "you", re.sub(rf"\b({'|'.join([re.escape(rep)] + ALIAS.get(first, []))})\b", first, c[k].get("who", "") or "")))
         c["arm"] = arm
+        if arm == "lock":   # engaged, waiting on the rep's engagement check (Ryan, 2026-12-08: "B")
+            c["lock"] = True
         c["addr"], c["map"] = place_of(n, c["project"], c.get("market", ""))
         hsid = (r.get("hs") or "").rstrip("/").split("/")[-1]
         if hsid in HSNAME:

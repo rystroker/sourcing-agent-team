@@ -69,7 +69,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 /* Ryan, 2026-12-06: "split the Rough and My Projects so they both can have 50% of the left side of the page": two equal cards,
    each scrolling inside itself, the column pinned like Allocation's detail */
 @media (min-width:761px){.lcol{position:sticky;top:8px;height:calc(100vh - 96px)}.lcol>#list{display:flex;flex-direction:column;gap:12px;flex:1 1 auto;min-height:0}
-.lcol .cs-card{flex:1 1 0;min-height:0;overflow-y:auto;margin:0}.lcol .cs-card.eck{flex:0 0 auto;max-height:none;overflow:visible}}
+.lcol .cs-card{flex:1 1 0;min-height:0;overflow-y:auto;margin:0}}
 .cs-head,.cs-row{display:grid;grid-template-columns:24px minmax(110px,1fr) 30px 96px 30px 74px 124px;gap:6px;gap:8px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .cs-head{position:sticky;top:0;z-index:2;background:var(--panel);border-bottom:1px solid var(--line);font:600 12px var(--k-f-body);color:var(--muted);padding:6px 10px}
 .cs-head .r,.cs-row .lt,.cs-row .mo{text-align:right}.cs-head .c,.cs-row .mo{text-align:center}
@@ -93,11 +93,15 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
-.eck .cs-sub.eck-h{background:#B54708}.eck-i{padding:10px 12px;border-bottom:1px solid var(--line)}.eck-t{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.eck-t b{font:600 14px var(--k-f-body)}
-.eck-n{margin:4px 0 8px;font:400 12.5px var(--k-f-body);color:var(--k-text-2,#475467)}.eck-q{display:flex;flex-direction:column;gap:4px;margin:0 0 8px}.eck-l{font:600 12.5px var(--k-f-body)}
-.eck-o{display:flex;flex-wrap:wrap;gap:6px}.eckb{border:1.5px solid var(--line);background:var(--k-surface,#FFF);color:var(--k-text);border-radius:6px;padding:5px 9px;font:500 12.5px var(--k-f-body);cursor:pointer}
-.eckb[aria-pressed="true"]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.eck-f{display:flex;gap:10px;align-items:center}
-.cs-row.lockrow{opacity:.6;cursor:default;background:var(--k-surface-2)}.lockrow .lk{grid-column:span 4;font:400 12px var(--k-f-body)}
+.eckbar{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px;height:auto!important;min-height:38px;padding-top:6px!important;padding-bottom:6px!important}.eck-qq{font:600 13px var(--k-f-body);color:#FFFFFF;margin:0 4px 0 6px}
+.eckb{border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#FFFFFF;border-radius:999px;padding:3px 10px;font:500 12.5px var(--k-f-body);cursor:pointer}
+.eckb:hover{background:rgba(255,255,255,.15)}.eckb[aria-pressed="true"]{background:#FFFFFF;color:#0073E6}.eckb.eck-a{background:rgba(255,255,255,.2);border-color:transparent}
+.eck-coin{position:fixed;z-index:9999;width:40px;height:40px;pointer-events:none}.eck-coin b{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C2 0 18%,#FFD43B 19% 55%,#E0A800 56% 100%);box-shadow:0 0 0 2px #B07D00,0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:eckspin .3s linear infinite}
+.eck-coin i{font:800 15px/1 var(--k-f-num);font-style:normal;color:#7A5200}@keyframes eckspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.25)}}
+.eck-plus{position:fixed;z-index:9999;font:700 12px var(--k-f-body);color:#05603A;background:#E7F6EC;border-radius:10px;padding:2px 8px;pointer-events:none;animation:eckup 1.4s ease-out forwards}
+@keyframes eckup{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+.rsum .rs-d.pop{animation:eckpop .6s ease-out}@keyframes eckpop{0%{transform:scale(1.9);box-shadow:0 0 0 4px #FFD43B}100%{transform:scale(1);box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.eck-coin b,.eck-plus,.rsum .rs-d.pop{animation:none}}
 .cs-sub span{font:600 13px var(--k-f-num);color:#FFFFFF;opacity:.85}.cs-sub small{font:400 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;margin-left:4px}
 .cs-card .cs-head{top:35px}.cs-none{margin:0;padding:12px;color:var(--k-text-2)}
 .cs-card>:last-child{border-bottom:0;border-radius:0 0 8px 8px}
@@ -196,48 +200,55 @@ if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.tou
 return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
 /* Ryan, 2026-12-06: "there are three sections "The Rough" "My Projects" and "Project Details". Each should have It's own card
    ... a royal blue sub-header that stays at the top": the list is two cards, each with a pinned royal blue header */
-function list(){const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`;
+function list(){if(!ECKSEL[rep]){const i0=D.findIndex(needsCheck);if(i0>=0)cur=i0;ECKSEL[rep]=1}const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`;
 const QN={now:"Action now",next:"Coming up"};const Q=r=>grp(r)==="later"?"next":"now";
 const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"?Kit.bizLate(L.next_due):0;
-const due=r.my?((r.myp||{}).stage||"Engaged"):engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
+const due=r.my?((r.myp||{}).stage||"Engaged"):needsCheck(r)?"engaged · answer":r.lock?"engaged · done":engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
 return `<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span><span class="sg sg${r.stage_rank||0}">${e(r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span></span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${lv>0?" late":""}">${e(due)}</span>${lastAct(r)}</button>`};
-const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=eckCard()+`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${head}`;
+const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${head}`;
 R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
-if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=lockRows()+`</section>`;
+if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
 const mp=S.reps[rep].mine_pulled;h+=`<section class="cs-card" aria-label="My Engaged Builders"><div class="cs-sub">My Engaged Builders <span>${M.length}</span><small>engaged builders with a live project</small></div>`+(M.length?head+M.map(([r,i])=>row(r,i)).join(""):`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
 document.getElementById("list").innerHTML=h}
 
 /* Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement ... the rep can validate
-   data from our intelligence". HubSpot sets Engaged on its own; the slot stays locked until the rep answers. Two questions,
-   one tap each, "Did not ask yet" first; Q2b only after a loan answer ("What if they need an A,D&C loan?"). Answers go to
-   the shared db collection engage_checks (storage "A", Ryan's yes, until Keenan's capture ships). */
+   data from our intelligence"; 2026-12-08 "B" (UX Lead): the questions sit in the blue Project Status bar and the footer's
+   Save, nothing new on the page. "Whatever is done, the rep has to finish it in order for a new slot to open up": Save
+   stays off until every question has an answer. On save a coin flies to the slot meter and a dot opens. Answers go to the
+   shared db collection engage_checks (storage "A", until Keenan's capture ships). */
 const EQ=[["q1","Is this project right?",["Did not ask yet","Yes, as shown","Theirs, details off","Not theirs / no project"]],
 ["q2","How will they fund it?",["Did not ask yet","Needs a loan","Has a loan","Self-funded"]],
 ["q2b","What kind of loan?",["Construction (finished lots)","A,D&C (land + build)","Land development only","Bank line"]]];
 const LOANQ=new Set(["Needs a loan","Has a loan"]);
-let ECK={},EDB=null,EUID="",EDR={},ESAVED={};
-const eckey=x=>String(x.company_id||x.builder||"");
-const edid=k=>String(k).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x";
-function checksDue(){const L=(S.reps[rep].checks||[]).map(x=>Object.assign({},x));
-D.forEach(r=>{if(!r.my&&engagedNow(r)&&!L.some(x=>eckey(x)===String(r.hsid||r.builder)))L.push({builder:r.builder,company_id:r.hsid||"",project:r.project,lots:r.lots,stage:r.stage_name||String(r.stage_short||"").split(" · ")[0],live:true})});
-return L}
-function eckCard(){const L=checksDue().filter(x=>!ECK[eckey(x)]);if(!L.length)return "";
-return `<section class="cs-card eck" aria-label="Quick check"><div class="cs-sub eck-h">Quick check <span>${L.length}</span><small>answer to open the slot</small></div>`+L.map(x=>{const k=eckey(x),d=EDR[k]||{};
-const need=d.q1&&d.q2&&(!LOANQ.has(d.q2)||d.q2b);
-const q=([id,lab,opts])=>id==="q2b"&&!LOANQ.has(d.q2)?"":`<div class="eck-q"><span class="eck-l">${e(lab)}</span><span class="eck-o">${opts.map(o=>`<button type="button" class="eckb" data-k="${e(k)}" data-q="${id}" data-v="${e(o)}" aria-pressed="${d[id]===o}">${e(o)}</button>`).join("")}</span></div>`;
-return `<div class="eck-i"><div class="eck-t"><b>${e(x.builder)}</b><span class="hint">${e(x.project||"project not on record")}${x.lots?` · ${e(x.lots)} lots`:""}${x.stage?` · ${e(x.stage)}`:""}</span></div>
-<p class="eck-n">Answer to open this slot. ${e(x.builder)} is now in My Engaged Builders.</p>${EQ.map(q).join("")}
-<div class="eck-f"><button type="button" class="k-btn k-sm eck-save" data-k="${e(k)}" ${need?"":"disabled"}>Save answers</button><span class="hint" id="eckm-${edid(k)}">${EDB?"":"Saves only on the shared link."}</span></div></div>`}).join("")+`</section>`}
-function lockRows(){return (S.reps[rep].checks||[]).map(x=>`<div class="cs-row lockrow" aria-disabled="true"><span class="n">${e(x.slot||"")}</span><b>${ECK[eckey(x)]?"Slot opens tomorrow morning":"Slot opens after your answer"}</b><span class="lk">${e(x.builder)} engaged</span></div>`).join("")}
-async function eckSave(k){const x=checksDue().find(y=>eckey(y)===k),d=EDR[k]||{};if(!x)return;
-const doc={builder:x.builder,company_id:x.company_id||"",project:x.project||"",rep:rep,q1:d.q1,q2:d.q2,q2b:LOANQ.has(d.q2)?d.q2b:"",by:EUID,at:new Date().toISOString()};
-const m=document.getElementById("eckm-"+edid(k));if(!EDB){if(m)m.textContent="Not saved: open the shared Builder Coverage link.";return}
-try{await EDB.collection("engage_checks").doc(edid(k)).set(doc);ECK[k]=doc;draw()}catch(err){if(m)m.textContent="Not saved ("+((err&&err.code)||"error")+"). Try again."}}
-document.getElementById("list").addEventListener("click",ev=>{const b=ev.target.closest(".eckb");if(b){ev.stopPropagation();const k=b.dataset.k,q=b.dataset.q;EDR[k]=EDR[k]||{};EDR[k][q]=b.dataset.v;if(q==="q2"&&!LOANQ.has(b.dataset.v))delete EDR[k].q2b;list();return}
-const sv=ev.target.closest(".eck-save");if(sv){ev.stopPropagation();eckSave(sv.dataset.k);return}
-if(ev.target.closest(".eck,.lockrow"))ev.stopPropagation()},true);
+let ECK={},EDB=null,EUID="",EDR={},ECKSEL={},ECKPOP={},EAT={};
+const eckey=r=>String(r.hsid||r.company_id||r.builder||"");
+const needsCheck=r=>!!r&&!ECK[eckey(r)]&&(r.lock||(!r.my&&engagedNow(r)));
+const eqs=d=>EQ.filter(([id])=>id!=="q2b"||LOANQ.has(d.q2));
+const edone=d=>eqs(d).every(([id])=>d[id]);
+function eckBar(r){const k=eckey(r),d=EDR[k]=EDR[k]||{},Q=eqs(d);let at=EAT[k];if(at==null||at>=Q.length)at=Q.findIndex(([id])=>!d[id]);
+const done=Q.map(([id,lab],i)=>d[id]&&i!==at?`<button type="button" class="eckb eck-a" data-k="${e(k)}" data-go="${i}" title="Change: ${e(lab)}">✓ ${e(d[id])}</button>`:"").join("");
+const cur_=at>=0?Q[at]:null;
+const ask=cur_?`<span class="eck-qq">${e(cur_[1])}</span>`+cur_[2].map(o=>`<button type="button" class="eckb" data-k="${e(k)}" data-q="${cur_[0]}" data-v="${e(o)}" aria-pressed="${d[cur_[0]]===o}">${e(o)}</button>`).join(""):`<span class="eck-qq">All answered · press Save to open your slot</span>`;
+return `<section class="loopbar eckbar" aria-label="Quick check"><span class="lb-l">Quick check</span><span class="lb-k">${at>=0?`Question ${at+1} of ${Q.length}`:"Done"}</span>${done}${ask}</section>`}
+function eckDecorate(){const r=D[cur],m=document.getElementById("mark");if(!m||!needsCheck(r))return;const k=eckey(r),ok=edone(EDR[k]||{});
+m.outerHTML=`<button class="k-btn k-sm k-primary" id="ecksave" ${ok?"":"disabled"} title="${ok?"Save and open a slot":"Answer every question to open a slot"}">Save answers</button>`;
+const n=document.getElementById("next");if(n)n.classList.remove("k-primary");
+document.getElementById("ecksave").onclick=ev=>eckSave(r,ev.currentTarget)}
+function coin(from){try{const meter=document.querySelector("#sum .rs-dots");if(!from||!meter)return;const a=from.getBoundingClientRect(),dots=meter.querySelectorAll(".rs-d.in"),tg=(dots[dots.length-1]||meter).getBoundingClientRect();
+const c=document.createElement("div");c.className="eck-coin";c.setAttribute("aria-hidden","true");c.innerHTML="<b><i>+1</i></b>";(document.querySelector(".ws")||document.body).appendChild(c);
+const x0=a.left+a.width/2-20,y0=a.top-20,x1=tg.left+tg.width/2-20,y1=tg.top+tg.height/2-20;c.style.left=x0+"px";c.style.top=y0+"px";
+const an=c.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${(x1-x0)*0.35}px,${Math.min(-90,(y1-y0)*0.5-90)}px) scale(1.25)`,offset:.35},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.4)`}],{duration:1300,easing:"cubic-bezier(.3,.7,.4,1)"});
+an.onfinish=()=>{c.remove();const t=document.createElement("div");t.className="eck-plus";t.textContent="+1 slot open";t.style.left=(x1+34)+"px";t.style.top=(y1+30)+"px";(document.querySelector(".ws")||document.body).appendChild(t);setTimeout(()=>t.remove(),1400)};return an}catch(_){}}
+async function eckSave(r,btn){const k=eckey(r),d=EDR[k]||{};if(!edone(d))return;
+const doc={builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",rep:rep,q1:d.q1,q2:d.q2,q2b:LOANQ.has(d.q2)?d.q2b:"",by:EUID,at:new Date().toISOString()};
+if(!EDB){btn.textContent="Not saved: open the shared link";btn.disabled=true;return}
+try{await EDB.collection("engage_checks").doc(String(k).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x").set(doc)}catch(err){btn.textContent="Not saved, try again";return}
+const an=coin(btn);const fin=()=>{ECK[k]=doc;ECKPOP[rep]=1;draw();setTimeout(()=>{ECKPOP[rep]=0;summary()},1200)};if(an)an.finished.then(fin,fin);else fin()}
+document.addEventListener("click",ev=>{const b=ev.target.closest(".eckbar .eckb");if(!b)return;ev.stopPropagation();const k=b.dataset.k,d=EDR[k]=EDR[k]||{};
+if(b.dataset.go!=null){EAT[k]=+b.dataset.go;draw();return}
+d[b.dataset.q]=b.dataset.v;if(b.dataset.q==="q2"&&!LOANQ.has(b.dataset.v))delete d.q2b;EAT[k]=null;draw()},true);
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):""}catch(_){}
-db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(x&&(x.q1||x.q2))n[String(x.company_id||x.builder||"")]=x});ECK=n;list()},()=>{})}catch(_){}})();
+db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(x&&(x.q1||x.q2))n[String(x.company_id||x.builder||"")]=x});ECK=Object.assign(n,ECK);draw()},()=>{})}catch(_){}})();
 
 /* Ryan, 2026-12-06: "Add a Last Action column showing the last effort to the Rough group and last comms with the engaged
    My projects": Rough = our last attempt (call or email); My Projects = the latest contact either way (attempt or connection) */
@@ -247,15 +258,15 @@ const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in pare
 return t?`<span class="la" title="${e(dd)} day${dd===1?"":"s"} ago">${e(String(k||"").toLowerCase())} ${e(dshort(t))} (${e(dd)}d)</span>`:`<span class="la none">none logged</span>`}
 function myBar(r){const m=r.myp||{},lc=m.last_connection;
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Engaged Builder</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):Kit.chip("No submission yet","warn")}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
-function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":n.cls==="late"?"bad":L.group==="overdue"||L.group==="today"?"warn":"neutral";
+function loopBar(r,extra){if(needsCheck(r))return eckBar(r);if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":n.cls==="late"?"bad":L.group==="overdue"||L.group==="today"?"warn":"neutral";
 const t=String(n.t||"").replace(/^Step (\d+) of (\d+): /,"Step $1 of $2 · ").replace(/ (\d+) business days? late$/,(m,d)=>` ${d} workday${d==="1"?"":"s"} late`);
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">The Rough</span>${t?Kit.chip(t,tone):""}${extra||""}</section>`}
-function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>!r.my);
+function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>!r.my&&!((r.lock||engagedNow(r))&&ECK[eckey(r)]));
 const cnt=G=>DR.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 DR.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
 const cap=X.cap||15,open=Math.max(0,cap-DR.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
 const late=DR.filter(r=>(r.loop||{}).arm==="loop"&&Kit.lateDue((r.loop||{}).next_due)).length;
-const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<late?" late":k<DR.length?" in":""}"></i>`).join("");
+const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<late?" late":k<DR.length?" in":""}${k===DR.length&&ECKPOP[rep]?" pop":""}"></i>`).join("");
 el.className="rsum meter";el.innerHTML=`<div class="rs"><div class="rs-row" role="img" aria-label="${e(R.first)}: ${DR.length} of ${cap} in the Rough, ${open} open">${Kit.rep(R.first)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open · <a href="#g-now" class="chipg" data-g="now"><b class="lt-y">${late}</b> late</a> · <a href="#g-now" class="chipg" data-g="now"><b>${cnt("today")}</b> due today</a> · <b>${eng.length}</b> engaged this week</span></div>
 <div class="rs-row"><span></span><span class="rs-span">Attempts <b>${calls+emails}</b> (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"}) · last ${last?dshort(last)+(dd===0?" (today)":` (${dd} day${dd===1?"":"s"} ago)`):"none yet"}</span></div></div>
 `;
@@ -308,7 +319,7 @@ def _swaps(logo_uri):
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),
         ('<div class="ws"><nav class="list" id="list" aria-label="Builders"></nav>',
          '<div class="ws"><div class="lcol"><nav class="list" id="list" aria-label="Builders"></nav></div>'),
-        ("function draw(){list();file();bul();", NEWJS + "function draw(){list();summary();mine();file();bul();"),
+        ("function draw(){list();file();bul();", NEWJS + "function draw(){list();summary();mine();file();bul();eckDecorate();"),
     ]
 
 
