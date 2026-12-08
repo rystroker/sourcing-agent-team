@@ -19,6 +19,16 @@ specialists, run your scripts first (`scripts/strategist_status.py`,
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
+**Contact lookups for approved Radar leads (Ryan, 2026-12-08: "yes" to automatic Elementix lookups, up to 10 a day; "if
+there is no contact identified, it should go back to the Signal Radar holding tank").** Before `load_approved.py`: for each
+approved lead whose loan check is done and that has no phone or email on Keenan's tab or in HubSpot (board pull), find the
+builder's entity in Elementix (`search`, entityFilter entity), take the current SOS officer who signs most
+(`get_entity_associated_people`), `submit_contact_enrichment` (capped at 10 a US Eastern day by `scripts/tool_guard.py`,
+logged to `data/elementix-unlocks.csv`), then `get_contact_info`. Write the found contacts to
+`runs/<today>/lead-contacts-elementix.csv` (id = lead id; source; confidence "likely (one source, Elementix)", or
+"unverified" when the entity's town doesn't match the project). `load_approved.py` sends a lead with no contact anywhere
+to the Signal Radar "Needs contact" group instead of Allocation. Over the cap: the rest wait for tomorrow.
+
 **Engagement checks (Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement";
 storage "A").** Before `rough.py`: read the shared app's db collection `engage_checks` (ArtifactData `list`, url
 https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz) to `runs/<today>/launch/engage-checks.json` (`{"docs": [...]}`; an empty

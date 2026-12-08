@@ -94,6 +94,10 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .lt-tx{display:grid;line-height:1.15;min-width:0}.lt-tx b{font:600 12px var(--k-f-body);color:var(--k-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lt-tx b em{font:600 10px var(--k-f-body);font-style:normal;color:#93370D;background:#FEF0C7;border-radius:4px;padding:0 4px;margin-left:2px}
 .lt-tx small{font:600 10.5px var(--k-f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--k-text-2,#475467);white-space:nowrap}
+.ltl-wrap{display:grid;gap:6px}.ltl-key{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 11.5px var(--k-f-body);color:var(--k-text-2,#475467)}
+.ltl-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.ltl-key i{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2}
+.ltl-key i.k-g{background:#12B76A;border-color:#12B76A}.ltl-key i.k-r{background:#D92D20;border-color:#D92D20}.ltl-key i.k-y{background:#F0B429;border-color:#C98A00}
+
 .mh-rc{display:grid;justify-items:end;gap:3px}.mh-rc .fresh{font-size:11px!important;margin:0!important}
 .rsum .rs-row{display:flex;align-items:center}
 
@@ -338,7 +342,9 @@ el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-labe
   tl.innerHTML=ST.map(x=>`<li class="lt-${x[2]}${x[0]==="1"?" lt-2":""}"${x[4]?` title="${e(x[4])}"`:""}><i>${x[1]}</i><span class="lt-tx"><b>${e(x[3])}</b><small>Day ${x[0]}${x[4]?" · Ryan sends":""}</small></span></li>`).join("");
   [...ml.children].forEach(c=>{if(c.id!=="sw")c.hidden=true});const sw=document.getElementById("sw"),fr=document.querySelector(".fresh");
   const rc=document.createElement("div");rc.className="mh-rc";if(sw)rc.appendChild(sw);if(fr)rc.appendChild(fr);
-  ml.appendChild(tl);hr.appendChild(rc)}
+  const key=document.createElement("div");key.className="ltl-key";key.setAttribute("aria-label","Circle key");
+  key.innerHTML='<span><i class="k-g"></i>Done on pace</span><span><i class="k-r"></i>Missed or done late</span><span><i class="k-y"></i>Day 1: email sent, no call logged</span><span><i></i>Not yet · all six empty = not started</span>';
+  const wrap=document.createElement("div");wrap.className="ltl-wrap";wrap.appendChild(tl);wrap.appendChild(key);ml.appendChild(wrap);hr.appendChild(rc)}
  if(hr&&(el.parentNode!==hr||hr.lastElementChild!==el))hr.appendChild(el)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}
 function callNow(r){const okp=x=>/\d{3}\D*\d{4}/.test(String(x.phone||""));const k=(r.contacts||[]).find(okp)||(r.contacts||[])[0];if(!k)return '<span class="callnow">No contact on record</span>';

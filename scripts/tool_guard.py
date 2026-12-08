@@ -16,7 +16,7 @@ never stop the morning run.
     python3 -I scripts/tool_guard.py --check    # settings.json deny list and hook vs guardrails.json
     python3 -I scripts/tool_guard.py --test     # self-test on sample calls (no tools are called)
 """
-import json, re, os, sys, tempfile
+import datetime, json, re, os, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -82,6 +82,29 @@ def decide(event, env, g):
                               f"Tool: {name}. Put any other change on Ron's list.")
         elif tool and tool == spec.get("tool"):
             pass
+    for system, spec in (g.get("capped") or {}).items():
+        if tool and tool == spec.get("tool") and server in [x[5:-2] for x in g.get("known_prefixes", {}).get(system, [])] + [system]:
+            # Ryan, 2026-12-08: up to per_day calls a US Eastern day; every allowed call is written to the ledger
+            led = os.path.join(ROOT, spec.get("ledger", "data/capped-calls.csv"))
+            try:
+                from zoneinfo import ZoneInfo
+                day = datetime.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+            except Exception:
+                day = datetime.date.today().isoformat()
+            used = 0
+            if os.path.exists(led):
+                used = sum(1 for ln in open(led, encoding="utf-8") if ln.startswith(day + ","))
+            if used >= int(spec.get("per_day", 0)):
+                return True, (f"Daily cap reached ({system}): {used} of {spec.get('per_day')} {tool} calls today "
+                              f"({spec.get('ledger')}). {spec.get('rule', '')} Leave the rest for tomorrow's run; "
+                              f"leads still without a contact go to the Signal Radar 'Needs contact' group.")
+            if not env.get("TOOL_GUARD_DRY"):
+                os.makedirs(os.path.dirname(led), exist_ok=True)
+                new = not os.path.exists(led)
+                with open(led, "a", encoding="utf-8") as f:
+                    if new:
+                        f.write("date,time_utc,tool,input\n")
+                    f.write(f"{day},{datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')}Z,{tool},\"{json.dumps(event.get('tool_input') or {})[:300].replace(chr(34), chr(39))}\"\n")
     c = g.get("token_ceiling") or {}
     if c.get("mode") == "enforce" and name in c.get("blocks", []):
         transcript = event.get("transcript_path") or ""
@@ -155,6 +178,7 @@ def test():
         ("mcp__Google_Drive__share_file", attended, True),
         ("mcp__Google_Drive__create_file", attended, False),
         ("mcp__Elementrix__get_entity_mortgages", attended, False),
+        ("mcp__Elementrix__unlock_document", attended, True),
         ("Agent", attended, False),
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"confirmationStatus": "CONFIRMED", "createRequest": {"objects": [{"objectType": "companies", "properties": {"name": "X", "hubspot_owner_id": "1"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "contacts", "properties": {"firstname": "A"}, "associations": [{"targetObjectId": 5, "targetObjectType": "COMPANY"}]}]}}),
@@ -196,7 +220,13 @@ def test():
             got, _ = decide({"tool_name": name, "transcript_path": tr}, env, g)
             if got != want:
                 fails.append(f"ceiling {name} {os.path.basename(tr)}: blocked={got}, expected {want}")
-    print(f"tool_guard self-test: {len(cases) + 6 - len(fails)} of {len(cases) + 6} passed")
+    # cap: 10 allowed calls a day, the 11th blocked (a temporary ledger)
+    with tempfile.TemporaryDirectory() as d:
+        g2 = json.loads(json.dumps(g)); g2["capped"]["Elementix"]["ledger"] = os.path.join(d, "led.csv")
+        res = [decide({"tool_name": "mcp__Elementrix__submit_contact_enrichment", "tool_input": {"x": i}}, attended, g2)[0] for i in range(11)]
+        if res != [False] * 10 + [True]:
+            fails.append(f"cap: got {res}")
+    print(f"tool_guard self-test: {len(cases) + 7 - len(fails)} of {len(cases) + 7} passed")
     for f in fails:
         print("  FAIL", f)
     return 1 if fails else 0

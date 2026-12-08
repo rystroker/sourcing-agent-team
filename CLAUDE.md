@@ -179,6 +179,9 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
   NO ADDRESS, ENTITY MATCH, NO DATA, LOAN INTEL: no loan found on the builder's site), Priority UNCLEAR (a loan found on or
   near the site, type unreadable), Priority LOAN IN PLACE (shows the lender). A plan-stage lead with no address or
   coordinates skips the check ("NO ADDRESS") until Keenan adds lat/long.
+- **Contacts for approved Radar leads** (Ryan, 2026-12-08): after the loan check, a lead with no phone or email on Keenan's
+  tab or in HubSpot gets an Elementix contact lookup (up to 10 unlocks a day, enforced and logged by `scripts/tool_guard.py`).
+  Still no contact → the Signal Radar "Needs contact" group, not Allocation. Skip Tracing at large stays on hold.
 - Wake County has no mortgage records: its builders rank and are eligible, flagged "no mortgage data".
 
 **The Rough, the Corral and the Loop**

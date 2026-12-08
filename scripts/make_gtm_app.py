@@ -86,10 +86,16 @@ function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"b
 function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:!r.site_known?"No address":(Q[r.id]||D[r.id]==="Approve")?"Requested":"Not run"}
 function placeHtml(r){if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
 if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
+if(r.placed==="Needs contact")return `<small class="tg-stay">Needs a contact: back on the Signal Radar</small>`;
 if(!/IN PLACE|DROP/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
 return `<small class="tg-stay">Stays on the Signal Radar</small>`}
 /* Ryan, 2026-12-07 ("A"): leads that reached Allocation leave the working list for a collapsed "Sent to Allocation" group */
-function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro)&&r.placed!=="Allocation")}
+const OFF=r=>r.placed==="Allocation"||r.placed==="Needs contact";
+function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro)&&!OFF(r))}
+/* Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank": approved,
+   loan checked, but no phone or email from Keenan's tab or the Elementix lookup. Leaves when a contact appears. */
+function needHtml(){const S=R.filter(r=>r.placed==="Needs contact");if(!S.length)return "";const c=!!shut.need;
+return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="need" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Needs contact</b><span>${S.length} approved lead${S.length===1?"":"s"} with no phone or email · they go to Allocation once a contact is found</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
 function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
 <td>${e(r.metro)}<span class="tg-p">${e(r.county)}</span></td><td>${Kit.chip(r.kind,tone(r.kind))}<span class="tg-p">${e(r.window)}</span></td>
 <td class="tg-d">${e(r.date?Kit.date(r.date):"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
@@ -101,7 +107,7 @@ ${open[r.id]?`<tr class="tg-more"><td colspan="10"><b>Address:</b> ${e(r.address
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
 return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
-function draw(){const all=R.filter(r=>r.placed!=="Allocation").length,dec=k=>R.filter(r=>D[r.id]===k&&r.placed!=="Allocation").length;
+function draw(){const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
 const mets=[...new Set(R.filter(r=>r.suggest===view).map(r=>r.metro))].sort();
 const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});
 const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
@@ -110,12 +116,12 @@ const sk=view+gb+k,closed=!!shut[sk];
 return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"} · loan check: ${run} run, ${req} requested, ${todo.length} not run</span>
 ${todo.length?`<button type="button" class="k-btn k-sm" data-req="${e(k)}">Request loan check (${todo.length})</button>`:req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`+
 (closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="10"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
-root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${R.filter(r=>r.suggest===k&&r.placed!=="Allocation").length}</span></button>`).join("")}</div>
+root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${R.filter(r=>r.suggest===k&&!OFF(r)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span></div>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Keenan's grade</th><th>Our checks</th><th>Loan check</th><th>HubSpot</th><th>Your call</th></tr></thead><tbody>
-${body||`<tr><td colspan="10">No leads here.</td></tr>`}${sentHtml()}</tbody></table></div>`;}
+${needHtml()}${body||`<tr><td colspan="10">No leads here.</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}

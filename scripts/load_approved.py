@@ -169,6 +169,21 @@ def main():
         metro_of.setdefault(r["county"], {}).setdefault(r["metro"], 0)
         metro_of[r["county"]][r["metro"]] += 1
 
+    # Elementix contacts unlocked for leads (runs/<d>/lead-contacts-elementix.csv, by lead id), read before placing
+    ex = {}
+    for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):
+        if p_.split(os.sep)[-2] <= a.date:
+            ex.update({x["id"]: x for x in csv.DictReader(open(p_, newline="", encoding="utf-8"))})
+    has_contact = lambda d: any((d.get(f"contact_{n}_{k}") or "").strip() for n in "12" for k in ("phones", "emails"))
+    # HubSpot contacts from the newest board pull (by company id, then builder name)
+    hs_ids, hs_names = set(), set()
+    bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= a.date)
+    for x in (bp[-1:] if bp else []):
+        for k, v in json.load(open(x, encoding="utf-8")).items():
+            if not k.startswith("_") and isinstance(v, dict) and any(c.get("phone") or c.get("email") for c in v.get("contacts") or []):
+                hs_ids.add(str(v.get("hubspot_company_id") or "")); hs_names.add(k.lower())
+    in_hubspot = lambda t, c: bool(t) and (str(t.get("hubspot_id") or "") in hs_ids - {""} or
+                                           any(str(n or "").lower() in hs_names for n in (t.get("builder"), c.get("builder"))))
     report, load = [], []
     for i, c in sorted(calls.items()):
         if c.get("decision") != "Approve":
@@ -198,6 +213,9 @@ def main():
             continue
         if t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
             line.update(where="Radar", why=f"loan check CLEAR, but {t['lots'] or 'no'} lots on record (buy box is {LT.MIN_LOTS}+): not loaded")
+        elif not has_contact(lead) and not has_contact(ex.get(i) or {}) and not in_hubspot(t, c):
+            # Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank"
+            line.update(where="Needs contact", why=f"approved, loan check {result}; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar")
         else:
             m = re.search(r"(-?\d+\.\d+),\s*(-?\d+\.\d+)", t.get("address") or "")
             metro = max(metro_of.get(t["county"], {t["metro"]: 1}).items(), key=lambda kv: kv[1])[0]
@@ -247,10 +265,6 @@ def main():
         con = [r for r in con if r.get("site_code") not in codes]
         # Ryan, 2026-12-07 (option B, not a standing rule): a cleared lead with no contact can get one from an Elementix
         # contact unlock, saved by Claude to runs/<d>/lead-contacts-elementix.csv (by lead id); Keenan's contacts come first
-        ex = {}
-        for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):
-            if p_.split(os.sep)[-2] <= a.date:
-                ex.update({x["id"]: x for x in csv.DictReader(open(p_, newline="", encoding="utf-8"))})
         for r, lead, t, res in load:
             c_ = {k: lead.get(k, "") for k in CONTACT_COLS[3:]}
             x = ex.get(t["id"])
@@ -265,8 +279,8 @@ def main():
     os.makedirs(rd, exist_ok=True)
     json.dump({"date": a.date, "triage": os.path.relpath(tp, ROOT), "rows": report},
               open(os.path.join(rd, "radar-loaded.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    n = {k: sum(1 for r in report if r["where"] == k) for k in ("Allocation", "Radar")}
-    print(f"{len(report)} approved: {n['Allocation']} to Allocation, {n['Radar']} stay on the Radar"
+    n = {k: sum(1 for r in report if r["where"] == k) for k in ("Allocation", "Radar", "Needs contact")}
+    print(f"{len(report)} approved: {n['Allocation']} to Allocation, {n['Radar']} stay on the Radar, {n['Needs contact']} need a contact"
           + (" (dry run: nothing loaded)" if a.dry_run else "") + f"; runs/{a.date}/radar-loaded.json")
     for r in report:
         print(f"  {r['where']:<10} {r['builder'][:34]:<34} {r['why']}")
