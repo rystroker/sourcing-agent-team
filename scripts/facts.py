@@ -42,6 +42,21 @@ def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
+_REG = None
+_r_norm = None
+
+
+def bkey(name, hubspot_id=None):
+    """The one builder join key (Ryan, 2026-12-08, one identity): the registry's builder_id (data/registry/builders.csv,
+    scripts/registry.py), else the normalized name for a builder not yet registered. Every builder join uses this."""
+    global _REG, _r_norm
+    if _REG is None:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # registry.py sits beside this file
+        import registry as _r
+        _REG, _r_norm = _r.Registry(), _r.norm
+    return _REG.resolve(name, hubspot_id) or "n:" + _r_norm(name)
+
+
 # ---------------------------------------------------------------- the call window
 def _full_snaps():
     """Sheet snapshots that hold the Projects tab. A partial pull (e.g. data/sheet-2026-12-06, the lead tabs only) must not
@@ -238,17 +253,18 @@ def held_names():
     hp = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "launch", "unmapped-entities.csv")))
     if hp:
         for r in rd(hp[-1]):
-            out[norm(r.get("entity_on_sheet", ""))] = "bare LLC / LP or not a builder, not yet mapped (list for Keenan)"
+            out[bkey(r.get("entity_on_sheet", ""))] = "bare LLC / LP or not a builder, not yet mapped (list for Keenan)"
     p = os.path.join(ROOT, "rules", "prioritization.json")   # the one home for every rule (filters.held_names)
     if os.path.exists(p):
         for x in json.load(open(p, encoding="utf-8")).get("filters", {}).get("held_names", {}).get("held", []):
-            out[norm(x["name"])] = x.get("why", "held")
+            out[bkey(x["name"])] = x.get("why", "held")
     out.pop("", None)
+    out.pop("n:", None)
     return out
 
 
 def is_held(name, held=None):
-    return norm(name) in (held if held is not None else held_names())
+    return bkey(name) in (held if held is not None else held_names())
 
 
 # ---------------------------------------------------------------- reachable
@@ -272,7 +288,7 @@ def lead_contacts(date=None):
     out = {}
     if ps:
         for r in rd(ps[-1]):
-            k = norm(r["builder"])
+            k = bkey(r["builder"])
             ph = any((r.get(c) or "").strip() for c in ("contact_1_phones", "contact_2_phones"))
             em = any((r.get(c) or "").strip() for c in ("contact_1_emails", "contact_2_emails"))
             p0, e0 = out.get(k, (False, False))

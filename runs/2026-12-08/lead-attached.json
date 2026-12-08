@@ -453,6 +453,21 @@
 "why": "HubSpot Disqualified"
 },
 {
+"id": "x59b49bb399",
+"builder": "SSC LLC (owner-builder; Stancil Services)",
+"project": "Roberta Road Townhomes (2615 Roberta Rd)",
+"county": "Cabarrus",
+"metro": "Charlotte",
+"stage": "PSA in review",
+"date": "2026-12-15",
+"date_label": "PSA in review (scheduled)",
+"lots": 15,
+"hubspot_id": "",
+"window": "Plan filed: land development loan coming",
+"where": "rough",
+"why": "in Mike's Rough"
+},
+{
 "id": "pi_raleigh:2574292",
 "builder": "JSJ Builders",
 "project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )",

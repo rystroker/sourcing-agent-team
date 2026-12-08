@@ -83,7 +83,7 @@ def load_checks(path):
     for d in j.get("docs", []):
         x = d.get("data", d)
         if x.get("financing") or x.get("q1") or x.get("q2"):
-            for k in (str(x.get("company_id") or ""), norm(x.get("builder") or "")):
+            for k in (str(x.get("company_id") or ""), F.bkey(x.get("builder") or "")):
                 if k:
                     out[k] = x
     return out
@@ -301,7 +301,7 @@ def attach_window_project(c, projects, today, plat_on):
     """Ryan, 2026-12-02: "yes, attach the in-window project." A slot carries the builder's project that is in its call
     window (scripts/facts.py: window, IN_WINDOW), not the call list's lead project, when the lead is not the one in a
     window. The lead stays when it is itself in a window, or when no project of the builder is. Returns c."""
-    rows = [r for r in projects.get(norm(c["builder"]), []) if (r.get("status") or "candidate") == "candidate"]
+    rows = [r for r in projects.get(F.bkey(c["builder"]), []) if (r.get("status") or "candidate") == "candidate"]
     if not rows or not today:
         return c
     placed = [(F.window(r, today, plat_on), r) for r in rows]
@@ -348,7 +348,7 @@ def load_candidates(call_list_path, warm_list_path, today=None):
     # beside the call list (an older file has no email column: phone only, as before).
     on_record_ = F.contacts_on_record(os.path.join(os.path.dirname(call_list_path), "phones.csv"))
     leads_ = F.lead_contacts()   # Keenan's new leads tab: named contacts with phones / emails (Ryan, 2026-12-02)
-    cands = [c for c in cands if norm(c["builder"]) not in held_]
+    cands = [c for c in cands if F.bkey(c["builder"]) not in held_]
     rows = []
     if os.path.exists(call_list_path):
         for r in csv.DictReader(open(call_list_path, newline="", encoding="utf-8")):
@@ -360,9 +360,9 @@ def load_candidates(call_list_path, warm_list_path, today=None):
                 # only when a rep or Ryan picks them (older call lists have no call_window column: taken as before).
                 if (r.get("call_window") or "in window") != "in window":
                     continue
-                if norm(r["builder"]) in held_:
+                if F.bkey(r["builder"]) in held_:
                     continue
-                if on_record_ and not F.reachable(r.get("hubspot_company_id"), on_record_) and not any(leads_.get(norm(r["builder"]), (False, False))):
+                if on_record_ and not F.reachable(r.get("hubspot_company_id"), on_record_) and not any(leads_.get(F.bkey(r["builder"]), (False, False))):
                     continue   # no phone and no email on record: waits for the contact lookup, or for a pick
                 rows.append(r)
     sec = {"ranked": 0, "next up": 1}
@@ -381,7 +381,7 @@ def load_candidates(call_list_path, warm_list_path, today=None):
     if today and os.path.exists(cp):
         projects = {}
         for r in csv.DictReader(open(cp, newline="", encoding="utf-8")):
-            projects.setdefault(norm(r.get("builder", "")), []).append(r)
+            projects.setdefault(F.bkey(r.get("builder", "")), []).append(r)
         plat_on = F.plat_dates()
         return [attach_window_project(c, projects, today, plat_on) for c in cands + cl]
     return cands + cl
@@ -626,7 +626,7 @@ def run(a):
     for tag in REPS:
         for s in reps[tag]["slots"]:
             if s.get("status") == "locked":
-                ans = checks.get(str(s.get("company_id") or "")) or checks.get(norm(s.get("builder") or ""))
+                ans = checks.get(str(s.get("company_id") or "")) or checks.get(F.bkey(s.get("builder") or ""))
                 if ans:
                     for r_ in reversed(reps[tag]["exited"]):
                         if r_.get("builder") == s.get("builder"):
@@ -642,7 +642,7 @@ def run(a):
                 continue
             if (x.get("check") or {}).get("financing") or (x.get("check") or {}).get("q1") or x.get("builder") in held:
                 continue
-            ans = checks.get(str(x.get("company_id") or "")) or checks.get(norm(x.get("builder") or ""))
+            ans = checks.get(str(x.get("company_id") or "")) or checks.get(F.bkey(x.get("builder") or ""))
             if ans:
                 x["check"] = {k: ans.get(k, "") for k in ("project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "q1", "q2", "q2b", "by", "at") if ans.get(k) is not None}
                 continue
@@ -674,7 +674,7 @@ def run(a):
             slot_progress(s, acts, today)
             reason, ev_date = None, None
             ev = [x for x in events if x["date"] < today and x["date"] >= entered and
-                  ((s["company_id"] and x["company_id"] == s["company_id"]) or (not x["company_id"] and norm(x["builder"]) == norm(s["builder"])))]
+                  ((s["company_id"] and x["company_id"] == s["company_id"]) or (not x["company_id"] and F.bkey(x["builder"]) == F.bkey(s["builder"])))]
             dq = [x for x in ev if x["event"] == "disqualified"]
             eng = [x for x in ev if x["event"] in ("reply", "engaged", "meeting")]
             conn = [e for e in acts if e["connected"]]
@@ -703,7 +703,7 @@ def run(a):
                 rep["exited"].append(rec)
                 left_today[tag].append(rec)
                 s.clear()
-                ans_ = checks.get(str(rec.get("company_id") or "")) or checks.get(norm(rec.get("builder") or ""))
+                ans_ = checks.get(str(rec.get("company_id") or "")) or checks.get(F.bkey(rec.get("builder") or ""))
                 if ans_:
                     rec["check"] = {k: ans_.get(k, "") for k in ("q1", "q2", "q2b", "project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "by", "at") if ans_.get(k) is not None}
                 if reason.startswith("engaged") and (ev_date or today) >= CHECK_FROM and not ans_:
@@ -744,14 +744,14 @@ def run(a):
     for tag in REPS:
         for s in reps[tag]["slots"] + reps[tag]["exited"]:
             if s.get("builder"):
-                taken_names.add(norm(s["builder"]))
+                taken_names.add(F.bkey(s["builder"]))
                 if s.get("company_id"):
                     taken_ids.add(s["company_id"])
     for c in cands:
         open_by = {t: [s for s in reps[t]["slots"] if s["status"] == "open"] for t in active_tags}
         if not any(open_by.values()):
             break
-        if norm(c["builder"]) in taken_names or (c["company_id"] and c["company_id"] in taken_ids):
+        if F.bkey(c["builder"]) in taken_names or (c["company_id"] and c["company_id"] in taken_ids):
             continue
         if (c.get("hs_stage") or "").lower().startswith(ENGAGED_PLUS_LABELS) or \
                 (c["company_id"] in life and life[c["company_id"]]["stage"] in ENGAGED_PLUS):
@@ -789,7 +789,7 @@ def run(a):
                      **({"project_set_by": c["project_set_by"]} if c.get("project_set_by") else {}),
                      "from_warm_list": bool(a.warm_list and c["known_builder"])})
         slot_progress(slot, [], today)
-        taken_names.add(norm(c["builder"]))
+        taken_names.add(F.bkey(c["builder"]))
         if c["company_id"]:
             taken_ids.add(c["company_id"])
         refill_log[tgt].append(slot["builder"])

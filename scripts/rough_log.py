@@ -14,7 +14,8 @@ from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-import rough as R  # noqa: E402  parse_day, bd_after, norm (one home for business-day maths)
+import rough as R  # noqa: E402  parse_day, bd_after (one home for business-day maths)
+import facts as F  # noqa: E402  F.bkey: the one builder join key (registry)
 
 e = lambda v: html.escape(str(v if v is not None else ""))
 REPS = {"ben": "Ben Conte", "mike": "Mike Lipman"}
@@ -42,7 +43,7 @@ class Hist:
         if cid:
             by_id.setdefault(str(cid), []).append(ev)
         if name:
-            by_name.setdefault(R.norm(name), []).append(ev)
+            by_name.setdefault(F.bkey(name), []).append(ev)
 
     def add_csv(self, path):
         if path and os.path.exists(path):
@@ -63,7 +64,7 @@ class Hist:
     def get(self, cid, name):
         best = {}
         for by_id, by_name in self.src:
-            evs = (by_id.get(str(cid)) if cid else None) or by_name.get(R.norm(name)) or []
+            evs = (by_id.get(str(cid)) if cid else None) or by_name.get(F.bkey(name)) or []
             groups = {}
             for ev in evs:
                 groups.setdefault((ev["date"][:10], ev["kind"], ev["direction"]), []).append(ev)
@@ -81,7 +82,7 @@ def load_checks(date_s):
         for d in json.load(open(p, encoding="utf-8")).get("docs", []):
             x = d.get("data", d)
             if x.get("financing") or x.get("q1") or x.get("q2"):
-                out[R.norm(x.get("builder", ""))] = x
+                out[F.bkey(x.get("builder", ""))] = x
     return out
 
 
@@ -98,7 +99,7 @@ def build(state, hist, today, checks=None, live_locks=None, live_eng=None):
         for s, where in entries:
             b, cid = s.get("builder", ""), s.get("company_id") or ""
             ent = R.parse_day(s.get("entered") or s.get("loop_start"))
-            key = (R.norm(b), str(ent))
+            key = (F.bkey(b), str(ent))
             if key in seen or not ent:
                 continue
             seen.add(key)
@@ -110,13 +111,13 @@ def build(state, hist, today, checks=None, live_locks=None, live_eng=None):
             first = R.parse_day(outs[0]["date"]) if outs else None
             ins = [h for h in evs if h["direction"] == "in"]
             eng = R.parse_day(s.get("event_date")) if where == "exited" and "engaged" in (s.get("reason") or "") else None
-            if where == "slot" and (rep, R.norm(b)) in live_eng:
-                eng, where = R.parse_day(live_eng[(rep, R.norm(b))]), "exited"
-            chk = checks.get(R.norm(b))
+            if where == "slot" and (rep, F.bkey(b)) in live_eng:
+                eng, where = R.parse_day(live_eng[(rep, F.bkey(b))]), "exited"
+            chk = checks.get(F.bkey(b))
             if where == "removed":
                 result, tone = "Removed by Ryan", "mute"
             elif where == "exited" and eng:
-                waiting = (rep, R.norm(b)) in live_locks or not chk
+                waiting = (rep, F.bkey(b)) in live_locks or not chk
                 result, tone = f"Engaged {eng:%b} {eng.day}" + (" · Quick check due" if waiting else " · checked"), ("warn" if waiting else "ok")
             elif where == "exited":
                 result, tone = (s.get("reason") or "left").split(":")[0].capitalize(), "mute"

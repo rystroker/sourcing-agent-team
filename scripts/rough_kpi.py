@@ -17,6 +17,8 @@ import argparse, csv, json, os, re, sys
 from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import facts as F  # noqa: E402  F.bkey: the one builder join key (registry)
 GROUPS = ["overdue", "today", "notstarted", "later"]   # the order a rep calls in (Ryan: "most overdue first")
 GROUP_LABEL = {"overdue": "Overdue", "today": "Due today", "notstarted": "Not started", "later": "Later"}
 LIFE = {"salesqualifiedlead": "Engaged", "opportunity": "Pipeline", "customer": "Customer"}
@@ -139,16 +141,16 @@ def master(run):
         for c in re.split(r"[;\s]+", r.get("hubspot_company_id") or ""):
             if c.isdigit():
                 by_id.setdefault(c, r)
-        by_name.setdefault(norm(r["builder"]), r)
+        by_name.setdefault(F.bkey(r["builder"]), r)
         by_key.setdefault(r.get("key") or "", r)
     return by_id, by_name, by_key
 
 
 def rank_of(slot_or_name, by_name, by_key):
     if isinstance(slot_or_name, dict):
-        r = by_key.get(slot_or_name.get("key") or "") or by_name.get(norm(slot_or_name.get("builder")))
+        r = by_key.get(slot_or_name.get("key") or "") or by_name.get(F.bkey(slot_or_name.get("builder")))
     else:
-        r = by_name.get(norm(slot_or_name))
+        r = by_name.get(F.bkey(slot_or_name))
     try:
         return int((r or {}).get("master_rank") or 9999)
     except ValueError:
@@ -161,7 +163,7 @@ def _hist(run):
     if os.path.exists(p):
         for h in csv.DictReader(open(p, encoding="utf-8")):
             out.setdefault(h.get("company_id") or "", []).append(h)
-            out.setdefault("name:" + norm(h.get("builder")), []).append(h)
+            out.setdefault("name:" + F.bkey(h.get("builder")), []).append(h)
     return out
 
 
@@ -199,7 +201,7 @@ def my_projects(run, day):
         tag = next((t for t, o in REP_OWNER.items() if o == c.get("owner_id")), None)
         if not tag or c.get("lifecyclestage") not in LIFE:
             continue
-        m = by_id.get(c["company_id"]) or (by_name.get(norm(c.get("sheet_builder"))) if c.get("sheet_builder") else None)
+        m = by_id.get(c["company_id"]) or (by_name.get(F.bkey(c.get("sheet_builder"))) if c.get("sheet_builder") else None)
         if not m:
             continue
         ds = deals.get(c["company_id"], [])
@@ -208,7 +210,7 @@ def my_projects(run, day):
         ent = _d(pick.get("entered_current_stage")) if pick else None
         la = max([x for x in (c.get("last_call"), c.get("last_email")) if x] or [""])
         ed = _d(c.get("engaged_date"))
-        h = hist.get(c["company_id"]) or hist.get("name:" + norm(m["builder"])) or []
+        h = hist.get(c["company_id"]) or hist.get("name:" + F.bkey(m["builder"])) or []
         out[tag].append({
             "company_id": c["company_id"], "builder": m["builder"], "hs_name": c.get("name", ""),
             "project": m.get("lead_project", ""), "lots": m.get("lots", ""), "project_stage": m.get("status", ""),

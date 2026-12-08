@@ -203,7 +203,7 @@ def triage_row(l, tab, today, held, rough):
         sug = "Approve"   # Ryan, 2026-12-07 ("A"): a missing phone or email alone does not hold a good lead back
     else:
         sug = "Verify"
-    norm = F.norm(re.sub(r"\(.*?\)", " ", b))
+    norm = F.bkey(b, hs)
     return {
         "id": lid(l, tab), "tab": "new" if tab == "new" else "held", "builder": b, "project": (l.get("project") or "").strip(),
         "county": l.get("county", ""), "metro": METRO.get(l.get("county", ""), l.get("county", "")),
@@ -231,7 +231,7 @@ def main():
         if p_.split(os.sep)[-2] <= a.date:
             for r in csv.DictReader(open(p_, newline="", encoding="utf-8")):
                 loans[r["id"]] = r
-    rough = {F.norm(s["builder"]): tag for tag, slots in F.rough_members(a.date).items() for s in slots}
+    rough = {F.bkey(s["builder"], s.get("company_id")): tag for tag, slots in F.rough_members(a.date).items() for s in slots}
     out = [triage_row(l, "new", a.snap, held, rough) for l in load(a.snap, "new-leads")]
     out += [triage_row(l, "held", a.snap, held, rough) for l in load(a.snap, "held-leads")]
     for r in out:

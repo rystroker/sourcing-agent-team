@@ -304,12 +304,12 @@ def check_facts(run, root):
     filled = [(t, x) for t, r in st["reps"].items() for x in r["slots"] if x.get("status") == "filled"]
     for t, x in filled:
         b = x["builder"]
-        if FACTS.norm(b) in held:
+        if FACTS.bkey(b) in held:
             bad.append(f"{b} ({t}'s Rough) is a held name")
         if x.get("refill") and x.get("entered") == date:
             if cl and (cl.get(b, {}).get("call_window") or "in window") != "in window":
                 bad.append(f"{b} filled a slot today but the Call List says '{cl.get(b, {}).get('call_window', 'not on the Call List')}'")
-            if on_rec and not FACTS.reachable(x.get("company_id"), on_rec) and not any(FACTS.lead_contacts(date).get(FACTS.norm(b), (False, False))):
+            if on_rec and not FACTS.reachable(x.get("company_id"), on_rec) and not any(FACTS.lead_contacts(date).get(FACTS.bkey(b), (False, False))):
                 bad.append(f"{b} filled a slot today with no phone or email on record")
     ap = os.path.join(run, "cadence-arms.csv")
     if os.path.exists(ap) and st.get("date") == date:
@@ -498,6 +498,9 @@ def check_triage_worked(run, root):
 
 RULE_HOME = {"rules": os.path.join(ROOT, "rules", "prioritization.json"), "log": os.path.join(ROOT, "rules", "prioritization-log.csv"),
              "scan": [os.path.join(ROOT, "scripts", f) for f in ("lead_triage.py", "verify_rule.py", "load_approved.py", "facts.py")]}
+NAME_JOIN_SCAN = [os.path.join(ROOT, "scripts", f) for f in ("lead_triage.py", "rough.py", "rough_kpi.py", "rough_log.py", "load_approved.py",
+                                                            "make_callsheets_from_picks.py", "new_leads.py")]
+NAME_JOIN = re.compile(r"\b(F|FACTS|R|RL\.R)\.norm\(|(?<![\w.])norm\([^)]*builder")
 HARD_CODED = ['"salesqualifiedlead"', '"164524984"', '"Christopher Hubler"', '"488628763"', "habitat for humanity", "held-names.json", "verify.json"]
 
 
@@ -508,6 +511,10 @@ def check_rules(run, root):
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import rules_log as RL
     bad = RL.check(RULE_HOME["log"], RULE_HOME["rules"])
+    for f in NAME_JOIN_SCAN:   # one identity: builder joins go through F.bkey / registry.py, never a bare name match
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            if NAME_JOIN.search(line.split("#", 1)[0]):
+                bad.append(f"{os.path.basename(f)}:{i} joins builders by name: use F.bkey (scripts/registry.py)")
     for f in RULE_HOME["scan"]:
         for i, line in enumerate(open(f, encoding="utf-8"), 1):
             code = line.split("#", 1)[0]

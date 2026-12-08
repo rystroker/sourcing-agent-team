@@ -40,11 +40,6 @@ def iso(d):
     return d if re.match(r"^\d{4}-\d{2}-\d{2}$", (d or "").strip()) else ""
 
 
-def clean_builder(b):
-    b = re.sub(r"\(.*?\)", " ", b or "")
-    b = re.sub(r"\b(llc|inc|corp|co|of north carolina|the)\b\.?", " ", b, flags=re.I)
-    return F.norm(b)
-
 
 def site_code(l):
     import hashlib
@@ -113,16 +108,15 @@ def main():
     bp = os.path.join(snap, "builders.csv")
     if os.path.exists(bp):
         for r in csv.DictReader(open(bp, newline="", encoding="utf-8")):
-            builders[clean_builder(r.get("builder", ""))] = r.get("builder", "")
+            builders.setdefault(F.bkey(r.get("builder", "")), r.get("builder", ""))   # one identity (scripts/registry.py)
     held = F.held_names()
-    rough = {F.norm(s["builder"]): tag for tag, slots in F.rough_members(a.date).items() for s in slots}
-    rough_clean = {clean_builder(k): v for k, v in rough.items()}
+    rough = {F.bkey(s["builder"], s.get("company_id")): tag for tag, slots in F.rough_members(a.date).items() for s in slots}
 
     out = []
     for n, l in enumerate(leads, 1):
         kind, mapped = map_stage(l.get("stage"))
-        cb = clean_builder(l.get("builder"))
-        match = builders.get(cb) or next((v for k, v in builders.items() if k and cb and (k.startswith(cb) or cb.startswith(k))), "")
+        bk = F.bkey(l.get("builder"))
+        match = builders.get(bk, "")
         try:
             lots = int(float(l.get("lots") or ""))
         except ValueError:
@@ -134,7 +128,7 @@ def main():
         g, k, verdict = F.place(row, today) if kind != "unmapped" else (5, (9, 0), mapped)
         phone = any(l.get(c, "").strip() for c in ("contact_1_phones", "contact_2_phones"))
         email = any(l.get(c, "").strip() for c in ("contact_1_emails", "contact_2_emails"))
-        in_rough = rough.get(F.norm(match)) or rough_clean.get(cb, "")
+        in_rough = rough.get(bk, "")
         why = []
         if lots is None:
             why.append("lot count not on record")
@@ -142,7 +136,7 @@ def main():
             why.append(f"{lots} lots, under {MIN_LOTS}")
         if g not in F.IN_WINDOW:
             why.append(f"not in a call window ({verdict})")
-        if F.norm(match or l.get("builder")) in held:
+        if F.bkey(match or l.get("builder")) in held:
             why.append("held name")
         if not (phone or email):
             why.append("no phone or email")

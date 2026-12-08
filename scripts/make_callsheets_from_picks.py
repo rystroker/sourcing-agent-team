@@ -139,17 +139,17 @@ HIST, LEND = {}, {}
 _hp = (sorted(_g.glob(os.path.join(ROOT, "runs", "*", "builder-history.csv"))) or [os.path.join(ROOT, "runs", "2026-12-02", "builder-history.csv")])[-1]  # newest pull
 if os.path.exists(_hp):
     for _h in csv.DictReader(open(_hp, encoding="utf-8")):
-        HIST.setdefault(_h["builder"], []).append({k: _h[k] for k in ("date", "kind", "direction", "who", "what", "outcome")})
+        HIST.setdefault(WR.F.bkey(_h["builder"], _h.get("company_id")), []).append({k: _h[k] for k in ("date", "kind", "direction", "who", "what", "outcome")})
 _lp2 = (sorted(_g.glob(os.path.join(ROOT, "runs", "*", "builder-lenders.csv"))) or [os.path.join(ROOT, "runs", "2026-12-02", "builder-lenders.csv")])[-1]  # newest pull
 if os.path.exists(_lp2):
     for _l in csv.DictReader(open(_lp2, encoding="utf-8")):
         import re as _re
         _part = _re.search(r"\((\d+ most recent of \d+)\)", _l.get("source", ""))
-        LEND.setdefault(_l["builder"] + "#meta", {"entity": _l["entity_matched"], "partial": _part.group(1) if _part else ""})
+        LEND.setdefault(WR.F.bkey(_l["builder"]) + "#meta", {"entity": _l["entity_matched"], "partial": _part.group(1) if _part else ""})
         if _l["lender"].strip().lower() == "not on record":
-            LEND.setdefault(_l["builder"], [])
+            LEND.setdefault(WR.F.bkey(_l["builder"]), [])
             continue
-        LEND.setdefault(_l["builder"], []).append({k: _l.get(k, "") for k in ("lender", "loan_count", "total_amount", "latest_date", "latest_amount", "counties", "still_open_count")})
+        LEND.setdefault(WR.F.bkey(_l["builder"]), []).append({k: _l.get(k, "") for k in ("lender", "loan_count", "total_amount", "latest_date", "latest_amount", "counties", "still_open_count")})
 # Deals like this one (Ryan, 2026-12-01): scripts/deal_comps.py -> runs/2026-12-01/comparables/call-sheet-comps.csv
 COMPS, IMPLIED = {}, {}
 # Lender on each similar deal (Ryan, 2026-12-02: "add the lender who offered the terms or the LOI"): HubSpot "buyer/lender"
@@ -465,9 +465,10 @@ for rep, hand in HANDS.items():
         for k in FIX.get(n, {}):
             if isinstance(sc.get(k), str):
                 sc[k] = unyou(sc[k])
-        c["history"] = HIST.get(n, [])
-        c["lenders"] = LEND.get(n)
-        c["lend_meta"] = LEND.get(n + "#meta")
+        _bk = WR.F.bkey(n, c.get("hubspot_company_id") or c.get("hsid"))   # one identity: the registry's builder_id
+        c["history"] = HIST.get(_bk, [])
+        c["lenders"] = LEND.get(_bk)
+        c["lend_meta"] = LEND.get(_bk + "#meta")
         c["comps"] = COMPS.get((n, c["project"]), [])
         c["implied"] = IMPLIED.get((n, c["project"]))
         c["others"] = others_of(n, c["project"], c.get("market", ""))

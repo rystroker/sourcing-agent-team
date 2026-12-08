@@ -25,10 +25,21 @@ REG = os.path.join(ROOT, "data", "registry", "builders.csv")
 COLS = ["builder_id", "name", "aliases", "hubspot_company_ids", "sheet_names", "parent_builder_id", "status", "sources", "merged_from"]
 
 
+LEGAL = re.compile(r"\s+(llc|l l c|inc|incorporated|lp|llp|ltd|limited|corp|corporation|pllc)$")
+
+
+STATE = re.compile(r"\s+of\s+(north carolina|south carolina|nc|sc|texas|tx|georgia|ga|alabama|virginia|florida|tennessee)$")
+
+
 def norm(s):
-    """The one name normalizer: lower case, parentheses dropped, punctuation to spaces."""
+    """The one name normalizer: lower case, parentheses dropped, punctuation to spaces, trailing legal suffixes off
+    ("NEW HOME INC LLC" = "New Home Inc" = "new home"; the entity keeps its suffix on the record)."""
     s = re.sub(r"\(.*?\)", " ", (s or "").lower())
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    while LEGAL.search(s):
+        s = LEGAL.sub("", s).strip()
+    s = STATE.sub("", s).strip()   # "JR HOMES OF NORTH CAROLINA LLC" = "JR Homes"
+    return s
 
 
 def paren(s):

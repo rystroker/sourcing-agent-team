@@ -272,12 +272,12 @@ def rough_log_section(date, S=None, today=None):
         for rep, R_ in S.get("reps", {}).items():
             for c in R_.get("cards", []):
                 if c.get("lock"):
-                    locks.add((rep, RL.R.norm(c.get("builder"))))
+                    locks.add((rep, RL.F.bkey(c.get("builder"))))
             for m in R_.get("mine", []):
                 if m.get("engaged_date"):
-                    eng[(rep, RL.R.norm(m.get("builder")))] = m["engaged_date"]
+                    eng[(rep, RL.F.bkey(m.get("builder")))] = m["engaged_date"]
             for x in (R_.get("rough") or {}).get("engaged", []):
-                eng[(rep, RL.R.norm(x.get("builder")))] = x.get("date")
+                eng[(rep, RL.F.bkey(x.get("builder")))] = x.get("date")
         as_of = S.get("_pulled_at") or as_of
     td = RL.R.parse_day(today or date)
     rows = RL.build(json.load(open(st, encoding="utf-8")), H, td, RL.load_checks(date), locks, eng)
