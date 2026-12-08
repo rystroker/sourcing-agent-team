@@ -45,22 +45,24 @@ def week_of(day):
 
 
 def loop_dots(slot):
-    """Ryan, 2026-12-08: six circles per Rough builder in place of Last action and Status. g = done on pace, r = missed or
-    done late, y = Day 1 filled by an email with no call logged, o = not yet actioned (all empty = not started). Each
-    carries its hover text: the action and its date (ISO dates; the page formats them)."""
-    out = []
+    """Ryan, 2026-12-08: one circle per Loop touch (7, the System Map sequence) in place of Last action and Status.
+    g = done on pace, r = missed or done late, y = Day 1 call not logged (the first attempt was an email), o = not yet
+    actioned (all empty = not started). Each carries its hover text: the action and its date (ISO; the page formats)."""
+    names = ["call", "Email 1", "CEO reply", "follow-up call", "Email 2", "follow-up call", "Email 3"]
+    plays = (slot.get("plays") or [])[:7]
     if slot.get("arm") == "control":
         n = int(slot.get("touches") or 0)
-        return [["g" if i < n else "o", f"Attempt {i + 1} logged" if i < n else f"Attempt {i + 1}: your own cadence"] for i in range(6)]
-    for p in (slot.get("plays") or [])[:6]:
-        act = f"Day {p.get('day')} {p.get('kind')}"
-        if p.get("done"):
-            if p.get("step") == 1 and p.get("done_by") == "email" and p.get("kind") == "call":
-                out.append(["y", f"Day 1: email sent {p['done']} · no call logged"])
-            elif p.get("status") == "done late":
+        return [["g" if i < n else "o", f"Attempt {i + 1} logged" if i < n else f"Attempt {i + 1}: your own cadence"] for i in range(len(plays) or 7)]
+    out = []
+    for p in plays:
+        act = f"Day {p.get('day')} {names[p['step'] - 1] if 0 < p.get('step', 0) <= 7 else p.get('kind')}"
+        if p.get("status") == "email only":
+            out.append(["y", f"Day 1 call: no call logged (email {slot.get('loop_started') or ''})".replace(" ()", "")])
+        elif p.get("done"):
+            if p.get("status") == "done late":
                 out.append(["r", f"{act}: done late {p['done']} (due {p.get('due')})"])
             else:
-                out.append(["g", f"{act}: {p.get('done_by') or p.get('kind')} {p['done']}"])
+                out.append(["g", f"{act}: done {p['done']}"])
         elif p.get("status") == "overdue":
             out.append(["r", f"{act}: missed (due {p.get('due')})"])
         elif p.get("status") == "not started":

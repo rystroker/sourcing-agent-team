@@ -45,11 +45,11 @@ def hand_row(s, today):
     if s["arm"] == "loop":
         k = s["steps_done"]
         nxt = next_label(s)
-        row["step"] = ("Not started. Next: " + nxt) if k == 0 else (f"Step {k} of 6 done" + (f"; next: {nxt}" if nxt else "; loop complete"))
+        row["step"] = ("Not started. Next: " + nxt) if k == 0 else (f"Step {k} of 7 done" + (f"; next: {nxt}" if nxt else "; loop complete"))
         over = sum(1 for p in s["plays"] if p["status"] == "overdue")
         row["status"] = f"behind: {over} overdue" if over else ("loop complete" if k == 6 else "on track")
     else:
-        row["step"] = f"Control: {s['touches']} of 6 touches logged"
+        row["step"] = f"Control: {s['touches']} of 7 touches logged"
         row["status"] = "control"
     return row
 

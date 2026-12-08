@@ -27,8 +27,9 @@ RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth
     (ties: fewer filled, then Ben, then Michael). Candidates are never re-dealt after leaving; the 14-quiet-day
     re-queue goes through the Strategist's --requeue file, not through this script.
   * Arm: alternates per rep by entry order (1st entry Loop, 2nd Control, ...), set at entry, never changed.
-  * Loop plan (CLAUDE.md Cadence, Option A): 6 plays on loop days 1,3,6,8,11,14, business days counted from the rep's
-    FIRST logged attempt (Ryan, 2026-12-08); before it the loop is "not started" and nothing is late.
+  * Loop plan (Ryan, 2026-12-08, the System Map's 7-touch sequence): call + Email 1 on day 1, CEO reply day 3, call day 5,
+    Email 2 day 6, call day 8, Email 3 day 10, business days counted from the rep's FIRST logged attempt; before it the
+    loop is "not started" and nothing is late.
   * A PLAY ON TIME = the play is done (a logged outbound call WITH a disposition for a call play; a sent, not bounced,
     email for an email play; texts are not counted, as on the Scoreboard) on or before its due business day.
     Call plays match the builder's logged calls in date order, email plays its logged emails in date order.
@@ -56,9 +57,14 @@ import facts as F                # one home: held names, reachable, who is in a 
 
 HOLIDAYS = set(sb.HOLIDAYS)
 REPS = sb.REPS                                   # tag -> (name, owner id); order = tie-break order
-LOOP_DAYS = [1, 3, 6, 8, 11, 14]                 # play offsets in business days (day 1 = entry/start day)
-LOOP_KINDS = ["call", "email", "call", "email", "call", "email"]
-WINDOW_BD = 15
+# Ryan, 2026-12-08 ("see the attached for the most up to date Loop Sequence. It has been shortened to 10 business days";
+# System Map p.2 "One builder's file, seven touches"): Day 1 call + Email 1, Day 3 CEO reply, Day 5 follow-up call,
+# Day 6 Email 2, Day 8 follow-up call, Day 10 Email 3; then the slot opens. Day 1 = the rep's first logged attempt.
+LOOP_DAYS = [1, 1, 3, 5, 6, 8, 10]                # play offsets in business days (day 1 = the first attempt)
+LOOP_KINDS = ["call", "email", "email", "call", "email", "call", "email"]
+LOOP_NAMES = ["Call", "Email 1", "CEO reply", "Follow-up call", "Email 2", "Follow-up call", "Email 3"]
+LOOP_BD = 10                                     # the Loop's length (and the Control window), business days
+WINDOW_BD = 15                                   # the growth check's window (growth retired 2026-12-01)
 ON_TIME_NEEDED = 0.90
 GROWTH_STEP = 5
 DEFAULT_CEILING = 115
@@ -120,11 +126,11 @@ def bd_after(a, b):
 
 def play_schedule(loop_start):
     """-> [(step 1..6, kind, loop_day, due_date)]"""
-    return [(i + 1, LOOP_KINDS[i], LOOP_DAYS[i], add_bd(loop_start, LOOP_DAYS[i] - 1)) for i in range(6)]
+    return [(i + 1, LOOP_KINDS[i], LOOP_DAYS[i], add_bd(loop_start, LOOP_DAYS[i] - 1)) for i in range(len(LOOP_DAYS))]
 
 
 def play_label(step, kind, day):
-    return f"Step {step} of 6: Day {day} {kind}"
+    return f"Step {step} of {len(LOOP_DAYS)}: Day {day} {LOOP_NAMES[step - 1] if step in (2, 3, 5, 7) else LOOP_NAMES[step - 1].lower()}"
 
 
 # ------------------------------------------------------------------ activity (the Scoreboard's raw pulls)
@@ -393,11 +399,10 @@ def slot_progress(slot, acts, today):
     calls = sorted([e for e in touches if e["kind"] == "call"], key=lambda e: e["date"])
     emails = sorted([e for e in touches if e["kind"] == "email"], key=lambda e: e["date"])
     good_calls = [e for e in calls if e["disposition"]]          # logged WITH a disposition
-    # Ryan, 2026-12-08 ("A, but we will show that a call was not logged somewhere"): the first attempt fills the Day 1
-    # play whatever its kind; later plays match by kind from the remaining attempts. "No call logged" shows on the Call
-    # Sheet while the loop has no logged call (rough_kpi.loop_status no_call).
-    rest_calls = [e for e in good_calls if e is not firstev]
-    rest_emails = [e for e in emails if e is not firstev]
+    # Ryan, 2026-12-08 ("A, but we will show that a call was not logged somewhere"): an email as the first attempt does
+    # not make the Day 1 call late; that circle shows yellow ("no call logged") and later calls fill the follow-up calls.
+    email_only = bool(firstev) and not any(e["date"] == first for e in good_calls)
+    rest_calls, rest_emails = list(good_calls), list(emails)
     slot["touches"] = len(touches)
     slot["calls"] = len(calls)
     slot["emails"] = len(emails)
@@ -409,8 +414,8 @@ def slot_progress(slot, acts, today):
     plays, ci, ei = [], 0, 0
     for step, kind, day, due in sched:
         done, by = None, kind
-        if step == 1 and firstev:
-            done, by = firstev["date"], firstev["kind"]
+        if step == 1 and email_only:
+            by = "email only"
         elif kind == "call":
             if ci < len(rest_calls):
                 done = rest_calls[ci]["date"]; ci += 1
@@ -421,6 +426,8 @@ def slot_progress(slot, acts, today):
             status = "control"
         elif not first:
             status = "not started"
+        elif by == "email only":
+            status = "email only"
         elif done:
             status = "done on time" if done <= due else "done late"
         elif due == today:
@@ -659,11 +666,11 @@ def run(a):
                 ev_date = ed if ed and ed >= entered else today
             elif cb:
                 reason, ev_date = "callback " + cb["callback_date"].isoformat(), cb["callback_date"]
-            elif s["touches"] >= 6:
-                reason = "finished its 6 touches"
+            elif s["touches"] >= len(LOOP_DAYS):
+                reason = f"finished its {len(LOOP_DAYS)} touches"
                 ev_date = max(e["date"] for e in acts if not e["texted"])
-            elif s["arm"] == "control" and s.get("loop_started") and bd_after(parse_day(s["loop_started"]), today) + 1 > WINDOW_BD:
-                reason, ev_date = "Control window closed (15 business days from the first attempt)", add_bd(parse_day(s["loop_started"]), WINDOW_BD)
+            elif s["arm"] == "control" and s.get("loop_started") and bd_after(parse_day(s["loop_started"]), today) + 1 > LOOP_BD:
+                reason, ev_date = f"Control window closed ({LOOP_BD} business days from the first attempt)", add_bd(parse_day(s["loop_started"]), LOOP_BD)
             if reason:
                 rec = {k: v for k, v in s.items() if k not in ("status",)}
                 rec.update({"left_on": today.isoformat(), "reason": reason, "event_date": ev_date.isoformat() if ev_date else None})
@@ -681,8 +688,8 @@ def run(a):
                 else:
                     s.update({"slot": rec["slot"], "status": "open", "vacated_on": today.isoformat()})
             else:
-                if s["arm"] == "loop" and s["day"] > WINDOW_BD and s["touches"] < 6:
-                    flags.append(f"{tag}: {s['builder']} is past day 15 with {s['touches']} of 6 touches (still in its slot)")
+                if s["arm"] == "loop" and s["day"] > LOOP_BD and s["touches"] < len(LOOP_DAYS):
+                    flags.append(f"{tag}: {s['builder']} is past day {LOOP_BD} with {s['touches']} of {len(LOOP_DAYS)} touches (still in its slot)")
 
     # ---- 2. growth check (before refilling, so new slots fill today)
     for tag in REPS:

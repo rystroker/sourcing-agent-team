@@ -26,7 +26,7 @@ _t = _dt0.date.today()
 WARM_SINCE = _dt0.date(_t.year - (1 if _t.month <= 9 else 0), (_t.month - 9 - 1) % 12 + 1, 1).isoformat()  # 9 months back
 PORTAL = "20687613"
 ALIAS = {"Mike": ["Michael Lipman", "Michael"]}  # HubSpot names Mike as Michael Lipman
-LOOP = "6 attempts in 15 business days, at least 3 logged calls, 2 to 3 business days apart"
+LOOP = "7 touches in 10 business days from the first attempt: call + email day 1, CEO reply day 3, calls days 5 and 8, emails days 6 and 10"
 s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
 # The page head (styles, the kit) is today's board template, not the 30 Nov file: one component set across the app
 # (scripts/ui_kit.py; Ryan, 2026-12-04). The 30 Nov board above still supplies the cards.

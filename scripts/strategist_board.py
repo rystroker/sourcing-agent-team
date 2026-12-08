@@ -176,7 +176,7 @@ def build(date):
         {"rule": "Buy box", "value": "5 lots or more, no upper limit; Keenan's Projects tab lists 10 to 75 only", "since": "2026-11-30"},
         {"rule": "Who gets called", "value": "Only builders with a project in its call window; warm only orders them", "since": "2026-11-30"},
         {"rule": "The Rough", "value": "15 builders per rep, rolling refill each morning; does not grow", "since": "2026-12-01"},
-        {"rule": "The Loop", "value": "6 touches in 15 business days, at least 3 logged calls", "since": "2026-11-28"},
+        {"rule": "The Loop", "value": "7 touches in 10 business days from the first attempt, 3 calls (days 1, 5, 8)", "since": "2026-12-08"},
         {"rule": "Target", "value": "10 Project submissions a month per rep (open: or pull-through on a finite list)", "since": "2026-11-28"},
         {"rule": "Loan screen", "value": "Only for a project in its call window; drops a row only when construction loans cover 75%+ of its lots", "since": "2026-12-01"},
         {"rule": "Recency window", "value": "24 months", "since": "2026-11-27"},

@@ -108,7 +108,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .cs-head.cs-r,.cs-row.cs-r{grid-template-columns:24px minmax(110px,1fr) 30px 96px 30px 120px}
 @media (max-width:760px){.cs-head.cs-r,.cs-row.cs-r{grid-template-columns:22px minmax(100px,1fr) 30px 92px 30px 112px}}
 .ld{display:inline-flex;gap:5px;align-items:center}.ld i{position:relative;cursor:default}
-.ld i:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#101828;color:#FFFFFF;font:500 11.5px/1.3 var(--k-f-body);padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:30;pointer-events:none}
+#ldtip{position:fixed;transform:translateX(-50%);background:#101828;color:#FFFFFF;font:500 11.5px/1.3 var(--k-f-body);padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:50;pointer-events:none;box-shadow:0 2px 8px rgba(16,24,40,.25)}
 .ld i:hover{outline:2px solid #0073E6;outline-offset:1px}.ld i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2;background:transparent}
 .ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:#F0B429;border-color:#C98A00}
 .nocall{font:700 10px var(--k-f-body);color:#B54708;margin-left:3px;white-space:nowrap;letter-spacing:-.04em}
@@ -293,6 +293,9 @@ db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).f
    actioned, red if missed / late, yellow if there was only an email and no call logged on the first effort" */
 function loopDots(r){const L=r.loop||{},d=L.dots||[];if(!d.length)return lastAct(r);
 return `<span class="ld" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="ld-${e(x[0])}" data-tip="${e(Kit.dates(x[1]))}"></i>`).join("")}</span>`}
+document.addEventListener("mouseover",ev=>{const i=ev.target.closest&&ev.target.closest(".ld i");let t=document.getElementById("ldtip");if(!i){if(t)t.hidden=true;return}
+if(!t){t=document.createElement("div");t.id="ldtip";t.setAttribute("role","tooltip");(document.querySelector(".ws")||document.body).appendChild(t)}
+t.textContent=i.dataset.tip||"";t.hidden=false;const b=i.getBoundingClientRect(),w=t.offsetWidth/2;t.style.left=Math.max(8+w,Math.min(innerWidth-8-w,b.left+b.width/2))+"px";t.style.top=(b.bottom+6)+"px"});
 function lastAct(r){const a=att(r);let k=a?a.kind:"",t=a?a.t:0;
 if(r.my){const lc=(r.myp||{}).last_connection;const lt=lc&&lc.date?Date.parse(lc.date):0;if(lt&&lt>=t){k=lc.kind;t=lt}}
 const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in parentheses */
