@@ -105,6 +105,8 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 @keyframes eckup{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
 .rsum .rs-d.pop{animation:eckpop .6s ease-out}@keyframes eckpop{0%{transform:scale(1.9);box-shadow:0 0 0 4px #FFD43B}100%{transform:scale(1);box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.eck-coin b,.eck-plus,.rsum .rs-d.pop{animation:none}}
+.ld{display:inline-flex;gap:4px;align-items:center}.ld i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2;background:transparent}
+.ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:#F0B429;border-color:#C98A00}
 .nocall{font:700 10px var(--k-f-body);color:#B54708;margin-left:3px;white-space:nowrap;letter-spacing:-.04em}
 .cs-sub span{font:600 13px var(--k-f-num);color:#FFFFFF;opacity:.85}.cs-sub small{font:400 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;margin-left:4px}
 .cs-card .cs-head{top:35px}.cs-none{margin:0;padding:12px;color:var(--k-text-2)}
@@ -204,13 +206,13 @@ if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.tou
 return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
 /* Ryan, 2026-12-06: "there are three sections "The Rough" "My Projects" and "Project Details". Each should have It's own card
    ... a royal blue sub-header that stays at the top": the list is two cards, each with a pinned royal blue header */
-function list(){if(!ECKSEL[rep]){const i0=D.findIndex(needsCheck);if(i0>=0)cur=i0;ECKSEL[rep]=1}const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`;
+function list(){if(!ECKSEL[rep]){const i0=D.findIndex(needsCheck);if(i0>=0)cur=i0;ECKSEL[rep]=1}const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`,headR=head.replace("<span>Last action</span>","<span>Loop</span>");
 const QN={now:"Action now",next:"Coming up"};const Q=r=>grp(r)==="later"?"next":"now";
 const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"&&L.touches>0?Kit.bizLate(L.next_due):0;
 const due=r.my?((r.myp||{}).stage||"Engaged"):!needsCheck(r)&&!engagedNow(r)&&L.arm==="loop"&&!(L.touches>0)?"not started":needsCheck(r)?"engaged · answer":r.lock?"engaged · done":engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
-return `<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span>${Kit.stageBar(r.stage_rank,r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${lv>0?" late":""}">${e(due)}${!r.my&&L.arm==="loop"&&L.touches>0&&!L.calls?'<small class="nocall" title="No call logged in this loop yet" aria-label="no call logged">☎✕</small>':""}</span>${lastAct(r)}</button>`};
-const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${head}`;
-R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
+return `<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span>${Kit.stageBar(r.stage_rank,r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${lv>0?" late":""}">${e(due)}</span>${r.my?lastAct(r):loopDots(r)}</button>`};
+const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${headR}`;
+R.sort((a,b)=>(Q(a[0])==="now"?0:1)-(Q(b[0])==="now"?0:1));R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
 if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
 const mp=S.reps[rep].mine_pulled;h+=`<section class="cs-card" aria-label="My Engaged Builders"><div class="cs-sub">My Engaged Builders <span>${M.length}</span><small>engaged builders with a live project</small></div>`+(M.length?head+M.map(([r,i])=>row(r,i)).join(""):`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
 document.getElementById("list").innerHTML=h}
@@ -283,6 +285,10 @@ db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).f
 
 /* Ryan, 2026-12-06: "Add a Last Action column showing the last effort to the Rough group and last comms with the engaged
    My projects": Rough = our last attempt (call or email); My Projects = the latest contact either way (attempt or connection) */
+/* Ryan, 2026-12-08: "a Loop Status Indicator inside the builder list ... 6 circles, green if on pace, empty if not yet
+   actioned, red if missed / late, yellow if there was only an email and no call logged on the first effort" */
+function loopDots(r){const L=r.loop||{},d=L.dots||[];if(!d.length)return lastAct(r);
+return `<span class="ld" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="ld-${e(x[0])}" title="${e(x[1])}"></i>`).join("")}</span>`}
 function lastAct(r){const a=att(r);let k=a?a.kind:"",t=a?a.t:0;
 if(r.my){const lc=(r.myp||{}).last_connection;const lt=lc&&lc.date?Date.parse(lc.date):0;if(lt&&lt>=t){k=lc.kind;t=lt}}
 const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in parentheses */

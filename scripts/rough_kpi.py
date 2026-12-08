@@ -44,6 +44,31 @@ def week_of(day):
     return mon, mon + timedelta(days=6)
 
 
+def loop_dots(slot):
+    """Ryan, 2026-12-08: six circles per Rough builder in place of Last action. g = done on pace, r = missed or done late,
+    y = Day 1 filled by an email with no call, o = not yet actioned. Control builders: g per attempt (no schedule)."""
+    out = []
+    for p in (slot.get("plays") or [])[:6]:
+        lab = f"Day {p.get('day')} {p.get('kind')}"
+        if slot.get("arm") == "control":
+            out.append(["o", lab + ": your own cadence"]); continue
+        if p.get("done"):
+            if p.get("step") == 1 and p.get("done_by") == "email" and p.get("kind") == "call":
+                out.append(["y", f"{lab}: email {p['done']}, no call logged"])
+            elif p.get("status") == "done late":
+                out.append(["r", f"{lab}: done late, {p['done']}"])
+            else:
+                out.append(["g", f"{lab}: done {p['done']}"])
+        elif p.get("status") == "overdue":
+            out.append(["r", f"{lab}: missed, due {p.get('due')}"])
+        else:
+            out.append(["o", lab + (": not started" if p.get("status") == "not started" else f": due {p.get('due')}")])
+    if slot.get("arm") == "control":
+        n = int(slot.get("touches") or 0)
+        out = [["g" if i < n else "o", f"Attempt {i + 1}" + (" logged" if i < n else ": your own cadence")] for i in range(6)]
+    return out
+
+
 def loop_status(slot, today):
     """Where a Rough builder stands in its loop today: group (overdue, today, notstarted, later), days late, next play."""
     plays = slot.get("plays") or []
@@ -51,7 +76,8 @@ def loop_status(slot, today):
     base = {"touches": touches, "calls": int(slot.get("calls") or 0), "emails": int(slot.get("emails") or 0),
             "last_touch": slot.get("last_touch") or "", "arm": slot.get("arm") or "", "day": slot.get("day"),
             # Ryan, 2026-12-08: show when a started loop has no logged call (an email filled Day 1)
-            "no_call": slot.get("arm") == "loop" and touches > 0 and int(slot.get("calls") or 0) == 0}
+            "no_call": slot.get("arm") == "loop" and touches > 0 and int(slot.get("calls") or 0) == 0,
+            "dots": loop_dots(slot)}
     if slot.get("arm") == "control":
         nxt = next((p for p in plays if (_d(p["due"]) or today) >= today), None)
         return dict(base, group="notstarted" if touches == 0 else "later", days_late=0,
