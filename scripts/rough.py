@@ -130,7 +130,8 @@ def play_schedule(loop_start):
 
 
 def play_label(step, kind, day):
-    return f"Step {step} of {len(LOOP_DAYS)}: Day {day} {LOOP_NAMES[step - 1] if step in (2, 3, 5, 7) else LOOP_NAMES[step - 1].lower()}"
+    # Ryan, 2026-12-08: the Loop is "6 efforts" (Day 1 call + Email 1 count once): name the day, not a step count
+    return f"Day {day} {LOOP_NAMES[step - 1] if step in (2, 3, 5, 7) else LOOP_NAMES[step - 1].lower()}"
 
 
 # ------------------------------------------------------------------ activity (the Scoreboard's raw pulls)
