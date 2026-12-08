@@ -1,0 +1,35 @@
+set,group,id,builder,project,metro,stage,lots,grade,builder_confidence,checks
+learn,a,pi_raleigh:24202625,C L Harris Group,"4717, 4716 Riverside-Property of Wilk W. Hix",Raleigh,Plan approved,,good: verify,confirmed,lot count not on record
+learn,a,pi:1980338,Hopper Communities,"Hopper Communities, Inc",Charlotte,Plan filed,,good: verify,confirmed,lot count not on record
+learn,a,pi:11528909,Turnstyle Homes LLC,VILLAS AT COTTONWOOD TRAIL,Austin,Site work / approval implied,,good: verify,confirmed,lot count not on record
+learn,a,pi:10314669,Gracepoint Homes,Kresston Sec 14,Houston,On hearing agenda (plat in review),,good: verify,confirmed,lot count not on record
+learn,a,pi:2711199,Kinger Development Group (Kinger Homes),Mt Harmony Matthews Subdivision,Charlotte,Site work / approval implied,,good: verify,confirmed,lot count not on record
+learn,a,pi:10312983,Magnolia Escondido LLC,Escondido Sec 11,Houston,Plat in review,,good: verify,confirmed,lot count not on record; no contact on record
+learn,a,pi:11500627,Cross Custom Homes,LONGMIRE CREEK ESTATES,Houston,Site work / approval implied,,good: verify,confirmed,lot count not on record
+learn,a,pi_raleigh:477593,Mangrum Building Custom Homes,The Nest Townhomes,Raleigh,Plan filed,,good: verify,confirmed,lot count not on record
+learn,b,pi:10023688,Famori family (Videlle Builders LLC),Ambrose Court,Houston,Plat recorded,22,good: verify,confirmed,no contact on record
+learn,b,pi:11529258,Giddens Homes,Scofield Farms Phase 2,Austin,Plat in review,35,good: verify,confirmed,no contact on record
+learn,b,pi:11529161,PHAU - LARIAT 108 LLC,Lariat Section 12A,Austin,Plat recorded,81,good: verify,confirmed,no contact on record
+learn,b,pi:10027385,BB Residential Group Inc (plat owner; same group as Fellows Village),Almeda Genoa Village,Houston,On hearing agenda (plan filed),70,good: verify,confirmed,no contact on record
+learn,c,x725a84e15b,New Life Developers,Kannapolis SW Sect 4 (Plat A & B),Charlotte,Plat recorded,9,not graded,confirmed,
+learn,c,pi:1650716,Doval Builders,HERSHEY STREET TOWNHOMES,Charlotte,Plan filed,20,good: verify,probable,
+learn,c,x030027452b,"Deep Roots Group LLC (Daniel Owen, Christopher Castano; also Castano Design Build)",Riverbrook,Charlotte,Site Plan Approved,16,not graded,confirmed,
+learn,c,pi:10018407,CMC Enterprises Inc (Sandy Leonard),Highland Crossing replat no 1,Houston,Plat recorded,18,good: verify,probable,
+learn,c,x9340e7dbca,Level Up Contracting,82 Sumner Ave Townhomes,Charlotte,PSA approved,13,not graded,confirmed,
+learn,c,pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),Charlotte,Site work / approval implied,22,good: verify,probable,
+learn,c,pi:10311602,Lamerie / Justin Tipler,Pine Island at Woodforest Sec 5,Houston,Plat in review,,good: verify,probable,lot count not on record
+learn,c,pi_raleigh:10699066,Tiara Homes,Hickory Mountain Reserve First Plat 7-27-2026,Raleigh,Plan approved,48,good: verify,probable,
+learn,d,pi_raleigh:1408166,"ICG Homes, LLC",7928 WEXFORD WATERS LN WAKE FOREST 27587,Raleigh,Site work / approval implied,51,good: verify,confirmed,
+learn,d,pi:10010732,RDZ Holdings LLC,Highland Heights Green Partial Replat No 1,Houston,On hearing agenda (plan filed),10,good: verify,confirmed,
+learn,d,pi:7079546,City Choice Homes,Colonial Heights Annex,Houston,Plat in review,61,good: verify,confirmed,
+learn,d,pi:10024355,Marbella Homes LLC (Nidal Abuata),Winzer Heights,Houston,Plat recorded,39,good: verify,confirmed,
+test,a,pi:1449711,Edward Andrews Homes (eahomes.com),Heirloom,Atlanta,On hearing agenda (plan filed),,good: verify,confirmed,lot count not on record; no contact on record
+test,a,pi:12720075,VALE BUILDING GROUP INC,Prairie Springs,Austin,Plan filed,,good: verify,confirmed,lot count not on record; no contact on record
+test,a,pi:2715264,Red Cedar Homes (Red Cedar Capital Partners),13007-13009 Ethelyn Circle,Charlotte,Plat in review,,good: verify,confirmed,lot count not on record
+test,b,pi_raleigh:11269547,Ben Stout Construction,AMBROSIA FARM (FINAL/PH 2 & 3),Raleigh,Plat recorded,41,good: verify,confirmed,no contact on record
+test,b,pi:10009651,W & W Builders (Craig Weinstock),Riverside Terrace Sec 6,Houston,Plat recorded,42,good: verify,confirmed,no contact on record
+test,c,pi_raleigh:13796712,Matthew Winslow / Michael Moss group (Youngsville NC),River Landing Subdivision Phase 1,Raleigh,Site work / approval implied,27,good: verify,probable,no contact on record
+test,c,x27286f0621,Northway Homes,8988 Robinson Church Rd (annex/CZ),Charlotte,Administrative Review,,not graded,confirmed,lot count not on record
+test,c,x4e59914f39,TruForge Homes (Gaddis Bros Property Holdings),Olympia & Wright at Wilkinson (141 Wilkinson Ct SE),Charlotte,PSA approved; plat recorded,5,not graded,confirmed,
+test,d,pi_raleigh:2571977,JSJ Builders,"Emily Gardens Phase 1, Section 1 (Lots # 61, 62 & 86)",Raleigh,Site work / approval implied,11,good: verify,confirmed,
+test,d,pi_raleigh:2574048,RiverWILD,Archers Park Phase 2 - 5 Lots,Raleigh,Site work / approval implied,43,good: verify,confirmed,
