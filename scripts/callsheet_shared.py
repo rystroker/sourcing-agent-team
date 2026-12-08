@@ -105,7 +105,11 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 @keyframes eckup{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
 .rsum .rs-d.pop{animation:eckpop .6s ease-out}@keyframes eckpop{0%{transform:scale(1.9);box-shadow:0 0 0 4px #FFD43B}100%{transform:scale(1);box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.eck-coin b,.eck-plus,.rsum .rs-d.pop{animation:none}}
-.ld{display:inline-flex;gap:4px;align-items:center}.ld i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2;background:transparent}
+.cs-head.cs-r,.cs-row.cs-r{grid-template-columns:24px minmax(110px,1fr) 30px 96px 30px 120px}
+@media (max-width:760px){.cs-head.cs-r,.cs-row.cs-r{grid-template-columns:22px minmax(100px,1fr) 30px 92px 30px 112px}}
+.ld{display:inline-flex;gap:5px;align-items:center}.ld i{position:relative;cursor:default}
+.ld i:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#101828;color:#FFFFFF;font:500 11.5px/1.3 var(--k-f-body);padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:30;pointer-events:none}
+.ld i:hover{outline:2px solid #0073E6;outline-offset:1px}.ld i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2;background:transparent}
 .ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:#F0B429;border-color:#C98A00}
 .nocall{font:700 10px var(--k-f-body);color:#B54708;margin-left:3px;white-space:nowrap;letter-spacing:-.04em}
 .cs-sub span{font:600 13px var(--k-f-num);color:#FFFFFF;opacity:.85}.cs-sub small{font:400 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;margin-left:4px}
@@ -206,11 +210,11 @@ if(L.arm==="control")return {cls:"",t:"Your own cadence"+(L.touches?` · ${L.tou
 return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
 /* Ryan, 2026-12-06: "there are three sections "The Rough" "My Projects" and "Project Details". Each should have It's own card
    ... a royal blue sub-header that stays at the top": the list is two cards, each with a pinned royal blue header */
-function list(){if(!ECKSEL[rep]){const i0=D.findIndex(needsCheck);if(i0>=0)cur=i0;ECKSEL[rep]=1}const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`,headR=head.replace("<span>Last action</span>","<span>Loop</span>");
+function list(){if(!ECKSEL[rep]){const i0=D.findIndex(needsCheck);if(i0>=0)cur=i0;ECKSEL[rep]=1}const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`,headR=head.replace('class="cs-head"','class="cs-head cs-r"').replace("<span>Status</span><span>Last action</span>","<span>Loop</span>");
 const QN={now:"Action now",next:"Coming up"};const Q=r=>grp(r)==="later"?"next":"now";
 const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"&&L.touches>0?Kit.bizLate(L.next_due):0;
 const due=r.my?((r.myp||{}).stage||"Engaged"):!needsCheck(r)&&!engagedNow(r)&&L.arm==="loop"&&!(L.touches>0)?"not started":needsCheck(r)?"engaged · answer":r.lock?"engaged · done":engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
-return `<button class="cs-row${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span>${Kit.stageBar(r.stage_rank,r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="due${lv>0?" late":""}">${e(due)}</span>${r.my?lastAct(r):loopDots(r)}</button>`};
+return `<button class="cs-row${r.my?"":" cs-r"}${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span>${Kit.stageBar(r.stage_rank,r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span><span class="mo">${r.months==null?"—":e(r.months)}</span>${r.my?`<span class="due${lv>0?" late":""}">${e(due)}</span>`:""}${r.my?lastAct(r):loopDots(r)}</button>`};
 const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${headR}`;
 R.sort((a,b)=>(Q(a[0])==="now"?0:1)-(Q(b[0])==="now"?0:1));R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
 if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
@@ -288,7 +292,7 @@ db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).f
 /* Ryan, 2026-12-08: "a Loop Status Indicator inside the builder list ... 6 circles, green if on pace, empty if not yet
    actioned, red if missed / late, yellow if there was only an email and no call logged on the first effort" */
 function loopDots(r){const L=r.loop||{},d=L.dots||[];if(!d.length)return lastAct(r);
-return `<span class="ld" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="ld-${e(x[0])}" title="${e(x[1])}"></i>`).join("")}</span>`}
+return `<span class="ld" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="ld-${e(x[0])}" data-tip="${e(Kit.dates(x[1]))}"></i>`).join("")}</span>`}
 function lastAct(r){const a=att(r);let k=a?a.kind:"",t=a?a.t:0;
 if(r.my){const lc=(r.myp||{}).last_connection;const lt=lc&&lc.date?Date.parse(lc.date):0;if(lt&&lt>=t){k=lc.kind;t=lt}}
 const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in parentheses */
