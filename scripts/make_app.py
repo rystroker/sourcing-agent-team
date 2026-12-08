@@ -58,7 +58,7 @@ def scope_css(css, scope):
         while k < n and depth:
             depth += {"{": 1, "}": -1}.get(css[k], 0); k += 1
         inner = css[j + 1:k - 1]
-        if head.startswith("@media") or head.startswith("@supports"):
+        if head.startswith(("@media", "@supports", "@container")):
             out.append(head + "{" + scope_css(inner, scope) + "}")
         elif head.startswith("@"):
             out.append(head + "{" + inner + "}")

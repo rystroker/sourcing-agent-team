@@ -98,6 +98,14 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .ltl-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.ltl-key i{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2}
 .ltl-key i.k-g{background:#12B76A;border-color:#12B76A}.ltl-key i.k-r{background:#D92D20;border-color:#D92D20}.ltl-key i.k-y{background:#F0B429;border-color:#C98A00}
 
+/* Ryan, 2026-12-08: "find a better way for the board to adjust when the window size changes". The Loop timeline sizes to
+   the space left of the rep toggle (container query), never under it: full labels, then icons + day, then two rows. */
+.mhead:has(.ltl) .mh-l{flex:1 1 470px;min-width:0;container-type:inline-size}.mhead:has(.ltl) .mh-r{flex:0 0 auto;flex-wrap:nowrap}
+@media (max-width:700px){.mhead:has(.ltl) .mh-r{flex-wrap:wrap;margin-left:0;min-width:0;max-width:100%}.mhead:has(.ltl) .meter,.mhead:has(.ltl) .meter .rs-row{min-width:0;max-width:100%}.mhead:has(.ltl) .meter .rs-dots{flex-wrap:wrap}.mhead:has(.ltl) .mh-rc{justify-items:start}}
+.ltl li{min-width:0}
+@container (max-width:755px){.ltl{gap:18px}.ltl li+li::before{left:-14px;width:10px}.lt-tx b,.lt-who{display:none}.lt-tx small{font-size:11px}}
+@container (max-width:515px){.ltl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 18px}.ltl li:nth-child(4)::before{display:none}}
+.lb-none{font-size:12.5px;color:var(--k-text-2,#475467)}
 .mh-rc{display:grid;justify-items:end;gap:3px}.mh-rc .fresh{font-size:11px!important;margin:0!important}
 .rsum .rs-row{display:flex;align-items:center}
 
@@ -322,7 +330,7 @@ if(r.my){const lc=(r.myp||{}).last_connection;const lt=lc&&lc.date?Date.parse(lc
 const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in parentheses */
 return t?`<span class="la" title="${e(dd)} day${dd===1?"":"s"} ago">${e(String(k||"").toLowerCase())} ${e(dshort(t))} (${e(dd)}d)</span>`:`<span class="la none">none logged</span>`}
 function myBar(r){const m=r.myp||{},lc=m.last_connection;
-return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Engaged Builder</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):Kit.chip("No submission yet","warn")}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
+return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Engaged Builder</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):'<span class="lb-none">No submission yet</span>'}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
 function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":n.cls==="late"?"bad":L.group==="overdue"||L.group==="today"?"warn":"neutral";
 const t=String(n.t||"").replace(/^Step (\d+) of (\d+): /,"Step $1 of $2 · ").replace(/ (\d+) business days? late$/,(m,d)=>` ${d} workday${d==="1"?"":"s"} late`);
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">The Rough</span>${t?Kit.chip(t,tone):""}${L.arm==="loop"&&L.touches>0&&!L.calls?Kit.chip("No call logged yet","warn"):""}${extra||""}</section>`}
@@ -344,7 +352,7 @@ el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-labe
   const ML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
   const ST=[["1",PH+ML,"c","Call + Email 1",""],["3",ML,"m","CEO reply","Ryan sends · you make sure it goes"],["5",PH,"c","Follow-up call",""],["6",ML,"m","Email 2",""],["8",PH,"c","Follow-up call",""],["10",ML,"m","Email 3",""]];
   const tl=document.createElement("ol");tl.className="ltl";tl.setAttribute("aria-label","The Loop: 6 efforts in 10 business days");
-  tl.innerHTML=ST.map(x=>`<li class="lt-${x[2]}${x[0]==="1"?" lt-2":""}"${x[4]?` title="${e(x[4])}"`:""}><i>${x[1]}</i><span class="lt-tx"><b>${e(x[3])}</b><small>Day ${x[0]}${x[4]?" · Ryan sends":""}</small></span></li>`).join("");
+  tl.innerHTML=ST.map(x=>`<li class="lt-${x[2]}${x[0]==="1"?" lt-2":""}"${x[4]?` title="${e(x[4])}"`:""}><i>${x[1]}</i><span class="lt-tx"><b>${e(x[3])}</b><small>Day ${x[0]}${x[4]?'<span class="lt-who"> · Ryan sends</span>':""}</small></span></li>`).join("");
   [...ml.children].forEach(c=>{if(c.id!=="sw")c.hidden=true});const sw=document.getElementById("sw"),fr=document.querySelector(".fresh");
   const rc=document.createElement("div");rc.className="mh-rc";if(sw)rc.appendChild(sw);if(fr)rc.appendChild(fr);
   const key=document.createElement("div");key.className="ltl-key";key.setAttribute("aria-label","Circle key");
