@@ -489,6 +489,8 @@ def check_triage_worked(run, root):
             ids |= {str(x.get("company_id")) for x in r.get("slots", []) if x.get("status") == "filled" and x.get("company_id")}
     bad = []
     for r in rows:
+        if (r.get("builder") or "").strip() and "builder_id" in r and not r["builder_id"]:
+            bad.append(f"{r.get('builder')} ({r.get('id')}): no builder_id; add it to the registry (scripts/registry.py --build)")
         if r.get("in_rough") or (r.get("on_call_sheet") or "").strip() or (r.get("hubspot_id") and str(r["hubspot_id"]) in ids):
             bad.append(f"{r.get('builder')} ({r.get('id')}): already worked ({r.get('in_rough') or r.get('on_call_sheet') or 'company in a Rough'}) but on the triage list")
     return bad

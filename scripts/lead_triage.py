@@ -15,6 +15,7 @@ import argparse, csv, glob, hashlib, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import facts as F  # noqa: E402
+import registry as REG  # noqa: E402  one id per builder: every join goes through REG.resolve
 
 P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))   # the one home for every rule
 MIN_LOTS = P["lot_band"]["min"]
@@ -109,12 +110,11 @@ def worked_index(date):
     """Ryan, 2026-12-08: a filing from a builder someone already works "should not happen if done correctly", so it never
     becomes a lead. -> (by HubSpot company id, by normalized name) -> (where, words). Sources: the Rough (company id and
     name), the board's HubSpot pull (deals, departed owners) and the Radar's HubSpot matches (lifecycle, owner; High only)."""
-    by_id, by_name = {}, {}
+    by_bid = {}
     def put(cid, name, where, words):
-        if cid:
-            by_id.setdefault(str(cid), (where, words))
-        if name:
-            by_name.setdefault(F.norm(re.sub(r"\(.*?\)", " ", name)), (where, words))
+        bid = REG.resolve(name, cid)
+        if bid:
+            by_bid.setdefault(bid, (where, words))
     reps = {"ben": "Ben", "mike": "Mike"}
     for tag, slots in F.rough_members(date).items():
         for sl in slots:
@@ -154,18 +154,16 @@ def worked_index(date):
                 why = "has a Builder Deal Pipeline record"
             elif lc == WK["disqualified_lifecycle"]:
                 why = "HubSpot Disqualified"
-            if why:
-                by_id[str(cid)] = ("owner cleanup", why)
-    return by_id, by_name
+            bid = REG.resolve(hubspot_id=cid)
+            if why and bid:
+                by_bid[bid] = ("owner cleanup", why)
+    return by_bid
 
 
 def worked_of(r, W, call_sheet):
-    by_id, by_name = W
-    if r["hubspot_id"] and r["hubspot_id"] in by_id:
-        return by_id[r["hubspot_id"]]
-    n = F.norm(re.sub(r"\(.*?\)", " ", r["builder"]))
-    if n and n in by_name:
-        return by_name[n]
+    w = W.get(r.get("builder_id") or "")
+    if w:
+        return w
     if (call_sheet or "").strip():
         return ("call sheet", call_sheet.strip())
     return None
@@ -213,7 +211,7 @@ def triage_row(l, tab, today, held, rough):
         "date": d, "date_label": dlabel, "lots": lots if lots is not None else "", "grade": grade or "not graded",
         "grade_reason": l.get("lead_grade_reason", ""), "builder_confidence": l.get("builder_confidence", ""),
         "builder_basis": l.get("builder_basis", ""), "new_to_list": l.get("new_to_our_list", ""), "target_fit": l.get("target_fit", ""),
-        "hubspot_id": hs, "hubspot_url": f"https://app.hubspot.com/contacts/20687613/record/0-2/{hs}" if hs else "",
+        "builder_id": REG.resolve(b, hs) or "", "hubspot_id": hs, "hubspot_url": f"https://app.hubspot.com/contacts/20687613/record/0-2/{hs}" if hs else "",
         "on_call_sheet": l.get("call_sheet", ""), "in_rough": rough.get(norm, ""), "phone": phone, "email": email,
         "address": l.get("site_address", ""), "plat_owner": l.get("plat_pdf_owner", ""), "source": l.get("source", ""),
         "loaded_on": iso(l.get("data_loaded_on")), "checks": checks, "suggest": sug,

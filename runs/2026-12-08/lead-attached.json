@@ -63,6 +63,21 @@
 "why": "in Mike's Rough"
 },
 {
+"id": "pi_raleigh:24075171",
+"builder": "Toledo Builders",
+"project": "2638A and 2636 Kirk Rd",
+"county": "Durham",
+"metro": "Raleigh",
+"stage": "Plan approved",
+"date": "2026-06-27",
+"date_label": "Plan approved",
+"lots": "",
+"hubspot_id": "",
+"window": "Plan approved: AD&C loan now",
+"where": "owner cleanup",
+"why": "HubSpot owner has left"
+},
+{
 "id": "pi:1980338",
 "builder": "Hopper Communities",
 "project": "Hopper Communities, Inc",
@@ -138,6 +153,21 @@
 "why": "in Ben's Rough"
 },
 {
+"id": "pi:2711199",
+"builder": "Kinger Development Group (Kinger Homes)",
+"project": "Mt Harmony Matthews Subdivision",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"stage": "Site work / approval implied",
+"date": "2026-09-04",
+"date_label": "Plan approved",
+"lots": "",
+"hubspot_id": "20360324871",
+"window": "Plan approved: AD&C loan now",
+"where": "rough",
+"why": "in Mike's Rough"
+},
+{
 "id": "pi:1675468",
 "builder": "South Creek Construction (Bluestream Partners)",
 "project": "Bailey's Forest Ph 1 Map 1",
@@ -211,6 +241,21 @@
 "window": "Plat recorded (window not graded by Keenan)",
 "where": "rough",
 "why": "in Ben's Rough"
+},
+{
+"id": "pi:1649959",
+"builder": "Kinger Development Group (Kinger Homes)",
+"project": "Towns at Hayden Way",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"stage": "Site work / approval implied",
+"date": "2026-07-17",
+"date_label": "Plan approved",
+"lots": 46,
+"hubspot_id": "20360324871",
+"window": "Plan approved: AD&C loan now",
+"where": "rough",
+"why": "in Mike's Rough"
 },
 {
 "id": "pi_raleigh:2574254",
@@ -316,6 +361,21 @@
 "window": "Plan approved: AD&C loan now",
 "where": "owner cleanup",
 "why": "has a Builder Deal Pipeline record"
+},
+{
+"id": "pi:2716871",
+"builder": "South Creek Homes",
+"project": "Black Farms Rd Subdivision",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"stage": "Plan filed",
+"date": "2026-10-29",
+"date_label": "Plan filed",
+"lots": 30,
+"hubspot_id": "56020387354",
+"window": "Plan filed: land development loan coming",
+"where": "rough",
+"why": "in Mike's Rough"
 },
 {
 "id": "xedce94c035",
@@ -498,6 +558,21 @@
 "why": "builder already on Ben's call sheet (other projects)"
 },
 {
+"id": "pi:1675423",
+"builder": "South Creek Homes",
+"project": "Black Farms Road Farmhouse Cluster (#423643)",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"stage": "Site work / approval implied",
+"date": "2026-06-04",
+"date_label": "Plan approved",
+"lots": 6,
+"hubspot_id": "56020387354",
+"window": "Plan approved: AD&C loan now",
+"where": "rough",
+"why": "in Mike's Rough"
+},
+{
 "id": "pi_raleigh:11517480",
 "builder": "TL Hardin Group",
 "project": "TL Hardin",
@@ -541,6 +616,21 @@
 "window": "Plat recorded (window not graded by Keenan)",
 "where": "owner cleanup",
 "why": "HubSpot 6 - Customer"
+},
+{
+"id": "xc1b3b95aa0",
+"builder": "Olympia & Wright Homes (owner-builder)",
+"project": "Olympia & Wright at Maiden (440 Maiden Ln SW)",
+"county": "Cabarrus",
+"metro": "Charlotte",
+"stage": "PSA approved",
+"date": "2026-03-24",
+"date_label": "PSA approved",
+"lots": 5,
+"hubspot_id": "",
+"window": "Plan approved: AD&C loan now",
+"where": "owner cleanup",
+"why": "HubSpot Engaged"
 },
 {
 "id": "x4e59914f39",
@@ -886,6 +976,21 @@
 "window": "Plan approved: AD&C loan now",
 "where": "owner cleanup",
 "why": "HubSpot Recycle"
+},
+{
+"id": "pi:1675119",
+"builder": "South Creek Homes",
+"project": "The Forest at Bailey's Glen: Clubhouse",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"stage": "Site work / approval implied",
+"date": "2026-06-22",
+"date_label": "Plan approved",
+"lots": "",
+"hubspot_id": "56020387354",
+"window": "Plan approved: AD&C loan now",
+"where": "rough",
+"why": "in Mike's Rough"
 },
 {
 "id": "pi:1650481",
