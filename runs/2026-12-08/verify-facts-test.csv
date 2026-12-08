@@ -1,0 +1,11 @@
+id,builder,loan_result,hs_lifecycle,hs_owner,hs_engaged,hs_lost_deal,hs_owner_left,builder_role,product,stage_is_plan_or_plat,lots_found,has_contact,source
+pi:1449711,Edward Andrews Homes (eahomes.com),CLEAR,,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi:12720075,VALE BUILDING GROUP INC,UNCLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi:2715264,Red Cedar Homes (Red Cedar Capital Partners),UNCLEAR,1191618385,Ben Conte,yes,no,no,homebuilder,single-family,yes,,yes,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi_raleigh:11269547,Ben Stout Construction,CLEAR,opportunity,Ben Conte,yes,yes,no,homebuilder,unknown,yes,41,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi:10009651,W & W Builders (Craig Weinstock),CLEAR,,,no,no,no,homebuilder,unknown,yes,42,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi_raleigh:13796712,Matthew Winslow / Michael Moss group (Youngsville NC),CLEAR,164524984,,no,no,no,developer,unknown,no,27,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
+x27286f0621,Northway Homes,CLEAR,customer,Michael Lipman,yes,yes,no,homebuilder,unknown,no,,yes,"Elementix + HubSpot read-only + input json, 2026-12-08"
+x4e59914f39,TruForge Homes (Gaddis Bros Property Holdings),CLEAR,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,5,yes,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi_raleigh:2571977,JSJ Builders,UNCLEAR,salesqualifiedlead,Ben Conte,yes,no,no,homebuilder,unknown,yes,11,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi_raleigh:2574048,RiverWILD,CLEAR,1191618385,Michael Lipman,yes,no,no,homebuilder,unknown,yes,43,yes,"Elementix + HubSpot read-only + input json, 2026-12-08"
