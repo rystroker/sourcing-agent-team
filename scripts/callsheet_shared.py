@@ -85,14 +85,17 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .grp-h span{color:var(--k-text-2);font-weight:500}
 @media (max-width:760px){.cs-head,.cs-row{grid-template-columns:22px minmax(100px,1fr) 30px 92px 30px 66px 110px}}
 .rsum{display:grid;gap:4px;font-size:13px;color:var(--k-text-2)}
-.rs2{display:flex;align-items:center;gap:18px}.rsum .rs2 .rs-row{display:flex;align-items:center;gap:10px;grid-template-columns:none}
-.lstrip{display:flex;align-items:flex-start;gap:0;list-style:none;margin:0;padding:0;position:relative}
-.lstrip li{display:grid;justify-items:center;gap:3px;width:34px;position:relative;cursor:default}
-.lstrip li+li::before{content:"";position:absolute;top:11px;right:calc(50% + 11px);width:12px;height:2px;background:var(--k-border-2,#C4C9D2)}
-.lstrip i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;grid-auto-flow:column;box-sizing:border-box}
-.lstrip i svg{width:11px;height:11px}.lstrip .ls-2 i{width:30px}.lstrip .ls-2 i svg{width:10px;height:10px}
-.lstrip .ls-c i{background:#003F80;color:#FFFFFF}.lstrip .ls-m i{background:#EEF5FD;color:#003F80;box-shadow:inset 0 0 0 1.5px #0073E6}
-.lstrip span{font:600 10px/1 var(--k-f-body);color:var(--k-text-2,#475467)}
+.ltl{display:flex;flex-wrap:nowrap;align-items:center;gap:22px;list-style:none;margin:0;padding:0}
+.ltl li{display:flex;align-items:center;gap:7px;position:relative;flex:0 0 auto}
+.ltl li+li::before{content:"";position:absolute;left:-17px;top:50%;width:12px;height:2px;background:var(--k-border-2,#C4C9D2)}
+.ltl i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;grid-auto-flow:column;box-sizing:border-box}
+.ltl i svg{width:13px;height:13px}.ltl .lt-2 i{width:38px;border-radius:13px}.ltl .lt-2 i svg{width:12px;height:12px}
+.ltl .lt-c i{background:#003F80;color:#FFFFFF}.ltl .lt-m i{background:#EEF5FD;color:#003F80;box-shadow:inset 0 0 0 1.5px #0073E6}
+.lt-tx{display:grid;line-height:1.15;min-width:0}.lt-tx b{font:600 12px var(--k-f-body);color:var(--k-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt-tx b em{font:600 10px var(--k-f-body);font-style:normal;color:#93370D;background:#FEF0C7;border-radius:4px;padding:0 4px;margin-left:2px}
+.lt-tx small{font:600 10.5px var(--k-f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--k-text-2,#475467);white-space:nowrap}
+.mh-rc{display:grid;justify-items:end;gap:3px}.mh-rc .fresh{font-size:11px!important;margin:0!important}
+.rsum .rs-row{display:flex;align-items:center}
 
 .rsum b{font:600 14px var(--k-f-num);color:var(--k-text)}
 .rsum .rs-dots{display:inline-flex;gap:3px}.rsum .rs-d{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}
@@ -320,17 +323,23 @@ DR.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=
 const cap=X.cap||15,open=Math.max(0,cap-DR.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
 const late=DR.filter(r=>(r.loop||{}).arm==="loop"&&(r.loop||{}).touches>0&&Kit.lateDue((r.loop||{}).next_due)).length;
 const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<late?" late":k<DR.length?" in":""}${k===DR.length&&ECKPOP[rep]?" pop":""}"></i>`).join("");
-/* Ryan, 2026-12-08: "the status bar in the top right does not need copy, it should be intuitive. Move the status bar to the
-   far right of the section. To the left of it ... a small condensed version of the Loop". The numbers live on hover. */
+/* Ryan, 2026-12-08: "the status bar ... does not need copy, it should be intuitive"; then "show this [the Loop timeline] on
+   the call sheets tab, on the left side where CALL SHEETS currently stands. Move the Mike | Ben toggle ... clean up the top
+   section ... make it tight". UX Lead: timeline left, toggle at the right edge (it scopes everything below), slot dots
+   last; no page title, no second Loop graphic; numbers on hover. */
 const tip=`${R.first}: ${DR.length} of ${cap} in the Rough · ${open} open · ${late} late · ${cnt("today")} due today · ${eng.length} engaged this week · attempts ${calls+emails} (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"})`;
-const PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
-const ML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
-const LS=[["1",PH+ML,"c","Day 1: call + Email 1"],["3",ML,"m","Day 3: CEO reply (Ryan sends)"],["5",PH,"c","Day 5: follow-up call"],["6",ML,"m","Day 6: Email 2"],["8",PH,"c","Day 8: follow-up call"],["10",ML,"m","Day 10: Email 3"]];
-const strip=`<ol class="lstrip" aria-label="The Loop: ${LS.map(x=>x[3]).join(", ")}">${LS.map(x=>`<li class="ls-${x[2]}${x[0]==="1"?" ls-2":""}" title="${e(x[3])}"><i>${x[1]}</i><span>D${x[0]}</span></li>`).join("")}</ol>`;
-el.className="rsum meter";el.innerHTML=`<div class="rs2">${strip}<div class="rs-row" role="img" aria-label="${e(tip)}" title="${e(tip)}">${Kit.rep(R.first)}<span class="rs-dots">${dots}</span></div></div>`;
-{const ml=document.querySelector(".mh-l"),sw=document.getElementById("sw"),fr=document.querySelector(".fresh"),h=document.getElementById("who");
- if(ml&&sw&&h&&!ml.querySelector(".mh-titlerow")){const tr=document.createElement("div");tr.className="mh-titlerow";h.parentNode.insertBefore(tr,h);tr.appendChild(h);tr.appendChild(sw);const sr=document.createElement("div");sr.className="mh-subrow";tr.after(sr);if(fr)sr.appendChild(fr);const hp=ml.querySelector(".mh-help");if(hp)sr.appendChild(hp)}}
-{const hr=document.querySelector(".mh-r");if(hr&&(el.parentNode!==hr||hr.lastElementChild!==el))hr.appendChild(el)}
+el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-label="${e(tip)}" title="${e(tip)}"><span class="rs-dots">${dots}</span></div>`;
+{const ml=document.querySelector(".mh-l"),hr=document.querySelector(".mh-r");
+ if(ml&&hr&&!ml.querySelector(".ltl")){
+  const PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
+  const ML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+  const ST=[["1",PH+ML,"c","Call + Email 1",""],["3",ML,"m","CEO reply","Ryan sends · you make sure it goes"],["5",PH,"c","Follow-up call",""],["6",ML,"m","Email 2",""],["8",PH,"c","Follow-up call",""],["10",ML,"m","Email 3",""]];
+  const tl=document.createElement("ol");tl.className="ltl";tl.setAttribute("aria-label","The Loop: 6 efforts in 10 business days");
+  tl.innerHTML=ST.map(x=>`<li class="lt-${x[2]}${x[0]==="1"?" lt-2":""}"${x[4]?` title="${e(x[4])}"`:""}><i>${x[1]}</i><span class="lt-tx"><b>${e(x[3])}</b><small>Day ${x[0]}${x[4]?" · Ryan sends":""}</small></span></li>`).join("");
+  [...ml.children].forEach(c=>{if(c.id!=="sw")c.hidden=true});const sw=document.getElementById("sw"),fr=document.querySelector(".fresh");
+  const rc=document.createElement("div");rc.className="mh-rc";if(sw)rc.appendChild(sw);if(fr)rc.appendChild(fr);
+  ml.appendChild(tl);hr.appendChild(rc)}
+ if(hr&&(el.parentNode!==hr||hr.lastElementChild!==el))hr.appendChild(el)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}
 function callNow(r){const okp=x=>/\d{3}\D*\d{4}/.test(String(x.phone||""));const k=(r.contacts||[]).find(okp)||(r.contacts||[])[0];if(!k)return '<span class="callnow">No contact on record</span>';
 return `<span class="callnow">Call <b>${e(k.name||"")}</b>${k.title?` <small>${e(k.title)}</small>`:""}${okp(k)?` <a class="ph call" href="tel:${e(String(k.phone).replace(/[^0-9+]/g,""))}">${e(k.phone)}</a>`:(k.email?` <a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:"")}</span>`}
