@@ -97,6 +97,11 @@ a.k-link:hover{text-decoration:underline}
 .k-chip[data-tone=warn]{background:var(--k-warn-soft);color:var(--k-warn)}
 .k-chip[data-tone=bad]{background:var(--k-bad-soft);color:var(--k-bad)}
 .k-chip.k-lg{font-size:var(--k-fs-sm);padding:6px 12px}
+/* stage bar: a 96px track, the fill grows by step, the short name sits inside it (white on the blue scale) */
+.k-sb{display:inline-block;width:96px;height:16px;border-radius:4px;background:var(--k-neutral-soft);vertical-align:middle;overflow:hidden}
+.k-sb>i{display:block;height:16px;border-radius:4px;font:700 9px/16px var(--k-f-body);font-style:normal;color:#FFFFFF;padding:0 4px;box-sizing:border-box;white-space:nowrap;letter-spacing:0;text-align:left}
+.k-sb1{background:#4A8FDB}.k-sb2{background:#2F7FD8}.k-sb3{background:#1A6FCC}.k-sb4{background:#0058B3}.k-sb5{background:#003F80}
+.k-sb.k-sb0{background:none;font:400 12px/16px var(--k-f-body);color:var(--k-text-2);text-align:center}
 /* 4. rep chip: a neutral identity, the same for every rep */
 .k-rep{display:inline-flex;align-items:center;gap:6px;font:600 var(--k-fs-xs)/1 var(--k-f-body);color:var(--k-text);
  background:var(--k-surface);border:1px solid var(--k-border);border-radius:var(--k-r-pill);padding:2px 9px 2px 2px;white-space:nowrap;vertical-align:middle}
@@ -226,6 +231,11 @@ function stamp(v){const t=new Date(v);if(isNaN(t))return "";const p={};new Intl.
 /* every ISO date inside a sentence, through the same formatter */
 const dates=s=>String(s??"").replace(/\b\d{4}-\d{2}-\d{2}\b/g,x=>date(x));
 const chip=(label,tone,cls)=>`<span class="k-chip${cls?" "+cls:""}"${tone&&tone!=="neutral"?` data-tone="${tone}"`:""}>${e(label)}</span>`;
+/* stage bar (Ryan, 2026-12-08: "use the length of the label to convey a timeline ... Plan (r) or Plan (a), Plat (r) Plat (a)
+   ... the smaller text is fine bc the bar is intuitive"): length = how far along, short name inside, full name on hover */
+const SB=[null,["Plan (r)","Plan in review"],["Plan (a)","Plan approved"],["Plat (r)","Plat in review"],["Plat (a)","Platted"],["Building","Building"]];
+const stageBar=(rank,name)=>{const s=SB[rank];if(!s)return `<span class="k-sb k-sb0" title="${e(name||"")}">—</span>`;
+ return `<span class="k-sb" title="${e(s[1])} · step ${rank} of 5"><i class="k-sb${rank}" style="width:${40+(rank-1)*14}px">${e(s[0])}</i></span>`};
 const rep=n=>{const s=String(n||"").trim();return s?`<span class="k-rep"><i aria-hidden="true">${e(s[0].toUpperCase())}</i>${e(s.split(/\s+/)[0])}</span>`:""};
 const tile=(label,value,sub,o)=>`<div class="k-tile${o&&o.sm?" k-sm":""}"><div class="k-tl">${label}</div><div class="k-tv">${value}</div>${sub?`<div class="k-ts">${sub}</div>`:""}${o&&o.meter!=null?`<div class="k-meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,o.meter))}%"></i></div>`:""}</div>`;
 const card=(title,body,o)=>{o=o||{};const h=`<div class="k-ch"><h2>${title}</h2>${o.action?`<span class="k-ca">${o.action}</span>`:""}${o.note?`<p class="k-cn">${o.note}</p>`:""}</div>`;
@@ -308,7 +318,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 function bizLate(due,now){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(due||""));if(!m)return 0;const d=new Date(+m[1],+m[2]-1,+m[3]),t=now||Date.now();let n=0;
  for(let i=0;i<400;i++){do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);d.setHours(12,0,0,0);if(t>d.getTime())n++;else break}return n}   /* business-day noons passed since the due day */
 function lateDue(due,now){return bizLate(due,now)>0}
-return {bizLate,top3,map,lateDue,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+return {stageBar,bizLate,top3,map,lateDue,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 """
 
 
