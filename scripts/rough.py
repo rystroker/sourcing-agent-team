@@ -74,7 +74,7 @@ def load_checks(path):
     out = {}
     for d in j.get("docs", []):
         x = d.get("data", d)
-        if x.get("q1") or x.get("q2"):
+        if x.get("financing") or x.get("q1") or x.get("q2"):
             for k in (str(x.get("company_id") or ""), norm(x.get("builder") or "")):
                 if k:
                     out[k] = x
@@ -605,7 +605,7 @@ def run(a):
                 if ans:
                     for r_ in reversed(reps[tag]["exited"]):
                         if r_.get("builder") == s.get("builder"):
-                            r_["check"] = {k: ans.get(k, "") for k in ("q1", "q2", "q2b", "by", "at")}
+                            r_["check"] = {k: ans.get(k, "") for k in ("q1", "q2", "q2b", "project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "by", "at") if ans.get(k) is not None}
                             break
                     n = s["slot"]; s.clear(); s.update({"slot": n, "status": "open", "vacated_on": today.isoformat(), "opened_by_check": True})
     # ---- 1. progress and leaves
@@ -657,7 +657,7 @@ def run(a):
                 s.clear()
                 ans_ = checks.get(str(rec.get("company_id") or "")) or checks.get(norm(rec.get("builder") or ""))
                 if ans_:
-                    rec["check"] = {k: ans_.get(k, "") for k in ("q1", "q2", "q2b", "by", "at")}
+                    rec["check"] = {k: ans_.get(k, "") for k in ("q1", "q2", "q2b", "project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "by", "at") if ans_.get(k) is not None}
                 if reason.startswith("engaged") and (ev_date or today) >= CHECK_FROM and not ans_:
                     s.update({"slot": rec["slot"], "status": "locked", "check": "pending", "locked_on": today.isoformat(),
                               "builder": rec["builder"], "company_id": rec.get("company_id", ""), "project": rec.get("project", ""),

@@ -470,7 +470,7 @@ def check_engage(run, root):
                 bad.append(f"{tag}: locked slot {x.get('slot')} has no builder or no pending check")
         for x in r.get("exited", []):
             if str(x.get("reason", "")).startswith("engaged") and str(x.get("left_on", "")) >= "2026-12-08" \
-                    and x.get("builder") not in locked and not (x.get("check") or {}).get("q1"):
+                    and x.get("builder") not in locked and not ((x.get("check") or {}).get("financing") or (x.get("check") or {}).get("q1")):
                 bad.append(f"{tag}: {x.get('builder')} left for an engagement on {x.get('left_on')}; its slot opened with no answer from the rep")
     return bad
 

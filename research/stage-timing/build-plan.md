@@ -59,3 +59,16 @@ shared app db collection `engage_checks` (Ryan chose "A"). Move these into the c
 | q2 How will they fund it? | Did not ask yet · Needs a loan · Has a loan · Self-funded |
 | q2b What kind of loan? (only after Needs / Has a loan) | Construction (finished lots) · A,D&C (land + build) · Land development only · Bank line |
 | company_id, builder, project, rep, by, at | HubSpot company id; the project on the call sheet; who answered and when |
+
+### v2 (Ryan, 2026-12-08: "What kind of a loan is secondary to 'have they lined up financing?' We need them to adjust any of the data that is incorrect")
+
+| Field | Values |
+|---|---|
+| project_ok | Right · Not theirs · Not asked |
+| lots_ok, lots_ours, lots_fix | Right · Fix · Not asked; our count; the rep's count when Fix |
+| stage_ok, stage_ours, stage_fix | Right · Fix · Not asked; our stage; Plan in review / Plan approved / Plat in review / Platted / Building / No project yet |
+| financing | Not asked · Not yet, still looking · Yes, lined up · Self-funded |
+| loan_kind (after Not yet / Yes) | Construction (finished lots) · A,D&C (land + build) · Land development only · Bank line |
+| loan_check_ours, loan_check_result | our loan check at the time; graded from financing (matches · we missed a loan · loan may not be in place · a loan is in place · no loan yet) |
+
+Rep fixes are labeled rep + date and go to Keenan to correct the sheet; they never overwrite the county record on our pages.

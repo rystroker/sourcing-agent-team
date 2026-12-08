@@ -454,6 +454,12 @@ for rep, hand in HANDS.items():
         _slot = SLOTS.get((first.lower(), n)) or {}
         # Ryan, 2026-12-06: the call sheet shows the HubSpot lifecycle stage and only this sequence's attempts
         sc["life"] = LIFE.get(sc["hsid"], "")
+        # Our loan check, shown and graded in the Quick check (Ryan, 2026-12-08): the board's, else the Rough slot's screen
+        _fl = str(_slot.get("flag") or "").lower()
+        sc["loan_check"] = r.get("loan_check") or ("CLEAR" if _slot.get("noLoan") else "NO DATA" if "no mortgage data" in _fl
+                           else "UNCLEAR" if "loan screen unsure" in _fl else "LOAN INTEL" if "bank line" in _fl else "not screened")
+        if c.get("lock"):
+            sc["lock"] = True
         sc["entered"] = _slot.get("entered", "")
         sc["loop"] = RK.loop_status(_slot, RUN_DATE) if _slot else {"group": "later", "days_late": 0, "next_label": "", "next_due": ""}
         sc["rank"] = RK.rank_of(_slot or n, _MR_NAME, _MR_KEY)

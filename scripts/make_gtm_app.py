@@ -275,56 +275,64 @@ def journey_section(date):
             + "".join(f"<th>{lab}</th>" for _, lab in stages) + f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
 
 
-def intel_section(date):
-    """Ryan, 2026-12-07: the engagement check ("the rep can validate data from our intelligence"). Each answer from the
-    Call Sheets tab (runs/<date>/launch/engage-checks.json, the db collection engage_checks) set against what we said:
-    the project on the call sheet (Q1) and the loan check (Q2, Q2b). Shows the pattern and each rep's "did not ask" rate."""
+def engage_docs(date):
+    """Saved engagement checks (runs/<date>/launch/engage-checks.json, db engage_checks), newest first."""
     pj = os.path.join(ROOT, "runs", date, "launch", "engage-checks.json")
     docs = [d.get("data", d) for d in (json.load(open(pj, encoding="utf-8")).get("docs", []) if os.path.exists(pj) else [])]
-    docs = [x for x in docs if x.get("q1") or x.get("q2")]
+    return sorted([x for x in docs if x.get("financing") or x.get("q1") or x.get("q2")], key=lambda x: x.get("at", ""), reverse=True)
+
+
+def rep_fixes(date):
+    """Facts a rep corrected in the check (Ryan, 2026-12-08: "adjust any of the data that is incorrect"): rows for Keenan's
+    sheet, each labeled rep + date. They never overwrite the county record on our pages (ground rule 4)."""
+    out = []
+    for x in engage_docs(date):
+        who = f"{str(x.get('rep', '')).title()}, {str(x.get('at', ''))[:10]}"
+        if x.get("project_ok") == "Not theirs":
+            out.append((x, "Project", x.get("project", ""), "not theirs", who))
+        if x.get("lots_ok") == "Fix":
+            out.append((x, "Lots", x.get("lots_ours", ""), x.get("lots_fix", ""), who))
+        if x.get("stage_ok") == "Fix":
+            out.append((x, "Stage", x.get("stage_ours", ""), x.get("stage_fix", ""), who))
+    return out
+
+
+def intel_section(date):
+    """Ryan, 2026-12-07/08: the engagement check ("the rep can validate data from our intelligence"). Each saved check set
+    against what we said: our facts (project, lots, stage) and the loan check, graded from "have they lined up financing?"."""
+    docs = engage_docs(date)
     e = lambda v: html.escape(str(v if v is not None else ""))
     if not docs:
         return ('<section class="card" id="intel"><h2>Intel check · 0 answers</h2><p class="note">When HubSpot moves a Rough builder to '
-                'Engaged, the rep answers 2 questions on the Call Sheets tab before the slot reopens: is the project right, and how '
-                'will they fund it. Answers show here, set against our project and loan check. None yet.</p></section>')
-    st = {}
-    try:
-        st = json.load(open(os.path.join(ROOT, "runs", date, "rough-state.json"), encoding="utf-8"))
-    except (OSError, ValueError):
-        pass
-    ours = {}
-    for t, r in (st.get("reps") or {}).items():
-        for x in (r.get("exited") or []) + (r.get("slots") or []):
-            if x.get("builder"):
-                read = "LOAN FLAG" if x.get("flag") else ("CLEAR" if x.get("noLoan") else "not screened")
-                ours[str(x.get("company_id") or "")] = ours[x["builder"]] = read
-    def verdict(x, read):
-        q1, q2 = x.get("q1", ""), x.get("q2", "")
-        if q1.startswith("Not theirs"):
-            return ("miss", "project wrong")
-        if q2 == "Has a loan" and read == "CLEAR":
-            return ("miss", "loan missed")
-        if q2 in ("Did not ask yet", "") or q1 in ("Did not ask yet", ""):
-            return ("open", "not asked")
-        return ("ok", "confirmed" if q1 == "Yes, as shown" else "details off")
+                'Engaged, the rep checks our facts (project, lots, stage) and asks about financing before the slot unlocks. '
+                'Answers show here, set against our data and loan check. None yet.</p></section>')
     from collections import Counter
+    fixes = rep_fixes(date)
+    miss = sum(1 for x in docs if x.get("loan_check_result") in ("we missed a loan", "loan may not be in place"))
+    dna = Counter(x.get("rep", "") for x in docs if x.get("financing") == "Not asked")
     by_rep = Counter(x.get("rep", "") for x in docs)
-    dna = Counter(x.get("rep", "") for x in docs if "Did not ask yet" in (x.get("q1"), x.get("q2")))
-    vc = Counter()
+    def fact(ok, ours, fix):
+        if ok == "Fix":
+            return f'<span class="ich miss">{e(ours)} → {e(fix)}</span>'
+        if ok == "Not theirs":
+            return '<span class="ich miss">not theirs</span>'
+        return f'{e(ours)} <span class="note">{"✓" if ok == "Right" else e(ok or "")}</span>'
     rows = ""
-    for x in sorted(docs, key=lambda x: x.get("at", ""), reverse=True):
-        read = ours.get(str(x.get("company_id") or "")) or ours.get(x.get("builder", "")) or "not on record"
-        k, lab = verdict(x, read); vc[k] += 1
-        rows += (f'<tr><td>{e(x.get("builder"))}<br><span class="note">{e(x.get("project"))}</span></td><td>{e(str(x.get("rep", "")).title())}</td>'
-                 f'<td>{e(x.get("q1"))}</td><td>{e(read)}</td><td>{e(x.get("q2"))}{(" · " + e(x["q2b"])) if x.get("q2b") else ""}</td>'
-                 f'<td><span class="ich {k}">{e(lab)}</span></td><td>{e(str(x.get("at", ""))[:10])}</td></tr>')
-    rates = " · ".join(f"{e(str(t).title())}: {dna[t]} of {n} not asked" for t, n in sorted(by_rep.items()))
-    return (f'<section class="card" id="intel"><h2>Intel check · {len(docs)} answers</h2><p class="note"><b>{vc["ok"]}</b> confirmed · '
-            f'<b>{vc["miss"]}</b> we got wrong · <b>{vc["open"]}</b> not asked yet. {rates}. Stored in the app until Keenan\'s outcome capture ships.</p>'
+    for x in docs:
+        res = x.get("loan_check_result", "")
+        tone = "miss" if res in ("we missed a loan", "loan may not be in place") else ("ok" if res else "open")
+        rows += (f'<tr><td>{e(x.get("builder"))}<br><span class="note">{e(str(x.get("rep", "")).title())} · {e(str(x.get("at", ""))[:10])}</span></td>'
+                 f'<td>{fact(x.get("project_ok"), x.get("project", ""), "")}</td><td>{fact(x.get("lots_ok"), x.get("lots_ours", ""), x.get("lots_fix", ""))}</td>'
+                 f'<td>{fact(x.get("stage_ok"), x.get("stage_ours", ""), x.get("stage_fix", ""))}</td>'
+                 f'<td>{e(x.get("financing") or x.get("q2", ""))}{(" · " + e(x.get("loan_kind") or x.get("q2b"))) if (x.get("loan_kind") or x.get("q2b")) else ""}</td>'
+                 f'<td>{e(x.get("loan_check_ours", ""))}<br><span class="ich {tone}">{e(res or "not graded")}</span></td></tr>')
+    rates = " · ".join(f"{e(str(t).title())}: financing not asked {dna[t]} of {n}" for t, n in sorted(by_rep.items()))
+    return (f'<section class="card" id="intel"><h2>Intel check · {len(docs)} answers</h2><p class="note"><b>{len(fixes)}</b> facts the reps fixed · '
+            f'<b>{miss}</b> loan checks we got wrong. {rates}. Stored in the app until Keenan\'s outcome capture ships.</p>'
             '<style>.ich{font:600 11.5px var(--k-f-body);padding:2px 7px;border-radius:10px;background:#F2F4F7}.ich.ok{background:#E7F6EC;color:#05603A}'
             '.ich.miss{background:#FEE4E2;color:#B42318}.ich.open{background:#FEF0C7;color:#93370D}</style>'
-            '<div class="tw"><table><thead><tr><th>Builder · project</th><th>Rep</th><th>Project right?</th><th>Our loan check</th>'
-            f'<th>How they fund it</th><th>Result</th><th>Answered</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+            '<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Lots</th><th>Stage</th><th>Financing</th><th>Loan check</th>'
+            f'</tr></thead><tbody>{rows}</tbody></table></div></section>')
 
 
 def keenan_section(date):
@@ -338,11 +346,14 @@ def keenan_section(date):
     cards = json.JSONDecoder().raw_decode(s[i + 8:])[0] if i >= 0 else []
     need = {"NO ADDRESS": "lat/long or parcel number (PIN)", "ENTITY MATCH": "legal borrowing entity (LLC name)"}
     rows = [c for c in cards if c.get("loan_check") in need and 1 <= (c.get("band") or 0) < 2]
-    if not rows:
+    fx = rep_fixes(date)
+    if not rows and not fx:
         return ""
     e = lambda v: html.escape(str(v if v is not None else ""))
     body = "".join(f'<tr><td>{e(c["sheet_builder"])}</td><td>{e(c.get("project", ""))}</td><td>{e(c.get("market", ""))}</td><td>{e(c["loan_check"])}</td><td>{e(need[c["loan_check"]])}</td></tr>' for c in rows)
-    return (f'<section class="card" id="keenan"><h2>Waiting on Keenan · {len(rows)}</h2><p class="note">These pass to Priority Projects with a flag (no loan found on the builder), '
+    # Facts a rep corrected in the engagement check (Ryan, 2026-12-08): Keenan corrects his sheet; labeled rep + date
+    body += "".join(f'<tr><td>{e(x.get("builder", ""))}</td><td>{e(x.get("project", ""))}</td><td>{e(who)}</td><td>Rep fix: {e(what)}</td><td>{e(ours)} → {e(fix)}</td></tr>' for x, what, ours, fix, who in fx)
+    return (f'<section class="card" id="keenan"><h2>Waiting on Keenan · {len(rows) + len(fx)}</h2><p class="note">These pass to Priority Projects with a flag (no loan found on the builder), '
             f'but the loan check cannot test the site until Keenan adds the missing fact. Note for Keenan: research/keenan-note-plan-geo-2026-12-07.md.</p>'
             f'<div class="tw"><table><thead><tr><th>Builder</th><th>Project</th><th>Market</th><th>Flag</th><th>Keenan adds</th></tr></thead><tbody>{body}</tbody></table></div></section>')
 

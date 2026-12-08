@@ -93,12 +93,12 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
-.eckbox{background:#FEF7C3;border:1.5px solid #F0B429;border-radius:8px;padding:10px 12px;margin:0 0 16px}
-.eck-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px}.eck-hd b{font:700 14px var(--k-f-body);color:#713B12}.eck-hd span{font:600 12.5px var(--k-f-body);color:#93370D}
-.eck-hd small{flex-basis:100%;font:400 12.5px var(--k-f-body);color:#713B12}.eck-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.eck-qq{font:600 13.5px var(--k-f-body);color:var(--k-text);margin:2px 0 6px}.eck-done{margin:0 0 8px}
-.eckb{border:1.5px solid #D0D5DD;background:#FFFFFF;color:var(--k-text);border-radius:999px;padding:4px 11px;font:500 12.5px var(--k-f-body);cursor:pointer}
-.eckb:hover{border-color:#0073E6}.eckb[aria-pressed="true"]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.eckb.eck-a{background:#FFFFFF;border-color:#F0B429;color:#713B12}
+.eckbox{background:#FEF7C3;border:1.5px solid #F0B429;border-radius:8px;padding:6px 10px;margin:0 0 12px}
+.eck-hd{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;min-width:0}.eck-hd b{font:700 13px var(--k-f-body);color:#713B12;white-space:nowrap}
+.eck-hd small{font:400 12px var(--k-f-body);color:#713B12;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eck-line{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.eck-s{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--k-f-body);color:var(--k-text)}
+.eck-in{font:500 12px var(--k-f-body);border:1px solid #D0D5DD;border-radius:5px;padding:2px 4px;background:#FFFFFF;max-width:190px}.eck-in:focus{border-color:#0073E6;outline:none}
+.eck-n{width:58px}.eck-ft{font:400 11.5px var(--k-f-body);color:#475467;margin:3px 0 0}.eck-res.ok{color:#05603A;font-weight:600}.eck-res.off{color:#B42318;font-weight:600}
 .eck-coin{position:fixed;z-index:9999;width:40px;height:40px;pointer-events:none}.eck-coin b{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C2 0 18%,#FFD43B 19% 55%,#E0A800 56% 100%);box-shadow:0 0 0 2px #B07D00,0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:eckspin .3s linear infinite}
 .eck-coin i{font:800 15px/1 var(--k-f-num);font-style:normal;color:#7A5200}@keyframes eckspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.25)}}
 .eck-plus{position:fixed;z-index:9999;font:700 12px var(--k-f-body);color:#05603A;background:#E7F6EC;border-radius:10px;padding:2px 8px;pointer-events:none;animation:eckup 1.4s ease-out forwards}
@@ -219,39 +219,66 @@ document.getElementById("list").innerHTML=h}
    Save, nothing new on the page. "Whatever is done, the rep has to finish it in order for a new slot to open up": Save
    stays off until every question has an answer. On save a coin flies to the slot meter and a dot opens. Answers go to the
    shared db collection engage_checks (storage "A", until Keenan's capture ships). */
-const EQ=[["q1","Is this project right?",["Did not ask yet","Yes, as shown","Theirs, details off","Not theirs / no project"]],
-["q2","How will they fund it?",["Did not ask yet","Needs a loan","Has a loan","Self-funded"]],
-["q2b","What kind of loan?",["Construction (finished lots)","A,D&C (land + build)","Land development only","Bank line"]]];
-const LOANQ=new Set(["Needs a loan","Has a loan"]);
-let ECK={},EDB=null,EUID="",EDR={},ECKSEL={},ECKPOP={},EAT={};
+/* v2, Ryan 2026-12-08: "What kind of a loan is secondary to 'have they lined up financing?' We need them to adjust any of the
+   data that is incorrect. Units, stage, loan clear?" Part 1 checks our facts (Right / Fix / Not asked); Part 2 asks about
+   financing, then the loan kind; the loan check is graded from that answer. Every row needs an answer before Save. */
+const STAGES=["Plan in review","Plan approved","Plat in review","Platted","Building","No project yet"];
+const FIN=["Not asked","Not yet, still looking","Yes, lined up","Self-funded"],KINDQ=new Set(["Not yet, still looking","Yes, lined up"]);
+const KINDS=["Construction (finished lots)","A,D&C (land + build)","Land development only","Bank line"];
+let ECK={},EDB=null,EUID="",EDR={},ECKSEL={},ECKPOP={};
 const eckey=r=>String(r.hsid||r.company_id||r.builder||"");
 const needsCheck=r=>!!r&&!ECK[eckey(r)]&&(r.lock||(!r.my&&engagedNow(r)));
-const eqs=d=>EQ.filter(([id])=>id!=="q2b"||LOANQ.has(d.q2));
-const edone=d=>eqs(d).every(([id])=>d[id]);
-function eckSection(r){if(!needsCheck(r))return "";const k=eckey(r),d=EDR[k]=EDR[k]||{},Q=eqs(d);let at=EAT[k];if(at==null||at>=Q.length)at=Q.findIndex(([id])=>!d[id]);
-const done=Q.map(([id,lab],i)=>d[id]&&i!==at?`<button type="button" class="eckb eck-a" data-k="${e(k)}" data-go="${i}" title="Change: ${e(lab)}">✓ ${e(d[id])}</button>`:"").join("");
-const cur_=at>=0?Q[at]:null;
-const ask=cur_?`<div class="eck-qq">${e(cur_[1])}</div><div class="eck-row">`+cur_[2].map(o=>`<button type="button" class="eckb" data-k="${e(k)}" data-q="${cur_[0]}" data-v="${e(o)}" aria-pressed="${d[cur_[0]]===o}">${e(o)}</button>`).join("")+`</div>`:`<div class="eck-qq">All answered · press Save answers (bottom right) to open your slot</div>`;
-return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>Quick check</b><span>${at>=0?`Question ${at+1} of ${Q.length}`:"All answered"}</span><small>HubSpot moved ${e(r.builder)} to Engaged. Answer every question, then Save, to open a slot.</small></div>${done?`<div class="eck-row eck-done">${done}</div>`:""}${ask}</section>`}
-function eckDecorate(){const r=D[cur],m=document.getElementById("mark");if(!m||!needsCheck(r))return;const k=eckey(r),ok=edone(EDR[k]||{});
-m.outerHTML=`<button class="k-btn k-sm k-primary" id="ecksave" ${ok?"":"disabled"} title="${ok?"Save and open a slot":"Answer every question to open a slot"}">Save answers</button>`;
+const ourLoan=r=>{const v=String(r.loan_check||(r.noLoan?"CLEAR":"not screened"));return /not screened/i.test(v)?"not screened":v.toUpperCase().replace("LOAN UNCLEAR","UNCLEAR")};
+function loanResult(r,f){const o=ourLoan(r);if(!f||f==="Not asked")return "";
+if(/IN PLACE/.test(o))return f==="Yes, lined up"?"matches":"loan may not be in place";
+if(/UNCLEAR/.test(o))return f==="Yes, lined up"?"a loan is in place":f==="Self-funded"?"no loan (self-funded)":"no loan yet";
+if(/not screened/i.test(o))return f==="Yes, lined up"?"a loan is in place":"no loan yet";
+return f==="Yes, lined up"?"we missed a loan":"matches"}
+const fixOk=(d,f)=>d[f+"_ok"]&&(d[f+"_ok"]!=="Fix"||String(d[f+"_fix"]||"").trim());
+const edone=d=>!!(d.project_ok&&fixOk(d,"lots")&&fixOk(d,"stage")&&d.financing&&(!KINDQ.has(d.financing)||d.loan_kind));
+const chips=(k,q,opts,v)=>opts.map(o=>`<button type="button" class="eckb" data-k="${e(k)}" data-q="${q}" data-v="${e(o)}" aria-pressed="${v===o}">${e(o)}</button>`).join("");
+/* Ryan, 2026-12-08: "The quick check takes up way too much real estate. It should 25% of your current example. Maybe 30
+   max": one compact line of dropdowns (project, lots, stage, financing, loan kind) under a one-line header. */
+function eckSection(r){if(!needsCheck(r))return "";const k=eckey(r),d=EDR[k]=EDR[k]||{};
+const stage=r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",res=loanResult(r,d.financing),lots=String(r.lots||"");
+const op=(v,t,sel)=>`<option value="${e(v)}"${sel?" selected":""}>${e(t)}</option>`;
+const sel=(f,lab,opts)=>`<label class="eck-s"><span>${e(lab)}</span><select class="eck-in" data-k="${e(k)}" data-f="${f}">${opts}</select></label>`;
+const stv=d.stage_ok==="Right"?"__right":d.stage_ok==="Fix"?d.stage_fix:d.stage_ok||"";
+return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>Quick check</b><small>${e(r.builder)} is Engaged in HubSpot. Confirm or fix, then Save to unlock a slot.</small></div><div class="eck-line">`
++sel("project_ok","Project",op("","Pick",!d.project_ok)+["Right","Not theirs","Not asked"].map(x=>op(x,x==="Right"?"Theirs, right":x,d.project_ok===x)).join(""))
++sel("lots_ok","Lots",op("","Pick",!d.lots_ok)+op("Right",(lots||"?")+" is right",d.lots_ok==="Right")+op("Fix","Fix the count",d.lots_ok==="Fix")+op("Not asked","Not asked",d.lots_ok==="Not asked"))
++(d.lots_ok==="Fix"?`<input class="eck-in eck-n" type="number" min="0" inputmode="numeric" data-k="${e(k)}" data-f="lots_fix" value="${e(d.lots_fix||"")}" placeholder="lots" aria-label="Right lot count">`:"")
++sel("stage","Stage",op("","Pick",!stv)+op("__right",(stage||"?")+" is right",stv==="__right")+STAGES.filter(x=>x!==stage).map(x=>op(x,"Fix: "+x,stv===x)).join("")+op("Not asked","Not asked",stv==="Not asked"))
++sel("financing","Financing lined up?",op("","Pick",!d.financing)+FIN.map(x=>op(x,x,d.financing===x)).join(""))
++(KINDQ.has(d.financing)?sel("loan_kind","Kind",op("","Pick",!d.loan_kind)+KINDS.map(x=>op(x,x,d.loan_kind===x)).join("")):"")
++`</div><div class="eck-ft">Our loan check: <b>${e(ourLoan(r))}</b>${res?` · <span class="eck-res${/missed|may not|in place/.test(res)?" off":" ok"}">your answer: ${e(res)}</span>`:""}</div></section>`}
+function eckSync(){const b=document.getElementById("ecksave"),r=D[cur];if(!b||!r)return;const ok=edone(EDR[eckey(r)]||{});b.disabled=!ok;b.title=ok?"Save and unlock a slot":"Answer every row to unlock a slot";
+const h=0}
+function eckDecorate(){const r=D[cur],m=document.getElementById("mark");if(!m||!needsCheck(r))return;
+m.outerHTML=`<button class="k-btn k-sm k-primary" id="ecksave" disabled>Save to unlock a slot</button>`;
 const n=document.getElementById("next");if(n)n.classList.remove("k-primary");
-document.getElementById("ecksave").onclick=ev=>eckSave(r,ev.currentTarget)}
+document.getElementById("ecksave").onclick=ev=>eckSave(r,ev.currentTarget);eckSync()}
 function coin(from){try{const meter=document.querySelector("#sum .rs-dots");if(!from||!meter)return;const a=from.getBoundingClientRect(),dots=meter.querySelectorAll(".rs-d.in"),tg=(dots[dots.length-1]||meter).getBoundingClientRect();
 const c=document.createElement("div");c.className="eck-coin";c.setAttribute("aria-hidden","true");c.innerHTML="<b><i>+1</i></b>";(document.querySelector(".ws")||document.body).appendChild(c);
 const x0=a.left+a.width/2-20,y0=a.top-20,x1=tg.left+tg.width/2-20,y1=tg.top+tg.height/2-20;c.style.left=x0+"px";c.style.top=y0+"px";
 const an=c.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${(x1-x0)*0.35}px,${Math.min(-90,(y1-y0)*0.5-90)}px) scale(1.25)`,offset:.35},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.4)`}],{duration:1300,easing:"cubic-bezier(.3,.7,.4,1)"});
 an.onfinish=()=>{c.remove();const t=document.createElement("div");t.className="eck-plus";t.textContent="+1 slot open";t.style.left=(x1+34)+"px";t.style.top=(y1+30)+"px";(document.querySelector(".ws")||document.body).appendChild(t);setTimeout(()=>t.remove(),1400)};return an}catch(_){}}
 async function eckSave(r,btn){const k=eckey(r),d=EDR[k]||{};if(!edone(d))return;
-const doc={builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",rep:rep,q1:d.q1,q2:d.q2,q2b:LOANQ.has(d.q2)?d.q2b:"",by:EUID,at:new Date().toISOString()};
+const doc={builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",rep:rep,
+project_ok:d.project_ok,lots_ours:String(r.lots||""),lots_ok:d.lots_ok,lots_fix:d.lots_ok==="Fix"?String(d.lots_fix||""):"",
+stage_ours:r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",stage_ok:d.stage_ok,stage_fix:d.stage_ok==="Fix"?String(d.stage_fix||""):"",
+financing:d.financing,loan_kind:KINDQ.has(d.financing)?d.loan_kind:"",loan_check_ours:ourLoan(r),loan_check_result:loanResult(r,d.financing),by:EUID,at:new Date().toISOString()};
 if(!EDB){btn.textContent="Not saved: open the shared link";btn.disabled=true;return}
 try{await EDB.collection("engage_checks").doc(String(k).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x").set(doc)}catch(err){btn.textContent="Not saved, try again";return}
 const an=coin(btn);const fin=()=>{ECK[k]=doc;ECKPOP[rep]=1;draw();setTimeout(()=>{ECKPOP[rep]=0;summary()},1200)};if(an)an.finished.then(fin,fin);else fin()}
 document.addEventListener("click",ev=>{const b=ev.target.closest(".eckbox .eckb");if(!b)return;ev.stopPropagation();const k=b.dataset.k,d=EDR[k]=EDR[k]||{};
-if(b.dataset.go!=null){EAT[k]=+b.dataset.go;draw();return}
-d[b.dataset.q]=b.dataset.v;if(b.dataset.q==="q2"&&!LOANQ.has(b.dataset.v))delete d.q2b;EAT[k]=null;draw()},true);
+d[b.dataset.q]=b.dataset.v;if(b.dataset.q==="financing"&&!KINDQ.has(b.dataset.v))delete d.loan_kind;draw()},true);
+document.addEventListener("input",ev=>{const t=ev.target.closest&&ev.target.closest(".eckbox .eck-in");if(!t)return;(EDR[t.dataset.k]=EDR[t.dataset.k]||{})[t.dataset.f]=t.value;eckSync()},true);
+document.addEventListener("change",ev=>{const t=ev.target.closest&&ev.target.closest(".eckbox select.eck-in");if(!t)return;const d=EDR[t.dataset.k]=EDR[t.dataset.k]||{},f=t.dataset.f,v=t.value;
+if(f==="stage"){delete d.stage_fix;d.stage_ok=v==="__right"?"Right":v==="Not asked"?"Not asked":v?"Fix":"";if(d.stage_ok==="Fix")d.stage_fix=v}
+else{d[f]=v;if(f==="financing"&&!KINDQ.has(v))delete d.loan_kind}draw()},true);
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):""}catch(_){}
-db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(x&&(x.q1||x.q2))n[String(x.company_id||x.builder||"")]=x});ECK=Object.assign(n,ECK);draw()},()=>{})}catch(_){}})();
+db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(x&&(x.financing||x.q1||x.q2))n[String(x.company_id||x.builder||"")]=x});ECK=Object.assign(n,ECK);draw()},()=>{})}catch(_){}})();
 
 /* Ryan, 2026-12-06: "Add a Last Action column showing the last effort to the Rough group and last comms with the engaged
    My projects": Rough = our last attempt (call or email); My Projects = the latest contact either way (attempt or connection) */

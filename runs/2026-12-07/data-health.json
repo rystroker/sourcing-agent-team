@@ -1,15 +1,15 @@
 {
  "date": "2026-12-07",
- "built_at": "2026-12-07T23:22:04Z",
+ "built_at": "2026-12-08T04:54:49Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-07T23:16:51Z",
+   "at": "2026-12-08T04:53:54Z",
    "headline": "Fresh",
    "detail": [
-    "Allocation and Call Sheets: pulled 6:16 PM ET",
+    "Allocation and Call Sheets: pulled 11:53 PM ET",
     "Scoreboard: pulled 6:09 AM ET",
     "My Projects: pulled today",
     "Scoreboard calendar: pulled today",
@@ -95,9 +95,9 @@
   },
   "elementix": {
    "status": "ok",
-   "headline": "30 of 34 Priority projects checked",
+   "headline": "28 of 32 Priority projects checked",
    "detail": [
-    "6 are in Wake County, which has no mortgage data on record.",
+    "5 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 1 to Dec 7."
    ],
    "oldest": "2026-12-01",
