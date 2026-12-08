@@ -49,7 +49,8 @@ def loop_dots(slot):
     and an email"): Day 1 (call + Email 1), Day 3 CEO reply, Day 5 call, Day 6 Email 2, Day 8 call, Day 10 Email 3.
     g = done on pace, r = missed or done late, y = Day 1 with an email but no call logged, o = not yet actioned (all
     empty = not started). Each carries its hover text: the action and its date (ISO; the page formats them)."""
-    names = ["call", "Email 1", "CEO reply", "follow-up call", "Email 2", "follow-up call", "Email 3"]
+    # Day 3: Ryan sends the CEO reply in the MVP; the rep is responsible for it going out, so it counts like any step
+    names = ["call", "Email 1", "CEO reply (Ryan sends)", "follow-up call", "Email 2", "follow-up call", "Email 3"]
     plays = (slot.get("plays") or [])[:7]
     if slot.get("arm") == "control":
         n = int(slot.get("touches") or 0)
