@@ -475,6 +475,25 @@ def check_engage(run, root):
     return bad
 
 
+def check_triage_worked(run, root):
+    """Ryan, 2026-12-08: a filing from a builder someone already works "should not happen if done correctly". No triage row
+    may belong to a builder in a Rough or on a call sheet, or to a HubSpot company in a Rough (scripts/lead_triage.py)."""
+    p = os.path.join(run, "lead-triage.json")
+    if not os.path.exists(p):
+        return []
+    rows = json.load(open(p, encoding="utf-8")).get("rows", [])
+    sp = os.path.join(run, "rough-state.json")
+    ids = set()
+    if os.path.exists(sp):
+        for r in (json.load(open(sp, encoding="utf-8")).get("reps") or {}).values():
+            ids |= {str(x.get("company_id")) for x in r.get("slots", []) if x.get("status") == "filled" and x.get("company_id")}
+    bad = []
+    for r in rows:
+        if r.get("in_rough") or (r.get("on_call_sheet") or "").strip() or (r.get("hubspot_id") and str(r["hubspot_id"]) in ids):
+            bad.append(f"{r.get('builder')} ({r.get('id')}): already worked ({r.get('in_rough') or r.get('on_call_sheet') or 'company in a Rough'}) but on the triage list")
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -488,7 +507,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("county", "County notes: every fact sourced, under 90 days old", check_county_notes),
           ("health", "Data health: our refreshes ran", check_data_health),
           ("gtm", "Ryan's private app in lock step", check_gtm_lockstep),
-          ("engage", "Engagement checks: no slot opens without the rep's answer", check_engage)]
+          ("engage", "Engagement checks: no slot opens without the rep's answer", check_engage),
+          ("triage", "Triage: no lead from a builder already worked", check_triage_worked)]
 
 
 def run_checks(run, root, only=None):
@@ -546,7 +566,9 @@ def self_test():
     for _f in ("app.html", "gtm-app.html"):   # both apps built from this run (lock step), base case
         open(os.path.join(tmp, "launch", _f), "w").write("<title>t</title>")
     json.dump([], open(os.path.join(tmp, "gtm-decisions.json"), "w"))
+    json.dump({"rows": []}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # base: an empty triage list
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    json.dump({"rows": [{"id": "planted", "builder": "Planted Builder", "in_rough": "ben"}]}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # plant: a worked builder on triage
     os.remove(os.path.join(tmp, "launch", "gtm-app.html"))   # plant: the shared app rebuilt without Ryan's copy
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "fail", "headline": "Last pulled 30 hours ago"}}}, open(_hp, "w"))   # stale pull
     _board("X-00000|Planted builder", None)

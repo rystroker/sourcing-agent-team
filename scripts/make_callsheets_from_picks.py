@@ -110,6 +110,27 @@ def others_of(builder, lead, market):
         out.append({"name": re.sub(r"\s*(\\n|\n)\s*", " ", r["project"]), "lots": lots, "stage": stage, "date": when, "window": v, "_g": (g, k),
                     "map": place_of(builder, r["project"], market)[1]})
     out.sort(key=lambda o: o.pop("_g"))
+    # a new filing from this builder (Keenan's lead tabs) joins its card, not the triage list (Ryan, 2026-12-08:
+    # scripts/lead_triage.py attaches it at intake)
+    seen = {re.sub(r"[^a-z0-9]+", " ", o["name"].lower()).strip() for o in out}
+    for x in ATTACHED.get(re.sub(r"[^a-z0-9]+", " ", re.sub(r"\(.*?\)", " ", builder).lower()).strip(), []):
+        k = re.sub(r"[^a-z0-9]+", " ", (x.get("project") or "").lower()).strip()
+        if k and k not in seen and x.get("project") != lead:
+            seen.add(k)
+            out.append({"name": x["project"], "lots": WR.num(x.get("lots")) or 0, "stage": x.get("stage") or "",
+                        "date": x.get("date_label") or "", "window": f"New filing on Keenan's lead tabs ({x.get('window') or 'window not set'})",
+                        "map": place_of(builder, x["project"], market)[1]})
+    return out
+
+
+def _attached():
+    import glob as _g2
+    ps = [p for p in sorted(_g2.glob(os.path.join(ROOT, "runs", "*", "lead-attached.json"))) if p.split(os.sep)[-2] <= M.TODAY.isoformat()] if hasattr(M.TODAY, "isoformat") else []
+    out = {}
+    if ps:
+        for x in json.load(open(ps[-1], encoding="utf-8")).get("rows", []):
+            if x.get("where") in ("rough", "call sheet"):
+                out.setdefault(re.sub(r"[^a-z0-9]+", " ", re.sub(r"\(.*?\)", " ", x.get("builder") or "").lower()).strip(), []).append(x)
     return out
 # Ryan 2026-12-02 ("1, 2, 3, 5 and 6 - build them"): every logged attempt and reply (runs/2026-12-02/builder-history.csv,
 # HubSpot calls, emails and meetings on the company) and how the builder funds today (runs/2026-12-02/builder-lenders.csv,
@@ -254,6 +275,7 @@ print("hands from", STATE_SRC)
 # run's date, not the 2026-11-30 board's. Project facts come from the run's candidates.csv (Keenan's sheet as screened that morning).
 RUN_DATE = _dt.date.fromisoformat(_st["date"]) if _states and _st.get("date") else _dt.date.today()
 M.TODAY = RUN_DATE
+ATTACHED = _attached()   # new filings from builders already worked (scripts/lead_triage.py)
 _cp_today = os.path.join(ROOT, "runs", RUN_DATE.isoformat(), "candidates.csv")
 _cands_today = list(csv.DictReader(open(_cp_today, encoding="utf-8"))) if os.path.exists(_cp_today) else []
 if _cands_today:

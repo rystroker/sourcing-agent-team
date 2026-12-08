@@ -1,6 +1,5 @@
 id,builder,rule,panel,agree,codes,fixes,flags
 pi_raleigh:24202625,C L Harris Group,Clear path,Clear path,yes,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
-pi:1980338,Hopper Communities,Clear path,Clear path,yes,LOTS_UNKNOWN;PRODUCT_OR_STAGE;NO_CONTACT,Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan); Elementix contact lookup (10 a day) (Claude),owned by Ben Conte
 pi:11528909,Turnstyle Homes LLC,Clear path,Clear path,yes,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 pi:10314669,Gracepoint Homes,Clear path,Clear path,yes,LOTS_UNKNOWN;NO_CONTACT,Read the lot count from the plat or agenda (Claude); Elementix contact lookup (10 a day) (Claude),
 pi:2711199,Kinger Development Group (Kinger Homes),Clear path,Clear path,yes,LOTS_UNKNOWN;PRODUCT_OR_STAGE;NO_CONTACT,Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan); Elementix contact lookup (10 a day) (Claude),owned by Ben Conte
@@ -15,11 +14,7 @@ x725a84e15b,New Life Developers,Approve,Clear path,NO,OK,,NO_ADDRESS
 pi:1650716,Doval Builders,Clear path,Clear path,yes,BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE,Name the builder on this filing (Keenan); Confirm for-sale homes and a plan or plat stage (Keenan),
 x030027452b,Deep Roots Group LLC,Approve,Approve,yes,OK,,NO_ADDRESS
 pi:10018407,CMC Enterprises Inc,Approve,Approve,yes,OK,,owned by Ben Conte
-x9340e7dbca,Level Up Contracting,Clear path,Clear path,yes,PRODUCT_OR_STAGE,Confirm for-sale homes and a plan or plat stage (Keenan),
 pi:1674735,Keystone Custom Homes,Clear path,Clear path,yes,BUILDER_UNCONFIRMED;NO_CONTACT,Name the builder on this filing (Keenan); Elementix contact lookup (10 a day) (Claude),NO_ADDRESS;owned by Ben Conte
 pi:10311602,Lamerie / Justin Tipler,Clear path,Clear path,yes,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 pi_raleigh:10699066,Tiara Homes,Approve,Approve,yes,OK,,
-pi_raleigh:1408166,"ICG Homes, LLC",Reconsider,Reconsider,yes,ALREADY_ENGAGED_OR_OWNED,,
-pi:10010732,RDZ Holdings LLC,Reconsider,Reconsider,yes,ALREADY_ENGAGED_OR_OWNED,,
-pi:7079546,City Choice Homes,Reconsider,Reconsider,yes,ALREADY_ENGAGED_OR_OWNED,,
 pi:10024355,Marbella Homes LLC,Clear path,Clear path,yes,LOAN_UNCLEAR,"Read the loan record: on this project's lots, and what kind (Claude)",

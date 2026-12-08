@@ -98,6 +98,77 @@ def hubspot_id(v):
     return m.group(1) if m else ""
 
 
+ENGAGED_STATUS = re.compile(r"engaged|customer|opportunity|evangelist|recycle", re.I)
+DEPARTED = ("Christopher Hubler", "Daniele Colbertaldo")
+DEPARTED_IDS = ("488628763", "85613306")
+
+
+def worked_index(date):
+    """Ryan, 2026-12-08: a filing from a builder someone already works "should not happen if done correctly", so it never
+    becomes a lead. -> (by HubSpot company id, by normalized name) -> (where, words). Sources: the Rough (company id and
+    name), the board's HubSpot pull (deals, departed owners) and the Radar's HubSpot matches (lifecycle, owner; High only)."""
+    by_id, by_name = {}, {}
+    def put(cid, name, where, words):
+        if cid:
+            by_id.setdefault(str(cid), (where, words))
+        if name:
+            by_name.setdefault(F.norm(re.sub(r"\(.*?\)", " ", name)), (where, words))
+    reps = {"ben": "Ben", "mike": "Mike"}
+    for tag, slots in F.rough_members(date).items():
+        for sl in slots:
+            put(sl.get("company_id"), sl.get("builder"), "rough", f"in {reps.get(tag, tag)}'s Rough")
+    bh = [x for x in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json"))) if x.split(os.sep)[-3] <= date]
+    if bh:
+        for name, x in json.load(open(bh[-1], encoding="utf-8")).items():
+            if not isinstance(x, dict) or not x.get("hubspot_company_id"):
+                continue
+            if (x.get("owner") or "") in DEPARTED:
+                put(x["hubspot_company_id"], name, "owner cleanup", f"HubSpot owner {x['owner']} has left")
+            elif (x.get("open_or_past_deals") or 0) > 0:
+                put(x["hubspot_company_id"], name, "owner cleanup", "has a Builder Deal Pipeline record")
+    hm = os.path.join(ROOT, "dashboards", "gtm-strategist", "radar", "data", "hubspot_matches.json")
+    if os.path.exists(hm):
+        d = json.load(open(hm, encoding="utf-8"))
+        for x in (d["rows"] if isinstance(d, dict) else d):
+            if x.get("match_confidence") != "High":
+                continue
+            if (x.get("hubspot_owner") or "") in DEPARTED:
+                put(x.get("hubspot_record_id"), x.get("builder"), "owner cleanup", f"HubSpot owner {x['hubspot_owner']} has left")
+            elif ENGAGED_STATUS.search(x.get("hubspot_status") or ""):
+                put(x.get("hubspot_record_id"), x.get("builder"), "owner cleanup", f"HubSpot {x['hubspot_status']}")
+    # the lead companies' own HubSpot pull (runs/<d>/lead-hubspot.json): Engaged, Lost deal, a departed owner, a deal,
+    # or Disqualified in HubSpot. "Engaged or later" = salesqualifiedlead / opportunity / customer (reference/hubspot.md)
+    lh = [x for x in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-hubspot.json"))) if x.split(os.sep)[-2] <= date]
+    if lh:
+        for cid, x in json.load(open(lh[-1], encoding="utf-8"))["companies"].items():
+            lc, why = x.get("lifecyclestage", ""), ""
+            if x.get("owner_id") in DEPARTED_IDS:
+                why = "HubSpot owner has left"
+            elif x.get("lead_disposition") == "Lost deal":
+                why = "HubSpot Lost deal"
+            elif (x.get("engagement_status") or "") == "Engaged" or lc in ("salesqualifiedlead", "opportunity", "customer"):
+                why = "HubSpot Engaged"
+            elif x.get("deals"):
+                why = "has a Builder Deal Pipeline record"
+            elif lc == "164524984":
+                why = "HubSpot Disqualified"
+            if why:
+                by_id[str(cid)] = ("owner cleanup", why)
+    return by_id, by_name
+
+
+def worked_of(r, W, call_sheet):
+    by_id, by_name = W
+    if r["hubspot_id"] and r["hubspot_id"] in by_id:
+        return by_id[r["hubspot_id"]]
+    n = F.norm(re.sub(r"\(.*?\)", " ", r["builder"]))
+    if n and n in by_name:
+        return by_name[n]
+    if (call_sheet or "").strip():
+        return ("call sheet", call_sheet.strip())
+    return None
+
+
 def triage_row(l, tab, today, held, rough):
     kind, order, words = window(l)
     try:
@@ -182,6 +253,16 @@ def main():
             r["loan"] = x["loan"]   # the status code (CLEAR, NO ADDRESS, ENTITY MATCH, LOAN UNCLEAR, LOAN IN PLACE)
         a_ = (r.get("address") or "").strip()
         r["site_known"] = bool(re.search(r"-?\d+\.\d+,\s*-?\d+\.\d+", a_)) or (bool(a_) and not a_.lower().startswith("no "))
+    W = worked_index(a.date)
+    attached, keep = [], []
+    for r in out:   # a worked builder's filing joins that builder's record; it is not a lead (Ryan, 2026-12-08)
+        w = worked_of(r, W, r.get("on_call_sheet"))
+        if w:
+            attached.append({k: r.get(k, "") for k in ("id", "builder", "project", "county", "metro", "stage", "date", "date_label", "lots", "hubspot_id", "window")}
+                            | {"where": w[0], "why": w[1]})
+        else:
+            keep.append(r)
+    out = keep
     seen = {}
     for r in out:   # the same lead id twice keeps the first (Keenan's tab order)
         seen.setdefault(r["id"], r)
@@ -196,8 +277,13 @@ def main():
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         w.writerows({**r, "checks": "; ".join(r["checks"])} for r in out)
+    json.dump({"snap": a.snap, "date": a.date, "rows": list({x["id"]: x for x in attached}.values())},
+              open(os.path.join(rd, "lead-attached.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     c = meta["counts"]
     print(f"{len(out)} leads: suggest Approve {c['Approve']}, Verify {c['Verify']}, Hold {c['Hold']}; runs/{a.date}/lead-triage.json")
+    na = len({x["id"] for x in attached})
+    print(f"{na} filings from builders already worked, attached to their record (runs/{a.date}/lead-attached.json): "
+          + ", ".join(f"{k} {sum(1 for x in attached if x['where'] == k)}" for k in ("rough", "call sheet", "owner cleanup")))
 
 
 if __name__ == "__main__":

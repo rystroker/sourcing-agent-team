@@ -37,9 +37,8 @@ def decide(row, facts):
     codes, fixes, flags = [], [], []
     if loan == "LOAN IN PLACE":
         codes.append("LOAN_IN_PLACE")
-    if yes(facts.get("hs_engaged")) or yes(facts.get("hs_lost_deal")) or yes(facts.get("hs_owner_left")) \
-            or life in RULES["engaged_lifecycles"] or owner in RULES["departed_owners"]:
-        codes.append("ALREADY_ENGAGED_OR_OWNED")
+    # builders already worked (in a Rough, on a call sheet, Engaged, Lost, a departed owner, a deal) never reach here:
+    # scripts/lead_triage.py attaches their filings to the builder's record at intake (Ryan, 2026-12-08: "a bandaid")
     if role == "developer":
         codes.append("NOT_A_BUILDER")
     if lots is not None and lots < RULES["min_lots"]:
@@ -63,13 +62,13 @@ def decide(row, facts):
         flags.append("NO_ADDRESS")
     if loan == "NO DATA":
         flags.append("NO_DATA")
-    if owner and owner not in RULES["departed_owners"]:
+    if owner:
         flags.append(f"owned by {owner}")
     return ("Clear path" if fixes else "Approve"), codes or ["OK"], fixes, flags
 
 
 def triage_rows():
-    p = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-triage.json")))[-1]
+    p = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-triage.json")))[-1]   # after the intake join
     return {r["id"]: r for r in json.load(open(p, encoding="utf-8"))["rows"]}
 
 
@@ -77,8 +76,6 @@ def self_test():
     base = {"lots": "20", "phone": "x"}
     f = {"loan_result": "CLEAR", "builder_role": "homebuilder", "product": "single-family", "stage_is_plan_or_plat": "yes"}
     assert decide(base, f)[0] == "Approve"
-    assert decide(base, {**f, "hs_lifecycle": "opportunity"})[0] == "Reconsider"
-    assert decide(base, {**f, "hs_owner": "Christopher Hubler"})[0] == "Reconsider"
     assert decide(base, {**f, "builder_role": "developer"})[0] == "Reconsider"
     assert decide({"lots": "3", "phone": "x"}, f)[0] == "Reconsider"
     assert decide(base, {**f, "loan_result": "LOAN IN PLACE"})[0] == "Reconsider"
@@ -88,7 +85,7 @@ def self_test():
     assert decide(base, {**f, "product": "townhome"})[0] == "Clear path"
     assert decide(base, {**f, "loan_result": "NO ADDRESS"})[:2] == ("Approve", ["OK"])
     assert decide(base, {**f, "hs_lifecycle": "Working", "hs_owner": "Ben Conte"})[0] == "Approve"
-    print("verify_rule self-test: 12 passed")
+    print("verify_rule self-test: 10 passed")
 
 
 def main():
@@ -107,6 +104,8 @@ def main():
             panel[r["id"]] = r["verdict"]
     rows, match = [], 0
     for f in csv.DictReader(open(a.facts, encoding="utf-8")):
+        if f["id"] not in T:
+            continue   # attached to a worked builder at intake: not a triage lead
         v, codes, fixes, flags = decide(T.get(f["id"], {}), f)
         pv = panel.get(f["id"], "")
         match += (v == pv)

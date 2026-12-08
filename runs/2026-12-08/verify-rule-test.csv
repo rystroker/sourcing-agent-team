@@ -1,11 +1,5 @@
 id,builder,rule,panel,agree,codes,fixes,flags
 pi:1449711,Edward Andrews Homes (eahomes.com),Clear path,Clear path,yes,LOTS_UNKNOWN;NO_CONTACT,Read the lot count from the plat or agenda (Claude); Elementix contact lookup (10 a day) (Claude),
 pi:12720075,VALE BUILDING GROUP INC,Clear path,Clear path,yes,BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN;NO_CONTACT,"Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude); Elementix contact lookup (10 a day) (Claude)",
-pi:2715264,Red Cedar Homes (Red Cedar Capital Partners),Reconsider,Reconsider,yes,ALREADY_ENGAGED_OR_OWNED,,
-pi_raleigh:11269547,Ben Stout Construction,Reconsider,Reconsider,yes,ALREADY_ENGAGED_OR_OWNED,,
 pi:10009651,W & W Builders (Craig Weinstock),Clear path,Clear path,yes,NO_CONTACT,Elementix contact lookup (10 a day) (Claude),
 pi_raleigh:13796712,Matthew Winslow / Michael Moss group (Youngsville NC),Reconsider,Reconsider,yes,NOT_A_BUILDER,,
-x27286f0621,Northway Homes,Reconsider,Reconsider,yes,ALREADY_ENGAGED_OR_OWNED,,
-x4e59914f39,TruForge Homes (Gaddis Bros Property Holdings),Approve,Reconsider,NO,OK,,owned by Ben Conte
-pi_raleigh:2571977,JSJ Builders,Reconsider,Reconsider,yes,ALREADY_ENGAGED_OR_OWNED,,
-pi_raleigh:2574048,RiverWILD,Reconsider,Reconsider,yes,ALREADY_ENGAGED_OR_OWNED,,
