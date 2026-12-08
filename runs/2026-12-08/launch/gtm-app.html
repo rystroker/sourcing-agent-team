@@ -1292,7 +1292,9 @@ return `<button class="cs-row${r.my?"":" cs-r"}${!r.my&&(isDone(r)||engagedNow(r
 const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my);let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${headR}`;
 R.sort((a,b)=>(Q(a[0])==="now"?0:1)-(Q(b[0])==="now"?0:1));R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
 if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
-const mp=S.reps[rep].mine_pulled;h+=`<section class="cs-card" aria-label="My Engaged Builders"><div class="cs-sub">My Engaged Builders <span>${M.length}</span><small>engaged builders with a live project</small></div>`+(M.length?head+M.map(([r,i])=>row(r,i)).join(""):`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
+const mp=S.reps[rep].mine_pulled;h+=`<section class="cs-card" aria-label="My Engaged Builders"><div class="cs-sub">My Engaged Builders <span>${M.length}</span><small>engaged builders with a live project</small></div>`+(M.length?head+(()=>{/* Ryan, 2026-12-08: "group the builders in My Engaged Builders that have a deal, together, at the bottom" */
+const hasDeal=r=>!!(r.myp||{}).deal,A=M.filter(([r])=>!hasDeal(r)),B=M.filter(([r])=>hasDeal(r));
+return (B.length&&A.length?`<div class="grp-h now">No deal yet <span>(${A.length})</span></div>`:"")+A.map(([r,i])=>row(r,i)).join("")+(B.length?`<div class="grp-h next">With a deal <span>(${B.length})</span></div>`+B.map(([r,i])=>row(r,i)).join(""):"")})():`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
 document.getElementById("list").innerHTML=h}
 
 /* Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement ... the rep can validate
