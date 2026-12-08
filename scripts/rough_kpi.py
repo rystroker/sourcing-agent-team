@@ -49,7 +49,9 @@ def loop_status(slot, today):
     plays = slot.get("plays") or []
     touches = int(slot.get("touches") or 0)
     base = {"touches": touches, "calls": int(slot.get("calls") or 0), "emails": int(slot.get("emails") or 0),
-            "last_touch": slot.get("last_touch") or "", "arm": slot.get("arm") or "", "day": slot.get("day")}
+            "last_touch": slot.get("last_touch") or "", "arm": slot.get("arm") or "", "day": slot.get("day"),
+            # Ryan, 2026-12-08: show when a started loop has no logged call (an email filled Day 1)
+            "no_call": slot.get("arm") == "loop" and touches > 0 and int(slot.get("calls") or 0) == 0}
     if slot.get("arm") == "control":
         nxt = next((p for p in plays if (_d(p["due"]) or today) >= today), None)
         return dict(base, group="notstarted" if touches == 0 else "later", days_late=0,

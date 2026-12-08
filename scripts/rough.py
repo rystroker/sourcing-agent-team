@@ -385,13 +385,19 @@ def slot_progress(slot, acts, today):
     # Ryan, 2026-12-08: "that timeline needs to begin upon the first effort ... if a rep doesn't begin on the day that a new
     # prospect was assigned, they are always 1 day late". Day 1 = the rep's first logged attempt (call or email); before
     # it, the loop has not started and nothing is late. loop_start stays the planned start (HubSpot's Loop start date).
-    first = min((e["date"] for e in touches), default=None)
+    firstev = min(touches, key=lambda e: e["date"]) if touches else None
+    first = firstev["date"] if firstev else None
     slot["loop_started"] = first.isoformat() if first else None
     start = first or today
     sched = play_schedule(start)
     calls = sorted([e for e in touches if e["kind"] == "call"], key=lambda e: e["date"])
     emails = sorted([e for e in touches if e["kind"] == "email"], key=lambda e: e["date"])
     good_calls = [e for e in calls if e["disposition"]]          # logged WITH a disposition
+    # Ryan, 2026-12-08 ("A, but we will show that a call was not logged somewhere"): the first attempt fills the Day 1
+    # play whatever its kind; later plays match by kind from the remaining attempts. "No call logged" shows on the Call
+    # Sheet while the loop has no logged call (rough_kpi.loop_status no_call).
+    rest_calls = [e for e in good_calls if e is not firstev]
+    rest_emails = [e for e in emails if e is not firstev]
     slot["touches"] = len(touches)
     slot["calls"] = len(calls)
     slot["emails"] = len(emails)
@@ -402,13 +408,15 @@ def slot_progress(slot, acts, today):
     slot["day"] = bd_after(start, today) + 1 if first and today >= start else 0
     plays, ci, ei = [], 0, 0
     for step, kind, day, due in sched:
-        done = None
-        if kind == "call":
-            if ci < len(good_calls):
-                done = good_calls[ci]["date"]; ci += 1
+        done, by = None, kind
+        if step == 1 and firstev:
+            done, by = firstev["date"], firstev["kind"]
+        elif kind == "call":
+            if ci < len(rest_calls):
+                done = rest_calls[ci]["date"]; ci += 1
         else:
-            if ei < len(emails):
-                done = emails[ei]["date"]; ei += 1
+            if ei < len(rest_emails):
+                done = rest_emails[ei]["date"]; ei += 1
         if slot["arm"] != "loop":
             status = "control"
         elif not first:
@@ -422,7 +430,7 @@ def slot_progress(slot, acts, today):
         else:
             status = "upcoming"
         plays.append({"step": step, "kind": kind, "day": day, "label": play_label(step, kind, day), "due": due.isoformat(),
-                      "done": done.isoformat() if done else None, "status": status,
+                      "done": done.isoformat() if done else None, "done_by": by if done else None, "status": status,
                       "days_late": (bd_after(due, today) if status == "overdue" else (bd_after(due, done) if status == "done late" else 0))})
     slot["plays"] = plays
     done_steps = [p for p in plays if p["done"]]
