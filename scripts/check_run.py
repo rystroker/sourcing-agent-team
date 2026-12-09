@@ -625,7 +625,25 @@ def check_one_build(run, root):
     return bad
 
 
-CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
+def check_hubspot_link(run, root):
+    """Ryan, 2026-12-09: "the missing HubSpot IDs Is problematic, It tells me that the seamless Integration does not work."
+    Every builder in a Rough (filled or locked slot) carries a HubSpot company id, or the daily lookup found none and it
+    waits to be created on Release (data/registry/hubspot-lookup.csv verdict "none"). A blank id hides the rep's calls."""
+    p = os.path.join(run, "rough-state.json")
+    st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    lk = os.path.join(root, "data", "registry", "hubspot-lookup.csv")
+    none = {r["builder"] for r in rd(lk) if r.get("verdict") == "none"} if os.path.exists(lk) else set()
+    bad = []
+    for tag, r in (st.get("reps") or {}).items():
+        for x in r.get("slots", []):
+            if x.get("status") in ("filled", "locked") and x.get("builder") and not str(x.get("company_id") or "").strip() \
+                    and x["builder"] not in none:
+                bad.append(f"{tag}: {x['builder']} has no HubSpot company; run scripts/pull_company_match.py and rough.py")
+    return bad
+
+
+CHECKS = [("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
+          ("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
           ("rough", "The Rough", check_rough),

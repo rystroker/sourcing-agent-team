@@ -23,6 +23,11 @@ import argparse, csv, glob, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(ROOT, "data", "registry", "builders.csv")
+# Ryan, 2026-12-09: "the missing HubSpot IDs Is problematic, It tells me that the seamless Integration does not work."
+# The daily company lookup (scripts/pull_company_match.py) writes what HubSpot itself says about builders we could not
+# link: one row per (builder, company) seen, with the owner and last activity used to pick the record a rep works.
+LOOKUP = os.path.join(ROOT, "data", "registry", "hubspot-lookup.csv")
+LOOKUP_COLS = ["builder", "company_id", "company_name", "domain", "owner_id", "created", "last_activity", "verdict", "checked_on", "source"]
 COLS = ["builder_id", "name", "aliases", "hubspot_company_ids", "sheet_names", "parent_builder_id", "status", "sources", "merged_from"]
 
 
@@ -112,6 +117,9 @@ def observations(date=None):
         for name, x in json.load(open(p, encoding="utf-8")).items():
             if isinstance(x, dict) and x.get("hubspot_company_id"):
                 obs.append((name, str(x["hubspot_company_id"]), "hubspot:board"))
+    for r in load_lookup():   # what HubSpot says (daily lookup): a match ties the name to that company
+        if r.get("verdict") in ("match", "chosen") and r.get("company_id"):
+            obs.append((r["builder"], r["company_id"], "hubspot:lookup"))
     import facts as _RF   # every Rough, replayed from the funnel log (the record; systems plan step 6)
     for _d, _st in _RF.rough_history(date):
         for rep in (_st.get("reps") or {}).values():
@@ -236,7 +244,48 @@ class Registry:
         return self.by_id.get(bid, {})
 
 
+def load_lookup(path=None):
+    path = path or LOOKUP
+    return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
+
+
+def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=None):
+    """The HubSpot company a rep works for this builder, or "". One builder can hold 2+ company ids (Impression Homes:
+    an ownerless LLC record and the rep's record). Order: a lookup row marked "chosen"; then the company the rep owns;
+    then the latest logged activity; then the given id; then the first registered id."""
+    reg = reg or _registry()
+    bid = reg.resolve(name, hubspot_id)
+    ids = [h for h in (reg.get(bid).get("hubspot_company_ids") or "").split("|") if h] if bid else []
+    if hubspot_id and str(hubspot_id) not in ids:
+        ids.append(str(hubspot_id))
+    rows = [r for r in (load_lookup() if lookup is None else lookup)
+            if r.get("company_id") in ids or (bid and reg.resolve(r.get("builder")) == bid)]
+    info = {r["company_id"]: r for r in rows if r.get("company_id") and r.get("verdict") != "wrong"}
+    wrong = {r["company_id"] for r in rows if r.get("verdict") == "wrong"}
+    ids = [h for h in ids if h not in wrong] + [h for h in info if h not in ids]
+    if not ids:
+        return ""
+    chosen = [h for h in ids if (info.get(h) or {}).get("verdict") == "chosen"]
+    if chosen:
+        return chosen[0]
+    if owner_id:
+        own = [h for h in ids if (info.get(h) or {}).get("owner_id") == str(owner_id)]
+        if own:
+            return own[0]
+    act = sorted((h for h in ids if (info.get(h) or {}).get("last_activity")), key=lambda h: info[h]["last_activity"], reverse=True)
+    if act:
+        return act[0]
+    return str(hubspot_id) if hubspot_id and str(hubspot_id) in ids else ids[0]
+
+
 _REG = None
+
+
+def _registry():
+    global _REG
+    if _REG is None:
+        _REG = Registry()
+    return _REG
 
 
 def resolve(name=None, hubspot_id=None):
@@ -264,7 +313,18 @@ def self_test():
     ids = {r["builder_id"] for r in out}
     out2 = build(obs=obs + [("Brand New Builder", "", "sheet:projects")], path=p)
     assert ids <= {r["builder_id"] for r in out2}, "ids are never renumbered"
-    print("registry self-test: 5 passed")
+    lk = [{"builder": "Impression Homes", "company_id": "17254236760", "owner_id": "", "last_activity": "", "verdict": "match"},
+          {"builder": "Impression Homes", "company_id": "44952823968", "owner_id": "404745642", "last_activity": "2026-12-03", "verdict": "match"},
+          {"builder": "South Creek Construction", "company_id": "56020387354", "verdict": "wrong"},
+          {"builder": "South Creek Construction", "company_id": "62247134311", "owner_id": "81820750", "verdict": "match"}]
+    out3 = build(obs=obs + [("Impression Homes", "17254236760", "rough"), ("Impression Homes", "44952823968", "hubspot:lookup"),
+                            ("South Creek Construction", "56020387354", "rough"), ("South Creek Construction", "62247134311", "hubspot:lookup")], path=p)
+    R3 = Registry(p)
+    assert best_company("Impression Homes", owner_id="404745642", reg=R3, lookup=lk) == "44952823968", "the rep's own record wins"
+    assert best_company("Impression Homes", reg=R3, lookup=lk) == "44952823968", "else the one with logged activity"
+    assert best_company("South Creek Construction", reg=R3, lookup=lk) == "62247134311", "a record marked wrong is never used"
+    assert best_company("Nobody Builders", reg=R3, lookup=lk) == ""
+    print("registry self-test: 9 passed")
 
 
 def main():

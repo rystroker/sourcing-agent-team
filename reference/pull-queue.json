@@ -1,7 +1,15 @@
 {
  "_about": "Every scripted HubSpot pull, in run order (systems plan step 4; Ryan, 2026-12-09: \"start step 4, scripted pulls\"). scripts/pull_queue.py reads this: --plan runs each pull's own --plan and writes one queue, the model runs each queued query verbatim with query_crm_data (verbosityLevel LOW), --harvest reads the results from the session transcript and saves each file, --build runs each pull's --build. formats: tsv = the result's Dataset TSV block, header included (empty result: empty file); tsv_footer = '# query:' and '# footer:' lines then the TSV (empty: '# empty'); raw_json = the tool's result text unchanged. records_jsonl = each record's content string, one per line. Each pull script still validates its own output (scripts/pulls.py schemas).",
- "version": "2026-12-09.1",
+ "version": "2026-12-09.2",
  "pulls": [
+  {
+   "id": "company-match",
+   "script": "scripts/pull_company_match.py",
+   "raw": "raw/company-match",
+   "after": "first: links every actionable builder to its HubSpot company (Ryan, 2026-12-09) before rough-activity and the board read company ids",
+   "needs": [],
+   "format": "records_jsonl"
+  },
   {
    "id": "lead-hubspot",
    "script": "scripts/pull_lead_hubspot.py",

@@ -12,6 +12,7 @@ sp = importlib.util.spec_from_file_location("mls", os.path.join(ROOT, "scripts",
 M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M)
 _sys_cs.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import team as _team  # rules/team.json: the reps in one place
+import registry as _REGM  # one identity: the HubSpot company a card links to (Ryan, 2026-12-09)
 _DN = _team.field("display_name")                                   # tag -> name shown on the call sheets
 _TO_HS = {r["display_name"]: r["hubspot_name"] for r in _team.reps() if r["display_name"] != r["hubspot_name"]}
 PICKS = {
@@ -414,6 +415,13 @@ for rep, hand in HANDS.items():
             MISSING.append((rep, n))  # in the Rough but not on the allocation board: no card data to show
             continue
         c = dict(r)
+        # Ryan, 2026-12-09: "the missing HubSpot IDs Is problematic, It tells me that the seamless Integration does not
+        # work." The card links to the company the registry and the daily lookup hold (scripts/pull_company_match.py),
+        # the rep's own record first, never one marked wrong; not the id frozen on the board card.
+        _cur = (c.get("hs") or "").rstrip("/").split("/")[-1]
+        _best = _REGM.best_company(n, _cur if _cur.isdigit() else None, owner_id=_team.field("owner_id").get(first.lower(), ""))
+        if _best and _best != _cur:
+            c["hs"] = f"https://app.hubspot.com/contacts/20687613/company/{_best}"
         _sl = SLOTS.get((first.lower(), n)) or {}
         _row = CAND_KEY.get(_sl.get("key")) if arm != "mine" and _sl.get("key") in CAND_KEY else CAND_BY.get((n, slot_project or r["project"]))
         if _row:
@@ -451,9 +459,11 @@ for rep, hand in HANDS.items():
         if arm == "mine" and any(h[1] == n and h[2] == "lock" for h in hand):
             c["lock"] = True   # the same builder's lock card is skipped below; its My Engaged card asks the check
         c["addr"], c["map"] = place_of(n, c["project"], c.get("market", ""))
-        hsid = (r.get("hs") or "").rstrip("/").split("/")[-1]
+        hsid = (c.get("hs") or "").rstrip("/").split("/")[-1]
         if hsid in HSNAME:
             c["hs_name"] = HSNAME[hsid]
+        elif hsid:
+            c["hs_name"] = next((x["company_name"] for x in _REGM.load_lookup() if x.get("company_id") == hsid), c.get("hs_name", ""))
         if hsid in HSOWNER:
             c["owner"] = HSOWNER[hsid]
         # The shared call sheet (scripts/callsheet_shared.py) is read by every rep, so its card names the rep

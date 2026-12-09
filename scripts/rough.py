@@ -620,6 +620,20 @@ def run(a):
         flags.append("rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)")
         life = {}
     checks = load_checks(a.checks or os.path.join(run_dir, "launch", "engage-checks.json"))
+    # ---- link: every Rough builder carries its HubSpot company (Ryan, 2026-12-09: "the missing HubSpot IDs Is
+    # problematic, It tells me that the seamless Integration does not work"). A blank or wrong id is replaced by the
+    # registry's pick (the daily company lookup, scripts/pull_company_match.py): the rep's own record first.
+    import registry as _REGM, team as _TM
+    for tag in REPS:
+        _own = _TM.field("owner_id").get(tag, "")
+        for s in reps[tag]["slots"] + reps[tag]["exited"]:
+            if not s.get("builder"):
+                continue
+            cur = str(s.get("company_id") or "")
+            best = _REGM.best_company(s["builder"], cur or None, owner_id=_own)
+            if best and best != cur:
+                s["company_id"] = best
+                flags.append(f"{tag}: {s['builder']} linked to HubSpot company {best}" + (f" (was {cur})" if cur else " (had none)"))
     # ---- 0. a locked slot opens once the rep has answered its engagement check
     for tag in REPS:
         for s in reps[tag]["slots"]:
