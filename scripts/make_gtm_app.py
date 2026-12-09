@@ -50,7 +50,7 @@ params:()=>({}),setParams(){},resetParams(){},setLink(){},onData:f=>f()}})();
 TRIAGE_CSS = """
 #triage{margin:0 0 18px}#triage .k-card{margin:0}
 #triage .tg-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 12px}
-#triage .tg-tally{font-size:13px;color:var(--k-text-2)}#triage .tg-tally b{font:600 15px var(--k-f-num);color:var(--k-text)}
+#triage .tg-rel{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}#triage .tg-relb{background:var(--k-action);color:#FFFFFF;border-color:var(--k-action);font-weight:600}#triage .tg-relb:disabled{background:var(--k-surface);color:var(--k-text-2);border-color:var(--k-border)}#triage .tg-rel small{font-size:12px;color:var(--k-text-2)}#triage .tg-tally{font-size:13px;color:var(--k-text-2)}#triage .tg-tally b{font:600 15px var(--k-f-num);color:var(--k-text)}
 #triage .tg-row td{vertical-align:top}#triage .tg-b{font-weight:600}#triage .tg-p{display:block;color:var(--k-text-2);font-size:12.5px}
 #triage .tg-d{white-space:nowrap}#triage .tg-d small,#triage .tg-g small{display:block;color:var(--k-text-2);font-size:12px;white-space:normal}
 #triage .tg-acts{display:flex;gap:4px;flex-wrap:nowrap}#triage .tg-acts .k-btn{min-height:30px;padding:0 9px;font-size:12px}
@@ -75,7 +75,7 @@ const V={Approve:"Approve",Hold:"Hold",Out:"Not a fit"};
 /* Ryan, 2026-12-06: "allow the ability to group by common stage or filiing"; the loan check is the next step, started by
    the Sales Manager per group ("Do not run a loan check yet"): a request is saved for Claude, nothing runs from the page */
 const GB={window:["Why now",r=>r.window,r=>r.order],stage:["Keenan's stage",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
-let D={},Q={},DB=null,UID="",view="Approve",metro="",gb="window",open={},lim={},shut={sent:true};
+let D={},Q={},REL=null,DB=null,UID="",view="Approve",metro="",gb="window",open={},lim={},shut={sent:true};
 try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
 function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
 function tone(k){return k==="Finished lots"?"ok":k==="Land development"?"neutral":"warn"}
@@ -107,6 +107,14 @@ ${open[r.id]?`<tr class="tg-more"><td colspan="10"><b>Address:</b> ${e(r.address
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
 return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
+/* Ryan, 2026-12-09: "lets just have a Approval Release button on that Signal Radar page". The page queues the release
+   (db loan_requests, kind "release"); an hourly weekday check (8 am-6 pm ET) runs the loan check, the contact lookup and
+   the load to Allocation, then marks it done. Call sheets still change only in the morning. */
+const pend=()=>R.filter(r=>D[r.id]==="Approve"&&!OFF(r)).map(r=>r.id);
+const hm=t=>{try{return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})}catch(_){return ""}};
+function relHtml(){const n=pend().length,q=REL&&REL.status==="requested";
+const st=q?`Queued ${e(hm(REL.at))} ET · goes to Allocation within the hour (weekdays 8 am–6 pm ET)`:REL&&REL.status==="done"?`Released ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:"";
+return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1"${n&&!q?"":" disabled"}>${q?"Release queued":`Release ${n} approval${n===1?"":"s"} to Allocation`}</button>${st?`<small>${st}</small>`:""}</span>`}
 function draw(){const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
 const mets=[...new Set(R.filter(r=>r.suggest===view).map(r=>r.metro))].sort();
 const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});
@@ -119,7 +127,7 @@ ${todo.length?`<button type="button" class="k-btn k-sm" data-req="${e(k)}">Reque
 root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${R.filter(r=>r.suggest===k&&!OFF(r)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
-<span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span></div>
+<span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span>${relHtml()}</div>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Keenan's grade</th><th>Our checks</th><th>Loan check</th><th>HubSpot</th><th>Your call</th></tr></thead><tbody>
 ${needHtml()}${body||`<tr><td colspan="10">No leads here.</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
@@ -127,6 +135,11 @@ root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)ret
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
 if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
 if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
+if(b.dataset.rel){const ids=pend();if(!ids.length)return;if(!DB){msg("Releasing needs the saved store, which is not available here; tell Claude in chat instead.");return}
+const at=new Date().toISOString();REL={kind:"release",status:"requested",at,ids};draw();
+DB.collection("loan_requests").doc(did("release-"+at)).set({kind:"release",group_by:"Release",group:"Release",ids,at,by:UID,status:"requested"})
+.then(()=>msg(`Release queued: ${ids.length} approved lead${ids.length===1?"":"s"}. Within the hour they get their loan check and contact lookup, then go to Allocation (or Needs contact).`))
+.catch(er=>{REL=null;draw();msg("The release was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.req!=null){const k=b.dataset.req,gk=GB[gb][1],ids=rows().filter(r=>gk(r)===k&&loanOf(r)==="Not run").map(r=>r.id);if(!ids.length)return;
 if(!DB){msg("A loan check request needs the saved store, which is not available here; tell Claude in chat instead.");return}
 const at=new Date().toISOString();ids.forEach(i=>Q[i]=at);draw();
@@ -144,7 +157,8 @@ const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);DB=db;
 db.collection("triage").onSnapshot(sn=>{clearTimeout(t);D={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision});
 draw();msg("Approve queues a lead's loan check. Leads that clear go to Allocation; the rest stay here with the result.")},
 er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")});
-db.collection("loan_requests").onSnapshot(sn=>{Q={};sn.docs.forEach(d=>{const x=d.data()||{};if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"})});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
+db.collection("loan_requests").onSnapshot(sn=>{Q={};REL=null;sn.docs.forEach(d=>{const x=d.data()||{};if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"});
+if(x.kind==="release"&&typeof x.at==="string"&&(!REL||x.at>REL.at))REL={status:String(x.status||""),at:x.at,done_at:typeof x.done_at==="string"?x.done_at:"",result:typeof x.result==="string"?x.result.slice(0,160):""}});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
 })();
 """
 
