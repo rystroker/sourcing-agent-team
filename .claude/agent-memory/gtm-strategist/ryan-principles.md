@@ -1849,3 +1849,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Became: `verify_rule.hard_stop()`: a not-a-builder name pattern or Keenan's "not a home-building project" → Reconsider NOT_A_BUILDER; the rule can't override it (`intake.verify.hard_stop_reasons`).
 - Finding: Keenan unlocked several principals on 2026-12-04, and their contacts were never saved. Check `get_contact_status` (free) before any unlock.
 - W & W, Videlle, MX4 → Allocation Pool. Giddens, JS Development, Mangum, R & A queued in `runs/2026-12-09/needs-contact-queue.csv`.
+
+## 2026-12-09 — HubSpot creates: data-consistency rebuild
+- Ryan: "Does this suggestion need to be improved from the lens of a systems engineer focused on data consistency?" → approved revised plan.
+- Became: `release_creates.py` v2. One ledger `data/hubspot-writes.csv` (intent → created/linked → verified/failed); key = registry builder id, written as "AO key: <key>" in the company description; live duplicate search before create; company + contacts in one call; read-back; inputs from call-list/picks/contacts CSVs (not app.html); only deliverable emails go in the email field, others in a note; contacts with no deliverable email held for Ryan. Run book: `release.md` §2b–2c.
+- First read-back: Level Up verified; SSC failed (0 contacts attached).
