@@ -140,7 +140,7 @@ Elementix ──────┘     schemas/pulls/      registry  └─► funn
 | 1 | One identity | One builder_id per builder (`data/registry/builders.csv`); every join goes through it | Done 2026-12-08 |
 | 2 | One funnel event log | Every stage change and touch appended once to `data/events/funnel.csv` | Done 2026-12-09 |
 | 3 | Lean validated rules | `rules/prioritization.json` parameters only; reps in `rules/team.json`; both schema-checked | Done 2026-12-09 |
-| 4 | Scripted pulls | Every HubSpot pull is `--plan` / run read-only / `--build`, validated against `schemas/pulls/`; nothing typed by hand | Done 2026-12-09 |
+| 4 | Scripted pulls | Every HubSpot pull is `--plan` / run read-only / `--build`, validated against `schemas/pulls/`; nothing typed by hand. Results saved by `scripts/pull_queue.py` from the session transcript, never copied (add-on, Ryan 2026-12-09: "A, add it on top") | Done 2026-12-09 |
 | 5 | One build | Apps built only from dated sources; `refresh_today.py` is the one mid-day path; check_run "One build" fails a hand edit | Done 2026-12-09 |
 | 6 | Retire `rough-state.json` | The funnel log is the only record of who is in a Rough and why they left; the Rough's view is derived from it | Open |
 
