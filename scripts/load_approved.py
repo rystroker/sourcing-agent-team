@@ -199,6 +199,12 @@ def main():
         if p_.split(os.sep)[-2] <= a.date:
             ex.update({x["id"]: x for x in csv.DictReader(open(p_, newline="", encoding="utf-8"))})
     has_contact = lambda d: any((d.get(f"contact_{n}_{k}") or "").strip() for n in "12" for k in ("phones", "emails"))
+
+    def bad_contact(d):
+        """Ryan, 2026-12-09: an Elementix contact whose emails are all flagged (risky, unknown, an employer address) is
+        not a validated contact: bad contact info, filtered out until analysed."""
+        ems = [e.strip() for n in "12" for e in re.split(r";", d.get(f"contact_{n}_emails") or "") if e.strip()]
+        return bool(ems) and all(re.search(r"\((?!deliverable)[^)]*\)", e) for e in ems)
     # HubSpot contacts from the newest board pull (by company id, then builder name)
     hs_ids, hs_names = set(), set()
     bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= a.date)
@@ -237,6 +243,9 @@ def main():
             continue
         if t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
             line.update(where="Radar", why=f"loan check CLEAR, but {t['lots'] or 'no'} lots on record (buy box is {LT.MIN_LOTS}+): not loaded")
+        elif not has_contact(lead) and bad_contact(ex.get(i) or {}) and not in_hubspot(t, c):
+            line.update(where="Needs contact", why=f"approved, loan check {result}; bad contact info: the Elementix email is flagged "
+                                                   f"(risky, unknown or an employer address), not a validated contact; needs analysis")
         elif not has_contact(lead) and not has_contact(ex.get(i) or {}) and not in_hubspot(t, c):
             # Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank"
             line.update(where="Needs contact", why=f"approved, loan check {result}; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar")
@@ -273,7 +282,11 @@ def main():
         vrow = {}
         if vps:
             vrow = {v["id"]: v for v in csv.DictReader(open(vps[-1], encoding="utf-8"))}
+        now_where = {l["id"]: l.get("where") for l in report}
         for x in json.load(open(prev, encoding="utf-8"))["rows"]:
+            if (x.get("where") == "Allocation" and x.get("site_code") and now_where.get(x["id"]) not in (None, "Allocation")):
+                withdrawn[x["site_code"]] = x   # left the Pool this load (e.g. bad contact info): off the board too
+                continue
             if (x.get("where") == "Allocation" and str(x.get("why", "")).startswith("approved by the Verify rule")
                     and x["id"] not in {i for i, c in calls.items() if c.get("decision") == "Approve"} and x.get("site_code")):
                 v = vrow.get(x["id"], {})
@@ -293,7 +306,7 @@ def main():
                 if rr:
                     with open(fp_, "w", newline="", encoding="utf-8") as f:
                         w = csv.DictWriter(f, fieldnames=list(rr[0].keys())); w.writeheader(); w.writerows(keep)
-        print(f"withdrew {len(withdrawn)} rule approval(s): back on the Radar, held")
+        print(f"took {len(withdrawn)} lead(s) off the board: left the Pool (rule withdrawal or bad contact info)")
     if not a.dry_run and load:
         codes = {r["site_code"] for r, *_ in load}
         proj = [r for r in proj if r.get("site_code") not in codes] + [r for r, *_ in load]
@@ -326,7 +339,7 @@ def main():
         for r, lead, t, res in load:
             c_ = {k: lead.get(k, "") for k in CONTACT_COLS[3:]}
             x = ex.get(t["id"])
-            if x and not any((c_.get(f"contact_{i}_{k}") or "").strip() for i in "12" for k in ("phones", "emails")):
+            if x and not bad_contact(x) and not any((c_.get(f"contact_{i}_{k}") or "").strip() for i in "12" for k in ("phones", "emails")):
                 c_.update({k: x.get(k, "") for k in CONTACT_COLS[3:11]})
                 c_["builder_basis"] = ((c_.get("builder_basis") or "") + "; " if c_.get("builder_basis") else "") + f"contacts: {x.get('source', 'Elementix')}"
             con.append({"builder": r["builder"], "site_code": r["site_code"], "project": r["project"], **c_})
