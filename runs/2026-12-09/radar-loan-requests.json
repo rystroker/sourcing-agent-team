@@ -1,0 +1,94 @@
+{
+ "pulled": "2026-12-09",
+ "source": "private app db collection loan_requests",
+ "docs": [
+  {
+   "at": "2026-12-08T21:30:20.519Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "group": "Plan approved: AD&C loan now",
+   "group_by": "Why now",
+   "ids": [
+    "pi_raleigh:484350",
+    "pi_raleigh:1408175",
+    "pi_raleigh:1408173"
+   ],
+   "metro": "All",
+   "status": "requested",
+   "view": "Approve",
+   "_doc_id": "window-Plan_approved:_AD_C_loan_now-2026-12-08T21:30:20.519Z"
+  },
+  {
+   "at": "2026-12-08T21:30:35.003Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "group": "Plan filed: land development loan coming",
+   "group_by": "Why now",
+   "ids": [
+    "pi:10083168",
+    "pi_raleigh:6699335",
+    "pi_raleigh:484236",
+    "pi_raleigh:11271190"
+   ],
+   "metro": "All",
+   "status": "requested",
+   "view": "Approve",
+   "_doc_id": "window-Plan_filed:_land_development_loan_coming-2026-12-08T21:30:35.003Z"
+  },
+  {
+   "at": "2026-12-07T11:20:18.663Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "done_at": "2026-12-07T17:00:00Z",
+   "group": "Plat in review: construction loan next",
+   "group_by": "Why now",
+   "ids": [
+    "pi_raleigh:11517480"
+   ],
+   "metro": "All",
+   "result": "CLEAR",
+   "status": "done",
+   "view": "Approve",
+   "_doc_id": "window-Plat_in_review:_construction_loan_next-2026-12-07T11:20:18.663Z"
+  },
+  {
+   "at": "2026-12-08T21:30:16.420Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "group": "Plat in review: construction loan next",
+   "group_by": "Why now",
+   "ids": [
+    "pi_raleigh:508137"
+   ],
+   "metro": "All",
+   "status": "requested",
+   "view": "Approve",
+   "_doc_id": "window-Plat_in_review:_construction_loan_next-2026-12-08T21:30:16.420Z"
+  },
+  {
+   "at": "2026-12-07T11:14:14.520Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "done_at": "2026-12-07T11:17:00Z",
+   "group": "Plat recorded, in the window: construction loan now",
+   "group_by": "Why now",
+   "ids": [
+    "pi:10020720"
+   ],
+   "metro": "All",
+   "result": "CLEAR",
+   "status": "done",
+   "view": "Approve",
+   "_doc_id": "window-Plat_recorded__in_the_window:_construction_loan_now-2026-12-07T11:14:14.520Z"
+  },
+  {
+   "at": "2026-12-08T21:30:11.024Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "group": "Plat recorded, in the window: construction loan now",
+   "group_by": "Why now",
+   "ids": [
+    "pi_raleigh:10639132",
+    "pi:10025658"
+   ],
+   "metro": "All",
+   "status": "requested",
+   "view": "Approve",
+   "_doc_id": "window-Plat_recorded__in_the_window:_construction_loan_now-2026-12-08T21:30:11.024Z"
+  }
+ ]
+}
