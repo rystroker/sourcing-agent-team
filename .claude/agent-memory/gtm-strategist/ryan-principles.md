@@ -1843,3 +1843,9 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "a missing contact should not hold up a priority project. Isn't that a step we take after a loan check?"
 - Became: NO_CONTACT is a flag, not a Clear path fix (`verify_rule.py`). Order: loan check → Elementix contact lookup → Allocation or Needs contact. `load_approved.py` now also reads loan results from the Verify facts store, so a lead with a check on file is never re-queued. Result: Tiara and CMC to Allocation; W & W, Famori/Videlle, Giddens to Needs contact.
 - Ryan, same thread: "these canot be rules, they must be hooks" — open; how to enforce the order in code is pending.
+
+## 2026-12-09 — Hard stops before any contact unlock; Needs contact → HubSpot plan
+- Ryan: "agreed but why didn't they get filtered out before?" (D.R. Horton Arietta Pool, Habitat for Humanity) and approved the plan (screen → Elementix contact → Allocation Pool → release → HubSpot create).
+- Became: `verify_rule.hard_stop()`: a not-a-builder name pattern or Keenan's "not a home-building project" → Reconsider NOT_A_BUILDER; the rule can't override it (`intake.verify.hard_stop_reasons`).
+- Finding: Keenan unlocked several principals on 2026-12-04, and their contacts were never saved. Check `get_contact_status` (free) before any unlock.
+- W & W, Videlle, MX4 → Allocation Pool. Giddens, JS Development, Mangum, R & A queued in `runs/2026-12-09/needs-contact-queue.csv`.

@@ -14,6 +14,20 @@ import argparse, csv, datetime as dt, glob, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))   # the one home for every rule
 RULES = {**_P["intake"]["verify"], "min_lots": _P["lot_band"]["min"]}
+import re
+NOT_A_BUILDER = re.compile("|".join(_P["intake"]["triage"]["not_a_builder_patterns"]), re.I)
+HARD_STOP_REASONS = [w.lower() for w in RULES.get("hard_stop_reasons", [])]
+
+
+def hard_stop(row):
+    """The triage's own hold reasons the rule can never override (Ryan, 2026-12-09: "why didn't they get filtered out
+    before?"): a not-a-builder name pattern, or Keenan's grade reason saying it is not a home-building project."""
+    if not row:
+        return ""
+    if NOT_A_BUILDER.search(f'{row.get("builder", "")} {row.get("target_fit", "")}'):
+        return "name matches a not-a-builder pattern"
+    why = str(row.get("grade_reason", "")).lower()
+    return next((w for w in HARD_STOP_REASONS if w in why), "")
 yes = lambda v: str(v or "").strip().lower() in ("yes", "true", "1", "y")
 
 
@@ -64,8 +78,11 @@ def decide(row, facts, today=None):
         codes.append("LOAN_IN_PLACE")
     # builders already worked (in a Rough, on a call sheet, Engaged, Lost, a departed owner, a deal) never reach here:
     # scripts/lead_triage.py attaches their filings to the builder's record at intake (Ryan, 2026-12-08: "a bandaid")
-    if role == "developer":
+    hs = hard_stop(row)
+    if role == "developer" or hs:
         codes.append("NOT_A_BUILDER")
+        if hs:
+            flags.append(hs)
     if lots is not None and lots < RULES["min_lots"]:
         codes.append("UNDER_5_LOTS")
     if codes:
@@ -118,7 +135,9 @@ def self_test():
     assert decide(nodate, f, dt.date(2026, 12, 9))[:2] == ("Clear path", ["NO_DATE"])
     fresh = {"order": 1, "date": "2026-11-01", "lots": "20", "phone": "x"}
     assert decide(fresh, f, dt.date(2026, 12, 9))[0] == "Approve"
-    print("verify_rule self-test: 13 passed")
+    assert decide({**base, "builder": "Habitat for Humanity of Wake County"}, f)[:2] == ("Reconsider", ["NOT_A_BUILDER"])
+    assert decide({**base, "builder": "D.R. Horton", "grade_reason": "builder not identified; not a home-building project (amenity)"}, f)[0] == "Reconsider"
+    print("verify_rule self-test: 15 passed")
 
 
 def main():

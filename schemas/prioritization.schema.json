@@ -1910,6 +1910,12 @@
          }
         }
        }
+      },
+      "hard_stop_reasons": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
       }
      }
     },

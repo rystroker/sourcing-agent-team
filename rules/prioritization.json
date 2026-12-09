@@ -619,7 +619,8 @@
    "min_lots_from": "lot_band.min",
    "promote_approve": true,
    "auto_decide": {"approve": true, "reconsider_to_hold": true},
-   "timing_gate": {"pass_groups": [1, 2, 4]}
+   "timing_gate": {"pass_groups": [1, 2, 4]},
+   "hard_stop_reasons": ["not a home-building project"]
   },
   "placement": {
    "contact_lookups_per_day": 10
