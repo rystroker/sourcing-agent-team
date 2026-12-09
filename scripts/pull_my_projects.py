@@ -73,11 +73,14 @@ def main():
     os.makedirs(raw, exist_ok=True)
     cs = companies(raw)
     if a.plan:
+        q = {"companies": COMPANIES}
         print("[companies] save the raw JSON result to", os.path.relpath(os.path.join(raw, "companies.json"), ROOT))
         print(COMPANIES)
         if cs is not None:
+            q["deals"] = DEALS.format(ids=",".join(f"'{c['hs_object_id']}'" for c in cs))
             print("\n[deals] save the Dataset TSV to", os.path.relpath(os.path.join(raw, "deals.tsv"), ROOT))
-            print(DEALS.format(ids=",".join(f"'{c['hs_object_id']}'" for c in cs)))
+            print(q["deals"])
+        json.dump({"date": a.date, "queries": q}, open(os.path.join(raw, "plan.json"), "w"), indent=1)   # scripts/pulls.py reads it
         return 0
     dp = os.path.join(raw, "deals.tsv")
     if cs is None or not os.path.exists(dp):

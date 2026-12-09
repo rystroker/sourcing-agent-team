@@ -78,26 +78,27 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
 1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless the standing `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`)
    exists (you write it only after Ryan approves an allocation; schema `{"date","approved_by","approved_on"}`). Without it
    the script prints "allocation not approved: no slots filled" and the rest of this block is skipped.
-1a. **Daily HubSpot history pull (Ryan, 2026-12-02: "yes add the daily history pull").** Right after `rough.py`, before 1b:
-   `python3 -I scripts/pull_history.py --plan --date <today>` prints up to six SQL queries (activity since the last pull for
-   builders already pulled; whole history for builders new to a Rough). Run each with the HubSpot connector's
-   `query_crm_data` (`verbosityLevel: "LOW"`; read-only) and save the result's "Dataset TSV" block, header line included,
-   verbatim with Write to `runs/<today>/raw/history/<name>.tsv` (the name printed in brackets; an empty result is an empty
-   file). Then `python3 -I scripts/pull_history.py --build --date <today>` writes `runs/<today>/builder-history.csv`, which
-   1b reads. If a query cannot run, still run `--build`: it exits 1, carries the previous pull forward and prints
-   "NOT PULLED TODAY: …", which goes on **Blocked / flagged** ("call-sheet history is from <date>").
-1a2. **Board HubSpot pull (Ryan, 2026-12-03: "that is absolutely critical upon any update of this artifcat / dashboard").**
-   Right after 1a: `python3 -I scripts/pull_board_hubspot.py --plan --date <today>` prints three queries (owners, last
-   contacted and deals, contacts) for every board builder with a HubSpot company. Run each with `query_crm_data`
-   (`verbosityLevel: "LOW"`) and save the result's "Dataset TSV" block, header included, verbatim with Write to
-   `runs/<today>/raw/board-hubspot/<name>.tsv`. Then `--build` writes `runs/<today>/launch/board-hubspot.json`, which the
-   board reads (it shows "HubSpot as of <time>"). If a query cannot run, `--build` writes nothing and exits 1; the
-   `check_run.py` "HubSpot fresh" check then fails and no page is republished (1c). **The same rule holds for any update
-   outside the morning run:** before a call sheet, the board or a dashboard is rebuilt and republished, run 1a, 1a2 and
-   1a4 again in that session, plus the My Projects pull (Ryan, 2026-12-07: "why is the 'DATA OK' If I'm also seeing
-   this"): `python3 -I scripts/pull_my_projects.py --plan --date <today>`, run its two read-only queries (save the
-   companies result's raw JSON to `runs/<today>/raw/my-projects/companies.json` and the deals "Dataset TSV" to
-   `deals.tsv`), then `--build`. Without it the Call Sheets show "My Projects: not pulled" and the meter turns red.
+1a. **Scripted HubSpot pulls (systems plan step 4; Ryan, 2026-12-09: "start step 4, scripted pulls").** Right after
+   `rough.py`, before 1b. One queue, results saved by code, never copied by hand (registry: `reference/pulls.json`):
+   1. `python3 -I scripts/pulls.py --plan --date <today> --only history,board,my-projects` runs each pull's own `--plan`
+      (history: activity since the last pull, whole history for builders new to a Rough (Ryan, 2026-12-02: "yes add the
+      daily history pull"); board: owners, last contacted and deals, contacts for every board builder (Ryan, 2026-12-03:
+      "that is absolutely critical upon any update of this artifcat / dashboard"); My Projects (Ryan, 2026-12-07)) and
+      prints every query to run, numbered.
+   2. Hand the queue to a **Haiku** worker: "run each item of `runs/<today>/raw/pulls-queue.json` whose status is todo with
+      `query_crm_data`, the sql exactly as written, `verbosityLevel` LOW; copy nothing". Read-only.
+   3. `python3 -I scripts/pulls.py --harvest --date <today>` reads the results from this session's transcript (the
+      worker's included) and writes each file. Then `--plan` again: My Projects' deals query appears once its companies
+      are in; run it the same way and `--harvest` again. A `PROBLEM` line (a result the script cannot read) is saved by
+      hand as before: the "Dataset TSV" block, header included, to the printed path.
+   4. `python3 -I scripts/pulls.py --build --date <today> --only history,board,my-projects` writes
+      `builder-history.csv` (1b reads it), `launch/board-hubspot.json` (the board shows "HubSpot as of <time>") and the
+      My Projects files. A failed pull: history carries the previous pull forward and prints "NOT PULLED TODAY: …"
+      (**Blocked / flagged**: "call-sheet history is from <date>"); board and My Projects write nothing, `check_run.py`
+      "HubSpot fresh" fails and no page is republished (1c).
+   **The same rule holds for any update outside the morning run:** before a call sheet, the board or a dashboard is
+   rebuilt and republished, run 1a and 1a4 again in that session. Without My Projects the Call Sheets show "My Projects:
+   not pulled" and the meter turns red.
    After the Scoreboard pull, the Scoreboard's 2-week calendar (Ryan, 2026-12-07: "a rolling weekly calendar that shows Mike
    and Ben's accomplishments or efforts"): `python3 -I scripts/pull_calendar.py --plan --date <today>`, run its three
    read-only win queries and save them as `runs/<today>/raw/calendar/wins.json` (shape in the printout), then `--build`. Then re-run `scripts/data_health.py --date <today>` before `make_app.py` (Ryan, 2026-12-06: "a"):
@@ -118,10 +119,9 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    was a SAAS application").** After the board (`make_launch_sheets.py --date <today>`) and the call sheets
    (`make_callsheets_from_picks.py --out runs/<today>/call-sheets`) are rebuilt and the checks pass:
    First the goal-comparable engagement rate (Ryan, 2026-12-04: "yes, add the goal-comparable engagement rate"), after
-   the Scoreboard has pulled its engagement files: `python3 -I scripts/engagement_rate.py --plan --date <today>` prints 4
-   queries; run each with `query_crm_data` (LOW) and save its Dataset TSV under the printed `# query:` line with the tool's
-   "Showing N of N" as `# footer:` to `runs/<today>/raw/engagement-rate/<name>.tsv`; then `--build` writes
-   `runs/<today>/engagement-rate.json` (it exits 1 and the tab shows the last good day if a pull is missing). Then
+   the Scoreboard has pulled its engagement files: the same scripted pull as 1a with `--only engagement-rate` (4
+   queries: `--plan`, the Haiku worker, `--harvest`, `--build`); the build writes `runs/<today>/engagement-rate.json` (it
+   exits 1 and the tab shows the last good day if a pull is missing). Then
    Then the data health meter (Ryan, 2026-12-04): `python3 -I scripts/data_health.py --date <today>` writes
    `runs/<today>/data-health.json` (thresholds and owners in `rules/data_health.json`); `make_app.py` puts it in the top
    bar. Each source that is behind (Keenan's sheet, county filings) goes at the top of Ryan's note as one line: what,

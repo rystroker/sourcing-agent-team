@@ -250,7 +250,9 @@ sheet at the last run; agents keep the previous run's row keys in project memory
 | Fireflies | `mcp__ddf45539-405a-4eb3-99e5-ffb51a2e890c__` | `mcp__Fireflies__` |
 | Claude Meetings | `mcp__7a9fad4d-da65-586f-98d6-b143a5d6d9f8__` | `mcp__Meetings__` |
 
-- HubSpot: call `tool_guidance` before the first `query_crm_data`. Gmail: `create_draft`, `update_draft`,
+- HubSpot: call `tool_guidance` before the first `query_crm_data`. Daily pulls are scripted (`scripts/pulls.py`,
+  registry `reference/pulls.json`): a worker runs the queued SQL verbatim and `--harvest` saves results from the
+  transcript; nobody copies a result by hand. Gmail: `create_draft`, `update_draft`,
   `list_drafts` only. `plugin:small-business:hubspot` fails to connect; use the prefix above.
 - AveOS Pitch is listed only by its cloud name (optional source for Outreach Prep).
 - **If a prefix stops resolving:** update this table, `known_prefixes` in `.claude/guardrails.json`, the deny list in

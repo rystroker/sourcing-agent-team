@@ -1,0 +1,10 @@
+{
+ "_about": "Every scripted HubSpot pull, in run order (systems plan step 4; Ryan, 2026-12-09: \"start step 4, scripted pulls\"). scripts/pulls.py reads this: --plan runs each pull's own --plan and writes one queue, the model runs each queued query verbatim with query_crm_data (verbosityLevel LOW), --harvest reads the results from the session transcript and saves each file, --build runs each pull's --build. formats: tsv = the result's Dataset TSV block, header included (empty result: empty file); tsv_footer = '# query:' and '# footer:' lines then the TSV (empty: '# empty'); raw_json = the tool's result text unchanged.",
+ "version": "2026-12-09.1",
+ "pulls": [
+  {"id": "history", "script": "scripts/pull_history.py", "raw": "raw/history", "after": "rough.py (today's rough-state.json)", "needs": ["rough-state.json"], "format": "tsv"},
+  {"id": "board", "script": "scripts/pull_board_hubspot.py", "raw": "raw/board-hubspot", "after": "history", "needs": [], "format": "tsv"},
+  {"id": "my-projects", "script": "scripts/pull_my_projects.py", "raw": "raw/my-projects", "after": "board (deals is planned once companies.json is in)", "needs": [], "format": "tsv", "formats": {"companies": "raw_json"}, "files": {"companies": "companies.json"}},
+  {"id": "engagement-rate", "script": "scripts/engagement_rate.py", "raw": "raw/engagement-rate", "after": "the Scoreboard pull", "needs": [], "format": "tsv_footer"}
+ ]
+}
