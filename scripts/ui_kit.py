@@ -291,7 +291,10 @@ function street(r,addr,town){if(addr)return addr;const a=String(r.addr_street||r
 /* Ryan, 2026-12-06: "If there is no exact address, there don't link to anything, Instead clarify there Is no current address".
    An exact address or the county's map point links; a search never does. */
 function mapBlock(r,county,st,o){const svg=map(county,st,r.ll);const L=mapLinks(r);
- if(!L||L.kind==="search")return `<div class="k-mapw">${svg}<span class="k-noaddr">No address on record yet</span></div>`;
+ /* Ryan, 2026-12-09: "the 'no address on file' should only be for when we would expect that": before the plat is recorded
+    (plan in review or approved, plat in review: stage_rank 1-3) no street address exists yet, so the map says nothing */
+ const expect=!(+r.stage_rank>=1&&+r.stage_rank<=3);
+ if(!L||L.kind==="search")return `<div class="k-mapw">${svg}${expect?`<span class="k-noaddr">No address on record yet</span>`:""}</div>`;
  const tap=k=>` data-maptap="${k}" data-b="${e(r.sheet_builder||r.builder)}" data-rep="${e(o.rep||"")}" target="_blank" rel="noopener"`;
  return `<div class="k-mapw">${svg?`<a class="k-mapa" href="${e(L.sat)}"${tap("open")} aria-label="Open the project on Google Maps">${svg}</a>`:""}
 <a href="${e(L.sat)}"${tap("open")}>Open map ↗</a>${L.sv?`<a href="${e(L.sv)}"${tap("streetview")}>Street View ↗</a>`:""}</div>`}
