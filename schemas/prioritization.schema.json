@@ -1368,6 +1368,34 @@
      "type": "number",
      "minimum": 0,
      "maximum": 1
+    },
+    "timing": {
+     "type": "object",
+     "required": [
+      "replaces_recency",
+      "opening_ramp_days",
+      "opening_floor",
+      "late_zero_days"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "replaces_recency": {
+       "type": "boolean"
+      },
+      "opening_ramp_days": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "opening_floor": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "late_zero_days": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
     }
    }
   },

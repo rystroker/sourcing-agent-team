@@ -206,6 +206,28 @@ def place(r, today):
     return 5, (9, 0), "no date on record"
 
 
+def timing(r, today, plat_on=None):
+    """(value 0-1 or None, window verdict): where the project sits in its call window, the factor that replaces
+    recency in the priority score (Ryan, 2026-12-09, "a": rank by timing, the call window the reps see).
+    1.0 in CALL NOW; ramps up to it before the window opens (floor opening_floor, over opening_ramp_days); falls to 0
+    over late_zero_days past the window's end (a plan approved counts from its approval). None for Building homes
+    (no window: the caller keeps recency). 0 when no date is on record or the filing is over 12 months old."""
+    t = RULES["priority_score"].get("timing", {})
+    g, _k, v = window(r, today, plat_on)
+    if g == 3:
+        return None, v
+    if g == 5:
+        return 0.0, v
+    m = re.search(r"(\d+) days past", v) or re.search(r"plan approved \S+ \((\d+) days ago\)", v)
+    if m:
+        return round(max(0.0, 1 - int(m.group(1)) / t.get("late_zero_days", 365)), 2), v
+    m = re.search(r"opens (\d{4}-\d{2}-\d{2})", v)
+    if m:
+        n = (dt.date.fromisoformat(m.group(1)) - today).days
+        return round(max(t.get("opening_floor", 0.3), 1 - n / t.get("opening_ramp_days", 180)), 2), v
+    return 1.0, v
+
+
 _REVIEW_CACHE = None
 
 
@@ -428,6 +450,11 @@ def self_test():
         if a != b:
             ok = False
             print("FAIL", what, a, "!=", b)
+    pl = {"type": "plat recorded", "stage": "Platted", "site_code": "X", "builder": "B"}
+    eq(timing(dict(pl, entered_date_iso=(t - dt.timedelta(30)).isoformat()), t, {("X", "B"): (t - dt.timedelta(30)).isoformat()})[0], 1.0, "timing: plat in CALL NOW = 1.0")
+    eq(timing(dict(pl, entered_date_iso=""), t, {("X", "B"): ""})[0], 0.0, "timing: no plat date on record = 0")
+    late = timing(dict(pl), t, {("X", "B"): (t - dt.timedelta(PLAT_TO_PERMIT + 73)).isoformat()})[0]
+    eq(late, 0.8, "timing: 73 days past the window = 0.8")
     sd = t + dt.timedelta(6)
     eq(_scheduled(sd, "Council vote", t)[0], 1, "6 days before a scheduled vote: in the window")
     eq(_scheduled(sd, "Council vote", sd + dt.timedelta(30))[0], 1, "30 days after the vote: still in the window (checkpoint, not the end)")

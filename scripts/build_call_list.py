@@ -92,12 +92,23 @@ def p_financed(x, l, days, rules, minc):
         p = max(p, t["unsure_evidence"]); basis.append("screen unsure: " + l["reason"][:80])
     return round(min(p, t["cap_without_site_tie"]), 2), "; ".join(basis)
 
-def priority(x, h, days, pf, rules, lots_in_play=0):
+def recency_or_timing(x, days, ps, today=None, plat_on=None):
+    """The time factor: the call-window timing (facts.timing) when priority_score.timing.replaces_recency, else the
+    linear recency. Building homes rows have no window and keep recency (Ryan, 2026-12-09, "a")."""
+    rec = max(0.0, 1.0 - days / ps["recency_zero_days"]) if days is not None else 0.0
+    if today is not None and (ps.get("timing") or {}).get("replaces_recency"):
+        tv, _v = wr.F.timing(x, today, plat_on)
+        if tv is not None:
+            return tv
+    return rec
+
+
+def priority(x, h, days, pf, rules, lots_in_play=0, today=None, plat_on=None):
     """Priority components (0-1) and weighted score; weights in rules['priority_score']."""
     ps = rules.get("priority_score")
     if not ps: return {}
     k = stage_key(x); w = ps["weights"]
-    rec = max(0.0, 1.0 - days / ps["recency_zero_days"]) if days is not None else 0.0
+    rec = recency_or_timing(x, days, ps, today, plat_on)
     need = ps["stage_need"][k]
     unf = 1.0 - float(pf) if pf != "" else 0.5
     st = (h or {}).get("lifecyclestage", "")
@@ -238,7 +249,7 @@ def main():
         ps_ = rules["priority_score"]; w_ = ps_["weights"]
         def urgency(c):
             d_ = (dt.date.fromisoformat(a.date) - dt.date.fromisoformat(c["entered_date_iso"])).days if c["entered_date_iso"] else None
-            rec_ = max(0.0, 1.0 - d_ / ps_["recency_zero_days"]) if d_ is not None else 0.0
+            rec_ = recency_or_timing(c, d_, ps_, dt.date.fromisoformat(a.date), wr.F.plat_dates())
             return w_["recency"] * rec_ + w_["stage_need"] * ps_["stage_need"][stage_key(c)], (c["entered_date_iso"] or "")
         groups = {}
         for c in cands:
@@ -372,7 +383,7 @@ def main():
         row["_group"] = filing_group(x); row["substage"] = x.get("substage", ""); row["stage key"] = stage_key(x)
         pf, basis = p_financed(x, l, days if days is not None else 0, rules, minc)
         row["p_financed"] = pf; row["p_financed_basis"] = basis
-        row.update(priority(x, h, days, pf, rules, row.get("lots in play", 0)))
+        row.update(priority(x, h, days, pf, rules, row.get("lots in play", 0), run_day_, plat_on_))
         row["flag"] = "; ".join(flags)
         row["judgment detail"] = " / ".join(f"{t}: {d}" for t, d in person)
         if drop_reason:

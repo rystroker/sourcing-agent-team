@@ -376,6 +376,7 @@
    "lots_in_play": 0.056
   },
   "recency_zero_days": 730,
+  "timing": {"replaces_recency": true, "opening_ramp_days": 180, "opening_floor": 0.3, "late_zero_days": 365},
   "stage_need": {
    "plan_review": 0.9,
    "plan_sitework": 0.7,
