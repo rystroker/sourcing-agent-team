@@ -147,3 +147,6 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 
 ## 2026-12-09 · Verify leads the rule passes move to Suggest approve (Ryan)
 `intake.verify.promote_approve`: a Verify-first lead whose Verify rule verdict is Approve shows under Suggest approve on Leads to Triage (`scripts/lead_triage.py`). Eval 2026-12-09: Suggest approve 15 → 25, Verify 52 → 42.
+
+## 2026-12-09 · The Verify rule decides; Ryan reviews exceptions (Ryan, "A")
+`intake.verify.auto_decide`: a lead whose Verify verdict is Approve is approved by the rule (`scripts/load_approved.py`; loan check and contact lookup still apply); a Reconsider lead is Held with its codes (`scripts/lead_triage.py`). Ryan's call on the Radar always wins. Dry run 2026-12-09: 10 rule approvals, 7 to Allocation, 2 stay on the Radar, 1 needs a contact.

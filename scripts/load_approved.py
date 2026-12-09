@@ -152,6 +152,13 @@ def main():
     if not (tp and lp):
         raise SystemExit("no radar-triage.json or lead-triage.json on or before this date: nothing to load")
     calls = {d["id"]: d for d in json.load(open(tp, encoding="utf-8"))["docs"]}
+    # Ryan, 2026-12-09 ("A. Rule decides, you review exceptions"): a lead the Verify rule passes is approved by the rule
+    # (rules intake.verify.auto_decide.approve). Ryan's own call on the Radar always wins: Hold or Not a fit undoes it.
+    if LT.P["intake"]["verify"].get("auto_decide", {}).get("approve"):
+        vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
+        for v in (csv.DictReader(open(vps[-1], encoding="utf-8")) if vps else []):
+            if v.get("rule") == "Approve" and v["id"] not in calls:
+                calls[v["id"]] = {"id": v["id"], "decision": "Approve", "builder": v.get("builder", ""), "by": "rule"}
     lt = json.load(open(lp, encoding="utf-8"))
     rows = {r["id"]: r for r in lt["rows"]}
     # a lead Ryan approved whose builder is now worked (in a Rough, owner cleanup) is attached at intake, not triaged
@@ -227,7 +234,7 @@ def main():
             m = re.search(r"(-?\d+\.\d+),\s*(-?\d+\.\d+)", t.get("address") or "")
             metro = max(metro_of.get(t["county"], {t["metro"]: 1}).items(), key=lambda kv: kv[1])[0]
             row = project_row(cols, lead, t, metro, (m.group(1), m.group(2)) if m else ("", ""))
-            line.update(where="Allocation", why="approved and loan check " + result, site_code=row["site_code"], builder_on_board=row["builder"])
+            line.update(where="Allocation", why=("approved by the Verify rule" if c.get("by") == "rule" else "approved") + " and loan check " + result, site_code=row["site_code"], builder_on_board=row["builder"])
             load.append((row, lead, t, dict(res, result=result)))
         report.append(line)
 

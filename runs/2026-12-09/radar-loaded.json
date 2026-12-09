@@ -3,6 +3,16 @@
 "triage": "runs/2026-12-09/radar-triage.json",
 "rows": [
 {
+"id": "pi:10018407",
+"builder": "CMC Enterprises Inc",
+"project": "Highland Crossing replat no 1",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
+},
+{
 "id": "pi:10020720",
 "builder": "Riverway Homes",
 "project": "Estates at Knoll Street replat no 1",
@@ -111,6 +121,18 @@
 "builder_on_board": "Arthur Rutenberg Homes franchise"
 },
 {
+"id": "pi:1676325",
+"builder": "Evans Coghill Homes",
+"project": "The Childers Subdivision",
+"loan": "CLEAR",
+"lender": "Key Cog Holdings NC II (private, repaid 2025-11-18)",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-29529308",
+"builder_on_board": "Evans Coghill Homes"
+},
+{
 "id": "pi:2712501",
 "builder": "Northway Homes",
 "project": "Blacksmith Simple EC plan",
@@ -157,6 +179,16 @@
 "why": "approved and loan check CLEAR",
 "site_code": "NL-E71BEE78",
 "builder_on_board": "Phil Stone Homes"
+},
+{
+"id": "pi_raleigh:10699066",
+"builder": "Tiara Homes",
+"project": "Hickory Mountain Reserve First Plat 7-27-2026",
+"loan": "Not run",
+"lender": "",
+"checked_on": "",
+"where": "Radar",
+"why": "loan check queued"
 },
 {
 "id": "pi_raleigh:11271190",
@@ -279,6 +311,16 @@
 "builder_on_board": "JSJ Builders"
 },
 {
+"id": "pi_raleigh:477677",
+"builder": "JS Development / Envision Homes group (Raleigh)",
+"project": "Randall Farms Subdivision",
+"loan": "CLEAR",
+"lender": "land loans only: Providence Bank $4,507,100 and Metrolina Funding 1 $1,000,000 (JS Development Co LLC), both purchase loans on farm land",
+"checked_on": "2026-12-09",
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+},
+{
 "id": "pi_raleigh:484236",
 "builder": "SHAIL CONSTRUCTION LLC",
 "project": "DSLC - Carolina Pines Multi-Family",
@@ -349,6 +391,78 @@
 "why": "approved and loan check CLEAR",
 "site_code": "NL-B847A8C4",
 "builder_on_board": "SHAIL CONSTRUCTION"
+},
+{
+"id": "x030027452b",
+"builder": "Deep Roots Group LLC",
+"project": "Riverbrook",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "",
+"why": "approved by the Verify rule and loan check NO ADDRESS",
+"where": "Allocation",
+"site_code": "NL-D991C7A8",
+"builder_on_board": "Deep Roots Group"
+},
+{
+"id": "x5398d74a5a",
+"builder": "DIO Custom Homes (RF Property Holdings LLC)",
+"project": "Corinth Church Road Subdivision",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check NO ADDRESS",
+"site_code": "NL-3EDC68DC",
+"builder_on_board": "DIO Custom Homes"
+},
+{
+"id": "x725a84e15b",
+"builder": "New Life Developers",
+"project": "Kannapolis SW Sect 4 (Plat A & B)",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "",
+"why": "approved by the Verify rule and loan check NO ADDRESS",
+"where": "Allocation",
+"site_code": "NL-93395680",
+"builder_on_board": "New Life Developers"
+},
+{
+"id": "x80e4cc841e",
+"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+"project": "Providence Road Subdivision",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check NO ADDRESS",
+"site_code": "NL-B32E8157",
+"builder_on_board": "PINNACLE HOMES USA"
+},
+{
+"id": "xc0a643171e",
+"builder": "Brookwood Home Building & Remodeling",
+"project": "Hannah's Meadow Ph 1",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check NO ADDRESS",
+"site_code": "NL-B9A65042",
+"builder_on_board": "Brookwood Home Building & Remodeling"
+},
+{
+"id": "xcd92766a83",
+"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
+"project": "Mills Harris Estates",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check NO ADDRESS",
+"site_code": "NL-89F5A178",
+"builder_on_board": "PINNACLE HOMES USA"
 }
 ]
 }

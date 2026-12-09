@@ -259,6 +259,8 @@ def main():
         # rule passes moves to Suggest approve (rules intake.verify.promote_approve)
         if r["suggest"] == "Verify" and r["verify"] == "Approve" and P["intake"]["verify"].get("promote_approve"):
             r["suggest"] = "Approve"
+        if r["suggest"] == "Verify" and r["verify"] == "Reconsider" and P["intake"]["verify"].get("auto_decide", {}).get("reconsider_to_hold"):
+            r["suggest"] = "Hold"   # Ryan, 2026-12-09 ("A. Rule decides"): the rule's Reconsider holds it, codes shown on the row
         r["placed"] = x.get("where", "")
         r["placed_why"] = x.get("why", "")
         if x.get("loan") and x.get("loan") != "Not run":

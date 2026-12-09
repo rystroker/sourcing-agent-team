@@ -622,7 +622,8 @@
    "pass_threshold_test": 8,
    "version": "2026-12-08.2-draft",
    "min_lots_from": "lot_band.min",
-   "promote_approve": true
+   "promote_approve": true,
+   "auto_decide": {"approve": true, "reconsider_to_hold": true}
   },
   "placement": {
    "contact_lookups_per_day": 10

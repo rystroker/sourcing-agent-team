@@ -1877,6 +1877,22 @@
       },
       "promote_approve": {
        "type": "boolean"
+      },
+      "auto_decide": {
+       "type": "object",
+       "required": [
+        "approve",
+        "reconsider_to_hold"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "approve": {
+         "type": "boolean"
+        },
+        "reconsider_to_hold": {
+         "type": "boolean"
+        }
+       }
       }
      }
     },
