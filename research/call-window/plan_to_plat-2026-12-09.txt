@@ -1,0 +1,43 @@
+data/sheet-2026-12-09: 419 leads
+
+plan_filed_on -> plat_recorded_on: n 49, median 52 days (P25 14, P75 356; range 0 to 2638); out of order 39
+  Harris: n 26, median 21 days (P25 14, P75 60; range 14 to 448); out of order 12
+  Harnett: n 12, median 443 days (P25 39, P75 793; range 0 to 2638); out of order 1
+  Wake: n 4, median 145 days (P25 0, P75 1922; range 0 to 2467); out of order 7
+  Fort Bend: n 3, median 349 days (too few for quartiles; range 21 to 500); out of order 1
+  Williamson: n 2, median 637 days (too few for quartiles; range 337 to 937); out of order 1
+  Forsyth: n 1, median 30 days (too few for quartiles; range 30 to 30); out of order 17
+  Chatham: n 1, median 369 days (too few for quartiles; range 369 to 369); out of order 0
+  all but Harris: n 23, median 337 days (P25 21, P75 776; range 0 to 2638)
+
+plan_filed_on -> plan_approved_on: n 72, median 384 days (P25 159, P75 872; range 0 to 2740); out of order 36
+  Wake: n 24, median 574 days (P25 199, P75 1348; range 50 to 2740); out of order 12
+  Mecklenburg: n 24, median 268 days (P25 147, P75 1013; range 0 to 1856); out of order 11
+  Harnett: n 8, median 556 days (P25 291, P75 768; range 196 to 2681); out of order 2
+  Williamson: n 3, median 540 days (too few for quartiles; range 196 to 743); out of order 1
+  Chatham: n 3, median 18 days (too few for quartiles; range 17 to 35); out of order 0
+  Orange: n 3, median 888 days (too few for quartiles; range 149 to 1569); out of order 0
+  Durham: n 3, median 403 days (too few for quartiles; range 154 to 983); out of order 0
+  Harris: n 2, median 46 days (too few for quartiles; range 8 to 83); out of order 5
+  Montgomery: n 1, median 804 days (too few for quartiles; range 804 to 804); out of order 0
+  Fort Bend: n 1, median 382 days (too few for quartiles; range 382 to 382); out of order 2
+  all but Harris: n 70, median 391 days (P25 177, P75 879; range 0 to 2740)
+
+plan_approved_on -> plat_recorded_on: n 22, median 284 days (P25 145, P75 737; range 15 to 2442); out of order 17
+  Harnett: n 7, median 41 days (P25 15, P75 301; range 15 to 2442); out of order 3
+  Harris: n 6, median 248 days (P25 174, P75 801; range 146 to 1102); out of order 1
+  Williamson: n 2, median 269 days (too few for quartiles; range 141 to 397); out of order 2
+  Forsyth: n 2, median 251 days (too few for quartiles; range 214 to 288); out of order 0
+  Wake: n 2, median 1632 days (too few for quartiles; range 846 to 2417); out of order 8
+  Chatham: n 2, median 600 days (too few for quartiles; range 351 to 850); out of order 0
+  Fort Bend: n 1, median 596 days (too few for quartiles; range 596 to 596); out of order 3
+  all but Harris: n 16, median 294 days (P25 66, P75 784; range 15 to 2442)
+
+plat_review_on -> plat_recorded_on: n 56, median 13 days (P25 10, P75 41; range 0 to 2237); out of order 22
+  Harris: n 40, median 12 days (P25 10, P75 24; range 9 to 69); out of order 16
+  Harnett: n 9, median 82 days (P25 12, P75 140; range 7 to 2237); out of order 0
+  Williamson: n 2, median 0 days (too few for quartiles; range 0 to 0); out of order 1
+  Wake: n 2, median 566 days (too few for quartiles; range 0 to 1132); out of order 5
+  Chatham: n 2, median 756 days (too few for quartiles; range 642 to 869); out of order 0
+  Fort Bend: n 1, median 346 days (too few for quartiles; range 346 to 346); out of order 0
+  all but Harris: n 16, median 90 days (P25 8, P75 568; range 0 to 2237)
