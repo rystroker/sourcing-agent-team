@@ -33,4 +33,4 @@ One protocol, for every thread:
 | Need to rerun `rough.py` mid-day | Don't: it replays from yesterday and drops same-day `rough_remove` changes. If unavoidable, re-apply them |
 | Unpushed work in your thread | Push it before another thread publishes; say so in your reply to Ryan |
 
-Today's threads: "Agent Architecture v1.4", "Call window visual redesign", "Architecture Audit. Step 4".
+Threads (Ryan, 2026-12-09, "A": split by concept): **LEADS** (the triage thread: Radar → triage → Verify → Allocation Pool → contacts → HubSpot creates) and **REPS** ("Agent Architecture v1.4": Rough → Loop → call sheets → Scoreboard → HubSpot pulls). They hand off at the Allocation Pool. See `reference/handoff-leads-2026-12-09.md`.
