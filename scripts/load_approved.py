@@ -154,6 +154,7 @@ def main():
     calls = {d["id"]: d for d in json.load(open(tp, encoding="utf-8"))["docs"]}
     # Ryan, 2026-12-09 ("A. Rule decides, you review exceptions"): a lead the Verify rule passes is approved by the rule
     # (rules intake.verify.auto_decide.approve). Ryan's own call on the Radar always wins: Hold or Not a fit undoes it.
+    vps = []
     if LT.P["intake"]["verify"].get("auto_decide", {}).get("approve"):
         vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
         for v in (csv.DictReader(open(vps[-1], encoding="utf-8")) if vps else []):
@@ -255,6 +256,35 @@ def main():
         x = next((r for r, lead, t, res in load if t["id"] == line["id"]), None)
         if x:
             line["builder_on_board"] = x["builder"]
+    # a lead the Verify rule approved earlier that it no longer approves (e.g. the timing gate, Ryan 2026-12-09 "a") and
+    # Ryan never approved comes off the board and goes back to the Radar, held, with the rule's reason
+    withdrawn = {}
+    prev = os.path.join(rd, "radar-loaded.json")
+    if os.path.exists(prev):
+        vrow = {}
+        if vps:
+            vrow = {v["id"]: v for v in csv.DictReader(open(vps[-1], encoding="utf-8"))}
+        for x in json.load(open(prev, encoding="utf-8"))["rows"]:
+            if (x.get("where") == "Allocation" and str(x.get("why", "")).startswith("approved by the Verify rule")
+                    and x["id"] not in {i for i, c in calls.items() if c.get("decision") == "Approve"} and x.get("site_code")):
+                v = vrow.get(x["id"], {})
+                withdrawn[x["site_code"]] = x
+                report.append({**{k: x.get(k, "") for k in ("id", "builder", "project", "loan", "lender", "checked_on")}, "where": "Radar",
+                               "why": f"held: the Verify rule withdrew its approval ({v.get('rule', 'no verdict')}: {v.get('codes', '')}"
+                                      + (f"; {v['flags']}" if v.get("flags") else "") + ")"})
+    if not a.dry_run and withdrawn:
+        proj = [r for r in proj if r.get("site_code") not in withdrawn]
+        with open(pp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(proj)
+        for name, key in (("decisions-loan.csv", lambda r: r["key"].split("|")[0]), ("new-leads-contacts.csv", lambda r: r.get("site_code", ""))):
+            fp_ = os.path.join(rd, name)
+            if os.path.exists(fp_):
+                rr = list(csv.DictReader(open(fp_, newline="", encoding="utf-8")))
+                keep = [r for r in rr if key(r) not in withdrawn]
+                if rr:
+                    with open(fp_, "w", newline="", encoding="utf-8") as f:
+                        w = csv.DictWriter(f, fieldnames=list(rr[0].keys())); w.writeheader(); w.writerows(keep)
+        print(f"withdrew {len(withdrawn)} rule approval(s): back on the Radar, held")
     if not a.dry_run and load:
         codes = {r["site_code"] for r, *_ in load}
         proj = [r for r in proj if r.get("site_code") not in codes] + [r for r, *_ in load]
@@ -293,8 +323,8 @@ def main():
             con.append({"builder": r["builder"], "site_code": r["site_code"], "project": r["project"], **c_})
         with open(cp, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(con[0].keys()), extrasaction="ignore"); w.writeheader(); w.writerows(con)
-    if a.merge and load and not a.dry_run:
-        merge_today(a.date, {r["builder"] for r, *_ in load})
+    if a.merge and (load or withdrawn) and not a.dry_run:
+        merge_today(a.date, {r["builder"] for r, *_ in load} | {x.get("builder_on_board") or x["builder"] for x in withdrawn.values()})
     os.makedirs(rd, exist_ok=True)
     json.dump({"date": a.date, "triage": os.path.relpath(tp, ROOT), "rows": report},
               open(os.path.join(rd, "radar-loaded.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)

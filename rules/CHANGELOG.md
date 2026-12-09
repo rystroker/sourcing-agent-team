@@ -150,3 +150,7 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 
 ## 2026-12-09 · The Verify rule decides; Ryan reviews exceptions (Ryan, "A")
 `intake.verify.auto_decide`: a lead whose Verify verdict is Approve is approved by the rule (`scripts/load_approved.py`; loan check and contact lookup still apply); a Reconsider lead is Held with its codes (`scripts/lead_triage.py`). Ryan's call on the Radar always wins. Dry run 2026-12-09: 10 rule approvals, 7 to Allocation, 2 stay on the Radar, 1 needs a contact.
+
+## 2026-12-09 — Verify rule timing gate
+- `intake.verify.timing_gate {pass_groups:[1,2,4]}`: TOO_LATE → Reconsider; NO_DATE → Clear path (Keenan). Ryan: "a".
+- Score: verify_rule self-test 10 → 13 passed. Live: 6 rule approvals withdrawn to the Radar, held.

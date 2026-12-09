@@ -29,11 +29,12 @@ def fingerprint(r):
     return hashlib.md5(s.encode()).hexdigest()[:12]
 
 
-def leads(date):
-    """Current triage leads (not yet placed on Allocation or back on the Radar for a contact)."""
+def leads(date, placed=False):
+    """Current triage leads (not yet placed on Allocation or back on the Radar for a contact); placed=True keeps every
+    triage lead, so a placed lead's rule verdict is re-decided each run and an approval the gate withdraws is withdrawn."""
     p = os.path.join(ROOT, "runs", date, "lead-triage.json")
     rows = json.load(open(p, encoding="utf-8"))["rows"]
-    return [r for r in rows if r.get("placed") not in ("Allocation", "Needs contact")]
+    return [r for r in rows if placed or r.get("placed") not in ("Allocation", "Needs contact")]
 
 
 def store():
@@ -102,7 +103,7 @@ def main():
         fp = os.path.join(d, "facts-today.csv")
         w = csv.DictWriter(open(fp, "w", newline="", encoding="utf-8"), fieldnames=FACT_COLS, extrasaction="ignore")
         w.writeheader()
-        have = [S[i] for i in by if i in S]
+        have = [S[r["id"]] for r in leads(a.date, placed=True) if r["id"] in S]
         w.writerows(have)
         subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "verify_rule.py"), "--facts", fp,
                         "--out", os.path.join(d, "verdicts.csv")], check=True, stdout=subprocess.DEVNULL)

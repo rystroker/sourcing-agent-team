@@ -1830,3 +1830,11 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - 2026-12-09: "review this, make sure It's concise and Intentional ... Do not tell her how to do It, just tell her which fields we need access to and why" then "a". Became: unsent Gmail draft r6570627467123714600, reply to Deeba's Dec 9 message on "Add Filing Dates to your tracker pls", to Keenan and Deeba, cc Trevor: a field / where / why table (parcel APN, plat book and page, lot parcels, plat party, lead-tab parcels, optional deeds of trust). Ryan sends.
 - 2026-12-09: "why wouldn't these verified project now fall Into the 'Suggest Approve'?" Became: rule intake.verify.promote_approve (logged): a Verify lead with rule verdict Approve shows under Suggest approve. Suggest approve 15 → 25, Verify 52 → 42; Sourcing v115, GTM v59. Asked next: "Is It setup such that any new filing that Keenan adds ... will run the new logic and flow to the suggested approve?" (not yet: needs the morning step).
 - 2026-12-09: "oh boy - I'm not going to be able to approve all of these one by one. Is there another way?" then "A. Rule decides, you review exceptions". Became: rule intake.verify.auto_decide (logged): verdict Approve = approved by the rule (loan check and contact lookup still apply), Reconsider = Held; Ryan's own Radar call always wins. First run: 7 more leads to Allocation (36 approved in all), 2 stay on the Radar, 1 needs a contact; Sourcing v116, GTM v60. Morning note carries the one-line Verify-rule report (daily SKILL).
+
+## 2026-12-09 — Verify rule: timing gate first
+- Ryan: "a" (add a timing check and return the 6).
+- Became: `intake.verify.timing_gate {pass_groups:[1,2,4]}`. Too late → Reconsider TOO_LATE; no date → Clear path NO_DATE ("Date the filing", Keenan). A rule approval the gate withdraws leaves the board and returns to the Radar, held (`load_approved.py`). Verdicts now cover placed leads too, so approvals persist and are re-decided each run. 6 withdrawn (Deep Roots, DIO, New Life, Brookwood, Pinnacle x2); Evans Coghill and Heaven Dream stay.
+
+## 2026-12-09 — "Allocation" renamed "Allocation Pool"
+- Ryan (artifact comment): "change from Allocation to Allocation Pool".
+- Became: the Sourcing app's tab and heading read "Allocation Pool" (`scripts/make_app.py`).

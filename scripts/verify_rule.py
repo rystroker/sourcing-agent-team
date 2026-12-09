@@ -9,7 +9,7 @@ Reconsider (codes).
   python3 -I scripts/verify_rule.py --facts runs/2026-12-08/verify-facts-learn.csv --panel runs/2026-12-08/verify-panel-learn-1.csv runs/2026-12-08/verify-panel-learn-2.csv
   python3 -I scripts/verify_rule.py --test     # self-test
 """
-import argparse, csv, glob, json, os, sys
+import argparse, csv, datetime as dt, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))   # the one home for every rule
@@ -28,7 +28,23 @@ def lots_of(row, facts):
     return None
 
 
-def decide(row, facts):
+def timing_of(row, today=None):
+    """(group, verdict) from facts.place() for a triage row, the same call window the board uses. None when the row
+    carries no stage order (old facts-only callers)."""
+    if not row or row.get("order") in (None, ""):
+        return None
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import facts as F
+    o = int(row["order"]); plat = o in (1, 5, 8); d = (row.get("date") or "")[:10]
+    sub = "" if plat or o == 2 else ("Plans in review" if o == 4 else "Plan approved")
+    r = {"type": "Project (subdivided)" if plat else "Project (plan filed)", "substage": sub, "entered_date_iso": d,
+         "plat_review_on": d if o == 2 else "", "stage": "Lots planned or platted, no homes started",
+         "lots": str(row.get("lots") or ""), "site_code": ""}
+    g, _k, v = F.place(r, today or dt.date.today())
+    return g, v
+
+
+def decide(row, facts, today=None):
     """row: lead-triage row; facts: dict (see verify-facts-*.csv). -> (verdict, [codes], [(fix, owner)], [flags])"""
     loan = (facts.get("loan_result") or row.get("loan") or "").strip().upper()
     life = (facts.get("hs_lifecycle") or "").strip().lower()
@@ -36,6 +52,14 @@ def decide(row, facts):
     role = (facts.get("builder_role") or "unknown").strip().lower()
     lots = lots_of(row, facts)
     codes, fixes, flags = [], [], []
+    # the gate comes first (Ryan, 2026-12-09, "a"): approve only a project in, near or opening into its call window
+    tg, tm = RULES.get("timing_gate", {}), timing_of(row, today)
+    no_date = False
+    if tg and tm and tm[0] not in tg.get("pass_groups", [1, 2, 4]):
+        if tm[1].startswith("no date"):
+            no_date = True
+        else:
+            codes.append("TOO_LATE"); flags.append(tm[1])
     if loan == "LOAN IN PLACE":
         codes.append("LOAN_IN_PLACE")
     # builders already worked (in a Rough, on a call sheet, Engaged, Lost, a departed owner, a deal) never reach here:
@@ -46,6 +70,8 @@ def decide(row, facts):
         codes.append("UNDER_5_LOTS")
     if codes:
         return "Reconsider", codes, [], flags
+    if no_date:
+        codes.append("NO_DATE"); fixes.append(("Date the filing", "Keenan"))
     if role in ("land_entity", "unknown"):
         codes.append("BUILDER_UNCONFIRMED"); fixes.append(("Name the builder on this filing", "Keenan"))
     if loan == "UNCLEAR":
@@ -86,7 +112,13 @@ def self_test():
     assert decide(base, {**f, "product": "townhome"})[0] == "Clear path"
     assert decide(base, {**f, "loan_result": "NO ADDRESS"})[:2] == ("Approve", ["OK"])
     assert decide(base, {**f, "hs_lifecycle": "Working", "hs_owner": "Ben Conte"})[0] == "Approve"
-    print("verify_rule self-test: 10 passed")
+    late = {"order": 3, "date": "2023-11-03", "lots": "20", "phone": "x"}
+    assert decide(late, f, dt.date(2026, 12, 9))[:2] == ("Reconsider", ["TOO_LATE"])
+    nodate = {"order": 3, "date": "", "lots": "20", "phone": "x"}
+    assert decide(nodate, f, dt.date(2026, 12, 9))[:2] == ("Clear path", ["NO_DATE"])
+    fresh = {"order": 1, "date": "2026-11-01", "lots": "20", "phone": "x"}
+    assert decide(fresh, f, dt.date(2026, 12, 9))[0] == "Approve"
+    print("verify_rule self-test: 13 passed")
 
 
 def main():

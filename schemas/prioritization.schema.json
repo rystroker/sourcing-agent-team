@@ -1893,6 +1893,23 @@
          "type": "boolean"
         }
        }
+      },
+      "timing_gate": {
+       "type": "object",
+       "required": [
+        "pass_groups"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "pass_groups": {
+         "type": "array",
+         "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+         }
+        }
+       }
       }
      }
     },

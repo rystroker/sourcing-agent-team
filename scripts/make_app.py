@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ui_kit as UI  # noqa: E402  the one component set (Ryan, 2026-12-04); emitted once, unscoped, by this shell
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODULES = [("allocation", "Allocation", os.path.join("launch", "allocation.html")),
+MODULES = [("allocation", "Allocation Pool", os.path.join("launch", "allocation.html")),
            ("call-sheets", "Call Sheets", os.path.join("call-sheets", "shared.html")),
            ("scoreboard", "Scoreboard", os.path.join("launch", "scoreboard.html")),   # scripts/scoreboard_page.py (Ryan, 2026-12-04)
            ("flow", "Flow", os.path.join("launch", "flow.html"))]                      # scripts/flow_page.py (Ryan, 2026-12-04)
@@ -167,7 +167,7 @@ def restyle(mid, body):
             nice = (_dt.date.fromisoformat(day.group(2)).strftime("%A, ") + UI.date(day.group(2)) if day else "")
             sub = " · ".join(x for x in (nice, (hs.group(1) if hs else "")) if x)
             # Ryan, 2026-12-06: one row (title, date, How it works) beside the Rough slot strips; Clear all moves into the help
-            head = (f'<header class="mhead mh-al"><div class="mh-l"><div class="mh-titlerow"><h1>Allocation</h1></div><div class="mh-subrow"><p class="mh-sub">{sub}</p>'
+            head = (f'<header class="mhead mh-al"><div class="mh-l"><div class="mh-titlerow"><h1>Allocation Pool</h1></div><div class="mh-subrow"><p class="mh-sub">{sub}</p>'
                     f'</div></div>'
                     f'<div class="mh-r"><div class="bar" id="bar"></div></div></header>')
             body = body[:m.start()] + head + body[m.end():]
