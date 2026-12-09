@@ -203,6 +203,9 @@ def headline(x, area):
                    "Site work permitted": ("Site work is permitted, so the plan is approved (from the site-work permit).", "construction financing for the homes, and how the site work is funded"),
                    "Bonding / platting lots": ("Plan approved (county record shows bonding). Not platted yet.", "construction financing for the homes"),
                    }.get(sub, ("Plan step not on record.", "an AD&C loan (land, development and construction in one)"))
+        _sc = _F.scheduled().get((x.get("key") or "").split("|", 1)[0].strip())
+        if _sc:   # the date on record is a scheduled vote, not a filing (expert panel, 2026-12-09)
+            return (f"{lots} lots planned in {where}, {_sc[1].lower()} {UI.date(_sc[0].isoformat())}", l2, ask)
         return (f"{lots} lots planned in {where}, " + (f"plan filed {d}" if d else "plan date unknown"), l2, ask)
     def num(v):
         try:
@@ -387,16 +390,17 @@ def time_chart(x, area):
         _k = (x.get("key") or "").split("|", 1)
         _pd = _d(_F.plat_dates().get((_k[0].strip(), _k[1].strip()), "")) if len(_k) == 2 else None
         d = _pd or d
-    if d > TODAY:   # a future date (a hearing or agenda date): no Today, no zones until it passes (expert panel, 2026-12-09)
-        sub0 = (area.get("substage") or x.get("substage") or "").lower()
-        what0 = "Hearing" if ("hearing" in sub0 or "agenda" in sub0 or plan) else "Dated"
-        # Ryan, 2026-12-09: "why not show today vs. the Dec 15th on the timeline": the future date is the expected decision
-        # (hollow pin at the end of CALL NOW); no filing pin, since no filing date is on record
-        n0 = (d - TODAY).days
-        return (pill(f"{what0} in {n0} day{'' if n0 == 1 else 's'}", n0 <= LEAD)
-                + _track(plan, None, d, d - _dt.timedelta(days=LEAD), _verdict(f"{what0} in {n0} day{'' if n0 == 1 else 's'}",
-                         f"the date on record is the {what0.lower()} on {_fmt(d)}; no filing date is on record. Call before it."),
-                         "", close_lbl=f"{what0} {_fmt(d)}"))
+    _sc = _F.scheduled().get((x.get("key") or "").split("|", 1)[0].strip())
+    if _sc:   # Ryan, 2026-12-09 ("a - ... systematic"): a scheduled vote is a checkpoint inside CALL NOW (call_window.scheduled_decision)
+        sd, what0 = _sc
+        opens = sd - _dt.timedelta(days=_F.SCHED.get("before_days", LEAD))
+        close = sd + _dt.timedelta(days=_F.SCHED.get("after_days", LEAD))
+        g, _k, v0 = _F._scheduled(sd, what0, TODAY)
+        n0 = (sd - TODAY).days
+        head = f"{what0} in {n0} day{'' if n0 == 1 else 's'}" if n0 > 0 else (f"{what0} today" if n0 == 0 else f"{what0} was {_fmt(sd)}")
+        body = (f"the date on record is the {what0.lower()} on {_fmt(sd)}; the window runs to {_fmt(close)}. Call before it, and again after it."
+                if n0 >= 0 else f"ask how the {what0.lower()} went and how they will fund site work and the build; the window runs to {_fmt(close)}.")
+        return pill(head, g in (1, 2)) + _track(plan, None, close, opens, _verdict(head, body), "", checkpoint=(sd, f"{what0} {_fmt(sd)}"))
     lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
     close = d + _dt.timedelta(days=lead_days)
     opens = close - _dt.timedelta(days=LEAD if plan else _F.PLAT_LEAD)   # Ryan 2026-12-09 "b": the plat window opens at recording
@@ -436,7 +440,7 @@ def _pin_text(x, y, anchor, color, label):
     return f'<text class="tcp tcp-l" {a}>{esc(label)}</text><text class="tcp tcp-s" {a}>{esc(short)}</text>'
 
 
-def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", close_on_record=False):
+def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", close_on_record=False, checkpoint=None):
     """Ryan, 2026-12-09 (call window mocks v9/v10): one track on every card, same zones and proportions; only Today moves.
     Plan stage purple, plat stage blue. Solid pin = date on county record, hollow pin = expected (typical) date.
     Day count inside the green between Today and the expected date; no count on Late. Words only on hover."""
@@ -476,12 +480,20 @@ def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", clo
     if inwin:
         if pos - w0 >= 100:
             lab((w0 + pos) / 2, "CALL NOW", "#FFFFFF")
-        n = (close - TODAY).days
+        tgt, tx = close, w1
+        if checkpoint and TODAY < checkpoint[0]:
+            tgt = checkpoint[0]
+            tx = w0 + (w1 - w0) * (tgt - opens).days / max(1, (close - opens).days)
+        n = (tgt - TODAY).days
+        w1_ = w1
+        w1 = tx
         if w1 - pos >= 64:
             o.append(f'<text class="tcz" x="{pos + (w1 - pos) / 2:.0f}" y="{Y + H / 2 + 6:.0f}" font-size="{17 if w1 - pos >= 80 else 14}" font-weight="800" '
                      f'text-anchor="middle" fill="#FFFFFF">{n} day{"" if n == 1 else "s"}</text>')
         else:   # too narrow inside the bar: the count sits above it, right of Today (Today's label moves left)
             o.append(f'<text class="tct" x="{pos + 12:.0f}" y="{Y - 5}" font-size="12.5" font-weight="800" text-anchor="start" style="fill:#067647">{n} day{"" if n == 1 else "s"}</text>')
+    if inwin:
+        w1 = w1_
     else:
         lab(fit(w0, w1), "CALL NOW", "#FFFFFF")
     lab(fit(w1, l1), "LATE", "var(--k-tc-late-ink)")
@@ -491,6 +503,11 @@ def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", clo
         o.append(f'<line x1="{w1:.0f}" y1="{Y}" x2="{w1:.0f}" y2="{Y + H + 7}" style="stroke:{ln}" stroke-width="2"{dash}/>'
                  f'<circle cx="{w1:.0f}" cy="{Y + H + 12}" r="5.5" style="fill:{col if close_on_record else "var(--k-surface)"};stroke:{ln}" stroke-width="2"/>'
                  + _pin_text(w1, Y + H + 32, "middle", dark if close_on_record else "var(--k-text-2)", close_lbl))
+    if checkpoint and not off:   # a scheduled decision: hollow pin inside CALL NOW (not its end)
+        cx = w0 + (w1 - w0) * (checkpoint[0] - opens).days / max(1, (close - opens).days)
+        o.append(f'<line x1="{cx:.0f}" y1="{Y}" x2="{cx:.0f}" y2="{Y + H + 7}" style="stroke:var(--k-text-2)" stroke-width="2" stroke-dasharray="4 3"/>'
+                 f'<circle cx="{cx:.0f}" cy="{Y + H + 12}" r="5.5" style="fill:var(--k-surface);stroke:var(--k-text-2)" stroke-width="2"/>'
+                 + _pin_text(cx, Y + H + 32, "middle", "var(--k-text-2)", checkpoint[1]))
     if filed is not None and not off:   # the filing on county record, pinned where it falls
         fx = p0 + 4 if plan else w0
         o.append(f'<line x1="{fx:.0f}" y1="{Y}" x2="{fx:.0f}" y2="{Y + H + 10}" style="stroke:{col}" stroke-width="3"/>'
@@ -499,7 +516,8 @@ def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", clo
     elif off and filed_lbl:
         o.append(f'<text class="tcp" x="{(W0 + W1) / 2:.0f}" y="{Y + H + 26}" font-size="12.5" text-anchor="middle" style="fill:var(--k-text-2)">{esc(filed_lbl)}</text>')
     if pos is not None:
-        r = pos > W1 - 90 or (inwin and w1 - pos < 64)
+        _tx = (w0 + (w1 - w0) * (checkpoint[0] - opens).days / max(1, (close - opens).days)) if (checkpoint and TODAY < checkpoint[0]) else w1
+        r = pos > W1 - 90 or (inwin and _tx - pos < 64)
         o.append(f'<polygon points="{pos - 8:.0f},{Y - 14} {pos + 8:.0f},{Y - 14} {pos:.0f},{Y - 3}" style="fill:var(--k-text)"/>'
                  f'<line x1="{pos:.0f}" y1="{Y - 3}" x2="{pos:.0f}" y2="{Y + H + 2}" style="stroke:var(--k-text)" stroke-width="4"/>'
                  f'<text class="tct" x="{pos - 12 if r else pos + 12:.0f}" y="{Y - 5}" font-size="12.5" font-weight="700" text-anchor="{"end" if r else "start"}" style="fill:var(--k-text)">Today</text>')

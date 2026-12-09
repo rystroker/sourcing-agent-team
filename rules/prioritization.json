@@ -611,6 +611,12 @@
   "plan_to_approval_days": 143,
   "lead_days": 90,
     "plat_lead_days": 120,
+    "scheduled_decision": {
+      "basis_words": ["agenda", "hearing", "council", "commission", "court", "vote"],
+      "before_days": 90,
+      "after_days": 90,
+      "why": "Ryan, 2026-12-09: \"a - but this needs to be a systematic adjustment for all future situations\" (expert panel 3 to 2 to 1: call before the vote and again after it). A project whose dated step is a scheduled decision (its source says agenda, hearing, council, commission, court or vote) is in its call window from before_days ahead of the decision to after_days after it; the decision is a checkpoint inside the window, never its end. after_days uses the standard 90-day lead until Keenan's stage timelines land."
+    },
     "plat_lead_source": "Ryan, 2026-12-09, \"b\" (call window v5, expert panel 4 to 2): the construction window opens the day the plat records and runs to the typical first permit, so plat_lead_days = plat_to_first_permit_days. lead_days (90) still sets the plan-stage window.",
   "stale_days": 365,
   "plat_review_to_record_days": 24,
