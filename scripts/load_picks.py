@@ -85,12 +85,16 @@ def main():
     skipped = []
     for b in list(picks):
         lc = (life.get(b) or ["", ""])[0]
-        if picks[b] in TAG and (b in engaged or lc in LATE):
+        # Ryan, 2026-12-09: Engaged needs the prospect's effort, so HubSpot "Engaged" alone no longer blocks a pick (My Engaged
+        # Builders already requires an effort); Pipeline / Customer still do.
+        if picks[b] in TAG and (b in engaged or lc in ("opportunity", "customer")):
             why = f"in {engaged[b].title()}'s My Engaged Builders" if b in engaged else f"HubSpot lifecycle {LATE[lc]}"
             skipped.append((b, picks[b], why)); problems.append(f"{b}: picked for {picks[b]}, not added: Engaged or later ({why})")
             del picks[b]
-        elif lc == "164524984":
-            problems.append(f"{b}: HubSpot company is Disqualified with no owner; added on Ryan's pick (Ron: review the lifecycle)")
+        elif picks[b] in TAG and lc == "164524984":
+            # Ryan, 2026-12-09 (Raleigh Custom Homes): "take it off If It's disqualified"
+            skipped.append((b, picks[b], "HubSpot Disqualified")); problems.append(f"{b}: picked for {picks[b]}, not added: HubSpot company is Disqualified")
+            del picks[b]
 
     def remove(tag, s, why):
         rep = st["reps"][tag]

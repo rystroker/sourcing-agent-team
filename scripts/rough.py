@@ -792,8 +792,8 @@ def run(a):
             continue
         _st = (c.get("hs_stage") or "").lower()
         _recent = [d for d in EFF.get(F.bkey(c["builder"], c.get("company_id") or None), []) if d >= (today - timedelta(days=273)).isoformat()]
-        if _recent or _st.startswith(("5 - pipeline", "6 - customer")) or \
-                (c["company_id"] in life and life[c["company_id"]]["stage"] in ("opportunity", "customer")):
+        if _recent or _st.startswith(("5 - pipeline", "6 - customer", "disqualified")) or \
+                (c["company_id"] in life and life[c["company_id"]]["stage"] in ("opportunity", "customer", "164524984")):
             continue   # engaged (an effort inside 9 months) or Pipeline/Customer never takes a slot; HubSpot "Engaged" alone does not block (Ryan, 2026-12-09)
         own = owner_rep(c["owner"])
         if own:

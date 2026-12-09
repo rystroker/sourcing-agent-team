@@ -4,8 +4,8 @@ Approved by Ryan Stroker (2026-12-01). Activity: ok. Only activity dated before 
 
 | Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |
 |---|---|---|---|---|---|---|
-| Michael Lipman | 15 / 15 | none | 0 (0 / 0) | not on record | not on record | the Rough stays at 15 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 | Ben Conte | 14 / 15 | Riverway Homes (engaged: moves to My Projects) | 0 (0 / 0) | not on record | not on record | the Rough stays at 15 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Michael Lipman | 14 / 15 | none | 0 (0 / 0) | not on record | not on record | the Rough stays at 15 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 
 Window for the growth check: 2026-11-17 to 2026-12-08. Ceiling 115 (rules daily_cap.hand_ceiling).
 Definitions: a play is on time when its Loop step is done on or before its due business day; every call must be logged with a disposition.
@@ -27,10 +27,7 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - ben: NEW HOME INC LLC back in the Rough: HubSpot said Engaged, but no reply, connected call or meeting is logged (Ryan, 2026-12-09). Ron resets HubSpot to Working
 - ben: PRECISION CUSTOM HOMES & RENOVATIONS back in the Rough: HubSpot said Engaged, but no reply, connected call or meeting is logged (Ryan, 2026-12-09). Ron resets HubSpot to Working
 - refill paused by Ryan since 2026-12-03: open slots stay open
-
-### Michael Lipman: refills today
-
-- none
+- removed on Ryan's word (2026-12-09): Raleigh Custom Homes
 
 ### Ben Conte: refills today
 
@@ -40,3 +37,7 @@ Locked: waiting on Ben Conte's engagement check (Call Sheets tab):
 - slot 4: Riverway Homes (engaged; locked since 2026-12-09)
 - slot 13: JR Homes (engaged; locked since 2026-12-09)
 - slot 14: DESIGNER CONSTRUCTION (engaged; locked since 2026-12-09)
+
+### Michael Lipman: refills today
+
+- none

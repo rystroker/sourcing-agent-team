@@ -34,7 +34,8 @@
   "ben: TruForge Homes linked to HubSpot company 62139887013 (had none)",
   "ben: NEW HOME INC LLC back in the Rough: HubSpot said Engaged, but no reply, connected call or meeting is logged (Ryan, 2026-12-09). Ron resets HubSpot to Working",
   "ben: PRECISION CUSTOM HOMES & RENOVATIONS back in the Rough: HubSpot said Engaged, but no reply, connected call or meeting is logged (Ryan, 2026-12-09). Ron resets HubSpot to Working",
-  "refill paused by Ryan since 2026-12-03: open slots stay open"
+  "refill paused by Ryan since 2026-12-03: open slots stay open",
+  "removed on Ryan's word (2026-12-09): Raleigh Custom Homes"
  ],
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-09)",
  "reps": {
@@ -1938,6 +1939,16 @@
      "to": "My Projects",
      "touches": 0,
      "why": "HubSpot lifecycle Engaged or later at entry (checked 2026-12-04)"
+    },
+    {
+     "builder": "Raleigh Custom Homes",
+     "by": "Ryan Stroker",
+     "company_id": "17254262139",
+     "entered": "2026-12-07",
+     "quote": "correct, take it off If It's disqualified",
+     "removed_on": "2026-12-09",
+     "slot": 12,
+     "touches": 0
     }
    ],
    "slots": [
@@ -3177,117 +3188,9 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "arm": "loop",
-     "builder": "Raleigh Custom Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "company_id": "17254262139",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-07",
-     "filed": "2026-11-09",
-     "flag": "builder not on Builders tab; new; call now; loan screen not possible (Wake)",
-     "from_warm_list": false,
-     "key": "NL-58004326|Raleigh Custom Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-07",
-     "loop_started": null,
-     "lots": "17",
-     "metro": "Raleigh / Wake",
-     "noLoan": false,
-     "owner": "",
-     "p_financed": "0.11",
-     "plays": [
-      {
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "done_by": null,
-       "due": "2026-12-09",
-       "kind": "call",
-       "label": "Day 1 call",
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "done_by": null,
-       "due": "2026-12-09",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "done_by": null,
-       "due": "2026-12-11",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "status": "not started",
-       "step": 3
-      },
-      {
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "done_by": null,
-       "due": "2026-12-15",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "done_by": null,
-       "due": "2026-12-16",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "done_by": null,
-       "due": "2026-12-18",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "done_by": null,
-       "due": "2026-12-22",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "2101 RESERVE LN RALEIGH 27606",
-     "project_set_by": "Ryan's pick on the allocation board (2026-12-07)",
-     "refill": false,
-     "seq": 19,
-     "site_code": "NL-58004326",
      "slot": 12,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "Ryan's pick on the allocation board"
+     "status": "open",
+     "vacated_on": "2026-12-09"
     },
     {
      "arm": "control",
