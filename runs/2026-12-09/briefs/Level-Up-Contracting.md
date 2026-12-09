@@ -18,7 +18,7 @@ In the window · plan approved Dec 2025
 
 **Deals like this one:** No similar Avenue One deal on record. Don't cite one.
 
-**HubSpot:** Not in HubSpot yet.
+**HubSpot:** In HubSpot
 
 **History:** Nothing logged in HubSpot for this builder.
 

@@ -196,6 +196,7 @@ def my_projects(run, day):
         for d in csv.DictReader(open(dp, encoding="utf-8")):
             deals.setdefault(d["company_id"], []).append(d)
     hist = _hist(run)
+    EFF = F.efforts(day.isoformat())
     mon, sun = week_of(day)
     out = {t: [] for t in REP_OWNER}
     for c in csv.DictReader(open(cp, encoding="utf-8")):
@@ -206,6 +207,13 @@ def my_projects(run, day):
         if not m:
             continue
         ds = deals.get(c["company_id"], [])
+        # Ryan, 2026-12-09: "Engaged should only be when the prospect has made an effort, a voicemail does not count".
+        # HubSpot "Engaged" with no deal and no effort (reply, inbound or connected call, meeting) inside 9 months is not
+        # an engaged builder: it stays out of My Engaged Builders (Ron resets HubSpot).
+        if c.get("lifecyclestage") == "salesqualifiedlead" and not ds:
+            _since = (day - timedelta(days=273)).isoformat()
+            if not [x for x in EFF.get(F.bkey(m["builder"], c["company_id"]), []) if x >= _since]:
+                continue
         open_ = sorted([d for d in ds if d["dealstage"] not in CLOSED], key=lambda d: d.get("createdate") or "", reverse=True)
         pick = open_[0] if open_ else (sorted(ds, key=lambda d: d.get("createdate") or "", reverse=True) or [None])[0]
         ent = _d(pick.get("entered_current_stage")) if pick else None

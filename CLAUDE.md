@@ -141,7 +141,7 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
 | Touch (attempt) | a logged call or sent email, reached or not. Say "first attempt", never "first contact" | outbound `CALL`, or `EMAIL` not bounced, per record. A call logged "Texted" counts |
 | Reply | inbound email or connected call from the builder | inbound email on a contacted company, Connected call, or a logged meeting |
 | Working | lifecycle stage: reached out, no reply | lifecycle |
-| Engaged | lifecycle stage, set on a reply, call or meeting | `hs_v2_date_entered_salesqualifiedlead`. Engaged list still holds non-builders until filtered |
+| Engaged | the prospect made an effort: an inbound email or call, a connected call (a real conversation) or a meeting. A voicemail, no answer or HubSpot's stage alone never counts | `facts.efforts()` over HubSpot activity. HubSpot's lifecycle (a workflow sets it on a voicemail) is shown, never trusted alone; a mismatch goes to Ron |
 | Engaged (cleanup test) | logged reply or meeting, OR any Builder Deal Pipeline record, OR lifecycle Engaged or later | — |
 | Project submission | Builder Deal Pipeline record entering New Submission; a *Project* in Capital Review | stage dates |
 | Deal | a capital partner issues terms | LOI Issued stage `1158225589` |

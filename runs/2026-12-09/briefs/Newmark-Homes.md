@@ -20,7 +20,7 @@ In the window · 9 days left: first permits typically start around Dec 18, and t
 
 **Deals like this one:** No similar Avenue One deal on record. Don't cite one.
 
-**HubSpot:** In HubSpot · owner: Michael Lipman
+**HubSpot:** HubSpot company: Newmark Homes Houston · owner: Michael Lipman
 
 **History**
 - Last reply, Jul 2025 · Perry Shrimplin, Builder: Automatic reply only. Treat this builder as new.

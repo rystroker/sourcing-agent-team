@@ -1,10 +1,11 @@
 # Partners in Building · Deer Run Estates, Houston / Fort Bend · New
 
-Deer Run Estates · 19 lots · Houston / Fort Bend  
-19 platted lots in Fort Bend County, plat recorded Aug 2025  
-Topic: construction financing  
-About 12 months past the window  
-About 12 months past the window: first permits were due around Dec 2025. Ask if the loan is set.  
+Deer Run Estates · 41 lots · Houston / Fort Bend  
+41 lots planned in Fort Bend County, plan filed Jul 2026  
+Plans in review; no approval on record.  
+Topic: an AD&C loan (land, development and construction in one)  
+In the window · 4 days left  
+In the window · 4 days left: an AD&C loan typically closes at plan approval, around Dec 13.  
 
 **Project address:** No street address on record; map pin from the county record (Fort Bend County, TX)
 
@@ -22,7 +23,7 @@ About 12 months past the window: first permits were due around Dec 2025. Ask if 
 
 **Deals like this one:** No similar Avenue One deal on record. Don't cite one.
 
-**HubSpot:** In HubSpot · owner: Michael Lipman
+**HubSpot:** HubSpot company: Partners in Building · owner: Michael Lipman
 
 **History**
 - 4 logged · 1 replies, connected calls or meetings · last 2025-09-17

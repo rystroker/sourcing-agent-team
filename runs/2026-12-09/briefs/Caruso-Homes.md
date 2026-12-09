@@ -11,6 +11,7 @@ In the window · no permit on record yet: first permits were due around Apr 15, 
 **Their other projects**
 - Blue Run Lane: 80 lots · Building: 13 of 80 started · Plat recorded Mar 2026 · call window open since Mar 2026; 67 of 80 lots with no permit or sale
 - Jones Crossing: 17 lots · Building: 4 of 17 started · Plat recorded Jun 2025 · call window open since Jun 2025; 13 of 17 lots with no permit or sale
+- Green Drive Development: 58 lots · Plan in review · filed Oct 2026 · call window opens Dec 2026
 - Colton: 8 lots · Platted, no homes started · Plat recorded Mar 2025 · call window plat 21 months old, nothing started
 - The Highlands: 21 lots · Platted, no homes started · Plat recorded Mar 2025 · call window plat 21 months old, nothing started
 - Madeley Creek Preserve: 9 lots · Platted, no homes started · Plat recorded Sep 2024 · call window plat 27 months old, nothing started

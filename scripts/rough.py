@@ -634,6 +634,33 @@ def run(a):
             if best and best != cur:
                 s["company_id"] = best
                 flags.append(f"{tag}: {s['builder']} linked to HubSpot company {best}" + (f" (was {cur})" if cur else " (had none)"))
+    # ---- effort: Ryan, 2026-12-09: "Engaged should only be when the prospect has made an effort, a voicemail does not
+    # count" (a connected call counts: "Yes, a real conversation"). The prospect's efforts (inbound email or call,
+    # connected call, meeting) come from facts.efforts; HubSpot's lifecycle stage alone never makes an engagement.
+    EFF = F.efforts(a.date)
+    def effort_since(b, cid, since):
+        return [d for d in EFF.get(F.bkey(b or "", cid or None), []) if d >= str(since)]
+    BACK = []   # re-admitted today: one "back_in_rough" event each in the funnel log (the one record)
+    # re-admit: a builder that left only because HubSpot said Engaged, with no effort of its own, comes back to its slot
+    for tag in REPS:
+        rep = reps[tag]
+        for x in list(rep.get("exited", [])):
+            if not str(x.get("reason", "")).startswith("engaged (HubSpot lifecycle)") or str(x.get("left_on", "")) < "2026-12-01":
+                continue
+            if effort_since(x.get("builder"), x.get("company_id"), x.get("entered", "")):
+                continue
+            home = next((s_ for s_ in rep["slots"] if s_.get("status") == "locked" and s_.get("builder") == x.get("builder")), None) \
+                or next((s_ for s_ in rep["slots"] if s_.get("status") == "open"), None)
+            if home is None:
+                flags.append(f"{tag}: {x.get('builder')} should come back (HubSpot Engaged, no prospect effort) but no slot is free")
+                continue
+            n = home["slot"]; home.clear()
+            home.update({k: v for k, v in x.items() if k not in ("left_on", "reason", "event_date", "check", "why", "slot")})
+            home.update({"slot": n, "status": "filled"})
+            rep["exited"].remove(x)
+            BACK.append((tag, x))
+            flags.append(f"{tag}: {x.get('builder')} back in the Rough: HubSpot said Engaged, but no reply, connected call or "
+                         f"meeting is logged (Ryan, 2026-12-09). Ron resets HubSpot to Working")
     # ---- 0. a locked slot opens once the rep has answered its engagement check
     for tag in REPS:
         for s in reps[tag]["slots"]:
@@ -689,7 +716,7 @@ def run(a):
                   ((s["company_id"] and x["company_id"] == s["company_id"]) or (not x["company_id"] and F.bkey(x["builder"]) == F.bkey(s["builder"])))]
             dq = [x for x in ev if x["event"] == "disqualified"]
             eng = [x for x in ev if x["event"] in ("reply", "engaged", "meeting")]
-            conn = [e for e in acts if e["connected"]]
+            conn = [e for e in acts if e["connected"]] + [{"date": parse_day(d)} for d in effort_since(s.get("builder"), s.get("company_id"), entered)]
             cb = cb_map.get(s["company_id"]) if s["company_id"] else None
             if dq:
                 reason, ev_date = "disqualified" + (": " + dq[0]["note"] if dq[0]["note"] else ""), dq[0]["date"]
@@ -697,11 +724,9 @@ def run(a):
                 first = min([x["date"] for x in eng] + [e["date"] for e in conn])
                 reason, ev_date = "engaged: moves to My Projects", first
             elif life and s.get("company_id") in life and life[s["company_id"]]["stage"] in ENGAGED_PLUS:
-                # HubSpot lifecycle Engaged or later (Ryan, 2026-12-04): leaves the Rough for My Projects
-                ed = life[s["company_id"]]["engaged"]
-                reason = ("engaged (HubSpot lifecycle): moves to My Projects" if ed and ed >= entered
-                          else "Engaged or later at entry: moves to My Projects")
-                ev_date = ed if ed and ed >= entered else today
+                # HubSpot says Engaged or later, but the prospect made no effort (Ryan, 2026-12-09): it stays in the Rough
+                flags.append(f"{tag}: {s['builder']}: HubSpot says {life[s['company_id']]['stage']}, but no reply, connected call or "
+                             f"meeting is logged: stays in the Rough; Ron resets HubSpot to Working")
             elif cb:
                 reason, ev_date = "callback " + cb["callback_date"].isoformat(), cb["callback_date"]
             elif s["touches"] >= len(LOOP_DAYS):
@@ -765,9 +790,11 @@ def run(a):
             break
         if F.bkey(c["builder"]) in taken_names or (c["company_id"] and c["company_id"] in taken_ids):
             continue
-        if (c.get("hs_stage") or "").lower().startswith(ENGAGED_PLUS_LABELS) or \
-                (c["company_id"] in life and life[c["company_id"]]["stage"] in ENGAGED_PLUS):
-            continue   # Engaged or later never takes a slot (Ryan, 2026-12-04); it belongs in My Projects
+        _st = (c.get("hs_stage") or "").lower()
+        _recent = [d for d in EFF.get(F.bkey(c["builder"], c.get("company_id") or None), []) if d >= (today - timedelta(days=273)).isoformat()]
+        if _recent or _st.startswith(("5 - pipeline", "6 - customer")) or \
+                (c["company_id"] in life and life[c["company_id"]]["stage"] in ("opportunity", "customer")):
+            continue   # engaged (an effort inside 9 months) or Pipeline/Customer never takes a slot; HubSpot "Engaged" alone does not block (Ryan, 2026-12-09)
         own = owner_rep(c["owner"])
         if own:
             tgt = own if own in active_tags and open_by.get(own) else None
@@ -820,6 +847,12 @@ def run(a):
              "reps": reps}
     json.dump(state, open(os.path.join(out_dir, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
     write_status(os.path.join(out_dir, "rough-status.md"), state, today)
+    if BACK and not a.out_dir and not a.no_record:
+        import funnel as _FN
+        _FN.append([dict(_FN._ev(a.date, x.get("builder"), x.get("company_id"), _FN._site_of(x), "back_in_rough", "not engaged",
+                                 "HubSpot said Engaged; no reply, connected call or meeting logged (Ryan, 2026-12-09)", rep=tag,
+                                 src="rough.py", project=x.get("project", "")),
+                         event_id=f"back:{tag}:{F.bkey(x.get('builder') or '', x.get('company_id') or None)}:{a.date}") for tag, x in BACK])
     if not a.out_dir and not a.no_record:   # a dry run (--out-dir) records nothing
         n_ = len(RE.record(state, a.date, src=f"runs/{a.date}/rough-state.json (rough.py)"))
         print(f"{n_} Rough changes recorded in data/events/funnel.csv (the one record; rough-state.json is its view)")

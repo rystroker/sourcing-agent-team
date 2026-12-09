@@ -22,7 +22,7 @@ In the window · no permit on record yet: first permits were due around Nov 19, 
 - NovaCasa_BellaBrooke_RDU: 19 homes, Broadway, NC, AD&C loan, lender Center Street Lending; i Fund Cities, LOI Issued (LOI Dec 2026), loan $2.5M; same market (Raleigh-Durham); related loan type; similar size
 - This project is about a $3.6M loan (11 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**HubSpot:** In HubSpot · owner: Michael Lipman
+**HubSpot:** HubSpot company: Ascot Homes · owner: Michael Lipman
 
 **History**
 - 4 logged · 0 replies, connected calls or meetings · last 2026-12-01

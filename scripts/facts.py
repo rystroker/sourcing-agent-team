@@ -309,6 +309,36 @@ def reachable(company_id, on_record):
 ROUGH_VIEW = "rough-state.json"
 
 
+# Ryan, 2026-12-09: "Engaged should only be when the prospect has made an effort, a voicemail does not count"; a connected
+# call counts ("Yes, a real conversation"). HubSpot's lifecycle stage alone never does (a workflow sets it on a voicemail).
+EFFORT_CALLS = ("connected", "verified contact")
+
+
+def is_effort(kind, direction, outcome):
+    """True when this logged activity is the prospect's own effort: an inbound email or call, a connected call, a meeting."""
+    k, d, o = (kind or "").lower(), (direction or "").lower(), (outcome or "").lower()
+    if k == "meeting":
+        return True
+    if d == "in" and k in ("email", "call"):
+        return True
+    return k == "call" and any(o.startswith(c) for c in EFFORT_CALLS)
+
+
+def efforts(date):
+    """-> {bkey: sorted [dates]} of the prospect's efforts, from the newest builder history and Rough activity on or before
+    `date` (runs/<d>/builder-history.csv, runs/<d>/rough-activity-hubspot.csv). Keyed by the registry's builder key."""
+    out = {}
+    for name in ("builder-history.csv", "rough-activity-hubspot.csv"):
+        ps = sorted(p for p in glob.glob(os.path.join(ROOT, "runs", "*", name)) if os.path.basename(os.path.dirname(p)) <= date)
+        if not ps:
+            continue
+        for r in csv.DictReader(open(ps[-1], encoding="utf-8")):
+            if is_effort(r.get("kind"), r.get("direction"), r.get("outcome")) and (r.get("date") or "")[:10]:
+                k = bkey(r.get("builder") or "", (r.get("company_id") or "").strip() or None)
+                out.setdefault(k, set()).add(r["date"][:10])
+    return {k: sorted(v) for k, v in out.items()}
+
+
 def rough_view_path(date):
     """runs/<date>/rough-state.json (the day's view), whether or not it exists."""
     return os.path.join(ROOT, "runs", date, ROUGH_VIEW)

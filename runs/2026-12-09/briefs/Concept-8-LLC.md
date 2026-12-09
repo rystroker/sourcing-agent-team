@@ -29,7 +29,7 @@ In the window · 81 days left: an AD&C loan typically closes at plan approval, a
 - StrongLast_OldeLiberty_RDU: 13 homes, Franklinton, NC, construction loan, lender Center Street Lending, Lost/Dead (LOI Mar 2026), lost after terms, loan $4.5M; same market (Raleigh-Durham); related loan type; similar size
 - This project is about a $2.3M loan (7 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**HubSpot:** In HubSpot · owner: Ben Conte
+**HubSpot:** HubSpot company: Concept Builders Inc · owner: Ben Conte
 
 **History**
 - 5 logged · 0 replies, connected calls or meetings · last 2026-12-03
