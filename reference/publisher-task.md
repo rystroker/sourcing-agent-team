@@ -60,4 +60,5 @@ for releases how many went to Allocation, need a contact, or stayed on the Radar
 ## After it exists
 
 - [x] Old task `trig_01SFWxC39unH1f19k8AfWaMn` disabled 2026-12-09 until it has the repository (it was failing hourly).
-- [ ] Update the task id in `reference/app-threads.md`.
+- [x] Repo + connectors attached in claude.ai and the task re-enabled, 2026-12-09 22:25 UTC. Test run published v124 / v68. Same task id.
+- Change detection: the task skips the run unless main changed outside `runs/*/launch` since the commit in `runs/<d>/launch/published-on.txt`.

@@ -6,8 +6,8 @@ https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz, Ryan's private app https://cl
 Whichever publishes last wins, so a build missing another thread's commit undoes its fix (Mike's Loop dots, twice on
 Dec 9). **Since 2026-12-09 (Ryan: "Do this for me", after choosing one scheduled publisher and threads split by concept):**
 threads do steps 1-3 and 8 only and never publish. The hourly task "Publisher + release approvals (hourly, weekdays)"
-(`trig_01SFWxC39unH1f19k8AfWaMn`) is the only publisher. It runs steps 1 and 4-8 whenever main is newer than the live
-build or a release is requested. To get a fix live sooner, fire that task; don't publish from a thread. Two threads:
+(`trig_01SFWxC39unH1f19k8AfWaMn`) is the only publisher. It runs steps 1 and 4-8 whenever main changed since its last publish (`runs/<d>/launch/published-on.txt`)
+or a release is requested. To get a fix live sooner, fire that task; don't publish from a thread. Two threads:
 LEADS (Radar → triage → Verify → Allocation Pool → contacts → HubSpot creates) and REPS (Rough → Loop → call sheets →
 Scoreboard → pulls). They hand off at the Allocation Pool. Handoff: `reference/handoff-leads-2026-12-09.md`.
 
