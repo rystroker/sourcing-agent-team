@@ -173,8 +173,8 @@ def triage_section(date):
     c = t["counts"]
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan</h2>'
             f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve sends a lead to Allocation with its loan status: CLEAR, No address (check skipped until Keenan adds lat/long), Entity match or Loan unclear; a loan in place stays here. '
-            f'Suggested: approve {c["Approve"]} (Keenan graded good, our checks pass), verify {c["Verify"]} (good: verify, or a check to clear), '
-            f'held {c["Hold"]} (Keenan held, or a check fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
+            f'Suggested by our checks and the Verify rule (Keenan\'s grade is shown, never used): approve {c["Approve"]} (the rule passes it), '
+            f'verify {c["Verify"]} (waiting on facts or a fix), held {c["Hold"]} (one of our checks fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
     return head, js
 

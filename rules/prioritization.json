@@ -543,19 +543,15 @@
    "engagement_status_engaged": "Engaged"
   },
   "triage": {
-   "approve_grade": "good",
-   "hold_grade": "hold",
    "non_blocking_checks": [
     "lot count not on record",
-    "no contact on record"
-   ],
-   "approve_ignores": [
     "no contact on record"
    ],
    "past_windows": [
     "Past",
     "Unmapped"
    ],
+   "not_a_home_project_patterns": ["\\bpool\\b", "amenit", "apartment", "\\bterminal\\b", "\\bsewer\\b", "\\bws&d\\b", "\\bwater (line|main)\\b", "\\bpaving\\b", "\\bditch\\b", "mobile home park", "garden center", "recombination", "conveyance", "\\blot ?# ?\\d+\\b(?!\\s*-)", "\\bduplex\\b", "model park", "collector road", "\\bboulevard phase", "\\bparkway .*phase", "gymkhana"],
    "not_a_builder_patterns": [
     "nonprofit",
     "habitat for humanity",
@@ -620,7 +616,7 @@
    "promote_approve": true,
    "auto_decide": {"approve": true, "reconsider_to_hold": true},
    "timing_gate": {"pass_groups": [1, 2, 4]},
-   "hard_stop_reasons": ["not a home-building project"]
+   "hard_stop_reasons": []
   },
   "placement": {
    "contact_lookups_per_day": 10

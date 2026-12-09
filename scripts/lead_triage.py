@@ -41,6 +41,25 @@ WINDOW = {
     "plat recorded: after window": ("Past", 8, "Plat recorded, past the window"),
 }
 NOT_A_BUILDER = re.compile("|".join(TRI["not_a_builder_patterns"]), re.I)
+NOT_A_HOME_PROJECT = re.compile("|".join(TRI["not_a_home_project_patterns"]), re.I)   # pool, sewer, apartments, one lot...
+
+
+def _max_permitted_share(x):
+    """rules/prioritization.json: the share of a project's lots permitted at which it is already building (one home)."""
+    if isinstance(x, dict):
+        if "max_permitted_share" in x:
+            return float(x["max_permitted_share"])
+        x = list(x.values())
+    if isinstance(x, list):
+        for v in x:
+            r = _max_permitted_share(v)
+            if r is not None:
+                return r
+    return None
+
+
+BUILDING_SHARE = _max_permitted_share(P)
+PERMITS = re.compile(r"(\d+) of (\d+) lots permitted or sold")
 
 
 def load(snap, kind):
@@ -193,16 +212,22 @@ def triage_row(l, tab, today, held, rough):
         checks.append("held name")
     if not (phone or email) and not hs:
         checks.append("no contact on record")
-    grade = (l.get("lead_grade") or "").strip()
+    # Ryan, 2026-12-09 ("A. Disregard Keenan's grades"): Keenan's grade, his held tab and his reasons decide nothing. Our
+    # checks hold a lead; everything else goes to the Verify rule, which approves or holds it on its facts. From his
+    # sheet we read only facts: the builder's name, and a permit count where his row states one.
+    if not b or b.startswith("("):
+        checks.append("builder not on record")
+    proj = (l.get("project") or "").strip()
+    if not proj:
+        checks.append("project not named")
+    elif NOT_A_HOME_PROJECT.search(proj):
+        checks.append("not a home-building project (project name)")
+    m_ = PERMITS.search(l.get("lead_grade_reason") or "")
+    if m_ and int(m_.group(2)) > 0 and BUILDING_SHARE is not None and int(m_.group(1)) >= BUILDING_SHARE * int(m_.group(2)):
+        checks.append(f"already building: {m_.group(1)} of {m_.group(2)} lots permitted or sold (Keenan's tab)")
+    grade = (l.get("lead_grade") or "").strip()   # shown on the row, never an input
     blocking = [c for c in checks if c not in TRI["non_blocking_checks"]]
-    if tab == "held" or grade == TRI["hold_grade"]:
-        sug = "Hold"
-    elif blocking:
-        sug = "Hold"
-    elif grade == TRI["approve_grade"] and not [c for c in checks if c not in TRI["approve_ignores"]]:
-        sug = "Approve"   # Ryan, 2026-12-07 ("A"): a missing phone or email alone does not hold a good lead back
-    else:
-        sug = "Verify"
+    sug = "Hold" if blocking else "Verify"
     norm = F.bkey(b, hs)
     return {
         "id": lid(l, tab), "tab": "new" if tab == "new" else "held", "builder": b, "project": (l.get("project") or "").strip(),

@@ -564,7 +564,7 @@
 "source": "bond (nc_mecklenburg_luesa_accela); case BND-500276; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no loan on the site; South Creek Construction Inc borrows from United Bank (George Mason Mortgage) and Epic Loan Holdings; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SOUTH CREEK CONSTRUCTION INC (7 mortgages since Jun 2024); land side Forestyle LLC and Bluestream Partners LLC also checked; where = no recorded document at 18841 Davidson-Concord Rd, Davidson since Jun 2024 (address matched exactly); no loan found for any of the three entities on the site; still open / kind = nothing on the site to test. Other loans elsewhere (intel): open George Mason Mortgage (United Bank) $3,000,000 2026-03-20 on 13021 McCord Rd and $1,000,000 2025-09-16 on 14909 Black Farms Rd Huntersville; open Epic Loan Holdings $500,000 x2 2026-10-08 (17532 Sail View Dr Cornelius, 14925 Black Farms Rd); Builders Capital and Metrolina Loan Holdings loans satisfied. Land side: Forestyle LLC has an open $2,500,000 United Bank refinance 2026-10-08 on 11536 Dublin Crescent Rd Cornelius and 18375 Barnhardt Rd Davidson, not tied to the site and a land loan, so it would not fail the screen. Bluestream loans are 2016 and satisfied.",
@@ -656,7 +656,7 @@
 "source": "other plan (nc_wake_mor_plans); case COMBO-26-0102",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no loan on the site; Caruso entities borrow from Flagstar Bank and a mortgage banker elsewhere; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Caruso Homes matched to CARUSO HOMES 2016 NC LLC, CARUSO HOMES OF NORTH CAROLINA, CARUSO HOMES ON YOUR LOT NC 1 LLC (separate Charlotte entities not used); where = 109 Green Dr (Wake, Morrisville 27560) has only a 2018 deed to JNDM PROPERTIES LLC and no mortgage; none of the Caruso entities has a Wake loan since Jun 2024; still open / kind = nothing on the site to test. Wake does return mortgage records in Elementix, so this is a real check, not a no-data default. Intel: CARUSO HOMES OF NORTH CAROLINA has an open $30.0M Flagstar Bank refinance recorded 2026-06-08 in Franklin County, no address on the record (borrower line of credit, not site-tied); CARUSO HOMES ON YOUR LOT NC 1 LLC borrowed $329k from George Mason Mortgage for 113 Hogan Dr, Garner (Johnston), superseded.",
@@ -794,7 +794,7 @@
 "source": "utility extension (nc_charlotte_accela); case CW-2026-00072; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=CW-2026-00072",
 "loaded_on": "2026-11-03",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "partial only: Genesis Capital $3.9M open on 19 addresses incl. Hayden Way (19 of 46 lots, 41%); checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = KINGER HOMES LLC matched (Kinger Development Group is the parent name; Kinger Development & Investments LLC also checked); where = project address has no house number, so tested by street: Hayden Way, Matthews 28105 appears on one loan, Genesis Capital $3,900,000 recorded 2026-04-07 (Mecklenburg doc 2026034721) secured on 19 addresses: 2000, 2001, 2013, 2015, 2024 Hayden Way plus 10 on Ridgeview Rd and 4 on Boyd Dr; still open / kind = no satisfaction; kind not determinable (private-money refinance, blanket on 19 parcels), treated as possible construction at most. Even if all 19 parcels are project lots, coverage is 19 of 46 = 41%, under 75%, so the project stays on the list; the Ridgeview and Boyd parcels may not be project lots. Missing: parcel list for Towns at Hayden Way. Other open loans elsewhere (intel): Dolly Way, Alena Dr, Torga Trl and Goldie Ln in Matthews with Renovo Financial, Lima One Capital, Conquest Funds, Builders Capital and United Bank.",
@@ -840,7 +840,7 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC261788",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no site-tied loan; RiverWILD Homes LLC borrows from United Community Bank and North State Bank; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = RIVERWILD HOMES LLC (41 mortgages; lead name 'RiverWILD', RIVERWILD LLC has no loans); where = no mortgage within about 6 km of the site point (35.50353, -78.23412) except a $400k United Community Bank loan on W Coulter Ct, Selma, satisfied 2026-07-31; 9 open Johnston loans since Jun 2025 were listed, none on the site: Macie Meadows Dr Kenly, E Clydes Point Way and Cardovia Way Wendell, W Saltgrass Ln Smithfield, Mudham Rd Wendell; two have no address ($800k United Community Bank refinance and $289.5k North State Bank refinance, both 2026-07-15), which at most cover a fraction of 44 lots; still open / kind = no construction loan tied to the site. Intel: main lenders North State Bank (lot purchases and construction-size loans in Kenly) and United Community Bank; $2.0M First National Bank in Pinckneyville land purchase on Mudham Rd, Wendell (2026-04-15).",
@@ -932,7 +932,7 @@
 "source": "other plan (tx_fort_bend_proposed_dev); case 6639",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no loan on the site; Partners in Building LP borrows from US Bank and Veritex Community Bank; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Partners in Building company (adb6caf2; borrower PARTNERS IN BUILDING LP, Houston, 414 recorded mortgages) and related entities incl. TOWN & COUNTRY VENTURES LLC (confirmed link); where = 3103 Bowser Rd matched exactly in Elementix (shown as Fulshear 77441) and has only 2016-2017 personal transactions (Kelly) with no builder loan; no Partners in Building loan on Bowser Rd or on Deer Run Estates in ZIP 77441 since Jun 2024 (6 loans in the ZIP, all on Water Ash Way and Westgate Ln); still open / kind = nothing on the site to test (0 of 41 lots covered). Intel: PIB LP has 5 loans in 77441 on single homes elsewhere in Fulshear (US Bank 2025-05, 2025-12 satisfied 2026-07 and 2026-11-12 $1.14M; Veritex 2025-04 and 2024-10) = spec-home refinance, not site. Related TOWN & COUNTRY VENTURES LLC has an open $2.0M NewFirst National Bank loan recorded 2025-01-30 on a commercial Bowser Rd parcel in Fulshear (purchase/land; not tied to the 3103 address; land loan, does not fail the screen). PIB has 40 loans in Fort Bend since Jun 2024, none matched to this site.",
@@ -1026,7 +1026,7 @@
 "source": "other plan (nc_mecklenburg_luesa_accela); case SUB-441582-R003; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no loan found in Mint Hill; Kinger Homes LLC borrows from Lima One, Builders Capital, Conquest Funds and others in Matthews; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = KINGER HOMES LLC (73 mortgages since Jun 2024, 42 open) and KINGER DEVELOPMENT & INVESTMENTS LLC (listed as owner on the filing; 2 loans since Jun 2024); where = 3401 Dan Hood Rd did not match any address in Elementix, so the site was tested by city: 0 Kinger Homes loans recorded in Mint Hill since Jun 2024 (all 22 open loans in Matthews and Mint Hill are in Matthews); Kinger Development's loans are at Berryhill Towns Dr, Charlotte 28270; still open / kind = nothing in Mint Hill to test. Confidence lower than an address match; a loan recorded with no city would be missed. Intel: open Matthews loans elsewhere: Genesis Capital $3.9M, Renovo Financial $4.54M, $4.025M and $2.28M, Lima One Capital, Builders Capital, Conquest Funds, United Bank (George Mason); Kinger Development & Investments has an open First Community Bank $700,000 (2025-04-29) on 6109 Berryhill Towns Dr.",
@@ -1072,7 +1072,7 @@
 "source": "other plan (nc_wake_fuquay_dev); case Summerdale II#52",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no loan on the site; Robuck Homes Triangle LLC borrows from Pinnacle Bank and United Community Bank; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = ROBUCK HOMES TRIANGLE LLC (33 mortgages, Falls of Neuse Rd Raleigh) and ROBUCK HOMES INC (1 old loan); where = 131 Coley Farm Rd is not an address in Elementix; Coley Farm Rd, Fuquay-Varina 27526 has deeds only (DR Horton Madden West, Lane family), no mortgage; Robuck Triangle has no loan in ZIP 27526 since Jun 2024; still open / kind = nothing on the site to test. Wake does return mortgage records. Site match is by street and ZIP only because the address is missing. Intel: open $30.0M Pinnacle Bank refinance recorded 2026-09-15 in Wake covering 14 lots on Dupree Meadow Dr and Kennebec Crossing Dr, Angier (a different subdivision); open $15.0M Pinnacle land purchase on Victoria Ridge Dr, Selma (Johnston, 2026-07-29) and $15.0M Pinnacle on Kennebec Church Rd, Angier (Harnett, 2026-01-09); United Community Bank loans in New Hanover and Orange; the $15.0M United Community Bank loan recorded 2026-01-22 in Orange has no address.",
@@ -1118,7 +1118,7 @@
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case ECP-500121; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "NO ADDRESS",
 "loan_note": "cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = NORTHWAY HOMES LLC (87 mortgages since Jun 2024, 26 open) matched; related NORTHWAY HOMES 2025 LLC and 2026 LLC exist and were not screened; where = NOT TESTABLE: Blacksmith Simple EC plan has no address on record and no parcel; Elementix address search for Blacksmith found no Mecklenburg site; still open / kind = not tested because no loan could be tied to the site. Missing: street address or APN. Intel: Regions Bank $30,000,000 recorded 2026-10-27, open, refinance, co-borrowers Northway Homes LLC and Northway Homes 2025 LLC, secured on 5 addresses (1912 St Paul St, 14019 and 14025 Woodstar Rd Matthews, 600 E Woodlawn Rd Charlotte); reads as a bank line, not a construction loan on this site.",
@@ -1302,7 +1302,7 @@
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1567",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no loan on the site; Riverway Builders LLC borrows from Hancock Whitney Bank; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Riverway Homes company and RIVERWAY BUILDERS LLC; where = no mortgage recorded at 8902 Eve Willow Dr or in ZIP 77080 since Jun 2024; still open / kind = nothing on the site to test. Other Riverway Builders loans are elsewhere in Harris: Hancock Whitney $10M land purchase Sep 2026 (Woolen Mill / Shepherd Heights, 77091), $613K Apr 2026 and $500K Mar 2026; Huntington $1.7M Jun 2026 (77004); RPDC $391K Aug 2026 (77007). Elementix's company roll-up also lists other borrowers (e.g. Cityside Homes LLC); not counted. New lots on the replat may not carry addresses yet: recheck before the first permits.",
@@ -1394,7 +1394,7 @@
 "source": "land disturbance (nc_wake_sec_permits); case SEC-169533-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "open Farmers & Merchants loans on 3 of 17 lots (about 18%); below the 75% line; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = RALEIGH CUSTOM HOMES INC (exact match; borrower on every loan below); where = lots on Reserve Ln bought from PREMIERE HOMES II INC: 2101 Reserve Ln $2.0M Farmers & Merchants Bank recorded 2026-05-06 (maturity 2027-05-10, deed $675k), 2128 Reserve Ln $450k recorded 2026-09-21, 2137 Reserve Ln $399.5k recorded 2026-09-21 (maturity 2027-10-10, deed $650k); 2100 Reserve Ln itself shows only a BOST CONSTRUCTION loan (a different builder, Town Bank $393.8k, 2026-03-13); still open / kind = all three show no satisfaction and are flagged purchase, kind (lot vs construction) not stated; even if all three are construction loans they cover 3 of 17 lots, about 18%, under 75%. Wake does return mortgage records. Intel: lender is Farmers & Merchants Bank, also Park National, North State Bank, Piedmont Federal, Central Trust, Bank OZK and HomeTrust on this builder's Raleigh single-family loans.",
@@ -1486,7 +1486,7 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC262855",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no site-tied loan; JSJ Builders Inc borrows from United Community Bank and First National Bank lenders; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = JSJ BUILDERS INC (287 mortgages); JSJ BUILDERS LLC has 1 old loan; where = no mortgage within about 5 km of the site point (35.65583, -78.30926) since Jun 2024; 10 Johnston loans since Jun 2024 were listed, none on the site; four have no address or only a parcel number (Selma parcel 12O08026Q $471.5k and 12O08026 $122.3k, both United Community Bank land purchases recorded 2026-11-24/25 with deed $163k each; a $4.0M First National Bank loan recorded 2026-10-22 with deed $300k and no address), all land purchase loans (vacant land), which are not construction and so do not fail the screen even if they sit on the site; still open / kind = nothing on the site to test as construction. Intel: $8.0M First National Bank in Pinckneyville land purchase loan on Yardley Dr, Smithfield (2026-02-11) and United Community Bank lot loans on Tuskegee Dr and Yardley Dr (2025-2026).",
@@ -1624,7 +1624,7 @@
 "source": "other plan (nc_mecklenburg_luesa_accela); case CSP-500150; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no loan on the site; Impression Homes LLC borrows from private lenders in Iredell County, none open; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = IMPRESSION HOMES LLC (4 mortgages since Jun 2024); where = no recorded document at 19438 Smith Cir, Cornelius since Jun 2024 (address matched exactly; it is also Impression's own borrower address) and no Mecklenburg loan for this entity; still open / kind = nothing on the site to test. Other loans elsewhere (intel): all four are Iredell County and closed out: Arpin Properties $200,000 and $500,000 (Still Creek Dr, Mooresville) satisfied 2026-05 and 2026-01; Cathy Grotke $18,869 satisfied 2025-05; Aristotle Omega $400,000 (149 Pinewood St, Troutman) superseded. Related LLCs not screened.",
@@ -1808,7 +1808,7 @@
 "source": "stormwater permit (nc_johnston_ncg01); case NCC261577",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "UNCLEAR",
 "loan_note": "open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = NEW HOME INC LLC (exact name match, 97 mortgages); where = deed and $10.0M Town Bank mortgage recorded 2026-06-05 (deed from CHEYENNE DEVELOPERS LLC, $1.0M) cover 1637 and 1628 Meadowfern Pl, same street as the site, recorded in Wake County while the lead lists Johnston; whether those lots are Phase 3 lots 81-88 is not on the record; still open / kind = no satisfaction, no maturity date, flagged refinance, so open, but construction vs lot/land/blanket line cannot be told (document unlocks are off). Missing: lot-level tie to lots 81-88 and loan kind. If it is a construction facility on the 8 lots the result would be LOAN IN PLACE (Town Bank). Intel: earlier OBLOCK HOLDINGS purchase loans on Maxine St and Melvin St, Willow Spring (2024), superseded.",
@@ -1900,7 +1900,7 @@
 "source": "plat review (nc_harnett_projects); case SUB2611-0005",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Approve",
+"suggest": "Verify",
 "loan": "CLEAR",
 "loan_note": "no construction loan on the site; Pace Land Development LLC has a $399k private land loan on Briggs Rd; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = TL HARDIN GROUP LLC (exact match) and its plat owner PACE LAND DEVELOPMENT LLC (related by shared principals per the lead); where = TL Hardin has no Harnett County loan since Jun 2024, all 9 of its loans are in Moore County (Vass, Southern Pines); Pace Land Development borrowed $399,000 on 2026-08-28 against BRIGGS RD, Cameron 28326 (the site street), 24-month term to 2028-08-28, lender GARNER DOUGLAS (private individual), deed $420k; still open / kind = open, but a land purchase loan (vacant rural land), not construction, so it does not count against the 5 lots. Intel: TL Hardin finances finished homes in Moore County with The Fidelity Bank (open $286.5k on 660 Titmouse Ct, $328.5k on 308 Chestnut Dr) and Lumbee Guaranty Bank; Fidelity loans are refinances recorded after the build.",
@@ -1946,7 +1946,7 @@
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1874",
 "loaded_on": "2026-11-16",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -2180,7 +2180,7 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -2228,7 +2228,7 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -2273,7 +2273,9 @@
 "plat_owner": "",
 "source": "construction plan (nc_wake_ral_dev_plans); case ASR-0093-2026",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 51 of 51 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -2322,7 +2324,7 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -2368,7 +2370,8 @@
 "source": "other plan (sc_york_plan_tracking); case 20262414",
 "loaded_on": "2026-10-23",
 "checks": [
-"lot count not on record"
+"lot count not on record",
+"not a home-building project (project name)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -2418,7 +2421,7 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -2464,7 +2467,8 @@
 "source": "plat review (tx_montgomery_commissioners_court); case 1603 9.G.3.j; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=9&get_year=2026&dsp=agm&seq=30311&rev=0&ag=1603&ln=92491&nseq=30312&nrev=0&pseq=30306&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
-"lot count not on record"
+"lot count not on record",
+"already building: 19 of 21 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -2511,7 +2515,9 @@
 "plat_owner": "",
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00589; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00589",
 "loaded_on": "2026-11-05",
-"checks": [],
+"checks": [
+"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -2558,7 +2564,9 @@
 "source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262307; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/f6e46349-1dbb-4911-beec-4728724a8ab5",
 "loaded_on": "2026-11-02",
 "checks": [
-"lot count not on record"
+"lot count not on record",
+"project not named",
+"already building: 64 of 67 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -2606,7 +2614,9 @@
 "source": "other plan (ga_forsyth_plans); case BLV262288; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/86481375-75d8-4a19-99cc-b5d0b4ef6e89",
 "loaded_on": "2026-11-02",
 "checks": [
-"lot count not on record"
+"lot count not on record",
+"project not named",
+"already building: 104 of 104 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -2654,7 +2664,8 @@
 "source": "other plan (ga_forsyth_plans); case BLV261836; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/57663fe7-3ee6-4383-ad1a-c675a153d82b",
 "loaded_on": "2026-11-02",
 "checks": [
-"lot count not on record"
+"lot count not on record",
+"already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -2701,7 +2712,9 @@
 "plat_owner": "",
 "source": "construction plan (nc_wake_ral_plan_areas); case SPR-0231-2026",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"not a home-building project (project name)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -2748,7 +2761,8 @@
 "source": "construction plan (nc_wake_dev_plans); case PLG-006871-2026",
 "loaded_on": "2026-11-19",
 "checks": [
-"lot count not on record"
+"lot count not on record",
+"project not named"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -2795,7 +2809,9 @@
 "plat_owner": "",
 "source": "construction plan (nc_johnston_clayton_dev); case 2026-085-SPCD",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 3 of 3 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -2842,7 +2858,7 @@
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00503; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00503",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -2888,7 +2904,8 @@
 "source": "other plan (ga_forsyth_plans); case BLV262229; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/2b1450ac-2663-4f1a-b449-88a9d724584f",
 "loaded_on": "2026-11-02",
 "checks": [
-"lot count not on record"
+"lot count not on record",
+"already building: 68 of 68 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -2938,7 +2955,7 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -2983,7 +3000,9 @@
 "plat_owner": "",
 "source": "land disturbance (nc_wake_ral_plan_areas); case SPR-0181-2026",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -3032,7 +3051,7 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3126,7 +3145,7 @@
 "source": "bond (nc_mecklenburg_luesa_accela); case BND-500269; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3174,7 +3193,7 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3220,7 +3239,7 @@
 "source": "stormwater permit (nc_deq_ncg01_cocs_noi); case NCC261819; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4543979&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3266,7 +3285,7 @@
 "source": "stormwater permit (nc_wake_ncg01); case NCC263173",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3312,7 +3331,7 @@
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0003-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3358,7 +3377,7 @@
 "source": "plat (nc_harnett_developments); case DS-04645-001-002; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04645-001-002",
 "loaded_on": "2026-11-20",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3403,7 +3422,9 @@
 "plat_owner": "",
 "source": "stormwater permit (nc_harnett_ncg01); case NCC261491",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 4 of 4 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -3450,7 +3471,8 @@
 "source": "plat (nc_harnett_developments); case NCC262982",
 "loaded_on": "2026-11-20",
 "checks": [
-"Plat recorded, past the window"
+"Plat recorded, past the window",
+"already building: 3 of 3 lots permitted or sold (Keenan's tab)"
 ],
 "suggest": "Hold",
 "loan": "Not run",
@@ -3497,7 +3519,9 @@
 "plat_owner": "",
 "source": "plat (nc_harnett_developments); case DS-00147-006-002; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-00147-006-002",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 12 of 12 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -3543,7 +3567,9 @@
 "plat_owner": "",
 "source": "land disturbance (nc_orange_ldp); case LDP26-0041",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 5 of 5 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -3589,7 +3615,9 @@
 "plat_owner": "",
 "source": "stormwater permit (nc_wake_ncg01); case NCC261576",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 9 of 9 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -3635,7 +3663,9 @@
 "plat_owner": "",
 "source": "land disturbance (nc_wake_sec_permits); case SEC-181243-2026",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -3681,7 +3711,9 @@
 "plat_owner": "",
 "source": "stormwater permit (nc_johnston_ncg01); case NCC262634",
 "loaded_on": "2026-11-20",
-"checks": [],
+"checks": [
+"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -3728,7 +3760,7 @@
 "source": "bond (nc_mecklenburg_luesa_accela); case 26TMP-153450; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3774,7 +3806,7 @@
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case FLD-500616; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",
@@ -3819,7 +3851,9 @@
 "plat_owner": "",
 "source": "plat review (tx_houston_pc_plats_montgomery); case 2026-1771; https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94113/OriginalFiles/CS_21209___BENDERS_GROVEr2_11-1-26.pdf?sv=2021-08-06&se=2051-11-01T17%3A57%3A33Z&sr=b&sp=r&sig=%2BDqXsZEDaEXZ%2F7vYCDj2VfcQO6rutiRvNWkcQ76ydG0%3D",
 "loaded_on": "2026-11-16",
-"checks": [],
+"checks": [
+"already building: 3 of 3 lots permitted or sold (Keenan's tab)"
+],
 "suggest": "Hold",
 "loan": "Not run",
 "loan_note": "",
@@ -3916,7 +3950,7 @@
 "checks": [
 "lot count not on record"
 ],
-"suggest": "Hold",
+"suggest": "Verify",
 "loan": "Not run",
 "loan_note": "",
 "loan_detail": "",

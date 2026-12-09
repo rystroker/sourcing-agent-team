@@ -1735,32 +1735,14 @@
     "triage": {
      "type": "object",
      "required": [
-      "approve_grade",
-      "hold_grade",
       "non_blocking_checks",
-      "approve_ignores",
       "past_windows",
-      "not_a_builder_patterns"
+      "not_a_builder_patterns",
+      "not_a_home_project_patterns"
      ],
      "additionalProperties": false,
      "properties": {
-      "approve_grade": {
-       "type": "string",
-       "minLength": 1
-      },
-      "hold_grade": {
-       "type": "string",
-       "minLength": 1
-      },
       "non_blocking_checks": {
-       "type": "array",
-       "items": {
-        "type": "string",
-        "minLength": 1
-       },
-       "uniqueItems": true
-      },
-      "approve_ignores": {
        "type": "array",
        "items": {
         "type": "string",
@@ -1777,6 +1759,14 @@
        "uniqueItems": true
       },
       "not_a_builder_patterns": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "not_a_home_project_patterns": {
        "type": "array",
        "items": {
         "type": "string",
