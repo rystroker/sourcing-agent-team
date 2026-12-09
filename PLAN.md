@@ -182,6 +182,11 @@ after two weeks under 80%; every miss is traced to its pattern and fixed by rule
 with one playbook decided once (facts not gathered, builder unknown, no contact, wrong timing, not home-building, lots
 unknown, loan unclear). The "truly theirs" gate is the Signal Radar address check (option A: parcel owner matches the builder).
 
+**The sales manager's workflow (Ryan, 2026-12-09: "a", auto-approve with undo).** Daily, about 10 minutes on one screen:
+morning digest (new triggers, leads auto-approved to the Pool with an undo, open slots) -> exception patterns -> allocation
+(the Strategist proposes, Ryan confirms) -> reps (late Loop steps, Quick checks waiting, CEO replies due). Weekly, Friday,
+about 30 minutes: results by trigger and source, Keenan's note and Ron's list, rule proposals with evidence.
+
 Every lead has one owner, one next step and a deadline. Open, needs Ryan before it is built: ground rule 3 widened for the
 loan-payoff trigger (adopting the process says yes in principle; the CLAUDE.md wording comes to him for a yes); the target
 (10 submissions a month per rep vs about 42 new builders a month from two Roughs of 15).
@@ -193,3 +198,4 @@ loan-payoff trigger (adopting the process says yes in principle; the CLAUDE.md w
 - 2026-12-09: step 6 done (Ryan: "a - you don't need my approval to finish this out. continue until completed"): the funnel log is the one record of the Rough; rough-state.json is its daily view.
 - 2026-12-09: section 11 added: the target lead process, builder-first and trigger-driven (Ryan: "A yes").
 - 2026-12-09: section 11: qualified = 6 proven gates, two sources for the builder-project tie; exceptions as patterns (Ryan: "a").
+- 2026-12-09: section 11: the sales manager workflow, auto-approve to the Pool with undo (Ryan: "a").
