@@ -4,6 +4,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 | Worker | Result | Findings |
 |---|---|---|
+| HubSpot link: every Rough builder has its company | FAIL | 6 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -24,3 +25,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
+
+## HubSpot link: every Rough builder has its company
+
+- ben: Impression Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- ben: TruForge Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Kinger Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Raleigh Custom Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: South Creek Construction has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: TL Hardin Group has no HubSpot company; run scripts/pull_company_match.py and rough.py
