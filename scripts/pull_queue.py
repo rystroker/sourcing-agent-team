@@ -56,7 +56,7 @@ def items_for(p, date, root=ROOT):
     out = []
     for name, sql in q.items():
         fmt = (p.get("formats") or {}).get(name, p["format"])
-        fname = (p.get("files") or {}).get(name, name + (".json" if fmt == "raw_json" else ".tsv"))
+        fname = (p.get("files") or {}).get(name, name + {"raw_json": ".json", "records_jsonl": ".jsonl"}.get(fmt, ".tsv"))
         out.append({"id": f"{p['id']}/{name}", "pull": p["id"], "name": name, "sql": sql, "format": fmt,
                     "save": os.path.relpath(os.path.join(raw, fname), root)})
     return out
@@ -252,12 +252,15 @@ def self_test():
         assert st["a/q3"] == "todo" and st["a/q1"] == "done"
         assert render(json.dumps({"results": [{"content": "{\"a\":1}"}, {"content": "{\"b\":2}"}]}), "records_jsonl", "S") == "{\"a\":1}\n{\"b\":2}\n"
         assert render(json.dumps({"results": []}), "records_jsonl", "S") == ""
+        registry = lambda path=None: [{"id": "c", "raw": "raw/c", "format": "records_jsonl", "needs": [], "after": ""}]
+        os.makedirs(os.path.join(run, "c")); json.dump({"queries": {"r": "SELECT r FROM COMPANY"}}, open(os.path.join(run, "c", "plan.json"), "w"))
+        assert items_for(registry()[0], "2026-01-02", d)[0]["save"].endswith("raw/c/r.jsonl")
         assert render(json.dumps({"results": []}), "tsv_footer", "S") == "# query: S\n# footer: Showing 0 of 0 total results.\n"
         assert render(json.dumps({"results": [{"content": "Dataset fetched. However, the dataset is empty."}]}), "tsv", "S") == ""
     finally:
         registry = real
         shutil.rmtree(d, ignore_errors=True)
-    print("pull_queue self-test: 11 passed")
+    print("pull_queue self-test: 12 passed")
     return 0
 
 
