@@ -149,8 +149,29 @@ Elementix ──────┘     schemas/pulls/      registry  └─► funn
 2. **One writer.** `rough.py` appends each slot change (entry, arm, exit and why, held slot, callback) to the funnel log, and `facts.py` derives the Rough from it. Proof: check_run "funnel" parity (state vs funnel) shows no difference for 5 morning runs.
 3. **Retire as a record.** `rough.py` starts from the funnel log replayed to yesterday (`scripts/rough_events.py`), never from an earlier `rough-state.json`; each change to a slot, exit, removal or rep setting is one `rough_record` event. The file stays as the day's view (25 readers, like the apps in step 5) and check_run "funnel" fails when it differs from the log. Proof: every Rough view since 2026-12-01 replays exactly; today's rough.py output identical; funnel events identical (281 of 281).
 
+## 11. The target lead process (adopted 2026-12-09)
+
+Ryan, 2026-12-09: "deeply analyze the process to date ... as a GTM RevOps expert" → three approaches ranked → "First establish
+the optimal process" → "A yes". Builder-first, trigger-driven, verify once; the filing pipeline cleanup sits under it.
+
+```
+0 Builder universe (verify once, monthly)  Keenan Builders tab + Elementix company + HubSpot -> one builder id
+1 Triggers (dated, sourced)                 plat recorded, plan filed/approved (Keenan); lot purchase deed, construction loan paid off (Elementix)
+2 Qualify the project (automatic, same day) buy box, timing window, lots tied to this builder, not already financed
+3 Reach (contact order, once per builder)   HubSpot -> Keenan -> Elementix free re-read -> unlock (cap) -> Needs contact
+4 Approve (exceptions only)                 rule passes -> Allocation Pool; Ryan decides only what the rule cannot
+5 Engage                                    the Loop, opener names the trigger
+6 Convert                                   Quick check -> Project submission -> Capital Review
+7 Learn (weekly)                            trigger -> engaged -> submitted by trigger type and source; Keenan's weekly number
+```
+
+Every lead has one owner, one next step and a deadline. Open, needs Ryan before it is built: ground rule 3 widened for the
+loan-payoff trigger (adopting the process says yes in principle; the CLAUDE.md wording comes to him for a yes); the target
+(10 submissions a month per rep vs about 42 new builders a month from two Roughs of 15).
+
 ## Change log
 - 2026-12-01: written and approved (Ryan: "yes, approve the plan and prepare for handoff to a new thread").
 - 2026-12-02: section 9 added (status and owed deliverables, Ryan: "update my owed deliverables for this plan"); section 8 infill item decided ("most timely").
 - 2026-12-09: section 10 added: the systems plan (steps 1 to 5 done) and step 6, retire rough-state.json, in 3 chunks (Ryan: "b").
 - 2026-12-09: step 6 done (Ryan: "a - you don't need my approval to finish this out. continue until completed"): the funnel log is the one record of the Rough; rough-state.json is its daily view.
+- 2026-12-09: section 11 added: the target lead process, builder-first and trigger-driven (Ryan: "A yes").
