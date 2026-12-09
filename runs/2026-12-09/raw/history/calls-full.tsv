@@ -1,0 +1,4 @@
+Record ID [hs_object_id]	Activity date [hs_timestamp]	Call Title [hs_call_title]	Activity assigned to [hubspot_owner_id]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]	Company [hs_object_id]
+69282549126	2025-01-16	Call with John Sangster	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	39089855536
+51179803033	2024-04-17	Call with Sangster, Doobay	Michael MacNeil (476339788)	Unassigned	73a0d17f-1163-4015-bdd5-ec830791da20	39089855536
+50729581741	2024-04-10	Call with Sangster, Doobay	Michael MacNeil (476339788)	Unassigned	f240bbac-87c9-4f6e-bf70-924b57d47db7	39089855536

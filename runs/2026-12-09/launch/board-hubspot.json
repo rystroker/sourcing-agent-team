@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-09T10:42:05Z",
+ "_pulled_at": "2026-12-09T15:21:17Z",
  "_date": "2026-12-09",
  "Accent Homes": {
   "hubspot_company_id": "42473555539",
@@ -666,33 +666,27 @@
   "note": ""
  },
  "Concept 8 Llc": {
-  "hubspot_company_id": "39089794103",
+  "hubspot_company_id": "29863267955",
   "hubspot_company_name": "Concept Eight",
   "owner": "Ben Conte",
-  "last_outreach": "2026-12-03",
+  "last_outreach": "2026-06-23",
   "open_or_past_deals": 0,
   "contacts": [
    {
-    "name": "Amanda Chmielnicki",
-    "title": "CFO",
-    "phone": "",
-    "email": "amanda@concepteight.com"
+    "name": "Concept Builders",
+    "title": "",
+    "phone": "(336) 228-0490",
+    "email": "info@conceptbuilders.net"
    },
    {
-    "name": "James Brock",
-    "title": "National Operations Manager",
-    "phone": "+1 978-621-3510",
-    "email": "brock@concepteight.com"
-   },
-   {
-    "name": "Shawn Donovan",
-    "title": "President",
-    "phone": "",
-    "email": "shawn@concepteight.com"
+    "name": "Jimmy Collins",
+    "title": "Owner",
+    "phone": "+1 336-684-5452",
+    "email": "jcollins@conceptbuilders.net"
    }
   ],
-  "contacts_with_phone": 1,
-  "contacts_with_email_only": 2,
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Copper Builders": {
@@ -1352,6 +1346,54 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "Impression Homes": {
+  "hubspot_company_id": "44952823968",
+  "hubspot_company_name": "Impression Homes",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-04-27",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Guntur Wilyono",
+    "title": "VP Controller",
+    "phone": "+18177175103",
+    "email": "gunturw@impressionhomes.net"
+   },
+   {
+    "name": "Holly Arestides",
+    "title": "Vice President Operations & Marketing",
+    "phone": "",
+    "email": "hollya@impressionhomes.net"
+   },
+   {
+    "name": "Matt Helm",
+    "title": "CFO",
+    "phone": "",
+    "email": "matth@impressionhomes.net"
+   },
+   {
+    "name": "Michael Donnelly",
+    "title": "",
+    "phone": "",
+    "email": "michaeld@impressionhomes.net"
+   },
+   {
+    "name": "Peter Lai",
+    "title": "Vice President of Real Estate",
+    "phone": "+12142809688",
+    "email": "peterlai@impressionhomes.net"
+   },
+   {
+    "name": "Steve Garza",
+    "title": "President",
+    "phone": "",
+    "email": "steveg@impressionhomes.net"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 4,
+  "note": ""
+ },
  "J. Patrick Homes": {
   "hubspot_company_id": "39314243106",
   "hubspot_company_name": "J Patrick Homes",
@@ -1520,6 +1562,48 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "Kinger Homes": {
+  "hubspot_company_id": "20360324871",
+  "hubspot_company_name": "Kinger Homes",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-06-15",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Binneey Tewani",
+    "title": "Leasing Consultant",
+    "phone": "",
+    "email": "binneey@kingerhomes.com"
+   },
+   {
+    "name": "Dan Marr",
+    "title": "Construction Manager",
+    "phone": "",
+    "email": "dan@kingerhomes.com"
+   },
+   {
+    "name": "Dhanesh Kinger",
+    "title": "Owner",
+    "phone": "704-550-1652",
+    "email": "dhanesh@kingerhomes.com"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "info@kingerhomes.com"
+   },
+   {
+    "name": "Veeral Kinger",
+    "title": "Owner",
+    "phone": "+1 631-870-9344",
+    "email": "veeral@kingerhomes.com"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 3,
+  "note": ""
+ },
  "LEGACY CUSTOM HOMES INC": {
   "hubspot_company_id": "56006155853",
   "hubspot_company_name": "Legacy Custom Homes",
@@ -1528,6 +1612,24 @@
   "open_or_past_deals": 0,
   "contacts": [],
   "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Level Up Contracting": {
+  "hubspot_company_id": "62247088476",
+  "hubspot_company_name": "Level Up Contracting",
+  "owner": "Ben Conte",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Brad Barringer",
+    "title": "Managing Member, Level Up Capital / Level Up Contracting",
+    "phone": "704-200-8648",
+    "email": "bradbarringer1@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -2614,6 +2716,24 @@
   "contacts_with_email_only": 1,
   "note": ""
  },
+ "Raleigh Custom Homes": {
+  "hubspot_company_id": "17254262139",
+  "hubspot_company_name": "Raleigh Custom Homes",
+  "owner": "no owner",
+  "last_outreach": "2024-10-24",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Timothy Thompson",
+    "title": "",
+    "phone": "",
+    "email": "timothy.thompson@charter.net"
+   }
+  ],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 1,
+  "note": ""
+ },
  "Ravenna Homes": {
   "hubspot_company_id": "35137607299",
   "hubspot_company_name": "Ravenna Homes",
@@ -2876,6 +2996,17 @@
   ],
   "contacts_with_phone": 3,
   "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "SSC": {
+  "hubspot_company_id": "62247277493",
+  "hubspot_company_name": "SSC",
+  "owner": "Michael Lipman",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Sangster Investments": {
@@ -3153,6 +3284,24 @@
   "contacts_with_email_only": 7,
   "note": ""
  },
+ "South Creek Construction": {
+  "hubspot_company_id": "62247134311",
+  "hubspot_company_name": "South Creek Construction",
+  "owner": "Michael Lipman",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Jake Palillo",
+    "title": "President (South Creek Construction) / Managing Member",
+    "phone": "704-363-7902",
+    "email": "jpalillo@aol.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "Spencer Lane Construction": {
   "hubspot_company_id": "22290318925",
   "hubspot_company_name": "Spencer Lane Construction",
@@ -3219,6 +3368,24 @@
     "title": "",
     "phone": "",
     "email": "anthony.zamora@lycos.com"
+   }
+  ],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "TL Hardin Group": {
+  "hubspot_company_id": "62247136864",
+  "hubspot_company_name": "TL Hardin Group",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-12-08",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Trinity Hardin",
+    "title": "Owner",
+    "phone": "",
+    "email": "info@tlhardin.com"
    }
   ],
   "contacts_with_phone": 0,
@@ -3314,31 +3481,41 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
- "WEAVER HOMES": {
-  "hubspot_company_id": "57101861239",
-  "owner": "",
+ "TruForge Homes": {
+  "hubspot_company_id": "62139887013",
+  "hubspot_company_name": "TruForge Homes",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-12-07",
+  "open_or_past_deals": 0,
   "contacts": [
    {
-    "name": "Frank Weaver",
-    "title": "Chairman, Weaver Homes / Weaver Companies; mobile and email from Elementix contact lookup 2026-12-01",
-    "phone": "(910) 988-8800",
-    "email": "efw@weavercompanies.com"
-   },
-   {
-    "name": "Charles Blackwell",
-    "title": "Vice President (NC SOS)",
-    "phone": "",
-    "email": ""
-   },
-   {
-    "name": "Main line",
-    "title": "weaver-homes.com, Fayetteville office",
-    "phone": "910-630-2100",
-    "email": "info@weaver-homes.com"
+    "name": "Jason Gaddis",
+    "title": "President & CEO",
+    "phone": "+17044387090",
+    "email": "jgaddis@truforgehomes.com"
    }
   ],
-  "note": "HubSpot company 57101861239 was not returned on 2026-12-09 (merged or deleted?): ask Ron. Contacts as of 2026-11-30.",
-  "carried_from": "2026-11-30"
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "WEAVER HOMES": {
+  "hubspot_company_id": "56012774916",
+  "hubspot_company_name": "WEAVER HOMES",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-07-28",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Chad Weaver",
+    "title": "President",
+    "phone": "",
+    "email": "cweaver@weaverhomes.com"
+   }
+  ],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 1,
+  "note": ""
  },
  "Waterford Homes": {
   "hubspot_company_id": "42470000000",
