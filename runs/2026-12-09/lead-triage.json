@@ -5043,8 +5043,8 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"placed": "Needs contact",
+"placed_why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis",
 "site_known": true
 },
 {

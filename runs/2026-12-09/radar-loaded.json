@@ -99,10 +99,8 @@
 "loan": "CLEAR",
 "lender": "no loan on the site or for the entity since Jan 2025",
 "checked_on": "2026-12-09",
-"where": "Allocation",
-"why": "approved and loan check CLEAR",
-"site_code": "NL-231A744E",
-"builder_on_board": "AISLA"
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis"
 },
 {
 "id": "pi:11529258",
