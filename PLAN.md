@@ -122,6 +122,34 @@ screens (briefs, call-sheet rebuild and republish), which section 2 says come af
 | 1. One home per fact | Landed 2026-12-02 (`scripts/facts.py`; window lengths in rules; held names one list; the Rough state the one record; a morning agreement check). The board and the Call List agree (22). Slots show the most timely project | Step 4 (stale restatements in CLAUDE.md and agent files) and step 5 (one owner per module): with the Friday table |
 | 5. Delay and failure | Worker checks with one retry every morning, plus the new agreement check. No module has an early signal, a date and a threshold. No watchdog for a run that does not finish | Signal, date and threshold for each open module: on the Friday table. Watchdog: after the Friday table picks it, or sooner if a morning run fails |
 
+## 10. Systems plan: simple architecture (approved 2026-12-08)
+
+Ryan, 2026-12-08: "how would you improve your plan from the lens of a systems engineer who is hyper focused on simple
+architecture to prioritize data organization and systems scaling?" → five steps, approved ("go"). Step 6 added
+2026-12-09 (Ryan: "b"). Each step lands on a branch, is proved by `check_run.py`, and merges on Ryan's yes.
+
+```
+Keenan's sheet ─┐                                   ┌─► Allocation board ─┐
+HubSpot ────────┼─► scripted pulls (4) ─► one id (1)┼─► call sheets ──────┼─► one build (5) ─► published apps
+Elementix ──────┘     schemas/pulls/      registry  └─► funnel log (2) ───┘    refresh_today.py
+                                          rules (3): parameters only, schema-checked
+```
+
+| # | Step | What it means | Status |
+|---|---|---|---|
+| 1 | One identity | One builder_id per builder (`data/registry/builders.csv`); every join goes through it | Done 2026-12-08 |
+| 2 | One funnel event log | Every stage change and touch appended once to `data/events/funnel.csv` | Done 2026-12-09 |
+| 3 | Lean validated rules | `rules/prioritization.json` parameters only; reps in `rules/team.json`; both schema-checked | Done 2026-12-09 |
+| 4 | Scripted pulls | Every HubSpot pull is `--plan` / run read-only / `--build`, validated against `schemas/pulls/`; nothing typed by hand | Done 2026-12-09 |
+| 5 | One build | Apps built only from dated sources; `refresh_today.py` is the one mid-day path; check_run "One build" fails a hand edit | Done 2026-12-09 |
+| 6 | Retire `rough-state.json` | The funnel log is the only record of who is in a Rough and why they left; the Rough's view is derived from it | Open |
+
+**Step 6 in chunks** (25 scripts read `rough-state.json` today; 4 go through `scripts/facts.py`):
+1. **One reader.** Every script reads the Rough through `facts.py` (no script opens `rough-state.json` itself). Proof: every output byte-identical.
+2. **One writer.** `rough.py` appends each slot change (entry, arm, exit and why, held slot, callback) to the funnel log, and `facts.py` derives the Rough from it. Proof: check_run "funnel" parity (state vs funnel) shows no difference for 5 morning runs.
+3. **Retire.** `rough.py` stops writing `rough-state.json`; the parity check is replaced by a schema check on the funnel log. Proof: check_run `--test` and `--date` pass; call sheets and Rough log unchanged.
+
 ## Change log
 - 2026-12-01: written and approved (Ryan: "yes, approve the plan and prepare for handoff to a new thread").
 - 2026-12-02: section 9 added (status and owed deliverables, Ryan: "update my owed deliverables for this plan"); section 8 infill item decided ("most timely").
+- 2026-12-09: section 10 added: the systems plan (steps 1 to 5 done) and step 6, retire rough-state.json, in 3 chunks (Ryan: "b").
