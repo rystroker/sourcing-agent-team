@@ -1912,13 +1912,23 @@
     "placement": {
      "type": "object",
      "required": [
-      "contact_lookups_per_day"
+      "contact_lookups_per_day",
+      "unlock_loan_results"
      ],
      "additionalProperties": false,
      "properties": {
       "contact_lookups_per_day": {
        "type": "integer",
        "minimum": 0
+      },
+      "unlock_loan_results": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true,
+       "minItems": 1
       }
      }
     }

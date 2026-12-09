@@ -220,11 +220,12 @@ def test():
             got, _ = decide({"tool_name": name, "transcript_path": tr}, env, g)
             if got != want:
                 fails.append(f"ceiling {name} {os.path.basename(tr)}: blocked={got}, expected {want}")
-    # cap: 10 allowed calls a day, the 11th blocked (a temporary ledger)
+    # cap: per_day allowed calls a day, the next one blocked (a temporary ledger)
     with tempfile.TemporaryDirectory() as d:
         g2 = json.loads(json.dumps(g)); g2["capped"]["Elementix"]["ledger"] = os.path.join(d, "led.csv")
-        res = [decide({"tool_name": "mcp__Elementrix__submit_contact_enrichment", "tool_input": {"x": i}}, attended, g2)[0] for i in range(11)]
-        if res != [False] * 10 + [True]:
+        n_ = int(g2["capped"]["Elementix"]["per_day"])
+        res = [decide({"tool_name": "mcp__Elementrix__submit_contact_enrichment", "tool_input": {"x": i}}, attended, g2)[0] for i in range(n_ + 1)]
+        if res != [False] * n_ + [True]:
             fails.append(f"cap: got {res}")
     print(f"tool_guard self-test: {len(cases) + 7 - len(fails)} of {len(cases) + 7} passed")
     for f in fails:

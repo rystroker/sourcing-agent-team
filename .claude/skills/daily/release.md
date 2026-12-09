@@ -21,7 +21,7 @@ moving leads to the allocation page, and then the call sheets updating").
 - Each released lead with no result in `runs/*/lead-loan-checks*.csv` and an address or "lat, long": the Elementix
   loan check (four checks; open construction loans covering 75%+ of the lots → LOAN IN PLACE). Append to
   `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`). No address → skipped (NO ADDRESS).
-- A released lead with no phone or email on Keenan's tab or in HubSpot: Elementix contact lookup, within the 10-a-day
+- A released lead with no phone or email on Keenan's tab or in HubSpot, and on `scripts/unlock_queue.py`'s list (loan CLEAR or NO ADDRESS): Elementix contact lookup, within the 25-a-day
   cap enforced by `scripts/tool_guard.py`; write `runs/<today>/lead-contacts-elementix.csv`.
 
 ## 2b. Contacts: check before you unlock

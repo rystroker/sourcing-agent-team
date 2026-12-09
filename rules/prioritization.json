@@ -619,7 +619,8 @@
    "hard_stop_reasons": []
   },
   "placement": {
-   "contact_lookups_per_day": 10
+   "contact_lookups_per_day": 25,
+   "unlock_loan_results": ["CLEAR", "NO ADDRESS"]
   }
  },
  "filters": {
