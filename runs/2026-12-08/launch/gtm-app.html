@@ -914,7 +914,10 @@ function street(r,addr,town){if(addr)return addr;const a=String(r.addr_street||r
 /* Ryan, 2026-12-06: "If there is no exact address, there don't link to anything, Instead clarify there Is no current address".
    An exact address or the county's map point links; a search never does. */
 function mapBlock(r,county,st,o){const svg=map(county,st,r.ll);const L=mapLinks(r);
- if(!L||L.kind==="search")return `<div class="k-mapw">${svg}<span class="k-noaddr">No address on record yet</span></div>`;
+ /* Ryan, 2026-12-09: "the 'no address on file' should only be for when we would expect that": before the plat is recorded
+    (plan in review or approved, plat in review: stage_rank 1-3) no street address exists yet, so the map says nothing */
+ const expect=!(+r.stage_rank>=1&&+r.stage_rank<=3);
+ if(!L||L.kind==="search")return `<div class="k-mapw">${svg}${expect?`<span class="k-noaddr">No address on record yet</span>`:""}</div>`;
  const tap=k=>` data-maptap="${k}" data-b="${e(r.sheet_builder||r.builder)}" data-rep="${e(o.rep||"")}" target="_blank" rel="noopener"`;
  return `<div class="k-mapw">${svg?`<a class="k-mapa" href="${e(L.sat)}"${tap("open")} aria-label="Open the project on Google Maps">${svg}</a>`:""}
 <a href="${e(L.sat)}"${tap("open")}>Open map ↗</a>${L.sv?`<a href="${e(L.sv)}"${tap("streetview")}>Street View ↗</a>`:""}</div>`}
@@ -959,8 +962,8 @@ const S=H.sources,inTab=ORDER.filter(k=>(S[k].affects||[]).includes(tab));
 const st=k=>live(k,S[k]);const bad=inTab.filter(k=>st(k)!=="ok");const worst=inTab.reduce((a,k)=>RANK[st(k)]>RANK[a]?st(k):a,"ok");
 chip.dataset.s=worst;chip.querySelector(".dhi").textContent=ICON[worst];
 chip.querySelector(".dht").textContent=worst==="ok"?"Data OK":worst==="fail"?"Refresh failed":`${bad.length} need${bad.length===1?"s":""} attention`;
-chip.title=inTab.map(k=>`${S[k].label}: ${S[k].headline}`).join("\n");
-const row=k=>{const v=S[k],s=st(k),here=inTab.includes(k);return `<div class="dhr${here?"":" dim"}" data-s="${s}"><div class="dhh"><span class="dhi" aria-hidden="true">${ICON[s]}</span><b>${e(v.label)}</b><span class="dhs">${e(v.headline)}${k==="hubspot"&&v.at?" · "+age(v.at):""}</span></div>
+chip.title=inTab.map(k=>`${S[k].label}: ${k==="hubspot"&&S[k].at&&st(k)!==S[k].status?"last pulled "+age(S[k].at):S[k].headline}`).join("\n");   /* the headline is written at build time; the age is live (Ryan, 2026-12-09) */
+const row=k=>{const v=S[k],s=st(k),here=inTab.includes(k);return `<div class="dhr${here?"":" dim"}" data-s="${s}"><div class="dhh"><span class="dhi" aria-hidden="true">${ICON[s]}</span><b>${e(v.label)}</b><span class="dhs">${e(k==="hubspot"&&v.at&&s!==v.status?"Last pulled":v.headline)}${k==="hubspot"&&v.at?" · "+age(v.at):""}</span></div>
 <div class="dhm">Affects ${e(v.affects_text)}${here?"":" (not this tab)"} · ${v.kind==="refresh"?"updated by the morning run":"data from Keenan"} · owner: ${e(v.owner)}</div>
 <ul>${(v.detail||[]).map(d=>`<li>${e(d)}</li>`).join("")}</ul>${v.fix?`<p class="dhfix"><b>Fix:</b> ${e(v.fix)}</p>`:""}</div>`};
 const strip=`<div class="dhstrip"><div class="dhsh">Last ${H.history.length} day${H.history.length===1?"":"s"}</div><table><tbody>${ORDER.map(k=>`<tr><td>${e(S[k].label)}</td>${H.history.map(h=>`<td><span class="dot" data-s="${h.status[k]||"none"}" title="${e(h.date)}: ${e(h.status[k]||"not on record")}"></span></td>`).join("")}</tr>`).join("")}<tr><td></td>${H.history.map(h=>`<td class="dd">${e(h.date.slice(5).replace("-","/"))}</td>`).join("")}</tr></tbody></table></div>`;
@@ -1385,7 +1388,11 @@ db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).f
    actioned, red if missed / late, yellow if there was only an email and no call logged on the first effort" */
 function loopDots(r){const L=r.loop||{},d=L.dots||[];if(!d.length)return lastAct(r);
 return `<span class="ld" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="ld-${e(x[0])}" data-tip="${e(Kit.dates(x[1]))}"></i>`).join("")}</span>`}
-document.addEventListener("mouseover",ev=>{const i=ev.target.closest&&ev.target.closest(".ld i");let t=document.getElementById("ldtip");if(!i){if(t)t.hidden=true;return}
+document.addEventListener("mouseover",ev=>{const i=ev.target.closest&&ev.target.closest(".ld i");let t=document.getElementById("ldtip");
+/* one tooltip at a time (Ryan, 2026-12-09: "it's showing two flags"): the row's own title steps aside while a circle's tip shows */
+document.querySelectorAll(".cs-row[data-rt]").forEach(x=>{if(!i||!x.contains(i)){x.title=x.dataset.rt;delete x.dataset.rt}});
+if(!i){if(t)t.hidden=true;return}
+{const row=i.closest(".cs-row");if(row&&row.title){row.dataset.rt=row.title;row.removeAttribute("title")}}
 if(!t){t=document.createElement("div");t.id="ldtip";t.setAttribute("role","tooltip");(document.querySelector(".ws")||document.body).appendChild(t)}
 t.textContent=i.dataset.tip||"";t.hidden=false;const b=i.getBoundingClientRect(),w=t.offsetWidth/2;t.style.left=Math.max(8+w,Math.min(innerWidth-8-w,b.left+b.width/2))+"px";t.style.top=(b.bottom+6)+"px"});
 function lastAct(r){const a=att(r);let k=a?a.kind:"",t=a?a.t:0;
