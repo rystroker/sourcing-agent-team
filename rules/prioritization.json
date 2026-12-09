@@ -620,7 +620,7 @@
   },
   "placement": {
    "contact_lookups_per_day": 25,
-   "unlock_loan_results": ["CLEAR", "NO ADDRESS"]
+   "unlock_loan_results": ["CLEAR", "NO ADDRESS", "NO DATA"]
   }
  },
  "filters": {

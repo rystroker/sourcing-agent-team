@@ -56,8 +56,10 @@ def queue(rows, facts, have, allowed):
             continue
         out.append({"id": r["id"], "builder": r.get("builder", ""), "project": r.get("project", ""), "metro": r.get("metro", ""),
                     "window": r.get("window", ""), "loan": loan, "suggest": r.get("suggest", ""),
-                    "why": "no contact on record; loan " + loan + (" (no address: plan stage, waiting on Keenan's APN)" if loan == "NO ADDRESS" else "")})
-    out.sort(key=lambda x: (x["loan"] != "CLEAR", x["window"], x["builder"]))
+                    "why": "no contact on record; loan " + loan + {"NO ADDRESS": " (no address: plan stage, waiting on Keenan's APN)",
+                                                                   "NO DATA": " (Wake County: no mortgage records; last in line)"}.get(loan, "")})
+    # the list's order is the priority (Ryan, 2026-12-09: "we would deprioritize no data"): CLEAR, NO ADDRESS, then NO DATA
+    out.sort(key=lambda x: (allowed.index(x["loan"]), x["window"], x["builder"]))
     for i, x in enumerate(out, 1):
         x["order"] = i
     return out
@@ -71,9 +73,10 @@ def self_test():
             {"id": "e", "suggest": "Verify", "loan": "CLEAR", "phone": True, "email": False},
             {"id": "f", "suggest": "Verify", "loan": "Not run", "phone": False, "email": False},
             {"id": "g", "suggest": "Verify", "loan": "Not run", "phone": False, "email": False}]
-    q = queue(rows, {"g": {"loan_result": "CLEAR"}}, set(), ["CLEAR", "NO ADDRESS"])
+    rows.append({"id": "h", "suggest": "Verify", "loan": "NO DATA", "phone": False, "email": False})
+    q = queue(rows, {"g": {"loan_result": "CLEAR"}}, set(), ["CLEAR", "NO ADDRESS", "NO DATA"])
     got = [x["id"] for x in q]
-    assert got == ["a", "g", "b"], got
+    assert got == ["a", "g", "b", "h"], got
     print("unlock_queue self-test: 1 passed (only loan-cleared or no-address leads without a contact)")
     return 0
 
