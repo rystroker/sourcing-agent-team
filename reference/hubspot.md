@@ -120,7 +120,16 @@ plain `MEETING`; `hs_meeting_outcome` is blank on every meeting seen).
 Call dispositions (`hs_call_disposition` ids): Connected `f240bbac-87c9-4f6e-bf70-924b57d47db7`,
 Verified Contact `734d1a5e-3aee-47cf-97fc-d5abbaafb056`, Left voicemail
 `b2cf5968-551e-4856-9783-52b3da59a7d0`, No answer `73a0d17f-1163-4015-bdd5-ec830791da20`,
-Texted `96643d3f-e3ca-4ffb-803f-adbbfe5731fb`.
+Texted `96643d3f-e3ca-4ffb-803f-adbbfe5731fb`, Voice message confirmed `04cf9847-df73-4de3-9ba0-5162918c2ed2`,
+Wrong number `17b47fee-58de-441e-a44c-c6300d46f273`, Left live message `a4c4c377-d246-4b32-a13b-75a56a4cd0ff`.
+The one map in code is `scripts/pull_history.py` DISP; a new id fails the Rough activity pull's schema until added to both.
+
+**Scripted pulls (systems plan step 4, 2026-12-09).** Pulled files are built by script and validated against
+`schemas/pulls/<file>.json` (`scripts/pulls.py`): `lead-hubspot.json` (`scripts/pull_lead_hubspot.py`) and
+`rough-activity-hubspot.csv` (`scripts/pull_rough_activity.py`). Query shapes that work: a plain COMPANY select returns
+one JSON record per company with internal values and leaves out empty properties; a grouped query returns a Dataset TSV
+with values as 'Label (internal)' and the groups as a cross product (rows with count 0), so ids x values must stay under
+500; `COMPANY.name IN (...)` matches case-insensitively and can be OR-ed with `COMPANY.hs_object_id IN (...)`.
 
 Engaged date: use `hs_v2_date_entered_salesqualifiedlead` (system, complete). The custom
 `engaged_date`, `sourcing_pipeline_outreach_attempted_date` and `first_contacted_date` are

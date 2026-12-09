@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-09",
+ "since": "2026-12-01",
+ "rough_state": "runs/2026-12-09/rough-state.json",
+ "builders": {
+  "Impression Homes": [
+   "17254236760"
+  ],
+  "Level Up Contracting": [],
+  "Partners in Building": [
+   "35134229784"
+  ],
+  "Riverway Homes": [
+   "36311530405"
+  ],
+  "Hopper Communities": [
+   "20360293642"
+  ],
+  "Concept 8 Llc": [
+   "39089794103",
+   "29863267955"
+  ],
+  "TRIPLE A HOMES INC": [
+   "25182864790"
+  ],
+  "Sangster Investments": [
+   "39089855536"
+  ],
+  "Niblock Homes": [
+   "55605177865"
+  ],
+  "JR Homes": [
+   "31650454351"
+  ],
+  "TruForge Homes": [],
+  "NEW HOME INC LLC": [
+   "19238114686"
+  ],
+  "PRECISION CUSTOM HOMES & RENOVATIONS": [
+   "31197305698"
+  ],
+  "DESIGNER CONSTRUCTION": [
+   "61846618006"
+  ],
+  "Better Path Homes": [
+   "39089794081"
+  ],
+  "City Choice Homes": [
+   "36267256757"
+  ],
+  "Olympia & Wright Homes": [
+   "20564796596"
+  ],
+  "Stoneworks": [
+   "21468796524"
+  ],
+  "Ben Stout Construction": [
+   "29284564405"
+  ],
+  "Ascot Homes": [
+   "33759721627"
+  ],
+  "WEAVER HOMES": [
+   "57101861239",
+   "56012774916"
+  ],
+  "Kinger Homes": [
+   "20360324871"
+  ],
+  "DURHAM BUILDING CO LLC": [
+   "61846616928"
+  ],
+  "BUILD RALEIGH, LLC": [
+   "61846616676"
+  ],
+  "Massengill Design-Build": [
+   "30631757861"
+  ],
+  "Caruso Homes": [
+   "21136298077"
+  ],
+  "Baker Residential": [
+   "60502219407"
+  ],
+  "RiverWILD": [
+   "31952098156"
+  ],
+  "Newmark Homes": [
+   "31380946806"
+  ],
+  "America Intownhomes": [
+   "59044887659"
+  ],
+  "Raleigh Custom Homes": [
+   "17254262139"
+  ],
+  "SSC": [],
+  "South Creek Construction": [
+   "56020387354"
+  ],
+  "TL Hardin Group": [],
+  "Rock Service Station, LLC": [],
+  "DIO Custom Homes": [],
+  "Northway Homes": [
+   "29285186464"
+  ],
+  "PresPro Homes & Neighborhoods": [
+   "21134433689"
+  ]
+ },
+ "queries": {
+  "calls": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE (COMPANY.hs_object_id IN ('17254236760','17254262139','19238114686','20360293642','20360324871','20564796596','21134433689','21136298077','21468796524','25182864790','29284564405','29285186464','29863267955','30631757861','31197305698','31380946806','31650454351','31952098156','33759721627','35134229784','36267256757','36311530405','39089794081','39089794103','39089855536','55605177865','56012774916','56020387354','57101861239','59044887659','60502219407','61846616676','61846616928','61846618006') OR COMPANY.name IN ('America Intownhomes','Ascot Homes','BUILD RALEIGH, LLC','Baker Residential','Ben Stout Construction','Better Path Homes','Caruso Homes','City Choice Homes','Concept 8 Llc','DESIGNER CONSTRUCTION','DIO Custom Homes','DURHAM BUILDING CO LLC','Hopper Communities','Impression Homes','JR Homes','Kinger Homes','Level Up Contracting','Massengill Design-Build','NEW HOME INC LLC','Newmark Homes','Niblock Homes','Northway Homes','Olympia & Wright Homes','PRECISION CUSTOM HOMES & RENOVATIONS','Partners in Building','PresPro Homes & Neighborhoods','Raleigh Custom Homes','RiverWILD','Riverway Homes','Rock Service Station, LLC','SSC','Sangster Investments','South Creek Construction','Stoneworks','TL Hardin Group','TRIPLE A HOMES INC','TruForge Homes','WEAVER HOMES')) AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500",
+  "emails": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hubspot_owner_id, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE (COMPANY.hs_object_id IN ('17254236760','17254262139','19238114686','20360293642','20360324871','20564796596','21134433689','21136298077','21468796524','25182864790','29284564405','29285186464','29863267955','30631757861','31197305698','31380946806','31650454351','31952098156','33759721627','35134229784','36267256757','36311530405','39089794081','39089794103','39089855536','55605177865','56012774916','56020387354','57101861239','59044887659','60502219407','61846616676','61846616928','61846618006') OR COMPANY.name IN ('America Intownhomes','Ascot Homes','BUILD RALEIGH, LLC','Baker Residential','Ben Stout Construction','Better Path Homes','Caruso Homes','City Choice Homes','Concept 8 Llc','DESIGNER CONSTRUCTION','DIO Custom Homes','DURHAM BUILDING CO LLC','Hopper Communities','Impression Homes','JR Homes','Kinger Homes','Level Up Contracting','Massengill Design-Build','NEW HOME INC LLC','Newmark Homes','Niblock Homes','Northway Homes','Olympia & Wright Homes','PRECISION CUSTOM HOMES & RENOVATIONS','Partners in Building','PresPro Homes & Neighborhoods','Raleigh Custom Homes','RiverWILD','Riverway Homes','Rock Service Station, LLC','SSC','Sangster Investments','South Creek Construction','Stoneworks','TL Hardin Group','TRIPLE A HOMES INC','TruForge Homes','WEAVER HOMES')) AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500"
+ }
+}

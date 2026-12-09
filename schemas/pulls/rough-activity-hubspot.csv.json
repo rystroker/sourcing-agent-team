@@ -1,0 +1,27 @@
+{
+ "file": "runs/<date>/rough-activity-hubspot.csv",
+ "raw": "runs/<date>/raw/rough-activity/",
+ "format": "csv",
+ "producer": "scripts/pull_rough_activity.py --build",
+ "readers": ["scripts/rough_log.py (Hist.add_csv)", "scripts/funnel.py (touches)", "scripts/make_gtm_app.py", "scripts/check_run.py funnel parity"],
+ "about": "Every logged CALL and EMAIL, inbound and outbound, since the Rough began (2026-12-01) on the HubSpot companies of builders dealt to any Rough (in a slot, exited or removed). One row per (activity id, company). Call outcomes are hs_call_disposition ids mapped to names (reference/hubspot.md); blank = no disposition logged.",
+ "columns": ["builder", "company_id", "date", "kind", "direction", "who", "what", "outcome", "id"],
+ "row": {
+  "type": "object",
+  "required": ["builder", "company_id", "date", "kind", "direction", "who", "what", "outcome", "id"],
+  "additionalProperties": false,
+  "properties": {
+   "builder": {"type": "string", "pattern": "\\S"},
+   "company_id": {"type": "string", "pattern": "^\\d+$"},
+   "date": {"type": "string", "pattern": "^20\\d{2}-\\d{2}-\\d{2}$"},
+   "kind": {"type": "string", "enum": ["call", "email"]},
+   "direction": {"type": "string", "enum": ["in", "out"]},
+   "who": {"type": "string"},
+   "what": {"type": "string"},
+   "outcome": {"type": "string", "enum": ["", "Connected", "Verified Contact", "Left voicemail", "No answer", "Texted", "Voice message confirmed", "Wrong number", "Left live message"]},
+   "id": {"type": "string", "pattern": "^\\d+$"}
+  }
+ },
+ "example": [{"builder": "JR Homes", "company_id": "31650454351", "date": "2026-12-02", "kind": "call", "direction": "out", "who": "Ben Conte", "what": "", "outcome": "Connected", "id": "122450614022"}],
+ "planted": [[[0, "outcome"], "f240bbac-87c9-4f6e-bf70-924b57d47db7"], [[0, "date"], "12/02/2026"], [[0, "kind"], "meeting"], [[0, "company_id"], ""]]
+}
