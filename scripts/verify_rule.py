@@ -19,13 +19,19 @@ NOT_A_BUILDER = re.compile("|".join(_P["intake"]["triage"]["not_a_builder_patter
 HARD_STOP_REASONS = [w.lower() for w in RULES.get("hard_stop_reasons", [])]
 
 
+NOT_A_HOME_PROJECT = re.compile("|".join(_P["intake"]["triage"]["not_a_home_project_patterns"]), re.I)
+
+
 def hard_stop(row):
     """The triage's own hold reasons the rule can never override (Ryan, 2026-12-09: "why didn't they get filtered out
-    before?"): a not-a-builder name pattern, or Keenan's grade reason saying it is not a home-building project."""
+    before?"): a not-a-builder name pattern, or a project name that is not home-building (pool, sewer, apartments, one
+    lot). Ryan, 2026-12-09 ("A. Disregard Keenan's grades"): Keenan's grade reason is no longer read."""
     if not row:
         return ""
     if NOT_A_BUILDER.search(f'{row.get("builder", "")} {row.get("target_fit", "")}'):
         return "name matches a not-a-builder pattern"
+    if NOT_A_HOME_PROJECT.search(str(row.get("project", ""))):
+        return "not a home-building project (project name)"
     why = str(row.get("grade_reason", "")).lower()
     return next((w for w in HARD_STOP_REASONS if w in why), "")
 yes = lambda v: str(v or "").strip().lower() in ("yes", "true", "1", "y")
@@ -136,7 +142,9 @@ def self_test():
     fresh = {"order": 1, "date": "2026-11-01", "lots": "20", "phone": "x"}
     assert decide(fresh, f, dt.date(2026, 12, 9))[0] == "Approve"
     assert decide({**base, "builder": "Habitat for Humanity of Wake County"}, f)[:2] == ("Reconsider", ["NOT_A_BUILDER"])
-    assert decide({**base, "builder": "D.R. Horton", "grade_reason": "builder not identified; not a home-building project (amenity)"}, f)[0] == "Reconsider"
+    assert decide({**base, "builder": "D.R. Horton", "project": "Arietta Pool Project"}, f)[0] == "Reconsider"
+    assert hard_stop({"builder": "D.R. Horton", "project": "Arietta", "grade_reason": "not a home-building project (amenity)"}) == "", \
+        "Keenan's grade reason alone stops nothing (Ryan, 2026-12-09: disregard Keenan's grades)"
     print("verify_rule self-test: 15 passed")
 
 
