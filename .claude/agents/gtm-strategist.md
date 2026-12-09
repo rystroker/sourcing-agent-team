@@ -128,7 +128,7 @@ Work in this order. Write everything to `runs/<today>/` as `CLAUDE.md` describes
    `runs/<today>/refute-findings.jsonl` and run `refute.py`, then `eval_decisions.py --seed`.
 8. **Dry runs** with `strategist_dryrun.py` for every row that changes a ranking rule,
    weight, threshold or cap. No dry run, no row.
-8b. **The Rough**: after the Call List and Scoreboard, run `rough.py`, then the daily HubSpot history pull (`pull_history.py --plan`, the queries, `--build`; Rough step 1a; Ryan, 2026-12-02), then the call-sheet rebuild and the brief re-render
+8b. **The Rough**: after the Call List and Scoreboard, run `rough.py`, then the HubSpot pulls through the pull queue (`pull_queue.py --plan`, a Haiku worker, `--harvest`, `--build`; Rough step 1a; Ryan, 2026-12-02 and 2026-12-09), then the call-sheet rebuild and the brief re-render
    (the `/daily` skill, Rough step 1b; Ryan, 2026-12-02), then, after the Worker checks, republish the rep pages listed in
    `rules/rep-pages.json` (step 1c; Ryan, 2026-12-02), then `rep_dashboard_feed.py`, then `time_split.py`
    (all before the dashboard). `rough-approved.json` is yours to write, only after Ryan approves an allocation; without it
