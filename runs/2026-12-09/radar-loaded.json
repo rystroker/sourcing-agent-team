@@ -9,8 +9,10 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-BDE54832",
+"builder_on_board": "W & W Builders"
 },
 {
 "id": "pi:10018407",
@@ -55,8 +57,10 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-BF8C6419",
+"builder_on_board": "Famori family"
 },
 {
 "id": "pi:10025281",
@@ -75,8 +79,10 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-D2C734EC",
+"builder_on_board": "MX4 Real Estate & Investments Group / MX4 Construction"
 },
 {
 "id": "pi:10025658",
@@ -135,16 +141,6 @@
 "why": "approved and loan check NO ADDRESS",
 "site_code": "NL-B71F8C17",
 "builder_on_board": "Four Corners of Charlotte"
-},
-{
-"id": "pi:1652147",
-"builder": "D.R. Horton",
-"project": "Arietta Pool Project",
-"loan": "UNCLEAR",
-"lender": "",
-"checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check UNCLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
 },
 {
 "id": "pi:1674727",
@@ -419,16 +415,6 @@
 "why": "approved and loan check CLEAR",
 "site_code": "NL-684165C2",
 "builder_on_board": "CLEAR CONSTRUCTION GROUP"
-},
-{
-"id": "pi_raleigh:484411",
-"builder": "Habitat for Humanity of Wake County",
-"project": "DSLC - COTTAGES AT TRAILWOOD",
-"loan": "CLEAR",
-"lender": "",
-"checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
 },
 {
 "id": "pi_raleigh:504993",

@@ -1844,7 +1844,18 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Became: NO_CONTACT is a flag, not a Clear path fix (`verify_rule.py`). Order: loan check → Elementix contact lookup → Allocation or Needs contact. `load_approved.py` now also reads loan results from the Verify facts store, so a lead with a check on file is never re-queued. Result: Tiara and CMC to Allocation; W & W, Famori/Videlle, Giddens to Needs contact.
 - Ryan, same thread: "these canot be rules, they must be hooks" — open; how to enforce the order in code is pending.
 
+## 2026-12-09 — Hard stops before any contact unlock; Needs contact → HubSpot plan
+- Ryan: "agreed but why didn't they get filtered out before?" (D.R. Horton Arietta Pool, Habitat for Humanity) and approved the plan (screen → Elementix contact → Allocation Pool → release → HubSpot create).
+- Became: `verify_rule.hard_stop()`: a not-a-builder name pattern or Keenan's "not a home-building project" → Reconsider NOT_A_BUILDER; the rule can't override it (`intake.verify.hard_stop_reasons`).
+- Finding: Keenan unlocked several principals on 2026-12-04, and their contacts were never saved. Check `get_contact_status` (free) before any unlock.
+- W & W, Videlle, MX4 → Allocation Pool. Giddens, JS Development, Mangum, R & A queued in `runs/2026-12-09/needs-contact-queue.csv`.
+
+## 2026-12-09 — HubSpot creates: data-consistency rebuild
+- Ryan: "Does this suggestion need to be improved from the lens of a systems engineer focused on data consistency?" → approved revised plan.
+- Became: `release_creates.py` v2. One ledger `data/hubspot-writes.csv` (intent → created/linked → verified/failed); key = registry builder id, written as "AO key: <key>" in the company description; live duplicate search before create; company + contacts in one call; read-back; inputs from call-list/picks/contacts CSVs (not app.html); only deliverable emails go in the email field, others in a note; contacts with no deliverable email held for Ryan. Run book: `release.md` §2b–2c.
+- First read-back: Level Up verified; SSC failed (0 contacts attached).
 ## 2026-12-09: Mike's red Loop dots: the CEO reply is Ryan's step only
 - Quote: "check Mike's status meters - show me why he's got all red dots".
 - Found: real reds (no calls logged by Mike on Ascot, RiverWILD, Caruso; Ascot nothing since Dec 1; no CEO reply from Ryan logged on any) plus a bug: rough.py handed the rep's emails out in order, so Mike's Dec 8 emails filled Day 3 "CEO reply" and left Day 6 "Email 2" missed.
 - Became: the CEO reply step takes only emails Ryan sent (rough-activity "who" = Ryan Stroker); rep emails fill Email 1, 2, 3. RiverWILD and Caruso now show Email 2 done Dec 8 (green); the Day 3 red reads "no CEO reply from Ryan logged". rough.py --test covers it. Note: rerunning rough.py mid-day replays from yesterday and drops same-day removals (Raleigh Custom had to be removed again).
+- 2026-12-09, Ryan: "Merge". The Loop CEO-step fix (commit 11070f9) merged to main with the other session's create-on-release v2 and Verify hard stops; launch files taken from main's newest build.

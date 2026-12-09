@@ -1,0 +1,5 @@
+order,id,builder,next_step,elementix_person,note
+1,pi:11529258,Giddens Homes,find principal: entity GIDDENS HOMES c9c308d9 lists no people; try GIDDENS DEVELOPMENT INC 7dd2f27c,,
+2,pi_raleigh:477677,JS Development / Envision Homes,unlock (1 credit),510cf7a0-430f-586f-9c21-e2de904d0bb2,"Joshua Swindell, Managing Member (NC SOS)"
+3,pi_raleigh:987975,Mangum Design-Build,find entity: no Elementix entity by name; search the 800 Stradella Rd parcel owner,,
+4,pi:10025281,R & A Custom Builders LLC,find current principal: Roberto & Rosalia Martinez are former; the unlocked Roberto Martinez record is a different person (not used),,

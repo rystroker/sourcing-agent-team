@@ -1,17 +1,17 @@
 id,builder,rule,panel,agree,codes,fixes,flags
+pi:10009651,W & W Builders (Craig Weinstock),Approve,,,OK,,NO_CONTACT
+pi:10023688,Famori family (Videlle Builders),Approve,,,OK,,NO_CONTACT
+pi:11529258,Giddens Homes,Approve,,,OK,,NO_CONTACT
 pi:1676325,Evans Coghill Homes,Approve,,,OK,,
 pi_raleigh:10699066,Tiara Homes,Approve,,,OK,,
 pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),Approve,,,OK,,owned by Ben Conte
 pi:10018407,CMC Enterprises Inc,Approve,,,OK,,owned by Ben Conte
-pi:10009651,W & W Builders (Craig Weinstock),Approve,,,OK,,NO_CONTACT
 pi:10024355,Marbella Homes LLC,Clear path,,,LOAN_UNCLEAR,"Read the loan record: on this project's lots, and what kind (Claude)",
-pi:10023688,Famori family (Videlle Builders),Approve,,,OK,,NO_CONTACT
 pi:10025656,Jose Huerta Medina,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:11529161,PHAU - LARIAT 108 LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:10025647,AZ Homes LLC (Mohammad Albitar),Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:10314658,Risewell Homes,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude),owned by Ben Conte
 pi:10314669,Gracepoint Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:11529258,Giddens Homes,Approve,,,OK,,NO_CONTACT
 pi:10313227,CHAMBERS TELGE LLC,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi:10311602,Lamerie / Justin Tipler,Clear path,,,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 pi:7078641,Cotton Oaks Estates LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),
@@ -50,7 +50,7 @@ pi:10025232,Cabletex Communications LLC,Clear path,,,BUILDER_UNCONFIRMED,Name th
 pi:10026205,Mesa Vieyra Enterprise LLC,Clear path,,,BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE,Name the builder on this filing (Keenan); Confirm for-sale homes and a plan or plat stage (Keenan),NO_CONTACT
 pi:6733051,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:10021124,J & S Ventures LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
-pi:6724873,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT;NO_ADDRESS
+pi:6724873,,Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi:10018843,Heaven Dream Homes LLC,Approve,,,OK,,
 x725a84e15b,New Life Developers,Reconsider,,,TOO_LATE,,"plat 16 months old, nothing started"
 xc0a643171e,Brookwood Home Building & Remodeling,Reconsider,,,TOO_LATE,,"plat 16 months old, nothing started"
@@ -73,33 +73,33 @@ pi_raleigh:987975,Mangum Design-Build,Approve,,,OK,,NO_CONTACT
 pi_raleigh:506210,CSC Group LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:1649970,,Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR,"Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",NO_CONTACT
 pi:10314634,Royal Texan Homes LLC,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:1666569,A. Sydes Construction,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude),NO_CONTACT;NO_ADDRESS;owned by Michael Lipman
+pi:1666569,A. Sydes Construction,Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi_raleigh:19550038,America's Home Place,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi:10311572,Kendall Homes,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude),NO_CONTACT;owned by Michael Lipman
 pi_raleigh:507935,TRIPP LOYD BUILDERS LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
-pi:1652147,D.R. Horton,Approve,,,OK,,NO_CONTACT;NO_ADDRESS
+pi:1652147,D.R. Horton,Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi_raleigh:24071085,BP Acquisition Co LLC (Devin Solow),Clear path,,,LOAN_UNCLEAR,"Read the loan record: on this project's lots, and what kind (Claude)",
 pi:11499988,3G Construction Group; ARISTIDES GARCIA HOMES; Ashlyn Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
 pi:11500804,COOLEY CONSTRUCTION LLC,Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN,"Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",NO_CONTACT
-pi:1651984,Barringer Homes,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude),NO_CONTACT
+pi:1651984,Barringer Homes,Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi:1649912,FOX CREEK ESTATES LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:1651124,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT;NO_ADDRESS
 pi_raleigh:484319,AC Homes I LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
-pi:1651123,DreamKey Partners (nonprofit),Clear path,,,PRODUCT_OR_STAGE,Confirm for-sale homes and a plan or plat stage (Keenan),NO_CONTACT;NO_ADDRESS
+pi:1651123,DreamKey Partners (nonprofit),Reconsider,,,NOT_A_BUILDER,,name matches a not-a-builder pattern
 x030027452b,Deep Roots Group LLC,Reconsider,,,TOO_LATE,,"plan approved 2025-08-04, over 12 months ago; plat not on record"
 x5398d74a5a,DIO Custom Homes (RF Property Holdings LLC),Reconsider,,,TOO_LATE,,"plan approved 2025-03-20, over 12 months ago; plat not on record"
 xcd92766a83,PINNACLE HOMES USA LLC (owner is the builder),Reconsider,,,TOO_LATE,,"plan approved 2023-11-03, over 12 months ago; plat not on record"
-pi:12744454,Innovent Capital LLC (Vibhu Sharma),Clear path,,,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",NO_CONTACT
+pi:12744454,Innovent Capital LLC (Vibhu Sharma),Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi:10025281,R & A Custom Builders LLC,Approve,,,OK,,NO_CONTACT;NO_ADDRESS
 pi:10023593,AFMC Holding Inc,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:10019507,Grand Estates Mutual LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:10026348,Brittmoore Founders District LLC (plat owner),Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR,"Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",NO_CONTACT
 pi:10083225,CV Group LLC,Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN,"Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",NO_CONTACT
 pi:1449927,David Patterson Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
-pi:1449272,EA Homes (Edward Andrews Homes),Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT;NO_ADDRESS
+pi:1449272,EA Homes (Edward Andrews Homes),Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi_raleigh:24294427,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT;NO_ADDRESS
 pi:4923482,Four South Group,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:1449652,Southwyck Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT;owned by Michael Lipman
+pi:1449652,Southwyck Homes,Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi_raleigh:502412,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:1651447,,Clear path,,,BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE,Name the builder on this filing (Keenan); Confirm for-sale homes and a plan or plat stage (Keenan),NO_CONTACT;NO_ADDRESS
 pi:1651446,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
@@ -111,7 +111,7 @@ pi:4934505,Homegrown Outdoor Services LLC,Clear path,,,BUILDER_UNCONFIRMED;LOTS_
 pi_raleigh:484005,North Hills Investment Partners LLC / Pinellas Corporation,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT;NO_ADDRESS
 pi:1650743,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi_raleigh:15734853,East Facing Construction Inc,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:1650734,Legacy Prime Services LLC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
+pi:1650734,Legacy Prime Services LLC,Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi:1454240,SR Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT;owned by Michael Lipman
 pi:1980333,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi:1451197,Peachtree Residential,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT;owned by Ben Conte
@@ -125,15 +125,15 @@ pi:1650689,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Ke
 pi:1453889,David Patterson Homes; Rivermont Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
 pi:1650092,Four Corners of Charlotte,Clear path,,,BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE,Name the builder on this filing (Keenan); Confirm for-sale homes and a plan or plat stage (Keenan),NO_CONTACT;NO_ADDRESS
 pi_raleigh:484146,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
-pi:4929544,Turn Key Home Builders Inc,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
-pi:4934351,HD Builders LLC,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
+pi:4929544,Turn Key Home Builders Inc,Reconsider,,,NOT_A_BUILDER,,not a home-building project
+pi:4934351,HD Builders LLC,Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi:1450098,WD Thomas Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT;NO_ADDRESS
 pi_raleigh:508156,Darryl Evans Development,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
-pi_raleigh:484411,Habitat for Humanity of Wake County,Approve,,,OK,,NO_CONTACT
+pi_raleigh:484411,Habitat for Humanity of Wake County,Reconsider,,,NOT_A_BUILDER,,name matches a not-a-builder pattern
 pi:1651422,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT;NO_ADDRESS
 pi:1651015,Ujenzi Partners,Clear path,,,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 pi:1651418,,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
-pi:4928541,Constructing Up LLC / Gaston Builders Inc,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
+pi:4928541,Constructing Up LLC / Gaston Builders Inc,Reconsider,,,NOT_A_BUILDER,,not a home-building project
 pi:10025501,MX4 Real Estate & Investments Group / MX4 Construction,Approve,,,OK,,NO_CONTACT
 pi_raleigh:505808,UPRIGHT BUILDERS,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT
 pi_raleigh:505582,SATTERWHITE CONSTRUCTION INC,Clear path,,,BUILDER_UNCONFIRMED,Name the builder on this filing (Keenan),NO_CONTACT

@@ -3,19 +3,27 @@
 which works for our system" and "yes, 'realeased builders' are those who have a target project that has a loan check,
 has been allocated AND If platted, has a address that Is also checked".
 
-A builder is created in HubSpot (company + its contacts, owner = the rep) only when all of these hold:
-  1. not in HubSpot: the daily lookup found no company (data/registry/hubspot-lookup.csv verdict "none")
-  2. released: Ryan picked Ben or Mike and released it (shared app db "picks", released_at set; runs/<d>/launch/picks.json)
-  3. a target project: the card names a project at a plan or plat stage
-  4. a loan check: the project's loan check has run (any result; "not screened" fails)
-  5. if platted: its address passed the address check (runs/<d>/address-checks.csv verdict "pass"; Riverway, 2026-12-09)
+Revised 2026-12-09 for data consistency (Ryan approved the plan: ledger first, idempotency key, live duplicate check,
+one unit, read-back, inputs from data files, contact field policy).
 
-    python3 -I scripts/release_creates.py --plan --date <d>    writes runs/<d>/hubspot-creates.csv (ready / blocked + why)
-    python3 -I scripts/release_creates.py --log --date <d> --builder "<name>" --company-id <id>
-        after an agent made the record (manage_crm_objects create, guarded by scripts/tool_guard.py): records the new id in
-        the lookup (verdict "chosen", source "created on release") and appends runs/<d>/hubspot-writes.csv
+A builder is created in HubSpot (company + its contacts, owner = the rep) only when all of these hold:
+  1. not in HubSpot: no company id on the Call List, and the registry lookup has no match / chosen row for it
+  2. released: Ryan picked Ben or Mike and released it (runs/<d>/launch/picks.json, released_at set)
+  3. a target project at a plan or plat stage (runs/<d>/call-list.csv: type)
+  4. a loan check: the Call List row is loan-screened ("not screened" fails)
+  5. if platted: its address passed the address check (runs/<d>/address-checks.csv verdict "pass")
+  6. not already in the ledger (data/hubspot-writes.csv) as intent / created / verified
+
+The key is the builder's registry id (scripts/registry.py), written on the HubSpot company's description as "AO key: <key>".
+
+    python3 -I scripts/release_creates.py --plan --date D
+        -> runs/D/hubspot-creates.json: per builder the gate, the live duplicate-search terms, and the exact create payload
+    python3 -I scripts/release_creates.py --intent --key K --date D          before the create call (refused if K is open)
+    python3 -I scripts/release_creates.py --record --key K --status created --company-id C --contact-ids a,b --date D
+    python3 -I scripts/release_creates.py --record --key K --status linked  --company-id C --date D   (duplicate found)
+    python3 -I scripts/release_creates.py --record --key K --status verified|failed --note "..." --date D   (read-back)
     python3 -I scripts/release_creates.py --test
-Stdlib only; no connector call."""
+Stdlib only; no connector call. The agent runs the HubSpot calls (runbook: .claude/skills/daily/release.md)."""
 import argparse, csv, datetime, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,21 +31,48 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import registry as REG  # noqa: E402
 import team as TM  # noqa: E402
 
-COLS = ["builder", "rep", "owner_id", "company_name", "project", "stage", "loan_check", "address", "address_check",
-        "contacts", "status", "why"]
+LEDGER = os.path.join(ROOT, "data", "hubspot-writes.csv")
+LEDGER_COLS = ["time_utc", "key", "builder", "status", "company_id", "contact_ids", "owner_id", "note"]
+OPEN = ("intent", "created", "verified", "linked")   # a key in any of these is never created again
 STAGES = re.compile(r"plan|plat", re.I)
 # HubSpot's record-creator settings (found 2026-12-09 on the first creates): a company needs company_sub_type, a contact
-# needs a1_team and an email. A contact with no usable email is not created; it goes to Ryan.
+# needs a1_team and an email.
 COMPANY_DEFAULTS = {"company_sub_type": "Homebuilder"}
 CONTACT_DEFAULTS = {"a1_team": "Sourcing"}
+STATE = {"Houston": "TX", "Austin": "TX", "Charlotte": "NC", "Raleigh": "NC", "Atlanta": "GA"}
+BAD_EMAIL = re.compile(r"\((?!deliverable)[^)]*\)", re.I)   # any tag but "(deliverable)" = not for the email field
 
 
-def app_cards(date):
-    p = os.path.join(ROOT, "runs", date, "launch", "app.html")
-    s = open(p, encoding="utf-8").read()
-    m = re.search(r"const\s+S\s*=\s*(?=\{\"order\")", s)
-    S = json.JSONDecoder().raw_decode(s, m.end())[0]
-    return {(c["builder"], tag): c for tag, v in S["reps"].items() for c in v.get("cards", [])}
+def now():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def rd(p):
+    return list(csv.DictReader(open(p, newline="", encoding="utf-8"))) if os.path.exists(p) else []
+
+
+# ---------------------------------------------------------------- ledger
+def ledger():
+    """{key: newest row}."""
+    out = {}
+    for r in rd(LEDGER):
+        out[r["key"]] = r
+    return out
+
+
+def append(row):
+    new = not os.path.exists(LEDGER)
+    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
+    with open(LEDGER, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=LEDGER_COLS)
+        if new:
+            w.writeheader()
+        w.writerow({c: row.get(c, "") for c in LEDGER_COLS})
+
+
+# ---------------------------------------------------------------- inputs (data files, not the rendered page)
+def key_of(builder):
+    return REG.resolve(builder) or "n:" + REG.norm(builder)
 
 
 def picks(date):
@@ -47,92 +82,201 @@ def picks(date):
     return {(x.get("data") or x).get("builder"): (x.get("data") or x) for x in d}
 
 
-def address_checks(date):
-    p = os.path.join(ROOT, "runs", date, "address-checks.csv")
-    return {r["builder"]: r for r in csv.DictReader(open(p, encoding="utf-8"))} if os.path.exists(p) else {}
+def split(v):
+    return [x.strip() for x in re.split(r";|\s/\s|,\s*(?=\S+@|\+?\d)", v or "") if x.strip()]
 
 
-def gate(card, pick, lookup_none, addr):
+def contact_props(name, title, phones, emails, source):
+    """HubSpot contact properties under the field policy: phone with its type; only an untagged or deliverable email in
+    the email field; every other email and the source go in a note. -> (props, held_reason)."""
+    first, _, last = (name or "").strip().partition(" ")
+    good = [re.sub(r"\s*\(.*?\)", "", e) for e in split(emails) if not BAD_EMAIL.search(e)]
+    other = [e for e in split(emails) if BAD_EMAIL.search(e)]
+    ph = split(phones)
+    props = {"firstname": first, "lastname": last, "jobtitle": (title or "")[:100], **CONTACT_DEFAULTS}
+    if ph:
+        props["phone"] = re.sub(r"\s*\(.*?\)", "", ph[0])
+        if len(ph) > 1:
+            props["mobilephone"] = re.sub(r"\s*\(.*?\)", "", ph[1])
+    if good:
+        props["email"] = good[0]
+    note = f"Source: {source}." + (f" Unverified emails: {'; '.join(other)}." if other else "")
+    held = "" if good else "no deliverable email (HubSpot requires one): contact held for Ryan"
+    return props, note, held
+
+
+def contacts_for(builder, site_code):
+    out = []
+    for r in rd(os.path.join(ROOT, "runs", DATE, "new-leads-contacts.csv")):
+        if r.get("site_code") == site_code or r.get("builder") == builder:
+            src = "Elementix" if "Elementix" in (r.get("builder_basis") or "") else "Keenan's lead tab"
+            for n in "12":
+                if (r.get(f"contact_{n}_name") or "").strip():
+                    props, note, held = contact_props(r[f"contact_{n}_name"], r.get(f"contact_{n}_title"), r.get(f"contact_{n}_phones"),
+                                                      r.get(f"contact_{n}_emails"), f"{src}, {DATE}")
+                    if props.get("phone") or props.get("email"):
+                        out.append({"properties": props, "note": note, "held": held})
+            break
+    return out
+
+
+def company_name(builder, entity=""):
+    """The board name without its bracketed note; a family label ("Famori family (Videlle Builders LLC)") takes the
+    company in the brackets."""
+    m = re.search(r"\(([^)]*)\)", entity or builder)
+    if re.search(r"\bfamily\b", builder, re.I) and m:
+        return m.group(1).strip()
+    return re.sub(r"\s*\(.*?\)", "", builder).split(" / ")[0].strip()   # "A / B": two names for one builder, the first
+
+
+def gate(row, pick, in_hubspot, addr, led):
     """-> (status, why)."""
     why = []
-    if not lookup_none:
-        why.append("already in HubSpot (or not looked up today)")
+    if led and led.get("status") in OPEN:
+        why.append(f"already in the ledger ({led['status']} {led.get('company_id', '')})")
+    if in_hubspot:
+        why.append("already in HubSpot")
     if not (pick and pick.get("released_at") and pick.get("pick") in ("Ben", "Mike")):
         why.append("not released by Ryan")
-    stage = card.get("stage_name") or ""
-    if not (card.get("project") and STAGES.search(stage)):
-        why.append("no target project at a plan or plat stage")
-    lc = str(card.get("loan_check") or "").strip()
-    if not lc or re.search(r"not (screened|run)", lc, re.I):
-        why.append("loan check not run")
-    if re.search(r"^platted$|plat recorded", stage, re.I):
-        if (addr or {}).get("verdict") != "pass":
+    if not row:
+        why.append("not on today's Call List")
+    else:
+        if not (row.get("project") and STAGES.search(row.get("type", ""))):
+            why.append("no target project at a plan or plat stage")
+        if (row.get("loan_screened") or "").strip().lower() in ("", "no entity"):
+            why.append("loan check not run")
+        if re.search(r"plat recorded", row.get("type", ""), re.I) and (addr or {}).get("verdict") != "pass":
             why.append("platted: address not checked yet" if not addr else f"platted: address check {addr.get('verdict')}")
     return ("ready", "") if not why else ("blocked", "; ".join(why))
 
 
 def plan(date):
-    cards = app_cards(date)
-    none = {r["builder"] for r in REG.load_lookup() if r.get("verdict") == "none" and r.get("checked_on") == date}
-    pk, ac = picks(date), address_checks(date)
-    owners = TM.field("owner_id")
-    rows = []
-    for (b, tag), c in sorted(cards.items()):
-        if b not in none:
+    global DATE
+    DATE = date
+    cl, clk = {}, {}
+    for r in rd(os.path.join(ROOT, "runs", date, "call-list.csv")):
+        cl[r["builder"]] = r
+        clk[key_of(r["builder"])] = r   # one identity: a pick under another name still finds its row
+    pk = picks(date)
+    ac = {r["builder"]: r for r in rd(os.path.join(ROOT, "runs", date, "address-checks.csv"))}
+    look = {}
+    for r in REG.load_lookup():
+        look.setdefault(r["builder"], []).append(r)
+    led, owners, reg = ledger(), TM.field("owner_id"), REG._registry()
+    out = []
+    for b, p in sorted(pk.items()):
+        if not b or p.get("pick") not in ("Ben", "Mike") or not p.get("released_at"):
             continue
-        st, why = gate(c, pk.get(b), True, ac.get(b))
-        contacts = [{k: x.get(k, "") for k in ("name", "title", "phone", "email")} for x in c.get("contacts", []) if x.get("name")]
-        rows.append({"builder": b, "rep": tag, "owner_id": owners.get(tag, ""), "company_name": re.sub(r"\s*\(.*?\)", "", b).strip(),
-                     "project": c.get("project", ""), "stage": c.get("stage_name", ""), "loan_check": c.get("loan_check", ""),
-                     "address": c.get("addr", ""), "address_check": (ac.get(b) or {}).get("verdict", "not run"),
-                     "contacts": json.dumps(contacts), "status": st, "why": why})
-    out = os.path.join(ROOT, "runs", date, "hubspot-creates.csv")
-    with open(out, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(rows)
-    for r in rows:
-        print(f"{r['status']:8} {r['rep']:5} {r['builder']} · {r['project']} · {r['stage']} · loan {r['loan_check']}" + (f" · {r['why']}" if r["why"] else ""))
-    print(f"{sum(r['status'] == 'ready' for r in rows)} ready, {sum(r['status'] == 'blocked' for r in rows)} blocked -> {os.path.relpath(out, ROOT)}")
+        k = key_of(b)
+        row = cl.get(b) or clk.get(k)
+        in_hs = bool((row or {}).get("hubspot_company_id")) or any(x.get("verdict") in ("match", "chosen") for x in look.get(b, []))
+        st, why = gate(row, p, in_hs, ac.get(b), led.get(k))
+        if "already" in why and st == "blocked" and "not released" not in why:
+            continue   # in HubSpot or done: nothing to plan
+        rep = p["pick"].lower()
+        aliases = sorted({b, re.sub(r"\s*\(.*?\)", "", b).strip(), *[a for a in (reg.get(k).get("aliases") or "").split("|") if a]})
+        cons = contacts_for(b, (row or {}).get("site_code", ""))
+        name = company_name((row or {}).get("builder") or b, (row or {}).get("builder_entity", ""))
+        out.append({
+            "key": k, "builder": b, "rep": rep, "owner_id": owners.get(rep, ""), "status": st, "why": why,
+            "project": (row or {}).get("project", ""), "type": (row or {}).get("type", ""), "loan_screened": (row or {}).get("loan_screened", ""),
+            # 1) live duplicate check, read-only, just before the create: any hit -> link, no create
+            "search": {"company_description_contains": f"AO key: {k}", "company_names": aliases,
+                       "contact_emails": [c["properties"]["email"] for c in cons if c["properties"].get("email")],
+                       "contact_phones": [c["properties"]["phone"] for c in cons if c["properties"].get("phone")]},
+            # 2) one manage_crm_objects call: the company and its contacts, associated
+            "company": {**COMPANY_DEFAULTS, "name": name, "hubspot_owner_id": owners.get(rep, ""),
+                        "state": STATE.get((row or {}).get("market", ""), ""),
+                        "description": f"AO key: {k}. Released to {p['pick']} {p['released_at'][:10]}; project {(row or {}).get('project', '')} "
+                                       f"({(row or {}).get('type', '')}); source: Keenan's sheet and lead tabs, Avenue One sourcing."},
+            "contacts": [c for c in cons if not c["held"]],
+            "contacts_held": [{"name": f'{c["properties"]["firstname"]} {c["properties"]["lastname"]}'.strip(), "why": c["held"], "note": c["note"]}
+                              for c in cons if c["held"]],
+        })
+    p_ = os.path.join(ROOT, "runs", date, "hubspot-creates.json")
+    json.dump({"date": date, "rows": out}, open(p_, "w", encoding="utf-8"), indent=1)
+    for r in out:
+        print(f"{r['status']:8} {r['rep']:5} {r['builder']} · {r['project']} · {r['type']} · loan {r['loan_screened']} · "
+              f"{len(r['contacts'])} contact(s), {len(r['contacts_held'])} held" + (f" · {r['why']}" if r["why"] else ""))
+    print(f"{sum(r['status'] == 'ready' for r in out)} ready, {sum(r['status'] == 'blocked' for r in out)} blocked -> {os.path.relpath(p_, ROOT)}")
     return 0
 
 
-def log(date, builder, cid):
-    rows = REG.load_lookup()
-    rows = [r for r in rows if not (r["builder"] == builder and r.get("verdict") == "none")]
-    cr = next((r for r in csv.DictReader(open(os.path.join(ROOT, "runs", date, "hubspot-creates.csv"), encoding="utf-8")) if r["builder"] == builder), {})
-    rows.append({"builder": builder, "company_id": cid, "company_name": cr.get("company_name", builder), "domain": "",
-                 "owner_id": cr.get("owner_id", ""), "created": date, "last_activity": "", "verdict": "chosen",
-                 "checked_on": date, "source": "created on release"})
-    with open(REG.LOOKUP, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=REG.LOOKUP_COLS); w.writeheader(); w.writerows(rows)
-    wp = os.path.join(ROOT, "runs", date, "hubspot-writes.csv")
-    new = not os.path.exists(wp)
-    with open(wp, "a", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        if new:
-            w.writerow(["time_utc", "action", "builder", "company_id", "owner_id", "why"])
-        w.writerow([datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "create company + contacts",
-                    builder, cid, cr.get("owner_id", ""), "created on release (Ryan, 2026-12-09)"])
-    REG.build(date)
-    print(f"logged {builder} -> {cid}; registry rebuilt")
+def intent(date, k):
+    led = ledger().get(k)
+    if led and led["status"] in OPEN:
+        print(f"REFUSED: {k} is already {led['status']} ({led.get('company_id', '')}); resume from that, do not create again")
+        return 1
+    pl = {r["key"]: r for r in json.load(open(os.path.join(ROOT, "runs", date, "hubspot-creates.json"), encoding="utf-8"))["rows"]}
+    r = pl.get(k)
+    if not r or r["status"] != "ready":
+        print(f"REFUSED: {k} is not ready in today's plan ({(r or {}).get('why', 'not planned')})")
+        return 1
+    append({"time_utc": now(), "key": k, "builder": r["builder"], "status": "intent", "owner_id": r["owner_id"],
+            "note": f"live duplicate search to run, then create; plan {date}"})
+    print(f"intent logged: {k} {r['builder']}")
+    return 0
+
+
+def record(date, k, status, cid="", contact_ids="", note=""):
+    prev = ledger().get(k)
+    if not prev:
+        print(f"REFUSED: no intent row for {k}")
+        return 1
+    if status in ("created", "linked") and not cid:
+        print("REFUSED: --company-id is required")
+        return 1
+    append({"time_utc": now(), "key": k, "builder": prev["builder"], "status": status, "company_id": cid or prev.get("company_id", ""),
+            "contact_ids": contact_ids or prev.get("contact_ids", ""), "owner_id": prev.get("owner_id", ""), "note": note})
+    if status in ("created", "linked"):
+        rows = [r for r in REG.load_lookup() if not (r["builder"] == prev["builder"] and r.get("verdict") == "none")]
+        rows.append({"builder": prev["builder"], "company_id": cid, "company_name": prev["builder"], "domain": "",
+                     "owner_id": prev.get("owner_id", ""), "created": date if status == "created" else "", "last_activity": "",
+                     "verdict": "chosen", "checked_on": date, "source": "created on release" if status == "created" else "linked on release"})
+        with open(REG.LOOKUP, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=REG.LOOKUP_COLS); w.writeheader(); w.writerows(rows)
+        REG.build(date)
+    print(f"{k} {prev['builder']}: {status} {cid}")
     return 0
 
 
 def self_test():
     rel = {"pick": "Ben", "released_at": "2026-12-07T20:54:26Z"}
-    ok = [gate({"project": "P", "stage_name": "Plan approved", "loan_check": "UNCLEAR"}, rel, True, None)[0] == "ready",
-          "address" in gate({"project": "P", "stage_name": "Platted", "loan_check": "CLEAR"}, rel, True, None)[1],
-          gate({"project": "P", "stage_name": "Platted", "loan_check": "CLEAR"}, rel, True, {"verdict": "pass"})[0] == "ready",
-          "loan check" in gate({"project": "P", "stage_name": "Plan approved", "loan_check": "not screened"}, rel, True, None)[1],
-          "released" in gate({"project": "P", "stage_name": "Plan approved", "loan_check": "CLEAR"}, {"pick": "Ben"}, True, None)[1],
-          "already" in gate({"project": "P", "stage_name": "Plan approved", "loan_check": "CLEAR"}, rel, False, None)[1]]
+    row = {"project": "P", "type": "plan filed", "loan_screened": "yes"}
+    props, note, held = contact_props("Craig Weinstock", "MM", "713-416-3051 (mobile); 713-249-9951 (mobile)",
+                                      "cw@att.net (risky); cw@nov.com (work at NOV, not the builder)", "Elementix")
+    props2, _, held2 = contact_props("Sandra Soto", "Mgr", "832-279-9566 (mobile)", "s@hotmail.com (deliverable)", "Elementix")
+    ok = [gate(row, rel, False, None, None)[0] == "ready",
+          "address" in gate({**row, "type": "plat recorded"}, rel, False, None, None)[1],
+          gate({**row, "type": "plat recorded"}, rel, False, {"verdict": "pass"}, None)[0] == "ready",
+          "loan check" in gate({**row, "loan_screened": ""}, rel, False, None, None)[1],
+          "released" in gate(row, {"pick": "Ben"}, False, None, None)[1],
+          "already in HubSpot" in gate(row, rel, True, None, None)[1],
+          "ledger" in gate(row, rel, False, None, {"status": "intent"})[1],
+          gate(row, rel, False, None, {"status": "failed"})[0] == "ready",
+          "email" not in props and held and props["phone"] == "713-416-3051" and "risky" in note,
+          props2.get("email") == "s@hotmail.com" and not held2,
+          company_name("Famori family", "Famori family (Videlle Builders LLC)") == "Videlle Builders LLC",
+          company_name("W & W Builders (Craig Weinstock)") == "W & W Builders",
+          company_name("MX4 Real Estate & Investments Group / MX4 Construction") == "MX4 Real Estate & Investments Group",
+          split("9193678615 / 9199203573") == ["9193678615", "9199203573"]]
     print("release-creates self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 
 
+DATE = ""
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--date"); ap.add_argument("--builder"); ap.add_argument("--company-id")
+    ap.add_argument("--date"); ap.add_argument("--key"); ap.add_argument("--status", choices=["created", "linked", "verified", "failed"])
+    ap.add_argument("--company-id", default=""); ap.add_argument("--contact-ids", default=""); ap.add_argument("--note", default="")
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--plan", action="store_true"); g.add_argument("--log", action="store_true"); g.add_argument("--test", action="store_true")
+    g.add_argument("--plan", action="store_true"); g.add_argument("--intent", action="store_true")
+    g.add_argument("--record", action="store_true"); g.add_argument("--test", action="store_true")
     a = ap.parse_args()
-    sys.exit(self_test() if a.test else plan(a.date) if a.plan else log(a.date, a.builder, a.company_id))
+    if a.test:
+        sys.exit(self_test())
+    if a.plan:
+        sys.exit(plan(a.date))
+    if a.intent:
+        sys.exit(intent(a.date, a.key))
+    sys.exit(record(a.date, a.key, a.status, a.company_id, a.contact_ids, a.note))

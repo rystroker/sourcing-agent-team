@@ -154,3 +154,6 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 ## 2026-12-09 — Verify rule timing gate
 - `intake.verify.timing_gate {pass_groups:[1,2,4]}`: TOO_LATE → Reconsider; NO_DATE → Clear path (Keenan). Ryan: "a".
 - Score: verify_rule self-test 10 → 13 passed. Live: 6 rule approvals withdrawn to the Radar, held.
+
+## 2026-12-09 — Verify hard stops
+- `intake.verify.hard_stop_reasons` + not_a_builder_patterns → NOT_A_BUILDER, not overridable by facts. Self-test 13 → 15.

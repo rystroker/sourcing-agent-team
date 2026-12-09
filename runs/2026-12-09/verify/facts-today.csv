@@ -1,17 +1,17 @@
 id,builder,loan_result,hs_lifecycle,hs_owner,hs_engaged,hs_lost_deal,hs_owner_left,builder_role,product,stage_is_plan_or_plat,lots_found,has_contact,source
+pi:10009651,W & W Builders (Craig Weinstock),CLEAR,,,no,no,no,homebuilder,unknown,yes,42,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi:10023688,Famori family (Videlle Builders),CLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
+pi:11529258,Giddens Homes,CLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:1676325,Evans Coghill Homes,CLEAR,,,no,no,no,homebuilder,unknown,yes,13,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:10699066,Tiara Homes,CLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),CLEAR,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,60,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
 pi:10018407,CMC Enterprises Inc,CLEAR,Working,Ben Conte,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
-pi:10009651,W & W Builders (Craig Weinstock),CLEAR,,,no,no,no,homebuilder,unknown,yes,42,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
 pi:10024355,Marbella Homes LLC,UNCLEAR,marketingqualifiedlead,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
-pi:10023688,Famori family (Videlle Builders),CLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:10025656,Jose Huerta Medina,CLEAR,,,no,no,no,unknown,unknown,yes,19,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:11529161,PHAU - LARIAT 108 LLC,CLEAR,,,no,no,no,land_entity,single-family,yes,,,panel learn csv (Dec 8)
 pi:10025647,AZ Homes LLC (Mohammad Albitar),CLEAR,,,no,no,no,unknown,unknown,yes,6,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:10314658,Risewell Homes,CLEAR,1191618385,Ben Conte,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
 pi:10314669,Gracepoint Homes,CLEAR,Working,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
-pi:11529258,Giddens Homes,CLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:10313227,CHAMBERS TELGE LLC,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:10311602,Lamerie / Justin Tipler,UNCLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:7078641,Cotton Oaks Estates LLC,CLEAR,,,no,no,no,land_entity,unknown,yes,27,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"

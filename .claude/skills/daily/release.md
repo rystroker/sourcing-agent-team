@@ -24,6 +24,29 @@ moving leads to the allocation page, and then the call sheets updating").
 - A released lead with no phone or email on Keenan's tab or in HubSpot: Elementix contact lookup, within the 10-a-day
   cap enforced by `scripts/tool_guard.py`; write `runs/<today>/lead-contacts-elementix.csv`.
 
+## 2b. Contacts: check before you unlock
+- Before any `submit_contact_enrichment`, call `get_contact_status` (free). If the person is already unlocked (Keenan
+  unlocked many on 2026-12-04), read it with `get_contact_info`: no credit, and it does not count toward the 10.
+- A contact found under a common name must match the builder (same company or entity in the result). Otherwise don't use it.
+
+## 2c. HubSpot create on release (Ryan, 2026-12-09; data-consistency plan). Only for builders Ryan released to Ben or Mike
+1. `python3 -I scripts/release_creates.py --plan --date <today>` writes `runs/<today>/hubspot-creates.json`.
+   Work only on rows with status `ready`.
+2. For each ready row, in order. Never skip a step:
+   - `--intent --key <key> --date <today>`. If it is refused, stop for that row: the ledger
+     (`data/hubspot-writes.csv`) says it is already in progress or done.
+   - **Live duplicate check, read-only.** `search_crm_objects` companies:
+     - the description containing the row's `search.company_description_contains`;
+     - each of `search.company_names`.
+     Then contacts: each of `search.contact_emails` and `search.contact_phones`.
+     - One clear hit → `--record --key K --status linked --company-id <id>`. No create.
+     - An unclear hit → `--record --key K --status failed --note "possible duplicate: <ids>"` and a line for Ryan.
+   - **One create call.** `manage_crm_objects` createRequest with the row's `company` and every `contacts[].properties`,
+     each contact associated with the company. Then `--record --key K --status created --company-id <id> --contact-ids <a,b>`.
+   - **Read back.** `get_crm_objects` for the company: owner = `owner_id`, and the associated contacts match.
+     Then `--record --key K --status verified`, or `failed` with the difference (a line on Ron's list).
+3. `contacts_held` (no deliverable email; HubSpot requires one) are not created. List them in the release note for Ryan.
+
 ## 3. Load and rebuild Allocation
 - `python3 -I scripts/load_approved.py --date <today> --merge` (merges only the loaded builders into today's files).
 - Then rebuild the triage list so the Radar knows which leads were placed (Ryan, 2026-12-09: the page kept offering
