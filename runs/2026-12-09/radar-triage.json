@@ -1,6 +1,6 @@
 {
- "pulled": "2026-12-09",
- "source": "private app db collection triage",
+ "pulled": "2026-12-09T15:32:25Z",
+ "source": "ArtifactData list triage, https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S",
  "docs": [
   {
    "id": "pi:10020720",
@@ -8,6 +8,22 @@
    "builder": "Riverway Homes",
    "project": "Estates at Knoll Street replat no 1",
    "at": "2026-12-07T11:23:05.015Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi:10025658",
+   "decision": "Approve",
+   "builder": "SKYLINE HOME BUILDERS LLC",
+   "project": "Cullen Living",
+   "at": "2026-12-09T11:05:17.821Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi:10083168",
+   "decision": "Approve",
+   "builder": "AISLA LLC",
+   "project": "Aisla Villas",
+   "at": "2026-12-09T11:05:43.804Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
@@ -83,11 +99,43 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pi_raleigh:10639132",
+   "decision": "Approve",
+   "builder": "Phil Stone Homes",
+   "project": "GOVERNORS CLUB STONEBROOK",
+   "at": "2026-12-09T11:05:15.824Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:11271190",
+   "decision": "Approve",
+   "builder": "LAMCO CUSTOM BUILDERS LLC",
+   "project": "Bella Brook Place",
+   "at": "2026-12-09T11:05:50.303Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi_raleigh:11517480",
    "decision": "Approve",
    "builder": "TL Hardin Group",
    "project": "TL Hardin",
    "at": "2026-12-07T11:23:09.799Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:1408173",
+   "decision": "Approve",
+   "builder": "Hayden Marshburn Custom Homes LLC",
+   "project": "3636 BAILEY MEADOWS DR",
+   "at": "2026-12-09T11:05:31.688Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:1408175",
+   "decision": "Approve",
+   "builder": "Speight Built, Llc",
+   "project": "6812 BRIXLEY CIR RALEIGH 27614",
+   "at": "2026-12-09T11:05:30.904Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
@@ -139,6 +187,22 @@
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "pi_raleigh:484236",
+   "decision": "Approve",
+   "builder": "SHAIL CONSTRUCTION LLC",
+   "project": "DSLC - Carolina Pines Multi-Family",
+   "at": "2026-12-09T11:05:48.988Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:484350",
+   "decision": "Approve",
+   "builder": "CLEAR CONSTRUCTION GROUP LLC",
+   "project": "DSLC - 1013 GARDNER STREET",
+   "at": "2026-12-09T11:05:30.058Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "pi_raleigh:504993",
    "decision": "Approve",
    "builder": "Caruso Homes",
@@ -152,6 +216,22 @@
    "builder": "Raleigh Custom Homes Inc.",
    "project": "2101 RESERVE LN RALEIGH 27606",
    "at": "2026-12-07T11:23:14.665Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:508137",
+   "decision": "Approve",
+   "builder": "Exeter Building Company",
+   "project": "ROSEWOOD ESTATES",
+   "at": "2026-12-09T11:05:28.805Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
+   "id": "pi_raleigh:6699335",
+   "decision": "Approve",
+   "builder": "SHAIL CONSTRUCTION LLC",
+   "project": "Cottages at Wellington",
+   "at": "2026-12-09T11:05:45.304Z",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   }
  ]
