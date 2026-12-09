@@ -100,14 +100,16 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 
 /* Ryan, 2026-12-08: "find a better way for the board to adjust when the window size changes". The Loop timeline sizes to
    the space left of the rep toggle (container query), never under it: full labels, then icons + day, then two rows. */
-.mhead:has(.ltl) .mh-l{flex:1 1 470px;min-width:0;container-type:inline-size}.mhead:has(.ltl) .mh-r{flex:0 0 auto;flex-wrap:nowrap}
-@media (max-width:700px){.mhead:has(.ltl) .mh-r{flex-wrap:wrap;margin-left:0;min-width:0;max-width:100%}.mhead:has(.ltl) .meter,.mhead:has(.ltl) .meter .rs-row{min-width:0;max-width:100%}.mhead:has(.ltl) .meter .rs-dots{flex-wrap:wrap}.mhead:has(.ltl) .mh-rc{justify-items:start}}
+.mhead:has(.ltl-key) .mh-l{flex:1 1 470px;min-width:0;container-type:inline-size}.mhead:has(.ltl-key) .mh-r{flex:0 0 auto;flex-wrap:nowrap}
+@media (max-width:700px){.mhead:has(.ltl-key) .mh-r{flex-wrap:wrap;margin-left:0;min-width:0;max-width:100%}.mhead:has(.ltl-key) .meter,.mhead:has(.ltl-key) .meter .rs-row{min-width:0;max-width:100%}.mhead:has(.ltl-key) .meter .rs-dots{flex-wrap:wrap}.mhead:has(.ltl-key) .mh-rc{justify-items:start}}
 .ltl li{min-width:0}
 @container (max-width:755px){.ltl{gap:18px}.ltl li+li::before{left:-14px;width:10px}.lt-tx b,.lt-who{display:none}.lt-tx small{font-size:11px}}
 @container (max-width:515px){.ltl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 18px}.ltl li:nth-child(4)::before{display:none}}
 .lb-none{font-size:12.5px;color:var(--k-text-2,#475467)}
-.lbi{display:inline-flex;align-items:center;gap:6px;margin-left:4px}.lbi i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;grid-auto-flow:column;box-sizing:border-box;background:#EEF5FD;color:#003F80;box-shadow:inset 0 0 0 1.5px #0073E6}.lbi i svg{width:13px;height:13px}.lbi i.lbi-2{width:38px;border-radius:13px}.lbi i.lbi-2 svg{width:12px;height:12px}.lbi i.lbi-done{background:#F2F4F7;color:#98A2B3;box-shadow:inset 0 0 0 1.5px #D0D5DD}
+.lbi{display:inline-flex;align-items:center;gap:6px;margin-left:4px}.lbi i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;grid-auto-flow:column;box-sizing:border-box;background:#EEF5FD;color:#003F80;box-shadow:inset 0 0 0 1.5px #0073E6}.lbi i svg{width:13px;height:13px}.lbi i.lbi-2{width:38px;border-radius:13px}.lbi i.lbi-2 svg{width:12px;height:12px}.lbi i.lbi-done{background:#98A2B3;color:#E4E7EC;box-shadow:none}
 .ltl-key{flex-direction:column;align-items:flex-start;gap:3px}
+/* Ryan, 2026-12-09: "make the Slot Stats bar be 3 lines of 5. Increase the size of the circles by 2x" */
+.rsum.meter .rs-row{display:block}.rsum.meter .rs-dots{display:grid;grid-template-columns:repeat(5,22px);gap:5px}.rsum.meter .rs-d{width:22px;height:22px;border-width:2px}
 .mh-rc{display:grid;justify-items:end;gap:3px}.mh-rc .fresh{font-size:11px!important;margin:0!important}
 .rsum .rs-row{display:flex;align-items:center}
 
