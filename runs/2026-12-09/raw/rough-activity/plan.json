@@ -4,10 +4,12 @@
  "rough_state": "runs/2026-12-09/rough-state.json",
  "builders": {
   "Impression Homes": [
-   "17254236760",
-   "44952823968"
+   "44952823968",
+   "17254236760"
   ],
-  "Level Up Contracting": [],
+  "Level Up Contracting": [
+   "62247088476"
+  ],
   "Partners in Building": [
    "35134229784"
   ],
@@ -18,8 +20,8 @@
    "20360293642"
   ],
   "Concept 8 Llc": [
-   "39089794103",
-   "29863267955"
+   "29863267955",
+   "39089794103"
   ],
   "TRIPLE A HOMES INC": [
    "25182864790"
@@ -30,17 +32,17 @@
   "Niblock Homes": [
    "55605177865"
   ],
-  "JR Homes": [
-   "31650454351"
+  "NEW HOME INC LLC": [
+   "19238114686"
   ],
   "TruForge Homes": [
    "62139887013"
   ],
-  "NEW HOME INC LLC": [
-   "19238114686"
-  ],
   "PRECISION CUSTOM HOMES & RENOVATIONS": [
    "31197305698"
+  ],
+  "JR Homes": [
+   "31650454351"
   ],
   "DESIGNER CONSTRUCTION": [
    "61846618006"
@@ -64,8 +66,8 @@
    "33759721627"
   ],
   "WEAVER HOMES": [
-   "57101861239",
    "56012774916",
+   "57101861239",
    "61859839855"
   ],
   "Kinger Homes": [
@@ -99,10 +101,12 @@
   "Raleigh Custom Homes": [
    "17254262139"
   ],
-  "SSC": [],
+  "SSC": [
+   "62247277493"
+  ],
   "South Creek Construction": [
-   "56020387354",
-   "62247134311"
+   "62247134311",
+   "56020387354"
   ],
   "TL Hardin Group": [
    "62247136864"
@@ -118,7 +122,7 @@
   ]
  },
  "queries": {
-  "calls": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE (COMPANY.hs_object_id IN ('17254236760','17254262139','19238114686','20360293642','20360324871','20564796596','21134433689','21136298077','21468796524','25182864790','29284564405','29285186464','29863267955','30631757861','31197305698','31380946806','31650454351','31952098156','33759721627','35134229784','36267256757','36311530405','39089794081','39089794103','39089855536','44952823968','46177026860','55605177865','56006000259','56012774916','56020387354','57101861239','59044887659','60502219407','61846616676','61846616928','61846618006','61859839855','62139887013','62247134311','62247136864') OR COMPANY.name IN ('America Intownhomes','Ascot Homes','BUILD RALEIGH, LLC','Baker Residential','Ben Stout Construction','Better Path Homes','Caruso Homes','City Choice Homes','Concept 8 Llc','DESIGNER CONSTRUCTION','DIO Custom Homes','DURHAM BUILDING CO LLC','Hopper Communities','Impression Homes','JR Homes','Kinger Homes','Level Up Contracting','Massengill Design-Build','NEW HOME INC LLC','Newmark Homes','Niblock Homes','Northway Homes','Olympia & Wright Homes','PRECISION CUSTOM HOMES & RENOVATIONS','Partners in Building','PresPro Homes & Neighborhoods','Raleigh Custom Homes','RiverWILD','Riverway Homes','Rock Service Station, LLC','SSC','Sangster Investments','South Creek Construction','Stoneworks','TL Hardin Group','TRIPLE A HOMES INC','TruForge Homes','WEAVER HOMES')) AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500",
-  "emails": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hubspot_owner_id, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE (COMPANY.hs_object_id IN ('17254236760','17254262139','19238114686','20360293642','20360324871','20564796596','21134433689','21136298077','21468796524','25182864790','29284564405','29285186464','29863267955','30631757861','31197305698','31380946806','31650454351','31952098156','33759721627','35134229784','36267256757','36311530405','39089794081','39089794103','39089855536','44952823968','46177026860','55605177865','56006000259','56012774916','56020387354','57101861239','59044887659','60502219407','61846616676','61846616928','61846618006','61859839855','62139887013','62247134311','62247136864') OR COMPANY.name IN ('America Intownhomes','Ascot Homes','BUILD RALEIGH, LLC','Baker Residential','Ben Stout Construction','Better Path Homes','Caruso Homes','City Choice Homes','Concept 8 Llc','DESIGNER CONSTRUCTION','DIO Custom Homes','DURHAM BUILDING CO LLC','Hopper Communities','Impression Homes','JR Homes','Kinger Homes','Level Up Contracting','Massengill Design-Build','NEW HOME INC LLC','Newmark Homes','Niblock Homes','Northway Homes','Olympia & Wright Homes','PRECISION CUSTOM HOMES & RENOVATIONS','Partners in Building','PresPro Homes & Neighborhoods','Raleigh Custom Homes','RiverWILD','Riverway Homes','Rock Service Station, LLC','SSC','Sangster Investments','South Creek Construction','Stoneworks','TL Hardin Group','TRIPLE A HOMES INC','TruForge Homes','WEAVER HOMES')) AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500"
+  "calls": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE (COMPANY.hs_object_id IN ('17254236760','17254262139','19238114686','20360293642','20360324871','20564796596','21134433689','21136298077','21468796524','25182864790','29284564405','29285186464','29863267955','30631757861','31197305698','31380946806','31650454351','31952098156','33759721627','35134229784','36267256757','36311530405','39089794081','39089794103','39089855536','44952823968','46177026860','55605177865','56006000259','56012774916','56020387354','57101861239','59044887659','60502219407','61846616676','61846616928','61846618006','61859839855','62139887013','62247088476','62247134311','62247136864','62247277493') OR COMPANY.name IN ('America Intownhomes','Ascot Homes','BUILD RALEIGH, LLC','Baker Residential','Ben Stout Construction','Better Path Homes','Caruso Homes','City Choice Homes','Concept 8 Llc','DESIGNER CONSTRUCTION','DIO Custom Homes','DURHAM BUILDING CO LLC','Hopper Communities','Impression Homes','JR Homes','Kinger Homes','Level Up Contracting','Massengill Design-Build','NEW HOME INC LLC','Newmark Homes','Niblock Homes','Northway Homes','Olympia & Wright Homes','PRECISION CUSTOM HOMES & RENOVATIONS','Partners in Building','PresPro Homes & Neighborhoods','Raleigh Custom Homes','RiverWILD','Riverway Homes','Rock Service Station, LLC','SSC','Sangster Investments','South Creek Construction','Stoneworks','TL Hardin Group','TRIPLE A HOMES INC','TruForge Homes','WEAVER HOMES')) AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500",
+  "emails": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hubspot_owner_id, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE (COMPANY.hs_object_id IN ('17254236760','17254262139','19238114686','20360293642','20360324871','20564796596','21134433689','21136298077','21468796524','25182864790','29284564405','29285186464','29863267955','30631757861','31197305698','31380946806','31650454351','31952098156','33759721627','35134229784','36267256757','36311530405','39089794081','39089794103','39089855536','44952823968','46177026860','55605177865','56006000259','56012774916','56020387354','57101861239','59044887659','60502219407','61846616676','61846616928','61846618006','61859839855','62139887013','62247088476','62247134311','62247136864','62247277493') OR COMPANY.name IN ('America Intownhomes','Ascot Homes','BUILD RALEIGH, LLC','Baker Residential','Ben Stout Construction','Better Path Homes','Caruso Homes','City Choice Homes','Concept 8 Llc','DESIGNER CONSTRUCTION','DIO Custom Homes','DURHAM BUILDING CO LLC','Hopper Communities','Impression Homes','JR Homes','Kinger Homes','Level Up Contracting','Massengill Design-Build','NEW HOME INC LLC','Newmark Homes','Niblock Homes','Northway Homes','Olympia & Wright Homes','PRECISION CUSTOM HOMES & RENOVATIONS','Partners in Building','PresPro Homes & Neighborhoods','Raleigh Custom Homes','RiverWILD','Riverway Homes','Rock Service Station, LLC','SSC','Sangster Investments','South Creek Construction','Stoneworks','TL Hardin Group','TRIPLE A HOMES INC','TruForge Homes','WEAVER HOMES')) AND hs_timestamp >= '2026-12-01' ORDER BY hs_timestamp DESC LIMIT 500"
  }
 }
