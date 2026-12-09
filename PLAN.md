@@ -165,6 +165,23 @@ the optimal process" → "A yes". Builder-first, trigger-driven, verify once; th
 7 Learn (weekly)                            trigger -> engaged -> submitted by trigger type and source; Keenan's weekly number
 ```
 
+**Qualified = 6 gates, every one proven (Ryan, 2026-12-09: "a").** Unknown is a fail, never a pass.
+
+| Gate | Passes only if | Proof |
+|---|---|---|
+| Real homebuilder | builds homes for sale; not a land developer, vendor or nonprofit | registry + Elementix company |
+| Real project | 5+ single-family lots, named, plan or plat | Keenan's filing |
+| Truly theirs | the parcel owner or deed matches the builder | two sources: Keenan + Elementix deed / parcel owner |
+| Timely | in or near the call window, not already building | filing date + permit count |
+| Not financed | open construction loans cover under 75% of the lots | Elementix loan check |
+| Reachable | a deliverable email or working phone for a decision maker | contact order, confidence "verified" |
+
+Only all six at "verified" go to the Pool automatically; "likely" is an exception. Precision is measured by the rep's
+Quick check ("project right?") on every first conversation plus a 10-lead weekly sample; target 90%+, auto-approve pauses
+after two weeks under 80%; every miss is traced to its pattern and fixed by rule. Exceptions are worked as patterns, each
+with one playbook decided once (facts not gathered, builder unknown, no contact, wrong timing, not home-building, lots
+unknown, loan unclear). The "truly theirs" gate is the Signal Radar address check (option A: parcel owner matches the builder).
+
 Every lead has one owner, one next step and a deadline. Open, needs Ryan before it is built: ground rule 3 widened for the
 loan-payoff trigger (adopting the process says yes in principle; the CLAUDE.md wording comes to him for a yes); the target
 (10 submissions a month per rep vs about 42 new builders a month from two Roughs of 15).
@@ -175,3 +192,4 @@ loan-payoff trigger (adopting the process says yes in principle; the CLAUDE.md w
 - 2026-12-09: section 10 added: the systems plan (steps 1 to 5 done) and step 6, retire rough-state.json, in 3 chunks (Ryan: "b").
 - 2026-12-09: step 6 done (Ryan: "a - you don't need my approval to finish this out. continue until completed"): the funnel log is the one record of the Rough; rough-state.json is its daily view.
 - 2026-12-09: section 11 added: the target lead process, builder-first and trigger-driven (Ryan: "A yes").
+- 2026-12-09: section 11: qualified = 6 proven gates, two sources for the builder-project tie; exceptions as patterns (Ryan: "a").
