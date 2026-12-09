@@ -9,7 +9,7 @@ app when patching it). Nothing estimated: no logged effort = "not logged".
 
   python3 -I scripts/rough_log.py --date 2026-12-07         # writes runs/<date>/rough-log.csv, prints a summary
 """
-import argparse, csv, glob, html, json, os, sys
+import argparse, csv, glob, html, json, os, re, sys
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -143,6 +143,90 @@ def build(state, hist, today, checks=None, live_locks=None, live_eng=None):
     return rows
 
 
+def state_from_funnel(events, until=None):
+    """The Rough as the funnel log (data/events/funnel.csv, scripts/funnel.py) sees it, in rough-state.json's shape.
+    One record per Rough entry (event_id entry:<rep>:<builder_id>:<day>). Ryan's removal closes its own entry (same
+    event_id); any other exit (engaged, disqualified, callback, finished) closes the earliest open entry on or before it.
+    What stays open is in the slot (locked when its Quick check is due)."""
+    ev = sorted((e for e in events if not until or e["ts"] <= until), key=lambda e: (e["ts"], e["stage"] != "rough"))
+    reps, opened, byid = {}, {}, {}
+    # one dealing seen twice: as a slot (entry:X) and as Ryan's removal (entry:removed:X). The later file wins; the same
+    # file listing both means removed and dealt again that day, and the slot stands
+    def src_day(e):
+        m = re.search(r"\d{4}-\d{2}-\d{2}", e.get("source_ref") or "")
+        return m.group(0) if m else ""
+    first = {}
+    for e in ev:
+        if e["stage"] == "rough" and e.get("event_id"):
+            first.setdefault(e["event_id"], src_day(e))
+    drop = set()
+    for eid, d in first.items():
+        if eid.startswith("entry:removed:"):
+            twin = "entry:" + eid[len("entry:removed:"):]
+            if twin in first:
+                drop.add(twin if first[twin] < d else eid)
+    for e in ev:
+        if not e["rep"]:
+            continue
+        if e["stage"] == "rough" and e.get("event_id") in drop:
+            continue
+        R = reps.setdefault(e["rep"], {"slots": [], "exited": [], "removed": []})
+        k = (e["rep"], e["builder_id"])
+        eid = e.get("event_id") or ""
+        if e["stage"] == "rough":
+            rec = {"builder": e["builder"], "company_id": "", "entered": e["ts"], "loop_start": e["ts"], "arm": e["outcome"],
+                   "project": e["project"], "_eng": None, "_lock": False, "_rm": eid.startswith("entry:removed:")}
+            byid[eid] = rec
+            opened.setdefault(k, []).append(rec)
+        elif e["stage"] == "engaged":
+            for x in opened.get(k, []):
+                if not x["_rm"]:
+                    x["_eng"] = x["_eng"] or e["ts"]
+                    break
+        elif e["stage"] == "check_due":
+            live = [x for x in opened.get(k, []) if not x["_rm"]]
+            if live:
+                live[-1]["_lock"] = True
+        elif e["stage"] == "left_rough":
+            op = opened.get(k, [])
+            if eid.startswith("exit:removed:"):
+                if "entry:" + eid[5:] in drop:
+                    continue   # the removal was undone the same day (dealt again): the slot stands
+                rec = byid.get("entry:" + eid[5:])
+                if rec in op:
+                    op.remove(rec)
+                    R["removed"].append({k_: v for k_, v in rec.items() if not k_.startswith("_")})
+                continue
+            live = [x for x in op if not x["_rm"]]
+            if not live:
+                continue
+            rec = live[0]
+            op.remove(rec)
+            clean = {k_: v for k_, v in rec.items() if not k_.startswith("_")}
+            if e["outcome"] == "removed":   # an exit record whose reason is a removal keeps its exit day
+                R["removed"].append(dict(clean, left_on=e["ts"]))
+            else:
+                R["exited"].append(dict(clean, left_on=e["ts"], reason=e["reason"], event_date=rec["_eng"] or e["ts"]))
+    for (rep, _b), op in opened.items():
+        for x in op:
+            clean = {k_: v for k_, v in x.items() if not k_.startswith("_")}
+            if x["_rm"]:
+                reps[rep]["removed"].append(clean)   # removal not yet on record: still listed as removed
+            else:
+                reps[rep]["slots"].append(dict(clean, status="locked" if x["_lock"] else "filled"))
+    return {"reps": reps}
+
+
+def hist_from_funnel(events):
+    h = Hist()
+    t = h._new()
+    for e in events:
+        if e["stage"] == "touch":
+            kind, _, direction = (e["outcome"] + " ").partition(" ")
+            h._add(t, "", e["builder"], {"date": e["ts"], "kind": kind, "direction": direction.strip(), "who": e["actor"], "what": "", "outcome": e["reason"]})
+    return h
+
+
 def summary(rows, rep):
     rr = [r for r in rows if r["rep"] == rep and r["where"] != "removed"]
     started = [r for r in rr if r["first_attempt"]]
@@ -239,9 +323,9 @@ def main():
     ap.add_argument("--today", help="as-of day for 'days so far' (default: --date)")
     a = ap.parse_args()
     today = R.parse_day(a.today or a.date)
-    st = newest("rough-state.json", a.date)
-    hp = newest("builder-history.csv", a.date)
-    rows = build(json.load(open(st, encoding="utf-8")), Hist().add_csv(hp).add_csv(newest("rough-activity-hubspot.csv", a.today or a.date)), today, load_checks(a.date))
+    import funnel as FN   # the funnel log is the source (systems plan step 2); rough-state.json is the parity check
+    ev = FN.load()
+    rows = build(state_from_funnel(ev, a.today or a.date), hist_from_funnel(ev), today, load_checks(a.date))
     out = os.path.join(ROOT, "runs", a.date, "rough-log.csv")
     write_csv(rows, out)
     for rep in sorted({r["rep"] for r in rows}):

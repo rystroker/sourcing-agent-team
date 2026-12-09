@@ -524,6 +524,31 @@ def check_rules(run, root):
     return bad
 
 
+def check_rough_log_parity(run, root):
+    """Systems plan step 2: the Rough log now reads the funnel log. Until rough-state.json retires, both must give the same
+    rows (rep, builder, entry day, where, result, days, efforts); a difference means the funnel log is missing a fact."""
+    date = os.path.basename(run.rstrip("/"))
+    if not os.path.exists(os.path.join(ROOT, "data", "events", "funnel.csv")) or not os.path.exists(os.path.join(run, "rough-state.json")):
+        return []
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import rough_log as RL, funnel as FN
+    ev = [e for e in FN.load() if e["ts"] <= date]
+    if not ev:
+        return []
+    today = RL.R.parse_day(date)
+    H = RL.Hist().add_csv(RL.newest("builder-history.csv", date)).add_csv(RL.newest("rough-activity-hubspot.csv", date))
+    chk = RL.load_checks(date)
+    old = RL.build(json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8")), H, today, chk)
+    new = RL.build(RL.state_from_funnel(ev, date), RL.hist_from_funnel(ev), today, chk)
+    f = ("result", "bd_to_first", "bd_to_engage", "calls", "emails", "first_attempt", "left_on")
+    k = lambda r: (r["rep"], FACTS.bkey(r["builder"]), r["assigned"], r["where"])
+    A, B = {k(r): r for r in old}, {k(r): r for r in new}
+    bad = [f"Rough log: {A[x]['builder']} ({x[0]}, {x[2]}, {x[3]}) is in rough-state.json but not in the funnel log" for x in set(A) - set(B)]
+    bad += [f"Rough log: {B[x]['builder']} ({x[0]}, {x[2]}, {x[3]}) is in the funnel log but not in rough-state.json" for x in set(B) - set(A)]
+    bad += [f"Rough log: {A[x]['builder']} {c}: {A[x][c]} (rough-state) vs {B[x][c]} (funnel log)" for x in set(A) & set(B) for c in f if A[x][c] != B[x][c]]
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -539,7 +564,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("gtm", "Ryan's private app in lock step", check_gtm_lockstep),
           ("engage", "Engagement checks: no slot opens without the rep's answer", check_engage),
           ("triage", "Triage: no lead from a builder already worked", check_triage_worked),
-          ("rules", "Rules: one home, every change logged", check_rules)]
+          ("rules", "Rules: one home, every change logged", check_rules),
+          ("funnel", "Funnel log: the Rough log matches rough-state.json", check_rough_log_parity)]
 
 
 def run_checks(run, root, only=None):
@@ -631,6 +657,10 @@ def self_test():
     shutil.copy(RULE_HOME["rules"], os.path.join(_rl, "p.json")); shutil.copy(RULE_HOME["log"], os.path.join(_rl, "l.csv"))
     open(os.path.join(_rl, "p.json"), "a").write(" ")
     RULE_HOME.update(rules=os.path.join(_rl, "p.json"), log=os.path.join(_rl, "l.csv"))
+    _ps = os.path.join(tmp, "rough-state.json"); _st = json.load(open(_ps))   # plant: a Rough slot the funnel log never saw
+    sorted(_st["reps"].values(), key=lambda r: 0)[0].setdefault("slots", []).append({"slot": 97, "status": "filled", "builder": "Planted Funnel Builder",
+                                                                                      "entered": "2026-12-01", "arm": "loop"})
+    json.dump(_st, open(_ps, "w"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     ok = True
     for key, label, _ in CHECKS:

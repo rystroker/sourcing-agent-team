@@ -25,8 +25,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import facts as F  # noqa: E402  F.bkey: the one builder key
 
 LOG = os.path.join(ROOT, "data", "events", "funnel.csv")
-COLS = ["ts", "builder_id", "project_id", "stage", "outcome", "reason", "rep", "actor", "rule_version", "source_ref", "event_id"]
-ORDER = ["triage", "triage_decision", "attached", "loan_check", "placed", "rough", "touch", "left_rough", "check_answered",
+COLS = ["ts", "builder_id", "project_id", "stage", "outcome", "reason", "rep", "actor", "rule_version", "source_ref", "event_id", "builder", "project"]
+ORDER = ["triage", "triage_decision", "attached", "loan_check", "placed", "rough", "touch", "engaged", "check_due", "left_rough", "check_answered",
          "submitted", "capital_review", "deal"]
 DEAL_STAGE = {"1158225588": "submitted", "1322133851": "capital_review", "1158225589": "deal"}
 REP_IDS = {"404745642": "ben", "81820750": "mike"}
@@ -41,10 +41,11 @@ def _runs(pattern, date=None):
     return [p for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*", pattern))) if not date or _day(p) <= date]
 
 
-def _ev(ts, builder, cid, site, stage, outcome="", reason="", rep="", actor="script", rule_version="", src=""):
+def _ev(ts, builder, cid, site, stage, outcome="", reason="", rep="", actor="script", rule_version="", src="", project=""):
     bid = F.bkey(builder or "", cid or None)
     return {"ts": ts, "builder_id": bid, "project_id": f"{bid}|{site}" if site else bid, "stage": stage, "outcome": outcome,
-            "reason": (reason or "")[:200], "rep": rep, "actor": actor, "rule_version": rule_version, "source_ref": src, "event_id": ""}
+            "reason": (reason or "")[:200], "rep": rep, "actor": actor, "rule_version": rule_version, "source_ref": src, "event_id": "",
+            "builder": (builder or "").strip(), "project": (project or "").strip()}
 
 
 def _site_of(slot):
@@ -88,23 +89,40 @@ def collect(date=None):
     for p in _runs("rough-state.json", date):
         st = json.load(open(p, encoding="utf-8"))
         for rep, R in (st.get("reps") or {}).items():
-            for s in R.get("slots", []) + R.get("exited", []):   # a record Ryan removed is a left_rough "removed", below
+            for s in R.get("slots", []) + R.get("exited", []):   # a record Ryan removed is its own entry, below
                 if not s.get("builder") or not (s.get("entered") or s.get("loop_start")):
                     continue
-                site = _site_of(s)
-                out.append(_ev(s.get("entered") or s.get("loop_start"), s["builder"], s.get("company_id"), site, "rough", s.get("arm", ""),
-                               rep=rep, src=rel(p)))
+                site, ent = _site_of(s), s.get("entered") or s.get("loop_start")
+                e = _ev(ent, s["builder"], s.get("company_id"), site, "rough", s.get("arm", ""), rep=rep, src=rel(p), project=s.get("project", ""))
+                e["event_id"] = f"entry:{rep}:{e['builder_id']}:{ent}"
+                out.append(e)
+            for s in R.get("slots", []):   # an engaged builder whose slot waits on the rep's Quick check
+                if s.get("status") == "locked" and s.get("builder"):
+                    out.append(_ev(s.get("locked_on") or _day(p), s["builder"], s.get("company_id"), _site_of(s), "check_due", "locked",
+                                   rep=rep, src=rel(p), project=s.get("project", "")))
             for s in R.get("exited", []):
+                if s.get("event_date") and "engaged" in (s.get("reason") or ""):
+                    out.append(_ev(s["event_date"], s.get("builder"), s.get("company_id"), _site_of(s), "engaged", "", rep=rep, actor="HubSpot",
+                                   src=rel(p), project=s.get("project", "")))
                 if s.get("left_on"):
                     out.append(_ev(s["left_on"], s.get("builder"), s.get("company_id"), _site_of(s), "left_rough", _left_reason(s.get("reason")),
-                                   s.get("reason"), rep=rep, src=rel(p)))
+                                   s.get("reason"), rep=rep, src=rel(p), project=s.get("project", "")))
                 if (s.get("check") or {}).get("financing") or (s.get("check") or {}).get("q1"):
                     out.append(_ev((s["check"].get("at") or s.get("left_on") or "")[:10], s.get("builder"), s.get("company_id"), _site_of(s),
                                    "check_answered", s["check"].get("financing") or s["check"].get("q1"), rep=rep, actor="rep", src=rel(p)))
-            for s in R.get("removed", []):
-                out.append(_ev((s.get("removed_on") or s.get("entered") or "")[:10], s.get("builder"), s.get("company_id"), _site_of(s),
-                               "left_rough", "removed", s.get("quote", "")[:120], rep=rep, actor="Ryan", src=rel(p)))
-    rough_b = {e["builder_id"]: (e["rep"], e["ts"]) for e in out if e["stage"] == "rough"}
+            for s in R.get("removed", []):   # a builder dealt and then removed by Ryan: its own entry, closed by the removal
+                ent = (s.get("entered") or "")[:10]
+                if not s.get("builder") or not ent:
+                    continue
+                e = _ev(ent, s["builder"], s.get("company_id"), _site_of(s), "rough", s.get("arm", ""), rep=rep, src=rel(p), project=s.get("project", ""))
+                e["event_id"] = f"entry:removed:{rep}:{e['builder_id']}:{ent}"
+                x = _ev((s.get("removed_on") or ent)[:10], s.get("builder"), s.get("company_id"), _site_of(s),
+                        "left_rough", "removed", s.get("quote", "")[:120], rep=rep, actor="Ryan", src=rel(p), project=s.get("project", ""))
+                x["event_id"] = f"exit:removed:{rep}:{e['builder_id']}:{ent}"
+                out += [e, x]
+    rough_b = {}
+    for e in sorted((e for e in out if e["stage"] == "rough"), key=lambda e: e["ts"]):
+        rough_b.setdefault(e["builder_id"], (e["rep"], e["ts"]))   # touches count from the builder's first Rough entry
     hp = _runs("builder-history.csv", date)
     seen_t = set()
     for p in hp[-1:] + _runs("rough-activity-hubspot.csv", date):

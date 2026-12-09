@@ -265,7 +265,9 @@ def rough_log_section(date, S=None, today=None):
     st, hp = RL.newest("rough-state.json", date), RL.newest("builder-history.csv", date)
     if not st:
         return ""
-    H = RL.Hist().add_csv(hp).add_csv(RL.newest("rough-activity-hubspot.csv", today or date))
+    import funnel as FN   # Ryan, 2026-12-09 ("go"): the Rough log reads the funnel log (data/events/funnel.csv)
+    EV = FN.load()
+    H = RL.hist_from_funnel(EV) if EV else RL.Hist().add_csv(hp).add_csv(RL.newest("rough-activity-hubspot.csv", today or date))
     locks, eng, as_of = set(), {}, os.path.basename(os.path.dirname(hp)) if hp else "not pulled"
     if S:
         H.add_cards(S)
@@ -280,8 +282,9 @@ def rough_log_section(date, S=None, today=None):
                 eng[(rep, RL.F.bkey(x.get("builder")))] = x.get("date")
         as_of = S.get("_pulled_at") or as_of
     td = RL.R.parse_day(today or date)
-    rows = RL.build(json.load(open(st, encoding="utf-8")), H, td, RL.load_checks(date), locks, eng)
-    return RL.render(rows, as_of, f"slots from {os.path.relpath(st, ROOT)}")
+    state = RL.state_from_funnel(EV, today or date) if EV else json.load(open(st, encoding="utf-8"))
+    rows = RL.build(state, H, td, RL.load_checks(date), locks, eng)
+    return RL.render(rows, as_of, "from the funnel log, data/events/funnel.csv" if EV else f"slots from {os.path.relpath(st, ROOT)}")
 
 
 def rules_timeline_section():
