@@ -1,0 +1,40 @@
+{
+ "entries": [
+  {
+   "agent": "gtm-strategist",
+   "step": "reading, connector checks, db reads, the Rough, follow-ups, Ron's list, note, dashboard, checks",
+   "tokens": "see session meter below",
+   "how_measured": "scripts/session_usage.py"
+  },
+  {
+   "agent": "builder-prioritization",
+   "step": "sheet pull, HubSpot exports, 10 Radar loan checks, Call List, master ranking, lead triage",
+   "tokens": 272449,
+   "how_measured": "subagent notification"
+  },
+  {
+   "agent": "scoreboard",
+   "step": "Scoreboard pulls, calendar, engagement rate",
+   "tokens": 181807,
+   "how_measured": "subagent notification"
+  },
+  {
+   "agent": "general-purpose (sonnet): HubSpot pulls",
+   "step": "history, board, My Projects pulls",
+   "tokens": 160125,
+   "how_measured": "subagent notification"
+  },
+  {
+   "agent": "general-purpose (sonnet): Elementix refresh",
+   "step": "14 Priority project re-checks",
+   "tokens": 158342,
+   "how_measured": "subagent notification"
+  },
+  {
+   "agent": "outreach-prep",
+   "step": "1 first-email draft",
+   "tokens": 80767,
+   "how_measured": "subagent notification"
+  }
+ ]
+}

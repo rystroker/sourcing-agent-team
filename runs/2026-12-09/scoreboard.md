@@ -96,6 +96,12 @@ Unlogged-activity flags:
 - Loop late (2+ business days): Michael Lipman: RiverWILD (loop arm), Day 1 call due 2026-12-01, no outbound call logged on or after entry as of 2026-12-09 (ARM-C pulled 2026-12-09; Day-1 calls only; the Strategist's rough-loop-touches.csv covers the later Loop days)
 - Loop late (2+ business days): Michael Lipman: America Intownhomes (loop arm), Day 1 call due 2026-12-03, no outbound call logged on or after entry as of 2026-12-09 (ARM-C pulled 2026-12-09; Day-1 calls only; the Strategist's rough-loop-touches.csv covers the later Loop days)
 - Loop late (2+ business days): Michael Lipman: Newmark Homes (control arm), Day 1 call due 2026-12-07, no outbound call logged on or after entry as of 2026-12-09 (ARM-C pulled 2026-12-09; Day-1 calls only; the Strategist's rough-loop-touches.csv covers the later Loop days)
+- Loop overdue 2+ business days, by the Loop clock in force (Ryan, 2026-12-08: 6 efforts in 10 business days, counted from the first logged attempt), added by the Strategist from rough-loop-touches.csv (HubSpot K1/K2, 2026-12-09):
+  - Michael Lipman: Ascot Homes: Day 3 CEO reply due 2026-12-03, not logged, 4 bd late (Ryan sends it; Mike owns that it goes out); Day 5 follow-up call due 2026-12-07, not logged. No call logged at all (Day 1 was an email).
+  - Michael Lipman: Caruso Homes: Day 5 follow-up call due 2026-12-07, not logged, 2 bd late. No call logged at all.
+  - Michael Lipman: RiverWILD: Day 5 follow-up call due 2026-12-07, not logged, 2 bd late. No call logged at all.
+  - Ben Conte: none overdue under the Loop clock. Hopper Communities and Niblock Homes (in the Rough since 2026-12-01) and TruForge Homes (since 2026-12-03) have no attempt logged, so their Loop has not started.
+  - The Day-1 lines above use the older clock (Day 1 = entry date); under Ryan's 2026-12-08 rule, a builder with no attempt yet is "not started", not late.
 - Missed: Michael Lipman has logged no outbound call since 2026-12-01 (C3); his 23 emails this week (E1: 5 on 2026-12-07, 18 on 2026-12-08) were sent with no matching calls. Ben Conte's last logged call is 2026-12-07 (C3).
 - Not logged: texts for both reps (no text object; Texted disposition only). Callbacks for Michael Lipman and Ben Conte (callback_date / call_outcome not on COMPANY).
 
