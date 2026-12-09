@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-09T15:21:17Z",
+ "_pulled_at": "2026-12-09T21:31:59Z",
  "_date": "2026-12-09",
  "Accent Homes": {
   "hubspot_company_id": "42473555539",
@@ -149,7 +149,7 @@
   "hubspot_company_id": "33759721627",
   "hubspot_company_name": "Ascot Homes",
   "owner": "Michael Lipman",
-  "last_outreach": "2026-12-01",
+  "last_outreach": "2026-12-09",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -179,12 +179,12 @@
    {
     "name": "Ryan Johnson",
     "title": "Chief Financial Officer",
-    "phone": "",
+    "phone": "+19102157882",
     "email": "ryan@ascotgrp.com"
    }
   ],
-  "contacts_with_phone": 1,
-  "contacts_with_email_only": 4,
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 3,
   "note": ""
  },
  "BUILD RALEIGH, LLC": {
@@ -316,7 +316,7 @@
  "Broadstreet Homes": {
   "hubspot_company_id": "22164230312",
   "hubspot_company_name": "Broadstreet Homes, Inc.",
-  "owner": "Christopher Hubler",
+  "owner": "no owner",
   "last_outreach": "2026-06-30",
   "open_or_past_deals": 0,
   "contacts": [
@@ -464,7 +464,7 @@
  "Chesapeake Homes": {
   "hubspot_company_id": "39090536746",
   "hubspot_company_name": "Chesapeake Homes",
-  "owner": "Christopher Hubler",
+  "owner": "no owner",
   "last_outreach": "2025-09-18",
   "open_or_past_deals": 0,
   "contacts": [
@@ -572,8 +572,8 @@
  "City Choice Homes": {
   "hubspot_company_id": "36267256757",
   "hubspot_company_name": "City Choice Homes",
-  "owner": "Christopher Hubler",
-  "last_outreach": "2026-11-24",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-12-09",
   "open_or_past_deals": 2,
   "contacts": [
    {
@@ -1566,7 +1566,7 @@
   "hubspot_company_id": "20360324871",
   "hubspot_company_name": "Kinger Homes",
   "owner": "Ben Conte",
-  "last_outreach": "2026-06-15",
+  "last_outreach": "2026-12-09",
   "open_or_past_deals": 0,
   "contacts": [
    {

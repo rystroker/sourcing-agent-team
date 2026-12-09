@@ -64,7 +64,7 @@
    "sql": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hs_email_subject, hubspot_owner_id, COMPANY.hs_object_id FROM EMAIL WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','29863267955','61846618006','61846616928','20360293642','31650454351','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','31952098156','36311530405','25182864790','56012774916') AND hs_timestamp >= '2026-12-04' ORDER BY hs_timestamp DESC LIMIT 1000",
    "format": "tsv",
    "save": "runs/2026-12-09/raw/history/emails-new.tsv",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "history/emails-full",
@@ -82,7 +82,7 @@
    "sql": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hs_call_title, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id FROM CALL WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','29863267955','61846618006','61846616928','20360293642','31650454351','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','31952098156','36311530405','25182864790','56012774916') AND hs_timestamp >= '2026-12-04' ORDER BY hs_timestamp DESC LIMIT 1000",
    "format": "tsv",
    "save": "runs/2026-12-09/raw/history/calls-new.tsv",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "history/calls-full",
@@ -100,7 +100,7 @@
    "sql": "SELECT hs_object_id, hs_timestamp, hs_meeting_title, hubspot_owner_id, hs_meeting_outcome, COMPANY.hs_object_id FROM MEETING WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','29863267955','61846618006','61846616928','20360293642','31650454351','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','31952098156','36311530405','25182864790','56012774916') AND hs_timestamp >= '2026-12-04' ORDER BY hs_timestamp DESC LIMIT 1000",
    "format": "tsv",
    "save": "runs/2026-12-09/raw/history/meetings-new.tsv",
-   "status": "todo"
+   "status": "done"
   },
   {
    "id": "history/meetings-full",

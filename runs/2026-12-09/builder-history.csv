@@ -1,6 +1,9 @@
 builder,company_id,date,kind,direction,who,what,outcome,id
-TRIPLE A HOMES INC,25182864790,2026-12-04,email,out,Ben Conte,Re: New Homebuilder Finance Program ,,122695740673
+TruForge Homes,62139887013,2026-12-07,email,out,Ben Conte,"141 Wilkinson Ct SE Concord, NC 28025",,122981923473
+TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122979857475
+TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122980021870
 TRIPLE A HOMES INC,25182864790,2026-12-04,email,out,Ben Conte,Re: BTR oppoirtunity,,122695448249
+TRIPLE A HOMES INC,25182864790,2026-12-04,email,out,Ben Conte,Re: New Homebuilder Finance Program ,,122695740673
 TRIPLE A HOMES INC,25182864790,2026-12-04,call,out,Ben Conte,Call with Gerry Felton,No answer,122695805953
 TRIPLE A HOMES INC,25182864790,2026-06-23,email,out,Ben Conte,New Homebuilder Finance Program&nbsp;,,111622427460
 TRIPLE A HOMES INC,25182864790,2025-09-24,email,out,Ben Conte,New Construction Lending Program,,89583912611
@@ -14,6 +17,7 @@ TRIPLE A HOMES INC,25182864790,2024-11-04,call,out,Ben Conte,Call with Gerry Fel
 TRIPLE A HOMES INC,25182864790,2024-10-30,email,out,Ben Conte,Inquiry on Available Lots and Homes for Purchase,,63521643046
 TRIPLE A HOMES INC,25182864790,2024-10-30,call,out,Ben Conte,Call with Dan Morse,Voice message confirmed,63521950898
 TRIPLE A HOMES INC,25182864790,2024-10-30,call,out,Ben Conte,Call with Gerry Felton,Voice message confirmed,63521975552
+TL Hardin Group,62247136864,2026-12-08,email,out,Michael Lipman,Raleigh Construction,,123013429624
 Stoneworks,21468796524,2026-11-16,email,in,Ben Conte,Accepted: Avenue One | Stoneworks,,121243802746
 Stoneworks,21468796524,2026-11-16,email,in,Ryan Stroker,"Invitation: Avenue One | Stoneworks @ Mon Nov 16, 2026 5pm - 5:30pm (EST) (Ryan Stroker)",,121206656429
 Stoneworks,21468796524,2026-11-16,meeting,,Ben Conte,Avenue One | Stoneworks,,121207992715
@@ -227,8 +231,8 @@ Sangster Investments,39089855536,2025-01-16,call,out,Audley Clarke,Call with Joh
 Sangster Investments,39089855536,2024-04-17,call,out,Michael MacNeil,"Call with Sangster, Doobay",No answer,51179803033
 Sangster Investments,39089855536,2024-04-10,call,out,Michael MacNeil,"Call with Sangster, Doobay",Connected,50729581741
 Riverway Homes,36311530405,2026-12-07,email,out,Ben Conte,Re: 64 units in Independence Heights,,122943325480
-Riverway Homes,36311530405,2026-12-07,email,out,Ben Conte,Re: 64 units in Independence Heights,,122947015488
 Riverway Homes,36311530405,2026-12-07,email,in,Ben Conte,Re: 64 units in Independence Heights,,122916760125
+Riverway Homes,36311530405,2026-12-07,email,out,Ben Conte,Re: 64 units in Independence Heights,,122947015488
 Riverway Homes,36311530405,2026-12-07,call,out,Ben Conte,Call with John Santasiero,Wrong number,122980091650
 Riverway Homes,36311530405,2026-12-07,call,out,Ben Conte,Call with John Santasiero,No answer,122980044309
 Riverway Homes,36311530405,2026-11-24,email,out,Ben Conte,Re: 64 units in Independence Heights,,121991314522
@@ -658,8 +662,43 @@ NEW HOME INC LLC,19238114686,2025-08-11,email,out,Ben Conte,Builder-Focused Lend
 NEW HOME INC LLC,19238114686,2025-08-06,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,85243184928
 NEW HOME INC LLC,19238114686,2025-02-25,call,out,Ben Conte,Call with Debra Nagle,Connected,73712855812
 Massengill Design-Build,30631757861,2026-12-03,email,out,Michael Lipman,Reconnecting / Wake County Construction,,122548418398
+Kinger Homes,20360324871,2026-12-09,email,out,Michael Lipman,Reconnecting / Charlotte Construction,,123069277855
+Kinger Homes,20360324871,2026-12-09,call,out,Michael Lipman,Call with Dhanesh Kinger,Left voicemail,123071721341
+Kinger Homes,20360324871,2026-06-15,email,out,Ben Conte,New Homebuilder Finance Program ,,111073243299
+Kinger Homes,20360324871,2025-09-11,email,out,Audley Clarke,Homebuilder Financing for KINGER DEVELOPMENT & INVESTMENTS LLC,,88454993486
+Kinger Homes,20360324871,2025-09-04,email,out,Audley Clarke,Homebuilder Financing for KINGER DEVELOPMENT & INVESTMENTS LLC,,87975137284
+Kinger Homes,20360324871,2025-09-04,email,out,Audley Clarke,Homebuilder Financing for KINGER DEVELOPMENT & INVESTMENTS LLC,,87974609052
+Kinger Homes,20360324871,2025-09-02,email,out,Audley Clarke,Homebuilder Financing for KINGER DEVELOPMENT & INVESTMENTS LLC,,87866646583
+Kinger Homes,20360324871,2025-09-02,email,out,Audley Clarke,Homebuilder Financing for KINGER DEVELOPMENT & INVESTMENTS LLC,,87855398408
+Kinger Homes,20360324871,2025-09-02,email,out,Audley Clarke,Homebuilder Financing for KINGER DEVELOPMENT & INVESTMENTS LLC,,87856635416
+Kinger Homes,20360324871,2025-06-23,email,out,Audley Clarke,New Capital Solutions for Land & Lot Projects,,81961402015
+Kinger Homes,20360324871,2024-12-05,email,in,Audley Clarke,Re: Catching Up & Exploring Opportunities,,66034978480
+Kinger Homes,20360324871,2024-12-05,email,out,Audley Clarke,Re: Catching Up & Exploring Opportunities,,66031977842
+Kinger Homes,20360324871,2024-12-05,email,in,Audley Clarke,Re: Catching Up & Exploring Opportunities,,66030326561
+Kinger Homes,20360324871,2024-12-05,email,out,Audley Clarke,Catching Up & Exploring Opportunities,,66023783340
+Kinger Homes,20360324871,2024-12-05,email,out,Audley Clarke,Re: Catching Up & Exploring Opportunities,,66031310197
+Kinger Homes,20360324871,2024-12-04,call,out,Audley Clarke,Call with Veeral Kinger,Wrong number,65940844208
+Kinger Homes,20360324871,2024-12-04,call,out,Audley Clarke,Call with Dhanesh Kinger,Left voicemail,65940858700
+Kinger Homes,20360324871,2024-12-04,call,out,Audley Clarke,Call with Dhanesh Kinger,Left voicemail,65940968280
+Kinger Homes,20360324871,2024-12-03,email,out,Audley Clarke,Catching Up & Exploring Opportunities,,65842050436
+Kinger Homes,20360324871,2024-11-14,email,out,Audley Clarke,Follow-up,,64600545884
+Kinger Homes,20360324871,2024-11-14,call,out,Audley Clarke,Call with Dhanesh Kinger,Left voicemail,64600330108
+Kinger Homes,20360324871,2024-08-27,email,out,Audley Clarke,Email: >> Re: Inquiry on Available Lots and Homes for Purchase,,59039635614
+Kinger Homes,20360324871,2024-08-27,email,out,Audley Clarke,Re: Inquiry on Available Lots and Homes for Purchase,,59037148276
+Kinger Homes,20360324871,2024-08-27,call,out,Audley Clarke,Call with Dhanesh Kinger,Left voicemail,59039258986
+Kinger Homes,20360324871,2024-08-15,email,out,Audley Clarke,Inquiry on Available Lots and Homes for Purchase,,58279430030
+Kinger Homes,20360324871,2024-08-15,email,out,Audley Clarke,Re: Inquiry on Available Lots and Homes for Purchase,,58288848941
+Kinger Homes,20360324871,2024-08-15,email,out,Audley Clarke,Inquiry on Available Lots and Homes for Purchase,,58280038436
+Kinger Homes,20360324871,2024-08-15,email,in,Audley Clarke,Re: Inquiry on Available Lots and Homes for Purchase,,58280212354
+Kinger Homes,20360324871,2024-08-15,email,out,Audley Clarke,Inquiry on Available Lots and Homes for Purchase,,58280041327
+Kinger Homes,20360324871,2024-08-15,email,out,Audley Clarke,Email: >> Re: Inquiry on Available Lots and Homes for Purchase,,58289047330
+Kinger Homes,20360324871,2024-08-15,email,out,Audley Clarke,Inquiry on Available Lots and Homes for Purchase,,58279409746
+Kinger Homes,20360324871,2024-08-15,call,out,Audley Clarke,Call with Dhanesh Kinger,No answer,58280039214
+Kinger Homes,20360324871,2024-08-15,call,out,Audley Clarke,Call with Veeral Kinger,Left voicemail,58280043865
 JR Homes,31650454351,2026-12-02,email,out,Ben Conte,Avenue One – A&D / AD&C overview,,122495187456
 JR Homes,31650454351,2026-12-02,call,out,Ben Conte,Call with John Ray,Connected,122450614022
+Impression Homes,44952823968,2026-04-27,email,out,Ben Conte,New Homebuilder Finance Program ,,108734839166
+Impression Homes,44952823968,2026-04-27,email,out,Ben Conte,New Homebuilder Finance Program ,,108734751856
 Hopper Communities,20360293642,2026-05-08,email,out,Ben Conte,New Homebuilder Finance Program&nbsp;,,109371049518
 Hopper Communities,20360293642,2025-09-02,call,out,Audley Clarke,Call with Marcus Hughes,Left voicemail,87824260892
 Hopper Communities,20360293642,2025-08-21,call,out,Audley Clarke,Call with Marcus Hughes,Texted,86922992400
@@ -824,6 +863,7 @@ Baker Residential,60502219407,2024-07-09,email,out,,Inquiry on Available Lots an
 Baker Residential,60502219407,2024-07-09,call,out,Audley Clarke,Call with Christopher Baker,Voice message confirmed,55956335888
 Baker Residential,60502219407,2024-07-09,call,out,Audley Clarke,Call with Scott Seaman,Voice message confirmed,55959026052
 "BUILD RALEIGH, LLC",61846616676,2026-12-07,email,out,Michael Lipman,Reconnecting / Raleigh Construction,,122925339685
+Ascot Homes,33759721627,2026-12-09,call,out,Michael Lipman,Call with Ryan Johnson,Left live message,123064911967
 Ascot Homes,33759721627,2026-12-01,email,out,Michael Lipman,Reconnecting / Raleigh Construction,,122320752016
 Ascot Homes,33759721627,2026-06-25,email,out,Michael Lipman,Reconnect / NC Construction,,111769816969
 Ascot Homes,33759721627,2026-03-24,email,out,Michael Lipman,Fayetteville New Construction,,106866924395
