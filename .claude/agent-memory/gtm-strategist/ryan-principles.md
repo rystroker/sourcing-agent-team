@@ -1859,3 +1859,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Found: real reds (no calls logged by Mike on Ascot, RiverWILD, Caruso; Ascot nothing since Dec 1; no CEO reply from Ryan logged on any) plus a bug: rough.py handed the rep's emails out in order, so Mike's Dec 8 emails filled Day 3 "CEO reply" and left Day 6 "Email 2" missed.
 - Became: the CEO reply step takes only emails Ryan sent (rough-activity "who" = Ryan Stroker); rep emails fill Email 1, 2, 3. RiverWILD and Caruso now show Email 2 done Dec 8 (green); the Day 3 red reads "no CEO reply from Ryan logged". rough.py --test covers it. Note: rerunning rough.py mid-day replays from yesterday and drops same-day removals (Raleigh Custom had to be removed again).
 - 2026-12-09, Ryan: "Merge". The Loop CEO-step fix (commit 11070f9) merged to main with the other session's create-on-release v2 and Verify hard stops; launch files taken from main's newest build.
+
+## 2026-12-09 — Flagged Elementix emails = bad contact info
+- Ryan: "this example is appropriately flagged and should not qualify as a validated contact. As a result, this would need further analysis. So for the meantime, put this as bad contact info and filter out."
+- Became: `load_approved.bad_contact()`: an Elementix contact whose emails are all tagged (risky, unknown, employer address) is bad contact info. The lead goes to Needs contact ("needs analysis") and comes off the board. The loader now removes any lead that leaves the Pool. Moved: W & W, Videlle (Famori), Hayden Marshburn.
+- Open: older Elementix rows were saved without a deliverability tag, so they can't be judged.

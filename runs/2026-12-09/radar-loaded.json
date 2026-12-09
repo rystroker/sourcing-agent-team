@@ -9,10 +9,8 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
-"site_code": "NL-BDE54832",
-"builder_on_board": "W & W Builders"
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis"
 },
 {
 "id": "pi:10018407",
@@ -57,10 +55,8 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
-"site_code": "NL-BF8C6419",
-"builder_on_board": "Famori family"
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis"
 },
 {
 "id": "pi:10025281",
@@ -293,10 +289,8 @@
 "loan": "CLEAR",
 "lender": "no loan on record for the entity since Jun 2024",
 "checked_on": "2026-12-09",
-"where": "Allocation",
-"why": "approved and loan check CLEAR",
-"site_code": "NL-6E95037E",
-"builder_on_board": "Hayden Marshburn Custom Homes"
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis"
 },
 {
 "id": "pi_raleigh:1408175",
