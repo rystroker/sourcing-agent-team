@@ -26,6 +26,9 @@ moving leads to the allocation page, and then the call sheets updating").
 
 ## 3. Load and rebuild Allocation
 - `python3 -I scripts/load_approved.py --date <today> --merge` (merges only the loaded builders into today's files).
+- Then rebuild the triage list so the Radar knows which leads were placed (Ryan, 2026-12-09: the page kept offering
+  released leads as "Goes to Allocation on the next load"): `python3 -I scripts/lead_triage.py --snap <snap in runs/<today>/lead-triage.json> --date <today>`.
+- Timestamps written to the db (`done_at`) come from the clock (`date -u +%Y-%m-%dT%H:%M:%SZ`), never typed by hand.
 - Rebuild, the one way (systems plan step 5, "one build, no live patching"): `python3 -I scripts/refresh_today.py --date <today>`.
   It re-runs the saved pulls' builds, then make_launch_sheets → make_callsheets_from_picks → data_health → make_app, then
   `check_run.py` and `check_picks.py`. Picks are unchanged, so call sheets carry the same builders. Never edit a built or
