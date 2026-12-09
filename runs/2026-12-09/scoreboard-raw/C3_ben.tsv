@@ -1,0 +1,6 @@
+# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-09]
+# footer: Showing 3 of 1344 total results.
+Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
+Riverway Homes	122980044309	2026-12-07	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
+TruForge Homes	122979857475	2026-12-07	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
+TruForge Homes	122980021870	2026-12-07	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20

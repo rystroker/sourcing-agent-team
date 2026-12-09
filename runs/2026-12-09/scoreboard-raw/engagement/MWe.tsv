@@ -1,0 +1,9 @@
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-03' AND hs_timestamp < '2026-12-10' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [re-pulled 2026-12-09]
+# footer: Showing 6 of 6 total results.
+(Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
+2026-12-07T17:30:00Z	Michael Lipman (81820750)	17682205445
+2026-12-07T22:30:00Z	Ryan Stroker (522778524)	18926241450
+2026-12-08T16:30:00Z	Kayla Doyle (209826718)	53509263397
+2026-12-08T19:00:00Z	Ryan Stroker (522778524)	56577470060
+2026-12-08T19:00:00Z	Gavin OHara (80449183)	56577470060
+2026-12-03T16:24:01.460Z	Unassigned	60516665646

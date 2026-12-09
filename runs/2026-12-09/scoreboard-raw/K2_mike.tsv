@@ -1,0 +1,4 @@
+# query: SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16' [rows from 2026-12-04 re-pulled 2026-12-09]
+# footer: Showing 1 of 1 total results.
+Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call outcome [hs_call_disposition]	Company [hs_object_id]
+Baker Residential of the Carolinas	122340945329	2026-12-01	b2cf5968-551e-4856-9783-52b3da59a7d0	60502219407

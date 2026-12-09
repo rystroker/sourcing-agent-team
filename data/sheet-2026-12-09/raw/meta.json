@@ -1,0 +1,6 @@
+{
+ "modifiedTime": "2026-12-05T12:41:44.330Z",
+ "pulled_at": "2026-12-09T11:20:00Z",
+ "source": "Google Drive get_file_metadata + Sheets get_values (whole-tab ranges; tool output saved to file by the connector, copied by code)",
+ "note": "Projects & land (7,869 rows), Builders (1,494), tab-just-new-project-leads (122 leads), tab-held-leads (297) pulled whole 2026-12-09: cell for cell identical to data/sheet-2026-12-07; Drive modifiedTime unchanged since 2026-12-05. new-leads-00.json = copy of the 23 live leads from sheet-2026-12-07 (the other 99 wait on Radar triage)."
+}
