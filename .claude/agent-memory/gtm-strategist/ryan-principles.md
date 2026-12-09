@@ -1869,3 +1869,4 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-09: All app threads ship the same way
 - Quote: "check all 3 ongoing threads that are attempting to improve the app and make sure all 3 are aligned in the same way".
 - Became: reference/app-threads.md, one 8-step protocol (sync, branch, merge first, pull HubSpot, build, check, publish both apps, push launch files) and a table for refused publishes, unpushed live versions and generated-file conflicts; scripts/refresh_today.py refuses to build when the checkout is behind origin/main and prints the commit it built on; CLAUDE.md points to it. Sent to "Call window visual redesign" and "Architecture Audit. Step 4" with a request to confirm.
+- 2026-12-09, Ryan: "Yes" (merge the protocol). reference/app-threads.md, the refresh_today guard and the CLAUDE.md pointer are on main. All three threads confirmed aligned: nothing unpushed; live apps v123 / v67 hold every thread's work.
