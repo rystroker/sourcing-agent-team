@@ -848,7 +848,9 @@ def rough_strip():
     again when picked), engaged this week (scripts/rough_kpi.py, the Scoreboard's count) and whether the refill is paused."""
     out = {"paused": False}
     try:
-        st = json.load(open(os.path.join(ROOT, "runs", RUN, "rough-state.json"), encoding="utf-8"))
+        st = _F.rough_state(RUN)   # through facts.py (systems plan step 6)
+        if st is None:
+            raise OSError("no Rough view")
     except (OSError, ValueError):
         return out
     import importlib.util as _u
@@ -961,9 +963,9 @@ def main():
         # Ryan 2026-12-02: the board's picks and the call sheets "always need to be aligned": a builder in a Rough leads with
         # its Rough slot's project (rough-state.json), the same project its call sheet shows.
         _slotp = {}
-        _rsp = os.path.join(ROOT, "runs", RUN, "rough-state.json")
-        if os.path.exists(_rsp):
-            for _rv in json.load(open(_rsp, encoding="utf-8")).get("reps", {}).values():
+        _rst = _F.rough_state(RUN)
+        if _rst:
+            for _rv in _rst.get("reps", {}).values():
                 for _sl in _rv.get("slots", []):
                     if _sl.get("builder") and _sl.get("project"):
                         _slotp[_sl["builder"]] = _sl["project"]
@@ -1222,9 +1224,9 @@ def main():
     # Ryan 2026-12-02: "update the artifact to show the PICKS": on a dated build, each rep's current Rough (rough-state.json)
     # shows as that rep's pick, so the board opens on who has what today. Choices made on the board start from it.
     INROUGH = {}
-    _rs = os.path.join(ROOT, "runs", RUN, "rough-state.json")
-    if RUN != "2026-11-30" and os.path.exists(_rs):
-        for _rk, _rv in json.load(open(_rs, encoding="utf-8")).get("reps", {}).items():
+    _rs = _F.rough_state(RUN)
+    if RUN != "2026-11-30" and _rs:
+        for _rk, _rv in _rs.get("reps", {}).items():
             for _sl in _rv.get("slots", []):
                 if _sl.get("builder"):
                     INROUGH[_sl["builder"]] = {"ben": "Ben", "mike": "Mike"}.get(_rk, _rk.title())

@@ -126,6 +126,11 @@
     {
       "pattern": "its question form when a fact it names is shaky|three opening lines for the builder",
       "why": "No question-form opener in a brief (Ryan, 2026-12-01)"
+    },
+    {
+      "pattern": "rough-state\\.json[^.\\n]{0,30}(the only home|one home|the one record|the record)\\b",
+      "allow_if": "view|step 6",
+      "why": "Systems plan step 6 (Ryan, 2026-12-09): the funnel log is the one record of the Rough; rough-state.json is the day's view"
     }
   ],
   "rules_must_match": [

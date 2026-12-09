@@ -228,7 +228,9 @@ def refill_section(date):
     e = lambda v: html.escape(str(v if v is not None else ""))
     opens = []
     try:
-        st = json.load(open(os.path.join(ROOT, "runs", date, "rough-state.json"), encoding="utf-8"))
+        st = A.F.rough_state(date) if hasattr(A, "F") else __import__("facts").rough_state(date)
+        if st is None:
+            raise OSError("no Rough view")
         for tag, r in (st.get("reps") or {}).items():
             n = sum(1 for x in (r.get("slots") or []) if x.get("status") == "filled")
             opens.append(f"{tag.title()} {15 - n} open")
@@ -276,7 +278,7 @@ def rough_log_section(date, S=None, today=None):
     import importlib.util as iu
     sp = iu.spec_from_file_location("rough_log", os.path.join(ROOT, "scripts", "rough_log.py"))
     RL = iu.module_from_spec(sp); sp.loader.exec_module(RL)
-    st, hp = RL.newest("rough-state.json", date), RL.newest("builder-history.csv", date)
+    st, hp = RL.newest(RL.F.ROUGH_VIEW, date), RL.newest("builder-history.csv", date)
     if not st:
         return ""
     import funnel as FN   # Ryan, 2026-12-09 ("go"): the Rough log reads the funnel log (data/events/funnel.csv)

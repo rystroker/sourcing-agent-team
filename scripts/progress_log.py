@@ -8,7 +8,7 @@ or not added (with the reason). Reads runs/<d>/radar-triage.json, radar-loaded.j
 
     python3 -I scripts/progress_log.py --date 2026-12-07
 Stdlib only."""
-import argparse, csv, json, os
+import argparse, csv, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LOG = os.path.join(ROOT, "data", "progress-log.csv")
@@ -42,7 +42,8 @@ def main():
         x = d.get("data", d)
         picks[x.get("builder")] = x
     rough = {}
-    st = jl(os.path.join(run, "rough-state.json")) or {}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import facts as _RF   # through facts.py (step 6)
+    st = _RF.rough_state(a.date) or {}
     for tag, r in (st.get("reps") or {}).items():
         for sl in r.get("slots", []):
             if sl.get("status") == "filled":

@@ -25,9 +25,10 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import facts as F  # noqa: E402  F.bkey: the one builder key
 
 LOG = os.path.join(ROOT, "data", "events", "funnel.csv")
-COLS = ["ts", "builder_id", "project_id", "stage", "outcome", "reason", "rep", "actor", "rule_version", "source_ref", "event_id", "builder", "project"]
+COLS = ["ts", "builder_id", "project_id", "stage", "outcome", "reason", "rep", "actor", "rule_version", "source_ref", "event_id", "builder", "project",
+        "detail"]   # detail: JSON, only on rough_record events (scripts/rough_events.py, systems plan step 6)
 ORDER = ["triage", "triage_decision", "attached", "loan_check", "placed", "rough", "touch", "engaged", "check_due", "left_rough", "check_answered",
-         "submitted", "capital_review", "deal"]
+         "submitted", "capital_review", "deal", "rough_record"]
 DEAL_STAGE = {"1158225588": "submitted", "1322133851": "capital_review", "1158225589": "deal"}
 import team as T  # noqa: E402  rules/team.json: the reps in one place
 REP_IDS = T.tag_by_owner()
@@ -87,8 +88,11 @@ def collect(date=None):
     for p in _runs("radar-loaded.json", date):
         for r in json.load(open(p, encoding="utf-8")).get("rows", []):
             out.append(_ev(_day(p), r.get("builder"), None, r.get("id"), "placed", r.get("where"), r.get("why"), src=rel(p)))
-    for p in _runs("rough-state.json", date):
-        st = json.load(open(p, encoding="utf-8"))
+    import rough_events as RE   # the Rough is replayed from this log (step 6), one view per day it changed
+    _rr = FN_load_cached()
+    for d_ in sorted({e["ts"] for e in _rr if e.get("stage") == RE.STAGE and (not date or e["ts"] <= date)}):
+        p = os.path.join(ROOT, "runs", d_, "rough-state.json")   # the view's name, for the event's source; not read
+        st = RE.replay(d_, events=_rr)
         for rep, R in (st.get("reps") or {}).items():
             for s in R.get("slots", []) + R.get("exited", []):   # a record Ryan removed is its own entry, below
                 if not s.get("builder") or not (s.get("entered") or s.get("loop_start")):
@@ -162,6 +166,38 @@ def load(path=LOG):
     return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
 
 
+def FN_load_cached():
+    return load()
+
+
+def migrate(path=LOG):
+    """One time (step 6): the header gains the detail column. Every row keeps its values; nothing else changes."""
+    if not os.path.exists(path):
+        return False
+    with open(path, newline="", encoding="utf-8") as f:
+        head = next(csv.reader(f), [])
+    if head == COLS:
+        return False
+    rows = load(path)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLS)
+        w.writeheader()
+        w.writerows({c: r.get(c, "") or "" for c in COLS} for r in rows)
+    return True
+
+
+def append(events, path=LOG):
+    """Append events as given (no de-duplication beyond the caller's). Never rewrites a row."""
+    migrate(path)
+    first = not os.path.exists(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLS)
+        if first:
+            w.writeheader()
+        w.writerows({c: e.get(c, "") or "" for c in COLS} for e in events)
+
+
 def sync(date=None, path=LOG, events=None):
     """Append events not yet in the log. Never rewrites a row."""
     have = {key(e) for e in load(path)}
@@ -169,13 +205,7 @@ def sync(date=None, path=LOG, events=None):
     seen = set()
     new = [e for e in new if not (key(e) in seen or seen.add(key(e)))]
     new.sort(key=lambda e: (e["ts"], ORDER.index(e["stage"]) if e["stage"] in ORDER else 99))
-    first = not os.path.exists(path)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLS)
-        if first:
-            w.writeheader()
-        w.writerows(new)
+    append(new, path)
     return new
 
 

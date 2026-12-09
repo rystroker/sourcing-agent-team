@@ -239,7 +239,9 @@ def main():
     a = ap.parse_args()
     run = os.path.join(ROOT, "runs", a.date)
     day = date.fromisoformat(a.date)
-    st = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    st = F.rough_state(a.date)   # through facts.py (systems plan step 6)
+    if st is None:
+        raise SystemExit(f"no Rough view for {a.date}: run rough.py first")
     mp = my_projects(run, day) or {}
     for t in REP_OWNER:
         slots = [s for s in st["reps"][t]["slots"] if s.get("status") == "filled"]

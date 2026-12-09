@@ -41,12 +41,12 @@ SQL = {
 
 def rough_builders(date):
     """{builder name: [company ids]} for every builder dealt to a Rough, from the newest rough-state.json <= date."""
-    p = F.rough_state_path(date)
-    if not p:
+    st = F.rough_state(date, exact=False)   # through facts.py (systems plan step 6)
+    if not st:
         return {}, None
+    p = F.rough_view_path(st["date"])
     import registry as REG
     reg = REG.Registry()
-    st = json.load(open(p, encoding="utf-8"))
     out = {}
     for r in (st.get("reps") or {}).values():
         for grp in ("slots", "exited", "removed"):

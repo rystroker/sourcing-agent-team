@@ -65,7 +65,7 @@ def main():
         sys.exit("--apply needs --quote with Ryan's words")
     today = date.fromisoformat(a.date)
     run = os.path.join(ROOT, "runs", a.date)
-    st = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    st = R.F.rough_state(a.date)   # today's view, through facts.py (systems plan step 6)
     picks = read_picks(a.picks, a.released_only)
     where = {s["builder"]: (t, s) for t, rep in st["reps"].items() for s in rep["slots"] if s.get("status") == "filled"}
     cands = {R.norm(c["builder"]): c for c in R.load_candidates(os.path.join(run, "call-list.csv"), None, today)}
@@ -146,6 +146,8 @@ def main():
     if a.apply and plan:
         st.setdefault("flags", []).append(f"board picks loaded on Ryan's word ({a.date}): {len(plan)} change(s)")
         json.dump(st, open(os.path.join(run, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+        import rough_events as RE   # the change is recorded in the funnel log, the one record (systems plan step 6)
+        print(f"{len(RE.record(st, a.date, src=f'runs/{a.date}/rough-state.json (load_picks.py)'))} Rough changes recorded in data/events/funnel.csv")
         write_mirrors(st, run, today)
         for t, rep in st["reps"].items():
             print(f"  {t}: {sum(1 for s in rep['slots'] if s.get('status') == 'filled')}/{rep.get('allowed', 15)} filled")

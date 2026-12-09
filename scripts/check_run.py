@@ -569,6 +569,11 @@ def check_rough_log_parity(run, root):
     bad = [f"Rough log: {A[x]['builder']} ({x[0]}, {x[2]}, {x[3]}) is in rough-state.json but not in the funnel log" for x in set(A) - set(B)]
     bad += [f"Rough log: {B[x]['builder']} ({x[0]}, {x[2]}, {x[3]}) is in the funnel log but not in rough-state.json" for x in set(B) - set(A)]
     bad += [f"Rough log: {A[x]['builder']} {c}: {A[x][c]} (rough-state) vs {B[x][c]} (funnel log)" for x in set(A) & set(B) for c in f if A[x][c] != B[x][c]]
+    # Systems plan step 6: the funnel log is the one record of the Rough; the day's rough-state.json is only its view
+    st = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    if st.get("approved"):
+        import rough_events as RE
+        bad += [f"Rough view: {x}" for x in RE.view_matches(st, date)]
     return bad
 
 
@@ -637,7 +642,7 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("triage", "Triage: no lead from a builder already worked", check_triage_worked),
           ("rules", "Rules: one home, every change logged", check_rules),
           ("schema", "Rules schema: types, required keys, ranges", check_schema),
-          ("funnel", "Funnel log: the Rough log matches rough-state.json", check_rough_log_parity),
+          ("funnel", "Funnel log: the one record; the Rough view and Rough log match it", check_rough_log_parity),
           ("pulls", "Pulls: every pulled file matches its schema", check_pulls),
           ("build", "One build: published apps match a fresh build", check_one_build)]
 

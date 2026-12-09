@@ -75,7 +75,7 @@ writes `runs/<today>/checks.md`. For each Worker marked FAIL:
    edit `scripts/check_run.py` during a run: if a check looks wrong, say so on Ryan's note for the Agent Architecture thread.
 
 The Rough and the rep dashboards (after the Scoreboard and the Call List, in this order):
-1. `python3 -I scripts/rough.py --date <today>`. It allocates nothing unless the standing `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`)
+1. `python3 -I scripts/rough.py --date <today>` (systems plan step 6: it starts from the funnel log replayed to yesterday and records each change as a `rough_record` event in `data/events/funnel.csv`, the one record; `rough-state.json` is today's view. Never edit either by hand: Ryan's picks go through `load_picks.py`, removals through `rough_remove.py`, both of which record). It allocates nothing unless the standing `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`)
    exists (you write it only after Ryan approves an allocation; schema `{"date","approved_by","approved_on"}`). Without it
    the script prints "allocation not approved: no slots filled" and the rest of this block is skipped.
 1a. **Every HubSpot pull runs through the pull queue (systems plan step 4; Ryan, 2026-12-09: "Pulls are scripts with

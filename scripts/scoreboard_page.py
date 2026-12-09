@@ -34,7 +34,8 @@ def build(date):
     sb = jl(os.path.join(run, "scoreboard-data.json")) or {}
     eng = jl(os.path.join(run, "scoreboard-engagement.json")) or {}
     ts = jl(os.path.join(run, "time-split.json")) or {}
-    st = jl(os.path.join(run, "rough-state.json")) or {}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import facts as _RF   # through facts.py (step 6)
+    st = _RF.rough_state(os.path.basename(run.rstrip(os.sep))) or {}
     loop = rd(os.path.join(run, "rough-loop-touches.csv"))
     hist = rd(os.path.join(run, "builder-history.csv"))
     today = dt.date.fromisoformat(date)
@@ -137,7 +138,7 @@ def build(date):
         for t in ("ben", "mike") for x in lates[t]]
     # The KPI (Ryan, 2026-12-04): "If a builder starts in the rough, and then is engaged in a given week, that weekly
     # count is what we're going to highlight". This week and last week, per rep, from scripts/rough_kpi.py.
-    prev_run = sorted(p_ for p_ in __import__("glob").glob(os.path.join(ROOT, "runs", "*", "rough-state.json"))
+    prev_run = sorted(p_ for p_ in __import__("glob").glob(os.path.join(ROOT, "runs", "*", _RF.ROUGH_VIEW))
                       if p_.split(os.sep)[-2] <= date)
     out["kpi"] = {"week": [d_.isoformat() for d_ in RK.week_of(today)],
                   "last_week": [d_.isoformat() for d_ in RK.week_of(today - dt.timedelta(days=7))],

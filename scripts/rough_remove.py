@@ -26,8 +26,8 @@ def main():
     ap.add_argument("--allow-seed", action="store_true")
     a = ap.parse_args()
     run = os.path.join(ROOT, "runs", a.date)
-    p = os.path.join(run, "rough-state.json")
-    st = json.load(open(p, encoding="utf-8"))
+    p = R.F.rough_view_path(a.date)   # today's view, through facts.py (systems plan step 6)
+    st = R.F.rough_state(a.date)
     seed = json.load(open(os.path.join(ROOT, "rules", "rough-seed.json"), encoding="utf-8"))
     seeded = {s["builder"] for r in seed["reps"].values() for s in r.get("slots", []) if s.get("builder")}
     want, done = set(a.builder), set()
@@ -51,6 +51,8 @@ def main():
         st["today"][tag]["filled"] = [b for b in st["today"][tag].get("filled", []) if b not in done]
     st.setdefault("flags", []).append(f"removed on Ryan's word ({a.date}): " + ", ".join(sorted(done)))
     json.dump(st, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
+    import rough_events as RE   # the change is recorded in the funnel log, the one record (systems plan step 6)
+    print(f"{len(RE.record(st, a.date, src=f'runs/{a.date}/rough-state.json (rough_remove.py)'))} Rough changes recorded in data/events/funnel.csv")
     R.write_status(os.path.join(run, "rough-status.md"), st, date.fromisoformat(a.date))
     arms = [{"date_assigned": s.get("entered") or a.date, "rep": R.sb.REPS[t][0] if t in R.sb.REPS else t,
              "position_in_hand": s.get("slot"), "builder": s["builder"], "project": s.get("project", ""),

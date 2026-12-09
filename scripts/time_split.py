@@ -52,11 +52,10 @@ def main():
     start, end = R.sub_bd(today, 5), R.sub_bd(today, 1)
     acts, status = R.load_activity(a.raw or os.path.join(run, "scoreboard-raw"))
     st = None
-    sp = a.state or os.path.join(run, "rough-state.json")
-    if not os.path.exists(sp) or not json.load(open(sp, encoding="utf-8")).get("approved"):
-        sp = R.find_prev_state(ROOT, today, None) if not a.state else None
-    if sp and os.path.exists(sp):
-        st = json.load(open(sp, encoding="utf-8"))
+    if a.state:   # a file named on the command line (dry runs)
+        st = json.load(open(a.state, encoding="utf-8")) if os.path.exists(a.state) else None
+    else:         # today's view, else the newest approved earlier one, through facts.py (systems plan step 6)
+        st = R.F.rough_state(a.date, approved=True) or R.F.rough_state(a.date, exact=False, before=True, approved=True)
     corral_ids = set()
     if os.path.exists(a.warm):
         corral_ids = {r["company_id"] for r in csv.DictReader(open(a.warm, newline="", encoding="utf-8")) if r.get("company_id")}

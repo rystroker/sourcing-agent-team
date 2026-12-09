@@ -54,9 +54,10 @@ def builder_ids(date):
     for h in (rd(hp[-1]) if hp else []):
         if h.get("company_id"):
             ids.setdefault(h["builder"], h["company_id"])
-    sp = os.path.join(ROOT, "runs", date, "rough-state.json")
-    if os.path.exists(sp):
-        for r in json.load(open(sp, encoding="utf-8")).get("reps", {}).values():
+    sys.path.insert(0, os.path.join(ROOT, "scripts")); import facts as _RF   # the Rough through facts.py (step 6)
+    _st = _RF.rough_state(date)
+    if _st:
+        for r in _st.get("reps", {}).values():
             for s in r.get("slots", []):
                 if s.get("builder") and s.get("company_id"):
                     ids[s["builder"]] = s["company_id"]

@@ -5,7 +5,7 @@
   builder_window(groups)       the builder's window over all its projects: "in window" | "infill" | "not in a window"
   is_held(name)                a held name (a bare LLC / LP not yet mapped to a builder, or not a builder at all)
   reachable(company_id, ...)   a phone OR an email on record for a contact who is not Disqualified (Ryan, 2026-11-29/30)
-  rough_members(date)          who is in each rep's Rough: the newest runs/<date>/rough-state.json, the only home
+  rough_members(date)          who is in each rep's Rough: the newest day's view (runs/<date>/rough-state.json); the record is the funnel log (step 6)
 
 The window lengths live in rules/prioritization.json `call_window`; no script carries its own copy
 (scripts/check_alignment.py fails if one returns). Stdlib only.
@@ -304,6 +304,46 @@ def reachable(company_id, on_record):
 
 
 # ---------------------------------------------------------------- who is in a Rough
+# Systems plan step 6: the record is the funnel log (scripts/rough_events.py); runs/<date>/rough-state.json is the day's
+# view, written by rough.py. Every script reads the Rough through these helpers, never by opening the file itself.
+ROUGH_VIEW = "rough-state.json"
+
+
+def rough_view_path(date):
+    """runs/<date>/rough-state.json (the day's view), whether or not it exists."""
+    return os.path.join(ROOT, "runs", date, ROUGH_VIEW)
+
+
+def rough_state(date=None, exact=True, approved=False, before=False):
+    """The Rough view as a dict, or None. exact: that day's view only; else the newest on or before date (before it,
+    with before=True). approved: skip a view written when no allocation was approved."""
+    if exact and date and not before:
+        cands = [rough_view_path(date)]
+    else:
+        cands = sorted(glob.glob(os.path.join(ROOT, "runs", "*", ROUGH_VIEW)), reverse=True)
+        if date:
+            d_ = lambda p_: os.path.basename(os.path.dirname(p_))
+            cands = [c for c in cands if (d_(c) < date if before else d_(c) <= date)]
+    for c in cands:
+        if os.path.exists(c):
+            try:
+                st = json.load(open(c, encoding="utf-8"))
+            except ValueError:
+                continue
+            if approved and not st.get("approved"):
+                continue
+            return st
+    return None
+
+
+def rough_history(date=None):
+    """[(day, Rough)] for every day the Rough changed, replayed from the funnel log (the record), oldest first."""
+    import rough_events as RE
+    ev = RE.FN.load()
+    days = sorted({e["ts"] for e in ev if e.get("stage") == RE.STAGE and (not date or e["ts"] <= date)})
+    return [(d, RE.replay(d, events=ev)) for d in days]
+
+
 def rough_state_path(date=None):
     states = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "rough-state.json")))
     if date:
@@ -313,10 +353,9 @@ def rough_state_path(date=None):
 
 def rough_members(date=None):
     """{rep_tag: [slot dict, ...]} for filled slots, in slot order, from the newest rough-state.json on or before date."""
-    p = rough_state_path(date)
-    if not p:
+    st = rough_state(date, exact=False)
+    if not st:
         return {}
-    st = json.load(open(p, encoding="utf-8"))
     return {tag: sorted([s for s in r.get("slots", []) if s.get("status") == "filled"], key=lambda s: s.get("slot", 0))
             for tag, r in (st.get("reps") or {}).items()}
 

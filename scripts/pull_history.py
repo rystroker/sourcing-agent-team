@@ -63,7 +63,10 @@ def board_ids():
 
 
 def plan(date):
-    st = json.load(open(os.path.join(ROOT, "runs", date, "rough-state.json"), encoding="utf-8"))
+    sys.path.insert(0, os.path.join(ROOT, "scripts")); import facts as _RF   # the Rough through facts.py (step 6)
+    st = _RF.rough_state(date)
+    if st is None:
+        raise SystemExit(f"no Rough view for {date} (runs/{date}/rough-state.json): run rough.py first")
     builders = sorted({sl["builder"] for r in st.get("reps", {}).values() for sl in r.get("slots", []) if sl.get("builder")})
     ids = board_ids()
     prev_hist = earlier("builder-history.csv", date)
@@ -73,9 +76,9 @@ def plan(date):
     prev_plan = earlier("plan.json", date)
     pulled = set(json.load(open(prev_plan, encoding="utf-8")).get("pulled", [])) if prev_plan else set()
     if not prev_plan:   # bootstrap: the 2026-12-02 hand pull covered every builder then in a Rough
-        bp = os.path.join(ROOT, "runs", "2026-12-02", "rough-state.json")
-        if os.path.exists(bp) and date > "2026-12-02":
-            pulled = {sl["builder"] for r in json.load(open(bp, encoding="utf-8"))["reps"].values() for sl in r["slots"] if sl.get("builder")}
+        bst = _RF.rough_state("2026-12-02")
+        if bst and date > "2026-12-02":
+            pulled = {sl["builder"] for r in bst["reps"].values() for sl in r["slots"] if sl.get("builder")}
     since = (dt.date.fromisoformat(os.path.basename(os.path.dirname(prev_hist))) - dt.timedelta(days=3)).isoformat() if prev_hist else ""
     inc = [ids[b] for b in builders if b in ids and b in pulled]
     full = [ids[b] for b in builders if b in ids and b not in pulled]

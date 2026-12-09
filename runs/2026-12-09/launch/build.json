@@ -2,7 +2,7 @@
  "date": "2026-12-09",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "397a13b61d7347ae04b48d5ed8ef30be8ca9da40a697ca829086bbf6374d350f",
-  "gtm-app.html": "aad21021edb64fbe6561a1ca86c51802c780d7ab0c2d2e326584b06c1fd76d5e"
+  "app.html": "a198d1ebb26a8c95eb96ab2d6ccf6a2c437fbc8182072dc9eee4a460ec3eae22",
+  "gtm-app.html": "bdf099ceec595a516cc0bab40ea2d828f4a81180b58d885988af8e887ac872a3"
  }
 }

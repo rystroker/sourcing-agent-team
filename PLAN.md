@@ -27,7 +27,7 @@ sits in four files.
 | Ryan's decisions | `ryan-principles.md`, his words, dated | Ryan | every thread appends; nobody edits | restated in `CLAUDE.md`, six agent files, the README |
 | The rules as numbers (lot band, windows, Rough size) | `rules/prioritization.json` | Ryan | one thread at a time, logged in `rules/CHANGELOG.md` | window lengths written into `window_rank.py` and again into `make_launch_sheets.py` |
 | Is a project in its call window | one function, read by every script | Ryan's rule; the Strategist applies it | the build thread | three scripts, two of which disagreed on the date field until today |
-| Who is in each rep's Rough | `rough-state.json` | Ryan picks or the refill fills; the Strategist approves | `rough.py` only | `cadence-arms.csv`, `rules/rough-seed.json`, the call sheets |
+| Who is in each rep's Rough | `data/events/funnel.csv` (rough_record events; `runs/<date>/rough-state.json` is the day's view, step 6) | Ryan picks or the refill fills; the Strategist approves | `rough.py`, `load_picks.py`, `rough_remove.py` (they record each change) | `cadence-arms.csv`, `rules/rough-seed.json`, the call sheets |
 | The plan | this file | Ryan | the Architecture thread | three threads' handoff notes |
 
 What changes, in order:
@@ -142,14 +142,15 @@ Elementix ──────┘     schemas/pulls/      registry  └─► funn
 | 3 | Lean validated rules | `rules/prioritization.json` parameters only; reps in `rules/team.json`; both schema-checked | Done 2026-12-09 |
 | 4 | Scripted pulls | Every HubSpot pull is `--plan` / run read-only / `--build`, validated against `schemas/pulls/`; nothing typed by hand. Results saved by `scripts/pull_queue.py` from the session transcript, never copied (add-on, Ryan 2026-12-09: "A, add it on top") | Done 2026-12-09 |
 | 5 | One build | Apps built only from dated sources; `refresh_today.py` is the one mid-day path; check_run "One build" fails a hand edit | Done 2026-12-09 |
-| 6 | Retire `rough-state.json` | The funnel log is the only record of who is in a Rough and why they left; the Rough's view is derived from it | Open |
+| 6 | Retire `rough-state.json` as a record | The funnel log is the only record of who is in a Rough and why they left; `rough-state.json` is the day's view, rebuilt from it | Done 2026-12-09 |
 
-**Step 6 in chunks** (25 scripts read `rough-state.json` today; 4 go through `scripts/facts.py`):
-1. **One reader.** Every script reads the Rough through `facts.py` (no script opens `rough-state.json` itself). Proof: every output byte-identical.
+**Step 6 in chunks** (25 scripts read `rough-state.json`; 4 went through `scripts/facts.py`). Done 2026-12-09, all three:
+1. **One reader.** Every script reads the Rough through `facts.py` (`rough_state`, `rough_history`); only rough.py, load_picks.py and rough_remove.py write the view, and check_run reads the run folder it checks. Proof: every output unchanged.
 2. **One writer.** `rough.py` appends each slot change (entry, arm, exit and why, held slot, callback) to the funnel log, and `facts.py` derives the Rough from it. Proof: check_run "funnel" parity (state vs funnel) shows no difference for 5 morning runs.
-3. **Retire.** `rough.py` stops writing `rough-state.json`; the parity check is replaced by a schema check on the funnel log. Proof: check_run `--test` and `--date` pass; call sheets and Rough log unchanged.
+3. **Retire as a record.** `rough.py` starts from the funnel log replayed to yesterday (`scripts/rough_events.py`), never from an earlier `rough-state.json`; each change to a slot, exit, removal or rep setting is one `rough_record` event. The file stays as the day's view (25 readers, like the apps in step 5) and check_run "funnel" fails when it differs from the log. Proof: every Rough view since 2026-12-01 replays exactly; today's rough.py output identical; funnel events identical (281 of 281).
 
 ## Change log
 - 2026-12-01: written and approved (Ryan: "yes, approve the plan and prepare for handoff to a new thread").
 - 2026-12-02: section 9 added (status and owed deliverables, Ryan: "update my owed deliverables for this plan"); section 8 infill item decided ("most timely").
 - 2026-12-09: section 10 added: the systems plan (steps 1 to 5 done) and step 6, retire rough-state.json, in 3 chunks (Ryan: "b").
+- 2026-12-09: step 6 done (Ryan: "a - you don't need my approval to finish this out. continue until completed"): the funnel log is the one record of the Rough; rough-state.json is its daily view.

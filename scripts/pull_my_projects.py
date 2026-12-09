@@ -93,9 +93,10 @@ def main():
     if os.path.exists(bp):
         rev = {v.get("hubspot_company_id"): k for k, v in json.load(open(bp, encoding="utf-8")).items()
                if isinstance(v, dict) and v.get("hubspot_company_id")}
-    sp = os.path.join(ROOT, "runs", a.date, "rough-state.json")
-    if os.path.exists(sp):
-        for r in json.load(open(sp, encoding="utf-8")).get("reps", {}).values():
+    sys.path.insert(0, os.path.join(ROOT, "scripts")); import facts as _RF   # the Rough through facts.py (step 6)
+    _st = _RF.rough_state(a.date)
+    if _st:
+        for r in _st.get("reps", {}).values():
             for sl in r.get("slots", []):
                 if sl.get("company_id") and sl.get("builder"):
                     rev.setdefault(str(sl["company_id"]), sl["builder"])

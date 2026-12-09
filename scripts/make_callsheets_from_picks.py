@@ -264,10 +264,10 @@ for _w in csv.DictReader(open(os.path.join(ROOT, "runs", "2026-12-01", "hubspot-
 # (runs/<date>/rough-state.json, newest), so builders the rolling refill adds get a call sheet, and so a brief.
 # The hard-coded PICKS stay only as the fallback when no Rough state exists.
 REPS = _team.field("display_name", "page")
-_states = sorted(_g.glob(os.path.join(ROOT, "runs", "*", "rough-state.json")))
+_st = WR.F.rough_state(exact=False)   # the newest Rough view, through facts.py (systems plan step 6)
+_states = [WR.F.rough_view_path(_st["date"])] if _st else []
 HANDS, STATE_SRC = {}, ""
 if _states:
-    _st = json.load(open(_states[-1], encoding="utf-8"))
     STATE_SRC = os.path.relpath(_states[-1], ROOT)
     for _k, _rep in REPS.items():
         _slots = [sl for sl in (_st.get("reps", {}).get(_k, {}).get("slots") or []) if sl.get("builder") and sl.get("status") in ("filled", "locked")]

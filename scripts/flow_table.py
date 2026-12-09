@@ -62,7 +62,8 @@ def build(date):
     if cl is not None:
         add("…loan check CLEAR", sum(1 for r in cl if r.get("call_window") == "in window" and r.get("loan_screened") == "yes"),
             "call-list.csv loan_screened = yes")
-    st = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8")) if os.path.exists(os.path.join(run, "rough-state.json")) else None
+    import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import facts as _RF   # the Rough through facts.py (step 6)
+    st = _RF.rough_state(os.path.basename(run.rstrip(os.sep)))
     members = {}
     if st and st.get("approved"):
         for tag, rep in st["reps"].items():

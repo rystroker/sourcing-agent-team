@@ -31,9 +31,9 @@ if cl and "call_window" in cl[0]:
     for c in rough.load_candidates(os.path.join(run, "call-list.csv"), a.warm_list if os.path.exists(a.warm_list) else None):
         if win.get(c["builder"], "in window") != "in window":
             bad.append(f"candidate for a slot, not in a call window: {c['builder']}")
-sp = os.path.join(run, "rough-state.json")
-if os.path.exists(sp):
-    st = json.load(open(sp, encoding="utf-8"))
+import facts as _RF   # the Rough through facts.py (systems plan step 6)
+st = _RF.rough_state(os.path.basename(run.rstrip(os.sep)))
+if st:
     for tag, rep in (st.get("reps") or {}).items():
         for s in rep.get("slots", []):
             if s.get("builder") and screened.get(s["builder"]) == "no":

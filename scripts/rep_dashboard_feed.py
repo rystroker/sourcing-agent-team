@@ -82,11 +82,11 @@ def main():
     a = ap.parse_args()
     today = date.fromisoformat(a.date)
     run = a.run_dir or os.path.join(ROOT, "runs", a.date)
-    sp = a.state or os.path.join(run, "rough-state.json")
-    if not os.path.exists(sp) or not json.load(open(sp, encoding="utf-8")).get("approved"):
+    # the day's Rough view, through facts.py (systems plan step 6); --state names a file for dry runs
+    st = (json.load(open(a.state, encoding="utf-8")) if os.path.exists(a.state) else None) if a.state else R.F.rough_state(a.date)
+    if not st or not st.get("approved"):
         print(R.NOT_APPROVED + ": no rep dashboard feed written")
         return 0
-    st = json.load(open(sp, encoding="utf-8"))
     out = a.out_dir or os.path.join(run, "rep-dashboard")
     comp = a.comparables or os.path.join(run, "comparables", "comparables.csv")
     manifest, skipped = [], []

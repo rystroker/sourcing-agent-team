@@ -24,7 +24,7 @@
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",
   "refill paused by Ryan since 2026-12-03: open slots stay open"
  ],
- "previous_state": "runs/2026-12-07/rough-state.json",
+ "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-09)",
  "reps": {
   "ben": {
    "allowed": 15,

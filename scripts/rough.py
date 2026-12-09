@@ -9,13 +9,15 @@ Reads:  runs/<date>/rough-approved.json     the Strategist writes it ONLY after 
         runs/<date>/call-list.csv           ranked candidates (sections ranked, then next up, in rank order)
         --warm-list CSV (optional)          warm builders with a project, ranked; put first. Until it exists the
                                             Call List order is used with rows flagged "known builder" first.
-        runs/<prev>/rough-state.json        the latest earlier APPROVED state (or --prev-state)
+        data/events/funnel.csv              the Rough as of yesterday, replayed (scripts/rough_events.py; systems
+                                            plan step 6). rough-state.json is today's view, never the next day's input
         runs/<date>/scoreboard-raw/         K1 (emails), K2 (calls), CB1 (callbacks) TSVs the Scoreboard already pulled
         runs/<date>/rough-events.csv        optional: company_id,builder,event,date,note   event = reply | engaged |
                                             meeting | disqualified | callback (HubSpot facts the Strategist copies in)
         rules/rough-approved.json refill_paused  {"value": true, ...}: progress and exits are still recorded, but no
                                             open slot is filled (Ryan, 2026-12-03)
 Writes: runs/<date>/rough-state.json, runs/<date>/rough-status.md   (--out-dir to redirect, for dry runs)
+        data/events/funnel.csv              one rough_record event per slot, exit, removal or rep setting that changed
 
 RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth; README "The Rough")
   * Slots: 15 per rep. A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
@@ -449,20 +451,7 @@ def slot_progress(slot, acts, today):
 
 
 # ------------------------------------------------------------------ the run
-def find_prev_state(root, today, explicit):
-    if explicit:
-        return explicit if os.path.exists(explicit) else None
-    best = None
-    for p in glob.glob(os.path.join(root, "runs", "*", "rough-state.json")):
-        d = parse_day(os.path.basename(os.path.dirname(p)))
-        if d and d < today:
-            try:
-                st = json.load(open(p, encoding="utf-8"))
-            except ValueError:
-                continue
-            if st.get("approved") and (best is None or d > best[0]):
-                best = (d, p)
-    return best[1] if best else None
+# find_prev_state retired (systems plan step 6): yesterday's Rough is replayed from the funnel log (rough_events.replay)
 
 
 STANDING_APPROVAL = os.path.join(ROOT, "rules", "rough-approved.json")
@@ -587,13 +576,22 @@ def run(a):
         ceiling, ceiling_note = DEFAULT_CEILING, "default 115 from assumptions A2 (no hand_ceiling in rules)"
     flags = []
 
-    prev_path = find_prev_state(ROOT, today, a.prev_state)
-    if not prev_path and not a.prev_state and approval.get("seed_state"):
-        # No earlier approved state: start from the seed named in the approval (Ryan's own first picks), never from
+    # Systems plan step 6: yesterday's Rough is the funnel log replayed to the end of yesterday (scripts/rough_events.py),
+    # never an earlier rough-state.json. --prev-state (a file) is kept for dry runs only.
+    import rough_events as RE
+    prev_path, prev = None, None
+    if a.prev_state:
+        prev_path = a.prev_state if os.path.exists(a.prev_state) else None
+        prev = json.load(open(prev_path, encoding="utf-8")) if prev_path else None
+    else:
+        prev = RE.replay(a.date, before=True) or None
+        prev_path = f"data/events/funnel.csv (the Rough replayed to the end of the day before {a.date})" if prev else None
+    if prev is None and not a.prev_state and approval.get("seed_state"):
+        # No earlier Rough: start from the seed named in the approval (Ryan's own first picks), never from
         # empty slots, so a first or repeated run cannot deal over his picks.
         sp_ = os.path.join(ROOT, approval["seed_state"])
         prev_path = sp_ if os.path.exists(sp_) else None
-    prev = json.load(open(prev_path, encoding="utf-8")) if prev_path else None
+        prev = json.load(open(prev_path, encoding="utf-8")) if prev_path else None
     reps = {}
     for tag in REPS:
         if prev and tag in prev.get("reps", {}):
@@ -799,7 +797,8 @@ def run(a):
                 slot_progress(s, [], today)
         reps[tag]["slots"].sort(key=lambda s: s["slot"])
 
-    state = {"date": a.date, "approved": True, "approval": approval, "previous_state": os.path.relpath(prev_path, ROOT) if prev_path else None,
+    state = {"date": a.date, "approved": True, "approval": approval,
+             "previous_state": (prev_path if not os.path.isabs(prev_path) else os.path.relpath(prev_path, ROOT)) if prev_path else None,
              "rules": {"size": size, "ceiling": ceiling, "ceiling_note": ceiling_note, "loop_days": LOOP_DAYS, "loop_kinds": LOOP_KINDS},
              "activity_status": astatus, "flags": flags,
              "today": {t: {"left": [{"builder": r["builder"], "reason": r["reason"], "slot": r["slot"]} for r in left_today[t]],
@@ -807,7 +806,10 @@ def run(a):
              "reps": reps}
     json.dump(state, open(os.path.join(out_dir, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)
     write_status(os.path.join(out_dir, "rough-status.md"), state, today)
-    # Who is in a Rough has one home, rough-state.json; the Scoreboard's split test reads cadence-arms.csv, so it is
+    if not a.out_dir and not a.no_record:   # a dry run (--out-dir) records nothing
+        n_ = len(RE.record(state, a.date, src=f"runs/{a.date}/rough-state.json (rough.py)"))
+        print(f"{n_} Rough changes recorded in data/events/funnel.csv (the one record; rough-state.json is its view)")
+    # Who is in a Rough: the funnel log is the record and rough-state.json its view (step 6); the split test reads cadence-arms.csv, so it is
     # written from that state every run (PLAN.md section 1 step 3, 2026-12-02).
     arms = [{"date_assigned": s.get("entered") or a.date, "rep": sb.REPS[t][0] if t in sb.REPS else t,
              "position_in_hand": s.get("slot"), "builder": s["builder"], "project": s.get("project", ""),
@@ -865,7 +867,8 @@ def main():
     ap.add_argument("--approval", default=None, help="default <run-dir>/rough-approved.json")
     ap.add_argument("--call-list", default=None)
     ap.add_argument("--warm-list", default=None, help="ranked warm builders with a project (research/warm/warm-ranked.csv shape); put first")
-    ap.add_argument("--prev-state", default=None)
+    ap.add_argument("--prev-state", default=None, help="dry runs only: start from this file instead of the funnel log")
+    ap.add_argument("--no-record", action="store_true", help="write the view but record nothing in the funnel log")
     ap.add_argument("--raw", default=None, help="folder with the K1/K2/CB1 TSVs (default <run-dir>/scoreboard-raw)")
     ap.add_argument("--events", default=None)
     ap.add_argument("--checks", default=None, help="engage_checks JSON (default <run-dir>/launch/engage-checks.json)")

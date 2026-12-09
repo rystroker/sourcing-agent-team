@@ -112,8 +112,9 @@ def observations(date=None):
         for name, x in json.load(open(p, encoding="utf-8")).items():
             if isinstance(x, dict) and x.get("hubspot_company_id"):
                 obs.append((name, str(x["hubspot_company_id"]), "hubspot:board"))
-    for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "rough-state.json"))):
-        for rep in (json.load(open(p, encoding="utf-8")).get("reps") or {}).values():
+    import facts as _RF   # every Rough, replayed from the funnel log (the record; systems plan step 6)
+    for _d, _st in _RF.rough_history(date):
+        for rep in (_st.get("reps") or {}).values():
             for s in rep.get("slots", []) + rep.get("exited", []) + rep.get("removed", []):
                 if s.get("builder"):
                     obs.append((s["builder"], str(s.get("company_id") or ""), "rough"))

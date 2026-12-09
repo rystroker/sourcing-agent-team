@@ -11,7 +11,8 @@ Order (each step reads only what the steps before it wrote, and the newest pull 
      keeps the file it already has and is reported.
   2. make_launch_sheets.py --date        the Allocation board
   3. make_callsheets_from_picks.py --date --out runs/<today>/call-sheets
-  4. data_health.py --date
+  4. scoreboard_page.py, flow_page.py --date   (the Scoreboard and Flow tabs; make_app reads them)
+     data_health.py --date
   5. make_app.py --date                   both apps, plus launch/build.json (the build record check_run compares)
   6. check_run.py --date, check_picks.py --date: both must pass before anything is published.
 Rebuilding the same sources twice gives byte-identical apps. Stdlib only; no connector call."""
@@ -31,6 +32,8 @@ def steps(date):
             out.append(("pull", [script, "--build", "--date", date]))
     out += [("build", ["make_launch_sheets.py", "--date", date]),
             ("build", ["make_callsheets_from_picks.py", "--date", date, "--out", os.path.join("runs", date, "call-sheets")]),
+            ("build", ["scoreboard_page.py", "--date", date]),   # the Scoreboard and Flow tabs make_app reads
+            ("build", ["flow_page.py", "--date", date]),
             ("build", ["data_health.py", "--date", date]),
             ("build", ["make_app.py", "--date", date]),
             ("check", ["check_run.py", "--date", date]),

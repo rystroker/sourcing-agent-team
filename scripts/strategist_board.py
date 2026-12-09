@@ -25,6 +25,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORTAL = "20687613"
 
 
+
+def _rough(date):
+    """The day's Rough view, through facts.py (systems plan step 6)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import facts as _RF
+    st = _RF.rough_state(date)
+    if st is None:
+        raise SystemExit(f"no Rough view for {date} (runs/{date}/rough-state.json)")
+    return st
+
 def rd(p):
     if not os.path.exists(p):
         return []
@@ -93,7 +103,7 @@ def parse_projects(builder, s):
 def build(date):
     run = os.path.join(ROOT, "runs", date)
     cl = rd(os.path.join(run, "call-list.csv"))
-    rs = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    rs = _rough(date)
     pri = open(os.path.join(run, "priorities.md"), encoding="utf-8").read() if os.path.exists(os.path.join(run, "priorities.md")) else ""
     ron = open(os.path.join(run, "ron-hubspot.md"), encoding="utf-8").read() if os.path.exists(os.path.join(run, "ron-hubspot.md")) else ""
     snaps = sorted(d for d in os.listdir(os.path.join(ROOT, "data")) if d.startswith("sheet-") and os.path.exists(os.path.join(ROOT, "data", d, "builders.csv"))) if os.path.isdir(os.path.join(ROOT, "data")) else []   # skip partial pulls
@@ -193,7 +203,7 @@ def build(date):
 def check(b, date):
     """The board must agree with its homes: rough-state.json for who is in a Rough, the Call List for the window."""
     run = os.path.join(ROOT, "runs", date)
-    rs = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    rs = _rough(date)
     cl = rd(os.path.join(run, "call-list.csv"))
     errs = []
     filled = {s["builder"] for r in rs["reps"].values() for s in r["slots"] if s.get("status") == "filled"}
