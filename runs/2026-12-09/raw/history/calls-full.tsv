@@ -1,0 +1,14 @@
+Record ID [hs_object_id]	Activity date [hs_timestamp]	Call Title [hs_call_title]	Activity assigned to [hubspot_owner_id]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]	Company [hs_object_id]
+123071721341	2026-12-09	Call with Dhanesh Kinger	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
+122979857475	2026-12-07	Call with Jason Gaddis	Ben Conte (404745642)	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20	62139887013
+122980021870	2026-12-07	Call with Jason Gaddis	Ben Conte (404745642)	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20	62139887013
+69282549126	2025-01-16	Call with John Sangster	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	39089855536
+65940844208	2024-12-04	Call with Veeral Kinger	Audley Clarke (551358022)	Outbound (OUTBOUND)	17b47fee-58de-441e-a44c-c6300d46f273	20360324871
+65940858700	2024-12-04	Call with Dhanesh Kinger	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
+65940968280	2024-12-04	Call with Dhanesh Kinger	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
+64600330108	2024-11-14	Call with Dhanesh Kinger	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
+59039258986	2024-08-27	Call with Dhanesh Kinger	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
+58280039214	2024-08-15	Call with Dhanesh Kinger	Audley Clarke (551358022)	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20	20360324871
+58280043865	2024-08-15	Call with Veeral Kinger	Audley Clarke (551358022)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
+51179803033	2024-04-17	Call with Sangster, Doobay	Michael MacNeil (476339788)	Unassigned	73a0d17f-1163-4015-bdd5-ec830791da20	39089855536
+50729581741	2024-04-10	Call with Sangster, Doobay	Michael MacNeil (476339788)	Unassigned	f240bbac-87c9-4f6e-bf70-924b57d47db7	39089855536
