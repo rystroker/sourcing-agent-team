@@ -66,6 +66,8 @@ def loop_dots(slot):
         if p.get("done"):
             return ["r", f"{act}: done late {p['done']} (due {p.get('due')})"] if p.get("status") == "done late" else ["g", f"{act}: done {p['done']}"]
         if p.get("status") == "overdue":
+            if p.get("step") == 3:   # Ryan's step (Ryan, 2026-12-09): the red names its owner
+                return ["r", f"{act}: no CEO reply from Ryan logged (due {p.get('due')})"]
             return ["r", f"{act}: missed (due {p.get('due')})"]
         if p.get("status") == "not started":
             return ["o", f"{act}: not started"]

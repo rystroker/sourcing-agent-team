@@ -407,7 +407,10 @@ def slot_progress(slot, acts, today):
     # Ryan, 2026-12-08 ("A, but we will show that a call was not logged somewhere"): an email as the first attempt does
     # not make the Day 1 call late; that circle shows yellow ("no call logged") and later calls fill the follow-up calls.
     email_only = bool(firstev) and not any(e["date"] == first for e in good_calls)
-    rest_calls, rest_emails = list(good_calls), list(emails)
+    # Day 3 is the CEO reply: only an email Ryan sent counts for it (Ryan, 2026-12-09, Mike's red dots: a rep's Dec 8 email
+    # had filled the CEO reply and left Email 2 "missed"). Rep emails fill Email 1, 2 and 3.
+    ceo = [e for e in emails if e.get("ceo")]
+    rest_calls, rest_emails = list(good_calls), [e for e in emails if not e.get("ceo")]
     slot["touches"] = len(touches)
     slot["calls"] = len(calls)
     slot["emails"] = len(emails)
@@ -421,6 +424,9 @@ def slot_progress(slot, acts, today):
         done, by = None, kind
         if step == 1 and email_only:
             by = "email only"
+        elif step == 3:
+            if ceo:
+                done, by = ceo[0]["date"], "CEO reply (Ryan)"
         elif kind == "call":
             if ci < len(rest_calls):
                 done = rest_calls[ci]["date"]; ci += 1
@@ -696,6 +702,17 @@ def run(a):
                        "held_back": True})
             held.add(x.get("builder"))
     # ---- 1. progress and leaves
+    # Ryan's CEO replies (Day 3): his outbound emails on a Rough company, from the Rough activity pull
+    CEO = {}
+    _ra = os.path.join(run_dir, "rough-activity-hubspot.csv")
+    if os.path.exists(_ra):
+        for r in csv.DictReader(open(_ra, encoding="utf-8")):
+            if r.get("kind") == "email" and r.get("direction") == "out" and (r.get("who") or "").strip() == "Ryan Stroker":
+                d = parse_day(r.get("date"))
+                if d and d < today:
+                    CEO.setdefault((r.get("company_id") or "").strip(), []).append(
+                        {"rep": "", "company_id": r["company_id"], "name": r.get("builder", ""), "kind": "email", "date": d,
+                         "disposition": None, "texted": False, "connected": False, "duration_min": None, "act_id": r.get("id", ""), "ceo": True})
     by_co = {}
     for e in activity or []:
         if e["date"] < today:
@@ -709,7 +726,8 @@ def run(a):
             if s.get("status") != "filled":
                 continue
             entered = parse_day(s["entered"])
-            acts = [e for e in by_co.get((tag, s["company_id"]), []) if s["company_id"] and e["date"] >= entered]
+            acts = [e for e in by_co.get((tag, s["company_id"]), []) if s["company_id"] and e["date"] >= entered] + \
+                [e for e in CEO.get(str(s.get("company_id") or ""), []) if e["date"] >= entered]
             slot_progress(s, acts, today)
             reason, ev_date = None, None
             ev = [x for x in events if x["date"] < today and x["date"] >= entered and
@@ -906,7 +924,23 @@ def write_status(path, state, today):
     open(path, "w", encoding="utf-8").write("\n".join(L))
 
 
+def test_ceo_step():
+    """Ryan, 2026-12-09 (Mike's red dots): a rep's email on Day 6 fills Email 2, never the CEO reply; Ryan's email fills it."""
+    d0 = date(2026, 12, 1)
+    ev = lambda d, kind="email", ceo=False: {"kind": kind, "date": d, "disposition": None, "texted": False, "connected": False, "ceo": ceo}
+    s = slot_progress({"arm": "loop"}, [ev(d0), ev(date(2026, 12, 8))], date(2026, 12, 9))
+    p = {x["step"]: x for x in s["plays"]}
+    ok = [p[3]["done"] is None, p[5]["done"] == "2026-12-08" and p[5]["status"] == "done on time"]
+    s = slot_progress({"arm": "loop"}, [ev(d0), ev(date(2026, 12, 3), ceo=True)], date(2026, 12, 9))
+    p = {x["step"]: x for x in s["plays"]}
+    ok += [p[3]["done"] == "2026-12-03", p[5]["done"] is None]
+    print("rough CEO-step self-test:", "PASS" if all(ok) else f"FAIL {ok}")
+    return 0 if all(ok) else 1
+
+
 def main():
+    if "--test" in sys.argv:
+        sys.exit(test_ceo_step())
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
     ap.add_argument("--run-dir", default=None, help="default runs/<date>")

@@ -1843,3 +1843,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "a missing contact should not hold up a priority project. Isn't that a step we take after a loan check?"
 - Became: NO_CONTACT is a flag, not a Clear path fix (`verify_rule.py`). Order: loan check → Elementix contact lookup → Allocation or Needs contact. `load_approved.py` now also reads loan results from the Verify facts store, so a lead with a check on file is never re-queued. Result: Tiara and CMC to Allocation; W & W, Famori/Videlle, Giddens to Needs contact.
 - Ryan, same thread: "these canot be rules, they must be hooks" — open; how to enforce the order in code is pending.
+
+## 2026-12-09: Mike's red Loop dots: the CEO reply is Ryan's step only
+- Quote: "check Mike's status meters - show me why he's got all red dots".
+- Found: real reds (no calls logged by Mike on Ascot, RiverWILD, Caruso; Ascot nothing since Dec 1; no CEO reply from Ryan logged on any) plus a bug: rough.py handed the rep's emails out in order, so Mike's Dec 8 emails filled Day 3 "CEO reply" and left Day 6 "Email 2" missed.
+- Became: the CEO reply step takes only emails Ryan sent (rough-activity "who" = Ryan Stroker); rep emails fill Email 1, 2, 3. RiverWILD and Caruso now show Email 2 done Dec 8 (green); the Day 3 red reads "no CEO reply from Ryan logged". rough.py --test covers it. Note: rerunning rough.py mid-day replays from yesterday and drops same-day removals (Raleigh Custom had to be removed again).

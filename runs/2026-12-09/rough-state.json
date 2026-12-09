@@ -285,12 +285,12 @@
       {
        "day": 3,
        "days_late": 0,
-       "done": "2026-12-07",
-       "done_by": "email",
+       "done": null,
+       "done_by": null,
        "due": "2026-12-09",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "done on time",
+       "status": "due",
        "step": 3
       },
       {
@@ -307,12 +307,12 @@
       {
        "day": 6,
        "days_late": 0,
-       "done": null,
-       "done_by": null,
+       "done": "2026-12-07",
+       "done_by": "email",
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 6 Email 2",
-       "status": "upcoming",
+       "status": "done on time",
        "step": 5
       },
       {
@@ -1086,13 +1086,13 @@
       },
       {
        "day": 3,
-       "days_late": 0,
-       "done": "2026-12-04",
-       "done_by": "email",
+       "days_late": 1,
+       "done": null,
+       "done_by": null,
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "done on time",
+       "status": "overdue",
        "step": 3
       },
       {
@@ -1109,12 +1109,12 @@
       {
        "day": 6,
        "days_late": 0,
-       "done": null,
-       "done_by": null,
+       "done": "2026-12-04",
+       "done_by": "email",
        "due": "2026-12-11",
        "kind": "email",
        "label": "Day 6 Email 2",
-       "status": "upcoming",
+       "status": "done on time",
        "step": 5
       },
       {
@@ -1423,13 +1423,13 @@
       },
       {
        "day": 3,
-       "days_late": 0,
-       "done": "2026-12-02",
-       "done_by": "email",
+       "days_late": 3,
+       "done": null,
+       "done_by": null,
        "due": "2026-12-04",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "done on time",
+       "status": "overdue",
        "step": 3
       },
       {
@@ -1468,12 +1468,12 @@
       {
        "day": 10,
        "days_late": 0,
-       "done": null,
-       "done_by": null,
+       "done": "2026-12-02",
+       "done_by": "email",
        "due": "2026-12-15",
        "kind": "email",
        "label": "Day 10 Email 3",
-       "status": "upcoming",
+       "status": "done on time",
        "step": 7
       }
      ],
@@ -2671,13 +2671,13 @@
       },
       {
        "day": 3,
-       "days_late": 3,
-       "done": "2026-12-08",
-       "done_by": "email",
+       "days_late": 4,
+       "done": null,
+       "done_by": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "done late",
+       "status": "overdue",
        "step": 3
       },
       {
@@ -2693,13 +2693,13 @@
       },
       {
        "day": 6,
-       "days_late": 1,
-       "done": null,
-       "done_by": null,
+       "days_late": 0,
+       "done": "2026-12-08",
+       "done_by": "email",
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 6 Email 2",
-       "status": "overdue",
+       "status": "done on time",
        "step": 5
       },
       {
@@ -2895,13 +2895,13 @@
       },
       {
        "day": 3,
-       "days_late": 3,
-       "done": "2026-12-08",
-       "done_by": "email",
+       "days_late": 4,
+       "done": null,
+       "done_by": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "done late",
+       "status": "overdue",
        "step": 3
       },
       {
@@ -2917,13 +2917,13 @@
       },
       {
        "day": 6,
-       "days_late": 1,
-       "done": null,
-       "done_by": null,
+       "days_late": 0,
+       "done": "2026-12-08",
+       "done_by": "email",
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 6 Email 2",
-       "status": "overdue",
+       "status": "done on time",
        "step": 5
       },
       {
