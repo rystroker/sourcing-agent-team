@@ -1,0 +1,9 @@
+{
+ "version": "2026-12-09.1",
+ "reps": [
+  {"tag": "mike", "hubspot_name": "Michael Lipman", "display_name": "Mike Lipman", "first": "Mike", "owner_id": "81820750"},
+  {"tag": "ben", "hubspot_name": "Ben Conte", "display_name": "Ben Conte", "first": "Ben", "owner_id": "404745642"}
+ ],
+ "page_order": ["ben", "mike"],
+ "market_order": ["Houston", "Charlotte", "Raleigh", "Austin", "Atlanta"]
+}

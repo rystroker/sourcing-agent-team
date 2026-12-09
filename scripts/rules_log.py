@@ -24,7 +24,13 @@ COLS = ["date", "version", "section", "change", "before", "after", "quote", "app
 
 
 def sha(path=RULES):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+    """The hash a log row carries: the rules file, plus rules/team.json beside it (reps and market order) when present,
+    so an edit to either needs a log row."""
+    h = hashlib.sha256(open(path, "rb").read())
+    team = os.path.join(os.path.dirname(path), "team.json")
+    if os.path.exists(team):
+        h.update(b"\0team.json\0" + open(team, "rb").read())
+    return h.hexdigest()
 
 
 def rows(path=LOG):
@@ -43,6 +49,20 @@ def add(section, change, quote, before="", after="", approved_by="Ryan", eval_be
                     "sha256": sha(rules)})
 
 
+MOVED = "Moved from the rules file · "   # step 3 (2026-12-09): prose left the rules file for backfilled log rows
+
+
+def prose(section, key, path=LOG):
+    """-> the prose line `key` of `section` that step 3 moved out of the rules file into the log ("" if none)."""
+    for r in reversed(rows(path)):
+        if r["section"] == section and r["change"].startswith(MOVED):
+            for part in r["change"][len(MOVED):].split(" ¶ "):
+                k, _, v = part.partition(": ")
+                if k == key:
+                    return v
+    return ""
+
+
 def check(path=LOG, rules=RULES):
     """-> list of findings (empty = the rules file matches its newest logged change)."""
     rs = [r for r in rows(path) if r.get("sha256")]
@@ -51,7 +71,7 @@ def check(path=LOG, rules=RULES):
     out = []
     last = rs[-1]
     if last["sha256"] != sha(rules):
-        out.append(f"rules/prioritization.json changed after its last logged change ({last['date']} · {last['change'][:60]}): add a row with scripts/rules_log.py --add")
+        out.append(f"rules/prioritization.json or rules/team.json changed after its last logged change ({last['date']} · {last['change'][:60]}): add a row with scripts/rules_log.py --add")
     ver = json.load(open(rules, encoding="utf-8")).get("version", "")
     if last.get("version") != ver:
         out.append(f"rules version {ver} has no log row (last logged {last.get('version')})")
@@ -79,12 +99,43 @@ def render(path=LOG, rules=RULES, out=VIEW):
     for r in reversed(rs):
         sc = f"{r['eval_before'] or '—'} → {r['eval_after'] or '—'}" if (r["eval_before"] or r["eval_after"]) else ""
         lines.append(f"| {r['date']} | {r['version'] or '—'} | {r['section']} | {r['change']} | {r['quote'][:140]} | {sc} |")
-    lines += ["", "## Every rule in force", ""]
+    lines += ["", "## Every rule in force", "",
+              "Numbers from the rules file; the prose under each (what it means, why, Ryan's words) from the log rows step 3 moved "
+              "out of the rules file (2026-12-09).", ""]
+    moved = {}
+    for r in rs:
+        if r["change"].startswith(MOVED):
+            moved.setdefault(r["section"], []).append(r)
+    shown = set()
     for k, v in _flat(P):
         if k in ("version",):
             continue
         val = json.dumps(v, ensure_ascii=False)
         lines.append(f"- **{k}**: {val[:400]}{'…' if len(val) > 400 else ''}")
+        for sec in [s for s in moved if s not in shown and (s == k or s.startswith(k + "."))]:
+            shown.add(sec)
+            for r in moved[sec]:
+                body = r["change"][len(MOVED):]
+                for part in ([] if body.startswith("(") else body.split(" ¶ ")):
+                    pk, _, pv = part.partition(": ")
+                    lines.append(f"  - {'' if sec == k else sec[len(k) + 1:] + ' · '}{pk}: {pv}")
+                if not r["quote"].startswith("backfilled"):
+                    lines.append(f"  - {'' if sec == k else sec[len(k) + 1:] + ' · '}Ryan, {r['date'] or 'date not on record'}: \"{r['quote']}\"")
+    rest = [s for s in moved if s not in shown]
+    if rest:
+        lines += ["", "## Notes on retired or code-only rules", ""]
+        for sec in rest:
+            for r in moved[sec]:
+                body = r["change"][len(MOVED):]
+                lines.append(f"- **{sec}** ({r['date'] or 'date not on record'}): {body.replace(' ¶ ', ' · ')}"
+                             + ("" if r["quote"].startswith("backfilled") else f" Ryan: \"{r['quote']}\""))
+    T = os.path.join(os.path.dirname(rules), "team.json")
+    if os.path.exists(T):
+        t = json.load(open(T, encoding="utf-8"))
+        lines += ["", "## The team (rules/team.json)", "", "| Tag | HubSpot name | Shown as | Owner id |", "|---|---|---|---|"]
+        lines += [f"| {r['tag']} | {r['hubspot_name']} | {r['display_name']} | {r['owner_id']} |" for r in t["reps"]]
+        lines += ["", f"Rough tie-break order: {', '.join(r['tag'] for r in t['reps'])}. Page order: {', '.join(t['page_order'])}. "
+                  f"Market order: {', '.join(t['market_order'])}."]
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     return out
 

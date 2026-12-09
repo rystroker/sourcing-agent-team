@@ -160,7 +160,8 @@ def sec_ranking_logic(date, run):
            "`p_financed` is the graded chance the lead project already has its loan, from the three-part Elementix screen; only a site-tied loan at or above 0.85 drops a row, and every other doubt is a flag plus a Clean-up line.", "",
            "**stage_need** (how soon the loan is needed; 1.0 = finished lots, construction loan now)", "",
            "| Stage key | Score | Evidence |", "|---|---|---|"]
-    why = ps.get("stage_need_why", "")
+    import rules_log as RL   # the prose behind the numbers lives in rules/prioritization-log.csv (step 3)
+    why = RL.prose("priority_score", "stage_need_why")
     ev = {"plat": "loan 3-7 months after the plat; our product", "plan_bonding": "plat follows the bond by about 3 weeks",
           "plat_started": "financed at the same rate as untouched plats (21% vs 18%), a lender visible on some lots",
           "plan_sitework": "A&D money already placed, construction loan 8-12 months out", "plan_review": "least likely financed, loan 12-18 months out",
@@ -173,7 +174,7 @@ def sec_ranking_logic(date, run):
     for k, v in lm.get("prior", {}).items():
         out.append(f"| {k} | {v} | +{lm.get('age_weight', {}).get(k)} | {lm.get('age_horizon_days', {}).get(k)} |")
     out += ["", f"Other terms: site-tied loan {lm.get('site_tied_loan')} (drop at {lm.get('drop_at')}); not screened / entity not found {lm.get('not_screened')}; no site check {lm.get('no_site_check')}; unsure evidence {lm.get('unsure_evidence')}; ceiling without a site tie {lm.get('cap_without_site_tie')}; per-lot loans {lm.get('per_lot', {}).get('base')} + {lm.get('per_lot', {}).get('per_coverage')} x share of lots financed; bank facility: no floor (flag only).",
-            f"Evidence lines: {lm.get('why', '')[:400]} Age horizon: {lm.get('age_horizon_why', '')[:400]}", ""]
+            f"Evidence lines: {RL.prose('loan_match_probability', 'why')[:400]} Age horizon: {RL.prose('loan_match_probability', 'age_horizon_why')[:400]}", ""]
     rec = rules.get("recency", {})
     out.append(f"Recency window: {rec.get('max_months')} months on tiers {rec.get('applies_to_tiers')}; older filings go to the bottom flagged \"{rec.get('flag')}\" (Ryan 2026-11-27: stays until outreach on 12-to-24-month rows says otherwise).")
     return out

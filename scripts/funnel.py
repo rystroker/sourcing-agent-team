@@ -29,7 +29,8 @@ COLS = ["ts", "builder_id", "project_id", "stage", "outcome", "reason", "rep", "
 ORDER = ["triage", "triage_decision", "attached", "loan_check", "placed", "rough", "touch", "engaged", "check_due", "left_rough", "check_answered",
          "submitted", "capital_review", "deal"]
 DEAL_STAGE = {"1158225588": "submitted", "1322133851": "capital_review", "1158225589": "deal"}
-REP_IDS = {"404745642": "ben", "81820750": "mike"}
+import team as T  # noqa: E402  rules/team.json: the reps in one place
+REP_IDS = T.tag_by_owner()
 
 
 def _day(p):

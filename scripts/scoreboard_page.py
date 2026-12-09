@@ -16,8 +16,9 @@ import ui_kit as UI      # noqa: E402  the app's one component set (Ryan, 2026-1
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONNECTED = {"Connected", "Verified Contact", "Left live message"}
-REPS = [("ben", "Ben Conte", "Ben"), ("mike", "Michael Lipman", "Mike")]   # HubSpot name; shown as "Mike" (see SHOW)
-SHOW = {"Michael Lipman": "Mike Lipman"}
+import team as T         # noqa: E402  rules/team.json: the reps in one place
+REPS = [(r["tag"], r["hubspot_name"], r["first"]) for r in T.reps("page")]   # HubSpot name; shown as "Mike" (see SHOW)
+SHOW = {r["hubspot_name"]: r["display_name"] for r in T.reps("page") if r["hubspot_name"] != r["display_name"]}
 
 
 def jl(p):
@@ -46,8 +47,11 @@ def build(date):
         t = re.sub(r"[^.;]*callbacks not on record \(CB1[^)]*\)[^.;]*", "Callbacks are not tracked yet: HubSpot has no callback date field", t)
         t = re.sub(r"\s*\((?:[^()]*\.(?:csv|json|md)[^()]*|[A-Z]{1,3}\d[\w, -]*)\)", "", t)
         t = re.sub(r"\b(\d{4})-(\d{2})-(\d{2})\b", lambda m: UI.date(m.group(0)), t)
-        t = re.sub(r"\bMichael Lipman\b", "Mike Lipman", t)
-        t = re.sub(r"\bMichael\b", "Mike", t)   # one name across the app (UX Lead, 2026-12-04)
+        for hs, dn in SHOW.items():
+            t = re.sub(rf"\b{re.escape(hs)}\b", dn, t)
+        for _, hs, first in REPS:
+            if hs.split()[0] != first:
+                t = re.sub(rf"\b{re.escape(hs.split()[0])}\b", first, t)   # one name across the app (UX Lead, 2026-12-04)
         return re.sub(r"\s{2,}", " ", t).strip()
     out = {"date": date, "generated_at": sb.get("generated_at", ""), "periods": sb.get("periods", {}),
            "targets": sb.get("targets", {}), "blocked": plain((sb.get("notes") or {}).get("blocked", "")),
@@ -449,7 +453,10 @@ def main():
     out = os.path.join(ROOT, "runs", a.date, "launch", "scoreboard.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     # one name across the app (UX Lead, 2026-12-04): HubSpot says "Michael Lipman", the reps' switch says "Mike"
-    js = json.dumps(data).replace('"name": "Michael Lipman"', '"name": "Mike Lipman"').replace("Ben and Michael", "Ben and Mike")
+    js = json.dumps(data)
+    for hs, dn in SHOW.items():
+        js = js.replace(f'"name": "{hs}"', f'"name": "{dn}"')
+    js = js.replace(" and ".join(n.split()[0] for _, n, _ in REPS), " and ".join(f for _, _, f in REPS))   # "Ben and Michael" -> "Ben and Mike"
     open(out, "w", encoding="utf-8").write(PAGE.replace("__DATA__", js.replace("<", "\\u003c")))
     print(out)
     return 0

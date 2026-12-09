@@ -18,7 +18,8 @@ import rough as R  # noqa: E402  parse_day, bd_after (one home for business-day 
 import facts as F  # noqa: E402  F.bkey: the one builder join key (registry)
 
 e = lambda v: html.escape(str(v if v is not None else ""))
-REPS = {"ben": "Ben Conte", "mike": "Mike Lipman"}
+import team as T  # noqa: E402  rules/team.json: the reps in one place
+REPS = T.field("display_name", "page")
 
 
 def newest(pattern, on_or_before=None):

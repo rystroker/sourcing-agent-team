@@ -334,6 +334,10 @@ Five levers keep cost down:
 intake, triage, Verify, placement, held names). Every change is a row in `rules/prioritization-log.csv`
 (`scripts/rules_log.py --add`, with Ryan's words and the score before and after); the timeline is `rules/prioritization.md`
 (generated) and the Rules timeline card on the GTM tab. `check_run.py` fails an unlogged edit or a hard-coded rule.
+The file holds parameters only: the why, dates and Ryan's words live in the log and show under each rule in the view.
+Reps (tag, HubSpot name, owner id) and market order live in `rules/team.json`, read through `scripts/team.py`; the log
+hash covers both files. `schemas/prioritization.schema.json` and `schemas/team.schema.json` are checked by
+`scripts/rules_schema.py` (check_run "schema": any type, required-key or range error, or a script's own copy of a rep).
 Every rule or wording change is scored against `evals/` before it goes live and logged in `rules/CHANGELOG.md` with
 the score before and after. `scripts/check_alignment.py` fails when a shared file carries a retired statement
 (`reference/alignment.json`).

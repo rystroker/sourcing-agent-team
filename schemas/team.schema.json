@@ -1,0 +1,77 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "schemas/team.schema.json",
+ "title": "The sourcing team: reps and market order",
+ "type": "object",
+ "required": [
+  "version",
+  "reps",
+  "page_order",
+  "market_order"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "version": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}\\.\\d+(-draft)?$"
+  },
+  "reps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "tag",
+     "hubspot_name",
+     "display_name",
+     "first",
+     "owner_id"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "tag": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z]+$"
+     },
+     "hubspot_name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "display_name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "first": {
+      "type": "string",
+      "minLength": 1
+     },
+     "owner_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\d+$"
+     }
+    }
+   },
+   "minItems": 1
+  },
+  "page_order": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "uniqueItems": true,
+   "minItems": 1
+  },
+  "market_order": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "uniqueItems": true,
+   "minItems": 1
+  }
+ },
+ "description": "Reps (list order = the Rough's tie-break order) and market order. Read through scripts/team.py. Validated by scripts/rules_schema.py."
+}

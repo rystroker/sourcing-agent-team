@@ -27,7 +27,9 @@ import argparse, datetime as dt, glob, importlib.util, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _sp = importlib.util.spec_from_file_location("scoreboard_touches", os.path.join(ROOT, "scripts", "scoreboard_touches.py"))
 ST = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(ST)
-REPS = {"ben": ("Ben Conte", "404745642"), "mike": ("Michael Lipman", "81820750")}
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import team as T  # noqa: E402  rules/team.json: the reps in one place
+REPS = {r["tag"]: (r["hubspot_name"], r["owner_id"]) for r in T.reps("page")}
 SEED = "2026-11-27"
 GOALS = {"expectation": 33, "gold": 40}
 SQL = {

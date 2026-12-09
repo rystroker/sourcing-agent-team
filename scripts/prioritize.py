@@ -18,6 +18,8 @@ import argparse, csv, datetime as dt, glob, json, os, re, sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import team as T  # noqa: E402  rules/team.json: market order
 
 # ---------- helpers ----------
 
@@ -96,7 +98,7 @@ def main():
         with open(a.requeue, encoding="utf-8") as f:
             requeue = {ln.strip() for ln in f if ln.strip() and not ln.startswith("#")}
 
-    market_order = rules["market_order"]
+    market_order = T.MARKET_ORDER   # rules/team.json
     markets = [m.strip() for m in a.markets.split(",") if m.strip()] or market_order
     mrank = {m: i for i, m in enumerate(market_order)}
     lo, hi = rules["lot_band"]["min"], rules["lot_band"]["max"]

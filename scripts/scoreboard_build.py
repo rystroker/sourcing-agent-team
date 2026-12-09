@@ -19,10 +19,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import callbacks as cbk   # property names live in rules/prioritization.json (hubspot.properties)
 ET = ZoneInfo("America/New_York")
 
-REPS = {  # tag -> (name, owner id)
-    "mike": ("Michael Lipman", "81820750"),
-    "ben": ("Ben Conte", "404745642"),
-}
+import team as T   # rules/team.json: the reps in one place
+REPS = {r["tag"]: (r["hubspot_name"], r["owner_id"]) for r in T.reps()}   # tag -> (name, owner id); order = the Rough's tie-break order
 # US holidays that matter for "working day" and business-day maths (2026-2027).
 HOLIDAYS = {date(2026, 11, 26): "Thanksgiving", date(2026, 12, 25): "Christmas",
             date(2027, 1, 1): "New Year's Day", date(2027, 1, 18): "MLK Day"}

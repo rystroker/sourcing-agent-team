@@ -1,0 +1,1884 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "schemas/prioritization.schema.json",
+ "title": "Prioritization and filtering rules (parameters only)",
+ "type": "object",
+ "required": [
+  "version",
+  "lot_band",
+  "tiers",
+  "drop_rules",
+  "hubspot",
+  "loan_screen",
+  "new_filing",
+  "unverified_stage",
+  "daily_cap",
+  "judgment_calls",
+  "recency",
+  "ranking",
+  "loan_match_probability",
+  "priority_score",
+  "lead_project",
+  "rough_entry_requires_phone",
+  "builder_unverified",
+  "master_ranking",
+  "capital_fit",
+  "call_window",
+  "intake",
+  "filters"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "version": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}\\.\\d+(-draft)?$"
+  },
+  "lot_band": {
+   "type": "object",
+   "required": [
+    "min",
+    "max",
+    "column",
+    "blank_is_outside"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "min": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "max": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1
+    },
+    "column": {
+     "type": "string",
+     "minLength": 1
+    },
+    "blank_is_outside": {
+     "type": "boolean"
+    }
+   }
+  },
+  "tiers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "tier",
+     "name",
+     "label",
+     "order_within"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "tier": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "match": {
+      "type": "object",
+      "required": [
+       "type",
+       "stage"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "uniqueItems": true
+       },
+       "stage": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "uniqueItems": true
+       }
+      }
+     },
+     "order_within": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "uniqueItems": true
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1
+     },
+     "match_any": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "type"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "type": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "uniqueItems": true
+        },
+        "stage": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "uniqueItems": true
+        },
+        "max_permitted_share": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "note": {
+         "type": "string",
+         "minLength": 1
+        },
+        "tract_of_site_is_buy_box_site": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "drop_rules": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "where",
+     "rule"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "where": {
+      "type": "string",
+      "minLength": 1
+     },
+     "rule": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   }
+  },
+  "hubspot": {
+   "type": "object",
+   "required": [
+    "engaged_or_later",
+    "builder_pipeline",
+    "closed_deal_stages",
+    "closed_deal_stage_labels",
+    "match_min_confidence",
+    "owners",
+    "lifecycle_labels",
+    "name_match",
+    "engaged_or_later_action",
+    "properties",
+    "sequences_enabled",
+    "sequences",
+    "callbacks"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "engaged_or_later": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "builder_pipeline": {
+     "type": "string",
+     "minLength": 1
+    },
+    "closed_deal_stages": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "closed_deal_stage_labels": {
+     "type": "object",
+     "required": [
+      "1158225593",
+      "1158225664"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "1158225593": {
+       "type": "string",
+       "minLength": 1
+      },
+      "1158225664": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "match_min_confidence": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "owners": {
+     "type": "object",
+     "required": [
+      "522778524",
+      "81820750",
+      "404745642",
+      "552148675",
+      "80449183",
+      "95560318",
+      "98062500"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "522778524": {
+       "type": "string",
+       "minLength": 1
+      },
+      "81820750": {
+       "type": "string",
+       "minLength": 1
+      },
+      "404745642": {
+       "type": "string",
+       "minLength": 1
+      },
+      "552148675": {
+       "type": "string",
+       "minLength": 1
+      },
+      "80449183": {
+       "type": "string",
+       "minLength": 1
+      },
+      "95560318": {
+       "type": "string",
+       "minLength": 1
+      },
+      "98062500": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "lifecycle_labels": {
+     "type": "object",
+     "required": [
+      "lead",
+      "marketingqualifiedlead",
+      "1191618385",
+      "salesqualifiedlead",
+      "opportunity",
+      "customer",
+      "1395504544",
+      "164524984"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "lead": {
+       "type": "string",
+       "minLength": 1
+      },
+      "marketingqualifiedlead": {
+       "type": "string",
+       "minLength": 1
+      },
+      "1191618385": {
+       "type": "string",
+       "minLength": 1
+      },
+      "salesqualifiedlead": {
+       "type": "string",
+       "minLength": 1
+      },
+      "opportunity": {
+       "type": "string",
+       "minLength": 1
+      },
+      "customer": {
+       "type": "string",
+       "minLength": 1
+      },
+      "1395504544": {
+       "type": "string",
+       "minLength": 1
+      },
+      "164524984": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "name_match": {
+     "type": "object",
+     "required": [
+      "exact_normalized",
+      "entity_name_exact",
+      "core_words_equal",
+      "one_contains_other",
+      "no_candidate",
+      "strip_suffixes",
+      "generic_words"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "exact_normalized": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "entity_name_exact": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "core_words_equal": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "one_contains_other": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "no_candidate": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "strip_suffixes": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "generic_words": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      }
+     }
+    },
+    "engaged_or_later_action": {
+     "type": "string",
+     "minLength": 1
+    },
+    "properties": {
+     "type": "object",
+     "required": [
+      "callback_date",
+      "call_outcome",
+      "loop_arm",
+      "loop_start_date",
+      "project_name",
+      "filing_to_mention"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "callback_date": {
+       "type": "string",
+       "minLength": 1
+      },
+      "call_outcome": {
+       "type": "string",
+       "minLength": 1
+      },
+      "loop_arm": {
+       "type": "string",
+       "minLength": 1
+      },
+      "loop_start_date": {
+       "type": "string",
+       "minLength": 1
+      },
+      "project_name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "filing_to_mention": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "sequences_enabled": {
+     "type": "boolean"
+    },
+    "sequences": {
+     "type": "object",
+     "required": [
+      "sender_emails"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "sender_emails": {
+       "type": "object",
+       "required": [
+        "ben",
+        "mike"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "ben": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "mike": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     }
+    },
+    "callbacks": {
+     "type": "object",
+     "required": [
+      "coming_up_business_days",
+      "missed_after_business_days",
+      "query_lookahead_calendar_days"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "coming_up_business_days": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "missed_after_business_days": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "query_lookahead_calendar_days": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    }
+   }
+  },
+  "loan_screen": {
+   "type": "object",
+   "required": [
+    "entity_filter",
+    "state_by_metro",
+    "drop_if_recorded_on_or_after",
+    "counties_without_mortgage_data",
+    "flag_text",
+    "match_min_confidence",
+    "state_by_county",
+    "per_lot_loans",
+    "drop_kinds",
+    "loan_kinds",
+    "four_checks",
+    "refresh",
+    "trigger",
+    "stopgap"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "entity_filter": {
+     "type": "string",
+     "minLength": 1
+    },
+    "state_by_metro": {
+     "type": "object",
+     "required": [
+      "Houston",
+      "Austin",
+      "Charlotte",
+      "Raleigh",
+      "Atlanta"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "Houston": {
+       "type": "string",
+       "minLength": 1
+      },
+      "Austin": {
+       "type": "string",
+       "minLength": 1
+      },
+      "Charlotte": {
+       "type": "string",
+       "minLength": 1
+      },
+      "Raleigh": {
+       "type": "string",
+       "minLength": 1
+      },
+      "Atlanta": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "drop_if_recorded_on_or_after": {
+     "type": "string",
+     "minLength": 1
+    },
+    "counties_without_mortgage_data": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "flag_text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "match_min_confidence": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "state_by_county": {
+     "type": "object",
+     "required": [
+      "York",
+      "Lancaster",
+      "Chester"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "York": {
+       "type": "string",
+       "minLength": 1
+      },
+      "Lancaster": {
+       "type": "string",
+       "minLength": 1
+      },
+      "Chester": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "per_lot_loans": {
+     "type": "object",
+     "required": [
+      "action",
+      "drop_at_coverage"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "action": {
+       "type": "string",
+       "minLength": 1
+      },
+      "drop_at_coverage": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "drop_kinds": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "loan_kinds": {
+     "type": "object",
+     "required": [
+      "construction",
+      "lot_or_land",
+      "bank_line",
+      "unsure"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "construction": {
+       "type": "string",
+       "minLength": 1
+      },
+      "lot_or_land": {
+       "type": "string",
+       "minLength": 1
+      },
+      "bank_line": {
+       "type": "string",
+       "minLength": 1
+      },
+      "unsure": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "four_checks": {
+     "type": "object",
+     "required": [
+      "A_who",
+      "B_where",
+      "C_still_open",
+      "D_kind"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "A_who": {
+       "type": "string",
+       "minLength": 1
+      },
+      "B_where": {
+       "type": "string",
+       "minLength": 1
+      },
+      "C_still_open": {
+       "type": "string",
+       "minLength": 1
+      },
+      "D_kind": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "refresh": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "object",
+       "required": [
+        "new_priority",
+        "unsure_recheck_days",
+        "clear_recheck_days",
+        "shallow_is_unscreened"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "new_priority": {
+         "type": "string",
+         "minLength": 1
+        },
+        "unsure_recheck_days": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "clear_recheck_days": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "shallow_is_unscreened": {
+         "type": "boolean"
+        }
+       }
+      }
+     }
+    },
+    "trigger": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "stopgap": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "boolean"
+      }
+     }
+    }
+   }
+  },
+  "new_filing": {
+   "type": "object",
+   "required": [
+    "key",
+    "no_previous_snapshot"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "no_previous_snapshot": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "unverified_stage": {
+   "type": "object",
+   "required": [
+    "when",
+    "placement",
+    "flag"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "when": {
+     "type": "string",
+     "minLength": 1
+    },
+    "placement": {
+     "type": "string",
+     "minLength": 1
+    },
+    "flag": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "daily_cap": {
+   "type": "object",
+   "required": [
+    "new_builders_per_rep",
+    "reps",
+    "overflow_table",
+    "new_builders_per_day_team",
+    "hand_per_rep_per_loop",
+    "hand_ceiling",
+    "cap_retired",
+    "growth_retired"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "new_builders_per_rep": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "reps": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "overflow_table": {
+     "type": "string",
+     "minLength": 1
+    },
+    "new_builders_per_day_team": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "hand_per_rep_per_loop": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "hand_ceiling": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "cap_retired": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "boolean"
+      }
+     }
+    },
+    "growth_retired": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "boolean"
+      }
+     }
+    }
+   }
+  },
+  "judgment_calls": {
+   "type": "object",
+   "required": [
+    "min_confidence",
+    "below_min",
+    "cache",
+    "below_min_action"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "min_confidence": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "below_min": {
+     "type": "string",
+     "minLength": 1
+    },
+    "cache": {
+     "type": "string",
+     "minLength": 1
+    },
+    "below_min_action": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "recency": {
+   "type": "object",
+   "required": [
+    "max_months",
+    "applies_to_tiers",
+    "flag"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "max_months": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 120
+    },
+    "applies_to_tiers": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "uniqueItems": true
+    },
+    "flag": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "ranking": {
+   "type": "object",
+   "required": [
+    "date_first",
+    "filing_tiers",
+    "by"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "date_first": {
+     "type": "boolean"
+    },
+    "filing_tiers": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "uniqueItems": true
+    },
+    "by": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "loan_match_probability": {
+   "type": "object",
+   "required": [
+    "site_tied_loan",
+    "not_screened",
+    "entity_not_found",
+    "prior",
+    "age_weight",
+    "age_horizon_days",
+    "no_site_check",
+    "bank_facility",
+    "unsure_evidence",
+    "cap_without_site_tie",
+    "drop_at",
+    "per_lot"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "site_tied_loan": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "not_screened": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "entity_not_found": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "prior": {
+     "type": "object",
+     "required": [
+      "plan",
+      "plat",
+      "building",
+      "plat_started",
+      "plan_review",
+      "plan_sitework",
+      "plan_bonding"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "plan": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plat": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "building": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plat_started": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan_review": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan_sitework": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan_bonding": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "age_weight": {
+     "type": "object",
+     "required": [
+      "plan",
+      "plat",
+      "building",
+      "plat_started",
+      "plan_review",
+      "plan_sitework",
+      "plan_bonding"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "plan": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plat": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "building": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plat_started": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan_review": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan_sitework": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan_bonding": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "age_horizon_days": {
+     "type": "object",
+     "required": [
+      "plat",
+      "plat_started",
+      "building",
+      "plan",
+      "plan_review",
+      "plan_sitework",
+      "plan_bonding"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "plat": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "plat_started": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "building": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "plan": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "plan_review": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "plan_sitework": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "plan_bonding": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    },
+    "no_site_check": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "bank_facility": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 1
+    },
+    "unsure_evidence": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "cap_without_site_tie": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "drop_at": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "per_lot": {
+     "type": "object",
+     "required": [
+      "base",
+      "per_coverage"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "base": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "per_coverage": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    }
+   }
+  },
+  "priority_score": {
+   "type": "object",
+   "required": [
+    "weights",
+    "recency_zero_days",
+    "stage_need",
+    "relationship",
+    "lots_in_play",
+    "plat_started_max_share"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "weights": {
+     "type": "object",
+     "required": [
+      "recency",
+      "stage_need",
+      "unfinanced",
+      "relationship",
+      "lots_in_play"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "recency": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "stage_need": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "unfinanced": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "relationship": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "lots_in_play": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
+     "x-sumTo": 1
+    },
+    "recency_zero_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "stage_need": {
+     "type": "object",
+     "required": [
+      "plan_review",
+      "plan_sitework",
+      "plan_bonding",
+      "plat",
+      "plat_started",
+      "building",
+      "plan"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "plan_review": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan_sitework": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan_bonding": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plat": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plat_started": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "building": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "plan": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "relationship": {
+     "type": "object",
+     "required": [
+      "customer",
+      "opportunity",
+      "salesqualifiedlead",
+      "1191618385",
+      "marketingqualifiedlead",
+      "lead",
+      "1395504544",
+      "164524984",
+      "not_in_hubspot"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "customer": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "opportunity": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "salesqualifiedlead": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "1191618385": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "marketingqualifiedlead": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "lead": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "1395504544": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "164524984": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "not_in_hubspot": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "lots_in_play": {
+     "type": "object",
+     "required": [
+      "lots_at_full_score",
+      "window_days",
+      "undated_weight"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "lots_at_full_score": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "window_days": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "undated_weight": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     }
+    },
+    "plat_started_max_share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    }
+   }
+  },
+  "lead_project": {
+   "type": "object",
+   "required": [
+    "by",
+    "components"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "by": {
+     "type": "string",
+     "minLength": 1
+    },
+    "components": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    }
+   }
+  },
+  "rough_entry_requires_phone": {
+   "type": "object",
+   "required": [
+    "value"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {
+     "type": "boolean"
+    }
+   }
+  },
+  "builder_unverified": {
+   "type": "object",
+   "required": [
+    "rows"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "key",
+       "project",
+       "why",
+       "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "key": {
+        "type": "string",
+        "minLength": 1
+       },
+       "project": {
+        "type": "string",
+        "minLength": 1
+       },
+       "why": {
+        "type": "string",
+        "minLength": 1
+       },
+       "evidence": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "master_ranking": {
+   "type": "object",
+   "required": [
+    "script",
+    "order",
+    "events",
+    "columns_not_inputs",
+    "land"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "script": {
+     "type": "string",
+     "minLength": 1
+    },
+    "order": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "events": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "columns_not_inputs": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "land": {
+     "type": "object",
+     "required": [
+      "groups",
+      "order",
+      "score",
+      "ranked_builders",
+      "reps"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "groups": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "order": {
+       "type": "string",
+       "minLength": 1
+      },
+      "score": {
+       "type": "string",
+       "minLength": 1
+      },
+      "ranked_builders": {
+       "type": "string",
+       "minLength": 1
+      },
+      "reps": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    }
+   }
+  },
+  "capital_fit": {
+   "type": "object",
+   "required": [
+    "funds",
+    "single_family_only",
+    "not_a_fit",
+    "page_default",
+    "still_open_for_gavin"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "funds": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "single_family_only": {
+     "type": "boolean"
+    },
+    "not_a_fit": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    },
+    "page_default": {
+     "type": "string",
+     "minLength": 1
+    },
+    "still_open_for_gavin": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "uniqueItems": true
+    }
+   }
+  },
+  "call_window": {
+   "type": "object",
+   "required": [
+    "plat_to_first_permit_days",
+    "plan_to_approval_days",
+    "lead_days",
+    "stale_days",
+    "plat_review_to_record_days"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "plat_to_first_permit_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "plan_to_approval_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "lead_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "stale_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "plat_review_to_record_days": {
+     "type": "integer",
+     "minimum": 1
+    }
+   }
+  },
+  "intake": {
+   "type": "object",
+   "required": [
+    "worked",
+    "triage",
+    "verify",
+    "placement"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "worked": {
+     "type": "object",
+     "required": [
+      "hubspot_match_confidence",
+      "engaged_status_words",
+      "engaged_lifecycles",
+      "disqualified_lifecycle",
+      "lost_disposition",
+      "departed_owners",
+      "engagement_status_engaged"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "hubspot_match_confidence": {
+       "type": "string",
+       "minLength": 1
+      },
+      "engaged_status_words": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "engaged_lifecycles": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "disqualified_lifecycle": {
+       "type": "string",
+       "minLength": 1
+      },
+      "lost_disposition": {
+       "type": "string",
+       "minLength": 1
+      },
+      "departed_owners": {
+       "type": "object",
+       "required": [
+        "Christopher Hubler",
+        "Daniele Colbertaldo"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "Christopher Hubler": {
+         "type": "string",
+         "minLength": 1
+        },
+        "Daniele Colbertaldo": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
+      "engagement_status_engaged": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "triage": {
+     "type": "object",
+     "required": [
+      "approve_grade",
+      "hold_grade",
+      "non_blocking_checks",
+      "approve_ignores",
+      "past_windows",
+      "not_a_builder_patterns"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "approve_grade": {
+       "type": "string",
+       "minLength": 1
+      },
+      "hold_grade": {
+       "type": "string",
+       "minLength": 1
+      },
+      "non_blocking_checks": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "approve_ignores": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "past_windows": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "not_a_builder_patterns": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      }
+     }
+    },
+    "verify": {
+     "type": "object",
+     "required": [
+      "reconsider",
+      "clear_path",
+      "flags_only",
+      "pass_threshold_test",
+      "version",
+      "min_lots_from"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "reconsider": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "code",
+         "if",
+         "why"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "code": {
+          "type": "string",
+          "minLength": 1
+         },
+         "if": {
+          "type": "string",
+          "minLength": 1
+         },
+         "why": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      },
+      "clear_path": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "code",
+         "if",
+         "fix",
+         "owner"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "code": {
+          "type": "string",
+          "minLength": 1
+         },
+         "if": {
+          "type": "string",
+          "minLength": 1
+         },
+         "fix": {
+          "type": "string",
+          "minLength": 1
+         },
+         "owner": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      },
+      "flags_only": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uniqueItems": true
+      },
+      "pass_threshold_test": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "version": {
+       "type": "string",
+       "pattern": "^\\d{4}-\\d{2}-\\d{2}\\.\\d+(-draft)?$"
+      },
+      "min_lots_from": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "placement": {
+     "type": "object",
+     "required": [
+      "contact_lookups_per_day"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "contact_lookups_per_day": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    }
+   }
+  },
+  "filters": {
+   "type": "object",
+   "required": [
+    "held_names"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "held_names": {
+     "type": "object",
+     "required": [
+      "held"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "held": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "name",
+         "why",
+         "since"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string",
+          "minLength": 1
+         },
+         "why": {
+          "type": "string",
+          "minLength": 1
+         },
+         "since": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "description": "Parameters only: every key here is read by a script. Prose, Ryan's words and dates live in rules/prioritization-log.csv and the generated view rules/prioritization.md. A new key must be added here (additionalProperties is false), so prose cannot creep back in. Validated by scripts/rules_schema.py."
+}

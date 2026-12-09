@@ -114,8 +114,8 @@ def merge_today(date, builders):
     loaded builders, so a mid-day load moves nothing else on today's board."""
     import shutil, subprocess, tempfile
     rd = os.path.join(ROOT, "runs", date)
-    rules = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
-    markets = ",".join(rules.get("market_order") or [])
+    import team as T   # rules/team.json: market order
+    markets = ",".join(T.MARKET_ORDER)
     with tempfile.TemporaryDirectory() as tmp:
         for f in glob.glob(os.path.join(rd, "*.csv")):
             shutil.copy(f, tmp)

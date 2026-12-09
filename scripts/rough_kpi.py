@@ -26,7 +26,8 @@ STAGE = {"1158225588": "Project submission", "1322133851": "Capital Review", "11
          "1158225591": "Document gathering", "1158225592": "Underwriting", "1319909426": "Clear to close",
          "1319909427": "Funded, active", "1158225593": "Funded, closed", "1158225664": "Lost/Dead", "1387982883": "HOLD"}
 CLOSED = {"1158225593", "1158225664"}
-REP_OWNER = {"ben": "404745642", "mike": "81820750"}
+import team as T  # noqa: E402  rules/team.json: the reps in one place
+REP_OWNER = T.field("owner_id", "page")
 CONNECTED = {"Connected", "Verified Contact", "Left live message"}
 
 

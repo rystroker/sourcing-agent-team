@@ -16,7 +16,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from scoreboard_build import HOLIDAYS, read_tsv  # noqa: E402
 
-REPS = {"ben": "404745642", "mike": "81820750"}
+import team as T  # noqa: E402  rules/team.json: the reps in one place
+REPS = T.field("owner_id", "page")
 DAYS = 10   # two weeks of business days
 
 

@@ -524,6 +524,29 @@ def check_rules(run, root):
     return bad
 
 
+SCHEMA_HOME = {"pairs": None}   # None = rules/prioritization.json and rules/team.json against schemas/ (the self-test points it at a plant)
+TEAM_SCAN = [os.path.join(ROOT, "scripts", f) for f in ("rough_log.py", "rough_kpi.py", "scoreboard_build.py", "funnel.py", "time_split.py",
+                                                       "make_callsheets_from_picks.py", "pull_calendar.py", "engagement_rate.py",
+                                                       "scoreboard_page.py", "prioritize.py", "data_health.py", "load_approved.py")]
+TEAM_LITERALS = ['"404745642"', '"81820750"', '"Mike Lipman"', '"Michael Lipman"', '"Ben Conte"', '"Houston", "Charlotte"']
+
+
+def check_schema(run, root):
+    """Step 3 (Ryan, 2026-12-09: "start step 3, lean rules file with schema"). Fails on any type, required-key or range
+    violation in rules/prioritization.json or rules/team.json, and when a script that reads the team holds its own copy
+    of a rep or the market order instead of reading rules/team.json through scripts/team.py."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import rules_schema as RS
+    bad = RS.check(SCHEMA_HOME["pairs"])
+    for f in TEAM_SCAN:
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            code = line.split("#", 1)[0]
+            for lit in TEAM_LITERALS:
+                if lit in code:
+                    bad.append(f"{os.path.basename(f)}:{i} hard-codes {lit}: read it from rules/team.json (scripts/team.py)")
+    return bad
+
+
 def check_rough_log_parity(run, root):
     """Systems plan step 2: the Rough log now reads the funnel log. Until rough-state.json retires, both must give the same
     rows (rep, builder, entry day, where, result, days, efforts); a difference means the funnel log is missing a fact."""
@@ -565,6 +588,7 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("engage", "Engagement checks: no slot opens without the rep's answer", check_engage),
           ("triage", "Triage: no lead from a builder already worked", check_triage_worked),
           ("rules", "Rules: one home, every change logged", check_rules),
+          ("schema", "Rules schema: types, required keys, ranges", check_schema),
           ("funnel", "Funnel log: the Rough log matches rough-state.json", check_rough_log_parity)]
 
 
@@ -655,8 +679,13 @@ def self_test():
         {"builder": "Planted Builder", "reason": "engaged: moves to My Projects", "left_on": "2099-01-01", "slot": 98}); json.dump(st_, open(os.path.join(tmp, "rough-state.json"), "w"))
     _rl = os.path.join(os.path.dirname(tmp), "rules-plant"); os.makedirs(_rl, exist_ok=True)   # plant: an unlogged rules edit
     shutil.copy(RULE_HOME["rules"], os.path.join(_rl, "p.json")); shutil.copy(RULE_HOME["log"], os.path.join(_rl, "l.csv"))
+    shutil.copy(os.path.join(ROOT, "rules", "team.json"), os.path.join(_rl, "team.json"))   # the log hash covers team.json too
     open(os.path.join(_rl, "p.json"), "a").write(" ")
     RULE_HOME.update(rules=os.path.join(_rl, "p.json"), log=os.path.join(_rl, "l.csv"))
+    _sp = json.load(open(RULE_HOME["rules"], encoding="utf-8")); _sp["lot_band"]["min"] = "five"   # plant: a schema violation (type)
+    _sp["priority_score"]["weights"]["recency"] = 1.7                                             # and a range violation
+    json.dump(_sp, open(os.path.join(_rl, "s.json"), "w", encoding="utf-8"))
+    SCHEMA_HOME["pairs"] = [(os.path.join(_rl, "s.json"), os.path.join(ROOT, "schemas", "prioritization.schema.json"))]
     _ps = os.path.join(tmp, "rough-state.json"); _st = json.load(open(_ps))   # plant: a Rough slot the funnel log never saw
     sorted(_st["reps"].values(), key=lambda r: 0)[0].setdefault("slots", []).append({"slot": 97, "status": "filled", "builder": "Planted Funnel Builder",
                                                                                       "entered": "2026-12-01", "arm": "loop"})

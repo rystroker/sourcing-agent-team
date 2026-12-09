@@ -10,10 +10,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 L = os.path.join(ROOT, "runs", "2026-11-30", "launch")
 sp = importlib.util.spec_from_file_location("mls", os.path.join(ROOT, "scripts", "make_launch_sheets.py"))
 M = importlib.util.module_from_spec(sp); sp.loader.exec_module(M)
+_sys_cs.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import team as _team  # rules/team.json: the reps in one place
+_DN = _team.field("display_name")                                   # tag -> name shown on the call sheets
+_TO_HS = {r["display_name"]: r["hubspot_name"] for r in _team.reps() if r["display_name"] != r["hubspot_name"]}
 PICKS = {
-    "Ben Conte": ["NEW HOME INC LLC", "Stoneworks", "JR Homes", "PRECISION CUSTOM HOMES & RENOVATIONS", "Hopper Communities",
+    _DN["ben"]: ["NEW HOME INC LLC", "Stoneworks", "JR Homes", "PRECISION CUSTOM HOMES & RENOVATIONS", "Hopper Communities",
                   "Concept 8 Llc", "TRIPLE A HOMES INC", "DESIGNER CONSTRUCTION", "Niblock Homes"],
-    "Mike Lipman": ["Ascot Homes", "WEAVER HOMES", "Rock Service Station, LLC", "DURHAM BUILDING CO LLC", "BUILD RALEIGH, LLC",
+    _DN["mike"]: ["Ascot Homes", "WEAVER HOMES", "Rock Service Station, LLC", "DURHAM BUILDING CO LLC", "BUILD RALEIGH, LLC",
                     "Massengill Design-Build", "Caruso Homes", "Baker Residential", "RiverWILD", "PresPro Homes & Neighborhoods"]}
 BUL = """function bul(){document.querySelectorAll("#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button,b"))return;const parts=el.innerHTML.split(/(?<=[.!?])\\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;el.innerHTML=`<ul style="margin:0;padding-left:18px">${parts.map(x=>`<li>${x}</li>`).join("")}</ul>`})}
 const _file=file;file=function(){_file();bul()};
@@ -25,7 +29,7 @@ import datetime as _dt0
 _t = _dt0.date.today()
 WARM_SINCE = _dt0.date(_t.year - (1 if _t.month <= 9 else 0), (_t.month - 9 - 1) % 12 + 1, 1).isoformat()  # 9 months back
 PORTAL = "20687613"
-ALIAS = {"Mike": ["Michael Lipman", "Michael"]}  # HubSpot names Mike as Michael Lipman
+ALIAS = {r["first"]: [r["hubspot_name"], r["hubspot_name"].split()[0]] for r in _team.reps() if r["hubspot_name"] != r["display_name"]}  # HubSpot names Mike as Michael Lipman
 LOOP = "7 touches in 10 business days from the first attempt: call + email day 1, CEO reply day 3, calls days 5 and 8, emails days 6 and 10"
 s = open(os.path.join(L, "allocation.html"), encoding="utf-8").read()
 # The page head (styles, the kit) is today's board template, not the 30 Nov file: one component set across the app
@@ -249,16 +253,17 @@ def polish(c, name):
 HSNAME, HSOWNER = {}, {}
 for _w in csv.DictReader(open(os.path.join(ROOT, "runs", "2026-12-01", "hubspot-writes.csv"), encoding="utf-8")):
     if _w["object"] == "company":
-        HSNAME[_w["id"]] = _w["name"]; HSOWNER[_w["id"]] = _w["owner"].replace("Mike Lipman", "Michael Lipman")
+        HSNAME[_w["id"]] = _w["name"]; HSOWNER[_w["id"]] = _TO_HS.get(_w["owner"], _w["owner"])
     elif _w["object"] == "company owner":
-        HSNAME[_w["id"]] = _w["name"]; HSOWNER[_w["id"]] = _w["owner"].split("->")[-1].split("(")[0].strip().replace("Mike Lipman", "Michael Lipman")
+        HSNAME[_w["id"]] = _w["name"]; HSOWNER[_w["id"]] = _w["owner"].split("->")[-1].split("(")[0].strip()
+        HSOWNER[_w["id"]] = _TO_HS.get(HSOWNER[_w["id"]], HSOWNER[_w["id"]])
     elif _w["object"] == "contact" and "existing" in _w["associated_to"]:
         _m = re.match(r"company (\d+) \(existing (.+)\)", _w["associated_to"])
         if _m: HSNAME.setdefault(_m.group(1), _m.group(2))
 # Ryan 2026-12-02 ("1", via the Agent Architecture thread): call sheets are built from who is in each Rough
 # (runs/<date>/rough-state.json, newest), so builders the rolling refill adds get a call sheet, and so a brief.
 # The hard-coded PICKS stay only as the fallback when no Rough state exists.
-REPS = {"ben": "Ben Conte", "mike": "Mike Lipman"}
+REPS = _team.field("display_name", "page")
 _states = sorted(_g.glob(os.path.join(ROOT, "runs", "*", "rough-state.json")))
 HANDS, STATE_SRC = {}, ""
 if _states:
@@ -527,8 +532,8 @@ if _order:
     open(os.path.join(_out, "shared.html"), "w", encoding="utf-8").write(
         CSS_.build(HEAD, SHEET_BODY, [(k, SHARED[k][0], SHARED[k][1]) for k in _order], extra=EXTRA))
     _pages = {p_["rep"]: p_["url"] for p_ in json.load(open(os.path.join(ROOT, "rules", "rep-pages.json"), encoding="utf-8"))["pages"]}
-    if "Mike Lipman" in _pages and "ben" in SHARED:
-        open(os.path.join(_out, "ben-moved.html"), "w", encoding="utf-8").write(CSS_.moved(HEAD, "Ben Conte", _pages["Mike Lipman"]))
+    if _DN["mike"] in _pages and "ben" in SHARED:
+        open(os.path.join(_out, "ben-moved.html"), "w", encoding="utf-8").write(CSS_.moved(HEAD, _DN["ben"], _pages[_DN["mike"]]))
     print("shared call sheet:", ", ".join(f"{SHARED[k][0]} {len(SHARED[k][1])}" for k in _order))
 if STATE_SRC.startswith("PICKS"):  # the 2026-12-01 arms record is written only from the original picks
     os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)

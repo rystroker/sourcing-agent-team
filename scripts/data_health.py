@@ -18,7 +18,9 @@ import argparse, csv, datetime as dt, glob, importlib.util, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULES = json.load(open(os.path.join(ROOT, "rules", "data_health.json"), encoding="utf-8"))["sources"]
-MARKETS = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["market_order"]
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import team as T  # noqa: E402  rules/team.json: market order
+MARKETS = T.MARKET_ORDER
 
 
 def jl(p):
