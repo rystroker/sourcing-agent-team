@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Call window v8</title><style>
+body{font:14px Inter,system-ui,-apple-system,sans-serif;color:#101828;background:#F7F8FA;margin:0;padding:24px}
+h1{font:600 18px Inter,system-ui;margin:0 0 14px}
+.card{background:#fff;border:1px solid #E4E7EC;border-radius:10px;padding:12px 18px 4px;margin:0 0 10px;max-width:820px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.b{font-weight:600}.p{color:#667085;font-size:13px}
+.pill{font-weight:700;font-size:15px;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.ok{background:#D1FADF;color:#05603A}.late{background:#FEF0C7;color:#93370D}.early,.none{background:#F2F4F7;color:#475467}
+</style></head><body>
+<h1>Call window v8: no tags, bars 2x, solid pin = on record, hollow pin = expected</h1>
+<div id="cards"></div>
+<script>
+const T=new Date("2026-12-09T12:00:00");const D=s=>new Date(s+"T12:00:00");const add=(d,n)=>new Date(d.getTime()+n*864e5);const days=(a,b)=>Math.round((b-a)/864e5);
+const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:d.getFullYear()!==2026?"numeric":undefined});
+const W=780,H=124,y=30,h=52,LEAD=90,STALE=365;
+const Z={pre:[0,.20],win:[.20,.65],late:[.65,1]};const X=k=>[Z[k][0]*W,Z[k][1]*W];
+const P=[
+ {b:"Kinger Homes",p:"Dan Hood Subdivision · 38 lots",phase:"plan",d:"2026-09-21",lead:143,mk:"Plan filed"},
+ {b:"South Creek Construction",p:"Bailey's Forest Ph 1 · 72 lots",phase:"plan",d:null,mk:"Plan approved"},
+ {b:"Riverway Homes",p:"Estates at Knoll Street replat · 17 lots",phase:"con",d:"2026-10-01",lead:120,mk:"Plat recorded"},
+ {b:"Massengill Design-Build",p:"Holland Bluffs · 7 lots",phase:"con",d:"2026-05-20",lead:120,mk:"Plat recorded"},
+ {b:"Caruso Homes",p:"Copia Pines · 36 lots",phase:"con",d:"2025-12-16",lead:120,mk:"Plat recorded"}];
+function track(off,plan,pos){const [p0,p1]=X("pre"),[w0,w1]=X("win"),[l0,l1]=X("late");
+ let s=`<defs><linearGradient id="lt"><stop offset="0" stop-color="#FDB022"/><stop offset="1" stop-color="#EAECF0"/></linearGradient></defs>`;
+ s+=`<rect x="${p0}" y="${y}" width="${p1-p0}" height="${h}" rx="4" fill="#E4E7EC"/><rect x="${w0}" y="${y}" width="${w1-w0}" height="${h}" fill="${off?"#EAECF0":"#12B76A"}"/><rect x="${l0}" y="${y}" width="${l1-l0}" height="${h}" fill="${off?"#EAECF0":"url(#lt)"}"/>`;
+ const fit=(a,b)=>{let m=(a+b)/2;if(pos!=null&&Math.abs(pos-m)<55){m=(pos-a>b-pos)?(a+pos)/2:(pos+b)/2}return m};const lab=(x,t,c)=>`<text x="${x}" y="${y+h/2+5}" font-size="14" font-weight="700" text-anchor="middle" fill="${off?"#98A2B3":c}">${t}</text>`;
+ return s+lab(fit(p0,p1),plan?"Too early":"Plat in review","#667085")+lab(fit(w0,w1),"CALL NOW","#fff")+lab(fit(l0,l1),"LATE","#93370D")}
+function card(x){const plan=x.phase==="plan",what=plan?"approval":"first permit",tag=plan?"Plan stage":"Construction loan";
+ let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%">`;const head=(pill,cls,tip)=>`<div class="top" title="${pill}. ${tip}"><span><span class="b">${x.b}</span> <span class="p">· ${x.p} · ${tag}</span></span></div>`;
+ if(!x.d){svg+=track(true,plan)+`</svg>`;return `<div class="card">${head("No date on record","none","Plan approved; approval date not on record, so no Today marker.")}${svg}</div>`}
+ const f=D(x.d),close=add(f,x.lead),open=plan?add(close,-LEAD):f,stale=add(f,STALE);const [p0,p1]=X("pre"),[w0,w1]=X("win"),[l0,l1]=X("late");let pos,pill,cls,tip;
+ if(T<open){pos=p0+(p1-p0)*days(f,T)/Math.max(1,days(f,open));pill=`Opens in ${days(T,open)} days`;cls="early";tip=`Window opens ${fmt(open)}`}
+ else if(T<=close){pos=w0+(w1-w0)*days(open,T)/days(open,close);pill=`Call now · ${days(T,close)} days left`;cls="ok";tip=`Typical ${what} ${fmt(close)} (Charlotte median)`}
+ else{pos=l0+(l1-l0)*Math.min(1,days(close,T)/days(close,stale));pill=`Late · ${days(close,T)} days`;cls="late";tip=`Typical ${what} was ${fmt(close)} (Charlotte median). `+(plan?"Construction loan still ahead: ask where site work stands.":"If a developer platted this, the lot purchase may still be ahead: ask who owns the lots.")}
+ pos=Math.max(W*.02,Math.min(W*.97,pos));svg+=track(false,plan,pos);
+ const fx=plan?Math.max(6,p0+6):w0;const fl=`${x.mk} ${fmt(f)}`;
+ const el=`Expected ${what} ${fmt(close)}`;svg+=`<g><title>${el}: typical, Charlotte median, not a record</title><line x1="${w1}" y1="${y}" x2="${w1}" y2="${y+h+7}" stroke="#344054" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${w1}" cy="${y+h+12}" r="5" fill="#fff" stroke="#344054" stroke-width="2"/><text x="${w1}" y="${y+h+32}" font-size="12" font-weight="600" text-anchor="middle" fill="#475467">${el}</text></g>`;
+ svg+=`<g><title>${fl} (county record)</title><line x1="${fx}" y1="${y}" x2="${fx}" y2="${y+h+10}" stroke="#344054" stroke-width="2"/><circle cx="${fx}" cy="${y+h+12}" r="5" fill="#344054"/><text x="${fx+(plan?10:0)}" y="${y+h+32}" font-size="12" font-weight="600" text-anchor="${plan?"start":"middle"}" fill="#344054">${fl}</text></g>`;
+ const r=pos>W*.85;svg+=`<polygon points="${pos-8},${y-14} ${pos+8},${y-14} ${pos},${y-3}" fill="#101828"/><line x1="${pos}" y1="${y-3}" x2="${pos}" y2="${y+h+2}" stroke="#101828" stroke-width="4"/><text x="${r?pos-12:pos+12}" y="${y-5}" font-size="12" font-weight="700" text-anchor="${r?"end":"start"}" fill="#101828">Today</text></svg>`;
+ return `<div class="card">${head(pill,cls,tip)}${svg}</div>`}
+document.getElementById("cards").innerHTML=P.map(card).join("");
+</script></body></html>

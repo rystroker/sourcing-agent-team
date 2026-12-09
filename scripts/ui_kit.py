@@ -45,6 +45,8 @@ LIGHT = {
     # the one accent: Avenue One Yellow, as a bar on the builder's headline box, never a fill (brand guide; Ryan,
     # 2026-12-06: the filled box was "not crisp"). "highlight" stays a pale fill for the data-health fix line only.
     "highlight": "#FFF6CC", "highlight-line": "#FFE666", "brand-ink": "#004080",
+    # call window track (Ryan, 2026-12-09): plan stage purple, plat stage blue; zone grey and LATE ink
+    "tc-plan": "#7A5AF8", "tc-plan-ink": "#5925DC", "tc-plat": "#1570EF", "tc-plat-ink": "#175CD3", "tc-zone": "#E4E7EC", "tc-late-ink": "#93370D",
 }
 DARK = {
     "bg": "#111317", "surface": "#1B1E25", "surface-2": "#23262F", "zebra": "#20232B",
@@ -54,6 +56,7 @@ DARK = {
     "bad": "#FF8A80", "bad-soft": "#45191A",
     "neutral": "#D0D3DC", "neutral-soft": "#2A2E37",
     "highlight": "#3A3414", "highlight-line": "#FFE666", "brand-ink": "#B3D8FF",
+    "tc-plan": "#9B8AFB", "tc-plan-ink": "#B692F6", "tc-plat": "#528BFF", "tc-plat-ink": "#84ADFF", "tc-zone": "#343946", "tc-late-ink": "#FEDF89",
 }
 SCALE = {"fs-xs": "12px", "fs-sm": "13px", "fs-md": "14px", "fs-lg": "16px", "fs-xl": "20px", "fs-2xl": "28px",
          "sp-1": "4px", "sp-2": "8px", "sp-3": "12px", "sp-4": "16px", "sp-5": "24px", "sp-6": "32px",
@@ -187,6 +190,11 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-map .k-city circle{fill:#FFE666;stroke:#004080}.k-map .k-city text{font-family:Inter,system-ui,sans-serif;font-weight:700;fill:#111317;paint-order:stroke;stroke:#FFFFFF;stroke-linejoin:round}
 @media (max-width:520px){.k-hl .k-map{width:110px;max-height:80px}}
 .tcv{margin:0 0 6px;font-size:var(--k-fs-md);line-height:1.45;color:var(--k-text)}.tcv b{font-weight:700}
+/* call window track (Ryan, 2026-12-09, mocks v9/v10): one track per card, plan stage purple, plat stage blue; words on hover only */
+.tcw{border-left:6px solid;padding:2px 0 0 12px;margin:4px 0}.tcw .tcv{display:none}.tcw-plan{border-color:var(--k-tc-plan)}.tcw-plat{border-color:var(--k-tc-plat)}
+.tcstage{display:inline-block;font:800 12px/1 var(--k-f-body);letter-spacing:.06em}.tcw-plan .tcstage{color:var(--k-tc-plan-ink)}.tcw-plat .tcstage{color:var(--k-tc-plat-ink)}
+.tcw .tcp-s{display:none}
+@media (max-width:520px){.tcw .tcp-l{display:none}.tcw .tcp-s{display:inline}.tcw .tcp{font-size:22px}.tcw .tcz{font-size:20px}.tcw .tct{font-size:22px}}
 .k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
 /* a builder's detail reads as one story (Ryan, 2026-12-06): The project, The builder, Our history, then Who to call */
 .k-sec{font:600 var(--k-fs-md)/1.3 var(--k-f-body);color:var(--k-text);margin:var(--k-sp-5) 0 var(--k-sp-2);padding-top:var(--k-sp-3);border-top:1px solid var(--k-border)}

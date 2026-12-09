@@ -19,7 +19,9 @@ RULES = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encod
 CW = RULES["call_window"]
 PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD, STALE = (CW["plat_to_first_permit_days"], CW["plan_to_approval_days"],
                                                  CW["lead_days"], CW["stale_days"])
+PLAT_LEAD = CW.get("plat_lead_days", LEAD)   # Ryan 2026-12-09 "b": the plat window opens at recording
 REVIEW_TO_RECORD = CW["plat_review_to_record_days"]
+SCHED = CW.get("scheduled_decision", {})   # Ryan 2026-12-09: a scheduled vote is a checkpoint inside the window
 GROUPS = {1: "In the window", 2: "Just past, nothing started (under 12 months)", 3: "Open, building lot by lot",
           4: "Not yet open, or between windows", 5: "Outside any window (triage only)"}
 IN_WINDOW = {1, 2, 4}   # groups that count as "in window" for the refill and the loan screen (Ryan, 2026-11-30 / 12-01)
@@ -87,9 +89,9 @@ def _d(v):
 
 
 def _plat(d, today, label):
-    """The plat window from a recorded (or estimated) plat date d: the 90 days before the typical first permit."""
+    """The plat window from a recorded (or estimated) plat date d: recording to the typical first permit (plat_lead_days)."""
     age = (today - d).days
-    opens, close = d + dt.timedelta(PLAT_TO_PERMIT - LEAD), d + dt.timedelta(PLAT_TO_PERMIT)
+    opens, close = d + dt.timedelta(PLAT_TO_PERMIT - PLAT_LEAD), d + dt.timedelta(PLAT_TO_PERMIT)
     if today < opens:
         return 4, (0, (opens - today).days), f"{label}opens {opens}"
     if today <= close:
@@ -108,6 +110,48 @@ def _review(rv, today, filed):
     return g, k, v
 
 
+_SCHED_CACHE = None
+
+
+def _sched_what(basis):
+    b = basis.lower()
+    return ("Council vote" if "council" in b else "Commissioners Court" if "court" in b else
+            "Commission vote" if "commission" in b else "Hearing" if "hearing" in b else "Vote" if "vote" in b else "On agenda")
+
+
+def scheduled():
+    """{site_code: (date, label)} for live new-lead rows whose only date is a scheduled decision: the newest sheet
+    snapshot's new-leads.csv, signal_date_basis naming an agenda, hearing, council, commission, court or vote
+    (rules/prioritization.json call_window.scheduled_decision). Site codes match scripts/new_leads.py (NL-...)."""
+    global _SCHED_CACHE
+    if _SCHED_CACHE is None:
+        import hashlib
+        _SCHED_CACHE = {}
+        words = [w.lower() for w in SCHED.get("basis_words", [])]
+        snaps = _full_snaps()
+        p = os.path.join(ROOT, "data", snaps[-1], "new-leads.csv") if snaps else ""
+        if words and p and os.path.exists(p):
+            for l in rd(p):
+                basis, d = (l.get("signal_date_basis") or ""), _d(l.get("signal_date"))
+                if d and any(w in basis.lower() for w in words):
+                    code = "NL-" + hashlib.md5((l.get("county", "") + "|" + l.get("project", "")).encode()).hexdigest()[:8].upper()
+                    _SCHED_CACHE[code] = (d, _sched_what(basis))
+    return _SCHED_CACHE
+
+
+def _scheduled(sd, what, today):
+    """The window around a scheduled decision: before_days ahead of it to after_days after it (the vote is a checkpoint)."""
+    opens, close = sd - dt.timedelta(SCHED.get("before_days", LEAD)), sd + dt.timedelta(SCHED.get("after_days", LEAD))
+    if today < opens:
+        return 4, (0, (opens - today).days), f"{what.lower()} {sd}; opens {opens}"
+    if today <= close:
+        lead = f"{what.lower()} {sd}, in {(sd - today).days} days" if today < sd else f"{what.lower()} was {sd}"
+        return 1, (0, (close - today).days), f"{lead}; in the window to {close}"
+    if (today - sd).days <= STALE:
+        return 2, (1, (today - close).days), f"{what.lower()} was {sd}; {(today - close).days} days past the window"
+    return 5, (6, (today - sd).days), f"{what.lower()} was {sd}, over 12 months ago"
+
+
 def place(r, today):
     """(group, sort_key, verdict) for one candidate project. Four dated signals (Ryan's email to Keenan, 2026-12-02):
     plan filed, plan approved, plat in review, plat recorded. A project is timed from its latest dated step; a step
@@ -116,6 +160,9 @@ def place(r, today):
     rv = _d(r.get("plat_review_on"))
     lots = num(r.get("lots_n")) or num(r.get("lots")) or 0
     plan = "plan filed" in r.get("type", "")
+    sch = scheduled().get((r.get("site_code") or "").strip()) if r.get("stage", "").strip() != "Building homes" else None
+    if sch:
+        return _scheduled(sch[0], sch[1], today)
     if r.get("stage", "").strip() == "Building homes":
         if d is None:
             return 5, (9, 0), "no date on record"
@@ -381,12 +428,17 @@ def self_test():
         if a != b:
             ok = False
             print("FAIL", what, a, "!=", b)
-    plat = {"type": "plat recorded", "stage": "Platted", "entered_date_iso": (t - dt.timedelta(PLAT_TO_PERMIT - LEAD + 1)).isoformat()}
+    sd = t + dt.timedelta(6)
+    eq(_scheduled(sd, "Council vote", t)[0], 1, "6 days before a scheduled vote: in the window")
+    eq(_scheduled(sd, "Council vote", sd + dt.timedelta(30))[0], 1, "30 days after the vote: still in the window (checkpoint, not the end)")
+    eq(_scheduled(sd, "Council vote", sd + dt.timedelta(SCHED.get("after_days", 90) + 1))[0], 2, "past after_days: just past")
+    eq(_scheduled(t + dt.timedelta(200), "Hearing", t)[0], 4, "a vote 200 days out: not open yet")
+    plat = {"type": "plat recorded", "stage": "Platted", "entered_date_iso": (t - dt.timedelta(PLAT_TO_PERMIT - PLAT_LEAD + 1)).isoformat()}
     eq(place(plat, t)[0], 1, "plat inside its window")
     eq(window(dict(plat, site_code="X", builder="B"), t, {("X", "B"): ""})[0], 5, "plat date blank means no date, never a deed date")
     eq(place({"type": "plan filed", "stage": "", "substage": "Bonding / platting lots", "entered_date_iso": "2026-01-01"}, t)[0], 5,
        "plan approved with no dated later step: no date on record")
-    rv = (t - dt.timedelta(REVIEW_TO_RECORD + PLAT_TO_PERMIT - LEAD + 1)).isoformat()
+    rv = (t - dt.timedelta(REVIEW_TO_RECORD + PLAT_TO_PERMIT - PLAT_LEAD + 1)).isoformat()
     eq(place({"type": "plan filed", "stage": "", "substage": "Bonding / platting lots", "entered_date_iso": "2025-01-01",
               "plat_review_on": rv}, t)[0], 1, "plat in review times the project")
     eq(place({"type": "plat recorded", "stage": "Platted", "entered_date_iso": "", "plat_review_on": rv}, t)[0], 1,

@@ -513,6 +513,8 @@
   "plat_to_first_permit_days": 120,
   "plan_to_approval_days": 143,
   "lead_days": 90,
+  "plat_lead_days": 120,
+  "scheduled_decision": {"basis_words": ["agenda", "hearing", "council", "commission", "court", "vote"], "before_days": 90, "after_days": 90},
   "stale_days": 365,
   "plat_review_to_record_days": 24
  },
