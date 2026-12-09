@@ -432,6 +432,22 @@ def time_chart(x, area):
     return p + _track(False, d, close, opens, _verdict(h, b_), f"Plat recorded {_fmt(d)}", close_lbl=f"Expected first permit {_fmt(close)}")
 
 
+def _late_fade(x0, x1, y, h, off, steps=32):
+    """The LATE zone, amber fading to grey, as solid strips. Ryan, 2026-12-09 ("why is the late bar in white?"): an SVG
+    gradient is looked up by id across the whole page, and the app repeats cards (some hidden), so a gradient painted
+    nothing. Strips need no id."""
+    if off:
+        return f'<rect x="{x0:.0f}" y="{y}" width="{x1 - x0:.0f}" height="{h}" style="fill:var(--k-tc-zone)"/>'
+    a, b = (0xFD, 0xB0, 0x22), (0xE4, 0xE7, 0xEC)
+    w = (x1 - x0) / steps
+    out = []
+    for i in range(steps):
+        t = i / (steps - 1)
+        c = "#%02X%02X%02X" % tuple(round(a[k] + (b[k] - a[k]) * t) for k in range(3))
+        out.append(f'<rect x="{x0 + i * w:.1f}" y="{y}" width="{w + .6:.1f}" height="{h}" fill="{c}"/>')
+    return "".join(out)
+
+
 def _pin_text(x, y, anchor, color, label):
     """A pin's label: the full words on a wide screen, a short form on a phone (UX Lead, 2026-12-09)."""
     short = (label.replace("Plat recorded ", "Recorded ").replace("Expected first permit ", "First permit ")
@@ -465,10 +481,9 @@ def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", clo
         pos = max(W0 + 14, min(W1 - 14, pos))
     inwin = pos is not None and opens <= TODAY <= close
     o = [f'<svg viewBox="0 0 720 140" width="100%" role="img" class="tc"><title>{esc(tip)}</title>',
-         '<defs><linearGradient id="tclate"><stop offset="0" stop-color="#FDB022"/><stop offset="1" style="stop-color:var(--k-tc-zone)"/></linearGradient></defs>',
          f'<rect x="{p0:.0f}" y="{Y}" width="{w0 - p0:.0f}" height="{H}" rx="4" style="fill:var(--k-tc-zone)"/>',
          f'<rect x="{w0:.0f}" y="{Y}" width="{w1 - w0:.0f}" height="{H}" style="fill:{"var(--k-tc-zone)" if off else "#12B76A"}"/>',
-         f'<rect x="{w1:.0f}" y="{Y}" width="{l1 - w1:.0f}" height="{H}" style="fill:{"var(--k-tc-zone)" if off else "url(#tclate)"}"/>']
+         _late_fade(w1, l1, Y, H, off)]
     def lab(x, t, c, size=14):
         o.append(f'<text class="tcz" x="{x:.0f}" y="{Y + H / 2 + 5:.0f}" font-size="{size}" font-weight="700" text-anchor="middle" style="fill:{"var(--k-text-3)" if off else c}">{t}</text>')
     def fit(a, b):
