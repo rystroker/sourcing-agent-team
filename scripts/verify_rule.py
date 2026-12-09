@@ -84,7 +84,7 @@ def decide(row, facts, today=None):
     if contact in (None, ""):
         contact = bool(row.get("phone") or row.get("email"))
     if not yes(contact) and contact is not True:
-        codes.append("NO_CONTACT"); fixes.append(("Elementix contact lookup (10 a day)", "Claude"))
+        flags.append("NO_CONTACT")   # contacts come after the loan check (Ryan, 2026-12-09): a flag, never a hold
     if loan == "NO ADDRESS":
         flags.append("NO_ADDRESS")
     if loan == "NO DATA":
@@ -108,7 +108,7 @@ def self_test():
     assert decide(base, {**f, "loan_result": "LOAN IN PLACE"})[0] == "Reconsider"
     assert decide(base, {**f, "loan_result": "UNCLEAR"})[0] == "Clear path"
     assert decide({"lots": "", "phone": "x"}, f)[0] == "Clear path"
-    assert decide({"lots": "20"}, f)[0] == "Clear path"
+    assert decide({"lots": "20"}, f)[:2] == ("Approve", ["OK"])
     assert decide(base, {**f, "product": "townhome"})[0] == "Clear path"
     assert decide(base, {**f, "loan_result": "NO ADDRESS"})[:2] == ("Approve", ["OK"])
     assert decide(base, {**f, "hs_lifecycle": "Working", "hs_owner": "Ben Conte"})[0] == "Approve"

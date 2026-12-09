@@ -3,14 +3,26 @@
 "triage": "runs/2026-12-09/radar-triage.json",
 "rows": [
 {
+"id": "pi:10009651",
+"builder": "W & W Builders (Craig Weinstock)",
+"project": "Riverside Terrace Sec 6",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+},
+{
 "id": "pi:10018407",
 "builder": "CMC Enterprises Inc",
 "project": "Highland Crossing replat no 1",
-"loan": "Not run",
+"loan": "CLEAR",
 "lender": "",
-"checked_on": "",
-"where": "Radar",
-"why": "loan check queued"
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-782C7F3E",
+"builder_on_board": "CMC Enterprises"
 },
 {
 "id": "pi:10018843",
@@ -37,6 +49,36 @@
 "builder_on_board": "Riverway Homes"
 },
 {
+"id": "pi:10023688",
+"builder": "Famori family (Videlle Builders)",
+"project": "Ambrose Court",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+},
+{
+"id": "pi:10025281",
+"builder": "R & A Custom Builders LLC",
+"project": "Liberty Green",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Needs contact",
+"why": "approved, loan check NO ADDRESS; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+},
+{
+"id": "pi:10025501",
+"builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+"project": "Oasis Residences",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+},
+{
 "id": "pi:10025658",
 "builder": "SKYLINE HOME BUILDERS LLC",
 "project": "Cullen Living",
@@ -61,6 +103,16 @@
 "builder_on_board": "AISLA"
 },
 {
+"id": "pi:11529258",
+"builder": "Giddens Homes",
+"project": "Scofield Farms Phase 2",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+},
+{
 "id": "pi:1649959",
 "builder": "Kinger Development Group (Kinger Homes)",
 "project": "Towns at Hayden Way",
@@ -83,6 +135,16 @@
 "why": "approved and loan check NO ADDRESS",
 "site_code": "NL-B71F8C17",
 "builder_on_board": "Four Corners of Charlotte"
+},
+{
+"id": "pi:1652147",
+"builder": "D.R. Horton",
+"project": "Arietta Pool Project",
+"loan": "UNCLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Needs contact",
+"why": "approved, loan check UNCLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
 },
 {
 "id": "pi:1674727",
@@ -196,11 +258,13 @@
 "id": "pi_raleigh:10699066",
 "builder": "Tiara Homes",
 "project": "Hickory Mountain Reserve First Plat 7-27-2026",
-"loan": "Not run",
+"loan": "CLEAR",
 "lender": "",
-"checked_on": "",
-"where": "Radar",
-"why": "loan check queued"
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-FB7D191F",
+"builder_on_board": "Tiara Homes"
 },
 {
 "id": "pi_raleigh:11271190",
@@ -357,6 +421,16 @@
 "builder_on_board": "CLEAR CONSTRUCTION GROUP"
 },
 {
+"id": "pi_raleigh:484411",
+"builder": "Habitat for Humanity of Wake County",
+"project": "DSLC - COTTAGES AT TRAILWOOD",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+},
+{
 "id": "pi_raleigh:504993",
 "builder": "Caruso Homes",
 "project": "Green Drive Development",
@@ -405,64 +479,14 @@
 "builder_on_board": "SHAIL CONSTRUCTION"
 },
 {
-"id": "x030027452b",
-"builder": "Deep Roots Group LLC",
-"project": "Riverbrook",
-"loan": "NO ADDRESS",
-"lender": "",
-"checked_on": "",
-"where": "Radar",
-"why": "held: the Verify rule withdrew its approval (Reconsider: TOO_LATE; plan approved 2025-08-04, over 12 months ago; plat not on record)"
-},
-{
-"id": "x5398d74a5a",
-"builder": "DIO Custom Homes (RF Property Holdings LLC)",
-"project": "Corinth Church Road Subdivision",
-"loan": "NO ADDRESS",
+"id": "pi_raleigh:987975",
+"builder": "Mangum Design-Build",
+"project": "800 STRADELLA RD RALEIGH 27614",
+"loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Radar",
-"why": "held: the Verify rule withdrew its approval (Reconsider: TOO_LATE; plan approved 2025-03-20, over 12 months ago; plat not on record)"
-},
-{
-"id": "x725a84e15b",
-"builder": "New Life Developers",
-"project": "Kannapolis SW Sect 4 (Plat A & B)",
-"loan": "NO ADDRESS",
-"lender": "",
-"checked_on": "",
-"where": "Radar",
-"why": "held: the Verify rule withdrew its approval (Reconsider: TOO_LATE; plat 16 months old, nothing started)"
-},
-{
-"id": "x80e4cc841e",
-"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-"project": "Providence Road Subdivision",
-"loan": "NO ADDRESS",
-"lender": "",
-"checked_on": "2026-12-09",
-"where": "Radar",
-"why": "held: the Verify rule withdrew its approval (Clear path: NO_DATE; NO_ADDRESS;owned by Ben Conte)"
-},
-{
-"id": "xc0a643171e",
-"builder": "Brookwood Home Building & Remodeling",
-"project": "Hannah's Meadow Ph 1",
-"loan": "NO ADDRESS",
-"lender": "",
-"checked_on": "2026-12-09",
-"where": "Radar",
-"why": "held: the Verify rule withdrew its approval (Reconsider: TOO_LATE; plat 16 months old, nothing started)"
-},
-{
-"id": "xcd92766a83",
-"builder": "PINNACLE HOMES USA LLC (owner is the builder)",
-"project": "Mills Harris Estates",
-"loan": "NO ADDRESS",
-"lender": "",
-"checked_on": "2026-12-09",
-"where": "Radar",
-"why": "held: the Verify rule withdrew its approval (Reconsider: TOO_LATE; plan approved 2023-11-03, over 12 months ago; plat not on record)"
+"where": "Needs contact",
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
 }
 ]
 }

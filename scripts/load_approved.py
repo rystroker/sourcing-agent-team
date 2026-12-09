@@ -45,6 +45,15 @@ def loan_results(date):
         if p.split(os.sep)[-2] <= date:
             for r in csv.DictReader(open(p, newline="", encoding="utf-8")):
                 out[r["id"]] = r
+    # the Verify facts store also holds a loan result per lead (data/verify/facts.csv): a lead the rule cleared on those
+    # facts is not re-queued for a check it already had
+    fp = os.path.join(ROOT, "data", "verify", "facts.csv")
+    if os.path.exists(fp):
+        for r in csv.DictReader(open(fp, newline="", encoding="utf-8")):
+            res = (r.get("loan_result") or "").strip().upper()
+            if r["id"] not in out and res and res != "NOT CHECKED" and (r.get("gathered_on") or "") <= date:
+                out[r["id"]] = {"id": r["id"], "result": res, "lender": "", "checked_on": r.get("gathered_on", ""),
+                                "note": f"Verify facts: {r.get('source', '')}"}
     return out
 
 

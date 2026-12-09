@@ -1838,3 +1838,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-09 — "Allocation" renamed "Allocation Pool"
 - Ryan (artifact comment): "change from Allocation to Allocation Pool".
 - Became: the Sourcing app's tab and heading read "Allocation Pool" (`scripts/make_app.py`).
+
+## 2026-12-09 — A missing contact never holds a lead in Verify
+- Ryan: "a missing contact should not hold up a priority project. Isn't that a step we take after a loan check?"
+- Became: NO_CONTACT is a flag, not a Clear path fix (`verify_rule.py`). Order: loan check → Elementix contact lookup → Allocation or Needs contact. `load_approved.py` now also reads loan results from the Verify facts store, so a lead with a check on file is never re-queued. Result: Tiara and CMC to Allocation; W & W, Famori/Videlle, Giddens to Needs contact.
+- Ryan, same thread: "these canot be rules, they must be hooks" — open; how to enforce the order in code is pending.

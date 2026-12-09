@@ -1,13 +1,7 @@
 id,builder,loan_result,hs_lifecycle,hs_owner,hs_engaged,hs_lost_deal,hs_owner_left,builder_role,product,stage_is_plan_or_plat,lots_found,has_contact,source
-x725a84e15b,New Life Developers,NO ADDRESS,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
-xc0a643171e,Brookwood Home Building & Remodeling,NO ADDRESS,marketingqualifiedlead,,no,no,no,homebuilder,unknown,yes,18,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
 pi:1676325,Evans Coghill Homes,CLEAR,,,no,no,no,homebuilder,unknown,yes,13,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:10699066,Tiara Homes,CLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),CLEAR,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,60,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
-x030027452b,Deep Roots Group LLC,NO ADDRESS,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
-x5398d74a5a,DIO Custom Homes (RF Property Holdings LLC),NO ADDRESS,,,no,no,no,homebuilder,single-family,yes,21,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
-xcd92766a83,PINNACLE HOMES USA LLC (owner is the builder),NO ADDRESS,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,5,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
-x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),NO ADDRESS,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,39,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
 pi:10018407,CMC Enterprises Inc,CLEAR,Working,Ben Conte,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:10009651,W & W Builders (Craig Weinstock),CLEAR,,,no,no,no,homebuilder,unknown,yes,42,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
 pi:10024355,Marbella Homes LLC,UNCLEAR,marketingqualifiedlead,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
@@ -15,7 +9,6 @@ pi:10023688,Famori family (Videlle Builders),CLEAR,,,no,no,no,homebuilder,single
 pi:10025656,Jose Huerta Medina,CLEAR,,,no,no,no,unknown,unknown,yes,19,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:11529161,PHAU - LARIAT 108 LLC,CLEAR,,,no,no,no,land_entity,single-family,yes,,,panel learn csv (Dec 8)
 pi:10025647,AZ Homes LLC (Mohammad Albitar),CLEAR,,,no,no,no,unknown,unknown,yes,6,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
-x52e901297b,Red Dirt Properties of NC (owner-builder),CLEAR,,,no,no,no,homebuilder,townhome,yes,10,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:10314658,Risewell Homes,CLEAR,1191618385,Ben Conte,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
 pi:10314669,Gracepoint Homes,CLEAR,Working,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:11529258,Giddens Homes,CLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
@@ -35,6 +28,7 @@ pi:1649947,Classic Homes,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + H
 pi_raleigh:484100,Habitech Builders,CLEAR,,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:11528909,Turnstyle Homes LLC,UNCLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:11528834,Risewell Homes,NO ADDRESS,1191618385,Ben Conte,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
+x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),NO ADDRESS,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,39,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
 pi:10027385,BB Residential Group Inc,UNCLEAR,,,no,no,no,unknown,single-family,yes,,,panel learn csv (Dec 8)
 pi:1449711,Edward Andrews Homes (eahomes.com),CLEAR,,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
 pi_raleigh:484340,"ENVISION HOMES, LLC",CLEAR,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
@@ -58,6 +52,9 @@ pi:6733051,,CLEAR,,,no,no,no,unknown,unknown,yes,11,no,"Elementix + HubSpot read
 pi:10021124,J & S Ventures LLC,CLEAR,,,no,no,no,land_entity,unknown,yes,13,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:6724873,,NO ADDRESS,,,no,no,no,unknown,unknown,yes,12,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10018843,Heaven Dream Homes LLC,CLEAR,,,no,no,no,homebuilder,unknown,yes,14,yes,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
+x725a84e15b,New Life Developers,NO ADDRESS,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
+xc0a643171e,Brookwood Home Building & Remodeling,NO ADDRESS,marketingqualifiedlead,,no,no,no,homebuilder,unknown,yes,18,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
+x52e901297b,Red Dirt Properties of NC (owner-builder),CLEAR,,,no,no,no,homebuilder,townhome,yes,10,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:19551195,,NO ADDRESS,,,no,no,no,unknown,unknown,yes,6,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10312983,Magnolia Escondido LLC,UNCLEAR,,,no,no,no,developer,unknown,yes,,,panel learn csv (Dec 8)
 pi:10312747,DAVIS BUILDERS INC; Dunn & Stone Builders; HUNTER JAMES CUSTOM HOMES INC,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
@@ -89,6 +86,9 @@ pi:1649912,FOX CREEK ESTATES LLC,CLEAR,,,no,no,no,unknown,unknown,yes,74,no,"Ele
 pi:1651124,,NO ADDRESS,,,no,no,no,unknown,unknown,yes,24,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:484319,AC Homes I LLC,CLEAR,,,no,no,no,unknown,unknown,yes,11,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:1651123,DreamKey Partners (nonprofit),NO ADDRESS,lead,,no,no,no,homebuilder,townhome,yes,54,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; a second DreamKey record exists as Recycle (43837937847)"
+x030027452b,Deep Roots Group LLC,NO ADDRESS,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
+x5398d74a5a,DIO Custom Homes (RF Property Holdings LLC),NO ADDRESS,,,no,no,no,homebuilder,single-family,yes,21,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
+xcd92766a83,PINNACLE HOMES USA LLC (owner is the builder),NO ADDRESS,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,5,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
 pi:12744454,Innovent Capital LLC (Vibhu Sharma),UNCLEAR,,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10025281,R & A Custom Builders LLC,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,5,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10023593,AFMC Holding Inc,CLEAR,,,no,no,no,land_entity,unknown,yes,23,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"

@@ -606,18 +606,13 @@
      "if": "product == townhome or stage is not a plan or plat",
      "fix": "Confirm for-sale homes and a plan or plat stage",
      "owner": "Keenan"
-    },
-    {
-     "code": "NO_CONTACT",
-     "if": "no phone or email on Keenan's tab or in HubSpot",
-     "fix": "Elementix contact lookup (10 a day)",
-     "owner": "Claude"
     }
    ],
    "flags_only": [
     "NO_ADDRESS (passes, loan check skipped until Keenan adds lat/long)",
     "NO_DATA (Wake County: no mortgage records)",
-    "owned by an active rep (route to that rep)"
+    "owned by an active rep (route to that rep)",
+    "NO_CONTACT (passes; Elementix lookup after the loan check, then Needs contact)"
    ],
    "pass_threshold_test": 8,
    "version": "2026-12-08.2-draft",
