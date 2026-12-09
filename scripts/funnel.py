@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""The funnel log (Ryan, 2026-12-08, systems plan step 2: "one funnel event log, the single source of state").
+
+data/events/funnel.csv: one row per stage change, append-only, de-duplicated:
+  ts, builder_id, project_id, stage, outcome, reason, rep, actor, rule_version, source_ref
+project_id = builder_id + "|" + the site (Keenan's site code, the lead id or deal:<id>). builder_id comes from the
+registry (scripts/registry.py), so every source joins on the same key.
+
+Stages, in funnel order:
+  triage (script suggestion) · triage_decision (Ryan) · attached (worked builder's filing joins its record) ·
+  loan_check · placed (Allocation / Radar / Needs contact) · rough (dealt to a rep) · touch (a logged call or email) ·
+  left_rough (engaged / disqualified / callback / finished / removed) · check_answered · submitted · capital_review · deal
+
+  python3 -I scripts/funnel.py --sync [--date 2026-12-09]   # read every dated source on disk, append new events
+  python3 -I scripts/funnel.py --conversion                 # builders per rep at each stage (the agents' own score)
+  python3 -I scripts/funnel.py --status BUILDER             # one builder's timeline
+  python3 -I scripts/funnel.py --test
+Today the existing state files are still written as before; this log is built from them. Views move onto it one at a
+time (plan step 2), each proven identical before its old file is retired.
+"""
+import argparse, csv, glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import facts as F  # noqa: E402  F.bkey: the one builder key
+
+LOG = os.path.join(ROOT, "data", "events", "funnel.csv")
+COLS = ["ts", "builder_id", "project_id", "stage", "outcome", "reason", "rep", "actor", "rule_version", "source_ref", "event_id"]
+ORDER = ["triage", "triage_decision", "attached", "loan_check", "placed", "rough", "touch", "left_rough", "check_answered",
+         "submitted", "capital_review", "deal"]
+DEAL_STAGE = {"1158225588": "submitted", "1322133851": "capital_review", "1158225589": "deal"}
+REP_IDS = {"404745642": "ben", "81820750": "mike"}
+
+
+def _day(p):
+    m = re.search(r"runs/(\d{4}-\d{2}-\d{2})/", p.replace(os.sep, "/"))
+    return m.group(1) if m else ""
+
+
+def _runs(pattern, date=None):
+    return [p for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*", pattern))) if not date or _day(p) <= date]
+
+
+def _ev(ts, builder, cid, site, stage, outcome="", reason="", rep="", actor="script", rule_version="", src=""):
+    bid = F.bkey(builder or "", cid or None)
+    return {"ts": ts, "builder_id": bid, "project_id": f"{bid}|{site}" if site else bid, "stage": stage, "outcome": outcome,
+            "reason": (reason or "")[:200], "rep": rep, "actor": actor, "rule_version": rule_version, "source_ref": src, "event_id": ""}
+
+
+def _site_of(slot):
+    k = slot.get("key") or ""
+    return k.split("|", 1)[0] if "|" in k else (slot.get("site_code") or slot.get("project") or "")
+
+
+def _left_reason(r):
+    r = (r or "").lower()
+    for k in ("engaged", "disqualif", "callback", "finished", "removed"):
+        if k in r:
+            return {"disqualif": "disqualified"}.get(k, k)
+    return "other"
+
+
+def collect(date=None):
+    rel = lambda p: os.path.relpath(p, ROOT)
+    out = []
+    for p in _runs("lead-triage.json", date):
+        d = _day(p)
+        for r in json.load(open(p, encoding="utf-8")).get("rows", []):
+            out.append(_ev(d, r.get("builder"), r.get("hubspot_id"), r.get("id"), "triage", r.get("suggest"), "; ".join(r.get("checks") or []), src=rel(p)))
+    for p in _runs("lead-attached.json", date):
+        for r in json.load(open(p, encoding="utf-8")).get("rows", []):
+            out.append(_ev(_day(p), r.get("builder"), r.get("hubspot_id"), r.get("id"), "attached", r.get("where"), r.get("why"), src=rel(p)))
+    for p in _runs("radar-triage.json", date):
+        for x in json.load(open(p, encoding="utf-8")).get("docs", []):
+            out.append(_ev((x.get("at") or _day(p))[:10], x.get("builder"), None, x.get("id"), "triage_decision", x.get("decision"),
+                           actor="Ryan", src=rel(p)))
+    names = {}
+    for p in _runs("lead-triage.json", date):
+        for r in json.load(open(p, encoding="utf-8")).get("rows", []):
+            names[r["id"]] = (r.get("builder"), r.get("hubspot_id"))
+    for p in _runs("lead-loan-checks*.csv", date):
+        for r in csv.DictReader(open(p, encoding="utf-8")):
+            b, h = names.get(r["id"], ("", None))
+            out.append(_ev(r.get("checked_on") or _day(p), b, h, r["id"], "loan_check", r.get("result"), r.get("lender"), src=rel(p)))
+    for p in _runs("radar-loaded.json", date):
+        for r in json.load(open(p, encoding="utf-8")).get("rows", []):
+            out.append(_ev(_day(p), r.get("builder"), None, r.get("id"), "placed", r.get("where"), r.get("why"), src=rel(p)))
+    for p in _runs("rough-state.json", date):
+        st = json.load(open(p, encoding="utf-8"))
+        for rep, R in (st.get("reps") or {}).items():
+            for s in R.get("slots", []) + R.get("exited", []):   # a record Ryan removed is a left_rough "removed", below
+                if not s.get("builder") or not (s.get("entered") or s.get("loop_start")):
+                    continue
+                site = _site_of(s)
+                out.append(_ev(s.get("entered") or s.get("loop_start"), s["builder"], s.get("company_id"), site, "rough", s.get("arm", ""),
+                               rep=rep, src=rel(p)))
+            for s in R.get("exited", []):
+                if s.get("left_on"):
+                    out.append(_ev(s["left_on"], s.get("builder"), s.get("company_id"), _site_of(s), "left_rough", _left_reason(s.get("reason")),
+                                   s.get("reason"), rep=rep, src=rel(p)))
+                if (s.get("check") or {}).get("financing") or (s.get("check") or {}).get("q1"):
+                    out.append(_ev((s["check"].get("at") or s.get("left_on") or "")[:10], s.get("builder"), s.get("company_id"), _site_of(s),
+                                   "check_answered", s["check"].get("financing") or s["check"].get("q1"), rep=rep, actor="rep", src=rel(p)))
+            for s in R.get("removed", []):
+                out.append(_ev((s.get("removed_on") or s.get("entered") or "")[:10], s.get("builder"), s.get("company_id"), _site_of(s),
+                               "left_rough", "removed", s.get("quote", "")[:120], rep=rep, actor="Ryan", src=rel(p)))
+    rough_b = {e["builder_id"]: (e["rep"], e["ts"]) for e in out if e["stage"] == "rough"}
+    hp = _runs("builder-history.csv", date)
+    seen_t = set()
+    for p in hp[-1:] + _runs("rough-activity-hubspot.csv", date):
+        for h in csv.DictReader(open(p, encoding="utf-8")):
+            e = _ev(h["date"][:10], h.get("builder"), h.get("company_id"), "", "touch", f'{h.get("kind")} {h.get("direction")}'.strip(),
+                    h.get("outcome") or "", actor=h.get("who") or "", src=rel(p))
+            if e["builder_id"] not in rough_b or e["ts"] < rough_b[e["builder_id"]][1]:
+                continue   # touches count from the day the builder was dealt to a Rough
+            k = h.get("id") or (e["builder_id"], e["ts"], e["outcome"], e["reason"])
+            if k in seen_t:
+                continue
+            seen_t.add(k)
+            e["rep"] = rough_b[e["builder_id"]][0]
+            e["event_id"] = h.get("id") or ""   # the HubSpot activity id: two calls on one day stay two touches
+            out.append(e)
+    dp = sorted(glob.glob(os.path.join(ROOT, "data", "hubspot", "builder-deals-*.csv")))
+    dp = [p for p in dp if not date or re.search(r"(\d{4}-\d{2}-\d{2})", p).group(1) <= date]
+    for p in dp[-1:]:
+        for r in csv.DictReader(open(p, encoding="utf-8")):
+            stg = DEAL_STAGE.get(r.get("dealstage"))
+            if stg:
+                out.append(_ev((r.get("createdate") or "")[:10], r.get("company_name"), r.get("company_id"), f'deal:{r["deal_id"]}', stg,
+                               r.get("dealname"), rep=REP_IDS.get(r.get("hubspot_owner_id"), ""), actor="HubSpot", src=os.path.relpath(p, ROOT)))
+    return [e for e in out if e["ts"] and e["builder_id"] not in ("", "n:")]
+
+
+def key(e):
+    if e.get("event_id"):
+        return ("id", e["event_id"])
+    if e["stage"] in ("rough", "left_rough"):   # one entry and one exit per builder, rep and day, whichever file reported it
+        return (e["project_id"], e["stage"], e["rep"], e["ts"][:10], e["outcome"] if e["stage"] == "left_rough" else "")
+    return (e["project_id"], e["stage"], e["outcome"], e["ts"][:10], e["reason"][:60])
+
+
+def load(path=LOG):
+    return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
+
+
+def sync(date=None, path=LOG, events=None):
+    """Append events not yet in the log. Never rewrites a row."""
+    have = {key(e) for e in load(path)}
+    new = [e for e in (collect(date) if events is None else events) if key(e) not in have]
+    seen = set()
+    new = [e for e in new if not (key(e) in seen or seen.add(key(e)))]
+    new.sort(key=lambda e: (e["ts"], ORDER.index(e["stage"]) if e["stage"] in ORDER else 99))
+    first = not os.path.exists(path)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLS)
+        if first:
+            w.writeheader()
+        w.writerows(new)
+    return new
+
+
+def conversion(events=None):
+    """Builders per rep reaching each Rough stage: dealt → touched → engaged → submitted → capital review → deal."""
+    ev = load() if events is None else events
+    dealt = {}
+    for e in ev:
+        if e["stage"] == "rough" and e["rep"]:
+            dealt.setdefault(e["rep"], {}).setdefault(e["builder_id"], e["ts"])
+    rows = {}
+    for rep, bs in dealt.items():
+        def reached(stage, outcome=None, after=True):
+            return {e["builder_id"] for e in ev if e["builder_id"] in bs and e["stage"] == stage and (outcome is None or e["outcome"] == outcome)
+                    and (not after or e["ts"] >= bs[e["builder_id"]])}
+        removed = {e["builder_id"] for e in ev if e["stage"] == "left_rough" and e["outcome"] == "removed" and e["rep"] == rep} - set(bs)
+        base = set(bs)   # dealt = has a Rough entry; a builder Ryan removed and never re-dealt has none
+        rows[rep] = {"dealt": len(base), "touched": len(reached("touch") & base), "engaged": len(reached("left_rough", "engaged") & base),
+                     "submitted": len(reached("submitted") & base), "capital_review": len(reached("capital_review") & base),
+                     "deal": len(reached("deal") & base), "removed_by_ryan": len(removed)}
+    return rows
+
+
+def self_test():
+    import tempfile
+    p = os.path.join(tempfile.mkdtemp(), "f.csv")
+    e1 = {"ts": "2026-12-01", "builder_id": "B1", "project_id": "B1|S", "stage": "rough", "outcome": "loop", "reason": "", "rep": "ben",
+          "actor": "script", "rule_version": "", "source_ref": "x"}
+    e2 = dict(e1, ts="2026-12-02", stage="touch", outcome="call out", project_id="B1")
+    e3 = dict(e1, ts="2026-12-03", stage="left_rough", outcome="engaged")
+    assert len(sync(path=p, events=[e1, e2])) == 2
+    assert len(sync(path=p, events=[e1, e2, e3])) == 1, "append-only: known events are not written twice"
+    c = conversion(load(p))["ben"]
+    assert (c["dealt"], c["touched"], c["engaged"]) == (1, 1, 1)
+    print("funnel self-test: 3 passed")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sync", action="store_true"); ap.add_argument("--date")
+    ap.add_argument("--conversion", action="store_true"); ap.add_argument("--status"); ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    if a.test:
+        return self_test()
+    if a.sync:
+        new = sync(a.date)
+        from collections import Counter
+        print(f"{len(new)} new events → {os.path.relpath(LOG, ROOT)} ({len(load())} in all): "
+              + ", ".join(f"{k} {v}" for k, v in sorted(Counter(e['stage'] for e in new).items(), key=lambda kv: ORDER.index(kv[0]))))
+    if a.conversion:
+        for rep, r in conversion().items():
+            print(rep, r)
+    if a.status:
+        bid = F.bkey(a.status)
+        for e in load():
+            if e["builder_id"] == bid:
+                print(e["ts"], e["stage"], e["outcome"], e["rep"], e["reason"][:80])
+
+
+if __name__ == "__main__":
+    sys.exit(main() or 0)

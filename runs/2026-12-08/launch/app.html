@@ -934,7 +934,11 @@ db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).f
    actioned, red if missed / late, yellow if there was only an email and no call logged on the first effort" */
 function loopDots(r){const L=r.loop||{},d=L.dots||[];if(!d.length)return lastAct(r);
 return `<span class="ld" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="ld-${e(x[0])}" data-tip="${e(Kit.dates(x[1]))}"></i>`).join("")}</span>`}
-document.addEventListener("mouseover",ev=>{const i=ev.target.closest&&ev.target.closest(".ld i");let t=document.getElementById("ldtip");if(!i){if(t)t.hidden=true;return}
+document.addEventListener("mouseover",ev=>{const i=ev.target.closest&&ev.target.closest(".ld i");let t=document.getElementById("ldtip");
+/* one tooltip at a time (Ryan, 2026-12-09: "it's showing two flags"): the row's own title steps aside while a circle's tip shows */
+document.querySelectorAll(".cs-row[data-rt]").forEach(x=>{if(!i||!x.contains(i)){x.title=x.dataset.rt;delete x.dataset.rt}});
+if(!i){if(t)t.hidden=true;return}
+{const row=i.closest(".cs-row");if(row&&row.title){row.dataset.rt=row.title;row.removeAttribute("title")}}
 if(!t){t=document.createElement("div");t.id="ldtip";t.setAttribute("role","tooltip");(document.querySelector(".ws")||document.body).appendChild(t)}
 t.textContent=i.dataset.tip||"";t.hidden=false;const b=i.getBoundingClientRect(),w=t.offsetWidth/2;t.style.left=Math.max(8+w,Math.min(innerWidth-8-w,b.left+b.width/2))+"px";t.style.top=(b.bottom+6)+"px"});
 function lastAct(r){const a=att(r);let k=a?a.kind:"",t=a?a.t:0;
