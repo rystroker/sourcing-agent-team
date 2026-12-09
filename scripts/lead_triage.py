@@ -245,8 +245,16 @@ def main():
     lp_ = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "radar-loaded.json"))) if p_.split(os.sep)[-2] <= a.date]
     if lp_:
         placed = {x["id"]: x for x in json.load(open(lp_[-1], encoding="utf-8"))["rows"]}
+    # the Verify rule's verdict per lead (scripts/verify_rule.py --out runs/<d>/verify/verdicts.csv; Ryan, 2026-12-09: "yes"
+    # to running it on every Verify lead): Approve / Clear path (fix, owner) / Reconsider (codes), newest file on or before the date
+    vp_ = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
+    vv = {x["id"]: x for x in csv.DictReader(open(vp_[-1], encoding="utf-8"))} if vp_ else {}
     for r in out:
         x = placed.get(r["id"], {})
+        v_ = vv.get(r["id"], {})
+        r["verify"] = v_.get("rule", "")
+        r["verify_fixes"] = v_.get("fixes", "")
+        r["verify_codes"] = v_.get("codes", "")
         r["placed"] = x.get("where", "")
         r["placed_why"] = x.get("why", "")
         if x.get("loan") and x.get("loan") != "Not run":
