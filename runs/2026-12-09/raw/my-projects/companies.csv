@@ -43,6 +43,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 35634229652,Amreston Homes,404745642,opportunity,,2025-10-14,2026-07-15,1,Amreston Homes
 35658908757,Peachtree Building Group,404745642,opportunity,,2026-05-27,2026-04-30,1,Peachtree Building Group
 35907423085,SOUTHERN IMPRESSION HOMES,404745642,opportunity,2025-09-10,2025-12-04,2026-09-30,2,SOUTHERN IMPRESSION HOMES
+36267256757,City Choice Homes,81820750,opportunity,,2025-09-24,2026-12-09,0,City Choice Homes
 36311530405,Riverway Homes,404745642,salesqualifiedlead,2026-12-07,2026-12-07,2026-12-07,0,Riverway Homes
 36370820200,Center Park Homes,404745642,opportunity,2025-09-15,2025-02-11,2026-12-04,1,Center Park Homes
 37390266379,Windsor Companies,81820750,salesqualifiedlead,2025-11-17,2025-07-07,2026-05-26,1,Windsor Companies
@@ -63,19 +64,21 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 49868859932,Broadtail Homes,404745642,salesqualifiedlead,2026-07-28,,,1,Broadtail Homes
 50113555871,HDI,81820750,opportunity,,2026-03-30,2026-12-04,2,HDI
 50526864518,Opencasa,81820750,opportunity,2026-07-23,2026-03-19,2026-08-25,2,Opencasa
-50631438935,New Peak Construction,404745642,customer,2026-08-03,2026-03-30,2026-11-25,3,New Peak Construction
+50631438935,New Peak Construction,404745642,customer,2026-08-03,2026-03-30,2026-12-09,3,New Peak Construction
+53359686689,Alpa Investments,404745642,customer,,,2026-11-12,0,Alpa Investments
 53509263397,Executive Construction Homes,81820750,opportunity,,,2026-12-07,2,Executive Construction Homes
 53941782843,Option One,81820750,salesqualifiedlead,2026-12-02,,2026-12-08,0,Option One
 55375878957,The Beach Company,404745642,salesqualifiedlead,2026-07-28,,2026-08-14,1,The Beach Company
 55383804590,SouthVale,404745642,opportunity,2026-08-31,,2026-11-19,1,SouthVale
 56204470444,Holiday Builders,404745642,opportunity,2025-09-16,2025-01-08,2026-06-30,1,Holiday Builders
 56243294524,Slate Building Group LLC,404745642,salesqualifiedlead,2026-11-09,2024-12-11,2026-04-28,0,Slate Building Group LLC
+56468489890,Center Street Lending,404745642,customer,,2024-04-18,2026-12-09,0,Center Street Lending
 56586556180,Farrell Properties,404745642,opportunity,,,2026-11-10,1,Farrell Properties
 56591450449,Flint Development,81820750,salesqualifiedlead,2026-10-09,,2026-10-16,0,Flint Development
 56848781414,Centennial Homes,404745642,salesqualifiedlead,2026-12-02,,2026-12-01,0,Centennial Homes
 56950213490,Harding Homes,81820750,opportunity,,,2026-06-29,1,Harding Homes
 57026417563,GEM Venture Partners,81820750,salesqualifiedlead,2026-11-12,,2026-12-08,0,GEM Venture Partners
-57101812655,Sylvan Road,81820750,customer,,,2026-12-08,2,Sylvan Road
+57101812655,Sylvan Road,81820750,customer,,,2026-12-09,2,Sylvan Road
 57671301769,Ari Klein,81820750,customer,2026-08-20,,2026-09-02,1,Ari Klein
 57724690734,Stiles Development,404745642,opportunity,2026-08-25,,,1,Stiles Development
 58470910489,ISOLA COMMUNITIES,404745642,opportunity,2024-07-10,2024-12-04,2026-08-31,1,ISOLA COMMUNITIES
@@ -84,7 +87,6 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 59071986784,L&amp;L Construction Group,404745642,opportunity,2026-11-06,,2026-11-30,1,L&amp;L Construction Group
 59076166691,Merino &amp; Associates,81820750,salesqualifiedlead,2026-11-13,,2026-12-08,0,Merino &amp; Associates
 59298490243,BUILDI,81820750,salesqualifiedlead,2026-11-25,,2026-12-07,0,BUILDI
-60135525970,WD Capital Group,404745642,opportunity,,,2026-11-02,1,WD Capital Group
 60369826838,ARK Homes,404745642,salesqualifiedlead,2026-12-02,2024-03-26,2026-12-03,0,ARK Homes
 60516665646,Nova Casa,404745642,opportunity,2026-11-03,,2026-11-30,1,Nova Casa
 60596078244,,404745642,salesqualifiedlead,2026-11-04,,2026-11-05,0,
