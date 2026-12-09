@@ -16,7 +16,7 @@ Opens in 59 days: an AD&C loan typically closes at plan approval around May 2027
 
 **Deals like this one:** No similar Avenue One deal on record. Don't cite one.
 
-**HubSpot:** Not in HubSpot yet.
+**HubSpot:** In HubSpot
 
 **History:** Nothing logged in HubSpot for this builder.
 

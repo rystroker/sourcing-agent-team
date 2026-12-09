@@ -1,0 +1,5 @@
+Record ID [hs_object_id]	Activity date [hs_timestamp]	Call Title [hs_call_title]	Activity assigned to [hubspot_owner_id]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]	Company [hs_object_id]
+122980044309	2026-12-07	Call with John Santasiero	Ben Conte (404745642)	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20	36311530405
+122980091650	2026-12-07	Call with John Santasiero	Ben Conte (404745642)	Outbound (OUTBOUND)	17b47fee-58de-441e-a44c-c6300d46f273	36311530405
+122695805953	2026-12-04	Call with Gerry Felton	Ben Conte (404745642)	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20	25182864790
+122726364549	2026-12-04	Call with Kris Axhoj	Ben Conte (404745642)	Outbound (OUTBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7	61846618006

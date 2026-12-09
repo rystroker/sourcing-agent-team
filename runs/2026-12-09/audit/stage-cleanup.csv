@@ -1,0 +1,11 @@
+builder,company_id,rep,hubspot_stage,evidence,verdict,fix,owner
+Precision Custom Homes,31197305698,ben,4 - Engaged (workflow New - 4 Lifecycle Stage - Engaged 2026-12-03 4:01 pm ET),"Dec 3 call: Left voicemail; email out; no reply, connected call or meeting ever logged",wrong: not engaged,"HubSpot: set to 3 - Working. App: back in Ben's Rough, no Quick check lock",Ron (HubSpot); us (app)
+New Home Inc,19238114686,ben,4 - Engaged (same workflow 2026-12-02),"Dec 2 calls: Left voicemail, No answer; 3 emails out; no reply; last connected call Feb 25 2025",wrong: not engaged,"HubSpot: set to 3 - Working. App: back in Ben's Rough, no Quick check lock",Ron (HubSpot); us (app)
+Raleigh Custom Homes Inc.,17254262139,mike,Disqualified (no owner),in Mike's Rough; no outreach logged since Dec 1,conflict: disqualified in HubSpot but dealt,"Ryan: keep (Ron sets Working, owner Mike) or take off Mike's Rough",Ryan
+Ascot Homes,33759721627,mike,1 - Known,1 outreach logged since Dec 1,stage behind: should be Working,HubSpot: set to 3 - Working,Ron
+Massengill Design-Build,30631757861,mike,2 - Sales Ready,1 outreach logged since Dec 1,stage behind: should be Working,HubSpot: set to 3 - Working,Ron
+Newmark Homes,31380946806,mike,2 - Sales Ready (no owner),1 outreach logged since Dec 1,stage behind; no owner,HubSpot: set to 3 - Working,Ron
+Riverway Homes,36311530405,ben,4 - Engaged (workflow 2026-12-07),inbound email Dec 7,right: engaged (a reply),none (identity problem tracked separately),-
+JR Homes,31650454351,ben,4 - Engaged (workflow 2026-12-02),Connected call Dec 2,right,none,-
+Designer Construction,61846618006,ben,4 - Engaged (workflow 2026-12-04),Connected call Dec 4; inbound email Dec 7,right,none,-
+(workflow) New - 4. Lifecycle Stage - Engaged,flow 1853068182,-,-,sets Engaged after a voicemail call (Precision 7 min after; New Home same day),root cause,"Trigger only on: Connected call, inbound email, or meeting",Ron

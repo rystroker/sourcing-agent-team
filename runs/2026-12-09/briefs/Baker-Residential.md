@@ -21,7 +21,7 @@ No exact plat or permit date on record, so there is no time chart for this build
 - OnTop_HowellFarm_RDU: 11 homes, Raleigh-Durham, construction loan, lender J.P. Morgan, Lost/Dead (LOI Sep 2025), older; lost after terms, loan $3.1M; same market (Raleigh-Durham); same loan type; near in size
 - This project is about a $8.2M loan (25 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**HubSpot:** In HubSpot · owner: Michael Lipman
+**HubSpot:** HubSpot company: Baker Residential of the Carolinas · owner: Michael Lipman
 
 **History**
 - Last reply, Feb 2026 · Christopher Baker, President: Asked whether you recommend the IMN BTR conference in Nashville.

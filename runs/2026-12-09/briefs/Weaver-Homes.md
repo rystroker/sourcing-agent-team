@@ -22,7 +22,7 @@ In the window: the plan is approved (bonding), so the construction loan comes ne
 - OnTop_HinnantFarms_RDU: 8 homes, Raleigh-Durham, construction loan, lender not on record, Lost/Dead (LOI Sep 2025), older; lost after terms, loan $2.2M; same market (Raleigh-Durham); related loan type; similar size
 - This project is about a $1.6M loan (5 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**HubSpot:** HubSpot company: Weaver Companies
+**HubSpot:** HubSpot company: Weaver Homes
 
 **History:** Nothing logged in HubSpot for this builder.
 

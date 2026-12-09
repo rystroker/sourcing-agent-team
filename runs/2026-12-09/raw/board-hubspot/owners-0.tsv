@@ -1,6 +1,7 @@
 Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count]
 17252979227	Unassigned	1
 17254256248	Unassigned	1
+17254262139	Unassigned	1
 17254275469	Unassigned	1
 18925512234	Ben Conte (404745642)	1
 19100000128	Unassigned	1
@@ -9,6 +10,7 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 19238114686	Ben Conte (404745642)	1
 19797255012	Unassigned	1
 20360293642	Ben Conte (404745642)	1
+20360324871	Ben Conte (404745642)	1
 20360486456	Unassigned	1
 20621674291	Ben Conte (404745642)	1
 21134433689	Michael Lipman (81820750)	1
@@ -28,6 +30,7 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 29263974914	Christopher Hubler (488628763)	1
 29284564405	Ben Conte (404745642)	1
 29285186464	Michael Lipman (81820750)	1
+29863267955	Ben Conte (404745642)	1
 29942562820	Christopher Hubler (488628763)	1
 29948915298	Unassigned	1
 29958317668	Unassigned	1
@@ -55,7 +58,6 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 36267256757	Christopher Hubler (488628763)	1
 36311530405	Ben Conte (404745642)	1
 38285809731	Unassigned	1
-39089794103	Ben Conte (404745642)	1
 39089855536	Unassigned	1
 39090536746	Christopher Hubler (488628763)	1
 39090660132	Ben Conte (404745642)	1
@@ -64,10 +66,12 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 42424830531	Michael Lipman (81820750)	1
 42470000000	Michael Lipman (81820750)	1
 42473555539	Michael Lipman (81820750)	1
+44952823968	Ben Conte (404745642)	1
 55605177865	Ben Conte (404745642)	1
 56006000259	Unassigned	1
 56006155853	Unassigned	1
 56009678410	Unassigned	1
+56012774916	Michael Lipman (81820750)	1
 56015122979	Unassigned	1
 56017910869	Unassigned	1
 56024413615	Unassigned	1
@@ -81,3 +85,8 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 61846616676	Michael Lipman (81820750)	1
 61846616928	Michael Lipman (81820750)	1
 61846618006	Ben Conte (404745642)	1
+62139887013	Ben Conte (404745642)	1
+62247088476	Ben Conte (404745642)	1
+62247134311	Michael Lipman (81820750)	1
+62247136864	Michael Lipman (81820750)	1
+62247277493	Michael Lipman (81820750)	1

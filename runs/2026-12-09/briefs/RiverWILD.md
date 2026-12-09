@@ -9,6 +9,7 @@ In the window · no permit on record yet: first permits were due around Apr 16, 
 **Project address:** No street address on record; map pin from the county record (Johnston County, NC)
 
 **Their other projects**
+- Country Store Meadows Subdivision: 44 lots · Plan approved · Jul 2026 · call window plan approved Jul 2026 (160 days ago); AD&C typically closes at approval; plat not on record
 - Longleaf Village: 34 lots · Platted, no homes started · Plat recorded Aug 2025 · call window plat 15 months old, nothing started
 - Marin Woods Ph 1: 14 lots · Platted, no homes started · Plat recorded Aug 2023 · call window plat 40 months old, nothing started
 - East River Ph 1: 15 lots · Platted, no homes started · Plat recorded Oct 2019 · call window plat 86 months old, nothing started

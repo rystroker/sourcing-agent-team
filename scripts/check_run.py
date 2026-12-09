@@ -625,7 +625,46 @@ def check_one_build(run, root):
     return bad
 
 
-CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
+def check_engaged_effort(run, root):
+    """Ryan, 2026-12-09: "Engaged should only be when the prospect has made an effort, a voicemail does not count" (a
+    connected call counts). Every builder that left a Rough as engaged on or after 2026-12-08 has an effort of its own
+    since it entered: an inbound email or call, a connected call or a meeting (facts.efforts)."""
+    p = os.path.join(run, "rough-state.json")
+    st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F
+    eff = _F.efforts(st.get("date") or os.path.basename(run))
+    bad = []
+    for tag, r in (st.get("reps") or {}).items():
+        for x in r.get("exited", []):
+            if not str(x.get("reason", "")).startswith("engaged") or str(x.get("left_on", "")) < "2026-12-08":
+                continue
+            ds = [d for d in eff.get(_F.bkey(x.get("builder") or "", str(x.get("company_id") or "") or None), []) if d >= str(x.get("entered", ""))]
+            if not ds:
+                bad.append(f"{tag}: {x.get('builder')} counted as engaged on {x.get('left_on')} with no reply, connected call or meeting logged")
+    return bad
+
+
+def check_hubspot_link(run, root):
+    """Ryan, 2026-12-09: "the missing HubSpot IDs Is problematic, It tells me that the seamless Integration does not work."
+    Every builder in a Rough (filled or locked slot) carries a HubSpot company id, or the daily lookup found none and it
+    waits to be created on Release (data/registry/hubspot-lookup.csv verdict "none"). A blank id hides the rep's calls."""
+    p = os.path.join(run, "rough-state.json")
+    st = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    lk = os.path.join(root, "data", "registry", "hubspot-lookup.csv")
+    none = {r["builder"] for r in rd(lk) if r.get("verdict") == "none"} if os.path.exists(lk) else set()
+    bad = []
+    for tag, r in (st.get("reps") or {}).items():
+        for x in r.get("slots", []):
+            if x.get("status") in ("filled", "locked") and x.get("builder") and not str(x.get("company_id") or "").strip() \
+                    and x["builder"] not in none:
+                bad.append(f"{tag}: {x['builder']} has no HubSpot company; run scripts/pull_company_match.py and rough.py")
+    return bad
+
+
+CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
+          ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
+          ("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
           ("rough", "The Rough", check_rough),
@@ -750,6 +789,9 @@ def self_test():
     _ps = os.path.join(tmp, "rough-state.json"); _st = json.load(open(_ps))   # plant: a Rough slot the funnel log never saw
     sorted(_st["reps"].values(), key=lambda r: 0)[0].setdefault("slots", []).append({"slot": 97, "status": "filled", "builder": "Planted Funnel Builder",
                                                                                       "entered": "2026-12-01", "arm": "loop"})
+    _st["reps"][sorted(_st["reps"])[0]].setdefault("exited", []).append(   # plant: an engagement with no effort (a voicemail)
+        {"builder": "Planted Voicemail Builder", "reason": "engaged (HubSpot lifecycle): moves to My Projects", "left_on": "2099-01-02",
+         "entered": "2026-12-01", "company_id": "1"})
     json.dump(_st, open(_ps, "w"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     ok = True

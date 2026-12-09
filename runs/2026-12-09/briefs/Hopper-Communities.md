@@ -42,7 +42,7 @@ In the window · 73 days left: an AD&C loan typically closes at plan approval, a
 - NovaCasa_BellaBrooke_RDU: 19 homes, Broadway, NC, AD&C loan, lender Center Street Lending; i Fund Cities, LOI Issued (LOI Dec 2026), loan $2.5M; same state; same loan type; near in size
 - This project is about a $6.5M loan (20 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**HubSpot:** In HubSpot · owner: Ben Conte
+**HubSpot:** HubSpot company: HOPPER COMMUNITIES · owner: Ben Conte
 
 **History**
 - Last reply, Aug 2025 · Marcus Hughes, Vice President of Finance: Asked ballpark rate and origination, nonrecourse: vertical townhome loan, A&D for own lots, A&D delivering lots to D.R. Horton; senior debt, mezz possible.

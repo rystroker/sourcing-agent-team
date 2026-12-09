@@ -20,7 +20,7 @@ import argparse, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (script, raw folder whose plan.json marks a pull planned today)
-PULLS = [("pull_lead_hubspot.py", "lead-hubspot"), ("pull_rough_activity.py", "rough-activity"),
+PULLS = [("pull_company_match.py", "company-match"), ("pull_lead_hubspot.py", "lead-hubspot"), ("pull_rough_activity.py", "rough-activity"),
          ("pull_board_hubspot.py", "board-hubspot"), ("pull_my_projects.py", "my-projects"), ("pull_history.py", "history")]
 
 

@@ -1,6 +1,7 @@
 Email [email]	Phone Number [phone]	Job Title [jobtitle]	Last Name [lastname]	First Name [firstname]	Mobile Phone Number [mobilephone]	Contact [hs_object_id]	Company [hs_object_id]
 anthony.zamora@lycos.com	Unassigned	Unassigned	Sullivan	Todd	Unassigned	32724	17252979227
 romilc@yahoo.com	+17047132602	Unassigned	Chudgar	Romil	Unassigned	34634	17254256248
+timothy.thompson@charter.net	Unassigned	Unassigned	Thompson	Timothy	Unassigned	31527	17254262139
 Unassigned	(813) 404-1150	Unassigned	Fleming	Jordan	Unassigned	177130954605	17254275469
 Unassigned	Unassigned	Unassigned	Fleming	Thomas	Unassigned	14036957086	17254275469
 athomason@dsldhomes.com	Unassigned	Partner/Building Supervisor	Thomason	Allen	Unassigned	180866836273	18925512234
@@ -53,6 +54,11 @@ dmicale@hoppercommunities.com	Unassigned	Director of Sales	Micale	Debbie	Unassig
 jroberts@hoppercommunities.com	+1 301-712-8561	Site Acquisition Manager	Roberts	Jack	Unassigned	46763518780	20360293642
 mhughes@hoppercommunities.com	+1 704-737-7933	Vice President	Hughes	Marcus	(704) 737-7933	46763593124	20360293642
 thopper@hoppercommunities.com	Unassigned	Vice President of Operations	Hopper	Trey	Unassigned	180924841828	20360293642
+binneey@kingerhomes.com	Unassigned	Leasing Consultant	Tewani	Binneey	Unassigned	152474473249	20360324871
+dan@kingerhomes.com	Unassigned	Construction Manager	Marr	Dan	Unassigned	152475092386	20360324871
+dhanesh@kingerhomes.com	704-550-1652	Owner	Kinger	Dhanesh	Unassigned	152475154447	20360324871
+info@kingerhomes.com	Unassigned	Unassigned	Unassigned	Unassigned	Unassigned	48719077241	20360324871
+veeral@kingerhomes.com	+1 631-870-9344	Owner	Kinger	Veeral	Unassigned	48717040244	20360324871
 Unassigned	Unassigned	Unassigned	Blackburn	Virginia	Unassigned	14039007123	20360486456
 istrickland@blackburngroup.net	Unassigned	Development Associate	Strickland	Ian	Unassigned	146892663217	20360486456
 mbarefoot@blackburngroup.net	Unassigned	Chief Financial Officer	Barefoot	Meg	Unassigned	156464774148	20360486456
@@ -145,9 +151,11 @@ cyrus@northwayhomes.com	Unassigned	President	Mojdehi	Cyrus	(858) 354-1479	82252	
 dh@wickendenpartners.com	2034519988	Real Estate Agent	Hirschberg	Danny	(203) 451-9988	260968347449	29285186464
 dulce@northwayhomes.com	Unassigned	Sales Director	Delgado	Dulce	Unassigned	180898503813	29285186464
 hlevi@northwayhomes.com	Unassigned	Director of Development	Levi	Unassigned	Unassigned	180898179698	29285186464
-karen@northwayhomes.com	Unassigned	Chief Financial Officer	Hirschberg	Karen	Unassigned	180855805475	29285186464
+karen@northwayhomes.com	Unassigned	Chief Financial Officer	Hirschberg	Karen	Unassigned	180855805546	29285186464
 kh@northwayhomes.com	+1 704-778-0428	Unassigned	Hirschberg	Karen	Unassigned	236802831773	29285186464
 lisa@northwayhomes.com	Unassigned	Unassigned	Unassigned	Unassigned	Unassigned	228061016852	29285186464
+info@conceptbuilders.net	(336) 228-0490	Unassigned	Unassigned	Concept Builders	Unassigned	140288889758	29863267955
+jcollins@conceptbuilders.net	+1 336-684-5452	Owner	Collins	Jimmy	Unassigned	140291529298	29863267955
 Unassigned	+19192475920	President	Edwards	Tommy	Unassigned	144305579389	29942562820
 tedwardsnc@gmail.com	+13473518941	Unassigned	Brown	Carlton	Unassigned	144305579789	29942562820
 jonathan@mcgeebrick.com	+1 864-304-0109	Project Manager	Brush	Jonathan	Unassigned	144232593029	29948915298
@@ -299,9 +307,6 @@ mannette@sfhtx.com	Unassigned	Builder Consultant	Annette	Michelle	Unassigned	108
 matthew.southwell@scottfelderhomes.com	Unassigned	Project Manager/Area Manager	Southwell	Matthew	Unassigned	108557994029	38285809731
 pforrest@sfhtx.com	Unassigned	Senior Vice President	Forrest	Patty	Unassigned	108560353157	38285809731
 skrasoff@sfhtx.com	+1 512-848-4474	President	Krasoff	Steve	Unassigned	108533088512	38285809731
-amanda@concepteight.com	Unassigned	CFO	Chmielnicki	Amanda	Unassigned	249780263217	39089794103
-brock@concepteight.com	+1 978-621-3510	National Operations Manager	Brock	James	Unassigned	91914901022	39089794103
-shawn@concepteight.com	Unassigned	President	Donovan	Shawn	Unassigned	249760436620	39089794103
 Unassigned	+1 501-258-4898	Real Estate Developer	Sangster	John	Unassigned	92130684575	39089855536
 Unassigned	Unassigned	Unassigned	Doobay	Sangster	Unassigned	103801	39089855536
 carolyn@cheshomes.com	Unassigned	Marketing Coordinator	Zonts	Carolyn	Unassigned	260968163592	39090536746
@@ -342,11 +347,18 @@ tlynch@pacesetterhomestexas.com	Unassigned	Unassigned	Unassigned	Unassigned	Unas
 gg@gfohome.com	Unassigned	Principal	Gehan	Glenn	Unassigned	185467373059	42424830531
 drewclough@waterfordhomes.com	Unassigned	Chief Operating Officer	Clough	Drew	Unassigned	235678586114	42470000000
 fmorin21@hotmail.com	Unassigned	President	Morin	Frank	Unassigned	235251711636	42473555539
+gunturw@impressionhomes.net	+18177175103	VP Controller	Wilyono	Guntur	Unassigned	102955817581	44952823968
+hollya@impressionhomes.net	Unassigned	Vice President Operations & Marketing	Arestides	Holly	Unassigned	174273010996	44952823968
+matth@impressionhomes.net	Unassigned	CFO	Helm	Matt	Unassigned	218242814736	44952823968
+michaeld@impressionhomes.net	Unassigned	Unassigned	Donnelly	Michael	Unassigned	218229730630	44952823968
+peterlai@impressionhomes.net	+12142809688	Vice President of Real Estate	Lai	Peter	Unassigned	102670212865	44952823968
+steveg@impressionhomes.net	Unassigned	President	Garza	Steve	Unassigned	260968285599	44952823968
 clittle@niblockhomes.com	+1 704-201-4668	VP of Sales and Marketing	Little	Chad	Unassigned	46254074894	55605177865
 gembler@niblockhomes.com	Unassigned	Chief Financial Officer	Embler	Gary	Unassigned	134244596588	55605177865
 kbumgarner@niblockhomes.com	Unassigned	Vice President Operations and Marketing	Bumgarner	Karen	Unassigned	134251012649	55605177865
 mjrniblock@niblockhomes.com	+1 704-451-8415	Owner	Niblock	Marc	Unassigned	46254232116	55605177865
 tniblock@niblockhomes.com	+1 980-521-0237	Project Manager	Niblock	Thomas	Unassigned	134250384203	55605177865
+cweaver@weaverhomes.com	Unassigned	President	Weaver	Chad	Unassigned	238314633568	56012774916
 bhall@classicahomes.com	Unassigned	Founder	Hall	Bill	Unassigned	248048568992	56025948970
 bsaint@classicahomes.com	Unassigned	President & CEO	Saint	Bill	Unassigned	260954850582	56025948970
 jordanhudson1313@yahoo.com	Unassigned	Chief Financial Officer	Hudson	Jordan	Unassigned	260954788636	56025948970
@@ -400,3 +412,7 @@ sseaman@bakerresidential.com	+1 910-619-8049	Vice President Operations	Seaman	Sc
 dan@buildraleigh.com	Unassigned	Principal	Miller	Dan	(336) 740-4401	266474928308	61846616676
 eric@durhambuildingco.com	Unassigned	Founder and Owner	Hedden	Eric	(919) 830-5569	266474381437	61846616928
 kris@axhoj.com	+17049957313	President and Owner	Axhoj	Kris	(704) 995-7313	266474266240	61846618006
+jgaddis@truforgehomes.com	+17044387090	President & CEO	Gaddis	Jason	Unassigned	267437991038	62139887013
+bradbarringer1@gmail.com	704-200-8648	Managing Member, Level Up Capital / Level Up Contracting	Barringer	Brad	Unassigned	268844056614	62247088476
+jpalillo@aol.com	704-363-7902	President (South Creek Construction) / Managing Member (Bi-Part Development)	Palillo	Jake	Unassigned	260419962910	62247134311
+info@tlhardin.com	Unassigned	Owner	Hardin	Trinity	Unassigned	268265843068	62247136864

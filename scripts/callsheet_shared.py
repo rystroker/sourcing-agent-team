@@ -229,7 +229,9 @@ NEWJS = r'''
 const GRP={overdue:"Overdue",today:"Due today",notstarted:"Not started",later:"Later"};const GTONE={overdue:"bad",today:"warn",notstarted:"neutral",later:"neutral"};const GORD=["overdue","today","notstarted","later"];
 const ENG=new Set(["salesqualifiedlead","opportunity","customer"]);
 const grp=r=>(r.loop||{}).group||"later";
-const engagedNow=r=>ENG.has((LIVE[r.hsid]||{}).life||"");
+/* Ryan, 2026-12-09: "Engaged should only be when the prospect has made an effort, a voicemail does not count": HubSpot's
+   stage counts only with an effort on record (r.effort: an inbound email or call, a connected call or a meeting). */
+const engagedNow=r=>ENG.has((LIVE[r.hsid]||{}).life||"")&&!!r.effort;
 function nextTxt(r){const L=r.loop||{};if(engagedNow(r))return {cls:"",t:"Engaged in HubSpot · moves to My Engaged Builders tomorrow"};
 /* Ryan, 2026-12-06 ("switch the status column too"): lateness is live: business days only, 12-hour buffer (Kit.bizLate) */
 const lv=L.arm==="loop"&&L.touches>0?Kit.bizLate(L.next_due):0;

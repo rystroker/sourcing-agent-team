@@ -188,6 +188,14 @@ def state_from_funnel(events, until=None):
             live = [x for x in opened.get(k, []) if not x["_rm"]]
             if live:
                 live[-1]["_lock"] = True
+        elif e["stage"] == "back_in_rough":   # Ryan, 2026-12-09: an engagement on HubSpot's word alone is undone
+            for x in reversed(R["exited"]):
+                if F.bkey(x["builder"]) == F.bkey(e["builder"]) and str(x.get("reason", "")).startswith("engaged"):
+                    R["exited"].remove(x)
+                    back = {k_: v for k_, v in x.items() if k_ not in ("left_on", "reason", "event_date")}
+                    back.update({"_eng": None, "_lock": False, "_rm": False})
+                    opened.setdefault(k, []).append(back)
+                    break
         elif e["stage"] == "left_rough":
             op = opened.get(k, [])
             if eid.startswith("exit:removed:"):

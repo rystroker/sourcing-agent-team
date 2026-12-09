@@ -21,7 +21,7 @@ In the window · no permit on record yet: first permits were due around Aug 11, 
 - NovaCasa_BellaBrooke_RDU: 19 homes, Broadway, NC, AD&C loan, lender Center Street Lending; i Fund Cities, LOI Issued (LOI Dec 2026), loan $2.5M; same market (Raleigh-Durham); related loan type; near in size
 - This project is about a $2.9M loan (9 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**HubSpot:** In HubSpot · owner: Ben Conte
+**HubSpot:** HubSpot company: Triple A Homes · owner: Ben Conte
 
 **History**
 - 15 logged · 1 replies, connected calls or meetings · last 2026-12-04

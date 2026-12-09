@@ -178,5 +178,55 @@
   "since": "Dec 1",
   "as_of": "HubSpot Dec 7: 40 of 40 sampled companies read Unassigned",
   "source": "HubSpot companies, sample of 40 ids from the list"
+ },
+ {
+  "id": "H90",
+  "list": "hubspot",
+  "n": "16",
+  "item": "Change workflow \"New - 4. Lifecycle Stage - Engaged\" (flow 1853068182) to fire only on a Connected call, an inbound email or a meeting: today it sets Engaged after a voicemail.",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: Precision set Engaged 7 min after a Left voicemail call; New Home same day",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H91",
+  "list": "hubspot",
+  "n": "17",
+  "item": "Precision Custom Homes (31197305698): set lifecycle back to 3 - Working (no reply, connected call or meeting logged).",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: 4 - Engaged by workflow Dec 3",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H92",
+  "list": "hubspot",
+  "n": "18",
+  "item": "New Home Inc (19238114686): set lifecycle back to 3 - Working (Dec 2: voicemail and no answer only).",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: 4 - Engaged by workflow Dec 2",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H93",
+  "list": "hubspot",
+  "n": "19",
+  "item": "Ascot Homes (33759721627), Massengill (30631757861), Newmark Homes (31380946806): set lifecycle to 3 - Working (attempted since Dec 1).",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: Known / Sales Ready",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H94",
+  "list": "hubspot",
+  "n": "20",
+  "item": "Concept 8 LLC: two records (29863267955, 39089794103); merge into the one Ben works.",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: both exist",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
  }
 ]

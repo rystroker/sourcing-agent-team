@@ -51,7 +51,7 @@ In the window · no permit on record yet: first permits were due around Apr 22, 
 - StrongLast_OldeLiberty_RDU: 13 homes, Franklinton, NC, construction loan, lender Center Street Lending, Lost/Dead (LOI Mar 2026), lost after terms, loan $4.5M; same state; same loan type; similar size
 - This project is about a $8.2M loan (25 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**HubSpot:** In HubSpot · owner: Ben Conte
+**HubSpot:** HubSpot company: Niblock Homes · owner: Ben Conte
 
 **History**
 - 1 logged · 0 replies, connected calls or meetings · last 2026-06-17

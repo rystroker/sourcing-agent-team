@@ -1,6 +1,7 @@
 Company [hs_object_id]	(Maximum) Last Contacted [notes_last_contacted]	(Maximum) Number of Associated Deals [num_associated_deals]
 17252979227	2024-10-22T14:27:08.102Z	Unassigned
 17254256248	2025-07-29T17:06:03.969Z	Unassigned
+17254262139	2024-10-24T14:22:18.709Z	Unassigned
 17254275469	2024-08-27T14:45:00.939Z	Unassigned
 18925512234	2026-10-28T18:57:11.157Z	2
 19100000128	2024-08-14T18:04:21.053Z	Unassigned
@@ -9,6 +10,7 @@ Company [hs_object_id]	(Maximum) Last Contacted [notes_last_contacted]	(Maximum)
 19238114686	2026-12-02T15:25:17.929Z	Unassigned
 19797255012	2026-11-24T18:08:52.120Z	Unassigned
 20360293642	2026-05-08T14:33:41.483Z	Unassigned
+20360324871	2026-06-15T20:00:42.131Z	Unassigned
 20360486456	2024-06-11T14:01:16.007Z	Unassigned
 20621674291	2025-09-15T18:55:08.426Z	Unassigned
 21134433689	2026-12-01T18:40:41.271Z	1
@@ -28,6 +30,7 @@ Company [hs_object_id]	(Maximum) Last Contacted [notes_last_contacted]	(Maximum)
 29263974914	2026-09-10T23:21:31.949Z	1
 29284564405	2026-09-16T17:03:15.517Z	2
 29285186464	2026-10-17T13:11:14.971Z	4
+29863267955	2026-06-23T21:05:19.122Z	Unassigned
 29942562820	2026-07-17T19:00:18.534Z	Unassigned
 29948915298	Unassigned	Unassigned
 29958317668	Unassigned	Unassigned
@@ -55,7 +58,6 @@ Company [hs_object_id]	(Maximum) Last Contacted [notes_last_contacted]	(Maximum)
 36267256757	2026-11-24T20:53:35.456Z	2
 36311530405	2026-12-07T23:56:18.639Z	Unassigned
 38285809731	2026-04-28T17:46:48.047Z	Unassigned
-39089794103	2026-12-03T22:10:11.620Z	Unassigned
 39089855536	2025-01-16T17:31:36.376Z	Unassigned
 39090536746	2025-09-18T20:22:57.758Z	Unassigned
 39090660132	2026-06-24T13:11:29.433Z	Unassigned
@@ -64,10 +66,12 @@ Company [hs_object_id]	(Maximum) Last Contacted [notes_last_contacted]	(Maximum)
 42424830531	2026-11-24T21:14:43.767Z	Unassigned
 42470000000	2026-07-16T17:03:56.598Z	Unassigned
 42473555539	2026-07-14T19:27:40.911Z	Unassigned
+44952823968	2026-04-27T18:10:00.758Z	Unassigned
 55605177865	2026-06-17T15:49:33.735Z	Unassigned
 56006000259	Unassigned	Unassigned
 56006155853	Unassigned	Unassigned
 56009678410	Unassigned	Unassigned
+56012774916	2026-07-28T17:14:17.109Z	Unassigned
 56015122979	Unassigned	Unassigned
 56017910869	Unassigned	Unassigned
 56024413615	Unassigned	Unassigned
@@ -81,3 +85,8 @@ Company [hs_object_id]	(Maximum) Last Contacted [notes_last_contacted]	(Maximum)
 61846616676	2026-12-07T17:01:17.343Z	Unassigned
 61846616928	2026-12-01T17:32:11.089Z	Unassigned
 61846618006	2026-12-04T19:36:02.110Z	Unassigned
+62139887013	2026-12-07T23:17:44.391Z	Unassigned
+62247088476	Unassigned	Unassigned
+62247134311	Unassigned	Unassigned
+62247136864	2026-12-08T18:31:22.611Z	Unassigned
+62247277493	Unassigned	Unassigned

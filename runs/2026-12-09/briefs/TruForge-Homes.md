@@ -16,7 +16,7 @@ In the window · 13 days left: first permits typically start around Dec 22, and 
 
 **Deals like this one:** No similar Avenue One deal on record. Don't cite one.
 
-**HubSpot:** Not in HubSpot yet.
+**HubSpot:** HubSpot company: TruForge Homes
 
 **History:** Nothing logged in HubSpot for this builder.
 

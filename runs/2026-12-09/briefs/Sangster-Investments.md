@@ -16,7 +16,7 @@ In the window · no permit on record yet: first permits were due around Aug 4, a
 
 **Deals like this one:** No similar Avenue One deal on record. Don't cite one.
 
-**HubSpot:** Not in HubSpot yet.
+**HubSpot:** HubSpot company: Sangster Investments, LLC
 
 **History**
 - 3 logged · 1 replies, connected calls or meetings · last 2025-01-16

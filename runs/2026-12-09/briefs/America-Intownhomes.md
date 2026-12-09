@@ -28,7 +28,7 @@ In the window: the plan is approved (bonding), so the construction loan comes ne
 - Alpa Investments_402 Adams Phase 2_HOU: 6 homes, Houston, TX, construction loan, lender Center Street, Lost/Dead (LOI Aug 2026), lost after terms, loan $1.9M; same market (Houston); related loan type; similar size
 - This project is about a $2M loan (6 homes × $435K × 75%; the $435K home price is a placeholder).
 
-**HubSpot:** In HubSpot · owner: Michael Lipman
+**HubSpot:** HubSpot company: InTown Homes · owner: Michael Lipman
 
 **History**
 - 4 logged · 0 replies, connected calls or meetings · last 2026-12-07
