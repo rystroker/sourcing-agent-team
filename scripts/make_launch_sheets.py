@@ -390,7 +390,13 @@ def time_chart(x, area):
     if d > TODAY:   # a future date (a hearing or agenda date): no Today, no zones until it passes (expert panel, 2026-12-09)
         sub0 = (area.get("substage") or x.get("substage") or "").lower()
         what0 = "Hearing" if ("hearing" in sub0 or "agenda" in sub0 or plan) else "Dated"
-        return pill(f"{what0} {_fmt(d)}", False) + _track(plan, None, None, None, _verdict(f"{what0} {_fmt(d)}", "the date on record is still ahead, so there is no window position yet."), f"{what0} {_fmt(d)} · not yet passed")
+        # Ryan, 2026-12-09: "why not show today vs. the Dec 15th on the timeline": the future date is the expected decision
+        # (hollow pin at the end of CALL NOW); no filing pin, since no filing date is on record
+        n0 = (d - TODAY).days
+        return (pill(f"{what0} in {n0} day{'' if n0 == 1 else 's'}", n0 <= LEAD)
+                + _track(plan, None, d, d - _dt.timedelta(days=LEAD), _verdict(f"{what0} in {n0} day{'' if n0 == 1 else 's'}",
+                         f"the date on record is the {what0.lower()} on {_fmt(d)}; no filing date is on record. Call before it."),
+                         "", close_lbl=f"{what0} {_fmt(d)}"))
     lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
     close = d + _dt.timedelta(days=lead_days)
     opens = close - _dt.timedelta(days=LEAD if plan else _F.PLAT_LEAD)   # Ryan 2026-12-09 "b": the plat window opens at recording
@@ -446,7 +452,8 @@ def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", clo
         if stale <= close:
             stale = close + _dt.timedelta(days=245)
         if TODAY < opens:
-            pos = p0 + (w0 - p0) * max(0, (TODAY - filed).days) / max(1, (opens - filed).days)
+            start = filed or opens - _dt.timedelta(days=60)   # no filing on record: the grey zone spans 60 days
+            pos = p0 + (w0 - p0) * max(0, (TODAY - start).days) / max(1, (opens - start).days)
         elif TODAY <= close:
             pos = w0 + (w1 - w0) * (TODAY - opens).days / max(1, (close - opens).days)
         else:
@@ -470,8 +477,11 @@ def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", clo
         if pos - w0 >= 100:
             lab((w0 + pos) / 2, "CALL NOW", "#FFFFFF")
         n = (close - TODAY).days
-        o.append(f'<text class="tcz" x="{pos + (w1 - pos) / 2:.0f}" y="{Y + H / 2 + 6:.0f}" font-size="{17 if w1 - pos >= 80 else 13}" font-weight="800" '
-                 f'text-anchor="middle" fill="#FFFFFF">{n} day{"" if n == 1 else "s"}</text>')
+        if w1 - pos >= 64:
+            o.append(f'<text class="tcz" x="{pos + (w1 - pos) / 2:.0f}" y="{Y + H / 2 + 6:.0f}" font-size="{17 if w1 - pos >= 80 else 14}" font-weight="800" '
+                     f'text-anchor="middle" fill="#FFFFFF">{n} day{"" if n == 1 else "s"}</text>')
+        else:   # too narrow inside the bar: the count sits above it, right of Today (Today's label moves left)
+            o.append(f'<text class="tct" x="{pos + 12:.0f}" y="{Y - 5}" font-size="12.5" font-weight="800" text-anchor="start" style="fill:#067647">{n} day{"" if n == 1 else "s"}</text>')
     else:
         lab(fit(w0, w1), "CALL NOW", "#FFFFFF")
     lab(fit(w1, l1), "LATE", "var(--k-tc-late-ink)")
@@ -489,7 +499,7 @@ def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", clo
     elif off and filed_lbl:
         o.append(f'<text class="tcp" x="{(W0 + W1) / 2:.0f}" y="{Y + H + 26}" font-size="12.5" text-anchor="middle" style="fill:var(--k-text-2)">{esc(filed_lbl)}</text>')
     if pos is not None:
-        r = pos > W1 - 90
+        r = pos > W1 - 90 or (inwin and w1 - pos < 64)
         o.append(f'<polygon points="{pos - 8:.0f},{Y - 14} {pos + 8:.0f},{Y - 14} {pos:.0f},{Y - 3}" style="fill:var(--k-text)"/>'
                  f'<line x1="{pos:.0f}" y1="{Y - 3}" x2="{pos:.0f}" y2="{Y + H + 2}" style="stroke:var(--k-text)" stroke-width="4"/>'
                  f'<text class="tct" x="{pos - 12 if r else pos + 12:.0f}" y="{Y - 5}" font-size="12.5" font-weight="700" text-anchor="{"end" if r else "start"}" style="fill:var(--k-text)">Today</text>')
