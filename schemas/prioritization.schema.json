@@ -1874,6 +1874,9 @@
       "min_lots_from": {
        "type": "string",
        "minLength": 1
+      },
+      "promote_approve": {
+       "type": "boolean"
       }
      }
     },

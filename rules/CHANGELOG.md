@@ -144,3 +144,6 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 
 ## 2026-12-09 · Rank by call-window timing, not the newest filing (Ryan, "a")
 `priority_score.timing` (replaces_recency): the 0.444 time factor is `facts.timing()`: 1.0 in CALL NOW, ramping up before the window opens (floor 0.3, 180 days), falling to 0 over 365 days past the window's end (a plan approved counts from approval), 0 with no date on record; Building homes rows keep recency. Used by the priority score and the lead-project pick (`scripts/build_call_list.py`). Eval (same 2026-12-09 data, timing off vs on): top 30, 26 stay; Precision Custom 87 → 19, City Choice, Family Building, Massengill in; Garman, GFO (no plat date on record), Accent, RiverWILD out. Takes effect at the next morning run. Dry run: `runs/2026-12-09/dryruns/timing-score/`.
+
+## 2026-12-09 · Verify leads the rule passes move to Suggest approve (Ryan)
+`intake.verify.promote_approve`: a Verify-first lead whose Verify rule verdict is Approve shows under Suggest approve on Leads to Triage (`scripts/lead_triage.py`). Eval 2026-12-09: Suggest approve 15 → 25, Verify 52 → 42.

@@ -255,6 +255,10 @@ def main():
         r["verify"] = v_.get("rule", "")
         r["verify_fixes"] = v_.get("fixes", "")
         r["verify_codes"] = v_.get("codes", "")
+        # Ryan, 2026-12-09: "why wouldn't these verified project now fall into the 'Suggest Approve'?": a Verify lead the
+        # rule passes moves to Suggest approve (rules intake.verify.promote_approve)
+        if r["suggest"] == "Verify" and r["verify"] == "Approve" and P["intake"]["verify"].get("promote_approve"):
+            r["suggest"] = "Approve"
         r["placed"] = x.get("where", "")
         r["placed_why"] = x.get("why", "")
         if x.get("loan") and x.get("loan") != "Not run":
