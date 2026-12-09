@@ -1597,6 +1597,35 @@
     "plat_review_to_record_days": {
      "type": "integer",
      "minimum": 1
+    },
+    "plat_lead_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "scheduled_decision": {
+     "type": "object",
+     "required": [
+      "basis_words",
+      "before_days",
+      "after_days"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "basis_words": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "before_days": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "after_days": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
     }
    }
   },

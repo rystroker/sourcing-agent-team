@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{font:14px Inter,system-ui,-apple-system,sans-serif;color:#101828;background:#F7F8FA;margin:0;padding:24px}
+h1{font:600 18px Inter,system-ui;margin:0 0 4px}.sub{color:#475467;margin:0 0 18px;font-size:13px;max-width:820px}
+.card{background:#fff;border:1px solid #E4E7EC;border-radius:10px;padding:14px 18px 8px;margin:0 0 12px;max-width:820px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.b{font-weight:600}.p{color:#475467;font-size:13px}
+.v{font-weight:600;font-size:14px;margin:8px 0 2px}.ok{color:#067647}.warn{color:#93370D}.bad{color:#B42318}.mute{color:#475467}
+</style></head><body>
+<h1>Two call windows on one track: land, then construction</h1>
+<p class="sub">Left half: the land development loan (plan filed → plan approval, 143 days typical; window = last 90). Right half: the construction loan (plat recorded → first permits, 120 days; window = last 90). Same proportions on every card; only Today moves. The half a project isn't in is grey, with no dates we don't have.</p>
+<div id="cards"></div>
+<script>
+const T=new Date("2026-12-09T12:00:00");const D=s=>new Date(s+"T12:00:00");const add=(d,n)=>new Date(d.getTime()+n*864e5);const days=(a,b)=>Math.round((b-a)/864e5);
+const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric",year:d.getFullYear()!==2026?"numeric":undefined});
+const W=780,H=118,y=34,h=30,HALF=W/2-4;
+/* each half: before 20% · window 45% · past 35% */
+const segs=[{k:"pre",w:.20},{k:"win",w:.45},{k:"late",w:.35}];
+function half(x0,label,active,fill){let s="",o=x0;const xs={};segs.forEach(g=>{const w=g.w*HALF;xs[g.k]=[o,o+w];
+ const f=!active?"#EAECF0":g.k==="pre"?"#E4E7EC":g.k==="win"?`url(#gw)`:`url(#gl)`;s+=`<rect x="${o}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+ const t=g.k==="pre"?"Before":g.k==="win"?label+" window":"Past typical";s+=`<text x="${o+w/2}" y="${y+20}" font-size="12" font-weight="600" text-anchor="middle" fill="${!active?"#98A2B3":g.k==="win"?"#fff":g.k==="late"?"#7A2E0E":"#475467"}">${t}</text>`;o+=w});
+ s+=`<rect x="${x0}" y="${y}" width="${HALF}" height="${h}" fill="none" stroke="#D0D5DD"/>`;s+=`<text x="${x0}" y="${y-8}" font-size="11.5" font-weight="700" fill="${active?"#003F80":"#98A2B3"}">${label.toUpperCase()} LOAN</text>`;return [s,xs]}
+const P=[
+ {b:"Kinger Homes",p:"Dan Hood Subdivision · 38 lots",phase:"land",filed:"2026-09-21",lead:143,mk:"Plan filed"},
+ {b:"South Creek Construction",p:"Bailey's Forest Ph 1 · 72 lots",phase:"land",filed:null,mk:"Plan approved"},
+ {b:"Riverway Homes",p:"Estates at Knoll Street replat · 17 lots",phase:"con",filed:"2026-10-01",lead:120,mk:"Plat recorded"},
+ {b:"Massengill Design-Build",p:"Holland Bluffs · 7 lots",phase:"con",filed:"2026-05-20",lead:120,mk:"Plat recorded"},
+ {b:"Caruso Homes",p:"Copia Pines · 36 lots",phase:"con",filed:"2025-12-16",lead:120,mk:"Plat recorded"}];
+function card(x){let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="gw"><stop offset="0" stop-color="#12B76A"/><stop offset="1" stop-color="#F79009"/></linearGradient><linearGradient id="gl"><stop offset="0" stop-color="#FEC84B"/><stop offset="1" stop-color="#F97066"/></linearGradient></defs>`;
+ const land=x.phase==="land";const [ls,lx]=half(0,"Land",land);const [cs,cx]=half(W/2+4,"Construction",!land);svg+=ls+cs;
+ const xs=land?lx:cx;let v,cls,lab="";
+ if(!land)svg+=`<text x="${W/4}" y="${y+h+18}" font-size="11.5" text-anchor="middle" fill="#98A2B3">done or missed · not on record</text>`;
+ else svg+=`<text x="${W*3/4}" y="${y+h+18}" font-size="11.5" text-anchor="middle" fill="#98A2B3">opens once the plat is recorded</text>`;
+ if(!x.filed){v="Land loan · plan approved, approval date not on record";cls="mute";svg+=`<text x="${W/4}" y="${y+h+18}" font-size="11.5" text-anchor="middle" fill="#475467">no Today marker without the approval date</text></svg>`;
+  return `<div class="card"><div class="top"><span class="b">${x.b}</span><span class="p">${x.p}</span></div><div class="v"><span class="${cls}">${v}</span></div>${svg}</div>`}
+ const f=D(x.filed),close=add(f,x.lead),open=add(close,-90),stale=add(f,365);let pos;
+ if(T<open){pos=xs.pre[0]+(xs.pre[1]-xs.pre[0])*days(f,T)/Math.max(1,days(f,open));v=`Opens in ${days(T,open)} days`;cls="mute"}
+ else if(T<=close){pos=xs.win[0]+(xs.win[1]-xs.win[0])*days(open,T)/90;const l=days(T,close);v=`In the window · ${l} days left`;cls=l<=30?"warn":"ok"}
+ else{pos=xs.late[0]+(xs.late[1]-xs.late[0])*Math.min(1,days(close,T)/Math.max(1,days(close,stale)));const s=days(T,stale);v=s>0?`${days(close,T)} days past the typical ${land?"approval":"first permit"} · ${s} days to 12 months`:"Over 12 months";cls=s<=60?"bad":"warn"}
+ v=(land?"Land loan · ":"Construction loan · ")+v;
+ svg+=`<polygon points="${pos-7},12 ${pos+7},12 ${pos},24" fill="#101828"/><line x1="${pos}" y1="24" x2="${pos}" y2="${y+h+4}" stroke="#101828" stroke-width="4"/><text x="${pos>W-60?pos-10:pos+10}" y="22" font-size="11.5" font-weight="700" text-anchor="${pos>W-60?"end":"start"}" fill="#101828">Today</text>`;
+ const b0=xs.pre[0];svg+=`<text x="${b0}" y="${y+h+18}" font-size="11.5" fill="#475467">${x.mk} ${fmt(f)}</text><text x="${xs.late[1]}" y="${y+h+34}" font-size="11.5" text-anchor="end" fill="#475467">typical ${land?"approval":"first permit"} ${fmt(close)}</text></svg>`;
+ return `<div class="card"><div class="top"><span class="b">${x.b}</span><span class="p">${x.p}</span></div><div class="v"><span class="${cls}">${v}</span></div>${svg}</div>`}
+document.getElementById("cards").innerHTML=P.map(card).join("");
+</script></body></html>
