@@ -41,11 +41,31 @@ def steps(date):
     return out
 
 
+def behind_main():
+    """Ryan, 2026-12-09: "check all 3 ongoing threads that are attempting to improve the app and make sure all 3 are aligned
+    in the same way". Three threads publish the same two apps; a build that lacks main's newest commit silently undoes
+    another thread's fix when it is published (Mike's Loop dots, twice on Dec 9). Returns a reason, or "" when this
+    checkout already holds origin/main (reference/app-threads.md)."""
+    g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    f = g("fetch", "-q", "origin", "main")
+    if f.returncode:
+        return "could not fetch origin/main: " + (f.stderr.strip()[:200] or "no reason given")
+    if g("merge-base", "--is-ancestor", "origin/main", "HEAD").returncode:
+        return "this checkout is behind origin/main: run `git merge origin/main` (or pull), then rebuild"
+    return ""
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-sync-check", action="store_true", help="tests only: skip the origin/main check")
     a = ap.parse_args()
+    if not a.dry_run and not a.no_sync_check:
+        why = behind_main()
+        if why:
+            print(f"STOPPED before building: {why}. Nothing built; see reference/app-threads.md.")
+            return 1
     failed = []
     for kind, cmd in steps(a.date):
         line = "python3 -I scripts/" + " ".join(cmd)
@@ -66,7 +86,9 @@ def main():
         print("\nNOT READY TO PUBLISH: " + ", ".join(f"{k} {c}" for k, c in failed)
               + " (a pull that failed keeps its earlier file; a failed check means do not publish)")
         return 1
-    print(f"\nREADY TO PUBLISH: runs/{a.date}/launch/app.html and gtm-app.html (build record: launch/build.json)")
+    head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    print(f"\nREADY TO PUBLISH: runs/{a.date}/launch/app.html and gtm-app.html (build record: launch/build.json), built on {head}. "
+          "Publish now, then commit and push the launch files to main at once (reference/app-threads.md).")
     return 0
 
 

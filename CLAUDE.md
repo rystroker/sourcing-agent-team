@@ -15,6 +15,8 @@ version is a new dated doc with a change log entry.
 weekdays 6:02 am ET (routine `trig_013sR4uCnLvy3KttHrSdJ53f`); it pushes `runs/<date>/` back. On Ryan's Mac the
 repo is `~/Desktop/ClaudeGTM`: `git pull --ff-only origin main` before reading shared files. A Stop hook
 (`scripts/git_sync.sh`) commits and pushes at the end of each turn. Push to `main` only on Ryan's yes for that change.
+Several threads publish the same apps: every one follows `reference/app-threads.md` (sync with `main`, merge before
+publishing, `refresh_today.py` refuses a build behind `origin/main`, push the launch files right after publishing).
 
 ## How to talk to Ryan (every agent, every reply)
 
