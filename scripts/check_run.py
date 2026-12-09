@@ -327,9 +327,9 @@ def check_facts(run, root):
                 cards, _ = BF.cards_of(f)
             except SystemExit:
                 continue
-            on_sheet |= {c.get("sheet_builder") or c["builder"] for c in cards}
+            on_sheet |= {FACTS.bkey(c.get("sheet_builder") or c["builder"]) for c in cards}   # one identity: builder_id
         for _, x in filled:
-            if x["builder"] not in on_sheet:
+            if FACTS.bkey(x["builder"], x.get("company_id")) not in on_sheet and FACTS.bkey(x["builder"]) not in on_sheet:
                 bad.append(f"{x['builder']} is in a Rough but on no call sheet")
     return bad
 

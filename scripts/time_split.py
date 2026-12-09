@@ -67,8 +67,10 @@ def main():
         if st:
             for s in st["reps"].get(tag, {}).get("slots", []) + st["reps"].get(tag, {}).get("exited", []):
                 if s.get("company_id"):
-                    rough_map[s["company_id"]] = s["entered"]
-                    if str(s.get("reason", "")).startswith("engaged"):
+                    ent = s.get("entered") or s.get("loop_start") or s.get("locked_on")   # a locked slot (engaged, check due) has no entered date
+                    if ent:
+                        rough_map[s["company_id"]] = ent
+                    if str(s.get("reason", "")).startswith("engaged") or s.get("status") == "locked":
                         eng.add(s["company_id"])
         c = {k: {"calls": 0, "emails": 0, "minutes": 0.0, "dur_known": False} for k in ("rough", "corral", "other")}
         if acts is not None:

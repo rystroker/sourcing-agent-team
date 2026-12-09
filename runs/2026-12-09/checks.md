@@ -10,7 +10,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | The Rough | pass | 0 |
 | Strategist: Ron's list | pass | 0 |
 | Strategist: note and dashboard | pass | 0 |
-| One home per fact: Rough, arms, sheets | FAIL | 5 |
+| One home per fact: Rough, arms, sheets | pass | 0 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
 | Elementix: every Priority project loan-screened | pass | 0 |
 | Priority dates: every Priority project dated | pass | 0 |
@@ -20,11 +20,3 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
 | Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
-
-## One home per fact: Rough, arms, sheets
-
-- Impression Homes is in a Rough but on no call sheet
-- Kinger Homes is in a Rough but on no call sheet
-- Raleigh Custom Homes is in a Rough but on no call sheet
-- South Creek Construction is in a Rough but on no call sheet
-- TL Hardin Group is in a Rough but on no call sheet

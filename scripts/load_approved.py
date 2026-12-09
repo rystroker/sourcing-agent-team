@@ -154,6 +154,13 @@ def main():
     calls = {d["id"]: d for d in json.load(open(tp, encoding="utf-8"))["docs"]}
     lt = json.load(open(lp, encoding="utf-8"))
     rows = {r["id"]: r for r in lt["rows"]}
+    # a lead Ryan approved whose builder is now worked (in a Rough, owner cleanup) is attached at intake, not triaged
+    # (scripts/lead_triage.py); it still loads, so its project joins the builder's card (2026-12-09 regression fix)
+    ap_ = os.path.join(os.path.dirname(lp), "lead-attached.json")
+    if os.path.exists(ap_):
+        for r in json.load(open(ap_, encoding="utf-8")).get("rows", []):
+            if "order" in r:   # full rows only (files written from 2026-12-09 on)
+                rows.setdefault(r["id"], r)
     snap = a.snap or lt["snap"]
     raw = {}
     for tab, kind in (("new", "new-leads"), ("held", "held-leads")):

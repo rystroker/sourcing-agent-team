@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "built_at": "2026-12-09T10:46:21Z",
+ "built_at": "2026-12-09T10:55:24Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -55,7 +55,7 @@
     "Newest plat in review: Nov 13, 2026",
     "Newest plan filed: Nov 11, 2026",
     "Newest lead added: Oct 5, 2026",
-    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), Fort Bend (Houston) (last Nov 2024), Rowan (Charlotte) (last Feb 2025), Harris (Houston) (last Apr 2025), Gaston (Charlotte) (last May 2025), Williamson (Austin) (last Jul 2025), Forsyth (Atlanta) (last Nov 2025), Galveston (Houston) (last Nov 2025) and more.",
+    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), Fort Bend (Houston) (last Nov 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Williamson (Austin) (last Jul 2025), Forsyth (Atlanta) (last Nov 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025) and more.",
     "2 new leads are scheduled ahead (e.g. on a council agenda); see the new leads tab."
    ],
    "newest": {
@@ -69,7 +69,6 @@
     "Brazoria (Houston)",
     "Fort Bend (Houston)",
     "Rowan (Charlotte)",
-    "Harris (Houston)",
     "Gaston (Charlotte)",
     "Williamson (Austin)",
     "Forsyth (Atlanta)",
@@ -81,7 +80,8 @@
     "Harnett (Raleigh)",
     "Wake (Raleigh)",
     "Cabarrus (Charlotte)",
-    "Chatham (Raleigh)"
+    "Chatham (Raleigh)",
+    "Harris (Houston)"
    ],
    "label": "County filings",
    "kind": "source",
@@ -94,11 +94,17 @@
    "fix": "Ask Keenan to load the latest plat index for the counties listed."
   },
   "elementix": {
-   "status": "ok",
-   "headline": "24 of 28 Priority projects checked",
+   "status": "warn",
+   "headline": "6 checks due",
    "detail": [
-    "The other 4 are in Wake County, which has no mortgage data on record.",
-    "Checks dated Dec 3 to Dec 9."
+    "6 are in Wake County, which has no mortgage data on record.",
+    "Checks dated Dec 3 to Dec 9.",
+    "Due: Cross Custom Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: Arthur Rutenberg Homes franchise \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: Family Building Company \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: Scott Lee Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: NEW HOME INC \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07"
    ],
    "oldest": "2026-12-03",
    "label": "Elementix",
@@ -108,7 +114,7 @@
     "allocation"
    ],
    "affects_text": "loan checks on Allocation",
-   "fix": ""
+   "fix": "Re-run today's Elementix loan checks. A Priority project with no check already blocks publishing."
   }
  },
  "history": [
@@ -136,7 +142,7 @@
     "hubspot": "ok",
     "sheet": "ok",
     "filings": "warn",
-    "elementix": "ok"
+    "elementix": "warn"
    }
   }
  ]

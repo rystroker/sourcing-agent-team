@@ -300,11 +300,11 @@
 "loaded_on": "2026-11-16",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "ENTITY MATCH",
 "loan_note": "cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = only CROSS CUSTOM HOMES LLC (TX, 9fbcde9b) found by name; its 9 loans since Jun 2024 are all Parker, Hood and Tarrant-area (Weatherford, Granbury, Fort Worth) with borrower address 1802 Martin Dr, Weatherford, so a link to the Fulshear stormwater applicant is not confirmed (the Cross Custom Homes company roll-up 63b8f190 also carries unrelated borrowers and was not used); where = 32526 Hunt Rd, Fulshear 77441 has no Elementix address record (nearest 32526 Hunt Rd is in Brookshire 77423, a different ZIP, residential lots sold by Long Lake Ltd, not this site) and no site, plat or subdivision record for Fulshear Rose Estates was found; the entity has 0 loans in Fort Bend County or ZIP 77441 since Jun 2024; still open / kind = nothing on the site to test. Missing: confirmation that the Houston-area builder is CROSS CUSTOM HOMES LLC (or a related Fort Bend LLC), and a parcel or APN for the site. Intel: entity borrows short-term (12 to 24 months) from PrimeLending (PlainsCapital) and Community Bank & Trust in DFW, for homes and lots.",
-"placed": "Radar",
-"placed_why": "lead not on Keenan's tabs any more: not loaded",
+"placed": "Allocation",
+"placed_why": "approved and loan check ENTITY MATCH",
 "site_known": true
 },
 {
@@ -344,8 +344,8 @@
 "loan": "UNCLEAR",
 "loan_note": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SCOTT LEE HOMES INC (exact match, 322 mortgages); where = $2.7M United Community Bank mortgage recorded 2025-05-20 on 181 Big Pine Rd, Clayton, about 80 m from the site point (35.59596, -78.48801); the same address was sold by Scott Lee Homes to a household on 2026-05-18; whether the loan is a blanket over Big Pine 2 lots is not on the record; still open / kind = no satisfaction recorded, 12-month term matured 2026-05-15, so open or extended/unrecorded payoff cannot be told; flagged refinance, kind (blanket lot/land/A&D vs construction) not stated. Other Scott Lee ZIP 27520 open loan: 196 Cozy Brook Ct $300k United Community Bank, 2025-01-23, matured 2026-01-20. Missing: lot list covered by the $2.7M loan and its kind.",
-"placed": "Radar",
-"placed_why": "lead not on Keenan's tabs any more: not loaded",
+"placed": "Allocation",
+"placed_why": "approved and loan check UNCLEAR",
 "site_known": true
 },
 {
@@ -382,11 +382,11 @@
 "loaded_on": "2026-11-03",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "NO ADDRESS",
 "loan_note": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = FOUR CORNERS OF CHARLOTTE LLC (716 mortgages, 195 open since Jun 2024) matched by name; related entities RP LLC, II LLC, III LLC not screened; where = NOT TESTABLE: Hirva Rose has no address, parcel or subdivision on record, and Elementix address search for the name found nothing; still open / kind = not tested because no loan could be tied to the site. Missing: street address or parcel (APN) for Hirva Rose. Intel: latest open loans are small single-house loans in Charlotte (Kiavi $300k extension 8116 Harriett Ave and $230k 401 Skyland Ave, Anchor Loans $84k 344 Nance Rd, all Nov 2026); this builder finances flips and infill with private money.",
-"placed": "Radar",
-"placed_why": "lead not on Keenan's tabs any more: not loaded",
+"placed": "Allocation",
+"placed_why": "approved and loan check NO ADDRESS",
 "site_known": false
 },
 {
@@ -423,11 +423,11 @@
 "loaded_on": "2026-11-05",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "loan_note": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = MONTEREY BAY CONSTRUCTION CHARLOTTE LLC matched (27 mortgages, 17 since Jun 2024); where = no recorded document at 9600 Hambright Rd, Huntersville since Jun 2024 (address matched exactly; project is only 'near' it), BUT three open Mecklenburg loans carry no property address in Elementix: Ascent Developer Solutions $1,875,000 recorded 2026-08-28 (purchase) and two Ascent assignments of $296,250 each recorded 2026-09-16, so they cannot be tied to or excluded from Ferguson Farms; still open / kind = all three show no satisfaction; kind not determinable (Ascent is private money). Missing: property address or parcel on those three Mecklenburg loans (a county record pull would settle it). Other open loans elsewhere: Ascent $1,820,000 recorded 2026-09-28 at 7828 Midnight Farm Rd Huntersville (a different address); Truist Bank $8,000,000 2026-07-14 on 123 Hunt Camp Trl Davidson (Iredell County, co-borrower Monterey Bay Construction Raleigh LLC); Copper Pine Partners and Ascent lot loans in Davidson (Iredell), several satisfied or superseded. Southcraft, also named on site, not screened.",
-"placed": "Radar",
-"placed_why": "lead not on Keenan's tabs any more: not loaded",
+"placed": "Allocation",
+"placed_why": "approved and loan check LOAN INTEL",
 "site_known": true
 },
 {
@@ -636,11 +636,11 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Approve",
-"loan": "UNCLEAR",
+"loan": "ENTITY MATCH",
 "loan_note": "cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC; checked 2026-12-07",
 "loan_detail": "Elementix, checked 2026-12-07 (four checks): who = lead builder 'Family Building Company' has no exact entity; closest are FAMILY BUILDING CO II LLC (182 mortgages, name similarity 0.82) and FAMILY BUILDING CO LLC (2 mortgages, none since Jun 2024); match not confirmed; where = site has no street address (sketch plan SUB26-0062, Orange); county-filtered count for Orange County since Jun 2024 is 0 for Family Building Co II LLC, but the county filter is known to miss loans and 136 recent loans were not all paged; still open / kind = nothing found to test. Missing: confirmed entity, parcel or address for the sketch plan. Plan stage only, so a construction loan is not expected yet.",
-"placed": "Radar",
-"placed_why": "lead not on Keenan's tabs any more: not loaded",
+"placed": "Allocation",
+"placed_why": "approved and loan check ENTITY MATCH",
 "site_known": false
 },
 {

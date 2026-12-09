@@ -258,8 +258,7 @@ def main():
     for r in out:   # a worked builder's filing joins that builder's record; it is not a lead (Ryan, 2026-12-08)
         w = worked_of(r, W, r.get("on_call_sheet"))
         if w:
-            attached.append({k: r.get(k, "") for k in ("id", "builder", "project", "county", "metro", "stage", "date", "date_label", "lots", "hubspot_id", "window")}
-                            | {"where": w[0], "why": w[1]})
+            attached.append(dict(r, where=w[0], why=w[1]))   # the whole row: an approved lead still loads onto its builder's record
         else:
             keep.append(r)
     out = keep

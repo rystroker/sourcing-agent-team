@@ -106,6 +106,8 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 @container (max-width:755px){.ltl{gap:18px}.ltl li+li::before{left:-14px;width:10px}.lt-tx b,.lt-who{display:none}.lt-tx small{font-size:11px}}
 @container (max-width:515px){.ltl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 18px}.ltl li:nth-child(4)::before{display:none}}
 .lb-none{font-size:12.5px;color:var(--k-text-2,#475467)}
+.lbi{display:inline-flex;align-items:center;gap:6px;margin-left:4px}.lbi i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;grid-auto-flow:column;box-sizing:border-box;background:#EEF5FD;color:#003F80;box-shadow:inset 0 0 0 1.5px #0073E6}.lbi i svg{width:13px;height:13px}.lbi i.lbi-2{width:38px;border-radius:13px}.lbi i.lbi-2 svg{width:12px;height:12px}.lbi i.lbi-done{background:#F2F4F7;color:#98A2B3;box-shadow:inset 0 0 0 1.5px #D0D5DD}
+.ltl-key{flex-direction:column;align-items:flex-start;gap:3px}
 .mh-rc{display:grid;justify-items:end;gap:3px}.mh-rc .fresh{font-size:11px!important;margin:0!important}
 .rsum .rs-row{display:flex;align-items:center}
 
@@ -322,7 +324,7 @@ db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).f
    actioned, red if missed / late, yellow if there was only an email and no call logged on the first effort" */
 function loopDots(r){const L=r.loop||{},d=L.dots||[];if(!d.length)return lastAct(r);
 return `<span class="ld" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="ld-${e(x[0])}" data-tip="${e(Kit.dates(x[1]))}"></i>`).join("")}</span>`}
-document.addEventListener("mouseover",ev=>{const i=ev.target.closest&&ev.target.closest(".ld i");let t=document.getElementById("ldtip");
+document.addEventListener("mouseover",ev=>{const i=ev.target.closest&&ev.target.closest(".ld i, .lbi i");let t=document.getElementById("ldtip");
 /* one tooltip at a time (Ryan, 2026-12-09: "it's showing two flags"): the row's own title steps aside while a circle's tip shows */
 document.querySelectorAll(".cs-row[data-rt]").forEach(x=>{if(!i||!x.contains(i)){x.title=x.dataset.rt;delete x.dataset.rt}});
 if(!i){if(t)t.hidden=true;return}
@@ -335,9 +337,17 @@ const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in pare
 return t?`<span class="la" title="${e(dd)} day${dd===1?"":"s"} ago">${e(String(k||"").toLowerCase())} ${e(dshort(t))} (${e(dd)}d)</span>`:`<span class="la none">none logged</span>`}
 function myBar(r){const m=r.myp||{},lc=m.last_connection;
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Engaged Builder</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):'<span class="lb-none">No submission yet</span>'}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
+const LB_PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
+const LB_ML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
+const LB_ICONS=[LB_PH+LB_ML,LB_ML,LB_PH,LB_ML,LB_PH,LB_ML];   /* Day 1 call + Email 1, Day 3 CEO reply, Day 5 call, Day 6 Email 2, Day 8 call, Day 10 Email 3 */
 function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":n.cls==="late"?"bad":L.group==="overdue"||L.group==="today"?"warn":"neutral";
 const t=String(n.t||"").replace(/^Step (\d+) of (\d+): /,"Step $1 of $2 · ").replace(/ (\d+) business days? late$/,(m,d)=>` ${d} workday${d==="1"?"":"s"} late`);
-return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">The Rough</span>${t?Kit.chip(t,tone):""}${L.arm==="loop"&&L.touches>0&&!L.calls?Kit.chip("No call logged yet","warn"):""}${extra||""}</section>`}
+/* Ryan, 2026-12-09: "no need to show status tags at the top of the project status panel. add these 6 icons to the
+   project status bar ... a blue outline with a light blue inside for each stage, and grey out those that have been
+   completed". Hover an icon for its step and date. */
+const d=L.dots||[];const done=x=>x&&(x[0]==="g"||(x[0]==="r"&&/done late/.test(x[1])));
+const icons=d.length?`<span class="lbi" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${LB_ICONS.map((ic,k)=>`<i class="lbi-i${k===0?" lbi-2":""}${done(d[k])?" lbi-done":""}" data-tip="${e(Kit.dates((d[k]||[])[1]||""))}">${ic}</i>`).join("")}</span>`:"";
+return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">The Rough</span>${icons}</section>`}
 function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>(!r.my||r.lock)&&!((r.lock||engagedNow(r))&&ECK[eckey(r)]));   /* a locked engagement holds its slot (Ryan, 2026-12-08) */
 const cnt=G=>DR.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 DR.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
@@ -351,7 +361,7 @@ const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<late?" late":k<DR.l
 const tip=`${R.first}: ${DR.length} of ${cap} in the Rough · ${open} open · ${late} late · ${cnt("today")} due today · ${eng.length} engaged this week · attempts ${calls+emails} (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"})`;
 el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-label="${e(tip)}" title="${e(tip)}"><span class="rs-dots">${dots}</span></div>`;
 {const ml=document.querySelector(".mh-l"),hr=document.querySelector(".mh-r");
- if(ml&&hr&&!ml.querySelector(".ltl")){
+ if(ml&&hr&&!ml.querySelector(".ltl-wrap")){
   const PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
   const ML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
   const ST=[["1",PH+ML,"c","Call + Email 1",""],["3",ML,"m","CEO reply","Ryan sends · you make sure it goes"],["5",PH,"c","Follow-up call",""],["6",ML,"m","Email 2",""],["8",PH,"c","Follow-up call",""],["10",ML,"m","Email 3",""]];
@@ -361,7 +371,7 @@ el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-labe
   const rc=document.createElement("div");rc.className="mh-rc";if(sw)rc.appendChild(sw);if(fr)rc.appendChild(fr);
   const key=document.createElement("div");key.className="ltl-key";key.setAttribute("aria-label","Circle key");
   key.innerHTML='<span><i class="k-g"></i>Done on pace</span><span><i class="k-r"></i>Missed or done late</span><span><i class="k-y"></i>Day 1: email sent, no call logged</span><span><i></i>Not yet · all six empty = not started</span>';
-  const wrap=document.createElement("div");wrap.className="ltl-wrap";wrap.appendChild(tl);wrap.appendChild(key);ml.appendChild(wrap);hr.appendChild(rc)}
+  const wrap=document.createElement("div");wrap.className="ltl-wrap";wrap.appendChild(key);ml.appendChild(wrap);hr.appendChild(rc)}   /* Ryan, 2026-12-09: "remove the visual in the main header bar"; the six icons live in each Project Status bar */
  if(hr&&(el.parentNode!==hr||hr.lastElementChild!==el))hr.appendChild(el)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}
 function callNow(r){const okp=x=>/\d{3}\D*\d{4}/.test(String(x.phone||""));const k=(r.contacts||[]).find(okp)||(r.contacts||[])[0];if(!k)return '<span class="callnow">No contact on record</span>';

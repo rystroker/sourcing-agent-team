@@ -9,8 +9,10 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Riverway Builders LLC borrows from Hancock Whitney Bank",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-7ADDD948",
+"builder_on_board": "Riverway Homes"
 },
 {
 "id": "pi:1649959",
@@ -19,8 +21,10 @@
 "loan": "CLEAR",
 "lender": "partial only: Genesis Capital $3.9M open on 19 addresses incl. Hayden Way (19 of 46 lots, 41%)",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-C1E54791",
+"builder_on_board": "Kinger Homes"
 },
 {
 "id": "pi:1650362",
@@ -41,8 +45,10 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Impression Homes LLC borrows from private lenders in Iredell County, none open",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E8A694FD",
+"builder_on_board": "Impression Homes"
 },
 {
 "id": "pi:1675468",
@@ -51,8 +57,10 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; South Creek Construction Inc borrows from United Bank (George Mason Mortgage) and Epic Loan Holdings",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-57BBFD28",
+"builder_on_board": "South Creek Construction"
 },
 {
 "id": "pi:1675738",
@@ -61,8 +69,10 @@
 "loan": "CLEAR",
 "lender": "no loan found in Mint Hill; Kinger Homes LLC borrows from Lima One, Builders Capital, Conquest Funds and others in Matthews",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-96CACF97",
+"builder_on_board": "Kinger Homes"
 },
 {
 "id": "pi:1676257",
@@ -80,11 +90,13 @@
 "id": "pi:2712501",
 "builder": "Northway Homes",
 "project": "Blacksmith Simple EC plan",
-"loan": "UNCLEAR",
+"loan": "NO ADDRESS",
 "lender": "cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check NO ADDRESS",
+"site_code": "NL-1E1D7BFB",
+"builder_on_board": "Northway Homes"
 },
 {
 "id": "pi:6591897",
@@ -93,8 +105,10 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Partners in Building LP borrows from US Bank and Veritex Community Bank",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-802299C6",
+"builder_on_board": "Partners in Building"
 },
 {
 "id": "pi:6724566",
@@ -115,8 +129,10 @@
 "loan": "CLEAR",
 "lender": "no construction loan on the site; Pace Land Development LLC has a $399k private land loan on Briggs Rd",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-249226CA",
+"builder_on_board": "TL Hardin Group"
 },
 {
 "id": "pi_raleigh:14880695",
@@ -125,8 +141,10 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Robuck Homes Triangle LLC borrows from Pinnacle Bank and United Community Bank",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-14A4808F",
+"builder_on_board": "Robuck Homes"
 },
 {
 "id": "pi_raleigh:19399255",
@@ -159,8 +177,10 @@
 "loan": "UNCLEAR",
 "lender": "open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check UNCLEAR",
+"site_code": "NL-7330A68E",
+"builder_on_board": "NEW HOME INC"
 },
 {
 "id": "pi_raleigh:2574254",
@@ -169,8 +189,10 @@
 "loan": "CLEAR",
 "lender": "no site-tied loan; RiverWILD Homes LLC borrows from United Community Bank and North State Bank",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-D42617C3",
+"builder_on_board": "RiverWILD"
 },
 {
 "id": "pi_raleigh:2574292",
@@ -179,8 +201,10 @@
 "loan": "CLEAR",
 "lender": "no site-tied loan; JSJ Builders Inc borrows from United Community Bank and First National Bank lenders",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-38D55749",
+"builder_on_board": "JSJ Builders"
 },
 {
 "id": "pi_raleigh:504993",
@@ -189,8 +213,10 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Caruso entities borrow from Flagstar Bank and a mortgage banker elsewhere",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-B04F8B64",
+"builder_on_board": "Caruso Homes"
 },
 {
 "id": "pi_raleigh:508130",
@@ -199,8 +225,10 @@
 "loan": "CLEAR",
 "lender": "open Farmers & Merchants loans on 3 of 17 lots (about 18%); below the 75% line",
 "checked_on": "2026-12-07",
-"where": "Radar",
-"why": "lead not on Keenan's tabs any more: not loaded"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-58004326",
+"builder_on_board": "Raleigh Custom Homes"
 }
 ]
 }
