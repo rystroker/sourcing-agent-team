@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "built_at": "2026-12-09T15:21:24Z",
+ "built_at": "2026-12-09T15:38:20Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -30,10 +30,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 0 new projects, 0 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 10 new projects, 0 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-09).",
-    "Since the last pull (2026-12-07): 0 new projects, 0 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-07): 10 new projects, 0 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 5, 7:41 AM ET."
    ],
    "last_edit": "2026-12-05T12:41:44.330Z",
@@ -97,7 +97,7 @@
    "status": "warn",
    "headline": "6 checks due",
    "detail": [
-    "6 are in Wake County, which has no mortgage data on record.",
+    "11 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 3 to Dec 9.",
     "Due: Cross Custom Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
     "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",

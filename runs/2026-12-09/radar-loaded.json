@@ -15,6 +15,30 @@
 "builder_on_board": "Riverway Homes"
 },
 {
+"id": "pi:10025658",
+"builder": "SKYLINE HOME BUILDERS LLC",
+"project": "Cullen Living",
+"loan": "CLEAR",
+"lender": "no loan on the site; Skyline Home Builders borrows from Third Coast Bank and Virgo Finance elsewhere in Houston",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E4602F0C",
+"builder_on_board": "SKYLINE HOME BUILDERS"
+},
+{
+"id": "pi:10083168",
+"builder": "AISLA LLC",
+"project": "Aisla Villas",
+"loan": "CLEAR",
+"lender": "no loan on the site or for the entity since Jan 2025",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-231A744E",
+"builder_on_board": "AISLA"
+},
+{
 "id": "pi:1649959",
 "builder": "Kinger Development Group (Kinger Homes)",
 "project": "Towns at Hayden Way",
@@ -123,6 +147,30 @@
 "builder_on_board": "Cross Custom Homes"
 },
 {
+"id": "pi_raleigh:10639132",
+"builder": "Phil Stone Homes",
+"project": "GOVERNORS CLUB STONEBROOK",
+"loan": "CLEAR",
+"lender": "no loan for the entity since Jun 2025",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E71BEE78",
+"builder_on_board": "Phil Stone Homes"
+},
+{
+"id": "pi_raleigh:11271190",
+"builder": "LAMCO CUSTOM BUILDERS LLC",
+"project": "Bella Brook Place",
+"loan": "CLEAR",
+"lender": "no loan on the site; Lamco's only loan since 2025 is United Community Bank in Montgomery County, superseded",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-794DFB0E",
+"builder_on_board": "LAMCO CUSTOM BUILDERS"
+},
+{
 "id": "pi_raleigh:11517480",
 "builder": "TL Hardin Group",
 "project": "TL Hardin",
@@ -133,6 +181,30 @@
 "why": "approved and loan check CLEAR",
 "site_code": "NL-249226CA",
 "builder_on_board": "TL Hardin Group"
+},
+{
+"id": "pi_raleigh:1408173",
+"builder": "Hayden Marshburn Custom Homes LLC",
+"project": "3636 BAILEY MEADOWS DR",
+"loan": "CLEAR",
+"lender": "no loan on record for the entity since Jun 2024",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-6E95037E",
+"builder_on_board": "Hayden Marshburn Custom Homes"
+},
+{
+"id": "pi_raleigh:1408175",
+"builder": "Speight Built, Llc",
+"project": "6812 BRIXLEY CIR RALEIGH 27614",
+"loan": "CLEAR",
+"lender": "land purchase loan only: private lender Zhang Jun $717K on 6812 Brixley Cir (vacant land); no construction loan",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-1A957E00",
+"builder_on_board": "Speight Built"
 },
 {
 "id": "pi_raleigh:14880695",
@@ -207,6 +279,30 @@
 "builder_on_board": "JSJ Builders"
 },
 {
+"id": "pi_raleigh:484236",
+"builder": "SHAIL CONSTRUCTION LLC",
+"project": "DSLC - Carolina Pines Multi-Family",
+"loan": "CLEAR",
+"lender": "no loan on the site or for the entity since Jan 2025",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-79FCB5AA",
+"builder_on_board": "SHAIL CONSTRUCTION"
+},
+{
+"id": "pi_raleigh:484350",
+"builder": "CLEAR CONSTRUCTION GROUP LLC",
+"project": "DSLC - 1013 GARDNER STREET",
+"loan": "CLEAR",
+"lender": "land acquisition loan only: Anchor Loans $420K on 1013 Gardner St (purchase, open past 2026-07-01 maturity); no construction loan",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-684165C2",
+"builder_on_board": "CLEAR CONSTRUCTION GROUP"
+},
+{
 "id": "pi_raleigh:504993",
 "builder": "Caruso Homes",
 "project": "Green Drive Development",
@@ -229,6 +325,30 @@
 "why": "approved and loan check CLEAR",
 "site_code": "NL-58004326",
 "builder_on_board": "Raleigh Custom Homes"
+},
+{
+"id": "pi_raleigh:508137",
+"builder": "Exeter Building Company",
+"project": "ROSEWOOD ESTATES",
+"loan": "CLEAR",
+"lender": "no loan on Rosewood Estates found; Exeter Building Co borrows from North State Bank and Central Trust Bank on land and houses elsewhere",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-9427132A",
+"builder_on_board": "Exeter Building Company"
+},
+{
+"id": "pi_raleigh:6699335",
+"builder": "SHAIL CONSTRUCTION LLC",
+"project": "Cottages at Wellington",
+"loan": "CLEAR",
+"lender": "no loan on the site or for the entity since Jan 2025",
+"checked_on": "2026-12-09",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-B847A8C4",
+"builder_on_board": "SHAIL CONSTRUCTION"
 }
 ]
 }
