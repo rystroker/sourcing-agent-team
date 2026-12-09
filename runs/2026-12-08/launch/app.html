@@ -511,8 +511,8 @@ const S=H.sources,inTab=ORDER.filter(k=>(S[k].affects||[]).includes(tab));
 const st=k=>live(k,S[k]);const bad=inTab.filter(k=>st(k)!=="ok");const worst=inTab.reduce((a,k)=>RANK[st(k)]>RANK[a]?st(k):a,"ok");
 chip.dataset.s=worst;chip.querySelector(".dhi").textContent=ICON[worst];
 chip.querySelector(".dht").textContent=worst==="ok"?"Data OK":worst==="fail"?"Refresh failed":`${bad.length} need${bad.length===1?"s":""} attention`;
-chip.title=inTab.map(k=>`${S[k].label}: ${S[k].headline}`).join("\n");
-const row=k=>{const v=S[k],s=st(k),here=inTab.includes(k);return `<div class="dhr${here?"":" dim"}" data-s="${s}"><div class="dhh"><span class="dhi" aria-hidden="true">${ICON[s]}</span><b>${e(v.label)}</b><span class="dhs">${e(v.headline)}${k==="hubspot"&&v.at?" · "+age(v.at):""}</span></div>
+chip.title=inTab.map(k=>`${S[k].label}: ${k==="hubspot"&&S[k].at&&st(k)!==S[k].status?"last pulled "+age(S[k].at):S[k].headline}`).join("\n");   /* the headline is written at build time; the age is live (Ryan, 2026-12-09) */
+const row=k=>{const v=S[k],s=st(k),here=inTab.includes(k);return `<div class="dhr${here?"":" dim"}" data-s="${s}"><div class="dhh"><span class="dhi" aria-hidden="true">${ICON[s]}</span><b>${e(v.label)}</b><span class="dhs">${e(k==="hubspot"&&v.at&&s!==v.status?"Last pulled":v.headline)}${k==="hubspot"&&v.at?" · "+age(v.at):""}</span></div>
 <div class="dhm">Affects ${e(v.affects_text)}${here?"":" (not this tab)"} · ${v.kind==="refresh"?"updated by the morning run":"data from Keenan"} · owner: ${e(v.owner)}</div>
 <ul>${(v.detail||[]).map(d=>`<li>${e(d)}</li>`).join("")}</ul>${v.fix?`<p class="dhfix"><b>Fix:</b> ${e(v.fix)}</p>`:""}</div>`};
 const strip=`<div class="dhstrip"><div class="dhsh">Last ${H.history.length} day${H.history.length===1?"":"s"}</div><table><tbody>${ORDER.map(k=>`<tr><td>${e(S[k].label)}</td>${H.history.map(h=>`<td><span class="dot" data-s="${h.status[k]||"none"}" title="${e(h.date)}: ${e(h.status[k]||"not on record")}"></span></td>`).join("")}</tr>`).join("")}<tr><td></td>${H.history.map(h=>`<td class="dd">${e(h.date.slice(5).replace("-","/"))}</td>`).join("")}</tr></tbody></table></div>`;
