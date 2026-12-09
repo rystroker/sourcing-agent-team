@@ -549,6 +549,23 @@ def check_rough_log_parity(run, root):
     return bad
 
 
+def check_pulls(run, root):
+    """Systems plan step 4 (Ryan, 2026-12-09: "Pulls are scripts with schemas; nothing typed by hand"): every pulled file in
+    the run matches its schema in schemas/pulls/, and a pull that was planned (raw/<pull>/plan.json) was built."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import pulls as PL
+    bad = []
+    for f in PL.pulled_files():
+        p = os.path.join(run, f)
+        stem = PL.schema_for(f).get("raw", "").rstrip("/").split("/")[-1]
+        if not os.path.exists(p):
+            if stem and os.path.exists(os.path.join(run, "raw", stem, "plan.json")):
+                bad.append(f"{f}: planned (raw/{stem}/plan.json) but not built")
+            continue
+        bad += [f"{f}: {e}" for e in PL.validate(p)]
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -565,7 +582,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("engage", "Engagement checks: no slot opens without the rep's answer", check_engage),
           ("triage", "Triage: no lead from a builder already worked", check_triage_worked),
           ("rules", "Rules: one home, every change logged", check_rules),
-          ("funnel", "Funnel log: the Rough log matches rough-state.json", check_rough_log_parity)]
+          ("funnel", "Funnel log: the Rough log matches rough-state.json", check_rough_log_parity),
+          ("pulls", "Pulls: every pulled file matches its schema", check_pulls)]
 
 
 def run_checks(run, root, only=None):
@@ -624,7 +642,10 @@ def self_test():
         open(os.path.join(tmp, "launch", _f), "w").write("<title>t</title>")
     json.dump([], open(os.path.join(tmp, "gtm-decisions.json"), "w"))
     json.dump({"rows": []}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # base: an empty triage list
+    _lh = os.path.join(tmp, "lead-hubspot.json")   # base: a lead pull that matches its schema
+    json.dump(json.load(open(os.path.join(ROOT, "schemas", "pulls", "lead-hubspot.json.json")))["example"], open(_lh, "w"))
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    _x = json.load(open(_lh)); next(iter(_x["companies"].values()))["deals"] = ""; json.dump(_x, open(_lh, "w"))   # plant: a hand-typed value
     json.dump({"rows": [{"id": "planted", "builder": "Planted Builder", "in_rough": "ben"}]}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # plant: a worked builder on triage
     os.remove(os.path.join(tmp, "launch", "gtm-app.html"))   # plant: the shared app rebuilt without Ryan's copy
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "fail", "headline": "Last pulled 30 hours ago"}}}, open(_hp, "w"))   # stale pull

@@ -1,0 +1,42 @@
+{
+ "file": "runs/<date>/lead-hubspot.json",
+ "raw": "runs/<date>/raw/lead-hubspot/",
+ "format": "json",
+ "producer": "scripts/pull_lead_hubspot.py --build",
+ "readers": ["scripts/lead_triage.py worked_index"],
+ "about": "HubSpot facts for every company behind Keenan's lead tabs (his in_hubspot link, a High match in the Radar's hubspot_matches.json, or a HubSpot id the registry holds for the lead's builder). Values are HubSpot internal values; blank = not on record.",
+ "schema": {
+  "type": "object",
+  "required": ["_pulled_at", "_date", "_source", "_query", "companies"],
+  "additionalProperties": false,
+  "properties": {
+   "_pulled_at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+   "_date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+   "_source": {"type": "string"},
+   "_query": {"type": "object", "patternProperties": {"^[a-z_]+-\\d+$": {"type": "string", "pattern": "^SELECT .* FROM COMPANY WHERE hs_object_id IN "}}, "additionalProperties": false},
+   "_not_returned": {"type": "array", "items": {"type": "string", "pattern": "^\\d+$"}},
+   "companies": {
+    "type": "object",
+    "additionalProperties": false,
+    "patternProperties": {
+     "^\\d+$": {
+      "type": "object",
+      "required": ["lifecyclestage", "engagement_status", "lead_disposition", "owner_id", "deals"],
+      "additionalProperties": false,
+      "properties": {
+       "lifecyclestage": {"type": "string", "enum": ["", "subscriber", "lead", "marketingqualifiedlead", "1191618385", "salesqualifiedlead", "opportunity", "customer", "evangelist", "other", "1395504544", "164524984"]},
+       "engagement_status": {"type": "string"},
+       "lead_disposition": {"type": "string"},
+       "owner_id": {"type": "string", "pattern": "^(\\d+)?$"},
+       "deals": {"type": "integer", "minimum": 0}
+      }
+     }
+    }
+   }
+  }
+ },
+ "example": {"_pulled_at": "2026-12-09T15:00:00Z", "_date": "2026-12-09", "_source": "HubSpot COMPANY query_crm_data, read-only",
+             "_query": {"lifecyclestage-0": "SELECT hs_object_id, lifecyclestage, COUNT(*) FROM COMPANY WHERE hs_object_id IN ('1') GROUP BY hs_object_id, lifecyclestage"},
+             "companies": {"18159796380": {"lifecyclestage": "1191618385", "engagement_status": "Engaged", "lead_disposition": "", "owner_id": "81820750", "deals": 0}}},
+ "planted": [[["companies", "18159796380", "deals"], ""], [["companies", "18159796380", "lifecyclestage"], "3 - Working"], [["companies", "18159796380", "owner_id"], "Michael Lipman"], [["_pulled_at"], "2026-12-08"]]
+}

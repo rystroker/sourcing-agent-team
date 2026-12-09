@@ -1,384 +1,606 @@
 {
-"_pulled_at": "2026-12-08",
-"_source": "HubSpot COMPANY query (lifecyclestage, engagement_status, lead_disposition, hubspot_owner_id, num_associated_deals), read-only",
-"companies": {
-"17254256248": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"17254262139": {
-"lifecyclestage": "164524984",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"18159796380": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "81820750",
-"deals": 0
-},
-"18645337987": {
-"lifecyclestage": "164524984",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"19100250774": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Disengaged",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"19797255012": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"20360274019": {
-"lifecyclestage": "164524984",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"20360324871": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"20360486456": {
-"lifecyclestage": "164524984",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"20564796596": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"22429176168": {
-"lifecyclestage": "164524984",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"22801236613": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"22958597923": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "488628763",
-"deals": 0
-},
-"29668424192": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"29955689475": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"30377209750": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"30623722333": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"31195592889": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"31357608234": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"31360553079": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "81820750",
-"deals": 0
-},
-"31367822616": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "488628763",
-"deals": 0
-},
-"31375308352": {
-"lifecyclestage": "164524984",
-"engagement_status": "",
-"lead_disposition": "Not a target / disqualified",
-"owner_id": "404745642",
-"deals": 0
-},
-"31414020634": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"31416043383": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "81820750",
-"deals": 0
-},
-"31646004056": {
-"lifecyclestage": "marketingqualifiedlead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"31664329076": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"35134540911": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"35140590456": {
-"lifecyclestage": "marketingqualifiedlead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"35147584072": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"35376042924": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "81820750",
-"deals": 0
-},
-"35412085923": {
-"lifecyclestage": "marketingqualifiedlead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "81820750",
-"deals": 0
-},
-"35461790834": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"36239636764": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"36262546102": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"36283905572": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"36527865891": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"43372527259": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"43844032875": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"52913680759": {
-"lifecyclestage": "lead",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "488628763",
-"deals": 0
-},
-"54038777676": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"55592634253": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"56005535671": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"56006619462": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"56009678410": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"56015122979": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"56020387354": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"56025948970": {
-"lifecyclestage": "1191618385",
-"engagement_status": "Engaged",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"56463451251": {
-"lifecyclestage": "marketingqualifiedlead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"56468437158": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"58428897426": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-},
-"58895458453": {
-"lifecyclestage": "1395504544",
-"engagement_status": "Engaged",
-"lead_disposition": "Lost deal",
-"owner_id": "488628763",
-"deals": 1
-},
-"60776787811": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "",
-"deals": 0
-},
-"61434790416": {
-"lifecyclestage": "lead",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "81820750",
-"deals": 0
-},
-"61770317589": {
-"lifecyclestage": "1191618385",
-"engagement_status": "",
-"lead_disposition": "",
-"owner_id": "404745642",
-"deals": 0
-}
-}
+ "_pulled_at": "2026-12-09T12:04:59Z",
+ "_date": "2026-12-08",
+ "_source": "HubSpot COMPANY query_crm_data, read-only; companies behind Keenan's lead tabs (data/sheet-2026-12-07)",
+ "_query": {
+  "companies-0": "SELECT hs_object_id, lifecyclestage, engagement_status, lead_disposition, hubspot_owner_id, num_associated_deals FROM COMPANY WHERE hs_object_id IN ('17253998108','17254236760','17254256248','17254262139','18159796380','18645337987','19100250774','19238114686','19797255012','20360274019','20360293642','20360324871','20360486456','20564796596','21136290917','21136298077','22288524114','22429176168','22801236613','22958597923','28686608824','29213116252','29214346911','29263974914','29284564405','29285186464','29668424192','29863267955','29955689475','30377209750','30623722333','30631757861','31195592889','31357608234','31360553079','31367822616','31375308352','31414020634','31416043383','31646004056','31650454351','31664329076','31952098156','35134229784','35134540911','35140590456','35147584072','35376042924','35412085923','35461790834','36239636764','36262546102','36267256757','36283905572','36311530405','36527865891','39089794081','39089794103','39089855536','39090536746','39090660132','42404684624','42427500560','43372527259','43844032875','52913680759','54038777676','55592634253','55605177865','56005535671','56006155853','56006619462','56009678410','56015122979','56020387354','56025948970','56463451251','56468437158','58428897426','58895458453','59044887659','60776787811','61434790416','61770317589','61846616928') LIMIT 500"
+ },
+ "_not_returned": [],
+ "companies": {
+  "17253998108": {
+   "lifecyclestage": "marketingqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "17254236760": {
+   "lifecyclestage": "164524984",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "17254256248": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "17254262139": {
+   "lifecyclestage": "164524984",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "18159796380": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "18645337987": {
+   "lifecyclestage": "164524984",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "19100250774": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Disengaged",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "19238114686": {
+   "lifecyclestage": "salesqualifiedlead",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "19797255012": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "20360274019": {
+   "lifecyclestage": "164524984",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "20360293642": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "20360324871": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "20360486456": {
+   "lifecyclestage": "164524984",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "20564796596": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "21136290917": {
+   "lifecyclestage": "1395504544",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "404745642",
+   "deals": 1
+  },
+  "21136298077": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "22288524114": {
+   "lifecyclestage": "salesqualifiedlead",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "404745642",
+   "deals": 1
+  },
+  "22429176168": {
+   "lifecyclestage": "164524984",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "22801236613": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "22958597923": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "488628763",
+   "deals": 0
+  },
+  "28686608824": {
+   "lifecyclestage": "salesqualifiedlead",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "488628763",
+   "deals": 3
+  },
+  "29213116252": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "29214346911": {
+   "lifecyclestage": "salesqualifiedlead",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "29263974914": {
+   "lifecyclestage": "1395504544",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "488628763",
+   "deals": 1
+  },
+  "29284564405": {
+   "lifecyclestage": "opportunity",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "404745642",
+   "deals": 2
+  },
+  "29285186464": {
+   "lifecyclestage": "customer",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "81820750",
+   "deals": 4
+  },
+  "29668424192": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "29863267955": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "29955689475": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "30377209750": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "30623722333": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "30631757861": {
+   "lifecyclestage": "marketingqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "31195592889": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "31357608234": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "31360553079": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "31367822616": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "488628763",
+   "deals": 0
+  },
+  "31375308352": {
+   "lifecyclestage": "164524984",
+   "engagement_status": "",
+   "lead_disposition": "Not a target / disqualified",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "31414020634": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "31416043383": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "31646004056": {
+   "lifecyclestage": "marketingqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "31650454351": {
+   "lifecyclestage": "salesqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "No current projects",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "31664329076": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "31952098156": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "35134229784": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "35134540911": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "35140590456": {
+   "lifecyclestage": "marketingqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "35147584072": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "35376042924": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "35412085923": {
+   "lifecyclestage": "marketingqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "35461790834": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "36239636764": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "36262546102": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "36267256757": {
+   "lifecyclestage": "opportunity",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "488628763",
+   "deals": 2
+  },
+  "36283905572": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "36311530405": {
+   "lifecyclestage": "salesqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "Unresponsive",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "36527865891": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "39089794081": {
+   "lifecyclestage": "customer",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "404745642",
+   "deals": 2
+  },
+  "39089794103": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "39089855536": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "39090536746": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "488628763",
+   "deals": 0
+  },
+  "39090660132": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "42404684624": {
+   "lifecyclestage": "marketingqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "42427500560": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "43372527259": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "43844032875": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "52913680759": {
+   "lifecyclestage": "lead",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "488628763",
+   "deals": 0
+  },
+  "54038777676": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "55592634253": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "55605177865": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "56005535671": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "56006155853": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "56006619462": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "56009678410": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "56015122979": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "56020387354": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "56025948970": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "Engaged",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "56463451251": {
+   "lifecyclestage": "marketingqualifiedlead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "56468437158": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "58428897426": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "58895458453": {
+   "lifecyclestage": "1395504544",
+   "engagement_status": "Engaged",
+   "lead_disposition": "Lost deal",
+   "owner_id": "488628763",
+   "deals": 1
+  },
+  "59044887659": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "60776787811": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "",
+   "deals": 0
+  },
+  "61434790416": {
+   "lifecyclestage": "lead",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  },
+  "61770317589": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "404745642",
+   "deals": 0
+  },
+  "61846616928": {
+   "lifecyclestage": "1191618385",
+   "engagement_status": "",
+   "lead_disposition": "",
+   "owner_id": "81820750",
+   "deals": 0
+  }
+ }
 }
