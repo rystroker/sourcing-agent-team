@@ -26,6 +26,10 @@ import team as TM  # noqa: E402
 COLS = ["builder", "rep", "owner_id", "company_name", "project", "stage", "loan_check", "address", "address_check",
         "contacts", "status", "why"]
 STAGES = re.compile(r"plan|plat", re.I)
+# HubSpot's record-creator settings (found 2026-12-09 on the first creates): a company needs company_sub_type, a contact
+# needs a1_team and an email. A contact with no usable email is not created; it goes to Ryan.
+COMPANY_DEFAULTS = {"company_sub_type": "Homebuilder"}
+CONTACT_DEFAULTS = {"a1_team": "Sourcing"}
 
 
 def app_cards(date):
