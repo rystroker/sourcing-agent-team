@@ -250,7 +250,7 @@ BOARD_OUT = OUT if RUN == "2026-11-30" else os.path.join(ROOT, "runs", RUN, "lau
 import importlib.util as _ilu_f
 _sf_ = _ilu_f.spec_from_file_location("facts", os.path.join(os.path.dirname(os.path.abspath(__file__)), "facts.py"))
 _F = _ilu_f.module_from_spec(_sf_); _sf_.loader.exec_module(_F)
-PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD = _F.PLAT_TO_PERMIT, _F.PLAN_TO_APPROVAL, _F.LEAD   # rules/prioritization.json call_window
+PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD, STALE_DAYS = _F.PLAT_TO_PERMIT, _F.PLAN_TO_APPROVAL, _F.LEAD, _F.STALE   # rules/prioritization.json call_window
 CHART_FIX = {  # lead project changed from the sheet row (deed findings)
     "Brookline Homes": {"stage": "Building homes", "filed": "2025-03-28", "lots": "39", "hp": 11, "hs": 0},
     "RiverWILD": None, "PresPro Homes & Neighborhoods": None, "Baker Residential": None, "McKinley Homes": None,
@@ -383,47 +383,101 @@ def time_chart(x, area):
                  _verdict("Probably too late", "over half the lots already have a permit or sale.")) + svg + meter)
     lead_days = PLAN_TO_APPROVAL if plan else PLAT_TO_PERMIT
     close = d + _dt.timedelta(days=lead_days)
-    opens = close - _dt.timedelta(days=LEAD)
-    end = max(d + _dt.timedelta(days=243), TODAY + _dt.timedelta(days=45))
+    opens = close - _dt.timedelta(days=LEAD if plan else _F.PLAT_LEAD)   # Ryan 2026-12-09 "b": the plat window opens at recording
     if TODAY < opens:
         p = pill(f"Opens in {_span((opens - TODAY).days)}", False)
     elif TODAY <= close:
         p = pill(f"In the window · {(close - TODAY).days} days left", True)
     else:
         p = pill("In the window · " + ("permits not on record for this county" if no_data else "no permit identified yet"), True) if (TODAY - d).days <= 365 else pill(f"{_span((TODAY - close).days).capitalize()} past the window", False)
-    win = "Call window"
     sub = (area.get("substage") or "").strip()
     if plan and sub in ("Site work permitted", "Bonding / platting lots"):
-        bstart = d - _dt.timedelta(days=20)
-        bend = max(TODAY + _dt.timedelta(days=150), d + _dt.timedelta(days=240))
-        bsvg = _bar(bstart, bend, mark=(d, f"Plan filed {_fmt(d)} · county record"),
-                    zones=[(bstart, d, "not", "", ""), (d, TODAY - _dt.timedelta(days=1), "not", "Approved (date not on record)", "Approved"),
-                           (TODAY - _dt.timedelta(days=1), bend, "arrow", "Call window", "Call window")])
-        return (pill("In the window · construction loan next", True) +
-                _verdict("In the window", f"the plan is approved ({'site work permitted' if sub.startswith('Site') else 'bonding'}), so the construction loan comes next.") + bsvg)
+        # approved, approval date not on record: no Today marker, no span (Ryan: never draw a date not on record)
+        v = _verdict("In the window", f"the plan is approved ({'site work permitted' if sub.startswith('Site') else 'bonding'}), so the construction loan comes next.")
+        return pill("In the window · construction loan next", True) + _track(True, None, None, None, v, f"Plan filed {_fmt(d)}; approved, approval date not on record")
     if plan and ((x.get("substage") or "").strip() or sub) == "Plan approved":
-        # entered_stage_on is the approval date (facts.py: an approved lead's signal date IS the approval date)
-        astart = d - _dt.timedelta(days=25)
-        aend = max(TODAY + _dt.timedelta(days=60), d + _dt.timedelta(days=240))
-        asvg = _bar(astart, aend, mark=(d, f"Plan approved {_fmt(d)} · county record"),
-                    zones=[(astart, d, "not", "", ""), (d, aend, "arrow", "Call window", "Call window")])
+        # entered_stage_on is the approval date (facts.py): the approval pin sits where the window ends
         fresh = (TODAY - d).days <= 365
-        return (pill(f"In the window · plan approved {_fmt(d)}" if fresh else "Approved over 12 months ago", fresh) +
-                _verdict("In the window · no permit on record yet" if fresh else "Approved over 12 months ago, no permit on record",
-                         f"the plan was approved {_fmt(d)}; the AD&C loan is usually set at approval. Ask if the loan is set.") + asvg)
+        v = _verdict("In the window · no permit on record yet" if fresh else "Approved over 12 months ago, no permit on record",
+                     f"the plan was approved {_fmt(d)}; the next loan is usually set at approval. Ask if the loan is set.")
+        return (pill(f"In the window · plan approved {_fmt(d)}" if fresh else "Approved over 12 months ago", fresh)
+                + _track(True, None, d, d - _dt.timedelta(days=LEAD), v, "", close_lbl=f"Plan approved {_fmt(d)}", close_on_record=True))
     if plan:
         if TODAY > close:
             p = pill(f"In the window · plan filed {_fmt(d)}", True) if (TODAY - d).days <= 365 else pill("In review over 12 months", False)
-        pad = d - _dt.timedelta(days=25)
-        svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "", ""), (opens, close, "win", win, "Window"), (close, end, "past", "", "")],
-                   mark=(d, f"Plan filed {_fmt(d)} · county record"))
-        return p + _verdict(*_window_words(opens, close, d, "an AD&C loan typically closes at plan approval", "approval was due", "plan approval")) + svg
-    pad = d - _dt.timedelta(days=25)
-    svg = _bar(pad, end, [(pad, d, "not", "", ""), (d, opens, "not", "", ""), (opens, close, "win", win, "Window"), (close, end, "past", "", "")],
-               mark=(d, f"Plat {_fmt(d)} · county record"))
+        v = _verdict(*_window_words(opens, close, d, "plan approval typically comes", "approval was due", "plan approval"))
+        return p + _track(True, d, close, opens, v, f"Plan filed {_fmt(d)}", close_lbl=f"Expected approval {_fmt(close)}")
     h, b_ = _window_words(opens, close, d, "first permits typically start", "first permits were due", "first permits")
     b_ += (" Permits are not on record for this county." if no_data else "") + (" Past 18 months: few plats start building after that." if (TODAY - d).days > 548 else "")
-    return p + _verdict(h, b_) + svg
+    return p + _track(False, d, close, opens, _verdict(h, b_), f"Plat recorded {_fmt(d)}", close_lbl=f"Expected first permit {_fmt(close)}")
+
+
+def _track(plan, filed, close, opens, verdict_html, filed_lbl, close_lbl="", close_on_record=False):
+    """Ryan, 2026-12-09 (call window mocks v9/v10): one track on every card, same zones and proportions; only Today moves.
+    Plan stage purple, plat stage blue. Solid pin = date on county record, hollow pin = expected (typical) date.
+    Day count inside the green between Today and the expected date; no count on Late. Words only on hover."""
+    W0, W1, Y, H = 20, 700, 40, 52
+    span = W1 - W0
+    p0, w0, w1, l1 = W0, W0 + .20 * span, W0 + .65 * span, W1
+    col, dark = ("#7A5AF8", "#5925DC") if plan else ("#1570EF", "#175CD3")
+    off = close is None
+    tip = html.unescape(re.sub(r"<[^>]+>", "", verdict_html)).strip()
+    pos = None
+    if not off:
+        stale = (filed or close) + _dt.timedelta(days=STALE_DAYS)
+        if stale <= close:
+            stale = close + _dt.timedelta(days=245)
+        if TODAY < opens:
+            pos = p0 + (w0 - p0) * max(0, (TODAY - filed).days) / max(1, (opens - filed).days)
+        elif TODAY <= close:
+            pos = w0 + (w1 - w0) * (TODAY - opens).days / max(1, (close - opens).days)
+        else:
+            pos = w1 + (l1 - w1) * min(1, (TODAY - close).days / max(1, (stale - close).days))
+        pos = max(W0 + 14, min(W1 - 14, pos))
+    inwin = pos is not None and opens <= TODAY <= close
+    o = [f'<svg viewBox="0 0 720 140" width="100%" role="img" class="tc"><title>{esc(tip)}</title>',
+         '<defs><linearGradient id="tclate"><stop offset="0" stop-color="#FDB022"/><stop offset="1" stop-color="#EAECF0"/></linearGradient></defs>',
+         f'<rect x="{p0:.0f}" y="{Y}" width="{w0 - p0:.0f}" height="{H}" rx="4" fill="#E4E7EC"/>',
+         f'<rect x="{w0:.0f}" y="{Y}" width="{w1 - w0:.0f}" height="{H}" fill="{"#EAECF0" if off else "#12B76A"}"/>',
+         f'<rect x="{w1:.0f}" y="{Y}" width="{l1 - w1:.0f}" height="{H}" fill="{"#EAECF0" if off else "url(#tclate)"}"/>']
+    def lab(x, t, c, size=14):
+        o.append(f'<text x="{x:.0f}" y="{Y + H / 2 + 5:.0f}" font-size="{size}" font-weight="700" text-anchor="middle" fill="{"#98A2B3" if off else c}">{t}</text>')
+    def fit(a, b):
+        m = (a + b) / 2
+        if pos is not None and abs(pos - m) < 55:
+            m = (a + pos) / 2 if pos - a > b - pos else (pos + b) / 2
+        return m
+    lab(fit(p0, w0), "Too early" if plan else "Plat in review", "#667085", 13)
+    if inwin:
+        if pos - w0 >= 100:
+            lab((w0 + pos) / 2, "CALL NOW", "#FFFFFF")
+        n = (close - TODAY).days
+        o.append(f'<text x="{pos + (w1 - pos) / 2:.0f}" y="{Y + H / 2 + 6:.0f}" font-size="{17 if w1 - pos >= 80 else 13}" font-weight="800" '
+                 f'text-anchor="middle" fill="#FFFFFF">{n} day{"" if n == 1 else "s"}</text>')
+    else:
+        lab(fit(w0, w1), "CALL NOW", "#FFFFFF")
+    lab(fit(w1, l1), "LATE", "#93370D")
+    if not off and close_lbl:   # the expected (or recorded) date at the end of Call now
+        fill = col if close_on_record else "#FFFFFF"
+        o.append(f'<line x1="{w1:.0f}" y1="{Y}" x2="{w1:.0f}" y2="{Y + H + 7}" stroke="{col if close_on_record else "#344054"}" stroke-width="2"{"" if close_on_record else " stroke-dasharray=\"4 3\""}/>'
+                 f'<circle cx="{w1:.0f}" cy="{Y + H + 12}" r="5.5" fill="{fill}" stroke="{col if close_on_record else "#344054"}" stroke-width="2"/>'
+                 f'<text x="{w1:.0f}" y="{Y + H + 32}" font-size="12.5" font-weight="700" text-anchor="middle" fill="{dark if close_on_record else "#475467"}">{esc(close_lbl)}</text>')
+    if filed is not None and not off:   # the filing on county record, pinned where it falls
+        fx = p0 + 4 if plan else w0
+        o.append(f'<line x1="{fx:.0f}" y1="{Y}" x2="{fx:.0f}" y2="{Y + H + 10}" stroke="{col}" stroke-width="3"/>'
+                 f'<circle cx="{fx:.0f}" cy="{Y + H + 12}" r="6" fill="{col}"/>'
+                 f'<text x="{fx + (8 if plan else 0):.0f}" y="{Y + H + 32}" font-size="12.5" font-weight="700" text-anchor="{"start" if plan else "middle"}" fill="{dark}">{esc(filed_lbl)}</text>')
+    elif off and filed_lbl:
+        o.append(f'<text x="{(W0 + W1) / 2:.0f}" y="{Y + H + 26}" font-size="12.5" text-anchor="middle" fill="#667085">{esc(filed_lbl)}</text>')
+    if pos is not None:
+        r = pos > W1 - 90
+        o.append(f'<polygon points="{pos - 8:.0f},{Y - 14} {pos + 8:.0f},{Y - 14} {pos:.0f},{Y - 3}" fill="#101828"/>'
+                 f'<line x1="{pos:.0f}" y1="{Y - 3}" x2="{pos:.0f}" y2="{Y + H + 2}" stroke="#101828" stroke-width="4"/>'
+                 f'<text x="{pos - 12 if r else pos + 12:.0f}" y="{Y - 5}" font-size="12.5" font-weight="700" text-anchor="{"end" if r else "start"}" fill="#101828">Today</text>')
+    o.append("</svg>")
+    tag = "▲ PLAN STAGE" if plan else "■ PLAT STAGE"
+    return f'<div class="tcw tcw-{"plan" if plan else "plat"}"><span class="tcstage">{tag}</span>{verdict_html}{"".join(o)}</div>'
+
 
 
 

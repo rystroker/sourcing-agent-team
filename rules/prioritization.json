@@ -610,6 +610,8 @@
   "plat_to_first_permit_days": 120,
   "plan_to_approval_days": 143,
   "lead_days": 90,
+    "plat_lead_days": 120,
+    "plat_lead_source": "Ryan, 2026-12-09, \"b\" (call window v5, expert panel 4 to 2): the construction window opens the day the plat records and runs to the typical first permit, so plat_lead_days = plat_to_first_permit_days. lead_days (90) still sets the plan-stage window.",
   "stale_days": 365,
   "plat_review_to_record_days": 24,
   "plat_review_source": "Median days from plat review to plat recorded on Keenan's sheet (800 projects with both dates, 2026-12-03 snapshot; middle half 11 to 85). Plat in review is one of Ryan's four dated signals (email to Keenan, 2026-12-02); used from 2026-12-03 (Ryan: \"a, and organize the projects with this new approach\"). A plan approved with no dated later step is no date on record.",

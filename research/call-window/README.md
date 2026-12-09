@@ -21,3 +21,13 @@
 ## Open
 - Ryan's verdict on v2; then build it into `time_chart()` for every card (Allocation and Call Sheets share it via the
   board data), prove each card's verdict line is unchanged, screenshot 3 real cards, and ask before publishing.
+
+## Built (2026-12-09, branch call-window; not merged, not published)
+- Ryan: "don't wait for the numbers"; "make these two charts obviously different". `_track()` in `scripts/make_launch_sheets.py`
+  draws mock v10 for plan-filed, plan-approved, approved-undated (grey, no marker) and plat cards; CSS in `scripts/ui_kit.py`
+  (`.tcw`, `.tcstage`; verdict `.tcv` kept in the HTML for briefs, hidden on the card, shown as the bar's hover title).
+- Rule: `call_window.plat_lead_days` 120 (window opens at recording), logged in `rules/prioritization-log.csv`.
+- Proof: pill and verdict words identical on every card before/after (allocation 1,402, app 1,440, call sheets 63);
+  check_run and check_picks pass. Screenshots: `built/1-ascot.png`, `2-ssc.png`, `3-caruso.png`.
+- Not changed: Building homes cards (lot-by-lot arrow + meter), pending Ryan's "construction stage" answer.
+- Open: Keenan/Deeba stage timelines (email sent); 143 → 268 days and 120 → 211 days are refreshes when they land.

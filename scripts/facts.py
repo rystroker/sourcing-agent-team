@@ -19,6 +19,7 @@ RULES = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encod
 CW = RULES["call_window"]
 PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD, STALE = (CW["plat_to_first_permit_days"], CW["plan_to_approval_days"],
                                                  CW["lead_days"], CW["stale_days"])
+PLAT_LEAD = CW.get("plat_lead_days", LEAD)   # Ryan 2026-12-09 "b": the plat window opens at recording
 REVIEW_TO_RECORD = CW["plat_review_to_record_days"]
 GROUPS = {1: "In the window", 2: "Just past, nothing started (under 12 months)", 3: "Open, building lot by lot",
           4: "Not yet open, or between windows", 5: "Outside any window (triage only)"}
@@ -87,9 +88,9 @@ def _d(v):
 
 
 def _plat(d, today, label):
-    """The plat window from a recorded (or estimated) plat date d: the 90 days before the typical first permit."""
+    """The plat window from a recorded (or estimated) plat date d: recording to the typical first permit (plat_lead_days)."""
     age = (today - d).days
-    opens, close = d + dt.timedelta(PLAT_TO_PERMIT - LEAD), d + dt.timedelta(PLAT_TO_PERMIT)
+    opens, close = d + dt.timedelta(PLAT_TO_PERMIT - PLAT_LEAD), d + dt.timedelta(PLAT_TO_PERMIT)
     if today < opens:
         return 4, (0, (opens - today).days), f"{label}opens {opens}"
     if today <= close:
@@ -342,12 +343,12 @@ def self_test():
         if a != b:
             ok = False
             print("FAIL", what, a, "!=", b)
-    plat = {"type": "plat recorded", "stage": "Platted", "entered_date_iso": (t - dt.timedelta(PLAT_TO_PERMIT - LEAD + 1)).isoformat()}
+    plat = {"type": "plat recorded", "stage": "Platted", "entered_date_iso": (t - dt.timedelta(PLAT_TO_PERMIT - PLAT_LEAD + 1)).isoformat()}
     eq(place(plat, t)[0], 1, "plat inside its window")
     eq(window(dict(plat, site_code="X", builder="B"), t, {("X", "B"): ""})[0], 5, "plat date blank means no date, never a deed date")
     eq(place({"type": "plan filed", "stage": "", "substage": "Bonding / platting lots", "entered_date_iso": "2026-01-01"}, t)[0], 5,
        "plan approved with no dated later step: no date on record")
-    rv = (t - dt.timedelta(REVIEW_TO_RECORD + PLAT_TO_PERMIT - LEAD + 1)).isoformat()
+    rv = (t - dt.timedelta(REVIEW_TO_RECORD + PLAT_TO_PERMIT - PLAT_LEAD + 1)).isoformat()
     eq(place({"type": "plan filed", "stage": "", "substage": "Bonding / platting lots", "entered_date_iso": "2025-01-01",
               "plat_review_on": rv}, t)[0], 1, "plat in review times the project")
     eq(place({"type": "plat recorded", "stage": "Platted", "entered_date_iso": "", "plat_review_on": rv}, t)[0], 1,
