@@ -139,7 +139,9 @@ def build(date):
                   "contacts_with_email_only": sum(1 for k in ks if k["email"] and not k["phone"]), "note": ""}
     p = os.path.join(ROOT, "runs", date, "launch", "board-hubspot.json")
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    json.dump(out, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import pulls as P   # a rebuild from the same saved results keeps the pull time (systems plan step 5)
+    json.dump(P.keep_stamp(p, out), open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"board-hubspot.json: {len(out) - 2} builders, pulled {out['_pulled_at']}" + (f"; {len(nohit)} ids not returned by HubSpot: {', '.join(nohit[:8])}" if nohit else ""))
     return 0
 

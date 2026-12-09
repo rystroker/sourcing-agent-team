@@ -589,6 +589,37 @@ def check_pulls(run, root):
     return bad
 
 
+def check_one_build(run, root):
+    """Systems plan step 5 (one build, no live patching): the published apps in launch/ are exactly what make_app.py builds
+    from the run's sources now. A hand edit, or a source changed after the build, fails; the fix is
+    scripts/refresh_today.py (rebuild), never editing the HTML."""
+    date = os.path.basename(run.rstrip("/"))
+    L = os.path.join(run, "launch")
+    if not os.path.exists(os.path.join(L, "app.html")):
+        return []
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import make_app as MA
+    bad = []
+    man = os.path.join(L, MA.MANIFEST)
+    m = json.load(open(man, encoding="utf-8")).get("outputs", {}) if os.path.exists(man) else {}
+    tmp = tempfile.mkdtemp(prefix="one-build-")
+    try:
+        MA.build_all(date, tmp)
+        for f in MA.OUTPUTS:
+            p = os.path.join(L, f)
+            if not os.path.exists(p):
+                continue
+            if not m.get(f):
+                bad.append(f"{f}: no build record (launch/build.json): not built by make_app.py")
+            elif MA.sha(p) != m[f]:
+                bad.append(f"{f}: edited after make_app.py built it (hash differs from launch/build.json)")
+            if MA.sha(p) != MA.sha(os.path.join(tmp, f)):
+                bad.append(f"{f}: differs from what make_app.py builds from today's sources: run scripts/refresh_today.py")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return bad
+
+
 CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("scoreboard", "Scoreboard", check_scoreboard),
           ("briefs", "Outreach Prep: briefs", check_briefs),
@@ -607,7 +638,8 @@ CHECKS = [("call_list", "Builder Prioritization: Call List", check_call_list),
           ("rules", "Rules: one home, every change logged", check_rules),
           ("schema", "Rules schema: types, required keys, ranges", check_schema),
           ("funnel", "Funnel log: the Rough log matches rough-state.json", check_rough_log_parity),
-          ("pulls", "Pulls: every pulled file matches its schema", check_pulls)]
+          ("pulls", "Pulls: every pulled file matches its schema", check_pulls),
+          ("build", "One build: published apps match a fresh build", check_one_build)]
 
 
 def run_checks(run, root, only=None):
@@ -662,8 +694,9 @@ def self_test():
     _board(_dk)
     _hp = os.path.join(tmp, "data-health.json")
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "ok"}}}, open(_hp, "w"))
-    for _f in ("app.html", "gtm-app.html"):   # both apps built from this run (lock step), base case
-        open(os.path.join(tmp, "launch", _f), "w").write("<title>t</title>")
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import make_app as _MA   # both apps built from this run (lock step) by the one build, base case
+    _MA.build_all(os.path.basename(tmp), os.path.join(tmp, "launch"))
     json.dump([], open(os.path.join(tmp, "gtm-decisions.json"), "w"))
     json.dump({"rows": []}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # base: an empty triage list
     _lh = os.path.join(tmp, "lead-hubspot.json")   # base: a lead pull that matches its schema
@@ -672,6 +705,8 @@ def self_test():
     _x = json.load(open(_lh)); next(iter(_x["companies"].values()))["deals"] = ""; json.dump(_x, open(_lh, "w"))   # plant: a hand-typed value
     json.dump({"rows": [{"id": "planted", "builder": "Planted Builder", "in_rough": "ben"}]}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # plant: a worked builder on triage
     os.remove(os.path.join(tmp, "launch", "gtm-app.html"))   # plant: the shared app rebuilt without Ryan's copy
+    with open(os.path.join(tmp, "launch", "app.html"), "a", encoding="utf-8") as _f:   # plant: the live app patched in place
+        _f.write("<!-- patched -->")
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "fail", "headline": "Last pulled 30 hours ago"}}}, open(_hp, "w"))   # stale pull
     _board("X-00000|Planted builder", None)
     # plant

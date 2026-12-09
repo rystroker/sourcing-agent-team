@@ -152,6 +152,18 @@ def label(v):
     return "" if v in ("Unassigned", "--") else v
 
 
+def keep_stamp(path, new, key="_pulled_at"):
+    """One build, byte-identical (systems plan step 5): rebuilding a pulled file from the same saved results keeps the
+    earlier pull time, so a mid-day refresh changes nothing that did not change. Returns new (key set in place)."""
+    try:
+        prev = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return new
+    if isinstance(prev, dict) and prev.get(key) and dict(prev, **{key: ""}) == dict(new, **{key: ""}):
+        new[key] = prev[key]
+    return new
+
+
 def sql_list(xs):
     return ",".join("'" + str(x).replace("'", "''") + "'" for x in xs)
 

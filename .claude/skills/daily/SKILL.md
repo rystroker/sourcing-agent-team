@@ -98,6 +98,13 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    this"): `python3 -I scripts/pull_my_projects.py --plan --date <today>`, run its two read-only queries (save the
    companies result's raw JSON to `runs/<today>/raw/my-projects/companies.json` and the deals "Dataset TSV" to
    `deals.tsv`), then `--build`. Without it the Call Sheets show "My Projects: not pulled" and the meter turns red.
+   **One build, no live patching (Ryan, 2026-12-09, systems plan step 5).** After the pulls' queries are saved, the only
+   way to rebuild mid-day is `python3 -I scripts/refresh_today.py --date <today>`: every scripted pull's `--build`, then
+   make_launch_sheets → make_callsheets_from_picks → data_health → make_app, then check_run and check_picks. Publish only
+   when it prints "READY TO PUBLISH". Never edit a published or built HTML file (app.html, gtm-app.html, shared.html,
+   allocation.html), never copy a published version back into `runs/`, and never patch CSS, JS or a data blob by string
+   replacement: change the source or the builder script and rebuild. `make_app.py` writes `launch/build.json` (each app's
+   sha256); `check_run.py` "One build" rebuilds both apps in a temp folder and fails when a file differs.
    After the Scoreboard pull, the Scoreboard's 2-week calendar (Ryan, 2026-12-07: "a rolling weekly calendar that shows Mike
    and Ben's accomplishments or efforts"): `python3 -I scripts/pull_calendar.py --plan --date <today>`, run its three
    read-only win queries and save them as `runs/<today>/raw/calendar/wins.json` (shape in the printout), then `--build`. Then re-run `scripts/data_health.py --date <today>` before `make_app.py` (Ryan, 2026-12-06: "a"):
@@ -133,7 +140,7 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    Scoreboard and Flow under one top bar.
    Publish it to the board's URL (https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz), omitting `capabilities` so the
    stored set (db for picks, user, HubSpot search_crm_objects for live call dates) carries forward. The two pages stay
-   the one home for their own logic; never edit app.html by hand.
+   the one home for their own logic; never edit app.html by hand (check_run "One build" fails a hand edit).
    **Ryan's private copy, in lock step (Ryan, 2026-12-04: "this should be refreshed on the same schedule as the A1
    Sourcing Dashboard. both dashboards should always be in lock step").** `make_app.py` also writes
    `runs/<today>/launch/gtm-app.html` (scripts/make_gtm_app.py: the same four tabs plus Radar and GTM Strategist). Before

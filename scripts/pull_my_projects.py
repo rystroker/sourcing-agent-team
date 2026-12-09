@@ -96,6 +96,9 @@ def main():
             for sl in r.get("slots", []):
                 if sl.get("company_id") and sl.get("builder"):
                     rev.setdefault(str(sl["company_id"]), sl["builder"])
+    def _outs():
+        return [open(os.path.join(raw, n), "rb").read() if os.path.exists(os.path.join(raw, n)) else None for n in ("companies.csv", "deals.csv")]
+    _before = _outs()
     with open(os.path.join(raw, "companies.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["company_id", "name", "owner_id", "lifecyclestage", "engaged_date", "last_call", "last_email", "num_deals", "sheet_builder"])
@@ -120,8 +123,14 @@ def main():
             w.writerow([d["deal_id"], d["company_id"], d.get("dealname", "").strip(), st.group(1) if st else d.get("dealstage", ""),
                         "" if d.get("amount") == "Unassigned" else d.get("amount", ""), ow.group(1) if ow else "",
                         day(d.get("hs_v2_date_entered_current_stage")), day(d.get("createdate"))])
-    json.dump({"date": a.date, "pulled_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-               "companies": len(cs), "deals": len(deals)}, open(os.path.join(raw, "pulled.json"), "w"))
+    new = {"date": a.date, "pulled_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "companies": len(cs), "deals": len(deals)}
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import pulls as P   # same saved results, same pull time (systems plan step 5)
+    pj = os.path.join(raw, "pulled.json")
+    if _before == _outs():
+        P.keep_stamp(pj, new, "pulled_at")
+    json.dump(new, open(pj, "w"))
     print(f"My Projects pull: {len(cs)} companies, {len(deals)} deal links; runs/{a.date}/raw/my-projects/")
     return 0
 

@@ -1,0 +1,71 @@
+#!/usr/bin/env python3 -I
+"""The one way to republish mid-day (systems plan step 5, "one build, no live patching"; Ryan, 2026-12-09). The apps are
+built only from the run's dated sources; a published copy is never edited in place. Rebuild with this, then publish.
+
+    python3 -I scripts/refresh_today.py --date <today>            rebuild + checks; exit 1 if anything fails
+    python3 -I scripts/refresh_today.py --date <today> --dry-run  print the steps only
+
+Order (each step reads only what the steps before it wrote, and the newest pull wins):
+  1. Scripted pulls, --build only, for each pull whose results are saved under runs/<today>/raw/<pull>/ (the queries
+     themselves are run by an agent beforehand: see each script's docstring). A build that cannot run (results missing)
+     keeps the file it already has and is reported.
+  2. make_launch_sheets.py --date        the Allocation board
+  3. make_callsheets_from_picks.py --date --out runs/<today>/call-sheets
+  4. data_health.py --date
+  5. make_app.py --date                   both apps, plus launch/build.json (the build record check_run compares)
+  6. check_run.py --date, check_picks.py --date: both must pass before anything is published.
+Rebuilding the same sources twice gives byte-identical apps. Stdlib only; no connector call."""
+import argparse, os, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# (script, raw folder whose plan.json marks a pull planned today)
+PULLS = [("pull_lead_hubspot.py", "lead-hubspot"), ("pull_rough_activity.py", "rough-activity"),
+         ("pull_board_hubspot.py", "board-hubspot"), ("pull_my_projects.py", "my-projects"), ("pull_history.py", "history")]
+
+
+def steps(date):
+    run = os.path.join(ROOT, "runs", date)
+    out = []
+    for script, raw in PULLS:
+        if os.path.exists(os.path.join(run, "raw", raw, "plan.json")) or os.path.exists(os.path.join(run, "raw", raw, "pulled.json")):
+            out.append(("pull", [script, "--build", "--date", date]))
+    out += [("build", ["make_launch_sheets.py", "--date", date]),
+            ("build", ["make_callsheets_from_picks.py", "--date", date, "--out", os.path.join("runs", date, "call-sheets")]),
+            ("build", ["data_health.py", "--date", date]),
+            ("build", ["make_app.py", "--date", date]),
+            ("check", ["check_run.py", "--date", date]),
+            ("check", ["check_picks.py", "--date", date])]
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    failed = []
+    for kind, cmd in steps(a.date):
+        line = "python3 -I scripts/" + " ".join(cmd)
+        if a.dry_run:
+            print(line); continue
+        r = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", cmd[0])] + cmd[1:], cwd=ROOT,
+                           capture_output=True, text=True)
+        tail = (r.stdout.strip().splitlines() or [""])[-1][:160]
+        print(f"{'ok  ' if r.returncode == 0 else 'FAIL'} {line}\n     {tail}")
+        if r.returncode:
+            failed.append((kind, cmd[0]))
+            if kind == "build":   # a later step would read a half-built run: stop here
+                print("\nSTOPPED: a build step failed; nothing to publish.\n" + r.stdout[-1500:] + r.stderr[-1500:])
+                return 1
+    if a.dry_run:
+        return 0
+    if failed:
+        print("\nNOT READY TO PUBLISH: " + ", ".join(f"{k} {c}" for k, c in failed)
+              + " (a pull that failed keeps its earlier file; a failed check means do not publish)")
+        return 1
+    print(f"\nREADY TO PUBLISH: runs/{a.date}/launch/app.html and gtm-app.html (build record: launch/build.json)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

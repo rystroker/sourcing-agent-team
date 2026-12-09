@@ -291,7 +291,7 @@ def kit_css():
     return UI.TOKENS_CSS + UI.COMPONENT_CSS
 
 
-def build(date):
+def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
     links, css, mods, js = [UI.FONTS], [kit_css(), SHELL_CSS], [], []
     for mid, label, rel in MODULES:
@@ -312,21 +312,40 @@ def build(date):
             f'<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
             f'<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div></header>\n' + "\n".join(mods) +
             "\n<script>\n" + UI.KIT_JS + "\n" + HEALTH_JS.replace("__HEALTH__", _health(run)) + "\n" + SHELL_JS.replace("__IDS__", repr(ids).replace("'", '"')) + "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
-    out = os.path.join(run, "launch", "app.html")
+    out = os.path.join(out_dir or os.path.join(run, "launch"), "app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out
+
+
+OUTPUTS = ("app.html", "gtm-app.html")
+MANIFEST = "build.json"
+
+
+def sha(p):
+    import hashlib
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def build_all(date, out_dir=None):
+    """One build (systems plan step 5; Ryan, 2026-12-09): both apps from the run's dated sources only, then
+    launch/build.json with each output's sha256. check_run.py "One build" rebuilds into a temp folder and compares, so a
+    published copy is never edited in place: change a source or a builder and run scripts/refresh_today.py."""
+    import json as _j, make_gtm_app
+    d = out_dir or os.path.join(ROOT, "runs", date, "launch")
+    outs = [build(date, d), make_gtm_app.build(date, d)]
+    _j.dump({"date": date, "built_by": "scripts/make_app.py", "outputs": {os.path.basename(o): sha(o) for o in outs}},
+            open(os.path.join(d, MANIFEST), "w", encoding="utf-8"), indent=1)
+    return outs
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
     a = ap.parse_args()
-    print(build(a.date))
     # Ryan's private copy is built from the same run every time, never one without the other (Ryan, 2026-12-04:
     # "this should be refreshed on the same schedule ... both dashboards should always be in lock step").
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import make_gtm_app
-    print(make_gtm_app.build(a.date))
+    for o in build_all(a.date):
+        print(o)
     return 0
 
 

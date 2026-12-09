@@ -21,3 +21,5 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Funnel log: the Rough log matches rough-state.json | pass | 0 |
+| Pulls: every pulled file matches its schema | pass | 0 |
+| One build: published apps match a fresh build | pass | 0 |

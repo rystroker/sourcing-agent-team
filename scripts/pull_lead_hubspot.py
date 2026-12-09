@@ -162,7 +162,7 @@ def build(date):
         print(f"INVALID ({NAME}.json not written):\n  - " + "\n  - ".join(errs[:20]))
         return 1
     p = os.path.join(ROOT, "runs", date, NAME + ".json")
-    json.dump(out, open(p, "w", encoding="utf-8"), indent=1)
+    json.dump(P.keep_stamp(p, out), open(p, "w", encoding="utf-8"), indent=1)
     print(f"{NAME}.json: {len(out['companies'])} companies, pulled {out['_pulled_at']}"
           + (f"; {len(out['_not_returned'])} ids not returned by HubSpot (merged or deleted): {', '.join(out['_not_returned'])}" if out["_not_returned"] else ""))
     return 0

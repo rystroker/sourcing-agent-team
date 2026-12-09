@@ -503,7 +503,7 @@ for rep, hand in HANDS.items():
         if arm == "mine":
             sc.update({"my": True, "myp": MYROW.get(n, {}), "loop": {"group": "mine", "days_late": 0, "next_label": "", "next_due": ""}})
             _ms = (MYROW.get(n) or {}).get("snap") or {}   # the My Projects pull carries the latest call and email dates
-            sc["snap"] = {k: max((sc.get("snap") or {}).get(k) or "", _ms.get(k) or "") for k in set(sc.get("snap") or {}) | set(_ms)}
+            sc["snap"] = {k: max((sc.get("snap") or {}).get(k) or "", _ms.get(k) or "") for k in sorted(set(sc.get("snap") or {}) | set(_ms))}   # sorted: a set's order changes run to run (one build, byte-identical)
             mine_cards.append(sc)
             continue
         shared_cards.append(sc)
@@ -526,11 +526,24 @@ for rep, hand in HANDS.items():
     print(rep, len(cards), "builders;", sum(c["bucket"] == "Warm" for c in cards), "warm")
 # The shared call sheet: every rep on one page, Mike first (it lives on what was Mike's link), and the page Ben's old
 # link shows. The per-rep files above stay: the briefs step reads its cards from them.
+def _pulled_at():
+    """'HubSpot as of' = when today's board HubSpot pull was made (runs/<date>/launch/board-hubspot.json), not when the page
+    was built: true, and the same on every rebuild of one day's sources (systems plan step 5). No pull today: build time."""
+    p_ = os.path.join(ROOT, "runs", RUN_DATE.isoformat(), "launch", "board-hubspot.json")
+    try:
+        b_ = json.load(open(p_, encoding="utf-8"))
+        if b_.get("_date") == RUN_DATE.isoformat() and b_.get("_pulled_at"):
+            return _dt.datetime.fromisoformat(b_["_pulled_at"].replace("Z", "+00:00"))
+    except (OSError, ValueError):
+        pass
+    return None
+
+
 _out = _sys_cs.argv[_sys_cs.argv.index("--out") + 1] if "--out" in _sys_cs.argv else L
 _order = [k for k in ("mike", "ben") if k in SHARED] + [k for k in SHARED if k not in ("mike", "ben")]
 if _order:
     open(os.path.join(_out, "shared.html"), "w", encoding="utf-8").write(
-        CSS_.build(HEAD, SHEET_BODY, [(k, SHARED[k][0], SHARED[k][1]) for k in _order], extra=EXTRA))
+        CSS_.build(HEAD, SHEET_BODY, [(k, SHARED[k][0], SHARED[k][1]) for k in _order], now=_pulled_at(), extra=EXTRA))
     _pages = {p_["rep"]: p_["url"] for p_ in json.load(open(os.path.join(ROOT, "rules", "rep-pages.json"), encoding="utf-8"))["pages"]}
     if _DN["mike"] in _pages and "ben" in SHARED:
         open(os.path.join(_out, "ben-moved.html"), "w", encoding="utf-8").write(CSS_.moved(HEAD, _DN["ben"], _pages[_DN["mike"]]))

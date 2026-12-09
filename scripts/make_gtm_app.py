@@ -481,7 +481,7 @@ GTM_BTN_CSS = """
 """
 
 
-def build(date):
+def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
     mods_def = [(m, l, open(os.path.join(run, r), encoding="utf-8").read()) for m, l, r in A.MODULES]
     mods_def = [(m, l, s.replace('const db=c&&c.use?await c.use("db"):null;', 'const db=null;') if m == "allocation" else s) for m, l, s in mods_def]
@@ -506,7 +506,7 @@ def build(date):
             "\n<script>\n" + A.UI.KIT_JS + "\n" + A.HEALTH_JS.replace("__HEALTH__", A._health(run)) + "\n" +
             A.SHELL_JS.replace("__IDS__", json.dumps(ids)).replace("try{localStorage.setItem(\"app-module\",id)}catch(_){}", "") +
             "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
-    out = os.path.join(run, "launch", "gtm-app.html")
+    out = os.path.join(out_dir or os.path.join(run, "launch"), "gtm-app.html")
     open(out, "w", encoding="utf-8").write(page)
     return out
 

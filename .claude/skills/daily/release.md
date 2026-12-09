@@ -26,10 +26,11 @@ moving leads to the allocation page, and then the call sheets updating").
 
 ## 3. Load and rebuild Allocation
 - `python3 -I scripts/load_approved.py --date <today> --merge` (merges only the loaded builders into today's files).
-- Rebuild: `make_launch_sheets.py --date <today>`, `make_callsheets_from_picks.py --date <today> --out runs/<today>/call-sheets`,
-  `data_health.py --date <today>`, `make_app.py --date <today>`. Picks are unchanged, so call sheets carry the same builders.
-- Checks: `check_run.py --date <today>` and `check_picks.py --date <today>` must pass. If either fails, do not publish:
-  set the release doc to `status: "blocked"` with `result` naming the failure, commit, stop.
+- Rebuild, the one way (systems plan step 5, "one build, no live patching"): `python3 -I scripts/refresh_today.py --date <today>`.
+  It re-runs the saved pulls' builds, then make_launch_sheets → make_callsheets_from_picks → data_health → make_app, then
+  `check_run.py` and `check_picks.py`. Picks are unchanged, so call sheets carry the same builders. Never edit a built or
+  published HTML file. If it does not print "READY TO PUBLISH", do not publish: set the release doc to
+  `status: "blocked"` with `result` naming the failure, commit, stop.
 
 ## 4. Publish and close
 - Publish `runs/<today>/launch/app.html` to https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz and

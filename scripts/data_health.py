@@ -215,6 +215,11 @@ def build(date):
     hist = hist[-6:] + [{"date": date, "status": {k: v["status"] for k, v in src.items()}}]
     out = {"date": date, "built_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "hubspot_ok_hours": RULES["hubspot"]["ok_hours"],
            "hubspot_warn_hours": RULES["hubspot"]["warn_hours"], "sources": src, "history": hist}
+    # one build, byte-identical (systems plan step 5): a re-run that finds nothing changed keeps the earlier check time,
+    # so the apps rebuilt from the same sources come out the same
+    prev = jl(os.path.join(run, "data-health.json")) or {}
+    if prev.get("built_at") and dict(prev, built_at="") == dict(out, built_at=""):
+        out["built_at"] = prev["built_at"]
     json.dump(out, open(os.path.join(run, "data-health.json"), "w", encoding="utf-8"), indent=1)
     return out
 
