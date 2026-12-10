@@ -670,6 +670,22 @@ def run(a):
                     CEO.setdefault((r.get("company_id") or "").strip(), []).append(
                         {"rep": "", "company_id": r["company_id"], "name": r.get("builder", ""), "kind": "email", "date": d,
                          "disposition": None, "texted": False, "connected": False, "duration_min": None, "act_id": r.get("id", ""), "ceo": True})
+    # Ryan, 2026-12-10 (South Creek: Mike's email sat on the contact, not the company): the Rough activity pull also reads
+    # touches on a company's contacts; a rep's outbound touch there that the Scoreboard pull lacks joins the events.
+    _seen = {(e["kind"], str(e.get("act_id", ""))) for e in (activity or [])}
+    _rep_of = {v[0]: t for t, v in REPS.items()}
+    if os.path.exists(_ra):
+        for r in csv.DictReader(open(_ra, encoding="utf-8")):
+            t_, k_, aid = _rep_of.get((r.get("who") or "").strip()), r.get("kind"), str(r.get("id", ""))
+            d = parse_day(r.get("date"))
+            if not t_ or r.get("direction") != "out" or not d or (k_, aid) in _seen:
+                continue
+            _seen.add((k_, aid))
+            out_ = (r.get("outcome") or "").strip()
+            activity = (activity or []) + [{"rep": t_, "company_id": (r.get("company_id") or "").strip(), "name": r.get("builder", ""),
+                                            "kind": k_, "date": d, "disposition": out_ or (None if k_ == "email" else ""),
+                                            "texted": "Texted" in out_, "connected": out_ in ("Connected", "Verified Contact"),
+                                            "duration_min": None, "act_id": aid}]
     by_co = {}
     for e in activity or []:
         if e["date"] < today:
