@@ -15,9 +15,7 @@
   "gtm": [],
   "health": [],
   "hubspot": [],
-  "hubspot_link": [
-   "mike: CMC Enterprises has no HubSpot company; run scripts/pull_company_match.py and rough.py"
-  ],
+  "hubspot_link": [],
   "leads": [],
   "loop": [],
   "not_theirs": [],

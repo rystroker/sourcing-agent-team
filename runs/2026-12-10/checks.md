@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | FAIL | 1 |
+| HubSpot link: every Rough builder has its company | pass | 0 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -33,10 +33,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company | FAIL | 1 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
-
-## HubSpot link: every Rough builder has its company
-
-- mike: CMC Enterprises has no HubSpot company; run scripts/pull_company_match.py and rough.py
 
 ## Every Allocation builder has a HubSpot company
 

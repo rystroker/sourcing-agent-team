@@ -6,6 +6,13 @@
   "date": "2026-12-01",
   "note": "The rolling refill is on from 2026-12-01. The first Rough is Ryan's own 19 picks (email 'First Focus list for Nov 30th', 2026-11-30: Ben 9, Mike 10), seeded into runs/2026-12-01/rough-state.json; open slots fill each morning from screened builders, up to rules daily_cap.hand_per_rep_per_loop per rep (25 from 2026-12-10). The Rough does not grow by itself and there is no daily cap (rules v2026-12-01.2).",
   "quote": "switch on the rolling refill and start phase 2 plan",
+  "refill_mode": {
+   "by": "Ryan Stroker",
+   "note": "The Allocation Pool is the only door into a Rough. rough.py's refill writes suggestions (rough-state 'suggested'); load_picks.py --suggest puts them in the board's Pick column; Ryan releases; load_picks.py --released-only loads them. check_run 'rough' fails a builder that entered a Rough without a released pick.",
+   "quote": "A: Pool suggests (send the untouched builders back to the Allocation Pool; from now on the refill only pre-fills the Pick column as a suggestion and nothing reaches a Call Sheet until he releases it)",
+   "since": "2026-12-10",
+   "value": "suggest"
+  },
   "refill_paused": {
    "by": "Ryan Stroker",
    "note": "Refill on again from 2026-12-10 mid-day, at 25 per rep (Outreach Alignment meeting, 2026-12-10: the Rough grows from 15 to 25). Was paused since 2026-12-03 so Ryan could set the lists with Ben and Mike.",
@@ -26,23 +33,14 @@
   "ben: Concept 8 Llc linked to HubSpot company 39089794103 (was 29863267955)",
   "mike: the Rough grows from 15 to 25 slots (rules daily_cap.hand_per_rep_per_loop)",
   "ben: the Rough grows from 15 to 25 slots (rules daily_cap.hand_per_rep_per_loop)",
-  "mike: Phil Stone Homes linked to HubSpot company 62356578854 (had none)",
-  "mike: Heaven Dream Homes linked to HubSpot company 62356546982 (had none)",
-  "mike: Exeter Building Company linked to HubSpot company 62356547696 (had none)",
-  "mike: CLEAR CONSTRUCTION GROUP linked to HubSpot company 62356544839 (had none)",
-  "mike: Speight Built linked to HubSpot company 62356545637 (had none)",
-  "mike: Tiara Homes linked to HubSpot company 62356547695 (had none)",
-  "ben: MX4 Real Estate & Investments Group / MX4 Construction linked to HubSpot company 62356546316 (had none)",
-  "ben: SHAIL CONSTRUCTION linked to HubSpot company 62356544840 (had none)",
-  "ben: LAMCO CUSTOM BUILDERS linked to HubSpot company 62356545638 (had none)",
-  "ben: SKYLINE HOME BUILDERS linked to HubSpot company 39089917359 (had none)"
+  "refill suggests, the Pool decides: mike 8; ben 11 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-10)",
  "reps": {
   "ben": {
    "allowed": 25,
    "callbacks": null,
-   "entry_seq": 34,
+   "entry_seq": 22,
    "exited": [
     {
      "arm": "loop",
@@ -485,6 +483,138 @@
      "to": "My Projects",
      "touches": 0,
      "why": "HubSpot lifecycle Engaged or later at entry (checked 2026-12-04)"
+    },
+    {
+     "builder": "Robuck Homes",
+     "by": "Ryan Stroker",
+     "company_id": "28686608824",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 4,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "JSJ Builders",
+     "by": "Ryan Stroker",
+     "company_id": "29214346911",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 14,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+     "by": "Ryan Stroker",
+     "company_id": "62356546316",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 15,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "SHAIL CONSTRUCTION",
+     "by": "Ryan Stroker",
+     "company_id": "62356544840",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 16,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "LAMCO CUSTOM BUILDERS",
+     "by": "Ryan Stroker",
+     "company_id": "62356545638",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 17,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "SKYLINE HOME BUILDERS",
+     "by": "Ryan Stroker",
+     "company_id": "39089917359",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 18,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Evans Coghill Homes",
+     "by": "Ryan Stroker",
+     "company_id": "",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 19,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Family Building Company",
+     "by": "Ryan Stroker",
+     "company_id": "55592634253",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 20,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Four Corners of Charlotte",
+     "by": "Ryan Stroker",
+     "company_id": "17254256248",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 21,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Scott Lee Homes",
+     "by": "Ryan Stroker",
+     "company_id": "56015122979",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 22,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Cross Custom Homes",
+     "by": "Ryan Stroker",
+     "company_id": "31664329076",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 23,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Olympia & Wright Homes",
+     "by": "Ryan Stroker",
+     "company_id": "20564796596",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 24,
+     "touches": 0,
+     "why": "returned_to_pool"
     }
    ],
    "slots": [
@@ -978,166 +1108,10 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "arm": "loop",
-     "builder": "Robuck Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "28686608824",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-10-15",
-     "flag": "loan screen not possible (Wake); lost a deal before (disposition: Lost deal): ask why; known builder: 4 - Engaged",
-     "from_warm_list": false,
-     "key": "NL-14A4808F|Robuck Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "32",
-     "metro": "Raleigh / Wake",
-     "noLoan": false,
-     "owner": "488628763",
-     "p_financed": "0.07",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "Summerdale II",
-     "refill": true,
-     "seq": 23,
-     "site_code": "NL-14A4808F",
+     "opened_by_check": true,
      "slot": 4,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-10-15 (56 days ago), 32 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10"
     },
     {
      "arm": "loop",
@@ -2452,1787 +2426,77 @@
      "type": "plan filed"
     },
     {
-     "arm": "control",
-     "builder": "JSJ Builders",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "29214346911",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-09-30",
-     "flag": "known builder: 4 - Engaged; 6 qualifying plats on the sheet",
-     "from_warm_list": false,
-     "key": "NL-38D55749|JSJ Builders",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "14",
-     "metro": "Raleigh / Johnston",
-     "noLoan": true,
-     "owner": "Ben Conte",
-     "p_financed": "0.13",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )",
-     "refill": true,
-     "seq": 24,
-     "site_code": "NL-38D55749",
+     "opened_by_check": true,
      "slot": 14,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-09-30 (71 days ago), 14 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-10"
     },
     {
-     "arm": "loop",
-     "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "62356546316",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-11-12",
-     "flag": "builder not on Builders tab; new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-D2C734EC|MX4 Real Estate & Investments Group / MX4 Construction",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "20",
-     "metro": "Houston / Harris",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.19",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "Oasis Residences",
-     "refill": false,
-     "seq": 25,
-     "site_code": "NL-D2C734EC",
      "slot": 15,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plat recorded",
-     "why": "plat recorded 2026-11-12 (28 days ago), 20 lots, no construction loan on record"
+     "status": "open"
     },
     {
-     "arm": "control",
-     "builder": "SHAIL CONSTRUCTION",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "62356544840",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-08-20",
-     "flag": "builder not on Builders tab; loan screen not possible (Wake); new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-B847A8C4|SHAIL CONSTRUCTION",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "13",
-     "metro": "Raleigh / Wake",
-     "noLoan": false,
-     "owner": "",
-     "p_financed": "0.09",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "Cottages at Wellington",
-     "refill": false,
-     "seq": 26,
-     "site_code": "NL-B847A8C4",
+     "new_capacity": true,
      "slot": 16,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-08-20 (112 days ago), 13 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "loop",
-     "builder": "LAMCO CUSTOM BUILDERS",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "62356545638",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-06-30",
-     "flag": "builder not on Builders tab; new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-794DFB0E|LAMCO CUSTOM BUILDERS",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "19",
-     "metro": "Raleigh / Harnett",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.11",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "Bella Brook Place",
-     "refill": false,
-     "seq": 27,
-     "site_code": "NL-794DFB0E",
+     "new_capacity": true,
      "slot": 17,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-06-30 (163 days ago), 19 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "control",
-     "builder": "SKYLINE HOME BUILDERS",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "39089917359",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-08-06",
-     "flag": "builder not on Builders tab; HubSpot match unsure",
-     "from_warm_list": false,
-     "key": "NL-E4602F0C|SKYLINE HOME BUILDERS",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "10",
-     "metro": "Houston / Harris",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.32",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "Cullen Living",
-     "refill": false,
-     "seq": 28,
-     "site_code": "NL-E4602F0C",
+     "new_capacity": true,
      "slot": 18,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plat recorded",
-     "why": "plat recorded 2026-08-06 (126 days ago), 10 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "loop",
-     "builder": "Evans Coghill Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-06-12",
-     "flag": "new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-29529308|Evans Coghill Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "13",
-     "metro": "Charlotte / Mecklenburg",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.17",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "The Childers Subdivision",
-     "refill": false,
-     "seq": 29,
-     "site_code": "NL-29529308",
+     "new_capacity": true,
      "slot": 19,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-06-12 (181 days ago), 13 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "control",
-     "builder": "Family Building Company",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "55592634253",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-06-30",
-     "flag": "loan screen unsure",
-     "from_warm_list": false,
-     "key": "NL-963E09EF|Family Building Company",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "10",
-     "metro": "Raleigh / Orange",
-     "noLoan": false,
-     "owner": "Ben Conte",
-     "p_financed": "0.6",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "Subdivision - Regulated SUB26-0062",
-     "refill": false,
-     "seq": 30,
-     "site_code": "NL-963E09EF",
+     "new_capacity": true,
      "slot": 20,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-06-30 (163 days ago), 10 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "loop",
-     "builder": "Four Corners of Charlotte",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "17254256248",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-06-16",
-     "flag": "",
-     "from_warm_list": false,
-     "key": "NL-B71F8C17|Four Corners of Charlotte",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "28",
-     "metro": "Charlotte / Mecklenburg",
-     "noLoan": true,
-     "owner": "Ben Conte",
-     "p_financed": "0.4",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "Hirva Rose",
-     "project_set_by": "refill: in-window project attached (plan approved 2026-06-16 (177 days ago); AD&C typically closes at approval; plat not on record); the call list's lead project was LONG CREEK",
-     "refill": false,
-     "seq": 31,
-     "site_code": "NL-B71F8C17",
+     "new_capacity": true,
      "slot": 21,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-06-16 (177 days ago), 28 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "control",
-     "builder": "Scott Lee Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "56015122979",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-06-23",
-     "flag": "loan screen unsure; 6 qualifying plats on the sheet",
-     "from_warm_list": false,
-     "key": "NL-755C6957|Scott Lee Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "24",
-     "metro": "Raleigh / Johnston",
-     "noLoan": false,
-     "owner": "",
-     "p_financed": "0.6",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "Big Pine 2",
-     "refill": false,
-     "seq": 32,
-     "site_code": "NL-755C6957",
+     "new_capacity": true,
      "slot": 22,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-06-23 (170 days ago), 24 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "loop",
-     "builder": "Cross Custom Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "31664329076",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-06-23",
-     "flag": "loan screen unsure",
-     "from_warm_list": false,
-     "key": "NL-444F8925|Cross Custom Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "41",
-     "metro": "Houston / Fort Bend",
-     "noLoan": false,
-     "owner": "Ben Conte",
-     "p_financed": "0.6",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "FULSHEAR ROSE ESTATES",
-     "refill": false,
-     "seq": 33,
-     "site_code": "NL-444F8925",
+     "new_capacity": true,
      "slot": 23,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-06-23 (170 days ago), 41 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "control",
-     "builder": "Olympia & Wright Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "20564796596",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-03-24",
-     "flag": "loan screen unsure",
-     "from_warm_list": false,
-     "key": "NL-A5CF123B|Olympia & Wright Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "5",
-     "metro": "Charlotte / Cabarrus",
-     "noLoan": false,
-     "owner": "Ben Conte",
-     "p_financed": "0.21",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "Olympia & Wright at Maiden (440 Maiden Ln SW)",
-     "refill": false,
-     "seq": 34,
-     "site_code": "NL-A5CF123B",
+     "new_capacity": true,
      "slot": 24,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-03-24 (261 days ago), 5 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
      "new_capacity": true,
@@ -4241,12 +2505,124 @@
      "vacated_on": "2026-12-10",
      "why": "rules size 25 (was 15)"
     }
+   ],
+   "suggested": [
+    {
+     "builder": "Robuck Homes",
+     "company_id": "28686608824",
+     "key": "NL-14A4808F|Robuck Homes",
+     "lots": "32",
+     "pick": "Ben",
+     "project": "Summerdale II",
+     "rank": 1,
+     "why": "plan filed 2026-10-15 (56 days ago), 32 lots"
+    },
+    {
+     "builder": "JSJ Builders",
+     "company_id": "29214346911",
+     "key": "NL-38D55749|JSJ Builders",
+     "lots": "14",
+     "pick": "Ben",
+     "project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )",
+     "rank": 2,
+     "why": "plan filed 2026-09-30 (71 days ago), 14 lots, no construction loan on record"
+    },
+    {
+     "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+     "company_id": "",
+     "key": "NL-D2C734EC|MX4 Real Estate & Investments Group / MX4 Construction",
+     "lots": "20",
+     "pick": "Ben",
+     "project": "Oasis Residences",
+     "rank": 3,
+     "why": "plat recorded 2026-11-12 (28 days ago), 20 lots, no construction loan on record"
+    },
+    {
+     "builder": "SHAIL CONSTRUCTION",
+     "company_id": "",
+     "key": "NL-B847A8C4|SHAIL CONSTRUCTION",
+     "lots": "13",
+     "pick": "Ben",
+     "project": "Cottages at Wellington",
+     "rank": 4,
+     "why": "plan filed 2026-08-20 (112 days ago), 13 lots"
+    },
+    {
+     "builder": "LAMCO CUSTOM BUILDERS",
+     "company_id": "",
+     "key": "NL-794DFB0E|LAMCO CUSTOM BUILDERS",
+     "lots": "19",
+     "pick": "Ben",
+     "project": "Bella Brook Place",
+     "rank": 5,
+     "why": "plan filed 2026-06-30 (163 days ago), 19 lots, no construction loan on record"
+    },
+    {
+     "builder": "SKYLINE HOME BUILDERS",
+     "company_id": "",
+     "key": "NL-E4602F0C|SKYLINE HOME BUILDERS",
+     "lots": "10",
+     "pick": "Ben",
+     "project": "Cullen Living",
+     "rank": 6,
+     "why": "plat recorded 2026-08-06 (126 days ago), 10 lots, no construction loan on record"
+    },
+    {
+     "builder": "Evans Coghill Homes",
+     "company_id": "",
+     "key": "NL-29529308|Evans Coghill Homes",
+     "lots": "13",
+     "pick": "Ben",
+     "project": "The Childers Subdivision",
+     "rank": 7,
+     "why": "plan filed 2026-06-12 (181 days ago), 13 lots, no construction loan on record"
+    },
+    {
+     "builder": "Family Building Company",
+     "company_id": "55592634253",
+     "key": "NL-963E09EF|Family Building Company",
+     "lots": "10",
+     "pick": "Ben",
+     "project": "Subdivision - Regulated SUB26-0062",
+     "rank": 8,
+     "why": "plan filed 2026-06-30 (163 days ago), 10 lots"
+    },
+    {
+     "builder": "Four Corners of Charlotte",
+     "company_id": "17254256248",
+     "key": "NL-B71F8C17|Four Corners of Charlotte",
+     "lots": "28",
+     "pick": "Ben",
+     "project": "Hirva Rose",
+     "rank": 9,
+     "why": "plan filed 2026-06-16 (177 days ago), 28 lots, no construction loan on record"
+    },
+    {
+     "builder": "Scott Lee Homes",
+     "company_id": "56015122979",
+     "key": "NL-755C6957|Scott Lee Homes",
+     "lots": "24",
+     "pick": "Ben",
+     "project": "Big Pine 2",
+     "rank": 10,
+     "why": "plan filed 2026-06-23 (170 days ago), 24 lots"
+    },
+    {
+     "builder": "Cross Custom Homes",
+     "company_id": "31664329076",
+     "key": "NL-444F8925|Cross Custom Homes",
+     "lots": "41",
+     "pick": "Ben",
+     "project": "FULSHEAR ROSE ESTATES",
+     "rank": 11,
+     "why": "plan filed 2026-06-23 (170 days ago), 41 lots"
+    }
    ]
   },
   "mike": {
    "allowed": 25,
    "callbacks": null,
-   "entry_seq": 30,
+   "entry_seq": 22,
    "exited": [
     {
      "arm": "loop",
@@ -4442,6 +2818,94 @@
      "removed_on": "2026-12-09",
      "slot": 12,
      "touches": 0
+    },
+    {
+     "builder": "CMC Enterprises",
+     "by": "Ryan Stroker",
+     "company_id": "",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 12,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Phil Stone Homes",
+     "by": "Ryan Stroker",
+     "company_id": "62356578854",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 16,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Heaven Dream Homes",
+     "by": "Ryan Stroker",
+     "company_id": "62356546982",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 17,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Exeter Building Company",
+     "by": "Ryan Stroker",
+     "company_id": "62356547696",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 18,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "CLEAR CONSTRUCTION GROUP",
+     "by": "Ryan Stroker",
+     "company_id": "62356544839",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 19,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Speight Built",
+     "by": "Ryan Stroker",
+     "company_id": "62356545637",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 20,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Tiara Homes",
+     "by": "Ryan Stroker",
+     "company_id": "62356547695",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 21,
+     "touches": 0,
+     "why": "returned_to_pool"
+    },
+    {
+     "builder": "Arthur Rutenberg Homes franchise",
+     "by": "Ryan Stroker",
+     "company_id": "56005535671",
+     "entered": "2026-12-10",
+     "quote": "A: Pool suggests (Ryan, 2026-12-10): the 20 builders the mid-day refill put straight into the Roughs go back to the Allocation Pool",
+     "removed_on": "2026-12-10",
+     "slot": 22,
+     "touches": 0,
+     "why": "returned_to_pool"
     }
    ],
    "slots": [
@@ -6231,166 +4695,9 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "arm": "loop",
-     "builder": "CMC Enterprises",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-11-12",
-     "flag": "builder not on Builders tab; new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-782C7F3E|CMC Enterprises",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "18",
-     "metro": "Houston / Harris",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.19",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "Highland Crossing replat no 1",
-     "refill": true,
-     "seq": 23,
-     "site_code": "NL-782C7F3E",
      "slot": 12,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plat recorded",
-     "why": "plat recorded 2026-11-12 (28 days ago), 18 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-09"
     },
     {
      "arm": "control",
@@ -6882,1138 +5189,53 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "arm": "control",
-     "builder": "Phil Stone Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "62356578854",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-08-13",
-     "flag": "builder not on Builders tab; new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-E71BEE78|Phil Stone Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "14",
-     "metro": "Raleigh / Chatham",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.31",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "GOVERNORS CLUB STONEBROOK",
-     "refill": false,
-     "seq": 24,
-     "site_code": "NL-E71BEE78",
+     "new_capacity": true,
      "slot": 16,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plat recorded",
-     "why": "plat recorded 2026-08-13 (119 days ago), 14 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "loop",
-     "builder": "Heaven Dream Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "62356546982",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-08-06",
-     "flag": "builder not on Builders tab; new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-3B9BC637|Heaven Dream Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "14",
-     "metro": "Houston / Harris",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.32",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "Telge OST Development",
-     "refill": false,
-     "seq": 25,
-     "site_code": "NL-3B9BC637",
+     "new_capacity": true,
      "slot": 17,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plat recorded",
-     "why": "plat recorded 2026-08-06 (126 days ago), 14 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "control",
-     "builder": "Exeter Building Company",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "62356547696",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-09-04",
-     "flag": "loan screen not possible (Wake); new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-9427132A|Exeter Building Company",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "9",
-     "metro": "Raleigh / Wake",
-     "noLoan": false,
-     "owner": "",
-     "p_financed": "0.14",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "ROSEWOOD ESTATES",
-     "refill": false,
-     "seq": 26,
-     "site_code": "NL-9427132A",
+     "new_capacity": true,
      "slot": 18,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-09-04 (97 days ago), 9 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "loop",
-     "builder": "CLEAR CONSTRUCTION GROUP",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "62356544839",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-10-19",
-     "flag": "builder not on Builders tab; loan screen not possible (Wake); new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-684165C2|CLEAR CONSTRUCTION GROUP",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "5",
-     "metro": "Raleigh / Wake",
-     "noLoan": false,
-     "owner": "",
-     "p_financed": "0.12",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "DSLC - 1013 GARDNER STREET",
-     "refill": false,
-     "seq": 27,
-     "site_code": "NL-684165C2",
+     "new_capacity": true,
      "slot": 19,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-10-19 (52 days ago), 5 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "control",
-     "builder": "Speight Built",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "62356545637",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-09-21",
-     "flag": "builder not on Builders tab; loan screen not possible (Wake); new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-1A957E00|Speight Built",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "21",
-     "metro": "Raleigh / Wake",
-     "noLoan": false,
-     "owner": "",
-     "p_financed": "0.13",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "6812 BRIXLEY CIR RALEIGH 27614",
-     "refill": false,
-     "seq": 28,
-     "site_code": "NL-1A957E00",
+     "new_capacity": true,
      "slot": 20,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-09-21 (80 days ago), 21 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "loop",
-     "builder": "Tiara Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "62356547695",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-07-27",
-     "flag": "builder not on Builders tab; new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-FB7D191F|Tiara Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "48",
-     "metro": "Raleigh / Chatham",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.16",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "Hickory Mountain Reserve First Plat 7-27-2026",
-     "refill": false,
-     "seq": 29,
-     "site_code": "NL-FB7D191F",
+     "new_capacity": true,
      "slot": 21,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-07-27 (136 days ago), 48 lots, no construction loan on record"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
-     "arm": "control",
-     "builder": "Arthur Rutenberg Homes franchise",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Attempt 1: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 2: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 3: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 4: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
-      ]
-     ],
-     "company_id": "56005535671",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-10",
-     "filed": "2026-06-08",
-     "flag": "builder not on Builders tab; loan screen unsure",
-     "from_warm_list": false,
-     "key": "NL-BAAB8970|Arthur Rutenberg Homes franchise",
-     "last_touch": null,
-     "loop_start": "2026-12-10",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 7,
-      "next_due": "",
-      "next_label": "Your own cadence",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "12",
-     "metro": "Charlotte / Mecklenburg",
-     "noLoan": false,
-     "owner": "",
-     "p_financed": "0.6",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "control",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "control",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-14",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "control",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-16",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "control",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-21",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "control",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-23",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "control",
-       "step": 7
-      }
-     ],
-     "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-     "refill": false,
-     "seq": 30,
-     "site_code": "NL-BAAB8970",
+     "new_capacity": true,
      "slot": 22,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "plan filed 2026-06-08 (185 days ago), 12 lots"
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
      "new_capacity": true,
@@ -8035,6 +5257,88 @@
      "status": "open",
      "vacated_on": "2026-12-10",
      "why": "rules size 25 (was 15)"
+    }
+   ],
+   "suggested": [
+    {
+     "builder": "CMC Enterprises",
+     "company_id": "",
+     "key": "NL-782C7F3E|CMC Enterprises",
+     "lots": "18",
+     "pick": "Mike",
+     "project": "Highland Crossing replat no 1",
+     "rank": 1,
+     "why": "plat recorded 2026-11-12 (28 days ago), 18 lots, no construction loan on record"
+    },
+    {
+     "builder": "Phil Stone Homes",
+     "company_id": "",
+     "key": "NL-E71BEE78|Phil Stone Homes",
+     "lots": "14",
+     "pick": "Mike",
+     "project": "GOVERNORS CLUB STONEBROOK",
+     "rank": 2,
+     "why": "plat recorded 2026-08-13 (119 days ago), 14 lots, no construction loan on record"
+    },
+    {
+     "builder": "Heaven Dream Homes",
+     "company_id": "",
+     "key": "NL-3B9BC637|Heaven Dream Homes",
+     "lots": "14",
+     "pick": "Mike",
+     "project": "Telge OST Development",
+     "rank": 3,
+     "why": "plat recorded 2026-08-06 (126 days ago), 14 lots, no construction loan on record"
+    },
+    {
+     "builder": "Exeter Building Company",
+     "company_id": "",
+     "key": "NL-9427132A|Exeter Building Company",
+     "lots": "9",
+     "pick": "Mike",
+     "project": "ROSEWOOD ESTATES",
+     "rank": 4,
+     "why": "plan filed 2026-09-04 (97 days ago), 9 lots"
+    },
+    {
+     "builder": "CLEAR CONSTRUCTION GROUP",
+     "company_id": "",
+     "key": "NL-684165C2|CLEAR CONSTRUCTION GROUP",
+     "lots": "5",
+     "pick": "Mike",
+     "project": "DSLC - 1013 GARDNER STREET",
+     "rank": 5,
+     "why": "plan filed 2026-10-19 (52 days ago), 5 lots"
+    },
+    {
+     "builder": "Speight Built",
+     "company_id": "",
+     "key": "NL-1A957E00|Speight Built",
+     "lots": "21",
+     "pick": "Mike",
+     "project": "6812 BRIXLEY CIR RALEIGH 27614",
+     "rank": 6,
+     "why": "plan filed 2026-09-21 (80 days ago), 21 lots"
+    },
+    {
+     "builder": "Tiara Homes",
+     "company_id": "",
+     "key": "NL-FB7D191F|Tiara Homes",
+     "lots": "48",
+     "pick": "Mike",
+     "project": "Hickory Mountain Reserve First Plat 7-27-2026",
+     "rank": 7,
+     "why": "plan filed 2026-07-27 (136 days ago), 48 lots, no construction loan on record"
+    },
+    {
+     "builder": "Arthur Rutenberg Homes franchise",
+     "company_id": "56005535671",
+     "key": "NL-BAAB8970|Arthur Rutenberg Homes franchise",
+     "lots": "12",
+     "pick": "Mike",
+     "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+     "rank": 8,
+     "why": "plan filed 2026-06-08 (185 days ago), 12 lots"
     }
    ]
   }
@@ -8123,33 +5427,11 @@
  },
  "today": {
   "ben": {
-   "filled": [
-    "Robuck Homes",
-    "JSJ Builders",
-    "MX4 Real Estate & Investments Group / MX4 Construction",
-    "SHAIL CONSTRUCTION",
-    "LAMCO CUSTOM BUILDERS",
-    "SKYLINE HOME BUILDERS",
-    "Evans Coghill Homes",
-    "Family Building Company",
-    "Four Corners of Charlotte",
-    "Scott Lee Homes",
-    "Cross Custom Homes",
-    "Olympia & Wright Homes"
-   ],
+   "filled": [],
    "left": []
   },
   "mike": {
-   "filled": [
-    "CMC Enterprises",
-    "Phil Stone Homes",
-    "Heaven Dream Homes",
-    "Exeter Building Company",
-    "CLEAR CONSTRUCTION GROUP",
-    "Speight Built",
-    "Tiara Homes",
-    "Arthur Rutenberg Homes franchise"
-   ],
+   "filled": [],
    "left": []
   }
  }
