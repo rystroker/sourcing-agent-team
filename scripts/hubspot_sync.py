@@ -107,6 +107,20 @@ def _n(v):
     return v if "@" in v else (d[-10:] if len(d) >= 10 else "")
 
 
+def held_dupes():
+    """{builder: 'company ids (why)'} for pairs scripts/dedupe.py holds and nobody has settled (data/registry)."""
+    ev = os.path.join(ROOT, "data", "registry", "dupe-evidence.csv")
+    vd = os.path.join(ROOT, "data", "registry", "dupe-verdicts.csv")
+    if not os.path.exists(ev):
+        return {}
+    done = {(r["builder"], r["company_id"]) for r in csv.DictReader(open(vd, encoding="utf-8"))} if os.path.exists(vd) else set()
+    out = {}
+    for r in csv.DictReader(open(ev, encoding="utf-8")):
+        if r.get("action") == "held" and (r["builder"], r["company_id"]) not in done:
+            out[r["builder"]] = (out.get(r["builder"], "") + ("; " if r["builder"] in out else "") + f"{r['company_id']} ({r['kind']})")
+    return out
+
+
 def pool_rows(cl):
     """The Allocation list: every Call List builder with a project in its call window (Ryan, 2026-12-10: "I'm trying to
     create a system that adds companies when leads are identified ... create a company without yet allocating to a rep")."""
@@ -182,6 +196,10 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
             todo.append(c)
         rep = (rel[1]["pick"].lower() if rel else "")
         owner = owners.get(rep, "") if rel else ""
+        dup = held_dupes().get(b) if not cid else None
+        if dup:   # scripts/dedupe.py holds a "same builder?" pair: no create until a person settles it
+            ops.append({"op": "create_company", "key": k, "builder": b, "status": "held", "why": "possible duplicate: " + dup})
+            continue
         if not cid:
             why = ""
             if rel and not w["contacts"]:

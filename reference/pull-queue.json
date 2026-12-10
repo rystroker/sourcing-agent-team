@@ -11,6 +11,14 @@
    "format": "records_jsonl"
   },
   {
+   "id": "dedupe",
+   "script": "scripts/dedupe.py",
+   "raw": "raw/dedupe",
+   "after": "after company-match: exact keys link a builder's HubSpot records; shared names are held for Ryan (Ryan, 2026-12-10)",
+   "needs": [],
+   "format": "records_jsonl"
+  },
+  {
    "id": "lead-hubspot",
    "script": "scripts/pull_lead_hubspot.py",
    "raw": "raw/lead-hubspot",
