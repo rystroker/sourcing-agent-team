@@ -768,6 +768,60 @@ def check_loop_single_source(run, root):
     return bad
 
 
+def _page_data(text):
+    """Every JSON value a page assigns to a name (const D=[...], H={...}): the data the page renders."""
+    dec, out = json.JSONDecoder(), []
+    for m in re.finditer(r"\b[A-Za-z_][A-Za-z0-9_]*\s*=\s*(?=[\[{])", text):
+        try:
+            out.append(dec.raw_decode(text, m.end())[0])
+        except ValueError:
+            continue
+    return out
+
+
+def _projects_shown(v, builder="", under_others=False):
+    """-> [(builder, site code, project)] for every project a card, slot or board row shows (lead, My Projects row, check,
+    "Their other projects")."""
+    out = []
+    if isinstance(v, dict):
+        b = v.get("sheet_builder") or v.get("builder") or builder
+        name = v.get("project") if isinstance(v.get("project"), str) else (v.get("name") if under_others else None)
+        if b and name:
+            key = v.get("key") if isinstance(v.get("key"), str) else ""
+            out.append((b, str(v.get("site_code") or "") or key.split("|")[0], name))
+        for k, x in v.items():
+            if isinstance(x, (dict, list)):
+                out += _projects_shown(x, b, k == "others")
+    elif isinstance(v, list):
+        for x in v:
+            out += _projects_shown(x, builder, under_others)
+    return out
+
+
+NT_HOME = {"path": None}   # the not-theirs record (None = data/registry/not-theirs.csv); the self-test points it at a plant
+
+
+def check_not_theirs(run, root):
+    """Ryan, 2026-12-10 ("one identity, fixed once"): a project a rep said is not the builder's appears on no card, slot or
+    board for the run date (data/registry/not-theirs.csv, decided on or before that date)."""
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import registry as _R
+    date = os.path.basename(os.path.normpath(run))
+    pairs = _R.not_theirs(NT_HOME["path"], as_of=date if re.match(r"\d{4}-\d{2}-\d{2}$", date) else None)
+    if not pairs:
+        return []
+    bad, seen = [], set()
+    pages = sorted(glob.glob(os.path.join(run, "launch", "*.html")) + glob.glob(os.path.join(run, "call-sheets", "*.html")))
+    for p in pages:
+        for v in _page_data(open(p, encoding="utf-8").read()):
+            for b, sc, proj in _projects_shown(v):
+                k = (os.path.basename(p), b, proj)
+                if k not in seen and _R.is_not_theirs(b, sc, proj, pairs=pairs):
+                    seen.add(k)
+                    bad.append(f"{os.path.relpath(p, run)}: {b} shows {proj}{' (' + sc + ')' if sc else ''}, which a rep said is not theirs")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -794,7 +848,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
-          ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot)]
+          ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
+          ("not_theirs", "Not theirs: no excluded project on any card or board", check_not_theirs)]
 
 
 def run_checks(run, root, only=None):
@@ -856,6 +911,9 @@ def self_test():
     json.dump({"rows": []}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # base: an empty triage list
     _lh = os.path.join(tmp, "lead-hubspot.json")   # base: a lead pull that matches its schema
     json.dump(json.load(open(os.path.join(ROOT, "schemas", "pulls", "lead-hubspot.json.json")))["example"], open(_lh, "w"))
+    _nt = os.path.join(os.path.dirname(tmp), "not-theirs.csv")   # base: an empty not-theirs record
+    open(_nt, "w").write("builder_id,builder,site_code,project,source,decided_on\n")
+    NT_HOME["path"] = _nt
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
     _x = json.load(open(_lh)); next(iter(_x["companies"].values()))["deals"] = ""; json.dump(_x, open(_lh, "w"))   # plant: a hand-typed value
     json.dump({"leads": [{"id": "planted", "builder": "Planted Builder", "stage": "Pool", "unlock": None, "was": {},   # plant: a Pool lead
@@ -928,9 +986,16 @@ def self_test():
         if _new:
             _f.write("builder,company_id,date,kind,direction,who,what,outcome,id\n")
         _f.write("Planted Touch Builder,222,2026-12-02,call,out,Ben Conte,,No answer,999\n")
+    _nt = os.path.join(os.path.dirname(tmp), "not-theirs.csv")   # plant: a card shows a project a rep said is not theirs
+    with open(_nt, "w", newline="", encoding="utf-8") as _f:   # the base ran with no rows (other plants touch the apps)
+        _f.write("builder_id,builder,site_code,project,source,decided_on\n,Planted NT Builder,X-NT,Planted NT Project,rep: Ben,2000-01-01\n")
+    open(os.path.join(tmp, "launch", "planted-nt.html"), "w").write(
+        'const D=[{"builder": "Planted NT Builder", "project": "Other", "key": "X-OK|Planted NT Builder",'
+        ' "others": [{"name": "Planted NT Project", "lots": 9}]}];')
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     tracked = _tr
     LOOP_HOME["scripts"] = None
+    NT_HOME["path"] = None
     ok = True
     for key, label, _ in CHECKS:
         caught = len(after[key]) > len(base[key])

@@ -87,6 +87,25 @@ _MO = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 def _mon(d):
     return f"{_MO[int(d[5:7]) - 1]} {d[:4]}" if re.match(r"\d{4}-\d{2}-\d{2}", d or "") else "no date"
 _PLAT_ON = None
+# Ryan, 2026-12-10 ("one identity, fixed once"): a project a rep said is not the builder's leaves the card, its lead and
+# "Their other projects", from one record (data/registry/not-theirs.csv, scripts/registry.py --not-theirs).
+NT = _REGM.not_theirs()
+NO_PROJECT = "No qualifying project on record"
+
+
+def next_in_window(builder):
+    """The builder's next qualifying project in its call window (facts.window), not excluded; None when there is none."""
+    global _PLAT_ON
+    if _PLAT_ON is None:
+        _PLAT_ON = WR.F.plat_dates()
+    bk, inw = WR.F.bkey(builder), []
+    for r in CANDS:
+        if WR.F.bkey(r["builder"]) != bk or _REGM.is_not_theirs(builder, r.get("site_code", ""), r["project"], pairs=NT):
+            continue
+        g, k, _v = WR.F.window(r, M.TODAY, _PLAT_ON)
+        if g in WR.F.IN_WINDOW:
+            inw.append(((sorted(WR.F.IN_WINDOW).index(g), k), r))
+    return min(inw, key=lambda x: x[0])[1] if inw else None
 
 
 def others_of(builder, lead, market):
@@ -97,6 +116,8 @@ def others_of(builder, lead, market):
     for r in CANDS:
         if r["builder"] != builder or r["project"] == lead:
             continue
+        if _REGM.is_not_theirs(builder, r.get("site_code", ""), r["project"], pairs=NT):
+            continue   # a rep said this project is not the builder's (data/registry/not-theirs.csv; Ryan, 2026-12-10)
         lots = WR.num(r.get("lots_n")) or WR.num(r.get("lots")) or 0
         d = (r.get("entered_date_iso") or "").strip()
         if "plan filed" not in r["type"] and r["stage"].strip() != "Building homes" and _PLAT_ON:
@@ -120,7 +141,7 @@ def others_of(builder, lead, market):
     seen = {re.sub(r"[^a-z0-9]+", " ", o["name"].lower()).strip() for o in out}
     for x in ATTACHED.get(re.sub(r"[^a-z0-9]+", " ", re.sub(r"\(.*?\)", " ", builder).lower()).strip(), []):
         k = re.sub(r"[^a-z0-9]+", " ", (x.get("project") or "").lower()).strip()
-        if k and k not in seen and x.get("project") != lead:
+        if k and k not in seen and x.get("project") != lead and not _REGM.is_not_theirs(builder, x.get("site_code", ""), x.get("project", ""), pairs=NT):
             seen.add(k)
             out.append({"name": x["project"], "lots": WR.num(x.get("lots")) or 0, "stage": x.get("stage") or "",
                         "date": x.get("date_label") or "", "window": f"New filing on Keenan's lead tabs ({x.get('window') or 'window not set'})",
@@ -388,6 +409,26 @@ _MR_ID, _MR_NAME, _MR_KEY = RK.master(_RUN_DIR)
 SLOTS = {(k, sl["builder"]): sl for k in REPS for sl in ((_st.get("reps", {}).get(k, {}) or {}).get("slots") or [])
          if sl.get("status") in ("filled", "locked") and sl.get("builder")} if _states else {}
 MINE = RK.my_projects(_RUN_DIR, RUN_DATE) or {}
+
+
+def drop_nt_project(d, stage_key="project_stage"):
+    """A My Projects row or an engagement-check row whose project a rep said is not the builder's: show the builder's next
+    qualifying in-window project instead, else NO_PROJECT (Ryan, 2026-12-10). Mutates d; returns it."""
+    if not d or not _REGM.is_not_theirs(d.get("builder", ""), d.get("site_code", ""), d.get("project", ""),
+                                        str(d.get("company_id") or "") or None, pairs=NT):
+        return d
+    alt = next_in_window(d.get("builder", ""))
+    if alt:
+        d.update({"project": alt["project"], "site_code": alt.get("site_code", ""), "lots": str(WR.num(alt.get("lots_n")) or WR.num(alt.get("lots")) or ""),
+                  stage_key: "plan filed" if "plan filed" in alt.get("type", "") else "plat recorded"})
+    else:
+        d.update({"project": NO_PROJECT, "site_code": "", "lots": "", stage_key: ""})
+    return d
+
+
+for _rows in MINE.values():
+    for _m in _rows:
+        drop_nt_project(_m)
 EXTRA = {k: {"rough": RK.summary(_st, k, RUN_DATE) if _states else {"cap": json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["daily_cap"]["hand_per_rep_per_loop"], "engaged": []}, "mine": MINE.get(k, []),
              "mine_pulled": bool(MINE),
              # Ryan, 2026-12-07 (engagement check): slots locked until the rep answers the check (scripts/rough.py)
@@ -395,6 +436,10 @@ EXTRA = {k: {"rough": RK.summary(_st, k, RUN_DATE) if _states else {"cap": json.
                          "lots": sl.get("lots", ""), "stage": sl.get("type", ""), "slot": sl.get("slot"), "locked_on": sl.get("locked_on", "")}
                         for sl in (((_st.get("reps", {}).get(k, {}) or {}).get("slots") or []) if _states else []) if sl.get("status") == "locked"],
              "paused": bool((json.load(open(os.path.join(ROOT, "rules", "rough-approved.json"), encoding="utf-8")).get("refill_paused") or {}).get("value"))} for k in REPS}
+for _ex in EXTRA.values():
+    for _ck in _ex["checks"]:
+        drop_nt_project(_ck, "stage")
+        _ck.pop("site_code", None)
 _sps = importlib.util.spec_from_file_location("css_", os.path.join(ROOT, "scripts", "callsheet_shared.py"))
 CSS_ = importlib.util.module_from_spec(_sps); _sps.loader.exec_module(CSS_)
 SHARED = {}  # rep key -> (name, cards written about the rep by name), for the one shared page
@@ -424,6 +469,8 @@ for rep, hand in HANDS.items():
         _best = _REGM.best_company(n, _cur if _cur.isdigit() else None, owner_id=_team.field("owner_id").get(first.lower(), ""))
         if _best and _best != _cur:
             c["hs"] = f"https://app.hubspot.com/contacts/20687613/company/{_best}"
+        elif not _best and _cur.isdigit() and _REGM.is_wrong_company(n, _cur):
+            c["hs"] = ""   # a person said this record is another company (JR Homes of Alabama, 2026-12-10): no link
         _sl = SLOTS.get((first.lower(), n)) or {}
         _row = CAND_KEY.get(_sl.get("key")) if arm != "mine" and _sl.get("key") in CAND_KEY else CAND_BY.get((n, slot_project or r["project"]))
         if _row:
@@ -432,6 +479,17 @@ for rep, hand in HANDS.items():
             c.update(project_fields(n, _row))
         elif slot_project and slot_project != r["project"] and arm != "mine":
             MISSING.append((rep, f"{n} / {slot_project} (slot project not in the run's candidates; card shows {r['project']})"))
+        _none = False
+        if _REGM.is_not_theirs(n, (c.get("key") or "").split("|")[0], c.get("project", ""), pairs=NT):
+            # the slot's project is not the builder's: the next qualifying in-window project, else none on record
+            _alt = next_in_window(n)
+            c["fund"] = NO_FUND
+            if _alt:
+                c.update(project_fields(n, _alt))
+            else:
+                _none = True
+                c.update({"project": NO_PROJECT, "key": "", "lots": "", "h1": NO_PROJECT, "h2": "", "ask": "", "chart": "",
+                          "hl4": "", "verdict": "", "stage_short": "", "ll": None, "county_info": "", "type": "", "stage": "", "filed": ""})
         c["bucket"] = "Warm" if r.get("kept") == first else "Rough"
         # Ryan 2026-12-01: "remove "Loop" or "Control". instead, just put "New" if the account is not warm." The arm stays
         # in cadence-arms.csv and the sequence enrollment; the rep sees New or Warm (builder engagement inside 9 months).
@@ -460,7 +518,7 @@ for rep, hand in HANDS.items():
             c["lock"] = True
         if arm == "mine" and any(h[1] == n and h[2] == "lock" for h in hand):
             c["lock"] = True   # the same builder's lock card is skipped below; its My Engaged card asks the check
-        c["addr"], c["map"] = place_of(n, c["project"], c.get("market", ""))
+        c["addr"], c["map"] = ("Not on record", "") if _none else place_of(n, c["project"], c.get("market", ""))
         hsid = (c.get("hs") or "").rstrip("/").split("/")[-1]
         if hsid in HSNAME:
             c["hs_name"] = HSNAME[hsid]

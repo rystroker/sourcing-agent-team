@@ -1068,6 +1068,10 @@ def main():
     WR = _iu.module_from_spec(_sp); _sp.loader.exec_module(WR)
     with open((os.path.join(ROOT, "runs", RUN, "candidates.csv") if RUN != "2026-11-30" else os.path.join(ROOT, "runs", "2026-11-30", "refresh", "candidates.csv")), newline="", encoding="utf-8") as fh:
         cand_all = [r for r in _c.DictReader(fh) if r["status"] == "candidate" and r["key"] not in unverified]
+    # Ryan, 2026-12-10 ("one identity, fixed once"): a project a rep said is not the builder's is not on the board, as a
+    # lead or as another project (data/registry/not-theirs.csv); the builder leads with its next project, if it has one.
+    import registry as _REGM
+    cand_all = _REGM.drop_not_theirs(cand_all)
     cand = {r["key"]: r for r in cand_all}
     with open(os.path.join(ROOT, "runs", RUN, "dryruns", "window-ranking", "window-ranking.csv"), newline="", encoding="utf-8") as fh:
         ranking = list(_c.DictReader(fh))
@@ -1116,6 +1120,8 @@ def main():
     NO_FUND = "Loans not checked for this project. Ask how they fund it."
     board = []
     for row in ranking:
+        if row["key"] not in cand:
+            continue   # an excluded (not theirs) or unverified project on an older window ranking
         b, r = row["builder"], cand[row["key"]]
         lots = str(WR.num(r.get("lots_n")) or WR.num(r.get("lots")) or "")
         x = {"builder": b, "project": r["project"], "type": "plan filed" if "plan filed" in r["type"] else "plat recorded",
