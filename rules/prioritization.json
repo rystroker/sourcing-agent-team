@@ -822,7 +822,15 @@
      4
     ]
    },
-   "hard_stop_reasons": []
+   "hard_stop_reasons": [],
+   "one_funnel": {
+    "keenan_confirmed_is_homebuilder": true,
+    "timing_cap_months": 24,
+    "estimated_date_waits": true,
+    "missing_permits_waits": true,
+    "developer_plat_from_first_lot_deed": true,
+    "mode": "shadow"
+   }
   },
   "placement": {
    "unlock_loan_results": [

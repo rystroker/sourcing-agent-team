@@ -1982,6 +1982,35 @@
        "items": {
         "type": "string"
        }
+      },
+      "one_funnel": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "keenan_confirmed_is_homebuilder": {
+         "type": "boolean"
+        },
+        "timing_cap_months": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 60
+        },
+        "estimated_date_waits": {
+         "type": "boolean"
+        },
+        "missing_permits_waits": {
+         "type": "boolean"
+        },
+        "developer_plat_from_first_lot_deed": {
+         "type": "boolean"
+        },
+        "mode": {
+         "enum": [
+          "shadow",
+          "live"
+         ]
+        }
+       }
       }
      }
     },
