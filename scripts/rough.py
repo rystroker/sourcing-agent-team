@@ -678,6 +678,11 @@ def run(a):
                             r_["check"] = {k: ans.get(k, "") for k in ("q1", "q2", "q2b", "project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "by", "at") if ans.get(k) is not None}
                             break
                     n = s["slot"]; s.clear(); s.update({"slot": n, "status": "open", "vacated_on": today.isoformat(), "opened_by_check": True})
+                elif s.get("locked_on") and add_bd(date.fromisoformat(s["locked_on"]), 1) < today:
+                    # Ryan, 2026-12-10, "a": a check that never reached the store must not hide. Over 1 business day
+                    # locked with no saved answer = either the rep hasn't answered or the save failed; Ryan asks which.
+                    flags.append(f"{tag}: {s.get('builder')} slot locked since {s['locked_on']} with no saved Quick check "
+                                 f"(engage_checks has none): ask {tag} whether it was answered; if yes, the save failed")
     # ---- 0b. an engagement that left with no answer and no locked slot takes back an open slot until it is answered
     for tag in REPS:
         rep = reps[tag]
