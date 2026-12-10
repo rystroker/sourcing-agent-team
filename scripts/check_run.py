@@ -692,6 +692,32 @@ def check_hubspot_link(run, root):
     return bad
 
 
+def check_touch_on_other_record(run, root):
+    """Ryan, 2026-12-10 ("Concept 8 was contacted today and the phone call was logged"; Weaver; South Creek): a touch the
+    rep logged must reach the card. A Rough builder showing 0 touches while the day's activity pull holds touches for it
+    since it entered (on another of its HubSpot records, or on one of its contacts) fails, naming the record."""
+    p = os.path.join(run, "rough-state.json")
+    a = os.path.join(run, "rough-activity-hubspot.csv")
+    if not (os.path.exists(p) and os.path.exists(a)):
+        return []
+    st = json.load(open(p, encoding="utf-8"))
+    acts = {}
+    for r in rd(a):
+        if r.get("direction") == "out":
+            acts.setdefault(r.get("builder", ""), []).append(r)
+    bad = []
+    for tag, rep in (st.get("reps") or {}).items():
+        for x in rep.get("slots", []):
+            if x.get("status") != "filled" or int(x.get("touches") or 0) > 0:
+                continue
+            hits = [r for r in acts.get(x.get("builder", ""), []) if r.get("date", "") >= str(x.get("entered", ""))]
+            if hits:
+                ids = sorted({r.get("company_id", "") for r in hits})
+                bad.append(f"{tag}: {x['builder']} shows 0 touches but {len(hits)} are logged since {x.get('entered')} "
+                           f"(HubSpot record {', '.join(ids)}; the slot tracks {x.get('company_id') or 'none'})")
+    return bad
+
+
 LOOP_HOME = {"scripts": None}   # None = scripts/ (the self-test points it at a plant)
 LOOP_COPIES = [(r"\[\s*1\s*,\s*1\s*,\s*3\s*,\s*5\s*,\s*6\s*,\s*8\s*,\s*10\s*\]", "a copy of the Loop's days"),
                (r"def play_schedule\b", "its own Loop schedule"),
@@ -739,7 +765,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("build", "One build: published apps match a fresh build", check_one_build),
           ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
           ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
-          ("loop", "The Loop: one definition, one function", check_loop_single_source)]
+          ("loop", "The Loop: one definition, one function", check_loop_single_source),
+          ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record)]
 
 
 def run_checks(run, root, only=None):
@@ -858,6 +885,15 @@ def self_test():
     _lp = os.path.join(os.path.dirname(tmp), "loop-plant"); os.makedirs(_lp, exist_ok=True)   # plant: a script with its own Loop days
     open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n")
     LOOP_HOME["scripts"] = _lp
+    _st = json.load(open(_ps)); _r0 = _st["reps"][sorted(_st["reps"])[0]]   # plant: a touch logged on another record
+    _r0.setdefault("slots", []).append({"slot": 96, "status": "filled", "builder": "Planted Touch Builder", "entered": "2026-12-01",
+                                        "arm": "loop", "touches": 0, "company_id": "111"})
+    json.dump(_st, open(_ps, "w"))
+    _ap = os.path.join(tmp, "rough-activity-hubspot.csv"); _new = not os.path.exists(_ap)
+    with open(_ap, "a", encoding="utf-8") as _f:
+        if _new:
+            _f.write("builder,company_id,date,kind,direction,who,what,outcome,id\n")
+        _f.write("Planted Touch Builder,222,2026-12-02,call,out,Ben Conte,,No answer,999\n")
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     tracked = _tr
     LOOP_HOME["scripts"] = None

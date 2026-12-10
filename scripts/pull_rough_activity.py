@@ -31,12 +31,20 @@ OUT = "rough-activity-hubspot.csv"
 SINCE = "2026-12-01"   # the Rough's first day (rough.py CHECK_FROM)
 COLS = ["builder", "company_id", "date", "kind", "direction", "who", "what", "outcome", "id"]
 WHERE = "(COMPANY.hs_object_id IN ({ids}) OR COMPANY.name IN ({names})) AND hs_timestamp >= '{since}'"
+CWHERE = "CONTACT.associatedcompanyid IN ({ids}) AND hs_timestamp >= '{since}'"
 SQL = {
     "calls": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id, "
              "COMPANY.name FROM CALL WHERE " + WHERE + " ORDER BY hs_timestamp DESC LIMIT 500",
     "emails": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hubspot_owner_id, COMPANY.hs_object_id, COMPANY.name "
               "FROM EMAIL WHERE " + WHERE + " ORDER BY hs_timestamp DESC LIMIT 500",
+    # Ryan, 2026-12-10 (South Creek: Mike's Dec 8 email sat on the contact, not the company): a touch logged on a contact
+    # counts for the builder whose company is that contact's primary company.
+    "contact_calls": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hubspot_owner_id, hs_call_disposition, "
+                     "CONTACT.associatedcompanyid FROM CALL WHERE " + CWHERE + " ORDER BY hs_timestamp DESC LIMIT 500",
+    "contact_emails": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hubspot_owner_id, CONTACT.associatedcompanyid "
+                      "FROM EMAIL WHERE " + CWHERE + " ORDER BY hs_timestamp DESC LIMIT 500",
 }
+KIND = {"calls": "call", "emails": "email", "contact_calls": "call", "contact_emails": "email"}
 
 
 def rough_builders(date):
@@ -94,21 +102,22 @@ def build(date):
         return 1
     by_id = {i: b for b, v in pl["builders"].items() for i in v}
     by_name = {F.norm(b): b for b in pl["builders"]}
-    rows, seen, cut, dropped = [], set(), [], 0
-    for name in pl["queries"]:
-        kind = {"calls": "call", "emails": "email"}[name]
+    rows, seen, seen_b, cut, dropped = [], set(), set(), [], 0
+    for name in sorted(pl["queries"], key=lambda n: n.startswith("contact_")):   # company path first
+        kind = KIND[name]
         _, recs = P.tsv(os.path.join(d, name + ".tsv"))
         if len(recs) >= P.MAX_ROWS:
             cut.append(name)
         for r in recs:
-            cid, aid = (r.get("company_id") or "").strip(), (r.get("hs_object_id") or "").strip()
+            cid = (r.get("company_id") or r.get("associatedcompanyid") or "").strip()
+            aid = (r.get("hs_object_id") or "").strip()
             b = by_id.get(cid) or by_name.get(F.norm(r.get("company_name")))
             if not b:
                 dropped += 1   # the same activity on another associated company
                 continue
-            if (aid, cid) in seen:
-                continue
-            seen.add((aid, cid))
+            if (aid, cid) in seen or (name.startswith("contact_") and (aid, b) in seen_b):
+                continue       # a contact-path row already pulled through the company path
+            seen.add((aid, cid)); seen_b.add((aid, b))
             if kind == "call":
                 direction = "in" if P.code(r.get("hs_call_direction")) == "INBOUND" else "out"
                 disp = (r.get("hs_call_disposition") or "").strip()
@@ -136,7 +145,40 @@ def build(date):
     return 0
 
 
+def _test():
+    """A touch on a contact counts once for its builder; one already pulled through the company is not counted twice."""
+    import tempfile
+    global ROOT
+    real, ROOT = ROOT, tempfile.mkdtemp()
+    try:
+        date = "2026-12-10"
+        d = os.path.join(ROOT, "runs", date, "raw", NAME); os.makedirs(d)
+        q = {k: "x" for k in SQL}
+        json.dump({"date": date, "since": SINCE, "builders": {"South Creek Construction": ["62247134311"], "Weaver Homes": ["61859839855"]},
+                   "queries": q}, open(os.path.join(d, "plan.json"), "w"))
+        W = lambda n, txt: open(os.path.join(d, n + ".tsv"), "w").write(txt)
+        W("calls", "Activity ID [hs_object_id]\tActivity date [hs_timestamp]\tDirection [hs_call_direction]\tAssigned [hubspot_owner_id]\t"
+                   "Outcome [hs_call_disposition]\tCompany [hs_object_id]\tCompany name [name]\n"
+                   "900\t2026-12-09\tOutbound (OUTBOUND)\tMichael Lipman (81820750)\tb2cf5968-551e-4856-9783-52b3da59a7d0\t61859839855\tWeaver Homes\n")
+        W("emails", "")
+        W("contact_calls", "Activity ID [hs_object_id]\tActivity date [hs_timestamp]\tDirection [hs_call_direction]\tAssigned [hubspot_owner_id]\t"
+                           "Outcome [hs_call_disposition]\tAssociated Company [associatedcompanyid]\n"
+                           "900\t2026-12-09\tOutbound (OUTBOUND)\tMichael Lipman (81820750)\tb2cf5968-551e-4856-9783-52b3da59a7d0\t61859839855\n")
+        W("contact_emails", "Activity ID [hs_object_id]\tActivity date [hs_timestamp]\tAssigned [hubspot_owner_id]\tDirection [hs_email_direction]\t"
+                            "Associated Company [associatedcompanyid]\n123009817973\t2026-12-08\tMichael Lipman (81820750)\tOutgoing (EMAIL)\t62247134311\n")
+        rc = build(date)
+        rows = list(csv.DictReader(open(os.path.join(ROOT, "runs", date, OUT)))) if rc == 0 else []
+        ok = [rc == 0, len(rows) == 2, any(r["builder"] == "South Creek Construction" and r["kind"] == "email" for r in rows),
+              sum(1 for r in rows if r["id"] == "900") == 1]
+    finally:
+        ROOT = real
+    print("rough-activity self-test:", "PASS" if all(ok) else f"FAIL {ok}")
+    return 0 if all(ok) else 1
+
+
 if __name__ == "__main__":
+    if "--test" in sys.argv:
+        sys.exit(_test())
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
     g = ap.add_mutually_exclusive_group(required=True)

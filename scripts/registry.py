@@ -302,6 +302,10 @@ def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=Non
         return chosen[0]
     if owner_id:
         own = [h for h in ids if (info.get(h) or {}).get("owner_id") == str(owner_id)]
+        if len(own) > 1:
+            # Ryan, 2026-12-10 (Concept 8, Weaver: the rep owns two records and logs on the newer one): the rep's record
+            # with the latest logged activity wins; the given id breaks a tie.
+            own.sort(key=lambda h: ((info.get(h) or {}).get("last_activity") or "", h == str(hubspot_id or "")), reverse=True)
         if own:
             return own[0]
     act = sorted((h for h in ids if (info.get(h) or {}).get("last_activity")), key=lambda h: info[h]["last_activity"], reverse=True)
@@ -356,12 +360,18 @@ def self_test():
     assert best_company("Impression Homes", reg=R3, lookup=lk) == "44952823968", "else the one with logged activity"
     assert best_company("South Creek Construction", reg=R3, lookup=lk) == "62247134311", "a record marked wrong is never used"
     assert best_company("Nobody Builders", reg=R3, lookup=lk) == ""
+    lk2 = [{"builder": "Concept 8 Llc", "company_id": "29863267955", "owner_id": "404745642", "last_activity": "2026-06-23", "verdict": "match"},
+           {"builder": "Concept 8 Llc", "company_id": "39089794103", "owner_id": "404745642", "last_activity": "2026-12-10", "verdict": "match"}]
+    build(obs=obs + [("Concept 8 Llc", "29863267955", "rough"), ("Concept 8 Llc", "39089794103", "hubspot:lookup")], path=p)
+    R4 = Registry(p)
+    assert best_company("Concept 8 Llc", "29863267955", owner_id="404745642", reg=R4, lookup=lk2) == "39089794103", \
+        "two records the rep owns: the one with the newest activity wins (Concept 8, 2026-12-10)"
     b = R3.resolve("Weaver Homes")
     assert tie(b, "e-1", "parcel:x", path=p) and not tie(b, "e-1", "parcel:y", path=p), "a tie is added once"
     assert Registry(p).owner_of("e-1") == b and Registry(p).entities(b) == {"e-1"}
     build(obs=obs, path=p)
     assert Registry(p).owner_of("e-1") == b, "a rebuild keeps the ties"
-    print("registry self-test: 12 passed")
+    print("registry self-test: 13 passed")
 
 
 def main():
