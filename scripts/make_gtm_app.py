@@ -513,10 +513,11 @@ def gtm_page(date):
     rel = os.path.relpath(src, ROOT)
     return (f"<style>{GTM_CSS}</style>\n"
             f'<header class="mhead"><div class="mh-l"><h1>GTM Strategist</h1><p>Ryan’s page, shared with Ron for the HubSpot Implementation list. Lists as of {e(as_of)}{"" if as_of == date else " (not refreshed today)"} ({e(rel)}).</p></div></header>\n'
+            + rough_size_section(date) +
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + rough_size_section(date) + funnel_section(date) + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
+            + funnel_section(date) + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """
