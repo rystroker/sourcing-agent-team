@@ -50,9 +50,8 @@ For every builder new to today's Call List (`runs/<today>/call-list.md`, flag `n
 4. The builder's own website and LinkedIn for titles and office numbers.
 5. Ron's tools (Apollo/Clay, a skip-trace vendor) once Ryan fills them into `CLAUDE.md`.
 
-Confidence: **verified** = two independent sources agree, or the person has responded to
-us (HubSpot reply); **likely** = one public record; **unverified** = inferred (e.g. a
-pattern-matched email). Never mark verified on one source.
+Confidence: the labels and what each means live in `rules/prioritization.json`
+`intake.contacts.confidence`; `scripts/contacts_input.py` applies them. Never verified on one source.
 
 ## Judgment calls (Jev)
 

@@ -7,13 +7,15 @@ project_id = builder_id + "|" + the site (Keenan's site code, the lead id or dea
 registry (scripts/registry.py), so every source joins on the same key.
 
 Stages, in funnel order:
-  triage (script suggestion) · triage_decision (Ryan) · attached (worked builder's filing joins its record) ·
+  triage (script suggestion) · qualified (runs/<d>/leads.json: one event per lead each time its stage or gates change;
+  outcome = stage, reason = the 6 gate results, detail = {"pattern": ...}) · triage_decision (Ryan) · attached (worked builder's filing joins its record) ·
   loan_check · placed (Allocation / Radar / Needs contact) · rough (dealt to a rep) · touch (a logged call or email) ·
   left_rough (engaged / disqualified / callback / finished / removed) · check_answered · submitted · capital_review · deal
 
   python3 -I scripts/funnel.py --sync [--date 2026-12-09]   # read every dated source on disk, append new events
   python3 -I scripts/funnel.py --conversion                 # builders per rep at each stage (the agents' own score)
   python3 -I scripts/funnel.py --status BUILDER             # one builder's timeline
+  python3 -I scripts/funnel.py --precision                  # weekly: leads reaching the Pool, by pattern, and how far they got
   python3 -I scripts/funnel.py --test
 Today the existing state files are still written as before; this log is built from them. Views move onto it one at a
 time (plan step 2), each proven identical before its old file is retired.
@@ -26,8 +28,8 @@ import facts as F  # noqa: E402  F.bkey: the one builder key
 
 LOG = os.path.join(ROOT, "data", "events", "funnel.csv")
 COLS = ["ts", "builder_id", "project_id", "stage", "outcome", "reason", "rep", "actor", "rule_version", "source_ref", "event_id", "builder", "project",
-        "detail"]   # detail: JSON, only on rough_record events (scripts/rough_events.py, systems plan step 6)
-ORDER = ["triage", "triage_decision", "attached", "loan_check", "placed", "rough", "touch", "engaged", "check_due", "left_rough", "check_answered",
+        "detail"]   # detail: JSON, only on rough_record and qualified events (scripts/rough_events.py, systems plan step 6)
+ORDER = ["triage", "qualified", "triage_decision", "attached", "loan_check", "placed", "rough", "touch", "engaged", "check_due", "left_rough", "check_answered",
          "submitted", "capital_review", "deal", "rough_record"]
 DEAL_STAGE = {"1158225588": "submitted", "1322133851": "capital_review", "1158225589": "deal"}
 import team as T  # noqa: E402  rules/team.json: the reps in one place
@@ -70,6 +72,7 @@ def collect(date=None):
         d = _day(p)
         for r in json.load(open(p, encoding="utf-8")).get("rows", []):
             out.append(_ev(d, r.get("builder"), r.get("hubspot_id"), r.get("id"), "triage", r.get("suggest"), "; ".join(r.get("checks") or []), src=rel(p)))
+    out += qualified(date)
     for p in _runs("lead-attached.json", date):
         for r in json.load(open(p, encoding="utf-8")).get("rows", []):
             out.append(_ev(_day(p), r.get("builder"), r.get("hubspot_id"), r.get("id"), "attached", r.get("where"), r.get("why"), src=rel(p)))
@@ -152,6 +155,53 @@ def collect(date=None):
                 out.append(_ev((r.get("createdate") or "")[:10], r.get("company_name"), r.get("company_id"), f'deal:{r["deal_id"]}', stg,
                                r.get("dealname"), rep=REP_IDS.get(r.get("hubspot_owner_id"), ""), actor="HubSpot", src=os.path.relpath(p, ROOT)))
     return [e for e in out if e["ts"] and e["builder_id"] not in ("", "n:")]
+
+
+GATE_MARK = {"pass": "+", "fail": "x", "unknown": "?"}
+
+
+def gate_sig(g):
+    """The 6 gate results in one short string, e.g. "homebuilder+ project? theirs? timely+ not_financed+ reachable?"."""
+    return " ".join(f"{k}{GATE_MARK.get((v or {}).get('result'), '?')}" for k, v in (g or {}).items())
+
+
+def qualified(date=None):
+    """One event per lead per change (leads plan): a lead's first appearance, and each day its stage or gates differ."""
+    out, last = [], {}
+    for p in _runs("leads.json", date):
+        d, rel = _day(p), os.path.relpath(p, ROOT)
+        for x in json.load(open(p, encoding="utf-8")).get("leads", []):
+            sig = (x.get("stage"), gate_sig(x.get("gates")))
+            if last.get(x["id"]) == sig:
+                continue
+            last[x["id"]] = sig
+            e = _ev(d, x.get("builder"), None, x["id"], "qualified", sig[0], sig[1], actor="script", src=rel, project=x.get("project"))
+            if x.get("builder_id"):   # already the registry key (lead_triage resolves it)
+                e["builder_id"], e["project_id"] = x["builder_id"], f"{x['builder_id']}|{x['id']}"
+            e["event_id"] = f"qualified:{x['id']}:{d}"
+            e["detail"] = json.dumps({"pattern": x.get("pattern", "")})
+            out.append(e)
+    return out
+
+
+def precision(events=None):
+    """Per ISO week a lead first reached the Pool: leads by pattern, and how many of their builders were dealt, engaged,
+    submitted (the agents' own score: share of builders handed to reps that become Project submissions)."""
+    ev = load() if events is None else events
+    first = {}
+    for e in sorted((e for e in ev if e["stage"] == "qualified" and e["outcome"] == "Pool"), key=lambda e: e["ts"]):
+        first.setdefault(e["project_id"], e)
+    reached = {s: {e["builder_id"] for e in ev if e["stage"] == s} for s in ("rough", "submitted")}
+    reached["engaged"] = {e["builder_id"] for e in ev if e["stage"] == "left_rough" and e["outcome"] == "engaged"}
+    rows = {}
+    for e in first.values():
+        y, w, _ = __import__("datetime").date.fromisoformat(e["ts"]).isocalendar()
+        pat = json.loads(e.get("detail") or "{}").get("pattern", "")
+        r = rows.setdefault((f"{y}-W{w:02d}", pat), {"pooled": 0, "dealt": 0, "engaged": 0, "submitted": 0})
+        r["pooled"] += 1
+        for s, k in (("rough", "dealt"), ("engaged", "engaged"), ("submitted", "submitted")):
+            r[k] += e["builder_id"] in reached[s]
+    return rows
 
 
 def key(e):
@@ -240,13 +290,28 @@ def self_test():
     assert len(sync(path=p, events=[e1, e2, e3])) == 1, "append-only: known events are not written twice"
     c = conversion(load(p))["ben"]
     assert (c["dealt"], c["touched"], c["engaged"]) == (1, 1, 1)
-    print("funnel self-test: 3 passed")
+    q = os.path.join(tempfile.mkdtemp(), "runs")
+    G = lambda r: {"homebuilder": {"result": r}, "reachable": {"result": "unknown"}}
+    for d, st, g in (("2026-12-09", "Checking", "unknown"), ("2026-12-10", "Checking", "unknown"), ("2026-12-11", "Pool", "pass")):
+        os.makedirs(os.path.join(q, d)); json.dump({"leads": [{"id": "L1", "builder": "B1", "stage": st, "gates": G(g), "pattern": "loan CLEAR"}]},
+                                                   open(os.path.join(q, d, "leads.json"), "w"))
+    global ROOT
+    keep, ROOT = ROOT, os.path.dirname(q)
+    try:
+        qe = qualified()
+    finally:
+        ROOT = keep
+    assert [(e["ts"], e["outcome"]) for e in qe] == [("2026-12-09", "Checking"), ("2026-12-11", "Pool")], "one event per change"
+    assert qe[1]["reason"] == "homebuilder+ reachable?"
+    pr = precision(qe)
+    assert list(pr.values()) == [{"pooled": 1, "dealt": 0, "engaged": 0, "submitted": 0}]
+    print("funnel self-test: 6 passed")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sync", action="store_true"); ap.add_argument("--date")
-    ap.add_argument("--conversion", action="store_true"); ap.add_argument("--status"); ap.add_argument("--test", action="store_true")
+    ap.add_argument("--conversion", action="store_true"); ap.add_argument("--status"); ap.add_argument("--precision", action="store_true"); ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     if a.test:
         return self_test()
@@ -258,6 +323,10 @@ def main():
     if a.conversion:
         for rep, r in conversion().items():
             print(rep, r)
+    if a.precision:
+        print("week | pattern | pooled | dealt | engaged | submitted")
+        for (wk, pat), r in sorted(precision().items()):
+            print(f"{wk} | {pat} | {r['pooled']} | {r['dealt']} | {r['engaged']} | {r['submitted']}")
     if a.status:
         bid = F.bkey(a.status)
         for e in load():

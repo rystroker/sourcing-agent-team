@@ -35,6 +35,8 @@ sys.path.insert(0, os.path.join(ROOT, "lib"))
 import jev_decide  # noqa: E402
 
 ROLE_CHOICES = ("principal", "finance", "other", "unsure")
+# the labels and what each means live in rules/prioritization.json intake.contacts.confidence (leads plan chunk 3)
+CONFIDENCE = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["intake"]["contacts"]["confidence"]
 
 
 def person_state(p, builder, entity):
@@ -70,7 +72,22 @@ def label(detail, replied, jev):
     return "verified", f"{n} sources (count rule); Jev shadow: {jev['choice']} p={jev['p_choice']}"
 
 
+def self_test():
+    d1 = {"sources": [{"origin": "a"}]}
+    d2 = {"sources": [{"origin": "a"}, {"origin": "b"}]}
+    cases = [(d1, True, None, "verified"), ({"sources": []}, False, None, "unverified"), ({"inferred": True, "sources": [{}]}, False, None, "unverified"),
+             (d1, False, None, "likely"), (d2, False, {"mode": "live", "act": True, "choice": "not_independent", "p_choice": 0.9}, "likely")]
+    for d, rep, j, want in cases:
+        got = label(d, rep, j)[0]
+        assert got == want, (d, got, want)
+        assert got in CONFIDENCE, f"label {got} has no rules entry"
+    assert set(CONFIDENCE) == {"verified", "likely", "unverified"}
+    print(f"contacts_input self-test: {len(cases) + 1} passed (never verified on one source)")
+
+
 def main():
+    if "--test" in sys.argv:
+        return self_test()
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--people", required=True, help="<site_code>.people.json written by the agent")

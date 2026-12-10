@@ -376,7 +376,12 @@
    "lots_in_play": 0.056
   },
   "recency_zero_days": 730,
-  "timing": {"replaces_recency": true, "opening_ramp_days": 180, "opening_floor": 0.3, "late_zero_days": 365},
+  "timing": {
+   "replaces_recency": true,
+   "opening_ramp_days": 180,
+   "opening_floor": 0.3,
+   "late_zero_days": 365
+  },
   "stage_need": {
    "plan_review": 0.9,
    "plan_sitework": 0.7,
@@ -465,8 +470,8 @@
   ],
   "events": [
    "new filing",
-   "plan → plat recorded",
-   "land → plan filed",
+   "plan \u2192 plat recorded",
+   "land \u2192 plan filed",
    "homes started",
    "sold out / built out / stalled",
    "filing date now on record",
@@ -515,7 +520,18 @@
   "plan_to_approval_days": 143,
   "lead_days": 90,
   "plat_lead_days": 120,
-  "scheduled_decision": {"basis_words": ["agenda", "hearing", "council", "commission", "court", "vote"], "before_days": 90, "after_days": 90},
+  "scheduled_decision": {
+   "basis_words": [
+    "agenda",
+    "hearing",
+    "council",
+    "commission",
+    "court",
+    "vote"
+   ],
+   "before_days": 90,
+   "after_days": 90
+  },
   "stale_days": 365,
   "plat_review_to_record_days": 24
  },
@@ -551,7 +567,28 @@
     "Past",
     "Unmapped"
    ],
-   "not_a_home_project_patterns": ["\\bpool\\b", "amenit", "apartment", "\\bterminal\\b", "\\bsewer\\b", "\\bws&d\\b", "\\bwater (line|main)\\b", "\\bpaving\\b", "\\bditch\\b", "mobile home park", "garden center", "recombination", "conveyance", "\\blot ?# ?\\d+\\b(?!\\s*-)", "\\bduplex\\b", "model park", "collector road", "\\bboulevard phase", "\\bparkway .*phase", "gymkhana"],
+   "not_a_home_project_patterns": [
+    "\\bpool\\b",
+    "amenit",
+    "apartment",
+    "\\bterminal\\b",
+    "\\bsewer\\b",
+    "\\bws&d\\b",
+    "\\bwater (line|main)\\b",
+    "\\bpaving\\b",
+    "\\bditch\\b",
+    "mobile home park",
+    "garden center",
+    "recombination",
+    "conveyance",
+    "\\blot ?# ?\\d+\\b(?!\\s*-)",
+    "\\bduplex\\b",
+    "model park",
+    "collector road",
+    "\\bboulevard phase",
+    "\\bparkway .*phase",
+    "gymkhana"
+   ],
    "not_a_builder_patterns": [
     "nonprofit",
     "habitat for humanity",
@@ -560,70 +597,252 @@
     "master.plan(ned)? developer"
    ]
   },
+  "gates": [
+   {
+    "id": "homebuilder",
+    "question": "Is it a real homebuilder (not a land developer, nonprofit or held name)?",
+    "sources": [
+     "Keenan's Builders tab",
+     "Verify facts: builder role"
+    ],
+    "on_fail": [
+     "NOT_A_BUILDER"
+    ],
+    "on_unknown": [
+     "BUILDER_UNCONFIRMED"
+    ]
+   },
+   {
+    "id": "project",
+    "question": "Is it a real project: 5+ single-family lots, named, on a plan or plat?",
+    "sources": [
+     "Keenan's Projects tab",
+     "the plat or agenda"
+    ],
+    "on_fail": [
+     "UNDER_5_LOTS"
+    ],
+    "on_unknown": [
+     "LOTS_UNKNOWN",
+     "PRODUCT_OR_STAGE"
+    ]
+   },
+   {
+    "id": "theirs",
+    "question": "Is the project truly theirs? Two sources: Keenan's filing and the Elementix parcel owner",
+    "sources": [
+     "Keenan's filing",
+     "Elementix deed or parcel owner"
+    ],
+    "on_fail": [],
+    "on_unknown": []
+   },
+   {
+    "id": "timely",
+    "question": "Is it in or near its call window, and not already building?",
+    "sources": [
+     "Keenan's stage and filing date"
+    ],
+    "on_fail": [
+     "TOO_LATE"
+    ],
+    "on_unknown": [
+     "NO_DATE"
+    ]
+   },
+   {
+    "id": "not_financed",
+    "question": "Is it not already financed (open construction loans under 75% of its lots)?",
+    "sources": [
+     "Elementix loan check"
+    ],
+    "on_fail": [
+     "LOAN_IN_PLACE"
+    ],
+    "on_unknown": [
+     "LOAN_UNCLEAR"
+    ]
+   },
+   {
+    "id": "reachable",
+    "question": "Can a rep reach a decision maker (a working phone or a deliverable email)?",
+    "sources": [
+     "Keenan's tab",
+     "HubSpot",
+     "Elementix contact lookup"
+    ],
+    "on_fail": [],
+    "on_unknown": [
+     "NO_CONTACT"
+    ]
+   }
+  ],
+  "patterns": {
+   "LOAN_IN_PLACE": {
+    "kind": "reconsider",
+    "gate": "not_financed",
+    "when": "loan result LOAN IN PLACE",
+    "text": "open construction loans cover 75%+ of the lots",
+    "owner": ""
+   },
+   "NOT_A_BUILDER": {
+    "kind": "reconsider",
+    "gate": "homebuilder",
+    "when": "builder role developer, or a held name",
+    "text": "land developer or held name, not a homebuilder",
+    "owner": ""
+   },
+   "UNDER_5_LOTS": {
+    "kind": "reconsider",
+    "gate": "project",
+    "when": "lots known and under lot_band.min",
+    "text": "outside the buy box",
+    "owner": ""
+   },
+   "TOO_LATE": {
+    "kind": "reconsider",
+    "gate": "timely",
+    "when": "past the call window (timing_gate.pass_groups)",
+    "text": "past the call window",
+    "owner": ""
+   },
+   "NO_DATE": {
+    "kind": "fix",
+    "gate": "timely",
+    "when": "stage known, no filing date",
+    "text": "Date the filing",
+    "owner": "Keenan"
+   },
+   "BUILDER_UNCONFIRMED": {
+    "kind": "fix",
+    "gate": "homebuilder",
+    "when": "builder role land_entity or unknown",
+    "text": "Name the builder on this filing",
+    "owner": "Keenan"
+   },
+   "LOAN_UNCLEAR": {
+    "kind": "fix",
+    "gate": "not_financed",
+    "when": "loan result UNCLEAR",
+    "text": "Read the loan record: on this project's lots, and what kind",
+    "owner": "Claude"
+   },
+   "LOTS_UNKNOWN": {
+    "kind": "fix",
+    "gate": "project",
+    "when": "no lot count on the sheet or found",
+    "text": "Read the lot count from the plat or agenda",
+    "owner": "Claude"
+   },
+   "PRODUCT_OR_STAGE": {
+    "kind": "fix",
+    "gate": "project",
+    "when": "product townhome, or stage not a plan or plat",
+    "text": "Confirm for-sale homes and a plan or plat stage",
+    "owner": "Keenan"
+   },
+   "NO_CONTACT": {
+    "kind": "flag",
+    "gate": "reachable",
+    "when": "no phone or email on record",
+    "text": "passes; Elementix lookup after the loan check, then Needs contact",
+    "owner": ""
+   },
+   "NO_ADDRESS": {
+    "kind": "flag",
+    "gate": "not_financed",
+    "when": "loan result NO ADDRESS",
+    "text": "passes; loan check skipped until Keenan adds lat/long",
+    "owner": ""
+   },
+   "NO_DATA": {
+    "kind": "flag",
+    "gate": "not_financed",
+    "when": "loan result NO DATA",
+    "text": "passes; Wake County has no mortgage records",
+    "owner": ""
+   },
+   "OWNED": {
+    "kind": "flag",
+    "gate": "",
+    "when": "a HubSpot owner on the company",
+    "text": "owned by an active rep: route to that rep",
+    "owner": ""
+   }
+  },
   "verify": {
-   "reconsider": [
-    {
-     "code": "LOAN_IN_PLACE",
-     "if": "loan_result == LOAN IN PLACE",
-     "why": "open construction loans cover 75%+ of the lots"
-    },
-    {
-     "code": "NOT_A_BUILDER",
-     "if": "builder_role == developer",
-     "why": "land developer, not a homebuilder"
-    },
-    {
-     "code": "UNDER_5_LOTS",
-     "if": "lots known and < min_lots",
-     "why": "outside the buy box"
-    }
-   ],
-   "clear_path": [
-    {
-     "code": "BUILDER_UNCONFIRMED",
-     "if": "builder_role in (land_entity, unknown)",
-     "fix": "Name the builder on this filing",
-     "owner": "Keenan"
-    },
-    {
-     "code": "LOAN_UNCLEAR",
-     "if": "loan_result == UNCLEAR",
-     "fix": "Read the loan record: is it on this project's lots, and what kind",
-     "owner": "Claude"
-    },
-    {
-     "code": "LOTS_UNKNOWN",
-     "if": "no lot count on the sheet or found",
-     "fix": "Read the lot count from the plat or agenda",
-     "owner": "Claude"
-    },
-    {
-     "code": "PRODUCT_OR_STAGE",
-     "if": "product == townhome or stage is not a plan or plat",
-     "fix": "Confirm for-sale homes and a plan or plat stage",
-     "owner": "Keenan"
-    }
-   ],
-   "flags_only": [
-    "NO_ADDRESS (passes, loan check skipped until Keenan adds lat/long)",
-    "NO_DATA (Wake County: no mortgage records)",
-    "owned by an active rep (route to that rep)",
-    "NO_CONTACT (passes; Elementix lookup after the loan check, then Needs contact)"
-   ],
    "pass_threshold_test": 8,
    "version": "2026-12-08.2-draft",
    "min_lots_from": "lot_band.min",
    "promote_approve": true,
-   "auto_decide": {"approve": true, "reconsider_to_hold": true},
-   "timing_gate": {"pass_groups": [1, 2, 4]},
+   "auto_decide": {
+    "approve": true,
+    "reconsider_to_hold": true
+   },
+   "timing_gate": {
+    "pass_groups": [
+     1,
+     2,
+     4
+    ]
+   },
    "hard_stop_reasons": []
   },
   "placement": {
-   "unlock_loan_results": ["CLEAR", "NO ADDRESS", "NO DATA"]
+   "unlock_loan_results": [
+    "CLEAR",
+    "NO ADDRESS",
+    "NO DATA"
+   ],
+   "unlock_order": [
+    "loan",
+    "window",
+    "builder"
+   ]
+  },
+  "contacts": {
+   "source_order": [
+    "HubSpot contacts on the company",
+    "Keenan's tab (phone, email)",
+    "Elementix: free re-read first, then an unlock"
+   ],
+   "officer": "the current SOS officer who signs most (get_entity_associated_people)",
+   "confidence": {
+    "verified": "two independent sources agree, or the person replied to us",
+    "likely": "one public record",
+    "unverified": "inferred (a pattern email), no source, or the entity's town does not match the project"
+   },
+   "never_verified_on_one_source": true
   }
  },
  "geography": {
-  "metro_by_county": {"Mecklenburg": "Charlotte", "Cabarrus": "Charlotte", "Union": "Charlotte", "Gaston": "Charlotte", "Iredell": "Charlotte", "York": "Charlotte", "Lancaster": "Charlotte", "Lincoln": "Charlotte", "Rowan": "Charlotte", "Stanly": "Charlotte", "Harris": "Houston", "Montgomery": "Houston", "Fort Bend": "Houston", "Brazoria": "Houston", "Galveston": "Houston", "Wake": "Raleigh", "Durham": "Raleigh", "Johnston": "Raleigh", "Harnett": "Raleigh", "Chatham": "Raleigh", "Franklin": "Raleigh", "Orange": "Raleigh", "Granville": "Raleigh", "Williamson": "Austin", "Forsyth": "Atlanta"}
+  "metro_by_county": {
+   "Mecklenburg": "Charlotte",
+   "Cabarrus": "Charlotte",
+   "Union": "Charlotte",
+   "Gaston": "Charlotte",
+   "Iredell": "Charlotte",
+   "York": "Charlotte",
+   "Lancaster": "Charlotte",
+   "Lincoln": "Charlotte",
+   "Rowan": "Charlotte",
+   "Stanly": "Charlotte",
+   "Harris": "Houston",
+   "Montgomery": "Houston",
+   "Fort Bend": "Houston",
+   "Brazoria": "Houston",
+   "Galveston": "Houston",
+   "Wake": "Raleigh",
+   "Durham": "Raleigh",
+   "Johnston": "Raleigh",
+   "Harnett": "Raleigh",
+   "Chatham": "Raleigh",
+   "Franklin": "Raleigh",
+   "Orange": "Raleigh",
+   "Granville": "Raleigh",
+   "Williamson": "Austin",
+   "Forsyth": "Atlanta"
+  }
  },
  "filters": {
   "held_names": {

@@ -66,6 +66,6 @@ moving leads to the allocation page, and then the call sheets updating").
 - `ArtifactData` `update` each requested release doc: `status: "done"`, `done_at` (ISO), `result` like
   "6 to Allocation · 3 need a contact · 1 stays (loan in place)" from `runs/<today>/radar-loaded.json`.
   Set each covered per-lead `loan_requests` doc to `status: "done"` with `result` and `done_at` too.
-- `python3 -I scripts/funnel.py --sync --date <today>`.
+- `python3 -I scripts/leads.py --date <today>`, then `python3 -I scripts/funnel.py --sync --date <today>` (adds one `qualified` event per lead whose stage or gates changed).
 - Commit `runs/<today>/`, `data/sheet-<today>/projects.csv` and `data/events/funnel.csv` to main with message
   "Release <time> ET: N to Allocation" and push (the same paths the morning run pushes).

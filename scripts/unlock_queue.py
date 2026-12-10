@@ -60,7 +60,8 @@ def queue(rows, facts, have, allowed, in_hs=lambda r: False):
                     "why": "no contact on record; loan " + loan + {"NO ADDRESS": " (no address: plan stage, waiting on Keenan's APN)",
                                                                    "NO DATA": " (Wake County: no mortgage records; last in line)"}.get(loan, "")})
     # the list's order is the priority (Ryan, 2026-12-09: "we would deprioritize no data"): CLEAR, NO ADDRESS, then NO DATA
-    out.sort(key=lambda x: (allowed.index(x["loan"]), x["_order"], x["builder"]))
+    by = {"loan": lambda x: allowed.index(x["loan"]), "window": lambda x: x["_order"], "builder": lambda x: x["builder"]}
+    out.sort(key=lambda x: tuple(by[k](x) for k in PL.get("unlock_order", ["loan", "window", "builder"])))   # rules intake.placement
     for i, x in enumerate(out, 1):
         x.pop("_order", None)
         x["order"] = i

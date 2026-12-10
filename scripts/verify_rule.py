@@ -14,6 +14,13 @@ import argparse, csv, datetime as dt, glob, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))   # the one home for every rule
 RULES = {**_P["intake"]["verify"], "min_lots": _P["lot_band"]["min"]}
+PATTERNS = _P["intake"]["patterns"]   # every code's kind, gate, wording and owner: one home (leads plan chunk 3)
+
+
+def fix(code):
+    """(fix wording, owner) for a fix code, read from rules intake.patterns."""
+    p = PATTERNS[code]
+    return p["text"], p["owner"]
 import re
 NOT_A_BUILDER = re.compile("|".join(_P["intake"]["triage"]["not_a_builder_patterns"]), re.I)
 HARD_STOP_REASONS = [w.lower() for w in RULES.get("hard_stop_reasons", [])]
@@ -94,15 +101,15 @@ def decide(row, facts, today=None):
     if codes:
         return "Reconsider", codes, [], flags
     if no_date:
-        codes.append("NO_DATE"); fixes.append(("Date the filing", "Keenan"))
+        codes.append("NO_DATE"); fixes.append(fix("NO_DATE"))
     if role in ("land_entity", "unknown"):
-        codes.append("BUILDER_UNCONFIRMED"); fixes.append(("Name the builder on this filing", "Keenan"))
+        codes.append("BUILDER_UNCONFIRMED"); fixes.append(fix("BUILDER_UNCONFIRMED"))
     if loan == "UNCLEAR":
-        codes.append("LOAN_UNCLEAR"); fixes.append(("Read the loan record: on this project's lots, and what kind", "Claude"))
+        codes.append("LOAN_UNCLEAR"); fixes.append(fix("LOAN_UNCLEAR"))
     if lots is None:
-        codes.append("LOTS_UNKNOWN"); fixes.append(("Read the lot count from the plat or agenda", "Claude"))
+        codes.append("LOTS_UNKNOWN"); fixes.append(fix("LOTS_UNKNOWN"))
     if (facts.get("product") or "").lower() == "townhome" or str(facts.get("stage_is_plan_or_plat", "yes")).lower() == "no":
-        codes.append("PRODUCT_OR_STAGE"); fixes.append(("Confirm for-sale homes and a plan or plat stage", "Keenan"))
+        codes.append("PRODUCT_OR_STAGE"); fixes.append(fix("PRODUCT_OR_STAGE"))
     contact = facts.get("has_contact")
     if contact in (None, ""):
         contact = bool(row.get("phone") or row.get("email"))
@@ -118,7 +125,7 @@ def decide(row, facts, today=None):
 
 
 # ------------------------------------------------------------------ the one engine: the 6 gates (PLAN.md section 11)
-GATES = ["homebuilder", "project", "theirs", "timely", "not_financed", "reachable"]
+GATES = [g["id"] for g in _P["intake"]["gates"]]   # the 6 gates, in order (rules intake.gates)
 _PASS_LOANS = ("CLEAR", "NO DATA")               # NO DATA: Wake County has no mortgage records; eligible, flagged
 _UNKNOWN_LOANS = ("NO ADDRESS", "UNCLEAR", "ENTITY MATCH", "LOAN INTEL", "NOT RUN", "NOT CHECKED", "")
 
@@ -221,7 +228,14 @@ def self_test():
     assert g["project"][0] == "unknown" and g["not_financed"][0] == "unknown" and g["theirs"][0] == "unknown"
     assert gates({"lots": "20"}, {"loan_result": "LOAN IN PLACE"})["not_financed"][0] == "fail"
     assert gates({"lots": "20"}, {"loan_result": "NO DATA"})["not_financed"][0] == "pass"
-    print("verify_rule self-test: 19 passed")
+    import re as _re   # rules as data (chunk 3): every code the engine emits has one entry, and each gate names real codes
+    emitted = set(_re.findall(r'codes\.append\("([A-Z_0-9]+)"\)', open(os.path.abspath(__file__), encoding="utf-8").read()))
+    assert emitted <= set(PATTERNS), f"codes with no rules entry: {sorted(emitted - set(PATTERNS))}"
+    for g in _P["intake"]["gates"]:
+        for c in g["on_fail"] + g["on_unknown"]:
+            assert PATTERNS[c]["gate"] == g["id"], f"{c} belongs to {PATTERNS[c]['gate']}, listed under {g['id']}"
+    assert decide({"lots": ""}, {"builder_role": "homebuilder"})[2] == [fix("LOTS_UNKNOWN")]
+    print("verify_rule self-test: 22 passed")
 
 
 def main():
