@@ -20,8 +20,11 @@
   ],
   "leads": [],
   "loop": [],
+  "not_theirs": [],
   "note": [],
-  "pool_hubspot": [],
+  "pool_hubspot": [
+   "JR Homes is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
+  ],
   "pulls": [],
   "ron": [],
   "rough": [],
@@ -29,6 +32,7 @@
   "schema": [],
   "scoreboard": [],
   "touches": [],
-  "triage": []
+  "triage": [],
+  "web": []
  }
 }

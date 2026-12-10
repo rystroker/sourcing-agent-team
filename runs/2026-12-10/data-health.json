@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "built_at": "2026-12-10T21:11:52Z",
+ "built_at": "2026-12-10T21:15:47Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -94,9 +94,9 @@
   },
   "elementix": {
    "status": "ok",
-   "headline": "43 of 47 Priority projects checked",
+   "headline": "43 of 46 Priority projects checked",
    "detail": [
-    "10 are in Wake County, which has no mortgage data on record.",
+    "9 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 4 to Dec 10."
    ],
    "oldest": "2026-12-04",
