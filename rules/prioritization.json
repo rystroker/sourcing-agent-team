@@ -797,7 +797,7 @@
    }
   },
   "address_check": {
-   "fail_holds": false,
+   "fail_holds": true,
    "recheck_days": 90,
    "unusable_address": [
     "^near ",
