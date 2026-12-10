@@ -167,7 +167,8 @@ def restyle(mid, body):
             nice = (_dt.date.fromisoformat(day.group(2)).strftime("%A, ") + UI.date(day.group(2)) if day else "")
             sub = " · ".join(x for x in (nice, (hs.group(1) if hs else "")) if x)
             # Ryan, 2026-12-06: one row (title, date, How it works) beside the Rough slot strips; Clear all moves into the help
-            head = (f'<header class="mhead mh-al"><div class="mh-l"><div class="mh-titlerow"><h1>Allocation Pool</h1></div><div class="mh-subrow"><p class="mh-sub">{sub}</p>'
+            # Ryan, 2026-12-10: no "Allocation Pool" title in the header (the tab names it)
+            head = (f'<header class="mhead mh-al"><div class="mh-l"><div class="mh-subrow"><p class="mh-sub">{sub}</p>'
                     f'</div></div>'
                     f'<div class="mh-r"><div class="bar" id="bar"></div></div></header>')
             body = body[:m.start()] + head + body[m.end():]
@@ -196,6 +197,8 @@ MODULE_CSS = """
 #m-{m} .rs-row{display:grid;grid-template-columns:76px max-content 330px;align-items:center;column-gap:10px;font-size:13px;color:var(--k-text-2);white-space:nowrap}
 #m-{m} .rs-row .k-rep{justify-self:start}#m-{m} .rs-row .rs-span{grid-column:2 / 4;overflow:hidden;text-overflow:ellipsis}
 #m-{m} .rs-dots{display:inline-flex;gap:3px}
+#m-{m} .bar .rs{display:flex;gap:28px;align-items:flex-start}#m-{m} .rs-big{display:flex;flex-direction:column;align-items:center;gap:8px}
+#m-{m} .rs-big .rs-dots{display:grid;grid-template-columns:repeat(5,22px);gap:5px}#m-{m} .rs-big .rs-d{width:22px;height:22px;border-width:2px}
 #m-{m} .rs-d{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--k-border-2);box-sizing:border-box}#m-{m} .rs-d.in{background:#004080;border-color:#004080}#m-{m} .rs-d.add{background:#0073E6;border-color:#0073E6}#m-{m} .rs-d.late{background:#F0B429;border-color:#C98A00}#m-{m} .rs-d.lock{background:repeating-linear-gradient(45deg,#98A2B3 0 2px,#FFFFFF 2px 4px);border-color:#667085}#m-{m} .rs-t b.lt-y{color:#8A5300}
 #m-{m} .meter,#m-{m} .mh-al .mh-r .bar{display:grid;grid-template-columns:auto;align-items:center;gap:14px}
 #m-{m} .rs-chip{justify-self:start}

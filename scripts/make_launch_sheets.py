@@ -853,7 +853,9 @@ const {inR,add,lk}=slots(w);
 const used=Math.min(CAP,inR+add+lk),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
 const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&Kit.lateDue(DU[r.sheet_builder])).length);
 const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":i<inR+add+lk?" lock":""}"></i>`).join("");
-return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough (${late} late), ${add} just allocated, ${lk} waiting on a check, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${late?` · <b class="lt-y">${late}</b> late`:""}${add?` · <b>${add}</b> just allocated`:""}${lk?` · <b>${lk}</b> waiting on a check`:""} · <b>${eng}</b> engaged this week</span></div>`}
+/* Ryan, 2026-12-10: the Call Sheets meter, one per rep (Ben, Mike), no text beside it; the counts stay on hover */
+const tip=`${w}: ${inR} in the Rough${late?` (${late} late)`:""}, ${add} just allocated, ${lk} waiting on a check, ${open} open, ${eng} engaged this week`;
+return `<div class="rs-big" role="img" aria-label="${tip}" title="${tip}">${Kit.rep(w)}<span class="rs-dots">${dots}</span></div>`}
 function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
 const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
 
