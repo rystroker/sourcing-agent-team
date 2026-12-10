@@ -149,10 +149,11 @@ def views_agree(date, run=None):
         want = [i for i, _ in sorted(((x["id"], x["unlock"]) for x in L.values() if x["unlock"]), key=lambda t: t[1])]
         if q != want:
             bad.append(f"unlock-queue.csv ({len(q)}) differs from leads.json ({len(want)})")
+    shadow = set() if VR.AC["fail_holds"] else {"theirs"}   # gate 3 shows but holds nothing until Ryan turns it on
     for x in L.values():
-        if x["stage"] in ("Pool", "Ready") and any(g["result"] == "fail" for g in x["gates"].values()):
-            bad.append(f"{x['id']} {x['builder']}: {x['stage']} with a failed gate (" +
-                       ", ".join(k for k, g in x["gates"].items() if g["result"] == "fail") + ")")
+        failed = [k for k, g in x["gates"].items() if g["result"] == "fail" and k not in shadow]
+        if x["stage"] in ("Pool", "Ready") and failed:
+            bad.append(f"{x['id']} {x['builder']}: {x['stage']} with a failed gate (" + ", ".join(failed) + ")")
     return bad
 
 

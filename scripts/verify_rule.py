@@ -173,7 +173,8 @@ def theirs(row, facts, tie=None):
         return "pass", f"parcel owner {owner} is the builder (registry)", ""
     if "matches" in (row.get("plat_owner") or "").lower():
         return "pass", "Keenan's plat: owner matches the builder", ""
-    if RG.norm(owner) and RG.norm(owner) in (tie.get("builder_names") or set()):
+    on = re.sub(r"\s+(co|company)$", "", RG.norm(owner))   # "JS DEVELOPMENT CO LLC" = "JS Development"
+    if on and (on in (tie.get("builder_names") or set()) or RG.norm(owner) in (tie.get("builder_names") or set())):
         return "pass", f"parcel owner {owner} is the builder (name)", ""
     people = [owner] + (facts.get("owner_people") or "").split("|")
     shared = sorted(({person_key(p) for p in people} & set(tie.get("principals") or ())) - {""})
@@ -221,7 +222,7 @@ def tie_inputs(row, facts, date=None):
     pr = {person_key(n) for n in list(row.get("principals") or []) + list(by_lead.get(row.get("id"), ())) + list(by_b.get(bid, ()))}
     m = re.search(r"\((.*?)\)", b)
     pr.add(person_key(m.group(1)) if m else "")
-    return {"builder_id": bid, "owner_builder": ob, "builder_names": {x for x in (RG.norm(b), RG.paren(b)) if x}, "principals": pr - {""}}
+    return {"builder_id": bid, "owner_builder": ob, "builder_names": {x for x in [RG.norm(b), RG.paren(b)] + [RG.norm(part) for part in b.split("/")] if x}, "principals": pr - {""}}
 
 
 def gates(row, facts, today=None, contact=None, tie=None):
@@ -339,6 +340,9 @@ def self_test():
         assert "NOT_THEIRS" in decide({**lead, "lots": "20"}, {**P(owner_name="OTHER HOMES LLC"), "builder_role": "homebuilder"}, None, T(owner_builder="B9"))[1]
     finally:
         AC["fail_holds"] = keep
+    tj = tie_inputs({"builder": "JS Development / Envision Homes group"}, {})
+    assert "js development" in tj["builder_names"], "each name on a '/' row is the builder's"
+    assert theirs(lead, P(owner_name="JS DEVELOPMENT CO LLC"), {**T(), "builder_names": tj["builder_names"]})[0] == "pass"
     assert not usable_address("near 13825 AMBROSE ST") and not usable_address("Pleasant Hill Church Rd (no house number)")
     assert usable_address("2012 BLODGETT ST, HOUSTON, TX 77004") and not usable_address("")
     g = gates({"lots": "", "loan": "NO ADDRESS"}, {"builder_role": "homebuilder"})
@@ -352,7 +356,7 @@ def self_test():
         for c in g["on_fail"] + g["on_unknown"]:
             assert PATTERNS[c]["gate"] == g["id"], f"{c} belongs to {PATTERNS[c]['gate']}, listed under {g['id']}"
     assert decide({"lots": ""}, {"builder_role": "homebuilder"})[2] == [fix("LOTS_UNKNOWN")]
-    print("verify_rule self-test: 36 passed")
+    print("verify_rule self-test: 38 passed")
 
 
 def main():
