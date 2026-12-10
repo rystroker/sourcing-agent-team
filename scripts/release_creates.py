@@ -11,7 +11,7 @@ A builder is created in HubSpot (company + its contacts, owner = the rep) only w
   2. released: Ryan picked Ben or Mike and released it (runs/<d>/launch/picks.json, released_at set)
   3. a target project at a plan or plat stage (runs/<d>/call-list.csv: type)
   4. a loan check: the Call List row is loan-screened ("not screened" fails)
-  5. if platted: its address passed the address check (runs/<d>/address-checks.csv verdict "pass")
+  5. if platted: its address passed the address check (gate 3 "theirs" passes on one of its leads in runs/<d>/leads.json)
   6. not already in the ledger (data/hubspot-writes.csv) as intent / created / verified
 
 The key is the builder's registry id (scripts/registry.py), written on the HubSpot company's description as "AO key: <key>".
@@ -153,6 +153,20 @@ def gate(row, pick, in_hubspot, addr, led):
     return ("ready", "") if not why else ("blocked", "; ".join(why))
 
 
+def address_checks(date):
+    """{builder key or name: {"verdict": pass / fail / unknown}} from gate 3 on the builder's leads (newest leads.json on or
+    before date); a pass on any of its leads counts (the engine decides: verify_rule.theirs)."""
+    import glob
+    ps = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "leads.json")) if x.split(os.sep)[-2] <= date)
+    out = {}
+    for x in (json.load(open(ps[-1], encoding="utf-8")).get("leads", []) if ps else []):
+        v = ((x.get("gates") or {}).get("theirs") or {}).get("result")
+        for k in filter(None, (x.get("builder_id"), x.get("builder"))):
+            if v and (k not in out or v == "pass"):
+                out[k] = {"verdict": v}
+    return out
+
+
 def plan(date):
     global DATE
     DATE = date
@@ -161,7 +175,7 @@ def plan(date):
         cl[r["builder"]] = r
         clk[key_of(r["builder"])] = r   # one identity: a pick under another name still finds its row
     pk = picks(date)
-    ac = {r["builder"]: r for r in rd(os.path.join(ROOT, "runs", date, "address-checks.csv"))}
+    ac = address_checks(date)
     look = {}
     for r in REG.load_lookup():
         look.setdefault(r["builder"], []).append(r)
@@ -173,7 +187,7 @@ def plan(date):
         k = key_of(b)
         row = cl.get(b) or clk.get(k)
         in_hs = bool((row or {}).get("hubspot_company_id")) or any(x.get("verdict") in ("match", "chosen") for x in look.get(b, []))
-        st, why = gate(row, p, in_hs, ac.get(b), led.get(k))
+        st, why = gate(row, p, in_hs, ac.get(k) or ac.get(b), led.get(k))
         if "already" in why and st == "blocked" and "not released" not in why:
             continue   # in HubSpot or done: nothing to plan
         rep = p["pick"].lower()

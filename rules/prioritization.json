@@ -634,8 +634,13 @@
      "Keenan's filing",
      "Elementix deed or parcel owner"
     ],
-    "on_fail": [],
-    "on_unknown": []
+    "on_fail": [
+     "NOT_THEIRS"
+    ],
+    "on_unknown": [
+     "NO_SITE",
+     "OWNER_UNTIED"
+    ]
    },
    {
     "id": "timely",
@@ -768,7 +773,37 @@
     "when": "a HubSpot owner on the company",
     "text": "owned by an active rep: route to that rep",
     "owner": ""
+   },
+   "NOT_THEIRS": {
+    "kind": "reconsider",
+    "gate": "theirs",
+    "when": "the parcel owner is another builder, or bought after the filing and is not tied to the builder",
+    "text": "the parcel belongs to someone else",
+    "owner": ""
+   },
+   "NO_SITE": {
+    "kind": "fix",
+    "gate": "theirs",
+    "when": "no address, a 'near' address, no house number, or no exact parcel match",
+    "text": "Add the APN or a street address",
+    "owner": "Keenan"
+   },
+   "OWNER_UNTIED": {
+    "kind": "fix",
+    "gate": "theirs",
+    "when": "a parcel owner found, tied neither to the builder nor to anyone else",
+    "text": "Tie the parcel owner to the builder",
+    "owner": "Claude"
    }
+  },
+  "address_check": {
+   "fail_holds": false,
+   "recheck_days": 90,
+   "unusable_address": [
+    "^near ",
+    "^no address",
+    "no house number"
+   ]
   },
   "verify": {
    "pass_threshold_test": 8,

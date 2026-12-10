@@ -220,7 +220,8 @@ def triage_row(l, tab, today, held, rough):
         "builder_basis": l.get("builder_basis", ""), "new_to_list": l.get("new_to_our_list", ""), "target_fit": l.get("target_fit", ""),
         "builder_id": REG.resolve(b, hs) or "", "hubspot_id": hs, "hubspot_url": f"https://app.hubspot.com/contacts/20687613/record/0-2/{hs}" if hs else "",
         "on_call_sheet": l.get("call_sheet", ""), "in_rough": rough.get(norm, ""), "phone": phone, "email": email,
-        "address": l.get("site_address", ""), "plat_owner": l.get("plat_pdf_owner", ""), "source": l.get("source", ""),
+        "address": l.get("site_address", ""), "plat_owner": l.get("plat_pdf_owner", ""),
+        "principals": [n.strip() for n in (l.get("contact_1_name"), l.get("contact_2_name")) if (n or "").strip()], "source": l.get("source", ""),
         "loaded_on": iso(l.get("data_loaded_on")), "checks": checks, "suggest": sug,
     }
 

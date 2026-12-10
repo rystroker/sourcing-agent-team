@@ -68,6 +68,13 @@ self-check. Run every script with `python3 -I`.
    UNCLEAR, ENTITY MATCH, LOAN INTEL, NO ADDRESS and NO DATA load to the Pool in their board groups (Ryan, 2026-12-07,
    "A: 3 groups"); LOAN IN PLACE and not-yet-checked leads stay on the Radar. The Strategist saves
    `runs/<today>/radar-triage.json` and runs the queued loan checks first (daily SKILL, "Radar approvals").
+   **Parcel owner (gate 3, "truly theirs"; rules `intake.address_check`).** `python3 -I scripts/verify_queue.py --date <today>
+   --parcel-todo` records leads with no usable address and lists the rest in `runs/<today>/verify/parcel-todo.csv`. For each
+   row, read only: Elementix `match_address` (address, state) → `get_address_ownership` (perPage 2; the current owner has no
+   end date) → for a COMPANY owner, `get_entity_associated_people`. Copy the values into `runs/<today>/parcel-owners.csv`
+   (columns and format: `schemas/pulls/parcel-owners.csv.json`; no match = `parcel_match` none). Never an unlock, never a
+   judgment: `python3 -I scripts/verify_queue.py --date <today> --merge runs/<today>/parcel-owners.csv`, and the engine
+   (`verify_rule.theirs`) decides; the merge ties each passing owner entity to its builder in the registry.
 2. **Rank.** The order is the urgency-first score in the rules file (recency and stage
    first, then unfinanced, lots in play; the relationship weight is 0, Ryan 2026-11-28), filings always ahead of
    Building-homes rows; see `rules/priority-framework.md`.

@@ -1665,6 +1665,7 @@
     "triage",
     "gates",
     "patterns",
+    "address_check",
     "verify",
     "contacts",
     "placement"
@@ -1888,6 +1889,32 @@
          "Keenan",
          "Claude"
         ]
+       }
+      }
+     }
+    },
+    "address_check": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "fail_holds",
+      "recheck_days",
+      "unusable_address"
+     ],
+     "properties": {
+      "fail_holds": {
+       "type": "boolean"
+      },
+      "recheck_days": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "unusable_address": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "minLength": 1
        }
       }
      }
