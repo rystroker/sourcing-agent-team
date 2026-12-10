@@ -136,7 +136,10 @@ def check_rough(run, root):
     if not st.get("approved"):
         return [f"the Rough did not run: {st.get('reason') or st.get('message')}"]
     bad, held, where = [], held_names(root), {}
-    size = st.get("rules", {}).get("size", 15)
+    # The size comes only from the rules (Ryan, 2026-12-10, systems-engineer change S4: no silent fallback)
+    size = st.get("rules", {}).get("size")
+    if size is None:
+        return ["rough-state.json carries no rules.size: the Rough size must come from rules daily_cap.hand_per_rep_per_loop"]
     seedp = os.path.join(root, "rules", "rough-seed.json")
     seed = json.load(open(seedp, encoding="utf-8")) if os.path.exists(seedp) else None
     for tag, rep in st["reps"].items():
