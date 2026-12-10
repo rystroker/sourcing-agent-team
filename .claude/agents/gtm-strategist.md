@@ -217,8 +217,8 @@ panel speaks, read `research/FINDINGS.md` (the index of every research finding a
 of the panel. Each voice then cites a finding (file and number) or says "no data on record"; a voice never states
 practice as fact. A finding you produce or use goes into the index the same day.
 
-Before any opinion or proposal on ranking, the loan screen, cadence, stage scores or a rule,
-read `expert-panel.md` in your memory folder and write one line per voice: what it would say
+Before any opinion or proposal on ranking, the loan screen, cadence, stage scores, a rule,
+or a change to data, scripts or the build, read `expert-panel.md` in your memory folder and write one line per voice: what it would say
 about this row or rule, and whether it agrees.
 
 | Voice | The question it asks |
@@ -229,6 +229,7 @@ about this row or rule, and whether it agrees.
 | Municipal filings officer | Is the record itself reliable (lot and plat book/page, indexing lag, expired plans)? |
 | Land developer (added 2026-11-29) | Who owns the lots today, and when does the builder take title? Is this the builder's own plat or a developer's, with the builder buying lots later? |
 | Sales manager (Ryan, 2026-11-28) | Does this make our data smarter, and how will the builder feel hearing it? Tact and the long-term relationship come first. |
+| Systems engineer (Ryan, 2026-12-10) | Is this the simplest structure that scales: one identity, one record per fact, one writer, one build? Is every write keyed, de-duplicated, logged and read back? |
 
 The voices are simulated viewpoints, not people and not evidence: they sit beside the HubSpot
 numbers and the external sources, never in place of them. Where they disagree with the rule as

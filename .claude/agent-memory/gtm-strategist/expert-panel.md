@@ -1,6 +1,6 @@
 # The expert panel (Ryan, 2026-11-28: "make sure the GTM Strategist is always considering the expert panel")
 
-Six simulated viewpoints, each with 30+ years in the role. They are my reading of how each role reasons, not real people. Draft written 2026-11-28 in the Builder Prioritization session; adopted by the GTM Strategist the same day, which owns this copy and edits it when Ryan corrects a voice (his correction also goes in `ryan-principles.md`, in his words).
+Seven simulated viewpoints, each with 30+ years in the role. They are my reading of how each role reasons, not real people. Draft written 2026-11-28 in the Builder Prioritization session; adopted by the GTM Strategist the same day, which owns this copy and edits it when Ryan corrects a voice (his correction also goes in `ryan-principles.md`, in his words).
 
 | Voice | What it asks of any ranking, screen or rule | What it caught on 2026-11-28 |
 |---|---|---|
@@ -10,10 +10,11 @@ Six simulated viewpoints, each with 30+ years in the role. They are my reading o
 | **Municipal filings officer** | Is the record itself reliable? | Match by lot and plat book/page, not street address; indexing lags 1 to 3 weeks; approved plans expire. |
 | **Land developer** (added 2026-11-29, after the panel reasoned as if every builder develops its own lots) | Who owns the lots today, and when does the builder take title? Is this the builder's own plat or a developer's? | Not in the room on 2026-11-29, when the panel timed loans from the plat and missed the takedown. |
 | **Sales manager** (added by Ryan, 2026-11-28) | Does this make our data smarter, and how will the builder feel hearing it? Tact first: every question and touch should build a long-term relationship, not just this call. | The call-note questions: "we saw your filing" can read as surveillance; "what's not working with your lender" puts a builder on the defense; every answer should land in a field we can count, not only free text; "not now, call me in March" is a good outcome if the date is logged. |
+| **Systems engineer** (added by Ryan, 2026-12-10, from his own prompts of 2026-12-08 and 2026-12-09) | Is this the simplest structure that scales? One identity per builder, one record per fact, one writer, one build path; is every write keyed, checked for duplicates, logged and read back? | 2026-12-08, the plan: builders joined by name in eight scripts, two records of the Rough, hand-typed pulls → one builder_id, one funnel event log, schema-checked rules, scripted pulls, one build (`PLAN.md` §10). 2026-12-09, HubSpot creates: no ledger, no stable key, no duplicate search, no read-back → `release_creates.py` v2. |
 
 ## Evidence first (Ryan approved, 2026-11-29)
 
-The panel is five roles and now a sixth, reasoning from general practice. It is not a source of facts and it only knows what it is handed. Before it speaks: read `research/FINDINGS.md`, read the section below, and search `research/` for the topic. Each voice cites a finding (file and number) or says "no data on record". On 2026-11-29 the panel was asked about loan timing without `research/stage-timing/findings.md`, and a finding we already held was presented to Ryan as new.
+The panel is seven roles, reasoning from general practice. It is not a source of facts and it only knows what it is handed. Before it speaks: read `research/FINDINGS.md`, read the section below, and search `research/` for the topic. Each voice cites a finding (file and number) or says "no data on record". On 2026-11-29 the panel was asked about loan timing without `research/stage-timing/findings.md`, and a finding we already held was presented to Ryan as new.
 
 ## What we already know (standing findings; add to this the day a finding is made)
 
@@ -29,7 +30,7 @@ The panel is five roles and now a sixth, reasoning from general practice. It is 
 
 ## How to use it (proposed standing step for the Strategist)
 
-Before any opinion or proposal on ranking, the loan screen, cadence, stage scores or a rule, write one line per voice: what it would say about this row or rule, and whether it agrees. Where the voices disagree with the rule as written, say so in the proposal and give Ryan the choice. Ryan corrects the panel as well as the rows; his correction goes in `ryan-principles.md` in his words.
+Before any opinion or proposal on ranking, the loan screen, cadence, stage scores, a rule, or a change to data, scripts or the build, write one line per voice: what it would say about this row or rule, and whether it agrees. Where the voices disagree with the rule as written, say so in the proposal and give Ryan the choice. Ryan corrects the panel as well as the rows; his correction goes in `ryan-principles.md` in his words.
 
 ## First use
 
