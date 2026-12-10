@@ -690,6 +690,22 @@ def run(a):
     for e in activity or []:
         if e["date"] < today:
             by_co.setdefault((e["rep"], e["company_id"]), []).append(e)
+    # Ryan, 2026-12-10 (Outreach Alignment; "nothing waits until tomororw. now." then "A: Yes to both"): a phone call the
+    # rep marked in the app (engage_checks kind "call", scripts/rep_inputs.py) counts now, today's included, flagged
+    # "app" until HubSpot shows it. Connected opens the slot as an engagement; Not interested opens it as disqualified.
+    # A HubSpot call on the same company and day wins (no double count). Emails stay HubSpot's alone.
+    import rep_inputs as RI
+    APP = {}
+    for c in RI.by_kind(a.checks or os.path.join(run_dir, "launch", "engage-checks.json"), "call"):
+        t_, d = c.get("rep"), parse_day(c.get("at"))
+        cid = str(c.get("company_id") or "")
+        if t_ not in REPS or not d or d > today or not cid:
+            continue
+        if any(e["kind"] == "call" and e["date"] == d for e in by_co.get((t_, cid), [])):
+            continue
+        APP.setdefault((t_, cid), []).append({"rep": t_, "company_id": cid, "name": c.get("builder", ""), "kind": "call", "date": d,
+                                              "disposition": c.get("outcome"), "texted": False, "connected": c.get("outcome") == "Connected",
+                                              "duration_min": None, "act_id": "app:" + str(c.get("tap", "")), "app": True})
     refill_log = {t: [] for t in REPS}
     left_today = {t: [] for t in REPS}
     for tag in REPS:
@@ -699,8 +715,9 @@ def run(a):
             if s.get("status") != "filled":
                 continue
             entered = parse_day(s["entered"])
+            app_ = [e for e in APP.get((tag, str(s.get("company_id") or "")), []) if e["date"] >= entered]
             acts = [e for e in by_co.get((tag, s["company_id"]), []) if s["company_id"] and e["date"] >= entered] + \
-                [e for e in CEO.get(str(s.get("company_id") or ""), []) if e["date"] >= entered]
+                [e for e in CEO.get(str(s.get("company_id") or ""), []) if e["date"] >= entered] + app_
             slot_progress(s, acts, today)
             reason, ev_date = None, None
             ev = [x for x in events if x["date"] < today and x["date"] >= entered and
@@ -709,11 +726,14 @@ def run(a):
             eng = [x for x in ev if x["event"] in ("reply", "engaged", "meeting")]
             conn = [e for e in acts if e["connected"]] + [{"date": parse_day(d)} for d in effort_since(s.get("builder"), s.get("company_id"), entered)]
             cb = cb_map.get(s["company_id"]) if s["company_id"] else None
+            ni = [e for e in app_ if e["disposition"] == "Not interested"]
             if dq:
                 reason, ev_date = "disqualified" + (": " + dq[0]["note"] if dq[0]["note"] else ""), dq[0]["date"]
+            elif ni:
+                reason, ev_date = "disqualified: not interested (app call, not yet in HubSpot)", ni[0]["date"]
             elif eng or conn:
                 first = min([x["date"] for x in eng] + [e["date"] for e in conn])
-                reason, ev_date = "engaged: moves to My Projects", first
+                reason, ev_date = "engaged: moves to My Projects" + (" (app call, not yet in HubSpot)" if any(e.get("app") for e in conn) and not eng and not any(not e.get("app") for e in conn) else ""), first
             elif life and s.get("company_id") in life and life[s["company_id"]]["stage"] in ENGAGED_PLUS:
                 # HubSpot says Engaged or later, but the prospect made no effort (Ryan, 2026-12-09): it stays in the Rough
                 flags.append(f"{tag}: {s['builder']}: HubSpot says {life[s['company_id']]['stage']}, but no reply, connected call or "
@@ -753,8 +773,16 @@ def run(a):
         if rules.get("growth_retired", {}).get("value"):
             # Ryan, 2026-12-01: the Rough is 15, full stop. Logging and on-time numbers stay as hygiene; no slots are earned.
             g["grew"] = False; g["new_allowed"] = rep["allowed"]
-            g["verdict"] = "the Rough stays at 15 (growth retired by Ryan, 2026-12-01); logging shown as hygiene"
+            g["verdict"] = f"the Rough stays at {size} (growth retired by Ryan, 2026-12-01); logging shown as hygiene"
         rep["growth_check"] = g
+        # Ryan, 2026-12-10: the rules size is the Rough's size. When the rules raise it (15 -> 25, Outreach Alignment),
+        # the new slots open today and fill in this run; it never shrinks a Rough already larger.
+        if rep["allowed"] < size:
+            for i in range(rep["allowed"], size):
+                rep["slots"].append({"slot": i + 1, "status": "open", "vacated_on": today.isoformat(), "new_capacity": True,
+                                     "why": f"rules size {size} (was {rep['allowed']})"})
+            flags.append(f"{tag}: the Rough grows from {rep['allowed']} to {size} slots (rules daily_cap.hand_per_rep_per_loop)")
+            rep["allowed"] = size
         if g["grew"]:
             for i in range(rep["allowed"], g["new_allowed"]):
                 rep["slots"].append({"slot": i + 1, "status": "open", "vacated_on": today.isoformat(), "new_capacity": True})
@@ -830,6 +858,15 @@ def run(a):
                 slot_progress(s, [], today)
         reps[tag]["slots"].sort(key=lambda s: s["slot"])
 
+    # a builder filled today links to its HubSpot company too (the link pass above runs before the refill)
+    for tag in REPS:
+        _own = _TM.field("owner_id").get(tag, "")
+        for s in reps[tag]["slots"]:
+            if s.get("status") == "filled" and s.get("builder") and not s.get("company_id"):
+                best = _REGM.best_company(s["builder"], None, owner_id=_own)
+                if best:
+                    s["company_id"] = best
+                    flags.append(f"{tag}: {s['builder']} linked to HubSpot company {best} (had none)")
     state = {"date": a.date, "approved": True, "approval": approval,
              "previous_state": (prev_path if not os.path.isabs(prev_path) else os.path.relpath(prev_path, ROOT)) if prev_path else None,
              "rules": {"size": size, "ceiling": ceiling, "ceiling_note": ceiling_note, "loop": LOOP},
