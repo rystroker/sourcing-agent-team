@@ -78,3 +78,31 @@ date,lead_id,builder,project,stage,detail,source
 2026-12-07,pi_raleigh:2574292,JSJ Builders,Earp Farm East Subdivision ( Lots # 1 thru 13 ),on Allocation,approved and loan check CLEAR,runs/2026-12-07/radar-loaded.json
 2026-12-07,pi:2712501,Northway Homes,Blacksmith Simple EC plan,not added,Engaged or later: in Mike's My Engaged Builders,shared app picks
 2026-12-07,pi_raleigh:14880695,Robuck Homes,Summerdale II,not added,Engaged or later: HubSpot lifecycle Engaged (owner departed),shared app picks
+2026-12-09,pi:10025658,SKYLINE HOME BUILDERS LLC,Cullen Living,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi:10025658,SKYLINE HOME BUILDERS LLC,Cullen Living,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-10,pi:10025658,SKYLINE HOME BUILDERS LLC,Cullen Living,on Allocation,approved and loan check CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi:10083168,AISLA LLC,Aisla Villas,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi:10083168,AISLA LLC,Aisla Villas,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi_raleigh:10639132,Phil Stone Homes,GOVERNORS CLUB STONEBROOK,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi_raleigh:10639132,Phil Stone Homes,GOVERNORS CLUB STONEBROOK,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-10,pi_raleigh:10639132,Phil Stone Homes,GOVERNORS CLUB STONEBROOK,on Allocation,approved and loan check CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,Bella Brook Place,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,Bella Brook Place,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-10,pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,Bella Brook Place,on Allocation,approved and loan check CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi_raleigh:1408173,Hayden Marshburn Custom Homes LLC,3636 BAILEY MEADOWS DR,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi_raleigh:1408173,Hayden Marshburn Custom Homes LLC,3636 BAILEY MEADOWS DR,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi_raleigh:1408175,"Speight Built, Llc",6812 BRIXLEY CIR RALEIGH 27614,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi_raleigh:1408175,"Speight Built, Llc",6812 BRIXLEY CIR RALEIGH 27614,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-10,pi_raleigh:1408175,"Speight Built, Llc",6812 BRIXLEY CIR RALEIGH 27614,on Allocation,approved and loan check CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi_raleigh:484236,SHAIL CONSTRUCTION LLC,DSLC - Carolina Pines Multi-Family,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi_raleigh:484236,SHAIL CONSTRUCTION LLC,DSLC - Carolina Pines Multi-Family,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-10,pi_raleigh:484236,SHAIL CONSTRUCTION LLC,DSLC - Carolina Pines Multi-Family,on Allocation,approved and loan check CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,DSLC - 1013 GARDNER STREET,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,DSLC - 1013 GARDNER STREET,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-10,pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,DSLC - 1013 GARDNER STREET,on Allocation,approved and loan check CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi_raleigh:508137,Exeter Building Company,ROSEWOOD ESTATES,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi_raleigh:508137,Exeter Building Company,ROSEWOOD ESTATES,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-10,pi_raleigh:508137,Exeter Building Company,ROSEWOOD ESTATES,on Allocation,approved and loan check CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-09,pi_raleigh:6699335,SHAIL CONSTRUCTION LLC,Cottages at Wellington,approved,approved on the Signal Radar,runs/2026-12-10/radar-triage.json
+2026-12-09,pi_raleigh:6699335,SHAIL CONSTRUCTION LLC,Cottages at Wellington,loan checked,CLEAR,runs/2026-12-10/radar-loaded.json
+2026-12-10,pi_raleigh:6699335,SHAIL CONSTRUCTION LLC,Cottages at Wellington,on Allocation,approved and loan check CLEAR,runs/2026-12-10/radar-loaded.json

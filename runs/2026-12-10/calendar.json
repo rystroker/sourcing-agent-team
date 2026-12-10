@@ -1,0 +1,275 @@
+{
+"date": "2026-12-10",
+"days": [
+"2026-11-26",
+"2026-11-27",
+"2026-11-30",
+"2026-12-01",
+"2026-12-02",
+"2026-12-03",
+"2026-12-04",
+"2026-12-07",
+"2026-12-08",
+"2026-12-09"
+],
+"holidays": {
+"2026-11-26": "Thanksgiving"
+},
+"source": {
+"effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
+"wins": "HubSpot query_crm_data, read-only: COMPANY hs_v2_date_entered_salesqualifiedlead >= 2026-11-26; DEAL pipeline 791216433 hs_v2_date_entered_1158225588 / 1322133851 >= 2026-11-26; owners 81820750, 404745642. Day = HubSpot's portal-formatted date.",
+"wins_pulled_at": "2026-12-10T10:30:00Z"
+},
+"reps": {
+"ben": {
+"2026-11-26": {
+"calls": 0,
+"emails": 0,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-11-27": {
+"calls": 0,
+"emails": 0,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-11-30": {
+"calls": 0,
+"emails": 12,
+"replies": 3,
+"meetings": 1,
+"wins": []
+},
+"2026-12-01": {
+"calls": 0,
+"emails": 6,
+"replies": 0,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "RCM",
+"hubspot_name": "RCM",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "Centennial Homes",
+"hubspot_name": "Centennial Homes",
+"tracked": false
+},
+{
+"kind": "submitted",
+"name": "NovaCasa_BellaBrooke_RDU",
+"hubspot_name": "NovaCasa_BellaBrooke_RDU",
+"tracked": true
+},
+{
+"kind": "capital_review",
+"name": "NovaCasa_BellaBrooke_RDU",
+"hubspot_name": "NovaCasa_BellaBrooke_RDU",
+"tracked": true
+}
+]
+},
+"2026-12-02": {
+"calls": 3,
+"emails": 6,
+"replies": 3,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Mandrake Capital Partners, LLC",
+"hubspot_name": "Mandrake Capital Partners, LLC",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "NEW HOME INC LLC",
+"hubspot_name": "NEW HOME INC LLC",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "JR Homes of Alabama LLC",
+"hubspot_name": "JR Homes of Alabama LLC",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "ARK Homes",
+"hubspot_name": "ARK Homes",
+"tracked": false
+}
+]
+},
+"2026-12-03": {
+"calls": 1,
+"emails": 11,
+"replies": 3,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Precision Custom Homes",
+"hubspot_name": "Precision Custom Homes",
+"tracked": false
+}
+]
+},
+"2026-12-04": {
+"calls": 3,
+"emails": 8,
+"replies": 4,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Axhoj Enterprises",
+"hubspot_name": "Axhoj Enterprises",
+"tracked": false
+}
+]
+},
+"2026-12-07": {
+"calls": 4,
+"emails": 3,
+"replies": 4,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Riverway Homes",
+"hubspot_name": "Riverway Homes",
+"tracked": false
+}
+]
+},
+"2026-12-08": {
+"calls": 0,
+"emails": 1,
+"replies": 1,
+"meetings": 3,
+"wins": [
+{
+"kind": "engaged",
+"name": "MMG Real Estate Advisors",
+"hubspot_name": "MMG Real Estate Advisors",
+"tracked": false
+}
+]
+},
+"2026-12-09": {
+"calls": 0,
+"emails": 1,
+"replies": 0,
+"meetings": 1,
+"wins": [
+{
+"kind": "capital_review",
+"name": "TNGCommunities_CeresChattahoochee_ATL",
+"hubspot_name": "TNGCommunities_CeresChattahoochee_ATL",
+"tracked": true
+}
+]
+}
+},
+"mike": {
+"2026-11-26": {
+"calls": 0,
+"emails": 0,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-11-27": {
+"calls": 0,
+"emails": 2,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-11-30": {
+"calls": 0,
+"emails": 6,
+"replies": 0,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Roots Real Estate",
+"hubspot_name": "Roots Real Estate",
+"tracked": false
+}
+]
+},
+"2026-12-01": {
+"calls": 1,
+"emails": 15,
+"replies": 2,
+"meetings": 0,
+"wins": [
+{
+"kind": "engaged",
+"name": "Option One",
+"hubspot_name": "Option One",
+"tracked": false
+}
+]
+},
+"2026-12-02": {
+"calls": 0,
+"emails": 10,
+"replies": 2,
+"meetings": 2,
+"wins": []
+},
+"2026-12-03": {
+"calls": 0,
+"emails": 7,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-12-04": {
+"calls": 0,
+"emails": 0,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-12-07": {
+"calls": 0,
+"emails": 5,
+"replies": 0,
+"meetings": 1,
+"wins": [
+{
+"kind": "engaged",
+"name": "Zenodro Homes",
+"hubspot_name": "Zenodro Homes",
+"tracked": false
+}
+]
+},
+"2026-12-08": {
+"calls": 0,
+"emails": 18,
+"replies": 0,
+"meetings": 0,
+"wins": []
+},
+"2026-12-09": {
+"calls": 2,
+"emails": 3,
+"replies": 1,
+"meetings": 0,
+"wins": []
+}
+}
+}
+}
