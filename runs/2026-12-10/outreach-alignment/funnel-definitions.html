@@ -1,5 +1,5 @@
 <title>Funnel Definitions</title>
-<meta name="claude:search" content="A one-page visual of two funnel definitions for a builder sourcing team: when a lead is qualified (six gates, each with its proof) and the moment a project or deal may be created. A left-to-right flow from raw signal to project, gate cards, a HubSpot object map and a table of trade-offs to ratify. Rounded white panels with numbered navy circles on a pale blue ground, like a process infographic or one-pager.">
+<meta name="claude:search" content="A one-page visual of two funnel definitions for a builder sourcing team: when a lead is qualified (six gates, each with its proof) and the moment a project or deal may be created. A left-to-right flow from raw signal to project, a filter chart showing how many leads each gate stops, gate cards, a HubSpot object map and a table of trade-offs to ratify. Rounded white panels with numbered navy circles on a pale blue ground, like a process infographic or one-pager.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -80,6 +80,23 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}
 th{text-align:left;font-size:13px;color:var(--soft);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--line)}
 td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
 td.pick{background:var(--amberbg);color:var(--amber);font-weight:800;border-radius:8px}
+.fl{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(0,3fr) 64px;gap:6px 14px;align-items:center}
+.fl .lab b{display:block;font-size:14.5px}
+.fl .lab span{font-size:12.5px;color:var(--soft)}
+.fl .track{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--rule)}
+.fl .k{background:var(--blue)}.fl .f{background:var(--red)}.fl .u{background:repeating-linear-gradient(45deg,var(--amber) 0 5px,color-mix(in srgb,var(--amber) 55%,var(--card)) 5px 10px)}.fl .w{background:var(--soft)}
+.fl .n{font-weight:800;font-size:18px;text-align:right;white-space:nowrap}
+.fl .out2{grid-column:2/4;font-size:12.5px;color:var(--soft);margin:-2px 0 8px}
+.fl .out2 i{font-style:normal;font-weight:700}
+.fl .fin .n{color:var(--blue);font-size:26px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:4px 0 14px;color:var(--soft)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.where div{border-radius:12px;padding:10px 12px;font-size:13.5px;border:1.5px solid var(--rule)}
+.where b{display:block;font-size:14.5px}
+.find{margin-top:14px;background:var(--amberbg);border-radius:12px;padding:12px 14px;font-size:14.5px}
+@media(max-width:720px){.fl{grid-template-columns:minmax(0,1fr) 56px}.fl .lab{grid-column:1/3}.fl .track{grid-column:1}.fl .out2{grid-column:1/3}.where{grid-template-columns:minmax(0,1fr)}}
 .foot{margin-top:22px;color:var(--soft);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.top,.two,.map{grid-template-columns:minmax(0,1fr)}.gates,.rule{grid-template-columns:repeat(2,minmax(0,1fr))}.promise{border-radius:28px}}
 @media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);padding-top:0}.route::before{left:17px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.st{display:grid;grid-template-columns:36px minmax(0,1fr);text-align:left;gap:0 10px;padding:0 0 16px}.st .dot{margin:0 auto;grid-row:span 4}.st.key .dot{margin-top:-4px}.flag{position:static;transform:none;justify-self:start;margin-bottom:4px;grid-column:2}.st h3,.st p,.st .tag{grid-column:2}.st .tag{justify-self:start}.drop{justify-content:flex-start}}
@@ -116,9 +133,42 @@ td.pick{background:var(--amberbg);color:var(--amber);font-weight:800;border-radi
     <div class="drop">Not a fit on the call → <b>Lead: Disqualified</b> with a required reason. No deal.</div>
   </section>
 
+  <section class="panel">
+    <div class="ph"><span class="num">1</span><h2>The filter: how a signal becomes a qualified lead</h2><span class="note">Keenan's leads, run Dec 10, 2026 · gates checked in order</span></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>passes, moves on</span><span><i style="background:var(--red)"></i>fails: Not a fit</span><span><i style="background:repeating-linear-gradient(45deg,var(--amber) 0 4px,transparent 4px 8px)"></i>unknown: an exception, can come back</span><span><i style="background:var(--soft)"></i>already worked</span></div>
+    <div class="fl" id="fl"></div>
+    <div class="where">
+      <div><b>Fail → Not a fit</b>Proven wrong: not a builder, under 5 lots, parcel owned by someone else, too late, financed. Leaves the list.</div>
+      <div><b>Unknown → exception pattern</b>A fact is missing. Worked as a pattern (Checking, Waiting on Keenan, Needs contact). Comes back when the fact lands.</div>
+      <div><b>All 6 pass → qualified</b>The app creates the company + Lead in HubSpot. Lead: New. Then allocation.</div>
+    </div>
+    <p class="find"><b>Finding:</b> missing facts, not bad leads, stop most of the list: 263 of 338 are unknown, 74 fail. Gate 1 alone holds 211 (builder not yet confirmed). The Pool holds 20 today because gate 3 unknown still passes during the address-check pilot; strict rule = 1. That is trade-off 1 below.</p>
+  </section>
+  <script>
+  {
+    const T=419;
+    const rows=[
+      {b:"Raw signals",s:"Plan filed or plat recorded · Keenan's sheet",k:419},
+      {b:"Not already worked",s:"engaged or owned in HubSpot leaves first",k:338,w:81,o:"81 already worked: stay with their rep"},
+      {b:"1 · Real homebuilder",s:"Builders tab + role check",k:60,f:67,u:211,o:"<i>67 fail</i> (land developer, vendor, held name) · <i>211 unknown</i> (builder not confirmed)"},
+      {b:"2 · Real project",s:"5+ lots, named, plan or plat",k:22,f:7,u:31,o:"<i>7 fail</i> (under 5 lots) · <i>31 unknown</i> (lots or product unclear)"},
+      {b:"3 · Truly theirs",s:"parcel owner = builder",k:2,u:20,o:"<i>20 unknown</i> (no site address, or owner LLC not tied yet)"},
+      {b:"4 · Timely",s:"in the call window",k:2},
+      {b:"5 · Not financed",s:"loans under 75% of lots",k:2},
+      {b:"6 · Reachable",s:"verified email or phone",k:1,u:1,o:"<i>1 unknown</i> (no contact)"},
+    ];
+    const pct=n=>(n/T*100).toFixed(2)+"%";
+    const html=rows.map((r,i)=>{
+      const seg=`<div class="k" style="width:${pct(r.k)}"></div>`+(r.f?`<div class="f" style="width:${pct(r.f)}"></div>`:"")+(r.u?`<div class="u" style="width:${pct(r.u)}"></div>`:"")+(r.w?`<div class="w" style="width:${pct(r.w)}"></div>`:"");
+      return `<div class="lab"><b>${r.b}</b><span>${r.s}</span></div><div class="track">${seg}</div><div class="n">${r.k}</div>`+(r.o?`<div class="out2">${r.o}</div>`:"");
+    }).join("")+`<div class="lab fin"><b>Qualified, all 6 verified</b><span>goes to HubSpot as a Lead</span></div><div class="track"><div class="k" style="width:${pct(1)};min-width:6px"></div></div><div class="n fin" style="color:var(--blue);font-size:26px">1</div>`;
+    document.getElementById("fl").innerHTML=html;
+  }
+  </script>
+
   <div class="two">
     <section class="panel">
-      <div class="ph"><span class="num">1</span><h2>A lead is qualified when</h2></div>
+      <div class="ph"><span class="num">2</span><h2>A lead is qualified when</h2></div>
       <p class="lead">All six gates pass. Each one is proven by a named source. One lead = one project (parcel) of one builder.</p>
       <div class="gates">
         <div class="gate"><span class="gn">Gate 1</span><h4>Real homebuilder</h4><p>Builds homes for sale. Not a land developer, vendor or nonprofit.</p><div class="src"><b>Proof:</b> Keenan's Builders tab + role check</div></div>
@@ -136,7 +186,7 @@ td.pick{background:var(--amberbg);color:var(--amber);font-weight:800;border-radi
     </section>
 
     <section class="panel">
-      <div class="ph"><span class="num">2</span><h2>A project may be created when</h2></div>
+      <div class="ph"><span class="num">3</span><h2>A project may be created when</h2></div>
       <p class="lead">The rep confirms it on a real conversation. All three must be true.</p>
       <ol class="checks">
         <li><span>The builder engaged<small>Reply, connected call or meeting. A voicemail never counts. Proof: HubSpot activity</small></span></li>
@@ -151,7 +201,7 @@ td.pick{background:var(--amberbg);color:var(--amber);font-weight:800;border-radi
   </div>
 
   <section class="panel">
-    <div class="ph"><span class="num">3</span><h2>What the app writes to HubSpot</h2><span class="note">checked Dec 10: Ryan's user can't create Leads yet; Ron grants it</span></div>
+    <div class="ph"><span class="num">4</span><h2>What the app writes to HubSpot</h2><span class="note">checked Dec 10: Ryan's user can't create Leads yet; Ron grants it</span></div>
     <div class="map">
       <div class="obj">
         <div class="box">Company<small>reuse after duplicate check</small></div>
@@ -171,7 +221,7 @@ td.pick{background:var(--amberbg);color:var(--amber);font-weight:800;border-radi
   </section>
 
   <section class="panel">
-    <div class="ph"><span class="num">4</span><h2>Trade-offs to ratify</h2><span class="note">Trevor: "those two things have to be defined in order for us to build a system around it"</span></div>
+    <div class="ph"><span class="num">5</span><h2>Trade-offs to ratify</h2><span class="note">Trevor: "those two things have to be defined in order for us to build a system around it"</span></div>
     <div class="scroll">
       <table class="stack">
         <thead><tr><th>Choice</th><th>A · tight (today's rule)</th><th>B · looser</th><th>Pick and why</th></tr></thead>
