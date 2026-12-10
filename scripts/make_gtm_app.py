@@ -245,6 +245,27 @@ def refill_section(date):
             f'{e(" · ".join(opens))}.</p><p class="note">Lift it by telling Claude "lift the refill pause".</p></section>')
 
 
+def funnel_section(date):
+    """Ryan, 2026-12-10 ("A with conditions"; "a" shadow first): one funnel for every live project, five gates in order.
+    Shown here only; nothing is dealt from it until Ryan turns it live (rules intake.verify.one_funnel.mode)."""
+    p = os.path.join(ROOT, "runs", date, "qualified.json")
+    if not os.path.exists(p):
+        return ""
+    m = json.load(open(p, encoding="utf-8"))
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    top = lambda x: "; ".join("%s (%s)" % (s_["why"], s_["n"]) for s_ in x["stops"][:3])
+    rows = "".join(f'<tr><td>{e(x["gate"])}</td><td class="n">{x["in"]}</td><td class="n">{x["kept"]}</td>'
+                   f'<td>{e(top(x))}</td></tr>' for x in m["cascade"])
+    q = "".join(f'<li><b>{e(x["builder"])}</b>, {e(x["project"])} · {e(x["lots"])} lots · {e(x["metro"])} · {e(x["source"])}</li>' for x in m["qualified"])
+    i = m["inputs"]
+    return (f'<section class="card" id="one-funnel"><h2>One funnel <span class="k-chip" data-tone="warn">{e(m["mode"])}</span></h2>'
+            f'<p class="note">{i["projects_live"]} live projects from Keenan\'s Projects &amp; land tab + {i["lead_tabs"]} leads from his lead tabs '
+            f'({i["deduped"]} duplicates removed), every builder gated in this order. Unknown is waiting, never a pass. In shadow mode the Pool keeps '
+            f'today\'s rules; this shows what the gates would deal.</p>'
+            f'<table class="k-table"><thead><tr><th>Gate</th><th class="n">In</th><th class="n">Kept</th><th>Top stops</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<h3>Qualified ({len(m["qualified"])} projects)</h3><ul>{q or "<li>none</li>"}</ul></section>')
+
+
 def passed_section(date):
     """Builders passed on Allocation, for Ryan's Friday clean-up (Ryan, 2026-12-06). This page cannot read the shared
     app's picks live (they live in that page's database), so it reads the newest picks snapshot on or before the run
@@ -470,7 +491,7 @@ def gtm_page(date):
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
+            + funnel_section(date) + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """
