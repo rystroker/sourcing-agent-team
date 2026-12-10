@@ -40,8 +40,26 @@ EP_ENROLL = "/automation/sequences/2026-09/enrollments"                        #
 EP_ENROLL_V4_ALT = "/automation/v4/sequences/enrollments"
 EP_COMPANIES_BATCH = "/crm/v3/objects/companies/batch/update"                  # POST {"inputs":[{"id","properties"}]}
 
-# Steps per Ron's Implementation Checklist: (step, task type, business-day delay from enrollment)
-STEPS = [(1, "call", 1), (2, "email", 3), (3, "call", 6), (4, "email", 8), (5, "call", 11), (6, "email", 14)]
+# Steps come from the Loop's one definition (rules "loop", read through scripts/loop.py), never a copy here
+# (Ryan, 2026-12-10, systems-engineer change S5: "A"). Only live rep steps become sequence steps; the CEO reply
+# stays out while its step is live=false (Ron's item 7).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import loop as loopdef
+
+
+def loop_steps(loop=None):
+    """[(sequence step n, kind, business day, loop step, email ordinal or None)] from the live rep steps of the Loop."""
+    loop = loop or loopdef.definition()
+    out, emails = [], 0
+    for st in loop["arms"]["loop"]["steps"]:
+        if not st.get("live", True) or st.get("owner") != "rep":
+            continue
+        e = None
+        if st["kind"] == "email":
+            emails += 1
+            e = emails
+        out.append((len(out) + 1, st["kind"], st["day"], st["step"], e))
+    return out
 TASK_NOTE = "Mention the filing: see the company field Filing to mention. Log the call with a disposition."
 EMAIL_NOTE = "Manual email, not automated: read the template, edit if needed, mention the filing, send from HubSpot."
 SEQ_SETTINGS = {  # UNVERIFIED field names
@@ -165,20 +183,22 @@ def validate(msgs):
 def build_spec(rep, msgs, meta, defaulted, senders):
     first = rep.capitalize()
     steps = []
-    for n, kind, day in STEPS:
-        s = {"step": n, "type": "call_task" if kind == "call" else "manual_email_task", "delay_business_days": day,
+    live = loop_steps()
+    last_email = max((e for *_, e in live if e), default=None)
+    for n, kind, day, loop_step, e in live:
+        s = {"step": n, "loop_step": loop_step, "type": "call_task" if kind == "call" else "manual_email_task", "delay_business_days": day,
              "task_note": TASK_NOTE if kind == "call" else EMAIL_NOTE,
              "pause_until_task_completed": kind == "call"}   # Ryan, 2026-12-02: "on"
         if kind == "email":
-            if n == 2:
+            if e == 1:
                 s["templates"] = {"plat recorded": msgs["e1a"], "plan filed": msgs["e1b"]}
                 s["template_choice"] = "1A if Call List type is plat recorded, 1B if plan filed (company Project stage / row type)"
-            if n == 4:
+            elif e == 2:
                 s["templates"] = {"plat recorded": msgs["e2a"], "plan filed": msgs["e2b"]}
                 s["template_choice"] = "2A if plat recorded, 2B if plan filed (same rule as Email 1)"
-            elif n == 6:
+            elif e == 3:
                 s["template"] = msgs["e3"]
-            if n == 6:
+            if e == last_email:
                 s["closes_loop"] = True
         else:
             s["voicemail_followup"] = msgs["vm"]["body"]
@@ -371,7 +391,25 @@ def apply_writes(a, rules, spec, enroll, updates, errs, date):
     print(f"applied for {a.rep}: sequence {seq_id}, enrolled {len(enrolled)}, company updates {len(updates)}")
 
 
+def selftest():
+    """The spec equals the Loop's live rep steps, day for day; the CEO step stays out while live=false."""
+    loop = loopdef.definition()
+    want = [(st["kind"], st["day"]) for st in loop["arms"]["loop"]["steps"] if st.get("live", True) and st.get("owner") == "rep"]
+    msgs = {k: dict(v) for k, v in DEFAULTS.items()}
+    spec = build_spec("ben", msgs, {"source": "test"}, [], {})
+    got = [("call" if s["type"] == "call_task" else "email", s["delay_business_days"]) for s in spec["steps"]]
+    assert got == want, f"sequence {got} != loop {want}"
+    assert spec["steps"][-1].get("closes_loop"), "the last email closes the loop"
+    assert sum(1 for s in spec["steps"] if s.get("closes_loop")) == 1
+    errs, _ = validate(msgs)
+    assert not errs, errs
+    print(f"hubspot_sequences self-test: ok ({len(got)} steps = the Loop's live rep steps: " + ", ".join(f"D{d} {k}" for k, d in got) + ")")
+    return 0
+
+
 def main():
+    if sys.argv[1:] == ["--test"]:
+        return selftest()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("cmd", choices=["build", "diff", "apply"])
     ap.add_argument("--rep", required=True)
