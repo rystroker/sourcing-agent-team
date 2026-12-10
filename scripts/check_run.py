@@ -807,6 +807,66 @@ def run_checks(run, root, only=None):
     return out
 
 
+def severity(root=None):
+    """(flag set, escalate days, publish rule) from rules/prioritization.json "checks" (Ryan, 2026-12-10, "a": severity is
+    data; a flag never stops a publish; a blocking check stops it only on a finding the live build did not have)."""
+    try:
+        c = json.load(open(os.path.join(root or ROOT, "rules", "prioritization.json"), encoding="utf-8")).get("checks") or {}
+    except (OSError, ValueError):
+        c = {}
+    return set(c.get("flag") or []), int(c.get("flag_escalate_days") or 3), c.get("publish_rule") or "no_regression"
+
+
+def gate(results, flags, baseline, rule="no_regression"):
+    """Pure. results [(key, label, findings)]; baseline {key: [findings]} of the live build, or None (no live build
+    known). -> (blocking [(key, new findings)], flagged [(key, findings)]). no_regression: a blocking check stops the
+    publish only with findings the live build did not have; all_pass: any finding stops it."""
+    blocking, flagged = [], []
+    for key, _, found in results:
+        if not found:
+            continue
+        if key in flags:
+            flagged.append((key, found))
+            continue
+        old = set((baseline or {}).get(key, [])) if (rule == "no_regression" and baseline is not None) else set()
+        new = [f for f in found if f not in old]
+        if new:
+            blocking.append((key, new))
+    return blocking, flagged
+
+
+def flags_to_open_items(date, flagged, results, days, root=None):
+    """Each flag is an open item (data/open-items.csv, owner REPS, id FLAG-<check>): opened the first day it fails, done
+    the day it passes; past `days` it says so, for Ron's list or Ryan."""
+    path = os.path.join(root or ROOT, "data", "open-items.csv")
+    if not os.path.exists(path):
+        return
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    cols = list(rows[0].keys()) if rows else ["id", "owner", "item", "unblocks", "status", "source", "opened"]
+    by = {r["id"]: r for r in rows}
+    fl = dict(flagged)
+    for key, label, _ in results:
+        i = f"FLAG-{key}"
+        if key in fl:
+            r = by.get(i) or {c: "" for c in cols}
+            if not by.get(i) or r.get("status") == "done":
+                r.update({"id": i, "owner": "REPS", "status": "open", "source": "scripts/check_run.py (flag)", "opened": date})
+            age = (dt_date(date) - dt_date(r.get("opened") or date)).days
+            r["item"] = f"{label}: {len(fl[key])} finding(s), e.g. {fl[key][0][:140]}" + (f" (open {age} days: escalate)" if age > days else "")
+            r["unblocks"] = "a true card for the reps"
+            by[i] = r
+        elif i in by and by[i].get("status") != "done":
+            by[i]["status"] = "done"
+    out = list(by.values())
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(out)
+
+
+def dt_date(s):
+    import datetime as _dt
+    return _dt.date.fromisoformat(str(s)[:10])
+
+
 def render(date, results):
     L = [f"# Worker output checks, {date}", "",
          "Each Worker's output checked by code (scripts/check_run.py). A finding means the output breaks a rule Ryan set; "
@@ -934,6 +994,13 @@ def self_test():
         ok &= caught
         print(f"  {label}: {'caught the planted error' if caught else 'MISSED the planted error'} ({len(base[key])} -> {len(after[key])} findings)")
     shutil.rmtree(os.path.dirname(tmp), ignore_errors=True)
+    R = [("build", "B", ["x"]), ("touches", "T", ["w"]), ("rules", "R", ["old", "new"])]
+    g1 = gate(R, {"touches"}, {"rules": ["old"], "build": []})
+    g2 = gate(R, {"touches"}, None)
+    gok = g1 == ([("build", ["x"]), ("rules", ["new"])], [("touches", ["w"])]) and g2[0] == [("build", ["x"]), ("rules", ["old", "new"])] \
+        and gate(R, {"touches"}, {"rules": ["old", "new"], "build": ["x"]})[0] == []
+    print(f"  Publish gate: {'flags never block; only new findings block' if gok else 'WRONG'}")
+    ok &= gok
     print("self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 
@@ -942,6 +1009,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date"); ap.add_argument("--run-dir", default=None); ap.add_argument("--only", default="")
     ap.add_argument("--no-write", action="store_true"); ap.add_argument("--test", action="store_true")
+    ap.add_argument("--baseline", default=None, help="the live build's findings (launch/build-checks.json as published)")
     a = ap.parse_args()
     if a.test:
         sys.exit(self_test())
@@ -950,10 +1018,24 @@ def main():
     run = a.run_dir or os.path.join(ROOT, "runs", a.date)
     results = run_checks(run, ROOT, set(x for x in a.only.split(",") if x) or None)
     text = render(a.date, results)
+    flags, days, rule = severity()
+    base = None
+    if a.baseline and os.path.exists(a.baseline):
+        try:
+            base = json.load(open(a.baseline, encoding="utf-8")).get("findings")
+        except (OSError, ValueError):
+            base = None
+    blocking, flagged = gate(results, flags, base, rule)
+    text += "\n## Publish gate\n\n" + (f"Rule: {rule}; flags never block ({', '.join(sorted(flags))}).\n\n") + (
+        "\n".join(f"- BLOCKS: {k}: {len(n)} new finding(s), e.g. {n[0][:160]}" for k, n in blocking) or "- Nothing blocks the publish.") + "\n"
     if not a.no_write:
         open(os.path.join(run, "checks.md"), "w", encoding="utf-8").write(text)
+        os.makedirs(os.path.join(run, "launch"), exist_ok=True)
+        json.dump({"date": a.date, "findings": {k: f for k, _, f in results}}, open(os.path.join(run, "launch", "build-checks.json"), "w",
+                  encoding="utf-8"), indent=1, sort_keys=True)
+        flags_to_open_items(a.date, flagged, results, days)
     print(text)
-    sys.exit(1 if any(f for _, _, f in results) else 0)
+    sys.exit(1 if blocking else 0)
 
 
 if __name__ == "__main__":

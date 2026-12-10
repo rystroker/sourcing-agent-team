@@ -20,3 +20,6 @@ runs/*/hubspot-creates.json
 
 # Duplicate check: its queries and raw results carry contact emails; the repo keeps hashes and ids only (2026-12-10)
 runs/*/raw/dedupe/
+
+# the hourly build's copy of the live findings (a working file)
+runs/*/launch/build-checks.live.json
