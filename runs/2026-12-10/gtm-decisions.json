@@ -1,0 +1,252 @@
+[
+ {
+  "id": "D1",
+  "list": "ryan",
+  "n": "1",
+  "item": "Mike: 3 Loops have the Day 5 follow-up call overdue 3 business days (Ascot Homes, Caruso Homes, RiverWILD). Mike has 3 logged calls this month against 58 emails. None of the 3 has a call logged.",
+  "call": "Talk to Mike today. Ask for the Day 5 calls on Ascot, Caruso and RiverWILD today; their Loop clocks end Dec 14.",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET",
+  "source": "rough-loop-touches.csv (rough-state.json + HubSpot rough-activity pull Dec 10); Scoreboard C1/E1",
+  "since": "Dec 9"
+ },
+ {
+  "id": "D2",
+  "list": "ryan",
+  "n": "2",
+  "item": "8 Day 3 CEO replies (your step) read overdue: Ascot, Caruso, RiverWILD (5 bd), NEW HOME INC (4 bd), Triple A (2 bd), Build Raleigh, America Intownhomes, TruForge (1 bd).",
+  "call": "Send them today, or tell me the CEO reply is not logged in HubSpot, so Ron item 7 gets priority.",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET",
+  "source": "rough-loop-touches.csv; rough-activity 'who' = Ryan Stroker",
+  "since": "Dec 9"
+ },
+ {
+  "id": "D3",
+  "list": "ryan",
+  "n": "3",
+  "item": "Both December Capital Review records are dead or parked: NovaCasa_BellaBrooke_RDU on HOLD with no reason, and TNGCommunities_CeresChattahoochee_ATL entered Capital Review Dec 9 and already reads Lost/Dead.",
+  "call": "Ask Gavin about both this week.",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET",
+  "source": "HubSpot deal 68837055927; Scoreboard D3",
+  "since": "Dec 4"
+ },
+ {
+  "id": "H1",
+  "list": "hubspot",
+  "n": "1",
+  "item": "Weaver Homes: Mike's Rough slot now tracks 56012774916 (Mars, Pennsylvania); Mike's Fayetteville builder and his Dec 9 call and emails are on 61859839855. Confirm 61859839855 and rename or untag the Pennsylvania record. URGENT",
+  "call": "To do",
+  "since": "Dec 2",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET: still true (checked)",
+  "source": "HubSpot companies"
+ },
+ {
+  "id": "H2",
+  "list": "hubspot",
+  "n": "2",
+  "item": "Builder Deal Pipeline: make a reason required before a deal can move to HOLD. URGENT",
+  "call": "To do",
+  "since": "Dec 4",
+  "as_of": "not checkable through the connector",
+  "source": "Ryan, Dec 4"
+ },
+ {
+  "id": "H3",
+  "list": "hubspot",
+  "n": "3",
+  "item": "Company properties for the Loop: callback date (date), call outcome (dropdown), cadence arm (Loop / Control). Create, or name existing ones (is latest_call_outcome the one?). URGENT",
+  "call": "To do",
+  "since": "Dec 2",
+  "as_of": "HubSpot Dec 7: none exists",
+  "source": "HubSpot company properties"
+ },
+ {
+  "id": "H4",
+  "list": "hubspot",
+  "n": "4",
+  "item": "Turn on Settings > Objects > Companies > 'Automatically create and associate companies with contacts', and run it on existing contacts.",
+  "call": "To do",
+  "since": "Dec 8",
+  "as_of": "not checkable through the connector",
+  "source": "Ryan, Dec 8 (Ben's emails missing from call sheets)"
+ },
+ {
+  "id": "H5",
+  "list": "hubspot",
+  "n": "5",
+  "item": "Link contact ammon@scottcommunities.com to Scott Communities (31385767760).",
+  "call": "To do",
+  "since": "Dec 8",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET: still true (checked)",
+  "source": "Ben's thread, Dec 3"
+ },
+ {
+  "id": "H6",
+  "list": "hubspot",
+  "n": "6",
+  "item": "Make 'Associated company' required when a rep logs an email or call by hand (if HubSpot allows).",
+  "call": "To do",
+  "since": "Dec 8",
+  "as_of": "not checkable through the connector",
+  "source": "Ryan, Dec 8"
+ },
+ {
+  "id": "H7",
+  "list": "hubspot",
+  "n": "7",
+  "item": "A CEO mailbox (or a property) so the Day 3 CEO reply can be told apart from a rep's email.",
+  "call": "To do",
+  "since": "Dec 8",
+  "as_of": "not checkable through the connector",
+  "source": "The Loop, Dec 8"
+ },
+ {
+  "id": "H8",
+  "list": "hubspot",
+  "n": "8",
+  "item": "Fix the name 'Massengill Deisgn and Build' to 'Massengill Design-Build' (30631757861).",
+  "call": "To do",
+  "since": "Dec 4",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET: still true (checked)",
+  "source": "HubSpot company 30631757861"
+ },
+ {
+  "id": "H9",
+  "list": "hubspot",
+  "n": "9",
+  "item": "Company 60790990962 has no name (domain echsc.com, owner Mike): add the name or merge it.",
+  "call": "To do",
+  "since": "Nov 29",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET: still true (checked)",
+  "source": "HubSpot company 60790990962"
+ },
+ {
+  "id": "H10",
+  "list": "hubspot",
+  "n": "10",
+  "item": "Concept 8: confirm 39089794103 'Concept Eight' is Ben's builder. 29863267955 'Concept Builders Inc' is a different company: no action on it.",
+  "call": "To do",
+  "since": "Dec 4",
+  "as_of": "HubSpot Dec 8: different domains",
+  "source": "HubSpot companies"
+ },
+ {
+  "id": "H11",
+  "list": "hubspot",
+  "n": "11",
+  "item": "Confirm six HubSpot matches: Windstone Crossing Inc, Victory Builders of America, Upright Builders, Brandywine Homes, CW Audubon Two, Lob West.",
+  "call": "To do",
+  "since": "Dec 4",
+  "as_of": "candidates in runs/2026-12-07/decisions-hubspot.csv",
+  "source": "Call List match below the gate"
+ },
+ {
+  "id": "H12",
+  "list": "hubspot",
+  "n": "12",
+  "item": "Deal properties: county stage at first touch, county filing date, loan-need date; a required Lost reason (142 of 155 lost deals have none).",
+  "call": "To do",
+  "since": "Nov 28",
+  "as_of": "not checkable through the connector",
+  "source": "CLAUDE.md open items"
+ },
+ {
+  "id": "H13",
+  "list": "hubspot",
+  "n": "13",
+  "item": "The Loop as a HubSpot Sequence per rep (6 efforts in 10 business days), and approve the permissions for the agents to write each rep's Loop sequence and Loop company fields.",
+  "call": "To do",
+  "since": "Dec 8",
+  "as_of": "not checkable through the connector",
+  "source": "Ryan, Dec 8"
+ },
+ {
+  "id": "H14",
+  "list": "hubspot",
+  "n": "14",
+  "item": "Call-note template, and a reminder that reps log every call (texts as a call with 'Texted').",
+  "call": "To do",
+  "since": "Nov 28",
+  "as_of": "not checkable through the connector",
+  "source": "CLAUDE.md open items"
+ },
+ {
+  "id": "H15",
+  "list": "hubspot",
+  "n": "15",
+  "item": "Set owner to blank on the 1,298 companies on the list (runs/2026-12-01/owner-to-blank-master.xlsx).",
+  "call": "Done",
+  "since": "Dec 1",
+  "as_of": "HubSpot Dec 7: 40 of 40 sampled companies read Unassigned",
+  "source": "HubSpot companies, sample of 40 ids from the list"
+ },
+ {
+  "id": "H90",
+  "list": "hubspot",
+  "n": "16",
+  "item": "Change workflow \"New - 4. Lifecycle Stage - Engaged\" (flow 1853068182) to fire only on a Connected call, an inbound email or a meeting: today it sets Engaged after a voicemail.",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: Precision set Engaged 7 min after a Left voicemail call; New Home same day",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H91",
+  "list": "hubspot",
+  "n": "17",
+  "item": "Precision Custom Homes (31197305698): set lifecycle back to 3 - Working (no reply, connected call or meeting logged).",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: 4 - Engaged by workflow Dec 3",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H92",
+  "list": "hubspot",
+  "n": "18",
+  "item": "New Home Inc (19238114686): set lifecycle back to 3 - Working (Dec 2: voicemail and no answer only).",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: 4 - Engaged by workflow Dec 2",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H93",
+  "list": "hubspot",
+  "n": "19",
+  "item": "Ascot Homes (33759721627), Massengill (30631757861), Newmark Homes (31380946806): set lifecycle to 3 - Working (attempted since Dec 1).",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: Known / Sales Ready",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H94",
+  "list": "hubspot",
+  "n": "20",
+  "item": "Concept 8 LLC: two records (29863267955, 39089794103); merge into the one Ben works.",
+  "since": "Dec 9",
+  "as_of": "HubSpot Dec 9: both exist",
+  "source": "Trust audit Dec 9 (runs/2026-12-09/audit/stage-cleanup.csv)",
+  "call": "To do"
+ },
+ {
+  "id": "H95",
+  "list": "hubspot",
+  "n": "95",
+  "item": "Impression Homes (Ben): the Rough slot tracks 44952823968, Impression Homes of Fort Worth, TX, not the NC builder. Find or create the NC company after a duplicate check.",
+  "call": "To do",
+  "since": "Dec 10",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET",
+  "source": "HubSpot company 44952823968"
+ },
+ {
+  "id": "H96",
+  "list": "hubspot",
+  "n": "96",
+  "item": "TNGCommunities_CeresChattahoochee_ATL: entered Capital Review Dec 9 and reads Lost/Dead. Confirm the stage history; add a Lost reason if real.",
+  "call": "To do",
+  "since": "Dec 10",
+  "as_of": "HubSpot Dec 10, about 5:55 am ET",
+  "source": "Scoreboard D3"
+ }
+]

@@ -496,6 +496,11 @@ def hubspot_contacts(date):
         for k, v in json.load(open(x, encoding="utf-8")).items():
             if not k.startswith("_") and isinstance(v, dict) and any(c.get("phone") or c.get("email") for c in v.get("contacts") or []):
                 ids.add(str(v.get("hubspot_company_id") or "")); keys.add(bkey(k, v.get("hubspot_company_id")))
+    led = os.path.join(ROOT, "data", "hubspot-writes.csv")   # contacts this team wrote: ids only, read as keys
+    if os.path.exists(led):
+        for r in csv.DictReader(open(led, encoding="utf-8")):
+            if r.get("op") in ("", "create_contact") and r.get("contact_ids") and r.get("status") in ("created", "verified"):
+                ids.add(str(r.get("company_id") or "")); keys.add(bkey(r.get("builder") or "", r.get("company_id") or None))
     ids.discard("")
     return ids, keys
 

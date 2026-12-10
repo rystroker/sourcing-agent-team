@@ -12,6 +12,8 @@ Reconsider (codes).
 import argparse, csv, datetime as dt, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import registry as RG  # noqa: E402  the one identity: names, aliases, tied Elementix entities
 _P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))   # the one home for every rule
 RULES = {**_P["intake"]["verify"], "min_lots": _P["lot_band"]["min"]}
 PATTERNS = _P["intake"]["patterns"]   # every code's kind, gate, wording and owner: one home (leads plan chunk 3)
@@ -71,7 +73,7 @@ def timing_of(row, today=None):
     return g, v
 
 
-def decide(row, facts, today=None):
+def decide(row, facts, today=None, tie=None):
     """row: lead-triage row; facts: dict (see verify-facts-*.csv). -> (verdict, [codes], [(fix, owner)], [flags])"""
     loan = (facts.get("loan_result") or row.get("loan") or "").strip().upper()
     life = (facts.get("hs_lifecycle") or "").strip().lower()
@@ -98,6 +100,8 @@ def decide(row, facts, today=None):
             flags.append(hs)
     if lots is not None and lots < RULES["min_lots"]:
         codes.append("UNDER_5_LOTS")
+    if AC["fail_holds"] and tie is not None and theirs(row, facts, tie)[0] == "fail":   # shadow until Ryan turns it on
+        codes.append("NOT_THEIRS")
     if codes:
         return "Reconsider", codes, [], flags
     if no_date:
@@ -130,10 +134,101 @@ _PASS_LOANS = ("CLEAR", "NO DATA")               # NO DATA: Wake County has no m
 _UNKNOWN_LOANS = ("NO ADDRESS", "UNCLEAR", "ENTITY MATCH", "LOAN INTEL", "NOT RUN", "NOT CHECKED", "")
 
 
-def gates(row, facts, today=None, contact=None, address_check=None):
+AC = _P["intake"]["address_check"]
+_UNUSABLE = re.compile("|".join(AC["unusable_address"]), re.I)
+_REG = {}
+
+
+def registry():
+    if "r" not in _REG:
+        _REG["r"] = RG.Registry()
+    return _REG["r"]
+
+
+def usable_address(addr):
+    """A street address the parcel lookup can match exactly (not blank, not "near ...", not missing a house number)."""
+    a = (addr or "").strip()
+    return bool(a) and not _UNUSABLE.search(a)
+
+
+def person_key(name):
+    """'CRAIG M WEINSTEIN' and 'Craig Weinstein' -> 'craig weinstein' (first and last word); '' for one word."""
+    w = re.sub(r"[^a-z ]+", " ", (name or "").lower()).split()
+    return f"{w[0]} {w[-1]}" if len(w) >= 2 else ""
+
+
+def theirs(row, facts, tie=None):
+    """Gate 3 (PLAN.md section 11; Ryan, 2026-12-09, option A): the recorded parcel owner is the builder.
+    facts: parcel_match, owner_name, owner_type, owner_entity_id, owner_people (|), owner_since, checked_on
+    (data/verify/facts.csv). tie: tie_inputs(): builder_id, owner_builder, builder_names, principals.
+    -> (result, why, code); code is '' on a pass or when the check has not run."""
+    tie = tie or {}
+    if not (facts.get("checked_on") or "").strip():
+        return "unknown", "address check not run yet", ""
+    if (facts.get("parcel_match") or "").strip() not in ("exact", "street+county"):   # street+county: one candidate in the lead's county
+        return "unknown", "no exact parcel: " + (row.get("address") or "no address"), "NO_SITE"
+    owner, since = (facts.get("owner_name") or "").strip(), (facts.get("owner_since") or "").strip()
+    ob, bid = tie.get("owner_builder"), tie.get("builder_id")
+    if ob and bid and ob == bid:
+        return "pass", f"parcel owner {owner} is the builder (registry)", ""
+    if "matches" in (row.get("plat_owner") or "").lower():
+        return "pass", "Keenan's plat: owner matches the builder", ""
+    on = re.sub(r"\s+(co|company)$", "", RG.norm(owner))   # "JS DEVELOPMENT CO LLC" = "JS Development"
+    if on and (on in (tie.get("builder_names") or set()) or RG.norm(owner) in (tie.get("builder_names") or set())):
+        return "pass", f"parcel owner {owner} is the builder (name)", ""
+    people = [owner] + (facts.get("owner_people") or "").split("|")
+    shared = sorted(({person_key(p) for p in people} & set(tie.get("principals") or ())) - {""})
+    if shared:
+        return "pass", f"parcel owner {owner} shares a principal with the builder ({shared[0].title()})", ""
+    if ob and ob != bid:
+        return "fail", f"parcel owner {owner} is another builder", "NOT_THEIRS"
+    filed = str(row.get("date") or "")[:10]
+    if since and filed and since > filed:
+        return "fail", f"parcel owner {owner} bought on {since}, after the filing ({filed}), not tied to the builder", "NOT_THEIRS"
+    return "unknown", f"parcel owner {owner or 'not on record'} not tied to the builder", "OWNER_UNTIED"
+
+
+_NAMES = {}
+
+
+def _names(date):
+    """Principal names on disk, per lead (Elementix contacts found) and per builder (HubSpot contacts, newest board pull)."""
+    if date not in _NAMES:
+        R, by_lead, by_b = registry(), {}, {}
+        for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):
+            if not date or p.split(os.sep)[-2] <= date:
+                for r in csv.DictReader(open(p, encoding="utf-8")):
+                    by_lead.setdefault(r["id"], set()).update(r.get(f"contact_{n}_name") or "" for n in "12")
+        bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if not date or x.split(os.sep)[-3] <= date)
+        for x in bp[-1:]:
+            for k, v in json.load(open(x, encoding="utf-8")).items():
+                if not k.startswith("_") and isinstance(v, dict):
+                    by_b.setdefault(R.resolve(k, v.get("hubspot_company_id")) or "", set()).update(
+                        c.get("name") or f'{c.get("firstname") or ""} {c.get("lastname") or ""}' for c in v.get("contacts") or [])
+        _NAMES[date] = (by_lead, by_b)
+    return _NAMES[date]
+
+
+def tie_inputs(row, facts, date=None):
+    """What gate 3 compares the parcel owner with: the builder's registry id, the builder the owner resolves to (a tied
+    Elementix entity, then the name), the builder's names, and its principals (Keenan's contacts, the parenthesized name,
+    Elementix contacts found for the lead, HubSpot contacts on the builder)."""
+    R = registry()
+    by_lead, by_b = _names(date)
+    bid = row.get("builder_id") or R.resolve(row.get("builder"), row.get("hubspot_id"))
+    b = row.get("builder") or ""
+    owner = (facts.get("owner_name") or "").strip()
+    ob = (R.owner_of(facts.get("owner_entity_id")) or R.resolve(owner)) if owner else None
+    pr = {person_key(n) for n in list(row.get("principals") or []) + list(by_lead.get(row.get("id"), ())) + list(by_b.get(bid, ()))}
+    m = re.search(r"\((.*?)\)", b)
+    pr.add(person_key(m.group(1)) if m else "")
+    return {"builder_id": bid, "owner_builder": ob, "builder_names": {x for x in [RG.norm(b), RG.paren(b)] + [RG.norm(part) for part in b.split("/")] if x}, "principals": pr - {""}}
+
+
+def gates(row, facts, today=None, contact=None, tie=None):
     """The 6 gates for one lead -> {gate: (result, why)}, result pass / fail / unknown (unknown is never a pass; Ryan,
     2026-12-09). row: lead-triage row (its checks); facts: the Verify facts row; contact: "phone", "email", "hubspot",
-    "bad" or "" (scripts/leads.py works it out); address_check: the verdict from runs/<d>/address-checks.csv, if any."""
+    "bad" or "" (scripts/leads.py works it out); tie: tie_inputs() for gate 3."""
     checks = row.get("checks") or []
     has = lambda *ws: [c for c in checks if any(w in c for w in ws)]
     role = (facts.get("builder_role") or "").strip().lower()
@@ -158,11 +253,8 @@ def gates(row, facts, today=None, contact=None, address_check=None):
         out["project"] = ("unknown", "product or stage to confirm")
     else:
         out["project"] = ("pass", f"{lots} lots")
-    # 3 truly theirs: Keenan's filing plus the Elementix deed or parcel owner (two sources)
-    if address_check in ("pass", "fail"):
-        out["theirs"] = (address_check, "address check: parcel owner " + ("matches" if address_check == "pass" else "does not match"))
-    else:
-        out["theirs"] = ("unknown", "address check not run yet")
+    # 3 truly theirs: Keenan's filing plus the Elementix parcel owner (two sources)
+    out["theirs"] = theirs(row, facts, tie)[:2]
     # 4 timely: in or near the call window, not already building
     f4 = has("past the window", "already building")
     tm = timing_of(row, today)
@@ -222,8 +314,37 @@ def self_test():
     assert decide({**base, "builder": "D.R. Horton", "project": "Arietta Pool Project"}, f)[0] == "Reconsider"
     assert hard_stop({"builder": "D.R. Horton", "project": "Arietta", "grade_reason": "not a home-building project (amenity)"}) == "", \
         "Keenan's grade reason alone stops nothing (Ryan, 2026-12-09: disregard Keenan's grades)"
-    g = gates({"checks": ["builder not on record"], "lots": "20", "order": 1, "date": "2026-11-01"}, f, dt.date(2026, 12, 9), "phone", "pass")
+    pf = {**f, "checked_on": "2026-12-10", "parcel_match": "exact", "owner_name": "B1 HOMES LLC"}
+    g = gates({"checks": ["builder not on record"], "lots": "20", "order": 1, "date": "2026-11-01"}, pf, dt.date(2026, 12, 9), "phone",
+              {"builder_id": "B1", "builder_names": {"b1 homes"}, "principals": set()})
     assert g["homebuilder"][0] == "fail" and g["reachable"][0] == "pass" and g["theirs"][0] == "pass"
+    # gate 3, the address check (Ryan 2026-12-09 option A; leads address-check plan)
+    T = lambda **k: {"builder_id": "B1", "owner_builder": None, "builder_names": {"w w builders"}, "principals": {"craig weinstein"}, **k}
+    P = lambda **k: {"checked_on": "2026-12-10", "parcel_match": "exact", "owner_name": "", "owner_people": "", "owner_since": "", **k}
+    lead = {"date": "2025-06-01", "address": "2012 BLODGETT ST"}
+    assert theirs(lead, {}, T())[0] == "unknown" and theirs(lead, {}, T())[2] == "", "not run yet: no pattern"
+    assert theirs(lead, P(parcel_match="none"), T())[2] == "NO_SITE"
+    assert theirs(lead, P(parcel_match="street+county", owner_name="W & W BUILDERS LLC"), T())[0] == "pass", "the county-confirmed street match counts"
+    assert theirs(lead, P(owner_name="ACME LAND LLC"), T(owner_builder="B1"))[0] == "pass", "a tied entity"
+    assert theirs(lead, P(owner_name="W & W BUILDERS LLC"), T())[0] == "pass", "the builder by name"
+    assert theirs(lead, P(owner_name="KEY HOLDINGS LLC", owner_people="CRAIG M WEINSTEIN"), T())[0] == "pass", "a shared principal"
+    assert theirs({**lead, "plat_owner": "Plat PDF: owner X LLC. Matches."}, P(owner_name="X LLC"), T())[0] == "pass"
+    assert theirs(lead, P(owner_name="OTHER HOMES LLC"), T(owner_builder="B9"))[2] == "NOT_THEIRS", "another builder"
+    assert theirs(lead, P(owner_name="SHARONDA LACY", owner_since="2025-09-01"), T())[2] == "NOT_THEIRS", "bought after the filing"
+    assert theirs(lead, P(owner_name="SHARONDA LACY", owner_since="2024-10-25"), T())[2] == "OWNER_UNTIED"
+    keep = AC["fail_holds"]
+    try:
+        AC["fail_holds"] = False
+        assert decide({**lead, "lots": "20"}, {**P(owner_name="OTHER HOMES LLC"), "builder_role": "homebuilder"}, None, T(owner_builder="B9"))[0] != "Reconsider", "shadow: a failed gate 3 moves nothing"
+        AC["fail_holds"] = True
+        assert "NOT_THEIRS" in decide({**lead, "lots": "20"}, {**P(owner_name="OTHER HOMES LLC"), "builder_role": "homebuilder"}, None, T(owner_builder="B9"))[1]
+    finally:
+        AC["fail_holds"] = keep
+    tj = tie_inputs({"builder": "JS Development / Envision Homes group"}, {})
+    assert "js development" in tj["builder_names"], "each name on a '/' row is the builder's"
+    assert theirs(lead, P(owner_name="JS DEVELOPMENT CO LLC"), {**T(), "builder_names": tj["builder_names"]})[0] == "pass"
+    assert not usable_address("near 13825 AMBROSE ST") and not usable_address("Pleasant Hill Church Rd (no house number)")
+    assert usable_address("2012 BLODGETT ST, HOUSTON, TX 77004") and not usable_address("")
     g = gates({"lots": "", "loan": "NO ADDRESS"}, {"builder_role": "homebuilder"})
     assert g["project"][0] == "unknown" and g["not_financed"][0] == "unknown" and g["theirs"][0] == "unknown"
     assert gates({"lots": "20"}, {"loan_result": "LOAN IN PLACE"})["not_financed"][0] == "fail"
@@ -235,7 +356,7 @@ def self_test():
         for c in g["on_fail"] + g["on_unknown"]:
             assert PATTERNS[c]["gate"] == g["id"], f"{c} belongs to {PATTERNS[c]['gate']}, listed under {g['id']}"
     assert decide({"lots": ""}, {"builder_role": "homebuilder"})[2] == [fix("LOTS_UNKNOWN")]
-    print("verify_rule self-test: 22 passed")
+    print("verify_rule self-test: 38 passed")
 
 
 def main():
@@ -258,7 +379,8 @@ def main():
     for f in csv.DictReader(open(a.facts, encoding="utf-8")):
         if f["id"] not in T:
             continue   # attached to a worked builder at intake: not a triage lead
-        v, codes, fixes, flags = decide(T.get(f["id"], {}), f, day)
+        row = T.get(f["id"], {})
+        v, codes, fixes, flags = decide(row, f, day, tie_inputs(row, f, a.date) if AC["fail_holds"] else None)
         pv = panel.get(f["id"], "")
         match += (v == pv)
         rows.append({"id": f["id"], "builder": f["builder"], "rule": v, "panel": pv, "agree": "yes" if v == pv else ("" if not pv else "NO"),

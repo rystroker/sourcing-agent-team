@@ -182,6 +182,7 @@ def test():
         ("Agent", attended, False),
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"confirmationStatus": "CONFIRMED", "createRequest": {"objects": [{"objectType": "companies", "properties": {"name": "X", "hubspot_owner_id": "1"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "contacts", "properties": {"firstname": "A"}, "associations": [{"targetObjectId": 5, "targetObjectType": "COMPANY"}]}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "companies", "properties": {"name": "Paid Contact Builder", "hubspot_owner_id": ""}}]}}),   # a paid contact's company, no rep yet
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"updateRequest": {"objects": [{"objectType": "companies", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "companies", "objectId": 5, "properties": {"hubspot_owner_id": "2", "name": "X"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "contacts", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),

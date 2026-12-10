@@ -1,0 +1,38 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-10",
+ "due": [
+  {
+   "builder": "TRIPLE A HOMES INC",
+   "filing": "plat recorded 2026-04-13 (241 days ago)",
+   "kind": "call",
+   "project": "Summit Terrace",
+   "step": "Day 5 follow-up call"
+  }
+ ],
+ "overdue": [
+  {
+   "builder": "TRIPLE A HOMES INC",
+   "filing": "plat recorded 2026-04-13 (241 days ago)",
+   "kind": "email",
+   "project": "Summit Terrace",
+   "step": "Day 3 CEO reply, 2 business days late"
+  },
+  {
+   "builder": "NEW HOME INC LLC",
+   "filing": "plat recorded 2026-07-16 (147 days ago)",
+   "kind": "email",
+   "project": "Milton West",
+   "step": "Day 3 CEO reply, 4 business days late"
+  },
+  {
+   "builder": "TruForge Homes",
+   "filing": "plat recorded 2026-08-24 (108 days ago)",
+   "kind": "email",
+   "project": "Olympia & Wright at Wilkinson (141 Wilkinson Ct SE)",
+   "step": "Day 3 CEO reply, 1 business day late"
+  }
+ ],
+ "sample": false
+}

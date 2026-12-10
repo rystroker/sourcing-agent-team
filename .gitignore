@@ -13,3 +13,7 @@ __pycache__/
 *.pyc
 .DS_Store
 *.tmp
+
+# Contacts we paid Elementix for live in HubSpot, never in git (Ryan, 2026-12-10). The ledger keeps the ids.
+runs/*/lead-contacts-elementix.csv
+runs/*/hubspot-creates.json

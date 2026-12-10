@@ -1,0 +1,108 @@
+order,id,builder,project,metro,window,loan,suggest,why
+1,pi_raleigh:24136710,443 Infinity LLC,443 Infinity Rd,Raleigh,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+2,pi_raleigh:484319,AC Homes I LLC,Ayinza Homes,Raleigh,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+3,pi_raleigh:24136886,Aland Corp,1004 W Murray Ave,Raleigh,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+4,pi_raleigh:477419,CR 1306 & 0 LLC (project LLC),1306 Creech Road Homes,Raleigh,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+5,pi_raleigh:506210,CSC Group LLC,0 GIDEON DR WAKE FOREST 27587,Raleigh,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+6,pi:1649947,Classic Homes,Redbud Place,Charlotte,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+7,pi:11500627,Cross Custom Homes,LONGMIRE CREEK ESTATES,Houston,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+8,pi:1649912,FOX CREEK ESTATES LLC,Fox Creek Estates,Charlotte,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+9,pi:7075450,Giddens Homes,RIVERSTONE PHASE C,Austin,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+10,pi_raleigh:987975,Mangum Design-Build,800 STRADELLA RD RALEIGH 27614,Raleigh,Plan approved: AD&C loan now,CLEAR,Approve,no contact on record; loan CLEAR
+11,pi_raleigh:24137031,Modern Real Estate Holdings (Fowler family),1212 University Drive,Raleigh,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+12,pi_raleigh:19589512,St. Clair Construction Group,7132 STONY HILL RD WAKE FOREST 27587,Raleigh,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+13,pi:2712201,Trails End Custom Homes,13711 Hagers Ferry Density Avg,Charlotte,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+14,pi_raleigh:24075137,Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC,Shaw Ridge III,Raleigh,Plan approved: AD&C loan now,CLEAR,Verify,no contact on record; loan CLEAR
+15,pi:10083241,3300 Anita Gardens LLC,Anita Trails,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+16,pi:6724867,AB Square Ventures LLC,Bluebonnet Meadows,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+17,pi:10023593,AFMC Holding Inc,Loduc Creek,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+18,pi:10026858,Aeric Oaks LLC (Dhanesh Kumar; plat owner),Aeric Oaks,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+19,pi:1451101,Almont Homes,Sierra Lake,Atlanta,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+20,pi:10010958,Cortlandt Hights LLC,Residence at New Heights,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+21,pi_raleigh:508156,Darryl Evans Development,Riley Hill Farm,Raleigh,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+22,pi_raleigh:15734853,East Facing Construction Inc,Everest Subdivision,Raleigh,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+23,pi:1449711,Edward Andrews Homes (eahomes.com),Heirloom,Atlanta,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+24,pi:10018859,Grand Estates Mutual LLC,Bellknap South Development,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+25,pi:10019507,Grand Estates Mutual LLC,Bellknap North Development,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+26,pi:10025267,Hany Ahmed (landowner),White Wing Village,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+27,pi:10010357,Hearthstone Homes,Magnolia Oaks,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+28,pi_raleigh:19550784,Heffner Properties Inc (not resolved),"Major Subdivision SUB26-0110 (Dimmock�s Mill Partners, LLC)",Raleigh,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+29,pi:10026586,JG Hollins Investment Inc (plat owner),Esther Residences Square,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+30,pi:1650757,Lanier/Van Sickle Construction Services,Park South Towns RTAP,Charlotte,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+31,pi:10026910,Larsa Properties LLC (plat owner),Bennington Homes,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+32,pi:1451197,Peachtree Residential,Arden On Lanier,Atlanta,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+33,pi:1651436,Real Estate Properties Holding LLC,Sledge Road,Charlotte,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+34,pi:10024238,S Ramirez Investments LLC / BC Encompass Holding LLC (plat owners),Martin Develop Design McDaniels,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+35,pi_raleigh:21607198,SSN Builders,1001 HARRIS MILL RD MORRISVILLE NC,Raleigh,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+36,pi_raleigh:484436,Tall Pines Custom Homes,DSLC - Litchford Road Townhomes,Raleigh,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+37,pi_raleigh:484450,Tephra / Habitat Improvement (Stuart Cullinan),DSLC - HOLMES ST TOWNS,Raleigh,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+38,pi:10025579,Ultramar Investments LLC,Galicia,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+39,pi:1651023,Wayfare Homes,1712 Dunkirk,Charlotte,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+40,pi:10019126,ZC Estates LLC (Daniel Zairick),Escatta,Houston,Plan filed: land development loan coming,CLEAR,Verify,no contact on record; loan CLEAR
+41,pi:7080753,Brad Sweitzer (developer),East Aldine Estates,Houston,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+42,pi_raleigh:24202760,Buildology Ventures,2803 Rochelle,Raleigh,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+43,pi:10313227,CHAMBERS TELGE LLC,Chambers Creek Sec 13 Amending Plat No. 1,Houston,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+44,pi:11529258,Giddens Homes,Scofield Farms Phase 2,Austin,Plat in review: construction loan next,CLEAR,Approve,no contact on record; loan CLEAR
+45,pi:10011445,Gore Investment Corp,Replat of York Runnels Villas,Houston,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+46,pi:10314669,Gracepoint Homes,Kresston Sec 14,Houston,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+47,pi:10313421,Imagination Homes LLC,Magnolia Springs Sec 11,Houston,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+48,pi:11730963,Josh Becker development LLCs,Spoonts Ranch,Austin,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+49,pi:2714205,Marius Covaci,8940 Shields Drive,Charlotte,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+50,pi:7080904,Pelican Builders,Shiloh Hollister Park,Houston,Plat in review: construction loan next,CLEAR,Verify,no contact on record; loan CLEAR
+51,pi:10026370,AV Properties Joint Venture LLC (VMA Portfolios),Brookfield Residences Park,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+52,pi:10025647,AZ Homes LLC (Mohammad Albitar),MDA Development,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+53,pi:10017471,CEDA Investments LLC,White Oak Terrace Estates replat no 1,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+54,pi:10025232,Cabletex Communications LLC,Schurmier Residences,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+55,pi:10022176,Construmex Investments LLC (Edgar Villanueva),Residences at Pate,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+56,pi:10025708,D & L Building Services LLC (Ali Akhavan),Alabama Commons,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+57,pi_raleigh:11269822,Epic Construction Services LLC,PRAP2609-0003 (PREDEV/A),Raleigh,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+58,pi:10021124,J & S Ventures LLC,Orange Grove Sec 2,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+59,pi:10025656,Jose Huerta Medina,Martin View Heights,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+60,pi:10013949,KOA Group Inc,Mason Garden Place,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+61,pi:10026205,Mesa Vieyra Enterprise LLC,Toliver Street Townhomes,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+62,pi:11529161,PHAU - LARIAT 108 LLC,Lariat Section 12A,Austin,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+63,pi:10026291,Parker Keaton Properties LLC,Farmer Park Residences,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+64,pi:10026528,Shepherd D. Smith (individual owner),Camay Oaks,Houston,"Plat recorded, in the window: construction loan now",CLEAR,Verify,no contact on record; loan CLEAR
+65,pi:2712485,Alan Simonini Homes,9426 Brief Rd,Charlotte,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+66,pi_raleigh:24136885,Aland Corp,1014 W Murray Ave,Raleigh,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+67,pi_raleigh:24075060,Hillandale Partners LLC (James Anthony),Hillandale Partners Assemblage,Raleigh,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+68,pi:1674735,Keystone Custom Homes (Evans Coghill Homes),Mayes Meadows Ph 2 (Sub-Infra/BMP),Charlotte,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+69,pi:6724854,Legacy At Harvest Green LLC,LEGACY MANOR SUBDIVISION,Houston,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+70,pi:1650502,Monarch Park LLC,Monarch Park,Charlotte,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+71,pi:10315699,Nuway Homes Texas LP (affiliate Lexington 26 LP),OAK HILLS MONTGOMERY,Houston,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+72,pi_raleigh:18503586,PAKT CONSTRUCTION,Preserve West - Phase 1,Raleigh,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+73,pi:11530489,RCG (Lynn Yuan land-fund family),RCG 48,Austin,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+74,pi:1650484,Veer Homes,Aria Townes (Sardis Road),Charlotte,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+75,pi:11528887,"WHITESTONE CIVIL CONSTRUCTION, LLC",BERRY CREEK CROSSING,Austin,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+76,pi:11510688,Wan Bridge,BELLAIRE TOWNHOMES,Houston,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+77,pi:1674739,likely Northwood Ravin,Greenway Gartens,Charlotte,Plan approved: AD&C loan now,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+78,pi:1650745,Carmel Crossings LLC,Avalon Camel Commons II,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+79,pi:4923321,D.R. Horton; DRB Homes; Lennar (site builders),4840201087 - Warbler Eay,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+80,pi_raleigh:24292667,Highlands at Highgrove LLC (David Raynor),Highlands at Highgrove: Preliminary,Raleigh,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+81,pi:4934505,Homegrown Outdoor Services LLC,2470000054 Gillespie - Invitation Lane,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+82,pi:1452587,JW Collection,Laurel View,Atlanta,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+83,pi:4934323,"Karrus Design, LLC",4560000015 Couick Place - Charlotte Highway,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+84,pi:1651028,MCSW ALTURA LLC,Sam Wilson Residential,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+85,pi:2709675,Mission Properties (Jason McArthur),Mission Huntersville Cottages,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+86,pi:4934458,Norman Merritt Investments LLC,2500000013 Norman Merritt Investments - Sutton Springs Rd,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+87,pi_raleigh:484005,North Hills Investment Partners LLC / Pinellas Corporation,DSLC - PARC VUE PHASE 2,Raleigh,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+88,pi:10025281,R & A Custom Builders LLC,Liberty Green,Houston,Plan filed: land development loan coming,NO ADDRESS,Approve,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+89,pi:1650324,Rea Farms Construction,Rea Farms Major Infrastructure,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+90,pi_raleigh:19550786,Telesis Construction Management LLC,Subdivision - Regulated SUB26-0068,Raleigh,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+91,pi:2709521,Terwilliger Pappas,Matthews Gateway Residential - Phase 2,Charlotte,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+92,pi:10026288,WISTERIA INTERESTS LLC,West 99 GP,Houston,Plan filed: land development loan coming,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+93,pi:7080990,Lakhany family (LK POP Holdings / Lakhany Holdings),Cordoba Estates,Houston,Plat in review: construction loan next,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+94,pi:10315833,Northtex Construction,Granger Pines Way Sec 4B,Houston,Plat in review: construction loan next,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+95,pi:11731102,Reese & Katie Phillips (Phillips Realty),Dawsons Crossing,Austin,Plat in review: construction loan next,NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+96,pi_raleigh:11270004,BBNE Development LLC,HERITAGE HOLLOW (PRELIM/A),Raleigh,"Plat recorded, in the window: construction loan now",NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+97,pi:10026350,Juan Carlos Garcia Sanchez & Mencia Mara Santodomingo (individual owners),Hazard Homes Enclave,Houston,"Plat recorded, in the window: construction loan now",NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+98,pi_raleigh:10639138,Multiple custom builders,LAUREL RIDGE ESTATE,Raleigh,"Plat recorded, in the window: construction loan now",NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+99,pi_raleigh:11438128,TLM Properties of NC LLC,LAKEN RIDGE (PRELIM/A),Raleigh,"Plat recorded, in the window: construction loan now",NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+100,pi_raleigh:11269607,Unknown (possible Caviness family),RYDERBROOK (PRELIM/A),Raleigh,"Plat recorded, in the window: construction loan now",NO ADDRESS,Verify,"no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
+101,pi_raleigh:1408238,Goetze / Deacon Development,Wynstan,Raleigh,Plan approved: AD&C loan now,NO DATA,Verify,no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)
+102,pi_raleigh:508129,Morgan Development,6721 SIBLEY DR WAKE FOREST 27587,Raleigh,Plan approved: AD&C loan now,NO DATA,Verify,no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)
+103,pi_raleigh:484175,Development Partners,DSLC - Winters Hollow,Raleigh,Plan filed: land development loan coming,NO DATA,Verify,no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)
+104,pi_raleigh:988003,Gander Development (land developer),Stancil Farms - Phase II,Raleigh,Plan filed: land development loan coming,NO DATA,Verify,no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)
+105,pi_raleigh:483798,Goetze / Deacon Development,DSLC - The Townes at Worthelen,Raleigh,Plan filed: land development loan coming,NO DATA,Verify,no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)
+106,pi_raleigh:477597,JAKS Development Group (Schuller family),Bridgeberry South,Raleigh,Plan filed: land development loan coming,NO DATA,Verify,no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)
+107,pi_raleigh:7236685,White Oak Estates LLC,White Oak Estates Subdivison,Raleigh,Plan filed: land development loan coming,NO DATA,Verify,no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)

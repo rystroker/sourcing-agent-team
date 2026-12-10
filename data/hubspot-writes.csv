@@ -1,5 +1,27 @@
-time_utc,key,builder,status,company_id,contact_ids,owner_id,note
-2026-12-09T15:04:13Z,B56e86f91,Level Up Contracting,created,62247088476,,404745642,migrated from runs/2026-12-09/hubspot-writes.csv; contact ids not logged then; read-back pending
-2026-12-09T15:04:14Z,Bf7dacff3,SSC,created,62247277493,,81820750,migrated from runs/2026-12-09/hubspot-writes.csv; contact ids not logged then; read-back pending
-2026-12-09T21:22:49Z,B56e86f91,Level Up Contracting,verified,62247088476,,404745642,"read-back 2026-12-09: owner 404745642 (Ben), Homebuilder, 1 contact associated"
-2026-12-09T21:22:49Z,Bf7dacff3,SSC,failed,62247277493,,81820750,"read-back 2026-12-09: owner 81820750 (Mike) ok, 0 contacts associated: company has no contact"
+time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id
+2026-12-09T15:04:13Z,B56e86f91,Level Up Contracting,created,62247088476,,404745642,migrated from runs/2026-12-09/hubspot-writes.csv; contact ids not logged then; read-back pending,,
+2026-12-09T15:04:14Z,Bf7dacff3,SSC,created,62247277493,,81820750,migrated from runs/2026-12-09/hubspot-writes.csv; contact ids not logged then; read-back pending,,
+2026-12-09T21:22:49Z,B56e86f91,Level Up Contracting,verified,62247088476,,404745642,"read-back 2026-12-09: owner 404745642 (Ben), Homebuilder, 1 contact associated",,
+2026-12-09T21:22:49Z,Bf7dacff3,SSC,failed,62247277493,,81820750,"read-back 2026-12-09: owner 81820750 (Mike) ok, 0 contacts associated: company has no contact",,
+2026-12-10T15:37:42Z,B0ecd7459,Exeter Building Company,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-10",create_company,
+2026-12-10T15:45:08Z,B0ecd7459,Exeter Building Company,failed,,,,HubSpot refused company create: hubspot_owner_id is required by this portal's record creator settings; no company created,create_company,
+2026-12-10T15:45:08Z,c:pi:1676257|1,Arthur Rutenberg Homes franchise,intent,56005535671,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:45:23Z,c:pi:1676257|1,Arthur Rutenberg Homes franchise,failed,56005535671,,,"possible duplicate: contact 91894833997 (same name, no company, no email on record)",create_contact,
+2026-12-10T15:45:23Z,c:pi_raleigh:19399255|1,Family Building Company,intent,55592634253,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:45:34Z,c:pi_raleigh:19399255|1,Family Building Company,linked,55592634253,102598783657,,,create_contact,
+2026-12-10T15:45:34Z,c:B48c49282|release|1,JR Homes,intent,31650454351,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:45:57Z,c:B48c49282|release|1,JR Homes,created,31650454351,269267259247,,,create_contact,
+2026-12-10T15:46:11Z,c:B48c49282|release|1,JR Homes,verified,31650454351,269267259247,,associated to company; HubSpot defaulted contact owner to 522778524 (not set by us),create_contact,
+2026-12-10T15:46:11Z,c:B48c49282|release|2,JR Homes,intent,31650454351,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:46:11Z,c:B48c49282|release|2,JR Homes,failed,31650454351,,,"possible duplicate: contact 266474380683 (same name, already on company 31650454351, different email)",create_contact,
+2026-12-10T15:46:16Z,c:pi:1674727|1,Impression Homes,intent,44952823968,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:46:27Z,c:pi:1674727|1,Impression Homes,failed,44952823968,,,"unclear company match: company 44952823968 is a Fort Worth TX builder, contact is an NC SOS manager with no company-domain email; not written",create_contact,
+2026-12-10T15:46:27Z,c:pi_raleigh:14880695|1,Robuck Homes,intent,28686608824,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:46:36Z,c:pi_raleigh:14880695|1,Robuck Homes,linked,28686608824,124228667757,,,create_contact,
+2026-12-10T15:46:36Z,c:pi_raleigh:2502283|1,Scott Lee Homes,intent,56015122979,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:46:54Z,c:pi_raleigh:2502283|1,Scott Lee Homes,created,56015122979,269269034262,,,create_contact,
+2026-12-10T15:47:00Z,c:pi_raleigh:2502283|1,Scott Lee Homes,verified,56015122979,269269034262,,associated to company; portal requires a contact owner so HubSpot defaulted it to 522778524,create_contact,
+2026-12-10T15:47:00Z,c:pi:6724566|1,Cross Custom Homes,intent,31664329076,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:47:09Z,c:pi:6724566|1,Cross Custom Homes,linked,31664329076,142402317100,,,create_contact,
+2026-12-10T15:47:09Z,c:pi_raleigh:508130|1,Raleigh Custom Homes,intent,17254262139,,,"create_contact: live duplicate search to run, then write; plan 2026-12-10",create_contact,
+2026-12-10T15:47:17Z,c:pi_raleigh:508130|1,Raleigh Custom Homes,linked,17254262139,31527,,existing contact names this company in its company field but is not associated to it; association is a Ron item,create_contact,

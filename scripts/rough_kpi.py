@@ -48,70 +48,23 @@ def week_of(day):
 
 
 def loop_dots(slot):
-    """Ryan, 2026-12-08: six circles per Rough builder, one per Loop day ("only 6 circles, bc the first day is both a call
-    and an email"): Day 1 (call + Email 1), Day 3 CEO reply, Day 5 call, Day 6 Email 2, Day 8 call, Day 10 Email 3.
-    g = done on pace, r = missed or done late, y = Day 1 with an email but no call logged, o = not yet actioned (all
-    empty = not started). Each carries its hover text: the action and its date (ISO; the page formats them)."""
-    # Day 3: Ryan sends the CEO reply in the MVP; the rep is responsible for it going out, so it counts like any step
-    names = ["call", "Email 1", "CEO reply (Ryan sends)", "follow-up call", "Email 2", "follow-up call", "Email 3"]
-    plays = (slot.get("plays") or [])[:7]
-    if slot.get("arm") == "control":
-        n = int(slot.get("touches") or 0)
-        return [["g" if i < n else "o", f"Attempt {i + 1} logged" if i < n else f"Attempt {i + 1}: your own cadence"] for i in range(6)]
-    if len(plays) < 2:
-        return []
-
-    def one(p):
-        act = f"Day {p.get('day')} {names[p['step'] - 1] if 0 < p.get('step', 0) <= 7 else p.get('kind')}"
-        if p.get("done"):
-            return ["r", f"{act}: done late {p['done']} (due {p.get('due')})"] if p.get("status") == "done late" else ["g", f"{act}: done {p['done']}"]
-        if p.get("status") == "overdue":
-            if p.get("step") == 3:   # Ryan's step (Ryan, 2026-12-09): the red names its owner
-                return ["r", f"{act}: no CEO reply from Ryan logged (due {p.get('due')})"]
-            return ["r", f"{act}: missed (due {p.get('due')})"]
-        if p.get("status") == "not started":
-            return ["o", f"{act}: not started"]
-        return ["o", f"{act}: due {p.get('due')}"]
-
-    c, m = plays[0], plays[1]                     # Day 1: the call and Email 1 share one circle
-    if c.get("status") == "not started":
-        d1 = ["o", "Day 1 call + Email 1: not started"]
-    elif c.get("status") == "email only":
-        d1 = ["y", f"Day 1: Email 1 sent {m.get('done') or slot.get('loop_started') or ''} · no call logged"]
-    elif c.get("done") and m.get("done"):
-        d1 = ["g" if "late" not in (c.get("status", "") + m.get("status", "")) else "r", f"Day 1: call {c['done']} + Email 1 {m['done']}"]
-    elif c.get("done"):
-        d1 = ["r" if m.get("status") == "overdue" else "o", f"Day 1: call {c['done']} · Email 1 " + ("missed" if m.get("status") == "overdue" else f"due {m.get('due')}")]
-    else:
-        d1 = one(c)
-    return [d1] + [one(p) for p in plays[2:]]
+    """The circles scripts/loop.py derived for this builder (Ryan, 2026-12-10: one definition, one function, readers
+    only). [state, hover]: g done on pace, r missed or late, y Day 1 email with no call logged, o not yet, x not live."""
+    return slot.get("circles") or []
 
 
 def loop_status(slot, today):
-    """Where a Rough builder stands in its loop today: group (overdue, today, notstarted, later), days late, next play."""
-    plays = slot.get("plays") or []
+    """Where a Rough builder stands in its loop today, read from loop.py's summary: group (overdue, today, notstarted,
+    later), days late, next step."""
     touches = int(slot.get("touches") or 0)
-    base = {"touches": touches, "calls": int(slot.get("calls") or 0), "emails": int(slot.get("emails") or 0),
+    sm = slot.get("loop_summary") or {"group": "notstarted" if touches == 0 else "later", "days_late": 0, "next_label": "", "next_due": ""}
+    return {"touches": touches, "calls": int(slot.get("calls") or 0), "emails": int(slot.get("emails") or 0),
             "last_touch": slot.get("last_touch") or "", "arm": slot.get("arm") or "", "day": slot.get("day"),
             # Ryan, 2026-12-08: show when a started loop has no logged call (an email filled Day 1)
             "no_call": slot.get("arm") == "loop" and touches > 0 and int(slot.get("calls") or 0) == 0,
-            "dots": loop_dots(slot)}
-    if slot.get("arm") == "control":
-        nxt = next((p for p in plays if (_d(p["due"]) or today) >= today), None)
-        return dict(base, group="notstarted" if touches == 0 else "later", days_late=0,
-                    next_label="Your own cadence", next_due=nxt["due"] if nxt else "")
-    if touches == 0 or any(p.get("status") == "not started" for p in plays):   # Day 1 starts at the first attempt (Ryan, 2026-12-08)
-        return dict(base, group="notstarted", days_late=0, next_label="Day 1 call · starts with your first attempt", next_due="")
-    over = [p for p in plays if p.get("status") == "overdue"]
-    if over:
-        p = over[0]
-        return dict(base, group="overdue", days_late=max(int(x.get("days_late") or 0) for x in over),
-                    next_label=p.get("label") or "", next_due=p["due"])
-    nxt = next((p for p in plays if p.get("status") in ("due", "upcoming")), None)
-    if nxt and (nxt.get("status") == "due" or _d(nxt["due"]) == today):
-        return dict(base, group="today", days_late=0, next_label=nxt.get("label") or "", next_due=nxt["due"])
-    return dict(base, group="notstarted" if touches == 0 else "later", days_late=0,
-                next_label=(nxt or {}).get("label") or "", next_due=(nxt or {}).get("due") or "")
+            "dots": loop_dots(slot), "group": sm["group"], "days_late": sm["days_late"],
+            "next_label": sm["next_label"], "next_due": sm["next_due"],
+            "steps_done": sm.get("steps_done"), "live_steps": sm.get("live_steps")}
 
 
 def call_order(cards, today_status, rank_of):

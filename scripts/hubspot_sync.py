@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""HubSpot sync: one reconcile from what HubSpot should hold to what it holds (Ryan, 2026-12-10: "If the contact has been
+Identified, and we've already paid for that contact Info, then It should be stored In HubSpot, no matter whether It's
+assigned or not"; "the agent doesn't set the owner field, the allocation release should set the owner").
+
+The repo holds keys and decisions; people's details live in HubSpot. Every write is one op in the ledger
+(data/hubspot-writes.csv: ids only, never a phone or email). Ops, smallest set that closes the gap:
+  create_company   a builder with a paid contact, or released by Ryan (release gate passes), and no HubSpot company.
+                   Owner = the released rep, else blank. Its wanted contacts go in the same call, associated.
+  create_contact   a paid contact (or a released builder's contact) not yet on the builder's existing company.
+  set_owner        a company this team created with a blank owner, once Ryan releases the builder: owner = that rep.
+                   The owner field only, nothing else.
+Wanted state:
+  - every paid Elementix contact (runs/*/lead-contacts-elementix.csv, a git-ignored working file from 2026-12-10), with
+    its key: the Elementix person id when the file carries one, else <lead id>|<slot>;
+  - every builder Ryan released to Ben or Mike (runs/<d>/launch/picks.json) that passes release_creates.gate.
+What HubSpot has: the ledger (our own writes), company ids on the Call List, the registry lookup and the board pull
+(contacts by email and phone, so a contact already there is never written twice).
+
+    python3 -I scripts/hubspot_sync.py --plan --date D      -> runs/D/hubspot-creates.json (the ops; release_creates.py runs them)
+    python3 -I scripts/hubspot_sync.py --test
+Stdlib only; no connector call."""
+import argparse, csv, glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import release_creates as RC  # noqa: E402  ledger, contact_props, company_name, gate, picks
+import registry as REG  # noqa: E402
+import team as TM  # noqa: E402
+import facts as F  # noqa: E402
+
+DONE = ("created", "verified", "linked")   # an op in one of these is in HubSpot
+OPEN = RC.OPEN
+
+
+def _runs(pattern, date):
+    return [p for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*", pattern))) if p.split(os.sep)[-2] <= date]
+
+
+def paid_contacts(date):
+    """[(lead id, builder, contact key, name, title, phones, emails, source)] for every Elementix contact we paid for."""
+    out, seen = [], set()
+    for p in _runs("lead-contacts-elementix.csv", date):
+        for r in csv.DictReader(open(p, newline="", encoding="utf-8")):
+            for n in "12":
+                name = (r.get(f"contact_{n}_name") or "").strip()
+                if not name or not ((r.get(f"contact_{n}_phones") or "").strip() or (r.get(f"contact_{n}_emails") or "").strip()):
+                    continue
+                ck = "c:" + ((r.get(f"contact_{n}_person_id") or "").strip() or f"{r['id']}|{n}")
+                if ck in seen:
+                    continue
+                seen.add(ck)
+                out.append({"lead": r["id"], "builder": r.get("builder", ""), "key": ck, "name": name, "title": r.get(f"contact_{n}_title", ""),
+                            "phones": r.get(f"contact_{n}_phones", ""), "emails": r.get(f"contact_{n}_emails", ""),
+                            "person_id": (r.get(f"contact_{n}_person_id") or "").strip(),
+                            "source": f"Elementix contact we paid for ({p.split(os.sep)[-2]})"})
+    return out
+
+
+def ledger_ops():
+    """{key: newest ledger row}; a row with no op is a release create from before the sync (company + its contacts)."""
+    return RC.ledger()
+
+
+def company_of(builder, k, L, cl_ids, look, board_ids=None):
+    """The builder's HubSpot company id, or '': our own write first, then the registry's pick (registry.best_company: a
+    lookup row marked chosen, the rep's record, the latest activity; the Call List id as the hint), then a lookup match."""
+    led = L.get(k)
+    if led and led.get("status") in DONE and led.get("company_id"):
+        return led["company_id"]
+    bi = (board_ids or {}).get(k)
+    if bi:   # the record the reps work: the one on the board pull
+        return bi
+    rows = [r for rs in look.values() for r in rs]
+    best = REG.best_company(builder, hubspot_id=cl_ids.get(builder) or cl_ids.get(k) or None, lookup=rows)
+    if best:
+        return best
+    for x in look.get(builder, []) + look.get(k, []):
+        if x.get("verdict") in ("match", "chosen") and x.get("company_id"):
+            return x["company_id"]
+    return ""
+
+
+def board_ids(date):
+    """{builder key: HubSpot company id} from the newest board pull (the records the reps work)."""
+    bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= date)
+    return {RC.key_of(b): str(v["hubspot_company_id"]) for x in bp[-1:] for b, v in json.load(open(x, encoding="utf-8")).items()
+            if not b.startswith("_") and isinstance(v, dict) and v.get("hubspot_company_id")}
+
+
+def board_contacts(date):
+    """{company id: set of normalized phones and emails} from the newest board pull: contacts HubSpot already holds."""
+    out = {}
+    bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= date)
+    for x in bp[-1:]:
+        for b, v in json.load(open(x, encoding="utf-8")).items():
+            if not b.startswith("_") and isinstance(v, dict) and v.get("hubspot_company_id"):
+                s = out.setdefault(str(v["hubspot_company_id"]), set())
+                for c in v.get("contacts") or []:
+                    s |= {_n(c.get("phone")), _n(c.get("email"))} - {""}
+    return out
+
+
+def _n(v):
+    v = (v or "").strip().lower()
+    d = re.sub(r"\D", "", v)
+    return v if "@" in v else (d[-10:] if len(d) >= 10 else "")
+
+
+def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None):
+    """-> list of op dicts (status ready / blocked / held, with why). Pure given its inputs (the self-test passes them)."""
+    L = RC.ledger() if L is None else L
+    cl = cl if cl is not None else {r["builder"]: r for r in RC.rd(os.path.join(ROOT, "runs", date, "call-list.csv"))}
+    cl_k = {RC.key_of(b): r for b, r in cl.items()}
+    cl_ids = {**{b: r.get("hubspot_company_id", "") for b, r in cl.items() if r.get("hubspot_company_id")},
+              **{k: r.get("hubspot_company_id", "") for k, r in cl_k.items() if r.get("hubspot_company_id")}}
+    if look is None:
+        look = {}
+        for r in REG.load_lookup():
+            look.setdefault(r["builder"], []).append(r)
+    pk = RC.picks(date) if pk is None else pk
+    board = board_contacts(date) if board is None else board
+    paid = paid_contacts(date) if paid is None else paid
+    owners = TM.field("owner_id") if owners is None else owners
+    bids = board_ids(date) if bids is None else bids
+    ac = RC.address_checks(date) if os.path.isdir(os.path.join(ROOT, "runs")) else {}
+    ops, by_builder = [], {}
+    for c in paid:
+        by_builder.setdefault(RC.key_of(c["builder"]), {"builder": c["builder"], "contacts": [], "lead": c["lead"]})["contacts"].append(c)
+    released = {}
+    for b, p in pk.items():
+        if b and p.get("pick") in ("Ben", "Mike") and p.get("released_at"):
+            k = RC.key_of(b)
+            released[k] = (b, p)
+            by_builder.setdefault(k, {"builder": b, "contacts": [], "lead": ""})
+    for k, w in sorted(by_builder.items()):
+        b = w["builder"]
+        rel = released.get(k)
+        cid = company_of(b, k, L, cl_ids, look, bids)
+        have = board.get(cid, set()) if cid else set()
+        wanted = []
+        for c in w["contacts"]:
+            props, note, held = RC.contact_props(c["name"], c["title"], c["phones"], c["emails"], c["source"])
+            wanted.append({"key": c["key"], "person_id": c["person_id"], "properties": props, "note": note, "held": held})
+        if rel:   # a released builder also wants Keenan's contacts on its company (today's release path)
+            row = cl.get(rel[0]) or cl_k.get(k) or {}
+            for i, c in enumerate(RC.contacts_for(rel[0], row.get("site_code", "")) if RC.DATE else []):
+                if "Source: Elementix" not in c["note"]:   # a paid contact is wanted once, under its own key (above)
+                    wanted.append({"key": f"c:{k}|release|{i + 1}", "person_id": "", **c})
+        seen_d, dd = set(), []
+        for c in wanted:   # one person once per builder, whichever list named them
+            d_ = {_n(c["properties"].get("phone")), _n(c["properties"].get("email"))} - {""}
+            if not (d_ & seen_d):
+                dd.append(c)
+            seen_d |= d_
+        wanted = dd
+        todo = []
+        for c in wanted:
+            led = L.get(c["key"])
+            if led and led.get("status") in OPEN:
+                continue   # written or in progress
+            if {_n(c["properties"].get("phone")), _n(c["properties"].get("email"))} & have - {""}:
+                continue   # HubSpot already has this person on the company
+            todo.append(c)
+        rep = (rel[1]["pick"].lower() if rel else "")
+        owner = owners.get(rep, "") if rel else ""
+        if not cid:
+            why = ""
+            if rel and not w["contacts"]:
+                row = cl.get(rel[0]) or cl_k.get(k)
+                st, why = RC.gate(row, rel[1], False, ac.get(k) or ac.get(b), L.get(k))
+                if st != "ready":
+                    ops.append({"op": "create_company", "key": k, "builder": b, "status": "blocked", "why": why})
+                    continue
+            ready = [c for c in todo if not c["held"]]
+            if not ready and not rel:
+                ops += [_held(k, b, c) for c in todo if c["held"]]
+                continue   # a paid contact we cannot write (no deliverable email): no empty company
+            led = L.get(k)
+            if led and led.get("status") in OPEN:
+                continue
+            ops.append({"op": "create_company", "key": k, "builder": b, "status": "ready", "why": "", "owner_id": owner, "rep": rep,
+                        "company": {**RC.COMPANY_DEFAULTS, "name": RC.company_name(b), "hubspot_owner_id": owner,
+                                    "description": f"AO key: {k}. " + (f"Released to {rel[1]['pick']} {rel[1]['released_at'][:10]}. " if rel else
+                                                   "Contact paid for in Elementix; no rep yet. ") + "Source: Avenue One sourcing."},
+                        "contacts": [{"key": c["key"], "person_id": c["person_id"], "properties": c["properties"], "note": c["note"]} for c in ready],
+                        "search": _search(k, b, ready)})
+            ops += [_held(k, b, c) for c in todo if c["held"]]
+            continue
+        for c in todo:
+            if c["held"]:
+                ops.append(_held(k, b, c))
+            else:
+                ops.append({"op": "create_contact", "key": c["key"], "builder": b, "status": "ready", "why": "", "company_id": cid,
+                            "contact": {"properties": c["properties"], "note": c["note"]}, "person_id": c["person_id"],
+                            "search": _search(k, b, [c])})
+        led = L.get(k)
+        ours_blank = led and led.get("status") in DONE and led.get("company_id") == cid and not led.get("owner_id")
+        if rel and ours_blank and owner and (L.get(k + "|owner") or {}).get("status") not in OPEN:
+            ops.append({"op": "set_owner", "key": k + "|owner", "builder": b, "status": "ready", "why": "", "company_id": cid,
+                        "owner_id": owner, "rep": rep})
+    return ops
+
+
+def _held(k, b, c):
+    return {"op": "create_contact", "key": c["key"], "builder": b, "status": "held", "why": c["held"],
+            "name": f'{c["properties"].get("firstname", "")} {c["properties"].get("lastname", "")}'.strip()}
+
+
+def _search(k, b, cons):
+    return {"company_description_contains": f"AO key: {k}", "company_names": sorted({b, RC.company_name(b)}),
+            "contact_emails": [c["properties"]["email"] for c in cons if c["properties"].get("email")],
+            "contact_phones": [c["properties"]["phone"] for c in cons if c["properties"].get("phone")]}
+
+
+def plan(date):
+    RC.DATE = date
+    ops = plan_ops(date)
+    p = os.path.join(ROOT, "runs", date, "hubspot-creates.json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump({"date": date, "rows": ops}, open(p, "w", encoding="utf-8"), indent=1)
+    from collections import Counter
+    c = Counter((o["op"], o["status"]) for o in ops)
+    for o in ops:
+        who = o.get("name") or ", ".join(f'{x["properties"].get("firstname", "")} {x["properties"].get("lastname", "")}'.strip()
+                                         for x in (o.get("contacts") or ([o["contact"]] if o.get("contact") else [])))
+        print(f'{o["status"]:8} {o["op"]:15} {o["builder"][:40]:40} {who[:40]:40} {o.get("why", "")[:60]}')
+    print(" · ".join(f"{op} {st} {n}" for (op, st), n in sorted(c.items())) + f" -> {os.path.relpath(p, ROOT)}")
+    return 0
+
+
+def self_test():
+    paid = [{"lead": "L1", "builder": "New Builder", "key": "c:p1", "name": "Ann Lee", "title": "Owner", "phones": "919-555-0101",
+             "emails": "ann@nb.com (deliverable)", "person_id": "p1", "source": "Elementix"},
+            {"lead": "L2", "builder": "Known Builder", "key": "c:p2", "name": "Bo Ray", "title": "", "phones": "919-555-0102",
+             "emails": "bo@kb.com", "person_id": "p2", "source": "Elementix"},
+            {"lead": "L3", "builder": "Known Builder", "key": "c:p3", "name": "Cy Day", "title": "", "phones": "919-555-0103",
+             "emails": "cy@kb.com", "person_id": "p3", "source": "Elementix"},
+            {"lead": "L4", "builder": "Risky Builder", "key": "c:p4", "name": "Di Fox", "title": "", "phones": "919-555-0104",
+             "emails": "di@x.com (risky)", "person_id": "p4", "source": "Elementix"}]
+    kk = RC.key_of("Known Builder")
+    look = {"Known Builder": [{"verdict": "match", "company_id": "900"}]}
+    board = {"900": {"9195550103"}}   # Cy Day is already on the company in HubSpot
+    ops = plan_ops("2026-12-10", L={}, cl={}, look=look, pk={}, board=board, paid=paid, owners={"ben": "404745642"}, bids={})
+    by = {(o["op"], o["builder"], o["status"]) for o in ops}
+    ok = [("create_company", "New Builder", "ready") in by,
+          [o for o in ops if o["op"] == "create_company"][0]["company"]["hubspot_owner_id"] == "",
+          ("create_contact", "Known Builder", "ready") in by and sum(o["builder"] == "Known Builder" for o in ops) == 1,
+          ("create_contact", "Risky Builder", "held") in by and not any(o["op"] == "create_company" and o["builder"] == "Risky Builder" for o in ops)]
+    nk = RC.key_of("New Builder")
+    L = {nk: {"key": nk, "status": "verified", "company_id": "901", "owner_id": ""}, "c:p1": {"status": "verified"}, "c:p2": {"status": "verified"}}
+    look2 = {**look, "New Builder": [{"verdict": "chosen", "company_id": "901"}]}
+    pk = {"New Builder": {"builder": "New Builder", "pick": "Ben", "released_at": "2026-12-11T10:00:00Z"}}
+    ops2 = plan_ops("2026-12-11", L=L, cl={}, look=look2, pk=pk, board=board, paid=paid[:3], owners={"ben": "404745642"}, bids={})
+    ok += [[(o["op"], o["owner_id"]) for o in ops2 if o["status"] == "ready"] == [("set_owner", "404745642")],
+           not plan_ops("2026-12-11", L={**L, nk + "|owner": {"status": "verified"}}, cl={}, look=look2, pk=pk, board=board,
+                        paid=paid[:3], owners={"ben": "404745642"}, bids={}),   # re-run on the result: nothing left to do
+           not [o for o in plan_ops("2026-12-11", L={**L, nk: {**L[nk], "owner_id": "81820750"}}, cl={}, look=look2, pk=pk, board=board,
+                                    paid=paid[:3], owners={"ben": "404745642"}, bids={}) if o["op"] == "set_owner"]]   # never over an owner
+    print("hubspot_sync self-test:", "PASS" if all(ok) else f"FAIL {ok}")
+    return 0 if all(ok) else 1
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    sys.exit(self_test() if a.test else plan(a.date))

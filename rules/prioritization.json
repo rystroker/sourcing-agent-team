@@ -1,5 +1,5 @@
 {
- "version": "2026-12-09.1",
+ "version": "2026-12-10.1",
  "lot_band": {
   "min": 5,
   "max": null,
@@ -470,8 +470,8 @@
   ],
   "events": [
    "new filing",
-   "plan \u2192 plat recorded",
-   "land \u2192 plan filed",
+   "plan → plat recorded",
+   "land → plan filed",
    "homes started",
    "sold out / built out / stalled",
    "filing date now on record",
@@ -634,8 +634,13 @@
      "Keenan's filing",
      "Elementix deed or parcel owner"
     ],
-    "on_fail": [],
-    "on_unknown": []
+    "on_fail": [
+     "NOT_THEIRS"
+    ],
+    "on_unknown": [
+     "NO_SITE",
+     "OWNER_UNTIED"
+    ]
    },
    {
     "id": "timely",
@@ -768,7 +773,38 @@
     "when": "a HubSpot owner on the company",
     "text": "owned by an active rep: route to that rep",
     "owner": ""
+   },
+   "NOT_THEIRS": {
+    "kind": "reconsider",
+    "gate": "theirs",
+    "when": "the parcel owner is another builder, or bought after the filing and is not tied to the builder",
+    "text": "the parcel belongs to someone else",
+    "owner": ""
+   },
+   "NO_SITE": {
+    "kind": "fix",
+    "gate": "theirs",
+    "when": "no address, a 'near' address, no house number, or no exact parcel match",
+    "text": "Add the APN or a street address",
+    "owner": "Keenan"
+   },
+   "OWNER_UNTIED": {
+    "kind": "fix",
+    "gate": "theirs",
+    "when": "a parcel owner found, tied neither to the builder nor to anyone else",
+    "text": "Tie the parcel owner to the builder",
+    "owner": "Claude"
    }
+  },
+  "address_check": {
+   "fail_holds": true,
+   "recheck_days": 90,
+   "unusable_address": [
+    "^near ",
+    "^no address",
+    "no house number",
+    "^no street address"
+   ]
   },
   "verify": {
    "pass_threshold_test": 8,
@@ -853,6 +889,83 @@
      "since": "2026-12-01"
     }
    ]
+  }
+ },
+ "loop": {
+  "length_bd": 10,
+  "window": "after_previous_live_day",
+  "arms": {
+   "loop": {
+    "steps": [
+     {
+      "step": 1,
+      "day": 1,
+      "kind": "call",
+      "owner": "rep",
+      "name": "Call",
+      "circle": 1,
+      "live": true
+     },
+     {
+      "step": 2,
+      "day": 1,
+      "kind": "email",
+      "owner": "rep",
+      "name": "Email 1",
+      "circle": 1,
+      "live": true
+     },
+     {
+      "step": 3,
+      "day": 3,
+      "kind": "email",
+      "owner": "ceo",
+      "name": "CEO reply",
+      "circle": 2,
+      "live": false
+     },
+     {
+      "step": 4,
+      "day": 5,
+      "kind": "call",
+      "owner": "rep",
+      "name": "Follow-up call",
+      "circle": 3,
+      "live": true
+     },
+     {
+      "step": 5,
+      "day": 6,
+      "kind": "email",
+      "owner": "rep",
+      "name": "Email 2",
+      "circle": 4,
+      "live": true
+     },
+     {
+      "step": 6,
+      "day": 8,
+      "kind": "call",
+      "owner": "rep",
+      "name": "Follow-up call",
+      "circle": 5,
+      "live": true
+     },
+     {
+      "step": 7,
+      "day": 10,
+      "kind": "email",
+      "owner": "rep",
+      "name": "Email 3",
+      "circle": 6,
+      "live": true
+     }
+    ]
+   },
+   "control": {
+    "max_touches": 7,
+    "window_bd": 10
+   }
   }
  }
 }

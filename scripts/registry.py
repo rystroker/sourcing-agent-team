@@ -2,7 +2,8 @@
 """The builder registry: one id per builder (Ryan, 2026-12-08, the systems-engineer plan step 1: "one identity").
 
 data/registry/builders.csv holds one row per builder:
-  builder_id, name, aliases (|), hubspot_company_ids (|), sheet_names (|), parent_builder_id, status, sources
+  builder_id, name, aliases (|), hubspot_company_ids (|), sheet_names (|), parent_builder_id, status, sources, merged_from,
+  entities (|, "elementix_entity_id:source": recorded owners tied to the builder by the address check; kept on every build)
 Names are matched here and only here. Every other script joins on builder_id via resolve().
 
 Build (merges, never renumbers: an id once given is kept; a merge keeps the older id and lists the other in merged_from):
@@ -28,7 +29,8 @@ REG = os.path.join(ROOT, "data", "registry", "builders.csv")
 # link: one row per (builder, company) seen, with the owner and last activity used to pick the record a rep works.
 LOOKUP = os.path.join(ROOT, "data", "registry", "hubspot-lookup.csv")
 LOOKUP_COLS = ["builder", "company_id", "company_name", "domain", "owner_id", "created", "last_activity", "verdict", "checked_on", "source"]
-COLS = ["builder_id", "name", "aliases", "hubspot_company_ids", "sheet_names", "parent_builder_id", "status", "sources", "merged_from"]
+COLS = ["builder_id", "name", "aliases", "hubspot_company_ids", "sheet_names", "parent_builder_id", "status", "sources", "merged_from",
+        "entities"]
 
 
 LEGAL = re.compile(r"\s+(llc|l l c|inc|incorporated|lp|llp|ltd|limited|corp|corporation|pllc)$")
@@ -190,6 +192,7 @@ def build(date=None, path=REG, obs=None):
         if src == "sheet:builders":
             sheet_names.add(name.strip())
     out = []
+    prev_e = {r["builder_id"]: r.get("entities") or "" for r in old}   # ties learned by the address check survive every build
     for g in groups.values():
         olds = sorted({old_by_key[k] for k in g if k in old_by_key})
         seed = sorted(g)[0]
@@ -201,7 +204,8 @@ def build(date=None, path=REG, obs=None):
         name = (sh or sorted(als, key=lambda a: (-sum(1 for o in obs if o[0].strip() == a), len(a))))[0] if als else seed
         out.append({"builder_id": bid, "name": name, "aliases": "|".join(als), "hubspot_company_ids": "|".join(hss),
                     "sheet_names": "|".join(sh), "parent_builder_id": "", "status": "", "sources": "|".join(src),
-                    "merged_from": "|".join(olds[1:])})
+                    "merged_from": "|".join(olds[1:]), "entities": "|".join(sorted({e for o in olds for e in
+                                                                                       (prev_e.get(o) or "").split("|") if e}))})
     prev = {r["builder_id"]: r for r in old}
     for r in out:   # keep hand-set fields
         p = prev.get(r["builder_id"])
@@ -221,9 +225,12 @@ class Registry:
     """resolve(name, hubspot_id) -> builder_id. HubSpot id wins; then the name (normalized once, here)."""
     def __init__(self, path=REG):
         self.rows = load(path)
-        self.by_h, self.by_n, self.by_id = {}, {}, {}
+        self.by_h, self.by_n, self.by_id, self.by_e = {}, {}, {}, {}
         for r in self.rows:
             self.by_id[r["builder_id"]] = r
+            for e in (r.get("entities") or "").split("|"):
+                if e:
+                    self.by_e.setdefault(e.split(":")[0], r["builder_id"])
             for h in r["hubspot_company_ids"].split("|"):
                 if h:
                     self.by_h[h] = r["builder_id"]
@@ -242,6 +249,31 @@ class Registry:
 
     def get(self, bid):
         return self.by_id.get(bid, {})
+
+    def owner_of(self, entity_id):
+        """The builder an Elementix entity is tied to, or None."""
+        return self.by_e.get(entity_id or "")
+
+    def entities(self, bid):
+        return {e.split(":")[0] for e in (self.get(bid).get("entities") or "").split("|") if e}
+
+
+def tie(builder_id, entity_id, source, path=REG):
+    """Record that an Elementix entity belongs to a builder (the address check found the builder owns the parcel through
+    it). Adds to the entities column only; never moves or renumbers a builder. -> True if added."""
+    rows = load(path)
+    hit = [r for r in rows if r["builder_id"] == builder_id]
+    if not hit or not entity_id:
+        return False
+    have = [e for e in (hit[0].get("entities") or "").split("|") if e]
+    if entity_id in {e.split(":")[0] for e in have}:
+        return False
+    hit[0]["entities"] = "|".join(sorted(have + [f"{entity_id}:{source}"]))
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=COLS)
+        w.writeheader()
+        w.writerows({c: r.get(c) or "" for c in COLS} for r in rows)
+    return True
 
 
 def load_lookup(path=None):
@@ -324,14 +356,22 @@ def self_test():
     assert best_company("Impression Homes", reg=R3, lookup=lk) == "44952823968", "else the one with logged activity"
     assert best_company("South Creek Construction", reg=R3, lookup=lk) == "62247134311", "a record marked wrong is never used"
     assert best_company("Nobody Builders", reg=R3, lookup=lk) == ""
-    print("registry self-test: 9 passed")
+    b = R3.resolve("Weaver Homes")
+    assert tie(b, "e-1", "parcel:x", path=p) and not tie(b, "e-1", "parcel:y", path=p), "a tie is added once"
+    assert Registry(p).owner_of("e-1") == b and Registry(p).entities(b) == {"e-1"}
+    build(obs=obs, path=p)
+    assert Registry(p).owner_of("e-1") == b, "a rebuild keeps the ties"
+    print("registry self-test: 12 passed")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", action="store_true"); ap.add_argument("--date"); ap.add_argument("--dupes", action="store_true")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--tie", nargs=3, metavar=("BUILDER_ID", "ENTITY_ID", "SOURCE"))
     a = ap.parse_args()
+    if a.tie:
+        print("tied" if tie(*a.tie) else "already tied, or no such builder")
     if a.test:
         return self_test()
     if a.build:

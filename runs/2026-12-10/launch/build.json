@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-10",
+ "built_by": "scripts/make_app.py",
+ "outputs": {
+  "app.html": "64fd4b0360ad32b8bedfb46f68996ee1b6ee5f603a8c77856835af182d99be6d",
+  "gtm-app.html": "534462aa1eca11742f21235dfe50e1b88828a44567bd3628570522307213774c"
+ }
+}

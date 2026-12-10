@@ -1,0 +1,8 @@
+{"date": "2026-12-10", "source": "subagent completion notifications (subagent_tokens); the Strategist's own tokens come from the session meter", "agents": [
+ {"agent": "builder-prioritization", "step": "Call List, Radar load, Verify", "model": "sonnet", "tokens": 180079},
+ {"agent": "scoreboard", "step": "Scoreboard, engagement rate, calendar", "model": "sonnet", "tokens": 164474},
+ {"agent": "general-purpose", "step": "Elementix contact lookups", "model": "sonnet", "tokens": 247375},
+ {"agent": "general-purpose", "step": "pull worker (history, board, My Projects)", "model": "haiku", "tokens": 112363},
+ {"agent": "builder-prioritization", "step": "Elementix Priority re-checks", "model": "sonnet", "tokens": 123434},
+ {"agent": "outreach-prep", "step": "first-email drafts", "model": "sonnet", "tokens": 50179}
+]}

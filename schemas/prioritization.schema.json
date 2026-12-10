@@ -1665,6 +1665,7 @@
     "triage",
     "gates",
     "patterns",
+    "address_check",
     "verify",
     "contacts",
     "placement"
@@ -1892,6 +1893,32 @@
       }
      }
     },
+    "address_check": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "fail_holds",
+      "recheck_days",
+      "unusable_address"
+     ],
+     "properties": {
+      "fail_holds": {
+       "type": "boolean"
+      },
+      "recheck_days": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "unusable_address": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    },
     "verify": {
      "type": "object",
      "required": [
@@ -2099,6 +2126,112 @@
      "additionalProperties": {
       "type": "string",
       "minLength": 1
+     }
+    }
+   }
+  },
+  "loop": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "length_bd",
+    "window",
+    "arms"
+   ],
+   "properties": {
+    "length_bd": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "window": {
+     "enum": [
+      "after_previous_live_day"
+     ]
+    },
+    "arms": {
+     "type": "object",
+     "required": [
+      "loop",
+      "control"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "loop": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "steps"
+       ],
+       "properties": {
+        "steps": {
+         "type": "array",
+         "minItems": 1,
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "step",
+           "day",
+           "kind",
+           "owner",
+           "name",
+           "circle",
+           "live"
+          ],
+          "properties": {
+           "step": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "day": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "kind": {
+            "enum": [
+             "call",
+             "email"
+            ]
+           },
+           "owner": {
+            "enum": [
+             "rep",
+             "ceo"
+            ]
+           },
+           "name": {
+            "type": "string"
+           },
+           "circle": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "live": {
+            "type": "boolean"
+           }
+          }
+         }
+        }
+       }
+      },
+      "control": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "max_touches",
+        "window_bd"
+       ],
+       "properties": {
+        "max_touches": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "window_bd": {
+         "type": "integer",
+         "minimum": 1
+        }
+       }
+      }
      }
     }
    }

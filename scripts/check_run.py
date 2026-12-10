@@ -577,6 +577,28 @@ def check_rough_log_parity(run, root):
     return bad
 
 
+CONTACTS_CUTOVER = "2026-12-10"   # Ryan, 2026-12-10: paid contacts live in HubSpot; from this day no contact file is tracked
+
+
+def tracked(pattern):
+    """Paths git tracks under ROOT that match a glob (git ls-files)."""
+    import subprocess
+    r = subprocess.run(["git", "-C", ROOT, "ls-files", "--", pattern], capture_output=True, text=True)
+    return [x for x in r.stdout.split("\n") if x]
+
+
+def check_contacts_out_of_git(run, root):
+    """Ryan, 2026-12-10 ("c"; "we've already paid for that contact Info, then It should be stored In HubSpot"): the repo
+    holds keys only. A lead-contacts-elementix.csv or a hubspot-creates.json (the write payload) dated on or after the
+    cutover must never be tracked (.gitignore)."""
+    bad = []
+    for p in tracked("runs/*/lead-contacts-elementix.csv") + tracked("runs/*/hubspot-creates.json"):
+        d = p.split("/")[1]
+        if d >= CONTACTS_CUTOVER:
+            bad.append(f"{p}: tracked; paid contacts live in HubSpot (git rm --cached it; .gitignore covers it)")
+    return bad
+
+
 def check_leads(run, root):
     """Leads plan, chunk 2: runs/<d>/leads.json is the one file for every lead. The triage list and the unlock queue must
     agree with it, and no lead in the Pool (or Ready) may carry a failed gate (PLAN.md section 11, the 6 gates)."""
@@ -670,6 +692,29 @@ def check_hubspot_link(run, root):
     return bad
 
 
+LOOP_HOME = {"scripts": None}   # None = scripts/ (the self-test points it at a plant)
+LOOP_COPIES = [(r"\[\s*1\s*,\s*1\s*,\s*3\s*,\s*5\s*,\s*6\s*,\s*8\s*,\s*10\s*\]", "a copy of the Loop's days"),
+               (r"def play_schedule\b", "its own Loop schedule"),
+               (r"LB_ICONS\s*=", "a hard-coded list of Loop icons"),
+               (r'"Email 1",\s*"CEO', "its own list of Loop step names")]
+
+
+def check_loop_single_source(run, root):
+    """Ryan, 2026-12-10 ("simple architecture ... data organization and systems scaling"): the Loop has one definition
+    (rules/prioritization.json "loop") and one function (scripts/loop.py). No other script may carry Loop days, step
+    names, icons or its own touch-to-step matching."""
+    d = LOOP_HOME["scripts"] or os.path.join(root, "scripts")
+    bad = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".py") or f in ("loop.py", "check_run.py"):
+            continue
+        txt = open(os.path.join(d, f), encoding="utf-8").read()
+        for pat, what in LOOP_COPIES:
+            if re.search(pat, txt):
+                bad.append(f"scripts/{f} carries {what}: read rules/prioritization.json \"loop\" through scripts/loop.py instead")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -692,7 +737,9 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("funnel", "Funnel log: the one record; the Rough view and Rough log match it", check_rough_log_parity),
           ("pulls", "Pulls: every pulled file matches its schema", check_pulls),
           ("build", "One build: published apps match a fresh build", check_one_build),
-          ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads)]
+          ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
+          ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
+          ("loop", "The Loop: one definition, one function", check_loop_single_source)]
 
 
 def run_checks(run, root, only=None):
@@ -760,6 +807,9 @@ def self_test():
                           "gates": {"timely": {"result": "fail", "why": "already building"}}}]},                      # with a failed gate
               open(os.path.join(tmp, "leads.json"), "w"))
     json.dump({"rows": [{"id": "planted", "builder": "Planted Builder", "in_rough": "ben"}]}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # plant: a worked builder on triage
+    global tracked
+    _tr = tracked
+    tracked = lambda pattern: ["runs/2099-01-01/lead-contacts-elementix.csv"]   # plant: a contact file committed
     os.remove(os.path.join(tmp, "launch", "gtm-app.html"))   # plant: the shared app rebuilt without Ryan's copy
     with open(os.path.join(tmp, "launch", "app.html"), "a", encoding="utf-8") as _f:   # plant: the live app patched in place
         _f.write("<!-- patched -->")
@@ -805,7 +855,12 @@ def self_test():
         {"builder": "Planted Voicemail Builder", "reason": "engaged (HubSpot lifecycle): moves to My Projects", "left_on": "2099-01-02",
          "entered": "2026-12-01", "company_id": "1"})
     json.dump(_st, open(_ps, "w"))
+    _lp = os.path.join(os.path.dirname(tmp), "loop-plant"); os.makedirs(_lp, exist_ok=True)   # plant: a script with its own Loop days
+    open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n")
+    LOOP_HOME["scripts"] = _lp
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    tracked = _tr
+    LOOP_HOME["scripts"] = None
     ok = True
     for key, label, _ in CHECKS:
         caught = len(after[key]) > len(base[key])

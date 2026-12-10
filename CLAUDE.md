@@ -79,8 +79,10 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
 1. **No agent contacts a builder, lender or rep.** No email sent, no call, no post. Gmail *drafts* only where an
    agent's brief allows; a draft is never sent.
 2. **HubSpot is the record.** Agents may:
-   - create company and contact records (with associations, and an owner on a new record) for builders on a rep's
-     approved list, after a duplicate check. Never update, delete or merge;
+   - create company and contact records (with associations) after a duplicate check: for builders on a rep's approved
+     list (owner = the rep), and for every contact we paid Elementix for, assigned or not (owner blank; Ryan, 2026-12-10).
+     The release sets the owner of a company this team created with a blank owner. Never delete or merge; no other update.
+     The repo holds keys only (`data/hubspot-writes.csv`); phones and emails live in HubSpot, never in git;
    - change an existing company's owner only with Ryan's yes, through his access (company owner field only);
    - write each rep's own Loop sequence (steps, messages, enrolling that rep's Loop builders, the Loop company fields:
      Loop arm, Loop start date, Filing to mention), once Ron approves the permissions.

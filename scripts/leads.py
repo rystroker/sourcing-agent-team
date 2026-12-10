@@ -10,7 +10,7 @@ runs/<date>/leads.json holds each of Keenan's leads once, with:
   was       the older fields it maps from (suggest, verify, codes, placed, loan, checks), so nothing is lost in the move
 The Radar, the Pool, the unlock queue and Keenan's fix list are views of this file. It reads only what the intake chain
 already wrote (lead-triage.json, lead-attached.json, verify/verdicts.csv, data/verify/facts.csv, radar-loaded.json,
-lead-contacts-elementix.csv, the HubSpot board pull, address-checks.csv when it exists) and decides nothing new: a
+lead-contacts-elementix.csv, the HubSpot board pull, the parcel owner in data/verify/facts.csv) and decides nothing new: a
 difference between this file and those views is a bug, and check_run "leads" reports it.
 
     python3 -I scripts/leads.py --date 2026-12-09       after load_approved.py, before unlock_queue.py
@@ -40,11 +40,6 @@ def elementix_contacts(date):
         if p.split(os.sep)[-2] <= date:
             out.update({r["id"]: r for r in csv.DictReader(open(p, encoding="utf-8"))})
     return out
-
-
-def address_checks(date):
-    p = newest("address-checks.csv", date)
-    return {r.get("id") or r.get("key"): (r.get("verdict") or "").strip().lower() for r in csv.DictReader(open(p, encoding="utf-8"))} if p else {}
 
 
 def contact_of(r, ex, date):
@@ -98,7 +93,7 @@ def build(date):
     FA = UQ.facts_loans()
     lp = newest("radar-loaded.json", date)
     PLC = {x["id"]: x for x in json.load(open(lp, encoding="utf-8"))["rows"]} if lp else {}
-    EX, AC = elementix_contacts(date), address_checks(date)
+    EX = elementix_contacts(date)
     import datetime as dt
     day = dt.date.fromisoformat(date)
     uq = {x["id"]: x for x in UQ.queue(rows, FA, UQ.found_contacts(date), UQ.PL["unlock_loan_results"], lambda r: F.in_hubspot(r, date))}
@@ -106,7 +101,7 @@ def build(date):
     for r in rows:
         f, v, pl = FA.get(r["id"], {}), V.get(r["id"], {}), PLC.get(r["id"], {})
         st, pat, own, nxt = stage_of(r, v, pl)
-        g = VR.gates(r, f, day, contact_of(r, EX.get(r["id"]), date), AC.get(r["id"]))
+        g = VR.gates(r, f, day, contact_of(r, EX.get(r["id"]), date), VR.tie_inputs(r, f, date))
         out.append({"id": r["id"], "builder": r.get("builder", ""), "builder_id": r.get("builder_id", ""), "project": r.get("project", ""),
                     "county": r.get("county", ""), "metro": r.get("metro", ""), "window": r.get("window", ""), "order": r.get("order"),
                     "date": r.get("date", ""), "lots": r.get("lots", ""), "stage": st, "pattern": pat, "owner": own, "next": nxt,
@@ -154,10 +149,11 @@ def views_agree(date, run=None):
         want = [i for i, _ in sorted(((x["id"], x["unlock"]) for x in L.values() if x["unlock"]), key=lambda t: t[1])]
         if q != want:
             bad.append(f"unlock-queue.csv ({len(q)}) differs from leads.json ({len(want)})")
+    shadow = set() if VR.AC["fail_holds"] else {"theirs"}   # gate 3 shows but holds nothing until Ryan turns it on
     for x in L.values():
-        if x["stage"] in ("Pool", "Ready") and any(g["result"] == "fail" for g in x["gates"].values()):
-            bad.append(f"{x['id']} {x['builder']}: {x['stage']} with a failed gate (" +
-                       ", ".join(k for k, g in x["gates"].items() if g["result"] == "fail") + ")")
+        failed = [k for k, g in x["gates"].items() if g["result"] == "fail" and k not in shadow]
+        if x["stage"] in ("Pool", "Ready") and failed:
+            bad.append(f"{x['id']} {x['builder']}: {x['stage']} with a failed gate (" + ", ".join(failed) + ")")
     return bad
 
 

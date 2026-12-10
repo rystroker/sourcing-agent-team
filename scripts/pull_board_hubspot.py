@@ -61,6 +61,11 @@ def builder_ids(date):
             for s in r.get("slots", []):
                 if s.get("builder") and s.get("company_id"):
                     ids[s["builder"]] = s["company_id"]
+    # every company this team wrote (data/hubspot-writes.csv): paid contacts live in HubSpot, and cards read them from here
+    led = os.path.join(ROOT, "data", "hubspot-writes.csv")
+    for r in (rd(led) if os.path.exists(led) else []):
+        if r.get("company_id") and r.get("status") in ("created", "verified", "linked") and r.get("builder"):
+            ids.setdefault(r["builder"], r["company_id"])
     return ids
 
 
