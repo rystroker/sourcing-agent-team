@@ -196,6 +196,10 @@ loan-payoff trigger (adopting the process says yes in principle; the CLAUDE.md w
 Ryan, 2026-12-10: "I want to tidyup all of my ongoing efforts and stamp the MVP. What's outstanding?" Git tag
 `mvp-2026-12-10` on main. Section 9 (2026-12-02) is superseded by this section.
 
+**Stamped:** gate GREEN at commit `aa8d16f` (2026-12-10 22:2x UTC, `runs/2026-12-10/mvp-check.md`): 30 self-tests, 29 checks,
+2 rep saves. The cloud can't push tags (403), so the tag is set from Ryan's Mac:
+`git fetch origin && git tag -a mvp-2026-12-10 aa8d16f -m "MVP 2026-12-10" && git push origin mvp-2026-12-10`.
+
 **Live on main**
 
 | Part | What runs | Where |
