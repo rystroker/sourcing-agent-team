@@ -20,7 +20,7 @@ Writes: runs/<date>/rough-state.json, runs/<date>/rough-status.md   (--out-dir t
         data/events/funnel.csv              one rough_record event per slot, exit, removal or rep setting that changed
 
 RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth; README "The Rough")
-  * Slots: 15 per rep. A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
+  * Slots: rules daily_cap.hand_per_rep_per_loop per rep (25 from 2026-12-11 if Ryan approves; 15 before). A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
     on or after its entry, or a HubSpot lifecycle of Engaged or later: it moves to My Projects, Ryan 2026-12-04), is DISQUALIFIED, gets a CALLBACK date (CB1), or FINISHES its 6
     touches (Control arm also leaves when its 15-business-day window closes). Only activity dated BEFORE the run date
     counts, so a slot vacated on day N is refilled on the morning of day N+1.
@@ -527,7 +527,7 @@ def run(a):
         return 0
 
     rules = json.load(open(a.rules, encoding="utf-8"))["daily_cap"]
-    size = int(rules.get("hand_per_rep_per_loop", 15))
+    size = int(rules["hand_per_rep_per_loop"])   # only from the rules, no fallback (Ryan, 2026-12-10, S4)
     ceiling = rules.get("hand_ceiling")
     ceiling_note = "rules daily_cap.hand_ceiling"
     if ceiling is None:

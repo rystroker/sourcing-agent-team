@@ -388,7 +388,7 @@ _MR_ID, _MR_NAME, _MR_KEY = RK.master(_RUN_DIR)
 SLOTS = {(k, sl["builder"]): sl for k in REPS for sl in ((_st.get("reps", {}).get(k, {}) or {}).get("slots") or [])
          if sl.get("status") in ("filled", "locked") and sl.get("builder")} if _states else {}
 MINE = RK.my_projects(_RUN_DIR, RUN_DATE) or {}
-EXTRA = {k: {"rough": RK.summary(_st, k, RUN_DATE) if _states else {"cap": 15, "engaged": []}, "mine": MINE.get(k, []),
+EXTRA = {k: {"rough": RK.summary(_st, k, RUN_DATE) if _states else {"cap": json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["daily_cap"]["hand_per_rep_per_loop"], "engaged": []}, "mine": MINE.get(k, []),
              "mine_pulled": bool(MINE),
              # Ryan, 2026-12-07 (engagement check): slots locked until the rep answers the check (scripts/rough.py)
              "checks": [{"builder": sl.get("builder", ""), "company_id": str(sl.get("company_id") or ""), "project": sl.get("project", ""),

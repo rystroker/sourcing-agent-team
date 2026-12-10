@@ -123,6 +123,10 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
+.callbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 10px;font:600 12px var(--k-f-body);color:var(--k-text)}
+.callbar>b{font:700 12px var(--k-f-body);margin-right:2px}.callb{font:600 12px var(--k-f-body);border:1px solid #D0D5DD;border-radius:999px;padding:3px 10px;background:#FFFFFF;color:var(--k-text);cursor:pointer}
+.callb:hover{border-color:#0073E6}.callb[aria-pressed=true]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.callb:disabled{opacity:.5;cursor:default}
+.callbar .k-muted{font-weight:400}.callbar input[type=date]{font:500 12px var(--k-f-body);border:1px solid #D0D5DD;border-radius:5px;padding:2px 4px}
 .eckbox{background:#FEF7C3;border:1.5px solid #F0B429;border-radius:8px;padding:6px 10px;margin:0 0 12px}
 .eck-hd{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;min-width:0}.eck-hd b{font:700 13px var(--k-f-body);color:#713B12;white-space:nowrap}
 .eck-hd small{font:400 12px var(--k-f-body);color:#713B12;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -279,7 +283,9 @@ const edLoad=()=>{try{const x=JSON.parse(localStorage.getItem(EDKEY)||"{}");if(x
 const edKeep=()=>{try{localStorage.setItem(EDKEY,JSON.stringify(EDR))}catch(_){}};
 edLoad();
 const eckey=r=>String(r.hsid||r.company_id||r.builder||"");
-const needsCheck=r=>!!r&&!ECK[eckey(r)]&&(r.lock||(!r.my&&engagedNow(r)));
+let CALLS={},CTAP={},CPEND={};
+const connectedHere=r=>(CALLS[eckey(r)]||[]).some(c=>c.outcome==="Connected");
+const needsCheck=r=>!!r&&!ECK[eckey(r)]&&(r.lock||(!r.my&&(engagedNow(r)||connectedHere(r))));
 const ourLoan=r=>{const v=String(r.loan_check||(r.noLoan?"CLEAR":"not screened"));return /not screened/i.test(v)?"not screened":v.toUpperCase().replace("LOAN UNCLEAR","UNCLEAR")};
 function loanResult(r,f){const o=ourLoan(r);if(!f||f==="Not asked")return "";
 if(/IN PLACE/.test(o))return f==="Yes, lined up"?"matches":"loan may not be in place";
@@ -291,12 +297,15 @@ const edone=d=>!!(d.project_ok&&fixOk(d,"lots")&&fixOk(d,"stage")&&d.financing&&
 const chips=(k,q,opts,v)=>opts.map(o=>`<button type="button" class="eckb" data-k="${e(k)}" data-q="${q}" data-v="${e(o)}" aria-pressed="${v===o}">${e(o)}</button>`).join("");
 /* Ryan, 2026-12-08: "The quick check takes up way too much real estate. It should 25% of your current example. Maybe 30
    max": one compact line of dropdowns (project, lots, stage, financing, loan kind) under a one-line header. */
-function eckSection(r){if(!needsCheck(r))return "";const k=eckey(r),d=EDR[k]=EDR[k]||{};
+/* Ryan, 2026-12-10 (Outreach Alignment, Ben: "I can't answer for projects I haven't discussed"): every row starts on
+   "Not asked", so one Save works; the rep changes only what was discussed. */
+function eckDefaults(d){if(!d.project_ok)d.project_ok="Not asked";if(!d.lots_ok)d.lots_ok="Not asked";if(!d.stage_ok)d.stage_ok="Not asked";if(!d.financing)d.financing="Not asked";return d}
+function eckSection(r){if(!needsCheck(r))return "";const k=eckey(r),d=EDR[k]=eckDefaults(EDR[k]||{});
 const stage=r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",res=loanResult(r,d.financing),lots=String(r.lots||"");
 const op=(v,t,sel)=>`<option value="${e(v)}"${sel?" selected":""}>${e(t)}</option>`;
 const sel=(f,lab,opts)=>`<label class="eck-s"><span>${e(lab)}</span><select class="eck-in" data-k="${e(k)}" data-f="${f}">${opts}</select></label>`;
 const stv=d.stage_ok==="Right"?"__right":d.stage_ok==="Fix"?d.stage_fix:d.stage_ok||"";
-return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>Quick check</b><small>${e(r.builder)} is Engaged in HubSpot. Confirm or fix, then Save to unlock a slot.</small></div>`
+return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>Quick check</b><small>${e(r.builder)} ${engagedNow(r)?"is Engaged in HubSpot":"connected on your call"}. Change only what you discussed, then Save to unlock a slot.</small></div>`
 +(ECAN===false?`<div class="eck-err" role="alert">Your answers can't save from this view. Tell Ryan.</div>`:"")
 +`<div class="eck-line">`
 +sel("project_ok","Project",op("","Pick",!d.project_ok)+["Right","Not theirs","Not asked"].map(x=>op(x,x==="Right"?"Theirs, right":x,d.project_ok===x)).join(""))
@@ -307,7 +316,7 @@ return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>
 +(KINDQ.has(d.financing)?sel("loan_kind","Kind",op("","Pick",!d.loan_kind)+KINDS.map(x=>op(x,x,d.loan_kind===x)).join("")):"")
 +`</div><div class="eck-ft">Our loan check: <b>${e(ourLoan(r))}</b>${res?` · <span class="eck-res${/missed|may not|in place/.test(res)?" off":" ok"}">your answer: ${e(res)}</span>`:""}</div>`
 +(EERR[k]?`<div class="eck-err" role="alert">Not saved. Your answers are kept on this device. Press Save again, or tell Ryan. <small class="k-muted">(code: ${e(EERR[k])})</small></div>`:"")+`</section>`}
-function eckSync(){const b=document.getElementById("ecksave"),r=D[cur];if(!b||!r)return;const ok=edone(EDR[eckey(r)]||{})&&ECAN!==false;b.disabled=!ok;b.title=ok?"Save and unlock a slot":"Answer every row to unlock a slot";
+function eckSync(){const b=document.getElementById("ecksave"),r=D[cur];if(!b||!r)return;const ok=edone(eckDefaults(EDR[eckey(r)]=EDR[eckey(r)]||{}))&&ECAN!==false;b.disabled=!ok;b.title=ok?"Save and unlock a slot":"Answer every row to unlock a slot";
 const h=0}
 function eckDecorate(){const r=D[cur],m=document.getElementById("mark");if(!m||!needsCheck(r))return;
 m.outerHTML=`<button class="k-btn k-sm k-primary" id="ecksave" disabled>Save to unlock a slot</button>`;
@@ -318,17 +327,19 @@ const c=document.createElement("div");c.className="eck-coin";c.setAttribute("ari
 const x0=a.left+a.width/2-20,y0=a.top-20,x1=tg.left+tg.width/2-20,y1=tg.top+tg.height/2-20;c.style.left=x0+"px";c.style.top=y0+"px";
 const an=c.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${(x1-x0)*0.35}px,${Math.min(-90,(y1-y0)*0.5-90)}px) scale(1.25)`,offset:.35},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.4)`}],{duration:1300,easing:"cubic-bezier(.3,.7,.4,1)"});
 an.onfinish=()=>{c.remove();const t=document.createElement("div");t.className="eck-plus";t.textContent="+1 slot open";t.style.left=(x1+34)+"px";t.style.top=(y1+30)+"px";(document.querySelector(".ws")||document.body).appendChild(t);setTimeout(()=>t.remove(),1400)};return an}catch(_){}}
-async function eckSave(r,btn){const k=eckey(r),d=EDR[k]||{};if(!edone(d))return;
-const doc={builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",rep:rep,
+async function eckSave(r,btn){const k=eckey(r),d=eckDefaults(EDR[k]||{});if(!edone(d))return;
+const doc={kind:"check",builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",rep:rep,
 project_ok:d.project_ok,lots_ours:String(r.lots||""),lots_ok:d.lots_ok,lots_fix:d.lots_ok==="Fix"?String(d.lots_fix||""):"",
 stage_ours:r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",stage_ok:d.stage_ok,stage_fix:d.stage_ok==="Fix"?String(d.stage_fix||""):"",
 financing:d.financing,loan_kind:KINDQ.has(d.financing)?d.loan_kind:"",loan_check_ours:ourLoan(r),loan_check_result:loanResult(r,d.financing),by:EUID,at:new Date().toISOString()};
 const fail=c=>{EERR[k]=String(c||"unavailable");edKeep();btn.textContent="Save again";draw()};
 if(!EDB)return fail("no shared store in this view");
 btn.disabled=true;btn.textContent="Saving…";
-try{const ref=EDB.collection("engage_checks").doc(String(k).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x");await ref.set(doc);
+try{const ref=EDB.collection("engage_checks").doc(rkey(k));await ref.set(doc);
 const s=await ref.get(),x=s&&s.exists?s.data():null;
-if(!x||(s.metadata&&s.metadata.fromCache)||x.at!==doc.at||x.financing!==doc.financing)return fail("not confirmed")}
+if(!x||(s.metadata&&s.metadata.fromCache)||x.at!==doc.at||x.financing!==doc.financing)return fail("not confirmed");
+if(d.project_ok==="Not theirs"){const nt={kind:"not_theirs",builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",site_code:String(r.site_code||""),rep:rep,by:EUID,at:doc.at};
+await EDB.collection("engage_checks").doc(rkey("nt_"+k+"_"+(nt.site_code||nt.project))).set(nt)}}
 catch(err){return fail(err&&err.code)}
 delete EERR[k];delete EDR[k];edKeep();
 const an=coin(btn);const fin=()=>{ECK[k]=doc;ECKPOP[rep]=1;draw();setTimeout(()=>{ECKPOP[rep]=0;summary()},1200)};if(an)an.finished.then(fin,fin);else fin()}
@@ -339,7 +350,37 @@ document.addEventListener("change",ev=>{const t=ev.target.closest&&ev.target.clo
 if(f==="stage"){delete d.stage_fix;d.stage_ok=v==="__right"?"Right":v==="Not asked"?"Not asked":v?"Fix":"";if(d.stage_ok==="Fix")d.stage_fix=v}
 else{d[f]=v;if(f==="financing"&&!KINDQ.has(v))delete d.loan_kind}edKeep();draw()},true);
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):"";if(u&&u.can){ECAN=await u.can("data.write");if(ECAN===false)draw()}}catch(_){}
-db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(x&&(x.financing||x.q1||x.q2))n[String(x.company_id||x.builder||"")]=x});ECK=Object.assign(n,ECK);draw()},()=>{})}catch(_){}})();
+db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={},c={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(!x)return;const ck=String(x.company_id||x.builder||"");
+if(x.kind==="call"){if(x.rep===rep)(c[ck]=c[ck]||[]).push(x)}else if((x.kind||"check")==="check"&&(x.financing||x.q1||x.q2))n[ck]=x});
+Object.values(c).forEach(a=>a.sort((p,q)=>String(q.at).localeCompare(String(p.at))));ECK=Object.assign(n,ECK);CALLS=Object.assign(c,CALLS);draw()},()=>{})}catch(_){}})();
+
+/* Ryan, 2026-12-10 (Outreach Alignment): the rep marks each PHONE call's outcome at the moment of the call ("only need
+   this for phone calls as HubSpot will automatically track the replies"). One record: an engage_checks row of kind
+   "call" (scripts/rep_inputs.py, schemas/rep-input.schema.json), keyed call_<rep>_<company>_<tap>; a second press of
+   the same outcome within 10 seconds reuses the tap, so a double-tap saves once. Read back before it shows as saved.
+   Connected opens the Quick check. Call logging in HubSpot stays as it is. */
+const COUT=["Connected","Voicemail","Gatekeeper","No answer","Not interested","Callback"];
+function rkey(s){return String(s).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x"}
+const ago=iso=>{try{return new Date(iso).toLocaleDateString(undefined,{month:"short",day:"numeric"})}catch(_){return ""}};
+function callBar(r){if(!r)return "";const k=eckey(r),last=(CALLS[k]||[])[0],p=CPEND[k]||{};
+return `<div class="callbar" role="group" aria-label="Phone call outcome"><b>This call:</b>`
++COUT.map(o=>`<button type="button" class="callb" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${p.o===o}" ${ECAN===false||p.busy?"disabled":""}>${e(o)}</button>`).join("")
++(p.o==="Callback"?`<input type="date" class="callcb" data-k="${e(k)}" value="${e(p.cb||"")}" aria-label="Callback date"><button type="button" class="callb" data-k="${e(k)}" data-o="Callback" data-go="1" ${p.cb?"":"disabled"}>Save callback</button>`:"")
++(p.err?`<span class="eck-err" role="alert">Not saved (${e(p.err)}). Press it again, or tell Ryan.</span>`:last?`<span class="k-muted">Last: ${e(last.outcome)}${last.callback?" → "+e(last.callback):""} · ${e(ago(last.at))}</span>`:`<span class="k-muted">Phone calls only. Emails track themselves in HubSpot.</span>`)
++`</div>`}
+async function callSave(r,o,cb){const k=eckey(r),now=Date.now(),t=CTAP[k];
+const tap=t&&t.o===o&&now-t.t<10000?t.id:now.toString(36)+Math.random().toString(36).slice(2,6);CTAP[k]={o,t:now,id:tap};
+const doc={kind:"call",builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",rep:rep,outcome:o,callback:o==="Callback"?String(cb||""):"",tap,by:EUID,at:new Date(now).toISOString()};
+CPEND[k]={o,cb,busy:1};draw();
+try{if(!EDB)throw{code:"no shared store in this view"};const ref=EDB.collection("engage_checks").doc(rkey("call_"+rep+"_"+k+"_"+tap));await ref.set(doc);
+const s=await ref.get(),x=s&&s.exists?s.data():null;if(!x||(s.metadata&&s.metadata.fromCache)||x.tap!==tap||x.outcome!==o)throw{code:"not confirmed"}}
+catch(err){CPEND[k]={o,cb,err:String((err&&err.code)||"unavailable")};draw();return}
+CALLS[k]=[doc].concat((CALLS[k]||[]).filter(x=>x.tap!==tap));delete CPEND[k];draw()}
+document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .callb");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;const k=b.dataset.k,o=b.dataset.o;
+if(o==="Callback"&&!b.dataset.go){CPEND[k]={o:"Callback",cb:(CPEND[k]||{}).cb||""};draw();return}
+callSave(r,o,o==="Callback"?(CPEND[k]||{}).cb:"")},true);
+document.addEventListener("input",ev=>{const t=ev.target.closest&&ev.target.closest(".callbar .callcb");if(!t)return;const p=CPEND[t.dataset.k]=CPEND[t.dataset.k]||{o:"Callback"};p.cb=t.value;
+const g=t.parentNode.querySelector('[data-go="1"]');if(g)g.disabled=!t.value},true);
 
 /* Ryan, 2026-12-06: "Add a Last Action column showing the last effort to the Rough group and last comms with the engaged
    My projects": Rough = our last attempt (call or email); My Projects = the latest contact either way (attempt or connection) */
@@ -375,7 +416,7 @@ return `<section class="loopbar" aria-label="Project status"><span class="lb-l">
 function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>(!r.my||r.lock)&&!((r.lock||engagedNow(r))&&ECK[eckey(r)]));   /* a locked engagement holds its slot (Ryan, 2026-12-08) */
 const cnt=G=>DR.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 DR.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
-const cap=X.cap||15,open=Math.max(0,cap-DR.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
+const cap=X.cap,open=Math.max(0,cap-DR.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;
 const late=DR.filter(r=>(r.loop||{}).arm==="loop"&&(r.loop||{}).touches>0&&Kit.lateDue((r.loop||{}).next_due)).length;
 const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<late?" late":k<DR.length?" in":""}${k===DR.length&&ECKPOP[rep]?" pop":""}"></i>`).join("");
 /* Ryan, 2026-12-08: "the status bar ... does not need copy, it should be intuitive"; then "show this [the Loop timeline] on
@@ -438,7 +479,7 @@ def _swaps(logo_uri):
         ("function file(){const r=D[cur],c=r.contacts;",
          'function file(){if(!D.length){document.getElementById("file").innerHTML="<p>No builders in this Rough today.</p>";return}const r=D[cur],c=r.contacts;'),
         ("draw();\n</script>", BOOT + "draw();\n</script>"),
-        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
+        ("${LB}${BH.html}\n${BH.chart", "${LB}${BH.html}\n${typeof callBar===\"function\"?callBar(r):\"\"}${typeof eckSection===\"function\"?eckSection(r):\"\"}${BH.chart"),
         ('<article class="file" id="file" aria-live="polite"></article></div>',
          '<div class="rcol"><section id="sum" aria-label="The Rough"></section>'
          '<article class="file" id="file" aria-live="polite"></article></div></div>'),
