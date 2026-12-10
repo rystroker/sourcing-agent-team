@@ -277,6 +277,7 @@ def main():
         r["placed_why"] = x.get("why", "")
         if x.get("loan") and x.get("loan") != "Not run":
             r["loan"] = x["loan"]   # the status code (CLEAR, NO ADDRESS, ENTITY MATCH, LOAN UNCLEAR, LOAN IN PLACE)
+        r["parcel_checked_on"] = ""
         if AC_["fail_holds"]:   # gate 3 (Ryan, 2026-12-10, "a"): a parcel owned by someone else holds the lead
             fx = FS.get(r["id"]) or {}
             res_, why_, _ = VR.theirs(r, fx, VR.tie_inputs(r, fx, a.date)) if fx.get("checked_on") else ("unknown", "", "")
