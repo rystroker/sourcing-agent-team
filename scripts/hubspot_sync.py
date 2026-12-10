@@ -62,15 +62,30 @@ def ledger_ops():
     return RC.ledger()
 
 
-def company_of(builder, k, L, cl_ids, look):
-    """The builder's HubSpot company id, or '': our own write first, then the Call List, then the registry lookup."""
+def company_of(builder, k, L, cl_ids, look, board_ids=None):
+    """The builder's HubSpot company id, or '': our own write first, then the registry's pick (registry.best_company: a
+    lookup row marked chosen, the rep's record, the latest activity; the Call List id as the hint), then a lookup match."""
     led = L.get(k)
     if led and led.get("status") in DONE and led.get("company_id"):
         return led["company_id"]
+    bi = (board_ids or {}).get(k)
+    if bi:   # the record the reps work: the one on the board pull
+        return bi
+    rows = [r for rs in look.values() for r in rs]
+    best = REG.best_company(builder, hubspot_id=cl_ids.get(builder) or cl_ids.get(k) or None, lookup=rows)
+    if best:
+        return best
     for x in look.get(builder, []) + look.get(k, []):
         if x.get("verdict") in ("match", "chosen") and x.get("company_id"):
             return x["company_id"]
-    return cl_ids.get(builder) or cl_ids.get(k) or ""
+    return ""
+
+
+def board_ids(date):
+    """{builder key: HubSpot company id} from the newest board pull (the records the reps work)."""
+    bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= date)
+    return {RC.key_of(b): str(v["hubspot_company_id"]) for x in bp[-1:] for b, v in json.load(open(x, encoding="utf-8")).items()
+            if not b.startswith("_") and isinstance(v, dict) and v.get("hubspot_company_id")}
 
 
 def board_contacts(date):
@@ -92,7 +107,7 @@ def _n(v):
     return v if "@" in v else (d[-10:] if len(d) >= 10 else "")
 
 
-def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None):
+def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None):
     """-> list of op dicts (status ready / blocked / held, with why). Pure given its inputs (the self-test passes them)."""
     L = RC.ledger() if L is None else L
     cl = cl if cl is not None else {r["builder"]: r for r in RC.rd(os.path.join(ROOT, "runs", date, "call-list.csv"))}
@@ -107,6 +122,7 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
     board = board_contacts(date) if board is None else board
     paid = paid_contacts(date) if paid is None else paid
     owners = TM.field("owner_id") if owners is None else owners
+    bids = board_ids(date) if bids is None else bids
     ac = RC.address_checks(date) if os.path.isdir(os.path.join(ROOT, "runs")) else {}
     ops, by_builder = [], {}
     for c in paid:
@@ -120,7 +136,7 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
     for k, w in sorted(by_builder.items()):
         b = w["builder"]
         rel = released.get(k)
-        cid = company_of(b, k, L, cl_ids, look)
+        cid = company_of(b, k, L, cl_ids, look, bids)
         have = board.get(cid, set()) if cid else set()
         wanted = []
         for c in w["contacts"]:
@@ -225,7 +241,7 @@ def self_test():
     kk = RC.key_of("Known Builder")
     look = {"Known Builder": [{"verdict": "match", "company_id": "900"}]}
     board = {"900": {"9195550103"}}   # Cy Day is already on the company in HubSpot
-    ops = plan_ops("2026-12-10", L={}, cl={}, look=look, pk={}, board=board, paid=paid, owners={"ben": "404745642"})
+    ops = plan_ops("2026-12-10", L={}, cl={}, look=look, pk={}, board=board, paid=paid, owners={"ben": "404745642"}, bids={})
     by = {(o["op"], o["builder"], o["status"]) for o in ops}
     ok = [("create_company", "New Builder", "ready") in by,
           [o for o in ops if o["op"] == "create_company"][0]["company"]["hubspot_owner_id"] == "",
@@ -235,12 +251,12 @@ def self_test():
     L = {nk: {"key": nk, "status": "verified", "company_id": "901", "owner_id": ""}, "c:p1": {"status": "verified"}, "c:p2": {"status": "verified"}}
     look2 = {**look, "New Builder": [{"verdict": "chosen", "company_id": "901"}]}
     pk = {"New Builder": {"builder": "New Builder", "pick": "Ben", "released_at": "2026-12-11T10:00:00Z"}}
-    ops2 = plan_ops("2026-12-11", L=L, cl={}, look=look2, pk=pk, board=board, paid=paid[:3], owners={"ben": "404745642"})
+    ops2 = plan_ops("2026-12-11", L=L, cl={}, look=look2, pk=pk, board=board, paid=paid[:3], owners={"ben": "404745642"}, bids={})
     ok += [[(o["op"], o["owner_id"]) for o in ops2 if o["status"] == "ready"] == [("set_owner", "404745642")],
            not plan_ops("2026-12-11", L={**L, nk + "|owner": {"status": "verified"}}, cl={}, look=look2, pk=pk, board=board,
-                        paid=paid[:3], owners={"ben": "404745642"}),   # re-run on the result: nothing left to do
+                        paid=paid[:3], owners={"ben": "404745642"}, bids={}),   # re-run on the result: nothing left to do
            not [o for o in plan_ops("2026-12-11", L={**L, nk: {**L[nk], "owner_id": "81820750"}}, cl={}, look=look2, pk=pk, board=board,
-                                    paid=paid[:3], owners={"ben": "404745642"}) if o["op"] == "set_owner"]]   # never over an owner
+                                    paid=paid[:3], owners={"ben": "404745642"}, bids={}) if o["op"] == "set_owner"]]   # never over an owner
     print("hubspot_sync self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 
