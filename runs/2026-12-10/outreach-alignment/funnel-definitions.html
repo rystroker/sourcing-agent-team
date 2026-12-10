@@ -19,6 +19,12 @@ h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;font-we
 .sub{margin:8px 0 0;color:var(--soft);font-size:16.5px;max-width:72ch}
 .swim{margin-top:24px;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px;overflow:hidden}
 .grid{display:grid;grid-template-columns:120px repeat(7,minmax(0,1fr));gap:0}
+.lane.ow{background:light-dark(#eef0f4,#18263a);color:var(--ink)}
+.cell.ow{background:light-dark(#eef0f4,#18263a);border-top:3px solid var(--card)}
+.cell.ow.end{border-radius:0 0 12px 0}
+.mk,.mk2{display:block;width:max-content;font-size:11.5px;font-weight:800;color:#fff;background:var(--hs);border-radius:6px;padding:1px 8px;margin-bottom:5px}
+.mk2{background:var(--navy);color:var(--card)}
+.lt{display:none}
 .lane{font-size:13px;font-weight:800;padding:12px 10px;display:flex;align-items:center;border-radius:12px 0 0 12px}
 .lane.app{background:var(--pale);color:var(--blue)}
 .lane.hs{background:var(--hsbg);color:var(--hs)}
@@ -69,7 +75,10 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
  .hd h3{margin:0}
  .cell.app::after{display:none}
  .cell{border-radius:10px}
- .cell.hs{border-top:0;margin-left:6px}
+ .cell.hs,.cell.ow{border-top:0;margin:6px 0 0}
+ .lt{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:2px}
+ .grid{grid-template-columns:minmax(0,1fr)!important}
+ .hd{grid-column:1!important}
  .def{grid-template-columns:minmax(0,1fr)}
  .two,.rule3{grid-template-columns:minmax(0,1fr)}
 }
@@ -78,7 +87,7 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
 
 <div class="wrap">
   <h1>How a county filing becomes a HubSpot Lead</h1>
-  <p class="sub">For Ron, before Friday's 9–11. Top lane: what our app does on its own. Bottom lane: what lands in HubSpot at each step. The app creates the company and the Lead; reps run the sequence.</p>
+  <p class="sub">For Ron, before Friday's 9–11. Three lanes: what our app does, what it writes to HubSpot, and who owns the record at each step. Orange tags mark where a new prospect enters HubSpot; the navy tag marks where the owner is set.</p>
 
   <div class="swim">
     <div class="grid" id="grid"></div>
@@ -123,21 +132,21 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
 <script>
 {
   const S=[
-    {h:"Signal",app:["<b>A filing lands</b>Plan submitted or approved, plat submitted or approved, other permits. From Keenan's sheet."],hs:'<span class="none">nothing yet</span>'},
-    {h:"Five gates",app:["<b>Checked automatically</b>Timing → Fit → Financing → Address → Contact. Details below."],hs:'<span class="none">nothing yet</span>'},
-    {h:"Qualified",app:["<b>Duplicate check, then write</b>Reuse the builder's company if it exists; else create it."],hs:'<span class="rec">Company</span><span class="rec">Lead</span><span class="rec">Contact</span><br><span class="stg">Lead: New</span>'},
-    {h:"Allocated",app:["<b>Ryan approves the list</b>The Lead goes to a rep's Rough."],hs:'Lead owner = the rep'},
-    {h:"Sequence",app:["<b>Rep starts the sequence</b>The app shows which day it's on."],hs:'2-email sequence on the Lead\'s contact<br><span class="stg">Attempting</span>'},
-    {h:"Engaged",app:["<b>A real conversation</b>A reply, a connected call or a meeting. Never a voicemail."],hs:'Logged call or email<br><span class="stg">Connected</span>'},
-    {h:"Project",app:["<b>Rep confirms in the app</b>Theirs, lots and stage right, needs capital."],hs:'<span class="rec">Deal</span> New Submission<br><span class="stg">Lead: Qualified</span><br><span class="none">no → Disqualified + reason</span>'}
+    {h:"Signal",app:["<b>A filing lands</b>Plan submitted or approved, plat submitted or approved, other permits. From Keenan's sheet."],hs:'<span class="none">nothing yet</span>',own:'<span class="none">—</span>'},
+    {h:"Five gates",app:["<b>Checked automatically</b>Timing → Fit → Financing → Address → Contact. Details below."],hs:'<span class="mk">New prospect</span>At gate 5, a contact we pay Elementix for is written right away: <span class="rec">Company</span><span class="rec">Contact</span><br><span class="none">even if the lead never qualifies</span>',own:'<b>Blank</b>'},
+    {h:"Qualified",app:["<b>Duplicate check, then write</b>Is the builder already in HubSpot?"],hs:'<span class="mk">New prospect</span><b>Not in HubSpot:</b> create <span class="rec">Company</span><span class="rec">Contact</span><br><b>Already there:</b> reuse the company<br>Then always <span class="rec">Lead</span> <span class="stg">New</span>',own:'<b>New builder:</b> blank<br><b>Existing builder:</b> keeps its owner'},
+    {h:"Allocated",app:["<b>Ryan approves the list</b>The Lead goes to a rep's Rough."],hs:'Owner written on the company, its contacts and the Lead',own:'<span class="mk2">Owner set</span><b>The rep</b><br><span class="none">a builder a rep already owns stays with that rep</span>'},
+    {h:"Sequence",app:["<b>Rep starts the sequence</b>The app shows which day it's on."],hs:'2-email sequence on the Lead\'s contact<br><span class="stg">Attempting</span>',own:'The rep'},
+    {h:"Engaged",app:["<b>A real conversation</b>A reply, a connected call or a meeting. Never a voicemail."],hs:'Logged call or email<br><span class="stg">Connected</span>',own:'The rep: now <b>owns the relationship</b><br><span class="none">no engagement in 9 months → back to blank</span>'},
+    {h:"Project",app:["<b>Rep confirms in the app</b>Theirs, lots and stage right, needs capital."],hs:'<span class="rec">Deal</span> New Submission<br><span class="stg">Lead: Qualified</span><br><span class="none">no → Disqualified + reason</span>',own:'Deal owner = company owner'}
   ];
   let o='<div class="corner"></div>'+S.map((s,i)=>`<div class="hd" style="grid-column:${i+2};grid-row:1"><span class="n">${i+1}</span><h3>${s.h}</h3></div>`).join("");
-  o+='<div class="lane app" style="grid-row:2;grid-column:1">Our app</div><div class="lane hs" style="grid-row:3;grid-column:1">HubSpot</div>';
-  o+=S.map((s,i)=>`<div class="cell app${i==S.length-1?' last l':''}" style="grid-column:${i+2};grid-row:2">${s.app.join("")}</div><div class="cell hs${i==S.length-1?' end':''}" style="grid-column:${i+2};grid-row:3">${s.hs}</div>`).join("");
+  o+='<div class="lane app" style="grid-row:2;grid-column:1">Our app</div><div class="lane hs" style="grid-row:3;grid-column:1">HubSpot record</div><div class="lane ow" style="grid-row:4;grid-column:1">Owner</div>';
+  o+=S.map((s,i)=>`<div class="cell app${i==S.length-1?' last l':''}" style="grid-column:${i+2};grid-row:2">${s.app.join("")}</div><div class="cell hs" style="grid-column:${i+2};grid-row:3">${s.hs}</div><div class="cell ow${i==S.length-1?' end':''}" style="grid-column:${i+2};grid-row:4">${s.own}</div>`).join("");
   const g=document.getElementById("grid");
   const narrow=matchMedia("(max-width:860px)");
   const render=()=>{
-    if(narrow.matches){g.innerHTML=S.map((s,i)=>`<div class="hd"><span class="n">${i+1}</span><h3>${s.h}</h3></div><div class="cell app">${s.app.join("")}</div><div class="cell hs">${s.hs}</div>`).join("")}
+    if(narrow.matches){g.innerHTML=S.map((s,i)=>`<div class="hd"><span class="n">${i+1}</span><h3>${s.h}</h3></div><div class="cell app">${s.app.join("")}</div><div class="cell hs"><span class="lt">HubSpot</span>${s.hs}</div><div class="cell ow"><span class="lt">Owner</span>${s.own}</div>`).join("")}
     else g.innerHTML=o;
   };
   render();narrow.addEventListener("change",render);
