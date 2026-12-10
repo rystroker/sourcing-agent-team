@@ -191,6 +191,35 @@ Every lead has one owner, one next step and a deadline. Open, needs Ryan before 
 loan-payoff trigger (adopting the process says yes in principle; the CLAUDE.md wording comes to him for a yes); the target
 (10 submissions a month per rep vs about 42 new builders a month from two Roughs of 15).
 
+## 12. MVP, stamped 2026-12-10
+
+Ryan, 2026-12-10: "I want to tidyup all of my ongoing efforts and stamp the MVP. What's outstanding?" Git tag
+`mvp-2026-12-10` on main. Section 9 (2026-12-02) is superseded by this section.
+
+**Live on main**
+
+| Part | What runs | Where |
+|---|---|---|
+| One identity | one builder_id per builder; Elementix owner entities tied to builders | `data/registry/builders.csv`, `scripts/registry.py` |
+| One funnel log | every stage change, touch and Rough record; one `qualified` event per lead change; weekly precision | `data/events/funnel.csv`, `scripts/funnel.py` |
+| Rules as data | ranking, intake gates, patterns, contacts, placement, address check; logged and schema-checked | `rules/prioritization.json`, `rules/prioritization-log.csv` |
+| Scripted pulls | HubSpot pulls and the parcel-owner pull validated against schemas | `schemas/pulls/`, `scripts/pulls.py` |
+| One build | apps built only from dated sources; the hourly Publisher is the only publisher | `scripts/refresh_today.py`, `reference/app-threads.md` |
+| The Rough | replayed from the funnel log each morning | `scripts/rough.py`, `scripts/rough_events.py` |
+| Lead engine | 6 gates per lead (gate 3 = parcel owner, holds on fail), one stage list, one lead file, unlock queue as a view | `scripts/verify_rule.py`, `scripts/leads.py`, `runs/<d>/leads.json` |
+| Paid contacts | every contact we pay Elementix for goes to HubSpot; the release sets the owner; the repo holds ids only | `scripts/hubspot_sync.py`, `data/hubspot-writes.csv` |
+| Guards | tool guard (no sends, HubSpot creates and owner-only updates, 25 unlocks a day), check_run (25 checks, each proven by a planted error) | `scripts/tool_guard.py`, `scripts/check_run.py` |
+
+**Open after the stamp**
+
+| Owner | Item |
+|---|---|
+| Ron | Item 17 URGENT: owner optional on create (7 company creates wait); items 18-20 and the earlier list |
+| Keenan | city or APN on site addresses (10 NO_SITE leads); the weekly number by county; closed-loop capture |
+| Gavin | a required reason when a project leaves Capital Review; confirm Capital Review dates |
+| Ryan | two stage phrases; risky-email contacts; Engaged at intake; the target (section 8); git history with contact files; email opens on Call Sheets (HubSpot Activity Feed thread) |
+| LEADS | untrack the 3 old contact files once Ron's item 17 lands and the 7 companies are written |
+
 ## Change log
 - 2026-12-01: written and approved (Ryan: "yes, approve the plan and prepare for handoff to a new thread").
 - 2026-12-02: section 9 added (status and owed deliverables, Ryan: "update my owed deliverables for this plan"); section 8 infill item decided ("most timely").
@@ -199,3 +228,4 @@ loan-payoff trigger (adopting the process says yes in principle; the CLAUDE.md w
 - 2026-12-09: section 11 added: the target lead process, builder-first and trigger-driven (Ryan: "A yes").
 - 2026-12-09: section 11: qualified = 6 proven gates, two sources for the builder-project tie; exceptions as patterns (Ryan: "a").
 - 2026-12-09: section 11: the sales manager workflow, auto-approve to the Pool with undo (Ryan: "a").
+- 2026-12-10: section 12 added: the MVP stamp, what is live and what is open (Ryan: "I want to tidyup all of my ongoing efforts and stamp the MVP").
