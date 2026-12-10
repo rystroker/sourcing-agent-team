@@ -19,6 +19,12 @@ proof of a duplicate (2026-12-08: 4 of 5 such pairs were different companies wit
 them as "same name, two records: check the domain" and the name stays ambiguous until a person settles it.
 
   python3 -I scripts/registry.py --test
+
+Not theirs (Ryan, 2026-12-10: "one identity, fixed once"): when a rep says a listed project is not the builder's, the pair
+(builder_id, site_code) goes in data/registry/not-theirs.csv and every reader skips it (not_theirs(), is_not_theirs()).
+One writer: --not-theirs ingests that day's rep rows (runs/D/launch/engage-checks.json: kind not_theirs, and Quick checks
+with project_ok "Not theirs") into the file, deduped, keeping the rows already there (manual rows included).
+  python3 -I scripts/registry.py --not-theirs --date 2026-12-10
 """
 import argparse, csv, glob, hashlib, json, os, re, sys
 
@@ -29,6 +35,9 @@ REG = os.path.join(ROOT, "data", "registry", "builders.csv")
 # link: one row per (builder, company) seen, with the owner and last activity used to pick the record a rep works.
 LOOKUP = os.path.join(ROOT, "data", "registry", "hubspot-lookup.csv")
 LOOKUP_COLS = ["builder", "company_id", "company_name", "domain", "owner_id", "created", "last_activity", "verdict", "checked_on", "source"]
+NOT_THEIRS = os.path.join(ROOT, "data", "registry", "not-theirs.csv")
+NT_COLS = ["builder_id", "builder", "site_code", "project", "source", "decided_on"]
+VERDICTS = os.path.join(ROOT, "data", "registry", "dupe-verdicts.csv")   # a person's verdict on (builder, company): final
 COLS = ["builder_id", "name", "aliases", "hubspot_company_ids", "sheet_names", "parent_builder_id", "status", "sources", "merged_from",
         "entities"]
 
@@ -293,7 +302,7 @@ def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=Non
     rows = [r for r in (load_lookup() if lookup is None else lookup)
             if r.get("company_id") in ids or (bid and reg.resolve(r.get("builder")) == bid)]
     info = {r["company_id"]: r for r in rows if r.get("company_id") and r.get("verdict") != "wrong"}
-    wrong = {r["company_id"] for r in rows if r.get("verdict") == "wrong"}
+    wrong = {r["company_id"] for r in rows if r.get("verdict") == "wrong"} | wrong_ids(bid, reg=reg)
     ids = [h for h in ids if h not in wrong] + [h for h in info if h not in ids]
     if not ids:
         return ""
@@ -312,6 +321,131 @@ def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=Non
     if act:
         return act[0]
     return str(hubspot_id) if hubspot_id and str(hubspot_id) in ids else ids[0]
+
+
+def wrong_ids(bid, reg=None, path=None):
+    """HubSpot company ids a person said are NOT this builder (data/registry/dupe-verdicts.csv, verdict "different").
+    Final: the daily lookup re-grades its own rows, never these (JR Homes NC vs JR Homes of Alabama 31650454351, 2026-12-10)."""
+    path = path or VERDICTS
+    if not bid or not os.path.exists(path):
+        return set()
+    reg = reg or _registry()
+    return {r["company_id"] for r in csv.DictReader(open(path, encoding="utf-8"))
+            if r.get("verdict") == "different" and r.get("company_id") and (r["builder"] == bid or reg.resolve(r["builder"]) == bid)}
+
+
+def is_wrong_company(name, company_id, reg=None):
+    """True when a person marked this HubSpot company as not this builder: no card links to it."""
+    reg = reg or _registry()
+    return bool(company_id) and str(company_id) in wrong_ids(reg.resolve(name) or reg.resolve(name, company_id), reg=reg)
+
+
+# ------------------------------------------------------------------ not theirs (Ryan, 2026-12-10)
+def _pn(s):
+    return "p:" + re.sub(r"[^a-z0-9]+", " ", (s or "").replace("\\n", " ").lower()).strip()
+
+
+def _bk(name, hubspot_id=None, reg=None):
+    """The key facts.bkey gives: the registry's builder_id, else "n:" + the normalized name."""
+    reg = reg or _registry()
+    return reg.resolve(name, hubspot_id) or "n:" + norm(name)
+
+
+def load_not_theirs(path=None):
+    path = path or NOT_THEIRS
+    return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
+
+
+def not_theirs(path=None, reg=None, as_of=None):
+    """-> set of (builder key, site code) a rep said are not the builder's. Each row is held under its builder_id and under
+    "n:" + the normalized name (facts.bkey's fallback), so any reader's join finds it. A row with no site code is held as
+    (key, "p:<project name>"); every row is also held by its project name, for a reader that carries no site code (the
+    same builder, so a name clash can only be its own two projects). Every card, board and Rough reader skips these pairs."""
+    reg = reg or _registry()
+    out = set()
+    for r in load_not_theirs(path):
+        if as_of and (r.get("decided_on") or "") > as_of:
+            continue   # decided after that day: an older run is checked against what was known then
+        keys = {k for k in (r.get("builder_id"), _bk(r.get("builder"), reg=reg), "n:" + norm(r.get("builder"))) if k and k != "n:"}
+        tags = {t for t in ((r.get("site_code") or "").strip(), _pn(r.get("project"))) if t and t != "p:"}
+        out |= {(k, t) for k in keys for t in tags}
+    return out
+
+
+def is_not_theirs(builder, site_code="", project="", hubspot_id=None, pairs=None, reg=None):
+    """True when (builder, project) is excluded, by site code or by project name."""
+    pairs = not_theirs(reg=reg) if pairs is None else pairs
+    if not pairs:
+        return False
+    reg = reg or _registry()
+    keys = {_bk(builder, hubspot_id, reg), _bk(builder, None, reg), "n:" + norm(builder)}
+    tags = {t for t in ((site_code or "").strip(), _pn(project) if project else "") if t and t != "p:"}
+    return any((k, t) in pairs for k in keys for t in tags)
+
+
+def drop_not_theirs(rows, pairs=None, reg=None):
+    """The rows (dicts with builder, site_code, project, and company_id or hubspot_company_id) minus every excluded pair.
+    One call for any list: candidates.csv rows, Call List rows, Rough candidates. -> a new list, order kept."""
+    rows = list(rows)
+    pairs = not_theirs(reg=reg) if pairs is None else pairs
+    if not pairs:
+        return rows
+    return [r for r in rows if not is_not_theirs(r.get("builder") or "", r.get("site_code") or "", r.get("project") or "",
+                                                 str(r.get("company_id") or r.get("hubspot_company_id") or "").strip() or None,
+                                                 pairs=pairs, reg=reg)]
+
+
+def _sites(date):
+    """[(builder, site_code, project)] from runs/D/candidates.csv and the newest sheet projects.csv on or before D."""
+    out = []
+    for p in (os.path.join(ROOT, "runs", date, "candidates.csv"), _newest("data/sheet-*/projects.csv", date)):
+        if p and os.path.exists(p):
+            for r in csv.DictReader(open(p, encoding="utf-8")):
+                out.append((r.get("builder", ""), (r.get("site_code") or "").strip(), r.get("project", "")))
+    return out
+
+
+def ingest_not_theirs(date, path=None, checks_path=None, sites=None, reg=None, rep_names=None):
+    """The one writer of data/registry/not-theirs.csv. Rows already in the file stay (manual rows included); the day's rep
+    rows are added once each, keyed by builder_id + site code (the project name when no site code is found). -> added rows."""
+    path = path or NOT_THEIRS
+    reg = reg or _registry()
+    checks_path = checks_path or os.path.join(ROOT, "runs", date, "launch", "engage-checks.json")
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import rep_inputs as RI
+    rows = RI.by_kind(checks_path, "not_theirs") + [r for r in RI.by_kind(checks_path, "check") if r.get("project_ok") == "Not theirs"]
+    sites = _sites(date) if sites is None else sites
+    if rep_names is None:
+        import team as _T
+        rep_names = {k: v.split()[0] for k, v in _T.field("display_name").items()}
+    have = load_not_theirs(path)
+    seen = {(r["builder_id"], (r.get("site_code") or "").strip() or _pn(r.get("project"))) for r in have}
+    added = []
+    for x in rows:
+        b, cid = (x.get("builder") or "").strip(), str(x.get("company_id") or "").strip() or None
+        if not b and not cid:
+            continue
+        bid = _bk(b, cid, reg)
+        sc, proj = (x.get("site_code") or "").strip(), (x.get("project") or "").strip()
+        if not sc and proj:   # the app row named the project only: its site code for this builder, when exactly one
+            hits = sorted({s for nb, s, pj in sites if s and _pn(pj) == _pn(proj) and _bk(nb, None, reg) == bid})
+            sc = hits[0] if len(hits) == 1 else ""
+        if not proj and sc:
+            proj = next((pj for _nb, s, pj in sites if s == sc), "")
+        k = (bid, sc or _pn(proj))
+        if k in seen or k[1] == "p:":
+            continue
+        seen.add(k)
+        rep = rep_names.get(x.get("rep") or "", (x.get("rep") or "rep").title())
+        day = (x.get("at") or date)[:10]
+        added.append({"builder_id": bid, "builder": b or reg.get(bid).get("name", ""), "site_code": sc, "project": proj,
+                      "source": f"rep: {rep}, {day}", "decided_on": day})
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=NT_COLS)
+        w.writeheader()
+        w.writerows({c: r.get(c) or "" for c in NT_COLS} for r in have + added)
+    return added
 
 
 _REG = None
@@ -371,7 +505,34 @@ def self_test():
     assert Registry(p).owner_of("e-1") == b and Registry(p).entities(b) == {"e-1"}
     build(obs=obs, path=p)
     assert Registry(p).owner_of("e-1") == b, "a rebuild keeps the ties"
-    print("registry self-test: 13 passed")
+    # not theirs (Ryan, 2026-12-10): one record, every reader skips the pair
+    t = os.path.dirname(p)
+    nt, ec = os.path.join(t, "nt.csv"), os.path.join(t, "ec.json")
+    with open(nt, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=NT_COLS); w.writeheader()
+        w.writerow({"builder_id": b, "builder": "Weaver Homes", "site_code": "S-1", "project": "Oak Run", "source": "rep: Ben, 2026-12-10",
+                    "decided_on": "2026-12-10"})
+    json.dump({"docs": [
+        {"id": "a", "data": {"kind": "not_theirs", "builder": "Weaver Homes", "company_id": "57101861239", "site_code": "S-1", "rep": "ben", "at": "2026-12-10T10:00:00Z"}},
+        {"id": "b", "data": {"builder": "New Home Inc", "company_id": "19238114686", "project": "Pine Ridge", "project_ok": "Not theirs", "rep": "mike", "at": "2026-12-10T11:00:00Z"}},
+        {"id": "c", "data": {"builder": "New Home Inc", "company_id": "19238114686", "project": "Pine Ridge", "project_ok": "Not theirs", "rep": "mike", "at": "2026-12-10T12:00:00Z"}},
+        {"id": "d", "data": {"builder": "TruForge Homes", "project": "Elm", "project_ok": "Theirs, right", "rep": "ben"}}]}, open(ec, "w"))
+    sites = [("NEW HOME INC LLC", "S-9", "Pine Ridge"), ("NEW HOME INC LLC", "S-8", "Cedar"), ("Weaver Homes", "S-1", "Oak Run")]
+    add = ingest_not_theirs("2026-12-10", path=nt, checks_path=ec, sites=sites, reg=R3, rep_names={"ben": "Ben", "mike": "Mike"})
+    assert [(a["site_code"], a["source"]) for a in add] == [("S-9", "rep: Mike, 2026-12-10")], add
+    assert not ingest_not_theirs("2026-12-10", path=nt, checks_path=ec, sites=sites, reg=R3, rep_names={}), "ingest twice adds nothing"
+    assert len(load_not_theirs(nt)) == 2, "the manual row stays; rep rows deduped"
+    prs = not_theirs(nt, reg=R3)
+    assert is_not_theirs("WEAVER HOMES", "S-1", pairs=prs, reg=R3) and is_not_theirs("New Home Inc", "S-9", pairs=prs, reg=R3)
+    assert not is_not_theirs("New Home Inc", "S-8", "Cedar", pairs=prs, reg=R3), "only the named project goes"
+    assert not is_not_theirs("TruForge Homes", "S-1", pairs=prs, reg=R3), "the pair is per builder"
+    kept = drop_not_theirs([{"builder": "NEW HOME INC LLC", "site_code": "S-9"}, {"builder": "NEW HOME INC LLC", "site_code": "S-8"},
+                            {"builder": "Weaver Homes", "site_code": "", "project": "Oak Run"}], pairs=prs, reg=R3)
+    assert [k["site_code"] for k in kept] == ["S-8"], "excluded by site code, or by project name when a row has no site code"
+    vd = os.path.join(t, "v.csv")
+    open(vd, "w").write("builder,company_id,verdict,by,date,note\nWeaver Homes,57101861239,different,Ben,2026-12-10,x\n")
+    assert wrong_ids(b, reg=R3, path=vd) == {"57101861239"}, "a person's 'different' verdict marks the company wrong"
+    print("registry self-test: 22 passed")
 
 
 def main():
@@ -379,7 +540,16 @@ def main():
     ap.add_argument("--build", action="store_true"); ap.add_argument("--date"); ap.add_argument("--dupes", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--tie", nargs=3, metavar=("BUILDER_ID", "ENTITY_ID", "SOURCE"))
+    ap.add_argument("--not-theirs", dest="not_theirs", action="store_true", help="ingest the day's rep 'not theirs' rows")
     a = ap.parse_args()
+    if a.not_theirs:
+        if not a.date:
+            ap.error("--not-theirs needs --date")
+        add = ingest_not_theirs(a.date)
+        print(f"not theirs: {len(add)} added from runs/{a.date}/launch/engage-checks.json; "
+              f"{len(load_not_theirs())} rows in {os.path.relpath(NOT_THEIRS, ROOT)}")
+        for r in add:
+            print(f'  + {r["builder"]} x {r["project"]} ({r["site_code"] or "no site code"}) {r["source"]}')
     if a.tie:
         print("tied" if tie(*a.tie) else "already tied, or no such builder")
     if a.test:
