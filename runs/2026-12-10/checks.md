@@ -20,7 +20,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | FAIL | 10 |
+| Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
@@ -36,21 +36,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - mike: CMC Enterprises has no HubSpot company; run scripts/pull_company_match.py and rough.py
 
-## Triage: no lead from a builder already worked
-
-- Cross Custom Homes (pi:11500627): already worked (company in a Rough) but on the triage list
-- Cross Custom Homes (pi:6724566): already worked (company in a Rough) but on the triage list
-- Scott Lee Homes (pi_raleigh:2502283): already worked (company in a Rough) but on the triage list
-- Four Corners of Charlotte (pi:1650362): already worked (company in a Rough) but on the triage list
-- Arthur Rutenberg Homes franchise (Monterey Bay Construction) (pi:1676257): already worked (company in a Rough) but on the triage list
-- Four Corners of Charlotte (pi:4934347): already worked (company in a Rough) but on the triage list
-- Family Building Company (pi_raleigh:19399255): already worked (company in a Rough) but on the triage list
-- Four Corners of Charlotte (pi:1650056): already worked (company in a Rough) but on the triage list
-- Four Corners of Charlotte (pi:1650531): already worked (company in a Rough) but on the triage list
-- Four Corners of Charlotte (pi:1650092): already worked (company in a Rough) but on the triage list
-
 ## Publish gate
 
 Rule: no_regression; flags never block (county, dates, hubspot_link, pool_hubspot, touches).
 
-- BLOCKS: triage: 10 new finding(s), e.g. Cross Custom Homes (pi:11500627): already worked (company in a Rough) but on the triage list
+- Nothing blocks the publish.

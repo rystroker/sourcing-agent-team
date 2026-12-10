@@ -3,9 +3,9 @@
 "date": "2026-12-10",
 "source": "Keenan's sheet, lead tabs, snapshot data/sheet-2026-12-06",
 "counts": {
-"Approve": 12,
-"Verify": 168,
-"Hold": 158
+"Approve": 8,
+"Verify": 153,
+"Hold": 153
 },
 "rows": [
 {
@@ -38,6 +38,9 @@
 "email": false,
 "address": "2012 BLODGETT ST, HOUSTON, TX 77004",
 "plat_owner": "",
+"principals": [
+"Craig Weinstock"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1576",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -52,6 +55,7 @@
 "verify_codes": "OK",
 "placed": "Needs contact",
 "placed_why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -84,6 +88,10 @@
 "email": false,
 "address": "near 13825 AMBROSE ST, HOUSTON, TX 77045",
 "plat_owner": "Plat PDF: owner Ambrose Court LLC (Famori). Matches.",
+"principals": [
+"Benedict Famori",
+"Olayemi Famori"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1342",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -98,6 +106,7 @@
 "verify_codes": "OK",
 "placed": "Needs contact",
 "placed_why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -130,6 +139,9 @@
 "email": true,
 "address": "3452 ANITA ST, HOUSTON, TX 77004",
 "plat_owner": "Plat PDF: owner LEMA Properties LP (Eric McLaughlin). Matches.",
+"principals": [
+"Eric McLaughlin"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1251",
 "loaded_on": "2026-11-16",
 "checks": [],
@@ -140,8 +152,9 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved by the Verify rule and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -174,6 +187,7 @@
 "email": false,
 "address": "near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_williamson_commissioners_court); case 1994 14; https://public.destinyhosted.com/wilcodocs/2026/COM/20261013_2006/40960%5F2026%2D09%2D29%20%2D%20Final%20Plat%20%28CC%29%20%2D%20Scofield%20Farms%20Ph%202%2Epdf",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -188,50 +202,7 @@
 "verify_codes": "OK",
 "placed": "Needs contact",
 "placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
-"site_known": true
-},
-{
-"id": "pi:1676325",
-"tab": "new",
-"builder": "Evans Coghill Homes",
-"project": "The Childers Subdivision",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"kind": "Finished lots",
-"order": 2,
-"window": "Plat in review: construction loan next",
-"keenan_window": "plat in review: construction loan coming",
-"stage": "Plat in review",
-"date": "2026-06-12",
-"date_label": "Plat review",
-"lots": 13,
-"grade": "good: verify",
-"grade_reason": "verify builder: Elementix: owner Key Cog Holdings NC II LLC manager Alan Banks also signs for Evans Coghill Homes II LLC (110 deeds, 55 mortgages) and Key Cog Holdings NC I (11",
-"builder_confidence": "probable",
-"builder_basis": "Elementix: owner Key Cog Holdings NC II LLC manager Alan Banks also signs for Evans Coghill Homes II LLC (110 deeds, 55 mortgages) and Key Cog Holdings NC I (117 deeds, $30M mortgages). Note: Bowman Development Group is the site developer.",
-"new_to_list": "yes",
-"target_fit": "in target",
-"builder_id": "B547425d0",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": true,
-"email": true,
-"address": "13419 HUNTERSVILLE-CONCORD RD, Mecklenburg County, NC",
-"plat_owner": "",
-"source": "plat review (nc_mecklenburg_luesa_accela); case 26TMP-086500; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
-"loaded_on": "2026-11-03",
-"checks": [],
-"suggest": "Approve",
-"loan": "CLEAR",
-"loan_note": "Key Cog Holdings NC II (private, repaid 2025-11-18); checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = site owner Key Cog Holdings NC II LLC (sister of Evans Coghill Homes II LLC); where = 13419 Huntersville-Concord Rd matched exactly; $950,000 refinance loan 2025-02-17 (Childers Bowman LLC borrower, Key Cog Holdings NC II lender) satisfied 2025-11-18; deed to Key Cog NC II $1.15M 2025-10-23; still open = no, repaid; 0 open construction loans. Related entities not screened.",
-"verify": "Approve",
-"verify_fixes": "",
-"verify_codes": "OK",
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -264,6 +235,7 @@
 "email": false,
 "address": "5901 TOWER GROVE DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-181515-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -278,50 +250,7 @@
 "verify_codes": "OK",
 "placed": "Needs contact",
 "placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
-"site_known": true
-},
-{
-"id": "pi_raleigh:10699066",
-"tab": "new",
-"builder": "Tiara Homes",
-"project": "Hickory Mountain Reserve First Plat 7-27-2026",
-"county": "Chatham",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Plan approved",
-"date": "2026-07-27",
-"date_label": "Plan approved",
-"lots": 48,
-"grade": "good: verify",
-"grade_reason": "verify builder: JMEST Partners LLC (managing members William Cotton, Maribeth Roach); Cotton also runs Tiara Homes LLC, which sold a new home to a household $2.32M 2025-08 (Wax",
-"builder_confidence": "probable",
-"builder_basis": "JMEST Partners LLC (managing members William Cotton, Maribeth Roach); Cotton also runs Tiara Homes LLC, which sold a new home to a household $2.32M 2025-08 (Waxhaw) and is buying lots in Pittsboro (Chatham) 2026-02. Note: URL is Tiara Homes; JMEST Partners entity is https://app.elementix.com/entity/9e493988-750c-539a-bb71-22366285cf1e. Sibling LLCs Germaine Village, Edwards Pond, TyMac Apex. 48-lot first plat.",
-"new_to_list": "yes",
-"target_fit": "in target",
-"builder_id": "B0639ae20",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": true,
-"email": true,
-"address": "Pleasant Hill Church Rd, Chatham County, NC (no house number)",
-"plat_owner": "",
-"source": "preliminary plan (nc_chatham_legistar); case 26-0365; https://chathamnc.legistar.com/LegislationDetail.aspx?ID=8734&GUID=B3CAF039-C3EE-4EA1-8A62-C0AAC3FB78D5",
-"loaded_on": "2026-11-20",
-"checks": [],
-"suggest": "Approve",
-"loan": "CLEAR",
-"loan_note": "",
-"loan_detail": "",
-"verify": "Approve",
-"verify_fixes": "",
-"verify_codes": "OK",
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -354,6 +283,9 @@
 "email": true,
 "address": "7235 THERMAL FDP, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [
+"Troy Knight"
+],
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case 26TMP-107000; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [],
@@ -364,8 +296,9 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
-"placed": "",
-"placed_why": "",
+"placed": "Allocation",
+"placed_why": "approved by the Verify rule and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -398,6 +331,10 @@
 "email": false,
 "address": "1528 RANDALL FARM RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Joshua Swindell",
+"Jeremy Spivey"
+],
 "source": "utility extension (nc_wake_deq_sewer); case WQ0047596 Ver A",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -412,6 +349,7 @@
 "verify_codes": "OK",
 "placed": "Needs contact",
 "placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -444,6 +382,10 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "Plat PDF: owner R & A Custom Builders LLC. Matches.",
+"principals": [
+"Roberto Martinez",
+"Rosalia Martinez"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; plat dated after load ignored: 2026-12-03; case 2026-1524",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -458,97 +400,8 @@
 "verify_codes": "OK",
 "placed": "Needs contact",
 "placed_why": "approved, loan check NO ADDRESS; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
+"parcel_checked_on": "",
 "site_known": false
-},
-{
-"id": "pi:10018407",
-"tab": "new",
-"builder": "CMC Enterprises Inc (Sandy Leonard)",
-"project": "Highland Crossing replat no 1",
-"county": "Harris",
-"metro": "Houston",
-"kind": "Finished lots",
-"order": 5,
-"window": "Plat recorded, window not open yet",
-"keenan_window": "plat recorded: before window",
-"stage": "Plat recorded",
-"date": "2026-11-12",
-"date_label": "Plat recorded",
-"lots": 18,
-"grade": "good: verify",
-"grade_reason": "verify builder: Elementix: WH Holding Co LLC managing members Sandy Leonard and Woon Yeo. Leonard is President of CMC Enterprises Inc (186 deeds, 15 mortgages, 29 owned) and a ",
-"builder_confidence": "probable",
-"builder_basis": "Elementix: WH Holding Co LLC managing members Sandy Leonard and Woon Yeo. Leonard is President of CMC Enterprises Inc (186 deeds, 15 mortgages, 29 owned) and a former member of Cityscape Homes LLC. Note: 18 lots. CMC Enterprises: https://app.elementix.com/entity/b1aeee83-b825-5415-88c0-c5885bc59601",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "B6ee7a137",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": true,
-"email": true,
-"address": "5417 SAMROSE DR, HOUSTON, TX 77091",
-"plat_owner": "",
-"source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1712",
-"loaded_on": "2026-11-16",
-"checks": [],
-"suggest": "Approve",
-"loan": "CLEAR",
-"loan_note": "",
-"loan_detail": "",
-"verify": "Approve",
-"verify_fixes": "",
-"verify_codes": "OK",
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
-"site_known": true
-},
-{
-"id": "pi:10025501",
-"tab": "new",
-"builder": "MX4 Real Estate & Investments Group / MX4 Construction",
-"project": "Oasis Residences",
-"county": "Harris",
-"metro": "Houston",
-"kind": "Finished lots",
-"order": 5,
-"window": "Plat recorded, window not open yet",
-"keenan_window": "plat recorded: before window",
-"stage": "Plat recorded",
-"date": "2026-11-12",
-"date_label": "Plat recorded",
-"lots": 20,
-"grade": "hold",
-"grade_reason": "back on leads 4 Dec: plat PDF owner block confirms the builder",
-"builder_confidence": "confirmed",
-"builder_basis": "Plat names Mx4 Builders LLC as developer and MX4 Real Estate as owner. Elementix has MX4 Real Estate & Investments Group LLC (10 deeds) and MX4 Construction LLC (3 mortgages); 'Mx4 Builders LLC' itself is not in Elementix. Note: 20 lots. Any link to MX3 Homes LLC (139 mortgages) is unverified.",
-"new_to_list": "yes",
-"target_fit": "in target",
-"builder_id": "B35f26ccf",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "249 BASSWOOD ST, HOUSTON, TX 77022",
-"plat_owner": "Plat PDF: owner MX4 Real Estate and Investments Group (Martin Sosa). Matches.",
-"source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1733",
-"loaded_on": "2026-11-16",
-"checks": [
-"no contact on record"
-],
-"suggest": "Approve",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = no builder-entity loan at the address; where = 249 Basswood St matched exactly in Elementix; no mortgage recorded at the address since 2024-01; 0 construction loans. Related entities and builder-entity mortgages not screened.",
-"verify": "Approve",
-"verify_fixes": "",
-"verify_codes": "OK",
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
-"site_known": true
 },
 {
 "id": "pi:10017471",
@@ -580,6 +433,9 @@
 "email": false,
 "address": "6528 T C JESTER BLVD, HOUSTON, TX 77091",
 "plat_owner": "",
+"principals": [
+"Ernesto Zambrano"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1695",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -594,6 +450,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -626,6 +483,7 @@
 "email": false,
 "address": "8928 CAMAY DR, HOUSTON, TX 77016",
 "plat_owner": "Plat PDF: owner Shepherd D. Smith; lienholder Home for Sale LLC; 5 lots.",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1644",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -640,6 +498,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -672,6 +531,7 @@
 "email": false,
 "address": "BAPTIST GROVE RD FUQUAY-VARINA, NC 27526 (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_harnett_developments); case DS-04730-001-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04730-001-001",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -686,6 +546,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -718,6 +579,10 @@
 "email": true,
 "address": "1903 DOLLY WRIGHT ST, HOUSTON, TX 77088",
 "plat_owner": "Plat PDF: owner Terravision Development LLC, signed by Sergio Salazar (co-director with Nidal Abuata of Marbella Homes). Matches.",
+"principals": [
+"Nidal Abuata",
+"Sergio Salazar"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1579",
 "loaded_on": "2026-11-16",
 "checks": [],
@@ -730,6 +595,7 @@
 "verify_codes": "LOAN_UNCLEAR",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -762,6 +628,9 @@
 "email": false,
 "address": "2412 ALABAMA ST, HOUSTON, TX 77004",
 "plat_owner": "Plat PDF: owner D & L Building Services LLC; the replat creates 1 unrestricted reserve and no lots. Not a lot project.",
+"principals": [
+"Ali Akhavan"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1563",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -777,6 +646,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -809,6 +679,7 @@
 "email": false,
 "address": "CHRISTIAN LIGHT RD FUQUAY-VARINA, NC 27526 (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_harnett_developments); case DS-04729-001-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04729-001-001",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -823,6 +694,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -855,6 +727,7 @@
 "email": false,
 "address": "4810 HAZARD ST 8, HOUSTON, TX 77098",
 "plat_owner": "Plat PDF: individual owners; lienholder Verus Residential Loanco LLC (a builder lender); 8 lots. N&A Inc is not on the plat.",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1456",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -869,6 +742,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -901,6 +775,9 @@
 "email": false,
 "address": "17 TATER LN LILLINGTON, NC 27546",
 "plat_owner": "",
+"principals": [
+"Billy Tart"
+],
 "source": "plat (nc_harnett_developments); case DS-04587-001-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04587-001-001",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -915,6 +792,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -947,6 +825,9 @@
 "email": false,
 "address": "13012 NC 42 HOLLY SPRINGS, NC 27540",
 "plat_owner": "",
+"principals": [
+"Brian Nemes"
+],
 "source": "plat (nc_harnett_developments); case DS-04725-001-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04725-001-001",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -962,6 +843,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -994,6 +876,10 @@
 "email": true,
 "address": "176 LINE RD CAMERON, NC 28326",
 "plat_owner": "",
+"principals": [
+"Kevin Hairr",
+"Jackie Hairr"
+],
 "source": "plat (nc_harnett_developments); case DS-04723-001-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-04723-001-001",
 "loaded_on": "2026-11-20",
 "checks": [],
@@ -1006,6 +892,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1038,6 +925,7 @@
 "email": false,
 "address": "5025 SCHURMIER RD, HOUSTON, TX 77048",
 "plat_owner": "Plat PDF: owner Cabletex Communication LLC. Matches; not a known builder.",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1474",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1052,6 +940,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1084,6 +973,9 @@
 "email": true,
 "address": "6602 CHAPTER LIVE OAK LN, HOUSTON, TX 77091",
 "plat_owner": "Plat PDF: owner Chapter Investments HTX V LLC (Enrique Luis Manzanilla); 16 lots, 4 reserves.",
+"principals": [
+"Enrique Prieto"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1491",
 "loaded_on": "2026-11-16",
 "checks": [],
@@ -1096,6 +988,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1128,6 +1021,9 @@
 "email": false,
 "address": "5405 WILEY RD, HOUSTON, TX 77016",
 "plat_owner": "",
+"principals": [
+"Edgar Villanueva"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1488",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1142,6 +1038,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1174,6 +1071,10 @@
 "email": false,
 "address": "3529 TOLIVER ST, HOUSTON, TX 77093",
 "plat_owner": "Plat PDF: dedication signed by Mesa Vieyra Enterprise LLC (Teodoro Vieyra), but the title block lists owner Integrity Builders LLC, Houston 77075; 6 lots.",
+"principals": [
+"Teodoro Vieyra",
+"Yelena Vieyra"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1293",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1188,6 +1089,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1220,6 +1122,7 @@
 "email": false,
 "address": "38 Brook Green Ln, Chatham County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_chatham_subdivisions); case {A8AF1532-C436-42B7-9769-654A823B5716}",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -1234,6 +1137,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1266,6 +1170,7 @@
 "email": false,
 "address": "5802 BROOKFIELD DR, HOUSTON, TX 77085",
 "plat_owner": "Plat PDF: owner AV Properties Joint Venture LLC.",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1477",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1280,6 +1185,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1312,6 +1218,9 @@
 "email": true,
 "address": "8211 LORRIE DR, HOUSTON, TX 77025",
 "plat_owner": "",
+"principals": [
+"Raphael Ogbongbemiga"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1197",
 "loaded_on": "2026-11-16",
 "checks": [],
@@ -1324,6 +1233,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1356,6 +1266,9 @@
 "email": false,
 "address": "3605 FARMER ST, HOUSTON, TX 77020",
 "plat_owner": "Plat PDF: owner Parker Keaton Properties. Matches.",
+"principals": [
+"Lara Pence"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1393",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1370,6 +1283,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1402,6 +1316,9 @@
 "email": false,
 "address": "516 MARTIN ST, HOUSTON, TX 77018",
 "plat_owner": "Plat PDF: owner name is blanked out (XXXX) on the submitted plat; not verified.",
+"principals": [
+"Jose Medina"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1334",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1416,6 +1333,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1448,6 +1366,10 @@
 "email": false,
 "address": "11947 GLOGER ST, HOUSTON, TX 77039",
 "plat_owner": "",
+"principals": [
+"James Schumer",
+"Sheila Schumer"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1343",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1462,6 +1384,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1494,6 +1417,9 @@
 "email": false,
 "address": "850 SHILLINGTON DR, KATY, TX 77450",
 "plat_owner": "",
+"principals": [
+"Young Oh"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1077",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1508,6 +1434,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1540,6 +1467,9 @@
 "email": false,
 "address": "3525 GRANTON ST, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Ty White"
+],
 "source": "plat (ga_forsyth_plans); case MP260141; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/6d7eb21f-f5ae-402f-8166-6832ae9b8ed4",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -1554,52 +1484,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi_raleigh:10639132",
-"tab": "new",
-"builder": "Phil Stone Homes",
-"project": "GOVERNORS CLUB STONEBROOK",
-"county": "Chatham",
-"metro": "Raleigh",
-"kind": "Finished lots",
-"order": 1,
-"window": "Plat recorded, in the window: construction loan now",
-"keenan_window": "plat recorded: in window",
-"stage": "Plat recorded",
-"date": "2026-08-13",
-"date_label": "Plat recorded",
-"lots": 14,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Elementix deeds: Phil Stone Homes sold new homes in Governors Club to households (19016 Stone Brook $1.15M 2024-02; 20003 Bragg $1.15M 2023-11) and buys lots there. Note: Luxury custom builder in Governors Club; Cimarron Homes also building on site.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "B36826dc2",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "19000 STONE BROOK, Chatham County, NC",
-"plat_owner": "",
-"source": "plat (nc_chatham_subdivisions); case {524DC031-4AE7-4F79-BE72-1829B922B288}",
-"loaded_on": "2026-11-20",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "no loan for the entity since Jun 2025; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = PHIL STONE HOMES INC matched (designator differs from the lead name); where = 19000 Stone Brook did not match an address; 0 mortgages for the entity since 2025-06-01 in any county, so none on Governors Club Stonebrook; still open / kind = nothing to test. Intel: None: Phil Stone Homes has no recorded loans in Elementix since mid-2025. Chatham County: Elementix mortgage coverage there is not verified. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1632,6 +1517,7 @@
 "email": false,
 "address": "near 503 OUTRIDER CT, LIBERTY HILL, TX 78642",
 "plat_owner": "",
+"principals": [],
 "source": "plat (tx_williamson_subdivisions); case 1980 40; https://public.destinyhosted.com/wilcodocs/2026/COM/20260811_1992/40377%5FFinal%5FPlatLariat%5FSec%5F12A%2Epdf",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -1646,52 +1532,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi:10025658",
-"tab": "new",
-"builder": "SKYLINE HOME BUILDERS LLC",
-"project": "Cullen Living",
-"county": "Harris",
-"metro": "Houston",
-"kind": "Finished lots",
-"order": 1,
-"window": "Plat recorded, in the window: construction loan now",
-"keenan_window": "plat recorded: in window",
-"stage": "Plat recorded",
-"date": "2026-08-06",
-"date_label": "Plat recorded",
-"lots": 10,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: parcel owner on plat; parcel owner on plat review",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B55ca2772",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "6420 CULLEN BLVD, HOUSTON, TX 77021",
-"plat_owner": "Plat PDF: owner Skyline Home Builders LLC. Matches.",
-"source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1163",
-"loaded_on": "2026-11-16",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "no loan on the site; Skyline Home Builders borrows from Third Coast Bank and Virgo Finance elsewhere in Houston; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = SKYLINE HOME BUILDERS LLC matched exactly; where = 6420 Cullen Blvd, Houston 77021 matched exactly: no recorded document there since Jun 2025; the entity's 3 loans since 2025-06-01 are at other addresses: 5407 Gibson St 77007 (Third Coast Bank $427,700, 2026-06-04, a house purchase), 0 Leeland Ave 77003 (Virgo Finance $150K, 2026-01-05) and 3570 Noah St 77021 (Virgo Finance $280K refinance, 2025-12-30, vacant land, open; same ZIP but a different street); still open / kind = nothing on the site to test. Intel: Skyline uses Third Coast Bank for a house and Virgo Finance (private money) for lots; the Noah St loan is a land loan in the same ZIP, not tied to Cullen Living. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1724,6 +1565,9 @@
 "email": false,
 "address": "1448 W 25TH ST, HOUSTON, TX 77008",
 "plat_owner": "Plat PDF: owner 25th MDA Investment Inc, signed by its President, who is not Albitar (Elementix lists Albitar as CEO). The entity matches; the AZ Homes link is still unproven.",
+"principals": [
+"Mohammad Albitar"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1152",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1738,6 +1582,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1770,6 +1615,7 @@
 "email": false,
 "address": "near 14409 MAELINE ST, HOUSTON, TX 77039",
 "plat_owner": "Plat PDF: owner D&KW Properties I LLC (the old 'D' was a parse error).",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1193",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1785,6 +1631,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1817,6 +1664,9 @@
 "email": true,
 "address": "near 1421 CAYWOOD LN, HOUSTON, TX 77055",
 "plat_owner": "Plat PDF: owner/developer SFA Caywood No 2 LLC (Carl Wade Bradow Jr), 1333 West Loop S; 12 lots. Matches.",
+"principals": [
+"Carl Bradow"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1232",
 "loaded_on": "2026-11-16",
 "checks": [],
@@ -1829,6 +1679,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1861,6 +1712,7 @@
 "email": false,
 "address": "21702 PIPER BETEL RD, SPLENDORA, TX 77372",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_montgomery_commissioners_court); hearing/agenda date, not the filing date; case 1614 9.H.3.m; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=11&get_year=2026&dsp=agm&seq=30875&rev=0&ag=1614&ln=93777&nseq=&nrev=&pseq=30874&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1875,6 +1727,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1907,6 +1760,7 @@
 "email": false,
 "address": "26408 N WAYLAND CHASE, MONTGOMERY, TX 77316",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_montgomery_commissioners_court); hearing/agenda date, not the filing date; case 1614 9.H.2.d; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=11&get_year=2026&dsp=agm&seq=30870&rev=0&ag=1614&ln=93763&nseq=30872&nrev=0&pseq=30854&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1921,6 +1775,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1953,6 +1808,10 @@
 "email": false,
 "address": "near 17333 W LITTLE YORK RD, HOUSTON, TX 77084",
 "plat_owner": "",
+"principals": [
+"Imad Lakhany",
+"Mohammed Lakhany"
+],
 "source": "plat review (tx_harris_commissioners_court); case 26-7361; https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=49376&GUID=0360FCDF-F1E4-4312-9D21-02765B08075F",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -1967,6 +1826,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -1999,6 +1859,7 @@
 "email": false,
 "address": "8915 WEDGEWOOD DR HUNTERSVILLE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_mecklenburg_luesa_accela); case PLAT-500513; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -2013,6 +1874,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2045,6 +1907,9 @@
 "email": true,
 "address": "AVERETTE RD, Wake County, NC (no house number)",
 "plat_owner": "",
+"principals": [
+"Thomas Hankins"
+],
 "source": "plat review (nc_wake_dev_plans); case PLG-006963-2026",
 "loaded_on": "2026-11-20",
 "checks": [],
@@ -2057,6 +1922,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2089,6 +1955,7 @@
 "email": false,
 "address": "9703 GREENRIDGE VIEW DR, WILLIS, TX 77318",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_montgomery_commissioners_court); case 1609 9.H.1.e; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=10&get_year=2026&dsp=agm&seq=30541&rev=0&ag=1609&ln=93016&nseq=30542&nrev=0&pseq=30512&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -2104,6 +1971,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2136,6 +2004,7 @@
 "email": false,
 "address": "12319 SHILOH CHURCH RD, HOUSTON, TX 77066",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_harris_commissioners_court); case 26-5923; https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=47946&GUID=40F0D83B-85F9-44B6-BF23-A69A71746F22",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -2150,6 +2019,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2182,6 +2052,10 @@
 "email": false,
 "address": "COUNTY ROAD 330, GRANGER, TX 76530 (no house number)",
 "plat_owner": "",
+"principals": [
+"Reese Phillips",
+"Katie Phillips"
+],
 "source": "plat review (tx_williamson_commissioners_court); case 1988 57; https://public.destinyhosted.com/wilcodocs/2026/COM/20260915_2000/40703%5FPreliminary%20Plat%20Dawsons%20Crossing%2Epdf",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -2196,6 +2070,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2228,6 +2103,9 @@
 "email": false,
 "address": "496 SPOONTS LN, LIBERTY HILL, TX 78642",
 "plat_owner": "",
+"principals": [
+"Josh Becker"
+],
 "source": "plat review (tx_williamson_commissioners_court); case 1988 56; https://public.destinyhosted.com/wilcodocs/2026/COM/20260915_2000/40714%5FPreliminary%20Plat%20Spoonts%20Ranch%2C%20Revised%2Epdf",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -2242,52 +2120,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi_raleigh:508137",
-"tab": "new",
-"builder": "Exeter Building Company",
-"project": "ROSEWOOD ESTATES",
-"county": "Wake",
-"metro": "Raleigh",
-"kind": "Finished lots",
-"order": 2,
-"window": "Plat in review: construction loan next",
-"keenan_window": "plat in review: construction loan coming",
-"stage": "Plat in review",
-"date": "2026-09-04",
-"date_label": "Plat review",
-"lots": 9,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: applicant on land disturbance; applicant on stormwater permit; contractor on land disturbance; developer on plat review; parcel owner on stormwater permit",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B0ecd7459",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "7000 ROSEWOOD GROVE LN, Wake County, NC",
-"plat_owner": "",
-"source": "plat review (nc_wake_dev_plans); case PLG-006865-2026",
-"loaded_on": "2026-11-20",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "no loan on Rosewood Estates found; Exeter Building Co borrows from North State Bank and Central Trust Bank on land and houses elsewhere; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = EXETER BUILDING CO LLC matched (lead name Exeter Building Company); where = 7000 Rosewood Grove Ln did not match an address in Elementix, so the site was tested by street and project name: none of Exeter's 17 loans since 2024-06-01 names Rosewood; all are on other Wake streets (Wonderland Dr, Legacy Ridge Ln, Dartmouth Rd, Sampson St, Brixley Cir, Latimer Rd, Hampton Rd, Overlook Crest Dr and others); still open / kind = nothing on the site to test; confidence lower than an address match, since a loan with no address would be missed. Intel: Open North State Bank loans on Wonderland Dr, Wake Forest: $375K (37 months, 2026-01-05), $1.406M (13 months to 2027-01-10) and $562.5K (37 months); open Central Trust Bank $825K (2026-01-20) and $713K (2025-12-02) on Raleigh houses. Mix of land, lot and house loans. Wake returns mortgage records. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2320,6 +2153,10 @@
 "email": false,
 "address": "25319 LEATHER LEAF CT, MONTGOMERY, TX 77316",
 "plat_owner": "",
+"principals": [
+"Kim Blair",
+"Jimmy Mahan"
+],
 "source": "plat review (tx_montgomery_commissioners_court); case 1603 9.G.2.i; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=9&get_year=2026&dsp=agm&seq=30308&rev=0&ag=1603&ln=92475&nseq=30309&nrev=0&pseq=30307&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -2335,6 +2172,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2367,6 +2205,9 @@
 "email": false,
 "address": "2803 ROCHELLE ST, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Willie Jones"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600257",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -2382,6 +2223,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2414,6 +2256,9 @@
 "email": true,
 "address": "110 ROYAL PALM AVE, MONTGOMERY, TX 77316",
 "plat_owner": "",
+"principals": [
+"Justin Tipler"
+],
 "source": "plat review (tx_montgomery_commissioners_court); case 1598 9.O.1.b; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=8&get_year=2026&dsp=agm&seq=30087&rev=0&ag=1598&ln=91919&nseq=30088&nrev=0&pseq=30086&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -2428,6 +2273,7 @@
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2460,6 +2306,10 @@
 "email": true,
 "address": "24302 WINCHELSEA LN, SPRING, TX 77389",
 "plat_owner": "",
+"principals": [
+"Jose De Quevedo",
+"Daniel Merlo"
+],
 "source": "plat review (tx_harris_commissioners_court); case 26-5039; https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=47062&GUID=18559A44-C43D-409C-A1C6-B4E6CCE891CB",
 "loaded_on": "2026-11-16",
 "checks": [],
@@ -2472,6 +2322,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2504,6 +2355,7 @@
 "email": false,
 "address": "212 N YORK ST, HOUSTON, TX 77003",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_houston_pc_plats_harris); case 2026-1201; https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93420/OriginalFiles/25000835.001A_216_York_St-Base-83S.pdf?sv=2021-08-06&se=2051-07-24T18%3A52%3A16Z&sr=b&sp=r&sig=qv4kiCTWfJpz5cele6bCTbn4vJ61PMlFSIcWxYm4x84%3D",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -2518,6 +2370,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2550,6 +2403,7 @@
 "email": false,
 "address": "961 ANTHEM LN, Durham County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_durham_dev_cases); case S2600240",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -2564,6 +2418,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2596,6 +2451,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_montgomery_commissioners_court); case 1594 9.I.4.l; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=6&get_year=2026&dsp=agm&seq=29797&rev=0&ag=1594&ln=91230&nseq=&nrev=&pseq=29796&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -2611,6 +2467,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -2643,6 +2500,7 @@
 "email": false,
 "address": "2201 CONNORVALE RD, HOUSTON, TX 77039",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_harris_commissioners_court); case 26-3640; https://harriscountytx.legistar.com/LegislationDetail.aspx?ID=45668&GUID=DFFFD0E2-8967-4A07-AA70-98D9F362E558",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -2657,6 +2515,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2689,6 +2548,10 @@
 "email": false,
 "address": "6600 LEBANON RD, Orange County, NC",
 "plat_owner": "",
+"principals": [
+"James Parker",
+"Scott Ashton"
+],
 "source": "land disturbance (nc_orange_ldp); case LDP26-0078",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -2703,6 +2566,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2735,6 +2599,9 @@
 "email": false,
 "address": "1402 DOC NICHOLS RD, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"David Stallings"
+],
 "source": "plat review (nc_durham_dev_cases); case S2500449",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -2749,6 +2616,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2781,6 +2649,10 @@
 "email": false,
 "address": "1204 UNIVERSITY DR, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Lewis Fowler",
+"David Fowler"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600298",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -2796,6 +2668,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2828,6 +2701,9 @@
 "email": false,
 "address": "near 19255 CYPRESS ROSEHILL RD, CYPRESS, TX 77377",
 "plat_owner": "",
+"principals": [
+"Richard Buxbaum"
+],
 "source": "stormwater permit (tx_tceq_txr15_summary_harris); case TXR1528ZW; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1528ZW&lgl_id=33483488&pita_id=33483491&phys_id=33483490&princ_id=353500162012023&affil_role=2&reg_ent_id=123314832026315&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -2843,6 +2719,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2875,6 +2752,9 @@
 "email": true,
 "address": "no street address on record; site at 35.59563, -78.18731",
 "plat_owner": "",
+"principals": [
+"Mitchell Murphy"
+],
 "source": "stormwater permit (nc_johnston_ncg01); case NCC263207",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -2889,6 +2769,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2921,6 +2802,9 @@
 "email": false,
 "address": "5800 CHENOA DR, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Gregory Morgan"
+],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-183324-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -2935,6 +2819,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -2967,6 +2852,9 @@
 "email": true,
 "address": "3328 A S ALSTON AVE, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Olumide Olurinmade"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600318; also filed as 3332A S Alston Detached Rowhouses (Plan approved)",
 "loaded_on": "2026-11-20",
 "checks": [],
@@ -2979,6 +2867,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3011,6 +2900,7 @@
 "email": false,
 "address": "1100 STORMY DR, GEORGETOWN, TX 78628",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_williamson); case TXR1587ZT; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1587ZT&lgl_id=33394395&pita_id=33394398&phys_id=33394397&princ_id=864336332013036&affil_role=2&reg_ent_id=587372242026292&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -3026,98 +2916,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi_raleigh:484350",
-"tab": "new",
-"builder": "CLEAR CONSTRUCTION GROUP LLC",
-"project": "DSLC - 1013 GARDNER STREET",
-"county": "Wake",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Plan approved",
-"date": "2026-10-19",
-"date_label": "Plan approved",
-"lots": 5,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: owner on preliminary plan; parcel owner on preliminary plan",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B9e12e93d",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "1013 GARDNER ST, Wake County, NC",
-"plat_owner": "",
-"source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0005-2026",
-"loaded_on": "2026-11-20",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "land acquisition loan only: Anchor Loans $420K on 1013 Gardner St (purchase, open past 2026-07-01 maturity); no construction loan; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = CLEAR CONSTRUCTION GROUP LLC matched exactly; where = 1013 Gardner St matched exactly in Elementix; recorded there since Jun 2025: Anchor Loans (private money) $420,000 purchase loan 2025-06-12 with the $700,000 warranty deed the same day (land acquisition, 8 months before the 2026-02-17 plan); no other document at the address; the entity's six other loans since Feb 2026 are on other Wake addresses (3833 Kelford St, 1506 Hanover St, 2412 Van Dyke Ave, 310 Walnut St, 105 Oaklake Ct, 6200 Blanche Dr, 12049 Retail Dr); still open / kind = Anchor loan shows no satisfaction and a 2026-07-01 maturity, so it reads open or extended; kind = land purchase, not construction, so it does not count against the 5 lots (0 of 5 lots with a construction loan). Intel: Clear Construction borrows mostly from i Fund Cities (private money, Philadelphia) and Anchor Loans on single houses and lots; Wake returns mortgage records. A construction draw on the 5 lots would show as new loans on Gardner St: recheck after plan approval. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
-"site_known": true
-},
-{
-"id": "pi:11500627",
-"tab": "new",
-"builder": "Cross Custom Homes",
-"project": "LONGMIRE CREEK ESTATES",
-"county": "Montgomery",
-"metro": "Houston",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-10-16",
-"date_label": "Plan approved",
-"lots": "",
-"grade": "good: verify",
-"grade_reason": "lot count not on record",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: applicant on stormwater permit",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B8eea6d28",
-"hubspot_id": "31664329076",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/31664329076",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "9600 LONGMIRE CREEK WAY, CONROE, TX 77304",
-"plat_owner": "",
-"source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1556ZT; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1556ZT&lgl_id=33389065&pita_id=33389068&phys_id=33389067&princ_id=935585422003238&affil_role=2&reg_ent_id=326511582026289&permit_type_code=SWC&return_to=permit_list",
-"loaded_on": "2026-11-16",
-"checks": [
-"lot count not on record"
-],
-"suggest": "Verify",
-"loan": "Not run",
-"loan_note": "",
-"loan_detail": "",
-"verify": "Clear path",
-"verify_fixes": "Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "LOTS_UNKNOWN",
-"placed": "",
-"placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3150,6 +2949,9 @@
 "email": false,
 "address": "1100 CREECH RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Steven Dellasalla"
+],
 "source": "stormwater permit (nc_wake_ncg01); case NCC263009",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3164,6 +2966,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3196,6 +2999,7 @@
 "email": false,
 "address": "BRUCE GARNER RD, Granville County, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (nc_granville_ncg01); case NCC262953",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3211,6 +3015,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3243,6 +3048,7 @@
 "email": false,
 "address": "3707 DASHIEL DR CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case FLD-500626; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -3257,6 +3063,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3289,6 +3096,7 @@
 "email": false,
 "address": "16201 HENRY LN HUNTERSVILLE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "bond (nc_mecklenburg_luesa_accela); case BND-500281; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -3303,6 +3111,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3335,6 +3144,10 @@
 "email": false,
 "address": "3604 GIDEON DR, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Jamie Classen",
+"Ping Chen"
+],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-148353-2025",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3349,6 +3162,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3381,6 +3195,10 @@
 "email": false,
 "address": "MITCHELL MILL RD, Wake County, NC (no house number)",
 "plat_owner": "",
+"principals": [
+"Patrick Goetze",
+"Jacob Goetze"
+],
 "source": "stormwater permit (nc_wake_ncg01); case NCC262802",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3395,6 +3213,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3427,6 +3246,10 @@
 "email": false,
 "address": "9426 Brief Rd, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [
+"John Tammaro",
+"Alan Simonini"
+],
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case ECP-500072-R001; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -3441,52 +3264,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi_raleigh:1408175",
-"tab": "new",
-"builder": "Speight Built, Llc",
-"project": "6812 BRIXLEY CIR RALEIGH 27614",
-"county": "Wake",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-09-21",
-"date_label": "Plan approved",
-"lots": 21,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: applicant on land disturbance; applicant on stormwater permit; parcel owner on stormwater permit",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B9204694a",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "6800 BRIXLEY CIR, Wake County, NC",
-"plat_owner": "",
-"source": "land disturbance (nc_wake_sec_permits); case SEC-176245-2026",
-"loaded_on": "2026-11-20",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "land purchase loan only: private lender Zhang Jun $717K on 6812 Brixley Cir (vacant land); no construction loan; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = SPEIGHT BUILT LLC matched exactly; where = 6812 Brixley Cir matched exactly; ICG Homes LLC deeded it to Speight Built on 2026-05-27 for $700,000 and a $717,454 mortgage from ZHANG JUN (individual private lender) was recorded the same day, 26-month term to 2028-07-01, property use Vacant Land; also 6816 Brixley Cir (Farmers & Merchants $450K land purchase 2025-07-28, satisfied 2026-09-30) and 6744 Brixley Crest Ct (Farmers & Merchants $450K refinance, vacant, open, 2025-07-28), same street, land loans; still open / kind = open (no satisfaction); kind = land purchase on vacant land, not construction, so 0 of 21 lots carry a construction loan. Intel: Speight's recent Wake loans are HomeTrust Bank and Town Bank ($5M and $10M refinances on finished homes), Farmers & Merchants, and private lenders (Isley); a bank relationship that finances finished houses and land. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3519,6 +3297,9 @@
 "email": false,
 "address": "443 INFINITY RD, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Jarrod Edens"
+],
 "source": "construction plan (nc_durham_dev_cases); case D2500202",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3533,6 +3314,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3565,6 +3347,9 @@
 "email": true,
 "address": "4716 RIVERSIDE DR, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Clarence Harris"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600057",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3579,6 +3364,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3611,6 +3397,10 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [
+"Chandni Lalchandani",
+"Parmeet Singh"
+],
 "source": "utility extension (nc_deq_sewer_extensions); case WQ0047808; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4679167&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-05",
 "checks": [],
@@ -3623,6 +3413,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -3655,6 +3446,9 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [
+"Hannah Galatas"
+],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1502ZJ; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1502ZJ&lgl_id=33214157&pita_id=33214160&phys_id=33214159&princ_id=457553952022325&affil_role=2&reg_ent_id=943478722026247&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -3670,6 +3464,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -3702,6 +3497,9 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [
+"Alan Banks"
+],
 "source": "bond (nc_mecklenburg_luesa_accela); case BND-500273; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [],
@@ -3714,6 +3512,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -3746,6 +3545,9 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [
+"Charles Roland"
+],
 "source": "utility extension (nc_deq_sewer_extensions); case WQ0047766; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4679023&dbid=0&repo=WaterResources",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -3760,6 +3562,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -3792,6 +3595,7 @@
 "email": false,
 "address": "201 HURDLE MILLS RD, Orange County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_orange_ldp); case LDP26-0052",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3807,6 +3611,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3839,6 +3644,7 @@
 "email": false,
 "address": "near N IH 35, GEORGETOWN, TX 78626 (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_williamson); case TXR1567ZF; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1567ZF&lgl_id=33172988&pita_id=33172991&phys_id=33172990&princ_id=228337092016274&affil_role=2&reg_ent_id=931548652022164&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -3854,6 +3660,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3886,6 +3693,10 @@
 "email": false,
 "address": "12006 WILLOW ROCK RD, CONROE, TX 77306",
 "plat_owner": "",
+"principals": [
+"David Barnhart",
+"Kimberly Barnhart"
+],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1571ZE; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1571ZE&lgl_id=33161532&pita_id=33161535&phys_id=33161534&princ_id=144441252026231&affil_role=2&reg_ent_id=741466272026231&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -3901,6 +3712,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3933,6 +3745,10 @@
 "email": true,
 "address": "710 NORTH ST, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"David Gorman",
+"Patrick Conway"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600246",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3947,6 +3763,7 @@
 "verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -3979,6 +3796,7 @@
 "email": false,
 "address": "3604 BAILEY MEADOWS DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-171945-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -3993,6 +3811,7 @@
 "verify_codes": "",
 "placed": "Needs contact",
 "placed_why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4025,6 +3844,10 @@
 "email": false,
 "address": "1012 W MURRAY AVE, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Alex Arapoglou",
+"Laurel Arapoglou"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600082",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -4040,6 +3863,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4072,6 +3896,10 @@
 "email": false,
 "address": "1010 W MURRAY AVE, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Alex Arapoglou",
+"Laurel Arapoglou"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600083",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -4087,6 +3915,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4119,6 +3948,9 @@
 "email": false,
 "address": "Mason RD, Richmond, TX 77407 (no house number)",
 "plat_owner": "",
+"principals": [
+"Ting Qiao"
+],
 "source": "stormwater permit (tx_tceq_txr15_summary_fort_bend); case TXR1521ZC; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1521ZC&lgl_id=33095642&pita_id=33095645&phys_id=33095644&princ_id=912522652026219&affil_role=2&reg_ent_id=904522632026219&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -4134,6 +3966,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4166,6 +3999,9 @@
 "email": true,
 "address": "3720 RANDOLPH RD, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Florencio Gonzalez"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600197",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -4180,6 +4016,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4212,6 +4049,7 @@
 "email": false,
 "address": "4885 REDBUD DR, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "bond (nc_mecklenburg_luesa_accela); case 26TMP-109321; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -4227,6 +4065,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4259,6 +4098,10 @@
 "email": false,
 "address": "Madden RD, Richmond, TX 77407 (no house number)",
 "plat_owner": "",
+"principals": [
+"Shazada Dossani",
+"Ameen Velani"
+],
 "source": "stormwater permit (tx_tceq_txr15_summary_fort_bend); case TXR1570YV; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1570YV&lgl_id=33026501&pita_id=33026504&phys_id=33026503&princ_id=733632312026195&affil_role=2&reg_ent_id=722632292026195&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -4273,6 +4116,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4305,6 +4149,10 @@
 "email": true,
 "address": "3616 LOUISBURY RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Siraj Chohan",
+"Mehdi Dehghan"
+],
 "source": "construction plan (nc_wake_ral_dev_plans); case ASR-0042-2024",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -4319,6 +4167,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4351,6 +4200,10 @@
 "email": false,
 "address": "38380 SPUR 149, MAGNOLIA, TX 77354",
 "plat_owner": "",
+"principals": [
+"Nathan Newman",
+"Glenn Baker"
+],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1593YS; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1593YS&lgl_id=32995123&pita_id=32995126&phys_id=32995125&princ_id=157440862026167&affil_role=2&reg_ent_id=579531492026182&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -4366,6 +4219,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4398,6 +4252,10 @@
 "email": false,
 "address": "near 221 BISHOP BLVD, HUTTO, TX 78634",
 "plat_owner": "",
+"principals": [
+"Lynn Yuan",
+"Lin Yuan"
+],
 "source": "stormwater permit (tx_tceq_txr15_williamson); case TXR1585YS; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1585YS&lgl_id=32993812&pita_id=32993815&phys_id=32993814&princ_id=228337092016274&affil_role=2&reg_ent_id=341423002025087&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -4412,6 +4270,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4444,6 +4303,9 @@
 "email": true,
 "address": "CREEDMOOR RD, Wake County, NC (no house number)",
 "plat_owner": "",
+"principals": [
+"Thomas Hankins"
+],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-156429-2025",
 "loaded_on": "2026-11-20",
 "checks": [],
@@ -4456,6 +4318,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4488,6 +4351,7 @@
 "email": false,
 "address": "2634 KIRK RD, Durham County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_durham_dev_cases); case S2600046",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -4503,6 +4367,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4535,6 +4400,10 @@
 "email": true,
 "address": "MAGER LN, HUTTO, TX 78634 (no house number)",
 "plat_owner": "",
+"principals": [
+"Rachel Lowder",
+"Larry Magehee"
+],
 "source": "stormwater permit (tx_tceq_txr15_summary_williamson); case TXR1579YQ; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1579YQ&lgl_id=32971797&pita_id=32971800&phys_id=32971799&princ_id=275562542026174&affil_role=2&reg_ent_id=161311482026012&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -4549,94 +4418,7 @@
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi:6724566",
-"tab": "new",
-"builder": "Cross Custom Homes",
-"project": "FULSHEAR ROSE ESTATES",
-"county": "Fort Bend",
-"metro": "Houston",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-06-23",
-"date_label": "Plan approved",
-"lots": 41,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: applicant on stormwater permit",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B8eea6d28",
-"hubspot_id": "31664329076",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/31664329076",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "32526 Hunt RD, FULSHEAR, TX 77441",
-"plat_owner": "",
-"source": "stormwater permit (tx_tceq_txr15_summary_fort_bend); case TXR1569YQ; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1569YQ&lgl_id=32970777&pita_id=32970780&phys_id=32970779&princ_id=935585422003238&affil_role=2&reg_ent_id=292455782026174&permit_type_code=SWC&return_to=permit_list",
-"loaded_on": "2026-11-16",
-"checks": [],
-"suggest": "Verify",
-"loan": "ENTITY MATCH",
-"loan_note": "cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = only CROSS CUSTOM HOMES LLC (TX, 9fbcde9b) found by name; its 9 loans since Jun 2024 are all Parker, Hood and Tarrant-area (Weatherford, Granbury, Fort Worth) with borrower address 1802 Martin Dr, Weatherford, so a link to the Fulshear stormwater applicant is not confirmed (the Cross Custom Homes company roll-up 63b8f190 also carries unrelated borrowers and was not used); where = 32526 Hunt Rd, Fulshear 77441 has no Elementix address record (nearest 32526 Hunt Rd is in Brookshire 77423, a different ZIP, residential lots sold by Long Lake Ltd, not this site) and no site, plat or subdivision record for Fulshear Rose Estates was found; the entity has 0 loans in Fort Bend County or ZIP 77441 since Jun 2024; still open / kind = nothing on the site to test. Missing: confirmation that the Houston-area builder is CROSS CUSTOM HOMES LLC (or a related Fort Bend LLC), and a parcel or APN for the site. Intel: entity borrows short-term (12 to 24 months) from PrimeLending (PlainsCapital) and Community Bank & Trust in DFW, for homes and lots.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check ENTITY MATCH",
-"site_known": true
-},
-{
-"id": "pi_raleigh:2502283",
-"tab": "new",
-"builder": "Scott Lee Homes",
-"project": "Big Pine 2",
-"county": "Johnston",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-06-23",
-"date_label": "Plan approved",
-"lots": 24,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: applicant on stormwater permit; parcel owner on stormwater permit",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B8cba763b",
-"hubspot_id": "56015122979",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/56015122979",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "no street address on record; site at 35.59596, -78.48801",
-"plat_owner": "",
-"source": "stormwater permit (nc_johnston_ncg01); case NCC261678",
-"loaded_on": "2026-11-20",
-"checks": [],
-"suggest": "Verify",
-"loan": "UNCLEAR",
-"loan_note": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SCOTT LEE HOMES INC (exact match, 322 mortgages); where = $2.7M United Community Bank mortgage recorded 2025-05-20 on 181 Big Pine Rd, Clayton, about 80 m from the site point (35.59596, -78.48801); the same address was sold by Scott Lee Homes to a household on 2026-05-18; whether the loan is a blanket over Big Pine 2 lots is not on the record; still open / kind = no satisfaction recorded, 12-month term matured 2026-05-15, so open or extended/unrecorded payoff cannot be told; flagged refinance, kind (blanket lot/land/A&D vs construction) not stated. Other Scott Lee ZIP 27520 open loan: 196 Cozy Brook Ct $300k United Community Bank, 2025-01-23, matured 2026-01-20. Missing: lot list covered by the $2.7M loan and its kind.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check UNCLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4669,6 +4451,7 @@
 "email": false,
 "address": "CR 110, GEORGETOWN, TX 78626 (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_williamson); case TXR1507YQ; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1507YQ&lgl_id=32965257&pita_id=32965260&phys_id=32965259&princ_id=464627422025027&affil_role=2&reg_ent_id=630342562026173&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -4683,6 +4466,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4715,6 +4499,7 @@
 "email": false,
 "address": "7532 BOSWELL RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "utility extension (nc_deq_application_tracker); case WQ0047563 Ver 1.00",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -4729,51 +4514,8 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
-},
-{
-"id": "pi:1650362",
-"tab": "new",
-"builder": "Four Corners of Charlotte",
-"project": "Hirva Rose",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-06-16",
-"date_label": "Plan approved",
-"lots": 28,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: developer on stormwater permit; owner on utility extension",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B9064c11c",
-"hubspot_id": "17254256248",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/17254256248",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "no address on record (see source link)",
-"plat_owner": "",
-"source": "stormwater permit (nc_deq_ncg01_cocs_noi); case NCC261609; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4511620&dbid=0&repo=WaterResources",
-"loaded_on": "2026-11-03",
-"checks": [],
-"suggest": "Verify",
-"loan": "NO ADDRESS",
-"loan_note": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = FOUR CORNERS OF CHARLOTTE LLC (716 mortgages, 195 open since Jun 2024) matched by name; related entities RP LLC, II LLC, III LLC not screened; where = NOT TESTABLE: Hirva Rose has no address, parcel or subdivision on record, and Elementix address search for the name found nothing; still open / kind = not tested because no loan could be tied to the site. Missing: street address or parcel (APN) for Hirva Rose. Intel: latest open loans are small single-house loans in Charlotte (Kiavi $300k extension 8116 Harriett Ave and $230k 401 Skyland Ave, Anchor Loans $84k 344 Nance Rd, all Nov 2026); this builder finances flips and infill with private money.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check NO ADDRESS",
-"site_known": false
 },
 {
 "id": "pi_raleigh:19589512",
@@ -4805,6 +4547,9 @@
 "email": false,
 "address": "7132 STONY HILL RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Samuel St Clair"
+],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-173684-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -4820,6 +4565,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4852,6 +4598,10 @@
 "email": false,
 "address": "2000 CRADOCK WAY, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"James Anthony",
+"George DeLoache"
+],
 "source": "plat review (nc_durham_dev_cases); case S2500372",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -4866,6 +4616,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4898,6 +4649,7 @@
 "email": false,
 "address": "2418 KIRK AVE, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0069-2025",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -4912,50 +4664,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi:1676257",
-"tab": "new",
-"builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
-"project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-06-08",
-"date_label": "Plan approved",
-"lots": 12,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Elementix: Monterey Bay Construction Charlotte LLC has 33 deeds and 27 mortgages ($17.2M, banks and private) and its latest deed is 2026-11; it is the developer on the NCG01. Note: AR Homes franchise for Charlotte and Lake Norman; Raleigh-based parent. Southcraft is also on site.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "B0ffc1111",
-"hubspot_id": "56005535671",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/56005535671",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "near 9600 HAMBRIGHT RD HUNTERSVILLE, NC",
-"plat_owner": "",
-"source": "stormwater permit (nc_deq_ncg01_cocs_noi); case NCC261514; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4496365&dbid=0&repo=WaterResources",
-"loaded_on": "2026-11-05",
-"checks": [],
-"suggest": "Verify",
-"loan": "LOAN INTEL",
-"loan_note": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = MONTEREY BAY CONSTRUCTION CHARLOTTE LLC matched (27 mortgages, 17 since Jun 2024); where = no recorded document at 9600 Hambright Rd, Huntersville since Jun 2024 (address matched exactly; project is only 'near' it), BUT three open Mecklenburg loans carry no property address in Elementix: Ascent Developer Solutions $1,875,000 recorded 2026-08-28 (purchase) and two Ascent assignments of $296,250 each recorded 2026-09-16, so they cannot be tied to or excluded from Ferguson Farms; still open / kind = all three show no satisfaction; kind not determinable (Ascent is private money). Missing: property address or parcel on those three Mecklenburg loans (a county record pull would settle it). Other open loans elsewhere: Ascent $1,820,000 recorded 2026-09-28 at 7828 Midnight Farm Rd Huntersville (a different address); Truist Bank $8,000,000 2026-07-14 on 123 Hunt Camp Trl Davidson (Iredell County, co-borrower Monterey Bay Construction Raleigh LLC); Copper Pine Partners and Ascent lot loans in Davidson (Iredell), several satisfied or superseded. Southcraft, also named on site, not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check LOAN INTEL",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -4988,6 +4697,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "bond (nc_mecklenburg_luesa_accela); case 26TMP-084745; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-17",
 "checks": [
@@ -5002,6 +4712,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -5034,6 +4745,9 @@
 "email": true,
 "address": "",
 "plat_owner": "",
+"principals": [
+"Benjamin Russell"
+],
 "source": "Union County Residential Developments map layer (Evolve file 20260156)",
 "loaded_on": "",
 "checks": [],
@@ -5046,6 +4760,7 @@
 "verify_codes": "NO_DATE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -5078,6 +4793,9 @@
 "email": false,
 "address": "9418 CAMPBELL RD, HOUSTON, TX 77080",
 "plat_owner": "",
+"principals": [
+"Jose Garcia"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1724",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5092,6 +4810,7 @@
 "verify_codes": "",
 "placed": "Needs contact",
 "placed_why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5124,6 +4843,10 @@
 "email": true,
 "address": "near 2422 LUCKY ST, HOUSTON, TX 77088",
 "plat_owner": "Plat PDF: owner Ecuahomes LLC (Fernando Figuero). Matches.",
+"principals": [
+"Patricio Figueroa",
+"Patricio Ullauri"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1793",
 "loaded_on": "2026-11-16",
 "checks": [],
@@ -5136,6 +4859,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5168,6 +4892,7 @@
 "email": false,
 "address": "4141 ALMEDA GENOA RD, HOUSTON, TX 77048",
 "plat_owner": "Plat PDF: owner BB Residential Group Inc, a Texas corporation; 70 lots, 14 reserves, 4 blocks (Oct 2026).",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1815",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5182,6 +4907,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5214,6 +4940,9 @@
 "email": false,
 "address": "3314 ANITA ST, HOUSTON, TX 77004",
 "plat_owner": "",
+"principals": [
+"Eric McLaughlin"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1893",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5228,6 +4957,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5260,6 +4990,9 @@
 "email": false,
 "address": "8225 NORTHCOURT RD, HOUSTON, TX 77040",
 "plat_owner": "Plat PDF: owner AFMC Holding Inc (Thanh Nguyen); the replat creates 1 unrestricted reserve and no lots. Not a lot project.",
+"principals": [
+"Thanh Nguyen"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1848",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5274,6 +5007,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5306,6 +5040,7 @@
 "email": false,
 "address": "3208 YALE ST, HOUSTON, TX 77018",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1811",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5320,6 +5055,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5352,6 +5088,7 @@
 "email": false,
 "address": "6522 FLINTLOCK RD, HOUSTON, TX 77040",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1825",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5366,6 +5103,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5398,6 +5136,7 @@
 "email": false,
 "address": "6618 FLINTLOCK RD 1, HOUSTON, TX 77040",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1826",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5412,6 +5151,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5444,6 +5184,10 @@
 "email": false,
 "address": "2440 FREEMAN ST, HOUSTON, TX 77009",
 "plat_owner": "Plat PDF: owner/developer Ultramar Investments LLC (Maximo Sanchez Taboas, managing partner), The Woodlands; 5 lots. Matches; still no sign that it builds.",
+"principals": [
+"Manuel Marron",
+"Maximo Taboas"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1890",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5458,6 +5202,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5490,6 +5235,10 @@
 "email": false,
 "address": "1334 BRITTMOORE RD 200, HOUSTON, TX 77043",
 "plat_owner": "Plat PDF: names Brittmoore Founders District LLC and Cannon Office Owner LLC (1334 Brittmoore Rd); no builder.",
+"principals": [
+"Mark Toon",
+"Sophia Huai"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1845",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5504,6 +5253,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5536,6 +5286,7 @@
 "email": false,
 "address": "50 BRIAR HOLLOW LN, HOUSTON, TX 77027",
 "plat_owner": "Plat PDF: owner/developer Aeric Oaks LLC, manager Dhanesh Kumar, Sugar Land; 20 lots, 8 reserves.",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; plat dated after load ignored: 2026-12-03; case 2026-1739",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5550,6 +5301,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5582,6 +5334,9 @@
 "email": false,
 "address": "4310 BENNINGTON ST, HOUSTON, TX 77016",
 "plat_owner": "Plat PDF: owner Larsa Properties LLC (Luis Rodolfo Arguelles), Tomball; prepared by JEG-ZER LLC dba Texas Plans & Permits.",
+"principals": [
+"Luis Arguelles"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1803",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5596,6 +5351,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5628,6 +5384,10 @@
 "email": false,
 "address": "15 LIVE OAK ALY, HOUSTON, TX 77003",
 "plat_owner": "",
+"principals": [
+"Jesus Castro",
+"Maria Castro"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1866",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5643,6 +5403,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5675,6 +5436,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "Plat PDF: General Plan with 0 lots, 2 blocks, 3 reserves; parties on the plat are Puppala Family LP and Transwestern Development. Wisteria Interests is not named. Not a lot project.",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1782",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5690,6 +5452,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -5722,6 +5485,10 @@
 "email": false,
 "address": "5110 TOKEN CHSE, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Wendy Hudson",
+"Heather Allen"
+],
 "source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262469; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/e0f4934a-c16b-43c8-918e-e2bb00a2510a",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -5737,6 +5504,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5769,6 +5537,7 @@
 "email": false,
 "address": "3200 COLERIDGE DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (nc_wake_ral_plan_areas); case SPR-0327-2026",
 "loaded_on": "2026-12-04",
 "checks": [
@@ -5783,6 +5552,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5815,6 +5585,7 @@
 "email": false,
 "address": "2701 DIMMOCKS MILL RD, Orange County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_orange_county_projects); case SUB26-0110",
 "loaded_on": "2026-12-04",
 "checks": [
@@ -5829,6 +5600,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5861,6 +5633,9 @@
 "email": false,
 "address": "ANDOVER WAY SPRING LAKE, NC 28390 (no house number)",
 "plat_owner": "",
+"principals": [
+"David Raynor"
+],
 "source": "preliminary plan (nc_harnett_projects); case SUB2611-0022",
 "loaded_on": "2026-12-04",
 "checks": [
@@ -5875,6 +5650,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5907,6 +5683,7 @@
 "email": false,
 "address": "near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
 "plat_owner": "Plat PDF: owner JG Hollins Investment Inc.",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); case 2026-1706",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -5921,6 +5698,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5953,6 +5731,10 @@
 "email": true,
 "address": "2825 IMPERIAL DR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"David Patterson",
+"Todd Vanderhoff"
+],
 "source": "other plan (ga_forsyth_plans); case VA260063; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/3d2d3999-eb46-4474-b803-e9048b1a4fe3",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -5967,6 +5749,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -5999,6 +5782,10 @@
 "email": true,
 "address": "10227 MOORES CHAPEL RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"Mukesh Guntaka",
+"Dinesh Bhimavarapu"
+],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00714; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00714",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -6013,6 +5800,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6045,6 +5833,9 @@
 "email": false,
 "address": "7104 GALETTA LN, HOUSTON, TX 77076",
 "plat_owner": "",
+"principals": [
+"Daniel Zairick"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); case 2026-1430",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -6059,6 +5850,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6091,6 +5883,9 @@
 "email": false,
 "address": "near 6310 PARK SOUTH DR CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"Robert Lanier"
+],
 "source": "other plan (nc_charlotte_accela); case 2023-134; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00668",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -6106,6 +5901,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN;PRODUCT_OR_STAGE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6138,6 +5934,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case 2015-022; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00666",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -6152,6 +5949,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -6184,6 +5982,9 @@
 "email": false,
 "address": "SIERRA RD, York County, SC (no house number)",
 "plat_owner": "",
+"principals": [
+"Cody Parrish"
+],
 "source": "other plan (sc_york_plan_tracking); case 20262599",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -6199,6 +6000,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6231,6 +6033,10 @@
 "email": false,
 "address": "8215 LEESVILLE RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Sheri Keasler",
+"Bennett Keasler"
+],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0062-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -6245,6 +6051,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6277,6 +6084,10 @@
 "email": false,
 "address": "near 5826 HAWKS BEND LN, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Ronald Gibson",
+"Joseph Lassiter"
+],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0061-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -6291,6 +6102,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6323,6 +6135,9 @@
 "email": false,
 "address": "11440 CARMEL COMMONS BV CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"Dennis Troesh"
+],
 "source": "other plan (nc_charlotte_accela); case 2026-020; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00648",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -6337,6 +6152,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6369,6 +6185,9 @@
 "email": true,
 "address": "810 BROOKLYN ST, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Andrew Thompson"
+],
 "source": "construction plan (nc_wake_ral_plan_areas); case SPR-0273-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -6383,6 +6202,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6415,6 +6235,9 @@
 "email": true,
 "address": "near 916 JASON LYLE DR, York County, SC",
 "plat_owner": "",
+"principals": [
+"James Smith"
+],
 "source": "other plan (sc_york_plan_tracking); case 20262483",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -6429,6 +6252,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6461,6 +6285,7 @@
 "email": false,
 "address": "1624 WILSON RD, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_wake_mor_plans); case PRESUB-26-0245",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -6476,6 +6301,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6508,6 +6334,10 @@
 "email": false,
 "address": "1010 HOLMES ST, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Stuart Cullinan",
+"Benjamin Winegarden"
+],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0060-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -6522,6 +6352,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6554,6 +6385,10 @@
 "email": false,
 "address": "2051 DUNN RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Patrick Goetze",
+"Kenneth Goetze"
+],
 "source": "construction plan (nc_wake_ral_plan_areas); case SPR-0265-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -6568,6 +6403,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6600,6 +6436,9 @@
 "email": true,
 "address": "8952 ZURCHER LN, HOUSTON, TX 77080",
 "plat_owner": "",
+"principals": [
+"Alexandra McCauley"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); case 2026-1444",
 "loaded_on": "2026-11-16",
 "checks": [],
@@ -6612,6 +6451,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6644,6 +6484,9 @@
 "email": false,
 "address": "8020 GRACEN DR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Robert Matthews"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261925; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/31610b45-6f13-450e-a5fd-21bbb481e39d",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -6658,6 +6501,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6690,6 +6534,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_mecklenburg_luesa_accela); case CSP-500155; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -6704,6 +6549,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -6736,6 +6582,10 @@
 "email": false,
 "address": "581 SUTTON SPRING RD, York County, SC",
 "plat_owner": "",
+"principals": [
+"Norman Merritt",
+"Patrick McGann"
+],
 "source": "other plan (sc_york_plan_tracking); case 20262375",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -6751,6 +6601,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6783,6 +6634,10 @@
 "email": false,
 "address": "4635 CALLAN TRL, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"David Borreson",
+"Sammy Hinton"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261898; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/9e7d772f-fbab-4a94-b0f7-48e8f0d8a025",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -6797,6 +6652,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6829,6 +6685,10 @@
 "email": false,
 "address": "14525 SLEDGE RD, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [
+"Ivan Ivanov",
+"Konstantin Ivanov"
+],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00139; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00139",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -6843,6 +6703,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6875,6 +6736,7 @@
 "email": false,
 "address": "4095 MAYHILL CIR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (ga_forsyth_plans); case ARC260012; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/dd013320-de46-432c-93d1-1eedb5daf7fe",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -6889,6 +6751,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6921,6 +6784,10 @@
 "email": true,
 "address": "216 WELLINGFORD ST CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"Erasmo Valenzuela",
+"Jose Dominguez"
+],
 "source": "other plan (nc_charlotte_accela); case 2021-156; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00579",
 "loaded_on": "2026-11-05",
 "checks": [],
@@ -6933,6 +6800,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -6965,6 +6833,7 @@
 "email": false,
 "address": "218 KENTMERE LN, York County, SC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (sc_york_plan_tracking); case 20262220",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -6980,6 +6849,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7012,6 +6882,7 @@
 "email": false,
 "address": "8705 OLD FEDERAL RD, Forsyth County, GA",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (ga_forsyth_plans); case RC260006; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/581fddd0-d0a6-43e2-a2dd-5812e2306a40",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -7026,52 +6897,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi_raleigh:6699335",
-"tab": "new",
-"builder": "SHAIL CONSTRUCTION LLC",
-"project": "Cottages at Wellington",
-"county": "Wake",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-08-20",
-"date_label": "Plan filed",
-"lots": 13,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: parcel owner on construction plan",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "Ba81e7077",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "6348 TRYON RD, Wake County, NC",
-"plat_owner": "",
-"source": "construction plan (nc_wake_cary_dev); case 27-DP-1728; https://townofcary.geocivix.com/secure/project/?projectid=2214789",
-"loaded_on": "2026-11-19",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "no loan on the site or for the entity since Jan 2025; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = SHAIL CONSTRUCTION LLC matched exactly; where = 6348 Tryon Rd, Cary 27518 matched exactly: no recorded document there since Jun 2025; 0 mortgages for the entity since 2025-01-01 in any county; still open / kind = nothing to test. Intel: None: no financing history for this LLC. Wake returns mortgage records. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7104,6 +6930,7 @@
 "email": false,
 "address": "5802 MAGNOLIA OAKS DR, HOUSTON, TX 77039",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); case 2026-0907",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -7118,6 +6945,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7150,6 +6978,9 @@
 "email": false,
 "address": "7015 LITCHFORD RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"David Phillips"
+],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0053-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -7165,6 +6996,7 @@
 "verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7197,6 +7029,7 @@
 "email": false,
 "address": "MATHIS AIRPORT PKWY, Forsyth County, GA (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (ga_forsyth_plans); case WSCI-26-00050; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/134413e5-4b64-4371-9f73-ab024f390a29",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -7211,6 +7044,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7243,6 +7077,7 @@
 "email": false,
 "address": "1001 HARRIS MILL RD, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_wake_mor_plans); case PRESUB-26-0240",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -7258,6 +7093,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7290,6 +7126,10 @@
 "email": true,
 "address": "REID RD, York County, SC (no house number)",
 "plat_owner": "",
+"principals": [
+"Garrett McKee",
+"Brodie McKee"
+],
 "source": "other plan (sc_york_plan_tracking); case 20262027",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -7304,6 +7144,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7336,6 +7177,7 @@
 "email": false,
 "address": "near 2014 MCDANIEL ST, HOUSTON, TX 77093",
 "plat_owner": "Plat PDF: owners S Ramirez Investments LLC and BC Encompass Holding LLC; 24 lots, 3 reserves; lienholders GL&L Holdings LLC and Origin Bank.",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); case 2026-0708",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -7350,6 +7192,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7382,6 +7225,9 @@
 "email": true,
 "address": "2680 JOSEPH DR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"John Evans"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261617; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/de8a7681-aa07-4629-978b-573b1dfcb717",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -7396,6 +7242,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7428,6 +7275,7 @@
 "email": false,
 "address": "SAM WILSON RD, Mecklenburg County, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "pre application (nc_charlotte_accela); case LDPSM-2026-00147; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDPSM-2026-00147",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -7442,6 +7290,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7474,6 +7323,10 @@
 "email": false,
 "address": "6101 REX RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Jeffrey Schuller",
+"Stephanie Schuller"
+],
 "source": "other plan (nc_wake_hollysprings_dev); case 26-REZ-07",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -7489,6 +7342,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7521,6 +7375,10 @@
 "email": false,
 "address": "14402 Jeske RD, Needville, TX 77461",
 "plat_owner": "",
+"principals": [
+"Roby Varghese",
+"Abhish Abraham"
+],
 "source": "other plan (tx_fort_bend_proposed_dev); case 6622",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -7535,6 +7393,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7567,6 +7426,7 @@
 "email": false,
 "address": "near 1700 DUNKIRK DR CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "pre application (nc_charlotte_accela); case LDPSM-2026-00136; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDPSM-2026-00136",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -7582,6 +7442,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7614,6 +7475,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "sketch plan (nc_orange_plans); case SUB26-0068",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -7628,99 +7490,8 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
-},
-{
-"id": "pi_raleigh:484236",
-"tab": "new",
-"builder": "SHAIL CONSTRUCTION LLC",
-"project": "DSLC - Carolina Pines Multi-Family",
-"county": "Wake",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-07-15",
-"date_label": "Plan filed",
-"lots": 5,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: applicant on construction plan; developer on construction plan; developer on preliminary plan; owner on construction plan",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "Ba81e7077",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "511 CAROLINA PINES AVE, Wake County, NC",
-"plat_owner": "",
-"source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0042-2026",
-"loaded_on": "2026-11-20",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "no loan on the site or for the entity since Jan 2025; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = SHAIL CONSTRUCTION LLC matched exactly; where = 511 Carolina Pines Ave, Raleigh 27603 matched exactly: no recorded document there since Jun 2025; 0 mortgages for the entity since 2025-01-01; still open / kind = nothing to test. Intel: None. Same builder as pi_raleigh:6699335. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
-"site_known": true
-},
-{
-"id": "pi:4934347",
-"tab": "new",
-"builder": "Four Corners of Charlotte",
-"project": "2100000038 Four Corners - Traylor Road",
-"county": "York",
-"metro": "Charlotte",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-07-14",
-"date_label": "Plan filed",
-"lots": "",
-"grade": "good: verify",
-"grade_reason": "lot count not on record",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: parcel owner on other plan",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B9064c11c",
-"hubspot_id": "17254256248",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/17254256248",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "1185 TRAYLOR RD, York County, SC",
-"plat_owner": "",
-"source": "other plan (sc_york_plan_tracking); case 20261799",
-"loaded_on": "2026-10-23",
-"checks": [
-"lot count not on record"
-],
-"suggest": "Verify",
-"loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): 1185 Traylor Rd, York County SC is not an address in Elementix: no site-level check possible",
-"verify": "Clear path",
-"verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"placed": "",
-"placed_why": "",
-"site_known": true
 },
 {
 "id": "pi:2709675",
@@ -7752,6 +7523,9 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [
+"Jason McArthur"
+],
 "source": "other plan (nc_mecklenburg_luesa_accela); case 26TMP-104408; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -7766,6 +7540,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -7798,6 +7573,7 @@
 "email": false,
 "address": "415 WHITE WING LN, HOUSTON, TX 77079",
 "plat_owner": "Plat PDF: owner Hany Ahmed (individual); 7 lots. Matches.",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); case 2026-0736",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -7812,6 +7588,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7844,6 +7621,9 @@
 "email": false,
 "address": "5324 RILEY HILL RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Darryl Evans"
+],
 "source": "preliminary plan (nc_wake_dev_plans); case PLG-006750-2026",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -7858,6 +7638,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -7890,6 +7671,9 @@
 "email": false,
 "address": "1412 WHITE OAK CHURCH RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Donald Gregory"
+],
 "source": "construction plan (nc_wake_cary_dev); case 26-DP-11513; https://townofcary.geocivix.com/secure/project/?projectid=2228310",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -7904,97 +7688,8 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
-},
-{
-"id": "pi_raleigh:11271190",
-"tab": "new",
-"builder": "LAMCO CUSTOM BUILDERS LLC",
-"project": "Bella Brook Place",
-"county": "Harnett",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-06-30",
-"date_label": "Plan filed",
-"lots": 19,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: owner on preliminary plan; parcel owner on preliminary plan",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "Bff3669c7",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "60 HOWARD MAC LN BROADWAY, NC 27505",
-"plat_owner": "",
-"source": "preliminary plan (nc_harnett_projects); case SUB2606-0035",
-"loaded_on": "2026-11-20",
-"checks": [
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "no loan on the site; Lamco's only loan since 2025 is United Community Bank in Montgomery County, superseded; checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = LAMCO CUSTOM BUILDERS LLC matched exactly; where = 60 Howard Mac Ln, Broadway 27505 matched exactly: no recorded document there since Jun 2025; the entity's one loan since 2025-01-01 is $8.0M United Community Bank (2025-07-29, 210 Newport Dr, Mount Gilead, Montgomery County), superseded; still open / kind = nothing on the site to test. Intel: Lamco borrowed from United Community Bank on a Montgomery County refinance; none in Harnett. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
-"site_known": true
-},
-{
-"id": "pi_raleigh:19399255",
-"tab": "new",
-"builder": "Family Building Company",
-"project": "Subdivision - Regulated SUB26-0062",
-"county": "Orange",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-06-30",
-"date_label": "Plan filed",
-"lots": 10,
-"grade": "good",
-"grade_reason": "",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: applicant on sketch plan",
-"new_to_list": "yes",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B3275de00",
-"hubspot_id": "55592634253",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/55592634253",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "no address on record (see source link)",
-"plat_owner": "",
-"source": "sketch plan (nc_orange_plans); case SUB26-0062",
-"loaded_on": "2026-11-20",
-"checks": [],
-"suggest": "Verify",
-"loan": "ENTITY MATCH",
-"loan_note": "cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = lead builder 'Family Building Company' has no exact entity; closest are FAMILY BUILDING CO II LLC (182 mortgages, name similarity 0.82) and FAMILY BUILDING CO LLC (2 mortgages, none since Jun 2024); match not confirmed; where = site has no street address (sketch plan SUB26-0062, Orange); county-filtered count for Orange County since Jun 2024 is 0 for Family Building Co II LLC, but the county filter is known to miss loans and 136 recent loans were not all paged; still open / kind = nothing found to test. Missing: confirmed entity, parcel or address for the sketch plan. Plan stage only, so a construction loan is not expected yet.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "Allocation",
-"placed_why": "approved and loan check ENTITY MATCH",
-"site_known": false
 },
 {
 "id": "pi:12720075",
@@ -8026,6 +7721,7 @@
 "email": false,
 "address": "1751 FM 1105, GEORGETOWN, TX 78626",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (tx_williamson_subdivisions); case {4F6E5A36-843C-4E51-8065-4430F6FE49ED}",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -8041,6 +7737,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8073,6 +7770,7 @@
 "email": false,
 "address": "1889 KEENER PL, York County, SC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (sc_york_plan_tracking); case 20261656",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -8088,6 +7786,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8120,6 +7819,10 @@
 "email": true,
 "address": "3444 MARVIN RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"Treyvian Durr",
+"Trevian Durr"
+],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00108; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00108",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -8134,6 +7837,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8166,6 +7870,10 @@
 "email": true,
 "address": "6205 FREEDOM DR CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"Koine Kinyua",
+"Christian Ogunrinde"
+],
 "source": "pre application (nc_charlotte_accela); case LDPSM-2026-00113; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDPSM-2026-00113",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -8180,6 +7888,7 @@
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8212,6 +7921,10 @@
 "email": true,
 "address": "S MAIN ST, Wake County, NC (no house number)",
 "plat_owner": "",
+"principals": [
+"Eric Mangrum",
+"Robyn Mangrum"
+],
 "source": "other plan (nc_wake_hollysprings_dev); case 25-REZ-14",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -8226,6 +7939,7 @@
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN;PRODUCT_OR_STAGE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8258,6 +7972,7 @@
 "email": false,
 "address": "STANCIL FARM RD, Wake County, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_dev_plans); case PLG-006703-2026",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -8272,6 +7987,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8304,6 +8020,7 @@
 "email": false,
 "address": "2480 BUD LIPSCOMB RD, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_wake_subdivisions); case WILLOW SPRINGS SANCTUARY|2026-11-03|30355",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -8319,6 +8036,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8351,6 +8069,10 @@
 "email": true,
 "address": "near 621 FELLOWS RD, HOUSTON, TX 77047",
 "plat_owner": "",
+"principals": [
+"Steven Burbridge",
+"Jose Berlanga"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1460",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -8365,6 +8087,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8397,6 +8120,7 @@
 "email": false,
 "address": "5735 Van Steinberg RD, East Bernard, TX 77435",
 "plat_owner": "",
+"principals": [],
 "source": "plat (tx_fort_bend_subdivision_sections); case nat:48157:plat:oid48576-48576",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -8412,6 +8136,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8444,6 +8169,7 @@
 "email": false,
 "address": "Highway 36, Needville, TX 77461 (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "plat (tx_fort_bend_subdivision_sections); case nat:48157:plat:oid46987-46987",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -8460,52 +8186,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
-"site_known": true
-},
-{
-"id": "pi:10018843",
-"tab": "held",
-"builder": "Heaven Dream Homes LLC",
-"project": "Telge OST Development",
-"county": "Harris",
-"metro": "Houston",
-"kind": "Finished lots",
-"order": 1,
-"window": "Plat recorded, in the window: construction loan now",
-"keenan_window": "plat recorded: in window",
-"stage": "Plat recorded",
-"date": "2026-08-06",
-"date_label": "Plat recorded",
-"lots": 14,
-"grade": "hold",
-"grade_reason": "site nearly built out (10 of 10 lots permitted or sold): likely a replat, not new lots",
-"builder_confidence": "probable",
-"builder_basis": "Elementix: 3124 OST LLC (already building on this site) shares principals Khuram Adam and Faisal Punjwani with Heaven Dream Homes LLC (31 deeds, 6 mortgages). Note: 14 lots; Punjwani is flagged as attorney/title agent.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "Bcf7b371b",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": true,
-"email": true,
-"address": "3134 OLD SPANISH TRL 92, HOUSTON, TX 77054",
-"plat_owner": "",
-"source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1268",
-"loaded_on": "2026-11-16",
-"checks": [
-"already building: 10 of 10 lots permitted or sold (Keenan's tab)"
-],
-"suggest": "Hold",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = no builder-entity loan at the address; where = 3134 Old Spanish Trl #92 found by search (unit address; the plain address did not match); no mortgage recorded since 2024-01; 0 construction loans. Related entities (3124 OST LLC) not screened.",
-"verify": "Approve",
-"verify_fixes": "",
-"verify_codes": "OK",
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8538,6 +8219,9 @@
 "email": true,
 "address": "1026 Tennessee St, Kannapolis, NC",
 "plat_owner": "",
+"principals": [
+"Terrell Lambert"
+],
 "source": "County CLaRIS plat dates + parcels, plat 108-33",
 "loaded_on": "",
 "checks": [
@@ -8552,6 +8236,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8584,6 +8269,10 @@
 "email": true,
 "address": "",
 "plat_owner": "",
+"principals": [
+"Gregory Lafferty",
+"Lori Stewart"
+],
 "source": "County CLaRIS plat dates + parcels, plat 106-36",
 "loaded_on": "",
 "checks": [],
@@ -8596,6 +8285,7 @@
 "verify_codes": "TOO_LATE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -8628,6 +8318,9 @@
 "email": true,
 "address": "",
 "plat_owner": "",
+"principals": [
+"Randall (Randy) Nassar"
+],
 "source": "County CLaRIS plat dates + parcels, plat 105-101",
 "loaded_on": "",
 "checks": [],
@@ -8640,6 +8333,7 @@
 "verify_codes": "TOO_LATE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -8672,6 +8366,9 @@
 "email": true,
 "address": "832 & 836 Kathryn Dr SE, Concord, NC",
 "plat_owner": "",
+"principals": [
+"Terrell Lambert"
+],
 "source": "County CLaRIS plat dates + parcels, plat 105-93",
 "loaded_on": "",
 "checks": [],
@@ -8684,6 +8381,7 @@
 "verify_codes": "TOO_LATE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8716,6 +8414,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_orange_plans); case SUB26-0107",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -8731,6 +8430,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -8763,6 +8463,7 @@
 "email": false,
 "address": "1100 WANDERING BROOK ST, MAGNOLIA, TX 77354",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_montgomery_commissioners_court); case 1612 9.I.2.b; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=11&get_year=2026&dsp=agm&seq=30751&rev=0&ag=1612&ln=93523&nseq=30752&nrev=0&pseq=30750&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -8778,6 +8479,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8810,6 +8512,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_montgomery_commissioners_court); case 1612 9.N.1.c; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=11&get_year=2026&dsp=agm&seq=30763&rev=0&ag=1612&ln=93497&nseq=30764&nrev=0&pseq=30747&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -8826,6 +8529,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -8858,6 +8562,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_montgomery_commissioners_court); case 1611 12.A.1; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=10&get_year=2026&dsp=agm&seq=30699&rev=0&ag=1611&ln=93306&nseq=&nrev=&pseq=&prev=",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -8874,6 +8579,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -8906,6 +8612,7 @@
 "email": false,
 "address": "near 7532 CAIRNESFORD WAY, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_wake_dev_plans); case PLG-006936-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -8921,6 +8628,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -8953,6 +8661,7 @@
 "email": false,
 "address": "1125 ELDON CIR, Durham County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_durham_dev_cases); case S2600306",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -8968,6 +8677,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9000,6 +8710,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_galveston_commissioners_court); case 94575; https://galvestoncountytx.legistar.com/LegislationDetail.aspx?ID=94575&GUID=26C45090-7721-4CAD-9706-EEDBFA6797E6",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -9015,6 +8726,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -9047,6 +8759,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_mecklenburg_luesa_accela); case 26TMP-119995; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -9061,6 +8774,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -9093,6 +8807,7 @@
 "email": false,
 "address": "1669 COLLINS MOUNTAIN RD, Orange County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_orange_plans); case SUB26-0072",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -9108,6 +8823,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9140,6 +8856,7 @@
 "email": false,
 "address": "504 NAUTICA LN, MONTGOMERY, TX 77316",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (tx_montgomery_commissioners_court); case 1594 13.A.2; https://public.destinyhosted.com/agenda_publish.cfm?id=66684&mt=ALL&get_month=6&get_year=2026&dsp=agm&seq=29817&rev=0&ag=1594&ln=91200&nseq=29818&nrev=0&pseq=29800&prev=0",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -9156,6 +8873,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9188,6 +8906,7 @@
 "email": false,
 "address": "2848 PURNELL RD, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat review (nc_wake_dev_plans); case PLG-006711-2026",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -9203,6 +8922,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9235,6 +8955,7 @@
 "email": false,
 "address": "2100 LOWERY ESTATES DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-184843-2026",
 "loaded_on": "2026-12-04",
 "checks": [
@@ -9249,6 +8970,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9281,6 +9003,7 @@
 "email": false,
 "address": "3034 MEDLIN DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0011-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -9295,6 +9018,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9327,6 +9051,7 @@
 "email": false,
 "address": "2123 BELFIELD LN HILLSBOROUGH, NC 27278",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_orange_ldp); case LDP26-0086",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -9342,6 +9067,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9374,6 +9100,7 @@
 "email": false,
 "address": "1200 PONDER LAKE PKWY, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-182080-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -9388,6 +9115,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9420,6 +9148,10 @@
 "email": false,
 "address": "near 2467 WEST RIVER RD, FRANKLINTON, Franklin County, NC",
 "plat_owner": "",
+"principals": [
+"Matthew Winslow",
+"Michael Moss"
+],
 "source": "stormwater permit (nc_franklin_ncg01); case NCC263225",
 "loaded_on": "2026-12-04",
 "checks": [
@@ -9434,6 +9166,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9466,6 +9199,7 @@
 "email": false,
 "address": "OLD MOORES CHAPEL RD CHARLOTTE, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "utility extension (nc_charlotte_accela); case CW-2026-00094; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=CW-2026-00094",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -9481,6 +9215,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9513,6 +9248,7 @@
 "email": false,
 "address": "near STOTTS MILL RD, Johnston County, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (nc_johnston_ncg01); case NCC262994",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -9528,6 +9264,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9560,6 +9297,7 @@
 "email": false,
 "address": "1422 SUNSET RD, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "utility extension (nc_charlotte_accela); case CW-2026-00088; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=CW-2026-00088",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -9575,6 +9313,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9607,6 +9346,7 @@
 "email": false,
 "address": "252 New Hope Church Rd, Chatham County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_chatham_legistar); case 26-0529; https://chathamnc.legistar.com/LegislationDetail.aspx?ID=8898&GUID=435B8588-53AC-44FE-BA24-3BD991508374",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -9622,6 +9362,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9654,6 +9395,7 @@
 "email": false,
 "address": "18411 GARY PLAYER DR, MONTGOMERY, TX 77316",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1579ZL; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1579ZL&lgl_id=33261185&pita_id=33261188&phys_id=33261187&princ_id=254460452022105&affil_role=2&reg_ent_id=305496542026260&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -9669,6 +9411,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9701,6 +9444,7 @@
 "email": false,
 "address": "near 1427 MOONSTONE DR MATTHEWS, NC",
 "plat_owner": "",
+"principals": [],
 "source": "bond (nc_mecklenburg_luesa_accela); case BND-500278; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -9716,6 +9460,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9748,6 +9493,7 @@
 "email": false,
 "address": "13113 TADEO DR PVT HUNTERSVILLE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater project (nc_charlotte_stormwater_bmp); case 434276",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -9763,6 +9509,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9795,6 +9542,10 @@
 "email": false,
 "address": "1626 TWIFORD PL CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"John Tammaro",
+"Alan Simonini"
+],
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case FLD-500605; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -9809,6 +9560,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9841,6 +9593,7 @@
 "email": false,
 "address": "16201 FAYETTE ST, CONROE, TX 77303",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1569ZE; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1569ZE&lgl_id=33161246&pita_id=33161249&phys_id=33161248&princ_id=144441252026231&affil_role=2&reg_ent_id=134441242026231&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -9856,6 +9609,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9888,6 +9642,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1557ZE; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1557ZE&lgl_id=33159197&pita_id=33159200&phys_id=33159199&princ_id=769317872026021&affil_role=2&reg_ent_id=433322762026231&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -9903,6 +9658,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -9935,6 +9691,7 @@
 "email": false,
 "address": "4800 PARKER MEADOW DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-171783-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -9950,6 +9707,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -9982,6 +9740,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1529ZB; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1529ZB&lgl_id=33086837&pita_id=33086840&phys_id=33086839&princ_id=180383402003318&affil_role=2&reg_ent_id=997512932026217&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -9998,6 +9757,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -10030,6 +9790,7 @@
 "email": false,
 "address": "near 3920 RIVER RIDGE RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_mecklenburg_luesa_accela); case 26TMP-117718; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -10045,6 +9806,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10077,6 +9839,7 @@
 "email": false,
 "address": "1710 ROMAN FOREST BLVD, NEW CANEY, TX 77357",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_montgomery); case TXR1546ZA; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1546ZA&lgl_id=33077665&pita_id=33077668&phys_id=33077667&princ_id=306365642023184&affil_role=2&reg_ent_id=659449692026215&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -10094,6 +9857,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10126,6 +9890,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1537YZ; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1537YZ&lgl_id=33061697&pita_id=33061700&phys_id=33061699&princ_id=180383402003318&affil_role=2&reg_ent_id=458324032026210&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -10143,6 +9908,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -10175,6 +9941,10 @@
 "email": true,
 "address": "2602 A DUKE HOMESTEAD RD, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Devin Solow",
+"Gregory Johnson"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600196",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -10189,6 +9959,7 @@
 "verify_codes": "LOAN_UNCLEAR",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10221,6 +9992,7 @@
 "email": false,
 "address": "146 CHEYENNE RD, MONTGOMERY, TX 77316",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (tx_tceq_txr15_summary_montgomery); case TXR1590YU; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1590YU&lgl_id=33020004&pita_id=33020007&phys_id=33020006&princ_id=117423852012055&affil_role=2&reg_ent_id=366378512026194&permit_type_code=SWC&return_to=permit_list",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -10237,6 +10009,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10269,6 +10042,10 @@
 "email": false,
 "address": "22212 COUNTRY CLUB CR CORNELIUS, NC",
 "plat_owner": "",
+"principals": [
+"Christopher Plattner",
+"Shannon Plattner"
+],
 "source": "land disturbance (nc_deq_application_tracker); case 20260881 Ver 1",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -10283,6 +10060,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10315,6 +10093,10 @@
 "email": true,
 "address": "2938 F CHAPEL HILL RD, Durham County, NC",
 "plat_owner": "",
+"principals": [
+"Devin Solow",
+"Gregory Johnson"
+],
 "source": "plat review (nc_durham_dev_cases); case S2600172",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -10329,6 +10111,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10361,6 +10144,7 @@
 "email": false,
 "address": "7720 MOUNT HOLLY RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "utility extension (nc_deq_application_tracker); case NCG080774",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -10377,6 +10161,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10409,6 +10194,7 @@
 "email": false,
 "address": "no street address on record; site at 35.76709, -78.29610",
 "plat_owner": "",
+"principals": [],
 "source": "stormwater permit (nc_johnston_deq_stormwater); case NCG100062",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -10424,6 +10210,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10456,6 +10243,7 @@
 "email": false,
 "address": "OLD STAGE RD, Wake County, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "land disturbance (nc_wake_sec_permits); case SEC-154347-2025",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -10471,54 +10259,8 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
-},
-{
-"id": "pi:1674917",
-"tab": "held",
-"builder": "Exeter Building Company",
-"project": "Davidson Farms (Sub-Infra/BMP)",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-06-17",
-"date_label": "Plan approved",
-"lots": 15,
-"grade": "hold",
-"grade_reason": "site nearly built out (2 of 2 lots permitted or sold): likely a replat, not new lots",
-"builder_confidence": "probable",
-"builder_basis": "Our data: developer on stormwater permit",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B0ecd7459",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "no address on record (see source link)",
-"plat_owner": "",
-"source": "bond (nc_mecklenburg_luesa_accela); case 26TMP-091009; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
-"loaded_on": "2026-11-17",
-"checks": [
-"no contact on record",
-"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
-],
-"suggest": "Hold",
-"loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09: no street address on the lead tab",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "",
-"placed_why": "",
-"site_known": false
 },
 {
 "id": "pi:1651124",
@@ -10550,6 +10292,7 @@
 "email": false,
 "address": "near 2614 MT HOLLY-HUNTERSVILLE RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "bond (nc_charlotte_accela); case LDSDBOND-2026-00211; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDSDBOND-2026-00211",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -10565,6 +10308,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10597,6 +10341,7 @@
 "email": false,
 "address": "15 DEER TAIL LN FUQUAY-VARINA, NC 27526",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_harnett_developments); case DS-03452-002-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-03452-002-001",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -10612,6 +10357,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10644,6 +10390,7 @@
 "email": false,
 "address": "2755 US 70 HWY, Durham County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (nc_durham_dev_cases); case D2300222",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -10659,6 +10406,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10691,6 +10439,10 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [
+"Fred Dodson",
+"Julie Porter"
+],
 "source": "bond (nc_charlotte_accela); case LDSDBOND-2026-00205; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDSDBOND-2026-00205",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -10705,6 +10457,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -10737,6 +10490,9 @@
 "email": true,
 "address": "113-115 Stonecrest Cir SW, Concord, NC",
 "plat_owner": "",
+"principals": [
+"Stephen Jones"
+],
 "source": "Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2025-00101",
 "loaded_on": "",
 "checks": [
@@ -10751,6 +10507,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10783,6 +10540,10 @@
 "email": true,
 "address": "",
 "plat_owner": "",
+"principals": [
+"Christopher Castano",
+"Daniel Owen"
+],
 "source": "Union County Residential Developments map layer (Evolve file 20232960)",
 "loaded_on": "",
 "checks": [],
@@ -10795,6 +10556,7 @@
 "verify_codes": "TOO_LATE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -10827,6 +10589,10 @@
 "email": true,
 "address": "",
 "plat_owner": "",
+"principals": [
+"David Murza",
+"Oleg Davidov"
+],
 "source": "Union County Residential Developments map layer (Evolve file 20232630)",
 "loaded_on": "",
 "checks": [],
@@ -10839,6 +10605,7 @@
 "verify_codes": "TOO_LATE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -10871,6 +10638,9 @@
 "email": true,
 "address": "",
 "plat_owner": "",
+"principals": [
+"Benjamin Russell"
+],
 "source": "Union County Residential Developments map layer (Evolve file n/a)",
 "loaded_on": "",
 "checks": [],
@@ -10883,6 +10653,7 @@
 "verify_codes": "TOO_LATE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -10915,6 +10686,7 @@
 "email": false,
 "address": "near 8405 BURG ST, HOUSTON, TX 77088",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1813",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -10930,6 +10702,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -10962,6 +10735,9 @@
 "email": false,
 "address": "3419 TRAILMOBILE DR, HOUSTON, TX 77013",
 "plat_owner": "",
+"principals": [
+"Vibhu Sharma"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1913",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -10978,6 +10754,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11010,6 +10787,9 @@
 "email": true,
 "address": "699 Central Dr NW, Concord, NC",
 "plat_owner": "",
+"principals": [
+"Carlos Garcia"
+],
 "source": "Concord Preliminary Sewer Allocation (council approval summary + packet) CN-PSA-2026-00079 (2026-12-15 agenda)",
 "loaded_on": "",
 "checks": [
@@ -11024,6 +10804,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11056,6 +10837,9 @@
 "email": true,
 "address": "5123 E CROSSTIMBERS ST, HOUSTON, TX 77016",
 "plat_owner": "",
+"principals": [
+"Raphael Ogbongbemiga"
+],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1850",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -11070,6 +10854,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11102,6 +10887,7 @@
 "email": false,
 "address": "6740 DEL RIO ST, HOUSTON, TX 77021",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (tx_houston_plat_tracker_plans); hearing/agenda date, not the filing date; case 2026-1748",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -11117,6 +10903,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11149,6 +10936,10 @@
 "email": false,
 "address": "4160 ROCK CREEK DR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"David Borreson",
+"Michael Ruland"
+],
 "source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262458; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/025f1af6-e043-4b2b-9b6d-1f813a80f5d6",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -11164,6 +10955,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11196,6 +10988,9 @@
 "email": true,
 "address": "7525 FIRESIDE FARM DR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"David Patterson"
+],
 "source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262445; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/6f98aa8c-ec05-465c-8d61-60f1459e915d",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -11211,6 +11006,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11243,6 +11039,7 @@
 "email": false,
 "address": "1216 SAGE PINE CIR, York County, SC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (sc_york_plan_tracking); hearing/agenda date, not the filing date; case 20263040",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -11259,6 +11056,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11291,6 +11089,7 @@
 "email": false,
 "address": "6102 KINARD RD, Durham County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (nc_durham_dev_cases); case D2600288",
 "loaded_on": "2026-12-04",
 "checks": [
@@ -11306,6 +11105,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11338,6 +11138,7 @@
 "email": false,
 "address": "6425 HALCYON GARDEN DR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262416; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/cfc51bc2-4706-4654-b15d-1a2e43357579",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -11355,6 +11156,7 @@
 "verify_codes": "NOT_A_BUILDER",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11387,6 +11189,7 @@
 "email": false,
 "address": "BAPTIST GROVE RD, Harnett County, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_harnett_projects); case SUB2611-0021",
 "loaded_on": "2026-12-04",
 "checks": [
@@ -11402,6 +11205,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11434,6 +11238,7 @@
 "email": false,
 "address": "4725 DAVIS FARMS DR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262396; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/6c0984d9-8861-4729-add5-64bb7903cddf",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -11450,6 +11255,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11482,6 +11288,7 @@
 "email": false,
 "address": "2320 WINDY WOODS DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (nc_wake_ral_plan_areas); case SPR-0316-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -11497,6 +11304,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11529,6 +11337,7 @@
 "email": false,
 "address": "2708 RUNYON CT, York County, SC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (sc_york_plan_tracking); hearing/agenda date, not the filing date; case 20262951",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -11545,6 +11354,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11577,6 +11387,7 @@
 "email": false,
 "address": "8020 LITCHFORD RD, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0068-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -11592,6 +11403,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11624,6 +11436,9 @@
 "email": false,
 "address": "717 MOONBEAM DR, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Alexander Ivey"
+],
 "source": "construction plan (nc_wake_ral_dev_plans); case ASR-0093-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -11638,6 +11453,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11670,6 +11486,10 @@
 "email": false,
 "address": "7465 CORDERY RD, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"William Braswell",
+"Edward Pease"
+],
 "source": "other plan (ga_forsyth_plans); hearing/agenda date, not the filing date; case BLV262359; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/ff812f97-f1c7-4c00-a73d-efa0991ed4a5",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -11685,6 +11505,7 @@
 "verify_codes": "LOTS_UNKNOWN",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11717,6 +11538,7 @@
 "email": false,
 "address": "3952 DURHAM DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0067-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -11732,6 +11554,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11764,6 +11587,10 @@
 "email": false,
 "address": "105 SANDMANS COVE PL, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Larry Michael",
+"Joshua Swindell"
+],
 "source": "construction plan (nc_wake_cary_dev); case 27-DP-4190; https://townofcary.geocivix.com/secure/project/?projectid=2471126",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -11779,6 +11606,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11811,6 +11639,7 @@
 "email": false,
 "address": "2480 BUD LIPSCOMB RD, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_dev_plans); case PLG-007021-2026",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -11826,6 +11655,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11858,6 +11688,7 @@
 "email": false,
 "address": "PURNELL RD, Wake County, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_dev_plans); case PLG-007020-2026",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -11873,6 +11704,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11905,6 +11737,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00736; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00736",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -11920,6 +11753,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -11952,6 +11786,9 @@
 "email": false,
 "address": "near 15640 MARVIN RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"Anthony Mermans"
+],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00163; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00163",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -11967,6 +11804,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -11999,6 +11837,7 @@
 "email": false,
 "address": "3215 MASON DR CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00724; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00724",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12014,6 +11853,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12046,6 +11886,7 @@
 "email": false,
 "address": "5530 CAMP STEWART RD, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00160; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00160",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12061,6 +11902,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12093,6 +11935,7 @@
 "email": false,
 "address": "10401 BUR OAK DR, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00711; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00711",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12108,6 +11951,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12140,6 +11984,9 @@
 "email": false,
 "address": "604 AVERETTE RD, Wake County, NC",
 "plat_owner": "",
+"principals": [
+"Greyson Berry"
+],
 "source": "construction plan (nc_wake_dev_plans); case PLG-006988-2026",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -12156,6 +12003,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12188,6 +12036,7 @@
 "email": false,
 "address": "321 LATTA AV CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00158; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00158",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12203,6 +12052,7 @@
 "verify_codes": "BUILDER_UNCONFIRMED",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12235,6 +12085,7 @@
 "email": false,
 "address": "850 WESCOTT AVE, Forsyth County, GA",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (ga_forsyth_plans); case BLV262209; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/12c00fe9-3dde-48cd-a964-719d6a728896",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -12250,6 +12101,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12282,6 +12134,7 @@
 "email": false,
 "address": "CHURCH ST, Mecklenburg County, NC (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_mecklenburg_luesa_accela); case CSP-500159; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12297,6 +12150,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12329,6 +12183,7 @@
 "email": false,
 "address": "5855 CAVEAT CT, Forsyth County, GA",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (ga_forsyth_plans); case BLV262121; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/c187be8b-dd0d-4cfe-aa9d-351450688b94",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -12345,6 +12200,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12377,6 +12233,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00682; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00682",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12392,6 +12249,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -12424,6 +12282,10 @@
 "email": false,
 "address": "6110 VISTA CROSSING WAY, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Mike Ruland",
+"Tom Sharp"
+],
 "source": "other plan (ga_forsyth_plans); case VA260061; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/8a592d15-6890-410c-8a1a-8dba4897ed94",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -12440,6 +12302,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12472,6 +12335,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case 2026-009; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00680",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12487,6 +12351,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -12519,6 +12384,7 @@
 "email": false,
 "address": "1501 OAK TRAIL LN, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00154; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00154",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12534,53 +12400,8 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
-},
-{
-"id": "pi:1650056",
-"tab": "held",
-"builder": "Four Corners of Charlotte",
-"project": "Sunlit Farms - RTAP",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-10-07",
-"date_label": "Plan filed",
-"lots": 50,
-"grade": "hold",
-"grade_reason": "site nearly built out (2 of 2 lots permitted or sold): likely a replat, not new lots",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: developer on stormwater permit; owner on utility extension; parcel owner on other plan",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B9064c11c",
-"hubspot_id": "17254256248",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/17254256248",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "no address on record (see source link)",
-"plat_owner": "",
-"source": "other plan (nc_charlotte_accela); case LDCP-2026-00673; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00673",
-"loaded_on": "2026-11-05",
-"checks": [
-"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
-],
-"suggest": "Hold",
-"loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09: no address on record: no site-level check possible",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "",
-"placed_why": "",
-"site_known": false
 },
 {
 "id": "pi:1449242",
@@ -12612,6 +12433,7 @@
 "email": false,
 "address": "4490 IVANHOE WALK, Forsyth County, GA",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (ga_forsyth_plans); case BLV262055; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/dd33c854-d229-45b9-b10f-6536496be960",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -12628,6 +12450,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12660,6 +12483,7 @@
 "email": false,
 "address": "8021 OLD CONCORD RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case 2024-060; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00663",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12675,6 +12499,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12707,6 +12532,7 @@
 "email": false,
 "address": "near 1601 TODDVILLE RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00151; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00151",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12722,6 +12548,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12754,6 +12581,7 @@
 "email": false,
 "address": "16500 HAXLEY LN, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00646; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00646",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -12769,6 +12597,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12801,6 +12630,7 @@
 "email": false,
 "address": "2612 NC 42 HWY, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_dev_plans); case PLG-006931-2026",
 "loaded_on": "2026-11-19",
 "checks": [
@@ -12816,6 +12646,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12848,6 +12679,7 @@
 "email": false,
 "address": "8023 ROBINSON CHURCH RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00147; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00147",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12863,6 +12695,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12895,6 +12728,7 @@
 "email": false,
 "address": "2318 WILLIAMS RD MATTHEWS, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_matthews_cases); case 2026-822; https://www.matthewsnc.gov/pview.aspx?id=20799&catid=567",
 "loaded_on": "2026-11-17",
 "checks": [
@@ -12910,6 +12744,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12942,6 +12777,9 @@
 "email": false,
 "address": "5628 ANDERSON RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [
+"Solomon Adu"
+],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00630; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00630",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -12957,6 +12795,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -12989,6 +12828,7 @@
 "email": false,
 "address": "1103 HOLLAND RD, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_wake_fuquay_dev); case Belmont Subdivision#361",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -13004,6 +12844,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13036,6 +12877,7 @@
 "email": false,
 "address": "HUBERT MARTIN RD, Forsyth County, GA (no house number)",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (ga_forsyth_plans); case WSCI-26-00057; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/791fb39d-b696-4f7a-89bd-22993777d6be",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -13051,6 +12893,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13083,6 +12926,7 @@
 "email": false,
 "address": "2801 SAM NEWELL RD MATTHEWS, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_matthews_cases); case 2026-820; https://www.matthewsnc.gov/pview.aspx?id=20799&catid=567",
 "loaded_on": "2026-11-17",
 "checks": [
@@ -13098,6 +12942,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13130,6 +12975,9 @@
 "email": true,
 "address": "5110 CRESTLINE VIEW RD, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"John Evans"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261913; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/0760362b-37a7-413b-bdd2-01a18c16fb02",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -13145,6 +12993,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13177,6 +13026,9 @@
 "email": false,
 "address": "4370 HUNTERS WALK WAY, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Robert Matthews"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261884; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/effdcfcf-e495-4fcd-9c94-e1f156dfc2fc",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -13192,6 +13044,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13224,6 +13077,7 @@
 "email": false,
 "address": "near 531 BELTON ST CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_mecklenburg_luesa_accela); case RTAP-500270; https://aca-prod.accela.com/MECKLENBURG/Cap/CapHome.aspx?module=LandDevelopment",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -13240,6 +13094,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13272,6 +13127,7 @@
 "email": false,
 "address": "706 MORNINGSIDE RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00597; https://aca-prod.accela.com/CHARLOTTE/Cap/CapDetail.aspx?Module=LandDevelopment&TabName=LandDevelopment&capID1=26CAP&capID2=00000&capID3=007I2&agencyCode=CHARLOTTE",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -13287,6 +13143,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13319,6 +13176,7 @@
 "email": false,
 "address": "3812 MOORELAND FARMS RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00140; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00140",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -13334,6 +13192,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13366,6 +13225,7 @@
 "email": false,
 "address": "6603 HIGH ROCK RD, Orange County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "sketch plan (nc_orange_plans); case SUB26-0080",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -13381,6 +13241,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13413,6 +13274,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00563; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00563",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -13429,6 +13291,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -13461,6 +13324,7 @@
 "email": false,
 "address": "4401 OAKDALE RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00560; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00560",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -13476,6 +13340,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13508,6 +13373,9 @@
 "email": false,
 "address": "6415 WESTBAY TER, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Michael Ruland"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261680; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/384b5b6d-942e-4a5f-a33c-8a148c1713c4",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -13524,6 +13392,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13556,6 +13425,9 @@
 "email": true,
 "address": "4985 KELLY MILL RD, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"David Patterson"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261660; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/71f24e85-b4eb-4081-832d-375ea662bc5e",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -13571,6 +13443,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13603,6 +13476,9 @@
 "email": true,
 "address": "6420 PLACID WAY, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Joshua Higginbotham"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261646; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/0805ebc8-800f-42e6-94e2-838c720b897b",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -13618,6 +13494,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13650,6 +13527,9 @@
 "email": true,
 "address": "1240 PHILBECK RD, York County, SC",
 "plat_owner": "",
+"principals": [
+"Christopher Railey"
+],
 "source": "other plan (sc_york_plan_tracking); case 20262014",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -13666,6 +13546,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13698,6 +13579,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00529; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00529",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -13713,53 +13595,8 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
-},
-{
-"id": "pi:1650531",
-"tab": "held",
-"builder": "Four Corners of Charlotte",
-"project": "8408 McClure Cir - RTAP #2",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-08-04",
-"date_label": "Plan filed",
-"lots": 25,
-"grade": "hold",
-"grade_reason": "site nearly built out (9 of 9 lots permitted or sold): likely a replat, not new lots",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: parcel owner on other plan",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B9064c11c",
-"hubspot_id": "17254256248",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/17254256248",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "8408 McClure Cir - RTAP #2, Mecklenburg County, NC",
-"plat_owner": "",
-"source": "other plan (nc_charlotte_accela); case LDCP-2026-00526; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00526",
-"loaded_on": "2026-11-05",
-"checks": [
-"already building: 9 of 9 lots permitted or sold (Keenan's tab)"
-],
-"suggest": "Hold",
-"loan": "UNCLEAR",
-"loan_note": "Anchor Loans $2,033,000 (Four Corners of Charlotte LLC); checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = Four Corners of Charlotte LLC (the builder) is the borrower; Anchor Loans (Private Money) $2,033,000 extension recorded 2026-01-08, matures 2027-08-01, no satisfaction on record (earlier $308,750 Anchor loan satisfied 2026-01-16); still open = yes; kind = unreadable: private loan extension on the builder, not labeled construction. where = 8408 McClure Cir matched exactly. Related entities not screened.",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "",
-"placed_why": "",
-"site_known": true
 },
 {
 "id": "pi:1453889",
@@ -13791,6 +13628,10 @@
 "email": true,
 "address": "6290 JULIAN RD, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"David Patterson",
+"Jeffrey Johnson"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261608; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/06289b6a-2af3-44b0-9ae8-d17e621a91a2",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -13806,6 +13647,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13838,6 +13680,7 @@
 "email": false,
 "address": "7201 MT HOLLY-HUNTERSVILLE RD, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00522; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00522",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -13853,6 +13696,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -13885,6 +13729,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00131; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00131",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -13900,52 +13745,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
-"site_known": false
-},
-{
-"id": "pi:1650092",
-"tab": "held",
-"builder": "Four Corners of Charlotte",
-"project": "Valleyview Townhomes - RTAP #3",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"kind": "Land development",
-"order": 4,
-"window": "Plan filed: land development loan coming",
-"keenan_window": "plan filed: land development loan coming",
-"stage": "Plan filed",
-"date": "2026-07-31",
-"date_label": "Plan filed",
-"lots": 31,
-"grade": "hold",
-"grade_reason": "site nearly built out (9 of 9 lots permitted or sold): likely a replat, not new lots",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: parcel owner on other plan",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "B9064c11c",
-"hubspot_id": "17254256248",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/17254256248",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "no address on record (see source link)",
-"plat_owner": "",
-"source": "other plan (nc_charlotte_accela); case LDCP-2026-00515; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00515",
-"loaded_on": "2026-11-05",
-"checks": [
-"already building: 9 of 9 lots permitted or sold (Keenan's tab)"
-],
-"suggest": "Hold",
-"loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09: no address on record: no site-level check possible",
-"verify": "",
-"verify_fixes": "",
-"verify_codes": "",
-"placed": "",
-"placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -13978,6 +13778,7 @@
 "email": false,
 "address": "4316 SHOPTON RD, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case 2025-076; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00516",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -13993,6 +13794,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14025,6 +13827,7 @@
 "email": false,
 "address": "4100 WEDGEWOOD DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (nc_wake_ral_plan_areas); case SPR-0204-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -14040,6 +13843,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14072,6 +13876,9 @@
 "email": false,
 "address": "6131 SANDERS LANDING LN, York County, SC",
 "plat_owner": "",
+"principals": [
+"Paul Moody"
+],
 "source": "other plan (sc_york_plan_tracking); case 20261860",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -14088,6 +13895,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14120,6 +13928,7 @@
 "email": false,
 "address": "901 HIGH LONESOME TRL, LEANDER, TX 78641",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (tx_leander_agendas); case CP-25-0044; https://leandertx.portal.civicclerk.com/event/848/files/agenda/2157",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -14135,6 +13944,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14167,6 +13977,9 @@
 "email": true,
 "address": "574 SAND TRAP DR, York County, SC",
 "plat_owner": "",
+"principals": [
+"Jason Deal"
+],
 "source": "other plan (sc_york_plan_tracking); case 20261815",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -14182,6 +13995,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14214,6 +14028,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00123; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00123",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -14229,6 +14044,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -14261,6 +14077,9 @@
 "email": false,
 "address": "5980 CRESCENT MOON RDG, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Wyndell Thomas"
+],
 "source": "other plan (ga_forsyth_plans); case BLV261428; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/2a284e66-b1d9-411f-8b2c-3086b5d65951",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -14277,6 +14096,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14309,6 +14129,9 @@
 "email": true,
 "address": "8135 CROOKED CREEK DR, Forsyth County, GA",
 "plat_owner": "",
+"principals": [
+"Millard Bowen"
+],
 "source": "construction plan (ga_forsyth_plans); case WSCI-26-00044; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/a31a29af-6a32-4234-91ce-9c27b4dbcfc1",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -14324,6 +14147,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14356,6 +14180,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00110; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00110",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -14371,6 +14196,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -14403,6 +14229,7 @@
 "email": false,
 "address": "3101 TANAGER ST, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "preliminary plan (nc_wake_ral_dev_plans); case SUB-0037-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -14418,6 +14245,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14450,6 +14278,7 @@
 "email": false,
 "address": "4336 S TRYON ST CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00106; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00106",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -14465,6 +14294,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14497,6 +14327,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00107; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00107",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -14512,6 +14343,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -14544,6 +14376,7 @@
 "email": false,
 "address": "2014 STONYFORD PL CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00434; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00434",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -14559,6 +14392,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14591,6 +14425,7 @@
 "email": false,
 "address": "3575 VALLEYWAY RD, Forsyth County, GA",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (ga_forsyth_plans); case AW260024; https://css.forsythco.com/EnerGov_Prod/SelfService/#/plan/61192407-c154-4db1-bb3e-782b3217770f",
 "loaded_on": "2026-11-02",
 "checks": [
@@ -14607,6 +14442,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14639,6 +14475,7 @@
 "email": false,
 "address": "2321 NEW BERN AVE, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "construction plan (nc_wake_ral_plan_areas); case SPR-0171-2026",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -14654,6 +14491,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14686,6 +14524,7 @@
 "email": false,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDDP-2026-00298; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDDP-2026-00298",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -14701,6 +14540,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -14733,6 +14573,7 @@
 "email": false,
 "address": "6732 RAYSMOOR DR, Mecklenburg County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case SKETCH-2026-00102; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=SKETCH-2026-00102",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -14748,6 +14589,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14780,6 +14622,7 @@
 "email": false,
 "address": "4332 KUYKENDALL RD CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case 2023-074; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00406",
 "loaded_on": "2026-11-05",
 "checks": [
@@ -14795,6 +14638,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14827,6 +14671,10 @@
 "email": true,
 "address": "5009 STAR MAGNOLIA CT, York County, SC",
 "plat_owner": "",
+"principals": [
+"Christian Novellino",
+"Dennis Gaston"
+],
 "source": "other plan (sc_york_plan_tracking); case 20261469",
 "loaded_on": "2026-10-23",
 "checks": [
@@ -14842,6 +14690,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14874,6 +14723,7 @@
 "email": false,
 "address": "2002 FLORAL AV CHARLOTTE, NC",
 "plat_owner": "",
+"principals": [],
 "source": "other plan (nc_charlotte_accela); case LDCP-2026-00396; https://aca-prod.accela.com/CHARLOTTE/Cap/GlobalSearchResults.aspx?QueryText=LDCP-2026-00396",
 "loaded_on": "2026-11-03",
 "checks": [
@@ -14889,6 +14739,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14921,6 +14772,10 @@
 "email": false,
 "address": "71 TANNA PL CAMERON, NC 28326",
 "plat_owner": "",
+"principals": [
+"Matthew Norris",
+"Danny Norris"
+],
 "source": "plat (nc_harnett_developments); case DS-00824-007-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-00824-007-001",
 "loaded_on": "2026-12-04",
 "checks": [
@@ -14936,6 +14791,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -14968,6 +14824,7 @@
 "email": false,
 "address": "2502 W TIDWELL RD A, HOUSTON, TX 77091",
 "plat_owner": "",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1634",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -14982,6 +14839,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15014,6 +14872,7 @@
 "email": false,
 "address": "132 Weatherbend, Chatham County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_chatham_subdivisions); case {2BB53CD7-3159-442F-9FFA-0694BC7B3C2C}",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -15028,6 +14887,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15060,6 +14920,7 @@
 "email": false,
 "address": "804 MONTVALE RIDGE DR, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_chatham_subdivisions); case {EEE24A8C-8113-44D7-BCE0-8405F26F6066}",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -15076,6 +14937,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15108,6 +14970,10 @@
 "email": true,
 "address": "no address on record (see source link)",
 "plat_owner": "",
+"principals": [
+"Marlon Mitchell",
+"Chad Khan"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-1104",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15123,6 +14989,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": false
 },
 {
@@ -15155,6 +15022,9 @@
 "email": false,
 "address": "5010 FM 2218 RD, Richmond, TX 77469",
 "plat_owner": "",
+"principals": [
+"Faiyaz Merchant"
+],
 "source": "plat (tx_fort_bend_subdivision_sections); case nat:48157:plat:oid46584-46584",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15171,6 +15041,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15203,6 +15074,7 @@
 "email": false,
 "address": "1500 SWEETWATER LN, Wake County, NC",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_wake_subdivisions); case SWEETWATER|2026-07-15|30353",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -15219,6 +15091,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15251,6 +15124,7 @@
 "email": false,
 "address": "190 CANYON TERRACE DR, LIBERTY HILL, TX 78642",
 "plat_owner": "",
+"principals": [],
 "source": "plat (tx_williamson_subdivisions); case {804EC4EB-EBDC-4500-90A4-7C604F978F22}; also filed as Santa Rita Ranch Northwest Phase 2 Section 1 (Plat in review)",
 "loaded_on": "2026-11-18",
 "checks": [
@@ -15267,6 +15141,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15299,6 +15174,9 @@
 "email": true,
 "address": "8033 FURRAY RD, HOUSTON, TX 77028",
 "plat_owner": "Plat PDF: owner KA Housing & Development LLC (Joseph Khuat). Matches.",
+"principals": [
+"Joseph Khuat"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-0847",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15313,6 +15191,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15345,6 +15224,9 @@
 "email": false,
 "address": "Moody RD, Needville, TX 77461 (no house number)",
 "plat_owner": "",
+"principals": [
+"Maha Alattar"
+],
 "source": "plat (tx_fort_bend_subdivision_sections); case nat:48157:plat:oid46176-46176",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15360,6 +15242,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15392,6 +15275,7 @@
 "email": false,
 "address": "near 13623 SEGREST DR, HOUSTON, TX 77047",
 "plat_owner": "Plat PDF: owner Urban Arc Properties LLC, 3615 Willowbend Blvd. HTOWN Urban Homes is not on the plat.",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-0953",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15407,6 +15291,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15439,6 +15324,10 @@
 "email": false,
 "address": "4421 HARVARD ST, HOUSTON, TX 77018",
 "plat_owner": "Plat PDF: owner Landroad Construction LLC. Matches.",
+"principals": [
+"Ahmet Ciftci",
+"Yusuf Karabalik"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-0905",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15454,6 +15343,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15486,6 +15376,10 @@
 "email": false,
 "address": "5225 MAYLE ST, HOUSTON, TX 77016",
 "plat_owner": "Plat PDF: owner Ceballos Construction LLC, but the plat is titled 'Ceballos Warehouse Replat No 1': check it is residential.",
+"principals": [
+"Jorge Ceballos",
+"Stephania Ceballos"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-0472",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15502,6 +15396,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15534,6 +15429,7 @@
 "email": false,
 "address": "near 8206 PARKHURST DR, HOUSTON, TX 77028",
 "plat_owner": "",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-0885",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15549,6 +15445,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15581,6 +15478,7 @@
 "email": false,
 "address": "3535 SAGE RD, HOUSTON, TX 77056",
 "plat_owner": "Plat PDF: owner RL Sage LLC (David Bohorquez, CEO); 84 lots. Contempo Builder is not on the plat.",
+"principals": [],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-0710",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15595,6 +15493,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15627,6 +15526,9 @@
 "email": true,
 "address": "4307 W ALABAMA ST 6, HOUSTON, TX 77027",
 "plat_owner": "Plat PDF: owner PW Cabe LLC, signed by Brian Striegold (Cabe Builders). Matches.",
+"principals": [
+"Brian Striegold"
+],
 "source": "plat (tx_houston_plat_tracker_final_plats); case 2026-0856",
 "loaded_on": "2026-11-16",
 "checks": [
@@ -15641,6 +15543,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 },
 {
@@ -15673,6 +15576,7 @@
 "email": false,
 "address": "29 BROADLEAF ST SPRING LAKE, NC 28390",
 "plat_owner": "",
+"principals": [],
 "source": "plat (nc_harnett_developments); case DS-02078-009-001; https://gis.harnett.org/developments/?query=Development_1522_0%2CSubPhaseID%2CDS-02078-009-001",
 "loaded_on": "2026-11-20",
 "checks": [
@@ -15689,6 +15593,7 @@
 "verify_codes": "",
 "placed": "",
 "placed_why": "",
+"parcel_checked_on": "",
 "site_known": true
 }
 ]
