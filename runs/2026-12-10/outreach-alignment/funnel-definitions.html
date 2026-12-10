@@ -110,7 +110,7 @@ h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;font-we
 
 <div class="wrap">
   <h1>A lead walks through 5 gates</h1>
-  <p class="sub">Dec 10: 338 county signals on live projects. Every gate either keeps a lead, rules it out, or holds it until a missing fact arrives. 1 lead passed all five.</p>
+  <p class="sub">All 419 leads on Keenan's sheet (last changed Dec 5), every builder included. Each gate keeps a lead, rules it out, or holds it until a missing fact arrives. 4 passed all five.</p>
   <div class="key"><span><i style="background:var(--blue)"></i>kept, moves on</span><span><i style="background:var(--red)"></i>out: proven not a fit</span><span><i style="background:var(--amber)"></i>waiting: a fact is missing</span></div>
 
   <div class="board">
@@ -124,7 +124,7 @@ h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;font-we
     <div class="box">
       <h2><span class="m">1</span>Qualified lead = passed all 5 gates</h2>
       <p>The app then creates the HubSpot company + Lead (one per project), and it goes to a rep.</p>
-      <ul><li>81 more signals sit on builders already in HubSpot. Under "talk to any builder with a live project" they run the same gates (not yet built).</li></ul>
+      <ul><li>Today's 4: MX4 (Oasis Residences), Skyline (Cullen Living), Clear Construction (1013 Gardner St), AISLA (Aisla Villas).</li></ul>
     </div>
     <div class="box">
       <h2><span class="m">2</span>Project = the rep confirms on a real call</h2>
@@ -135,7 +135,7 @@ h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;font-we
   <div class="box ratify" style="margin-top:16px">
     <h2>To ratify</h2>
     <ul>
-      <li><b>Fit waiting on facts (166):</b> A gather the facts before it qualifies · B qualify on Keenan's data, flagged. Pick A: a wrong builder costs a Rough slot.</li>
+      <li><b>Keenan's "confirmed" builder counts as proof:</b> A yes (used here: lifts Fit from 13 to 61) · B only our Verify facts. Pick A: his basis is a dated record.</li><li><b>Fit still waiting (175):</b> A gather the facts before it qualifies · B qualify on Keenan's data, flagged. Pick A.</li>
       <li><b>Address not run yet:</b> A run the address check on every lead before it qualifies · B let unknown through, flagged. Pick A.</li>
       <li><b>Other permits:</b> add them as a 5th signal type once a feed exists.</li>
     </ul>
@@ -144,51 +144,52 @@ h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;font-we
 
 <script>
 {
-  const SIG=[["Plan submitted",156,"var(--s1)"],["Plan approved",92,"var(--s2)"],["Plat submitted",31,"var(--s3)"],["Plat approved",59,"var(--s4)"],["Other permits",0,""]];
+  const SIG=[["Plan submitted",179,"var(--s1)"],["Plan approved",132,"var(--s2)"],["Plat submitted",38,"var(--s3)"],["Plat approved",70,"var(--s4)"],["Other permits",0,""]];
   const G=[
-    {n:1,h:"Timing",in:338,k:263,r:74,a:1,q:"Is the loan need happening now?",src:"Keenan's filing date + permit count",f:[
+    {n:1,h:"Timing",in:419,k:325,r:93,a:1,q:"Is the loan need happening now?",src:"Keenan's filing dates + permit count",f:[
       ["Filing date on record",0,1],
-      ["Inside the call window for its stage (plan or plat not too old)",21,0],
-      ["Not already building: permits or sales on under half the lots",53,0]]},
-    {n:2,h:"Fit",added:true,in:263,k:13,r:84,a:166,q:"Real homebuilder, real project?",src:"Keenan's Builders tab + Verify facts",f:[
+      ["Inside the call window for its stage (plan or plat not too old)",25,0],
+      ["Not already building: permits or sales on under half the lots",68,0]]},
+    {n:2,h:"Fit",added:true,in:325,k:61,r:89,a:175,q:"Real homebuilder, real project?",src:"Keenan's Builders tab and builder_confidence + Verify facts",f:[
       ["Builder on record",61,0],
-      ["Builds homes for sale (not a land developer)",6,144],
-      ["Home-building project, not commercial",10,0],
-      ["Project named",4,0],
-      ["5+ single-family lots",3,22]]},
-    {n:3,h:"Financing",in:13,k:11,r:0,a:2,q:"Not already financed?",src:"Elementix loan check, in the call window only",f:[
-      ["Site address to search loans",0,1],
-      ["Loan type readable (construction vs lot, land, A&D)",0,1],
+      ["Builds homes for sale (Keenan \"confirmed\" or Verify facts)",7,126],
+      ["Home-building project, not commercial",12,0],
+      ["Project named",5,0],
+      ["5+ single-family lots",4,49]]},
+    {n:3,h:"Financing",in:61,k:34,r:0,a:27,q:"Not already financed?",src:"Elementix loan check, in the call window only",f:[
+      ["Loan check run on the lead",0,17],
+      ["Site address to search loans",0,3],
+      ["Loan type readable (construction vs lot, land, A&D)",0,7],
       ["Open construction loans on under 75% of the lots",0,0]]},
-    {n:4,h:"Address",in:11,k:2,r:0,a:9,q:"Is the project truly theirs?",src:"Elementix parcel owner",f:[
-      ["Address check run on the lead",0,2],
-      ["An exact parcel at the site",0,3],
-      ["Parcel owner is the builder or one of its LLCs",0,4]]},
-    {n:5,h:"Contact",in:2,k:1,r:0,a:1,q:"Can a rep reach a decision maker?",src:"HubSpot → Keenan → Elementix; paid unlock only after Financing passes, 25 a day",f:[
+    {n:4,h:"Address",in:34,k:5,r:1,a:28,q:"Is the project truly theirs?",src:"Keenan's site address + Elementix parcel owner",f:[
+      ["Address check run on the lead",0,15],
+      ["An exact parcel at the site",0,5],
+      ["Parcel owner is the builder or one of its LLCs",1,8]]},
+    {n:5,h:"Contact",in:5,k:4,r:0,a:1,q:"Can a rep reach a decision maker?",src:"HubSpot → Keenan's contacts → Elementix; paid unlock only after Financing passes, 25 a day",f:[
       ["A named decision maker",0,0],
       ["A deliverable email or a working phone",0,1]]}
   ];
-  const MAX=338,H=222,h=n=>n?Math.max(Math.sqrt(n/MAX)*H,4):0;
+  const MAX=419,H=222,h=n=>n?Math.max(Math.sqrt(n/MAX)*H,4):0;
   const phone=()=>matchMedia("(max-width:760px)").matches;
   const draw=()=>{
     const p=phone(),dim=n=>p?`width:${(h(n)/H*100).toFixed(1)}%`:`height:${h(n).toFixed(1)}px`;
-    let o=`<div class="col sig"><div class="top"><span class="gate">Signals</span><h3>Live projects</h3></div><div class="bars"><div class="stack" style="${p?'flex-direction:row;':''}">${SIG.filter(s=>s[1]).map((s,i)=>`<div class="seg ${'t'+(i+1)}" style="background:${s[2]};${p?`width:${(s[1]/MAX*100).toFixed(1)}%`:`height:${(s[1]/MAX*H).toFixed(1)}px`}">${p?'':s[1]}</div>`).join("")}</div></div><div class="foot"><b>338</b><span>signals</span></div><ul class="slist">${SIG.map(s=>`<li class="${s[1]?'':'z'}"><span><i style="background:${s[2]||'transparent'};${s[2]?'':'border:1.5px dashed var(--soft)'}"></i>${s[0]}</span><b>${s[1]||'not in feed'}</b></li>`).join("")}</ul></div>`;
+    let o=`<div class="col sig"><div class="top"><span class="gate">Signals</span><h3>Live projects</h3></div><div class="bars"><div class="stack" style="${p?'flex-direction:row;':''}">${SIG.filter(s=>s[1]).map((s,i)=>`<div class="seg ${'t'+(i+1)}" style="background:${s[2]};${p?`width:${(s[1]/MAX*100).toFixed(1)}%`:`height:${(s[1]/MAX*H).toFixed(1)}px`}">${p?'':s[1]}</div>`).join("")}</div></div><div class="foot"><b>419</b><span>signals</span></div><ul class="slist">${SIG.map(s=>`<li class="${s[1]?'':'z'}"><span><i style="background:${s[2]||'transparent'};${s[2]?'':'border:1.5px dashed var(--soft)'}"></i>${s[0]}</span><b>${s[1]||'not in feed'}</b></li>`).join("")}</ul></div>`;
     o+=G.map(g=>{
       const out=g.r+g.a,pc=Math.round(out/g.in*100);
       const segs=(p?[["k",g.k],["a",g.a],["r",g.r]]:[["r",g.r],["a",g.a],["k",g.k]]).filter(s=>s[1]);
       const tot=h(g.in);
       return `<div class="col"><div class="top"><span class="gate">Gate ${g.n}</span><h3>${g.h}</h3>${g.added?'<span class="new">added</span>':''}</div><div class="bars"><div class="pct">−${pc}%<small>${g.r?g.r+' out · ':''}${g.a} waiting</small></div><div class="stack" style="${dim(g.in)}">${segs.map(s=>`<div class="seg ${s[0]}" style="${p?'width':'height'}:${(s[1]/g.in*100).toFixed(2)}%">${(!p&&s[1]/g.in*tot>16)?s[1]:''}</div>`).join("")}</div></div><div class="foot"><b>${g.k}</b><span>kept of ${g.in}</span></div></div>`;
     }).join("");
-    o+=`<div class="col end"><div class="top"><span class="gate">Through</span><h3>Qualified</h3></div><div class="bars"><div class="q">1</div></div><div class="foot"><b>0.3%</b><span>of signals</span></div></div>`;
+    o+=`<div class="col end"><div class="top"><span class="gate">Through</span><h3>Qualified</h3></div><div class="bars"><div class="q">4</div></div><div class="foot"><b>1.0%</b><span>of signals</span></div></div>`;
     document.getElementById("flow").innerHTML=o;
   };
   {
-    let net=338,rows=`<thead><tr><th>Gate</th><th>Filter</th><th class="nm">Out</th><th class="nm">Waiting</th><th class="nm">Leads left</th></tr></thead><tbody><tr class="tot"><td colspan="2">Live-project signals: plan submitted 156 · plan approved 92 · plat submitted 31 · plat approved 59 · other permits (not in feed)</td><td></td><td></td><td class="nm">338</td></tr>`;
+    let net=419,rows=`<thead><tr><th>Gate</th><th>Filter</th><th class="nm">Out</th><th class="nm">Waiting</th><th class="nm">Leads left</th></tr></thead><tbody><tr class="tot"><td colspan="2">All leads on Keenan's sheet: plan submitted 179 · plan approved 132 · plat submitted 38 · plat approved 70 · other permits (not in feed)</td><td></td><td></td><td class="nm">419</td></tr>`;
     G.forEach(g=>{
       g.f.forEach((x,i)=>{net-=x[1]+x[2];rows+=`<tr${i==0?' class="first"':''}>${i==0?`<td rowspan="${g.f.length}" class="gt"><span>Gate ${g.n}</span>${g.h}${g.added?' <em>added</em>':''}</td>`:''}<td>${x[0]}</td><td class="nm o">${x[1]||'–'}</td><td class="nm w">${x[2]||'–'}</td><td class="nm">${net}</td></tr>`});
       rows+=`<tr class="sub"><td colspan="2">After ${g.h.toLowerCase()}</td><td class="nm o">${g.r||'–'}</td><td class="nm w">${g.a||'–'}</td><td class="nm">${g.k}</td></tr>`;
     });
-    rows+=`<tr class="tot end"><td colspan="2">Qualified: passed all 5 gates</td><td class="nm o">158</td><td class="nm w">179</td><td class="nm">1</td></tr></tbody>`;
+    rows+=`<tr class="tot end"><td colspan="2">Qualified: passed all 5 gates</td><td class="nm o">183</td><td class="nm w">232</td><td class="nm">4</td></tr></tbody>`;
     document.getElementById("tbl").innerHTML=rows;
   }
   draw();
