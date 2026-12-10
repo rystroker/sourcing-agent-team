@@ -718,6 +718,30 @@ def check_touch_on_other_record(run, root):
     return bad
 
 
+def check_pool_in_hubspot(run, root):
+    """Ryan, 2026-12-10 ("a system that adds companies when leads are identified ... a company without yet allocating to a
+    rep"): every builder on the Allocation list (Call List, project in its call window) has a HubSpot company, or a
+    ledger row that says why not (possible duplicate, held for Ryan)."""
+    cl = os.path.join(run, "call-list.csv")
+    if not os.path.exists(cl):
+        return []
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import registry as _R, release_creates as _RC
+    L = _RC.ledger()
+    bad = []
+    for r in rd(cl):
+        if (r.get("call_window") or "") != "in window":
+            continue
+        b = r.get("builder", "")
+        if (r.get("hubspot_company_id") or "").strip() or _R.best_company(b):
+            continue
+        led = L.get(_RC.key_of(b)) or {}
+        if led.get("status") == "failed" and led.get("note"):
+            continue   # held with a reason Ryan sees (possible duplicate)
+        bad.append(f"{b} is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it")
+    return bad
+
+
 LOOP_HOME = {"scripts": None}   # None = scripts/ (the self-test points it at a plant)
 LOOP_COPIES = [(r"\[\s*1\s*,\s*1\s*,\s*3\s*,\s*5\s*,\s*6\s*,\s*8\s*,\s*10\s*\]", "a copy of the Loop's days"),
                (r"def play_schedule\b", "its own Loop schedule"),
@@ -766,7 +790,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
           ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
-          ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record)]
+          ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
+          ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot)]
 
 
 def run_checks(run, root, only=None):
@@ -885,6 +910,12 @@ def self_test():
     _lp = os.path.join(os.path.dirname(tmp), "loop-plant"); os.makedirs(_lp, exist_ok=True)   # plant: a script with its own Loop days
     open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n")
     LOOP_HOME["scripts"] = _lp
+    _cl = os.path.join(tmp, "call-list.csv")   # plant: an Allocation builder not in HubSpot
+    _rows = list(csv.DictReader(open(_cl, encoding="utf-8"))) if os.path.exists(_cl) else []
+    _cols = list(_rows[0].keys()) if _rows else ["builder", "call_window", "hubspot_company_id"]
+    _rows.append({**{k: "" for k in _cols}, "builder": "Planted Pool Builder", "call_window": "in window"})
+    with open(_cl, "w", newline="", encoding="utf-8") as _f:
+        _w = csv.DictWriter(_f, fieldnames=_cols); _w.writeheader(); _w.writerows(_rows)
     _st = json.load(open(_ps)); _r0 = _st["reps"][sorted(_st["reps"])[0]]   # plant: a touch logged on another record
     _r0.setdefault("slots", []).append({"slot": 96, "status": "filled", "builder": "Planted Touch Builder", "entered": "2026-12-01",
                                         "arm": "loop", "touches": 0, "company_id": "111"})

@@ -107,7 +107,13 @@ def _n(v):
     return v if "@" in v else (d[-10:] if len(d) >= 10 else "")
 
 
-def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None):
+def pool_rows(cl):
+    """The Allocation list: every Call List builder with a project in its call window (Ryan, 2026-12-10: "I'm trying to
+    create a system that adds companies when leads are identified ... create a company without yet allocating to a rep")."""
+    return {b: r for b, r in cl.items() if (r.get("call_window") or "") == "in window"}
+
+
+def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None):
     """-> list of op dicts (status ready / blocked / held, with why). Pure given its inputs (the self-test passes them)."""
     L = RC.ledger() if L is None else L
     cl = cl if cl is not None else {r["builder"]: r for r in RC.rd(os.path.join(ROOT, "runs", date, "call-list.csv"))}
@@ -127,6 +133,15 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
     ops, by_builder = [], {}
     for c in paid:
         by_builder.setdefault(RC.key_of(c["builder"]), {"builder": c["builder"], "contacts": [], "lead": c["lead"]})["contacts"].append(c)
+    pool = pool_rows(cl) if pool is None else pool
+    _reg = REG.Registry() if os.path.exists(REG.REG) else None
+    _rid = lambda b: (_reg.resolve(b) if _reg else "") or ""
+    for b, r in pool.items():   # one trigger: a builder on the Allocation list needs a HubSpot company, rep or not
+        _nm = lambda x: F.norm(str(x).split(" / ")[0])
+        same = [k_ for k_, w_ in by_builder.items()
+                if (_rid(b) and _rid(w_["builder"]) == _rid(b)) or _nm(w_["builder"]) == _nm(b)]
+        k0 = same[0] if same else RC.key_of(b)   # one builder under two spellings stays one company (MX4, 2026-12-10)
+        by_builder.setdefault(k0, {"builder": b, "contacts": [], "lead": ""})["pool"] = r.get("site_code", "")
     released = {}
     for b, p in pk.items():
         if b and p.get("pick") in ("Ben", "Mike") and p.get("released_at"):
@@ -147,6 +162,9 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
             for i, c in enumerate(RC.contacts_for(rel[0], row.get("site_code", "")) if RC.DATE else []):
                 if "Source: Elementix" not in c["note"]:   # a paid contact is wanted once, under its own key (above)
                     wanted.append({"key": f"c:{k}|release|{i + 1}", "person_id": "", **c})
+        elif "pool" in w:   # a Pool builder brings the contacts on Keenan's lead tab (deliverable email only)
+            for i, c in enumerate(RC.contacts_for(b, w["pool"]) if RC.DATE else []):
+                wanted.append({"key": f"c:{k}|pool|{i + 1}", "person_id": "", **c})
         seen_d, dd = set(), []
         for c in wanted:   # one person once per builder, whichever list named them
             d_ = {_n(c["properties"].get("phone")), _n(c["properties"].get("email"))} - {""}
@@ -173,7 +191,7 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
                     ops.append({"op": "create_company", "key": k, "builder": b, "status": "blocked", "why": why})
                     continue
             ready = [c for c in todo if not c["held"]]
-            if not ready and not rel:
+            if not ready and not rel and "pool" not in w:
                 ops += [_held(k, b, c) for c in todo if c["held"]]
                 continue   # a paid contact we cannot write (no deliverable email): no empty company
             led = L.get(k)
@@ -182,7 +200,7 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
             ops.append({"op": "create_company", "key": k, "builder": b, "status": "ready", "why": "", "owner_id": owner, "rep": rep,
                         "company": {**RC.COMPANY_DEFAULTS, "name": RC.company_name(b), "hubspot_owner_id": owner,
                                     "description": f"AO key: {k}. " + (f"Released to {rel[1]['pick']} {rel[1]['released_at'][:10]}. " if rel else
-                                                   "Contact paid for in Elementix; no rep yet. ") + "Source: Avenue One sourcing."},
+                                                   ("In the Allocation Pool; no rep yet. " if "pool" in w else "Contact paid for in Elementix; no rep yet. ")) + "Source: Avenue One sourcing."},
                         "contacts": [{"key": c["key"], "person_id": c["person_id"], "properties": c["properties"], "note": c["note"]} for c in ready],
                         "search": _search(k, b, ready)})
             ops += [_held(k, b, c) for c in todo if c["held"]]
@@ -257,6 +275,15 @@ def self_test():
                         paid=paid[:3], owners={"ben": "404745642"}, bids={}),   # re-run on the result: nothing left to do
            not [o for o in plan_ops("2026-12-11", L={**L, nk: {**L[nk], "owner_id": "81820750"}}, cl={}, look=look2, pk=pk, board=board,
                                     paid=paid[:3], owners={"ben": "404745642"}, bids={}) if o["op"] == "set_owner"]]   # never over an owner
+    # the Pool trigger (Ryan, 2026-12-10): a builder on the Allocation list with no HubSpot company gets one, owner blank,
+    # contact or not; one already in HubSpot, or with an open ledger row, gets nothing
+    pool = {"Pool Builder": {"call_window": "in window", "site_code": "S-1"}, "Known Builder": {"call_window": "in window", "site_code": "S-2"},
+            "Busy Builder": {"call_window": "in window", "site_code": "S-3"}, "Late Builder": {"call_window": "too late", "site_code": "S-4"}}
+    Lp = {RC.key_of("Busy Builder"): {"status": "intent"}}
+    ops3 = plan_ops("2026-12-10", L=Lp, cl=pool, look=look, pk={}, board=board, paid=[], owners={}, bids={})
+    cc = [o for o in ops3 if o["op"] == "create_company"]
+    ok += [[o["builder"] for o in cc] == ["Pool Builder"], cc and cc[0]["company"]["hubspot_owner_id"] == "" and
+           "Allocation Pool" in cc[0]["company"]["description"]]
     print("hubspot_sync self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 

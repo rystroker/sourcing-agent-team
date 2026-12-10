@@ -227,6 +227,8 @@ def record(date, k, status, cid="", contact_ids="", note=""):
         pl = {r["key"]: r for r in (json.load(open(pp, encoding="utf-8"))["rows"] if os.path.exists(pp) else [])}
         ids = [x for x in (contact_ids or "").split(",") if x]
         for i, c in enumerate((pl.get(k) or {}).get("contacts") or []):
+            if not (i < len(ids) and ids[i]):
+                continue   # a contact the create did not write stays open (2026-12-10: contacts still need an owner)
             append({"time_utc": now(), "key": c["key"], "builder": prev["builder"], "status": "created", "company_id": cid,
                     "contact_ids": ids[i] if i < len(ids) else "", "op": "create_contact", "person_id": c.get("person_id", ""),
                     "note": f"created with company {cid}"})
