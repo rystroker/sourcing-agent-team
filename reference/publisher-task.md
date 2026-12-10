@@ -61,4 +61,4 @@ for releases how many went to Allocation, need a contact, or stayed on the Radar
 
 - [x] Old task `trig_01SFWxC39unH1f19k8AfWaMn` disabled 2026-12-09 until it has the repository (it was failing hourly).
 - [x] Repo + connectors attached in claude.ai and the task re-enabled, 2026-12-09 22:25 UTC. Test run published v124 / v68. Same task id.
-- Change detection: the task skips the run unless main changed outside `runs/*/launch` since the commit in `runs/<d>/launch/published-on.txt`. The pathspec is `':(exclude,glob)runs/*/launch/**'`; the plain `':!runs/*/launch'` let launch files through, so every publish triggered the next rebuild (fixed 2026-12-10, Ryan: "yes").
+- Change detection: the task skips the run unless a commit since the one in `runs/<d>/launch/published-on.txt` has a subject that does not start with "Publisher:" (`git log --format=%s P..HEAD`). Only commits from people and threads trigger a rebuild; the Publisher's own (launch files, pulls, registry) never do (Ryan, 2026-12-10). Before that, a path-based diff saw the Publisher's own data/ and runs/ files and rebuilt every hour.
