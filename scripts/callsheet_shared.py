@@ -96,7 +96,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .lt-tx small{font:600 10.5px var(--k-f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--k-text-2,#475467);white-space:nowrap}
 .ltl-wrap{display:grid;gap:6px}.ltl-key{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 11.5px var(--k-f-body);color:var(--k-text-2,#475467)}
 .ltl-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.ltl-key i{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2}
-.ltl-key i.k-g{background:#12B76A;border-color:#12B76A}.ltl-key i.k-r{background:#D92D20;border-color:#D92D20}.ltl-key i.k-y{background:#F0B429;border-color:#C98A00}.ltl-key i.k-x{background:repeating-linear-gradient(45deg,#D0D5DD 0 2px,transparent 2px 4px);border:1.5px dashed #98A2B3}
+.ltl-key i.k-g{background:#12B76A;border-color:#12B76A}.ltl-key i.k-r{background:#D92D20;border-color:#D92D20}.ltl-key i.k-y{background:#F0B429;border-color:#C98A00}.ltl-key i.k-x{background:#D0D5DD;border-color:#D0D5DD}
 
 /* Ryan, 2026-12-08: "find a better way for the board to adjust when the window size changes". The Loop timeline sizes to
    the space left of the rep toggle (container query), never under it: full labels, then icons + day, then two rows. */
@@ -107,8 +107,8 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 @container (max-width:515px){.ltl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 18px}.ltl li:nth-child(4)::before{display:none}}
 .lb-none{font-size:12.5px;color:var(--k-text-2,#475467)}
 .lbi{display:inline-flex;align-items:center;gap:6px;margin-left:4px}.lbi i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;grid-auto-flow:column;box-sizing:border-box;background:#EEF5FD;color:#003F80;box-shadow:inset 0 0 0 1.5px #0073E6}.lbi i svg{width:13px;height:13px}.lbi i.lbi-2{width:38px;border-radius:13px}.lbi i.lbi-2 svg{width:12px;height:12px}.lbi i.lbi-done{background:#98A2B3;color:#E4E7EC;box-shadow:none}
-/* a step that is not live yet (Ryan, 2026-12-10: the CEO reply): dashed grey outline, no fill, so it never reads as done */
-.lbi i.lbi-off{background:transparent;color:#98A2B3;box-shadow:none;border:1.5px dashed #98A2B3;opacity:.8}
+/* a step that is not live yet (Ryan, 2026-12-10: the CEO reply; "same size as the others, and the grey should be filled in"): light grey fill, same size; done stays the darker grey */
+.lbi i.lbi-off{background:#E4E7EC;color:#98A2B3;box-shadow:inset 0 0 0 1.5px #D0D5DD}
 .ltl-key{flex-direction:column;align-items:flex-start;gap:3px}
 /* Ryan, 2026-12-09: "make the Slot Stats bar be 3 lines of 5. Increase the size of the circles by 2x" */
 .rsum.meter .rs-row{display:block}.rsum.meter .rs-dots{display:grid;grid-template-columns:repeat(5,22px);gap:5px}.rsum.meter .rs-d{width:22px;height:22px;border-width:2px}
@@ -141,7 +141,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .ld{display:inline-flex;gap:5px;align-items:center}.ld i{position:relative;cursor:default}
 #ldtip{position:fixed;transform:translateX(-50%);background:#101828;color:#FFFFFF;font:500 11.5px/1.3 var(--k-f-body);padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:50;pointer-events:none;box-shadow:0 2px 8px rgba(16,24,40,.25)}
 .ld i:hover{outline:2px solid #0073E6;outline-offset:1px}.ld i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2;background:transparent}
-.ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:#F0B429;border-color:#C98A00}.ld i.ld-x{background:repeating-linear-gradient(45deg,#D0D5DD 0 2px,transparent 2px 4px);border:1.5px dashed #98A2B3}
+.ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:#F0B429;border-color:#C98A00}.ld i.ld-x{background:#D0D5DD;border-color:#D0D5DD}
 .cs-row.needck{background:#FEF7C3}.cs-row.needck[aria-current="true"]{background:#FDEBA0;box-shadow:inset 3px 0 0 #F0B429}.cs-row.needck .due{color:#93370D;font-weight:600}
 .nocall{font:700 10px var(--k-f-body);color:#B54708;margin-left:3px;white-space:nowrap;letter-spacing:-.04em}
 .cs-sub span{font:600 13px var(--k-f-num);color:#FFFFFF;opacity:.85}.cs-sub small{font:400 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;margin-left:4px}

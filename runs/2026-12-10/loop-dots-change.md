@@ -1,6 +1,6 @@
 # Loop circles: before → after (window rule + CEO reply off), as of 2026-12-09
 
-14 of 26 Rough builders change. ◌ = not live yet (CEO reply).
+14 of 26 Rough builders change. ◌ = not live yet (CEO reply), shown as a light grey filled circle, same size.
 
 | Rep | Builder | Before | After |
 |---|---|---|---|
