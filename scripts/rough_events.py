@@ -38,7 +38,7 @@ def _units(state):
     """{(rep, kind, index): record} for one state."""
     out = {}
     for tag, R in (state.get("reps") or {}).items():
-        meta = {k: v for k, v in R.items() if k not in LISTS}
+        meta = {k: v for k, v in R.items() if k not in LISTS and k != "suggested"}   # suggestions are a daily view (Pool), never a record
         meta["_len"] = {k: len(R.get(k) or []) for k in LISTS}
         out[(tag, "rep", 0)] = meta
         for kind, lst in (("slot", R.get("slots") or []), ("exited", R.get("exited") or []), ("removed", R.get("removed") or [])):

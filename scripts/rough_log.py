@@ -156,7 +156,10 @@ def state_from_funnel(events, until=None):
     def src_day(e):
         m = re.search(r"\d{4}-\d{2}-\d{2}", e.get("source_ref") or "")
         return m.group(0) if m else ""
-    first = {}
+    first, pos = {}, {}
+    for i, e in enumerate(events):   # pos: where each entry first appears in the log (append order)
+        if e.get("stage") == "rough" and e.get("event_id"):
+            pos.setdefault(e["event_id"], i)
     for e in ev:
         if e["stage"] == "rough" and e.get("event_id"):
             first.setdefault(e["event_id"], src_day(e))
@@ -165,7 +168,17 @@ def state_from_funnel(events, until=None):
         if eid.startswith("entry:removed:"):
             twin = "entry:" + eid[len("entry:removed:"):]
             if twin in first:
-                drop.add(twin if first[twin] < d else eid)
+                # an earlier file wins by day; on the same day, the entry logged later wins (Ryan, 2026-12-10: the 20
+                # refilled builders were returned to the Pool that afternoon, after their slots were logged). A builder
+                # removed and dealt again the same day reuses its slot's event_id, so it would read as removed: re-deal it
+                # through a released pick the next day
+                # Dated: up to 2026-12-09 a same-day pair kept the slot (TruForge, 2026-12-03, removed and dealt again)
+                if first[twin] != d:
+                    drop.add(twin if first[twin] < d else eid)
+                elif d >= "2026-12-10" and pos.get(eid, 0) > pos.get(twin, 0):
+                    drop.add(twin)
+                else:
+                    drop.add(eid)
     for e in ev:
         if not e["rep"]:
             continue

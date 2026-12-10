@@ -416,6 +416,17 @@ def slot_progress(slot, acts, today):
 STANDING_APPROVAL = os.path.join(ROOT, "rules", "rough-approved.json")
 
 
+REP_PICK = {"ben": "Ben", "mike": "Mike"}   # the board's Pick values (load_picks.TAG, reversed)
+
+
+def refill_mode(approval, today):
+    """'suggest' from rough-approved.json refill_mode.since on (Ryan, 2026-12-10, "A: Pool suggests"), else 'fill'."""
+    m = approval.get("refill_mode") or {}
+    if isinstance(m, dict) and m.get("value") == "suggest" and m.get("since") and today.isoformat() >= m["since"]:
+        return "suggest"
+    return "fill"
+
+
 def read_approval(path, today):
     """A standing approval in rules/rough-approved.json ({"standing": true, "approved_by", "approved_on",
     "date": first run date}) covers every run from its date on: the rolling refill is the approved rule (Ryan,
@@ -795,6 +806,16 @@ def run(a):
     # ---- 3. refill in rank order (skipped while Ryan has the refill paused, rules/rough-approved.json refill_paused;
     #         Ryan, 2026-12-03: remove the automatic fills "so I can go through with Ben and Mike")
     paused = (approval.get("refill_paused") or {}).get("value") is True
+    # Ryan, 2026-12-10 ("A: Pool suggests"): the Allocation Pool is the only door into a Rough. In "suggest" mode the refill
+    # runs the same loop but fills nothing: each pick goes to rough-state "suggested" (load_picks.py --suggest writes it to
+    # the board's Pick column) and waits for Ryan's release. Dated, so earlier days replay as they ran ("fill").
+    mode = refill_mode(approval, today)
+    suggested = {t: [] for t in REPS}
+    passed = set()   # Ryan's Pass on the board (launch/picks.json, saved by the morning run) keeps a builder out of the refill
+    _pk = os.path.join(run_dir, "launch", "picks.json")
+    if os.path.exists(_pk):
+        import load_picks as _LP
+        passed = {F.bkey(b) for b, p in _LP.read_picks(_pk).items() if p == "Pass"}
     cands = [] if paused else load_candidates(a.call_list or os.path.join(run_dir, "call-list.csv"), a.warm_list, today)
     if paused:
         flags.append(f"refill paused by Ryan since {approval['refill_paused'].get('since')}: open slots stay open")
@@ -808,10 +829,10 @@ def run(a):
                 if s.get("company_id"):
                     taken_ids.add(s["company_id"])
     for c in cands:
-        open_by = {t: [s for s in reps[t]["slots"] if s["status"] == "open"] for t in active_tags}
+        open_by = {t: [s for s in reps[t]["slots"] if s["status"] == "open"][len(suggested[t]):] for t in active_tags}
         if not any(open_by.values()):
             break
-        if F.bkey(c["builder"]) in taken_names or (c["company_id"] and c["company_id"] in taken_ids):
+        if F.bkey(c["builder"]) in taken_names or (c["company_id"] and c["company_id"] in taken_ids) or F.bkey(c["builder"]) in passed:
             continue
         _st = (c.get("hs_stage") or "").lower()
         _recent = [d for d in EFF.get(F.bkey(c["builder"], c.get("company_id") or None), []) if d >= (today - timedelta(days=273)).isoformat()]
@@ -825,6 +846,17 @@ def run(a):
             opts = [t for t in active_tags if open_by[t]]
             tgt = sorted(opts, key=lambda t: (-len(open_by[t]), len([x for x in reps[t]["slots"] if x["status"] == "filled"]), TIE_ORDER.index(t)))[0] if opts else None
         if not tgt:
+            continue
+        if mode == "suggest":
+            d_ = days_since(c["filed"], today)
+            suggested[tgt].append({"builder": c["builder"], "key": c["key"], "company_id": c["company_id"], "pick": REP_PICK.get(tgt, tgt.title()),
+                                   "project": c["project"], "lots": c["lots"], "rank": len(suggested[tgt]) + 1,
+                                   "why": ", ".join(x for x in (f"{c['type']} {c['filed']} ({d_} days ago)" if c["type"] and c["filed"] else "",
+                                                                 f"{c['lots']} lots" if c["lots"] else "",
+                                                                 "no construction loan on record" if c["noLoan"] else "") if x)})
+            taken_names.add(F.bkey(c["builder"]))
+            if c["company_id"]:
+                taken_ids.add(c["company_id"])
             continue
         rep = reps[tgt]
         slot = open_by[tgt][0]
@@ -855,7 +887,11 @@ def run(a):
         if c["company_id"]:
             taken_ids.add(c["company_id"])
         refill_log[tgt].append(slot["builder"])
+    if mode == "suggest" and any(suggested.values()):
+        flags.append("refill suggests, the Pool decides: " + "; ".join(f"{t} {len(v)}" for t, v in suggested.items() if v)
+                     + " suggested on the Allocation Pool, waiting for Ryan's release")
     for tag in REPS:
+        reps[tag]["suggested"] = suggested[tag]
         for s in reps[tag]["slots"]:
             if s["status"] == "filled" and s.get("entered") == today.isoformat() and "plays" not in s:
                 slot_progress(s, [], today)
@@ -870,6 +906,22 @@ def run(a):
                 if best:
                     s["company_id"] = best
                     flags.append(f"{tag}: {s['builder']} linked to HubSpot company {best} (had none)")
+    # a same-day removal (rough_remove.py, load_picks.py) lives in the funnel log; a re-run of this day keeps it (Ryan,
+    # 2026-12-10: the 20 returned to the Pool must stay on record when the Rough is rebuilt the same day)
+    try:
+        import rough_events as _RE
+        for e in _RE.FN.load():   # every removal record written today, in log order (a re-run may have shortened the list)
+            if e.get("stage") != _RE.STAGE or e.get("ts") != today.isoformat() or e.get("rep") not in reps:
+                continue
+            d = json.loads(e["detail"])
+            x = d.get("rec") or {}
+            if d.get("kind") != "removed" or x.get("removed_on") != today.isoformat():
+                continue
+            have = {(y.get("builder"), y.get("removed_on")) for y in reps[e["rep"]].get("removed", [])}
+            if (x.get("builder"), x.get("removed_on")) not in have:
+                reps[e["rep"]].setdefault("removed", []).append(x)
+    except Exception as _e:   # the log is the record; a failure here must not stop the Rough
+        flags.append(f"same-day removals not carried from the funnel log: {_e}")
     state = {"date": a.date, "approved": True, "approval": approval,
              "previous_state": (prev_path if not os.path.isabs(prev_path) else os.path.relpath(prev_path, ROOT)) if prev_path else None,
              "rules": {"size": size, "ceiling": ceiling, "ceiling_note": ceiling_note, "loop": LOOP},
@@ -945,7 +997,11 @@ def test_ceo_step():
                                              "texted": False, "connected": False, "ceo": ceo}
     s = slot_progress({"arm": "loop"}, [ev(d0, "call"), ev(d0, "call"), ev(d0), ev(d0), ev(d0)], date(2026, 12, 10))
     ok = [[c[0] for c in s["circles"]] == ["g", "x", "r", "r", "o", "o"], s["touches"] == 5, s["steps_done"] == 2,
-          not s["loop_summary"]["finished"], LP._test() == 0]
+          not s["loop_summary"]["finished"], LP._test() == 0,
+          # Ryan, 2026-12-10 ("A: Pool suggests"): dated refill mode; earlier days replay as "fill"
+          refill_mode({"refill_mode": {"value": "suggest", "since": "2026-12-10"}}, date(2026, 12, 10)) == "suggest",
+          refill_mode({"refill_mode": {"value": "suggest", "since": "2026-12-10"}}, date(2026, 12, 9)) == "fill",
+          refill_mode({}, date(2026, 12, 10)) == "fill"]
     print("rough CEO-step self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 

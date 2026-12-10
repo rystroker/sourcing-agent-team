@@ -12,5 +12,12 @@
     "by": "Ryan Stroker",
     "quote": "nothing waits until tomororw. now.; then \"A: Yes to both\" (merge each track when green; app Connected / Not interested taps open a slot, flagged app)",
     "note": "Refill on again from 2026-12-10 mid-day, at 25 per rep (Outreach Alignment meeting, 2026-12-10: the Rough grows from 15 to 25). Was paused since 2026-12-03 so Ryan could set the lists with Ben and Mike."
+  },
+  "refill_mode": {
+    "value": "suggest",
+    "since": "2026-12-10",
+    "by": "Ryan Stroker",
+    "quote": "A: Pool suggests (send the untouched builders back to the Allocation Pool; from now on the refill only pre-fills the Pick column as a suggestion and nothing reaches a Call Sheet until he releases it)",
+    "note": "The Allocation Pool is the only door into a Rough. rough.py's refill writes suggestions (rough-state 'suggested'); load_picks.py --suggest puts them in the board's Pick column; Ryan releases; load_picks.py --released-only loads them. check_run 'rough' fails a builder that entered a Rough without a released pick."
   }
 }

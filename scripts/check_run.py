@@ -155,10 +155,14 @@ def check_rough(run, root):
             want = "loop" if s.get("seq", 1) % 2 == 1 else "control"
             if s.get("arm") != want:
                 bad.append(f"{tag}: {s['builder']} entry {s.get('seq')} should be {want}, is {s.get('arm')}")
-        if (st.get("approval", {}).get("refill_paused") or {}).get("value") is True:
+        _ap = st.get("approval", {})
+        _sug = (_ap.get("refill_mode") or {}).get("value") == "suggest" and str(st.get("date", "")) >= str((_ap.get("refill_mode") or {}).get("since") or "9")
+        if (_ap.get("refill_paused") or {}).get("value") is True or _sug:
+            # pool_door (Ryan, 2026-12-10, "A: Pool suggests"): a builder enters a Rough only through a released board pick
             for s in filled:
                 if s.get("entered") == st.get("date") and not s.get("project_set_by"):
-                    bad.append(f"{tag}: {s['builder']} was filled today while the refill is paused (Ryan, 2026-12-03)")
+                    bad.append(f"{tag}: {s['builder']} entered the Rough today without a released pick on the Allocation Pool"
+                               + (" (Ryan, 2026-12-10: the Pool is the only door)" if _sug else " while the refill is paused (Ryan, 2026-12-03)"))
         if seed:
             gone = {x["builder"] for x in rep.get("exited", [])} | {x["builder"] for x in rep.get("removed", [])}
             for s in seed["reps"].get(tag, {}).get("slots", []):

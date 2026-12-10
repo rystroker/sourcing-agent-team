@@ -16,7 +16,7 @@ Edits runs/<date>/rough-state.json in place (same day's state) and rewrites roug
 Then rebuild the call sheets and the board (the /daily skill's 1a, 1a2, 1b, with the HubSpot pulls first).
 """
 import argparse, csv, json, os, sys
-from datetime import date
+from datetime import date, datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -53,6 +53,42 @@ def write_mirrors(st, run, today):
         w = csv.DictWriter(f, fieldnames=list(arms[0])); w.writeheader(); w.writerows(arms)
 
 
+def doc_id(builder):
+    """The board's picks document id (make_launch_sheets.py did()): every character outside [A-Za-z0-9_-] becomes "_"."""
+    import re
+    return re.sub(r"[^A-Za-z0-9_-]", "_", builder)[:140]
+
+
+def suggest_writes(suggested, live, at):
+    """Ryan, 2026-12-10 ("A: Pool suggests"): the refill's picks go to the board's Pick column as suggestions and wait for his
+    release. suggested = [{builder, pick}]; live = {doc_id: (version, fields)} from the picks collection. A builder whose
+    document already holds a pick (Ryan's, released or not, or Pass) is left alone; a document with no pick is updated
+    (pinned to its version); a builder with no document gets one. Returns ArtifactData batch entries."""
+    out = []
+    for x in suggested:
+        did = doc_id(x["builder"])
+        data = {"builder": x["builder"], "pick": x["pick"], "by": "claude-suggested", "suggested_at": at,
+                "why": x.get("why", "")}
+        if did in live:
+            ver, f = live[did]
+            if f.get("pick") not in (None, "") or f.get("released_at"):
+                continue
+            out.append({"op": "update", "collection": "picks", "doc_id": did, "data": data, "if_version": ver})
+        else:
+            out.append({"op": "set", "collection": "picks", "doc_id": did, "data": data})
+    return out
+
+
+def _test_suggest():
+    live = {"Ryan_s": (3, {"builder": "Ryan's", "pick": "Mike", "released_at": "x"}), "Empty_Co": (2, {"builder": "Empty Co"}),
+            "Passed": (1, {"builder": "Passed", "pick": "Pass"})}
+    w = suggest_writes([{"builder": "Ryan's", "pick": "Ben"}, {"builder": "Empty Co", "pick": "Ben"},
+                        {"builder": "Passed", "pick": "Mike"}, {"builder": "New & Co", "pick": "Mike"}], live, "t")
+    assert [(e["op"], e["doc_id"]) for e in w] == [("update", "Empty_Co"), ("set", "New___Co")], w
+    assert w[0]["if_version"] == 2 and w[0]["data"]["by"] == "claude-suggested"
+    print("load_picks suggest self-test: PASS (Ryan's picks, released picks and Pass untouched)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
@@ -60,7 +96,36 @@ def main():
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--released-only", action="store_true", help="load only picks Ryan released on the board (released_at set, not yet loaded)")
     ap.add_argument("--quote", default="", help="Ryan's exact words approving the load (required with --apply)")
+    ap.add_argument("--suggest", metavar="OUT", help="write the refill's suggestions (rough-state 'suggested') as an ArtifactData "
+                    "batch file for the board's picks collection; --picks is the live collection (list with out_dir, or a JSON list)")
+    ap.add_argument("--test", action="store_true")
+    if "--test" in sys.argv:
+        _test_suggest(); return 0
     a = ap.parse_args()
+    if a.suggest:
+        st = R.F.rough_state(a.date)
+        sug = [x for t in st["reps"] for x in st["reps"][t].get("suggested", [])]
+        live = {}
+        if os.path.isdir(a.picks):
+            for fn in os.listdir(a.picks):
+                if fn.endswith(".json"):
+                    live[fn[:-5]] = (None, json.load(open(os.path.join(a.picks, fn), encoding="utf-8")))
+        else:
+            raw = json.load(open(a.picks, encoding="utf-8"))
+            for d in (raw if isinstance(raw, list) else raw.get("documents") or raw.get("docs") or []):
+                live[d.get("doc_id") or doc_id(d.get("builder", ""))] = (d.get("version"), d.get("data", d))
+        vers = {}
+        vp = a.picks.rstrip("/") + ".versions.json"
+        if os.path.exists(vp):
+            vers = json.load(open(vp, encoding="utf-8"))
+        live = {k: (vers.get(k, v[0]), v[1]) for k, v in live.items()}
+        w = suggest_writes(sug, live, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        missing = [e["doc_id"] for e in w if e["op"] == "update" and not e.get("if_version")]
+        if missing:
+            sys.exit("no version for " + ", ".join(missing) + f": write {vp} as {{doc_id: version}} from the list result")
+        json.dump(w, open(a.suggest, "w", encoding="utf-8"), indent=1)
+        print(f"{len(w)} suggestion(s) to write ({len(sug)} from the refill; picks already set are left alone): {a.suggest}")
+        return 0
     if a.apply and not a.quote.strip():
         sys.exit("--apply needs --quote with Ryan's words")
     today = date.fromisoformat(a.date)

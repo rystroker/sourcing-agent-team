@@ -24,6 +24,7 @@ def main():
     ap.add_argument("--builder", action="append", required=True)
     ap.add_argument("--quote", required=True, help="Ryan's exact words")
     ap.add_argument("--allow-seed", action="store_true")
+    ap.add_argument("--why", default="", help="typed reason, e.g. returned_to_pool (Ryan, 2026-12-10: the 20 auto-filled builders go back to the Allocation Pool)")
     a = ap.parse_args()
     run = os.path.join(ROOT, "runs", a.date)
     p = R.F.rough_view_path(a.date)   # today's view, through facts.py (systems plan step 6)
@@ -40,7 +41,8 @@ def main():
                 sys.exit(f"{b} is one of Ryan's own picks (rules/rough-seed.json); pass --allow-seed only on his word")
             rep.setdefault("removed", []).append({"builder": b, "company_id": s.get("company_id"), "slot": s["slot"],
                                                   "entered": s.get("entered"), "touches": s.get("touches", 0),
-                                                  "removed_on": a.date, "by": "Ryan Stroker", "quote": a.quote})
+                                                  "removed_on": a.date, "by": "Ryan Stroker", "quote": a.quote,
+                                                  **({"why": a.why} if a.why else {})})
             n = s["slot"]
             s.clear(); s.update({"slot": n, "status": "open", "vacated_on": a.date})
             done.add(b)
