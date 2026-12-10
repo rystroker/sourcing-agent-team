@@ -1,0 +1,26 @@
+group,label,internal_name,type,options_or_format,example,source,mvp,copies_to_deal,why
+Identity,AO project key,ao_project_key,single-line text (unique),<builder_id>|<site_code>,B-0412|S-37119-0081,our registry,yes,new on deal,one lead per project; the app's duplicate check
+Identity,Project name,project_name,single-line text,as filed,Hawthorne Ridge Ph 2,Keenan filing,yes,new on deal,what the rep says on the call
+Identity,Site code,site_code,single-line text,S-<FIPS>-<n> or P-...,S-37119-0081,Keenan sheet,yes,new on deal,ties back to county data
+Identity,Parcel APN,parcel_apn,single-line text,county format,04512-301,Keenan / Elementix,no,new on deal,parcel lookups
+Location,Street,street,single-line text,,1200 Example Rd,Keenan filing,yes,street (exists),same name as the deal field
+Location,City,city,single-line text,,Huntersville,Keenan filing,yes,city (exists),same name as the deal field
+Location,County,county,single-line text,Name County,Mecklenburg County,Keenan filing,yes,new on deal,loan screen and market are by county
+Location,State,state,single-line text,2-letter,NC,Keenan filing,yes,state (exists),same name as the deal field
+Location,Zip code,zip_code,single-line text,,28078,Keenan filing,no,zip_code (exists),same name as the deal field
+Location,Market,market,dropdown,same options as the deal's Market,Charlotte,rules geography,yes,market (exists),rep allocation by metro
+Location,Latitude,latitude,number,6 decimals,35.410221,Keenan filing,no,new on deal,map; address check
+Location,Longitude,longitude,number,6 decimals,-80.842615,Keenan filing,no,new on deal,map; address check
+Project,Number of lots,number_of_lots,number,whole,42,Keenan filing,yes,number_of_lots (exists),buy box (5+)
+Project,Acres,acres,number,2 decimals,18.5,Keenan filing,no,new on deal,size check
+Project,Project type,project_type,dropdown,Finished lots (plat recorded) / Land development (plan filed) / Builder land (no plan),Finished lots (plat recorded),Keenan type,yes,new on deal,first vs second priority
+Project,Project stage,project_stage,dropdown,Planned or platted / Building / Stalled / Sold out,Planned or platted,Keenan stage,no,new on deal,timely gate
+Project,Homes permitted,homes_permitted,number,whole,0,Keenan filing,no,new on deal,already building check
+Signal,Signal type,signal_type,dropdown,Plat recorded / Plan filed / Plan approved / Lot purchase deed / Loan paid off,Plat recorded,Keenan / Elementix,yes,new on deal,why now; the opener names it
+Signal,Signal date,signal_date,date,YYYY-MM-DD,2026-11-14,the dated county record,yes,new on deal,call window
+Signal,Signal source,signal_source,single-line text,record + date,Mecklenburg plat book 82 p 114 (2026-11-14),Keenan / Elementix,no,new on deal,every fact names its source
+Qualification,Loan check,loan_check,dropdown,CLEAR / NO ADDRESS / NO DATA / LOAN INTEL / UNCLEAR / LOAN IN PLACE,CLEAR,Elementix loan check,yes,new on deal,gate 5 not financed
+Qualification,Parcel owner match,parcel_owner_match,dropdown,Pass / Unknown / Fail,Pass,Elementix parcel owner,no,new on deal,gate 3 truly theirs
+Qualification,Qualified date,qualified_date,date,YYYY-MM-DD,2026-12-11,the app,yes,new on deal,time from signal to first touch
+Qualification,Qualified by,qualified_by,dropdown,Auto (6 gates) / Ryan (exception),Auto (6 gates),the app,no,new on deal,precision by path
+Loop,Loop arm,loop_arm,dropdown,Loop / Control,Loop,the app,no,new on deal,split test (moves from company to lead)
