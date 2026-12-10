@@ -29,23 +29,28 @@ moving leads to the allocation page, and then the call sheets updating").
   unlocked many on 2026-12-04), read it with `get_contact_info`: no credit, and it does not count toward the daily cap (25, `.claude/guardrails.json`).
 - A contact found under a common name must match the builder (same company or entity in the result). Otherwise don't use it.
 
-## 2c. HubSpot create on release (Ryan, 2026-12-09; data-consistency plan). Only for builders Ryan released to Ben or Mike
-1. `python3 -I scripts/release_creates.py --plan --date <today>` writes `runs/<today>/hubspot-creates.json`.
-   Work only on rows with status `ready`.
-2. For each ready row, in order. Never skip a step:
-   - `--intent --key <key> --date <today>`. If it is refused, stop for that row: the ledger
-     (`data/hubspot-writes.csv`) says it is already in progress or done.
-   - **Live duplicate check, read-only.** `search_crm_objects` companies:
-     - the description containing the row's `search.company_description_contains`;
-     - each of `search.company_names`.
-     Then contacts: each of `search.contact_emails` and `search.contact_phones`.
-     - One clear hit → `--record --key K --status linked --company-id <id>`. No create.
+## 2c. HubSpot sync: paid contacts, release creates, release owners (Ryan, 2026-12-09 and 2026-12-10)
+1. `python3 -I scripts/release_creates.py --plan --date <today>` (the reconcile, `scripts/hubspot_sync.py`) writes
+   `runs/<today>/hubspot-creates.json`: the smallest set of ops. Work only on rows with status `ready`; list `held` rows
+   (no deliverable email) for Ryan.
+   - `create_company`: a builder with a contact we paid for, or released by Ryan, and no HubSpot company. Owner = the
+     released rep, else blank. Its `contacts` go in the same call, associated.
+   - `create_contact`: one contact on the builder's existing company (`company_id`).
+   - `set_owner`: a company this team created with a blank owner, now released: `hubspot_owner_id` = `owner_id`, nothing else.
+2. For each ready op, in order. Never skip a step:
+   - `--intent --key <key> --date <today>`. Refused = already in progress or done (ledger `data/hubspot-writes.csv`); stop for that op.
+   - **Live duplicate check, read-only** (create ops): `search_crm_objects` companies by the description containing
+     `search.company_description_contains` and by each of `search.company_names`; contacts by each of
+     `search.contact_emails` and `search.contact_phones`.
+     - One clear hit → `--record --key K --status linked --company-id <id>` (a company) or `--contact-ids <id>` (a contact). No create.
      - An unclear hit → `--record --key K --status failed --note "possible duplicate: <ids>"` and a line for Ryan.
-   - **One create call.** `manage_crm_objects` createRequest with the row's `company` and every `contacts[].properties`,
-     each contact associated with the company. Then `--record --key K --status created --company-id <id> --contact-ids <a,b>`.
-   - **Read back.** `get_crm_objects` for the company: owner = `owner_id`, and the associated contacts match.
-     Then `--record --key K --status verified`, or `failed` with the difference (a line on Ron's list).
-3. `contacts_held` (no deliverable email; HubSpot requires one) are not created. List them in the release note for Ryan.
+   - **One write.** `create_company`: one `manage_crm_objects` createRequest with the `company` and each `contacts[].properties`,
+     associated. `create_contact`: a createRequest with `contact.properties`, associated to `company_id`. `set_owner`: an
+     updateRequest on `company_id` with only `hubspot_owner_id`. Then `--record --key K --status created --company-id <id>
+     --contact-ids <a,b>` (contacts in the plan's order).
+   - **Read back.** `get_crm_objects`: the company's owner and associated contacts match the op. Then `--record --key K
+     --status verified`, or `failed` with the difference (a line on Ron's list).
+3. Never put a phone or an email in the ledger, a note or a commit: the ledger holds ids.
 
 ## 3. Load and rebuild Allocation
 - `python3 -I scripts/load_approved.py --date <today> --merge` (merges only the loaded builders into today's files).

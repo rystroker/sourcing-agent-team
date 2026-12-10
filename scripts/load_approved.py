@@ -347,14 +347,10 @@ def main():
         cp = os.path.join(rd, "new-leads-contacts.csv")
         con = list(csv.DictReader(open(cp, newline="", encoding="utf-8"))) if os.path.exists(cp) else []
         con = [r for r in con if r.get("site_code") not in codes]
-        # Ryan, 2026-12-07 (option B, not a standing rule): a cleared lead with no contact can get one from an Elementix
-        # contact unlock, saved by Claude to runs/<d>/lead-contacts-elementix.csv (by lead id); Keenan's contacts come first
+        # Keenan's contacts only. A contact we paid Elementix for lives in HubSpot (Ryan, 2026-12-10: "c"; scripts/hubspot_sync.py
+        # writes it the day it is paid for) and reaches the cards through the HubSpot board pull; it is never copied here
         for r, lead, t, res in load:
             c_ = {k: lead.get(k, "") for k in CONTACT_COLS[3:]}
-            x = ex.get(t["id"])
-            if x and not bad_contact(x) and not any((c_.get(f"contact_{i}_{k}") or "").strip() for i in "12" for k in ("phones", "emails")):
-                c_.update({k: x.get(k, "") for k in CONTACT_COLS[3:11]})
-                c_["builder_basis"] = ((c_.get("builder_basis") or "") + "; " if c_.get("builder_basis") else "") + f"contacts: {x.get('source', 'Elementix')}"
             con.append({"builder": r["builder"], "site_code": r["site_code"], "project": r["project"], **c_})
         with open(cp, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(con[0].keys()), extrasaction="ignore"); w.writeheader(); w.writerows(con)

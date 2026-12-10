@@ -43,7 +43,7 @@
    ]
   },
   "HubSpot": {
-   "rule": "Ground rule 2 (changed 2026-12-01, Ryan: \"A - Agents can already create contacts so there is no need for permissioning\"): agents may CREATE company and contact records (and associate them) for builders on a rep's approved list; nothing else is written. No updates, no deletes, no owner changes (owner changes stay Ron's).",
+   "rule": "Ground rule 2 (changed 2026-12-01, Ryan: \"A - Agents can already create contacts so there is no need for permissioning\"; widened 2026-12-10, Ryan: \"If the contact has been Identified, and we've already paid for that contact Info, then It should be stored In HubSpot, no matter whether It's assigned or not\" and \"the allocation release should set the owner\"): agents may CREATE company and contact records (and associate them) for builders on a rep's approved list or with a contact we paid for (owner blank until released); the release sets the owner of a company this team created. Nothing else is written. No deletes; no other updates.",
    "tools": [
     "manage_marketing_email",
     "manage_landing_page",
@@ -114,7 +114,7 @@
  "conditional": {
   "HubSpot": {
    "tool": "manage_crm_objects",
-   "rule": "Ground rule 2 (changed 2026-12-01, Ryan: \"A - Agents can already create contacts so there is no need for permissioning\"): agents may CREATE company and contact records (and associate them) for builders on a rep's approved list; nothing else is written. No updates, no deletes, no owner changes (owner changes stay Ron's).",
+   "rule": "Ground rule 2 (changed 2026-12-01, Ryan: \"A - Agents can already create contacts so there is no need for permissioning\"; widened 2026-12-10, Ryan: \"If the contact has been Identified, and we've already paid for that contact Info, then It should be stored In HubSpot, no matter whether It's assigned or not\" and \"the allocation release should set the owner\"): agents may CREATE company and contact records (and associate them) for builders on a rep's approved list or with a contact we paid for (owner blank until released); the release sets the owner of a company this team created. Nothing else is written. No deletes; no other updates.",
    "allow_only_if": "the call has a createRequest only (no updateRequest), every objectType is COMPANY or CONTACT, and nothing is deleted, archived, merged or restored. A new record may carry an owner; an existing record's owner is never changed (that stays Ron's).",
    "block_words": [
     "delete",

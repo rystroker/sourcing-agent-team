@@ -23,7 +23,8 @@ dry run and the eval score; nothing in `rules/` is edited by you.
 1. `python3 -I scripts/leads.py --date <today>` (every lead once: 6 gates, stage, owner, unlock place).
 2. `python3 -I scripts/unlock_queue.py --date <today>` (a view of it). Only leads on `runs/<today>/unlock-queue.csv` get a lookup, in its order.
 3. For each, before `load_approved.py`: Elementix `search` (entityFilter entity) for the builder's entity → `get_entity_associated_people` → pick the officer per `intake.contacts.officer` → free re-read first (release.md 2b), else `submit_contact_enrichment` (cap and ledger enforced by `scripts/tool_guard.py`) → `get_contact_info`.
-4. Write `runs/<today>/lead-contacts-elementix.csv` (id = lead id; source; confidence per `intake.contacts.confidence`). `load_approved.py` sends a lead with no contact anywhere to the Radar "Needs contact" group. Over the cap: the rest wait for tomorrow.
+4. Write `runs/<today>/lead-contacts-elementix.csv` (id = lead id; `contact_<n>_person_id` = the Elementix person id; source; confidence per `intake.contacts.confidence`). The file is git-ignored: phones and emails never enter the repo. `load_approved.py` sends a lead with no contact anywhere to the Radar "Needs contact" group. Over the cap: the rest wait for tomorrow.
+5. The same day, into HubSpot (Ryan, 2026-12-10: "we've already paid for that contact Info, then It should be stored In HubSpot, no matter whether It's assigned or not"): `python3 -I scripts/release_creates.py --plan --date <today>` (the sync, `scripts/hubspot_sync.py`), then release.md 2c for every ready op.
 
 **Engagement checks (Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement";
 storage "A").** Before `rough.py`: read the shared app's db collection `engage_checks` (ArtifactData `list`, url

@@ -33,7 +33,9 @@ import team as TM  # noqa: E402
 import facts as F  # noqa: E402  one home: facts.email_ok (deliverable email)
 
 LEDGER = os.path.join(ROOT, "data", "hubspot-writes.csv")
-LEDGER_COLS = ["time_utc", "key", "builder", "status", "company_id", "contact_ids", "owner_id", "note"]
+LEDGER_COLS = ["time_utc", "key", "builder", "status", "company_id", "contact_ids", "owner_id", "note", "op", "person_id"]
+# op: create_company / create_contact / set_owner (blank on rows before 2026-12-10: a release create, company + contacts).
+# person_id: the Elementix person a contact was paid for. Ids only: never a phone or an email.
 OPEN = ("intent", "created", "verified", "linked")   # a key in any of these is never created again
 STAGES = re.compile(r"plan|plat", re.I)
 # HubSpot's record-creator settings (found 2026-12-09 on the first creates): a company needs company_sub_type, a contact
@@ -61,7 +63,22 @@ def ledger():
     return out
 
 
+def migrate():
+    """One time (2026-12-10): the ledger header gains op and person_id; every row keeps its values."""
+    if not os.path.exists(LEDGER):
+        return
+    with open(LEDGER, newline="", encoding="utf-8") as f:
+        head = next(csv.reader(f), [])
+    if head != LEDGER_COLS:
+        rows = rd(LEDGER)
+        with open(LEDGER, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=LEDGER_COLS)
+            w.writeheader()
+            w.writerows({c: r.get(c, "") or "" for c in LEDGER_COLS} for r in rows)
+
+
 def append(row):
+    migrate()
     new = not os.path.exists(LEDGER)
     os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
     with open(LEDGER, "a", newline="", encoding="utf-8") as f:
@@ -168,55 +185,9 @@ def address_checks(date):
 
 
 def plan(date):
-    global DATE
-    DATE = date
-    cl, clk = {}, {}
-    for r in rd(os.path.join(ROOT, "runs", date, "call-list.csv")):
-        cl[r["builder"]] = r
-        clk[key_of(r["builder"])] = r   # one identity: a pick under another name still finds its row
-    pk = picks(date)
-    ac = address_checks(date)
-    look = {}
-    for r in REG.load_lookup():
-        look.setdefault(r["builder"], []).append(r)
-    led, owners, reg = ledger(), TM.field("owner_id"), REG._registry()
-    out = []
-    for b, p in sorted(pk.items()):
-        if not b or p.get("pick") not in ("Ben", "Mike") or not p.get("released_at"):
-            continue
-        k = key_of(b)
-        row = cl.get(b) or clk.get(k)
-        in_hs = bool((row or {}).get("hubspot_company_id")) or any(x.get("verdict") in ("match", "chosen") for x in look.get(b, []))
-        st, why = gate(row, p, in_hs, ac.get(k) or ac.get(b), led.get(k))
-        if "already" in why and st == "blocked" and "not released" not in why:
-            continue   # in HubSpot or done: nothing to plan
-        rep = p["pick"].lower()
-        aliases = sorted({b, re.sub(r"\s*\(.*?\)", "", b).strip(), *[a for a in (reg.get(k).get("aliases") or "").split("|") if a]})
-        cons = contacts_for(b, (row or {}).get("site_code", ""))
-        name = company_name((row or {}).get("builder") or b, (row or {}).get("builder_entity", ""))
-        out.append({
-            "key": k, "builder": b, "rep": rep, "owner_id": owners.get(rep, ""), "status": st, "why": why,
-            "project": (row or {}).get("project", ""), "type": (row or {}).get("type", ""), "loan_screened": (row or {}).get("loan_screened", ""),
-            # 1) live duplicate check, read-only, just before the create: any hit -> link, no create
-            "search": {"company_description_contains": f"AO key: {k}", "company_names": aliases,
-                       "contact_emails": [c["properties"]["email"] for c in cons if c["properties"].get("email")],
-                       "contact_phones": [c["properties"]["phone"] for c in cons if c["properties"].get("phone")]},
-            # 2) one manage_crm_objects call: the company and its contacts, associated
-            "company": {**COMPANY_DEFAULTS, "name": name, "hubspot_owner_id": owners.get(rep, ""),
-                        "state": F.state_of((row or {}).get("market", ""), (row or {}).get("county", "")),
-                        "description": f"AO key: {k}. Released to {p['pick']} {p['released_at'][:10]}; project {(row or {}).get('project', '')} "
-                                       f"({(row or {}).get('type', '')}); source: Keenan's sheet and lead tabs, Avenue One sourcing."},
-            "contacts": [c for c in cons if not c["held"]],
-            "contacts_held": [{"name": f'{c["properties"]["firstname"]} {c["properties"]["lastname"]}'.strip(), "why": c["held"], "note": c["note"]}
-                              for c in cons if c["held"]],
-        })
-    p_ = os.path.join(ROOT, "runs", date, "hubspot-creates.json")
-    json.dump({"date": date, "rows": out}, open(p_, "w", encoding="utf-8"), indent=1)
-    for r in out:
-        print(f"{r['status']:8} {r['rep']:5} {r['builder']} · {r['project']} · {r['type']} · loan {r['loan_screened']} · "
-              f"{len(r['contacts'])} contact(s), {len(r['contacts_held'])} held" + (f" · {r['why']}" if r["why"] else ""))
-    print(f"{sum(r['status'] == 'ready' for r in out)} ready, {sum(r['status'] == 'blocked' for r in out)} blocked -> {os.path.relpath(p_, ROOT)}")
-    return 0
+    """The ops HubSpot needs (scripts/hubspot_sync.py: one reconcile; paid contacts, release creates, release owners)."""
+    import hubspot_sync as HS
+    return HS.plan(date)
 
 
 def intent(date, k):
@@ -229,8 +200,9 @@ def intent(date, k):
     if not r or r["status"] != "ready":
         print(f"REFUSED: {k} is not ready in today's plan ({(r or {}).get('why', 'not planned')})")
         return 1
-    append({"time_utc": now(), "key": k, "builder": r["builder"], "status": "intent", "owner_id": r["owner_id"],
-            "note": f"live duplicate search to run, then create; plan {date}"})
+    append({"time_utc": now(), "key": k, "builder": r["builder"], "status": "intent", "owner_id": r.get("owner_id", ""),
+            "company_id": r.get("company_id", ""), "op": r.get("op", ""), "person_id": r.get("person_id", ""),
+            "note": f"{r.get('op', 'create')}: live duplicate search to run, then write; plan {date}"})
     print(f"intent logged: {k} {r['builder']}")
     return 0
 
@@ -240,12 +212,25 @@ def record(date, k, status, cid="", contact_ids="", note=""):
     if not prev:
         print(f"REFUSED: no intent row for {k}")
         return 1
-    if status in ("created", "linked") and not cid:
+    op = prev.get("op", "")
+    if status in ("created", "linked") and not (cid or prev.get("company_id")):
         print("REFUSED: --company-id is required")
         return 1
+    if status == "created" and op == "create_contact" and not contact_ids:
+        print("REFUSED: --contact-ids is required for a contact")
+        return 1
     append({"time_utc": now(), "key": k, "builder": prev["builder"], "status": status, "company_id": cid or prev.get("company_id", ""),
-            "contact_ids": contact_ids or prev.get("contact_ids", ""), "owner_id": prev.get("owner_id", ""), "note": note})
-    if status in ("created", "linked"):
+            "contact_ids": contact_ids or prev.get("contact_ids", ""), "owner_id": prev.get("owner_id", ""), "note": note,
+            "op": op, "person_id": prev.get("person_id", "")})
+    if status == "created" and op == "create_company":   # its contacts went in the same call: each contact key is done too
+        pp = os.path.join(ROOT, "runs", date, "hubspot-creates.json")
+        pl = {r["key"]: r for r in (json.load(open(pp, encoding="utf-8"))["rows"] if os.path.exists(pp) else [])}
+        ids = [x for x in (contact_ids or "").split(",") if x]
+        for i, c in enumerate((pl.get(k) or {}).get("contacts") or []):
+            append({"time_utc": now(), "key": c["key"], "builder": prev["builder"], "status": "created", "company_id": cid,
+                    "contact_ids": ids[i] if i < len(ids) else "", "op": "create_contact", "person_id": c.get("person_id", ""),
+                    "note": f"created with company {cid}"})
+    if status in ("created", "linked") and op in ("", "create_company"):
         rows = [r for r in REG.load_lookup() if not (r["builder"] == prev["builder"] and r.get("verdict") == "none")]
         rows.append({"builder": prev["builder"], "company_id": cid, "company_name": prev["builder"], "domain": "",
                      "owner_id": prev.get("owner_id", ""), "created": date if status == "created" else "", "last_activity": "",

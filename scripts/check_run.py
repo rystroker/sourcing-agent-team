@@ -577,6 +577,27 @@ def check_rough_log_parity(run, root):
     return bad
 
 
+CONTACTS_CUTOVER = "2026-12-10"   # Ryan, 2026-12-10: paid contacts live in HubSpot; from this day no contact file is tracked
+
+
+def tracked(pattern):
+    """Paths git tracks under ROOT that match a glob (git ls-files)."""
+    import subprocess
+    r = subprocess.run(["git", "-C", ROOT, "ls-files", "--", pattern], capture_output=True, text=True)
+    return [x for x in r.stdout.split("\n") if x]
+
+
+def check_contacts_out_of_git(run, root):
+    """Ryan, 2026-12-10 ("c"; "we've already paid for that contact Info, then It should be stored In HubSpot"): the repo
+    holds keys only. A lead-contacts-elementix.csv dated on or after the cutover must never be tracked (.gitignore)."""
+    bad = []
+    for p in tracked("runs/*/lead-contacts-elementix.csv"):
+        d = p.split("/")[1]
+        if d >= CONTACTS_CUTOVER:
+            bad.append(f"{p}: tracked; paid contacts live in HubSpot (git rm --cached it; .gitignore covers it)")
+    return bad
+
+
 def check_leads(run, root):
     """Leads plan, chunk 2: runs/<d>/leads.json is the one file for every lead. The triage list and the unlock queue must
     agree with it, and no lead in the Pool (or Ready) may carry a failed gate (PLAN.md section 11, the 6 gates)."""
@@ -716,6 +737,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("pulls", "Pulls: every pulled file matches its schema", check_pulls),
           ("build", "One build: published apps match a fresh build", check_one_build),
           ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
+          ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
           ("loop", "The Loop: one definition, one function", check_loop_single_source)]
 
 
@@ -784,6 +806,9 @@ def self_test():
                           "gates": {"timely": {"result": "fail", "why": "already building"}}}]},                      # with a failed gate
               open(os.path.join(tmp, "leads.json"), "w"))
     json.dump({"rows": [{"id": "planted", "builder": "Planted Builder", "in_rough": "ben"}]}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # plant: a worked builder on triage
+    global tracked
+    _tr = tracked
+    tracked = lambda pattern: ["runs/2099-01-01/lead-contacts-elementix.csv"]   # plant: a contact file committed
     os.remove(os.path.join(tmp, "launch", "gtm-app.html"))   # plant: the shared app rebuilt without Ryan's copy
     with open(os.path.join(tmp, "launch", "app.html"), "a", encoding="utf-8") as _f:   # plant: the live app patched in place
         _f.write("<!-- patched -->")
@@ -833,6 +858,7 @@ def self_test():
     open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n")
     LOOP_HOME["scripts"] = _lp
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    tracked = _tr
     LOOP_HOME["scripts"] = None
     ok = True
     for key, label, _ in CHECKS:
