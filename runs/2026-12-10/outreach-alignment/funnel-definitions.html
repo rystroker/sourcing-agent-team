@@ -1,164 +1,118 @@
 <title>Funnel Definitions</title>
-<meta name="claude:search" content="A one-page funnel for a builder sourcing team that defines when a lead is qualified and when a project or deal may be created. One vertical spine runs from raw signal to project: each row shows what must be true, the source and script that checks it, today's counts, and the HubSpot record it writes. Two dark bands mark the two definitions; a short list of trade-offs to ratify sits at the top.">
+<meta name="claude:search" content="A simple one-glance funnel for a builder sourcing team: county signals narrow through free checks and data checks to qualified leads, then run through outreach to a confirmed project. Two numbered markers show the two definitions to ratify, with short checklists for each. Big blue funnel shape on a pale ground with large numbers.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a one-pager to ratify two definitions with Trevor and Ron
-   IDEA one funnel spine, read top to bottom; the definitions are the two lines a lead crosses
-   PICTURE the spine itself: rows = checks in the order the app runs them, with counts and the HubSpot record
-   COLOUR pale blue-grey ground, navy ink #0b2a4a, electric blue #1366e8, red = Not a fit, amber = waiting on a fact
-   TYPE Manrope 800 display + Manrope text
-   LAYOUT header with the ask at right; spine full width in 4 columns (step, rule, result, HubSpot); logic map at the end */
-:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#0a1626);--card:light-dark(#ffffff,#0f2036);--ink:light-dark(#0b2a4a,#e6eef9);--soft:light-dark(#4a5f78,#9fb3cc);--blue:light-dark(#1366e8,#5a9bff);--pale:light-dark(#e3eefe,#13305a);--navy:light-dark(#0b2a4a,#1d4e89);--rule:light-dark(#d6e1ef,#23395a);--amber:light-dark(#9a5b00,#ffb547);--amberbg:light-dark(#fff1d6,#3a2a10);--red:light-dark(#b8390b,#ff8a5c);--redbg:light-dark(#fde6dc,#3d1a10)}
+/* VOICE work, one-glance: a picture first, almost no words
+   IDEA the funnel itself: wide on the left, narrow on the right, two numbered lines a builder crosses
+   PICTURE one big funnel shape with the counts inside, then a thin pipe to the project
+   COLOUR pale ground, navy ink, one blue that deepens as the funnel narrows
+   TYPE Manrope 800 + Manrope
+   LAYOUT title, funnel full width, two definition cards under markers 1 and 2, one line to ratify */
+:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#0a1626);--card:light-dark(#fff,#0f2036);--ink:light-dark(#0b2a4a,#e6eef9);--soft:light-dark(#5a6f88,#9fb3cc);--blue:light-dark(#1366e8,#4d8fff);--b1:light-dark(#cfe0fb,#1a3a66);--b2:light-dark(#8db6f5,#285ba3);--navy:light-dark(#0b2a4a,#9cc3ff);--rule:light-dark(#d6e1ef,#23395a);--red:light-dark(#b8390b,#ff8a5c);--amber:light-dark(#9a5b00,#ffb547)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;margin:0;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding-block:28px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
-.bubble{background:var(--card);border:2.5px solid var(--navy);border-radius:28px;padding:22px 28px;position:relative}
-.say::after{content:"";position:absolute;left:60px;bottom:-22px;width:30px;height:22px;background:var(--card);border-left:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:skewX(-35deg)}
-.eye{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
-h1{font-size:clamp(28px,3.4vw,44px);line-height:1.06;letter-spacing:-.02em;font-weight:800;margin:0}
-h1 b{color:var(--blue)}
-.sub{margin:12px 0 0;font-size:15.5px;color:var(--soft);max-width:62ch}
-.ask ol{margin:0;padding:0;list-style:none;counter-reset:a}
-.ask li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px}
-.ask li:last-child{border:0}
-.ask li::before{counter-increment:a;content:counter(a,upper-alpha);width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--card);display:grid;place-items:center;font-weight:800;font-size:12px}
-.ask b{display:block;font-size:14.5px}
-.pick{color:var(--amber);font-weight:800}
-.spine{margin-top:34px;background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:8px 22px 18px}
-.hd,.row{display:grid;grid-template-columns:210px minmax(0,1.5fr) minmax(0,1.3fr) 170px;gap:16px;align-items:start}
-.hd{font-size:12.5px;font-weight:800;color:var(--soft);padding:12px 0 8px;border-bottom:2px solid var(--navy)}
-.row{padding:14px 0;border-bottom:1px solid var(--rule);position:relative}
-.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}
-.dot{width:30px;height:30px;border-radius:50%;border:3px solid var(--blue);background:var(--card);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--blue)}
-.ms .dot{background:var(--blue);color:#fff}
-.step h3{margin:3px 0 0;font-size:16px;line-height:1.2;font-weight:800}
-.step small{display:block;color:var(--soft);font-size:12.5px;font-weight:600;margin-top:2px}
-.rule p{margin:0;font-size:14px;line-height:1.45}
-.rule .src{margin-top:6px;font-size:12.5px;color:var(--soft)}
-.rule code{font:600 12.5px/1.3 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
-.res{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
-.res small{flex-basis:100%;color:var(--soft);font-size:12.5px}
-.c{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
-.c.k{background:var(--blue);color:#fff}.c.f{background:var(--redbg);color:var(--red)}.c.u{background:var(--amberbg);color:var(--amber)}.c.w{background:var(--rule);color:var(--ink)}.c.n{border:1.5px dashed var(--rule);color:var(--soft)}
-.bar{flex-basis:100%;display:flex;align-items:center;gap:10px}
-.bar .t{flex:1;height:14px;border-radius:7px;background:var(--rule);overflow:hidden}
-.bar .t i{display:block;height:100%;background:var(--blue);border-radius:7px}
-.bar b{font-size:22px;min-width:3ch;text-align:right}
-.hs{font-size:13px}
-.hs span{display:inline-block;border:2px solid var(--navy);border-radius:10px;padding:3px 9px;font-weight:800;margin:0 4px 4px 0}
-.hs span.l{border-color:var(--blue);color:var(--blue);background:var(--pale)}
-.hs em{display:block;font-style:normal;color:var(--soft);font-size:12.5px}
-.def{margin:14px -22px;background:var(--navy);color:#fff;padding:14px 22px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;align-items:center}
-.def .tag{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#9cc3ff,#9cc3ff)}
-.def h2{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.25;font-weight:800}
-.def p{margin:4px 0 0;font-size:14px;opacity:.85}
-.grp{font-size:12.5px;font-weight:800;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;padding:16px 0 0}
-.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:14px 0 0}
-.key span{display:inline-flex;gap:6px;align-items:center}
-.key i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.find{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.find div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;font-size:14px}
-.find b{display:block;font-size:26px;line-height:1.1;color:var(--blue)}
-.find div.a b{color:var(--amber)}.find div.r b{color:var(--red)}
-.foot{margin-top:22px;color:var(--soft);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:980px){.hd{display:none}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.step{grid-column:1/3}.rule{grid-column:1/3;padding-left:44px}.res{padding-left:44px}.def{grid-template-columns:minmax(0,1fr);gap:4px}.top{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){.row{grid-template-columns:minmax(0,1fr)}.step,.rule{grid-column:1}.hs{padding-left:44px}.find{grid-template-columns:minmax(0,1fr)}.spine{padding:6px 14px 14px}.def{margin:14px -14px;padding:14px}}
+.wrap{max-width:1200px;margin:0 auto;padding-block:32px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:clamp(30px,4vw,50px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
+.sub{margin:8px 0 0;color:var(--soft);font-size:16px}
+.fig{position:relative;height:400px;margin-top:20px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:Manrope,system-ui,sans-serif}
+.defs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:8px}
+.card{background:var(--card);border-radius:20px;padding:22px 24px;border:1px solid var(--rule)}
+.card h2{display:flex;gap:12px;align-items:center;margin:0 0 4px;font-size:22px;font-weight:800;line-height:1.2}
+.m{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+.card .when{margin:0 0 14px 50px;color:var(--soft);font-size:15px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
+.card.two ul{grid-template-columns:minmax(0,1fr)}
+.card li{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:700}
+.card li svg{flex:none}
+.note{margin:14px 0 0;font-size:14px;color:var(--soft)}
+.ratify{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;font-size:15px;background:var(--card);border-radius:16px;padding:14px 20px;border:2px dashed var(--amber)}
+.ratify b{color:var(--amber)}
+@media(max-width:700px){.defs{grid-template-columns:minmax(0,1fr)}.fig{height:640px}.card ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <div class="wrap">
-  <div class="top">
-    <div class="bubble say">
-      <p class="eye">Avenue One · Sourcing · draft to ratify · Dec 10, 2026</p>
-      <h1>Two lines a builder crosses: <b>qualified lead</b>, then <b>project</b>.</h1>
-      <p class="sub">One funnel, top to bottom, in the order the app checks. Each row says what must be true, which source proves it, today's count and the HubSpot record it writes. Unknown is a fail, never a pass.</p>
+  <h1>From county signal to project</h1>
+  <p class="sub">Dec 10: 419 signals in, 20 qualified leads out. Two definitions to ratify.</p>
+
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Funnel: 419 signals, 338 new to us, 180 pass free checks, 20 qualified leads, then sequence, engaged, rep confirms, project"></svg></div>
+
+  <div class="defs">
+    <div class="card">
+      <h2><span class="m">1</span>Qualified lead</h2>
+      <p class="when">All six are true, each proven by a source.</p>
+      <ul id="d1"></ul>
+      <p class="note">Unknown counts as no. Then the app creates the HubSpot company + Lead.</p>
     </div>
-    <div class="bubble ask">
-      <p class="eye">For Trevor and Ron to ratify</p>
-      <ol>
-        <li><span><b>Unknown owner (no site address)</b>A wait for the fact: 1 qualifies today · B let it through, flagged: 20 · <span class="pick">Pick A</span></span></li>
-        <li><span><b>Unclear loan</b>A qualify, rep asks on the call · B hold · <span class="pick">Pick A</span></span></li>
-        <li><span><b>Project trigger</b>A Quick check confirms the need · B any engaged builder with a named project · <span class="pick">Pick A</span></span></li>
-      </ol>
+    <div class="card two">
+      <h2><span class="m">2</span>Project</h2>
+      <p class="when">The rep confirms all three on a real call.</p>
+      <ul id="d2"></ul>
+      <p class="note">Then the HubSpot deal is created. If not, the Lead closes with a reason.</p>
     </div>
   </div>
 
-  <div class="spine">
-    <div class="hd"><span>Step</span><span>What must be true · source · where the logic lives</span><span>Dec 10 result</span><span>HubSpot</span></div>
-
-    <div class="row ms"><div class="step"><span class="dot">S</span><div><h3>Raw signal</h3><small>Keenan supplies data only</small></div></div>
-      <div class="rule"><p>A plan filed or a plat recorded for a builder, dated.</p><div class="src">Keenan's sheet (county records) · <code>leads.py</code></div></div>
-      <div class="res"><div class="bar"><span class="t"><i style="width:100%"></i></span><b>419</b></div></div>
-      <div class="hs"><em>nothing yet</em></div></div>
-
-    <div class="row"><div class="step"><span class="dot">0</span><div><h3>Not already worked</h3><small>first, free</small></div></div>
-      <div class="rule"><p>The builder isn't engaged or owned by a rep in HubSpot.</p><div class="src">HubSpot activity · <code>leads.py</code></div></div>
-      <div class="res"><span class="c k">338 to check</span><span class="c w">81 stay with their rep</span></div>
-      <div class="hs"><em>existing company</em></div></div>
-
-    <p class="grp">Free checks on the filing</p>
-    <div class="row"><div class="step"><span class="dot">1</span><div><h3>Real homebuilder</h3><small>triage, then Verify</small></div></div>
-      <div class="rule"><p>Builds homes for sale. Not a land developer, vendor, nonprofit or held name.</p><div class="src">Builders tab + Verify facts · <code>lead_triage.py</code> → <code>verify_rule.py</code></div></div>
-      <div class="res" style="grid-row:span 3"><span class="c k">180 continue</span><span class="c f">158 Not a fit</span><small>builder not on record 61 · past the window 21 · not home-building 18 · already building · under 5 lots</small><span class="c u">46 no facts yet</span><span class="c f">15 reconsider</span><small>the Verify rule gathers the missing facts each morning; Keenan's gaps go to Keenan</small></div>
-      <div class="hs" style="grid-row:span 3"></div></div>
-    <div class="row"><div class="step"><span class="dot">2</span><div><h3>Real project</h3><small>triage, then Verify</small></div></div>
-      <div class="rule"><p>5+ single-family lots, named, on a filed plan or recorded plat.</p><div class="src">Keenan's filing · same scripts</div></div></div>
-    <div class="row"><div class="step"><span class="dot">3</span><div><h3>Timely</h3><small>triage, then Verify</small></div></div>
-      <div class="rule"><p>In or near its call window. Not already building (permits under half the lots).</p><div class="src">Filing date + permit count · same scripts</div></div></div>
-
-    <p class="grp">Elementix checks, cheapest first</p>
-    <div class="row"><div class="step"><span class="dot">4</span><div><h3>Not financed</h3><small>loan check</small></div></div>
-      <div class="rule"><p>Open construction loans cover under 75% of the lots. Lot, land and A&amp;D loans stay as intel. Runs only in the call window.</p><div class="src">Elementix mortgages · <code>loan_screen_input.py</code>, <code>board_loan_queue.py</code></div></div>
-      <div class="res"><span class="c k">90 CLEAR</span><span class="c u">43 no address</span><span class="c u">14 unclear</span><span class="c u">10 no data (Wake)</span><span class="c n">20 not run</span><small>0 loan in place today · 3 other</small></div>
-      <div class="hs"></div></div>
-    <div class="row"><div class="step"><span class="dot">5</span><div><h3>Truly theirs</h3><small>address check</small></div></div>
-      <div class="rule"><p>The parcel owner at the site matches the builder or one of its LLCs. A fail holds the lead.</p><div class="src">Keenan + Elementix parcel owner · <code>verify_rule.theirs()</code></div></div>
-      <div class="res"><span class="c k">5 pass</span><span class="c f">1 fail</span><span class="c u">174 unknown</span><small>pilot on 25 leads; NC sites need a city or APN from Keenan</small></div>
-      <div class="hs"></div></div>
-    <div class="row"><div class="step"><span class="dot">6</span><div><h3>Reachable</h3><small>contact check · paid last</small></div></div>
-      <div class="rule"><p>A deliverable email or working phone for a decision maker. Free first: HubSpot → Keenan → Elementix re-read. Paid unlock only after the loan check clears, 25 a day.</p><div class="src"><code>unlock_queue.py</code>, <code>contacts_input.py</code></div></div>
-      <div class="res"><span class="c k">59 reachable</span><span class="c u">104 in the unlock queue</span><small>about 4 days of unlocks</small></div>
-      <div class="hs"><span>Contact</span><em>needs an owner today (Ron item 17)</em></div></div>
-
-    <div class="def"><span class="tag">Definition 1</span><div><h2>A lead is qualified when all six checks above pass, each proven by its source.</h2><p>One lead = one project of one builder. The app then creates the company (reused after the duplicate check) and the Lead, before allocation.</p></div></div>
-
-    <div class="row ms"><div class="step"><span class="dot">Q</span><div><h3>Qualified → Pool</h3><small><code>load_approved.py</code></small></div></div>
-      <div class="rule"><p>Allocated to a rep's Rough (15 slots, refilled each morning).</p><div class="src">Strict "unknown is a fail": 1 lead today. Pool today: 20 (address check still a pilot). Decision A above.</div></div>
-      <div class="res"><div class="bar"><span class="t"><i style="width:4.8%"></i></span><b>20</b></div><span class="c u">8 needs contact</span><span class="c u">152 waiting on a fact</span></div>
-      <div class="hs"><span>Company</span><span class="l">Lead</span><em>Lead stage: New · project fields</em></div></div>
-
-    <p class="grp">Starts with tomorrow's test lead</p>
-    <div class="row"><div class="step"><span class="dot">7</span><div><h3>Sequence</h3><small>the Loop</small></div></div>
-      <div class="rule"><p>Ron's 2-email sequence runs on the Lead's primary contact. The app shows "day N".</p><div class="src">HubSpot sequence · app reads the step</div></div>
-      <div class="res"><span class="c n">not live yet</span></div>
-      <div class="hs"><span class="l">Lead</span><em>Attempting</em></div></div>
-    <div class="row"><div class="step"><span class="dot">8</span><div><h3>Engaged</h3><small>a real conversation</small></div></div>
-      <div class="rule"><p>A reply, a connected call or a meeting. A voicemail never counts.</p><div class="src">HubSpot activity (calls via Granola)</div></div>
-      <div class="res"><span class="c n">from HubSpot</span></div>
-      <div class="hs"><span class="l">Lead</span><em>Connected</em></div></div>
-    <div class="row"><div class="step"><span class="dot">9</span><div><h3>Quick check</h3><small>rep, after the call</small></div></div>
-      <div class="rule"><p>The project is theirs, lots and stage are right (or fixed), and they need capital for it.</p><div class="src">Quick check on the call sheet</div></div>
-      <div class="res"><span class="c n">rep saves</span></div>
-      <div class="hs"></div></div>
-
-    <div class="def"><span class="tag">Definition 2</span><div><h2>A project may be created only when the rep confirms all three on a real conversation.</h2><p>Otherwise the Lead is Disqualified with a required reason, and no deal is made.</p></div></div>
-
-    <div class="row ms"><div class="step"><span class="dot">P</span><div><h3>Project created</h3><small>deal owner = company owner</small></div></div>
-      <div class="rule"><p>Builder Deal Pipeline: New Submission → Capital Review. Parcel and filing fields carry from the Lead.</p><div class="src">Target: 10 a month per rep · 80%+ reach Capital Review</div></div>
-      <div class="res"><span class="c n">counted on the Scoreboard</span></div>
-      <div class="hs"><span class="l">Lead</span><span>Deal</span><em>Lead: Qualified · Deal: New Submission</em></div></div>
-
-    <div class="key"><span><i style="background:var(--blue)"></i>moves on</span><span><i style="background:var(--redbg);border:1px solid var(--red)"></i>Not a fit: proven wrong, leaves until a new filing</span><span><i style="background:var(--amberbg);border:1px solid var(--amber)"></i>waiting on a fact: an exception, comes back</span></div>
-  </div>
-
-  <div class="find">
-    <div class="r"><b>158</b>of 338 are proven not a fit at the free filing checks.</div>
-    <div class="a"><b>152</b>wait on one missing fact, mostly the site owner (174 unknown) or a contact.</div>
-    <div><b>1 → 20</b>leads qualify today: strict rule vs today's Pool. Decision A sets which.</div>
-  </div>
-
-  <div class="foot"><span>Avenue One · Sourcing Agent Team · confidential and proprietary</span><span>Rules: rules/prioritization.json · counts: leads.json, Dec 10 run · HubSpot Lead schema checked Dec 10</span></div>
+  <div class="ratify"><b>To ratify</b><span>Owner unknown: wait (1 today) or let through flagged (20)?</span><span>Unclear loan: rep asks on the call?</span><span>Project only after the rep confirms?</span></div>
 </div>
+
+<script>
+{
+  const tick='<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="var(--blue)"/><path d="M6 11.5l3.2 3.2L16 8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const d1=["Real homebuilder","Real project, 5+ lots","On time","Truly theirs","Not financed","Reachable"];
+  const d2=["They engaged","The project is right","They need capital"];
+  document.getElementById("d1").innerHTML=d1.map(t=>`<li>${tick}${t}</li>`).join("");
+  document.getElementById("d2").innerHTML=d2.map(t=>`<li>${tick}${t}</li>`).join("");
+
+  const S=[
+    {n:419,name:"Signals",sub:"plans and plats filed"},
+    {n:338,name:"New to us",sub:"not already a rep's",out:"81 already a rep's"},
+    {n:180,name:"Pass free checks",sub:"builder, project, timing",out:"158 not a fit"},
+    {n:20,name:"Qualified",sub:"",out:"160 waiting on a fact"}
+  ];
+  const P=["Sequence","Engaged","Rep confirms"];
+  const svg=document.getElementById("svg"),fig=document.getElementById("fig");
+  const draw=()=>{
+    const W=fig.clientWidth,H=fig.clientHeight,v=W<700;
+    const L=v?H:W, X=v?W:H;              // along, across
+    const fEnd=L*(v?0.66:0.64), maxH=X*(v?0.5:0.62), mid=v?maxH/2+4:X*0.5;
+    const hh=n=>Math.max(maxH*n/419,34);
+    const xs=[0,fEnd*0.3,fEnd*0.62,fEnd];
+    const pt=(a,c)=>v?`${c},${a}`:`${a},${c}`;
+    let o=`<defs><linearGradient id="g" x1="0" y1="0" ${v?'x2="0" y2="1"':'x2="1" y2="0"'}><stop offset="0" stop-color="var(--b1)"/><stop offset=".55" stop-color="var(--b2)"/><stop offset="1" stop-color="var(--blue)"/></linearGradient></defs>`;
+    // funnel body
+    const top=xs.map((a,i)=>pt(a,mid-hh(S[i].n)/2)).join(" "),bot=xs.slice().reverse().map((a,i)=>pt(a,mid+hh(S[3-i].n)/2)).join(" ");
+    o+=`<polygon points="${top} ${bot}" fill="url(#g)"/>`;
+    // dividers
+    xs.slice(1,3).forEach((a,i)=>{const h=hh(S[i+1].n);o+=`<line x1="${v?mid-h/2:a}" y1="${v?a:mid-h/2}" x2="${v?mid+h/2:a}" y2="${v?a:mid+h/2}" stroke="var(--bg)" stroke-width="3"/>`});
+    // counts and names
+    const T=(a,c,s,w,fill,t,anchor="middle")=>`<text x="${v?c:a}" y="${v?a:c}" font-size="${s}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}" dominant-baseline="middle">${t}</text>`;
+    for(let i=0;i<3;i++){
+      const a=xs[i]+(xs[i+1]-xs[i])*(i==2&&!v?0.36:0.5),big=Math.min(v?44:56,(xs[i+1]-xs[i])*(v?0.5:0.42));
+      const col=i==2&&!v?"#fff":"var(--navy)";
+      o+= v?T(a-10,mid,big,800,col,S[i].n):T(a,mid-10,big,800,col,S[i].n);
+      o+= v?T(a+big*0.55,mid,15,800,col,S[i].name):T(a,mid+big*0.5+6,15,800,col,S[i].name);
+      if(S[i+1].out){const off=hh(S[i+1].n)/2+ (v?0:22);o+= v?T(a,mid+maxH/2+14,13,700,"var(--soft)","− "+S[i+1].out,"start"):T(a,mid-hh(S[i].n)/2-14,14,700,"var(--soft)","− "+S[i+1].out);}
+    }
+    // pipe
+    const pH=20,pEnd=L-(v?30:24);
+    o+= v?`<rect x="${mid-pH/2}" y="${fEnd}" width="${pH}" height="${pEnd-fEnd}" fill="var(--b1)"/>`:`<rect x="${fEnd}" y="${mid-pH/2}" width="${pEnd-fEnd}" height="${pH}" fill="var(--b1)"/>`;
+    const st=P.map((p,i)=>fEnd+(pEnd-fEnd)*(i+1)/(P.length+1));
+    st.forEach((a,i)=>{o+=`<circle cx="${v?mid:a}" cy="${v?a:mid}" r="9" fill="var(--card)" stroke="var(--blue)" stroke-width="3"/>`;o+= v?T(a,mid+24,15,700,"var(--ink)",P[i],"start"):T(a,mid+(i%2?-34:34),15,700,"var(--ink)",P[i]);});
+    // markers 1 and 2
+    const mk=(a,num,lab,n)=>{let s=`<line x1="${v?mid-maxH/2:a}" y1="${v?a:mid-maxH/2-6}" x2="${v?mid+maxH/2:a}" y2="${v?a:mid+maxH/2+6}" stroke="var(--navy)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+      const ca=v?a:a, cc=v?mid+maxH/2+20:mid+maxH/2+34;
+      s+=`<circle cx="${v?mid-maxH/2-2:a}" cy="${v?a:mid+maxH/2+34}" r="18" fill="var(--blue)"/>`+T(v?a+1:a,(v?mid-maxH/2-2:mid+maxH/2+35),17,800,"#fff",num);
+      s+= v?T(a,mid+maxH/2+12,15,800,"var(--navy)",lab+(n?" · "+n:""),"start"):T(a,mid+maxH/2+68,18,800,"var(--navy)",lab+(n?" · "+n:""));
+      return s;};
+    o+=mk(fEnd,1,"Qualified lead",20);
+    o+=`<circle cx="${v?mid:pEnd}" cy="${v?pEnd:mid}" r="16" fill="var(--navy)"/>`;
+    o+=mk(pEnd,2,"Project","");
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=o;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(fig);
+}
+</script>
