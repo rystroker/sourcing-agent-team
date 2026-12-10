@@ -1,0 +1,188 @@
+<title>Funnel Definitions</title>
+<meta name="claude:search" content="A one-page visual of two funnel definitions for a builder sourcing team: when a lead is qualified (six gates, each with its proof) and the moment a project or deal may be created. A left-to-right flow from raw signal to project, gate cards, a HubSpot object map and a table of trade-offs to ratify. Rounded white panels with numbered navy circles on a pale blue ground, like a process infographic or one-pager.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a one-pager a sales manager sends to two colleagues to ratify
+   IDEA the team's own process infographic: speech-bubble header, numbered panels, one blue route
+   PICTURE the funnel route, raw signal to project, with the two definitions as the two gates on it
+   COLOUR pale blue-grey ground, navy ink #0b2a4a, electric blue #1366e8, amber for "ratify"
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT header bubble + promise bubble across; route full width; two definition panels side by side; HubSpot map and trade-offs below */
+:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#0a1626);--card:light-dark(#ffffff,#0f2036);--ink:light-dark(#0b2a4a,#e6eef9);--soft:light-dark(#4a5f78,#9fb3cc);--blue:light-dark(#1366e8,#5a9bff);--pale:light-dark(#e3eefe,#13305a);--line:light-dark(#0b2a4a,#3d5a80);--rule:light-dark(#d6e1ef,#23395a);--amber:light-dark(#b86e00,#ffb547);--amberbg:light-dark(#fff4e0,#3a2a10);--red:light-dark(#c2410c,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-block:28px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.bubble{background:var(--card);border:2.5px solid var(--line);border-radius:28px;padding:22px 30px;position:relative}
+.bubble.say::after{content:"";position:absolute;left:60px;bottom:-22px;width:30px;height:22px;background:var(--card);border-left:2.5px solid var(--line);border-bottom:2.5px solid var(--line);transform:skewX(-35deg)}
+.eye{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(28px,3.6vw,46px);line-height:1.06;letter-spacing:-.02em;font-weight:800;margin:0}
+h1 b{color:var(--blue)}
+.promise{border-radius:999px 999px 999px 999px/60% 60% 60% 60%;display:flex;flex-direction:column;justify-content:center;padding:18px 34px}
+.promise ul{list-style:none;margin:0;padding:0;font-weight:700;font-size:14.5px}
+.promise li{display:flex;gap:10px;align-items:center;padding:3px 0}
+.ic{width:14px;height:14px;flex:none;color:var(--blue)}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:22px 24px;margin-top:26px}
+.ph{display:flex;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.num{width:36px;height:36px;border-radius:50%;background:var(--line);color:var(--card);display:grid;place-items:center;font-weight:800;flex:none}
+.ph h2{font-size:17px;letter-spacing:.06em;text-transform:uppercase;margin:0;font-weight:800}
+.ph .note{margin-left:auto;color:var(--soft);font-size:14px}
+.route{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;align-items:stretch;position:relative;padding-top:30px}
+.st{position:relative;padding:0 6px;text-align:center}
+.st .dot{width:22px;height:22px;border-radius:50%;border:3px solid var(--blue);background:var(--card);margin:0 auto 10px;position:relative;z-index:1}
+.st.key .dot{background:var(--blue);width:30px;height:30px;margin-top:-4px}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:41px;height:4px;background:var(--blue);border-radius:2px}
+.st h3{margin:0;font-size:15px;line-height:1.2;font-weight:800}
+.st p{margin:4px 0 0;font-size:13px;color:var(--soft);line-height:1.35}
+.tag{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--pale);color:var(--blue);white-space:nowrap}
+.flag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:800;color:var(--card);background:var(--line);padding:3px 10px;border-radius:999px}
+.drop{margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:flex-end;font-size:13.5px;color:var(--soft);flex-wrap:wrap}
+.drop b{color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
+.two .panel{margin-top:22px}
+.lead{font-size:15.5px;margin:0 0 14px}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gate{border:1.5px solid var(--rule);border-radius:14px;padding:12px 14px;background:var(--card)}
+.gate .gn{font-size:12.5px;font-weight:800;color:var(--blue)}
+.gate h4{margin:2px 0 4px;font-size:15.5px;font-weight:800}
+.gate p{margin:0;font-size:13.5px;line-height:1.4}
+.gate .src{margin-top:8px;font-size:12.5px;color:var(--soft);border-top:1px dashed var(--rule);padding-top:6px}
+.gate .src b{color:var(--ink)}
+.rule{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chip{background:var(--pale);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4}
+.chip b{display:block;font-size:14px}
+.checks{list-style:none;margin:0;padding:0;counter-reset:c}
+.checks li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.checks li::before{counter-increment:c;content:counter(c);width:26px;height:26px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:13px}
+.checks small{display:block;color:var(--soft);font-size:13px}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.ok{background:var(--blue);color:#fff;border-radius:14px;padding:12px 14px;font-size:13.5px}
+.ok b{display:block;font-size:15px}
+.no{border:2px dashed var(--red);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.no b{display:block;font-size:15px;color:var(--red)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+.obj{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
+.box{border:2.5px solid var(--line);border-radius:14px;padding:10px 14px;text-align:center;font-weight:800;background:var(--card)}
+.box.leadbox{border-color:var(--blue);background:var(--pale);color:var(--blue);padding:14px 18px}
+.box small{display:block;font-weight:500;font-size:12.5px;color:var(--soft)}
+.link{width:34px;height:3px;background:var(--line)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sg{text-align:center;font-size:13px}
+.sg .bar{height:10px;border-radius:5px;background:var(--blue);margin-bottom:6px}
+.sg.end .bar{background:var(--line)}.sg.bad .bar{background:var(--red)}
+.sg b{display:block;font-size:14px}
+.sg span{color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.pick{background:var(--amberbg);color:var(--amber);font-weight:800;border-radius:8px}
+.foot{margin-top:22px;color:var(--soft);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.top,.two,.map{grid-template-columns:minmax(0,1fr)}.gates,.rule{grid-template-columns:repeat(2,minmax(0,1fr))}.promise{border-radius:28px}}
+@media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);padding-top:0}.route::before{left:17px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.st{display:grid;grid-template-columns:36px minmax(0,1fr);text-align:left;gap:0 10px;padding:0 0 16px}.st .dot{margin:0 auto;grid-row:span 4}.st.key .dot{margin-top:-4px}.flag{position:static;transform:none;justify-self:start;margin-bottom:4px;grid-column:2}.st h3,.st p,.st .tag{grid-column:2}.st .tag{justify-self:start}.drop{justify-content:flex-start}}
+@media(max-width:600px){.gates,.rule,.out,.stages{grid-template-columns:minmax(0,1fr)}.sg{display:grid;grid-template-columns:80px minmax(0,1fr);text-align:left;gap:10px;align-items:center}.sg .bar{margin:0}.ph .note{margin-left:0}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:700;text-align:left}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="bubble say">
+      <p class="eye">Avenue One · Sourcing · draft to ratify · Dec 10, 2026</p>
+      <h1>A <b>qualified</b> lead. A <b>real</b> project. One moment to create the deal.</h1>
+    </div>
+    <div class="bubble promise">
+      <p class="eye" style="text-align:center">For Trevor and Ron</p>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Unknown is a fail</li>
+        <li><svg class="ic" viewBox="0 0 16 16"><path d="M8 1l7 7-7 7-7-7z" fill="currentColor"/></svg>Every gate names its source</li>
+        <li><svg class="ic" viewBox="0 0 16 16"><path d="M2 8.5l4 4L14 3.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>One lead per project</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="panel" style="margin-top:34px">
+    <div class="ph"><span class="num">→</span><h2>The route: signal to project</h2><span class="note">HubSpot Lead stage under each step</span></div>
+    <div class="route">
+      <div class="st"><span class="dot"></span><h3>Raw signal</h3><p>Plan filed or plat recorded, from Keenan's sheet</p><span class="tag">data only</span></div>
+      <div class="st key"><span class="flag">Definition 1</span><span class="dot"></span><h3>Qualified lead</h3><p>All 6 gates pass, each proven</p><span class="tag">Lead: New</span></div>
+      <div class="st"><span class="dot"></span><h3>In HubSpot</h3><p>Company (reused or created) + Lead + contact</p><span class="tag">before allocation</span></div>
+      <div class="st"><span class="dot"></span><h3>Sequence</h3><p>Rep's Loop runs on the Lead</p><span class="tag">Lead: Attempting</span></div>
+      <div class="st"><span class="dot"></span><h3>Engaged</h3><p>Reply, connected call or meeting</p><span class="tag">Lead: Connected</span></div>
+      <div class="st"><span class="dot"></span><h3>Quick check</h3><p>Rep confirms project and need</p><span class="tag">on the call sheet</span></div>
+      <div class="st key"><span class="flag">Definition 2</span><span class="dot"></span><h3>Project created</h3><p>Deal enters New Submission</p><span class="tag">Lead: Qualified</span></div>
+    </div>
+    <div class="drop">Not a fit on the call → <b>Lead: Disqualified</b> with a required reason. No deal.</div>
+  </section>
+
+  <div class="two">
+    <section class="panel">
+      <div class="ph"><span class="num">1</span><h2>A lead is qualified when</h2></div>
+      <p class="lead">All six gates pass. Each one is proven by a named source. One lead = one project (parcel) of one builder.</p>
+      <div class="gates">
+        <div class="gate"><span class="gn">Gate 1</span><h4>Real homebuilder</h4><p>Builds homes for sale. Not a land developer, vendor or nonprofit.</p><div class="src"><b>Proof:</b> Keenan's Builders tab + role check</div></div>
+        <div class="gate"><span class="gn">Gate 2</span><h4>Real project</h4><p>5+ single-family lots, named, on a filed plan or recorded plat.</p><div class="src"><b>Proof:</b> Keenan's filing</div></div>
+        <div class="gate"><span class="gn">Gate 3</span><h4>Truly theirs</h4><p>The parcel owner matches the builder.</p><div class="src"><b>Proof:</b> Keenan + Elementix parcel owner (two sources)</div></div>
+        <div class="gate"><span class="gn">Gate 4</span><h4>Timely</h4><p>In or near its call window. Not already building.</p><div class="src"><b>Proof:</b> filing date + permit count</div></div>
+        <div class="gate"><span class="gn">Gate 5</span><h4>Not financed</h4><p>Open construction loans cover under 75% of its lots.</p><div class="src"><b>Proof:</b> Elementix loan check</div></div>
+        <div class="gate"><span class="gn">Gate 6</span><h4>Reachable</h4><p>A deliverable email or working phone for a decision maker.</p><div class="src"><b>Proof:</b> HubSpot → Keenan → Elementix</div></div>
+      </div>
+      <div class="rule">
+        <div class="chip"><b>Auto-qualify</b>All 6 at "verified". Anything less is an exception, worked by pattern.</div>
+        <div class="chip"><b>Accuracy</b>Quick check on every first call + 10 leads sampled weekly. Target 90%+.</div>
+        <div class="chip"><b>Brake</b>Auto-qualify pauses after 2 weeks under 80%.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><span class="num">2</span><h2>A project may be created when</h2></div>
+      <p class="lead">The rep confirms it on a real conversation. All three must be true.</p>
+      <ol class="checks">
+        <li><span>The builder engaged<small>Reply, connected call or meeting. A voicemail never counts. Proof: HubSpot activity</small></span></li>
+        <li><span>The project is right<small>Theirs, lots and stage right or fixed. Proof: the rep's Quick check save</small></span></li>
+        <li><span>They need capital for it<small>No loan lined up, or open to terms. Proof: Quick check "financing lined up?"</small></span></li>
+      </ol>
+      <div class="out">
+        <div class="ok"><b>Yes → project</b>Lead → Qualified. Deal → New Submission, tied to Lead, company and contact. Parcel and filing carry over. Deal owner = company owner.</div>
+        <div class="no"><b>No → stop</b>Lead → Disqualified with a required reason. No deal is created.</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="ph"><span class="num">3</span><h2>What the app writes to HubSpot</h2><span class="note">checked Dec 10: Ryan's user can't create Leads yet; Ron grants it</span></div>
+    <div class="map">
+      <div class="obj">
+        <div class="box">Company<small>reuse after duplicate check</small></div>
+        <span class="link"></span>
+        <div class="box leadbox">Lead<small>1 per project · parcel, address, filing</small></div>
+        <span class="link"></span>
+        <div class="box">Contact<small>primary · verified</small></div>
+      </div>
+      <div class="stages">
+        <div class="sg"><div class="bar"></div><b>New</b><span>qualified</span></div>
+        <div class="sg"><div class="bar"></div><b>Attempting</b><span>sequence started</span></div>
+        <div class="sg"><div class="bar"></div><b>Connected</b><span>engaged</span></div>
+        <div class="sg end"><div class="bar"></div><b>Qualified</b><span>project created</span></div>
+        <div class="sg bad"><div class="bar"></div><b>Disqualified</b><span>with reason</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="ph"><span class="num">4</span><h2>Trade-offs to ratify</h2><span class="note">Trevor: "those two things have to be defined in order for us to build a system around it"</span></div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Choice</th><th>A · tight (today's rule)</th><th>B · looser</th><th>Pick and why</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Choice"><b>Gate 3 unknown</b> (no site address)</td><td data-l="A">Wait for Keenan's APN</td><td data-l="B">Qualify on Keenan alone, flagged</td><td data-l="Pick" class="pick">A · one wrong builder costs a Rough slot</td></tr>
+          <tr><td data-l="Choice"><b>Gate 5 unclear loan</b></td><td data-l="A">Rep asks on the call; lead still qualifies</td><td data-l="B">Hold the lead</td><td data-l="Pick" class="pick">A · the call answers it cheaper</td></tr>
+          <tr><td data-l="Choice"><b>Deal trigger</b></td><td data-l="A">Quick check confirms the need</td><td data-l="B">Any engaged builder with a named project</td><td data-l="Pick" class="pick">A · keeps Capital Review above 80%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="foot"><span>Avenue One · Sourcing Agent Team · confidential and proprietary</span><span>Source: PLAN.md §11 · rules/prioritization.json intake.gates · HubSpot Lead schema (Dec 10)</span></div>
+</div>
