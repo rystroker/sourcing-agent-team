@@ -88,58 +88,58 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
 
 <div class="wrap">
   <h1>How a county filing becomes a HubSpot Lead</h1>
-  <p class="sub">For Ron, before Friday's 9–11. Three lanes: what our app does, what it writes to HubSpot, and who owns the record at each step. Outlined tags mark where the builder is matched to an existing HubSpot company; orange tags mark where a new prospect enters HubSpot; the navy tag marks where the owner is set.</p>
+  <p class="sub">For Ron. Three lanes: app, HubSpot, owner.</p>
 
   <div class="swim">
     <div class="grid" id="grid"></div>
-    <div class="def"><span></span><span><b>One Lead = one project</b> (a builder's site). A builder with three projects has one company and three Leads.</span></div>
+    <div class="def"><span></span><span><b>One Lead per project.</b> One company per builder.</span></div>
   </div>
 
-  <h2>Step 2 in detail: the five gates</h2>
-  <p class="h2s">Run in this order, cheapest first. A lead stops at the first filter it misses.</p>
+  <h2>The five gates</h2>
+  <p class="h2s">In order. First miss stops the lead.</p>
   <div class="gates" id="gates"></div>
   <div class="rule3">
-    <div><b>Pass every filter → qualified</b>The app moves to step 3 and writes to HubSpot.</div>
-    <div><b>Proven wrong → out</b>Not a fit. It comes back only with a new filing.</div>
-    <div><b>A fact is missing → waiting</b>Never a pass. It moves on when the fact arrives.</div>
+    <div><b>All pass → qualified</b></div>
+    <div><b>Proven wrong → out</b></div>
+    <div><b>Fact missing → waiting</b></div>
   </div>
 
   <h2>For Friday</h2>
   <div class="two">
     <div class="box">
-      <h3>Ron sets up in HubSpot</h3>
+      <h3>Ron sets up</h3>
       <ul>
-        <li><span>Lead edit permission for Ryan's user<small>the app writes through his access; today it is blocked</small></span></li>
-        <li><span>14 Lead properties (project, site, lots, signal, loan check)<small>list: lead-fields-for-ron.csv</small></span></li>
-        <li><span>A 2-email sequence, builder name in Email 2</span></li>
-        <li><span>Disqualification reasons that fit us<small>already financed · not their project · not a builder · too late · no capital need · wrong contact</small></span></li>
-        <li><span>Owner optional on create, companies and contacts<small>item 17</small></span></li>
-        <li><span>Copy Lead project fields to the deal at New Submission</span></li>
+        <li><span>Lead edit access for Ryan</span></li>
+        <li><span>14 Lead properties<small>lead-fields-for-ron.csv</small></span></li>
+        <li><span>2-email sequence</span></li>
+        <li><span>Our disqualification reasons</span></li>
+        <li><span>Owner optional on create</span></li>
+        <li><span>Lead fields copy to deal</span></li>
       </ul>
     </div>
     <div class="box q">
       <h3>Decide together</h3>
       <ul>
         <li><span>Lead name<small>pick: Builder – Project (County ST)</small></span></li>
-        <li><span>The sequence runs on the Lead's primary contact, started from the Lead?</span></li>
-        <li><span>Lead created at qualify (owner blank) or at allocation (owner = rep)?<small>pick: at qualify; the release sets the owner</small></span></li>
-        <li><span>How the app reads the sequence step to show "day N"</span></li>
+        <li><span>Sequence runs on the Lead?</span></li>
+        <li><span>Lead created at qualify or allocation?<small>pick: qualify</small></span></li>
+        <li><span>How the app reads "day N"</span></li>
       </ul>
     </div>
   </div>
-  <p class="note">Sources of every fact: Keenan's sheet (filings, builders, sites), Elementix (loans, parcel owners, contacts), HubSpot (owners, activity). Counts for each gate are in the prep notes; this page is the process.</p>
+  <p class="note">Sources: Keenan, Elementix, HubSpot.</p>
 </div>
 
 <script>
 {
   const S=[
-    {h:"Signal",app:["<b>A filing lands</b>Plan submitted or approved, plat submitted or approved, other permits. From Keenan's sheet."],hs:'<span class="mt">Match 1: name</span>The builder name is matched to HubSpot companies (Keenan\'s HubSpot link, earlier matches). Found: we read its owner, stage and deals.',own:'<b>Found:</b> its current owner<br><b>Not found:</b> none yet'},
-    {h:"Five gates",app:["<b>Checked automatically</b>Timing → Fit → Financing → Address → Contact. Details below."],hs:'<span class="mt">Match 2: exact key</span>Contact email, phone or web domain already on a HubSpot company: linked. Name only: held for Ryan, never auto-linked.<span class="mk" style="margin-top:8px">New prospect</span>At gate 5, a contact we pay Elementix for is written right away: <span class="rec">Company</span><span class="rec">Contact</span><br><span class="none">even if the lead never qualifies</span>',own:'Unchanged; a new company is <b>blank</b>'},
-    {h:"Qualified",app:["<b>Duplicate check, then write</b>Is the builder already in HubSpot?"],hs:'<span class="mt">Match 3: live search</span>A last duplicate search right before writing; a pair held for Ryan blocks the create.<span class="mk" style="margin-top:8px">New prospect</span><b>Not in HubSpot:</b> create <span class="rec">Company</span><span class="rec">Contact</span><br><b>Already there:</b> reuse the company<br>Then always <span class="rec">Lead</span> <span class="stg">New</span>',own:'<b>New builder:</b> blank<br><b>Existing builder:</b> keeps its owner'},
-    {h:"Allocated",app:["<b>Ryan approves the list</b>The Lead goes to a rep's Rough."],hs:'Owner written on the company, its contacts and the Lead',own:'<span class="mk2">Owner set</span><b>The rep</b><br><span class="none">a builder a rep already owns stays with that rep</span>'},
-    {h:"Sequence",app:["<b>Rep starts the sequence</b>The app shows which day it's on."],hs:'2-email sequence on the Lead\'s contact<br><span class="stg">Attempting</span>',own:'The rep'},
-    {h:"Engaged",app:["<b>A real conversation</b>A reply, a connected call or a meeting. Never a voicemail."],hs:'Logged call or email<br><span class="stg">Connected</span>',own:'The rep: now <b>owns the relationship</b><br><span class="none">no engagement in 9 months → back to blank</span>'},
-    {h:"Project",app:["<b>Rep confirms in the app</b>Theirs, lots and stage right, needs capital."],hs:'<span class="rec">Deal</span> New Submission<br><span class="stg">Lead: Qualified</span><br><span class="none">no → Disqualified + reason</span>',own:'Deal owner = company owner'}
+    {h:"Signal",app:["<b>Filing lands</b>Plan or plat, from Keenan"],hs:'<span class="mt">Match 1: name</span>Name matched to HubSpot company',own:'Existing owner, or none'},
+    {h:"Five gates",app:["<b>Auto-checked</b>Timing, Fit, Financing, Address, Contact"],hs:'<span class="mt">Match 2: exact key</span>Email, phone or domain links it<span class="mk" style="margin-top:8px">New prospect</span>Paid contact saved: <span class="rec">Company</span><span class="rec">Contact</span>',own:'New company: blank'},
+    {h:"Qualified",app:["<b>Write to HubSpot</b>After a duplicate check"],hs:'<span class="mt">Match 3: live search</span>Last check before writing<span class="mk" style="margin-top:8px">New prospect</span>New: <span class="rec">Company</span><span class="rec">Contact</span><br>Always: <span class="rec">Lead</span> <span class="stg">New</span>',own:'Unchanged'},
+    {h:"Allocated",app:["<b>Ryan approves</b>Lead to a rep's Rough"],hs:'Owner on company, contacts, Lead',own:'<span class="mk2">Owner set</span><b>The rep</b>'},
+    {h:"Sequence",app:["<b>Rep starts it</b>App shows the day"],hs:'2-email sequence<br><span class="stg">Attempting</span>',own:'The rep'},
+    {h:"Engaged",app:["<b>Real conversation</b>Reply, call or meeting"],hs:'Activity logged<br><span class="stg">Connected</span>',own:'Rep owns it<br><span class="none">9 quiet months → blank</span>'},
+    {h:"Project",app:["<b>Rep confirms</b>Theirs, right, needs capital"],hs:'<span class="rec">Deal</span> New Submission<br><span class="stg">Lead: Qualified</span><br><span class="none">No → Disqualified</span>',own:'Deal owner = company owner'}
   ];
   let o='<div class="corner"></div>'+S.map((s,i)=>`<div class="hd" style="grid-column:${i+2};grid-row:1"><span class="n">${i+1}</span><h3>${s.h}</h3></div>`).join("");
   o+='<div class="lane app" style="grid-row:2;grid-column:1">Our app</div><div class="lane hs" style="grid-row:3;grid-column:1">HubSpot record</div><div class="lane ow" style="grid-row:4;grid-column:1">Owner</div>';
@@ -153,11 +153,11 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
   render();narrow.addEventListener("change",render);
 
   const G=[
-    {h:"Timing",q:"Is the loan need happening now?",f:["Filing date on record","Inside the call window for its stage (24 months at most)","Not already building: permits on under half the lots"],src:"Keenan's filing dates and permits"},
-    {h:"Fit",q:"Real homebuilder, real project?",f:["Builder on record","Builds homes for sale (Keenan \"confirmed\" counts)","Home-building project, not commercial","Project named","5+ single-family lots"],src:"Keenan's Builders tab + our checks"},
-    {h:"Financing",q:"Not already financed?",f:["Loan check run on the site","Loan type readable (construction vs land)","Open construction loans on under 75% of the lots"],src:"Elementix recorded loans"},
-    {h:"Address",q:"Is the project truly theirs?",f:["An exact parcel at the site","Parcel owner is the builder or one of its LLCs"],src:"Keenan's site + Elementix parcel owner"},
-    {h:"Contact",q:"Can a rep reach a decision maker?",f:["A named decision maker","A deliverable email or a working phone"],src:"HubSpot, then Keenan, then Elementix (paid, last)"}
+    {h:"Timing",q:"Need is now?",f:["Filing date on record","Inside call window (24 months max)","Not already building"],src:"Keenan"},
+    {h:"Fit",q:"Real builder, real project?",f:["Builder on record","Builds homes for sale","Not commercial","Project named","5+ single-family lots"],src:"Keenan + our checks"},
+    {h:"Financing",q:"Not financed?",f:["Loan check run","Loan type readable","Construction loans under 75% of lots"],src:"Elementix"},
+    {h:"Address",q:"Truly theirs?",f:["Exact parcel found","Owner is builder or its LLC"],src:"Keenan + Elementix"},
+    {h:"Contact",q:"Reachable?",f:["Decision maker named","Working email or phone"],src:"HubSpot, Keenan, Elementix"}
   ];
   document.getElementById("gates").innerHTML=G.map((x,i)=>`<div class="gate"><span class="k">Gate ${i+1}</span><h3>${x.h}</h3><p class="q">${x.q}</p><ul>${x.f.map(t=>`<li>${t}</li>`).join("")}</ul><p class="src">Source: ${x.src}</p></div>`).join("");
 }
