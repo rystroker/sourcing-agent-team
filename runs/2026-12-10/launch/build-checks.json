@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-10",
+ "findings": {
+  "briefs": [],
+  "build": [],
+  "call_list": [],
+  "contacts_git": [],
+  "county": [],
+  "dates": [],
+  "elementix": [],
+  "engage": [],
+  "engaged_effort": [],
+  "facts": [],
+  "funnel": [],
+  "gtm": [],
+  "health": [],
+  "hubspot": [],
+  "hubspot_link": [],
+  "leads": [],
+  "loop": [],
+  "note": [],
+  "pool_hubspot": [],
+  "pulls": [],
+  "ron": [],
+  "rough": [],
+  "rules": [],
+  "schema": [],
+  "scoreboard": [],
+  "touches": [
+   "ben: Concept 8 Llc shows 0 touches but 2 are logged since 2026-12-01 (HubSpot record 39089794103; the slot tracks 29863267955)",
+   "mike: WEAVER HOMES shows 0 touches but 3 are logged since 2026-12-01 (HubSpot record 61859839855; the slot tracks 56012774916)"
+  ],
+  "triage": []
+ }
+}

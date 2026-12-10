@@ -29,3 +29,16 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
+| Every logged touch reaches its Rough card | FAIL | 2 |
+| Every Allocation builder has a HubSpot company | pass | 0 |
+
+## Every logged touch reaches its Rough card
+
+- ben: Concept 8 Llc shows 0 touches but 2 are logged since 2026-12-01 (HubSpot record 39089794103; the slot tracks 29863267955)
+- mike: WEAVER HOMES shows 0 touches but 3 are logged since 2026-12-01 (HubSpot record 61859839855; the slot tracks 56012774916)
+
+## Publish gate
+
+Rule: no_regression; flags never block (county, dates, hubspot_link, pool_hubspot, touches).
+
+- Nothing blocks the publish.
