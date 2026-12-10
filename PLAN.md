@@ -219,6 +219,9 @@ Ryan, 2026-12-10: "I want to tidyup all of my ongoing efforts and stamp the MVP.
 | Gavin | a required reason when a project leaves Capital Review; confirm Capital Review dates |
 | Ryan | two stage phrases; risky-email contacts; Engaged at intake; the target (section 8); git history with contact files; email opens on Call Sheets (HubSpot Activity Feed thread) |
 | LEADS | untrack the 3 old contact files once Ron's item 17 lands and the 7 companies are written |
+| REPS | keep `claude/manual-2026-12-07` (Builder Coverage Guide source; guide update scheduled 2026-12-11 noon). Ryan: New Home Inc's next step; the next trust-audit step; Riverway (wrong address) in Ben's locked slot. Ron: voicemail→Engaged workflow (flow 1853068182), lifecycle resets (Precision, New Home, Ascot, Massengill, Newmark), Concept 8 merge, Raleigh Custom DQ reason, Impression and Weaver on the wrong company. Keenan: closed-loop capture to replace engage_checks. Ben: re-enter 2 Quick checks (JR Homes, Designer Construction) |
+
+**Tag when** (REPS, 2026-12-10): the Publisher's first 12-10 build is live (it carries the Quick check Saves fix and the Loop as data), and one real Quick check save is seen in `engage_checks`.
 
 ## Change log
 - 2026-12-01: written and approved (Ryan: "yes, approve the plan and prepare for handoff to a new thread").

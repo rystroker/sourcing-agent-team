@@ -14,7 +14,6 @@ claude/flow-table
 claude/handoff-decisions-2026-12-06
 claude/load-picks-fix
 claude/loan-lender
-claude/manual-2026-12-07
 claude/no-copy-picks
 claude/panel-building
 claude/peaceful-pascal-6heghh
