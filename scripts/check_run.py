@@ -589,9 +589,10 @@ def tracked(pattern):
 
 def check_contacts_out_of_git(run, root):
     """Ryan, 2026-12-10 ("c"; "we've already paid for that contact Info, then It should be stored In HubSpot"): the repo
-    holds keys only. A lead-contacts-elementix.csv dated on or after the cutover must never be tracked (.gitignore)."""
+    holds keys only. A lead-contacts-elementix.csv or a hubspot-creates.json (the write payload) dated on or after the
+    cutover must never be tracked (.gitignore)."""
     bad = []
-    for p in tracked("runs/*/lead-contacts-elementix.csv"):
+    for p in tracked("runs/*/lead-contacts-elementix.csv") + tracked("runs/*/hubspot-creates.json"):
         d = p.split("/")[1]
         if d >= CONTACTS_CUTOVER:
             bad.append(f"{p}: tracked; paid contacts live in HubSpot (git rm --cached it; .gitignore covers it)")
