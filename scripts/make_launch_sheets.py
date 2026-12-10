@@ -801,6 +801,7 @@ const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>Kit.date(d);
 /* loan check as a status chip: clear is green, a loan in place red, anything unsettled amber */
+const WEBFLAG=__WEBFLAG__;   /* rules intake.web_presence.flag: only freemail addresses, no company domain (Ryan, 2026-12-10) */
 const LTONE=(l,r)=>l==="CLEAR"?"ok":(r&&r.band===1.6)||/IN PLACE/.test(l||"")?"bad":/^(NO ADDRESS|ENTITY MATCH|NO DATA|LOAN INTEL)$/.test(l||"")?"neutral":l?"warn":"neutral";
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
 let cur=0;const open={1:true,1.3:true,1.4:true,1.5:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
@@ -865,7 +866,7 @@ if(S.k==="rank"){if(ba===1e9){const pa=PO[P[key(D[a])]],pb=PO[P[key(D[b])]];if(p
 const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}" aria-pressed="${S.k===k}" title="${k==="rank"?"Back to rank order":"Sort by "+l.toLowerCase()+(S.k===k?"; click again to reverse":"")}">${l}${S.k===k&&k!=="rank"?(S.d>0?" ↑":" ↓"):""}</button>`;
 function list(){let h="",b=0;order().forEach(i=>{const r=D[i];if(eb(r)!==b){b=eb(r);const n=D.filter(x=>eb(x)===b).length;
 h+=`<button class="bandbtn${b>4&&b!==AL?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${b===AL?"Allocated":e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
-if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st">${Kit.stageBar(r.stage_rank,r.stage_name||r.stage_short)}</span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct ck ${cinfo(r)==="NO"?"n":"y"}" title="${e(cinfo(r)==="NO"?"No phone or email on record":"Contact on record: "+cinfo(r).replace("YES","phone and email").replace("phone and email, no email","phone, no email").replace("phone and email, no phone","email, no phone"))}">${cinfo(r)==="NO"?"✕":"✓"}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}</span><span class="pkcell">${pickCell(r)}</span></button>`});
+if(open[b])h+=`<button class="item trow" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)} · ${e(r.lots)} lots · ${e(r.stage_short)} · ${e(r.market)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}${r.oos?"*":""}</span><span class="st">${Kit.stageBar(r.stage_rank,r.stage_name||r.stage_short)}</span><span class="mo">${r.months==null?"—":e(r.months)}</span><span class="mk">${e(String(r.market).split(" / ")[0])}</span><span class="ct ck ${cinfo(r)==="NO"?"n":"y"}" title="${e(cinfo(r)==="NO"?"No phone or email on record":"Contact on record: "+cinfo(r).replace("YES","phone and email").replace("phone and email, no email","phone, no email").replace("phone and email, no phone","email, no phone"))}">${cinfo(r)==="NO"?"✕":"✓"}</span><span class="lc" title="${r.lenders&&r.lenders.length?"Lenders on record for this project: "+e(r.lenders.join(", ")):"Loan check: CLEAR = screened, no construction loan on record covering the project"}">${r.loan_check?Kit.chip(r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}</span><span class="pkcell">${pickCell(r)}</span></button>`});
 {const ps=D.filter(r=>eb(r)===PS).length;
 h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed builder${ps===1?"":"s"} wait${ps===1?"s":""} for Ryan's Friday clean-up. `:""}${D.filter(r=>!callable(r)&&eb(r)!==PS).length.toLocaleString("en-US")} builders that can't be called today are on the <a class="k-link" href="#flow">Flow tab</a>, grouped by what would make them callable.</div>`}
 /* Ryan, 2026-12-07: "add the same blue header ... as well as the section on the left. call the section on the left The Rough" */
@@ -883,7 +884,7 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join(""),r.others.length)+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 const BH=Kit.bh(r,{rank:cur+1});
 const pk=P[key(r)]||"",ST=pk==="Ben"||pk==="Mike"?Kit.chip((r.kept===pk?"In ":"Allocated to ")+pk+(r.kept===pk?"'s Rough":""),"ok"):pk==="Pass"?Kit.chip("Passed","neutral"):Kit.chip("Not allocated","warn");
-const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}</section>`;
+const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}</section>`;
 document.getElementById("file").innerHTML=`${SB}<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
@@ -1502,7 +1503,11 @@ def main():
                     ids = (pl.get("document_ids") or "").strip()
                     lp["settle"] = st_ + (f" ({pl['county'].strip()} doc {ids})" if ids and not ids.startswith("not on record") else "") + (f" · who: {pl['who'].strip()}" if (pl.get("who") or "").strip() else "")
             c["loanp"] = lp
-    board.sort(key=lambda c: (c["band"], c.pop("_sub", 0)))
+    # Ryan, 2026-12-10 (from Ben, after Level Up Contracting declined): a builder with no website (only freemail addresses, no
+    # company domain; facts.web_presence) sorts last inside its group and shows a NO WEBSITE flag. A fact, never a gate.
+    for c in board:
+        c["web"] = _F.web_presence(c.get("sheet_builder") or c.get("builder") or "", str(c.get("hubspot_company_id") or "") or None, RUN)[0]
+    board.sort(key=lambda c: (c["band"], _F.web_last(c["web"]), c.pop("_sub", 0)))
     # CLAUDE.md: "Engaged or later never enters the Rough." A builder in a rep's My Projects (owned, Engaged or later, with a
     # live project; scripts/rough_kpi.py my_projects) is not allocatable: it leaves the Priority groups for the Flow tab
     # (Ryan, 2026-12-07: "fix the flag" -- Ben Stout and JR Homes showed as allocatable while in Ben's My Projects).
@@ -1526,7 +1531,7 @@ def main():
         if lc_ in _LATE and not c.get("kept") and c.get("band") != 9:
             c["band"], c["group_label"] = 9, BANDS[9]
             c["heads"] = (f"Engaged or later: HubSpot lifecycle {_LATE[lc_]}, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
-    page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__RS__", json.dumps(rough_strip()))
+    page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__WEBFLAG__", json.dumps(_F.WEB["flag"])).replace("__RS__", json.dumps(rough_strip()))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
         page = page.replace("(${k} already ${w}'s)", "(${k} in ${w}'s Rough today)")

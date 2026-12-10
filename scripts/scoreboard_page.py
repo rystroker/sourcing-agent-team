@@ -13,6 +13,7 @@ import argparse, csv, datetime as dt, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rough_kpi as RK   # noqa: E402
 import ui_kit as UI      # noqa: E402  the app's one component set (Ryan, 2026-12-04)
+import scoreboard_build as SB   # noqa: E402  connect_window: the 14-day call and email counts, one home
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONNECTED = {"Connected", "Verified Contact", "Left live message"}
@@ -114,6 +115,8 @@ def build(date):
             "cadence_rows": sorted(cad, key=lambda c: (order.get(c.get("status"), 2), c.get("calls", 0), c.get("touches", 0),
                                                        c.get("last_touch", "")))[:8],
             "engagement": rate[-6:], "time_split": tsr,
+            # Ryan, 2026-12-10: calls connecting vs emails, last 14 days (scoreboard_build.connect_window; HubSpot pulls only)
+            "last_14_days": r.get("last_14_days") or SB.connect_window(os.path.join(run, "scoreboard-raw"), tag, today),
             "rough": {"slots": len(entered), "cap": 15,
                       "touched": sum(1 for b in entered if hs.get(b) or b in loop_touched), "day1": len(called & set(entered)),
                       "late": late, "engaged": engaged}}
@@ -395,9 +398,14 @@ const lw=shown().map(r=>{const L=D.reps[r].last_working_day||{};return L.date&&!
 const tsr=shown().map(r=>{const t=D.reps[r].time_split||{},c=t.counts||{};const f=x=>x?`${x.calls} / ${x.emails}`:NR;
 return `<tr><td>${e(D.reps[r].name)}</td><td class="n">${f(c.rough)}</td><td class="n">${f(c.corral)}</td><td class="n">${f(c.other)}</td><td class="n"><b>${t.rough_share_pct==null?NR:t.rough_share_pct+"%"}</b></td><td class="n ${t.gap_points<0?"dn":"up"}">${t.gap_points==null?"":(t.gap_points>0?"+":"")+t.gap_points+" pts"}</td></tr>`}).join("");
 const tw=D.time_split_window||[];
+const nv=v=>v==null?`<span class="empty">${NR}</span>`:e(v);
+const c14=shown().map(r=>{const x=D.reps[r].last_14_days||{};return `<tr><td>${e(D.reps[r].name)}</td><td class="n">${nv(x.calls_outbound)}</td><td class="n">${nv(x.calls_connected)}</td><td class="n"><b>${x.connect_rate_pct==null?nv(null):e(x.connect_rate_pct)+"%"}</b></td><td class="n">${nv(x.emails_sent)}</td><td class="n">${nv(x.email_replies)}</td><td>${Object.entries(x.outcomes||{}).map(([k,n])=>e(k)+" "+e(n)).join(" · ")||"–"}</td></tr>`}).join("");
+const c14w=(D.reps[shown()[0]]||{}).last_14_days?.window||[];
 document.getElementById("s-act").innerHTML=`<h2>Activity logged</h2><p class="k-cn">Hygiene, not the score. ${e(perLabel())}.</p>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Rep</th>${K.map(([,l])=>`<th class="n">${l}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
 ${lw?`<ul class="late" style="margin-top:8px;color:var(--k-bad)">${lw}</ul>`:""}
+<h3>Calls connecting vs emails: last 14 days</h3><p class="k-cn">${c14w.length?dshort(c14w[0])+" to "+dshort(c14w[1]):""}. Connected = a real conversation (Connected or Verified Contact); a voicemail or no answer is not.</p>
+<div class="k-tw"><table class="k-table"><thead><tr><th>Rep</th><th class="n">Calls logged</th><th class="n">Connected</th><th class="n">Connect rate</th><th class="n">Emails sent</th><th class="n">Email replies</th><th>Call outcomes</th></tr></thead><tbody>${c14}</tbody></table></div>
 <h3>Time on new prospects (the Rough) vs relationships (the Corral)</h3><p class="k-cn">Calls / emails, ${tw.length?dshort(tw[0])+" to "+dshort(tw[1]):""}. Target: ${e(D.time_split_target||NR)} of activity on the Rough.</p>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Rep</th><th class="n">Rough</th><th class="n">Corral</th><th class="n">Other</th><th class="n">Rough share</th><th class="n">vs target</th></tr></thead><tbody>${tsr}</tbody></table></div>`}
 function split(){const S=D.split||{},A=S.arms||{};const K=[["builders","Builders"],["touches","Touches"],["calls_logged","Calls"],["replied","Replied"],["met","Met"],["submitted","Submissions"],["loop_complete","Loop done"]];

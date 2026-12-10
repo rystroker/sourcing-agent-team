@@ -96,7 +96,11 @@ def build(date):
     EX = elementix_contacts(date)
     import datetime as dt
     day = dt.date.fromisoformat(date)
-    uq = {x["id"]: x for x in UQ.queue(rows, FA, UQ.found_contacts(date), UQ.PL["unlock_loan_results"], lambda r: F.in_hubspot(r, date))}
+    web = {}   # the website fact per lead (facts.web_presence; Ryan 2026-12-10): yes / no / unknown + source kind, never the domain
+    for r in rows + attached:
+        web[r["id"]] = F.web_presence(r.get("builder", ""), r.get("hubspot_id") or None, date)
+    uq = {x["id"]: x for x in UQ.queue(rows, FA, UQ.found_contacts(date), UQ.PL["unlock_loan_results"], lambda r: F.in_hubspot(r, date),
+                                         web=lambda r: web[r["id"]][0])}
     out = []
     for r in rows:
         f, v, pl = FA.get(r["id"], {}), V.get(r["id"], {}), PLC.get(r["id"], {})
@@ -106,6 +110,7 @@ def build(date):
                     "county": r.get("county", ""), "metro": r.get("metro", ""), "window": r.get("window", ""), "order": r.get("order"),
                     "date": r.get("date", ""), "lots": r.get("lots", ""), "stage": st, "pattern": pat, "owner": own, "next": nxt,
                     "gates": {k: {"result": g[k][0], "why": g[k][1]} for k in VR.GATES},
+                    "web_presence": {"value": web[r["id"]][0], "source": web[r["id"]][1]},
                     "unlock": uq[r["id"]]["order"] if r["id"] in uq else None,
                     "unlock_row": {k: uq[r["id"]][k] for k in UQ.COLS} if r["id"] in uq else None,
                     "was": {"suggest": r.get("suggest"), "verify": r.get("verify", ""), "codes": r.get("verify_codes", ""),
@@ -116,10 +121,12 @@ def build(date):
                     "county": a.get("county", ""), "metro": a.get("metro", ""), "window": a.get("window", ""), "order": a.get("order"),
                     "date": a.get("date", ""), "lots": a.get("lots", ""), "stage": "Worked", "pattern": a.get("why", ""),
                     "owner": {"rough": "the rep", "call sheet": "the rep", "owner cleanup": "Ron"}.get(a.get("where"), "nobody"),
-                    "next": "joins the builder's record (" + a.get("where", "") + ")", "gates": {}, "unlock": None, "unlock_row": None,
+                    "next": "joins the builder's record (" + a.get("where", "") + ")", "gates": {},
+                    "web_presence": {"value": web[a["id"]][0], "source": web[a["id"]][1]}, "unlock": None, "unlock_row": None,
                     "was": {"attached": a.get("where", ""), "why": a.get("why", "")}})
     meta = {"date": date, "snap": T.get("snap"), "source": os.path.relpath(tp, ROOT),
-            "stages": dict(collections.Counter(x["stage"] for x in out)), "leads": out}
+            "stages": dict(collections.Counter(x["stage"] for x in out)),
+            "web_presence": {v: sum(1 for x in out if x["web_presence"]["value"] == v) for v in F.WEB_KINDS}, "leads": out}
     meta["stages"] = {s: meta["stages"].get(s, 0) for s in STAGES}
     d = os.path.join(ROOT, "runs", date)
     os.makedirs(d, exist_ok=True)
@@ -168,7 +175,8 @@ def self_test():
     assert contact_of({"phone": True}, None, "2026-12-09") == "phone"
     assert contact_of({}, {"contact_1_emails": "a@b.com (risky)"}, "1900-01-01") == "bad"
     assert contact_of({}, {"contact_1_emails": "a@b.com (deliverable)"}, "1900-01-01") == "email"
-    print("leads self-test: 9 passed")
+    assert F.web_presence("Nonexistent Builder Zzq", None, "1900-01-01") == ("unknown", "no data")
+    print("leads self-test: 10 passed")
     return 0
 
 
@@ -179,7 +187,8 @@ def main():
     if a.test:
         return self_test()
     m = build(a.date)
-    print(f"leads.json: {len(m['leads'])} leads · " + " · ".join(f"{s} {n}" for s, n in m["stages"].items()) + f"; runs/{a.date}/leads.json")
+    print(f"leads.json: {len(m['leads'])} leads · " + " · ".join(f"{s} {n}" for s, n in m["stages"].items())
+          + " · website " + ", ".join(f"{k} {n}" for k, n in m["web_presence"].items()) + f"; runs/{a.date}/leads.json")
     return 0
 
 
