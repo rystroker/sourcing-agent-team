@@ -5,7 +5,7 @@
 | Impression Homes | Ben Conte | Impression-Homes.md |
 | Level Up Contracting | Ben Conte | Level-Up-Contracting.md |
 | Partners in Building | Ben Conte | Partners-in-Building.md |
-| Robuck Homes | Ben Conte | Robuck-Homes.md |
+| Robuck Homes | Ben Conte | not briefed: builder on the unverified list (ownership in doubt) |
 | Hopper Communities | Ben Conte | Hopper-Communities.md |
 | Concept 8 LLC | Ben Conte | Concept-8-LLC.md |
 | Triple A Homes | Ben Conte | Triple-A-Homes.md |
