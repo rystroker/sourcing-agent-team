@@ -3,12 +3,12 @@
 "snap": "2026-12-06",
 "source": "runs/2026-12-10/lead-triage.json",
 "stages": {
-"Worked": 105,
-"Not a fit": 153,
-"Checking": 89,
-"Waiting on Keenan": 62,
+"Worked": 81,
+"Not a fit": 157,
+"Checking": 92,
+"Waiting on Keenan": 63,
 "Ready": 0,
-"Pool": 2,
+"Pool": 18,
 "Needs contact": 8
 },
 "web_presence": {
@@ -262,6 +262,63 @@
 }
 },
 {
+"id": "pi:1676325",
+"builder": "Evans Coghill Homes",
+"builder_id": "B547425d0",
+"project": "The Childers Subdivision",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-06-12",
+"lots": 13,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "13 lots"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
+},
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 37 days past typical first permit, no permit on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
 "id": "pi_raleigh:987975",
 "builder": "Mangum Design-Build",
 "builder_id": "B94693bc7",
@@ -306,9 +363,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 32,
+"unlock": 33,
 "unlock_row": {
-"order": 32,
+"order": 33,
 "id": "pi_raleigh:987975",
 "builder": "Mangum Design-Build",
 "project": "800 STRADELLA RD RALEIGH 27614",
@@ -328,6 +385,63 @@
 "checks": [
 "no contact on record"
 ]
+}
+},
+{
+"id": "pi_raleigh:10699066",
+"builder": "Tiara Homes",
+"builder_id": "B0639ae20",
+"project": "Hickory Mountain Reserve First Plat 7-27-2026",
+"county": "Chatham",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-07-27",
+"lots": 48,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "48 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-07-27 (136 days ago); AD&C typically closes at approval; plat not on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": []
 }
 },
 {
@@ -491,9 +605,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 92,
+"unlock": 93,
 "unlock_row": {
-"order": 92,
+"order": 93,
 "id": "pi:10025281",
 "builder": "R & A Custom Builders LLC",
 "project": "Liberty Green",
@@ -510,6 +624,122 @@
 "fixes": "",
 "placed": "Needs contact",
 "loan": "NO ADDRESS",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi:10018407",
+"builder": "CMC Enterprises Inc (Sandy Leonard)",
+"builder_id": "B6ee7a137",
+"project": "Highland Crossing replat no 1",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, window not open yet",
+"order": 5,
+"date": "2026-11-12",
+"lots": 18,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "18 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner not on record not tied to the builder"
+},
+"timely": {
+"result": "pass",
+"why": "in the window, 92 days to typical first permit"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
+"id": "pi:10025501",
+"builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+"builder_id": "B35f26ccf",
+"project": "Oasis Residences",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, window not open yet",
+"order": 5,
+"date": "2026-11-12",
+"lots": 20,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "20 lots"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner MX4 REAL ESTATE & INVESTMENTS GROUP LLC is the builder (registry)"
+},
+"timely": {
+"result": "pass",
+"why": "in the window, 92 days to typical first permit"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
 "checks": [
 "no contact on record"
 ]
@@ -698,9 +928,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 66,
+"unlock": 67,
 "unlock_row": {
-"order": 66,
+"order": 67,
 "id": "pi_raleigh:11269607",
 "builder": "Unknown (possible Caviness family)",
 "project": "RYDERBROOK (PRELIM/A)",
@@ -894,9 +1124,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 62,
+"unlock": 63,
 "unlock_row": {
-"order": 62,
+"order": 63,
 "id": "pi_raleigh:11270004",
 "builder": "BBNE Development LLC",
 "project": "HERITAGE HOLLOW (PRELIM/A)",
@@ -963,9 +1193,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 63,
+"unlock": 64,
 "unlock_row": {
-"order": 63,
+"order": 64,
 "id": "pi:10026350",
 "builder": "Juan Carlos Garcia Sanchez & Mencia Mara Santodomingo (individual owners)",
 "project": "Hazard Homes Enclave",
@@ -1032,9 +1262,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 65,
+"unlock": 66,
 "unlock_row": {
-"order": 65,
+"order": 66,
 "id": "pi_raleigh:11438128",
 "builder": "TLM Properties of NC LLC",
 "project": "LAKEN RIDGE (PRELIM/A)",
@@ -1492,9 +1722,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 64,
+"unlock": 65,
 "unlock_row": {
-"order": 64,
+"order": 65,
 "id": "pi_raleigh:10639138",
 "builder": "Multiple custom builders",
 "project": "LAUREL RIDGE ESTATE",
@@ -1978,6 +2208,65 @@
 }
 },
 {
+"id": "pi_raleigh:10639132",
+"builder": "Phil Stone Homes",
+"builder_id": "B36826dc2",
+"project": "GOVERNORS CLUB STONEBROOK",
+"county": "Chatham",
+"metro": "Raleigh",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-08-13",
+"lots": 14,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "14 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
+},
+"timely": {
+"result": "pass",
+"why": "in the window, 1 days to typical first permit"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
 "id": "pi:11529161",
 "builder": "PHAU - LARIAT 108 LLC",
 "builder_id": "Bd0424c8e",
@@ -2041,6 +2330,65 @@
 "fixes": "Name the builder on this filing (Keenan)",
 "placed": "",
 "loan": "Not run",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi:10025658",
+"builder": "SKYLINE HOME BUILDERS LLC",
+"builder_id": "B55ca2772",
+"project": "Cullen Living",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-08-06",
+"lots": 10,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "10 lots"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner SKYLINE HOME BUILDERS LLC is the builder (registry)"
+},
+"timely": {
+"result": "pass",
+"why": "6 days past typical first permit, no permit on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
 "checks": [
 "no contact on record"
 ]
@@ -2395,9 +2743,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 67,
+"unlock": 68,
 "unlock_row": {
-"order": 67,
+"order": 68,
 "id": "pi:7080990",
 "builder": "Lakhany family (LK POP Holdings / Lakhany Holdings)",
 "project": "Cordoba Estates",
@@ -2729,9 +3077,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 69,
+"unlock": 70,
 "unlock_row": {
-"order": 69,
+"order": 70,
 "id": "pi:11731102",
 "builder": "Reese & Katie Phillips (Phillips Realty)",
 "project": "Dawsons Crossing",
@@ -2816,6 +3164,65 @@
 "codes": "",
 "fixes": "",
 "placed": "",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:508137",
+"builder": "Exeter Building Company",
+"builder_id": "B0ecd7459",
+"project": "ROSEWOOD ESTATES",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-09-04",
+"lots": 9,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "9 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner not on record not tied to the builder"
+},
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-09-04 (review date equals the filing date: confirm with Keenan), recording est. 2026-09-28: in the window, 47 days to typical first permit"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -3251,9 +3658,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 68,
+"unlock": 69,
 "unlock_row": {
-"order": 68,
+"order": 69,
 "id": "pi:10315833",
 "builder": "Northtex Construction",
 "project": "Granger Pines Way Sec 4B",
@@ -3449,9 +3856,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 36,
+"unlock": 37,
 "unlock_row": {
-"order": 36,
+"order": 37,
 "id": "pi_raleigh:24075137",
 "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
 "project": "Shaw Ridge III",
@@ -3518,9 +3925,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 33,
+"unlock": 34,
 "unlock_row": {
-"order": 33,
+"order": 34,
 "id": "pi_raleigh:24137031",
 "builder": "Modern Real Estate Holdings (Fowler family)",
 "project": "1212 University Drive",
@@ -3707,9 +4114,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 98,
+"unlock": 99,
 "unlock_row": {
-"order": 98,
+"order": 99,
 "id": "pi_raleigh:508129",
 "builder": "Morgan Development",
 "project": "6721 SIBLEY DR WAKE FOREST 27587",
@@ -3833,9 +4240,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 31,
+"unlock": 32,
 "unlock_row": {
-"order": 31,
+"order": 32,
 "id": "pi:7075450",
 "builder": "Giddens Homes",
 "project": "RIVERSTONE PHASE C",
@@ -3855,6 +4262,134 @@
 "checks": [
 "lot count not on record",
 "no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:484350",
+"builder": "CLEAR CONSTRUCTION GROUP LLC",
+"builder_id": "B9e12e93d",
+"project": "DSLC - 1013 GARDNER STREET",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-10-19",
+"lots": 5,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "5 lots"
+},
+"theirs": {
+"result": "pass",
+"why": "parcel owner CLEAR CONSTRUCTION GROUP LLC is the builder (registry)"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-10-19 (52 days ago); AD&C typically closes at approval; plat not on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi:11500627",
+"builder": "Cross Custom Homes",
+"builder_id": "B8eea6d28",
+"project": "LONGMIRE CREEK ESTATES",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-10-16",
+"lots": "",
+"stage": "Checking",
+"pattern": "LOTS_UNKNOWN",
+"owner": "Claude",
+"next": "Read the lot count from the plat or agenda (Claude)",
+"gates": {
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "unknown",
+"why": "lot count not on record"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-10-16 (55 days ago); AD&C typically closes at approval; plat not on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": 30,
+"unlock_row": {
+"order": 30,
+"id": "pi:11500627",
+"builder": "Cross Custom Homes",
+"project": "LONGMIRE CREEK ESTATES",
+"metro": "Houston",
+"window": "Plan approved: AD&C loan now",
+"loan": "CLEAR",
+"suggest": "Verify",
+"why": "no contact on record; loan CLEAR"
+},
+"was": {
+"suggest": "Verify",
+"verify": "Clear path",
+"codes": "LOTS_UNKNOWN",
+"fixes": "Read the lot count from the plat or agenda (Claude)",
+"placed": "",
+"loan": "Not run",
+"checks": [
+"lot count not on record"
 ]
 }
 },
@@ -3972,9 +4507,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 77,
+"unlock": 78,
 "unlock_row": {
-"order": 77,
+"order": 78,
 "id": "pi_raleigh:18503586",
 "builder": "PAKT CONSTRUCTION",
 "project": "Preserve West - Phase 1",
@@ -4101,9 +4636,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 35,
+"unlock": 36,
 "unlock_row": {
-"order": 35,
+"order": 36,
 "id": "pi:2712201",
 "builder": "Trails End Custom Homes",
 "project": "13711 Hagers Ferry Density Avg",
@@ -4239,9 +4774,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 97,
+"unlock": 98,
 "unlock_row": {
-"order": 97,
+"order": 98,
 "id": "pi_raleigh:1408238",
 "builder": "Goetze / Deacon Development",
 "project": "Wynstan",
@@ -4308,9 +4843,9 @@
 "value": "yes",
 "source": "hubspot domain"
 },
-"unlock": 70,
+"unlock": 71,
 "unlock_row": {
-"order": 70,
+"order": 71,
 "id": "pi:2712485",
 "builder": "Alan Simonini Homes",
 "project": "9426 Brief Rd",
@@ -4329,6 +4864,65 @@
 "loan": "NO ADDRESS",
 "checks": [
 "lot count not on record"
+]
+}
+},
+{
+"id": "pi_raleigh:1408175",
+"builder": "Speight Built, Llc",
+"builder_id": "B9204694a",
+"project": "6812 BRIXLEY CIR RALEIGH 27614",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-09-21",
+"lots": 21,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "21 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner MONTEREY BAY CONSTRUCTION RALEIGH LLC not tied to the builder"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-09-21 (80 days ago); AD&C typically closes at approval; plat not on record"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
 ]
 }
 },
@@ -4505,9 +5099,9 @@
 "value": "yes",
 "source": "hubspot domain"
 },
-"unlock": 79,
+"unlock": 80,
 "unlock_row": {
-"order": 79,
+"order": 80,
 "id": "pi:1650484",
 "builder": "Veer Homes",
 "project": "Aria Townes (Sardis Road)",
@@ -4572,9 +5166,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 76,
+"unlock": 77,
 "unlock_row": {
-"order": 76,
+"order": 77,
 "id": "pi:10315699",
 "builder": "Nuway Homes Texas LP (affiliate Lexington 26 LP)",
 "project": "OAK HILLS MONTGOMERY",
@@ -4642,9 +5236,9 @@
 "value": "yes",
 "source": "hubspot domain"
 },
-"unlock": 73,
+"unlock": 74,
 "unlock_row": {
-"order": 73,
+"order": 74,
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
@@ -4709,9 +5303,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 75,
+"unlock": 76,
 "unlock_row": {
-"order": 75,
+"order": 76,
 "id": "pi:1650502",
 "builder": "Monarch Park LLC",
 "project": "Monarch Park",
@@ -4838,9 +5432,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 80,
+"unlock": 81,
 "unlock_row": {
-"order": 80,
+"order": 81,
 "id": "pi:11528887",
 "builder": "WHITESTONE CIVIL CONSTRUCTION, LLC",
 "project": "BERRY CREEK CROSSING",
@@ -5086,9 +5680,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 71,
+"unlock": 72,
 "unlock_row": {
-"order": 71,
+"order": 72,
 "id": "pi_raleigh:24136885",
 "builder": "Aland Corp",
 "project": "1014 W Murray Ave",
@@ -5226,9 +5820,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 81,
+"unlock": 82,
 "unlock_row": {
-"order": 81,
+"order": 82,
 "id": "pi:11510688",
 "builder": "Wan Bridge",
 "project": "BELLAIRE TOWNHOMES",
@@ -5425,9 +6019,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 74,
+"unlock": 75,
 "unlock_row": {
-"order": 74,
+"order": 75,
 "id": "pi:6724854",
 "builder": "Legacy At Harvest Green LLC",
 "project": "LEGACY MANOR SUBDIVISION",
@@ -5613,9 +6207,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 78,
+"unlock": 79,
 "unlock_row": {
-"order": 78,
+"order": 79,
 "id": "pi:11530489",
 "builder": "RCG (Lynn Yuan land-fund family)",
 "project": "RCG 48",
@@ -5814,6 +6408,120 @@
 }
 },
 {
+"id": "pi:6724566",
+"builder": "Cross Custom Homes",
+"builder_id": "B8eea6d28",
+"project": "FULSHEAR ROSE ESTATES",
+"county": "Fort Bend",
+"metro": "Houston",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-06-23",
+"lots": 41,
+"stage": "Pool",
+"pattern": "loan ENTITY MATCH",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "41 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner ELIZABETH GLOWACZ not tied to the builder"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-06-23 (170 days ago); AD&C typically closes at approval; plat not on record"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check entity match"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "ENTITY MATCH",
+"checks": []
+}
+},
+{
+"id": "pi_raleigh:2502283",
+"builder": "Scott Lee Homes",
+"builder_id": "B8cba763b",
+"project": "Big Pine 2",
+"county": "Johnston",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-06-23",
+"lots": 24,
+"stage": "Pool",
+"pattern": "loan UNCLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "24 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: no street address on record; site at 35.59596, -78.48801"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-06-23 (170 days ago); AD&C typically closes at approval; plat not on record"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check unclear"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "UNCLEAR",
+"checks": []
+}
+},
+{
 "id": "pi:11528834",
 "builder": "Risewell Homes",
 "builder_id": "Bd87d8f9f",
@@ -5917,9 +6625,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 30,
+"unlock": 31,
 "unlock_row": {
-"order": 30,
+"order": 31,
 "id": "pi:1649912",
 "builder": "FOX CREEK ESTATES LLC",
 "project": "Fox Creek Estates",
@@ -5939,6 +6647,63 @@
 "checks": [
 "no contact on record"
 ]
+}
+},
+{
+"id": "pi:1650362",
+"builder": "Four Corners of Charlotte",
+"builder_id": "B9064c11c",
+"project": "Hirva Rose",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-06-16",
+"lots": 28,
+"stage": "Pool",
+"pattern": "loan NO ADDRESS",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "28 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: no address on record (see source link)"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-06-16 (177 days ago); AD&C typically closes at approval; plat not on record"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "NO ADDRESS",
+"checks": []
 }
 },
 {
@@ -5986,9 +6751,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 34,
+"unlock": 35,
 "unlock_row": {
-"order": 34,
+"order": 35,
 "id": "pi_raleigh:19589512",
 "builder": "St. Clair Construction Group",
 "project": "7132 STONY HILL RD WAKE FOREST 27587",
@@ -6056,9 +6821,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 72,
+"unlock": 73,
 "unlock_row": {
-"order": 72,
+"order": 73,
 "id": "pi_raleigh:24075060",
 "builder": "Hillandale Partners LLC (James Anthony)",
 "project": "Hillandale Partners Assemblage",
@@ -6150,6 +6915,63 @@
 }
 },
 {
+"id": "pi:1676257",
+"builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
+"builder_id": "B0ffc1111",
+"project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-06-08",
+"lots": 12,
+"stage": "Pool",
+"pattern": "loan LOAN INTEL",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "12 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC"
+},
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-06-08 (185 days ago); AD&C typically closes at approval; plat not on record"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check loan intel"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "LOAN INTEL",
+"checks": []
+}
+},
+{
 "id": "pi:1674739",
 "builder": "likely Northwood Ravin",
 "builder_id": "Ba193e96e",
@@ -6194,9 +7016,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 82,
+"unlock": 83,
 "unlock_row": {
-"order": 82,
+"order": 83,
 "id": "pi:1674739",
 "builder": "likely Northwood Ravin",
 "project": "Greenway Gartens",
@@ -6495,9 +7317,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 37,
+"unlock": 38,
 "unlock_row": {
-"order": 37,
+"order": 38,
 "id": "pi:10083241",
 "builder": "3300 Anita Gardens LLC",
 "project": "Anita Trails",
@@ -6564,9 +7386,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 39,
+"unlock": 40,
 "unlock_row": {
-"order": 39,
+"order": 40,
 "id": "pi:10023593",
 "builder": "AFMC Holding Inc",
 "project": "Loduc Creek",
@@ -6633,9 +7455,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 42,
+"unlock": 43,
 "unlock_row": {
-"order": 42,
+"order": 43,
 "id": "pi:10010958",
 "builder": "Cortlandt Hights LLC",
 "project": "Residence at New Heights",
@@ -6702,9 +7524,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 46,
+"unlock": 47,
 "unlock_row": {
-"order": 46,
+"order": 47,
 "id": "pi:10018859",
 "builder": "Grand Estates Mutual LLC",
 "project": "Bellknap South Development",
@@ -6771,9 +7593,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 47,
+"unlock": 48,
 "unlock_row": {
-"order": 47,
+"order": 48,
 "id": "pi:10019507",
 "builder": "Grand Estates Mutual LLC",
 "project": "Bellknap North Development",
@@ -6840,9 +7662,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 59,
+"unlock": 60,
 "unlock_row": {
-"order": 59,
+"order": 60,
 "id": "pi:10025579",
 "builder": "Ultramar Investments LLC",
 "project": "Galicia",
@@ -6968,9 +7790,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 40,
+"unlock": 41,
 "unlock_row": {
-"order": 40,
+"order": 41,
 "id": "pi:10026858",
 "builder": "Aeric Oaks LLC (Dhanesh Kumar; plat owner)",
 "project": "Aeric Oaks",
@@ -7037,9 +7859,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 53,
+"unlock": 54,
 "unlock_row": {
-"order": 53,
+"order": 54,
 "id": "pi:10026910",
 "builder": "Larsa Properties LLC (plat owner)",
 "project": "Bennington Homes",
@@ -7166,9 +7988,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 96,
+"unlock": 97,
 "unlock_row": {
-"order": 96,
+"order": 97,
 "id": "pi:10026288",
 "builder": "WISTERIA INTERESTS LLC",
 "project": "West 99 GP",
@@ -7236,9 +8058,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 45,
+"unlock": 46,
 "unlock_row": {
-"order": 45,
+"order": 46,
 "id": "pi:1449711",
 "builder": "Edward Andrews Homes (eahomes.com)",
 "project": "Heirloom",
@@ -7365,9 +8187,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 50,
+"unlock": 51,
 "unlock_row": {
-"order": 50,
+"order": 51,
 "id": "pi_raleigh:19550784",
 "builder": "Heffner Properties Inc (not resolved)",
 "project": "Major Subdivision SUB26-0110 (Dimmock�s Mill Partners, LLC)",
@@ -7434,9 +8256,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 85,
+"unlock": 86,
 "unlock_row": {
-"order": 85,
+"order": 86,
 "id": "pi_raleigh:24292667",
 "builder": "Highlands at Highgrove LLC (David Raynor)",
 "project": "Highlands at Highgrove: Preliminary",
@@ -7503,9 +8325,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 51,
+"unlock": 52,
 "unlock_row": {
-"order": 51,
+"order": 52,
 "id": "pi:10026586",
 "builder": "JG Hollins Investment Inc (plat owner)",
 "project": "Esther Residences Square",
@@ -7690,9 +8512,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 61,
+"unlock": 62,
 "unlock_row": {
-"order": 61,
+"order": 62,
 "id": "pi:10019126",
 "builder": "ZC Estates LLC (Daniel Zairick)",
 "project": "Escatta",
@@ -7759,9 +8581,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 52,
+"unlock": 53,
 "unlock_row": {
-"order": 52,
+"order": 53,
 "id": "pi:1650757",
 "builder": "Lanier/Van Sickle Construction Services",
 "project": "Park South Towns RTAP",
@@ -7829,9 +8651,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 93,
+"unlock": 94,
 "unlock_row": {
-"order": 93,
+"order": 94,
 "id": "pi:1650324",
 "builder": "Rea Farms Construction",
 "project": "Rea Farms Major Infrastructure",
@@ -7898,9 +8720,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 86,
+"unlock": 87,
 "unlock_row": {
-"order": 86,
+"order": 87,
 "id": "pi:4934505",
 "builder": "Homegrown Outdoor Services LLC",
 "project": "2470000054 Gillespie - Invitation Lane",
@@ -7968,9 +8790,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 99,
+"unlock": 100,
 "unlock_row": {
-"order": 99,
+"order": 100,
 "id": "pi_raleigh:484175",
 "builder": "Development Partners",
 "project": "DSLC - Winters Hollow",
@@ -8037,9 +8859,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 91,
+"unlock": 92,
 "unlock_row": {
-"order": 91,
+"order": 92,
 "id": "pi_raleigh:484005",
 "builder": "North Hills Investment Partners LLC / Pinellas Corporation",
 "project": "DSLC - PARC VUE PHASE 2",
@@ -8106,9 +8928,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 83,
+"unlock": 84,
 "unlock_row": {
-"order": 83,
+"order": 84,
 "id": "pi:1650745",
 "builder": "Carmel Crossings LLC",
 "project": "Avalon Camel Commons II",
@@ -8293,9 +9115,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 44,
+"unlock": 45,
 "unlock_row": {
-"order": 44,
+"order": 45,
 "id": "pi_raleigh:15734853",
 "builder": "East Facing Construction Inc",
 "project": "Everest Subdivision",
@@ -8363,9 +9185,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 58,
+"unlock": 59,
 "unlock_row": {
-"order": 58,
+"order": 59,
 "id": "pi_raleigh:484450",
 "builder": "Tephra / Habitat Improvement (Stuart Cullinan)",
 "project": "DSLC - HOLMES ST TOWNS",
@@ -8432,9 +9254,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 101,
+"unlock": 102,
 "unlock_row": {
-"order": 101,
+"order": 102,
 "id": "pi_raleigh:483798",
 "builder": "Goetze / Deacon Development",
 "project": "DSLC - The Townes at Worthelen",
@@ -8617,9 +9439,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 95,
+"unlock": 96,
 "unlock_row": {
-"order": 95,
+"order": 96,
 "id": "pi:2709521",
 "builder": "Terwilliger Pappas",
 "project": "Matthews Gateway Residential - Phase 2",
@@ -8686,9 +9508,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 90,
+"unlock": 91,
 "unlock_row": {
-"order": 90,
+"order": 91,
 "id": "pi:4934458",
 "builder": "Norman Merritt Investments LLC",
 "project": "2500000013 Norman Merritt Investments - Sutton Springs Rd",
@@ -8815,9 +9637,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 54,
+"unlock": 55,
 "unlock_row": {
-"order": 54,
+"order": 55,
 "id": "pi:1651436",
 "builder": "Real Estate Properties Holding LLC",
 "project": "Sledge Road",
@@ -8884,9 +9706,9 @@
 "value": "yes",
 "source": "hubspot domain"
 },
-"unlock": 41,
+"unlock": 42,
 "unlock_row": {
-"order": 41,
+"order": 42,
 "id": "pi:1451101",
 "builder": "Almont Homes",
 "project": "Sierra Lake",
@@ -9010,9 +9832,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 84,
+"unlock": 85,
 "unlock_row": {
-"order": 84,
+"order": 85,
 "id": "pi:4923321",
 "builder": "D.R. Horton; DRB Homes; Lennar (site builders)",
 "project": "4840201087 - Warbler Eay",
@@ -9139,9 +9961,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 49,
+"unlock": 50,
 "unlock_row": {
-"order": 49,
+"order": 50,
 "id": "pi:10010357",
 "builder": "Hearthstone Homes",
 "project": "Magnolia Oaks",
@@ -9208,9 +10030,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 57,
+"unlock": 58,
 "unlock_row": {
-"order": 57,
+"order": 58,
 "id": "pi_raleigh:484436",
 "builder": "Tall Pines Custom Homes",
 "project": "DSLC - Litchford Road Townhomes",
@@ -9337,9 +10159,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 56,
+"unlock": 57,
 "unlock_row": {
-"order": 56,
+"order": 57,
 "id": "pi_raleigh:21607198",
 "builder": "SSN Builders",
 "project": "1001 HARRIS MILL RD MORRISVILLE NC",
@@ -9466,9 +10288,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 55,
+"unlock": 56,
 "unlock_row": {
-"order": 55,
+"order": 56,
 "id": "pi:10024238",
 "builder": "S Ramirez Investments LLC / BC Encompass Holding LLC (plat owners)",
 "project": "Martin Develop Design McDaniels",
@@ -9594,9 +10416,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 88,
+"unlock": 89,
 "unlock_row": {
-"order": 88,
+"order": 89,
 "id": "pi:1651028",
 "builder": "MCSW ALTURA LLC",
 "project": "Sam Wilson Residential",
@@ -9663,9 +10485,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 102,
+"unlock": 103,
 "unlock_row": {
-"order": 102,
+"order": 103,
 "id": "pi_raleigh:477597",
 "builder": "JAKS Development Group (Schuller family)",
 "project": "Bridgeberry South",
@@ -9733,9 +10555,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 38,
+"unlock": 39,
 "unlock_row": {
-"order": 38,
+"order": 39,
 "id": "pi:6724867",
 "builder": "AB Square Ventures LLC",
 "project": "Bluebonnet Meadows",
@@ -9802,9 +10624,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 60,
+"unlock": 61,
 "unlock_row": {
-"order": 60,
+"order": 61,
 "id": "pi:1651023",
 "builder": "Wayfare Homes",
 "project": "1712 Dunkirk",
@@ -9872,9 +10694,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 94,
+"unlock": 95,
 "unlock_row": {
-"order": 94,
+"order": 95,
 "id": "pi_raleigh:19550786",
 "builder": "Telesis Construction Management LLC",
 "project": "Subdivision - Regulated SUB26-0068",
@@ -9893,6 +10715,124 @@
 "loan": "NO ADDRESS",
 "checks": [
 "no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:484236",
+"builder": "SHAIL CONSTRUCTION LLC",
+"builder_id": "Ba81e7077",
+"project": "DSLC - Carolina Pines Multi-Family",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-07-15",
+"lots": 5,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "5 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner not on record not tied to the builder"
+},
+"timely": {
+"result": "pass",
+"why": "still in review, 5 days past typical approval"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi:4934347",
+"builder": "Four Corners of Charlotte",
+"builder_id": "B9064c11c",
+"project": "2100000038 Four Corners - Traylor Road",
+"county": "York",
+"metro": "Charlotte",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-07-14",
+"lots": "",
+"stage": "Waiting on Keenan",
+"pattern": "BUILDER_UNCONFIRMED",
+"owner": "Keenan",
+"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "builder not confirmed"
+},
+"project": {
+"result": "unknown",
+"why": "lot count not on record"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"timely": {
+"result": "pass",
+"why": "still in review, 6 days past typical approval"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": [
+"lot count not on record"
 ]
 }
 },
@@ -9941,9 +10881,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 89,
+"unlock": 90,
 "unlock_row": {
-"order": 89,
+"order": 90,
 "id": "pi:2709675",
 "builder": "Mission Properties (Jason McArthur)",
 "project": "Mission Huntersville Cottages",
@@ -10010,9 +10950,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 48,
+"unlock": 49,
 "unlock_row": {
-"order": 48,
+"order": 49,
 "id": "pi:10025267",
 "builder": "Hany Ahmed (landowner)",
 "project": "White Wing Village",
@@ -10079,9 +11019,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 43,
+"unlock": 44,
 "unlock_row": {
-"order": 43,
+"order": 44,
 "id": "pi_raleigh:508156",
 "builder": "Darryl Evans Development",
 "project": "Riley Hill Farm",
@@ -10148,9 +11088,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 103,
+"unlock": 104,
 "unlock_row": {
-"order": 103,
+"order": 104,
 "id": "pi_raleigh:7236685",
 "builder": "White Oak Estates LLC",
 "project": "White Oak Estates Subdivison",
@@ -10170,6 +11110,122 @@
 "checks": [
 "no contact on record"
 ]
+}
+},
+{
+"id": "pi_raleigh:11271190",
+"builder": "LAMCO CUSTOM BUILDERS LLC",
+"builder_id": "Bff3669c7",
+"project": "Bella Brook Place",
+"county": "Harnett",
+"metro": "Raleigh",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-06-30",
+"lots": 19,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "19 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "parcel owner ML CONSULTING OF SANFORD LLC not tied to the builder"
+},
+"timely": {
+"result": "pass",
+"why": "still in review, 20 days past typical approval"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": [
+"no contact on record"
+]
+}
+},
+{
+"id": "pi_raleigh:19399255",
+"builder": "Family Building Company",
+"builder_id": "B3275de00",
+"project": "Subdivision - Regulated SUB26-0062",
+"county": "Orange",
+"metro": "Raleigh",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-06-30",
+"lots": 10,
+"stage": "Pool",
+"pattern": "loan ENTITY MATCH",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "10 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: no address on record (see source link)"
+},
+"timely": {
+"result": "pass",
+"why": "still in review, 20 days past typical approval"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check entity match"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Verify",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "ENTITY MATCH",
+"checks": []
 }
 },
 {
@@ -10277,9 +11333,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 87,
+"unlock": 88,
 "unlock_row": {
-"order": 87,
+"order": 88,
 "id": "pi:4934323",
 "builder": "Karrus Design, LLC",
 "project": "4560000015 Couick Place - Charlotte Highway",
@@ -10524,9 +11580,9 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 100,
+"unlock": 101,
 "unlock_row": {
-"order": 100,
+"order": 101,
 "id": "pi_raleigh:988003",
 "builder": "Gander Development (land developer)",
 "project": "Stancil Farms - Phase II",
@@ -10785,6 +11841,65 @@
 "no contact on record",
 "builder not on record",
 "not a home-building project (project name)"
+]
+}
+},
+{
+"id": "pi:10018843",
+"builder": "Heaven Dream Homes LLC",
+"builder_id": "Bcf7b371b",
+"project": "Telge OST Development",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-08-06",
+"lots": 14,
+"stage": "Checking",
+"pattern": "approved, now fails: timely",
+"owner": "Ryan",
+"next": "re-check the gate before release: already building: 10 of 10 lots permitted or sold (Keenan's tab)",
+"gates": {
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "14 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"timely": {
+"result": "fail",
+"why": "already building: 10 of 10 lots permitted or sold (Keenan's tab)"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": [
+"already building: 10 of 10 lots permitted or sold (Keenan's tab)"
 ]
 }
 },
@@ -13296,6 +14411,66 @@
 "checks": [
 "no contact on record",
 "builder not on record"
+]
+}
+},
+{
+"id": "pi:1674917",
+"builder": "Exeter Building Company",
+"builder_id": "B0ecd7459",
+"project": "Davidson Farms (Sub-Infra/BMP)",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-06-17",
+"lots": 15,
+"stage": "Not a fit",
+"pattern": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "15 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"timely": {
+"result": "fail",
+"why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": [
+"no contact on record",
+"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
 ]
 }
 },
@@ -15875,6 +17050,65 @@
 }
 },
 {
+"id": "pi:1650056",
+"builder": "Four Corners of Charlotte",
+"builder_id": "B9064c11c",
+"project": "Sunlit Farms - RTAP",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-10-07",
+"lots": 50,
+"stage": "Not a fit",
+"pattern": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "builder not confirmed"
+},
+"project": {
+"result": "pass",
+"why": "50 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"timely": {
+"result": "fail",
+"why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": [
+"already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+]
+}
+},
+{
 "id": "pi:1449242",
 "builder": "FrontDoor Communities",
 "builder_id": "Be07ce9ef",
@@ -16897,6 +18131,66 @@
 }
 },
 {
+"id": "pi_raleigh:6699335",
+"builder": "SHAIL CONSTRUCTION LLC",
+"builder_id": "Ba81e7077",
+"project": "Cottages at Wellington",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-08-20",
+"lots": 13,
+"stage": "Checking",
+"pattern": "approved, now fails: theirs",
+"owner": "Ryan",
+"next": "re-check the gate before release: parcel owner MANGRUM BUILDING LLC is another builder",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "13 lots"
+},
+"theirs": {
+"result": "fail",
+"why": "parcel owner MANGRUM BUILDING LLC is another builder"
+},
+"timely": {
+"result": "pass",
+"why": "in the window, 31 days to typical approval"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "Allocation",
+"loan": "CLEAR",
+"checks": [
+"no contact on record",
+"parcel owned by someone else: parcel owner MANGRUM BUILDING LLC is another builder"
+]
+}
+},
+{
 "id": "pi:1650709",
 "builder": "",
 "builder_id": "",
@@ -17320,6 +18614,65 @@
 }
 },
 {
+"id": "pi:1650531",
+"builder": "Four Corners of Charlotte",
+"builder_id": "B9064c11c",
+"project": "8408 McClure Cir - RTAP #2",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-08-04",
+"lots": 25,
+"stage": "Not a fit",
+"pattern": "already building: 9 of 9 lots permitted or sold (Keenan's tab)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "no facts yet"
+},
+"project": {
+"result": "pass",
+"why": "25 lots"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"timely": {
+"result": "fail",
+"why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check unclear"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "",
+"loan": "UNCLEAR",
+"checks": [
+"already building: 9 of 9 lots permitted or sold (Keenan's tab)"
+]
+}
+},
+{
 "id": "pi:1453889",
 "builder": "David Patterson Homes; Rivermont Homes",
 "builder_id": "B97b2ce05",
@@ -17496,6 +18849,65 @@
 "checks": [
 "no contact on record",
 "builder not on record"
+]
+}
+},
+{
+"id": "pi:1650092",
+"builder": "Four Corners of Charlotte",
+"builder_id": "B9064c11c",
+"project": "Valleyview Townhomes - RTAP #3",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-07-31",
+"lots": 31,
+"stage": "Not a fit",
+"pattern": "already building: 9 of 9 lots permitted or sold (Keenan's tab)",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"homebuilder": {
+"result": "unknown",
+"why": "builder not confirmed"
+},
+"project": {
+"result": "unknown",
+"why": "product or stage to confirm"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"timely": {
+"result": "fail",
+"why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "",
+"codes": "",
+"fixes": "",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": [
+"already building: 9 of 9 lots permitted or sold (Keenan's tab)"
 ]
 }
 },
@@ -19886,33 +21298,6 @@
 }
 },
 {
-"id": "pi:4934347",
-"builder": "Four Corners of Charlotte",
-"builder_id": "B9064c11c",
-"project": "2100000038 Four Corners - Traylor Road",
-"county": "York",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-07-14",
-"lots": "",
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
 "id": "pi_raleigh:24137020",
 "builder": "DURHAM BUILDING CO LLC",
 "builder_id": "B280102f5",
@@ -19976,33 +21361,6 @@
 "window": "Plan filed: land development loan coming",
 "order": 4,
 "date": "2025-02-23",
-"lots": "",
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
-"id": "pi:11500627",
-"builder": "Cross Custom Homes",
-"builder_id": "B8eea6d28",
-"project": "LONGMIRE CREEK ESTATES",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-10-16",
 "lots": "",
 "stage": "Worked",
 "pattern": "in Ben's Rough",
@@ -20153,33 +21511,6 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
-}
-},
-{
-"id": "pi_raleigh:10699066",
-"builder": "Tiara Homes",
-"builder_id": "B0639ae20",
-"project": "Hickory Mountain Reserve First Plat 7-27-2026",
-"county": "Chatham",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-07-27",
-"lots": 48,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
 }
 },
 {
@@ -20345,33 +21676,6 @@
 }
 },
 {
-"id": "pi:6724566",
-"builder": "Cross Custom Homes",
-"builder_id": "B8eea6d28",
-"project": "FULSHEAR ROSE ESTATES",
-"county": "Fort Bend",
-"metro": "Houston",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-06-23",
-"lots": 41,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
 "id": "pi:1675738",
 "builder": "Kinger Homes",
 "builder_id": "B4d40a271",
@@ -20480,60 +21784,6 @@
 }
 },
 {
-"id": "pi:1650362",
-"builder": "Four Corners of Charlotte",
-"builder_id": "B9064c11c",
-"project": "Hirva Rose",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-06-16",
-"lots": 28,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
-"id": "pi_raleigh:2502283",
-"builder": "Scott Lee Homes",
-"builder_id": "B8cba763b",
-"project": "Big Pine 2",
-"county": "Johnston",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-06-23",
-"lots": 24,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
 "id": "xedce94c035",
 "builder": "Sangster Investments",
 "builder_id": "B0b3c97e4",
@@ -20585,87 +21835,6 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Lost deal"
-}
-},
-{
-"id": "pi_raleigh:1408175",
-"builder": "Speight Built, Llc",
-"builder_id": "B9204694a",
-"project": "6812 BRIXLEY CIR RALEIGH 27614",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-09-21",
-"lots": 21,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
-}
-},
-{
-"id": "pi_raleigh:11271190",
-"builder": "LAMCO CUSTOM BUILDERS LLC",
-"builder_id": "Bff3669c7",
-"project": "Bella Brook Place",
-"county": "Harnett",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-06-30",
-"lots": 19,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
-"id": "pi:10018407",
-"builder": "CMC Enterprises Inc (Sandy Leonard)",
-"builder_id": "B6ee7a137",
-"project": "Highland Crossing replat no 1",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, window not open yet",
-"order": 5,
-"date": "2026-11-12",
-"lots": 18,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
 }
 },
 {
@@ -20777,33 +21946,6 @@
 }
 },
 {
-"id": "pi_raleigh:10639132",
-"builder": "Phil Stone Homes",
-"builder_id": "B36826dc2",
-"project": "GOVERNORS CLUB STONEBROOK",
-"county": "Chatham",
-"metro": "Raleigh",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-08-13",
-"lots": 14,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
-}
-},
-{
 "id": "pi_raleigh:2574292",
 "builder": "JSJ Builders",
 "builder_id": "B45a411c2",
@@ -20858,33 +22000,6 @@
 }
 },
 {
-"id": "pi_raleigh:6699335",
-"builder": "SHAIL CONSTRUCTION LLC",
-"builder_id": "Ba81e7077",
-"project": "Cottages at Wellington",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-08-20",
-"lots": 13,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
 "id": "x9340e7dbca",
 "builder": "Level Up Contracting",
 "builder_id": "B56e86f91",
@@ -20903,33 +22018,6 @@
 "web_presence": {
 "value": "yes",
 "source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
-"id": "pi:1676325",
-"builder": "Evans Coghill Homes",
-"builder_id": "B547425d0",
-"project": "The Childers Subdivision",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-06-12",
-"lots": 13,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -20963,33 +22051,6 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Disqualified"
-}
-},
-{
-"id": "pi:1676257",
-"builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
-"builder_id": "B0ffc1111",
-"project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-06-08",
-"lots": 12,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
 }
 },
 {
@@ -21044,87 +22105,6 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot owner has left"
-}
-},
-{
-"id": "pi_raleigh:19399255",
-"builder": "Family Building Company",
-"builder_id": "B3275de00",
-"project": "Subdivision - Regulated SUB26-0062",
-"county": "Orange",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-06-30",
-"lots": 10,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
-"id": "pi:10025658",
-"builder": "SKYLINE HOME BUILDERS LLC",
-"builder_id": "B55ca2772",
-"project": "Cullen Living",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-08-06",
-"lots": 10,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
-"id": "pi_raleigh:508137",
-"builder": "Exeter Building Company",
-"builder_id": "B0ecd7459",
-"project": "ROSEWOOD ESTATES",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-09-04",
-"lots": 9,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
 }
 },
 {
@@ -21209,60 +22189,6 @@
 }
 },
 {
-"id": "pi_raleigh:484350",
-"builder": "CLEAR CONSTRUCTION GROUP LLC",
-"builder_id": "B9e12e93d",
-"project": "DSLC - 1013 GARDNER STREET",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-10-19",
-"lots": 5,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
-}
-},
-{
-"id": "pi_raleigh:484236",
-"builder": "SHAIL CONSTRUCTION LLC",
-"builder_id": "Ba81e7077",
-"project": "DSLC - Carolina Pines Multi-Family",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-07-15",
-"lots": 5,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
 "id": "pi_raleigh:11517480",
 "builder": "TL Hardin Group",
 "builder_id": "B26e46cbe",
@@ -21314,33 +22240,6 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
-}
-},
-{
-"id": "pi:10025501",
-"builder": "MX4 Real Estate & Investments Group / MX4 Construction",
-"builder_id": "B35f26ccf",
-"project": "Oasis Residences",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, window not open yet",
-"order": 5,
-"date": "2026-11-12",
-"lots": 20,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
 }
 },
 {
@@ -21614,33 +22513,6 @@
 }
 },
 {
-"id": "pi:1650056",
-"builder": "Four Corners of Charlotte",
-"builder_id": "B9064c11c",
-"project": "Sunlit Farms - RTAP",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-10-07",
-"lots": 50,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
 "id": "pi:1650029",
 "builder": "Kinger Homes",
 "builder_id": "B4d40a271",
@@ -21776,60 +22648,6 @@
 }
 },
 {
-"id": "pi:1650531",
-"builder": "Four Corners of Charlotte",
-"builder_id": "B9064c11c",
-"project": "8408 McClure Cir - RTAP #2",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-08-04",
-"lots": 25,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
-"id": "pi:1650092",
-"builder": "Four Corners of Charlotte",
-"builder_id": "B9064c11c",
-"project": "Valleyview Townhomes - RTAP #3",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-07-31",
-"lots": 31,
-"stage": "Worked",
-"pattern": "in Ben's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Ben's Rough"
-}
-},
-{
 "id": "pi_raleigh:831893",
 "builder": "Massengill Design-Build",
 "builder_id": "B08e3951e",
@@ -21908,33 +22726,6 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
-}
-},
-{
-"id": "pi:10018843",
-"builder": "Heaven Dream Homes LLC",
-"builder_id": "Bcf7b371b",
-"project": "Telge OST Development",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-08-06",
-"lots": 14,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
 }
 },
 {
@@ -22232,33 +23023,6 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
-}
-},
-{
-"id": "pi:1674917",
-"builder": "Exeter Building Company",
-"builder_id": "B0ecd7459",
-"project": "Davidson Farms (Sub-Infra/BMP)",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-06-17",
-"lots": 15,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
 }
 },
 {

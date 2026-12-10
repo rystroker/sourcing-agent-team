@@ -31,12 +31,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
-| Every Allocation builder has a HubSpot company | FAIL | 1 |
+| Every Allocation builder has a HubSpot company | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
-
-## Every Allocation builder has a HubSpot company
-
-- JR Homes is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 
 ## Publish gate
 

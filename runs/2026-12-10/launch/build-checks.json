@@ -20,9 +20,7 @@
   "loop": [],
   "not_theirs": [],
   "note": [],
-  "pool_hubspot": [
-   "JR Homes is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
-  ],
+  "pool_hubspot": [],
   "pulls": [],
   "ron": [],
   "rough": [],

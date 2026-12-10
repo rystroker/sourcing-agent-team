@@ -15,7 +15,10 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - ben: callbacks not on record (CB1 pull missing or capped)
 - rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)
 - mike: WEAVER HOMES linked to HubSpot company 61859839855 (was 56012774916)
+- ben: Impression Homes linked to HubSpot company 62356610688 (was 44952823968)
 - ben: Concept 8 Llc linked to HubSpot company 39089794103 (was 29863267955)
+- ben: JR Homes linked to HubSpot company 62356597011 (was 31650454351)
+- ben: JR Homes linked to HubSpot company 62356597011 (was 31650454351)
 - mike: the Rough grows from 15 to 25 slots (rules daily_cap.hand_per_rep_per_loop)
 - ben: the Rough grows from 15 to 25 slots (rules daily_cap.hand_per_rep_per_loop)
 - refill suggests, the Pool decides: mike 8; ben 11 suggested on the Allocation Pool, waiting for Ryan's release
