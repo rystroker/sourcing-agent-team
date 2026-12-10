@@ -5,6 +5,7 @@
 | Impression Homes | Ben Conte | Impression-Homes.md |
 | Level Up Contracting | Ben Conte | Level-Up-Contracting.md |
 | Partners in Building | Ben Conte | Partners-in-Building.md |
+| Robuck Homes | Ben Conte | Robuck-Homes.md |
 | Hopper Communities | Ben Conte | Hopper-Communities.md |
 | Concept 8 LLC | Ben Conte | Concept-8-LLC.md |
 | Triple A Homes | Ben Conte | Triple-A-Homes.md |
@@ -13,6 +14,17 @@
 | New Home Inc | Ben Conte | New-Home-Inc.md |
 | TruForge Homes | Ben Conte | TruForge-Homes.md |
 | Precision Custom Homes | Ben Conte | Precision-Custom-Homes.md |
+| JSJ Builders | Ben Conte | JSJ-Builders.md |
+| MX4 Real Estate & Investments Group / MX4 Construction | Ben Conte | MX4-Real-Estate-and-Investments-Group-MX4-Construction.md |
+| SHAIL CONSTRUCTION LLC | Ben Conte | SHAIL-CONSTRUCTION-LLC.md |
+| LAMCO CUSTOM BUILDERS LLC | Ben Conte | LAMCO-CUSTOM-BUILDERS-LLC.md |
+| Skyline Home Builders | Ben Conte | Skyline-Home-Builders.md |
+| Evans Coghill Homes | Ben Conte | Evans-Coghill-Homes.md |
+| Family Building Company | Ben Conte | Family-Building-Company.md |
+| Four Corners of Charlotte | Ben Conte | Four-Corners-of-Charlotte.md |
+| Scott Lee Homes | Ben Conte | Scott-Lee-Homes.md |
+| Cross Custom Homes | Ben Conte | Cross-Custom-Homes.md |
+| Olympia & Wright Homes | Ben Conte | Olympia-and-Wright-Homes.md |
 | Ascot Homes | Mike Lipman | Ascot-Homes.md |
 | Weaver Homes | Mike Lipman | Weaver-Homes.md |
 | Kinger Development Group (Kinger Homes) | Mike Lipman | Kinger-Development-Group-Kinger-Homes.md |
@@ -24,27 +36,19 @@
 | RiverWILD | Mike Lipman | RiverWILD.md |
 | Newmark Homes | Mike Lipman | Newmark-Homes.md |
 | America Intownhomes | Mike Lipman | America-Intownhomes.md |
+| CMC Enterprises | Mike Lipman | CMC-Enterprises.md |
 | SSC | Mike Lipman | SSC.md |
 | South Creek Construction | Mike Lipman | South-Creek-Construction.md |
 | TL Hardin Group | Mike Lipman | TL-Hardin-Group.md |
-| Robuck Homes | ben | not briefed: no call sheet yet |
-| JSJ Builders | ben | not briefed: no call sheet yet |
-| MX4 Real Estate & Investments Group / MX4 Construction | ben | not briefed: no call sheet yet |
+| Phil Stone Homes | Mike Lipman | Phil-Stone-Homes.md |
+| Heaven Dream Homes | Mike Lipman | Heaven-Dream-Homes.md |
+| Exeter Building Company | Mike Lipman | Exeter-Building-Company.md |
+| CLEAR CONSTRUCTION GROUP LLC | Mike Lipman | CLEAR-CONSTRUCTION-GROUP-LLC.md |
+| Speight Built, Llc | Mike Lipman | Speight-Built-Llc.md |
+| Tiara Homes | Mike Lipman | Tiara-Homes.md |
+| Arthur Rutenberg Homes franchise | Mike Lipman | Arthur-Rutenberg-Homes-franchise.md |
 | SHAIL CONSTRUCTION | ben | not briefed: no call sheet yet |
 | LAMCO CUSTOM BUILDERS | ben | not briefed: no call sheet yet |
-| SKYLINE HOME BUILDERS | ben | not briefed: no call sheet yet |
-| Evans Coghill Homes | ben | not briefed: no call sheet yet |
-| Family Building Company | ben | not briefed: no call sheet yet |
-| Four Corners of Charlotte | ben | not briefed: no call sheet yet |
-| Scott Lee Homes | ben | not briefed: no call sheet yet |
-| Cross Custom Homes | ben | not briefed: no call sheet yet |
-| Olympia & Wright Homes | ben | not briefed: no call sheet yet |
 | Kinger Homes | mike | not briefed: no call sheet yet |
-| CMC Enterprises | mike | not briefed: no call sheet yet |
-| Phil Stone Homes | mike | not briefed: no call sheet yet |
-| Heaven Dream Homes | mike | not briefed: no call sheet yet |
-| Exeter Building Company | mike | not briefed: no call sheet yet |
 | CLEAR CONSTRUCTION GROUP | mike | not briefed: no call sheet yet |
 | Speight Built | mike | not briefed: no call sheet yet |
-| Tiara Homes | mike | not briefed: no call sheet yet |
-| Arthur Rutenberg Homes franchise | mike | not briefed: no call sheet yet |
