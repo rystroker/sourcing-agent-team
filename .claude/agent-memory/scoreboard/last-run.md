@@ -14,3 +14,5 @@ WSTART = 2026-10-05 (this week's Monday 2026-11-30 minus 8 weeks) until Monday 2
 Update: last run **2026-12-04** (Friday, unattended; previous 2026-12-03). WSTART still 2026-10-05.
 
 Update: last run **2026-12-09** (Wednesday, unattended; previous 2026-12-07; no 12-08 folder). WSTART 2026-10-12 (unchanged since 12-07).
+
+Update: last run **2026-12-10** (Thursday, unattended cloud run; previous 2026-12-09). WSTART 2026-10-12.

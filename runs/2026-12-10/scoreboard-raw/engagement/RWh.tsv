@@ -1,0 +1,10 @@
+# query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-11' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [pulled 2026-12-10]
+# footer: Showing 7 of 7 total results.
+(Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
+2026-12-09T18:03:25Z	Michael Lipman (81820750)	19109070614
+2026-12-09T18:40:56Z	Ryan Stroker (522778524)	19109070614
+2026-12-09T21:46:47Z	David Agee (82901291)	19109070614
+2026-12-09T14:51:51Z	Michael Lipman (81820750)	29955999753
+2026-12-09T17:40:29Z	Ben Conte (404745642)	50631438935
+2026-12-09T15:47:16Z	Michael Lipman (81820750)	53509263397
+2026-12-09T17:09:37Z	Gavin OHara (80449183)	53509263397
