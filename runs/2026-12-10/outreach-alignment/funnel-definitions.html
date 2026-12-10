@@ -1,198 +1,154 @@
 <title>Funnel Definitions</title>
-<meta name="claude:search" content="A one-glance gate chart for a builder sourcing team: county signals by type (plan submitted, plan approved, plat submitted, plat approved, other permits) run through five gates (timing, fit, financing, address, contact), and each gate shows how many leads it lets through, rules out or holds while a fact is missing, as a percentage. Ends with a qualified lead and the rep-confirmed project. Waterfall of blue columns on a pale ground.">
+<meta name="claude:search" content="A process explainer for a HubSpot admin: how a county filing becomes a qualified lead in a builder sourcing app, passes five gates (timing, fit, financing, address, contact), and becomes a HubSpot company and Lead, then a sequence, an engaged builder and a deal. Two swim lanes show what the app does and what HubSpot holds at each step, with a setup checklist and open questions.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, one-glance
-   IDEA a lead walking through gates; each gate keeps some, rules some out, holds some for a missing fact
-   PICTURE waterfall of stacked columns: signals by type, then one column per gate (blue kept, red out, amber waiting), big % filtered on top
-   COLOUR pale ground, navy ink, blue = kept, red = out, amber = waiting on a fact
+/* VOICE work: an explainer for Ron, who builds HubSpot; process first, numbers out of the way
+   IDEA a two-lane swim diagram: the app's lane on top, HubSpot's lane underneath, one column per step
+   PICTURE the 7-step swim lane; HubSpot cells carry the record and stage each step writes
+   COLOUR pale ground, navy ink, blue = our app, orange = HubSpot (its own colour family), amber = open question
    TYPE Manrope 800 + Manrope
-   LAYOUT title; waterfall full width; one card per gate aligned under it; definition 2 strip; decisions */
-:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#0a1626);--card:light-dark(#fff,#0f2036);--ink:light-dark(#0b2a4a,#e6eef9);--soft:light-dark(#5a6f88,#9fb3cc);--blue:light-dark(#1366e8,#4d8fff);--s1:light-dark(#0b4fc4,#7fb0ff);--s2:light-dark(#3f86f0,#5a95f0);--s3:light-dark(#86b3f6,#3a6fbf);--s4:light-dark(#c4daf9,#284f86);--navy:light-dark(#0b2a4a,#9cc3ff);--rule:light-dark(#d6e1ef,#23395a);--red:light-dark(#c2410c,#ff7a4a);--amber:light-dark(#e0a100,#d99a1a);--amberT:light-dark(#8a5300,#ffc25e)}
+   LAYOUT title; swim lane full width; gates in detail as 5 columns; Ron's setup list beside the open questions */
+:root{color-scheme:light dark;--bg:light-dark(#eef3fa,#0a1626);--card:light-dark(#fff,#0f2036);--ink:light-dark(#0b2a4a,#e6eef9);--soft:light-dark(#5a6f88,#9fb3cc);--blue:light-dark(#1366e8,#4d8fff);--pale:light-dark(#e3eefe,#13305a);--hs:light-dark(#d9480f,#ff8a4c);--hsbg:light-dark(#fff0e8,#3a1e10);--navy:light-dark(#0b2a4a,#9cc3ff);--rule:light-dark(#d6e1ef,#23395a);--amber:light-dark(#8a5300,#ffc25e);--amberbg:light-dark(#fff4dc,#3a2a10)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;margin:0;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding-block:32px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 h1{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
-.sub{margin:8px 0 0;color:var(--soft);font-size:16px;max-width:70ch}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:700;margin:18px 0 0}
-.key span{display:inline-flex;gap:7px;align-items:center}
-.key i{width:14px;height:14px;border-radius:4px;display:inline-block}
-.board{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:22px 20px 18px;margin-top:16px}
-.flow{display:grid;grid-template-columns:1.35fr repeat(5,minmax(0,1fr)) .9fr;gap:0}
-.col{display:grid;grid-template-rows:84px 300px auto;text-align:center;position:relative}
-.col+.col{border-left:1px dashed var(--rule)}
-.top{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 6px 10px}
-.gate{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
-.top h3{margin:2px 0 0;font-size:17px;font-weight:800;line-height:1.15}
-.top .new{font-size:11.5px;font-weight:800;color:#fff;background:var(--red);border-radius:999px;padding:1px 8px;margin-top:4px}
-.bars{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 14%;position:relative}
-.stack{width:100%;display:flex;flex-direction:column;border-radius:8px 8px 0 0;overflow:hidden}
-.seg{width:100%;display:grid;place-items:center;font-size:12.5px;font-weight:800;color:#fff;min-height:3px;overflow:hidden;white-space:nowrap}
-.seg.k{background:var(--blue)}.seg.r{background:var(--red)}.seg.a{background:var(--amber);color:#3a2400}
-.pct{position:absolute;top:0;left:0;right:0;font-size:clamp(24px,2.6vw,34px);font-weight:800;line-height:1;letter-spacing:-.02em}
-.pct small{display:block;font-size:12px;font-weight:700;color:var(--soft);letter-spacing:0;margin-top:3px}
-.foot{padding:10px 6px 0;border-top:3px solid var(--navy)}
-.foot b{font-size:22px;font-weight:800;display:block;line-height:1.1}
-.foot span{font-size:12.5px;color:var(--soft)}
-.sig .stack{border-radius:8px 8px 0 0}
-.sig .seg{color:#fff;font-size:12px;justify-items:start;padding-left:8px}
-.sig .seg.t4{color:var(--ink)}
-.slist{list-style:none;margin:8px 0 0;padding:0 6px;text-align:left;font-size:13px}
-.slist li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
-.slist i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
-.slist .z{color:var(--soft)}
-.end .bars{align-items:center}
-.q{width:84px;height:84px;border-radius:20px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:40px;font-weight:800;margin-bottom:2px}
-.scale{font-size:12px;color:var(--soft);margin:10px 0 0}
-.fl{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:0}
-.fl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.35;font-weight:600}
-.fl li span:first-child{display:flex;gap:7px}
-.fl li span:first-child::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none}
-.ct{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;white-space:nowrap}
-.ct b{color:var(--red)}.ct em{font-style:normal;font-weight:800;color:var(--amberT)}.ct i{font-style:normal;color:var(--soft)}
-.card .src{margin-top:auto;padding-top:8px;font-size:12px;color:var(--soft)}
-.tbl{margin-top:18px;background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:6px 18px 10px;overflow-x:auto}
-.tbl table{border-collapse:collapse;width:100%;font-size:14.5px}
-.tbl th{text-align:left;font-size:12.5px;color:var(--soft);font-weight:800;padding:10px 8px;border-bottom:2px solid var(--navy)}
-.tbl td{padding:8px;border-bottom:1px solid var(--rule);vertical-align:top}
-.tbl .nm{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:800}
-.tbl td.o{color:var(--red)}.tbl td.w{color:var(--amberT)}
-.tbl .gt{font-weight:800;font-size:15px;white-space:nowrap;border-right:1px solid var(--rule)}
-.tbl .gt span{display:block;font-size:11.5px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
-.tbl .gt em{font-style:normal;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 7px}
-.tbl tr.sub td{background:var(--pale,color-mix(in srgb,var(--blue) 8%,var(--card)));font-weight:800;border-bottom:2px solid var(--rule)}
-.tbl tr.sub td:last-child{color:var(--blue);font-size:16px}
-.tbl tr.tot td{font-weight:800;background:color-mix(in srgb,var(--navy) 8%,var(--card))}
-.tbl tr.tot td:last-child{font-size:18px}
-.tbl tr.end td:last-child{color:var(--blue);font-size:22px}
-@media(max-width:600px){.tbl{padding:4px 8px}.tbl table{font-size:13px}.tbl td,.tbl th{padding:6px 4px}.tbl .gt{white-space:normal}}
-.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
-.card .g{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
-.card h4{margin:0;font-size:16px;font-weight:800}
-.card .qn{margin:0;font-size:14px;font-weight:700}
-.card p{margin:0;font-size:13px;line-height:1.4;color:var(--soft)}
-.card .why{margin-top:auto;padding-top:8px;border-top:1px solid var(--rule);font-size:12.5px;line-height:1.45}
-.card .why b{color:var(--red)}.card .why em{font-style:normal;font-weight:800;color:var(--amberT)}
-.card.added{border:2px solid var(--red)}
-.after{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.sub{margin:8px 0 0;color:var(--soft);font-size:16.5px;max-width:72ch}
+.swim{margin-top:24px;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px;overflow:hidden}
+.grid{display:grid;grid-template-columns:120px repeat(7,minmax(0,1fr));gap:0}
+.lane{font-size:13px;font-weight:800;padding:12px 10px;display:flex;align-items:center;border-radius:12px 0 0 12px}
+.lane.app{background:var(--pale);color:var(--blue)}
+.lane.hs{background:var(--hsbg);color:var(--hs)}
+.hd{text-align:center;padding:0 6px 12px}
+.hd .n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--card);display:inline-grid;place-items:center;font-weight:800;font-size:15px}
+.hd h3{margin:6px 0 0;font-size:15.5px;line-height:1.2;font-weight:800}
+.cell{padding:12px 10px;font-size:13.5px;line-height:1.4;position:relative}
+.cell.app{background:var(--pale)}
+.cell.hs{background:var(--hsbg);border-top:3px solid var(--card)}
+.cell.app::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;border-top:3px solid var(--blue);border-right:3px solid var(--blue);transform:translateY(-50%) rotate(45deg);z-index:1}
+.cell.app.last::after{display:none}
+.cell b{display:block;font-size:14px}
+.rec{display:inline-block;font-size:12px;font-weight:800;border:2px solid var(--hs);color:var(--hs);border-radius:8px;padding:1px 7px;margin:2px 4px 2px 0;background:var(--card)}
+.stg{display:inline-block;font-size:12px;font-weight:800;background:var(--hs);color:#fff;border-radius:999px;padding:1px 9px;margin-top:4px}
+.none{color:var(--soft);font-style:italic}
+.cell.hs.end{border-radius:0 0 12px 0}.cell.app.l{border-radius:0 12px 0 0}
+.def{display:grid;grid-template-columns:120px minmax(0,1fr);margin-top:12px;font-size:14px;color:var(--soft)}
+.def b{color:var(--ink)}
+h2{font-size:22px;font-weight:800;margin:34px 0 4px}
+.h2s{margin:0 0 14px;color:var(--soft)}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.gate{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px}
+.gate .k{font-size:12px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.gate h3{margin:2px 0 2px;font-size:18px;font-weight:800}
+.gate .q{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--soft)}
+.gate ul{margin:0;padding:0;list-style:none}
+.gate li{display:flex;gap:8px;font-size:14px;line-height:1.35;padding:6px 0;border-top:1px solid var(--rule)}
+.gate li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none}
+.gate .src{margin:8px 0 0;font-size:12.5px;color:var(--soft)}
+.rule3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.rule3 div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;font-size:14px}
+.rule3 b{display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:8px}
 .box{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:16px 18px}
-.box h2{margin:0 0 6px;font-size:17px;font-weight:800;display:flex;gap:10px;align-items:center}
-.m{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font-size:14px;font-weight:800;flex:none}
-.box p{margin:0;font-size:14.5px}
-.box ul{margin:8px 0 0;padding-left:18px;font-size:14px}
-.ratify{border:2px dashed var(--amberT)}
-.ratify h2{color:var(--amberT)}
-.ratify li{margin:4px 0}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.after{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){
- .flow{grid-template-columns:minmax(0,1fr)}
- .col{grid-template-rows:none;grid-template-columns:84px minmax(0,1fr) 78px;align-items:center;text-align:left;padding:10px 0;border-bottom:1px dashed var(--rule)}
- .col+.col{border-left:0}
- .top{align-items:flex-start;padding:0 8px 0 0}
- .top h3{font-size:15px}
- .bars{flex-direction:row;justify-content:flex-start;align-items:center;padding:0;height:40px;gap:0}
- .bars .stack{max-width:calc(100% - 56px)}
- .stack{flex-direction:row;height:30px;border-radius:0 6px 6px 0}
- .seg{min-width:3px;height:100%;min-height:0}
- .pct{position:static;font-size:16px;order:2;margin-left:8px;white-space:nowrap}
- .pct small{display:none}
- .foot{border:0;padding:0;text-align:right}
- .foot b{font-size:18px}
- .slist{grid-column:1/4}
- .q{width:52px;height:52px;font-size:24px;border-radius:12px}
- .cards{grid-template-columns:minmax(0,1fr)}
+.box h3{margin:0 0 8px;font-size:17px;font-weight:800}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.box li::before{content:"";width:16px;height:16px;border:2px solid var(--hs);border-radius:4px;margin-top:3px}
+.box.q li::before{border-color:var(--amber);border-radius:50%}
+.box.q{background:var(--amberbg);border-color:transparent}
+.box small{display:block;color:var(--soft);font-size:13px}
+.note{margin-top:18px;font-size:13.5px;color:var(--soft)}
+@media(max-width:1060px){.gates{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .lane,.corner{display:none}
+ .hd{grid-column:1/3;text-align:left;display:flex;gap:10px;align-items:center;padding:14px 0 8px}
+ .hd h3{margin:0}
+ .cell.app::after{display:none}
+ .cell{border-radius:10px}
+ .cell.hs{border-top:0;margin-left:6px}
+ .def{grid-template-columns:minmax(0,1fr)}
+ .two,.rule3{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:600px){.gates{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}.hd{grid-column:1}.cell.hs{margin:6px 0 0}}
 </style>
 
 <div class="wrap">
-  <h1>A lead walks through 5 gates</h1>
-  <p class="sub">All 419 leads on Keenan's sheet (last changed Dec 5), every builder included. Each gate keeps a lead, rules it out, or holds it until a missing fact arrives. 4 passed all five.</p>
-  <div class="key"><span><i style="background:var(--blue)"></i>kept, moves on</span><span><i style="background:var(--red)"></i>out: proven not a fit</span><span><i style="background:var(--amber)"></i>waiting: a fact is missing</span></div>
+  <h1>How a county filing becomes a HubSpot Lead</h1>
+  <p class="sub">For Ron, before Friday's 9–11. Top lane: what our app does on its own. Bottom lane: what lands in HubSpot at each step. The app creates the company and the Lead; reps run the sequence.</p>
 
-  <div class="board">
-    <div class="flow" id="flow"></div>
-    <p class="scale">Column height on a square-root scale so small counts stay visible. Gates run in this order, cheapest first; a lead stops at the first gate it doesn't pass.</p>
+  <div class="swim">
+    <div class="grid" id="grid"></div>
+    <div class="def"><span></span><span><b>One Lead = one project</b> (a builder's site). A builder with three projects has one company and three Leads.</span></div>
   </div>
 
-  <div class="tbl"><table id="tbl"></table></div>
+  <h2>Step 2 in detail: the five gates</h2>
+  <p class="h2s">Run in this order, cheapest first. A lead stops at the first filter it misses.</p>
+  <div class="gates" id="gates"></div>
+  <div class="rule3">
+    <div><b>Pass every filter → qualified</b>The app moves to step 3 and writes to HubSpot.</div>
+    <div><b>Proven wrong → out</b>Not a fit. It comes back only with a new filing.</div>
+    <div><b>A fact is missing → waiting</b>Never a pass. It moves on when the fact arrives.</div>
+  </div>
 
-  <div class="after">
+  <h2>For Friday</h2>
+  <div class="two">
     <div class="box">
-      <h2><span class="m">1</span>Qualified lead = passed all 5 gates</h2>
-      <p>The app then creates the HubSpot company + Lead (one per project), and it goes to a rep.</p>
-      <ul><li>Today's 4: MX4 (Oasis Residences), Skyline (Cullen Living), Clear Construction (1013 Gardner St), AISLA (Aisla Villas).</li></ul>
+      <h3>Ron sets up in HubSpot</h3>
+      <ul>
+        <li><span>Lead edit permission for Ryan's user<small>the app writes through his access; today it is blocked</small></span></li>
+        <li><span>14 Lead properties (project, site, lots, signal, loan check)<small>list: lead-fields-for-ron.csv</small></span></li>
+        <li><span>A 2-email sequence, builder name in Email 2</span></li>
+        <li><span>Disqualification reasons that fit us<small>already financed · not their project · not a builder · too late · no capital need · wrong contact</small></span></li>
+        <li><span>Owner optional on create, companies and contacts<small>item 17</small></span></li>
+        <li><span>Copy Lead project fields to the deal at New Submission</span></li>
+      </ul>
     </div>
-    <div class="box">
-      <h2><span class="m">2</span>Project = the rep confirms on a real call</h2>
-      <p>Sequence → engaged (a reply or a connected call, never a voicemail) → Quick check: theirs, lots and stage right, needs capital → HubSpot deal. If not, the Lead closes with a reason.</p>
+    <div class="box q">
+      <h3>Decide together</h3>
+      <ul>
+        <li><span>Lead name<small>pick: Builder – Project (County ST)</small></span></li>
+        <li><span>The sequence runs on the Lead's primary contact, started from the Lead?</span></li>
+        <li><span>Lead created at qualify (owner blank) or at allocation (owner = rep)?<small>pick: at qualify; the release sets the owner</small></span></li>
+        <li><span>How the app reads the sequence step to show "day N"</span></li>
+      </ul>
     </div>
   </div>
-
-  <div class="box ratify" style="margin-top:16px">
-    <h2>To ratify</h2>
-    <ul>
-      <li><b>Decided Dec 10:</b> one funnel for Projects & land and the lead tabs (deduped on site, 24-month cap, estimated dates wait), and Keenan's "confirmed" builder counts as proof at Fit. Being built.</li><li><b>Fit still waiting (175):</b> A gather the facts before it qualifies · B qualify on Keenan's data, flagged. Pick A.</li>
-      <li><b>Address not run yet:</b> A run the address check on every lead before it qualifies · B let unknown through, flagged. Pick A.</li>
-      <li><b>Other permits:</b> add them as a 5th signal type once a feed exists.</li>
-    </ul>
-  </div>
+  <p class="note">Sources of every fact: Keenan's sheet (filings, builders, sites), Elementix (loans, parcel owners, contacts), HubSpot (owners, activity). Counts for each gate are in the prep notes; this page is the process.</p>
 </div>
 
 <script>
 {
-  const SIG=[["Plan submitted",179,"var(--s1)"],["Plan approved",132,"var(--s2)"],["Plat submitted",38,"var(--s3)"],["Plat approved",70,"var(--s4)"],["Other permits",0,""]];
-  const G=[
-    {n:1,h:"Timing",in:419,k:325,r:93,a:1,q:"Is the loan need happening now?",src:"Keenan's filing dates + permit count",f:[
-      ["Filing date on record",0,1],
-      ["Inside the call window for its stage (plan or plat not too old)",25,0],
-      ["Not already building: permits or sales on under half the lots",68,0]]},
-    {n:2,h:"Fit",added:true,in:325,k:61,r:89,a:175,q:"Real homebuilder, real project?",src:"Keenan's Builders tab and builder_confidence + Verify facts",f:[
-      ["Builder on record",61,0],
-      ["Builds homes for sale (Keenan \"confirmed\" or Verify facts)",7,126],
-      ["Home-building project, not commercial",12,0],
-      ["Project named",5,0],
-      ["5+ single-family lots",4,49]]},
-    {n:3,h:"Financing",in:61,k:34,r:0,a:27,q:"Not already financed?",src:"Elementix loan check, in the call window only",f:[
-      ["Loan check run on the lead",0,17],
-      ["Site address to search loans",0,3],
-      ["Loan type readable (construction vs lot, land, A&D)",0,7],
-      ["Open construction loans on under 75% of the lots",0,0]]},
-    {n:4,h:"Address",in:34,k:5,r:1,a:28,q:"Is the project truly theirs?",src:"Keenan's site address + Elementix parcel owner",f:[
-      ["Address check run on the lead",0,15],
-      ["An exact parcel at the site",0,5],
-      ["Parcel owner is the builder or one of its LLCs",1,8]]},
-    {n:5,h:"Contact",in:5,k:4,r:0,a:1,q:"Can a rep reach a decision maker?",src:"HubSpot → Keenan's contacts → Elementix; paid unlock only after Financing passes, 25 a day",f:[
-      ["A named decision maker",0,0],
-      ["A deliverable email or a working phone",0,1]]}
+  const S=[
+    {h:"Signal",app:["<b>A filing lands</b>Plan submitted or approved, plat submitted or approved, other permits. From Keenan's sheet."],hs:'<span class="none">nothing yet</span>'},
+    {h:"Five gates",app:["<b>Checked automatically</b>Timing → Fit → Financing → Address → Contact. Details below."],hs:'<span class="none">nothing yet</span>'},
+    {h:"Qualified",app:["<b>Duplicate check, then write</b>Reuse the builder's company if it exists; else create it."],hs:'<span class="rec">Company</span><span class="rec">Lead</span><span class="rec">Contact</span><br><span class="stg">Lead: New</span>'},
+    {h:"Allocated",app:["<b>Ryan approves the list</b>The Lead goes to a rep's Rough."],hs:'Lead owner = the rep'},
+    {h:"Sequence",app:["<b>Rep starts the sequence</b>The app shows which day it's on."],hs:'2-email sequence on the Lead\'s contact<br><span class="stg">Attempting</span>'},
+    {h:"Engaged",app:["<b>A real conversation</b>A reply, a connected call or a meeting. Never a voicemail."],hs:'Logged call or email<br><span class="stg">Connected</span>'},
+    {h:"Project",app:["<b>Rep confirms in the app</b>Theirs, lots and stage right, needs capital."],hs:'<span class="rec">Deal</span> New Submission<br><span class="stg">Lead: Qualified</span><br><span class="none">no → Disqualified + reason</span>'}
   ];
-  const MAX=419,H=222,h=n=>n?Math.max(Math.sqrt(n/MAX)*H,4):0;
-  const phone=()=>matchMedia("(max-width:760px)").matches;
-  const draw=()=>{
-    const p=phone(),dim=n=>p?`width:${(h(n)/H*100).toFixed(1)}%`:`height:${h(n).toFixed(1)}px`;
-    let o=`<div class="col sig"><div class="top"><span class="gate">Signals</span><h3>Live projects</h3></div><div class="bars"><div class="stack" style="${p?'flex-direction:row;':''}">${SIG.filter(s=>s[1]).map((s,i)=>`<div class="seg ${'t'+(i+1)}" style="background:${s[2]};${p?`width:${(s[1]/MAX*100).toFixed(1)}%`:`height:${(s[1]/MAX*H).toFixed(1)}px`}">${p?'':s[1]}</div>`).join("")}</div></div><div class="foot"><b>419</b><span>signals</span></div><ul class="slist">${SIG.map(s=>`<li class="${s[1]?'':'z'}"><span><i style="background:${s[2]||'transparent'};${s[2]?'':'border:1.5px dashed var(--soft)'}"></i>${s[0]}</span><b>${s[1]||'not in feed'}</b></li>`).join("")}</ul></div>`;
-    o+=G.map(g=>{
-      const out=g.r+g.a,pc=Math.round(out/g.in*100);
-      const segs=(p?[["k",g.k],["a",g.a],["r",g.r]]:[["r",g.r],["a",g.a],["k",g.k]]).filter(s=>s[1]);
-      const tot=h(g.in);
-      return `<div class="col"><div class="top"><span class="gate">Gate ${g.n}</span><h3>${g.h}</h3>${g.added?'<span class="new">added</span>':''}</div><div class="bars"><div class="pct">−${pc}%<small>${g.r?g.r+' out · ':''}${g.a} waiting</small></div><div class="stack" style="${dim(g.in)}">${segs.map(s=>`<div class="seg ${s[0]}" style="${p?'width':'height'}:${(s[1]/g.in*100).toFixed(2)}%">${(!p&&s[1]/g.in*tot>16)?s[1]:''}</div>`).join("")}</div></div><div class="foot"><b>${g.k}</b><span>kept of ${g.in}</span></div></div>`;
-    }).join("");
-    o+=`<div class="col end"><div class="top"><span class="gate">Through</span><h3>Qualified</h3></div><div class="bars"><div class="q">4</div></div><div class="foot"><b>1.0%</b><span>of signals</span></div></div>`;
-    document.getElementById("flow").innerHTML=o;
+  let o='<div class="corner"></div>'+S.map((s,i)=>`<div class="hd" style="grid-column:${i+2};grid-row:1"><span class="n">${i+1}</span><h3>${s.h}</h3></div>`).join("");
+  o+='<div class="lane app" style="grid-row:2;grid-column:1">Our app</div><div class="lane hs" style="grid-row:3;grid-column:1">HubSpot</div>';
+  o+=S.map((s,i)=>`<div class="cell app${i==S.length-1?' last l':''}" style="grid-column:${i+2};grid-row:2">${s.app.join("")}</div><div class="cell hs${i==S.length-1?' end':''}" style="grid-column:${i+2};grid-row:3">${s.hs}</div>`).join("");
+  const g=document.getElementById("grid");
+  const narrow=matchMedia("(max-width:860px)");
+  const render=()=>{
+    if(narrow.matches){g.innerHTML=S.map((s,i)=>`<div class="hd"><span class="n">${i+1}</span><h3>${s.h}</h3></div><div class="cell app">${s.app.join("")}</div><div class="cell hs">${s.hs}</div>`).join("")}
+    else g.innerHTML=o;
   };
-  {
-    let net=419,rows=`<thead><tr><th>Gate</th><th>Filter</th><th class="nm">Out</th><th class="nm">Waiting</th><th class="nm">Leads left</th></tr></thead><tbody><tr class="tot"><td colspan="2">All leads on Keenan's sheet: plan submitted 179 · plan approved 132 · plat submitted 38 · plat approved 70 · other permits (not in feed)</td><td></td><td></td><td class="nm">419</td></tr>`;
-    G.forEach(g=>{
-      g.f.forEach((x,i)=>{net-=x[1]+x[2];rows+=`<tr${i==0?' class="first"':''}>${i==0?`<td rowspan="${g.f.length}" class="gt"><span>Gate ${g.n}</span>${g.h}${g.added?' <em>added</em>':''}</td>`:''}<td>${x[0]}</td><td class="nm o">${x[1]||'–'}</td><td class="nm w">${x[2]||'–'}</td><td class="nm">${net}</td></tr>`});
-      rows+=`<tr class="sub"><td colspan="2">After ${g.h.toLowerCase()}</td><td class="nm o">${g.r||'–'}</td><td class="nm w">${g.a||'–'}</td><td class="nm">${g.k}</td></tr>`;
-    });
-    rows+=`<tr class="tot end"><td colspan="2">Qualified: passed all 5 gates</td><td class="nm o">183</td><td class="nm w">232</td><td class="nm">4</td></tr></tbody>`;
-    document.getElementById("tbl").innerHTML=rows;
-  }
-  draw();
-  const mq=matchMedia("(max-width:760px)");mq.addEventListener("change",draw);
+  render();narrow.addEventListener("change",render);
+
+  const G=[
+    {h:"Timing",q:"Is the loan need happening now?",f:["Filing date on record","Inside the call window for its stage (24 months at most)","Not already building: permits on under half the lots"],src:"Keenan's filing dates and permits"},
+    {h:"Fit",q:"Real homebuilder, real project?",f:["Builder on record","Builds homes for sale (Keenan \"confirmed\" counts)","Home-building project, not commercial","Project named","5+ single-family lots"],src:"Keenan's Builders tab + our checks"},
+    {h:"Financing",q:"Not already financed?",f:["Loan check run on the site","Loan type readable (construction vs land)","Open construction loans on under 75% of the lots"],src:"Elementix recorded loans"},
+    {h:"Address",q:"Is the project truly theirs?",f:["An exact parcel at the site","Parcel owner is the builder or one of its LLCs"],src:"Keenan's site + Elementix parcel owner"},
+    {h:"Contact",q:"Can a rep reach a decision maker?",f:["A named decision maker","A deliverable email or a working phone"],src:"HubSpot, then Keenan, then Elementix (paid, last)"}
+  ];
+  document.getElementById("gates").innerHTML=G.map((x,i)=>`<div class="gate"><span class="k">Gate ${i+1}</span><h3>${x.h}</h3><p class="q">${x.q}</p><ul>${x.f.map(t=>`<li>${t}</li>`).join("")}</ul><p class="src">Source: ${x.src}</p></div>`).join("");
 }
 </script>
