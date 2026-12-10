@@ -30,7 +30,7 @@ Ryan, 2026-12-10: tag `mvp-2026-12-10` only when this is green (`scripts/mvp_che
 | self-test | `scripts/unlock_queue.py` | pass | unlock_queue self-test: 1 passed (only loan-cleared or no-address leads without a contact) |
 | self-test | `scripts/verify_queue.py` | pass | verify_queue self-test: 7 passed |
 | self-test | `scripts/verify_rule.py` | pass | verify_rule self-test: 38 passed |
-| check_run | `runs/2026-12-10` | FAIL | One build: published apps match a fresh build; Every logged touch reaches its Rough card |
+| check_run | `runs/2026-12-10` | pass | all checks pass |
 | rep save | `engage_checks` | pass | 2 rep save(s): Riverway Homes, Designer Construction |
 | rules logged | `rules/prioritization.json` | pass | rules log: the rules file matches its newest logged change |
-| open items | `data/open-items.csv` | pass | open items: PLAN.md matches the register |
+| open items | `data/open-items.csv` | FAIL | open items: PLAN.md's table differs from data/open-items.csv: run --render |
