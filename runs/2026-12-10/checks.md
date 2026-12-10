@@ -26,3 +26,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
+| Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
+| Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
+| The Loop: one definition, one function | pass | 0 |

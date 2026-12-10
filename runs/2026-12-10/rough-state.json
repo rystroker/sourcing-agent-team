@@ -454,6 +454,38 @@
      "builder": "Impression Homes",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "44952823968",
      "day": 0,
      "emails": 0,
@@ -465,6 +497,17 @@
      "last_touch": null,
      "loop_start": "2026-12-07",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "12",
      "metro": "Charlotte / Mecklenburg",
      "noLoan": true,
@@ -472,79 +515,86 @@
      "p_financed": "0.09",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -567,6 +617,38 @@
      "builder": "Level Up Contracting",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Day 1 call + Email 1: not started",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: not started",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: not started",
+       "email"
+      ]
+     ],
      "company_id": "62247088476",
      "day": 0,
      "emails": 0,
@@ -578,6 +660,17 @@
      "last_touch": null,
      "loop_start": "2026-12-07",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 6,
+      "next_due": "",
+      "next_label": "Day 1 call · starts with your first attempt",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "13",
      "metro": "Charlotte / Cabarrus",
      "noLoan": false,
@@ -585,79 +678,86 @@
      "p_financed": "0.25",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "not started",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "not started",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "not started",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "not started",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "not started",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "not started",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "not started",
        "step": 7
       }
@@ -680,6 +780,38 @@
      "builder": "Partners in Building",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "35134229784",
      "day": 0,
      "emails": 0,
@@ -691,6 +823,17 @@
      "last_touch": null,
      "loop_start": "2026-12-07",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "41",
      "metro": "Houston / Fort Bend",
      "noLoan": true,
@@ -698,79 +841,86 @@
      "p_financed": "0.1",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -808,6 +958,38 @@
      "builder": "Hopper Communities",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Day 1 call + Email 1: not started",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: not started",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: not started",
+       "email"
+      ]
+     ],
      "company_id": "20360293642",
      "day": 0,
      "emails": 0,
@@ -819,6 +1001,17 @@
      "last_touch": null,
      "loop_start": "2026-12-01",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 6,
+      "next_due": "",
+      "next_label": "Day 1 call · starts with your first attempt",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "20",
      "metro": "Charlotte / Mecklenburg",
      "noLoan": false,
@@ -826,79 +1019,86 @@
      "p_financed": "0.07",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "not started",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "not started",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "not started",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "not started",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "not started",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "not started",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "not started",
        "step": 7
       }
@@ -920,6 +1120,38 @@
      "builder": "Concept 8 Llc",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "29863267955",
      "day": 0,
      "emails": 0,
@@ -931,6 +1163,17 @@
      "last_touch": null,
      "loop_start": "2026-12-01",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "7",
      "metro": "Raleigh / Wake",
      "noLoan": false,
@@ -938,79 +1181,86 @@
      "p_financed": "0.5",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -1032,6 +1282,38 @@
      "builder": "TRIPLE A HOMES INC",
      "calls": 1,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Day 1: call 2026-12-04 + Email 1 2026-12-04",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: due 2026-12-10",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: due 2026-12-11",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-15",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-17",
+       "email"
+      ]
+     ],
      "company_id": "25182864790",
      "day": 5,
      "emails": 2,
@@ -1043,6 +1325,17 @@
      "last_touch": "2026-12-04",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-04",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "today",
+      "live_steps": 6,
+      "next_due": "2026-12-10",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 0,
+      "steps_done": 2,
+      "window_closed": false
+     },
      "lots": "9",
      "metro": "Raleigh / Chatham",
      "noLoan": false,
@@ -1050,79 +1343,86 @@
      "p_financed": "0.47",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-04",
-       "done_by": "call",
        "due": "2026-12-04",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "done on time",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-04",
-       "done_by": "email",
        "due": "2026-12-04",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
-       "days_late": 2,
+       "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "overdue",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "due",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
-       "done": "2026-12-04",
-       "done_by": "email",
+       "done": null,
        "due": "2026-12-11",
        "kind": "email",
        "label": "Day 6 Email 2",
-       "status": "done on time",
+       "live": true,
+       "status": "upcoming",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-15",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "upcoming",
        "step": 7
       }
@@ -1133,7 +1433,7 @@
      "site_code": "S-37037-00068",
      "slot": 7,
      "status": "filled",
-     "steps_done": 3,
+     "steps_done": 2,
      "texts": 0,
      "touches": 3,
      "type": "plat recorded",
@@ -1144,6 +1444,38 @@
      "builder": "Sangster Investments",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "39089855536",
      "day": 0,
      "emails": 0,
@@ -1155,6 +1487,17 @@
      "last_touch": null,
      "loop_start": "2026-12-07",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "9",
      "metro": "Charlotte / Cabarrus",
      "noLoan": false,
@@ -1162,79 +1505,86 @@
      "p_financed": "0.6",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -1257,6 +1607,38 @@
      "builder": "Niblock Homes",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Day 1 call + Email 1: not started",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: not started",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: not started",
+       "email"
+      ]
+     ],
      "company_id": "55605177865",
      "day": 0,
      "emails": 0,
@@ -1268,6 +1650,17 @@
      "last_touch": null,
      "loop_start": "2026-12-01",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 6,
+      "next_due": "",
+      "next_label": "Day 1 call · starts with your first attempt",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "25",
      "metro": "Charlotte / Cabarrus",
      "noLoan": false,
@@ -1275,79 +1668,86 @@
      "p_financed": "0.62",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "not started",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "not started",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "not started",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "not started",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "not started",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "not started",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "not started",
        "step": 7
       }
@@ -1369,6 +1769,38 @@
      "builder": "NEW HOME INC LLC",
      "calls": 2,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Day 1: call 2026-12-02 + Email 1 2026-12-02",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "r",
+       "Day 5 follow-up call: missed (due 2026-12-08)",
+       "call"
+      ],
+      [
+       "r",
+       "Day 6 Email 2: missed (due 2026-12-09)",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-11",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-15",
+       "email"
+      ]
+     ],
      "company_id": "19238114686",
      "day": 7,
      "emails": 3,
@@ -1380,6 +1812,17 @@
      "last_touch": "2026-12-02",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-02",
+     "loop_summary": {
+      "days_late": 2,
+      "finished": false,
+      "group": "overdue",
+      "live_steps": 6,
+      "next_due": "2026-12-08",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 2,
+      "steps_done": 2,
+      "window_closed": false
+     },
      "lots": "24",
      "metro": "Raleigh / Harnett",
      "noLoan": false,
@@ -1387,80 +1830,87 @@
      "p_financed": "0.6",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-02",
-       "done_by": "call",
        "due": "2026-12-02",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "done on time",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-02",
-       "done_by": "email",
        "due": "2026-12-02",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
-       "days_late": 4,
+       "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-04",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "overdue",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
-       "days_late": 0,
-       "done": "2026-12-02",
-       "done_by": "call",
+       "days_late": 2,
+       "done": null,
        "due": "2026-12-08",
        "kind": "call",
        "label": "Day 5 follow-up call",
-       "status": "done on time",
+       "live": true,
+       "status": "overdue",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
-       "days_late": 0,
-       "done": "2026-12-02",
-       "done_by": "email",
+       "days_late": 1,
+       "done": null,
        "due": "2026-12-09",
        "kind": "email",
        "label": "Day 6 Email 2",
-       "status": "done on time",
+       "live": true,
+       "status": "overdue",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-11",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
-       "done": "2026-12-02",
-       "done_by": "email",
+       "done": null,
        "due": "2026-12-15",
        "kind": "email",
        "label": "Day 10 Email 3",
-       "status": "done on time",
+       "live": true,
+       "status": "upcoming",
        "step": 7
       }
      ],
@@ -1470,7 +1920,7 @@
      "site_code": "S-37085-00039",
      "slot": 10,
      "status": "filled",
-     "steps_done": 5,
+     "steps_done": 2,
      "texts": 0,
      "touches": 5,
      "type": "plat recorded"
@@ -1480,6 +1930,38 @@
      "builder": "TruForge Homes",
      "calls": 2,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Day 1: call 2026-12-07 + Email 1 2026-12-07",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: due 2026-12-11",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: due 2026-12-14",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-16",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-18",
+       "email"
+      ]
+     ],
      "company_id": "62139887013",
      "day": 4,
      "emails": 1,
@@ -1491,6 +1973,17 @@
      "last_touch": "2026-12-07",
      "loop_start": "2026-12-03",
      "loop_started": "2026-12-07",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 6,
+      "next_due": "2026-12-11",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 0,
+      "steps_done": 2,
+      "window_closed": false
+     },
      "lots": "5",
      "metro": "Charlotte / Cabarrus",
      "noLoan": false,
@@ -1498,79 +1991,86 @@
      "p_financed": "0.29",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-07",
-       "done_by": "call",
        "due": "2026-12-07",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "done on time",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-07",
-       "done_by": "email",
        "due": "2026-12-07",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
-       "days_late": 1,
+       "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-09",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "overdue",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
-       "done": "2026-12-07",
-       "done_by": "call",
+       "done": null,
        "due": "2026-12-11",
        "kind": "call",
        "label": "Day 5 follow-up call",
-       "status": "done on time",
+       "live": true,
+       "status": "upcoming",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "upcoming",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-18",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "upcoming",
        "step": 7
       }
@@ -1582,7 +2082,7 @@
      "site_code": "NL-EA9AAC43",
      "slot": 11,
      "status": "filled",
-     "steps_done": 3,
+     "steps_done": 2,
      "texts": 0,
      "touches": 3,
      "type": "plat recorded",
@@ -1593,6 +2093,38 @@
      "builder": "PRECISION CUSTOM HOMES & RENOVATIONS",
      "calls": 1,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Attempt 1 logged",
+       "touch"
+      ],
+      [
+       "g",
+       "Attempt 2 logged",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "31197305698",
      "day": 6,
      "emails": 1,
@@ -1604,6 +2136,17 @@
      "last_touch": "2026-12-03",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-03",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 2,
+      "window_closed": false
+     },
      "lots": "35",
      "metro": "Raleigh / Harnett",
      "noLoan": false,
@@ -1611,79 +2154,86 @@
      "p_financed": "0.47",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": "2026-12-03",
-       "done_by": "call",
+       "done": null,
        "due": "2026-12-03",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": "2026-12-03",
-       "done_by": "email",
+       "done": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-09",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -1944,6 +2494,38 @@
      "builder": "Ascot Homes",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "y",
+       "Day 1: Email 1 sent 2026-12-01 · no call logged",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "r",
+       "Day 5 follow-up call: missed (due 2026-12-07)",
+       "call"
+      ],
+      [
+       "r",
+       "Day 6 Email 2: missed (due 2026-12-08)",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-10",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-14",
+       "email"
+      ]
+     ],
      "company_id": "33759721627",
      "day": 8,
      "emails": 1,
@@ -1955,6 +2537,17 @@
      "last_touch": "2026-12-01",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-01",
+     "loop_summary": {
+      "days_late": 3,
+      "finished": false,
+      "group": "overdue",
+      "live_steps": 6,
+      "next_due": "2026-12-07",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 2,
+      "steps_done": 1,
+      "window_closed": false
+     },
      "lots": "11",
      "metro": "Raleigh / Harnett",
      "noLoan": false,
@@ -1962,79 +2555,86 @@
      "p_financed": "0.6",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-01",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "email only",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-01",
-       "done_by": "email",
        "due": "2026-12-01",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
-       "days_late": 5,
+       "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "overdue",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 3,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "overdue",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 2,
        "done": null,
-       "done_by": null,
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "overdue",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "due",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "upcoming",
        "step": 7
       }
@@ -2056,6 +2656,38 @@
      "builder": "WEAVER HOMES",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "56012774916",
      "day": 0,
      "emails": 0,
@@ -2067,6 +2699,17 @@
      "last_touch": null,
      "loop_start": "2026-12-01",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "5",
      "metro": "Raleigh / Harnett",
      "noLoan": false,
@@ -2074,79 +2717,86 @@
      "p_financed": "0.22",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -2168,6 +2818,38 @@
      "builder": "Kinger Homes",
      "calls": 1,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Day 1: call 2026-12-09 + Email 1 2026-12-09",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: due 2026-12-15",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: due 2026-12-16",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-18",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-22",
+       "email"
+      ]
+     ],
      "company_id": "20360324871",
      "day": 2,
      "emails": 1,
@@ -2179,6 +2861,17 @@
      "last_touch": "2026-12-09",
      "loop_start": "2026-12-07",
      "loop_started": "2026-12-09",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 6,
+      "next_due": "2026-12-15",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 0,
+      "steps_done": 2,
+      "window_closed": false
+     },
      "lots": "38",
      "metro": "Charlotte / Mecklenburg",
      "noLoan": true,
@@ -2186,79 +2879,86 @@
      "p_financed": "0.08",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-09",
-       "done_by": "call",
        "due": "2026-12-09",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "done on time",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-09",
-       "done_by": "email",
        "due": "2026-12-09",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-11",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "upcoming",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-15",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "upcoming",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-18",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-22",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "upcoming",
        "step": 7
       }
@@ -2281,6 +2981,38 @@
      "builder": "DURHAM BUILDING CO LLC",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Attempt 1 logged",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "61846616928",
      "day": 8,
      "emails": 1,
@@ -2292,6 +3024,17 @@
      "last_touch": "2026-12-01",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-01",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 1,
+      "window_closed": false
+     },
      "lots": "20",
      "metro": "Raleigh / Durham",
      "noLoan": false,
@@ -2299,79 +3042,86 @@
      "p_financed": "0.5",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-01",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": "2026-12-01",
-       "done_by": "email",
+       "done": null,
        "due": "2026-12-01",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -2393,6 +3143,38 @@
      "builder": "BUILD RALEIGH, LLC",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "y",
+       "Day 1: Email 1 sent 2026-12-07 · no call logged",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: due 2026-12-11",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: due 2026-12-14",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-16",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-18",
+       "email"
+      ]
+     ],
      "company_id": "61846616676",
      "day": 4,
      "emails": 1,
@@ -2404,6 +3186,17 @@
      "last_touch": "2026-12-07",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-07",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 6,
+      "next_due": "2026-12-11",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 0,
+      "steps_done": 1,
+      "window_closed": false
+     },
      "lots": "19",
      "metro": "Raleigh / Wake",
      "noLoan": false,
@@ -2411,79 +3204,86 @@
      "p_financed": "0.5",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "email only",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-07",
-       "done_by": "email",
        "due": "2026-12-07",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
-       "days_late": 1,
+       "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-09",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "overdue",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-11",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "upcoming",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-18",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "upcoming",
        "step": 7
       }
@@ -2505,6 +3305,38 @@
      "builder": "Massengill Design-Build",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Attempt 1 logged",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "30631757861",
      "day": 6,
      "emails": 1,
@@ -2516,6 +3348,17 @@
      "last_touch": "2026-12-03",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-03",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 1,
+      "window_closed": false
+     },
      "lots": "7",
      "metro": "Raleigh / Wake",
      "noLoan": false,
@@ -2523,79 +3366,86 @@
      "p_financed": "0.5",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-03",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": "2026-12-03",
-       "done_by": "email",
+       "done": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-09",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -2617,6 +3467,38 @@
      "builder": "Caruso Homes",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "y",
+       "Day 1: Email 1 sent 2026-12-01 · no call logged",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "r",
+       "Day 5 follow-up call: missed (due 2026-12-07)",
+       "call"
+      ],
+      [
+       "g",
+       "Day 6 Email 2: done 2026-12-08",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-10",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-14",
+       "email"
+      ]
+     ],
      "company_id": "21136298077",
      "day": 8,
      "emails": 2,
@@ -2628,6 +3510,17 @@
      "last_touch": "2026-12-08",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-01",
+     "loop_summary": {
+      "days_late": 3,
+      "finished": false,
+      "group": "overdue",
+      "live_steps": 6,
+      "next_due": "2026-12-07",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 1,
+      "steps_done": 2,
+      "window_closed": false
+     },
      "lots": "36",
      "metro": "Houston / Montgomery",
      "noLoan": false,
@@ -2635,79 +3528,86 @@
      "p_financed": "0.63",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-01",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "email only",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-01",
-       "done_by": "email",
        "due": "2026-12-01",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
-       "days_late": 5,
+       "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "overdue",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 3,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "overdue",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": "2026-12-08",
-       "done_by": "email",
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "done on time",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "due",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "upcoming",
        "step": 7
       }
@@ -2729,6 +3629,38 @@
      "builder": "Baker Residential",
      "calls": 1,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Attempt 1 logged",
+       "touch"
+      ],
+      [
+       "g",
+       "Attempt 2 logged",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "60502219407",
      "day": 8,
      "emails": 1,
@@ -2740,6 +3672,17 @@
      "last_touch": "2026-12-01",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-01",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 2,
+      "window_closed": false
+     },
      "lots": "25",
      "metro": "Raleigh / Wake",
      "noLoan": false,
@@ -2747,79 +3690,86 @@
      "p_financed": "0.5",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": "2026-12-01",
-       "done_by": "call",
+       "done": null,
        "due": "2026-12-01",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": "2026-12-01",
-       "done_by": "email",
+       "done": null,
        "due": "2026-12-01",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -2841,6 +3791,38 @@
      "builder": "RiverWILD",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "y",
+       "Day 1: Email 1 sent 2026-12-01 · no call logged",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "r",
+       "Day 5 follow-up call: missed (due 2026-12-07)",
+       "call"
+      ],
+      [
+       "g",
+       "Day 6 Email 2: done 2026-12-08",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-10",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-14",
+       "email"
+      ]
+     ],
      "company_id": "31952098156",
      "day": 8,
      "emails": 2,
@@ -2852,6 +3834,17 @@
      "last_touch": "2026-12-08",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-01",
+     "loop_summary": {
+      "days_late": 3,
+      "finished": false,
+      "group": "overdue",
+      "live_steps": 6,
+      "next_due": "2026-12-07",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 1,
+      "steps_done": 2,
+      "window_closed": false
+     },
      "lots": "21",
      "metro": "Raleigh / Johnston",
      "noLoan": false,
@@ -2859,79 +3852,86 @@
      "p_financed": "0.63",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-01",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "email only",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-01",
-       "done_by": "email",
        "due": "2026-12-01",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
-       "days_late": 5,
+       "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-03",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "overdue",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 3,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "overdue",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": "2026-12-08",
-       "done_by": "email",
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "done on time",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "due",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "upcoming",
        "step": 7
       }
@@ -2953,6 +3953,38 @@
      "builder": "Newmark Homes",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Attempt 1 logged",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "31380946806",
      "day": 3,
      "emails": 1,
@@ -2964,6 +3996,17 @@
      "last_touch": "2026-12-08",
      "loop_start": "2026-12-07",
      "loop_started": "2026-12-08",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 1,
+      "window_closed": false
+     },
      "lots": "11",
      "metro": "Houston / Montgomery",
      "noLoan": true,
@@ -2971,79 +4014,86 @@
      "p_financed": "0.3",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-08",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": "2026-12-08",
-       "done_by": "email",
+       "done": null,
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-15",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -3066,6 +4116,38 @@
      "builder": "America Intownhomes",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "y",
+       "Day 1: Email 1 sent 2026-12-07 · no call logged",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: due 2026-12-11",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: due 2026-12-14",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: due 2026-12-16",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: due 2026-12-18",
+       "email"
+      ]
+     ],
      "company_id": "59044887659",
      "day": 4,
      "emails": 1,
@@ -3077,6 +4159,17 @@
      "last_touch": "2026-12-07",
      "loop_start": "2026-12-03",
      "loop_started": "2026-12-07",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 6,
+      "next_due": "2026-12-11",
+      "next_label": "Day 5 follow-up call",
+      "overdue": 0,
+      "steps_done": 1,
+      "window_closed": false
+     },
      "lots": "6",
      "metro": "Houston / Harris",
      "noLoan": false,
@@ -3084,79 +4177,86 @@
      "p_financed": "0.6",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-07",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "email only",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": "2026-12-07",
-       "done_by": "email",
        "due": "2026-12-07",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "done on time",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
-       "days_late": 1,
+       "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-09",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "overdue",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-11",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "upcoming",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "upcoming",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-18",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "upcoming",
        "step": 7
       }
@@ -3184,6 +4284,38 @@
      "builder": "SSC",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "62247277493",
      "day": 0,
      "emails": 0,
@@ -3195,6 +4327,17 @@
      "last_touch": null,
      "loop_start": "2026-12-07",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "15",
      "metro": "Charlotte / Cabarrus",
      "noLoan": false,
@@ -3202,79 +4345,86 @@
      "p_financed": "0.05",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -3297,6 +4447,38 @@
      "builder": "South Creek Construction",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Day 1 call + Email 1: not started",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: not started",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: not started",
+       "email"
+      ]
+     ],
      "company_id": "62247134311",
      "day": 0,
      "emails": 0,
@@ -3308,6 +4490,17 @@
      "last_touch": null,
      "loop_start": "2026-12-07",
      "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 6,
+      "next_due": "",
+      "next_label": "Day 1 call · starts with your first attempt",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
      "lots": "72",
      "metro": "Charlotte / Mecklenburg",
      "noLoan": true,
@@ -3315,79 +4508,86 @@
      "p_financed": "0.13",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "not started",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "not started",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 3 CEO reply",
-       "status": "not started",
+       "live": false,
+       "status": "off",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-16",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "not started",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "not started",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "not started",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-23",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "not started",
        "step": 7
       }
@@ -3410,6 +4610,38 @@
      "builder": "TL Hardin Group",
      "calls": 0,
      "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Attempt 1 logged",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
      "company_id": "62247136864",
      "day": 3,
      "emails": 1,
@@ -3421,6 +4653,17 @@
      "last_touch": "2026-12-08",
      "loop_start": "2026-12-07",
      "loop_started": "2026-12-08",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "later",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 1,
+      "window_closed": false
+     },
      "lots": "5",
      "metro": "Raleigh / Harnett",
      "noLoan": true,
@@ -3428,79 +4671,86 @@
      "p_financed": "0.11",
      "plays": [
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-08",
        "kind": "call",
        "label": "Day 1 call",
+       "live": true,
        "status": "control",
        "step": 1
       },
       {
+       "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": "2026-12-08",
-       "done_by": "email",
+       "done": null,
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 1 Email 1",
+       "live": true,
        "status": "control",
        "step": 2
       },
       {
+       "circle": 2,
        "day": 3,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-10",
        "kind": "email",
        "label": "Day 3 CEO reply",
+       "live": false,
        "status": "control",
        "step": 3
       },
       {
+       "circle": 3,
        "day": 5,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-14",
        "kind": "call",
        "label": "Day 5 follow-up call",
+       "live": true,
        "status": "control",
        "step": 4
       },
       {
+       "circle": 4,
        "day": 6,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-15",
        "kind": "email",
        "label": "Day 6 Email 2",
+       "live": true,
        "status": "control",
        "step": 5
       },
       {
+       "circle": 5,
        "day": 8,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-17",
        "kind": "call",
        "label": "Day 8 follow-up call",
+       "live": true,
        "status": "control",
        "step": 6
       },
       {
+       "circle": 6,
        "day": 10,
        "days_late": 0,
        "done": null,
-       "done_by": null,
        "due": "2026-12-21",
        "kind": "email",
        "label": "Day 10 Email 3",
+       "live": true,
        "status": "control",
        "step": 7
       }
@@ -3524,24 +4774,83 @@
  "rules": {
   "ceiling": 115,
   "ceiling_note": "rules daily_cap.hand_ceiling",
-  "loop_days": [
-   1,
-   1,
-   3,
-   5,
-   6,
-   8,
-   10
-  ],
-  "loop_kinds": [
-   "call",
-   "email",
-   "email",
-   "call",
-   "email",
-   "call",
-   "email"
-  ],
+  "loop": {
+   "arms": {
+    "control": {
+     "max_touches": 7,
+     "window_bd": 10
+    },
+    "loop": {
+     "steps": [
+      {
+       "circle": 1,
+       "day": 1,
+       "kind": "call",
+       "live": true,
+       "name": "Call",
+       "owner": "rep",
+       "step": 1
+      },
+      {
+       "circle": 1,
+       "day": 1,
+       "kind": "email",
+       "live": true,
+       "name": "Email 1",
+       "owner": "rep",
+       "step": 2
+      },
+      {
+       "circle": 2,
+       "day": 3,
+       "kind": "email",
+       "live": false,
+       "name": "CEO reply",
+       "owner": "ceo",
+       "step": 3
+      },
+      {
+       "circle": 3,
+       "day": 5,
+       "kind": "call",
+       "live": true,
+       "name": "Follow-up call",
+       "owner": "rep",
+       "step": 4
+      },
+      {
+       "circle": 4,
+       "day": 6,
+       "kind": "email",
+       "live": true,
+       "name": "Email 2",
+       "owner": "rep",
+       "step": 5
+      },
+      {
+       "circle": 5,
+       "day": 8,
+       "kind": "call",
+       "live": true,
+       "name": "Follow-up call",
+       "owner": "rep",
+       "step": 6
+      },
+      {
+       "circle": 6,
+       "day": 10,
+       "kind": "email",
+       "live": true,
+       "name": "Email 3",
+       "owner": "rep",
+       "step": 7
+      }
+     ]
+    }
+   },
+   "length_bd": 10,
+   "window": "after_previous_live_day"
+  },
   "size": 15
  },
  "today": {
