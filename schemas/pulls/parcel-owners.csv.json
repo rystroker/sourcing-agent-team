@@ -2,28 +2,137 @@
  "file": "runs/<date>/parcel-owners.csv",
  "raw": "",
  "format": "csv",
- "producer": "the Builder Prioritization agent: for each row of runs/<date>/verify/parcel-todo.csv, Elementix match_address (address + state) -> get_address_ownership (perPage 2, the current owner: endDate null) -> get_entity_associated_people for a company owner. Read-only, never an unlock. Values copied from the tool results, never typed or judged.",
- "readers": ["scripts/verify_queue.py --merge (data/verify/facts.csv)", "scripts/verify_rule.py theirs() (gate 3)"],
+ "producer": "the Builder Prioritization agent: for each row of runs/<date>/verify/parcel-todo.csv, Elementix match_address (address + state); if none, search (entityFilter address, state) for the street and keep the one candidate with the same street number and name whose get_address county is the lead's county (parcel_match street+county; zero or several -> none) -> get_address_ownership (perPage 2, the current owner: endDate null) -> get_entity_associated_people for a company owner. Read-only, never an unlock. Values copied from the tool results, never typed or judged.",
+ "readers": [
+  "scripts/verify_queue.py --merge (data/verify/facts.csv)",
+  "scripts/verify_rule.py theirs() (gate 3)"
+ ],
  "about": "One row per lead read today: the parcel at the lead's address and its current recorded owner. parcel_match none = no exact match (the gate reads it as NO_SITE). owner_people: names on the owner's ownership period and, for a company, its associated people, '|' between them.",
- "columns": ["id", "parcel_id", "parcel_match", "owner_name", "owner_type", "owner_entity_id", "owner_people", "owner_since", "deed_url", "parcel_address", "checked_on"],
+ "columns": [
+  "id",
+  "parcel_id",
+  "parcel_match",
+  "owner_name",
+  "owner_type",
+  "owner_entity_id",
+  "owner_people",
+  "owner_since",
+  "deed_url",
+  "parcel_address",
+  "checked_on"
+ ],
  "row": {
   "type": "object",
-  "required": ["id", "parcel_id", "parcel_match", "owner_name", "owner_type", "owner_entity_id", "owner_people", "owner_since", "deed_url", "parcel_address", "checked_on"],
+  "required": [
+   "id",
+   "parcel_id",
+   "parcel_match",
+   "owner_name",
+   "owner_type",
+   "owner_entity_id",
+   "owner_people",
+   "owner_since",
+   "deed_url",
+   "parcel_address",
+   "checked_on"
+  ],
   "additionalProperties": false,
   "properties": {
-   "id": {"type": "string", "pattern": "\\S"},
-   "parcel_id": {"type": "string", "pattern": "^$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
-   "parcel_match": {"type": "string", "enum": ["exact", "none"]},
-   "owner_name": {"type": "string"},
-   "owner_type": {"type": "string", "enum": ["", "PERSON", "COMPANY"]},
-   "owner_entity_id": {"type": "string", "pattern": "^$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"},
-   "owner_people": {"type": "string"},
-   "owner_since": {"type": "string", "pattern": "^$|^(19|20)\\d{2}-\\d{2}-\\d{2}$"},
-   "deed_url": {"type": "string", "pattern": "^$|^https://app\\.elementix\\.com/"},
-   "parcel_address": {"type": "string", "pattern": "\\S"},
-   "checked_on": {"type": "string", "pattern": "^20\\d{2}-\\d{2}-\\d{2}$"}
+   "id": {
+    "type": "string",
+    "pattern": "\\S"
+   },
+   "parcel_id": {
+    "type": "string",
+    "pattern": "^$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+   },
+   "parcel_match": {
+    "type": "string",
+    "enum": [
+     "exact",
+     "street+county",
+     "none"
+    ]
+   },
+   "owner_name": {
+    "type": "string"
+   },
+   "owner_type": {
+    "type": "string",
+    "enum": [
+     "",
+     "PERSON",
+     "COMPANY"
+    ]
+   },
+   "owner_entity_id": {
+    "type": "string",
+    "pattern": "^$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+   },
+   "owner_people": {
+    "type": "string"
+   },
+   "owner_since": {
+    "type": "string",
+    "pattern": "^$|^(19|20)\\d{2}-\\d{2}-\\d{2}$"
+   },
+   "deed_url": {
+    "type": "string",
+    "pattern": "^$|^https://app\\.elementix\\.com/"
+   },
+   "parcel_address": {
+    "type": "string",
+    "pattern": "\\S"
+   },
+   "checked_on": {
+    "type": "string",
+    "pattern": "^20\\d{2}-\\d{2}-\\d{2}$"
+   }
   }
  },
- "example": [{"id": "pi:10010732", "parcel_id": "61cbb02e-2bdd-5cfc-b746-df75e79fcb6c", "parcel_match": "exact", "owner_name": "SHARONDA LACY", "owner_type": "PERSON", "owner_entity_id": "33711fdc-0093-532c-9601-85cf0df0b0f9", "owner_people": "SHARONDA LACY", "owner_since": "2024-10-25", "deed_url": "https://app.elementix.com/documents/deed/70358f2f-d144-4b5b-8316-90eeaeabfbce", "parcel_address": "2012 BLODGETT ST, HOUSTON, TX 77004", "checked_on": "2026-12-10"}],
- "planted": [[[0, "parcel_match"], "maybe"], [[0, "owner_since"], "10/25/2024"], [[0, "deed_url"], "http://example.com"], [[0, "owner_type"], "LLC"]]
+ "example": [
+  {
+   "id": "pi:10010732",
+   "parcel_id": "61cbb02e-2bdd-5cfc-b746-df75e79fcb6c",
+   "parcel_match": "exact",
+   "owner_name": "SHARONDA LACY",
+   "owner_type": "PERSON",
+   "owner_entity_id": "33711fdc-0093-532c-9601-85cf0df0b0f9",
+   "owner_people": "SHARONDA LACY",
+   "owner_since": "2024-10-25",
+   "deed_url": "https://app.elementix.com/documents/deed/70358f2f-d144-4b5b-8316-90eeaeabfbce",
+   "parcel_address": "2012 BLODGETT ST, HOUSTON, TX 77004",
+   "checked_on": "2026-12-10"
+  }
+ ],
+ "planted": [
+  [
+   [
+    0,
+    "parcel_match"
+   ],
+   "maybe"
+  ],
+  [
+   [
+    0,
+    "owner_since"
+   ],
+   "10/25/2024"
+  ],
+  [
+   [
+    0,
+    "deed_url"
+   ],
+   "http://example.com"
+  ],
+  [
+   [
+    0,
+    "owner_type"
+   ],
+   "LLC"
+  ]
+ ]
 }

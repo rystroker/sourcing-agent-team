@@ -802,7 +802,8 @@
    "unusable_address": [
     "^near ",
     "^no address",
-    "no house number"
+    "no house number",
+    "^no street address"
    ]
   },
   "verify": {

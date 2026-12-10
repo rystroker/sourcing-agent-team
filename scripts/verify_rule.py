@@ -165,7 +165,7 @@ def theirs(row, facts, tie=None):
     tie = tie or {}
     if not (facts.get("checked_on") or "").strip():
         return "unknown", "address check not run yet", ""
-    if (facts.get("parcel_match") or "").strip() != "exact":
+    if (facts.get("parcel_match") or "").strip() not in ("exact", "street+county"):   # street+county: one candidate in the lead's county
         return "unknown", "no exact parcel: " + (row.get("address") or "no address"), "NO_SITE"
     owner, since = (facts.get("owner_name") or "").strip(), (facts.get("owner_since") or "").strip()
     ob, bid = tie.get("owner_builder"), tie.get("builder_id")
@@ -323,6 +323,7 @@ def self_test():
     lead = {"date": "2025-06-01", "address": "2012 BLODGETT ST"}
     assert theirs(lead, {}, T())[0] == "unknown" and theirs(lead, {}, T())[2] == "", "not run yet: no pattern"
     assert theirs(lead, P(parcel_match="none"), T())[2] == "NO_SITE"
+    assert theirs(lead, P(parcel_match="street+county", owner_name="W & W BUILDERS LLC"), T())[0] == "pass", "the county-confirmed street match counts"
     assert theirs(lead, P(owner_name="ACME LAND LLC"), T(owner_builder="B1"))[0] == "pass", "a tied entity"
     assert theirs(lead, P(owner_name="W & W BUILDERS LLC"), T())[0] == "pass", "the builder by name"
     assert theirs(lead, P(owner_name="KEY HOLDINGS LLC", owner_people="CRAIG M WEINSTEIN"), T())[0] == "pass", "a shared principal"
@@ -351,7 +352,7 @@ def self_test():
         for c in g["on_fail"] + g["on_unknown"]:
             assert PATTERNS[c]["gate"] == g["id"], f"{c} belongs to {PATTERNS[c]['gate']}, listed under {g['id']}"
     assert decide({"lots": ""}, {"builder_role": "homebuilder"})[2] == [fix("LOTS_UNKNOWN")]
-    print("verify_rule self-test: 35 passed")
+    print("verify_rule self-test: 36 passed")
 
 
 def main():

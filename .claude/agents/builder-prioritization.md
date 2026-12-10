@@ -70,7 +70,9 @@ self-check. Run every script with `python3 -I`.
    `runs/<today>/radar-triage.json` and runs the queued loan checks first (daily SKILL, "Radar approvals").
    **Parcel owner (gate 3, "truly theirs"; rules `intake.address_check`).** `python3 -I scripts/verify_queue.py --date <today>
    --parcel-todo` records leads with no usable address and lists the rest in `runs/<today>/verify/parcel-todo.csv`. For each
-   row, read only: Elementix `match_address` (address, state) → `get_address_ownership` (perPage 2; the current owner has no
+   row, read only: Elementix `match_address` (address, state); if none, `search` (entityFilter address, state) for the
+   street and keep the one candidate with the same street number and name whose `get_address` county is the lead's county
+   (`parcel_match` street+county; zero or several → none) → `get_address_ownership` (perPage 2; the current owner has no
    end date) → for a COMPANY owner, `get_entity_associated_people`. Copy the values into `runs/<today>/parcel-owners.csv`
    (columns and format: `schemas/pulls/parcel-owners.csv.json`; no match = `parcel_match` none). Never an unlock, never a
    judgment: `python3 -I scripts/verify_queue.py --date <today> --merge runs/<today>/parcel-owners.csv`, and the engine
