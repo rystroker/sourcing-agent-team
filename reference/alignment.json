@@ -131,13 +131,17 @@
       "pattern": "rough-state\\.json[^.\\n]{0,30}(the only home|one home|the one record|the record)\\b",
       "allow_if": "view|step 6",
       "why": "Systems plan step 6 (Ryan, 2026-12-09): the funnel log is the one record of the Rough; rough-state.json is the day's view"
+    },
+    {
+      "pattern": "15 active at a time",
+      "why": "The Rough is 25 per rep from 2026-12-10 (Outreach Alignment meeting; Ryan: \"now\")"
     }
   ],
   "rules_must_match": [
     {
       "rules_path": "daily_cap.hand_per_rep_per_loop",
-      "equals": 15,
-      "why": "Rough of 15 (Ryan, 2026-11-28)"
+      "equals": 25,
+      "why": "Rough of 25 (Outreach Alignment meeting, 2026-12-10; was 15 from Ryan, 2026-11-28)"
     },
     {
       "rules_path": "daily_cap.cap_retired.value",
@@ -168,7 +172,7 @@
   "required": [
     {
       "file": "CLAUDE.md",
-      "text": "15 active at a time, rolling"
+      "text": "25 active at a time, rolling"
     },
     {
       "file": "CLAUDE.md",
@@ -176,7 +180,7 @@
     },
     {
       "file": ".claude/agents/gtm-strategist.md",
-      "text": "a Rough of 15 builders per rep, rolling"
+      "text": "a Rough of 25 builders per rep, rolling"
     },
     {
       "file": ".claude/agents/scoreboard.md",

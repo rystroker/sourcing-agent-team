@@ -293,7 +293,7 @@
   "reps": 2,
   "overflow_table": "Next up",
   "new_builders_per_day_team": 5,
-  "hand_per_rep_per_loop": 15,
+  "hand_per_rep_per_loop": 25,
   "hand_ceiling": 115,
   "cap_retired": {
    "value": true

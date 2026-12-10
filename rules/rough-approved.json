@@ -4,13 +4,13 @@
   "approved_by": "Ryan Stroker",
   "approved_on": "2026-12-01",
   "quote": "switch on the rolling refill and start phase 2 plan",
-  "note": "The rolling refill is on from 2026-12-01. The first Rough is Ryan's own 19 picks (email 'First Focus list for Nov 30th', 2026-11-30: Ben 9, Mike 10), seeded into runs/2026-12-01/rough-state.json; open slots fill each morning from screened builders, up to 15 per rep. The Rough does not grow and there is no daily cap (rules v2026-12-01.2).",
+  "note": "The rolling refill is on from 2026-12-01. The first Rough is Ryan's own 19 picks (email 'First Focus list for Nov 30th', 2026-11-30: Ben 9, Mike 10), seeded into runs/2026-12-01/rough-state.json; open slots fill each morning from screened builders, up to rules daily_cap.hand_per_rep_per_loop per rep (25 from 2026-12-10). The Rough does not grow by itself and there is no daily cap (rules v2026-12-01.2).",
   "seed_state": "rules/rough-seed.json",
   "refill_paused": {
-    "value": true,
-    "since": "2026-12-03",
+    "value": false,
+    "since": "2026-12-10",
     "by": "Ryan Stroker",
-    "quote": "Would you remove those allocations yesterday so I can go through with Ben and Mike?; then \"a\" (remove the 8 automatic fills and pause the automatic refill until Ryan has set the lists with Ben and Mike)",
-    "note": "While true, rough.py still records each slot's progress and exits but fills no open slot. Ryan lifts it; then set value false."
+    "quote": "nothing waits until tomororw. now.; then \"A: Yes to both\" (merge each track when green; app Connected / Not interested taps open a slot, flagged app)",
+    "note": "Refill on again from 2026-12-10 mid-day, at 25 per rep (Outreach Alignment meeting, 2026-12-10: the Rough grows from 15 to 25). Was paused since 2026-12-03 so Ryan could set the lists with Ben and Mike."
   }
 }

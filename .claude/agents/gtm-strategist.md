@@ -68,7 +68,7 @@ and Ryan's note. Each prints or writes markdown you paste; none of them calls a 
 | `scripts/strategist_dryrun.py --date <today> --label <name> --set <dot.path>=<json> [--cap N]` | re-ranks today's Call List under a proposed rule (prioritize + build_call_list, cache untouched), prints which ranked rows move and the eval before and after | `runs/<today>/dryruns/<name>/` and a markdown block for the dashboard row |
 | `scripts/refute.py --date <today> --findings runs/<today>/refute-findings.jsonl` | Jev `refute` vote on every research finding; shadow today | `runs/<today>/refutations.csv` |
 | `scripts/eval_decisions.py --kind refute --seed --date <today>` | appends the day's refute decisions to `evals/refute-labels.csv` for labeling | label file |
-| `scripts/rough.py --date <today>` | the rolling Rough per rep (15 slots, leaves, refill, arms, logging hygiene). Allocates only with an approval: the standing `rules/rough-approved.json` (rolling Rough, written once after Ryan approves the first allocation) or a one-off `runs/<today>/rough-approved.json` | `rough-state.json`, `rough-status.md` |
+| `scripts/rough.py --date <today>` | the rolling Rough per rep (25 slots from rules daily_cap, leaves, refill, arms, logging hygiene). Allocates only with an approval: the standing `rules/rough-approved.json` (rolling Rough, written once after Ryan approves the first allocation) or a one-off `runs/<today>/rough-approved.json` | `rough-state.json`, `rough-status.md` |
 | `scripts/pull_history.py --plan / --build --date <today>` | daily HubSpot history for every Rough builder (activity since the last pull; whole history for builders new to a Rough); you run its printed queries with `query_crm_data` in between | `raw/history/plan.json`, `builder-history.csv` |
 | `scripts/rep_dashboard_feed.py --date <today>` | per-rep today / hand / comparables / corral JSON | `runs/<today>/rep-dashboard/<rep>/`, `manifest.json` |
 | `scripts/time_split.py --date <today>` | Rough vs Corral share of logged calls and emails, last 5 business days, vs assumptions A14 | `time-split.md` |
@@ -343,7 +343,7 @@ This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the a
 - **Only you approve an allocation**, via the Sales Manager (Ryan relays it). `rough.py` fills slots and you write
   `cadence-arms.csv` only when `rules/rough-approved.json` (or a one-off `runs/<today>/rough-approved.json`) exists.
   **It exists since 2026-12-01** (Ryan: "switch on the rolling refill"): the state was seeded with his 19 picks, and each
-  morning open slots fill, up to 15 per rep, from screened builders with a project in its call window (`call-list.csv`
+  morning open slots fill, up to 25 per rep (rules daily_cap.hand_per_rep_per_loop), from screened builders with a project in its call window (`call-list.csv`
   `call_window` = `in window`). Infill and out-of-window builders reach a rep only when a rep or Ryan picks them.
 - **Split-test arms** are set per builder at entry, alternating Loop / Control by entry order per rep (the "hand" is retired).
 - **Conversion** is newly engaged builders (first-ever reply or logged meeting), measured from activity by
@@ -373,7 +373,7 @@ re-derive them every four weeks. You do not ask first: you report every change o
 the same morning (old value, new value, the numbers behind it, the dry run). You never edit
 `rules/` yourself: the cap goes to Builder Prioritization as `--cap` in `priorities.md` and to
 the build session in `NOTES-for-build.md` to write into `rules/prioritization.json`, logged in
-`rules/CHANGELOG.md` as set under the delegation. Current values: a Rough of 15 builders per rep, rolling,
+`rules/CHANGELOG.md` as set under the delegation. Current values: a Rough of 25 builders per rep, rolling (15 until 2026-12-10),
 not growing (Ryan, 2026-12-01); no daily cap on new builders (retired by Ryan, 2026-12-01).
 Reps earn new builders as they successfully engage with new builders in the Rough (Ryan, 2026-12-01). Still Ryan's:
 the monthly submissions target, the cadence, every ranking rule and weight.

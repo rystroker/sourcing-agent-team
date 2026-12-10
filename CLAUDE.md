@@ -193,7 +193,7 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
 
 | Term | Rule |
 |---|---|
-| The Rough | a rep's new prospects: 15 active at a time, rolling. Does not grow. A slot opens when a builder engages (→ Corral) and the rep answers the engagement check on the Call Sheets tab (project, lots, stage right or fixed? financing lined up? loan kind; the loan check is graded from it), is disqualified, gets a callback date or finishes 6 touches; the next ranked, screened builder with a phone or email for a non-Disqualified contact fills it next morning. "Find your diamonds." Code keeps `hand_*` |
+| The Rough | a rep's new prospects: 25 active at a time, rolling (15 until 2026-12-10). Does not grow by itself. A slot opens when a builder engages (→ Corral) and the rep answers the engagement check on the Call Sheets tab (project, lots, stage right or fixed? financing lined up? loan kind; the loan check is graded from it), is disqualified, gets a callback date or finishes 6 touches; the next ranked, screened builder with a phone or email for a non-Disqualified contact fills it next morning. "Find your diamonds." Code keeps `hand_*` |
 | Earning | reps earn new builders as they successfully engage with builders in the Rough; an engagement earns a refill of that slot. No daily cap |
 | The Corral | builders a rep already has a relationship with. Time split tracked: Rough share target 55% now, 65% from 2027-04-01, 75% from 2027-07-01 |
 | Allocation | only the Strategist approves an allocation (via Ryan). Which builders go on a list under Ryan's rules is the Strategist's call: decide, apply, report in one line |
