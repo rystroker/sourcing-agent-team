@@ -371,11 +371,14 @@ def load_candidates(call_list_path, warm_list_path, today=None):
     cp = os.path.join(os.path.dirname(call_list_path), "candidates.csv")
     if today and os.path.exists(cp):
         projects = {}
-        for r in csv.DictReader(open(cp, newline="", encoding="utf-8")):
+        # Ryan, 2026-12-10 ("one identity, fixed once"): a project a rep marked Not theirs never reaches a slot
+        import registry as REGM
+        for r in REGM.drop_not_theirs(csv.DictReader(open(cp, newline="", encoding="utf-8"))):
             projects.setdefault(F.bkey(r.get("builder", "")), []).append(r)
         plat_on = F.plat_dates()
-        return [attach_window_project(c, projects, today, plat_on) for c in cands + cl]
-    return cands + cl
+        return REGM.drop_not_theirs([attach_window_project(c, projects, today, plat_on) for c in cands + cl])
+    import registry as REGM
+    return REGM.drop_not_theirs(cands + cl)
 
 
 # ------------------------------------------------------------------ one slot's progress
