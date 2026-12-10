@@ -14,7 +14,8 @@ Order (each step reads only what the steps before it wrote, and the newest pull 
   4. scoreboard_page.py, flow_page.py --date   (the Scoreboard and Flow tabs; make_app reads them)
      data_health.py --date
   5. make_app.py --date                   both apps, plus launch/build.json (the build record check_run compares)
-  6. check_run.py --date, check_picks.py --date: both must pass before anything is published.
+  6. check_run.py --date --baseline <the live build's findings>, check_picks.py --date: check_run blocks only on a
+     blocking check with a finding the live build did not have; flags never block (rules "checks"; Ryan, 2026-12-10).
 Rebuilding the same sources twice gives byte-identical apps. Stdlib only; no connector call."""
 import argparse, os, subprocess, sys
 
@@ -36,7 +37,8 @@ def steps(date):
             ("build", ["flow_page.py", "--date", date]),
             ("build", ["data_health.py", "--date", date]),
             ("build", ["make_app.py", "--date", date]),
-            ("check", ["check_run.py", "--date", date]),
+            # the live build's findings (launch/build-checks.json as last published) are the baseline: no regression
+            ("check", ["check_run.py", "--date", date, "--baseline", os.path.join(run, "launch", "build-checks.live.json")]),
             ("check", ["check_picks.py", "--date", date])]
     return out
 
@@ -67,6 +69,10 @@ def main():
             print(f"STOPPED before building: {why}. Nothing built; see reference/app-threads.md.")
             return 1
     failed = []
+    live = os.path.join(ROOT, "runs", a.date, "launch", "build-checks.json")   # as committed with the last publish
+    if not a.dry_run and os.path.exists(live):
+        import shutil
+        shutil.copyfile(live, live.replace("build-checks.json", "build-checks.live.json"))
     for kind, cmd in steps(a.date):
         line = "python3 -I scripts/" + " ".join(cmd)
         if a.dry_run:

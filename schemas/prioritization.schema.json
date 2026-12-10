@@ -2235,6 +2235,33 @@
      }
     }
    }
+  },
+  "checks": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "flag",
+    "flag_escalate_days",
+    "publish_rule"
+   ],
+   "properties": {
+    "flag": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "flag_escalate_days": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "publish_rule": {
+     "enum": [
+      "no_regression",
+      "all_pass"
+     ]
+    }
+   }
   }
  },
  "description": "Parameters only: every key here is read by a script. Prose, Ryan's words and dates live in rules/prioritization-log.csv and the generated view rules/prioritization.md. A new key must be added here (additionalProperties is false), so prose cannot creep back in. Validated by scripts/rules_schema.py."
