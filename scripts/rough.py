@@ -20,7 +20,7 @@ Writes: runs/<date>/rough-state.json, runs/<date>/rough-status.md   (--out-dir t
         data/events/funnel.csv              one rough_record event per slot, exit, removal or rep setting that changed
 
 RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth; README "The Rough")
-  * Slots: rules daily_cap.hand_per_rep_per_loop per rep (25 from 2026-12-11 if Ryan approves; 15 before). A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
+  * Slots: rules daily_cap.hand_per_rep_per_loop per rep (25 from 2026-12-10 mid-day, Ryan "now"; 15 before). A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
     on or after its entry, or a HubSpot lifecycle of Engaged or later: it moves to My Projects, Ryan 2026-12-04), is DISQUALIFIED, gets a CALLBACK date (CB1), or FINISHES its 6
     touches (Control arm also leaves when its 15-business-day window closes). Only activity dated BEFORE the run date
     counts, so a slot vacated on day N is refilled on the morning of day N+1.
@@ -797,6 +797,18 @@ def run(a):
                                      "why": f"rules size {size} (was {rep['allowed']})"})
             flags.append(f"{tag}: the Rough grows from {rep['allowed']} to {size} slots (rules daily_cap.hand_per_rep_per_loop)")
             rep["allowed"] = size
+        elif rep["allowed"] > size:
+            # Ryan, 2026-12-10 (the GTM tab's Rough size): a smaller size closes open slots only, highest first; a builder
+            # already in a slot keeps it, and the Rough settles at the new size as builders leave
+            extra = rep["allowed"] - size
+            opens = sorted((x for x in rep["slots"] if x.get("status") == "open"), key=lambda x: -int(x.get("slot") or 0))[:extra]
+            drop = {id(x) for x in opens}
+            rep["slots"] = [x for x in rep["slots"] if id(x) not in drop]
+            for i, x in enumerate(sorted(rep["slots"], key=lambda x: int(x.get("slot") or 0)), 1):
+                x["slot"] = i
+            rep["allowed"] = max(size, len(rep["slots"]))
+            flags.append(f"{tag}: the Rough shrinks toward {size} slots: {len(opens)} open slot(s) closed"
+                         + (f"; {rep['allowed'] - size} more close as builders leave" if rep["allowed"] > size else ""))
         if g["grew"]:
             for i in range(rep["allowed"], g["new_allowed"]):
                 rep["slots"].append({"slot": i + 1, "status": "open", "vacated_on": today.isoformat(), "new_capacity": True})

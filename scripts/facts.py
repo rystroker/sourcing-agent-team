@@ -435,6 +435,12 @@ def rough_view_path(date):
     return os.path.join(ROOT, "runs", date, ROUGH_VIEW)
 
 
+def rough_size():
+    """Slots per rep in the Rough: rules daily_cap.hand_per_rep_per_loop, the one home (Ryan, 2026-12-10: 15 -> 25).
+    Every page and script reads it here; none carries its own number."""
+    return int(RULES["daily_cap"]["hand_per_rep_per_loop"])
+
+
 def rough_state(date=None, exact=True, approved=False, before=False):
     """The Rough view as a dict, or None. exact: that day's view only; else the newest on or before date (before it,
     with before=True). approved: skip a view written when no allocation was approved."""

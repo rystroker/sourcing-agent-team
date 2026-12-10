@@ -64,7 +64,7 @@ def main():
     with open(os.path.join(run, "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(arms[0])); w.writeheader(); w.writerows(arms)
     for t, rep in st["reps"].items():
-        print(f"  {t}: {sum(1 for s in rep['slots'] if s['status'] == 'filled')}/{rep.get('allowed', 15)} filled")
+        print(f"  {t}: {sum(1 for s in rep['slots'] if s['status'] == 'filled')}/{rep.get('allowed') or R.F.rough_size()} filled")
     print("removed: " + ", ".join(sorted(done)))
     return 0
 

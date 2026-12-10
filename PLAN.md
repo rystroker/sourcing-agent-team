@@ -83,7 +83,7 @@ Without these, a low share of builders becoming Project submissions cannot be tr
 
 | Step | Who | How it works today | Module that replaces the manual part | Owner | State |
 |---|---|---|---|---|---|
-| 1. Who to call | Agents | The Rough: up to 15 per rep, refilled each morning from builders in a window | The Rough and its refill | Architecture thread | Live 2026-12-02 |
+| 1. Who to call | Agents | The Rough: up to 25 per rep (15 until 2026-12-10), refilled from the Allocation Pool on Ryan's release | The Rough and its refill | Architecture thread | Live 2026-12-02 |
 | 2. Reach the decision maker | Ron, agents | HubSpot contacts; Ron's lookup list | Contact lookup | Ron's thread | On hold; list with Ron |
 | 3. Facts right | Keenan | The sheet; our stopgap loan check | Keenan's data: counties, plat dates, mortgage data, parent-builder map | Keenan | Handed off 2026-12-01 |
 | 4. Work the Loop and log it | Rep | Ron's HubSpot sequence | The Loop in HubSpot | Ron | Being built 2026-12-01 |
@@ -104,7 +104,7 @@ Without these, a low share of builders becoming Project submissions cannot be tr
 
 ## 8. Open, for Ryan
 
-- **The target.** A Rough of 15 gives about 21 new builders a month per rep, about 1.4 Project submissions at 6.7 per 100 (cold-builder rate; no data yet for picked, timely builders). The approved target is 10 a month per rep. Ryan has since said the list is finite and pull-through is what matters. Which number is the goal?
+- **The target.** A Rough of 15 gave about 21 new builders a month per rep (25 from 2026-12-10: about 35), about 1.4 Project submissions at 6.7 per 100 (cold-builder rate; no data yet for picked, timely builders). The approved target is 10 a month per rep. Ryan has since said the list is finite and pull-through is what matters. Which number is the goal?
 - ~~**Infill and plan-approved builders.**~~ Decided 2026-12-02: a Rough slot and its card show the builder's most timely project (Ryan: "yes, attach the in-window project"; "2. most timely").
 - **Who owns** the Loop status view and the submission facts.
 
