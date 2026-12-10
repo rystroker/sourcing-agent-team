@@ -180,6 +180,13 @@ def main():
             if v.get("rule") == "Approve" and v["id"] not in calls and v["id"] not in held_by_checks:
                 calls[v["id"]] = {"id": v["id"], "decision": "Approve", "builder": v.get("builder", ""), "by": "rule"}
     rows = {r["id"]: r for r in lt["rows"]}
+    # gate 3 (Ryan, 2026-12-10, "a"): a parcel found owned by someone else after Ryan approved the lead withdraws that
+    # approval; an approval made after the parcel was read stands (Ryan saw the evidence)
+    for i, c in list(calls.items()):
+        r_ = rows.get(i) or {}
+        if c.get("decision") == "Approve" and c.get("by") != "rule" and r_.get("parcel_checked_on") \
+                and r_["parcel_checked_on"] > (c.get("at") or "")[:10]:
+            del calls[i]
     # a lead Ryan approved whose builder is now worked (in a Rough, owner cleanup) is attached at intake, not triaged
     # (scripts/lead_triage.py); it still loads, so its project joins the builder's card (2026-12-09 regression fix)
     ap_ = os.path.join(os.path.dirname(lp), "lead-attached.json")

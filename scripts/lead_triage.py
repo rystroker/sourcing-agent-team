@@ -257,6 +257,10 @@ def main():
     # to running it on every Verify lead): Approve / Clear path (fix, owner) / Reconsider (codes), newest file on or before the date
     vp_ = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
     vv = {x["id"]: x for x in csv.DictReader(open(vp_[-1], encoding="utf-8"))} if vp_ else {}
+    import verify_rule as VR
+    AC_ = P["intake"]["address_check"]
+    FS = {x["id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "data", "verify", "facts.csv"), encoding="utf-8"))} \
+        if os.path.exists(os.path.join(ROOT, "data", "verify", "facts.csv")) else {}
     for r in out:
         x = placed.get(r["id"], {})
         v_ = vv.get(r["id"], {})
@@ -273,6 +277,13 @@ def main():
         r["placed_why"] = x.get("why", "")
         if x.get("loan") and x.get("loan") != "Not run":
             r["loan"] = x["loan"]   # the status code (CLEAR, NO ADDRESS, ENTITY MATCH, LOAN UNCLEAR, LOAN IN PLACE)
+        if AC_["fail_holds"]:   # gate 3 (Ryan, 2026-12-10, "a"): a parcel owned by someone else holds the lead
+            fx = FS.get(r["id"]) or {}
+            res_, why_, _ = VR.theirs(r, fx, VR.tie_inputs(r, fx, a.date)) if fx.get("checked_on") else ("unknown", "", "")
+            if res_ == "fail":
+                r["checks"] = list(r.get("checks") or []) + ["parcel owned by someone else: " + why_]
+                r["parcel_checked_on"] = fx["checked_on"]
+                r["suggest"] = "Hold"
         a_ = (r.get("address") or "").strip()
         r["site_known"] = bool(re.search(r"-?\d+\.\d+,\s*-?\d+\.\d+", a_)) or (bool(a_) and not a_.lower().startswith("no "))
     W = worked_index(a.date)
