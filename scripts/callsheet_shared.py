@@ -127,6 +127,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .eck-line{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.eck-s{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--k-f-body);color:var(--k-text)}
 .eck-in{font:500 12px var(--k-f-body);border:1px solid #D0D5DD;border-radius:5px;padding:2px 4px;background:#FFFFFF;max-width:190px}.eck-in:focus{border-color:#0073E6;outline:none}
 .eck-n{width:58px}.eck-ft{font:400 11.5px var(--k-f-body);color:#475467;margin:3px 0 0}.eck-res.ok{color:#05603A;font-weight:600}.eck-res.off{color:#B42318;font-weight:600}
+.eck-err{font:600 12px var(--k-f-body);color:#B42318;margin:3px 0 0}
 .eck-coin{position:fixed;z-index:9999;width:40px;height:40px;pointer-events:none}.eck-coin b{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C2 0 18%,#FFD43B 19% 55%,#E0A800 56% 100%);box-shadow:0 0 0 2px #B07D00,0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;animation:eckspin .3s linear infinite}
 .eck-coin i{font:800 15px/1 var(--k-f-num);font-style:normal;color:#7A5200}@keyframes eckspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.25)}}
 .eck-plus{position:fixed;z-index:9999;font:700 12px var(--k-f-body);color:#05603A;background:#E7F6EC;border-radius:10px;padding:2px 8px;pointer-events:none;animation:eckup 1.4s ease-out forwards}
@@ -268,6 +269,13 @@ const STAGES=["Plan in review","Plan approved","Plat in review","Platted","Build
 const FIN=["Not asked","Not yet, still looking","Yes, lined up","Self-funded"],KINDQ=new Set(["Not yet, still looking","Yes, lined up"]);
 const KINDS=["Construction (finished lots)","A,D&C (land + build)","Land development only","Bank line"];
 let ECK={},EDB=null,EUID="",EDR={},ECKSEL={},ECKPOP={};
+/* Ryan, 2026-12-10, "a" (trust audit: Saves): Ben's answers never reached engage_checks and the page didn't say so.
+   Now: a view that can't write says so up front; "Saved" only after the answer is read back from the store;
+   unsent answers stay on this device until a save is confirmed. */
+let ECAN=null,EERR={};const EDKEY="eck-drafts";
+const edLoad=()=>{try{const x=JSON.parse(localStorage.getItem(EDKEY)||"{}");if(x&&typeof x==="object")EDR=Object.assign(x,EDR)}catch(_){}};
+const edKeep=()=>{try{localStorage.setItem(EDKEY,JSON.stringify(EDR))}catch(_){}};
+edLoad();
 const eckey=r=>String(r.hsid||r.company_id||r.builder||"");
 const needsCheck=r=>!!r&&!ECK[eckey(r)]&&(r.lock||(!r.my&&engagedNow(r)));
 const ourLoan=r=>{const v=String(r.loan_check||(r.noLoan?"CLEAR":"not screened"));return /not screened/i.test(v)?"not screened":v.toUpperCase().replace("LOAN UNCLEAR","UNCLEAR")};
@@ -286,15 +294,18 @@ const stage=r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",res=loa
 const op=(v,t,sel)=>`<option value="${e(v)}"${sel?" selected":""}>${e(t)}</option>`;
 const sel=(f,lab,opts)=>`<label class="eck-s"><span>${e(lab)}</span><select class="eck-in" data-k="${e(k)}" data-f="${f}">${opts}</select></label>`;
 const stv=d.stage_ok==="Right"?"__right":d.stage_ok==="Fix"?d.stage_fix:d.stage_ok||"";
-return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>Quick check</b><small>${e(r.builder)} is Engaged in HubSpot. Confirm or fix, then Save to unlock a slot.</small></div><div class="eck-line">`
+return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>Quick check</b><small>${e(r.builder)} is Engaged in HubSpot. Confirm or fix, then Save to unlock a slot.</small></div>`
++(ECAN===false?`<div class="eck-err" role="alert">Your answers can't save from this view. Tell Ryan.</div>`:"")
++`<div class="eck-line">`
 +sel("project_ok","Project",op("","Pick",!d.project_ok)+["Right","Not theirs","Not asked"].map(x=>op(x,x==="Right"?"Theirs, right":x,d.project_ok===x)).join(""))
 +sel("lots_ok","Lots",op("","Pick",!d.lots_ok)+op("Right",(lots||"?")+" is right",d.lots_ok==="Right")+op("Fix","Fix the count",d.lots_ok==="Fix")+op("Not asked","Not asked",d.lots_ok==="Not asked"))
 +(d.lots_ok==="Fix"?`<input class="eck-in eck-n" type="number" min="0" inputmode="numeric" data-k="${e(k)}" data-f="lots_fix" value="${e(d.lots_fix||"")}" placeholder="lots" aria-label="Right lot count">`:"")
 +sel("stage","Stage",op("","Pick",!stv)+op("__right",(stage||"?")+" is right",stv==="__right")+STAGES.filter(x=>x!==stage).map(x=>op(x,"Fix: "+x,stv===x)).join("")+op("Not asked","Not asked",stv==="Not asked"))
 +sel("financing","Financing lined up?",op("","Pick",!d.financing)+FIN.map(x=>op(x,x,d.financing===x)).join(""))
 +(KINDQ.has(d.financing)?sel("loan_kind","Kind",op("","Pick",!d.loan_kind)+KINDS.map(x=>op(x,x,d.loan_kind===x)).join("")):"")
-+`</div><div class="eck-ft">Our loan check: <b>${e(ourLoan(r))}</b>${res?` · <span class="eck-res${/missed|may not|in place/.test(res)?" off":" ok"}">your answer: ${e(res)}</span>`:""}</div></section>`}
-function eckSync(){const b=document.getElementById("ecksave"),r=D[cur];if(!b||!r)return;const ok=edone(EDR[eckey(r)]||{});b.disabled=!ok;b.title=ok?"Save and unlock a slot":"Answer every row to unlock a slot";
++`</div><div class="eck-ft">Our loan check: <b>${e(ourLoan(r))}</b>${res?` · <span class="eck-res${/missed|may not|in place/.test(res)?" off":" ok"}">your answer: ${e(res)}</span>`:""}</div>`
++(EERR[k]?`<div class="eck-err" role="alert">Not saved. Your answers are kept on this device. Press Save again, or tell Ryan. <small class="k-muted">(code: ${e(EERR[k])})</small></div>`:"")+`</section>`}
+function eckSync(){const b=document.getElementById("ecksave"),r=D[cur];if(!b||!r)return;const ok=edone(EDR[eckey(r)]||{})&&ECAN!==false;b.disabled=!ok;b.title=ok?"Save and unlock a slot":"Answer every row to unlock a slot";
 const h=0}
 function eckDecorate(){const r=D[cur],m=document.getElementById("mark");if(!m||!needsCheck(r))return;
 m.outerHTML=`<button class="k-btn k-sm k-primary" id="ecksave" disabled>Save to unlock a slot</button>`;
@@ -310,16 +321,22 @@ const doc={builder:r.builder,company_id:String(r.hsid||""),project:r.project||""
 project_ok:d.project_ok,lots_ours:String(r.lots||""),lots_ok:d.lots_ok,lots_fix:d.lots_ok==="Fix"?String(d.lots_fix||""):"",
 stage_ours:r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",stage_ok:d.stage_ok,stage_fix:d.stage_ok==="Fix"?String(d.stage_fix||""):"",
 financing:d.financing,loan_kind:KINDQ.has(d.financing)?d.loan_kind:"",loan_check_ours:ourLoan(r),loan_check_result:loanResult(r,d.financing),by:EUID,at:new Date().toISOString()};
-if(!EDB){btn.textContent="Not saved: open the shared link";btn.disabled=true;return}
-try{await EDB.collection("engage_checks").doc(String(k).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x").set(doc)}catch(err){btn.textContent="Not saved, try again";return}
+const fail=c=>{EERR[k]=String(c||"unavailable");edKeep();btn.textContent="Save again";draw()};
+if(!EDB)return fail("no shared store in this view");
+btn.disabled=true;btn.textContent="Saving…";
+try{const ref=EDB.collection("engage_checks").doc(String(k).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,120)||"x");await ref.set(doc);
+const s=await ref.get(),x=s&&s.exists?s.data():null;
+if(!x||(s.metadata&&s.metadata.fromCache)||x.at!==doc.at||x.financing!==doc.financing)return fail("not confirmed")}
+catch(err){return fail(err&&err.code)}
+delete EERR[k];delete EDR[k];edKeep();
 const an=coin(btn);const fin=()=>{ECK[k]=doc;ECKPOP[rep]=1;draw();setTimeout(()=>{ECKPOP[rep]=0;summary()},1200)};if(an)an.finished.then(fin,fin);else fin()}
 document.addEventListener("click",ev=>{const b=ev.target.closest(".eckbox .eckb");if(!b)return;ev.stopPropagation();const k=b.dataset.k,d=EDR[k]=EDR[k]||{};
 d[b.dataset.q]=b.dataset.v;if(b.dataset.q==="financing"&&!KINDQ.has(b.dataset.v))delete d.loan_kind;draw()},true);
-document.addEventListener("input",ev=>{const t=ev.target.closest&&ev.target.closest(".eckbox .eck-in");if(!t)return;(EDR[t.dataset.k]=EDR[t.dataset.k]||{})[t.dataset.f]=t.value;eckSync()},true);
+document.addEventListener("input",ev=>{const t=ev.target.closest&&ev.target.closest(".eckbox .eck-in");if(!t)return;(EDR[t.dataset.k]=EDR[t.dataset.k]||{})[t.dataset.f]=t.value;edKeep();eckSync()},true);
 document.addEventListener("change",ev=>{const t=ev.target.closest&&ev.target.closest(".eckbox select.eck-in");if(!t)return;const d=EDR[t.dataset.k]=EDR[t.dataset.k]||{},f=t.dataset.f,v=t.value;
 if(f==="stage"){delete d.stage_fix;d.stage_ok=v==="__right"?"Right":v==="Not asked"?"Not asked":v?"Fix":"";if(d.stage_ok==="Fix")d.stage_fix=v}
-else{d[f]=v;if(f==="financing"&&!KINDQ.has(v))delete d.loan_kind}draw()},true);
-(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):""}catch(_){}
+else{d[f]=v;if(f==="financing"&&!KINDQ.has(v))delete d.loan_kind}edKeep();draw()},true);
+(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):"";if(u&&u.can){ECAN=await u.can("data.write");if(ECAN===false)draw()}}catch(_){}
 db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(x&&(x.financing||x.q1||x.q2))n[String(x.company_id||x.builder||"")]=x});ECK=Object.assign(n,ECK);draw()},()=>{})}catch(_){}})();
 
 /* Ryan, 2026-12-06: "Add a Last Action column showing the last effort to the Rough group and last comms with the engaged
