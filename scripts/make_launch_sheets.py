@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ui_kit as UI  # noqa: E402  the app's one component set (Ryan, 2026-12-04)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NT_EMPTIED = set()   # builders whose every candidate a rep said is not theirs (set where the board drops them)
 SRC = os.path.join(ROOT, "runs", "2026-11-28", "rep-dashboard")
 OUT = os.path.join(ROOT, "runs", "2026-11-30", "launch")
 PORTAL = "20687613"
@@ -1072,7 +1073,11 @@ def main():
     # Ryan, 2026-12-10 ("one identity, fixed once"): a project a rep said is not the builder's is not on the board, as a
     # lead or as another project (data/registry/not-theirs.csv); the builder leads with its next project, if it has one.
     import registry as _REGM
+    _before = {r["builder"].strip() for r in cand_all}
     cand_all = _REGM.drop_not_theirs(cand_all)
+    # a builder whose every candidate a rep said is not theirs reads as the call sheet does (check_picks: one wording)
+    global NT_EMPTIED
+    NT_EMPTIED = _before - {r["builder"].strip() for r in cand_all}
     cand = {r["key"]: r for r in cand_all}
     with open(os.path.join(ROOT, "runs", RUN, "dryruns", "window-ranking", "window-ranking.csv"), newline="", encoding="utf-8") as fh:
         ranking = list(_c.DictReader(fh))
@@ -1255,6 +1260,8 @@ def main():
         live = _f(r["projects_lots_planned_platted"]) + _f(r["projects_building"])
         why = ("no project of 2 or more lots on the sheet" if not _f(r["projects_in_list"])
                else "no live project of 5 or more lots" if live else "no live project (sold out, built out or stalled)")
+        if name in NT_EMPTIED:   # its only qualifying project was marked not theirs
+            why = "No qualifying project on record"
         ly = r["last_year"].strip()
         ly = ly if ly.isdigit() and 1990 < int(ly) < 2100 else ""
         metro = r["metros"].strip() or "metro not on record"
@@ -1262,7 +1269,7 @@ def main():
             "builder": name, "sheet_builder": name, "band": 5, "group_label": BANDS[5] + " · out of scope", "verdict": "out of scope: " + why, "oos": True,
             "project": why, "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
             "lots": int(nl), "stage_name": "Out of scope", "stage_rank": 7, "months": None, "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
-            "h1": f"Out of scope: {why}.",
+            "h1": why if name in NT_EMPTIED else f"Out of scope: {why}.",
             "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lot{'s' if int(nl) != 1 else ''} since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
             "ask": "what they are building now and how big", "chart": '<p class="tcnote">No live project of 5 or more lots on Keenan\'s sheet, so there is no time chart.</p>',
             "contacts": [], "spoke": None, "attempt": None, "note": "", "heads": "", "others": [], "more": 0, "must": STD_MUST,
