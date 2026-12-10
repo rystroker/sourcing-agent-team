@@ -188,6 +188,9 @@ def briefs_paused(root):
 def check_briefs(run, root):
     d = os.path.join(run, "briefs")
     if briefs_paused(root):   # Ryan, 2026-12-01: "pause sending the Briefs until we've refined the templates"
+        since = json.load(open(os.path.join(root, "rules", "workers.json"), encoding="utf-8"))["outreach_prep"].get("since", "")
+        if os.path.basename(os.path.normpath(run)) <= since:
+            return []   # the pause began during this run's day (Ryan, 2026-12-10): briefs written before it stand
         return ["briefs were written while Outreach Prep is paused (rules/workers.json)"] if brief_files(run) else []
     tb = BF.check_template()
     if tb:

@@ -1,13 +1,21 @@
 {
   "_doc": "Which Workers the morning run skips, as data. One home for a pause: the Strategist, the /daily skill, daily.js and scripts/check_run.py read it here. Changed only with Ryan's yes, logged in rules/CHANGELOG.md.",
   "outreach_prep": {
-    "paused": false,
-    "since": "2026-12-01",
-    "said": "pause sending the Briefs until we've refined the templates, which include some of the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed from etc).",
+    "paused": true,
+    "since": "2026-12-10",
+    "said": "Pause on the Outreach Prep until we've implemented the sequence integration into HubSpot",
     "while_paused": "No briefs and no Gmail drafts are written. The Strategist says so in one line of Blocked / flagged. Briefs already on file and drafts already in Ryan's Gmail are left as they are.",
-    "resumes_when": "Ryan approves the refined brief template",
-    "resumed": "2026-12-02",
-    "resumed_said": "1 (approve: on main, rebuild the call sheets, lift the briefs pause, ask the Strategist thread to build sheets from who is in the Rough)"
+    "resumes_when": "The Loop runs as a HubSpot Sequence (Ron's item OI-21, spec scripts/hubspot_sequences.md) and Ryan lifts the pause",
+    "history": [
+      {
+        "paused": false,
+        "since": "2026-12-01",
+        "said": "pause sending the Briefs until we've refined the templates, which include some of the requests that we were going to ask Keenan to do (ex includes projects addresses, other lenders the builder has borrowed from etc).",
+        "resumes_when": "Ryan approves the refined brief template",
+        "resumed": "2026-12-02",
+        "resumed_said": "1 (approve: on main, rebuild the call sheets, lift the briefs pause, ask the Strategist thread to build sheets from who is in the Rough)"
+      }
+    ]
   },
   "skip_tracing": {
     "paused": true,

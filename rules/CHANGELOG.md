@@ -158,3 +158,4 @@ Call window redesign (mock v5, expert panel 4 to 2 for B). `call_window.plat_lea
 ## 2026-12-09 — Verify hard stops
 - `intake.verify.hard_stop_reasons` + not_a_builder_patterns → NOT_A_BUILDER, not overridable by facts. Self-test 13 → 15.
 - 2026-12-10 — daily_cap.hand_per_rep_per_loop 15 → 25, and the refill (paused since 2026-12-03) back on mid-day: 10 new builders per rep today. Outreach Alignment meeting with Ben and Mike; Ryan: "nothing waits until tomororw. now." then "A: Yes to both". No ranking change (eval agreement unchanged: size only).
+- 2026-12-10 — rules/workers.json: Outreach Prep paused (no briefs, no Gmail drafts) until the Loop runs as a HubSpot Sequence. Ryan: "Pause on the Outreach Prep until we've implemented the sequence integration into HubSpot". Briefs already written stay; 3 drafts made today stay in Ryan's Gmail unsent.
