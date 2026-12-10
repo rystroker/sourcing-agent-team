@@ -833,6 +833,7 @@
    "unlock_order": [
     "loan",
     "window",
+    "web",
     "builder"
    ]
   },
@@ -849,6 +850,32 @@
     "unverified": "inferred (a pattern email), no source, or the entity's town does not match the project"
    },
    "never_verified_on_one_source": true
+  },
+  "web_presence": {
+   "freemail": [
+    "gmail.com",
+    "yahoo.com",
+    "outlook.com",
+    "hotmail.com",
+    "aol.com",
+    "icloud.com",
+    "msn.com",
+    "live.com",
+    "comcast.net",
+    "att.net",
+    "bellsouth.net"
+   ],
+   "values": [
+    "yes",
+    "no",
+    "unknown"
+   ],
+   "sources": [
+    "hubspot company domain",
+    "contact email domain (Keenan's new-leads tab)"
+   ],
+   "effect": "sort last within group",
+   "flag": "NO WEBSITE"
   }
  },
  "geography": {

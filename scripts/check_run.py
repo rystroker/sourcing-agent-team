@@ -825,6 +825,22 @@ def check_not_theirs(run, root):
     return bad
 
 
+def check_web_presence(run, root):
+    """Ryan, 2026-12-10: every lead in runs/<d>/leads.json carries the website fact (facts.web_presence): a value of yes / no /
+    unknown and a source kind. Only the verdict is stored: a domain or an email address in the field is itself a finding."""
+    p = os.path.join(run, "leads.json")
+    if not os.path.exists(p):
+        return []
+    bad = []
+    for x in json.load(open(p, encoding="utf-8")).get("leads", []):
+        w = x.get("web_presence") or {}
+        if w.get("value") not in ("yes", "no", "unknown") or not w.get("source"):
+            bad.append(f"{x.get('id')} {x.get('builder', '')}: no web_presence value")
+        elif "@" in json.dumps(w) or set(w) - {"value", "source"}:
+            bad.append(f"{x.get('id')} {x.get('builder', '')}: web_presence holds more than the verdict and its source kind")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -848,6 +864,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("pulls", "Pulls: every pulled file matches its schema", check_pulls),
           ("build", "One build: published apps match a fresh build", check_one_build),
           ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
+          ("web", "Leads: every lead has its website fact", check_web_presence),
           ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
@@ -981,6 +998,7 @@ def self_test():
     _x = json.load(open(_lh)); next(iter(_x["companies"].values()))["deals"] = ""; json.dump(_x, open(_lh, "w"))   # plant: a hand-typed value
     json.dump({"leads": [{"id": "planted", "builder": "Planted Builder", "stage": "Pool", "unlock": None, "was": {},   # plant: a Pool lead
                           "gates": {"timely": {"result": "fail", "why": "already building"}}}]},                      # with a failed gate
+                                                                                                                          # and no web_presence
               open(os.path.join(tmp, "leads.json"), "w"))
     json.dump({"rows": [{"id": "planted", "builder": "Planted Builder", "in_rough": "ben"}]}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # plant: a worked builder on triage
     global tracked

@@ -513,6 +513,84 @@ def in_hubspot(lead, date, _cache={}):
     return str(lead.get("hubspot_id") or "") in ids or any(bkey(str(n)) in keys for n in (lead.get("builder"),) if n)
 
 
+# ---------------------------------------------------------------- web presence
+# Ryan, 2026-12-10 (from Ben, after Level Up Contracting declined): "builders with Gmail addresses and no website should be
+# deprioritized". A FACT that lowers rank inside a group, never a gate: it never holds or drops a lead. Only the verdict and
+# the kind of source are kept; the email and domain text are read in memory and never written anywhere.
+WEB = RULES["intake"]["web_presence"]
+WEB_KINDS = ("yes", "no", "unknown")
+_WEB_CACHE = {}
+
+
+def _dom(v):
+    """The bare domain of an email or a HubSpot domain field, lower case ("" when none)."""
+    v = re.sub(r"\(.*?\)", " ", (v or "").strip().lower()).strip()
+    v = v.split("@")[-1] if "@" in v else re.sub(r"^[a-z]+://", "", v)
+    v = re.sub(r"^www\.", "", v.split("/")[0]).strip(" .;,<>")
+    return v if "." in v else ""
+
+
+def _newest_on(paths, date):
+    ok = [p for p in sorted(paths) if not date or re.search(r"(\d{4}-\d{2}-\d{2})", p).group(1) <= date]
+    return ok[-1] if ok else None
+
+
+def _web_sources(date):
+    """(company id -> domain, builder key -> [contact email domains]) from the newest HubSpot companies pull and lookup and
+    the newest sheet new-leads tab on or before date. Held in memory only."""
+    if date in _WEB_CACHE:
+        return _WEB_CACHE[date]
+    co = {}
+    lk = os.path.join(ROOT, "data", "registry", "hubspot-lookup.csv")
+    for p in ([lk] if os.path.exists(lk) else []) + [x for x in [_newest_on(glob.glob(os.path.join(ROOT, "data", "hubspot", "companies-*.csv")), date)] if x]:
+        for r in rd(p):
+            i = (r.get("hs_object_id") or r.get("company_id") or "").strip()
+            if i and r.get("verdict") != "wrong":
+                co[i] = _dom(r.get("domain")) or co.get(i, "")
+    em = {}
+    sp = _newest_on(glob.glob(os.path.join(ROOT, "data", "sheet-*", "new-leads.csv")), date)
+    for r in (rd(sp) if sp else []):
+        ds = [_dom(e) for c in ("contact_1_emails", "contact_2_emails") for e in (r.get(c) or "").split(";")]
+        ds = [d for d in ds if d]
+        if ds and (r.get("builder") or "").strip():
+            em.setdefault(bkey(r["builder"]), []).extend(ds)
+    _WEB_CACHE[date] = (co, em)
+    return co, em
+
+
+def web_verdict(company_domains, email_domains, freemail=None):
+    """-> (yes / no / unknown, source kind). yes: a non-freemail domain on the company or on a contact email. no: only
+    freemail addresses and no company domain. unknown: no data. The pure rule; web_presence() feeds it."""
+    free = set(freemail if freemail is not None else WEB["freemail"])
+    cd, ed = [d for d in company_domains if d], [d for d in email_domains if d]
+    if any(d not in free for d in cd):
+        return "yes", "hubspot domain"
+    if any(d not in free for d in ed):
+        return "yes", "contact email"
+    if ed or cd:
+        return "no", "contact email" if ed else "hubspot domain"
+    return "unknown", "no data"
+
+
+def web_presence(builder, hubspot_id=None, date=None):
+    """-> (value, source_kind) for one builder: value yes / no / unknown; source_kind hubspot domain / contact email / no data.
+    The builder's HubSpot companies come through the registry (scripts/registry.py resolve); contact emails from Keenan's
+    new-leads tab (newest data/sheet-*/new-leads.csv). Freemail list: rules/prioritization.json intake.web_presence."""
+    co, em = _web_sources(date)
+    bkey(builder or "")   # loads the registry
+    bid = _REG.resolve(builder, hubspot_id)
+    ids = {h for h in ((_REG.get(bid).get("hubspot_company_ids") or "").split("|") if bid else []) if h}
+    if hubspot_id:
+        ids.add(str(hubspot_id))
+    keys = {bkey(builder or "", hubspot_id), bkey(builder or "")}
+    return web_verdict([co.get(i, "") for i in ids], [d for k in keys for d in em.get(k, [])])
+
+
+def web_last(value):
+    """Sort key inside a group: 1 for a builder with no website (intake.web_presence.effect "sort last within group"), else 0."""
+    return 1 if WEB.get("effect") == "sort last within group" and value == "no" else 0
+
+
 def rough_members(date=None):
     """{rep_tag: [slot dict, ...]} for filled slots, in slot order, from the newest rough-state.json on or before date."""
     st = rough_state(date, exact=False)
@@ -571,7 +649,17 @@ def self_test():
     eq(builder_window([5, 2]), "in window", "just past counts as in window")
     eq(reachable("1", {"1": (False, True)}), True, "email alone is reachable")
     eq(reachable("2", {"2": (False, False)}), False, "neither")
-    eq(is_held("Rock Service Station, LLC", {"rock service station llc": "x"}), True, "held name")
+    eq(is_held("Rock Service Station, LLC", {bkey("Rock Service Station LLC"): "x"}), True, "held name (keys are builder keys)")
+    fm = ["gmail.com", "yahoo.com"]
+    eq(web_verdict(["acme.com"], ["gmail.com"], fm), ("yes", "hubspot domain"), "web: a company domain is a website")
+    eq(web_verdict([""], ["gmail.com", "acmehomes.com"], fm), ("yes", "contact email"), "web: one business email is a website")
+    eq(web_verdict([], ["gmail.com", "yahoo.com"], fm), ("no", "contact email"), "web: only freemail, no company domain")
+    eq(web_verdict(["gmail.com"], [], fm), ("no", "hubspot domain"), "web: a freemail company domain")
+    eq(web_verdict([""], [], fm), ("unknown", "no data"), "web: no data")
+    eq(_dom("Jo@Acme.com (deliverable)"), "acme.com", "web: email domain, tag dropped")
+    eq(_dom("https://www.acme.com/about"), "acme.com", "web: HubSpot domain field")
+    eq(web_last("no") - web_last("unknown"), 1, "web: no sorts last, unknown does not")
+    eq(web_presence("Nonexistent Builder Zzq", None, "1900-01-01"), ("unknown", "no data"), "web: no data on record")
     print("facts self-test:", "PASS" if ok else "FAIL")
     return 0 if ok else 1
 

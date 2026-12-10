@@ -42,7 +42,7 @@ def found_contacts(date):
     return ids
 
 
-def queue(rows, facts, have, allowed, in_hs=lambda r: False):
+def queue(rows, facts, have, allowed, in_hs=lambda r: False, web=lambda r: "unknown"):
     out = []
     for r in rows:
         if r.get("suggest") == "Hold" or r.get("placed") == "Allocation":
@@ -56,14 +56,16 @@ def queue(rows, facts, have, allowed, in_hs=lambda r: False):
         if loan not in allowed:
             continue
         out.append({"id": r["id"], "builder": r.get("builder", ""), "project": r.get("project", ""), "metro": r.get("metro", ""),
-                    "window": r.get("window", ""), "_order": int(r.get("order") or 9), "loan": loan, "suggest": r.get("suggest", ""),
+                    "window": r.get("window", ""), "_order": int(r.get("order") or 9), "_web": F.web_last(web(r)), "loan": loan, "suggest": r.get("suggest", ""),
                     "why": "no contact on record; loan " + loan + {"NO ADDRESS": " (no address: plan stage, waiting on Keenan's APN)",
                                                                    "NO DATA": " (Wake County: no mortgage records; last in line)"}.get(loan, "")})
     # the list's order is the priority (Ryan, 2026-12-09: "we would deprioritize no data"): CLEAR, NO ADDRESS, then NO DATA
-    by = {"loan": lambda x: allowed.index(x["loan"]), "window": lambda x: x["_order"], "builder": lambda x: x["builder"]}
+    # web: a builder with no website (only freemail, no company domain) sorts last inside its loan and window group
+    # (Ryan, 2026-12-10; rules intake.web_presence: a fact that lowers rank, never a gate)
+    by = {"loan": lambda x: allowed.index(x["loan"]), "window": lambda x: x["_order"], "web": lambda x: x["_web"], "builder": lambda x: x["builder"]}
     out.sort(key=lambda x: tuple(by[k](x) for k in PL.get("unlock_order", ["loan", "window", "builder"])))   # rules intake.placement
     for i, x in enumerate(out, 1):
-        x.pop("_order", None)
+        x.pop("_order", None); x.pop("_web", None)
         x["order"] = i
     return out
 
@@ -80,7 +82,11 @@ def self_test():
     q = queue(rows, {"g": {"loan_result": "CLEAR"}}, set(), ["CLEAR", "NO ADDRESS", "NO DATA"])
     got = [x["id"] for x in q]
     assert got == ["a", "g", "b", "h"], got
-    print("unlock_queue self-test: 1 passed (only loan-cleared or no-address leads without a contact)")
+    two = [{"id": i, "builder": i, "suggest": "Verify", "loan": "CLEAR", "order": 1} for i in ("nw", "ok", "un")]
+    q = queue(two, {}, set(), ["CLEAR"], web=lambda r: {"nw": "no", "ok": "yes"}.get(r["id"], "unknown"))
+    assert [x["id"] for x in q] == ["ok", "un", "nw"] or "web" not in PL.get("unlock_order", []), [x["id"] for x in q]
+    assert "_web" not in q[0]
+    print("unlock_queue self-test: 2 passed (only loan-cleared or no-address leads without a contact; no website sorts last in its group)")
     return 0
 
 

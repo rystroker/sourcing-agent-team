@@ -2,6 +2,7 @@
 """Scoreboard step 2: raw HubSpot TSV results -> runs/<date>/scoreboard-data.json.
 
 Usage:  python3 -I scripts/scoreboard_build.py --date 2026-11-27
+        python3 -I scripts/scoreboard_build.py --test
 Input:  runs/<date>/scoreboard-raw/<QUERY_ID>[part]_<tag>.tsv   (see reference/scoreboard-queries.md)
 Output: runs/<date>/scoreboard-data.json  (every number, its period, its query ids)
 
@@ -196,6 +197,80 @@ def total(ser, a, b, key=None):
 
 
 
+# ---------------------------------------------------------------- connect rate, last 14 days (Ryan, 2026-12-10)
+# Mike gets voicemails and gatekeepers and little email engagement: per rep, the last 14 days of outbound calls logged,
+# connected calls (Connected or Verified Contact: a real conversation), the connect rate, emails sent and email replies.
+# Only the saved HubSpot pulls: K2 (one row per outbound call, with its disposition), E1 (sent emails by day), E2 (inbound
+# emails on contacted companies by day: a reply). A pull that does not reach back 14 days reads None ("not on record").
+def _since(p):
+    m = re.search(r"hs_timestamp\s*>=\s*'(\d{4}-\d{2}-\d{2})'", p.get("query") or "")
+    return date.fromisoformat(m.group(1)) if m else None
+
+
+def _covers(parts, start):
+    return bool(parts) and not capped(parts) and all(_since(p) is not None and _since(p) <= start for p in parts)
+
+
+def connect_window(raw, tag, today, days=14):
+    """-> {window, calls_outbound, calls_connected, connect_rate_pct, outcomes, emails_sent, email_replies, sources} for one
+    rep; a value None when its pull is missing, capped or does not reach back to the window start."""
+    import pull_history as PH   # the one map of call dispositions (reference/hubspot.md)
+    start = today - timedelta(days=days - 1)
+    out = {"window": [start.isoformat(), today.isoformat()], "days": days, "calls_outbound": None, "calls_connected": None,
+           "connect_rate_pct": None, "outcomes": {}, "emails_sent": None, "email_replies": None,
+           "sources": {"calls": "K2", "emails_sent": "E1", "email_replies": "E2"}}
+    k2 = find(raw, "K2", tag)
+    if _covers(k2, start):
+        calls = {}
+        for p in k2:
+            h = p["header"]
+            i_ts = col(h, lambda x: x.startswith("Activity date"))
+            i_act = col(h, lambda x: "hs_object_id" in x and not x.startswith("Company"))
+            i_dp = col(h, lambda x: "disposition" in x.lower() or "Call outcome" in x)
+            for r in p["rows"]:
+                if None in (i_ts, i_act) or len(r) <= max(i_ts, i_act):
+                    continue
+                d = parse_day(r[i_ts])
+                if d is not None and start <= d <= today:
+                    calls[r[i_act]] = (r[i_dp].strip() if i_dp is not None and len(r) > i_dp else "")
+        out["calls_outbound"] = len(calls)
+        out["calls_connected"] = sum(1 for v in calls.values() if v in CONNECTED)
+        out["connect_rate_pct"] = round(100 * out["calls_connected"] / len(calls)) if calls else None
+        oc = defaultdict(int)
+        for v in calls.values():
+            oc[PH.DISP.get(v, "no outcome logged" if not v else "other")] += 1
+        out["outcomes"] = dict(sorted(oc.items(), key=lambda kv: -kv[1]))
+    e1 = find(raw, "E1", tag)
+    if _covers(e1, start):
+        out["emails_sent"] = sum(n for (d, k), n in series(e1).items() if start <= d <= today and "(SENT)" in k)
+    e2 = find(raw, "E2", tag)
+    if _covers(e2, start):
+        out["email_replies"] = sum(n for (d, k), n in series(e2).items() if start <= d <= today)
+    return out
+
+
+def self_test():
+    import tempfile
+    t = date(2026, 12, 10)
+    d = tempfile.mkdtemp(prefix="sb-")
+    w = lambda n, body: open(os.path.join(d, n), "w", encoding="utf-8").write(body)
+    w("K2_x.tsv", "# query: SELECT ... FROM CALL WHERE hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16'\n# footer: none\n"
+      "Company name [name]\tRecord ID [hs_object_id]\tActivity date [hs_timestamp]\tCall outcome [hs_call_disposition]\tCompany [hs_object_id]\n"
+      "A\t1\t2026-12-09\tb2cf5968-551e-4856-9783-52b3da59a7d0\t9\nA\t1\t2026-12-09\tb2cf5968-551e-4856-9783-52b3da59a7d0\t9\n"
+      "B\t2\t2026-12-08\tf240bbac-87c9-4f6e-bf70-924b57d47db7\t8\nC\t3\t2026-12-07\t73a0d17f-1163-4015-bdd5-ec830791da20\t7\n"
+      "D\t4\t2026-11-20\tf240bbac-87c9-4f6e-bf70-924b57d47db7\t6\n")
+    w("E1_x.tsv", "# query: SELECT ... FROM EMAIL WHERE hs_timestamp >= '2026-10-05'\n# footer: none\nActivity date\tStatus\tCount\n"
+      "2026-12-01\tSent (SENT)\t5\n2026-12-01\tBounced (BOUNCED)\t1\n2026-11-01\tSent (SENT)\t9\n")
+    w("E2_x.tsv", "# query: SELECT ... FROM EMAIL WHERE hs_timestamp >= '2026-12-01'\n# footer: none\nActivity date\tCount\n2026-12-02\t2\n")
+    r = connect_window(d, "x", t)
+    ok = (r["calls_outbound"], r["calls_connected"], r["connect_rate_pct"], r["emails_sent"]) == (3, 1, 33, 5)
+    ok &= r["outcomes"] == {"Left voicemail": 1, "Connected": 1, "No answer": 1}
+    ok &= r["email_replies"] is None   # E2 starts 2026-12-01, after the window start 2026-11-27: not on record
+    ok &= connect_window(d, "missing", t)["calls_outbound"] is None
+    print("scoreboard_build self-test:", "PASS (deduped calls, connect rate, a short pull reads not on record)" if ok else "FAIL " + json.dumps(r))
+    return 0 if ok else 1
+
+
 # ---------------------------------------------------------------- split test (cadence arms)
 ARM_MIN_PER_ARM = 120      # Ryan's rule via the Strategist: no arm difference before 120 builders per arm
 CALL_EXIT_RATE = 0.05      # exit condition: logged calls connect below 1 in 20
@@ -359,6 +434,8 @@ def split_test(root, raw, today, arms_glob=None):
 
 # ---------------------------------------------------------------- main
 def main():
+    if "--test" in sys.argv:
+        return self_test()
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
     ap.add_argument("--raw", default=None)
@@ -766,6 +843,7 @@ def main():
             "new_builder_names_window": sorted(names[c] for c in (new_first or {}) if new_first[c] >= monday(today)),
             "last_call_logged": last_call,
             "incoming_emails_all_companies_by_week": incoming_all,
+            "last_14_days": connect_window(raw, tag, today),
             "meeting_outcomes_seen": meet_outcomes,
             "b_set": {"pre_window_companies": len(pre_ids), "window_companies": len(win_first),
                       "pre_complete": pre_complete, "window_complete": win_complete,
@@ -868,4 +946,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

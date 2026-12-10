@@ -99,7 +99,7 @@ return `<tr class="tg-gh"><td colspan="10"><div class="tg-ghi"><button type="but
 function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
 <td>${e(r.metro)}<span class="tg-p">${e(r.county)}</span></td><td>${Kit.chip(r.kind,tone(r.kind))}<span class="tg-p">${e(r.window)}</span></td>
 <td class="tg-d">${e(r.date?Kit.date(r.date):"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
-<td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.checks.length?e(r.checks.join("; ")):"none"}${r.verify?`<div class="tg-v">${Kit.chip("Verify: "+r.verify,r.verify==="Approve"?"ok":r.verify==="Reconsider"?"bad":"warn")}${r.verify_fixes?`<small>${e(r.verify_fixes)}</small>`:""}</div>`:""}</td>
+<td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.checks.length?e(r.checks.join("; ")):"none"}${r.web==="no"?" "+Kit.chip("NO WEBSITE","neutral"):""}${r.verify?`<div class="tg-v">${Kit.chip("Verify: "+r.verify,r.verify==="Approve"?"ok":r.verify==="Reconsider"?"bad":"warn")}${r.verify_fixes?`<small>${e(r.verify_fixes)}</small>`:""}</div>`:""}</td>
 <td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${placeHtml(r)}</td>
 <td>${r.hubspot_url&&/^https:\/\//.test(r.hubspot_url)?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener">Open ↗</a>`:"not in HubSpot"}</td>
 <td><div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div></td></tr>
@@ -171,6 +171,10 @@ def triage_section(date):
         return "", ""
     t = json.load(open(found[-1], encoding="utf-8"))
     c = t["counts"]
+    import facts as F   # Ryan, 2026-12-10: no website (freemail only) sorts last inside each group, flagged NO WEBSITE; never a gate
+    for r in t["rows"]:
+        r["web"] = F.web_presence(r.get("builder", ""), r.get("hubspot_id") or None, date)[0]
+    t["rows"].sort(key=lambda r: F.web_last(r["web"]))   # stable: the triage order is kept inside each group
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan</h2>'
             f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve sends a lead to Allocation with its loan status: CLEAR, No address (check skipped until Keenan adds lat/long), Entity match or Loan unclear; a loan in place stays here. '
             f'Suggested by our checks and the Verify rule (Keenan\'s grade is shown, never used): approve {c["Approve"]} (the rule passes it), '

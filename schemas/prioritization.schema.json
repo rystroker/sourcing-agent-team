@@ -1668,7 +1668,8 @@
     "address_check",
     "verify",
     "contacts",
-    "placement"
+    "placement",
+    "web_presence"
    ],
    "additionalProperties": false,
    "properties": {
@@ -2008,7 +2009,8 @@
         "enum": [
          "loan",
          "window",
-         "builder"
+         "builder",
+         "web"
         ]
        },
        "minItems": 1,
@@ -2064,6 +2066,61 @@
       "never_verified_on_one_source": {
        "type": "boolean",
        "const": true
+      }
+     }
+    },
+    "web_presence": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "freemail",
+      "values",
+      "sources",
+      "effect",
+      "flag"
+     ],
+     "properties": {
+      "freemail": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9.-]+\\.[a-z]+$"
+       },
+       "minItems": 1,
+       "uniqueItems": true
+      },
+      "values": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "yes",
+         "no",
+         "unknown"
+        ]
+       },
+       "minItems": 3,
+       "maxItems": 3,
+       "uniqueItems": true
+      },
+      "sources": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "minLength": 1
+       },
+       "minItems": 1
+      },
+      "effect": {
+       "type": "string",
+       "enum": [
+        "sort last within group",
+        "none"
+       ]
+      },
+      "flag": {
+       "type": "string",
+       "minLength": 1
       }
      }
     }
