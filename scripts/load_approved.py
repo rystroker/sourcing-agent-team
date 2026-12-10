@@ -34,7 +34,7 @@ LOAN_COLS = ["status_code", "key", "builder", "builder_entity", "state", "entity
 CONTACT_COLS = ["builder", "site_code", "project", "contact_1_name", "contact_1_title", "contact_1_phones", "contact_1_emails",
                 "contact_2_name", "contact_2_title", "contact_2_phones", "contact_2_emails", "builder_confidence", "builder_basis",
                 "elementix_url"]
-STATE = {"Houston": "TX", "Austin": "TX", "Atlanta": "GA"}
+# state: one home, facts.state_of (rules loan_screen.state_by_county, then state_by_metro)
 
 
 def newest(pattern, date):
@@ -325,7 +325,7 @@ def main():
         dec = [r for r in dec if r["key"] not in keys]
         for r, lead, t, res in load:
             dec.append({**{k: "" for k in LOAN_COLS}, "key": f'{r["site_code"]}|{r["builder"]}', "builder": r["builder"],
-                        "builder_entity": r["builder_entity"], "state": STATE.get(r["metro"], "NC"), "match_method": "lead loan check",
+                        "builder_entity": r["builder_entity"], "state": LT.F.state_of(r["metro"], r.get("county", "")) or "NC", "match_method": "lead loan check",
                         "entity_id": f"lead:{t['id']}", "entity_name_matched": "see mortgage_detail (who =)",
                         "entered_date_iso": r["entered_stage_on"], "site_check_method": "lead loan check (four checks)",
                         "site_check_result": "no construction loan covering the lots" if res["result"] == "CLEAR" else res["result"].lower(),

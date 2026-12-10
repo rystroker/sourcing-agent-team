@@ -40,7 +40,7 @@ STAGES = re.compile(r"plan|plat", re.I)
 # needs a1_team and an email.
 COMPANY_DEFAULTS = {"company_sub_type": "Homebuilder"}
 CONTACT_DEFAULTS = {"a1_team": "Sourcing"}
-STATE = {"Houston": "TX", "Austin": "TX", "Charlotte": "NC", "Raleigh": "NC", "Atlanta": "GA"}
+# state: one home, facts.state_of (rules loan_screen.state_by_county, then state_by_metro)
 # the email field takes only facts.email_ok emails: untagged or "(deliverable)" (any other tag = not for the email field)
 
 
@@ -189,7 +189,7 @@ def plan(date):
                        "contact_phones": [c["properties"]["phone"] for c in cons if c["properties"].get("phone")]},
             # 2) one manage_crm_objects call: the company and its contacts, associated
             "company": {**COMPANY_DEFAULTS, "name": name, "hubspot_owner_id": owners.get(rep, ""),
-                        "state": STATE.get((row or {}).get("market", ""), ""),
+                        "state": F.state_of((row or {}).get("market", ""), (row or {}).get("county", "")),
                         "description": f"AO key: {k}. Released to {p['pick']} {p['released_at'][:10]}; project {(row or {}).get('project', '')} "
                                        f"({(row or {}).get('type', '')}); source: Keenan's sheet and lead tabs, Avenue One sourcing."},
             "contacts": [c for c in cons if not c["held"]],

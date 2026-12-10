@@ -1,0 +1,191 @@
+#!/usr/bin/env python3 -I
+"""One file for every lead, every day (systems plan for leads, chunk 2; Ryan, 2026-12-10: "start chunk 2").
+
+runs/<date>/leads.json holds each of Keenan's leads once, with:
+  gates     the 6 gates (PLAN.md section 11), each pass / fail / unknown with its reason (scripts/verify_rule.gates)
+  stage     one vocabulary, by who acts next: Worked · Not a fit · Checking · Waiting on Keenan · Ready · Pool · Needs contact
+  pattern   the one reason that puts it there (a blocking check, a rule code, a missing fact)
+  owner     who acts next (Claude, Keenan, Ryan, a rep, nobody)
+  unlock    its place in line for a paid contact lookup, or null (scripts/unlock_queue.queue, the one home of that rule)
+  was       the older fields it maps from (suggest, verify, codes, placed, loan, checks), so nothing is lost in the move
+The Radar, the Pool, the unlock queue and Keenan's fix list are views of this file. It reads only what the intake chain
+already wrote (lead-triage.json, lead-attached.json, verify/verdicts.csv, data/verify/facts.csv, radar-loaded.json,
+lead-contacts-elementix.csv, the HubSpot board pull, address-checks.csv when it exists) and decides nothing new: a
+difference between this file and those views is a bug, and check_run "leads" reports it.
+
+    python3 -I scripts/leads.py --date 2026-12-09       after load_approved.py, before unlock_queue.py
+    python3 -I scripts/leads.py --test
+Stdlib only."""
+import argparse, collections, csv, glob, json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import facts as F  # noqa: E402
+import verify_rule as VR  # noqa: E402  the engine: the 6 gates
+import unlock_queue as UQ  # noqa: E402  the one home of the unlock rule
+
+STAGES = ["Worked", "Not a fit", "Checking", "Waiting on Keenan", "Ready", "Pool", "Needs contact"]
+NON_BLOCKING = set(VR._P["intake"]["triage"]["non_blocking_checks"])
+
+
+def newest(pattern, date):
+    c = [p for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*", pattern))) if p.split(os.sep)[-2 - pattern.count("/")] <= date]   # runs/<d>/[sub/]file
+    return c[-1] if c else None
+
+
+def elementix_contacts(date):
+    """{lead id: contact row} from every lead-contacts-elementix.csv on or before date (newest wins)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):
+        if p.split(os.sep)[-2] <= date:
+            out.update({r["id"]: r for r in csv.DictReader(open(p, encoding="utf-8"))})
+    return out
+
+
+def address_checks(date):
+    p = newest("address-checks.csv", date)
+    return {r.get("id") or r.get("key"): (r.get("verdict") or "").strip().lower() for r in csv.DictReader(open(p, encoding="utf-8"))} if p else {}
+
+
+def contact_of(r, ex, date):
+    """phone / email / hubspot / bad / '' for one lead (the reachable gate's input)."""
+    if r.get("phone"):
+        return "phone"
+    if r.get("email"):
+        return "email"
+    if F.in_hubspot(r, date):
+        return "hubspot"
+    if ex and F.has_contact(ex):
+        if any((ex.get(f"contact_{n}_phones") or "").strip() for n in "12"):
+            return "phone"
+        ems = [e for n in "12" for e in (ex.get(f"contact_{n}_emails") or "").split(";") if e.strip()]
+        return "email" if any(F.email_ok(e) for e in ems) else "bad"
+    return ""
+
+
+def stage_of(r, verdict, placed):
+    """(stage, pattern, owner, next step) from the older fields; the mapping in PLAN.md (leads plan)."""
+    blocking = [c for c in (r.get("checks") or []) if c not in NON_BLOCKING]
+    codes = [c for c in (verdict.get("codes") or "").split(";") if c and c != "OK"]
+    if placed.get("where") == "Allocation":
+        return "Pool", "loan " + (placed.get("loan") or "CLEAR"), "REPS (allocation)", "dealt from the Pool to a Rough"
+    if placed.get("where") == "Needs contact":
+        bad = "bad contact" in (placed.get("why") or "")
+        return "Needs contact", "bad contact info" if bad else "no contact found", "Claude", "contact lookup or analysis"
+    s = r.get("suggest")
+    if s == "Hold":
+        return "Not a fit", (blocking[0] if blocking else "rule: " + ";".join(codes)), "nobody", "watch for a new filing"
+    if s == "Approve":
+        return "Ready", "rule passes", "Claude (load)", "loads to the Pool on the next load"
+    fixes = verdict.get("fixes") or ""
+    if verdict.get("rule") == "Clear path" and "(Keenan)" in fixes:
+        return "Waiting on Keenan", codes[0] if codes else "fix", "Keenan", fixes
+    if verdict.get("rule") == "Clear path":
+        return "Checking", codes[0] if codes else "fix", "Claude", fixes
+    return "Checking", "no facts yet", "Claude", "gather facts (morning run)"
+
+
+def build(date):
+    tp = newest("lead-triage.json", date)
+    if not tp:
+        raise SystemExit(f"no lead-triage.json on or before {date}")
+    T = json.load(open(tp, encoding="utf-8"))
+    rows = T["rows"]
+    ap = os.path.join(os.path.dirname(tp), "lead-attached.json")
+    attached = json.load(open(ap, encoding="utf-8"))["rows"] if os.path.exists(ap) else []
+    vp = newest("verify/verdicts.csv", date)
+    V = {v["id"]: v for v in csv.DictReader(open(vp, encoding="utf-8"))} if vp else {}
+    FA = UQ.facts_loans()
+    lp = newest("radar-loaded.json", date)
+    PLC = {x["id"]: x for x in json.load(open(lp, encoding="utf-8"))["rows"]} if lp else {}
+    EX, AC = elementix_contacts(date), address_checks(date)
+    import datetime as dt
+    day = dt.date.fromisoformat(date)
+    uq = {x["id"]: x for x in UQ.queue(rows, FA, UQ.found_contacts(date), UQ.PL["unlock_loan_results"], lambda r: F.in_hubspot(r, date))}
+    out = []
+    for r in rows:
+        f, v, pl = FA.get(r["id"], {}), V.get(r["id"], {}), PLC.get(r["id"], {})
+        st, pat, own, nxt = stage_of(r, v, pl)
+        g = VR.gates(r, f, day, contact_of(r, EX.get(r["id"]), date), AC.get(r["id"]))
+        out.append({"id": r["id"], "builder": r.get("builder", ""), "builder_id": r.get("builder_id", ""), "project": r.get("project", ""),
+                    "county": r.get("county", ""), "metro": r.get("metro", ""), "window": r.get("window", ""), "order": r.get("order"),
+                    "date": r.get("date", ""), "lots": r.get("lots", ""), "stage": st, "pattern": pat, "owner": own, "next": nxt,
+                    "gates": {k: {"result": g[k][0], "why": g[k][1]} for k in VR.GATES},
+                    "unlock": uq[r["id"]]["order"] if r["id"] in uq else None,
+                    "unlock_row": {k: uq[r["id"]][k] for k in UQ.COLS} if r["id"] in uq else None,
+                    "was": {"suggest": r.get("suggest"), "verify": r.get("verify", ""), "codes": r.get("verify_codes", ""),
+                            "fixes": r.get("verify_fixes", ""), "placed": r.get("placed", ""), "loan": r.get("loan", ""),
+                            "checks": r.get("checks") or []}})
+    for a in attached:
+        out.append({"id": a["id"], "builder": a.get("builder", ""), "builder_id": a.get("builder_id", ""), "project": a.get("project", ""),
+                    "county": a.get("county", ""), "metro": a.get("metro", ""), "window": a.get("window", ""), "order": a.get("order"),
+                    "date": a.get("date", ""), "lots": a.get("lots", ""), "stage": "Worked", "pattern": a.get("why", ""),
+                    "owner": {"rough": "the rep", "call sheet": "the rep", "owner cleanup": "Ron"}.get(a.get("where"), "nobody"),
+                    "next": "joins the builder's record (" + a.get("where", "") + ")", "gates": {}, "unlock": None, "unlock_row": None,
+                    "was": {"attached": a.get("where", ""), "why": a.get("why", "")}})
+    meta = {"date": date, "snap": T.get("snap"), "source": os.path.relpath(tp, ROOT),
+            "stages": dict(collections.Counter(x["stage"] for x in out)), "leads": out}
+    meta["stages"] = {s: meta["stages"].get(s, 0) for s in STAGES}
+    d = os.path.join(ROOT, "runs", date)
+    os.makedirs(d, exist_ok=True)
+    json.dump(meta, open(os.path.join(d, "leads.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    return meta
+
+
+def views_agree(date, run=None):
+    """Findings where an older view disagrees with leads.json (check_run "leads"); run: the run folder (default runs/<date>)."""
+    run = run or os.path.join(ROOT, "runs", date)
+    p = os.path.join(run, "leads.json")
+    if not os.path.exists(p):
+        return []
+    L = {x["id"]: x for x in json.load(open(p, encoding="utf-8"))["leads"]}
+    bad = []
+    tp = os.path.join(run, "lead-triage.json")
+    if os.path.exists(tp):
+        for r in json.load(open(tp, encoding="utf-8"))["rows"]:
+            x = L.get(r["id"])
+            if not x:
+                bad.append(f"{r['id']} {r.get('builder', '')}: on the triage list, not in leads.json")
+            elif x["was"].get("suggest") != r.get("suggest"):
+                bad.append(f"{r['id']} {r.get('builder', '')}: triage says {r.get('suggest')}, leads.json says {x['was'].get('suggest')}")
+    up = os.path.join(run, "unlock-queue.csv")
+    if os.path.exists(up):
+        q = [r["id"] for r in csv.DictReader(open(up, encoding="utf-8"))]
+        want = [i for i, _ in sorted(((x["id"], x["unlock"]) for x in L.values() if x["unlock"]), key=lambda t: t[1])]
+        if q != want:
+            bad.append(f"unlock-queue.csv ({len(q)}) differs from leads.json ({len(want)})")
+    for x in L.values():
+        if x["stage"] in ("Pool", "Ready") and any(g["result"] == "fail" for g in x["gates"].values()):
+            bad.append(f"{x['id']} {x['builder']}: {x['stage']} with a failed gate (" +
+                       ", ".join(k for k, g in x["gates"].items() if g["result"] == "fail") + ")")
+    return bad
+
+
+def self_test():
+    r = {"id": "a", "suggest": "Hold", "checks": ["3 lots, under 5", "no contact on record"]}
+    assert stage_of(r, {}, {})[:2] == ("Not a fit", "3 lots, under 5")
+    assert stage_of({"suggest": "Verify"}, {"rule": "Clear path", "codes": "BUILDER_UNCONFIRMED", "fixes": "Name the builder (Keenan)"}, {})[0] == "Waiting on Keenan"
+    assert stage_of({"suggest": "Verify"}, {"rule": "Clear path", "codes": "LOTS_UNKNOWN", "fixes": "Read the lot count (Claude)"}, {})[0] == "Checking"
+    assert stage_of({"suggest": "Verify"}, {}, {})[1] == "no facts yet"
+    assert stage_of({"suggest": "Approve"}, {}, {"where": "Allocation", "loan": "CLEAR"})[0] == "Pool"
+    assert stage_of({"suggest": "Approve"}, {}, {"where": "Needs contact", "why": "bad contact info"})[1] == "bad contact info"
+    assert contact_of({"phone": True}, None, "2026-12-09") == "phone"
+    assert contact_of({}, {"contact_1_emails": "a@b.com (risky)"}, "1900-01-01") == "bad"
+    assert contact_of({}, {"contact_1_emails": "a@b.com (deliverable)"}, "1900-01-01") == "email"
+    print("leads self-test: 9 passed")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date"); ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    if a.test:
+        return self_test()
+    m = build(a.date)
+    print(f"leads.json: {len(m['leads'])} leads · " + " · ".join(f"{s} {n}" for s, n in m["stages"].items()) + f"; runs/{a.date}/leads.json")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

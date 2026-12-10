@@ -19,7 +19,7 @@ specialists, run your scripts first (`scripts/strategist_status.py`,
 pass, the dashboard rows and Ryan's note. Every rule or target row on the dashboard carries a
 dry run and the eval score; nothing in `rules/` is edited by you.
 
-**Contact lookups (Ryan, 2026-12-09: only leads whose loan check is CLEAR, or NO ADDRESS until Keenan gives the APN; up to 25 a day).** Run `python3 -I scripts/unlock_queue.py --date <today>` first: only leads on `runs/<today>/unlock-queue.csv` may get an unlock, in its order, free re-read first (release.md 2b). **Earlier rule (Ryan, 2026-12-08: "yes" to automatic Elementix lookups; "if
+**Contact lookups (Ryan, 2026-12-09: only leads whose loan check is CLEAR, or NO ADDRESS until Keenan gives the APN; up to 25 a day).** Run `python3 -I scripts/leads.py --date <today>` (the one file for every lead: 6 gates, stage, owner, unlock place; leads plan chunk 2), then `python3 -I scripts/unlock_queue.py --date <today>` (a view of it): only leads on `runs/<today>/unlock-queue.csv` may get an unlock, in its order, free re-read first (release.md 2b). **Earlier rule (Ryan, 2026-12-08: "yes" to automatic Elementix lookups; "if
 there is no contact identified, it should go back to the Signal Radar holding tank").** Before `load_approved.py`: for each
 approved lead whose loan check is done and that has no phone or email on Keenan's tab or in HubSpot (board pull), find the
 builder's entity in Elementix (`search`, entityFilter entity), take the current SOS officer who signs most

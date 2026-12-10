@@ -117,6 +117,74 @@ def decide(row, facts, today=None):
     return ("Clear path" if fixes else "Approve"), codes or ["OK"], fixes, flags
 
 
+# ------------------------------------------------------------------ the one engine: the 6 gates (PLAN.md section 11)
+GATES = ["homebuilder", "project", "theirs", "timely", "not_financed", "reachable"]
+_PASS_LOANS = ("CLEAR", "NO DATA")               # NO DATA: Wake County has no mortgage records; eligible, flagged
+_UNKNOWN_LOANS = ("NO ADDRESS", "UNCLEAR", "ENTITY MATCH", "LOAN INTEL", "NOT RUN", "NOT CHECKED", "")
+
+
+def gates(row, facts, today=None, contact=None, address_check=None):
+    """The 6 gates for one lead -> {gate: (result, why)}, result pass / fail / unknown (unknown is never a pass; Ryan,
+    2026-12-09). row: lead-triage row (its checks); facts: the Verify facts row; contact: "phone", "email", "hubspot",
+    "bad" or "" (scripts/leads.py works it out); address_check: the verdict from runs/<d>/address-checks.csv, if any."""
+    checks = row.get("checks") or []
+    has = lambda *ws: [c for c in checks if any(w in c for w in ws)]
+    role = (facts.get("builder_role") or "").strip().lower()
+    lots = lots_of(row, facts)
+    loan = (facts.get("loan_result") or row.get("loan") or "").strip().upper()
+    out = {}
+    # 1 a real homebuilder
+    f1 = has("builder not on record", "may not be a home builder", "held name")
+    if f1 or role == "developer" or hard_stop(row).startswith("name matches"):
+        out["homebuilder"] = ("fail", (f1 or ["a land developer" if role == "developer" else hard_stop(row)])[0])
+    elif role == "homebuilder":
+        out["homebuilder"] = ("pass", "homebuilder (Verify facts)")
+    else:
+        out["homebuilder"] = ("unknown", "builder not confirmed" if role else "no facts yet")
+    # 2 a real project: 5+ single-family lots, named, a plan or plat
+    f2 = has("under ", "project not named", "not a home-building project")
+    if f2 or (lots is not None and lots < RULES["min_lots"]):
+        out["project"] = ("fail", (f2 or [f"{lots} lots, under {RULES['min_lots']}"])[0])
+    elif lots is None:
+        out["project"] = ("unknown", "lot count not on record")
+    elif (facts.get("product") or "").lower() == "townhome" or str(facts.get("stage_is_plan_or_plat", "yes")).lower() == "no":
+        out["project"] = ("unknown", "product or stage to confirm")
+    else:
+        out["project"] = ("pass", f"{lots} lots")
+    # 3 truly theirs: Keenan's filing plus the Elementix deed or parcel owner (two sources)
+    if address_check in ("pass", "fail"):
+        out["theirs"] = (address_check, "address check: parcel owner " + ("matches" if address_check == "pass" else "does not match"))
+    else:
+        out["theirs"] = ("unknown", "address check not run yet")
+    # 4 timely: in or near the call window, not already building
+    f4 = has("past the window", "already building")
+    tm = timing_of(row, today)
+    tg = RULES.get("timing_gate", {}).get("pass_groups", [1, 2, 4])
+    if f4:
+        out["timely"] = ("fail", f4[0])
+    elif tm and tm[0] not in tg:
+        out["timely"] = ("unknown", tm[1]) if tm[1].startswith("no date") else ("fail", tm[1])
+    elif tm:
+        out["timely"] = ("pass", tm[1])
+    else:
+        out["timely"] = ("unknown", "no stage order on record")
+    # 5 not financed
+    if loan == "LOAN IN PLACE":
+        out["not_financed"] = ("fail", "open construction loans cover 75%+ of the lots")
+    elif loan in _PASS_LOANS:
+        out["not_financed"] = ("pass", "loan check CLEAR" if loan == "CLEAR" else "no mortgage records (Wake County)")
+    else:
+        out["not_financed"] = ("unknown", "loan check " + (loan.lower() if loan else "not run"))
+    # 6 reachable: a deliverable email or a working phone for a decision maker
+    if contact in ("phone", "email", "hubspot"):
+        out["reachable"] = ("pass", {"phone": "a phone on record", "email": "a deliverable email on record", "hubspot": "a HubSpot contact"}[contact])
+    elif contact == "bad":
+        out["reachable"] = ("unknown", "bad contact info: every email is flagged")
+    else:
+        out["reachable"] = ("unknown", "no contact on record")
+    return out
+
+
 def triage_rows(date=None):
     """The newest lead-triage.json on or before date (any date when none is given), after the intake join."""
     ps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-triage.json"))) if not date or p_.split(os.sep)[-2] <= date]
@@ -147,7 +215,13 @@ def self_test():
     assert decide({**base, "builder": "D.R. Horton", "project": "Arietta Pool Project"}, f)[0] == "Reconsider"
     assert hard_stop({"builder": "D.R. Horton", "project": "Arietta", "grade_reason": "not a home-building project (amenity)"}) == "", \
         "Keenan's grade reason alone stops nothing (Ryan, 2026-12-09: disregard Keenan's grades)"
-    print("verify_rule self-test: 15 passed")
+    g = gates({"checks": ["builder not on record"], "lots": "20", "order": 1, "date": "2026-11-01"}, f, dt.date(2026, 12, 9), "phone", "pass")
+    assert g["homebuilder"][0] == "fail" and g["reachable"][0] == "pass" and g["theirs"][0] == "pass"
+    g = gates({"lots": "", "loan": "NO ADDRESS"}, {"builder_role": "homebuilder"})
+    assert g["project"][0] == "unknown" and g["not_financed"][0] == "unknown" and g["theirs"][0] == "unknown"
+    assert gates({"lots": "20"}, {"loan_result": "LOAN IN PLACE"})["not_financed"][0] == "fail"
+    assert gates({"lots": "20"}, {"loan_result": "NO DATA"})["not_financed"][0] == "pass"
+    print("verify_rule self-test: 19 passed")
 
 
 def main():

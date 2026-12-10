@@ -49,6 +49,8 @@ moving leads to the allocation page, and then the call sheets updating").
 
 ## 3. Load and rebuild Allocation
 - `python3 -I scripts/load_approved.py --date <today> --merge` (merges only the loaded builders into today's files).
+- `python3 -I scripts/leads.py --date <today>` then `python3 -I scripts/unlock_queue.py --date <today>`: the one lead file and
+  its unlock view; check_run "leads" fails when they disagree or a Pool lead carries a failed gate.
 - Then rebuild the triage list so the Radar knows which leads were placed (Ryan, 2026-12-09: the page kept offering
   released leads as "Goes to Allocation on the next load"): `python3 -I scripts/lead_triage.py --snap <snap in runs/<today>/lead-triage.json> --date <today>`.
 - Timestamps written to the db (`done_at`) come from the clock (`date -u +%Y-%m-%dT%H:%M:%SZ`), never typed by hand.

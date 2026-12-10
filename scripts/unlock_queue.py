@@ -89,11 +89,11 @@ def main():
     a = ap.parse_args()
     if a.test:
         return self_test()
-    tp = newest("lead-triage.json", a.date)
-    if not tp:
-        print("no lead-triage.json on or before", a.date); return 1
-    rows = json.load(open(tp, encoding="utf-8"))["rows"]
-    q = queue(rows, facts_loans(), found_contacts(a.date), PL["unlock_loan_results"], lambda r: F.in_hubspot(r, a.date))
+    # a view of runs/<date>/leads.json (scripts/leads.py, which calls queue() above: the rule's one home)
+    lp = os.path.join(ROOT, "runs", a.date, "leads.json")
+    if not os.path.exists(lp):
+        print(f"no runs/{a.date}/leads.json: run scripts/leads.py --date {a.date} first"); return 1
+    q = sorted((x["unlock_row"] for x in json.load(open(lp, encoding="utf-8"))["leads"] if x.get("unlock")), key=lambda r: r["order"])
     d = os.path.join(ROOT, "runs", a.date)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "unlock-queue.csv"), "w", newline="", encoding="utf-8") as f:

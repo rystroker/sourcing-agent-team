@@ -26,11 +26,7 @@ HEADER = ["county", "jurisdiction", "project", "builder", "builder_confidence", 
           "contact_2_emails", "source", "elementix_url", "plan_filed_on", "plan_approved_on", "plan_approved_basis",
           "plat_review_on", "plat_recorded_on", "call_window", "in_hubspot", "data_loaded_on", "lead_id", "call_sheet",
           "lead_grade", "lead_grade_reason", "site_address", "plat_pdf_owner"]
-METRO = {"Mecklenburg": "Charlotte", "Cabarrus": "Charlotte", "Union": "Charlotte", "Gaston": "Charlotte", "Iredell": "Charlotte",
-         "York": "Charlotte", "Lancaster": "Charlotte", "Lincoln": "Charlotte", "Rowan": "Charlotte", "Stanly": "Charlotte",
-         "Harris": "Houston", "Montgomery": "Houston", "Fort Bend": "Houston", "Brazoria": "Houston", "Galveston": "Houston",
-         "Wake": "Raleigh", "Durham": "Raleigh", "Johnston": "Raleigh", "Harnett": "Raleigh", "Chatham": "Raleigh",
-         "Franklin": "Raleigh", "Orange": "Raleigh", "Granville": "Raleigh", "Williamson": "Austin", "Forsyth": "Atlanta"}
+METRO = F.RULES["geography"]["metro_by_county"]   # one home: rules geography.metro_by_county (facts.metro_of)
 # Keenan's call_window -> (our kind, order, plain words). Finished lots come first, land development second (CLAUDE.md).
 WINDOW = {
     "plat recorded: in window": ("Finished lots", 1, "Plat recorded, in the window: construction loan now"),

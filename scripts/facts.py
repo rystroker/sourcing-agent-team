@@ -18,6 +18,18 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULES = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
 
 
+def metro_of(county):
+    """County -> metro: rules/prioritization.json geography.metro_by_county (one home; lead_triage, load_approved)."""
+    return RULES["geography"]["metro_by_county"].get((county or "").strip(), (county or "").strip())
+
+
+def state_of(metro, county=""):
+    """Two-letter state: a county listed in loan_screen.state_by_county first (York, Lancaster, Chester are SC), else the
+    metro's state (loan_screen.state_by_metro). One home (load_approved, release_creates)."""
+    ls = RULES["loan_screen"]
+    return ls.get("state_by_county", {}).get((county or "").strip()) or ls.get("state_by_metro", {}).get((metro or "").strip(), "")
+
+
 def building_share():
     """The share of a project's lots permitted (or sold) at which it is already building: rules/prioritization.json, the
     "Building homes" tier's max_permitted_share. One home (lead_triage, facts.place, prioritize read the same value)."""

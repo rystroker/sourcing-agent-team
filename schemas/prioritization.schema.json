@@ -25,7 +25,8 @@
   "capital_fit",
   "call_window",
   "intake",
-  "filters"
+  "filters",
+  "geography"
  ],
  "additionalProperties": false,
  "properties": {
@@ -1969,6 +1970,23 @@
         }
        }
       }
+     }
+    }
+   }
+  },
+  "geography": {
+   "type": "object",
+   "required": [
+    "metro_by_county"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "metro_by_county": {
+     "type": "object",
+     "minProperties": 1,
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1
      }
     }
    }

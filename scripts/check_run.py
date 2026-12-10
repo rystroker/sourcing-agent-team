@@ -577,6 +577,14 @@ def check_rough_log_parity(run, root):
     return bad
 
 
+def check_leads(run, root):
+    """Leads plan, chunk 2: runs/<d>/leads.json is the one file for every lead. The triage list and the unlock queue must
+    agree with it, and no lead in the Pool (or Ready) may carry a failed gate (PLAN.md section 11, the 6 gates)."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import leads as LD
+    return LD.views_agree(os.path.basename(run.rstrip("/")), run)
+
+
 def check_pulls(run, root):
     """Systems plan step 4 (Ryan, 2026-12-09: "Pulls are scripts with schemas; nothing typed by hand"): every pulled file in
     the run matches its schema in schemas/pulls/, and a pull that was planned (raw/<pull>/plan.json) was built."""
@@ -683,7 +691,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("schema", "Rules schema: types, required keys, ranges", check_schema),
           ("funnel", "Funnel log: the one record; the Rough view and Rough log match it", check_rough_log_parity),
           ("pulls", "Pulls: every pulled file matches its schema", check_pulls),
-          ("build", "One build: published apps match a fresh build", check_one_build)]
+          ("build", "One build: published apps match a fresh build", check_one_build),
+          ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads)]
 
 
 def run_checks(run, root, only=None):
@@ -747,6 +756,9 @@ def self_test():
     json.dump(json.load(open(os.path.join(ROOT, "schemas", "pulls", "lead-hubspot.json.json")))["example"], open(_lh, "w"))
     base = {k: f for k, _, f in run_checks(tmp, ROOT)}
     _x = json.load(open(_lh)); next(iter(_x["companies"].values()))["deals"] = ""; json.dump(_x, open(_lh, "w"))   # plant: a hand-typed value
+    json.dump({"leads": [{"id": "planted", "builder": "Planted Builder", "stage": "Pool", "unlock": None, "was": {},   # plant: a Pool lead
+                          "gates": {"timely": {"result": "fail", "why": "already building"}}}]},                      # with a failed gate
+              open(os.path.join(tmp, "leads.json"), "w"))
     json.dump({"rows": [{"id": "planted", "builder": "Planted Builder", "in_rough": "ben"}]}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # plant: a worked builder on triage
     os.remove(os.path.join(tmp, "launch", "gtm-app.html"))   # plant: the shared app rebuilt without Ryan's copy
     with open(os.path.join(tmp, "launch", "app.html"), "a", encoding="utf-8") as _f:   # plant: the live app patched in place
