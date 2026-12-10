@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | pass | 0 |
+| HubSpot link: every Rough builder has its company | FAIL | 1 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -20,7 +20,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | pass | 0 |
+| Triage: no lead from a builder already worked | FAIL | 10 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
@@ -29,16 +29,28 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
-| Every logged touch reaches its Rough card | FAIL | 2 |
+| Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company | pass | 0 |
 
-## Every logged touch reaches its Rough card
+## HubSpot link: every Rough builder has its company
 
-- ben: Concept 8 Llc shows 0 touches but 2 are logged since 2026-12-01 (HubSpot record 39089794103; the slot tracks 29863267955)
-- mike: WEAVER HOMES shows 0 touches but 3 are logged since 2026-12-01 (HubSpot record 61859839855; the slot tracks 56012774916)
+- mike: CMC Enterprises has no HubSpot company; run scripts/pull_company_match.py and rough.py
+
+## Triage: no lead from a builder already worked
+
+- Cross Custom Homes (pi:11500627): already worked (company in a Rough) but on the triage list
+- Cross Custom Homes (pi:6724566): already worked (company in a Rough) but on the triage list
+- Scott Lee Homes (pi_raleigh:2502283): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:1650362): already worked (company in a Rough) but on the triage list
+- Arthur Rutenberg Homes franchise (Monterey Bay Construction) (pi:1676257): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:4934347): already worked (company in a Rough) but on the triage list
+- Family Building Company (pi_raleigh:19399255): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:1650056): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:1650531): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:1650092): already worked (company in a Rough) but on the triage list
 
 ## Publish gate
 
 Rule: no_regression; flags never block (county, dates, hubspot_link, pool_hubspot, touches).
 
-- Nothing blocks the publish.
+- BLOCKS: triage: 10 new finding(s), e.g. Cross Custom Homes (pi:11500627): already worked (company in a Rough) but on the triage list
