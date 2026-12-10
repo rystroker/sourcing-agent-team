@@ -138,7 +138,7 @@
    "tool": "submit_contact_enrichment",
    "per_day": 25,
    "ledger": "data/elementix-unlocks.csv",
-   "rule": "Ryan, 2026-12-08: \"yes\" to turning on automatic Elementix contact lookups (up to 10 a day) for Signal Radar leads that reach the loan check with no contact on record; a lead still without a contact goes back to the Signal Radar 'Needs contact' holding group. Each allowed call is written to the ledger; the 11th call of a US Eastern day is blocked. Ryan, 2026-12-09: \"Buy contacts only leads that have their loan check cleared (except for land deals currently that don't have an address ...) Then Option B\": up to 25 a day, only for leads on scripts/unlock_queue.py (loan CLEAR or NO ADDRESS)."
+   "rule": "Ryan, 2026-12-08: \"yes\" to turning on automatic Elementix contact lookups (up to 10 a day) for Signal Radar leads that reach the loan check with no contact on record; a lead still without a contact goes back to the Signal Radar 'Needs contact' holding group. Each allowed call is written to the ledger; the call after per_day in a US Eastern day is blocked. Ryan, 2026-12-09: \"Buy contacts only leads that have their loan check cleared (except for land deals currently that don't have an address ...) Then Option B\": up to 25 a day, only for leads on scripts/unlock_queue.py (loan CLEAR or NO ADDRESS)."
   }
  }
 }

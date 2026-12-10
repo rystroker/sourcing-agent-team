@@ -26,7 +26,7 @@ moving leads to the allocation page, and then the call sheets updating").
 
 ## 2b. Contacts: check before you unlock
 - Before any `submit_contact_enrichment`, call `get_contact_status` (free). If the person is already unlocked (Keenan
-  unlocked many on 2026-12-04), read it with `get_contact_info`: no credit, and it does not count toward the 10.
+  unlocked many on 2026-12-04), read it with `get_contact_info`: no credit, and it does not count toward the daily cap (25, `.claude/guardrails.json`).
 - A contact found under a common name must match the builder (same company or entity in the result). Otherwise don't use it.
 
 ## 2c. HubSpot create on release (Ryan, 2026-12-09; data-consistency plan). Only for builders Ryan released to Ben or Mike

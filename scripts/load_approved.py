@@ -11,7 +11,10 @@ Reads
 Rules
   Approve + CLEAR                   -> loaded: a project row (site code NL-...) on the day's projects.csv, a "keep" row on
                                        decisions-loan.csv, contacts on new-leads-contacts.csv. It then ranks like any project.
-  Approve + LOAN IN PLACE / UNCLEAR -> stays on the Radar with its result. Never loaded.
+  Approve + UNCLEAR, ENTITY MATCH, LOAN INTEL, NO ADDRESS or NO DATA -> loaded to the Pool, in its own board group (Ryan,
+                                       2026-12-07, "A: 3 groups")
+  Approve + LOAN IN PLACE           -> stays on the Radar with its result. Never loaded.
+  A rule approval needs triage to pass first: a lead our checks hold is never rule-approved (Ryan, 2026-12-09, the 6 gates).
   Approve + no result yet           -> stays on the Radar, "loan check queued".
 Writes runs/<d>/radar-loaded.json (one line per approved lead: where it is and why), which the Radar shows.
 Idempotent: run it after scripts/new_leads.py --emit every morning (emit rewrites the NL- rows).
@@ -69,9 +72,12 @@ def site_known(t):
 
 
 def status_code(result, res, t):
-    """UNCLEAR, split by what blocks it (Ryan, 2026-12-07): ENTITY MATCH, NO ADDRESS or LOAN UNCLEAR."""
+    """UNCLEAR, split by what blocks it (Ryan, 2026-12-07): ENTITY MATCH, NO ADDRESS or LOAN UNCLEAR. CLEAR and NO DATA keep
+    their own codes. Every one of these loads to the Pool (Ryan, 2026-12-07, "A: 3 groups"); only LOAN IN PLACE stays."""
     if result == "CLEAR":
         return "CLEAR"
+    if result == "NO DATA":
+        return "NO DATA"   # Wake County: no mortgage records; its own code (rules intake.placement.unlock_loan_results)
     txt = ((res.get("lender") or "") + " " + (res.get("note") or "")).lower()
     if "cannot match builder entity" in txt or "match not confirmed" in txt or "entity not found" in txt:
         return "ENTITY MATCH"
@@ -164,12 +170,15 @@ def main():
     # Ryan, 2026-12-09 ("A. Rule decides, you review exceptions"): a lead the Verify rule passes is approved by the rule
     # (rules intake.verify.auto_decide.approve). Ryan's own call on the Radar always wins: Hold or Not a fit undoes it.
     vps = []
+    lt = json.load(open(lp, encoding="utf-8"))
+    held_by_checks = {r["id"] for r in lt["rows"] if r.get("suggest") == "Hold"}
     if LT.P["intake"]["verify"].get("auto_decide", {}).get("approve"):
         vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
         for v in (csv.DictReader(open(vps[-1], encoding="utf-8")) if vps else []):
-            if v.get("rule") == "Approve" and v["id"] not in calls:
+            # the rule approves only what our own checks let through (Ryan, 2026-12-09: the 6 gates; unknown is a fail):
+            # a lead triage holds (held name, no builder, already building, past window ...) is never rule-approved
+            if v.get("rule") == "Approve" and v["id"] not in calls and v["id"] not in held_by_checks:
                 calls[v["id"]] = {"id": v["id"], "decision": "Approve", "builder": v.get("builder", ""), "by": "rule"}
-    lt = json.load(open(lp, encoding="utf-8"))
     rows = {r["id"]: r for r in lt["rows"]}
     # a lead Ryan approved whose builder is now worked (in a Rough, owner cleanup) is attached at intake, not triaged
     # (scripts/lead_triage.py); it still loads, so its project joins the builder's card (2026-12-09 regression fix)
@@ -198,22 +207,15 @@ def main():
     for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):
         if p_.split(os.sep)[-2] <= a.date:
             ex.update({x["id"]: x for x in csv.DictReader(open(p_, newline="", encoding="utf-8"))})
-    has_contact = lambda d: any((d.get(f"contact_{n}_{k}") or "").strip() for n in "12" for k in ("phones", "emails"))
+    has_contact = LT.F.has_contact   # one home: facts.has_contact
 
     def bad_contact(d):
         """Ryan, 2026-12-09: an Elementix contact whose emails are all flagged (risky, unknown, an employer address) is
         not a validated contact: bad contact info, filtered out until analysed."""
         ems = [e.strip() for n in "12" for e in re.split(r";", d.get(f"contact_{n}_emails") or "") if e.strip()]
-        return bool(ems) and all(re.search(r"\((?!deliverable)[^)]*\)", e) for e in ems)
-    # HubSpot contacts from the newest board pull (by company id, then builder name)
-    hs_ids, hs_names = set(), set()
-    bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= a.date)
-    for x in (bp[-1:] if bp else []):
-        for k, v in json.load(open(x, encoding="utf-8")).items():
-            if not k.startswith("_") and isinstance(v, dict) and any(c.get("phone") or c.get("email") for c in v.get("contacts") or []):
-                hs_ids.add(str(v.get("hubspot_company_id") or "")); hs_names.add(LT.F.bkey(k, v.get("hubspot_company_id")))
-    in_hubspot = lambda t, c: bool(t) and (str(t.get("hubspot_id") or "") in hs_ids - {""} or   # one identity: registry key
-                                           any(LT.F.bkey(str(n or "")) in hs_names for n in (t.get("builder"), c.get("builder")) if n))
+        return bool(ems) and not any(LT.F.email_ok(e) for e in ems)
+    # a contact already in HubSpot (newest board pull, by company id then builder name): one home, facts.in_hubspot
+    in_hubspot = lambda t, c: bool(t) and (LT.F.in_hubspot(t, a.date) or LT.F.in_hubspot({"builder": c.get("builder")}, a.date))
     report, load = [], []
     for i, c in sorted(calls.items()):
         if c.get("decision") != "Approve":
@@ -291,9 +293,13 @@ def main():
                     and x["id"] not in {i for i, c in calls.items() if c.get("decision") == "Approve"} and x.get("site_code")):
                 v = vrow.get(x["id"], {})
                 withdrawn[x["site_code"]] = x
+                held_ = [c_ for c_ in (rows.get(x["id"], {}).get("checks") or [])
+                         if c_ not in LT.TRI["non_blocking_checks"]] if x["id"] in held_by_checks else []
+                why_ = (f"held: our checks hold it ({'; '.join(held_)})" if held_ else
+                        f"held: the Verify rule withdrew its approval ({v.get('rule', 'no verdict')}: {v.get('codes', '')}"
+                        + (f"; {v['flags']}" if v.get("flags") else "") + ")")
                 report.append({**{k: x.get(k, "") for k in ("id", "builder", "project", "loan", "lender", "checked_on")}, "where": "Radar",
-                               "why": f"held: the Verify rule withdrew its approval ({v.get('rule', 'no verdict')}: {v.get('codes', '')}"
-                                      + (f"; {v['flags']}" if v.get("flags") else "") + ")"})
+                               "why": why_})
     if not a.dry_run and withdrawn:
         proj = [r for r in proj if r.get("site_code") not in withdrawn]
         with open(pp, "w", newline="", encoding="utf-8") as f:

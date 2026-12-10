@@ -30,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import registry as REG  # noqa: E402
 import team as TM  # noqa: E402
+import facts as F  # noqa: E402  one home: facts.email_ok (deliverable email)
 
 LEDGER = os.path.join(ROOT, "data", "hubspot-writes.csv")
 LEDGER_COLS = ["time_utc", "key", "builder", "status", "company_id", "contact_ids", "owner_id", "note"]
@@ -40,7 +41,7 @@ STAGES = re.compile(r"plan|plat", re.I)
 COMPANY_DEFAULTS = {"company_sub_type": "Homebuilder"}
 CONTACT_DEFAULTS = {"a1_team": "Sourcing"}
 STATE = {"Houston": "TX", "Austin": "TX", "Charlotte": "NC", "Raleigh": "NC", "Atlanta": "GA"}
-BAD_EMAIL = re.compile(r"\((?!deliverable)[^)]*\)", re.I)   # any tag but "(deliverable)" = not for the email field
+# the email field takes only facts.email_ok emails: untagged or "(deliverable)" (any other tag = not for the email field)
 
 
 def now():
@@ -90,8 +91,8 @@ def contact_props(name, title, phones, emails, source):
     """HubSpot contact properties under the field policy: phone with its type; only an untagged or deliverable email in
     the email field; every other email and the source go in a note. -> (props, held_reason)."""
     first, _, last = (name or "").strip().partition(" ")
-    good = [re.sub(r"\s*\(.*?\)", "", e) for e in split(emails) if not BAD_EMAIL.search(e)]
-    other = [e for e in split(emails) if BAD_EMAIL.search(e)]
+    good = [re.sub(r"\s*\(.*?\)", "", e) for e in split(emails) if F.email_ok(e)]
+    other = [e for e in split(emails) if not F.email_ok(e)]
     ph = split(phones)
     props = {"firstname": first, "lastname": last, "jobtitle": (title or "")[:100], **CONTACT_DEFAULTS}
     if ph:
@@ -143,7 +144,9 @@ def gate(row, pick, in_hubspot, addr, led):
     else:
         if not (row.get("project") and STAGES.search(row.get("type", ""))):
             why.append("no target project at a plan or plat stage")
-        if (row.get("loan_screened") or "").strip().lower() in ("", "no entity"):
+        # build_call_list writes "no" for a project never screened (check_run: "ranked but never loan-screened"); only a
+        # screened result passes: yes, unsure (a loan found, kind unread) or no data (Wake County)
+        if (row.get("loan_screened") or "").strip().lower() in ("", "no", "no entity"):
             why.append("loan check not run")
         if re.search(r"plat recorded", row.get("type", ""), re.I) and (addr or {}).get("verdict") != "pass":
             why.append("platted: address not checked yet" if not addr else f"platted: address check {addr.get('verdict')}")

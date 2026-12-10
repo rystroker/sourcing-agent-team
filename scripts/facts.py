@@ -16,6 +16,16 @@ import csv, datetime as dt, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULES = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+
+
+def building_share():
+    """The share of a project's lots permitted (or sold) at which it is already building: rules/prioritization.json, the
+    "Building homes" tier's max_permitted_share. One home (lead_triage, facts.place, prioritize read the same value)."""
+    for t in RULES.get("tiers", []):
+        for m in t.get("match_any", []):
+            if "Building homes" in (m.get("stage") or []) and m.get("max_permitted_share") is not None:
+                return float(m["max_permitted_share"])
+    raise SystemExit("rules/prioritization.json: no max_permitted_share on the Building homes tier")
 CW = RULES["call_window"]
 PLAT_TO_PERMIT, PLAN_TO_APPROVAL, LEAD, STALE = (CW["plat_to_first_permit_days"], CW["plan_to_approval_days"],
                                                  CW["lead_days"], CW["stale_days"])
@@ -169,7 +179,7 @@ def place(r, today):
         age = (today - d).days
         hp, hs = num(r.get("homes_permitted")) or 0, num(r.get("homes_sold")) or 0
         started = max(hp, hs)
-        if lots and started * 2 < lots:
+        if lots and started < building_share() * lots:
             return 3, (-(lots - started), age), f"open since {d}; {lots - started} of {lots} lots with no permit or sale"
         return 5, (5, age), f"over half started ({started} of {lots})"
     if plan:
@@ -448,6 +458,42 @@ def rough_state_path(date=None):
     if date:
         states = [s for s in states if os.path.basename(os.path.dirname(s)) <= date]
     return states[-1] if states else None
+
+
+_NOT_DELIVERABLE = re.compile(r"\((?!deliverable)[^)]*\)", re.I)
+
+
+def has_contact(d):
+    """A contact row in Keenan's two-contact shape (contact_1_phones ... contact_2_emails) holds a phone or an email. One home
+    (load_approved, unlock_queue)."""
+    return any((d.get(f"contact_{n}_{k}") or "").strip() for n in "12" for k in ("phones", "emails"))
+
+
+def email_ok(e):
+    """An email fit for outreach and the HubSpot email field: untagged, or tagged "(deliverable)". Any other tag (risky,
+    unknown, employer) fails. One home (load_approved.bad_contact, release_creates)."""
+    return bool((e or "").strip()) and not _NOT_DELIVERABLE.search(e)
+
+
+def hubspot_contacts(date):
+    """(company ids, builder keys) with a phone or email on a HubSpot contact, from the newest board pull on or before date
+    (runs/<d>/launch/board-hubspot.json). One home for "a contact is already in HubSpot" (load_approved, unlock_queue)."""
+    ids, keys = set(), set()
+    bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= date)
+    for x in bp[-1:]:
+        for k, v in json.load(open(x, encoding="utf-8")).items():
+            if not k.startswith("_") and isinstance(v, dict) and any(c.get("phone") or c.get("email") for c in v.get("contacts") or []):
+                ids.add(str(v.get("hubspot_company_id") or "")); keys.add(bkey(k, v.get("hubspot_company_id")))
+    ids.discard("")
+    return ids, keys
+
+
+def in_hubspot(lead, date, _cache={}):
+    """True when the lead's builder already has a HubSpot contact with a phone or email (by company id, then name)."""
+    if date not in _cache:
+        _cache[date] = hubspot_contacts(date)
+    ids, keys = _cache[date]
+    return str(lead.get("hubspot_id") or "") in ids or any(bkey(str(n)) in keys for n in (lead.get("builder"),) if n)
 
 
 def rough_members(date=None):

@@ -105,7 +105,7 @@ def main():
         w.writeheader()
         have = [S[r["id"]] for r in leads(a.date, placed=True) if r["id"] in S]
         w.writerows(have)
-        subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "verify_rule.py"), "--facts", fp,
+        subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "verify_rule.py"), "--facts", fp, "--date", a.date,
                         "--out", os.path.join(d, "verdicts.csv")], check=True, stdout=subprocess.DEVNULL)
         print(f"verdicts for {len(have)} of {len(L)} triage leads -> runs/{a.date}/verify/verdicts.csv "
               f"({len(L) - len(have)} still need facts)")

@@ -117,8 +117,10 @@ def decide(row, facts, today=None):
     return ("Clear path" if fixes else "Approve"), codes or ["OK"], fixes, flags
 
 
-def triage_rows():
-    p = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-triage.json")))[-1]   # after the intake join
+def triage_rows(date=None):
+    """The newest lead-triage.json on or before date (any date when none is given), after the intake join."""
+    ps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-triage.json"))) if not date or p_.split(os.sep)[-2] <= date]
+    p = ps[-1]
     return {r["id"]: r for r in json.load(open(p, encoding="utf-8"))["rows"]}
 
 
@@ -154,10 +156,12 @@ def main():
     ap.add_argument("--panel", nargs="*", default=[])
     ap.add_argument("--out")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--date", help="the run date: the triage file and the timing gate use it (default: today)")
     a = ap.parse_args()
     if a.test:
         return self_test()
-    T = triage_rows()
+    T = triage_rows(a.date)
+    day = dt.date.fromisoformat(a.date) if a.date else None
     panel = {}
     for p in a.panel:
         for r in csv.DictReader(open(p, encoding="utf-8")):
@@ -166,7 +170,7 @@ def main():
     for f in csv.DictReader(open(a.facts, encoding="utf-8")):
         if f["id"] not in T:
             continue   # attached to a worked builder at intake: not a triage lead
-        v, codes, fixes, flags = decide(T.get(f["id"], {}), f)
+        v, codes, fixes, flags = decide(T.get(f["id"], {}), f, day)
         pv = panel.get(f["id"], "")
         match += (v == pv)
         rows.append({"id": f["id"], "builder": f["builder"], "rule": v, "panel": pv, "agree": "yes" if v == pv else ("" if not pv else "NO"),

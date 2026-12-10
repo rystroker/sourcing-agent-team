@@ -2,7 +2,7 @@
 """Which leads may get a paid Elementix contact unlock today (Ryan, 2026-12-09: "Buy contacts only leads that have their
 loan check cleared (except for land deals currently that don't have an address - until keenan gives us APN etc, Then
 Option B" = up to 25 a day). Rules: rules/prioritization.json placement.unlock_loan_results and
-placement.contact_lookups_per_day; the daily cap itself is enforced by scripts/tool_guard.py (.claude/guardrails.json).
+the daily cap has one home, .claude/guardrails.json capped.Elementix.per_day, enforced by scripts/tool_guard.py.
 
 A lead is on the queue only when all of these hold:
   - it is a live lead (not held by our checks, not already worked);
@@ -17,6 +17,8 @@ Stdlib only."""
 import argparse, csv, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import facts as F  # noqa: E402  one home: a contact already in HubSpot (facts.in_hubspot)
 P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
 PL = P["intake"]["placement"]
 COLS = ["order", "id", "builder", "project", "metro", "window", "loan", "suggest", "why"]
@@ -36,17 +38,16 @@ def found_contacts(date):
     ids = set()
     for p in glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv")):
         if p.split(os.sep)[-2] <= date:
-            ids |= {r["id"] for r in csv.DictReader(open(p, encoding="utf-8"))
-                    if any((r.get(f"contact_{i}_{k}") or "").strip() for i in (1, 2) for k in ("phones", "emails"))}
+            ids |= {r["id"] for r in csv.DictReader(open(p, encoding="utf-8")) if F.has_contact(r)}
     return ids
 
 
-def queue(rows, facts, have, allowed):
+def queue(rows, facts, have, allowed, in_hs=lambda r: False):
     out = []
     for r in rows:
         if r.get("suggest") == "Hold" or r.get("placed") == "Allocation":
             continue
-        if r.get("phone") or r.get("email") or r["id"] in have:
+        if r.get("phone") or r.get("email") or r["id"] in have or in_hs(r):
             continue
         f = facts.get(r["id"], {})
         if (f.get("has_contact") or "").strip().lower() in ("yes", "true", "1"):
@@ -55,12 +56,13 @@ def queue(rows, facts, have, allowed):
         if loan not in allowed:
             continue
         out.append({"id": r["id"], "builder": r.get("builder", ""), "project": r.get("project", ""), "metro": r.get("metro", ""),
-                    "window": r.get("window", ""), "loan": loan, "suggest": r.get("suggest", ""),
+                    "window": r.get("window", ""), "_order": int(r.get("order") or 9), "loan": loan, "suggest": r.get("suggest", ""),
                     "why": "no contact on record; loan " + loan + {"NO ADDRESS": " (no address: plan stage, waiting on Keenan's APN)",
                                                                    "NO DATA": " (Wake County: no mortgage records; last in line)"}.get(loan, "")})
     # the list's order is the priority (Ryan, 2026-12-09: "we would deprioritize no data"): CLEAR, NO ADDRESS, then NO DATA
-    out.sort(key=lambda x: (allowed.index(x["loan"]), x["window"], x["builder"]))
+    out.sort(key=lambda x: (allowed.index(x["loan"]), x["_order"], x["builder"]))
     for i, x in enumerate(out, 1):
+        x.pop("_order", None)
         x["order"] = i
     return out
 
@@ -91,12 +93,12 @@ def main():
     if not tp:
         print("no lead-triage.json on or before", a.date); return 1
     rows = json.load(open(tp, encoding="utf-8"))["rows"]
-    q = queue(rows, facts_loans(), found_contacts(a.date), PL["unlock_loan_results"])
+    q = queue(rows, facts_loans(), found_contacts(a.date), PL["unlock_loan_results"], lambda r: F.in_hubspot(r, a.date))
     d = os.path.join(ROOT, "runs", a.date)
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "unlock-queue.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(q)
-    n = PL["contact_lookups_per_day"]
+    n = json.load(open(os.path.join(ROOT, ".claude", "guardrails.json"), encoding="utf-8"))["capped"]["Elementix"]["per_day"]
     print(f"{len(q)} leads may get a contact unlock (loan {' or '.join(PL['unlock_loan_results'])}, no contact anywhere); "
           f"up to {n} unlocks today; runs/{a.date}/unlock-queue.csv")
     return 0

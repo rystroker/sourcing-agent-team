@@ -44,21 +44,7 @@ NOT_A_BUILDER = re.compile("|".join(TRI["not_a_builder_patterns"]), re.I)
 NOT_A_HOME_PROJECT = re.compile("|".join(TRI["not_a_home_project_patterns"]), re.I)   # pool, sewer, apartments, one lot...
 
 
-def _max_permitted_share(x):
-    """rules/prioritization.json: the share of a project's lots permitted at which it is already building (one home)."""
-    if isinstance(x, dict):
-        if "max_permitted_share" in x:
-            return float(x["max_permitted_share"])
-        x = list(x.values())
-    if isinstance(x, list):
-        for v in x:
-            r = _max_permitted_share(v)
-            if r is not None:
-                return r
-    return None
-
-
-BUILDING_SHARE = _max_permitted_share(P)
+BUILDING_SHARE = F.building_share()   # one home: facts.building_share (the Building homes tier)
 PERMITS = re.compile(r"(\d+) of (\d+) lots permitted or sold")
 
 
