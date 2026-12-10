@@ -1,5 +1,5 @@
 {
- "version": "2026-12-09.1",
+ "version": "2026-12-10.1",
  "lot_band": {
   "min": 5,
   "max": null,
@@ -470,8 +470,8 @@
   ],
   "events": [
    "new filing",
-   "plan \u2192 plat recorded",
-   "land \u2192 plan filed",
+   "plan → plat recorded",
+   "land → plan filed",
    "homes started",
    "sold out / built out / stalled",
    "filing date now on record",
@@ -853,6 +853,83 @@
      "since": "2026-12-01"
     }
    ]
+  }
+ },
+ "loop": {
+  "length_bd": 10,
+  "window": "after_previous_live_day",
+  "arms": {
+   "loop": {
+    "steps": [
+     {
+      "step": 1,
+      "day": 1,
+      "kind": "call",
+      "owner": "rep",
+      "name": "Call",
+      "circle": 1,
+      "live": true
+     },
+     {
+      "step": 2,
+      "day": 1,
+      "kind": "email",
+      "owner": "rep",
+      "name": "Email 1",
+      "circle": 1,
+      "live": true
+     },
+     {
+      "step": 3,
+      "day": 3,
+      "kind": "email",
+      "owner": "ceo",
+      "name": "CEO reply",
+      "circle": 2,
+      "live": false
+     },
+     {
+      "step": 4,
+      "day": 5,
+      "kind": "call",
+      "owner": "rep",
+      "name": "Follow-up call",
+      "circle": 3,
+      "live": true
+     },
+     {
+      "step": 5,
+      "day": 6,
+      "kind": "email",
+      "owner": "rep",
+      "name": "Email 2",
+      "circle": 4,
+      "live": true
+     },
+     {
+      "step": 6,
+      "day": 8,
+      "kind": "call",
+      "owner": "rep",
+      "name": "Follow-up call",
+      "circle": 5,
+      "live": true
+     },
+     {
+      "step": 7,
+      "day": 10,
+      "kind": "email",
+      "owner": "rep",
+      "name": "Email 3",
+      "circle": 6,
+      "live": true
+     }
+    ]
+   },
+   "control": {
+    "max_touches": 7,
+    "window_bd": 10
+   }
   }
  }
 }

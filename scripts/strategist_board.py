@@ -126,7 +126,7 @@ def build(date):
         rep, s = slots.get(n, (None, None))
         cid = (s or {}).get("company_id") or c.get("hubspot_company_id") or ""
         over = [p for p in (s or {}).get("plays", []) if p.get("status") == "overdue"]
-        nxt = next((p for p in (s or {}).get("plays", []) if not p.get("done") and p.get("status") not in ("control",)), None)
+        nxt = next((p for p in (s or {}).get("plays", []) if not p.get("done") and p.get("status") not in ("control", "off")), None)
         touched = bool(s and (s.get("touches") or 0) > 0)
         rep_l = bool(cid and cid in replied)
         stage = "Replied" if rep_l else "Touched" if touched else "In a Rough" if s else "In a call window, not placed"

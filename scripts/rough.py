@@ -56,16 +56,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import callbacks as cbk          # business-day maths, CB1 classification
 import scoreboard_build as sb    # REPS, HOLIDAYS, TSV readers (no HubSpot calls)
 import facts as F                # one home: held names, reachable, who is in a Rough (PLAN.md section 1)
+import loop as LP                # the Loop: one definition, one function (Ryan, 2026-12-10)
 
 HOLIDAYS = set(sb.HOLIDAYS)
 REPS = sb.REPS                                   # tag -> (name, owner id); order = tie-break order
 # Ryan, 2026-12-08 ("see the attached for the most up to date Loop Sequence. It has been shortened to 10 business days";
 # System Map p.2 "One builder's file, seven touches"): Day 1 call + Email 1, Day 3 CEO reply, Day 5 follow-up call,
 # Day 6 Email 2, Day 8 follow-up call, Day 10 Email 3; then the slot opens. Day 1 = the rep's first logged attempt.
-LOOP_DAYS = [1, 1, 3, 5, 6, 8, 10]                # play offsets in business days (day 1 = the first attempt)
-LOOP_KINDS = ["call", "email", "email", "call", "email", "call", "email"]
-LOOP_NAMES = ["Call", "Email 1", "CEO reply", "Follow-up call", "Email 2", "Follow-up call", "Email 3"]
-LOOP_BD = 10                                     # the Loop's length (and the Control window), business days
+LOOP = LP.definition()                           # the Loop's steps, arms and window: rules/prioritization.json "loop"
+LOOP_BD = LOOP["length_bd"]                      # the Loop's length (and the Control window), business days
 WINDOW_BD = 15                                   # the growth check's window (growth retired 2026-12-01)
 ON_TIME_NEEDED = 0.90
 GROWTH_STEP = 5
@@ -126,16 +125,6 @@ def sub_bd(d, n):
 
 def bd_after(a, b):
     return cbk.business_days_after(a, b, HOLIDAYS)
-
-
-def play_schedule(loop_start):
-    """-> [(step 1..6, kind, loop_day, due_date)]"""
-    return [(i + 1, LOOP_KINDS[i], LOOP_DAYS[i], add_bd(loop_start, LOOP_DAYS[i] - 1)) for i in range(len(LOOP_DAYS))]
-
-
-def play_label(step, kind, day):
-    # Ryan, 2026-12-08: the Loop is "6 efforts" (Day 1 call + Email 1 count once): name the day, not a step count
-    return f"Day {day} {LOOP_NAMES[step - 1] if step in (2, 3, 5, 7) else LOOP_NAMES[step - 1].lower()}"
 
 
 # ------------------------------------------------------------------ activity (the Scoreboard's raw pulls)
@@ -396,63 +385,24 @@ def slot_progress(slot, acts, today):
     # Ryan, 2026-12-08: "that timeline needs to begin upon the first effort ... if a rep doesn't begin on the day that a new
     # prospect was assigned, they are always 1 day late". Day 1 = the rep's first logged attempt (call or email); before
     # it, the loop has not started and nothing is late. loop_start stays the planned start (HubSpot's Loop start date).
-    firstev = min(touches, key=lambda e: e["date"]) if touches else None
-    first = firstev["date"] if firstev else None
-    slot["loop_started"] = first.isoformat() if first else None
-    start = first or today
-    sched = play_schedule(start)
-    calls = sorted([e for e in touches if e["kind"] == "call"], key=lambda e: e["date"])
-    emails = sorted([e for e in touches if e["kind"] == "email"], key=lambda e: e["date"])
+    calls = [e for e in touches if e["kind"] == "call"]
     good_calls = [e for e in calls if e["disposition"]]          # logged WITH a disposition
-    # Ryan, 2026-12-08 ("A, but we will show that a call was not logged somewhere"): an email as the first attempt does
-    # not make the Day 1 call late; that circle shows yellow ("no call logged") and later calls fill the follow-up calls.
-    email_only = bool(firstev) and not any(e["date"] == first for e in good_calls)
-    # Day 3 is the CEO reply: only an email Ryan sent counts for it (Ryan, 2026-12-09, Mike's red dots: a rep's Dec 8 email
-    # had filled the CEO reply and left Email 2 "missed"). Rep emails fill Email 1, 2 and 3.
-    ceo = [e for e in emails if e.get("ceo")]
-    rest_calls, rest_emails = list(good_calls), [e for e in emails if not e.get("ceo")]
     slot["touches"] = len(touches)
     slot["calls"] = len(calls)
-    slot["emails"] = len(emails)
+    slot["emails"] = sum(1 for e in touches if e["kind"] == "email")
     slot["calls_without_disposition"] = len(calls) - len(good_calls)
     slot["texts"] = sum(1 for e in acts if e["texted"])
     slot["last_touch"] = max((e["date"] for e in touches), default=None)
     slot["last_touch"] = slot["last_touch"].isoformat() if slot["last_touch"] else None
-    slot["day"] = bd_after(start, today) + 1 if first and today >= start else 0
-    plays, ci, ei = [], 0, 0
-    for step, kind, day, due in sched:
-        done, by = None, kind
-        if step == 1 and email_only:
-            by = "email only"
-        elif step == 3:
-            if ceo:
-                done, by = ceo[0]["date"], "CEO reply (Ryan)"
-        elif kind == "call":
-            if ci < len(rest_calls):
-                done = rest_calls[ci]["date"]; ci += 1
-        else:
-            if ei < len(rest_emails):
-                done = rest_emails[ei]["date"]; ei += 1
-        if slot["arm"] != "loop":
-            status = "control"
-        elif not first:
-            status = "not started"
-        elif by == "email only":
-            status = "email only"
-        elif done:
-            status = "done on time" if done <= due else "done late"
-        elif due == today:
-            status = "due"
-        elif due < today:
-            status = "overdue"
-        else:
-            status = "upcoming"
-        plays.append({"step": step, "kind": kind, "day": day, "label": play_label(step, kind, day), "due": due.isoformat(),
-                      "done": done.isoformat() if done else None, "done_by": by if done else None, "status": status,
-                      "days_late": (bd_after(due, today) if status == "overdue" else (bd_after(due, done) if status == "done late" else 0))})
-    slot["plays"] = plays
-    done_steps = [p for p in plays if p["done"]]
-    slot["steps_done"] = len(done_steps)
+    # The Loop lives in one place (Ryan, 2026-12-10): rules/prioritization.json "loop" + scripts/loop.py. Plays, circles and
+    # the summary are derived here every run and read by every surface; nothing else matches touches to steps.
+    r = LP.assign(slot.get("arm") or "loop", touches, today, HOLIDAYS, LOOP)
+    slot["loop_started"] = r["loop_started"]
+    slot["day"] = r["day"]
+    slot["plays"] = r["plays"]
+    slot["circles"] = r["circles"]
+    slot["loop_summary"] = r["summary"]
+    slot["steps_done"] = r["summary"]["steps_done"]
     return slot
 
 
@@ -506,6 +456,8 @@ def plays_in_window(rep, start, end):
         if s.get("arm") != "loop":
             continue
         for p in s.get("plays", []):
+            if not p.get("live", True):
+                continue
             d = parse_day(p["due"])
             if d and start <= d <= end:
                 out.append(p)
@@ -752,10 +704,10 @@ def run(a):
                              f"meeting is logged: stays in the Rough; Ron resets HubSpot to Working")
             elif cb:
                 reason, ev_date = "callback " + cb["callback_date"].isoformat(), cb["callback_date"]
-            elif s["touches"] >= len(LOOP_DAYS):
-                reason = f"finished its {len(LOOP_DAYS)} touches"
+            elif s["loop_summary"]["finished"]:
+                reason = f"finished its {s['loop_summary']['live_steps']} " + ("touches" if s["arm"] == "control" else "live Loop steps")
                 ev_date = max(e["date"] for e in acts if not e["texted"])
-            elif s["arm"] == "control" and s.get("loop_started") and bd_after(parse_day(s["loop_started"]), today) + 1 > LOOP_BD:
+            elif s["arm"] == "control" and s["loop_summary"]["window_closed"]:
                 reason, ev_date = f"Control window closed ({LOOP_BD} business days from the first attempt)", add_bd(parse_day(s["loop_started"]), LOOP_BD)
             if reason:
                 rec = {k: v for k, v in s.items() if k not in ("status",)}
@@ -774,8 +726,9 @@ def run(a):
                 else:
                     s.update({"slot": rec["slot"], "status": "open", "vacated_on": today.isoformat()})
             else:
-                if s["arm"] == "loop" and s["day"] > LOOP_BD and s["touches"] < len(LOOP_DAYS):
-                    flags.append(f"{tag}: {s['builder']} is past day {LOOP_BD} with {s['touches']} of {len(LOOP_DAYS)} touches (still in its slot)")
+                ls = s["loop_summary"]
+                if s["arm"] == "loop" and s["day"] > LOOP_BD and not ls["finished"]:
+                    flags.append(f"{tag}: {s['builder']} is past day {LOOP_BD} with {ls['steps_done']} of {ls['live_steps']} live Loop steps (still in its slot)")
 
     # ---- 2. growth check (before refilling, so new slots fill today)
     for tag in REPS:
@@ -863,7 +816,7 @@ def run(a):
 
     state = {"date": a.date, "approved": True, "approval": approval,
              "previous_state": (prev_path if not os.path.isabs(prev_path) else os.path.relpath(prev_path, ROOT)) if prev_path else None,
-             "rules": {"size": size, "ceiling": ceiling, "ceiling_note": ceiling_note, "loop_days": LOOP_DAYS, "loop_kinds": LOOP_KINDS},
+             "rules": {"size": size, "ceiling": ceiling, "ceiling_note": ceiling_note, "loop": LOOP},
              "activity_status": astatus, "flags": flags,
              "today": {t: {"left": [{"builder": r["builder"], "reason": r["reason"], "slot": r["slot"]} for r in left_today[t]],
                            "filled": refill_log[t]} for t in REPS},
@@ -930,15 +883,13 @@ def write_status(path, state, today):
 
 
 def test_ceo_step():
-    """Ryan, 2026-12-09 (Mike's red dots): a rep's email on Day 6 fills Email 2, never the CEO reply; Ryan's email fills it."""
-    d0 = date(2026, 12, 1)
-    ev = lambda d, kind="email", ceo=False: {"kind": kind, "date": d, "disposition": None, "texted": False, "connected": False, "ceo": ceo}
-    s = slot_progress({"arm": "loop"}, [ev(d0), ev(date(2026, 12, 8))], date(2026, 12, 9))
-    p = {x["step"]: x for x in s["plays"]}
-    ok = [p[3]["done"] is None, p[5]["done"] == "2026-12-08" and p[5]["status"] == "done on time"]
-    s = slot_progress({"arm": "loop"}, [ev(d0), ev(date(2026, 12, 3), ceo=True)], date(2026, 12, 9))
-    p = {x["step"]: x for x in s["plays"]}
-    ok += [p[3]["done"] == "2026-12-03", p[5]["done"] is None]
+    """The Loop's own tests live in scripts/loop.py; here: rough.py hands touches to it and keeps the result (Ryan, 2026-12-10)."""
+    d0 = date(2026, 12, 2)
+    ev = lambda d, kind="email", ceo=False: {"kind": kind, "date": d, "disposition": "Left voicemail" if kind == "call" else None,
+                                             "texted": False, "connected": False, "ceo": ceo}
+    s = slot_progress({"arm": "loop"}, [ev(d0, "call"), ev(d0, "call"), ev(d0), ev(d0), ev(d0)], date(2026, 12, 10))
+    ok = [[c[0] for c in s["circles"]] == ["g", "x", "r", "r", "o", "o"], s["touches"] == 5, s["steps_done"] == 2,
+          not s["loop_summary"]["finished"], LP._test() == 0]
     print("rough CEO-step self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 

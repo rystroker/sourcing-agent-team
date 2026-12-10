@@ -24,7 +24,7 @@ import funnel as FN  # noqa: E402
 
 STAGE = "rough_record"
 # set by rough.py slot_progress on every run for a filled slot: a view, not a record
-COMPUTED = ("loop_started", "touches", "calls", "emails", "calls_without_disposition", "texts", "last_touch", "day", "plays", "steps_done")
+COMPUTED = ("loop_started", "touches", "calls", "emails", "calls_without_disposition", "texts", "last_touch", "day", "plays", "steps_done", "circles", "loop_summary")
 LISTS = ("slots", "exited", "removed")
 
 

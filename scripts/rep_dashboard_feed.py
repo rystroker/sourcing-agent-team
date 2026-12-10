@@ -24,7 +24,7 @@ def filing_text(r):
 
 def next_label(s):
     for p in s["plays"]:
-        if not p["done"]:
+        if not p["done"] and p.get("live", True):
             return f"Day {p['day']} {p['kind']}"
     return None
 
@@ -43,13 +43,13 @@ def hand_row(s, today):
     if s.get("noLoan"):
         row["noLoan"] = True            # only when the loan screen ran and found no construction loan
     if s["arm"] == "loop":
-        k = s["steps_done"]
+        sm = s.get("loop_summary") or {}          # scripts/loop.py's summary: live steps only (Ryan, 2026-12-10)
+        k, n, over = s["steps_done"], sm.get("live_steps") or len(s["plays"]), sm.get("overdue") or 0
         nxt = next_label(s)
-        row["step"] = ("Not started. Next: " + nxt) if k == 0 else (f"Step {k} of 7 done" + (f"; next: {nxt}" if nxt else "; loop complete"))
-        over = sum(1 for p in s["plays"] if p["status"] == "overdue")
-        row["status"] = f"behind: {over} overdue" if over else ("loop complete" if k == 6 else "on track")
+        row["step"] = ("Not started. Next: " + nxt) if k == 0 else (f"Step {k} of {n} done" + (f"; next: {nxt}" if nxt else "; loop complete"))
+        row["status"] = f"behind: {over} overdue" if over else ("loop complete" if sm.get("finished") else "on track")
     else:
-        row["step"] = f"Control: {s['touches']} of 7 touches logged"
+        row["step"] = f"Control: {s['touches']} of {(s.get('loop_summary') or {}).get('live_steps') or 7} touches logged"
         row["status"] = "control"
     return row
 

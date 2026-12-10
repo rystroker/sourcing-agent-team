@@ -96,7 +96,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .lt-tx small{font:600 10.5px var(--k-f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--k-text-2,#475467);white-space:nowrap}
 .ltl-wrap{display:grid;gap:6px}.ltl-key{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 11.5px var(--k-f-body);color:var(--k-text-2,#475467)}
 .ltl-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.ltl-key i{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2}
-.ltl-key i.k-g{background:#12B76A;border-color:#12B76A}.ltl-key i.k-r{background:#D92D20;border-color:#D92D20}.ltl-key i.k-y{background:#F0B429;border-color:#C98A00}
+.ltl-key i.k-g{background:#12B76A;border-color:#12B76A}.ltl-key i.k-r{background:#D92D20;border-color:#D92D20}.ltl-key i.k-y{background:#F0B429;border-color:#C98A00}.ltl-key i.k-x{background:repeating-linear-gradient(45deg,#D0D5DD 0 2px,transparent 2px 4px);border:1.5px dashed #98A2B3}
 
 /* Ryan, 2026-12-08: "find a better way for the board to adjust when the window size changes". The Loop timeline sizes to
    the space left of the rep toggle (container query), never under it: full labels, then icons + day, then two rows. */
@@ -107,6 +107,8 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 @container (max-width:515px){.ltl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 18px}.ltl li:nth-child(4)::before{display:none}}
 .lb-none{font-size:12.5px;color:var(--k-text-2,#475467)}
 .lbi{display:inline-flex;align-items:center;gap:6px;margin-left:4px}.lbi i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;grid-auto-flow:column;box-sizing:border-box;background:#EEF5FD;color:#003F80;box-shadow:inset 0 0 0 1.5px #0073E6}.lbi i svg{width:13px;height:13px}.lbi i.lbi-2{width:38px;border-radius:13px}.lbi i.lbi-2 svg{width:12px;height:12px}.lbi i.lbi-done{background:#98A2B3;color:#E4E7EC;box-shadow:none}
+/* a step that is not live yet (Ryan, 2026-12-10: the CEO reply): dashed grey outline, no fill, so it never reads as done */
+.lbi i.lbi-off{background:transparent;color:#98A2B3;box-shadow:none;border:1.5px dashed #98A2B3;opacity:.8}
 .ltl-key{flex-direction:column;align-items:flex-start;gap:3px}
 /* Ryan, 2026-12-09: "make the Slot Stats bar be 3 lines of 5. Increase the size of the circles by 2x" */
 .rsum.meter .rs-row{display:block}.rsum.meter .rs-dots{display:grid;grid-template-columns:repeat(5,22px);gap:5px}.rsum.meter .rs-d{width:22px;height:22px;border-width:2px}
@@ -139,7 +141,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .ld{display:inline-flex;gap:5px;align-items:center}.ld i{position:relative;cursor:default}
 #ldtip{position:fixed;transform:translateX(-50%);background:#101828;color:#FFFFFF;font:500 11.5px/1.3 var(--k-f-body);padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:50;pointer-events:none;box-shadow:0 2px 8px rgba(16,24,40,.25)}
 .ld i:hover{outline:2px solid #0073E6;outline-offset:1px}.ld i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2;background:transparent}
-.ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:#F0B429;border-color:#C98A00}
+.ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:#F0B429;border-color:#C98A00}.ld i.ld-x{background:repeating-linear-gradient(45deg,#D0D5DD 0 2px,transparent 2px 4px);border:1.5px dashed #98A2B3}
 .cs-row.needck{background:#FEF7C3}.cs-row.needck[aria-current="true"]{background:#FDEBA0;box-shadow:inset 3px 0 0 #F0B429}.cs-row.needck .due{color:#93370D;font-weight:600}
 .nocall{font:700 10px var(--k-f-body);color:#B54708;margin-left:3px;white-space:nowrap;letter-spacing:-.04em}
 .cs-sub span{font:600 13px var(--k-f-num);color:#FFFFFF;opacity:.85}.cs-sub small{font:400 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;margin-left:4px}
@@ -360,14 +362,15 @@ function myBar(r){const m=r.myp||{},lc=m.last_connection;
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Engaged Builder</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):'<span class="lb-none">No submission yet</span>'}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
 const LB_PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
 const LB_ML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
-const LB_ICONS=[LB_PH+LB_ML,LB_ML,LB_PH,LB_ML,LB_PH,LB_ML];   /* Day 1 call + Email 1, Day 3 CEO reply, Day 5 call, Day 6 Email 2, Day 8 call, Day 10 Email 3 */
+/* Each circle carries its kinds from scripts/loop.py ("call", "email", "call+email"): the icons follow the Loop's data. */
+const lbIcon=k=>String(k||"").split("+").map(x=>x==="call"?LB_PH:x==="email"?LB_ML:"").join("");
 function loopBar(r,extra){if(r.my)return myBar(r);const n=nextTxt(r),L=r.loop||{};const tone=engagedNow(r)?"ok":n.cls==="late"?"bad":L.group==="overdue"||L.group==="today"?"warn":"neutral";
 const t=String(n.t||"").replace(/^Step (\d+) of (\d+): /,"Step $1 of $2 · ").replace(/ (\d+) business days? late$/,(m,d)=>` ${d} workday${d==="1"?"":"s"} late`);
 /* Ryan, 2026-12-09: "no need to show status tags at the top of the project status panel. add these 6 icons to the
    project status bar ... a blue outline with a light blue inside for each stage, and grey out those that have been
    completed". Hover an icon for its step and date. */
 const d=L.dots||[];const done=x=>x&&(x[0]==="g"||(x[0]==="r"&&/done late/.test(x[1])));
-const icons=d.length?`<span class="lbi" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${LB_ICONS.map((ic,k)=>`<i class="lbi-i${k===0?" lbi-2":""}${done(d[k])?" lbi-done":""}" data-tip="${e(Kit.dates((d[k]||[])[1]||""))}">${ic}</i>`).join("")}</span>`:"";
+const icons=d.length?`<span class="lbi" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="lbi-i${String(x[2]||"").includes("+")?" lbi-2":""}${x[0]==="x"?" lbi-off":done(x)?" lbi-done":""}" data-tip="${e(Kit.dates(x[1]||""))}">${lbIcon(x[2])}</i>`).join("")}</span>`:"";
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">The Rough</span>${icons}</section>`}
 function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>(!r.my||r.lock)&&!((r.lock||engagedNow(r))&&ECK[eckey(r)]));   /* a locked engagement holds its slot (Ryan, 2026-12-08) */
 const cnt=G=>DR.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
@@ -391,7 +394,7 @@ el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-labe
   [...ml.children].forEach(c=>{if(c.id!=="sw")c.hidden=true});const sw=document.getElementById("sw"),fr=document.querySelector(".fresh");
   const rc=document.createElement("div");rc.className="mh-rc";if(sw)rc.appendChild(sw);if(fr)rc.appendChild(fr);
   const key=document.createElement("div");key.className="ltl-key";key.setAttribute("aria-label","Circle key");
-  key.innerHTML='<span><i class="k-g"></i>Done on pace</span><span><i class="k-r"></i>Missed or done late</span><span><i class="k-y"></i>Day 1: email sent, no call logged</span><span><i></i>Not yet · all six empty = not started</span>';
+  key.innerHTML='<span><i class="k-g"></i>Done on pace</span><span><i class="k-r"></i>Missed or done late</span><span><i class="k-y"></i>Day 1: email sent, no call logged</span><span><i></i>Not yet · all empty = not started</span><span><i class="k-x"></i>Not live yet (CEO reply)</span>';
   const wrap=document.createElement("div");wrap.className="ltl-wrap";wrap.appendChild(key);ml.appendChild(wrap);hr.appendChild(rc)}   /* Ryan, 2026-12-09: "remove the visual in the main header bar"; the six icons live in each Project Status bar */
  if(hr&&(el.parentNode!==hr||hr.lastElementChild!==el))hr.appendChild(el)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}

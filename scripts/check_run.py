@@ -670,6 +670,29 @@ def check_hubspot_link(run, root):
     return bad
 
 
+LOOP_HOME = {"scripts": None}   # None = scripts/ (the self-test points it at a plant)
+LOOP_COPIES = [(r"\[\s*1\s*,\s*1\s*,\s*3\s*,\s*5\s*,\s*6\s*,\s*8\s*,\s*10\s*\]", "a copy of the Loop's days"),
+               (r"def play_schedule\b", "its own Loop schedule"),
+               (r"LB_ICONS\s*=", "a hard-coded list of Loop icons"),
+               (r'"Email 1",\s*"CEO', "its own list of Loop step names")]
+
+
+def check_loop_single_source(run, root):
+    """Ryan, 2026-12-10 ("simple architecture ... data organization and systems scaling"): the Loop has one definition
+    (rules/prioritization.json "loop") and one function (scripts/loop.py). No other script may carry Loop days, step
+    names, icons or its own touch-to-step matching."""
+    d = LOOP_HOME["scripts"] or os.path.join(root, "scripts")
+    bad = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".py") or f in ("loop.py", "check_run.py"):
+            continue
+        txt = open(os.path.join(d, f), encoding="utf-8").read()
+        for pat, what in LOOP_COPIES:
+            if re.search(pat, txt):
+                bad.append(f"scripts/{f} carries {what}: read rules/prioritization.json \"loop\" through scripts/loop.py instead")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -692,7 +715,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("funnel", "Funnel log: the one record; the Rough view and Rough log match it", check_rough_log_parity),
           ("pulls", "Pulls: every pulled file matches its schema", check_pulls),
           ("build", "One build: published apps match a fresh build", check_one_build),
-          ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads)]
+          ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
+          ("loop", "The Loop: one definition, one function", check_loop_single_source)]
 
 
 def run_checks(run, root, only=None):
@@ -805,7 +829,11 @@ def self_test():
         {"builder": "Planted Voicemail Builder", "reason": "engaged (HubSpot lifecycle): moves to My Projects", "left_on": "2099-01-02",
          "entered": "2026-12-01", "company_id": "1"})
     json.dump(_st, open(_ps, "w"))
+    _lp = os.path.join(os.path.dirname(tmp), "loop-plant"); os.makedirs(_lp, exist_ok=True)   # plant: a script with its own Loop days
+    open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n")
+    LOOP_HOME["scripts"] = _lp
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    LOOP_HOME["scripts"] = None
     ok = True
     for key, label, _ in CHECKS:
         caught = len(after[key]) > len(base[key])
