@@ -1072,7 +1072,9 @@ def main():
     # Ryan, 2026-12-10 ("one identity, fixed once"): a project a rep said is not the builder's is not on the board, as a
     # lead or as another project (data/registry/not-theirs.csv); the builder leads with its next project, if it has one.
     import registry as _REGM
+    _nt_before = {_F.bkey(c.get("builder", "")) for c in cand_all}
     cand_all = _REGM.drop_not_theirs(cand_all)
+    NT_GONE = _nt_before - {_F.bkey(c.get("builder", "")) for c in cand_all}   # every project a rep said is not theirs
     cand = {r["key"]: r for r in cand_all}
     with open(os.path.join(ROOT, "runs", RUN, "dryruns", "window-ranking", "window-ranking.csv"), newline="", encoding="utf-8") as fh:
         ranking = list(_c.DictReader(fh))
@@ -1255,14 +1257,15 @@ def main():
         live = _f(r["projects_lots_planned_platted"]) + _f(r["projects_building"])
         why = ("no project of 2 or more lots on the sheet" if not _f(r["projects_in_list"])
                else "no live project of 5 or more lots" if live else "no live project (sold out, built out or stalled)")
+        nt_only = _F.bkey(name) in NT_GONE   # its only qualifying projects were marked Not theirs (Ryan, 2026-12-10)
         ly = r["last_year"].strip()
         ly = ly if ly.isdigit() and 1990 < int(ly) < 2100 else ""
         metro = r["metros"].strip() or "metro not on record"
         extra7.append({
             "builder": name, "sheet_builder": name, "band": 5, "group_label": BANDS[5] + " · out of scope", "verdict": "out of scope: " + why, "oos": True,
-            "project": why, "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
+            "project": "No qualifying project on record" if nt_only else why, "market": metro + (" / " + r["counties"].strip() if r["counties"].strip() else ""),
             "lots": int(nl), "stage_name": "Out of scope", "stage_rank": 7, "months": None, "stage_short": "Out of scope · avg " + (f"{avg:.0f}" if avg else "?") + (" lot" if round(avg) == 1 else " lots"),
-            "h1": f"Out of scope: {why}.",
+            "h1": "No qualifying project on record" if nt_only else f"Out of scope: {why}.",
             "h2": f"{int(np_)} project{'s' if np_ != 1 else ''} and {int(nl)} lot{'s' if int(nl) != 1 else ''} since 2016" + (f"; last built {ly}." if ly else "; last year not on record."),
             "ask": "what they are building now and how big", "chart": '<p class="tcnote">No live project of 5 or more lots on Keenan\'s sheet, so there is no time chart.</p>',
             "contacts": [], "spoke": None, "attempt": None, "note": "", "heads": "", "others": [], "more": 0, "must": STD_MUST,

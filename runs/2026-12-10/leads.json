@@ -11,6 +11,11 @@
 "Pool": 2,
 "Needs contact": 8
 },
+"web_presence": {
+"yes": 136,
+"no": 5,
+"unknown": 278
+},
 "leads": [
 {
 "id": "pi:10009651",
@@ -52,6 +57,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -108,6 +117,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -163,6 +176,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -215,6 +232,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 18,
 "unlock_row": {
@@ -281,6 +302,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 32,
 "unlock_row": {
 "order": 32,
@@ -346,6 +371,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -398,6 +427,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -453,6 +486,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 92,
 "unlock_row": {
@@ -519,6 +556,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 3,
 "unlock_row": {
 "order": 3,
@@ -583,6 +624,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 14,
 "unlock_row": {
@@ -649,6 +694,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 66,
 "unlock_row": {
 "order": 66,
@@ -714,6 +763,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -766,6 +819,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 6,
 "unlock_row": {
@@ -833,6 +890,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 62,
 "unlock_row": {
 "order": 62,
@@ -897,6 +958,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 63,
 "unlock_row": {
@@ -963,6 +1028,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 65,
 "unlock_row": {
 "order": 65,
@@ -1027,6 +1096,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 7,
 "unlock_row": {
@@ -1094,6 +1167,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -1146,6 +1223,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 4,
 "unlock_row": {
@@ -1212,6 +1293,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -1264,6 +1349,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 5,
 "unlock_row": {
@@ -1330,6 +1419,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 11,
 "unlock_row": {
 "order": 11,
@@ -1394,6 +1487,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 64,
 "unlock_row": {
@@ -1460,6 +1557,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 1,
 "unlock_row": {
 "order": 1,
@@ -1525,6 +1626,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -1577,6 +1682,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 13,
 "unlock_row": {
@@ -1643,6 +1752,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 9,
 "unlock_row": {
 "order": 9,
@@ -1707,6 +1820,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 8,
 "unlock_row": {
@@ -1773,6 +1890,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 10,
 "unlock_row": {
 "order": 10,
@@ -1838,6 +1959,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -1892,6 +2017,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 12,
 "unlock_row": {
@@ -1958,6 +2087,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 2,
 "unlock_row": {
 "order": 2,
@@ -2023,6 +2156,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -2079,6 +2216,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -2131,6 +2272,10 @@
 "result": "pass",
 "why": "a HubSpot contact"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -2187,6 +2332,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -2241,6 +2390,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 67,
 "unlock_row": {
@@ -2307,6 +2460,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 22,
 "unlock_row": {
 "order": 22,
@@ -2372,6 +2529,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -2424,6 +2585,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 17,
 "unlock_row": {
@@ -2491,6 +2656,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": 23,
 "unlock_row": {
 "order": 23,
@@ -2555,6 +2724,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 69,
 "unlock_row": {
@@ -2621,6 +2794,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 21,
 "unlock_row": {
 "order": 21,
@@ -2685,6 +2862,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 20,
 "unlock_row": {
@@ -2752,6 +2933,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 16,
 "unlock_row": {
 "order": 16,
@@ -2818,6 +3003,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -2873,6 +3062,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -2925,6 +3118,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 19,
 "unlock_row": {
@@ -2991,6 +3188,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -3045,6 +3246,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 68,
 "unlock_row": {
@@ -3112,6 +3317,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 15,
 "unlock_row": {
 "order": 15,
@@ -3177,6 +3386,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -3231,6 +3444,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 36,
 "unlock_row": {
@@ -3296,6 +3513,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 33,
 "unlock_row": {
@@ -3363,6 +3584,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -3419,6 +3644,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -3473,6 +3702,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 98,
 "unlock_row": {
@@ -3539,6 +3772,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -3591,6 +3828,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 31,
 "unlock_row": {
@@ -3658,6 +3899,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 27,
 "unlock_row": {
 "order": 27,
@@ -3722,6 +3967,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 77,
 "unlock_row": {
@@ -3789,6 +4038,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -3843,6 +4096,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 35,
 "unlock_row": {
@@ -3909,6 +4166,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 28,
 "unlock_row": {
 "order": 28,
@@ -3973,6 +4234,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 97,
 "unlock_row": {
@@ -4039,6 +4304,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": 70,
 "unlock_row": {
 "order": 70,
@@ -4103,6 +4372,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 24,
 "unlock_row": {
@@ -4169,6 +4442,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -4223,6 +4500,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": 79,
 "unlock_row": {
@@ -4286,6 +4567,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 76,
 "unlock_row": {
@@ -4353,6 +4638,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": 73,
 "unlock_row": {
 "order": 73,
@@ -4415,6 +4704,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 75,
 "unlock_row": {
@@ -4481,6 +4774,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -4536,6 +4833,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 80,
 "unlock_row": {
@@ -4603,6 +4904,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -4659,6 +4964,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -4714,6 +5023,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -4768,6 +5081,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 71,
 "unlock_row": {
@@ -4835,6 +5152,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 26,
 "unlock_row": {
 "order": 26,
@@ -4900,6 +5221,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 81,
 "unlock_row": {
@@ -4967,6 +5292,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -5021,6 +5350,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 29,
 "unlock_row": {
@@ -5088,6 +5421,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 74,
 "unlock_row": {
 "order": 74,
@@ -5153,6 +5490,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -5207,6 +5548,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -5263,6 +5608,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 78,
 "unlock_row": {
@@ -5329,6 +5678,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -5381,6 +5734,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -5438,6 +5795,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -5493,6 +5854,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -5547,6 +5912,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 30,
 "unlock_row": {
@@ -5612,6 +5981,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 34,
 "unlock_row": {
@@ -5679,6 +6052,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 72,
 "unlock_row": {
 "order": 72,
@@ -5743,6 +6120,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 25,
 "unlock_row": {
@@ -5809,6 +6190,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 82,
 "unlock_row": {
 "order": 82,
@@ -5874,6 +6259,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -5926,6 +6315,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -5982,6 +6375,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -6034,6 +6431,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -6089,6 +6490,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 37,
 "unlock_row": {
@@ -6155,6 +6560,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 39,
 "unlock_row": {
 "order": 39,
@@ -6219,6 +6628,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 42,
 "unlock_row": {
@@ -6285,6 +6698,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 46,
 "unlock_row": {
 "order": 46,
@@ -6349,6 +6766,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 47,
 "unlock_row": {
@@ -6415,6 +6836,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 59,
 "unlock_row": {
 "order": 59,
@@ -6480,6 +6905,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -6534,6 +6963,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 40,
 "unlock_row": {
@@ -6600,6 +7033,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 53,
 "unlock_row": {
 "order": 53,
@@ -6665,6 +7102,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -6720,6 +7161,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 96,
 "unlock_row": {
@@ -6787,6 +7232,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 45,
 "unlock_row": {
 "order": 45,
@@ -6853,6 +7302,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -6907,6 +7360,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 50,
 "unlock_row": {
@@ -6973,6 +7430,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 85,
 "unlock_row": {
 "order": 85,
@@ -7037,6 +7498,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 51,
 "unlock_row": {
@@ -7103,6 +7568,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -7158,6 +7627,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -7212,6 +7685,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 61,
 "unlock_row": {
@@ -7277,6 +7754,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 52,
 "unlock_row": {
@@ -7344,6 +7825,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 93,
 "unlock_row": {
 "order": 93,
@@ -7408,6 +7893,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 86,
 "unlock_row": {
@@ -7475,6 +7964,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 99,
 "unlock_row": {
 "order": 99,
@@ -7539,6 +8032,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 91,
 "unlock_row": {
@@ -7605,6 +8102,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 83,
 "unlock_row": {
 "order": 83,
@@ -7670,6 +8171,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -7725,6 +8230,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -7779,6 +8288,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 44,
 "unlock_row": {
@@ -7846,6 +8359,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 58,
 "unlock_row": {
 "order": 58,
@@ -7910,6 +8427,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 101,
 "unlock_row": {
@@ -7976,6 +8497,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -8028,6 +8553,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -8083,6 +8612,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 95,
 "unlock_row": {
@@ -8148,6 +8681,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 90,
 "unlock_row": {
@@ -8215,6 +8752,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -8269,6 +8810,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 54,
 "unlock_row": {
@@ -8335,6 +8880,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": 41,
 "unlock_row": {
 "order": 41,
@@ -8400,6 +8949,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -8452,6 +9005,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 84,
 "unlock_row": {
@@ -8519,6 +9076,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -8573,6 +9134,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 49,
 "unlock_row": {
@@ -8638,6 +9203,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 57,
 "unlock_row": {
@@ -8705,6 +9274,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -8759,6 +9332,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 56,
 "unlock_row": {
@@ -8826,6 +9403,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -8880,6 +9461,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 55,
 "unlock_row": {
@@ -8946,6 +9531,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -9000,6 +9589,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 88,
 "unlock_row": {
@@ -9065,6 +9658,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 102,
 "unlock_row": {
@@ -9132,6 +9729,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 38,
 "unlock_row": {
 "order": 38,
@@ -9196,6 +9797,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 60,
 "unlock_row": {
@@ -9263,6 +9868,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 94,
 "unlock_row": {
 "order": 94,
@@ -9327,6 +9936,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 89,
 "unlock_row": {
@@ -9393,6 +10006,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 48,
 "unlock_row": {
 "order": 48,
@@ -9457,6 +10074,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 43,
 "unlock_row": {
@@ -9523,6 +10144,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": 103,
 "unlock_row": {
 "order": 103,
@@ -9588,6 +10213,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -9643,6 +10272,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 87,
 "unlock_row": {
@@ -9710,6 +10343,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -9764,6 +10401,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -9820,6 +10461,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -9874,6 +10519,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": 100,
 "unlock_row": {
@@ -9940,6 +10589,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -9996,6 +10649,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10050,6 +10707,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10106,6 +10767,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10164,6 +10829,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10219,6 +10888,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10271,6 +10944,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10325,6 +11002,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10377,6 +11058,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10434,6 +11119,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10489,6 +11178,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10547,6 +11240,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10604,6 +11301,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10659,6 +11360,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10716,6 +11421,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10772,6 +11481,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10826,6 +11539,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10882,6 +11599,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10940,6 +11661,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -10996,6 +11721,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11051,6 +11780,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11105,6 +11838,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -11162,6 +11899,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11217,6 +11958,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11271,6 +12016,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -11328,6 +12077,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11383,6 +12136,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -11440,6 +12197,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11495,6 +12256,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -11552,6 +12317,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11607,6 +12376,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -11664,6 +12437,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11718,6 +12495,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -11775,6 +12556,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11831,6 +12616,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11886,6 +12675,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -11944,6 +12737,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -11999,6 +12796,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -12058,6 +12859,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12116,6 +12921,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12170,6 +12979,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -12228,6 +13041,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12283,6 +13100,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12337,6 +13158,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -12395,6 +13220,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12450,6 +13279,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -12507,6 +13340,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12562,6 +13399,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -12619,6 +13460,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12675,6 +13520,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12729,6 +13578,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -12785,6 +13638,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12837,6 +13694,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -12891,6 +13752,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -12943,6 +13808,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -12999,6 +13868,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -13057,6 +13930,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13112,6 +13989,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13166,6 +14047,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -13223,6 +14108,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13279,6 +14168,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13334,6 +14227,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -13392,6 +14289,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13447,6 +14348,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -13506,6 +14411,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13561,6 +14470,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -13619,6 +14532,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13674,6 +14591,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -13732,6 +14653,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13788,6 +14713,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13842,6 +14771,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -13899,6 +14832,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -13954,6 +14891,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14011,6 +14952,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14066,6 +15011,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14123,6 +15072,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14178,6 +15131,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14235,6 +15192,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14290,6 +15251,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14347,6 +15312,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14402,6 +15371,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14460,6 +15433,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14515,6 +15492,10 @@
 "result": "pass",
 "why": "a HubSpot contact"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14572,6 +15553,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14627,6 +15612,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14685,6 +15674,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14740,6 +15733,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14798,6 +15795,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14854,6 +15855,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -14909,6 +15914,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -14967,6 +15976,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15022,6 +16035,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -15079,6 +16096,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15134,6 +16155,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -15191,6 +16216,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15246,6 +16275,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -15303,6 +16336,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15358,6 +16395,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -15415,6 +16456,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15470,6 +16515,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -15527,6 +16576,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15583,6 +16636,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15638,6 +16695,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -15696,6 +16757,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15751,6 +16816,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -15808,6 +16877,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15863,6 +16936,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -15921,6 +16998,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -15976,6 +17057,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -16034,6 +17119,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16090,6 +17179,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16145,6 +17238,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -16203,6 +17300,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16258,6 +17359,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -16315,6 +17420,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16370,6 +17479,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -16427,6 +17540,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16483,6 +17600,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16538,6 +17659,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -16596,6 +17721,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16651,6 +17780,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -16708,6 +17841,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16763,6 +17900,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -16821,6 +17962,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16876,6 +18021,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -16933,6 +18082,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -16988,6 +18141,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -17045,6 +18202,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17101,6 +18262,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17156,6 +18321,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -17214,6 +18383,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17269,6 +18442,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -17326,6 +18503,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17381,6 +18562,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -17438,6 +18623,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17493,6 +18682,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -17550,6 +18743,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17606,6 +18803,10 @@
 "why": "a HubSpot contact"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17661,6 +18862,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17715,6 +18920,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -17773,6 +18982,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17828,6 +19041,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -17886,6 +19103,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -17942,6 +19163,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -18000,6 +19225,10 @@
 "why": "a phone on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18054,6 +19283,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -18111,6 +19344,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18167,6 +19404,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18222,6 +19463,10 @@
 "result": "unknown",
 "why": "no contact on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -18280,6 +19525,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18336,6 +19585,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18390,6 +19643,10 @@
 "result": "pass",
 "why": "a phone on record"
 }
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
 },
 "unlock": null,
 "unlock_row": null,
@@ -18446,6 +19703,10 @@
 "why": "no contact on record"
 }
 },
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18478,6 +19739,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18501,6 +19766,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18524,6 +19793,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18547,6 +19820,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18570,6 +19847,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18593,6 +19874,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18616,6 +19901,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18639,6 +19928,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18662,6 +19955,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18685,6 +19982,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18708,6 +20009,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18731,6 +20036,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18754,6 +20063,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18777,6 +20090,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18800,6 +20117,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18823,6 +20144,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18846,6 +20171,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18869,6 +20198,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18892,6 +20225,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18915,6 +20252,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18938,6 +20279,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18961,6 +20306,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -18984,6 +20333,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19007,6 +20360,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19030,6 +20387,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19053,6 +20414,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19076,6 +20441,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19099,6 +20468,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19122,6 +20495,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19145,6 +20522,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19168,6 +20549,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19191,6 +20576,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19214,6 +20603,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19237,6 +20630,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19260,6 +20657,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19283,6 +20684,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19306,6 +20711,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19329,6 +20738,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19352,6 +20765,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19375,6 +20792,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19398,6 +20819,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19421,6 +20846,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19444,6 +20873,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19467,6 +20900,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "contact email"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19490,6 +20927,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19513,6 +20954,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19536,6 +20981,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19559,6 +21008,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19582,6 +21035,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19605,6 +21062,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19628,6 +21089,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19651,6 +21116,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19674,6 +21143,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19697,6 +21170,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19720,6 +21197,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19743,6 +21224,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19766,6 +21251,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19789,6 +21278,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19812,6 +21305,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19835,6 +21332,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19858,6 +21359,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19881,6 +21386,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19904,6 +21413,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19927,6 +21440,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19950,6 +21467,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19973,6 +21494,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -19996,6 +21521,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20019,6 +21548,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20042,6 +21575,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20065,6 +21602,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20088,6 +21629,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20111,6 +21656,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20134,6 +21683,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20157,6 +21710,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20180,6 +21737,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20203,6 +21764,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20226,6 +21791,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20249,6 +21818,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20272,6 +21845,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20295,6 +21872,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20318,6 +21899,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20341,6 +21926,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20364,6 +21953,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20387,6 +21980,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20410,6 +22007,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20433,6 +22034,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20456,6 +22061,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20479,6 +22088,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20502,6 +22115,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20525,6 +22142,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20548,6 +22169,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20571,6 +22196,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20594,6 +22223,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20617,6 +22250,10 @@
 "owner": "the rep",
 "next": "joins the builder's record (rough)",
 "gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20640,6 +22277,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20663,6 +22304,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20686,6 +22331,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20709,6 +22358,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20732,6 +22385,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20755,6 +22412,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20778,6 +22439,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20801,6 +22466,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20824,6 +22493,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20847,6 +22520,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {
@@ -20870,6 +22547,10 @@
 "owner": "Ron",
 "next": "joins the builder's record (owner cleanup)",
 "gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
 "unlock": null,
 "unlock_row": null,
 "was": {

@@ -27,14 +27,20 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
+| Leads: every lead has its website fact | pass | 0 |
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
-| Every Allocation builder has a HubSpot company | pass | 0 |
+| Every Allocation builder has a HubSpot company | FAIL | 1 |
+| Not theirs: no excluded project on any card or board | pass | 0 |
 
 ## HubSpot link: every Rough builder has its company
 
 - mike: CMC Enterprises has no HubSpot company; run scripts/pull_company_match.py and rough.py
+
+## Every Allocation builder has a HubSpot company
+
+- JR Homes is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 
 ## Publish gate
 
