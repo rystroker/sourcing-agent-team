@@ -39,7 +39,10 @@ def steps(date):
             ("build", ["make_app.py", "--date", date]),
             # the live build's findings (launch/build-checks.json as last published) are the baseline: no regression
             ("check", ["check_run.py", "--date", date, "--baseline", os.path.join(run, "launch", "build-checks.live.json")]),
-            ("check", ["check_picks.py", "--date", date])]
+            ("check", ["check_picks.py", "--date", date]),
+            # check_run adds its flags to data/open-items.csv; PLAN.md section 12 is rendered from it in the same build, so the
+            # MVP gate's "open items" never reads a stale table (Ryan, 2026-12-10)
+            ("build", ["open_items.py", "--render"])]
     return out
 
 

@@ -44,9 +44,16 @@ BUILDING_SHARE = F.building_share()   # one home: facts.building_share (the Buil
 PERMITS = re.compile(r"(\d+) of (\d+) lots permitted or sold")
 
 
+TAB_FILE = {"new-leads": "tab-just-new-project-leads.json", "held-leads": "tab-held-leads.json"}   # the whole tab, as pulled
+
+
 def load(snap, kind):
+    """A snapshot from 2026-12-07 on holds each lead tab whole (TAB_FILE) and may still carry an older 24-column
+    new-leads-00.json copied forward; the whole tab wins (Ryan, 2026-12-10: today's triage stopped on that old copy)."""
     rows = []
-    for p in sorted(glob.glob(os.path.join(ROOT, "data", f"sheet-{snap}", "raw", f"{kind}-*.json"))):
+    whole = os.path.join(ROOT, "data", f"sheet-{snap}", "raw", TAB_FILE.get(kind, ""))
+    parts = [whole] if os.path.isfile(whole) else sorted(glob.glob(os.path.join(ROOT, "data", f"sheet-{snap}", "raw", f"{kind}-*.json")))
+    for p in parts:
         rows += json.load(open(p, encoding="utf-8"))
     if not rows:
         return []

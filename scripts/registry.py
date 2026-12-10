@@ -483,15 +483,15 @@ def self_test():
     ids = {r["builder_id"] for r in out}
     out2 = build(obs=obs + [("Brand New Builder", "", "sheet:projects")], path=p)
     assert ids <= {r["builder_id"] for r in out2}, "ids are never renumbered"
-    lk = [{"builder": "Impression Homes", "company_id": "17254236760", "owner_id": "", "last_activity": "", "verdict": "match"},
-          {"builder": "Impression Homes", "company_id": "44952823968", "owner_id": "404745642", "last_activity": "2026-12-03", "verdict": "match"},
+    lk = [{"builder": "Example Twin Homes", "company_id": "90000000001", "owner_id": "", "last_activity": "", "verdict": "match"},
+          {"builder": "Example Twin Homes", "company_id": "90000000002", "owner_id": "404745642", "last_activity": "2026-12-03", "verdict": "match"},
           {"builder": "South Creek Construction", "company_id": "56020387354", "verdict": "wrong"},
           {"builder": "South Creek Construction", "company_id": "62247134311", "owner_id": "81820750", "verdict": "match"}]
-    out3 = build(obs=obs + [("Impression Homes", "17254236760", "rough"), ("Impression Homes", "44952823968", "hubspot:lookup"),
+    out3 = build(obs=obs + [("Example Twin Homes", "90000000001", "rough"), ("Example Twin Homes", "90000000002", "hubspot:lookup"),
                             ("South Creek Construction", "56020387354", "rough"), ("South Creek Construction", "62247134311", "hubspot:lookup")], path=p)
     R3 = Registry(p)
-    assert best_company("Impression Homes", owner_id="404745642", reg=R3, lookup=lk) == "44952823968", "the rep's own record wins"
-    assert best_company("Impression Homes", reg=R3, lookup=lk) == "44952823968", "else the one with logged activity"
+    assert best_company("Example Twin Homes", owner_id="404745642", reg=R3, lookup=lk) == "90000000002", "the rep's own record wins"
+    assert best_company("Example Twin Homes", reg=R3, lookup=lk) == "90000000002", "else the one with logged activity"
     assert best_company("South Creek Construction", reg=R3, lookup=lk) == "62247134311", "a record marked wrong is never used"
     assert best_company("Nobody Builders", reg=R3, lookup=lk) == ""
     lk2 = [{"builder": "Concept 8 Llc", "company_id": "29863267955", "owner_id": "404745642", "last_activity": "2026-06-23", "verdict": "match"},

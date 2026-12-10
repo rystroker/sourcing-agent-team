@@ -106,6 +106,12 @@ def build(date):
         f, v, pl = FA.get(r["id"], {}), V.get(r["id"], {}), PLC.get(r["id"], {})
         st, pat, own, nxt = stage_of(r, v, pl)
         g = VR.gates(r, f, day, contact_of(r, EX.get(r["id"]), date), VR.tie_inputs(r, f, date))
+        _shadow = set() if VR.AC["fail_holds"] else {"theirs"}
+        _failed = [k for k in VR.GATES if g[k][0] == "fail" and k not in _shadow]
+        if st in ("Pool", "Ready") and _failed:
+            # Ryan, 2026-12-10: the Pool holds only leads that pass every gate. One approved earlier that now fails a gate
+            # waits in Checking, named, instead of being dealt (Heaven Dream: timely; SHAIL: theirs)
+            st, pat, own, nxt = "Checking", "approved, now fails: " + ", ".join(_failed), "Ryan", "re-check the gate before release: " + "; ".join(g[k][1] for k in _failed)
         out.append({"id": r["id"], "builder": r.get("builder", ""), "builder_id": r.get("builder_id", ""), "project": r.get("project", ""),
                     "county": r.get("county", ""), "metro": r.get("metro", ""), "window": r.get("window", ""), "order": r.get("order"),
                     "date": r.get("date", ""), "lots": r.get("lots", ""), "stage": st, "pattern": pat, "owner": own, "next": nxt,

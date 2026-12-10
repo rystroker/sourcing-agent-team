@@ -60,3 +60,7 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id
 2026-12-10T18:55:42Z,Bcf7b371b,Heaven Dream Homes,verified,62356546982,,,"read back: no owner, Homebuilder, AO key",create_company,
 2026-12-10T18:55:42Z,Bff3669c7,LAMCO CUSTOM BUILDERS LLC,verified,62356545638,,,"read back: no owner, Homebuilder, AO key",create_company,
 2026-12-10T18:55:42Z,n:mx4 real estate investments group,MX4 Real Estate & Investments Group,verified,62356546316,,,"read back: no owner, Homebuilder, AO key",create_company,
+2026-12-10T22:12:48Z,B48c49282,JR Homes of North Carolina,intent,,,404745642,"create_company: Ben's Rough builder; HubSpot 31650454351 is JR Homes of Alabama (verdict different); live duplicate search done (none in NC); Ryan yes Phase 1 2026-12-10",create_company,
+2026-12-10T22:12:48Z,B63311cd3,Impression Homes (Charlotte NC),intent,,,404745642,"create_company: Ben's Rough builder; the 3 Impression records are TX/FL (verdict different); live duplicate search done (none in NC); Ryan yes Phase 1 2026-12-10",create_company,
+2026-12-10T22:13:12Z,B48c49282,JR Homes of North Carolina,verified,62356597011,,404745642,"read back: owner Ben, Homebuilder, NC, AO key",create_company,
+2026-12-10T22:13:12Z,B63311cd3,Impression Homes (Charlotte NC),verified,62356610688,,404745642,"read back: owner Ben, Homebuilder, NC, AO key",create_company,

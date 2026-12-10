@@ -1,3 +1,9 @@
 builder,company_id,verdict,by,date,note
 MX4 Real Estate & Investments Group / MX4 Construction,62356546316,same,Claude,2026-12-10,created by this team for this builder (one builder two spellings)
 JR Homes,31650454351,different,Ben (rep) via Ryan,2026-12-10,"HubSpot 31650454351 is JR Homes of Alabama LLC (jrhomes.net, GA); Keenan's builder is JR HOMES OF NORTH CAROLINA LLC, not in HubSpot (research/identity/2026-12-10-not-theirs.md)"
+Impression Homes,44952823968,different,Claude (HubSpot read-only),2026-12-10,"HubSpot record is Impression Homes, Fort Worth TX (impressionhomes.net); Keenan's builder builds in Mecklenburg (Charlotte NC)"
+Impression Homes,17254236760,different,Claude (HubSpot read-only),2026-12-10,"IMPRESSION HOMES LLC, Southlake TX, Disqualified; Keenan's builder is in Charlotte NC"
+Impression Homes,35907423085,different,Claude (HubSpot read-only),2026-12-10,"SOUTHERN IMPRESSION HOMES, Jacksonville FL (sihomesfl.com); not the Charlotte builder"
+CW Audubon Two LLC,20360332371,different,Claude (HubSpot read-only),2026-12-10,"AUDUBON COMMUNITIES, Atlanta GA; the project LLC builds in Houston (Harris, Fort Bend, Brazoria, Galveston, Montgomery)"
+CW Audubon Two LLC,20360501300,different,Claude (HubSpot read-only),2026-12-10,"AUDUBON, Atlanta GA; not the Houston builder"
+SKYLINE HOME BUILDERS,39089917359,same,Claude (HubSpot read-only),2026-12-10,"the only Skyline company in HubSpot: Skyline Homes, TX (skylinehomes.net), owner Ben, last contacted 2026-11-23; Keenan's builder is in Harris (Houston). Ben confirms on his next call"
