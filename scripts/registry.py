@@ -22,6 +22,8 @@ them as "same name, two records: check the domain" and the name stays ambiguous 
 
 Not theirs (Ryan, 2026-12-10: "one identity, fixed once"): when a rep says a listed project is not the builder's, the pair
 (builder_id, site_code) goes in data/registry/not-theirs.csv and every reader skips it (not_theirs(), is_not_theirs()).
+A row goes in only on a rep's saved answer (Quick check "Not theirs") or Ryan's word, named in "source" (Ryan, 2026-12-11:
+"Ben did not confirm It was not theirs, he just did not ask about It").
 One writer: --not-theirs ingests that day's rep rows (runs/D/launch/engage-checks.json: kind not_theirs, and Quick checks
 with project_ok "Not theirs") into the file, deduped, keeping the rows already there (manual rows included).
   python3 -I scripts/registry.py --not-theirs --date 2026-12-10

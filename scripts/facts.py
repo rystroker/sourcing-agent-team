@@ -174,6 +174,28 @@ def _scheduled(sd, what, today):
     return 5, (6, (today - sd).days), f"{what.lower()} was {sd}, over 12 months ago"
 
 
+def extrapolate_on():
+    """Ryan, 2026-12-11 ("always first use available Info to extrapolate, allowing the rep to work with what Is
+    available"): rules intake.verify.one_funnel.extrapolate_missing_dates."""
+    return bool(((RULES.get("intake", {}).get("verify", {}) or {}).get("one_funnel") or {}).get("extrapolate_missing_dates"))
+
+
+def _est_approval(filed, today):
+    """The approval date of a plan the sheet shows as approved but does not date: the first filing plus the county median
+    from plan to approval (call_window.plan_to_approval_days), never later than today. None when off or no filing date."""
+    if not (filed and extrapolate_on()):
+        return None
+    return min(filed + dt.timedelta(PLAN_TO_APPROVAL), today)
+
+
+def _approved(d, today, tag=""):
+    """A plan approved on d: AD&C typically closes at approval; the construction loan follows the plat."""
+    age = (today - d).days
+    if age <= STALE:
+        return 2, (1, age), f"plan approved {d} ({age} days ago){tag}; AD&C typically closes at approval; plat not on record"
+    return 5, (6, age), f"plan approved {d}, over 12 months ago{tag}; plat not on record"
+
+
 def place(r, today):
     """(group, sort_key, verdict) for one candidate project. Four dated signals (Ryan's email to Keenan, 2026-12-02):
     plan filed, plan approved, plat in review, plat recorded. A project is timed from its latest dated step; a step
@@ -209,6 +231,9 @@ def place(r, today):
             # approved on the main sheet (bonding, site work permitted): no approval date field on the sheet
             if rv:
                 return _review(rv, today, d)
+            est = _est_approval(d, today)
+            if est:   # Ryan, 2026-12-11: "always first use available Info to extrapolate"
+                return _approved(est, today, f" (est. from the {d} filing; {sub or 'plan approved'})")
             return 5, (8, 0), "no date on record: plan approved, approval date not on record"
         if d is None:
             return 5, (9, 0), "no date on record"

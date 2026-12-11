@@ -161,6 +161,14 @@ def hl4(r, x, area, today, plat_on=None):
         when = UI.date(d.isoformat()[:7]) + (" (plat review)" if kind == "plat in review" else "")
     else:
         ago, when = "Date not on record", "No date on record"
+        # Ryan, 2026-12-11: "always first use available Info to extrapolate": an approved plan with no approval date is
+        # dated by its first filing + the county median, labeled est. (facts._est_approval)
+        est = _F._est_approval(_F._d(r.get("entered_date_iso")), today) if kind == "plan approved" else None
+        if est:
+            _days = max(0, (today - est).days)
+            m = -(-_days * 12 // 365) if _days else 0
+            ago = ("This month" if m == 0 else f"{m} Month{'s' if m != 1 else ''} Ago") + " (est.)"
+            when = "≈ " + UI.date(est.isoformat()[:7]) + " (est.)"
     metro = (x.get("market") or "").split("/")[0].strip()
     county = (x.get("market") or "").split("/")[-1].strip()
     st = "SC" if county in SC_COUNTIES else STATE.get(metro, "")
@@ -414,7 +422,9 @@ def time_chart(x, area):
     if plan and sub in ("Site work permitted", "Bonding / platting lots"):
         # approved, approval date not on record: no Today marker, no span (Ryan: never draw a date not on record)
         v = _verdict("In the window", f"the plan is approved ({'site work permitted' if sub.startswith('Site') else 'bonding'}), so the construction loan comes next.")
-        return pill("In the window · construction loan next", True) + _track(True, None, None, None, v, f"Plan filed {_fmt(d)}; approved, approval date not on record")
+        _est = _F._est_approval(d, TODAY)
+        return pill("In the window · construction loan next", True) + _track(True, None, None, None, v, f"Plan filed {_fmt(d)}; approved"
+                                                                             + (f" ≈ {_fmt(_est)} (est. from the filing)" if _est else ", approval date not on record"))
     if plan and ((x.get("substage") or "").strip() or sub) == "Plan approved":
         # entered_stage_on is the approval date (facts.py): the approval pin sits where the window ends
         fresh = (TODAY - d).days <= 365

@@ -98,7 +98,9 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
    (b) **Outreach intel** for the rep, with confidence: how the builder finances today, one line in the brief; a bank
    line in the metro becomes a call topic. Never rank by loan amount; never use as a comparable in an opener.
 4. **Every fact names its source:** a dated county record (via Keenan's sheet), HubSpot or Elementix. Missing =
-   "not on record" / "not logged". Nothing estimated, smoothed or filled in.
+   "not on record" / "not logged". Nothing estimated, smoothed or filled in, with one exception: a project whose stage is
+   on record but whose stage date is not gets an extrapolated date (first filing + the county median for that step), always
+   labeled "est." with its basis; the rep confirms only that the project exists and its stage (Ryan, 2026-12-11).
 5. **Each agent checks its own work** (the Check section in its file) and says what the check found.
 6. **Rules change only with Ryan's approval**, through the Strategist. Until an Open item is filled, use its default
    and flag it.

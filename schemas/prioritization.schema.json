@@ -2009,6 +2009,18 @@
           "shadow",
           "live"
          ]
+        },
+        "extrapolate_missing_dates": {
+         "type": "boolean"
+        },
+        "rep_confirms": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "exists",
+           "stage"
+          ]
+         }
         }
        }
       }

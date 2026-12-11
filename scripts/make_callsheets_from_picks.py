@@ -108,6 +108,17 @@ def next_in_window(builder):
     return min(inw, key=lambda x: x[0])[1] if inw else None
 
 
+def next_live(builder):
+    """Ryan, 2026-12-11 (JR Homes, Riverway, Concept 8 had no stage bar): when no project is in the call window, the
+    builder's newest live project on the run's sheet (any window, not marked Not theirs), so the rep still sees its stage."""
+    bk, out = WR.F.bkey(builder), []
+    for r in CANDS:
+        if WR.F.bkey(r["builder"]) != bk or _REGM.is_not_theirs(builder, r.get("site_code", ""), r["project"], pairs=NT):
+            continue
+        out.append(((r.get("entered_date_iso") or ""), r))
+    return max(out, key=lambda x: x[0])[1] if out else None
+
+
 def others_of(builder, lead, market):
     global _PLAT_ON
     if _PLAT_ON is None:
@@ -417,7 +428,7 @@ def drop_nt_project(d, stage_key="project_stage"):
     if not d or not _REGM.is_not_theirs(d.get("builder", ""), d.get("site_code", ""), d.get("project", ""),
                                         str(d.get("company_id") or "") or None, pairs=NT):
         return d
-    alt = next_in_window(d.get("builder", ""))
+    alt = next_in_window(d.get("builder", "")) or next_live(d.get("builder", ""))
     if alt:
         d.update({"project": alt["project"], "site_code": alt.get("site_code", ""), "lots": str(WR.num(alt.get("lots_n")) or WR.num(alt.get("lots")) or ""),
                   stage_key: "plan filed" if "plan filed" in alt.get("type", "") else "plat recorded"})
@@ -472,7 +483,9 @@ for rep, hand in HANDS.items():
         elif not _best and _cur.isdigit() and _REGM.is_wrong_company(n, _cur):
             c["hs"] = ""   # a person said this record is another company (JR Homes of Alabama, 2026-12-10): no link
         _sl = SLOTS.get((first.lower(), n)) or {}
-        _row = CAND_KEY.get(_sl.get("key")) if arm != "mine" and _sl.get("key") in CAND_KEY else CAND_BY.get((n, slot_project or r["project"]))
+        # Ryan, 2026-12-11 (JR Homes: McKee Road is the project Ben was dealt and called on): a builder still holding a
+        # Rough slot, filled or locked for its Quick check, shows the slot's own project, never the board's higher-ranked one
+        _row = CAND_KEY.get(_sl.get("key")) if _sl.get("key") in CAND_KEY else CAND_BY.get((n, _sl.get("project") or slot_project or r["project"]))
         if _row:
             if _row["project"] != r["project"]:
                 c["fund"] = NO_FUND   # the board's funding line was for its own lead project
@@ -482,14 +495,15 @@ for rep, hand in HANDS.items():
         _none = False
         if _REGM.is_not_theirs(n, (c.get("key") or "").split("|")[0], c.get("project", ""), pairs=NT):
             # the slot's project is not the builder's: the next qualifying in-window project, else none on record
-            _alt = next_in_window(n)
+            _alt = next_in_window(n) or next_live(n)
             c["fund"] = NO_FUND
             if _alt:
                 c.update(project_fields(n, _alt))
             else:
                 _none = True
                 c.update({"project": NO_PROJECT, "key": "", "lots": "", "h1": NO_PROJECT, "h2": "", "ask": "", "chart": "",
-                          "hl4": "", "verdict": "", "stage_short": "", "ll": None, "county_info": "", "type": "", "stage": "", "filed": ""})
+                          "hl4": "", "verdict": "", "stage_short": "No live project", "stage_name": "No live project", "ll": None,
+                          "county_info": "", "type": "", "stage": "", "filed": ""})
         c["bucket"] = "Warm" if r.get("kept") == first else "Rough"
         # Ryan 2026-12-01: "remove "Loop" or "Control". instead, just put "New" if the account is not warm." The arm stays
         # in cadence-arms.csv and the sequence enrollment; the rep sees New or Warm (builder engagement inside 9 months).

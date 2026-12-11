@@ -109,6 +109,11 @@ self-check. Run every script with `python3 -I`.
    **Seed (automatic):** if `runs/<today>/decisions-loan.csv` is missing, `loan_screen_input.py` and
    `build_call_list.py` copy the most recent earlier run's file there and print one line saying so; they never
    overwrite an existing file. `loan_screen_input.py` skips keys already decided in it, so only new rows need screening.
+**Undated stages (Ryan, 2026-12-11: "always first use available Info to extrapolate").** A project whose stage is on
+record but undated (e.g. "Site work permitted" with no approval date) is dated by its first filing plus the county
+median (`call_window.plan_to_approval_days`), labeled "est." (`facts.place`); it can enter the window. The rep confirms
+only that the project exists and its stage; that answer, then a dated record, replaces the estimate.
+
 4. **Judgment call (b): loan screen.** Screen only the rows the build holds for it (Ryan, 2026-12-01: "there's no reason to run a
    screen unless we've identified a project that indicates they might need financing"): `rules` `loan_screen.trigger` =
    `call_window` holds an unscreened row only when its project is in its call window (plat or plan) or a rep picked the builder

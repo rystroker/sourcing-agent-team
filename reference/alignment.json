@@ -190,6 +190,14 @@
   {
    "file": ".claude/agents/scoreboard.md",
    "text": "The Rough (25 builders per rep, rolling"
+  },
+  {
+   "file": "CLAUDE.md",
+   "text": "gets an extrapolated date"
+  },
+  {
+   "file": ".claude/agents/builder-prioritization.md",
+   "text": "Undated stages (Ryan, 2026-12-11"
   }
  ],
  "code_copies": [

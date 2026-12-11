@@ -277,7 +277,9 @@ def gates(row, facts, today=None, contact=None, tie=None):
     elif tm and tm[0] not in tg:
         out["timely"] = ("unknown", tm[1]) if tm[1].startswith("no date") else ("fail", tm[1])
     elif tm:
-        out["timely"] = ("pass", tm[1])
+        # Ryan, 2026-12-11: an estimated date passes, flagged (rules one_funnel.extrapolate_missing_dates)
+        est = " (est.: " + str(row["date_estimated"]) + ")" if row.get("date_estimated") and "est." not in tm[1] else ""
+        out["timely"] = ("pass", tm[1] + est)
     else:
         out["timely"] = ("unknown", "no stage order on record")
     # 5 not financed
@@ -309,7 +311,9 @@ def _test_one_funnel():
     g = gates({"builder_confidence": "confirmed"}, {}, t)
     assert g["homebuilder"][0] == ("pass" if OF.get("keenan_confirmed_is_homebuilder") else "unknown")
     assert gates({"builder_confidence": "probable"}, {}, t)["homebuilder"][0] == "unknown"
-    assert gates({"order": 1, "date": "2026-10-01", "lots": "20", "date_estimated": "plat book order"}, {}, t)["timely"][0] == "unknown"
+    g_est = gates({"order": 1, "date": "2026-10-01", "lots": "20", "date_estimated": "plat book order"}, {}, t)["timely"]
+    assert g_est[0] == ("unknown" if OF.get("estimated_date_waits") else "pass"), g_est
+    assert OF.get("estimated_date_waits") or "est." in g_est[1], g_est
     assert gates({"order": 1, "date": "2026-10-01", "lots": "20", "permits_known": False}, {}, t)["timely"][0] == "unknown"
     return True
 

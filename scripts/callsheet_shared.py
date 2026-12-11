@@ -38,7 +38,7 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-are
 .swb[aria-pressed="true"]{background:var(--on-bar);color:var(--bar)}
 .swb:focus-visible,.rfb:focus-visible{outline:2px solid var(--on-bar);outline-offset:2px}
 .a1bar .fresh{margin-left:auto;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-width:0}
-.rfb{font:600 12px var(--f-body);background:transparent;color:var(--on-bar);border:1.5px solid var(--on-bar);border-radius:6px;padding:3px 10px;cursor:pointer}
+.rfb{font:700 14.4px var(--f-body);background:#F79009;color:#111317;border:1.5px solid #F79009;border-radius:7px;padding:4px 12px;cursor:pointer}.rfb:hover{background:#DC6803;border-color:#DC6803}.rf-msg{display:block;font-size:12px;margin-top:4px}
 @media (max-width:520px){.a1bar .fresh{margin-left:0;width:100%}}
 #viewing{font-weight:600;color:var(--k-warn);background:var(--k-warn-soft);border-radius:var(--k-r-pill);padding:3px 10px;margin:0;width:max-content}
 .st{font-weight:600}.st.ok{color:var(--ink,var(--accent))}.st.none{font-weight:400}
@@ -161,7 +161,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 
 BAR = """<div class="a1bar"><img src="__LOGO__" alt="Avenue One"><span class="ttl">Call Sheets</span>
 <div class="sw" id="sw" role="group" aria-label="Whose call sheet"></div>
-<div class="fresh"><span id="fresh" aria-live="polite"></span><button class="rfb" id="rf" hidden>Refresh</button></div></div>
+<div class="fresh"><button class="rfb" id="rf" type="button">HubSpot Refresh</button><span id="fresh" class="rf-msg" aria-live="polite"></span></div></div>
 <div class="top"><h1 id="who"></h1><p id="viewing" hidden></p>"""
 
 STATE = r"""const S=__SHARED__;const BUILT=__BUILT__;
@@ -172,7 +172,7 @@ let D=S.reps[rep].cards;
 // "Mark called" is the rep's own note until HubSpot shows the attempt. Kept per rep, in this browser only.
 let P={};try{P=JSON.parse(localStorage.getItem("cs-called")||"{}")||{}}catch(_){}
 // LIVE: company id -> {call, email} in ms, read from HubSpot as the viewer. Empty means the morning pull is showing.
-const LIVE={};let live={state:"morning",at:0,msg:""},mcpNS=null;
+const LIVE={};let live={state:"morning",at:0,msg:""},mcpNS=null,RFMSG="",RFT=0;
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const ms=v=>!v?0:(/^\d{4}-\d{2}-\d{2}$/.test(v)?new Date(v+"T12:00:00").getTime():(Date.parse(v)||0));
 const today=t=>dayKey(t)===dayKey(Date.now());
@@ -192,8 +192,9 @@ return {cls:"none",text:r.hsid?"No attempt logged":"Not in HubSpot yet"}}
 const sig=()=>ORDER.map(k=>S.reps[k].cards.map(r=>{const a=att(r);return a?a.t+a.kind+((LIVE[r.hsid]||{}).life||""):"-"}).concat((S.reps[k].mine||[]).map(m=>{const a=att({snap:m.snap,hsid:m.company_id});return a?a.t:"-"})).join(",")).join("|");
 function fresh(){const el=document.getElementById("fresh"),rf=document.getElementById("rf");
 const hm=x=>new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
-el.textContent=live.state==="live"?"HubSpot live · checked "+hm(live.at):live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+" (not live)"+(live.msg?" · "+live.msg:"");
-rf.hidden=!mcpNS}
+/* Ryan, 2026-12-11: the status line becomes the "HubSpot Refresh" button; the time moves into its tooltip */
+rf.title=live.state==="live"?"HubSpot checked "+hm(live.at)+" (calls, emails, stage); full update every hour at :17":live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+(live.msg?" · "+live.msg:"");
+el.textContent=RFMSG}
 function bar(){document.getElementById("sw").innerHTML=ORDER.map(k=>`<button class="swb" data-k="${e(k)}" aria-pressed="${k===rep}">${e(S.reps[k].first)}<span>${S.reps[k].cards.filter(c=>!c.my).length}</span></button>`).join("");
 const R=S.reps[rep];document.getElementById("who").textContent="Call Sheets";
 const v=document.getElementById("viewing"),other=!!(viewer&&viewer!==rep);v.hidden=!other;v.textContent=other?"You are viewing "+R.first+"'s list, not yours.":"";fresh()}
@@ -224,7 +225,14 @@ properties:["name","hs_last_logged_call_date","hs_last_logged_outgoing_email_dat
 chatInsights:{userIntent:"Show the latest logged call and outgoing email date for the companies on a call sheet",satisfaction:"NEUTRAL"}};
 live={state:"loading",at:0,msg:""};fresh();
 mcpNS.watchTool("HubSpot","search_crm_objects",input,onLive,{refetchInterval:120000});
-document.getElementById("rf").onclick=()=>{live.state==="live"||(live={state:"loading",at:0,msg:""});fresh();mcpNS.invalidate("HubSpot","search_crm_objects").catch(()=>{})}})();
+})();
+/* Ryan, 2026-12-11: "give the reps the ability to refresh the HubSpot Integration". A click re-checks the cards now and
+   asks for a full HubSpot refresh (db hubspot_refresh), which the hourly Publisher runs at :17 (all pulls or none). */
+document.getElementById("rf").onclick=async()=>{const say=t=>{RFMSG=t;fresh();clearTimeout(RFT);RFT=setTimeout(()=>{RFMSG="";fresh()},8000)};
+if(mcpNS){live.state==="live"||(live={state:"loading",at:0,msg:""});mcpNS.invalidate("HubSpot","search_crm_objects").catch(()=>{})}
+let queued=false;try{const c=window.claude,db=c&&c.use?await c.use("db"):null;if(db){const at=new Date().toISOString();
+await db.collection("hubspot_refresh").doc("req-"+at.replace(/[^0-9TZ]/g,"")).set({at,by:viewer||"",status:"requested"});queued=true}}catch(_){}
+say(queued?"Refreshing now; full HubSpot update at :17 past the hour":"Refreshing this page; the full update runs every hour at :17")};
 // open on the viewer's own list when the viewer is one of the reps
 (async()=>{let u=null;try{u=await(window.claude&&window.claude.use?window.claude.use("user"):null)}catch(_){}
 if(!u)return;let nm="";try{nm=String((await u.me()).name||"").toLowerCase()}catch(_){}
