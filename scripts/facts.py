@@ -395,15 +395,35 @@ def contacts_on_record(phones_csv):
     return out
 
 
-def lead_contacts(date=None):
-    """{norm(builder): (phone, email)} from the newest runs/<date>/new-leads-contacts.csv (Keenan's new leads tab carries
-    named contacts with phones and emails; they count as on record, Ryan 2026-12-02)."""
+def lead_contact_rows(date=None):
+    """-> ({builder name as on the tab: [rows]}, {builder: run date}) from Keenan's new-leads tab snapshots
+    (runs/<d>/new-leads-contacts.csv, on or before `date`). Per builder, the newest snapshot that carries a phone or an
+    email for it; else its newest rows. Ryan, 2026-12-11 ("Why are there projects in the allocation pool that don't have
+    contact info?"): the Dec 11 snapshot came in with blank phones and emails for builders whose Dec 9-10 rows had them,
+    and reading only the newest file dropped contacts already on record."""
     ps = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "new-leads-contacts.csv")))
     if date:
         ps = [p for p in ps if os.path.basename(os.path.dirname(p)) <= date]
+    has = lambda r: any((r.get(c) or "").strip() for c in ("contact_1_phones", "contact_2_phones", "contact_1_emails", "contact_2_emails"))
+    rows, when, good = {}, {}, set()
+    for p in ps:   # oldest first; a newer snapshot replaces an older one unless it would drop a contact on record
+        d, by = os.path.basename(os.path.dirname(p)), {}
+        for r in rd(p):
+            by.setdefault(r["builder"].strip(), []).append(r)
+        for b, rs in by.items():
+            if any(has(r) for r in rs) or b not in good:
+                rows[b], when[b] = rs, d
+                if any(has(r) for r in rs):
+                    good.add(b)
+    return rows, when
+
+
+def lead_contacts(date=None):
+    """{norm(builder): (phone, email)} from the newest runs/<date>/new-leads-contacts.csv (Keenan's new leads tab carries
+    named contacts with phones and emails; they count as on record, Ryan 2026-12-02)."""
     out = {}
-    if ps:
-        for r in rd(ps[-1]):
+    for rs in lead_contact_rows(date)[0].values():
+        for r in rs:
             k = bkey(r["builder"])
             ph = any((r.get(c) or "").strip() for c in ("contact_1_phones", "contact_2_phones"))
             em = any((r.get(c) or "").strip() for c in ("contact_1_emails", "contact_2_emails"))

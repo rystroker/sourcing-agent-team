@@ -1380,10 +1380,7 @@ def main():
         # Ryan, 2026-12-03: "use any info that Keenan has to include". A card with no contact takes the named contacts
         # from Keenan's new-leads tab (the newest runs/<d>/new-leads-contacts.csv on or before this run), as the call
         # sheets do, so the board and the call sheets show the same people.
-        _lcp = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "new-leads-contacts.csv"))) if p_.split(os.sep)[-2] <= RUN]
-        _lc = {}
-        for _lr in (_c2.DictReader(open(_lcp[-1], encoding="utf-8")) if _lcp else []):
-            _lc.setdefault(_lr["builder"].strip(), []).append(_lr)
+        _lc, _lcw = _F.lead_contact_rows(RUN)   # per builder, the newest snapshot that has its contacts (Ryan, 2026-12-11)
         for c in board:
             if c.get("contacts") or c["sheet_builder"] not in _lc:
                 continue
@@ -1401,7 +1398,7 @@ def main():
                 c["contacts"] = ks
                 c["contact_tag"] = "phone" if any(k["phone"] for k in ks) else "email only" if any(k["email"] for k in ks) else c["contact_tag"]
                 c["note"] = ((c.get("note") or "") + " Contacts from Keenan's new project leads tab ("
-                             + _lcp[-1].split(os.sep)[-2] + "); how the builder was confirmed: "
+                             + _lcw[c["sheet_builder"]] + "); how the builder was confirmed: "
                              + (_lc[c["sheet_builder"]][0].get("builder_basis") or "not on record") + ".").strip()
     if RUN != "2026-11-30":
         # Ryan, 2026-12-03: "change "In the Window" to "Priority Projects" / only show those with a clear loan check /

@@ -374,11 +374,7 @@ def _ll(r):
 
 # Keenan's "just new project leads" tab (Ryan, 2026-12-02: live): a builder that came in through it has no card on the
 # allocation board, so its card is built from the run's candidates.csv and the tab's named contacts.
-_LEADC = {}
-_lcp = sorted(glob.glob(os.path.join(ROOT, "runs", "*", "new-leads-contacts.csv")))
-if _lcp:
-    for _lr in csv.DictReader(open(_lcp[-1], encoding="utf-8")):
-        _LEADC.setdefault(_lr["builder"], []).append(_lr)
+_LEADC = WR.F.lead_contact_rows()[0]   # per builder, the newest snapshot that has its contacts (Ryan, 2026-12-11)
 
 
 def lead_card(n, slot_project):
