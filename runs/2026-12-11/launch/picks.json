@@ -11,11 +11,11 @@
    "at": "2026-12-11T17:09:19.853Z",
    "builder": "Arthur Rutenberg Homes franchise",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Ben",
    "released_at": "2026-12-11T17:09:19.853Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Arthur_Rutenberg_Homes_franchise",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Arthur_Rutenberg_Homes_franchise"
   },
   {
    "at": "2026-12-03T18:30:00Z",
@@ -67,11 +67,11 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "CMC Enterprises",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "CMC_Enterprises",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "CMC_Enterprises"
   },
   {
    "at": "2026-12-03T18:30:00Z",
@@ -95,22 +95,22 @@
    "at": "2026-12-11T17:08:52.537Z",
    "builder": "Concept 8 Llc",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "skipped 2026-12-11",
    "pick": "Ben",
    "released_at": "2026-12-11T17:08:52.537Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Concept_8_Llc",
-   "loaded_at": "skipped 2026-12-11",
-   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "Concept_8_Llc"
   },
   {
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Cross Custom Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Ben",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Cross_Custom_Homes",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Cross_Custom_Homes"
   },
   {
    "at": "2026-12-07T20:54:26.816Z",
@@ -134,41 +134,41 @@
    "at": "2026-12-11T17:09:19.853Z",
    "builder": "Evans Coghill Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Ben",
    "released_at": "2026-12-11T17:09:19.853Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Evans_Coghill_Homes",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Evans_Coghill_Homes"
   },
   {
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Exeter Building Company",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Exeter_Building_Company",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Exeter_Building_Company"
   },
   {
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Family Building Company",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Ben",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Family_Building_Company",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Family_Building_Company"
   },
   {
    "at": "2026-12-11T17:08:52.537Z",
    "builder": "Four Corners of Charlotte",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Mike",
    "released_at": "2026-12-11T17:08:52.537Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Four_Corners_of_Charlotte",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Four_Corners_of_Charlotte"
   },
   {
    "builder": "Heaven Dream Homes",
@@ -210,11 +210,11 @@
    "at": "2026-12-11T17:08:52.537Z",
    "builder": "JSJ Builders",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Ben",
    "released_at": "2026-12-11T17:08:52.537Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "JSJ_Builders",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "JSJ_Builders"
   },
   {
    "at": "2026-12-07T20:54:26.816Z",
@@ -237,11 +237,11 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "LEMA Properties",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Ben",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "LEMA_Properties",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "LEMA_Properties"
   },
   {
    "at": "2026-12-11T13:37:11.064Z",
@@ -285,12 +285,12 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "NEW HOME INC",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "removed 2026-12-11",
    "pick": "Ben",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "NEW_HOME_INC",
-   "loaded_at": "removed 2026-12-11",
-   "skip_reason": "Duplicate of NEW HOME INC LLC (same HubSpot company); Ryan: \"A: Remove Fish Hawk\""
+   "skip_reason": "Duplicate of NEW HOME INC LLC (same HubSpot company); Ryan: \"A: Remove Fish Hawk\"",
+   "id": "NEW_HOME_INC"
   },
   {
    "at": "2026-12-07T20:54:26.816Z",
@@ -429,21 +429,21 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "SHAIL CONSTRUCTION",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "SHAIL_CONSTRUCTION",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "SHAIL_CONSTRUCTION"
   },
   {
    "at": "2026-12-11T17:08:52.537Z",
    "builder": "SKYLINE HOME BUILDERS",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Ben",
    "released_at": "2026-12-11T17:08:52.537Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "SKYLINE_HOME_BUILDERS",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "SKYLINE_HOME_BUILDERS"
   },
   {
    "at": "2026-12-07T20:54:26.816Z",
@@ -469,11 +469,11 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Scott Lee Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Scott_Lee_Homes",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Scott_Lee_Homes"
   },
   {
    "at": "2026-12-07T20:54:26.816Z",
@@ -489,11 +489,11 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Speight Built",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Speight_Built",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Speight_Built"
   },
   {
    "at": "2026-12-07T20:54:26.816Z",
@@ -527,11 +527,11 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Tiara Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-11T18:30:00Z",
    "pick": "Mike",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "Tiara_Homes",
-   "loaded_at": "2026-12-11T18:30:00Z"
+   "id": "Tiara_Homes"
   },
   {
    "at": "2026-12-03T18:30:00Z",
