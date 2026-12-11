@@ -64,3 +64,4 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id
 2026-12-10T22:12:48Z,B63311cd3,Impression Homes (Charlotte NC),intent,,,404745642,"create_company: Ben's Rough builder; the 3 Impression records are TX/FL (verdict different); live duplicate search done (none in NC); Ryan yes Phase 1 2026-12-10",create_company,
 2026-12-10T22:13:12Z,B48c49282,JR Homes of North Carolina,verified,62356597011,,404745642,"read back: owner Ben, Homebuilder, NC, AO key",create_company,
 2026-12-10T22:13:12Z,B63311cd3,Impression Homes (Charlotte NC),verified,62356610688,,404745642,"read back: owner Ben, Homebuilder, NC, AO key",create_company,
+2026-12-11T18:33:08Z,B0b3c97e4,Sangster Investments,owner_set,39089855536,,404745642,"owner blank -> Ben Conte on Ryan's yes (""I will make Ben the HubSpot Owner - can you do that for me?""); read back 2026-12-11: Ben Conte",owner_change,
