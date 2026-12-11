@@ -78,7 +78,7 @@ def decide(event, env, g):
                 bad = bad + ["an update other than a company owner"]
             if bad or ("create" not in blob and not owner_only) or (types - allowed - {"create", "createoperation", "create_objects"}):
                 return True, (f"Blocked by the team's guardrails ({system}): {spec.get('rule', '')} "
-                              f"Only creating company and contact records is allowed (found: {bad or sorted(types - allowed) or 'no create'}). "
+                              f"Only creating company, contact and lead records is allowed (found: {bad or sorted(types - allowed) or 'no create'}). "
                               f"Tool: {name}. Put any other change on Ron's list.")
         elif tool and tool == spec.get("tool"):
             pass
@@ -188,6 +188,8 @@ def test():
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "contacts", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "deals", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"createRequest": {"objects": [{"objectType": "deals", "properties": {"dealname": "X"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "LEAD", "properties": {"hs_lead_name": "X"}, "associations": [{"targetObjectId": 5, "targetObjectType": "CONTACT"}]}]}}),   # Ryan, 2026-12-11: lead creates
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "LEAD", "objectId": 5, "properties": {"hs_lead_name": "Y"}}]}}),   # a lead is created, never updated
         ("Bash", unatt, False),
     ]
     fails = []
