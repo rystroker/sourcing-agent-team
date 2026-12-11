@@ -62,47 +62,5 @@
   "calls-new": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hs_call_title, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id FROM CALL WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','61846616928','20360293642','62356610688','62356597011','20360324871','62247088476','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','31952098156','62247277493','39089855536','62247134311','62247136864','25182864790','62139887013','61859839855') AND hs_timestamp >= '2026-12-07' ORDER BY hs_timestamp DESC LIMIT 1000",
   "meetings-new": "SELECT hs_object_id, hs_timestamp, hs_meeting_title, hubspot_owner_id, hs_meeting_outcome, COMPANY.hs_object_id FROM MEETING WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','61846616928','20360293642','62356610688','62356597011','20360324871','62247088476','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','31952098156','62247277493','39089855536','62247134311','62247136864','25182864790','62139887013','61859839855') AND hs_timestamp >= '2026-12-07' ORDER BY hs_timestamp DESC LIMIT 1000"
  },
- "previous_history": "runs/2026-12-10/builder-history.csv",
- "pulled": [
-  "America Intownhomes",
-  "Ascot Homes",
-  "BUILD RALEIGH, LLC",
-  "Baker Residential",
-  "Ben Stout Construction",
-  "Caruso Homes",
-  "City Choice Homes",
-  "Concept 8 Llc",
-  "DESIGNER CONSTRUCTION",
-  "DURHAM BUILDING CO LLC",
-  "Hopper Communities",
-  "Impression Homes",
-  "JR Homes",
-  "Kinger Homes",
-  "Level Up Contracting",
-  "Massengill Design-Build",
-  "NEW HOME INC LLC",
-  "Newmark Homes",
-  "Niblock Homes",
-  "Northway Homes",
-  "PRECISION CUSTOM HOMES & RENOVATIONS",
-  "Partners in Building",
-  "PresPro Homes & Neighborhoods",
-  "RiverWILD",
-  "Riverway Homes",
-  "SSC",
-  "Sangster Investments",
-  "South Creek Construction",
-  "Stoneworks",
-  "TL Hardin Group",
-  "TRIPLE A HOMES INC",
-  "TruForge Homes",
-  "WEAVER HOMES"
- ],
- "read": [
-  "emails-new",
-  "calls-new",
-  "meetings-new"
- ],
- "not_read": [],
- "new_rows": 23
+ "previous_history": "runs/2026-12-10/builder-history.csv"
 }

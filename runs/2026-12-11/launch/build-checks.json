@@ -38,6 +38,7 @@
   "scoreboard": [],
   "touches": [],
   "triage": [],
-  "web": []
+  "web": [],
+  "web_hold": []
  }
 }

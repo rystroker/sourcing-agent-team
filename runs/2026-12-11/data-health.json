@@ -1,13 +1,13 @@
 {
  "date": "2026-12-11",
- "built_at": "2026-12-11T16:24:41Z",
+ "built_at": "2026-12-11T17:05:09Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
   "hubspot": {
-   "status": "ok",
+   "status": "warn",
    "at": "2026-12-11T10:45:22Z",
-   "headline": "Fresh",
+   "headline": "Oldest pull 6 hours ago (Allocation and Call Sheets)",
    "detail": [
     "Allocation and Call Sheets: pulled 5:45 AM ET",
     "Scoreboard: pulled 6:05 AM ET",
@@ -27,7 +27,7 @@
     "allocation"
    ],
    "affects_text": "Call Sheets, Scoreboard, contacts on Allocation",
-   "fix": ""
+   "fix": "Re-run today's HubSpot refresh. If a pull fails, nothing publishes."
   },
   "sheet": {
    "status": "ok",
@@ -154,7 +154,7 @@
   {
    "date": "2026-12-11",
    "status": {
-    "hubspot": "ok",
+    "hubspot": "warn",
     "sheet": "ok",
     "filings": "ok",
     "elementix": "warn"
