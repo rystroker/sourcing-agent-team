@@ -2,9 +2,9 @@
 
 Sources: the Dec 10 "Systems Outreach Alignment" transcript, open items, the 10:15 sheet.
 
-## Who creates the Lead (Ryan, Dec 11)
+## When the Lead is created (Ryan, Dec 11)
 
-**The sales manager creates the Lead** when he assigns a qualified project to a rep (in the app, written through Ryan's access; owner = rep). Creating the Lead does not start the emails; **the rep starts the sequence.**
+**The Lead is created when a project is sent to the Allocation Pool** (the sales manager's approval; written through Ryan's access; owner blank). When Ryan assigns it to a rep, the owner is set. Creating the Lead sends nothing: **the rep starts the sequence.**
 
 ## Today, 10:15–10:55
 
@@ -13,7 +13,7 @@ Sources: the Dec 10 "Systems Outreach Alignment" transcript, open items, the 10:
 | [ ] | Accept the 10:15 invite | Ron |
 | [ ] | Lead edit access for Ryan's user (**blocks everything**) | Ron |
 | [ ] | Decide: Lead name (pick: Builder – Project (County ST)) | Ryan + Ron |
-| [ ] | Confirm: Ryan creates the Lead at assignment (owner = rep); the rep starts the sequence | Ryan + Ron |
+| [ ] | Confirm: the Lead is created when sent to the Allocation Pool (owner blank); owner = rep at assignment; the rep starts the sequence | Ryan + Ron |
 | [ ] | Decide: sequence ends with no reply → Lead Disqualified, "no response" | Ryan + Ron |
 | [ ] | 2-email sequence, builder name in Email 2 ("I'll give it my best") | Ron |
 | [ ] | One test lead end to end | Ryan + Ron |
@@ -22,7 +22,7 @@ Sources: the Dec 10 "Systems Outreach Alignment" transcript, open items, the 10:
 
 | ✓ | Item | When |
 |---|---|---|
-| [ ] | Owner optional on create, companies and contacts (urgent) | this week |
+| [ ] | Owner optional on create: companies, contacts and Leads (urgent; Pool Leads have no owner yet) | this week |
 | [ ] | 14 Lead properties (`lead-fields-for-ron.csv`) | this week |
 | [ ] | Our disqualification reasons, required | this week |
 | [ ] | Inbound calls: does Granola or the phone system log them? (Ron raised it; 0 logged in 30 days) | this week |
@@ -43,7 +43,7 @@ Sources: the Dec 10 "Systems Outreach Alignment" transcript, open items, the 10:
 | ✓ | Item | When |
 |---|---|---|
 | [ ] | Rule change: ground rule 2, guardrails, tool guard (Lead create) | on Ryan's yes |
-| [ ] | Ryan's "assign" in the app creates the Lead: one per project, duplicate check, logged and read back | after Ron's access |
+| [ ] | Sending a project to the Allocation Pool creates the Lead: one per project, duplicate check, logged and read back; assignment sets the owner | after Ron's access |
 | [ ] | Show "sequence day N" on the call sheet | after the sequence runs |
 | [ ] | One funnel for Projects & land and the lead tabs (Architecture thread) | planned with Ryan |
 
