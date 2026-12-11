@@ -138,6 +138,15 @@ def build(date):
         print("NOT PULLED: " + ", ".join(miss) + " (nothing written)")
         return 1
     recs = {}
+    # Lead thread, 2026-12-11: results saved before the query read company state would write the lookup with no state
+    # and undo the state rule (Impression Homes back to Texas). A result whose query asks for state but where no record
+    # carries one is an old copy: nothing is written.
+    for n, q in pl["queries"].items():
+        if "state" in q.split("FROM")[0]:
+            _rs = [json.loads(l).get("properties", {}) for l in open(os.path.join(d, n + ".jsonl"), encoding="utf-8") if l.strip()]
+            if len(_rs) > 5 and not any("state" in r for r in _rs):
+                print(f"STALE: {n} has no company state on any record (an old copy; re-pull) (nothing written)")
+                return 1
     for n in pl["queries"]:
         rs = [json.loads(l).get("properties", {}) for l in open(os.path.join(d, n + ".jsonl"), encoding="utf-8") if l.strip()]
         if len(rs) >= P.MAX_ROWS:
