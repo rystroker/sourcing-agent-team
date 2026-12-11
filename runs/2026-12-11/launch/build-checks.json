@@ -25,6 +25,7 @@
   "meter": [],
   "not_theirs": [],
   "note": [],
+  "one_row": [],
   "pool_hubspot": [
    "LEMA Properties is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
    "LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",

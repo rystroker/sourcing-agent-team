@@ -37,6 +37,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Decisions register: valid, and its view is generated | pass | 0 |
 | Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
 | Web presence: nobody held without a complete lookup | pass | 0 |
+| Pool: one row per builder (registry id) | pass | 0 |
 
 ## Priority dates: every Priority project dated
 

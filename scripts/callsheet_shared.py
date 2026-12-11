@@ -199,12 +199,14 @@ if(a&&today(a.t))return {cls:"ok",text:(a.kind==="call"?"Called":"Emailed")+" to
 if(pend(r))return {cls:"wait",text:"Marked called · not in HubSpot yet"};
 if(a)return {cls:daysAgo(a.t)>3?"old":"",text:"Last attempt: "+a.kind+" "+dshort(a.t)};
 return {cls:"none",text:r.hsid?"No attempt logged":"Not in HubSpot yet"}}
-const sig=()=>ORDER.map(k=>S.reps[k].cards.map(r=>{const a=att(r);return a?a.t+a.kind+((LIVE[r.hsid]||{}).life||""):"-"}).concat((S.reps[k].mine||[]).map(m=>{const a=att({snap:m.snap,hsid:m.company_id});return a?a.t:"-"})).join(",")).join("|");
+const sig=()=>(typeof EFF==="object"&&EFF?JSON.stringify(EFF).length:0)+"|"+ORDER.map(k=>S.reps[k].cards.map(r=>{const a=att(r);return a?a.t+a.kind+((LIVE[r.hsid]||{}).life||""):"-"}).concat((S.reps[k].mine||[]).map(m=>{const a=att({snap:m.snap,hsid:m.company_id});return a?a.t:"-"})).join(",")).join("|");
 function fresh(){const el=document.getElementById("fresh"),rf=document.getElementById("rf");
 const hm=x=>new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 /* Ryan, 2026-12-11: the status line becomes the "HubSpot Refresh" button; the time moves into its tooltip */
 rf.title=live.state==="live"?"HubSpot checked "+hm(live.at)+" (calls, emails, stage); full update every hour at :17":live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+(live.msg?" · "+live.msg:"");
-el.textContent=RFMSG}
+/* Ryan, 2026-12-11 (noon call): "show last-refreshed time under the HubSpot refresh button"; amber after an hour */
+const old_=live.state==="live"&&Date.now()-live.at>36e5;el.classList.toggle("old",!!old_);
+el.textContent=RFMSG||(live.state==="live"?"HubSpot checked "+hm(live.at):live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label)}
 function bar(){document.getElementById("sw").innerHTML=ORDER.map(k=>`<button class="swb" data-k="${e(k)}" aria-pressed="${k===rep}">${e(S.reps[k].first)}<span>${S.reps[k].cards.filter(c=>!c.my).length}</span></button>`).join("");
 const R=S.reps[rep];document.getElementById("who").textContent="Call Sheets";
 const v=document.getElementById("viewing"),other=!!(viewer&&viewer!==rep);v.hidden=!other;v.textContent=other?"You are viewing "+R.first+"'s list, not yours.":"";fresh()}
@@ -235,14 +237,32 @@ properties:["name","hs_last_logged_call_date","hs_last_logged_outgoing_email_dat
 chatInsights:{userIntent:"Show the latest logged call and outgoing email date for the companies on a call sheet",satisfaction:"NEUTRAL"}};
 live={state:"loading",at:0,msg:""};fresh();
 mcpNS.watchTool("HubSpot","search_crm_objects",input,onLive,{refetchInterval:120000});
+watchEfforts();
 })();
+/* Ryan, 2026-12-11 (noon call: "Sangster and Level Up stayed in prospects despite Ben's calls"; "a trigger so HubSpot
+   refresh re-runs all project checks"): the page reads the prospect's EFFORTS live, with the same rule as the morning
+   build (facts.efforts: a connected or verified call, an inbound call or email, a meeting), for the last 14 days. A card
+   with a live effort moves to My Engaged Builders at once, marked "confirms at the next update". */
+var EFF={},effAt=0;   /* var: read by sig() before this line runs */
+const EFFQ=(()=>{const since=new Date(Date.now()-14*864e5).toISOString().slice(0,10),hb="COMPANY.company_sub_type = 'Homebuilder'",grp=" GROUP BY COMPANY.hs_object_id";
+return [["call","SELECT COMPANY.hs_object_id, MAX(hs_timestamp) FROM CALL WHERE hs_call_disposition = 'f240bbac-87c9-4f6e-bf70-924b57d47db7' AND hs_timestamp >= '"+since+"' AND "+hb+grp],
+["verified","SELECT COMPANY.hs_object_id, MAX(hs_timestamp) FROM CALL WHERE hs_call_disposition = '734d1a5e-3aee-47cf-97fc-d5abbaafb056' AND hs_timestamp >= '"+since+"' AND "+hb+grp],
+["inbound","SELECT COMPANY.hs_object_id, MAX(hs_timestamp) FROM CALL WHERE hs_call_direction = 'INBOUND' AND hs_timestamp >= '"+since+"' AND "+hb+grp],
+["email","SELECT COMPANY.hs_object_id, MAX(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND hs_timestamp >= '"+since+"' AND "+hb+grp],
+["meeting","SELECT COMPANY.hs_object_id, MAX(hs_timestamp) FROM MEETING_EVENT WHERE hs_timestamp >= '"+since+"' AND "+hb+grp]]})();
+function effRows(p){const t=p&&p.results&&p.results[0]&&p.results[0].content?String(p.results[0].content):typeof p==="string"?p:"";
+const i=t.indexOf("Dataset TSV:");if(i<0)return [];const L=t.slice(i+12).trim().split("\n");const hd=(L.shift()||"").split("\t");
+const ci=hd.findIndex(h=>/\[hs_object_id\]/.test(h)),ti=hd.findIndex(h=>/hs_timestamp/.test(h));if(ci<0||ti<0)return [];
+const out=[];for(const l of L){if(!l.trim())break;const c=l.split("\t");if(c.length>Math.max(ci,ti))out.push([String(c[ci]).trim(),Date.parse(c[ti])||0])}return out}
+function watchEfforts(){if(!mcpNS)return;EFFQ.forEach(([kind,sql])=>mcpNS.watchTool("HubSpot","query_crm_data",{sql,verbosityLevel:"LOW",
+chatInsights:{userIntent:"Show which builders on a call sheet made an effort (reply, connected call, meeting) in the last two weeks",satisfaction:"NEUTRAL"}},
+ev=>{if(ev.type!=="data")return;const before=sig();effRows(ev.result&&ev.result.payload).forEach(([id,t])=>{const x=EFF[id]=EFF[id]||{};x[kind]=t;x.t=Math.max(x.t||0,t)});
+effAt=Date.now();if(sig()!==before)draw()},{refetchInterval:600000}))}
 /* Ryan, 2026-12-11: "give the reps the ability to refresh the HubSpot Integration". A click re-checks the cards now and
    asks for a full HubSpot refresh (db hubspot_refresh), which the hourly Publisher runs at :17 (all pulls or none). */
 document.getElementById("rf").onclick=async()=>{const say=t=>{RFMSG=t;fresh();clearTimeout(RFT);RFT=setTimeout(()=>{RFMSG="";fresh()},8000)};
-if(mcpNS){live.state==="live"||(live={state:"loading",at:0,msg:""});mcpNS.invalidate("HubSpot","search_crm_objects").catch(()=>{})}
-let queued=false;try{const c=window.claude,db=c&&c.use?await c.use("db"):null;if(db){const at=new Date().toISOString();
-await db.collection("hubspot_refresh").doc("req-"+at.replace(/[^0-9TZ]/g,"")).set({at,by:viewer||"",status:"requested"});queued=true}}catch(_){}
-say(queued?"Refreshing now; full HubSpot update at :17 past the hour":"Refreshing this page; the full update runs every hour at :17")};
+if(mcpNS){live.state==="live"||(live={state:"loading",at:0,msg:""});mcpNS.invalidate("HubSpot","search_crm_objects").catch(()=>{});mcpNS.invalidate("HubSpot","query_crm_data").catch(()=>{})}
+say(mcpNS?"Re-reading HubSpot now: calls, emails, meetings, stage. Cards move as soon as it answers.":"HubSpot is not available in this view")};
 // open on the viewer's own list when the viewer is one of the reps
 (async()=>{let u=null;try{u=await(window.claude&&window.claude.use?window.claude.use("user"):null)}catch(_){}
 if(!u)return;let nm="";try{nm=String((await u.me()).name||"").toLowerCase()}catch(_){}
@@ -256,7 +276,11 @@ const ENG=new Set(["salesqualifiedlead","opportunity","customer"]);
 const grp=r=>(r.loop||{}).group||"later";
 /* Ryan, 2026-12-09: "Engaged should only be when the prospect has made an effort, a voicemail does not count": HubSpot's
    stage counts only with an effort on record (r.effort: an inbound email or call, a connected call or a meeting). */
-const engagedNow=r=>ENG.has((LIVE[r.hsid]||{}).life||"")&&!!r.effort;
+/* noon call, Dec 11 (systems engineer: one function, the build's rule): a card is engaged when the build saw an effort
+   (r.lock, or HubSpot Engaged with r.effort), when HubSpot shows an effort now (EFF, read live), or when the rep logged a
+   Connected or Callback call in the app. Live and app moves are provisional until the next update confirms them. */
+const effortLive=r=>!!(r&&r.hsid&&typeof EFF!=="undefined"&&EFF[r.hsid]&&EFF[r.hsid].t);
+const engagedNow=r=>(ENG.has((LIVE[r.hsid]||{}).life||"")&&!!r.effort)||effortLive(r);
 function nextTxt(r){const L=r.loop||{};if(engagedNow(r))return {cls:"",t:"Engaged in HubSpot · moves to My Engaged Builders tomorrow"};
 /* Ryan, 2026-12-06 ("switch the status column too"): lateness is live: business days only, 12-hour buffer (Kit.bizLate) */
 const lv=L.arm==="loop"&&L.touches>0?Kit.bizLate(L.next_due):0;
@@ -269,16 +293,19 @@ return {cls:"",t:L.next_label?`${L.next_label} · due ${sd(L.next_due)}`:""}}
 function list(){if(!ECKSEL[rep]){const i0=D.findIndex(needsCheck);if(i0>=0)cur=i0;ECKSEL[rep]=1}const head=`<div class="cs-head"><span>#</span><span>Builder</span><span class="r">Lots</span><span class="c">Stage</span><span class="c">Mo.</span><span>Status</span><span>Last action</span></div>`,headR=head.replace('class="cs-head"','class="cs-head cs-r"').replace("<span>Status</span><span>Last action</span>","<span>Loop</span>");
 const QN={now:"Action now",next:"Coming up"};const Q=r=>grp(r)==="later"?"next":"now";
 const row=(r,i)=>{const L=r.loop||{};const lv=!r.my&&L.arm==="loop"&&L.touches>0?Kit.bizLate(L.next_due):0;
-const due=(r.my||needsCheck(r))?(needsCheck(r)?"Answer":((r.myp||{}).stage||"Engaged")):!needsCheck(r)&&!engagedNow(r)&&L.arm==="loop"&&!(L.touches>0)?"not started":needsCheck(r)?"engaged · answer":r.lock?"engaged · done":engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
-return `<button class="cs-row${r.my||needsCheck(r)?"":" cs-r"}${needsCheck(r)?" needck":""}${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span>${Kit.stageBar(r.stage_rank,r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span><span class="mo">${r.months==null?"—":e(r.months)}</span>${r.my||needsCheck(r)?`<span class="due${lv>0?" late":""}">${e(due)}</span>`:""}${r.my||needsCheck(r)?lastAct(r):loopDots(r)}</button>`};
-const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my&&!needsCheck(r)),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my||needsCheck(r));let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${headR}`;
+const due=leavingCard(r)?"not interested":(!r.my&&engagedCard(r)&&!needsCheck(r))?"answered":(r.my||needsCheck(r))?(needsCheck(r)?(provisional(r)?"Answer · confirms next update":"Answer"):((r.myp||{}).stage||"Engaged")):!needsCheck(r)&&!engagedNow(r)&&L.arm==="loop"&&!(L.touches>0)?"not started":needsCheck(r)?"engaged · answer":r.lock?"engaged · done":engagedNow(r)?"engaged":lv>0?`${lv}d late`:L.group==="notstarted"&&!L.touches?"not started":L.next_due?(L.group==="today"?"today":sd(L.next_due)):"—";
+const engRow=r.my||engagedCard(r);
+return `<button class="cs-row${engRow?"":" cs-r"}${engagedCard(r)?" needck":""}${!r.my&&(isDone(r)||engagedNow(r))?" done":""}" data-i="${i}" aria-current="${i===cur}" title="${e(r.builder)} · ${e(r.project)}"><span class="n">${i+1}</span><b>${e(r.builder)}</b><span class="lt">${e(r.lots)}</span><span>${Kit.stageBar(r.stage_rank,r.stage_name||String(r.stage_short||"").split(" · ")[0])}</span><span class="mo">${r.months==null?"—":e(r.months)}</span>${engRow||leavingCard(r)?`<span class="due${lv>0?" late":""}">${e(due)}</span>`:""}${engRow?lastAct(r):loopDots(r)}</button>`};
+const R=D.map((r,i)=>[r,i]).filter(([r])=>!r.my&&!engagedCard(r)&&!leavingCard(r)),M=D.map((r,i)=>[r,i]).filter(([r])=>r.my||engagedCard(r)),LV=D.map((r,i)=>[r,i]).filter(([r])=>leavingCard(r));let g="",h=`<section class="cs-card" aria-label="The Rough"><div class="cs-sub"><em class="np">New Prospects</em>The Rough <span>${R.length}</span></div>${headR}`;
 R.sort((a,b)=>(Q(a[0])==="now"?0:1)-(Q(b[0])==="now"?0:1));R.forEach(([r,i])=>{const G=Q(r);if(G!==g){g=G;h+=`<div class="grp-h ${G}" id="g-${G}">${QN[G]} <span>(${R.filter(([x])=>Q(x)===G).length})</span></div>`}h+=row(r,i)});
-if(!R.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
+if(LV.length)h+=`<div class="grp-h next">Leaving at the next update <span>(${LV.length})</span></div>`+LV.map(([r,i])=>row(r,i)).join("");
+if(!R.length&&!LV.length)h+=`<p class="cs-none">No builders in this Rough today.</p>`;h+=`</section>`;
 const mp=S.reps[rep].mine_pulled;h+=`<section class="cs-card" aria-label="My Engaged Builders"><div class="cs-sub">My Engaged Builders <span>${M.length}</span><small>engaged builders with a live project</small></div>`+(M.length?head+(()=>{/* Ryan, 2026-12-08: "group the builders in My Engaged Builders that have a deal, together, at the bottom" */
 /* Ryan, 2026-12-08: "any builders that need to have those questions verified get moved to My Engaged Builders, at the very
    top - and each row should have a light yellow highlight" */
-const hasDeal=r=>!!(r.myp||{}).deal,Q0=M.filter(([r])=>needsCheck(r)),M2=M.filter(([r])=>!needsCheck(r)),A=M2.filter(([r])=>!hasDeal(r)),B=M2.filter(([r])=>hasDeal(r));
-return (Q0.length?`<div class="grp-h now">Answer to unlock a slot <span>(${Q0.length})</span></div>`+Q0.map(([r,i])=>row(r,i)).join(""):"")+((B.length||Q0.length)&&A.length?`<div class="grp-h now">No deal yet <span>(${A.length})</span></div>`:"")+A.map(([r,i])=>row(r,i)).join("")+(B.length?`<div class="grp-h next">With a deal <span>(${B.length})</span></div>`+B.map(([r,i])=>row(r,i)).join(""):"")})():`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
+const hasDeal=r=>!!(r.myp||{}).deal,Q0=M.filter(([r])=>needsCheck(r)),QA=M.filter(([r])=>!r.my&&engagedCard(r)&&!needsCheck(r)),M2=M.filter(([r])=>r.my&&!needsCheck(r)),A=M2.filter(([r])=>!hasDeal(r)),B=M2.filter(([r])=>hasDeal(r));
+return (Q0.length?`<div class="grp-h now">Answer to unlock a slot <span>(${Q0.length})</span></div>`+Q0.map(([r,i])=>row(r,i)).join(""):"")
++(QA.length?`<div class="grp-h now">Answered · the slot opens at the next update <span>(${QA.length})</span></div>`+QA.map(([r,i])=>row(r,i)).join(""):"")+((B.length||Q0.length)&&A.length?`<div class="grp-h now">No deal yet <span>(${A.length})</span></div>`:"")+A.map(([r,i])=>row(r,i)).join("")+(B.length?`<div class="grp-h next">With a deal <span>(${B.length})</span></div>`+B.map(([r,i])=>row(r,i)).join(""):"")})():`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
 document.getElementById("list").innerHTML=h}
 
 /* Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement ... the rep can validate
@@ -302,8 +329,11 @@ const edKeep=()=>{try{localStorage.setItem(EDKEY,JSON.stringify(EDR))}catch(_){}
 edLoad();
 const eckey=r=>String(r.hsid||r.company_id||r.builder||"");
 let CALLS={},CTAP={},CPEND={};
-const connectedHere=r=>(CALLS[eckey(r)]||[]).some(c=>c.outcome==="Connected");
-const needsCheck=r=>!!r&&!ECK[eckey(r)]&&(r.lock||(!r.my&&(engagedNow(r)||connectedHere(r))));
+const connectedHere=r=>(CALLS[eckey(r)]||[]).some(c=>(c.outcome==="Connected"||c.outcome==="Callback")&&!c.undone);
+const engagedCard=r=>!!r&&(!!r.lock||(!r.my&&(engagedNow(r)||connectedHere(r))));
+const provisional=r=>engagedCard(r)&&!r.lock&&!(ENG.has((LIVE[r.hsid]||{}).life||"")&&!!r.effort);
+const leavingCard=r=>{const c=(CALLS[eckey(r)]||[])[0];return !!(r&&!r.my&&!engagedCard(r)&&c&&c.outcome==="Not interested"&&!c.undone)};
+const needsCheck=r=>!!r&&!ECK[eckey(r)]&&engagedCard(r);
 const ourLoan=r=>{const v=String(r.loan_check||(r.noLoan?"CLEAR":"not screened"));return /not screened/i.test(v)?"not screened":v.toUpperCase().replace("LOAN UNCLEAR","UNCLEAR")};
 function loanResult(r,f){const o=ourLoan(r);if(!f||f==="Not asked")return "";
 if(/IN PLACE/.test(o))return f==="Yes, lined up"?"matches":"loan may not be in place";
@@ -318,7 +348,14 @@ const chips=(k,q,opts,v)=>opts.map(o=>`<button type="button" class="eckb" data-k
 /* Ryan, 2026-12-10 (Outreach Alignment, Ben: "I can't answer for projects I haven't discussed"): every row starts on
    "Not asked", so one Save works; the rep changes only what was discussed. */
 function eckDefaults(d){if(!d.project_ok)d.project_ok="Not asked";if(!d.lots_ok)d.lots_ok="Not asked";if(!d.stage_ok)d.stage_ok="Not asked";if(!d.financing)d.financing="Not asked";return d}
-function eckSection(r){if(!needsCheck(r))return "";const k=eckey(r),d=EDR[k]=eckDefaults(EDR[k]||{});
+/* Ryan, 2026-12-11 (noon call, Ben: "I can't find or revisit what I entered"): after Save, the answers stay on the card,
+   read-only, with Edit (which reopens the Quick check prefilled; a new Save replaces the answer). */
+function eckSaved(r){const k=eckey(r),x=ECK[k];if(!x||!engagedCard(r))return "";
+const f=(ok,fix,ours)=>ok==="Fix"?"fixed to "+(fix||"?"):ok==="Right"?(ours?ours+" is right":"right"):ok||"not asked";
+const when=x.at?new Date(x.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+return `<section class="eckbox eck-saved" aria-label="Your Quick check"><div class="eck-hd"><b>Your Quick check</b><small>saved ${e(when)}${r.lock||engagedCard(r)?" · the slot opens at the next update":""}</small> <button type="button" class="callb" id="eckedit" data-k="${e(k)}">Edit</button></div>`
++`<div class="eck-line"><span>Project: <b>${e(x.project_ok==="Right"?"theirs, right":x.project_ok||"not asked")}</b></span><span>Lots: <b>${e(f(x.lots_ok,x.lots_fix,x.lots_ours))}</b></span><span>Stage: <b>${e(f(x.stage_ok,x.stage_fix,x.stage_ours))}</b></span><span>Financing: <b>${e(x.financing||"not asked")}${x.loan_kind?" · "+e(x.loan_kind):""}</b></span></div></section>`}
+function eckSection(r){if(!needsCheck(r))return eckSaved(r);const k=eckey(r),d=EDR[k]=eckDefaults(EDR[k]||{});
 const stage=r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",res=loanResult(r,d.financing),lots=String(r.lots||"");
 const op=(v,t,sel)=>`<option value="${e(v)}"${sel?" selected":""}>${e(t)}</option>`;
 const sel=(f,lab,opts)=>`<label class="eck-s"><span>${e(lab)}</span><select class="eck-in" data-k="${e(k)}" data-f="${f}">${opts}</select></label>`;
@@ -407,11 +444,13 @@ const HSWHY={"not linked":"Not linked to a HubSpot company, so saved here only. 
 "no hubspot":"Saved here only: HubSpot is not available in this view."};
 function cbStatus(r,d){if(!d)return "";const n=nextTxt(r);const nx=n&&n.t?` <span class="nx">· Next: ${e(n.t)}</span>`:"";
 const s=d.hs_status||"";
-if(s==="logged")return `<span class="ok">In HubSpot ✓</span> ${e(d.outcome)}${d.callback?" → "+e(d.callback):""} · ${e(isToday(d.at)?hm(d.at):ago(d.at))}${nx}`;
+if(s==="logged")return `<span class="ok">In HubSpot ✓</span> ${e(d.outcome)}${d.undone?" (undone)":""}${d.callback?" → "+e(d.callback):""} · ${e(isToday(d.at)?hm(d.at):ago(d.at))}${nx}`+(typeof undoBtn==="function"?undoBtn(d):"");
 if(s==="sending"||s==="sent")return `<span class="wait">Sending to HubSpot…</span> ${e(d.outcome)} · ${e(hm(d.at))}`;
 if(HSWHY[s])return `<span class="wait">${e(d.outcome)} · ${e(ago(d.at))}</span> ${e(HSWHY[s])}`;
 if(s.startsWith("failed"))return `<span class="eck-err" role="alert">${e(d.outcome)} saved here, not in HubSpot (${e(s.slice(7)||"error")}). </span> <button type="button" class="callb" id="cbretry">Retry HubSpot</button>`;
 return `Last: ${e(d.outcome)}${d.callback?" → "+e(d.callback):""} · ${e(ago(d.at))}${nx}`}
+/* Ben, noon call panel: a mistaken "Not interested" can be undone the same day (the HubSpot call stays as a record) */
+const undoBtn=d=>d&&d.outcome==="Not interested"&&!d.undone&&isToday(d.at)?` <button type="button" class="callb" id="cbundo">Undo "Not interested"</button>`:"";
 /* v3, Ryan 2026-12-11: "Allow the rep to first choose the type of call result, and add notes at the same time, then
    'PUSH Call Log' to HubSpot". Pick a result (it only selects), type or dictate notes, then one PUSH sends both in a
    single HubSpot call; the form clears for the next call. A failed push keeps the receipt and offers Retry (same call
@@ -490,6 +529,8 @@ try{if(!EDB)throw{code:"no shared store in this view"};const ref=callRef(k,tap);
 const x0=await ref.get(),x=x0&&x0.exists?x0.data():null;if(!x||(x0.metadata&&x0.metadata.fromCache)||x.tap!==tap||x.outcome!==o)throw{code:"not confirmed"}}
 catch(err){CPEND[k]={err:String((err&&err.code)||"unavailable")};draw();return}
 CALLS[k]=[doc].concat((CALLS[k]||[]).filter(x=>x.tap!==tap));delete CPEND[k];delete CSEL[k];CNOTE[k]="";draw();
+if(!r.my&&(o==="Connected"||o==="Callback"))toast("Moved to My Engaged Builders · answer the Quick check · confirms at the next update");
+else if(!r.my&&o==="Not interested")toast("Leaving the Rough at the next update · Undo on the card if that was a mistake");
 await hsLog(r,doc)}
 document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .callb");if(!b||b.disabled)return;ev.stopPropagation();const k=b.dataset.k,o=b.dataset.o,s=CSEL[k]||{};
 CSEL[k]={o,cb:o==="Callback"?s.cb||"":"",who:s.who};delete CPEND[k];draw()},true);
@@ -497,6 +538,12 @@ document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .cbw"
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#cbpush");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;
 b.disabled=true;if(DICT&&DICTK){try{await DICT.stop()}catch(_){}}callSave(r)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;COPEN[k]=!COPEN[k];draw()},true);
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#eckedit");if(!b)return;ev.stopPropagation();const k=b.dataset.k,x=ECK[k];if(!x)return;
+EDR[k]={project_ok:x.project_ok,lots_ok:x.lots_ok,lots_fix:x.lots_fix,stage_ok:x.stage_ok,stage_fix:x.stage_fix,financing:x.financing,loan_kind:x.loan_kind};delete ECK[k];draw()},true);
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbundo");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r)return;const d=(CALLS[eckey(r)]||[])[0];if(!d)return;
+cbMark(r,d,{undone:true});toast("Undone: "+r.builder+" stays in the Rough")},true);
+function toast(t){try{let x=document.getElementById("cs-toast");if(!x){x=document.createElement("div");x.id="cs-toast";x.setAttribute("role","status");x.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#101828;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px var(--k-f-body);z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)";document.body.appendChild(x)}
+x.textContent=t;x.hidden=false;clearTimeout(x._t);x._t=setTimeout(()=>{x.hidden=true},4000)}catch(_){}}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbretry");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r)return;const d=(CALLS[eckey(r)]||[])[0];if(d)hsLog(r,d)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbmic");if(!b||!DICT)return;ev.stopPropagation();const k=b.dataset.k;
 if(DICTK===k){DICT.stop().catch(()=>{});return}DICTK=k;draw();DICT.start().catch(()=>{DICTK="";draw()})},true);

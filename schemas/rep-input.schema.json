@@ -31,6 +31,7 @@
   "contact": {"type": "string"},
   "contact_id": {"type": "string", "pattern": "^(\\d*|admin)$"},
   "note": {"type": "string"},
+  "undone": {"type": "boolean"},
   "q1": {}, "q2": {}
  },
  "additionalProperties": false

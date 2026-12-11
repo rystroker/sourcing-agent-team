@@ -715,8 +715,8 @@ def run(a):
     for c in RI.by_kind(a.checks or os.path.join(run_dir, "launch", "engage-checks.json"), "call"):
         t_, d = c.get("rep"), parse_day(c.get("at"))
         cid = str(c.get("company_id") or "")
-        if t_ not in REPS or not d or d > today or not cid:
-            continue
+        if t_ not in REPS or not d or d > today or not cid or c.get("undone"):
+            continue   # an app call the rep undid the same day (Dec 11, noon call panel) never counts
         if any(e["kind"] == "call" and e["date"] == d for e in by_co.get((t_, cid), [])):
             continue
         # v2 (Ryan, 2026-12-11): a call the app logged in HubSpot is that HubSpot call; never count it twice, any day

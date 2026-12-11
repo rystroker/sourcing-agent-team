@@ -933,6 +933,28 @@ def check_web_presence_hold(run, root):
     return bad
 
 
+def check_one_row_per_builder(run, root):
+    """Ryan, 2026-12-11 (noon call: New Home Inc in the Pool while on Ben's call sheet; systems engineer): one builder
+    (registry id, facts.bkey) is one row on the Pool board, whatever name a tab gives it."""
+    bp = os.path.join(run, "launch", "allocation.html")
+    if not os.path.exists(bp):
+        return []
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F
+    vals = _page_data(open(bp, encoding="utf-8").read())
+    D = next((v for v in vals if isinstance(v, list) and v and isinstance(v[0], dict) and "sheet_builder" in v[0]), [])
+    seen, bad = {}, []
+    for c in D:
+        if not (isinstance(c.get("band"), (int, float)) and c["band"] < 3) and not c.get("kept"):
+            continue
+        k = _F.bkey(c.get("sheet_builder") or "", str(c.get("hubspot_company_id") or "").strip() or None)
+        if k in seen:
+            bad.append(f"{c.get('sheet_builder')} and {seen[k]} are one builder ({k}) but two rows on the Pool")
+        else:
+            seen[k] = c.get("sheet_builder")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -965,7 +987,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("lead_door", "Leads: the Signal Radar is the only door to the Call List", check_lead_door),
           ("decisions", "Decisions register: valid, and its view is generated", check_decisions),
           ("meter", "Rough meters: the Pool board holds exactly each rep's Rough", check_meter_parity),
-          ("web_hold", "Web presence: nobody held without a complete lookup", check_web_presence_hold)]
+          ("web_hold", "Web presence: nobody held without a complete lookup", check_web_presence_hold),
+          ("one_row", "Pool: one row per builder (registry id)", check_one_row_per_builder)]
 
 
 def run_checks(run, root, only=None):
@@ -1185,7 +1208,9 @@ def self_test():
     _i = _txt.find("const D=")
     if _i >= 0:
         _end = _i + 8 + json.JSONDecoder().raw_decode(_txt[_i + 8:])[1]
-        _txt = _txt[:_i] + "const D=" + json.dumps(_D0 + [{"band": 1.7, "sheet_builder": "Planted Web Builder", "key": "X-WEB|Planted Web Builder"}]) + _txt[_end:]
+        _txt = _txt[:_i] + "const D=" + json.dumps(_D0 + [{"band": 1.7, "sheet_builder": "Planted Web Builder", "key": "X-WEB|Planted Web Builder"},
+                                                         {"band": 1, "sheet_builder": "Planted Twin Builder", "key": "X-T1|Planted Twin Builder"},
+                                                         {"band": 1.5, "sheet_builder": "Planted Twin Builder", "key": "X-T2|Planted Twin Builder"}]) + _txt[_end:]
         open(_ap_, "w", encoding="utf-8").write(_txt)
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     tracked = _tr

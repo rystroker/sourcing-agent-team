@@ -1381,6 +1381,35 @@ def main():
                     INROUGH[_sl["builder"]] = {"ben": "Ben", "mike": "Mike"}.get(_rk, _rk.title())
         for c in board:
             c["kept"] = INROUGH.get(c["sheet_builder"], "")
+        # Ryan, 2026-12-11 (noon call: "New Home Inc appeared in the pool despite already sitting on his call sheet";
+        # systems engineer: identity in one place): one builder = one registry id (facts.bkey), whatever name a tab uses.
+        # A builder in a rep's Rough is one row on the board; every other row of that builder folds into it (its project
+        # joins "Their other projects"). With no row in a Rough, duplicate rows in the Pool fold into the best-ranked one.
+        _bk = lambda c: _F.bkey(c.get("sheet_builder") or c.get("builder") or "", str(c.get("hubspot_company_id") or "").strip() or None)
+        _by = {}
+        for c in board:
+            _by.setdefault(_bk(c), []).append(c)
+        _fold = set()
+        for _k, _rows in _by.items():
+            if len(_rows) < 2 or _k in ("", "n:"):
+                continue
+            _prim = next((c for c in _rows if c.get("kept")), None)
+            _pool = [c for c in _rows if isinstance(c.get("band"), (int, float)) and c["band"] < 3]
+            if _prim is None:
+                if len(_pool) < 2:
+                    continue
+                _prim = min(_pool, key=lambda c: (c.get("band", 9), c.get("_sub", 0)))
+                _rows = _pool
+            for c in _rows:
+                if c is _prim:
+                    continue
+                _fold.add(id(c))
+                print("  fold: %s (%s) -> %s" % (c.get("sheet_builder"), c.get("group_label", ""), _prim.get("sheet_builder")))
+                _prim.setdefault("others", []).append({"name": c.get("project", ""), "detail": (c.get("stage_short") or c.get("group_label") or "")
+                                                      + " · same builder listed as " + (c.get("sheet_builder") or "")})
+        if _fold:
+            print("folded %d duplicate board row(s) into their builder (registry id)" % len(_fold))
+            board[:] = [c for c in board if id(c) not in _fold]
         _miss = sorted(set(INROUGH) - {c["sheet_builder"] for c in board})
         if _miss:
             print("IN A ROUGH BUT NOT ON THE BOARD: " + ", ".join(_miss))

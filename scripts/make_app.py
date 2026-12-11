@@ -219,7 +219,7 @@ CS_CSS = """
 #m-call-sheets .swb:focus-visible,#m-call-sheets .mh-r .rfb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #m-call-sheets .mh-r .fresh{margin:0;width:auto;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}   /* Ryan, 2026-12-11: orange "HubSpot Refresh", 20% larger, black text */
 #m-call-sheets .mh-r .rfb{color:#111317;border:1px solid #F79009;background:#F79009;border-radius:var(--k-r-md);min-height:36px;padding:0 12px;font:700 15.6px var(--k-f-body)}#m-call-sheets .mh-r .rfb:hover{background:#DC6803;border-color:#DC6803}
-#m-call-sheets .mh-r .fresh .rf-msg{font-size:12.5px;color:var(--muted)}
+#m-call-sheets .mh-r .fresh{display:flex;flex-direction:column;align-items:flex-start;gap:3px}#m-call-sheets .mh-r .fresh .rf-msg{font-size:12.5px;color:var(--muted);display:block}#m-call-sheets .mh-r .fresh .rf-msg.old{color:#B54708;font-weight:600}
 #m-call-sheets #viewing{order:3}
 #m-call-sheets .mh-subrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}#m-call-sheets .mh-subrow .mh-help{flex:0 1 auto}#m-call-sheets .mh-subrow .mh-help[open]{flex:1 0 100%}
 #m-call-sheets .mhead{align-items:flex-start;padding-top:12px;padding-bottom:12px}#m-call-sheets .swb{background:none;cursor:pointer}#m-call-sheets .sw{display:inline-flex}
