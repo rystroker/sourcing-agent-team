@@ -133,7 +133,7 @@ def main():
     import pulls as P   # same saved results, same pull time (systems plan step 5)
     pj = os.path.join(raw, "pulled.json")
     if _before == _outs():
-        P.keep_stamp(pj, new, "pulled_at")
+        P.keep_stamp(pj, new, "pulled_at", raw_dir=raw)
     json.dump(new, open(pj, "w"))
     print(f"My Projects pull: {len(cs)} companies, {len(deals)} deal links; runs/{a.date}/raw/my-projects/")
     return 0

@@ -30,6 +30,7 @@ with project_ok "Not theirs") into the file, deduped, keeping the rows already t
 """
 import argparse, csv, glob, hashlib, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # sibling modules (facts, rep_inputs) when run as a script
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REG = os.path.join(ROOT, "data", "registry", "builders.csv")
 # Ryan, 2026-12-09: "the missing HubSpot IDs Is problematic, It tells me that the seamless Integration does not work."

@@ -55,7 +55,7 @@ def build(date):
          "parts": [["In a rep's My Engaged Builders", [row(c) for c in allc if c.get("band") == 9]]]},
     ]
     return {"notcall": nc, "date": date, "current": cur, "history": [{"date": h["date"], "rows": h["rows"]} for h in hist],
-            "drops": drops, "in_window_board": sum(v for k, v in groups.items() if k.startswith("Priority")),
+            "drops": drops, "in_window_board": sum(v for k, v in groups.items() if k.startswith("Priority") or k.startswith("Needs review")),
             "qualifying_board": len(cards)}
 
 

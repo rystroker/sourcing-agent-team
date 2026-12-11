@@ -14,6 +14,7 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: callbacks not on record (CB1 pull missing or capped)
 - ben: callbacks not on record (CB1 pull missing or capped)
 - rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)
+- mike: RiverWILD linked to HubSpot company 62362749024 (was 31952098156)
 - ben: JR Homes slot locked since 2026-12-09 with no saved Quick check (engage_checks has none): ask ben whether it was answered; if yes, the save failed
 - refill suggests, the Pool decides: mike 8; ben 12 suggested on the Allocation Pool, waiting for Ryan's release
 

@@ -147,7 +147,7 @@ def build(date):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import pulls as P   # a rebuild from the same saved results keeps the pull time (systems plan step 5)
-    json.dump(P.keep_stamp(p, out), open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(P.keep_stamp(p, out, raw_dir=d), open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"board-hubspot.json: {len(out) - 2} builders, pulled {out['_pulled_at']}" + (f"; {len(nohit)} ids not returned by HubSpot: {', '.join(nohit[:8])}" if nohit else ""))
     return 0
 

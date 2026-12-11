@@ -96,7 +96,7 @@ def queue(cards, today, ledger=None):
     out, seen = [], set()
     for c in cards:
         b = c.get("sheet_builder") or c.get("builder") or ""
-        if not b or b in seen or c.get("kept") or c.get("known") or not str(c.get("group_label", "")).startswith("Priority"):
+        if not b or b in seen or c.get("kept") or c.get("known") or not (str(c.get("group_label", "")).startswith("Priority") or c.get("band") == 1.7):
             continue
         if c.get("web_email") == "yes" and not c.get("web_held"):
             continue
