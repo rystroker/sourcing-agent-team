@@ -15,7 +15,6 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - ben: callbacks not on record (CB1 pull missing or capped)
 - rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)
 - mike: RiverWILD linked to HubSpot company 62362749024 (was 31952098156)
-- ben: Impression Homes linked to HubSpot company 62362748263 (was 62356610688)
 - refill suggests, the Pool decides: mike 6; ben 13 suggested on the Allocation Pool, waiting for Ryan's release
 - board picks loaded on Ryan's word (2026-12-11): 14 change(s)
 

@@ -1,14 +1,11 @@
 Activity [hs_object_id]	Activity date [hs_timestamp]	Email subject [hs_email_subject]	Activity assigned to [hubspot_owner_id]	Email Direction [hs_email_direction]	Company [hs_object_id]
-123145396258	2026-12-10	Avenue One | Sangster Investments - Follow Up	Ben Conte (404745642)	Outgoing (EMAIL)	39089855536
 123140804631	2026-12-10	Financing for 41 Lots at Deer Run Estates	Ben Conte (404745642)	Outgoing (EMAIL)	35134229784
 123140865702	2026-12-10	New Homebuilder Finance Program 	Ben Conte (404745642)	Outgoing (EMAIL)	35134229784
-123137045922	2026-12-10	Avenue One | Level Up - Follow Up	Ben Conte (404745642)	Outgoing (EMAIL)	62247088476
 123069277855	2026-12-09	Reconnecting / Charlotte Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	20360324871
 123062369974	2026-12-09	Reconnecting / Carolinas Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	61859839855
-123011257139	2026-12-08	Houston Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	31380946806
 123021877897	2026-12-08	Re: Dallas IMN	Michael Lipman (81820750)	Outgoing (EMAIL)	21136298077
 123013429624	2026-12-08	Raleigh Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	62247136864
-123008781103	2026-12-08	Re: Carolinas Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	31952098156
+123011257139	2026-12-08	Houston Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	31380946806
 122937337704	2026-12-07	Reconnecting / Houston Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	59044887659
-122925339685	2026-12-07	Reconnecting / Raleigh Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	61846616676
 122981923473	2026-12-07	141 Wilkinson Ct SE Concord, NC 28025	Ben Conte (404745642)	Outgoing (EMAIL)	62139887013
+122925339685	2026-12-07	Reconnecting / Raleigh Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	61846616676

@@ -38,6 +38,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
 | Web presence: nobody held without a complete lookup | pass | 0 |
 | Pool: one row per builder (registry id) | pass | 0 |
+| Rough: every card links a live HubSpot company in its state | pass | 0 |
 
 ## HubSpot link: every Rough builder has its company
 

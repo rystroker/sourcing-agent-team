@@ -3,7 +3,7 @@
  "since": "2026-12-07",
  "builders": {
   "America Intownhomes": "59044887659",
-  "Arthur Rutenberg Homes franchise": "",
+  "Arthur Rutenberg Homes franchise": "56005535671",
   "Ascot Homes": "33759721627",
   "BUILD RALEIGH, LLC": "61846616676",
   "Baker Residential": "60502219407",
@@ -16,8 +16,7 @@
   "Family Building Company": "55592634253",
   "Four Corners of Charlotte": "17254256248",
   "Hopper Communities": "20360293642",
-  "Impression Homes": "62356610688",
-  "JSJ Builders": "29214346911",
+  "Impression Homes": "62362748263",
   "Kinger Homes": "20360324871",
   "LEMA Properties": "",
   "Massengill Design-Build": "30631757861",
@@ -26,7 +25,7 @@
   "Niblock Homes": "55605177865",
   "PRECISION CUSTOM HOMES & RENOVATIONS": "31197305698",
   "Partners in Building": "35134229784",
-  "RiverWILD": "31952098156",
+  "RiverWILD": "62362749024",
   "SHAIL CONSTRUCTION": "",
   "SKYLINE HOME BUILDERS": "",
   "SSC": "62247277493",
@@ -47,7 +46,7 @@
   "21136298077",
   "61846616928",
   "20360293642",
-  "62356610688",
+  "62362748263",
   "20360324871",
   "30631757861",
   "19238114686",
@@ -55,7 +54,7 @@
   "55605177865",
   "31197305698",
   "35134229784",
-  "31952098156",
+  "62362749024",
   "62247277493",
   "62247134311",
   "62247136864",
@@ -64,16 +63,15 @@
   "61859839855"
  ],
  "full": [
+  "56005535671",
   "31664329076",
   "62356547696",
   "55592634253",
   "17254256248",
-  "29214346911",
   "56015122979",
   "62356547695"
  ],
  "no_hubspot_company": [
-  "Arthur Rutenberg Homes franchise",
   "CMC Enterprises",
   "Evans Coghill Homes",
   "LEMA Properties",
@@ -82,16 +80,17 @@
   "Speight Built"
  ],
  "queries": {
-  "emails-new": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hs_email_subject, hubspot_owner_id, COMPANY.hs_object_id FROM EMAIL WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','61846616928','20360293642','62356610688','20360324871','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','31952098156','62247277493','62247134311','62247136864','25182864790','62139887013','61859839855') AND hs_timestamp >= '2026-12-07' ORDER BY hs_timestamp DESC LIMIT 1000",
-  "emails-full": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hs_email_subject, hubspot_owner_id, COMPANY.hs_object_id FROM EMAIL WHERE COMPANY.hs_object_id IN ('31664329076','62356547696','55592634253','17254256248','29214346911','56015122979','62356547695') ORDER BY hs_timestamp DESC LIMIT 1000",
-  "calls-new": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hs_call_title, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id FROM CALL WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','61846616928','20360293642','62356610688','20360324871','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','31952098156','62247277493','62247134311','62247136864','25182864790','62139887013','61859839855') AND hs_timestamp >= '2026-12-07' ORDER BY hs_timestamp DESC LIMIT 1000",
-  "calls-full": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hs_call_title, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id FROM CALL WHERE COMPANY.hs_object_id IN ('31664329076','62356547696','55592634253','17254256248','29214346911','56015122979','62356547695') ORDER BY hs_timestamp DESC LIMIT 1000",
-  "meetings-new": "SELECT hs_object_id, hs_timestamp, hs_meeting_title, hubspot_owner_id, hs_meeting_outcome, COMPANY.hs_object_id FROM MEETING WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','61846616928','20360293642','62356610688','20360324871','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','31952098156','62247277493','62247134311','62247136864','25182864790','62139887013','61859839855') AND hs_timestamp >= '2026-12-07' ORDER BY hs_timestamp DESC LIMIT 1000",
-  "meetings-full": "SELECT hs_object_id, hs_timestamp, hs_meeting_title, hubspot_owner_id, hs_meeting_outcome, COMPANY.hs_object_id FROM MEETING WHERE COMPANY.hs_object_id IN ('31664329076','62356547696','55592634253','17254256248','29214346911','56015122979','62356547695') ORDER BY hs_timestamp DESC LIMIT 1000"
+  "emails-new": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hs_email_subject, hubspot_owner_id, COMPANY.hs_object_id FROM EMAIL WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','61846616928','20360293642','62362748263','20360324871','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','62362749024','62247277493','62247134311','62247136864','25182864790','62139887013','61859839855') AND hs_timestamp >= '2026-12-07' ORDER BY hs_timestamp DESC LIMIT 1000",
+  "emails-full": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hs_email_subject, hubspot_owner_id, COMPANY.hs_object_id FROM EMAIL WHERE COMPANY.hs_object_id IN ('56005535671','31664329076','62356547696','55592634253','17254256248','56015122979','62356547695') ORDER BY hs_timestamp DESC LIMIT 1000",
+  "calls-new": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hs_call_title, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id FROM CALL WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','61846616928','20360293642','62362748263','20360324871','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','62362749024','62247277493','62247134311','62247136864','25182864790','62139887013','61859839855') AND hs_timestamp >= '2026-12-07' ORDER BY hs_timestamp DESC LIMIT 1000",
+  "calls-full": "SELECT hs_object_id, hs_timestamp, hs_call_direction, hs_call_title, hubspot_owner_id, hs_call_disposition, COMPANY.hs_object_id FROM CALL WHERE COMPANY.hs_object_id IN ('56005535671','31664329076','62356547696','55592634253','17254256248','56015122979','62356547695') ORDER BY hs_timestamp DESC LIMIT 1000",
+  "meetings-new": "SELECT hs_object_id, hs_timestamp, hs_meeting_title, hubspot_owner_id, hs_meeting_outcome, COMPANY.hs_object_id FROM MEETING WHERE COMPANY.hs_object_id IN ('59044887659','33759721627','61846616676','60502219407','21136298077','61846616928','20360293642','62362748263','20360324871','30631757861','19238114686','31380946806','55605177865','31197305698','35134229784','62362749024','62247277493','62247134311','62247136864','25182864790','62139887013','61859839855') AND hs_timestamp >= '2026-12-07' ORDER BY hs_timestamp DESC LIMIT 1000",
+  "meetings-full": "SELECT hs_object_id, hs_timestamp, hs_meeting_title, hubspot_owner_id, hs_meeting_outcome, COMPANY.hs_object_id FROM MEETING WHERE COMPANY.hs_object_id IN ('56005535671','31664329076','62356547696','55592634253','17254256248','56015122979','62356547695') ORDER BY hs_timestamp DESC LIMIT 1000"
  },
  "previous_history": "runs/2026-12-10/builder-history.csv",
  "pulled": [
   "America Intownhomes",
+  "Arthur Rutenberg Homes franchise",
   "Ascot Homes",
   "BUILD RALEIGH, LLC",
   "Baker Residential",
@@ -108,7 +107,6 @@
   "Hopper Communities",
   "Impression Homes",
   "JR Homes",
-  "JSJ Builders",
   "Kinger Homes",
   "Level Up Contracting",
   "Massengill Design-Build",
@@ -141,5 +139,5 @@
   "meetings-full"
  ],
  "not_read": [],
- "new_rows": 66
+ "new_rows": 37
 }

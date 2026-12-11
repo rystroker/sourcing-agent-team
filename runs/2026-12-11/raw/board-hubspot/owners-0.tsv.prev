@@ -47,7 +47,6 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 31380946806	Unassigned	1
 31646004056	Unassigned	1
 31664329076	Ben Conte (404745642)	1
-31952098156	Michael Lipman (81820750)	1
 33759721627	Michael Lipman (81820750)	1
 35134229784	Ben Conte (404745642)	1
 35137607299	Christopher Hubler (488628763)	1
@@ -59,7 +58,7 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 36311530405	Ben Conte (404745642)	1
 38285809731	Unassigned	1
 39089794103	Ben Conte (404745642)	1
-39089855536	Unassigned	1
+39089855536	Ben Conte (404745642)	1
 39090536746	Unassigned	1
 39090660132	Ben Conte (404745642)	1
 39314243106	Unassigned	1
@@ -69,6 +68,7 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 42473555539	Michael Lipman (81820750)	1
 55592634253	Ben Conte (404745642)	1
 55605177865	Ben Conte (404745642)	1
+56005535671	Unassigned	1
 56006000259	Unassigned	1
 56006155853	Unassigned	1
 56009678410	Unassigned	1
@@ -102,3 +102,5 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 62356578854	Unassigned	1
 62356597011	Ben Conte (404745642)	1
 62356610688	Ben Conte (404745642)	1
+62362748263	Ben Conte (404745642)	1
+62362749024	Michael Lipman (81820750)	1
