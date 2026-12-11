@@ -113,6 +113,17 @@ def main():
                          f"(queue: runs/{a.date}/web-lookup-queue.csv; daily SKILL step 1a6)")
     except OSError:
         pass
+    # Ryan, 2026-12-11 ("why are they still yellow w no automatic slot opening?"; "the most recent allocations did not make
+    # it to the call sheets"): a rebuild reads copies of the app db (Quick check answers, Ryan's picks). A copy older than
+    # an hour means saves and releases since then are missing: pull both, then run the Rough block, then rebuild
+    import time as _t
+    _old = [n for n in ("engage-checks.json", "picks.json")
+            if (_t.time() - os.path.getmtime(os.path.join(ROOT, "runs", a.date, "launch", n)) if
+                os.path.exists(os.path.join(ROOT, "runs", a.date, "launch", n)) else 1e9) > 3600]
+    if _old:
+        _todo.insert(0, f"Rep answers and Ryan's releases: {', '.join(_old)} older than 1 hour. ArtifactData list engage_checks and "
+                        f"picks to runs/{a.date}/launch/, then rough.py, load_picks.py --released-only --apply (set loaded_at), "
+                        "funnel.py --sync (daily SKILL, Rough block)")
     if _todo:
         print("\nBEFORE YOU PUBLISH (D-021: run these, then rebuild):\n  - " + "\n  - ".join(_todo))
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()

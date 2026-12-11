@@ -1,58 +1,550 @@
 {
- "America Intownhomes": "Mike",
- "Arthur Rutenberg Homes franchise": "Mike",
- "Ascot Homes": "Mike",
- "BUILD RALEIGH, LLC": "Mike",
- "Baker Residential": "Mike",
- "Ben Stout Construction": "Ben",
- "Better Path Homes": "Pass",
- "CLEAR CONSTRUCTION GROUP": "Mike",
- "CMC Enterprises": "Mike",
- "Caruso Homes": "Mike",
- "City Choice Homes": "Mike",
- "Concept 8 Llc": "Ben",
- "Cross Custom Homes": "Ben",
- "DESIGNER CONSTRUCTION": "Ben",
- "DURHAM BUILDING CO LLC": "Mike",
- "Evans Coghill Homes": "Ben",
- "Exeter Building Company": "Mike",
- "Family Building Company": "Ben",
- "Four Corners of Charlotte": "Ben",
- "Heaven Dream Homes": "Mike",
- "Hopper Communities": "Ben",
- "Impression Homes": "Ben",
- "JR Homes": "Ben",
- "JSJ Builders": "Ben",
- "Kinger Homes": "Mike",
- "LAMCO CUSTOM BUILDERS": "Ben",
- "Level Up Contracting": "Ben",
- "MX4 Real Estate & Investments Group / MX4 Construction": "Ben",
- "Massengill Design-Build": "Mike",
- "NEW HOME INC LLC": "Ben",
- "Nest Homes": "Pass",
- "Newmark Homes": "Mike",
- "Niblock Homes": "Ben",
- "Northway Homes": "Mike",
- "Olympia & Wright Homes": "Pass",
- "PRECISION CUSTOM HOMES & RENOVATIONS": "Ben",
- "Partners in Building": "Ben",
- "Phil Stone Homes": "Mike",
- "Pinnacle Homes USA": "Pass",
- "Raleigh Custom Homes": "Mike",
- "RiverWILD": "Mike",
- "Riverway Homes": "Ben",
- "Robuck Homes": "Ben",
- "SHAIL CONSTRUCTION": "Ben",
- "SKYLINE HOME BUILDERS": "Ben",
- "SSC": "Mike",
- "Sangster Investments": "Ben",
- "Scott Lee Homes": "Ben",
- "South Creek Construction": "Mike",
- "Speight Built": "Mike",
- "Stoneworks": "Ben",
- "TL Hardin Group": "Mike",
- "TRIPLE A HOMES INC": "Ben",
- "Tiara Homes": "Mike",
- "TruForge Homes": "Ben",
- "WEAVER HOMES": "Mike"
+ "docs": [
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "America Intownhomes",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "America_Intownhomes"
+  },
+  {
+   "at": "2026-12-11T17:09:19.853Z",
+   "builder": "Arthur Rutenberg Homes franchise",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:09:19.853Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Arthur_Rutenberg_Homes_franchise",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Ascot Homes",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "Ascot_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "BUILD RALEIGH, LLC",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "BUILD_RALEIGH__LLC"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Baker Residential",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "Baker_Residential"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Ben Stout Construction",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "Ben_Stout_Construction"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Better Path Homes",
+   "by": "claude-on-ryan",
+   "pick": "Pass",
+   "id": "Better_Path_Homes"
+  },
+  {
+   "at": "2026-12-11T13:37:02.437Z",
+   "builder": "CLEAR CONSTRUCTION GROUP",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "pick": "",
+   "id": "CLEAR_CONSTRUCTION_GROUP"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "CMC Enterprises",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Mike",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "CMC_Enterprises",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Caruso Homes",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "Caruso_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "City Choice Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: HubSpot lifecycle Pipeline (owner departed)",
+   "id": "City_Choice_Homes"
+  },
+  {
+   "at": "2026-12-11T17:08:52.537Z",
+   "builder": "Concept 8 Llc",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:08:52.537Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Concept_8_Llc",
+   "loaded_at": "skipped 2026-12-11",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "Cross Custom Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Cross_Custom_Homes",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "DESIGNER CONSTRUCTION",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "DESIGNER_CONSTRUCTION"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "DURHAM BUILDING CO LLC",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "DURHAM_BUILDING_CO_LLC"
+  },
+  {
+   "at": "2026-12-11T17:09:19.853Z",
+   "builder": "Evans Coghill Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:09:19.853Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Evans_Coghill_Homes",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "Exeter Building Company",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Mike",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Exeter_Building_Company",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "Family Building Company",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Family_Building_Company",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-11T17:08:52.537Z",
+   "builder": "Four Corners of Charlotte",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Mike",
+   "released_at": "2026-12-11T17:08:52.537Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Four_Corners_of_Charlotte",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "builder": "Heaven Dream Homes",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plat recorded 2026-08-06 (126 days ago), 14 lots, no construction loan on record",
+   "id": "Heaven_Dream_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Hopper Communities",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "Hopper_Communities"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Impression Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Impression_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "JR Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "JR_Homes"
+  },
+  {
+   "at": "2026-12-11T17:08:52.537Z",
+   "builder": "JSJ Builders",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:08:52.537Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "JSJ_Builders",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Kinger Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Kinger_Homes"
+  },
+  {
+   "at": "2026-12-11T13:37:01.743Z",
+   "builder": "LAMCO CUSTOM BUILDERS",
+   "by": "u_cQuDwvcyg278NcddMe9XLQ",
+   "pick": "",
+   "id": "LAMCO_CUSTOM_BUILDERS"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "LEMA Properties",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "LEMA_Properties",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-11T13:37:11.064Z",
+   "builder": "LKI Realty",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "pick": "",
+   "id": "LKI_Realty"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Level Up Contracting",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Level_Up_Contracting"
+  },
+  {
+   "at": "2026-12-11T13:36:54.976Z",
+   "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "pick": "",
+   "id": "MX4_Real_Estate___Investments_Group___MX4_Construction"
+  },
+  {
+   "at": "2026-12-11T13:37:56.329Z",
+   "builder": "Marbella Homes",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "pick": "Mike",
+   "id": "Marbella_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Massengill Design-Build",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "Massengill_Design-Build"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "NEW HOME INC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "NEW_HOME_INC",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "NEW HOME INC LLC",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "NEW_HOME_INC_LLC"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Nest Homes",
+   "by": "claude-on-ryan",
+   "pick": "Pass",
+   "id": "Nest_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Newmark Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Newmark_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Niblock Homes",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "Niblock_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Northway Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Mike's My Engaged Builders",
+   "id": "Northway_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Olympia & Wright Homes",
+   "by": "claude-on-ryan",
+   "pick": "Pass",
+   "id": "Olympia___Wright_Homes"
+  },
+  {
+   "at": "2026-12-11T13:36:15.374Z",
+   "builder": "Onyx Land Partners / BB Residential Group",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "pick": "",
+   "id": "Onyx_Land_Partners___BB_Residential_Group"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "PRECISION CUSTOM HOMES & RENOVATIONS",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "PRECISION_CUSTOM_HOMES___RENOVATIONS"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Partners in Building",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Partners_in_Building"
+  },
+  {
+   "at": "2026-12-11T13:36:47.572Z",
+   "builder": "Phil Stone Homes",
+   "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+   "pick": "",
+   "id": "Phil_Stone_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Pinnacle Homes USA",
+   "by": "claude-on-ryan",
+   "pick": "Pass",
+   "id": "Pinnacle_Homes_USA"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Raleigh Custom Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Raleigh_Custom_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "RiverWILD",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "RiverWILD"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Riverway Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Riverway_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Robuck Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: HubSpot lifecycle Engaged (owner departed)",
+   "id": "Robuck_Homes"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "SHAIL CONSTRUCTION",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Mike",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "SHAIL_CONSTRUCTION",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-11T17:08:52.537Z",
+   "builder": "SKYLINE HOME BUILDERS",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Ben",
+   "released_at": "2026-12-11T17:08:52.537Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "SKYLINE_HOME_BUILDERS",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "SSC",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "SSC"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Sangster Investments",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Sangster_Investments"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "Scott Lee Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Mike",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Scott_Lee_Homes",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "South Creek Construction",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "South_Creek_Construction"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "Speight Built",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Mike",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Speight_Built",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Stoneworks",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "Stoneworks"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "TL Hardin Group",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "TL_Hardin_Group"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "TRIPLE A HOMES INC",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "TRIPLE_A_HOMES_INC"
+  },
+  {
+   "at": "2026-12-11T17:17:44.639Z",
+   "builder": "Tiara Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "pick": "Mike",
+   "released_at": "2026-12-11T17:17:44.639Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "id": "Tiara_Homes",
+   "loaded_at": "2026-12-11T18:30:00Z"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "TruForge Homes",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "TruForge_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "WEAVER HOMES",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "WEAVER_HOMES"
+  }
+ ]
 }

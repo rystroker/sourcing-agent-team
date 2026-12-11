@@ -6,9 +6,7 @@
   "call_list": [],
   "contacts_git": [],
   "county": [],
-  "dates": [
-   "Priority project with no date: JR Homes \u00b7 McKee Road Subdivision (group 1)"
-  ],
+  "dates": [],
   "decisions": [],
   "elementix": [],
   "engage": [],
@@ -18,7 +16,14 @@
   "gtm": [],
   "health": [],
   "hubspot": [],
-  "hubspot_link": [],
+  "hubspot_link": [
+   "ben: LEMA Properties has no HubSpot company; run scripts/pull_company_match.py and rough.py",
+   "ben: SKYLINE HOME BUILDERS has no HubSpot company; run scripts/pull_company_match.py and rough.py",
+   "mike: Exeter Building Company has no HubSpot company; run scripts/pull_company_match.py and rough.py",
+   "mike: SHAIL CONSTRUCTION has no HubSpot company; run scripts/pull_company_match.py and rough.py",
+   "mike: Speight Built has no HubSpot company; run scripts/pull_company_match.py and rough.py",
+   "mike: Tiara Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py"
+  ],
   "lead_door": [],
   "leads": [],
   "loop": [],
@@ -37,8 +42,21 @@
   "rules": [],
   "schema": [],
   "scoreboard": [],
-  "touches": [],
-  "triage": [],
+  "touches": [
+   "mike: RiverWILD shows 0 touches but 2 are logged since 2026-12-01 (HubSpot record 31952098156; the slot tracks 31952098156)"
+  ],
+  "triage": [
+   "Cross Custom Homes (pi:11500627): already worked (company in a Rough) but on the triage list",
+   "Cross Custom Homes (pi:6724566): already worked (company in a Rough) but on the triage list",
+   "Scott Lee Homes (pi_raleigh:2502283): already worked (company in a Rough) but on the triage list",
+   "Four Corners of Charlotte (pi:1650362): already worked (company in a Rough) but on the triage list",
+   "Arthur Rutenberg Homes franchise (Monterey Bay Construction) (pi:1676257): already worked (company in a Rough) but on the triage list",
+   "Four Corners of Charlotte (pi:4934347): already worked (company in a Rough) but on the triage list",
+   "Family Building Company (pi_raleigh:19399255): already worked (company in a Rough) but on the triage list",
+   "Four Corners of Charlotte (pi:1650056): already worked (company in a Rough) but on the triage list",
+   "Four Corners of Charlotte (pi:1650531): already worked (company in a Rough) but on the triage list",
+   "Four Corners of Charlotte (pi:1650092): already worked (company in a Rough) but on the triage list"
+  ],
   "web": [],
   "web_hold": []
  }

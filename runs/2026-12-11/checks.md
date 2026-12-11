@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | pass | 0 |
+| HubSpot link: every Rough builder has its company | FAIL | 6 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -15,12 +15,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | One home per fact: Rough, arms, sheets | pass | 0 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
 | Elementix: every Priority project loan-screened | pass | 0 |
-| Priority dates: every Priority project dated | FAIL | 1 |
+| Priority dates: every Priority project dated | pass | 0 |
 | County notes: every fact sourced, under 90 days old | pass | 0 |
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
-| Triage: no lead from a builder already worked | pass | 0 |
+| Triage: no lead from a builder already worked | FAIL | 10 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
 | Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
@@ -30,7 +30,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
-| Every logged touch reaches its Rough card | pass | 0 |
+| Every logged touch reaches its Rough card | FAIL | 1 |
 | Every Allocation builder has a HubSpot company | FAIL | 3 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
@@ -39,9 +39,31 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Web presence: nobody held without a complete lookup | pass | 0 |
 | Pool: one row per builder (registry id) | pass | 0 |
 
-## Priority dates: every Priority project dated
+## HubSpot link: every Rough builder has its company
 
-- Priority project with no date: JR Homes · McKee Road Subdivision (group 1)
+- ben: LEMA Properties has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- ben: SKYLINE HOME BUILDERS has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Exeter Building Company has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: SHAIL CONSTRUCTION has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Speight Built has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Tiara Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
+
+## Triage: no lead from a builder already worked
+
+- Cross Custom Homes (pi:11500627): already worked (company in a Rough) but on the triage list
+- Cross Custom Homes (pi:6724566): already worked (company in a Rough) but on the triage list
+- Scott Lee Homes (pi_raleigh:2502283): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:1650362): already worked (company in a Rough) but on the triage list
+- Arthur Rutenberg Homes franchise (Monterey Bay Construction) (pi:1676257): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:4934347): already worked (company in a Rough) but on the triage list
+- Family Building Company (pi_raleigh:19399255): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:1650056): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:1650531): already worked (company in a Rough) but on the triage list
+- Four Corners of Charlotte (pi:1650092): already worked (company in a Rough) but on the triage list
+
+## Every logged touch reaches its Rough card
+
+- mike: RiverWILD shows 0 touches but 2 are logged since 2026-12-01 (HubSpot record 31952098156; the slot tracks 31952098156)
 
 ## Every Allocation builder has a HubSpot company
 
