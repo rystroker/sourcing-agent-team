@@ -1040,6 +1040,30 @@ def check_pool_card_link(run, root):
     return bad
 
 
+def check_health_time(run, root):
+    """Ryan, 2026-12-11 ("how many time has this happened?" — the fifth wrong HubSpot age): the time the app ages
+    (sources.hubspot.at, UTC) must be the oldest of the pull times the same panel lists ("pulled 2:05 PM ET")."""
+    p = os.path.join(run, "data-health.json")
+    if not os.path.exists(p):
+        return []
+    h = (json.load(open(p, encoding="utf-8")).get("sources") or {}).get("hubspot") or {}
+    at = h.get("at")
+    times = re.findall(r"pulled (\d{1,2}:\d{2} [AP]M) ET", " ".join(h.get("detail") or []))
+    if not at or not times:
+        return []
+    if not str(at).endswith("Z"):
+        return [f"Data health: HubSpot time {at} is not marked UTC"]
+    import datetime as _d
+    try:
+        from zoneinfo import ZoneInfo
+        loc = _d.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        return []
+    shown = loc.strftime("%-I:%M %p")
+    oldest = min(times, key=lambda t: _d.datetime.strptime(t, "%I:%M %p"))
+    return [] if shown == oldest else [f"Data health: the app ages HubSpot from {shown} ET, but the oldest pull listed is {oldest} ET"]
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -1076,7 +1100,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("one_row", "Pool: one row per builder (registry id)", check_one_row_per_builder),
           ("card_link", "Rough: every card links a live HubSpot company in its state", check_card_link),
           ("held_off", "Held names: on no Call List, Pool card or create plan", check_held_off_lists),
-          ("pool_link", "Pool: every card in HubSpot shows its company link", check_pool_card_link)]
+          ("pool_link", "Pool: every card in HubSpot shows its company link", check_pool_card_link),
+          ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time)]
 
 
 def run_checks(run, root, only=None):
@@ -1302,6 +1327,12 @@ def self_test():
                                                          {"band": 3, "sheet_builder": "Rock Service Station, LLC", "key": "X-H|Rock Service Station, LLC"},
                                                          {"band": 1, "sheet_builder": "SHAIL CONSTRUCTION LLC", "key": "X-L|SHAIL CONSTRUCTION LLC", "hs": ""}]) + _txt[_end:]
         open(_ap_, "w", encoding="utf-8").write(_txt)
+    _dhp = os.path.join(tmp, "data-health.json")   # plant: an Eastern time written back as UTC (5 hours off)
+    _dh = json.load(open(_dhp, encoding="utf-8")) if os.path.exists(_dhp) else {"sources": {}}
+    _hs = _dh.setdefault("sources", {}).setdefault("hubspot", {})
+    _hs["at"] = "2026-12-11T14:05:36Z"
+    _hs["detail"] = list(_hs.get("detail") or []) + ["Scoreboard: pulled 2:05 PM ET", "Board: pulled 5:12 PM ET"]
+    json.dump(_dh, open(_dhp, "w", encoding="utf-8"))
     _rsp = os.path.join(tmp, "rough-state.json")   # plant: a Rough slot on a merged-away HubSpot id
     if os.path.exists(_rsp):
         _rs = json.load(open(_rsp, encoding="utf-8"))

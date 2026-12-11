@@ -39,6 +39,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Web presence: nobody held without a complete lookup | pass | 0 |
 | Pool: one row per builder (registry id) | pass | 0 |
 | Rough: every card links a live HubSpot company in its state | pass | 0 |
+| Data health: the age shown matches the oldest pull listed | pass | 0 |
 
 ## HubSpot link: every Rough builder has its company
 
