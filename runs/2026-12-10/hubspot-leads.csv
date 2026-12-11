@@ -1,0 +1,6 @@
+ao_project_key,project_name,site_code,street,city,county,state,market,number_of_lots,project_type,signal_type,signal_date,loan_check,qualified_date
+B547425d0|pi:1676325,The Childers Subdivision,,13419 HUNTERSVILLE-CONCORD RD,,Mecklenburg County,NC,Charlotte,13,Finished lots (plat recorded),,,CLEAR,2026-12-10
+B35f26ccf|pi:10025501,Oasis Residences,,249 BASSWOOD ST,HOUSTON,Harris County,TX,Houston,20,Finished lots (plat recorded),Plat recorded,2026-11-12,CLEAR,2026-12-10
+B55ca2772|pi:10025658,Cullen Living,,6420 CULLEN BLVD,HOUSTON,Harris County,TX,Houston,10,Finished lots (plat recorded),Plat recorded,2026-08-06,CLEAR,2026-12-10
+B9e12e93d|pi_raleigh:484350,DSLC - 1013 GARDNER STREET,,1013 GARDNER ST,,Wake County,NC,Raleigh,5,Land development (plan filed),Plan approved,2026-10-19,CLEAR,2026-12-10
+Bc27ae24a|pi:10083168,Aisla Villas,,9418 CAMPBELL RD,HOUSTON,Harris County,TX,Houston,10,Land development (plan filed),Plan filed,,CLEAR,2026-12-10

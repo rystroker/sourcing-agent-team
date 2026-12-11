@@ -117,7 +117,7 @@ def build(date):
             "engagement": rate[-6:], "time_split": tsr,
             # Ryan, 2026-12-10: calls connecting vs emails, last 14 days (scoreboard_build.connect_window; HubSpot pulls only)
             "last_14_days": r.get("last_14_days") or SB.connect_window(os.path.join(run, "scoreboard-raw"), tag, today),
-            "rough": {"slots": len(entered), "cap": 15,
+            "rough": {"slots": len(entered), "cap": __import__("facts").rough_size(),
                       "touched": sum(1 for b in entered if hs.get(b) or b in loop_touched), "day1": len(called & set(entered)),
                       "late": late, "engaged": engaged}}
     # goal-comparable engagement rate (scripts/engagement_rate.py; Ryan, 2026-12-04)
@@ -385,7 +385,7 @@ function rough(){const cards=shown().map(r=>{const R=D.reps[r],X=R.rough;return 
 <div class="k-tiles">${TL(`of ${X.cap} slots`,X.slots,"",{sm:1})}${TL("touched",X.touched,"",{sm:1})}${TL("Day-1 call logged",X.day1,"",{sm:1})}${TL("2+ days late",X.late.length,"",{sm:1})}${TL("engaged this week",X.engaged.length,"",{sm:1})}</div>
 ${X.late.length?`<ul class="k-list">${X.late.map(l=>`<li>${Kit.chip(l.days+" days late","bad")}<span><b>${e(l.builder)}</b> · next: ${e(iso(l.next))}</span></li>`).join("")}</ul>`:`<p class="empty">No builder 2 or more business days late.</p>`}
 ${X.engaged.length?`<p style="margin:8px 0 0"><b>Engaged this week:</b> ${X.engaged.map(e).join(", ")}</p>`:""}</div>`}).join("");
-document.getElementById("s-rough").innerHTML=`<h2>The Rough this week</h2><p class="k-cn">The 15 builders each rep is working as new prospects. Late = a loop step logged, or still not logged, 2 or more business days after its due date.</p><div class="repgrid">${cards}</div>`}
+document.getElementById("s-rough").innerHTML=`<h2>The Rough this week</h2><p class="k-cn">The builders each rep is working as new prospects. Late = a loop step logged, or still not logged, 2 or more business days after its due date.</p><div class="repgrid">${cards}</div>`}
 function cadence(){const T=D.targets||{};const cards=shown().map(r=>{const R=D.reps[r],C=R.cadence||{};return `<div class="repcard"><h3>${e(R.name)}</h3>
 <div class="k-tiles">${TL("touched",v(C.builders_touched),"",{sm:1})}${TL("on pace",v(C.meets),"",{sm:1})}${TL("short on calls",v(C.calls_short),"",{sm:1})}${TL("short on touches",v(C.touches_short),"",{sm:1})}${TL("no call logged",v(C.with_zero_calls),"",{sm:1})}</div>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Builder</th><th class="n">Touches</th><th class="n">Calls</th><th>Last touch</th><th>Still needed</th></tr></thead><tbody>${R.cadence_rows.map(c=>`<tr><td>${e(c.builder)}</td><td class="n">${c.touches}</td><td class="n">${c.calls}</td><td>${e(dshort(c.last_touch))}</td><td>${e(nx(c.next_touch_due))}</td></tr>`).join("")}</tbody></table></div>

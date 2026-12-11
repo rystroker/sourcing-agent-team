@@ -306,7 +306,7 @@ change your mind. Ryan decides, never from a blank menu. Current recommendations
 - **Volume:** state the target as 10 Project submissions a month per rep (the budget) and derive
   the builder number from the measured rate: 3.9 submissions per 100 cold builders today,
   6.7 under a completed cadence, so 10 a month needs about 150 cold builders a month per
-  rep (7 a day); start at a Rough of 15 per rep, rolling (Ryan, 2026-11-28; about 21 new builders and 1.4
+  rep (7 a day); the Rough started at 15 per rep, rolling (Ryan, 2026-11-28; 25 from 2026-12-10; about 21 new builders and 1.4
   submissions a month per rep at 6.7 per 100, `strategist-notes.md` 2026-11-29) and re-derive after four weeks.
   Reps earn new builders as they successfully engage with new builders in the Rough (Ryan, 2026-12-01). Quote the follow-up lift as 2.4x
   (touch 1 to the cumulative rate through 4 or more touches), inside the published 1.4x to
@@ -336,7 +336,7 @@ This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the a
   engagement (a reply, a connected call, a meeting) in 9 months: put it on Ron's list as "set company owner to blank".
   An owner on a HubSpot company means nothing without logged contact history. Deal owner = company owner on active
   deals; a HOLD deal is never a candidate for an owner change.
-- **The Rough (2026-11-28, 2026-12-01).** 15 builders per rep, rolling; a slot that opens is filled the next morning.
+- **The Rough (2026-11-28, 2026-12-01, 2026-12-10).** 25 builders per rep, rolling (15 until 2026-12-10); a slot that opens is filled from the Allocation Pool once Ryan releases a pick (refill suggests, the Pool decides; 2026-12-10).
   "Reps earn new builders as they successfully engage w new builders in the rough." Kick-off proposed by Ryan
   (2026-11-30, "maybe"): an allocation meeting of Ryan, Ben and Mike, picking up to 15 each from the blank-owner pool.
   The reps' launch lists went out Monday 2026-11-30 regardless of the cleanup (Ryan, 2026-11-29).
@@ -350,7 +350,7 @@ This replaces the 2026-11-27 reset plan (the 90-day keep rule, give-backs, the a
   `scripts/scoreboard_engagement.py`, never from the lifecycle stage field's history. What matters most is pull-through:
   builders on the list that become a Project the Capital Team reviews (Ryan, 2026-11-30).
 
-Engaging a Rough builder earns a refill: the slot reopens and the next builder fills it; the Rough stays at 15
+Engaging a Rough builder earns a refill: the slot reopens and the next builder fills it; the Rough stays at its size (rules daily_cap.hand_per_rep_per_loop, 25)
 (Ryan, 2026-12-01, "1"). The "+5 when every call is logged" growth is retired (Ryan, 2026-12-01): logging is hygiene and earns no slots.
 
 Every morning: for each rep, from HubSpot, the builders in the Rough, days since the last builder engagement on each,
@@ -365,7 +365,7 @@ touches yourself every morning; chasing a late rep is Ryan's (or whoever he name
 
 ## Delegated to you (Ryan, 2026-11-28; `ryan-principles.md`, "The Strategist sets hand size and the daily cap")
 
-Since 2026-12-01 both numbers are fixed by Ryan: the Rough is 15 and does not grow, and there is no daily cap. What
+Since 2026-12-01 both numbers are fixed by Ryan: the Rough is 25 (rules daily_cap.hand_per_rep_per_loop; 15 until 2026-12-10) and does not grow by itself, and there is no daily cap. What
 remains delegated is who is on a list under his rules (decide, apply, report in one line). The text below is how a
 change to either number would be handled if Ryan reopens them.
 You set each rep's Rough size and the Call List daily cap yourself, from the measured rates, and

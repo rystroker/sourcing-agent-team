@@ -796,7 +796,7 @@ details.k-more>summary::-webkit-details-marker{display:none}details.k-more>summa
 <section style="margin-top:14px"><div class="acts"><button class="k-btn" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
 <p><small>Each pick saves the moment you make it, for everyone. Pick Ben or Mike in the Pick column (dashed = not released). Release sends them to the Call Sheets at the next update (6:02 am, or when Claude rebuilds); the load is recorded in each rep's Rough.</small></p></section>
 <script>
-const D=__DATA__, BANDS=__BANDS__, CAP=15, RS=__RS__;
+const D=__DATA__, BANDS=__BANDS__, CAP=__CAP__, RS=__RS__;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const mon=d=>Kit.date(d);
@@ -839,7 +839,7 @@ let ECKA={};(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("
 db.collection("engage_checks").onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const x=d.data()||{};if(x.q1||x.q2){if(x.company_id)n[String(x.company_id)]=1;if(x.builder)n[x.builder]=1}});ECKA=n;draw()},()=>{})}catch(_){}})();
 function count(w){return D.filter(r=>P[key(r)]===w).length}
 /* Ryan, 2026-12-06 ("use B, and each time a user Is allocted from the main panel, the slot strip reflects the totals"):
-   one 15-dot strip per rep. Dark = in the Rough today; royal blue = allocated here, loads into the Rough on Ryan's word;
+   one dot strip per rep, one dot per Rough slot (rules daily_cap.hand_per_rep_per_loop). Dark = in the Rough today; royal blue = allocated here, loads into the Rough on Ryan's word;
    open = an empty slot. A builder that left the Rough (engaged, removed) is not counted again. */
 /* Ryan, 2026-12-07: "when I select 'B' ... show the circles 'filling up' in the meter ... I should not be able to choose more
    than are available up top"; "A: Block it". Picked-here counts until it is loaded (or skipped at the load). */
@@ -847,13 +847,15 @@ function slots(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
 const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filter(r=>{const k=key(r);return P[k]===w&&r.kept!==w&&!(typeof REL!=="undefined"&&REL[k]&&REL[k].l)}).length;
 const lk=((RS[t]||{}).locked||[]).filter(([c,b])=>!(ECKA[c]||ECKA[b])).length;   /* engaged, waiting on the rep's check */
 return {inR,add,lk,open:Math.max(0,CAP-inR-add-lk)}}
-function noRoom(el){if(!el)return;el.classList.add("pq-no");setTimeout(()=>el.classList.toggle("pq-no",false),650);pmsg("No open slot: that rep's Rough is full (15 of 15 with today's picks).")}
+function noRoom(el){if(!el)return;el.classList.add("pq-no");setTimeout(()=>el.classList.toggle("pq-no",false),650);pmsg("No open slot: that rep's Rough is full ("+CAP+" of "+CAP+" with today's picks).")}
 function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
 const {inR,add,lk}=slots(w);
 const used=Math.min(CAP,inR+add+lk),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
 const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&Kit.lateDue(DU[r.sheet_builder])).length);
 const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":i<inR+add+lk?" lock":""}"></i>`).join("");
-return `<div class="rs-row" role="img" aria-label="${w}: ${inR} in the Rough (${late} late), ${add} just allocated, ${lk} waiting on a check, ${open} open slots">${Kit.rep(w)}<span class="rs-dots">${dots}</span><span class="rs-t"><b>${open}</b> open${late?` · <b class="lt-y">${late}</b> late`:""}${add?` · <b>${add}</b> just allocated`:""}${lk?` · <b>${lk}</b> waiting on a check`:""} · <b>${eng}</b> engaged this week</span></div>`}
+/* Ryan, 2026-12-10: the Call Sheets meter, one per rep (Ben, Mike), no text beside it; the counts stay on hover */
+const tip=`${w}: ${inR} in the Rough${late?` (${late} late)`:""}, ${add} just allocated, ${lk} waiting on a check, ${open} open, ${eng} engaged this week`;
+return `<div class="rs-big" role="img" aria-label="${tip}" title="${tip}">${Kit.rep(w)}<span class="rs-dots">${dots}</span></div>`}
 function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
 const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
 
@@ -1540,7 +1542,7 @@ def main():
         if lc_ in _LATE and not c.get("kept") and c.get("band") != 9:
             c["band"], c["group_label"] = 9, BANDS[9]
             c["heads"] = (f"Engaged or later: HubSpot lifecycle {_LATE[lc_]}, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
-    page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__WEBFLAG__", json.dumps(_F.WEB["flag"])).replace("__RS__", json.dumps(rough_strip()))
+    page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__WEBFLAG__", json.dumps(_F.WEB["flag"])).replace("__RS__", json.dumps(rough_strip())).replace("__CAP__", str(_F.rough_size()))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
         page = page.replace("(${k} already ${w}'s)", "(${k} in ${w}'s Rough today)")

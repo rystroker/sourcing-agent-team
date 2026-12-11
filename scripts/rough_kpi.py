@@ -192,7 +192,7 @@ def my_projects(run, day):
 
 def summary(state, tag, day):
     rep = (state.get("reps", {}) or {}).get(tag, {}) or {}
-    return {"cap": int(rep.get("allowed") or 15), "engaged": engaged_this_week(state, tag, day),
+    return {"cap": int(rep.get("allowed") or F.rough_size()), "engaged": engaged_this_week(state, tag, day),
             "week": [x.isoformat() for x in week_of(day)]}
 
 

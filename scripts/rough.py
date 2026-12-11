@@ -20,10 +20,10 @@ Writes: runs/<date>/rough-state.json, runs/<date>/rough-status.md   (--out-dir t
         data/events/funnel.csv              one rough_record event per slot, exit, removal or rep setting that changed
 
 RULES (rules/prioritization.json daily_cap.hand_per_rep_per_loop and hand_growth; README "The Rough")
-  * Slots: rules daily_cap.hand_per_rep_per_loop per rep (25 from 2026-12-11 if Ryan approves; 15 before). A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
+  * Slots: rules daily_cap.hand_per_rep_per_loop per rep (25 from 2026-12-10 mid-day, Ryan "now"; 15 before). A builder leaves its slot when it ENGAGES (a connected call, a logged reply or meeting dated
     on or after its entry, or a HubSpot lifecycle of Engaged or later: it moves to My Projects, Ryan 2026-12-04), is DISQUALIFIED, gets a CALLBACK date (CB1), or FINISHES its 6
-    touches (Control arm also leaves when its 15-business-day window closes). Only activity dated BEFORE the run date
-    counts, so a slot vacated on day N is refilled on the morning of day N+1.
+    touches (Control arm also leaves when its 15-business-day window closes). Activity dated on or before the run date
+    counts (Ryan, 2026-12-10: a mid-day rebuild shows today's engagements); the freed slot refills through the Pool.
   * Refill: next ranked candidate not already in any rep's slots and never allocated before. A candidate owned by a
     rep goes to that rep only; unowned or departed-owner candidates go to the rep with the most open slots
     (ties: fewer filled, then Ben, then Michael). Candidates are never re-dealt after leaving; the 14-quiet-day
@@ -702,7 +702,9 @@ def run(a):
                                             "duration_min": None, "act_id": aid}]
     by_co = {}
     for e in activity or []:
-        if e["date"] < today:
+        # Ryan, 2026-12-10 ("nothing waits until tomororw. now."; Ben's same-day engagements): a mid-day rebuild counts
+        # today's logged activity too, so a connected call or reply moves the slot the same day
+        if e["date"] <= today:
             by_co.setdefault((e["rep"], e["company_id"]), []).append(e)
     # Ryan, 2026-12-10 (Outreach Alignment; "nothing waits until tomororw. now." then "A: Yes to both"): a phone call the
     # rep marked in the app (engage_checks kind "call", scripts/rep_inputs.py) counts now, today's included, flagged
@@ -734,7 +736,7 @@ def run(a):
                 [e for e in CEO.get(str(s.get("company_id") or ""), []) if e["date"] >= entered] + app_
             slot_progress(s, acts, today)
             reason, ev_date = None, None
-            ev = [x for x in events if x["date"] < today and x["date"] >= entered and
+            ev = [x for x in events if x["date"] <= today and x["date"] >= entered and
                   ((s["company_id"] and x["company_id"] == s["company_id"]) or (not x["company_id"] and F.bkey(x["builder"]) == F.bkey(s["builder"])))]
             dq = [x for x in ev if x["event"] == "disqualified"]
             eng = [x for x in ev if x["event"] in ("reply", "engaged", "meeting")]
@@ -797,6 +799,18 @@ def run(a):
                                      "why": f"rules size {size} (was {rep['allowed']})"})
             flags.append(f"{tag}: the Rough grows from {rep['allowed']} to {size} slots (rules daily_cap.hand_per_rep_per_loop)")
             rep["allowed"] = size
+        elif rep["allowed"] > size:
+            # Ryan, 2026-12-10 (the GTM tab's Rough size): a smaller size closes open slots only, highest first; a builder
+            # already in a slot keeps it, and the Rough settles at the new size as builders leave
+            extra = rep["allowed"] - size
+            opens = sorted((x for x in rep["slots"] if x.get("status") == "open"), key=lambda x: -int(x.get("slot") or 0))[:extra]
+            drop = {id(x) for x in opens}
+            rep["slots"] = [x for x in rep["slots"] if id(x) not in drop]
+            for i, x in enumerate(sorted(rep["slots"], key=lambda x: int(x.get("slot") or 0)), 1):
+                x["slot"] = i
+            rep["allowed"] = max(size, len(rep["slots"]))
+            flags.append(f"{tag}: the Rough shrinks toward {size} slots: {len(opens)} open slot(s) closed"
+                         + (f"; {rep['allowed'] - size} more close as builders leave" if rep["allowed"] > size else ""))
         if g["grew"]:
             for i in range(rep["allowed"], g["new_allowed"]):
                 rep["slots"].append({"slot": i + 1, "status": "open", "vacated_on": today.isoformat(), "new_capacity": True})

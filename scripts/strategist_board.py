@@ -164,7 +164,7 @@ def build(date):
                           "done": p.get("done") or "", "status": p.get("status", ""), "days_late": p.get("days_late") or 0})
         projects += parse_projects(n, c.get("projects", ""))
 
-    allowed = sum(r.get("allowed", 15) for r in rs["reps"].values())
+    allowed = sum(r.get("allowed") or __import__("facts").rough_size() for r in rs["reps"].values())
     summary = [{
         "in_window": sum(1 for r in cl if r.get("call_window") == "in window"),
         "rough_filled": len(slots), "rough_allowed": allowed,

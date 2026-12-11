@@ -26,6 +26,14 @@ dry run and the eval score; nothing in `rules/` is edited by you.
 4. Write `runs/<today>/lead-contacts-elementix.csv` (id = lead id; `contact_<n>_person_id` = the Elementix person id; source; confidence per `intake.contacts.confidence`). The file is git-ignored: phones and emails never enter the repo. `load_approved.py` sends a lead with no contact anywhere to the Radar "Needs contact" group. Over the cap: the rest wait for tomorrow.
 5. The same day, into HubSpot (Ryan, 2026-12-10: "we've already paid for that contact Info, then It should be stored In HubSpot, no matter whether It's assigned or not"): `python3 -I scripts/release_creates.py --plan --date <today>` (the sync, `scripts/hubspot_sync.py`), then release.md 2c for every ready op.
 
+**Rough size (Ryan, 2026-12-10: "Add the functionality to the GTM Strategist to be able to change the size of the
+rough").** Before `rough.py`: read the GTM app's db collection `loan_requests` (ArtifactData `list`, url
+https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S, out_dir `runs/<today>/raw/loan-requests`). If a doc has kind
+"rough_size" and status "requested": `python3 -I scripts/rough_size.py --requests runs/<today>/raw/loan-requests --date <today>`
+(it sets rules daily_cap.hand_per_rep_per_loop and logs it), then mark each doc it lists after "MARK DONE:" done (status
+"done", done_at, result "the Rough is now N per rep"). The size has one home; every page reads it (facts.rough_size()).
+In chat, Ryan's words do the same: `scripts/rough_size.py --set N --quote "<his words>"`.
+
 **Engagement checks (Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement";
 storage "A").** Before `rough.py`: read the shared app's db collection `engage_checks` (ArtifactData `list`, url
 https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz) to `runs/<today>/launch/engage-checks.json` (`{"docs": [...]}`; an empty

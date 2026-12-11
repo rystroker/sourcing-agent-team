@@ -62,3 +62,8 @@ for releases how many went to Allocation, need a contact, or stayed on the Radar
 - [x] Old task `trig_01SFWxC39unH1f19k8AfWaMn` disabled 2026-12-09 until it has the repository (it was failing hourly).
 - [x] Repo + connectors attached in claude.ai and the task re-enabled, 2026-12-09 22:25 UTC. Test run published v124 / v68. Same task id.
 - Change detection: the task skips the run unless a commit since the one in `runs/<d>/launch/published-on.txt` has a subject that does not start with "Publisher:" (`git log --format=%s P..HEAD`). Only commits from people and threads trigger a rebuild; the Publisher's own (launch files, pulls, registry) never do (Ryan, 2026-12-10). Before that, a path-based diff saw the Publisher's own data/ and runs/ files and rebuilt every hour.
+
+## 2026-12-10: Rough size requests
+The live prompt (trig_01SFWxC39unH1f19k8AfWaMn) now also reads `loan_requests` docs with kind "rough_size" (the GTM tab's
+"Rough size" card, Ryan 2026-12-10) and applies the newest with `scripts/rough_size.py --requests`, then `rough.py`. It is
+the only change to rules/ the Publisher may make.

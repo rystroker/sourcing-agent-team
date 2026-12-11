@@ -65,16 +65,20 @@ def hubspot(date, run, now):
     missing = [n for n, t in parts + extra if not t]
     # the board pull is judged by age (it is refreshed before every update); the Scoreboard is a once-a-day report,
     # judged by whether it was pulled today
-    oldest = parts[0][1] or None
+    # Ryan, 2026-12-10 ("any HubSpot refresh must include ALL Hubspot checks - activity and owners etc"): the meter is as
+    # old as its OLDEST pull; a refresh of one pull never reads as fresh while another is from the morning
+    timed = [(n, t) for n, t in parts + [("My Projects", mp and mp.get("date") == date and ts(mp.get("pulled_at")))] if t]
+    oldest_n, oldest = min(timed, key=lambda x: x[1]) if timed else ("", None)
     age_h = (now - oldest).total_seconds() / 3600 if oldest else None
     status = "fail" if missing or age_h is None or age_h > R["warn_hours"] else "warn" if age_h > R["ok_hours"] else "ok"
     detail = [f"{n}: pulled {t.astimezone(dt.timezone(dt.timedelta(hours=-5))).strftime('%-I:%M %p ET')}" if t else f"{n}: not pulled today"
               for n, t in parts]
     detail += [f"{n}: {'pulled today' if t else 'not pulled today'}" for n, t in extra]
     detail.append("Engagement rate: pulled today" if er and er.get("date") == date else "Engagement rate: not pulled today (the Scoreboard shows the last good day)")
-    detail.append("Call Sheets also check HubSpot live every 2 minutes while open.")
+    detail.append("Call Sheets also check a few fields live every 2 minutes while open; engagements, slots and the Loop come from the pulls above.")
+    detail.append("Fix: one full HubSpot refresh (every pull, owners and activity): scripts/pull_queue.py --plan --refresh, then the Scoreboard.")
     return {"status": status, "at": oldest.strftime("%Y-%m-%dT%H:%M:%SZ") if oldest else None,
-            "headline": ("Not pulled today: " + ", ".join(missing)) if missing else ("Fresh" if status == "ok" else f"Last pulled {age_h:.0f} hours ago"),
+            "headline": ("Not pulled today: " + ", ".join(missing)) if missing else ("Fresh" if status == "ok" else f"Oldest pull {age_h:.0f} hours ago ({oldest_n})"),
             "detail": detail}
 
 

@@ -237,12 +237,58 @@ def refill_section(date):
             raise OSError("no Rough view")
         for tag, r in (st.get("reps") or {}).items():
             n = sum(1 for x in (r.get("slots") or []) if x.get("status") == "filled")
-            opens.append(f"{tag.title()} {15 - n} open")
+            opens.append(f"{tag.title()} {__import__('facts').rough_size() - n} open")
     except (OSError, ValueError):
         pass
     return (f'<section class="card" id="refill"><h2>Rough refill: paused <span class="k-chip" data-tone="warn">since {e(rp.get("since"))}</span></h2>'
             f'<p class="note">{e(rp.get("by", "Ryan"))} paused the automatic refill; open slots stay open until you allocate or lift the pause. '
             f'{e(" · ".join(opens))}.</p><p class="note">Lift it by telling Claude "lift the refill pause".</p></section>')
+
+
+def rough_size_section(date):
+    """Ryan, 2026-12-10: "Add the functionality to the GTM Strategist to be able to change the size of the rough". The size
+    lives in rules daily_cap.hand_per_rep_per_loop; this card queues a change (db loan_requests, kind "rough_size") that the
+    hourly update applies with scripts/rough_size.py and rough.py, logged with Ryan's words. Every page reads the new size."""
+    import facts as _F
+    n = _F.rough_size()
+    hi = int(_F.RULES["daily_cap"].get("hand_ceiling") or 115)
+    return (f'<section class="card" id="rough-size"><h2>Rough size</h2>'
+            f'<p class="note">Slots per rep in the Rough. Today: <b>{n}</b>. A larger size opens slots that fill through the Allocation Pool; '
+            f'a smaller size closes open slots only (no builder loses a slot). Applied at the next hourly update (weekdays 8 am to 6 pm ET) or the morning run, and logged on the Rules timeline.</p>'
+            f'<div class="k-bh-chips" style="align-items:center;gap:8px"><label>New size <input id="rsz-n" type="number" min="5" max="{hi}" value="{n}" style="width:5em"></label>'
+            f'<button type="button" class="k-btn k-primary k-sm" id="rsz-go">Change size</button><span id="rsz-msg" class="note" role="status"></span></div>'
+            f'<script>(()=>{{const CUR={n},HI={hi};let DB=null,UID="";const m=document.getElementById("rsz-msg"),say=t=>{{m.textContent=t}};'
+            'const did=k=>String(k).replace(/[^A-Za-z0-9_.~:@+-]/g,"_").slice(0,200);'
+            'document.getElementById("rsz-go").addEventListener("click",()=>{const v=parseInt(document.getElementById("rsz-n").value,10);'
+            'if(!(v>=5&&v<=HI)){say("Pick a size from 5 to "+HI+".");return}if(v===CUR){say("The Rough is already "+CUR+".");return}'
+            'if(!DB){say("Changing the size needs the saved store, which is not available here; tell Claude in chat instead.");return}'
+            'const at=new Date().toISOString();DB.collection("loan_requests").doc(did("rough-size-"+at)).set({kind:"rough_size",size:v,at,by:UID,status:"requested"})'
+            '.then(()=>say("Queued: the Rough goes from "+CUR+" to "+v+" per rep at the next hourly update."))'
+            '.catch(er=>say("Not saved ("+((er&&er.code)||"error")+"). Try again, or tell Claude in chat."))});'
+            '(async()=>{try{const c=window.claude;DB=c&&c.use?await c.use("db"):null;try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}'
+            'if(DB)DB.collection("loan_requests").onSnapshot(sn=>{let w=null;sn.docs.forEach(d=>{const x=d.data()||{};if(x.kind==="rough_size"&&x.status==="requested"&&(!w||x.at>w.at))w=x});'
+            'if(w)say("Waiting for the next update: "+CUR+" to "+w.size+" per rep (asked "+String(w.at).slice(0,16).replace("T"," ")+" UTC).")},()=>{})}catch(_){}})()})();</script></section>')
+
+
+def funnel_section(date):
+    """Ryan, 2026-12-10 ("A with conditions"; "a" shadow first): one funnel for every live project, five gates in order.
+    Shown here only; nothing is dealt from it until Ryan turns it live (rules intake.verify.one_funnel.mode)."""
+    p = os.path.join(ROOT, "runs", date, "qualified.json")
+    if not os.path.exists(p):
+        return ""
+    m = json.load(open(p, encoding="utf-8"))
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    top = lambda x: "; ".join("%s (%s)" % (s_["why"], s_["n"]) for s_ in x["stops"][:3])
+    rows = "".join(f'<tr><td>{e(x["gate"])}</td><td class="n">{x["in"]}</td><td class="n">{x["kept"]}</td>'
+                   f'<td>{e(top(x))}</td></tr>' for x in m["cascade"])
+    q = "".join(f'<li><b>{e(x["builder"])}</b>, {e(x["project"])} · {e(x["lots"])} lots · {e(x["metro"])} · {e(x["source"])}</li>' for x in m["qualified"])
+    i = m["inputs"]
+    return (f'<section class="card" id="one-funnel"><h2>One funnel <span class="k-chip" data-tone="warn">{e(m["mode"])}</span></h2>'
+            f'<p class="note">{i["projects_live"]} live projects from Keenan\'s Projects &amp; land tab + {i["lead_tabs"]} leads from his lead tabs '
+            f'({i["deduped"]} duplicates removed), every builder gated in this order. Unknown is waiting, never a pass. In shadow mode the Pool keeps '
+            f'today\'s rules; this shows what the gates would deal.</p>'
+            f'<table class="k-table"><thead><tr><th>Gate</th><th class="n">In</th><th class="n">Kept</th><th>Top stops</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<h3>Qualified ({len(m["qualified"])} projects)</h3><ul>{q or "<li>none</li>"}</ul></section>')
 
 
 def passed_section(date):
@@ -467,10 +513,11 @@ def gtm_page(date):
     rel = os.path.relpath(src, ROOT)
     return (f"<style>{GTM_CSS}</style>\n"
             f'<header class="mhead"><div class="mh-l"><h1>GTM Strategist</h1><p>Ryan’s page, shared with Ron for the HubSpot Implementation list. Lists as of {e(as_of)}{"" if as_of == date else " (not refreshed today)"} ({e(rel)}).</p></div></header>\n'
+            + rough_size_section(date) +
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
+            + funnel_section(date) + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """

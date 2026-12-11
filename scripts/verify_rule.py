@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import registry as RG  # noqa: E402  the one identity: names, aliases, tied Elementix entities
 _P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))   # the one home for every rule
 RULES = {**_P["intake"]["verify"], "min_lots": _P["lot_band"]["min"]}
+OF = _P["intake"]["verify"].get("one_funnel") or {}   # Ryan, 2026-12-10, "A with conditions": one funnel for every project
 PATTERNS = _P["intake"]["patterns"]   # every code's kind, gate, wording and owner: one home (leads plan chunk 3)
 
 
@@ -241,6 +242,10 @@ def gates(row, facts, today=None, contact=None, tie=None):
         out["homebuilder"] = ("fail", (f1 or ["a land developer" if role == "developer" else hard_stop(row)])[0])
     elif role == "homebuilder":
         out["homebuilder"] = ("pass", "homebuilder (Verify facts)")
+    elif OF.get("keenan_confirmed_is_homebuilder") and (row.get("builder_confidence") or "").strip().lower() == "confirmed":
+        # Ryan, 2026-12-10 ("a"): Keenan's builder_confidence "confirmed" (his dated basis, not his grade) proves it when
+        # our Verify facts are silent; "probable" and "unclear" stay waiting
+        out["homebuilder"] = ("pass", "Keenan: builder confirmed")
     else:
         out["homebuilder"] = ("unknown", "builder not confirmed" if role else "no facts yet")
     # 2 a real project: 5+ single-family lots, named, a plan or plat
@@ -257,10 +262,18 @@ def gates(row, facts, today=None, contact=None, tie=None):
     out["theirs"] = theirs(row, facts, tie)[:2]
     # 4 timely: in or near the call window, not already building
     f4 = has("past the window", "already building")
-    tm = timing_of(row, today)
+    tm = row.get("_timing") or timing_of(row, today)   # a Projects tab row carries its own facts.place() timing
     tg = RULES.get("timing_gate", {}).get("pass_groups", [1, 2, 4])
     if f4:
         out["timely"] = ("fail", f4[0])
+    elif OF.get("estimated_date_waits") and row.get("date_estimated"):
+        # Ryan, 2026-12-10 (one funnel, condition 3): an estimated date is waiting, never a pass
+        out["timely"] = ("unknown", "waiting: the date is an estimate (" + str(row["date_estimated"]) + ")")
+    elif OF.get("missing_permits_waits") and row.get("permits_known") is False:
+        out["timely"] = ("unknown", "waiting: permit count not on record (can't tell if already building)")
+    elif OF.get("timing_cap_months") and row.get("date") and today and \
+            (today - dt.date.fromisoformat(str(row["date"])[:10])).days > OF["timing_cap_months"] * 30.44:
+        out["timely"] = ("fail", f"filed over {OF['timing_cap_months']} months ago ({str(row['date'])[:10]})")
     elif tm and tm[0] not in tg:
         out["timely"] = ("unknown", tm[1]) if tm[1].startswith("no date") else ("fail", tm[1])
     elif tm:
@@ -291,7 +304,18 @@ def triage_rows(date=None):
     return {r["id"]: r for r in json.load(open(p, encoding="utf-8"))["rows"]}
 
 
+def _test_one_funnel():
+    t = dt.date(2026, 12, 10)
+    g = gates({"builder_confidence": "confirmed"}, {}, t)
+    assert g["homebuilder"][0] == ("pass" if OF.get("keenan_confirmed_is_homebuilder") else "unknown")
+    assert gates({"builder_confidence": "probable"}, {}, t)["homebuilder"][0] == "unknown"
+    assert gates({"order": 1, "date": "2026-10-01", "lots": "20", "date_estimated": "plat book order"}, {}, t)["timely"][0] == "unknown"
+    assert gates({"order": 1, "date": "2026-10-01", "lots": "20", "permits_known": False}, {}, t)["timely"][0] == "unknown"
+    return True
+
+
 def self_test():
+    assert _test_one_funnel()
     base = {"lots": "20", "phone": "x"}
     f = {"loan_result": "CLEAR", "builder_role": "homebuilder", "product": "single-family", "stage_is_plan_or_plat": "yes"}
     assert decide(base, f)[0] == "Approve"

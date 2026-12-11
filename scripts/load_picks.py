@@ -192,7 +192,7 @@ def main():
             rep = st["reps"][tag]
             opens = [s for s in rep["slots"] if s.get("status") == "open"]
             if not opens:
-                problems.append(f"{b}: picked for {p} but {p}'s Rough has no open slot (15 filled); not added")
+                problems.append(f"{b}: picked for {p} but {p}'s Rough has no open slot ({len(rep['slots'])} filled); not added")
                 continue
             plan.append(f"add     {b} to {tag}'s Rough: {c.get('project') or 'project not named'}")
             if a.apply:
@@ -219,7 +219,7 @@ def main():
         print(f"{len(RE.record(st, a.date, src=f'runs/{a.date}/rough-state.json (load_picks.py)'))} Rough changes recorded in data/events/funnel.csv")
         write_mirrors(st, run, today)
         for t, rep in st["reps"].items():
-            print(f"  {t}: {sum(1 for s in rep['slots'] if s.get('status') == 'filled')}/{rep.get('allowed', 15)} filled")
+            print(f"  {t}: {sum(1 for s in rep['slots'] if s.get('status') == 'filled')}/{rep.get('allowed') or R.F.rough_size()} filled")
     elif not a.apply:
         print("(dry run: nothing written; add --apply --quote \"<Ryan's words>\" to load)")
     return 0

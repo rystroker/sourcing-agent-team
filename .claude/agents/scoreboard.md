@@ -101,7 +101,7 @@ published 1.4x to 2.5x). Never quote "1.72x over blended" against vendor figures
 - **Project delivered to the Capital Team:** Builder Deal Pipeline record in pipeline `791216433` with
   `hs_v2_date_entered_1322133851` in the period.
 - **Project submission:** `hs_v2_date_entered_1158225588` in the period. Target: 10 a month per rep (approved by
-  Ryan 2026-11-28, `CLAUDE.md` Open items). The Rough (15 builders per rep, rolling; no daily cap since 2026-12-01) is the
+  Ryan 2026-11-28, `CLAUDE.md` Open items). The Rough (25 builders per rep, rolling, 15 until 2026-12-10; no daily cap since 2026-12-01) is the
   Strategist's, not a target the Scoreboard scores against.
 - **Deal:** a Builder Deal Pipeline record that entered LOI Issued (`hs_v2_date_entered_1158225589`), i.e. a capital partner
   (lender or Avenue One's own origination capital) has issued terms; shown on the Headline per rep and in total (queries D7, D8).

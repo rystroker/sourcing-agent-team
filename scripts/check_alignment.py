@@ -63,7 +63,7 @@ def self_test():
         for f in ("CLAUDE.md", "README.md"):
             shutil.copy(os.path.join(ROOT, f), os.path.join(tmp, f))
         p = os.path.join(tmp, ".claude/agents/scoreboard.md")
-        s = open(p).read().replace("The Rough (15 builders per rep, rolling", "Hand size (25 per rep per loop")
+        s = open(p).read().replace("The Rough (25 builders per rep, rolling", "Hand size (25 per rep per loop")
         open(p, "w").write(s)
         found, _ = check(tmp)
         ok = any("scoreboard.md" in f and "retired" in f for f in found) and any("missing required" in f for f in found)
