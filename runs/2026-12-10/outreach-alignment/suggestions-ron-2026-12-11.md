@@ -9,7 +9,7 @@ Page: https://claude.ai/artifact/2fw5Tvv28K87PNDtt6TVMk · full prep: `prep-ron-
 | Time | Block |
 |---|---|
 | 10:15 | Lead edit access + 3 quick decisions (name, Lead created at the Pool, no-reply) |
-| 10:25 | Ron builds the 2-email sequence and the must-have Lead fields |
+| 10:25 | Ron builds the 2-email sequence and the must-have Lead fields ([list](lead-fields-for-ron.md)) |
 | 10:40 | One test lead end to end, assigned to a rep first |
 | 10:50 | One question for Ron; what's next |
 
