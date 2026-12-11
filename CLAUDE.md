@@ -87,6 +87,8 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
      The release sets the owner of a company this team created with a blank owner. Never delete or merge; no other update.
      The repo holds keys only (`data/hubspot-writes.csv`); phones and emails live in HubSpot, never in git;
    - create lead records, each linked to a contact or company (Ryan, 2026-12-11); never update or delete one;
+   - mark a sequence task Completed (status only, logged; Ryan, 2026-12-11) and enroll a contact in a sequence on Ryan's
+     yes for that contact (`reference/hubspot-sequence-enroll.md`);
    - change an existing company's owner only with Ryan's yes, through his access (company owner field only);
    - write each rep's own Loop sequence (steps, messages, enrolling that rep's Loop builders, the Loop company fields:
      Loop arm, Loop start date, Filing to mention), once Ron approves the permissions.

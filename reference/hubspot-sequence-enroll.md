@@ -22,6 +22,7 @@ Claude session ──(service key, injected by the environment)──► HubSpot
 | Read tasks, contacts, engagements | HubSpot connector (`search_crm_objects`) | **Verified** |
 | Create test company / contact / lead | HubSpot connector (`manage_crm_objects`), guard allows these creates | **Verified** |
 | Enroll through the HubSpot connector | not possible: the connector has no sequence tool | **Verified** |
+| Complete a sequence task | HubSpot connector (`manage_crm_objects` update, `hs_task_status` = COMPLETED only; guard allows exactly this) | **Verified** |
 | Unenroll | no API endpoint in the docs; a person unenrolls in the UI | Unverified |
 
 ## One-time setup (already done for the `sourcing-agent-team` cloud environment)
@@ -68,7 +69,8 @@ the rep's inbox as sender ("on behalf of") is **Unverified**: test it with one r
 | Observation | Meaning |
 |---|---|
 | 8 steps: call, email, CEO to-do, call, email, call, email, finish; delays 0, 0, 1, 1, 3, 2, 2 days; business days on | days 1, 1, 2, 3, 6, 8, 10: the timing Ryan decided |
-| After enrolling, only **one** task existed (Day 1 call, due 7:00 pm ET the same day, in a task queue, owner = enroller) | HubSpot seems to release a step only when the previous task is completed (inference from one run). If so, a late task pushes every later step, and `scripts/loop.py`'s fixed days will not match |
+| After enrolling, both Day 1 tasks were created within 5 seconds (call 22:22:06Z, Email 1 22:22:10Z; both due 7:00 pm ET the same day; owner = enroller). The first read-back saw only the call: the search lags by some seconds | zero-delay steps are created together. Whether the Day 2 step waits for the Day 1 tasks to be completed is still **Unverified** |
+| The system set the Day 1 call task to COMPLETED (connector, `hs_task_status` only). No CALL engagement appeared on the contact | completing a task does not log a call; the Loop circles (logged calls and emails) would not move from a completion alone |
 | No email went out | every step is a manual task |
 | Creating a company needs `company_sub_type`; a contact needs `a1_team`; a lead needs a contact or company | the account's required fields |
 | An email already on any contact (even as a secondary email) blocks a new contact with it | remove it there first, or use another address |
@@ -80,8 +82,8 @@ enrollment 3986568109. Any name starting `ZZZ-TEST` is an internal test record a
 
 ## Still to test (Stage 2 of `reference/handoffs/HUBSPOT-SEQUENCE-INTEGRATION.md`)
 
-- [ ] Completing a task: does HubSpot log a CALL / EMAIL engagement (the Loop circles read those)?
-- [ ] Does the next task appear only after the previous one is completed? Due dates vs `loop.py`, weekends, holidays
+- [x] Completing a task by status logs no CALL (2026-12-11). Still to test: completing an EMAIL task; a call made from inside the task
+- [ ] Does the Day 2 task appear on its date whether or not the Day 1 tasks are completed? Due dates vs `loop.py`, weekends, holidays
 - [ ] A skipped or overdue task: does the sequence continue?
 - [ ] Unenroll on reply (contact, and the whole company)
 - [ ] Enrolling the same contact twice; a contact with no email

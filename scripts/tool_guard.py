@@ -74,11 +74,16 @@ def decide(event, env, g):
             owner_only = bool(upd) and all(str(o.get("objectType", "")).lower() in ("companies", "company", "0-2")
                                            and set((o.get("properties") or {})) == {"hubspot_owner_id"}
                                            and not o.get("associations") for o in upd)
-            if upd and not owner_only:
-                bad = bad + ["an update other than a company owner"]
-            if bad or ("create" not in blob and not owner_only) or (types - allowed - {"create", "createoperation", "create_objects"}):
+            # Ryan, 2026-12-11: the system completes sequence tasks (status -> COMPLETED, nothing else on the task)
+            task_types = {"tasks", "task", "0-27"}
+            task_done = bool(upd) and all(str(o.get("objectType", "")).lower() in task_types
+                                          and (o.get("properties") or {}) == {"hs_task_status": "COMPLETED"}
+                                          and not o.get("associations") for o in upd)
+            if upd and not (owner_only or task_done):
+                bad = bad + ["an update other than a company owner or completing a task"]
+            if bad or ("create" not in blob and not (owner_only or task_done)) or (types - allowed - {"create", "createoperation", "create_objects"} - (task_types if task_done else set())):
                 return True, (f"Blocked by the team's guardrails ({system}): {spec.get('rule', '')} "
-                              f"Only creating company, contact and lead records is allowed (found: {bad or sorted(types - allowed) or 'no create'}). "
+                              f"Only creating company, contact and lead records, a company owner change or completing a task is allowed (found: {bad or sorted(types - allowed) or 'no create'}). "
                               f"Tool: {name}. Put any other change on Ron's list.")
         elif tool and tool == spec.get("tool"):
             pass
@@ -190,6 +195,11 @@ def test():
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"createRequest": {"objects": [{"objectType": "deals", "properties": {"dealname": "X"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "LEAD", "properties": {"hs_lead_name": "X"}, "associations": [{"targetObjectId": 5, "targetObjectType": "CONTACT"}]}]}}),   # Ryan, 2026-12-11: lead creates
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "LEAD", "objectId": 5, "properties": {"hs_lead_name": "Y"}}]}}),   # a lead is created, never updated
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"updateRequest": {"objects": [{"objectType": "tasks", "objectId": 5, "properties": {"hs_task_status": "COMPLETED"}}]}}),   # Ryan, 2026-12-11: complete a sequence task
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "tasks", "objectId": 5, "properties": {"hs_task_status": "COMPLETED", "hs_task_subject": "X"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "tasks", "objectId": 5, "properties": {"hs_task_status": "NOT_STARTED"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "tasks", "objectId": 5, "properties": {"hs_task_status": "COMPLETED"}}]}, "createRequest": {"objects": [{"objectType": "deals", "properties": {"dealname": "X"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"createRequest": {"objects": [{"objectType": "tasks", "properties": {"hs_task_subject": "X"}}]}}),
         ("Bash", unatt, False),
     ]
     fails = []

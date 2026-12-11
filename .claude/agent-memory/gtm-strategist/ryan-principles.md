@@ -2038,3 +2038,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Done: test contact 269742126255 enrolled in TEST-A (325798224) through the sequences API with a HubSpot service key (enrollment 3986568109); one task appeared (Day 1 call, owner Ryan); nothing sent.
 - Became: `reference/hubspot-sequence-enroll.md` is the runbook (what is verified, what each user needs, the steps, what is still to test). The HubSpot connector cannot enroll; a Personal Access Key does not work; a Service Key does.
 - Open: per-rep seat, inbox and userId; enrolling on a rep's behalf; whether a step waits for the previous task; guard for direct API calls.
+
+## 2026-12-11 · The system completes sequence tasks; guard adjusted
+- Said: "there should be no manual 'mark' in HubSpot. It needs to be done by this system"; then "the tool guard needs to be adjusted to allow this functionality around sequencing".
+- Became: ground rule 2 gains a line (mark a sequence task Completed, status only, logged; enroll on Ryan's yes for that contact). `.claude/guardrails.json` 2026-12-11.2 `task_updates`; `scripts/tool_guard.py` allows an update only when every object is a task and the only property is hs_task_status = COMPLETED (40 of 40 self-tests). Test task 123366150466 completed by the system.
+- Open (Ryan has not chosen): what triggers a completion. A: the matching call or email logged in HubSpot; B: the rep's tick on the Call Sheet. The guard cannot tell a sequence task from any other task; that stays a written rule.
