@@ -2031,3 +2031,4 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Said: "make the CEO reply optional on day 2 and have the follow up call on day 3."
 - Prompted by: TEST-A-Land Development (HubSpot sequence 325798224, clone of 325678518) built to the 2026-12-08 Loop (D1 call + Email 1, D3 CEO reply, D5 call, D6 Email 2, D8 call, D10 Email 3).
 - Became (TEST-A only; the original and CLAUDE.md Cadence row are unchanged until Ryan says so): D1 call + Email 1, **D2 CEO reply (optional, Ryan sends)**, **D3 follow-up call**, D6 Email 2, D8 call, D10 Email 3. An optional step cannot pause the sequence, so "Pause until task is completed" is off on the CEO reply task.
+- 2026-12-11: TEST-A step 3 (Day 2 optional CEO reply) stays at priority None, no queue (Ryan: "the CEO functionality is not yet working, thats the reason"). Revisit when the CEO mailbox send works: then set Medium in "The Loop" queue.
