@@ -32,10 +32,23 @@ def rd(p):
 
 
 def ts(s):
+    """Any stamp -> an aware UTC datetime, or None. Ryan, 2026-12-11 ("how many time has this happened?"): the Scoreboard
+    stamps Eastern time (-05:00); written back with a "Z" it read 5 hours older ("HubSpot 8 h ago"). Every time is UTC
+    inside this file; only labels are Eastern."""
     try:
-        return dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
-    except ValueError:
+        t = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
         return None
+    return (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)).astimezone(dt.timezone.utc)
+
+
+def et(t, fmt="%-I:%M %p ET"):
+    """An Eastern label for a UTC time, daylight saving included (America/New_York)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return t.astimezone(ZoneInfo("America/New_York")).strftime(fmt)
+    except Exception:
+        return t.astimezone(dt.timezone(dt.timedelta(hours=-5))).strftime(fmt)
 
 
 def day(s):
@@ -71,9 +84,9 @@ def hubspot(date, run, now):
     oldest_n, oldest = min(timed, key=lambda x: x[1]) if timed else ("", None)
     age_h = (now - oldest).total_seconds() / 3600 if oldest else None
     status = "fail" if missing or age_h is None or age_h > R["warn_hours"] else "warn" if age_h > R["ok_hours"] else "ok"
-    detail = [f"{n}: pulled {t.astimezone(dt.timezone(dt.timedelta(hours=-5))).strftime('%-I:%M %p ET')}" if t else f"{n}: not pulled today"
+    detail = [f"{n}: pulled {et(t)}" if t else f"{n}: not pulled today"
               for n, t in parts]
-    _et = lambda t: t.astimezone(dt.timezone(dt.timedelta(hours=-5))).strftime('%-I:%M %p ET')
+    _et = lambda t: et(t)
     _mp = mp and mp.get("date") == date and ts(mp.get("pulled_at"))
     detail.append(f"My Projects: pulled {_et(_mp)}" if _mp else "My Projects: not pulled today")
     detail += [f"{n}: {'pulled today' if t else 'not pulled today'}" for n, t in extra if n != "My Projects"]
@@ -87,7 +100,7 @@ def hubspot(date, run, now):
         if status == "ok":
             status = "warn"
     detail.append("Fix: one full HubSpot refresh (every pull, owners and activity): scripts/pull_queue.py --plan --refresh, then the Scoreboard.")
-    return {"status": status, "at": oldest.strftime("%Y-%m-%dT%H:%M:%SZ") if oldest else None,
+    return {"status": status, "at": oldest.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if oldest else None,
             "headline": ("Not pulled today: " + ", ".join(missing)) if missing else ("Fresh" if status == "ok" else
                          f"{len(und)} undone call(s) still Connected in HubSpot" if und and age_h <= R["ok_hours"] else f"Oldest pull: {oldest_n}, {_et(oldest)} ({age_h:.0f} h ago)"),
             "detail": detail}
@@ -132,7 +145,7 @@ def sheet(date):
         detail.append(f"Since {week['since']}: {f(week)}.")
     elif week and not moved:
         detail.append(f"Nothing new since {week['since']}.")
-    detail.append(f"Keenan last edited the sheet {mod.astimezone(dt.timezone(dt.timedelta(hours=-5))).strftime('%b %-d, %-I:%M %p ET')}." if mod else "Keenan's last edit: not on record.")
+    detail.append(f"Keenan last edited the sheet {et(mod, '%b %-d, %-I:%M %p ET')}." if mod else "Keenan's last edit: not on record.")
     head = (f"Since yesterday: {f(last)}" if last else "First snapshot") if moved else "No change in a week"
     return {"status": "ok" if moved else "warn", "headline": head,
             "detail": detail, "last_edit": meta.get("modifiedTime")}, cur
