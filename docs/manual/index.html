@@ -91,7 +91,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <section class="band hero"><div class="wrap">
 <h1>Builder Coverage: one place to find, call and land builder projects</h1>
 <p class="lead">Every morning the app shows each rep the builders whose project needs a loan right now, everything known about that project, and who to call. One job: turn a recorded plat or filed plan into a project the Capital Team sees.</p>
-<p style="color:var(--mute);font-size:14px">Best read on a computer: the screens below are the real app, Dec 11 build.</p>
+<p style="color:var(--mute);font-size:14px">Best read on a computer: the screens below are the real app, Dec 11 build (updated 6 pm).</p>
 <div class="stats">
 <div><div class="big">25</div><span>builders in your Rough at a time</span></div>
 <div><div class="big">6</div><span>efforts in 10 business days, one per Loop day (Day 1 = call + email)</span></div>
@@ -124,7 +124,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <li><div><b>Work "Action now" from the top</b>The 6 Loop dots on each row show where you are: green done, red missed, all empty = not started.</div></li>
 <li><div><b>Read the project before you dial</b>Headline box, the call window bar, the builder's other projects and how they fund today. Who to call is last on purpose.</div></li>
 <li><div><b>Call, then PUSH Call Log</b>Open "Log a call": pick the result, who you spoke to (or Admin), add notes, press PUSH Call Log. It lands in HubSpot as you.</div></li>
-<li><div><b>Builder engaged? Answer the Quick check</b>It sits under "Answer to unlock a slot". Fix what was wrong, answer "Financing lined up?", then Save to unlock a slot.</div></li>
+<li><div><b>Builder engaged? Answer the Quick check</b>The builder moves to "Answer to unlock a slot" as soon as you log Connected or HubSpot shows a reply. Fix what was wrong, answer "Financing lined up?", then Save to unlock a slot.</div></li>
 <li><div><b>Next builder →</b>Then glance at Coming up and My Engaged Builders.</div></li>
 </ol>
 </div></section>
@@ -138,7 +138,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <ol class="key">
 <li><span class="n">1</span><div><b>Loop dot key</b><span>Green done on pace, red missed or late, yellow Day 1 email with no call logged, empty not yet.</span></div></li>
 <li><span class="n">2</span><div><b>Mike | Ben</b><span>Your list. The number is builders in your Rough.</span></div></li>
-<li><span class="n">3</span><div><b>HubSpot Refresh</b><span>Re-reads HubSpot now. Hover for the last check time. It also runs hourly.</span></div></li>
+<li><span class="n">3</span><div><b>HubSpot Refresh</b><span>Re-reads HubSpot now. Beside it, "HubSpot checked 2:15 PM" (grey after an hour). Replies and connected calls are re-checked every 10 minutes while the page is open.</span></div></li>
 <li><span class="n">4</span><div><b>Your 25 slots</b><span>Each dot is a Rough slot. Yellow = late, dark blue = active, empty = open.</span></div></li>
 <li><span class="n">5</span><div><b>The Rough and its Loop dots</b><span>Your new prospects: Action now, then Coming up. One dot per Loop day; hover a dot for the step and date.</span></div></li>
 <li><span class="n">6</span><div><b>My Engaged Builders</b><span>Builders who engaged with you on a live project. "Answer to unlock a slot" sits at the top.</span></div></li>
@@ -146,7 +146,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <li><span class="n">8</span><div><b>Headline box</b><span>Lots, project, filing date, address. Red X on the map = the project; yellow dots = our markets.</span></div></li>
 <li><span class="n">9</span><div><b>1 · Call result</b><span>"Log a call" opens with a tap. Pick one: Connected, Voicemail, Gatekeeper, No answer, Not interested, Callback.</span></div></li>
 <li><span class="n">10</span><div><b>2 · Who you spoke to</b><span>The company's contacts, or Admin for the front desk. Then 3 · Notes (optional, no phones or emails).</span></div></li>
-<li><span class="n">11</span><div><b>PUSH Call Log</b><span>Sends result and notes to HubSpot as you, on the right company and contact. Failed? "Retry HubSpot".</span></div></li>
+<li><span class="n">11</span><div><b>PUSH Call Log</b><span>Sends result and notes to HubSpot as you, on the right company and contact. Failed? "Retry HubSpot". Wrong button? <b>Undo</b> shows on the card the same day.</span></div></li>
 <li><span class="n">12</span><div><b>Open in HubSpot · Next builder</b><span>Always at the bottom. "Mark called" is only a reminder in your browser.</span></div></li>
 </ol>
 </div>
@@ -164,6 +164,20 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <li><span class="n">4</span><div><b>Save to unlock a slot</b><span>Turns on once every row is answered. The slot refills from the Allocation Pool.</span></div></li>
 </ol>
 </div>
+
+<h3 style="margin-top:28px">What happens after you log a call</h3>
+<p>The list changes at once. The slot itself opens at the next update (the morning update, or one later in the day).</p>
+<div class="cols">
+<div class="frame"><img src="img/answered.png" alt="My Engaged Builders: Answer to unlock a slot, then Answered, the slot opens at the next update" width="1230" height="474"></div>
+<div class="frame"><img src="img/leaving.png" alt="The Rough: Action now, Coming up, then Leaving at the next update with one builder marked not interested" width="1230" height="692"></div>
+</div>
+<div class="cols">
+<div class="card"><h3>Connected, a reply or a meeting</h3><p>The builder moves to <b>Answer to unlock a slot</b>, marked "Answer · confirms next update". Save the Quick check and it moves to <b>Answered · the slot opens at the next update</b>.</p></div>
+<div class="card"><h3>Saved answers stay visible</h3><p>Open the builder to see what you answered. <b>Edit</b> reopens the Quick check if something was wrong.</p></div>
+<div class="card"><h3>Not interested</h3><p>The builder moves to <b>Leaving at the next update</b>. Its slot opens then.</p></div>
+</div>
+<div class="frame" style="max-width:640px;margin-top:14px"><img src="img/undo.png" alt="Logged call receipt: In HubSpot, Not interested, with an Undo button" width="1340" height="140"></div>
+<div class="note"><b>Wrong button?</b> The same day, press <b>Undo</b> on the card (Not interested, Connected or Callback). The builder goes back to the Rough. The call stays in HubSpot. After you undo Connected or Callback, the card shows the link <b>Change the outcome in HubSpot</b>. Change it there, or the builder still leaves at the next update.</div>
 
 <h3 style="margin-top:28px">Personal email? Ask for the company one</h3>
 <div class="frame" style="max-width:760px"><img src="img/whotocall.png" alt="Who to call card with a yellow note: personal email, ask for the company email. Phone and email blurred here." width="1444" height="220"></div>
