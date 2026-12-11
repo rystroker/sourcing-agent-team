@@ -2051,3 +2051,4 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Said: "yes, allow Lead creation and start the Elementix check".
 - Became: .claude/guardrails.json conditional.HubSpot allows LEAD creates (with COMPANY, CONTACT); tool_guard self-test: Lead create passes, Lead update blocked (35/35); CLAUDE.md ground rule 2 lists Lead creates (create only). First use: LEMA Properties · Napoleon Gardens, after its "is it theirs" check.
 - The Elementix ownership lookup for LEMA (match_entity) was declined at the permission prompt; not retried.
+- 2026-12-11: "remember that the Lead Creation needs to use the Hubspot MCP, not the API" → D-025: Leads go through the HubSpot MCP connector (manage_crm_objects), never the REST API or a private-app token; Ron's handoff gives field names and ids only. Loop enrollment (a sequences API call) is not available through the MCP: the rep starts the Loop.
