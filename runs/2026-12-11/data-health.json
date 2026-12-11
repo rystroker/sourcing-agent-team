@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "built_at": "2026-12-11T11:49:08Z",
+ "built_at": "2026-12-11T14:41:40Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -31,10 +31,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 28 new projects, 0 projects newly dated, 99 new leads",
+   "headline": "Since yesterday: 0 new projects, 0 projects newly dated, 99 new leads",
    "detail": [
     "Pulled today (2026-12-11).",
-    "Since the last pull (2026-12-10): 28 new projects, 0 projects newly dated, 99 new leads.",
+    "Since the last pull (2026-12-10): 0 new projects, 0 projects newly dated, 99 new leads.",
     "Keenan last edited the sheet Dec 10, 5:14 PM ET."
    ],
    "last_edit": "2026-12-10T22:14:01.221Z",
@@ -56,7 +56,7 @@
     "Newest plat in review: Nov 13, 2026",
     "Newest plan filed: Nov 11, 2026",
     "Newest lead added: Dec 3, 2026",
-    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), Fort Bend (Houston) (last Nov 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Forsyth (Atlanta) (last Nov 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025), Montgomery (Houston) (last Feb 2026) and more.",
+    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), Fort Bend (Houston) (last Nov 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Williamson (Austin) (last Jul 2025), Forsyth (Atlanta) (last Nov 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025) and more.",
     "2 new leads are scheduled ahead (e.g. on a council agenda); see the new leads tab."
    ],
    "newest": {
@@ -71,13 +71,14 @@
     "Fort Bend (Houston)",
     "Rowan (Charlotte)",
     "Gaston (Charlotte)",
+    "Williamson (Austin)",
     "Forsyth (Atlanta)",
     "Galveston (Houston)",
     "Iredell (Charlotte)",
     "Montgomery (Houston)",
     "Johnston (Raleigh)",
     "Mecklenburg (Charlotte)",
-    "Williamson (Austin)",
+    "Harnett (Raleigh)",
     "Wake (Raleigh)",
     "Cabarrus (Charlotte)",
     "Chatham (Raleigh)"
@@ -94,11 +95,16 @@
   },
   "elementix": {
    "status": "warn",
-   "headline": "1 check due",
+   "headline": "7 checks due",
    "detail": [
     "9 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 3 to Dec 11.",
-    "Due: JR Homes \u00b7 last checked 2026-12-03: re-check after 7 days"
+    "Due: JR Homes \u00b7 last checked 2026-12-03: re-check after 7 days",
+    "Due: Cross Custom Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: Arthur Rutenberg Homes franchise \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: Family Building Company \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
+    "Due: Scott Lee Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07"
    ],
    "oldest": "2026-12-03",
    "label": "Elementix",

@@ -845,6 +845,29 @@ def check_web_presence(run, root):
     return bad
 
 
+def check_lead_door(run, root):
+    """Ryan, 2026-12-11: "leads should NOT make It to the call list without first going through the signal radar door".
+    A lead row (site code NL-...) on the day's projects.csv or Call List must be a lead the Radar loader placed in
+    Allocation (runs/<d>/radar-loaded.json), or grandfathered (data/registry/lead-door-grandfathered.csv)."""
+    date = os.path.basename(os.path.normpath(run))
+    rl = os.path.join(run, "radar-loaded.json")
+    ok = {x.get("site_code") for x in (json.load(open(rl, encoding="utf-8")).get("rows", []) if os.path.exists(rl) else [])
+          if x.get("where") == "Allocation" and x.get("site_code")}
+    gf = os.path.join(root, "data", "registry", "lead-door-grandfathered.csv")
+    ok |= {r["site_code"] for r in rd(gf)} if os.path.exists(gf) else set()
+    bad, seen = [], set()
+    for f in (os.path.join(root, "data", f"sheet-{date}", "projects.csv"), os.path.join(run, "call-list.csv")):
+        if not os.path.exists(f):
+            continue
+        for r in rd(f):
+            sc = (r.get("site_code") or "").strip()
+            if sc.startswith("NL-") and sc not in ok and (f, sc) not in seen:
+                seen.add((f, sc))
+                bad.append(f"{os.path.basename(f)}: lead {sc} ({r.get('builder', '')}, {r.get('project', '')}) is on the list without "
+                           f"passing the Signal Radar (not loaded to Allocation by scripts/load_approved.py)")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -873,7 +896,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
           ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
-          ("not_theirs", "Not theirs: no excluded project on any card or board", check_not_theirs)]
+          ("not_theirs", "Not theirs: no excluded project on any card or board", check_not_theirs),
+          ("lead_door", "Leads: the Signal Radar is the only door to the Call List", check_lead_door)]
 
 
 def run_checks(run, root, only=None):
@@ -1060,6 +1084,8 @@ def self_test():
     _rows = list(csv.DictReader(open(_cl, encoding="utf-8"))) if os.path.exists(_cl) else []
     _cols = list(_rows[0].keys()) if _rows else ["builder", "call_window", "hubspot_company_id"]
     _rows.append({**{k: "" for k in _cols}, "builder": "Planted Pool Builder", "call_window": "in window"})
+    if "site_code" in _cols:   # plant: a lead on the Call List that never passed the Radar (lead_door)
+        _rows.append({**{k: "" for k in _cols}, "builder": "Planted Lead Builder", "site_code": "NL-PLANTED0", "call_window": "in window"})
     with open(_cl, "w", newline="", encoding="utf-8") as _f:
         _w = csv.DictWriter(_f, fieldnames=_cols); _w.writeheader(); _w.writerows(_rows)
     _st = json.load(open(_ps)); _r0 = _st["reps"][sorted(_st["reps"])[0]]   # plant: a touch logged on another record

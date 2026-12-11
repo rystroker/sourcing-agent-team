@@ -242,7 +242,7 @@ Ryan, 2026-12-10: "I want to tidyup all of my ongoing efforts and stamp the MVP.
 | OI-17 | Ben | Re-enter the Quick check for JR Homes and Designer Construction | 2 locked slots; the MVP gate's rep save |
 | OI-18 | Ben | New Home Inc: Day 8 call to Dallas Poulk; Email 3 by Dec 15 | New Home's Loop |
 | FLAG-dates | REPS | Priority dates: every Priority project dated: 1 finding(s), e.g. Priority project with no date: JR Homes · McKee Road Subdivision (group 1) | a true card for the reps |
-| FLAG-pool_hubspot | REPS | Every Allocation builder has a HubSpot company: 9 finding(s), e.g. Giddens Homes is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it | a true card for the reps |
+| FLAG-pool_hubspot | REPS | Every Allocation builder has a HubSpot company: 3 finding(s), e.g. LEMA Properties is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it | a true card for the reps |
 | OI-19 | REPS | Untrack runs/2026-12-0{7,8,9}/lead-contacts-elementix.csv once OI-01 lands and the 7 companies are written; give paid contacts a home outside git | contacts out of the repo |
 | OI-20 | REPS | Builder Coverage Guide update (branch claude/manual-2026-12-07, scheduled Fri Dec 11 noon) | an accurate guide for reps and Ron |
 
@@ -258,5 +258,6 @@ Ryan, 2026-12-10: "I want to tidyup all of my ongoing efforts and stamp the MVP.
 - 2026-12-09: section 11 added: the target lead process, builder-first and trigger-driven (Ryan: "A yes").
 - 2026-12-09: section 11: qualified = 6 proven gates, two sources for the builder-project tie; exceptions as patterns (Ryan: "a").
 - 2026-12-11: section 11: the 6 gates run in a fixed order (Timely, Real homebuilder, Real project, Not financed, Truly theirs, Reachable); first miss reported; the 5-gate "Fit" grouping retired (Ryan: "the order Is Important", "a").
+- 2026-12-11: the Signal Radar is the only door for a lead onto the Call List (Ryan: "leads should NOT make It to the call list without first going through the signal radar door"); new_leads.py --emit no longer adds lead rows; check_run "lead_door".
 - 2026-12-09: section 11: the sales manager workflow, auto-approve to the Pool with undo (Ryan: "a").
 - 2026-12-10: section 12 added: the MVP stamp, what is live and what is open (Ryan: "I want to tidyup all of my ongoing efforts and stamp the MVP").
