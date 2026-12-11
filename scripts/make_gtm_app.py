@@ -21,6 +21,7 @@ import argparse, html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_app as A  # noqa: E402
+import registry as REG  # noqa: E402
 
 ROOT = A.ROOT
 RADAR = os.path.join(ROOT, "dashboards", "gtm-strategist", "radar")
@@ -191,6 +192,7 @@ def radar_page(date=None):
     for k in ("projects", "builders", "hubspot_matches"):
         d = json.load(open(os.path.join(RADAR, "data", k + ".json"), encoding="utf-8"))
         data[k] = d["rows"] if isinstance(d, dict) else d
+    data["hubspot_matches"] = REG.drop_wrong_matches(data["hubspot_matches"])   # a person's "different" verdict is final
     shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
     code = "\n".join(open(os.path.join(RADAR, f), encoding="utf-8").read() for f in ("calc.js", "grid.js", "app.js"))
     # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"

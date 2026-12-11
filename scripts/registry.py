@@ -342,6 +342,12 @@ def is_wrong_company(name, company_id, reg=None):
     return bool(company_id) and str(company_id) in wrong_ids(reg.resolve(name) or reg.resolve(name, company_id), reg=reg)
 
 
+def drop_wrong_matches(rows, name_key="builder", id_key="hubspot_record_id"):
+    """Radar name-match rows without any whose company a person marked "different" for that builder (dupe-verdicts.csv).
+    Ryan, 2026-12-11: WEAVER HOMES matched the Mars PA record by name; the Fayetteville NC record is the builder."""
+    return [x for x in rows if not (x.get(id_key) and is_wrong_company(x.get(name_key), x.get(id_key)))]
+
+
 # ------------------------------------------------------------------ not theirs (Ryan, 2026-12-10)
 def _pn(s):
     return "p:" + re.sub(r"[^a-z0-9]+", " ", (s or "").replace("\\n", " ").lower()).strip()

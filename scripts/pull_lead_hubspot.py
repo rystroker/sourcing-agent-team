@@ -67,7 +67,7 @@ def company_ids(snap):
     high = {}
     if os.path.exists(hm):
         d = json.load(open(hm, encoding="utf-8"))
-        for x in (d["rows"] if isinstance(d, dict) else d):
+        for x in REG.drop_wrong_matches(d["rows"] if isinstance(d, dict) else d):
             if x.get("match_confidence") == "High" and x.get("hubspot_record_id"):
                 high.setdefault(F.norm(x.get("builder")), str(x["hubspot_record_id"]))
     ids = {}
