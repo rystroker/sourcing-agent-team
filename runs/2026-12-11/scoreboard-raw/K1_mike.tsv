@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled]
-# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (34 rows); earlier rows carried
+# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (34 rows); earlier rows carried [3rd 2026-12-11 refresh: tail from 2026-12-08 re-pulled]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121993711109	2026-11-24	Unassigned
 Unassigned	122002812544	2026-11-24	Unassigned
@@ -86,7 +86,7 @@ Anchor Loans	122399170413	2026-12-01	17682212985
 PRESPRO Homes & Neighborhoods	122346569040	2026-12-01	21134433689
 Caruso Homes	122346245273	2026-12-01	21136298077
 Flintrock Builders	122271695527	2026-11-30	31379989834
-RiverWild	122358295160	2026-12-01	31952098156
+RiverWild	122358295160	2026-12-01	62362749024
 Ascot Homes	122320752016	2026-12-01	33759721627
 Executive Construction Homes	122238425884	2026-11-30	53509263397
 Executive Construction Homes	122247657116	2026-11-30	53509263397
@@ -158,7 +158,6 @@ Wickenden Partners	123133532991	2026-12-10	30627231373
 Vitale Homes	123136412784	2026-12-10	30630571448
 Zenodro Homes	122989461005	2026-12-08	30635171844
 Newmark Homes Houston	123011257139	2026-12-08	31380946806
-RiverWild	123008781103	2026-12-08	31952098156
 Neal Communities	123022055811	2026-12-08	34489726285
 City Choice Homes	123074133096	2026-12-09	36267256757
 West Point Builders	123021890071	2026-12-08	38842182154
@@ -180,3 +179,4 @@ Avenue One	123021798228	2026-12-08	60370376830
 BBE Law	122983874130	2026-12-08	60944228676
 Weaver Homes	123062369974	2026-12-09	61859839855
 TL Hardin	123013429624	2026-12-08	62247136864
+RiverWild	123008781103	2026-12-08	62362749024

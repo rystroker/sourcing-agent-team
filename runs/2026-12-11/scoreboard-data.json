@@ -38,8 +38,8 @@
   "C1 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-11-30' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
   "C2 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [week 2026-11-30 re-pulled 2026-12-04] [rows from 2026-12-07 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
   "C2 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-30' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [week 2026-11-30 re-pulled 2026-12-04] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
-  "C3 (Ben Conte)": "SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-11 refresh]",
-  "C3 (Michael Lipman)": "SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-11 refresh]",
+  "C3 (Ben Conte)": "SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-11 3rd refresh]",
+  "C3 (Michael Lipman)": "SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-11 3rd refresh]",
   "D1": "D1 [pulled 2026-12-11 refresh]",
   "D2": "D2 [pulled 2026-12-11 refresh]",
   "D3": "D3 [pulled 2026-12-11 refresh; result identical to earlier 2026-12-11 pull, re-read]",
@@ -76,7 +76,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 refresh; result identical to earlier pull, re-read]"
  },
  "run_date": "2026-12-11",
- "generated_at": "2026-12-11T06:05:41-05:00",
+ "generated_at": "2026-12-11T12:10:38-05:00",
  "previous_run": "2026-12-10",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -260,8 +260,8 @@
   "arms": {
    "loop": {
     "builders": 16,
-    "touches": 28,
-    "emails_sent": 18,
+    "touches": 26,
+    "emails_sent": 16,
     "calls_logged": 10,
     "calls_spoken": 2,
     "replied": 1,
@@ -1029,7 +1029,7 @@
     },
     {
      "builder": "RiverWild",
-     "company_id": "31952098156",
+     "company_id": "62362749024",
      "touches": 2,
      "calls": 0,
      "texts_logged_as_calls": 0,
@@ -1255,7 +1255,7 @@
     "2026-11-16": 80,
     "2026-11-23": 45,
     "2026-11-30": 71,
-    "2026-12-07": 42
+    "2026-12-07": 45
    },
    "last_14_days": {
     "window": [
@@ -1334,9 +1334,9 @@
      "calls_outbound": 10,
      "calls_inbound": 0,
      "calls_texted": null,
-     "meetings": 7,
+     "meetings": 6,
      "touches": 28,
-     "email_replies": 6,
+     "email_replies": 7,
      "call_replies_connected": null,
      "new_builders": 5,
      "engaged_entered": 5,
@@ -1366,9 +1366,9 @@
      "calls_outbound": 17,
      "calls_inbound": 0,
      "calls_texted": null,
-     "meetings": 7,
+     "meetings": 6,
      "touches": 66,
-     "email_replies": 16,
+     "email_replies": 17,
      "call_replies_connected": null,
      "new_builders": 9,
      "engaged_entered": 13,
@@ -1562,9 +1562,9 @@
      "calls_outbound": 10,
      "calls_inbound": 0,
      "calls_texted": null,
-     "meetings": 7,
+     "meetings": 6,
      "touches": 28,
-     "email_replies": 6,
+     "email_replies": 7,
      "call_replies_connected": null,
      "new_builders": 5,
      "replies": null,
@@ -2274,7 +2274,7 @@
     "2026-11-16": 72,
     "2026-11-23": 25,
     "2026-11-30": 58,
-    "2026-12-07": 27
+    "2026-12-07": 29
    },
    "last_14_days": {
     "window": [
@@ -2292,7 +2292,7 @@
      "Wrong number": 1
     },
     "emails_sent": 61,
-    "email_replies": 19,
+    "email_replies": 20,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",

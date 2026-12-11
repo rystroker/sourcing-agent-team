@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16' [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled]
-# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (6 rows); earlier rows carried
+# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (6 rows); earlier rows carried [3rd 2026-12-11 refresh: tail from 2026-12-08 re-pulled]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call outcome [hs_call_disposition]	Company [hs_object_id]
 NEW HOME INC LLC	122446465864	2026-12-02	73a0d17f-1163-4015-bdd5-ec830791da20	19238114686
 NEW HOME INC LLC	122446242652	2026-12-02	b2cf5968-551e-4856-9783-52b3da59a7d0	19238114686

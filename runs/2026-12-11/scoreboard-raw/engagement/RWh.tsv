@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-12' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [pulled 2026-12-11 refresh]
-# footer: Showing 14 of 14 total results.
+# footer: Showing 15 of 15 total results. [3rd 2026-12-11 refresh: +1 row, Gavin OHara reply on 22831272813]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-12-10T20:38:58Z	Justin Martina (98062500)	9127760448
 2026-12-09T18:03:25Z	Michael Lipman (81820750)	19109070614
@@ -7,6 +7,7 @@
 2026-12-09T21:46:47Z	David Agee (82901291)	19109070614
 2026-12-10T17:28:23Z	Gavin OHara (80449183)	19109070614
 2026-12-10T15:06:23Z	Ben Conte (404745642)	22831272813
+2026-12-11T16:49:55Z	Gavin OHara (80449183)	22831272813
 2026-12-09T14:51:51Z	Michael Lipman (81820750)	29955999753
 2026-12-10T15:41:28Z	Michael Lipman (81820750)	39739680635
 2026-12-10T17:09:34Z	Michael Lipman (81820750)	50113555871

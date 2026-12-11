@@ -1,5 +1,5 @@
 # query: X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 refresh; result identical to earlier pull, re-read]
-# footer: none (row-level; 12 + 17 = 29 of 29 total objects; blank = property empty)
+# footer: none (row-level; 12 + 17 = 29 of 29 total objects; blank = property empty) [3rd 2026-12-11 refresh: re-read live, unchanged]
 name	owner	engaged_date	notes_last_contacted
 Roofstock	Michael Lipman	2025-07-21	2026-07-15
 Google	Michael Lipman		2026-11-17
