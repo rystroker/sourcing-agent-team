@@ -1,42 +1,43 @@
-# Ryan's suggestions for Ron, Fri Dec 11, 9–11 am ET
+# Ryan + Ron: sequence focus, Fri Dec 11, 10:15–10:55 am ET (40 min)
 
 Page: https://claude.ai/artifact/2fw5Tvv28K87PNDtt6TVMk · full prep: `prep-ron-2026-12-11.md`
 
-**The pitch:** small and checkable. One real lead goes end to end while Ron watches. Every write is logged and read back.
+**Do first:** Lead edit access for Ryan's HubSpot user. Everything else waits on it.
 
 ## Run of show
 
-| Time | Block | Outcome |
-|---|---|---|
-| 9:00 | Walk the page: 7 steps, 5 gates | Ron sees where the app writes |
-| 9:15 | 5 decisions, one at a time | Lead name, trigger, sequence, no-reply, day N |
-| 9:45 | Ron builds: Lead access, 14 fields, 2-email sequence | Ready to run |
-| 10:30 | One test lead, end to end | Company + Lead in HubSpot, sequence started |
-| 10:50 | What's next, and what Ron doesn't owe us this week | A short list |
+| Time | Block |
+|---|---|
+| 10:15 | Lead edit access + 4 quick decisions (name, when the Lead is created, no-reply, day N) |
+| 10:25 | Ron builds the 2-email sequence and the must-have Lead fields |
+| 10:40 | One test lead end to end, assigned to a rep first |
+| 10:50 | One question for Ron; what's next |
 
 ## Suggestions
 
-| # | Suggest | Why |
+| # | Suggest | Why it helps Ron |
 |---|---|---|
-| 1 | **One test lead, live in the session.** Ron watches the write and checks the record | Answers "is Claude accurate?" with one record, not a plan |
-| 2 | **The app writes through Ryan's access, and every write is listed for Ron.** The ledger already logs intent → created → verified | Ron can audit; nothing hidden |
-| 3 | **Lead name: Builder – Project (County ST)** | The rep reads the builder first; the county separates repeats |
-| 4 | **Create the Lead at qualify, owner blank; set the owner once, at allocation** | One owner write, at one moment. Needs item 17: owner optional on create |
-| 5 | **Reps enroll the Lead's contact in the sequence by hand (one click) for the MVP** | No new automation for Ron. Sends from the rep's own inbox |
-| 6 | **The app reads "day N" from fields HubSpot already has:** date entered Attempting + "primary contact enrolled in sequence" | No new field; nobody types anything |
-| 7 | **Let HubSpot move Lead stages on activity** (Attempting on first outreach, Connected on a reply or connected call), if the setting is on | Stages stay true without rep clicks |
-| 8 | **Our disqualification reasons, required:** already financed · not their project · not a builder · too late · no capital need · wrong contact · no response | Today 142 of 155 lost deals have no reason |
-| 9 | **The rep's "Quick check yes" creates the Deal from the Lead;** a workflow copies lots, site and filing to the Deal | One click; deal owner = company owner |
-| 10 | **Inbound calls:** 0 logged in the last 30 days (Ben 17 outbound, Mike 5). Are inbound calls from Granola or the phone system reaching HubSpot? | "Engaged" depends on them |
+| 1 | One test lead, live in the session | You check one record yourself |
+| 2 | Every write the app makes goes on a list you can see | You can audit anything |
+| 3 | Lead name: Builder – Project (County ST) | Easy to find; no duplicates across counties |
+| 4 | Lead created when it qualifies; owner set once, when Ryan assigns it · **Needs:** owner optional on create | One owner change, at one moment |
+| 5 | Reps add the contact to the sequence by hand (one click) | No new automation for you to build |
+| 6 | Our own disqualification reasons, required (142 of 155 lost deals have no reason; the field was optional) | Clean reporting |
+
+## Later, if time
+
+- The app reads "day N" from fields HubSpot already has (date entered Attempting; enrolled in sequence)
+- HubSpot moves Lead stages on activity (Attempting at the first attempt, Connected at a reply)
+- The rep creates the Deal in HubSpot when they confirm the project; a workflow copies the Lead fields to it
+
+## Question for Ron
+
+Ryan sees 0 inbound calls logged in 30 days. Is that a feed gap (Granola, the reps' call-notes app, or the phone system), or truly none?
 
 ## What Ron doesn't owe us this week
 
-- Email templates (reps copy and paste)
+- Nothing else this week
+- Email templates (reps paste them until the app drafts them)
 - Parcel data in production (stays in dev)
-- The CEO mailbox (item 7): the Loop runs without that step for now
-- Lead prioritization work (starts next week)
-
-## Ask Ron for
-
-- [ ] Lead edit access for Ryan's user (blocks everything)
-- [ ] The Monday-board task list, so Justin and Trevor can rank it
+- The CEO-reply mailbox (the Loop, our 10-day outreach cadence, runs without that step for now)
+- Lead prioritization (starts next week)
