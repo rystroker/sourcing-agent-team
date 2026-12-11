@@ -65,3 +65,8 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id
 2026-12-10T22:13:12Z,B48c49282,JR Homes of North Carolina,verified,62356597011,,404745642,"read back: owner Ben, Homebuilder, NC, AO key",create_company,
 2026-12-10T22:13:12Z,B63311cd3,Impression Homes (Charlotte NC),verified,62356610688,,404745642,"read back: owner Ben, Homebuilder, NC, AO key",create_company,
 2026-12-11T18:33:08Z,B0b3c97e4,Sangster Investments,owner_set,39089855536,,404745642,"owner blank -> Ben Conte on Ryan's yes (""I will make Ben the HubSpot Owner - can you do that for me?""); read back 2026-12-11: Ben Conte",owner_change,
+2026-12-11T22:43:40Z,B98640020,LEMA Properties,intent,,,404745642,"create_company: live duplicate search to run, then write; plan 2026-12-11",create_company,
+2026-12-11T22:43:52Z,B98640020,LEMA Properties,created,62509833093,269741631844,404745642,,create_company,
+2026-12-11T22:43:52Z,c:B98640020|release|1,LEMA Properties,created,62509833093,269741631844,,created with company 62509833093,create_contact,
+2026-12-11T22:44:07Z,B98640020,LEMA Properties,verified,62509833093,269741631844,404745642,"read back 2026-12-11: company owner Ben, sub-type Homebuilder, 1 contact; contact a1_team Sourcing, owner Ben; Lead 614298653482 assoc contact+company",create_company,
+2026-12-11T22:44:07Z,AO-B98640020-NL-98FD9A0F,LEMA Properties,verified,62509833093,269741631844,404745642,"Lead 614298653482 (Napoleon Gardens, finished_lots) created via HubSpot MCP (D-025), read back",create_lead,

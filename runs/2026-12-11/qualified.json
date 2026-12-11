@@ -1283,12 +1283,12 @@
   {
    "gate": "Truly theirs",
    "in": 35,
-   "kept": 6,
+   "kept": 7,
    "stops": [
     {
      "result": "unknown",
      "why": "address check not run yet",
-     "n": 14
+     "n": 13
     },
     {
      "result": "unknown",
@@ -1354,8 +1354,8 @@
   },
   {
    "gate": "Reachable",
-   "in": 6,
-   "kept": 5,
+   "in": 7,
+   "kept": 6,
    "stops": [
     {
      "result": "unknown",
@@ -1366,6 +1366,45 @@
   }
  ],
  "qualified": [
+  {
+   "id": "pi:10026167",
+   "builder": "LEMA Properties LP",
+   "builder_id": "B98640020",
+   "project": "Napoleon Gardens",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": 7,
+   "source": "lead tab",
+   "stop": null,
+   "stop_result": "pass",
+   "stop_why": "qualified",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "7 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "7 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "pass",
+     "why": "parcel owner LEMA PROPERTIES LP is the builder (registry)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
   {
    "id": "pi:1676325",
    "builder": "Evans Coghill Homes",
@@ -1566,6 +1605,7 @@
   "AISLA LLC",
   "CLEAR CONSTRUCTION GROUP LLC",
   "Evans Coghill Homes",
+  "LEMA Properties LP",
   "MX4 Real Estate & Investments Group / MX4 Construction",
   "SKYLINE HOME BUILDERS LLC"
  ],
@@ -1657,9 +1697,9 @@
    "metro": "Houston",
    "lots": 7,
    "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "address check not run yet",
+   "stop": null,
+   "stop_result": "pass",
+   "stop_why": "qualified",
    "gates": {
     "timely": {
      "result": "pass",
@@ -1678,8 +1718,8 @@
      "why": "loan check CLEAR"
     },
     "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
+     "result": "pass",
+     "why": "parcel owner LEMA PROPERTIES LP is the builder (registry)"
     },
     "reachable": {
      "result": "pass",

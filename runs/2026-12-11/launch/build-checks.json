@@ -13,21 +13,27 @@
   "engage": [],
   "engaged_effort": [],
   "facts": [],
-  "funnel": [],
+  "funnel": [
+   "Rough log: Four Corners of Charlotte (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: Tiara Homes (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: SHAIL CONSTRUCTION (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: Exeter Building Company (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: Cross Custom Homes (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: SKYLINE HOME BUILDERS (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: Scott Lee Homes (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: Speight Built (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: LEMA Properties (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: Family Building Company (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json",
+   "Rough log: CMC Enterprises (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json"
+  ],
   "gtm": [],
   "health": [],
   "health_time": [],
-  "held_off": [
-   "Rock Service Station, LLC: a held name on the Call List"
-  ],
+  "held_off": [],
   "hubspot": [],
-  "hubspot_link": [
-   "ben: SKYLINE HOME BUILDERS has no HubSpot company; run scripts/pull_company_match.py and rough.py",
-   "mike: Exeter Building Company has no HubSpot company; run scripts/pull_company_match.py and rough.py",
-   "mike: SHAIL CONSTRUCTION has no HubSpot company; run scripts/pull_company_match.py and rough.py",
-   "mike: Speight Built has no HubSpot company; run scripts/pull_company_match.py and rough.py",
-   "mike: Tiara Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py"
-  ],
+  "hubspot_link": [],
   "lead_door": [],
   "leads": [],
   "loop": [],
@@ -36,9 +42,7 @@
   "note": [],
   "one_row": [],
   "pool_hubspot": [
-   "LEMA Properties is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "Rock Service Station, LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
+   "LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
   ],
   "pool_link": [],
   "pulls": [],
@@ -48,18 +52,7 @@
   "schema": [],
   "scoreboard": [],
   "touches": [],
-  "triage": [
-   "Cross Custom Homes (pi:11500627): already worked (company in a Rough) but on the triage list",
-   "Cross Custom Homes (pi:6724566): already worked (company in a Rough) but on the triage list",
-   "Scott Lee Homes (pi_raleigh:2502283): already worked (company in a Rough) but on the triage list",
-   "Four Corners of Charlotte (pi:1650362): already worked (company in a Rough) but on the triage list",
-   "Arthur Rutenberg Homes franchise (Monterey Bay Construction) (pi:1676257): already worked (company in a Rough) but on the triage list",
-   "Four Corners of Charlotte (pi:4934347): already worked (company in a Rough) but on the triage list",
-   "Family Building Company (pi_raleigh:19399255): already worked (company in a Rough) but on the triage list",
-   "Four Corners of Charlotte (pi:1650056): already worked (company in a Rough) but on the triage list",
-   "Four Corners of Charlotte (pi:1650531): already worked (company in a Rough) but on the triage list",
-   "Four Corners of Charlotte (pi:1650092): already worked (company in a Rough) but on the triage list"
-  ],
+  "triage": [],
   "web": [],
   "web_hold": []
  }
