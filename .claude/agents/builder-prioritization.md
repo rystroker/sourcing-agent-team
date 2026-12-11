@@ -55,13 +55,15 @@ self-check. Run every script with `python3 -I`.
    then `scripts/sheet_json_to_csv.py data/sheet-<today>`. Then, every morning even when the snapshot already existed,
    Keenan's "just new project leads" tab (Ryan, 2026-12-02:
    live): pull `'just new project leads'!A1:Y1000` verbatim to `data/sheet-<today>/raw/new-leads-00.json` and run
-   `python3 -I scripts/new_leads.py --date <today> --emit`. It adds the leads to that day's `projects.csv` as ordinary
-   project rows (site codes `NL-...`, stages mapped as Ryan approved) and writes `runs/<today>/new-leads.md` and
-   `new-leads-contacts.csv`. The leads then go through `prioritize.py` and the loan check like any project; for a lead's
+   `python3 -I scripts/new_leads.py --date <today> --emit`. It writes `runs/<today>/new-leads.md` and
+   `new-leads-contacts.csv` and clears lead rows (site codes `NL-...`) from that day's `projects.csv`. **The Signal Radar is
+   the only door (Ryan, 2026-12-11: "leads should NOT make It to the call list without first going through the signal
+   radar door"):** a lead joins `projects.csv`, and so the Call List and the Pool, only through `load_approved.py` below
+   (approved, loan check done, a contact on record). `check_run.py` "lead_door" fails any other lead row. For a lead's
    loan check, use the Elementix entity in the tab's `elementix_url` column. If the tab is missing, say so in Blocked /
    flagged and carry on.
    **Radar approvals (Ryan, 2026-12-07: "once they are approved on the radar, kick them automatically to the loan check.
-   Those that don't clear the loan check, keep them on the radar tab").** Right after `new_leads.py --emit` (which rewrites
+   Those that don't clear the loan check, keep them on the radar tab").** Right after `new_leads.py --emit` (which clears
    the NL- rows), run `python3 -I scripts/load_approved.py --date <today>`. It loads only leads Ryan approved on the Radar
    (or the Verify rule approved, when triage did not hold it) whose loan check is done (`runs/*/lead-loan-checks*.csv`, else
    `data/verify/facts.csv`) as NL- project rows, with a "keep" row on `decisions-loan.csv` and Keenan's contacts. CLEAR,

@@ -46,9 +46,23 @@ def site_code(l):
     return "NL-" + hashlib.md5((l.get("county", "") + "|" + l.get("project", "")).encode()).hexdigest()[:8].upper()
 
 
+GRANDFATHERED = os.path.join(ROOT, "data", "registry", "lead-door-grandfathered.csv")
+
+
+def grandfathered():
+    """{site_code} kept on the project list without a Radar load: the project of a rep's Rough slot on 2026-12-11, the day
+    the Radar became the only door (data/registry/lead-door-grandfathered.csv)."""
+    if not os.path.exists(GRANDFATHERED):
+        return set()
+    return {r["site_code"] for r in csv.DictReader(open(GRANDFATHERED, newline="", encoding="utf-8")) if r.get("site_code")}
+
+
 def emit(snap, rd, leads, out):
-    """Live mode: the leads join the day's copy of Keenan's sheet as ordinary project rows (site codes NL-...), so the
-    Call List, the board, the call sheets, the loan check and the refill treat them like any project. Idempotent."""
+    """Writes the leads' contacts (runs/<d>/new-leads-contacts.csv, read by the Radar and the cards) and clears lead rows
+    (site codes NL-...) from the day's copy of Keenan's sheet. Ryan, 2026-12-11: "leads should NOT make It to the call
+    list without first going through the signal radar door": only scripts/load_approved.py (approved on the Radar, loan
+    check done, a contact on record) adds a lead to projects.csv, run right after this. Until 2026-12-11 this step added
+    every lead (51 of 83 that day had never passed the Radar). Kept: grandfathered() rows. Idempotent."""
     pp = os.path.join(snap, "projects.csv")
     rows = list(csv.DictReader(open(pp, newline="", encoding="utf-8")))
     cols = list(rows[0].keys())
@@ -57,6 +71,7 @@ def emit(snap, rd, leads, out):
         metro.setdefault(r["county"], {}).setdefault(r["metro"], 0)
         metro[r["county"]][r["metro"]] += 1
     rows = [r for r in rows if not r.get("site_code", "").startswith("NL-")]
+    keep = grandfathered()
     contacts = []
     for l, o in zip(leads, out):
         kind, _ = map_stage(l.get("stage"))
@@ -79,7 +94,8 @@ def emit(snap, rd, leads, out):
                     "lots": l.get("lots", "") if (l.get("lots") or "").strip().isdigit() else "", "homes_permitted": "0", "homes_sold": "0",
                     "site_code": site_code(l), "address": l.get("project", ""),
                     "note": (f"lead stage: {sub}; " if sub else "") + f"from Keenan's new project leads tab: {l.get('stage', '')} ({l.get('signal_date_basis', '')}); source {l.get('source', '')}"})
-        rows.append(row)
+        if row["site_code"] in keep:
+            rows.append(row)
         contacts.append({"builder": b, "site_code": row["site_code"], "project": l.get("project", ""),
                          **{k: l.get(k, "") for k in ("contact_1_name", "contact_1_title", "contact_1_phones", "contact_1_emails",
                                                       "contact_2_name", "contact_2_title", "contact_2_phones", "contact_2_emails",
@@ -88,13 +104,14 @@ def emit(snap, rd, leads, out):
         w = csv.DictWriter(f, fieldnames=cols); w.writeheader(); w.writerows(rows)
     with open(os.path.join(rd, "new-leads-contacts.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(contacts[0])); w.writeheader(); w.writerows(contacts)
-    print(f"live: {len(contacts)} leads added to {pp} (site codes NL-...); contacts in {rd}/new-leads-contacts.csv")
+    print(f"{len(contacts)} leads read; lead rows cleared from {pp} ({len(keep)} grandfathered kept); the Radar loader "
+          f"(scripts/load_approved.py) adds the approved ones; contacts in {rd}/new-leads-contacts.csv")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
-    ap.add_argument("--emit", action="store_true", help="live (Ryan, 2026-12-02: \"1\"): add the leads to the day's projects.csv and write the contacts file")
+    ap.add_argument("--emit", action="store_true", help="write the leads' contacts file and clear lead rows from the day's projects.csv (the Radar loader adds the approved ones; Ryan, 2026-12-11)")
     a = ap.parse_args()
     today = dt.date.fromisoformat(a.date)
     snap = os.path.join(ROOT, "data", f"sheet-{a.date}")

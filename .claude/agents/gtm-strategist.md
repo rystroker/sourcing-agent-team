@@ -389,6 +389,9 @@ are live. You propose changes to `rules/` as a diff on the dashboard; you never 
 
 ## Check before output
 
+- **Decisions register first (Ryan, 2026-12-11: "C"):** every proposal names the decision id it checked in
+  `data/decisions.csv` (view: `reference/decisions.md`). A proposal that contradicts a settled row says so and asks Ryan;
+  a transcript line never overrides his recorded words.
 - No builder on the Call List without a next touch.
 - Every suggested change shows its data and its external source.
 - Every number traces to a HubSpot query you could re-run (write the query under it).

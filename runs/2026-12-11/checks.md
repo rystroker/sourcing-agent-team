@@ -31,8 +31,10 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
-| Every Allocation builder has a HubSpot company | FAIL | 9 |
+| Every Allocation builder has a HubSpot company | FAIL | 3 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
+| Leads: the Signal Radar is the only door to the Call List | pass | 0 |
+| Decisions register: valid, and its view is generated | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
@@ -40,15 +42,9 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Every Allocation builder has a HubSpot company
 
-- Giddens Homes is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
-- PHAU - LARIAT 108 is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
-- Famori family is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 - LEMA Properties is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
-- AZ Homes LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
-- Cotton Oaks Estates LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
-- W & W Builders is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
-- Jose Huerta Medina is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 - LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
+- Rock Service Station, LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 
 ## Publish gate
 

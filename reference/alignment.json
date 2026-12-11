@@ -140,6 +140,11 @@
    "pattern": "Rough (of|is|stays at) 15\\b",
    "allow_if": "until 2026-12-10|gave about|15 until",
    "why": "The Rough is 25 per rep from 2026-12-10 (Ryan: \"now\"); its size lives in rules daily_cap.hand_per_rep_per_loop"
+  },
+  {
+   "pattern": "adds the leads to that day's `?projects\\.csv`? as ordinary",
+   "allow_if": "Until 2026-12-11|superseded",
+   "why": "Retired 2026-12-11: the Signal Radar is the only door for a lead onto the Call List (Ryan: \"leads should NOT make It to the call list without first going through the signal radar door\"); new_leads.py --emit clears lead rows, load_approved.py adds the approved ones"
   }
  ],
  "rules_must_match": [
@@ -198,6 +203,10 @@
   {
    "file": ".claude/agents/builder-prioritization.md",
    "text": "Undated stages (Ryan, 2026-12-11"
+  },
+  {
+   "file": ".claude/agents/builder-prioritization.md",
+   "text": "The Signal Radar is\n   the only door"
   }
  ],
  "code_copies": [

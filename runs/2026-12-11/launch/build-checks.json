@@ -9,6 +9,7 @@
   "dates": [
    "Priority project with no date: JR Homes \u00b7 McKee Road Subdivision (group 1)"
   ],
+  "decisions": [],
   "elementix": [],
   "engage": [],
   "engaged_effort": [],
@@ -18,20 +19,15 @@
   "health": [],
   "hubspot": [],
   "hubspot_link": [],
+  "lead_door": [],
   "leads": [],
   "loop": [],
   "not_theirs": [],
   "note": [],
   "pool_hubspot": [
-   "Giddens Homes is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "PHAU - LARIAT 108 is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "Famori family is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
    "LEMA Properties is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "AZ Homes LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "Cotton Oaks Estates LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "W & W Builders is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "Jose Huerta Medina is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
-   "LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
+   "LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
+   "Rock Service Station, LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
   ],
   "pulls": [],
   "ron": [],

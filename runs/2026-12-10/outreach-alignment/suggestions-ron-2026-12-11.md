@@ -8,7 +8,7 @@ Page: https://claude.ai/artifact/2fw5Tvv28K87PNDtt6TVMk · full prep: `prep-ron-
 
 | Time | Block |
 |---|---|
-| 10:15 | Lead edit access + 4 quick decisions (name, when the Lead is created, no-reply, day N) |
+| 10:15 | Lead edit access + 3 quick decisions (name, Lead created at the Pool, no-reply) |
 | 10:25 | Ron builds the 2-email sequence and the must-have Lead fields |
 | 10:40 | One test lead end to end, assigned to a rep first |
 | 10:50 | One question for Ron; what's next |
@@ -20,8 +20,8 @@ Page: https://claude.ai/artifact/2fw5Tvv28K87PNDtt6TVMk · full prep: `prep-ron-
 | 1 | One test lead, live in the session | You check one record yourself |
 | 2 | Every write the app makes goes on a list you can see | You can audit anything |
 | 3 | Lead name: Builder – Project (County ST) | Easy to find; no duplicates across counties |
-| 4 | Lead created when it qualifies; owner set once, when Ryan assigns it · **Needs:** owner optional on create | One owner change, at one moment |
-| 5 | Reps add the contact to the sequence by hand (one click) | No new automation for you to build |
+| 4 | The Lead is created when a project is sent to the Allocation Pool (owner blank); owner = rep when Ryan assigns it · **Needs:** owner optional on create | Every Pool project is a Lead you can see |
+| 5 | The rep starts the sequence (one click); creating the Lead doesn't send anything | No surprise emails; no workflow to build |
 | 6 | Our own disqualification reasons, required (142 of 155 lost deals have no reason; the field was optional) | Clean reporting |
 
 ## Later, if time

@@ -17,7 +17,9 @@ Rules
   A rule approval needs triage to pass first: a lead our checks hold is never rule-approved (Ryan, 2026-12-09, the 6 gates).
   Approve + no result yet           -> stays on the Radar, "loan check queued".
 Writes runs/<d>/radar-loaded.json (one line per approved lead: where it is and why), which the Radar shows.
-Idempotent: run it after scripts/new_leads.py --emit every morning (emit rewrites the NL- rows).
+The only door for a lead onto the project list (Ryan, 2026-12-11: "leads should NOT make It to the call list without
+first going through the signal radar door"). Idempotent: run it right after scripts/new_leads.py --emit every morning
+(emit clears the NL- rows; this adds back the loaded ones).
 
     python3 -I scripts/load_approved.py --date 2026-12-07
 Stdlib only."""

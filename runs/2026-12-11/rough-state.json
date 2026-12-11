@@ -30,7 +30,7 @@
   "ben: callbacks not on record (CB1 pull missing or capped)",
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",
   "ben: JR Homes slot locked since 2026-12-09 with no saved Quick check (engage_checks has none): ask ben whether it was answered; if yes, the save failed",
-  "refill suggests, the Pool decides: mike 5; ben 9 suggested on the Allocation Pool, waiting for Ryan's release"
+  "refill suggests, the Pool decides: mike 8; ben 12 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-11)",
  "reps": {
@@ -2579,34 +2579,64 @@
      "why": "plan filed 2026-09-30 (72 days ago), 14 lots, no construction loan on record"
     },
     {
+     "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+     "company_id": "",
+     "key": "NL-D2C734EC|MX4 Real Estate & Investments Group / MX4 Construction",
+     "lots": "20",
+     "pick": "Ben",
+     "project": "Oasis Residences",
+     "rank": 3,
+     "why": "plat recorded 2026-11-12 (29 days ago), 20 lots, no construction loan on record"
+    },
+    {
      "builder": "CMC Enterprises",
      "company_id": "",
      "key": "NL-782C7F3E|CMC Enterprises",
      "lots": "18",
      "pick": "Ben",
      "project": "Highland Crossing replat no 1",
-     "rank": 3,
+     "rank": 4,
      "why": "plat recorded 2026-11-12 (29 days ago), 18 lots, no construction loan on record"
     },
     {
-     "builder": "Marbella Homes",
-     "company_id": "35140590456",
-     "key": "NL-C6C9795D|Marbella Homes",
-     "lots": "39",
+     "builder": "Phil Stone Homes",
+     "company_id": "",
+     "key": "NL-E71BEE78|Phil Stone Homes",
+     "lots": "14",
      "pick": "Ben",
-     "project": "Winzer Heights",
-     "rank": 4,
-     "why": "plat recorded 2026-10-01 (71 days ago), 39 lots, no construction loan on record"
+     "project": "GOVERNORS CLUB STONEBROOK",
+     "rank": 5,
+     "why": "plat recorded 2026-08-13 (120 days ago), 14 lots, no construction loan on record"
     },
     {
-     "builder": "Onyx Land Partners / BB Residential Group",
+     "builder": "SKYLINE HOME BUILDERS",
      "company_id": "",
-     "key": "NL-25781727|Onyx Land Partners / BB Residential Group",
-     "lots": "51",
+     "key": "NL-E4602F0C|SKYLINE HOME BUILDERS",
+     "lots": "10",
      "pick": "Ben",
-     "project": "Fellows Village",
-     "rank": 5,
-     "why": "plat recorded 2026-09-17 (85 days ago), 51 lots"
+     "project": "Cullen Living",
+     "rank": 6,
+     "why": "plat recorded 2026-08-06 (127 days ago), 10 lots, no construction loan on record"
+    },
+    {
+     "builder": "Exeter Building Company",
+     "company_id": "",
+     "key": "NL-9427132A|Exeter Building Company",
+     "lots": "9",
+     "pick": "Ben",
+     "project": "ROSEWOOD ESTATES",
+     "rank": 7,
+     "why": "plan filed 2026-09-04 (98 days ago), 9 lots"
+    },
+    {
+     "builder": "CLEAR CONSTRUCTION GROUP",
+     "company_id": "",
+     "key": "NL-684165C2|CLEAR CONSTRUCTION GROUP",
+     "lots": "5",
+     "pick": "Ben",
+     "project": "DSLC - 1013 GARDNER STREET",
+     "rank": 8,
+     "why": "plan filed 2026-10-19 (53 days ago), 5 lots"
     },
     {
      "builder": "Family Building Company",
@@ -2615,7 +2645,7 @@
      "lots": "10",
      "pick": "Ben",
      "project": "Subdivision - Regulated SUB26-0062",
-     "rank": 6,
+     "rank": 9,
      "why": "plan filed 2026-06-30 (164 days ago), 10 lots"
     },
     {
@@ -2625,7 +2655,7 @@
      "lots": "28",
      "pick": "Ben",
      "project": "Hirva Rose",
-     "rank": 7,
+     "rank": 10,
      "why": "plan filed 2026-06-16 (178 days ago), 28 lots, no construction loan on record"
     },
     {
@@ -2635,7 +2665,7 @@
      "lots": "24",
      "pick": "Ben",
      "project": "Big Pine 2",
-     "rank": 8,
+     "rank": 11,
      "why": "plan filed 2026-06-23 (171 days ago), 24 lots"
     },
     {
@@ -2645,7 +2675,7 @@
      "lots": "41",
      "pick": "Ben",
      "project": "FULSHEAR ROSE ESTATES",
-     "rank": 9,
+     "rank": 12,
      "why": "plan filed 2026-06-23 (171 days ago), 41 lots"
     }
    ]
@@ -5292,13 +5322,33 @@
    ],
    "suggested": [
     {
+     "builder": "SHAIL CONSTRUCTION",
+     "company_id": "",
+     "key": "NL-79FCB5AA|SHAIL CONSTRUCTION",
+     "lots": "5",
+     "pick": "Mike",
+     "project": "DSLC - Carolina Pines Multi-Family",
+     "rank": 1,
+     "why": "plan filed 2026-07-15 (149 days ago), 5 lots"
+    },
+    {
+     "builder": "LAMCO CUSTOM BUILDERS",
+     "company_id": "",
+     "key": "NL-794DFB0E|LAMCO CUSTOM BUILDERS",
+     "lots": "19",
+     "pick": "Mike",
+     "project": "Bella Brook Place",
+     "rank": 2,
+     "why": "plan filed 2026-06-30 (164 days ago), 19 lots, no construction loan on record"
+    },
+    {
      "builder": "LEMA Properties",
      "company_id": "",
      "key": "NL-98FD9A0F|LEMA Properties",
      "lots": "7",
      "pick": "Mike",
      "project": "Napoleon Gardens",
-     "rank": 1,
+     "rank": 3,
      "why": "plat recorded 2026-08-06 (127 days ago), 7 lots, no construction loan on record"
     },
     {
@@ -5308,8 +5358,18 @@
      "lots": "13",
      "pick": "Mike",
      "project": "The Childers Subdivision",
-     "rank": 2,
+     "rank": 4,
      "why": "plan filed 2026-06-12 (182 days ago), 13 lots, no construction loan on record"
+    },
+    {
+     "builder": "Speight Built",
+     "company_id": "",
+     "key": "NL-1A957E00|Speight Built",
+     "lots": "21",
+     "pick": "Mike",
+     "project": "6812 BRIXLEY CIR RALEIGH 27614",
+     "rank": 5,
+     "why": "plan filed 2026-09-21 (81 days ago), 21 lots"
     },
     {
      "builder": "Tiara Homes",
@@ -5318,7 +5378,7 @@
      "lots": "48",
      "pick": "Mike",
      "project": "Hickory Mountain Reserve First Plat 7-27-2026",
-     "rank": 3,
+     "rank": 6,
      "why": "plan filed 2026-07-27 (137 days ago), 48 lots, no construction loan on record"
     },
     {
@@ -5328,7 +5388,7 @@
      "lots": "56",
      "pick": "Mike",
      "project": "7235 THERMAL FDP",
-     "rank": 4,
+     "rank": 7,
      "why": "plan filed 2026-07-15 (149 days ago), 56 lots, no construction loan on record"
     },
     {
@@ -5338,7 +5398,7 @@
      "lots": "12",
      "pick": "Mike",
      "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-     "rank": 5,
+     "rank": 8,
      "why": "plan filed 2026-06-08 (186 days ago), 12 lots"
     }
    ]

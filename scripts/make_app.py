@@ -11,7 +11,7 @@ styles are scoped to the module's container; the script runs with a `document` t
 hears keys only while its module is open, so the two pages' ids (#file, #list) and names (draw, bar) cannot collide.
 #allocation and #call-sheets open a module directly. Stdlib only.
 """
-import argparse, datetime as _dt, os, re, sys
+import argparse, datetime as _dt, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ui_kit as UI  # noqa: E402  the one component set (Ryan, 2026-12-04); emitted once, unscoped, by this shell
@@ -295,6 +295,22 @@ def kit_css():
     return UI.TOKENS_CSS + UI.COMPONENT_CSS
 
 
+def rules_footer(run):
+    """Ryan, 2026-12-11 ("C"): the reps' rules in force, one line each, no history, from the decisions register
+    (runs/<d>/decisions-in-force.json, written by scripts/decisions.py). Collapsed at the foot of Call Sheets."""
+    p = os.path.join(run, "decisions-in-force.json")
+    if not os.path.exists(p):
+        return ""
+    import html as _h
+    xs = json.load(open(p, encoding="utf-8")).get("reps", [])
+    if not xs:
+        return ""
+    li = "".join("<li>" + _h.escape(x["line"]) + "</li>" for x in xs)
+    return ('<details class="rif" style="margin:24px 0 8px;font:400 13px var(--k-f-body);color:#475467">'
+            '<summary style="cursor:pointer;font-weight:600">Rules in force (' + str(len(xs)) + ')</summary>'
+            '<ul style="margin:8px 0 0 18px;padding:0">' + li + '</ul></details>')
+
+
 def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
     links, css, mods, js = [UI.FONTS], [kit_css(), SHELL_CSS], [], []
@@ -302,6 +318,8 @@ def build(date, out_dir=None):
         c, sec, j, lg = module(mid, label, open(os.path.join(run, rel), encoding="utf-8").read(), links)
         if lg and not globals().get("_LOGO"):
             globals()["_LOGO"] = lg
+        if mid == "call-sheets":
+            sec = sec[:sec.rfind("</section>")] + rules_footer(run) + "</section>"
         css.append(c); mods.append(sec); js.append(j)
     ids = [m[0] for m in MODULES]
     nav = "".join(f'<a href="#{m}" data-m="{m}">{l}</a>' for m, l, _ in MODULES)

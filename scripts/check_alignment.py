@@ -30,6 +30,20 @@ def check(root):
             for r in policy["retired"]:
                 if re.search(r["pattern"], line) and not (r.get("allow_if") and re.search(r["allow_if"], line)):
                     findings.append(f"{rel}:{n}: retired statement /{r['pattern']}/ - {r['why']}")
+    # the decisions register is the one writer of retired wording from 2026-12-11 (Ryan: "C"): a shared file that still
+    # says what a decision retired fails, unless the line names the change (superseded, retired, "was", a D- id)
+    dp = os.path.join(root, "data", "decisions.csv")
+    if os.path.exists(dp):
+        import csv as _csv
+        allow = r"(?i)superseded|retire|until 20\d\d|\bwas\b|\bD-\d{3}"
+        for row in _csv.DictReader(open(dp, newline="", encoding="utf-8")):
+            for phrase in filter(None, (x.strip() for x in (row.get("retired_wording") or "").split("|"))):
+                pat = re.compile(re.escape(phrase), re.I)
+                for path in files:
+                    rel = os.path.relpath(path, root)
+                    for n, line in enumerate(open(path, encoding="utf-8").read().split("\n"), 1):
+                        if pat.search(line) and not re.search(allow, line):
+                            findings.append(f"{rel}:{n}: wording retired by {row['id']} (\"{phrase}\") - {row['rule_in_force']}")
     rules = json.load(open(os.path.join(root, "rules", "prioritization.json")))
     for m in policy["rules_must_match"]:
         try:

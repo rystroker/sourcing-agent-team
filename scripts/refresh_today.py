@@ -36,6 +36,7 @@ def steps(date):
             ("build", ["scoreboard_page.py", "--date", date]),   # the Scoreboard and Flow tabs make_app reads
             ("build", ["flow_page.py", "--date", date]),
             ("build", ["data_health.py", "--date", date]),
+            ("build", ["decisions.py", "--render", "--date", date]),   # the decisions register: view + rules in force
             ("build", ["projects_funnel.py", "--date", date]),   # one funnel (shadow), read by the GTM tab
             ("build", ["make_app.py", "--date", date]),
             # the live build's findings (launch/build-checks.json as last published) are the baseline: no regression

@@ -846,7 +846,7 @@ save0();draw();pmsg("Picks are shared: everyone who opens this board sees the sa
 e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
 /* Engagement checks answered on the Call Sheets tab (db engage_checks) free a locked dot at once (Ryan, 2026-12-07). */
 let ECKA={};(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;
-db.collection("engage_checks").onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const x=d.data()||{};if(x.q1||x.q2){if(x.company_id)n[String(x.company_id)]=1;if(x.builder)n[x.builder]=1}});ECKA=n;draw()},()=>{})}catch(_){}})();
+db.collection("engage_checks").onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const x=d.data()||{};if((x.kind||"check")==="check"&&(x.financing||x.q1||x.q2)){if(x.company_id)n[String(x.company_id)]=1;if(x.builder)n[x.builder]=1}});ECKA=n;draw()},()=>{})}catch(_){}})();
 function count(w){return D.filter(r=>P[key(r)]===w).length}
 /* Ryan, 2026-12-06 ("use B, and each time a user Is allocted from the main panel, the slot strip reflects the totals"):
    one dot strip per rep, one dot per Rough slot (rules daily_cap.hand_per_rep_per_loop). Dark = in the Rough today; royal blue = allocated here, loads into the Rough on Ryan's word;
@@ -854,14 +854,17 @@ function count(w){return D.filter(r=>P[key(r)]===w).length}
 /* Ryan, 2026-12-07: "when I select 'B' ... show the circles 'filling up' in the meter ... I should not be able to choose more
    than are available up top"; "A: Block it". Picked-here counts until it is loaded (or skipped at the load). */
 function slots(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
-const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)).length,add=D.filter(r=>{const k=key(r);return P[k]===w&&r.kept!==w&&!(typeof REL!=="undefined"&&REL[k]&&REL[k].l)}).length;
+/* Ryan, 2026-12-11 ("The rough meter is incorrect"): a locked builder (engaged, waiting on the rep's Quick check) is one
+   slot, counted once as "waiting on a check", never also "in the Rough"; once its check is answered the slot opens. */
+const LK=(RS[t]||{}).locked||[],isLk=r=>LK.some(([c,b])=>b===r.sheet_builder||b===r.builder||(c&&String(c)===String(r.hsid||r.company_id||"")));
+const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&!isLk(r)).length,add=D.filter(r=>{const k=key(r);return P[k]===w&&r.kept!==w&&!(typeof REL!=="undefined"&&REL[k]&&REL[k].l)}).length;
 const lk=((RS[t]||{}).locked||[]).filter(([c,b])=>!(ECKA[c]||ECKA[b])).length;   /* engaged, waiting on the rep's check */
 return {inR,add,lk,open:Math.max(0,CAP-inR-add-lk)}}
 function noRoom(el){if(!el)return;el.classList.add("pq-no");setTimeout(()=>el.classList.toggle("pq-no",false),650);pmsg("No open slot: that rep's Rough is full ("+CAP+" of "+CAP+" with today's picks).")}
-function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
+function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);const LK=(RS[t]||{}).locked||[],isLk=r=>LK.some(([c,b])=>b===r.sheet_builder||b===r.builder||(c&&String(c)===String(r.hsid||r.company_id||"")));
 const {inR,add,lk}=slots(w);
 const used=Math.min(CAP,inR+add+lk),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
-const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&Kit.lateDue(DU[r.sheet_builder])).length);
+const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&!isLk(r)&&Kit.lateDue(DU[r.sheet_builder])).length);
 const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":i<inR+add+lk?" lock":""}"></i>`).join("");
 /* Ryan, 2026-12-10: the Call Sheets meter, one per rep (Ben, Mike), no text beside it; the counts stay on hover */
 const tip=`${w}: ${inR} in the Rough${late?` (${late} late)`:""}, ${add} just allocated, ${lk} waiting on a check, ${open} open, ${eng} engaged this week`;
@@ -1377,10 +1380,7 @@ def main():
         # Ryan, 2026-12-03: "use any info that Keenan has to include". A card with no contact takes the named contacts
         # from Keenan's new-leads tab (the newest runs/<d>/new-leads-contacts.csv on or before this run), as the call
         # sheets do, so the board and the call sheets show the same people.
-        _lcp = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "new-leads-contacts.csv"))) if p_.split(os.sep)[-2] <= RUN]
-        _lc = {}
-        for _lr in (_c2.DictReader(open(_lcp[-1], encoding="utf-8")) if _lcp else []):
-            _lc.setdefault(_lr["builder"].strip(), []).append(_lr)
+        _lc, _lcw = _F.lead_contact_rows(RUN)   # per builder, the newest snapshot that has its contacts (Ryan, 2026-12-11)
         for c in board:
             if c.get("contacts") or c["sheet_builder"] not in _lc:
                 continue
@@ -1398,7 +1398,7 @@ def main():
                 c["contacts"] = ks
                 c["contact_tag"] = "phone" if any(k["phone"] for k in ks) else "email only" if any(k["email"] for k in ks) else c["contact_tag"]
                 c["note"] = ((c.get("note") or "") + " Contacts from Keenan's new project leads tab ("
-                             + _lcp[-1].split(os.sep)[-2] + "); how the builder was confirmed: "
+                             + _lcw[c["sheet_builder"]] + "); how the builder was confirmed: "
                              + (_lc[c["sheet_builder"]][0].get("builder_basis") or "not on record") + ".").strip()
     if RUN != "2026-11-30":
         # Ryan, 2026-12-03: "change "In the Window" to "Priority Projects" / only show those with a clear loan check /
