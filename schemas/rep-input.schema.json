@@ -29,6 +29,7 @@
   "hs_status": {"type": "string"},
   "hs_call_id": {"type": "string", "pattern": "^\\d*$"},
   "contact": {"type": "string"},
+  "contact_id": {"type": "string", "pattern": "^(\\d*|admin)$"},
   "note": {"type": "string"},
   "q1": {}, "q2": {}
  },

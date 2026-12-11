@@ -124,7 +124,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
 .callbar{margin:0 0 12px;padding:8px 14px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;font:500 14px var(--k-f-body);color:var(--k-text)}
-.cb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}.callbar.open .cb-hd{margin:0 0 4px}.cb-tog{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--k-text)}.cb-chev{font-size:14px;color:#0073E6;width:14px}.cb-st:empty{display:none}.cb-hint{margin:8px 0 0;font:400 13px var(--k-f-body)}.cb-hd b{font:700 16px var(--k-f-body)}.cb-hd small{font:400 13px var(--k-f-body);color:#475467}
+.cb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}.callbar.open .cb-hd{margin:0 0 4px}.cb-tog{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--k-text)}.cb-chev{font-size:14px;color:#0073E6;width:14px}.cb-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.cbw{font:600 14px var(--k-f-body);min-height:38px;border:1.5px solid #D0D5DD;border-radius:999px;padding:6px 14px;background:#FFFFFF;color:var(--k-text);cursor:pointer}.cbw:hover{border-color:#0073E6}.cbw[aria-pressed=true]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.cb-st:empty{display:none}.cb-hint{margin:8px 0 0;font:400 13px var(--k-f-body)}.cb-hd b{font:700 16px var(--k-f-body)}.cb-hd small{font:400 13px var(--k-f-body);color:#475467}
 .cb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .callb{font:600 15px var(--k-f-body);min-height:44px;border:1.5px solid #D0D5DD;border-radius:10px;padding:8px 12px;background:#FFFFFF;color:var(--k-text);cursor:pointer}
 .callb:hover{border-color:#0073E6}.callb[aria-pressed=true]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.callb:disabled{opacity:.5;cursor:default}
@@ -401,7 +401,7 @@ const hx=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&
 const ctitle=d=>`Call: ${d.outcome} (app ${d.tap})`;
 let CNOTE={},CBUSY={},CONF={},DICT=null,DICTK="";
 const callRef=(k,tap)=>EDB.collection("engage_checks").doc(rkey("call_"+rep+"_"+k+"_"+tap));
-const callNoteBody=(r,d)=>[`Outcome: ${d.outcome}${d.callback?" · callback "+d.callback:""}`,d.contact&&TALKED.has(d.outcome)?`Spoke with: ${d.contact}`:"",
+const callNoteBody=(r,d)=>[`Outcome: ${d.outcome}${d.callback?" · callback "+d.callback:""}`,d.contact&&d.outcome!=="Voicemail"&&d.outcome!=="No answer"?`Spoke with: ${d.contact}${d.contact_id==="admin"?" (front desk)":""}`:"",
 `Project: ${r.project||"not on record"}`,d.note?`Notes:\n${d.note}`:"","Logged from the Call Sheets tab"].filter(Boolean).map(x=>hx(x).replace(/\n/g,"<br>")).join("<br>");
 const HSWHY={"not linked":"Not linked to a HubSpot company, so saved here only. Tell Ryan.","other list":"Saved here only: HubSpot logging runs from the rep's own login.",
 "no hubspot":"Saved here only: HubSpot is not available in this view."};
@@ -416,7 +416,19 @@ return `Last: ${e(d.outcome)}${d.callback?" → "+e(d.callback):""} · ${e(ago(d
    'PUSH Call Log' to HubSpot". Pick a result (it only selects), type or dictate notes, then one PUSH sends both in a
    single HubSpot call; the form clears for the next call. A failed push keeps the receipt and offers Retry (same call
    id, so HubSpot is searched first and never gets the call twice). */
-let CSEL={},COPEN={};
+let CSEL={},COPEN={},CCON={};
+/* Ryan, 2026-12-11: "the rep needs to be able to choose who they spoke to (Choose Contact) or add 'Admin' as another
+   choice". The choices are the company's own contacts in HubSpot (read as the rep when the section opens), any contact
+   on the card not yet in HubSpot (name only), and Admin (front desk). The call is linked to a HubSpot contact only when
+   the rep picked one with a HubSpot id. */
+async function cbLoadCon(r,k){if(CCON[k]!==undefined||!mcpNS||!/^\d+$/.test(String(r.hsid||"")))return;CCON[k]=null;
+try{const p=(await mcpNS.callTool("HubSpot","search_crm_objects",{objectType:"CONTACT",filterGroups:[{associatedWith:[{objectType:"companies",operator:"EQUAL",objectIdValues:[Number(r.hsid)]}]}],
+properties:["firstname","lastname","jobtitle"],limit:20,chatInsights:{userIntent:"List the contacts on the builder company the rep is calling",satisfaction:"NEUTRAL"}},{cache:{staleTime:300000,gcTime:600000}})).payload;
+CCON[k]=(p&&Array.isArray(p.results)?p.results:[]).map(x=>{const q=x.properties||{};return {id:String(x.id),name:String(x.displayName||[q.firstname,q.lastname].filter(Boolean).join(" ")||"Contact "+x.id),title:q.jobtitle||""}})}
+catch(_){CCON[k]=[]}draw()}
+function cbWho(r,k){const hs=CCON[k]||[],seen=new Set(hs.map(x=>x.name.toLowerCase().trim()));
+const card=(r.contacts||[]).filter(c=>c.name&&!seen.has(String(c.name).toLowerCase().trim())).map(c=>({id:"",name:String(c.name),title:c.title||""}));
+return hs.concat(card).concat([{id:"admin",name:"Admin",title:"front desk"}]).map(x=>Object.assign({key:x.id==="admin"?"admin":x.id?"h"+x.id:"n:"+x.name},x))}
 const cbReady=k=>{const s=CSEL[k]||{},p=CPEND[k]||{};return !!(s.o&&(s.o!=="Callback"||s.cb)&&!p.busy&&!CBUSY[k]&&ECAN!==false)};
 function callBar(r){if(!r)return "";const k=eckey(r),last=(CALLS[k]||[])[0],p=CPEND[k]||{},s=CSEL[k]||{},busy=!!(p.busy||CBUSY[k]);
 const ct=((r.contacts||[])[0]||{}).name||"";
@@ -425,8 +437,10 @@ const open=!!COPEN[k],hint=s.o?(s.o==="Callback"&&!s.cb?"Pick the callback date"
 /* Ryan, 2026-12-11: "move the 'Push Call Log' button on the right side of the header ... start with this section collapsed under 'Log a call'" */
 return `<section class="callbar${open?" open":""}" role="group" aria-label="Log a phone call"><div class="cb-hd"><button type="button" class="cb-tog" id="cbtog" data-k="${e(k)}" aria-expanded="${open}"><span class="cb-chev" aria-hidden="true">${open?"▾":"▸"}</span><b>Log a call</b></button><small>${r.hsid?"to HubSpot as you"+(ct?" · "+e(ct):""):"not linked to a HubSpot company"}</small>${open?`<button type="button" id="cbpush" class="cb-pushb" data-k="${e(k)}" title="${e(hint)}" ${cbReady(k)?"":"disabled"}>${busy?"Pushing…":"PUSH Call Log"}</button>`:""}</div>`
 +(open?`<div class="cb-step">1 · Call result</div><div class="cb-grid">`+COUT.map(o=>`<button type="button" class="callb" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${s.o===o}" ${ECAN===false||busy?"disabled":""}>${e(o)}</button>`).join("")+`</div>`
++(()=>{if(open)setTimeout(()=>cbLoadCon(r,k),0);const W=cbWho(r,k);if(!s.who){const top=String(ct).toLowerCase().trim(),d0=W.find(x=>top&&x.name.toLowerCase().trim()===top)||W.find(x=>x.id&&x.id!=="admin");if(d0)s.who=d0.key;CSEL[k]=s}
+return `<div class="cb-step">2 · Who you spoke to</div><div class="cb-who">`+W.map(x=>`<button type="button" class="cbw" data-k="${e(k)}" data-w="${e(x.key)}" aria-pressed="${s.who===x.key}" ${busy?"disabled":""} title="${e(x.title||"")}${x.id&&x.id!=="admin"?" · in HubSpot":x.id?"":" · not in HubSpot yet"}">${e(x.name)}</button>`).join("")+(CCON[k]===null?`<span class="k-muted">checking HubSpot…</span>`:"")+`</div>`})()
 +(s.o==="Callback"?`<div class="cb-cb"><label>Callback date <input type="date" class="callcb" data-k="${e(k)}" value="${e(s.cb||"")}" ${busy?"disabled":""}></label></div>`:"")
-+`<div class="cb-step">2 · Notes <small>optional · no phone numbers or emails</small></div><div class="cb-note"><textarea id="cbn" data-k="${e(k)}" placeholder="Who you spoke with, the project, stage, financing, next step" aria-label="Call notes" ${busy?"disabled":""}>${e(CNOTE[k]||"")}</textarea>${DICT?`<div class="cb-act"><button type="button" class="mic" id="cbmic" data-k="${e(k)}" aria-pressed="${DICTK===k}" ${busy?"disabled":""}>${DICTK===k?"Stop":"🎤 Speak"}</button></div>`:""}</div>`
++`<div class="cb-step">3 · Notes <small>optional · no phone numbers or emails</small></div><div class="cb-note"><textarea id="cbn" data-k="${e(k)}" placeholder="Who you spoke with, the project, stage, financing, next step" aria-label="Call notes" ${busy?"disabled":""}>${e(CNOTE[k]||"")}</textarea>${DICT?`<div class="cb-act"><button type="button" class="mic" id="cbmic" data-k="${e(k)}" aria-pressed="${DICTK===k}" ${busy?"disabled":""}>${DICTK===k?"Stop":"🎤 Speak"}</button></div>`:""}</div>`
 +`<div class="cb-hint k-muted">${e(hint)}</div>`:"")
 +`<div class="cb-st" aria-live="polite">${p.err?`<span class="eck-err" role="alert">Not saved (${e(p.err)}). Press PUSH again, or tell Ryan.</span>`:busy?`<span class="wait">Pushing to HubSpot…</span>`:last?cbStatus(r,last):""}</div>`
 +(last&&isToday(last.at)&&last.note?`<div class="cb-notes">${e(last.note)}</div>`:"")
@@ -449,7 +463,7 @@ if(!viewer||viewer!==rep)return cbMark(r,d,{hs_status:"other list"});
 if(!mcpNS)return cbMark(r,d,{hs_status:"no hubspot"});
 CBUSY[k]=1;await cbMark(r,d,{hs_status:"sending"});
 try{let id=await hsFindCall(d);
-if(!id){const c=await hsContact(r).catch(()=>null);if(c)d.contact=c.name;
+if(!id){const c=d.contact_id&&d.contact_id!=="admin"?{id:d.contact_id,name:d.contact}:(d.contact?null:await hsContact(r).catch(()=>null));if(c)d.contact=c.name;
 const assoc=[{targetObjectId:Number(r.hsid),targetObjectType:"COMPANY"}].concat(c?[{targetObjectId:Number(c.id),targetObjectType:"CONTACT"}]:[]);
 await mcpNS.callTool("HubSpot","manage_crm_objects",{confirmationStatus:"CONFIRMED",createRequest:{objects:[{objectType:"CALL",associations:assoc,properties:{
 hs_timestamp:d.at,hs_call_direction:"OUTBOUND",hs_call_status:"COMPLETED",hs_call_disposition:CDISP[d.outcome],hs_call_title:ctitle(d),hs_call_body:callNoteBody(r,d)}}]}},{cache:false});
@@ -470,6 +484,7 @@ async function callSave(r){const k=eckey(r),s=CSEL[k]||{};if(!cbReady(k))return;
 const now=Date.now(),tap=now.toString(36)+Math.random().toString(36).slice(2,6),note=scrub(CNOTE[k]||"");
 const doc={kind:"call",builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",rep:rep,outcome:o,callback:cb,tap,by:EUID,at:new Date(now).toISOString()};
 if(note)doc.note=note;
+{const w=cbWho(r,k).find(x=>x.key===s.who);if(w){doc.contact=w.name;doc.contact_id=w.id}}
 CPEND[k]={busy:1};draw();
 try{if(!EDB)throw{code:"no shared store in this view"};const ref=callRef(k,tap);await ref.set(doc);
 const x0=await ref.get(),x=x0&&x0.exists?x0.data():null;if(!x||(x0.metadata&&x0.metadata.fromCache)||x.tap!==tap||x.outcome!==o)throw{code:"not confirmed"}}
@@ -477,7 +492,8 @@ catch(err){CPEND[k]={err:String((err&&err.code)||"unavailable")};draw();return}
 CALLS[k]=[doc].concat((CALLS[k]||[]).filter(x=>x.tap!==tap));delete CPEND[k];delete CSEL[k];CNOTE[k]="";draw();
 await hsLog(r,doc)}
 document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .callb");if(!b||b.disabled)return;ev.stopPropagation();const k=b.dataset.k,o=b.dataset.o,s=CSEL[k]||{};
-CSEL[k]={o,cb:o==="Callback"?s.cb||"":""};delete CPEND[k];draw()},true);
+CSEL[k]={o,cb:o==="Callback"?s.cb||"":"",who:s.who};delete CPEND[k];draw()},true);
+document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .cbw");if(!b||b.disabled)return;ev.stopPropagation();const k=b.dataset.k;(CSEL[k]=CSEL[k]||{}).who=b.dataset.w;draw()},true);
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#cbpush");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;
 b.disabled=true;if(DICT&&DICTK){try{await DICT.stop()}catch(_){}}callSave(r)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;COPEN[k]=!COPEN[k];draw()},true);
