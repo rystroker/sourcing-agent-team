@@ -124,7 +124,8 @@ def held_dupes():
 def pool_rows(cl):
     """The Allocation list: every Call List builder with a project in its call window (Ryan, 2026-12-10: "I'm trying to
     create a system that adds companies when leads are identified ... create a company without yet allocating to a rep")."""
-    return {b: r for b, r in cl.items() if (r.get("call_window") or "") == "in window"}
+    held = F.held_by_ryan()   # a held name never gets a HubSpot company (Ryan, 2026-12-01: Rock Service Station)
+    return {b: r for b, r in cl.items() if (r.get("call_window") or "") == "in window" and not F.is_held(b, held)}
 
 
 def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None):
@@ -156,6 +157,8 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
                 if (_rid(b) and _rid(w_["builder"]) == _rid(b)) or _nm(w_["builder"]) == _nm(b)]
         k0 = same[0] if same else RC.key_of(b)   # one builder under two spellings stays one company (MX4, 2026-12-10)
         by_builder.setdefault(k0, {"builder": b, "contacts": [], "lead": ""})["pool"] = r.get("site_code", "")
+    _held_ = F.held_by_ryan()
+    by_builder = {k_: w_ for k_, w_ in by_builder.items() if not F.is_held(w_["builder"], _held_)}
     released = {}
     for b, p in pk.items():
         if b and p.get("pick") in ("Ben", "Mike") and p.get("released_at"):

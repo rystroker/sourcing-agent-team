@@ -163,6 +163,13 @@ def main():
     hold_policy = rules["judgment_calls"].get("below_min_action", "hold")  # "hold" = needs a person; "flag" = rank, list for clean-up
     seed_loan_decisions(run)  # guard: a missing file would otherwise hold every unscreened row
     cands = rd(os.path.join(run, "candidates.csv"))
+    # Held names never reach the Call List, the Pool or the HubSpot create plan (Ryan, 2026-12-01: Rock Service Station
+    # removed; one home for held names: scripts/facts.py held_names). check_run "held_off_lists" guards it.
+    held_ = wr.F.held_by_ryan()
+    held_out_ = sorted({c["builder"] for c in cands if wr.F.is_held(c["builder"], held_)})
+    cands = [c for c in cands if not wr.F.is_held(c["builder"], held_)]
+    if held_out_:
+        print("held names kept off the Call List: " + ", ".join(held_out_))
     hub = {r["builder"]: r for r in rd(os.path.join(run, "decisions-hubspot.csv"))}
     loan = {r["key"]: r for r in rd(os.path.join(run, "decisions-loan.csv"))}
     dc_ = rules["daily_cap"]
