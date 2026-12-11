@@ -992,6 +992,54 @@ def check_card_link(run, root):
     return bad
 
 
+def check_held_off_lists(run, root):
+    """Ryan, 2026-12-01 (Rock Service Station, LLC removed; rules filters.held_names, facts.held_by_ryan): a name held by hand is on no Call List row,
+    no Pool card and no HubSpot create plan row (it reached the Pool and the plan until 2026-12-11)."""
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F
+    held, bad = set(_F.held_by_ryan()), []
+    isheld = lambda b: bool(b) and _F.bkey(b) in held
+    cl = os.path.join(run, "call-list.csv")
+    for r in (rd(cl) if os.path.exists(cl) else []):
+        if isheld(r.get("builder", "")):
+            bad.append(f"{r['builder']}: a held name on the Call List")
+    bp = os.path.join(run, "launch", "allocation.html")
+    if os.path.exists(bp):
+        vals = _page_data(open(bp, encoding="utf-8").read())
+        D = next((v for v in vals if isinstance(v, list) and v and isinstance(v[0], dict) and "sheet_builder" in v[0]), [])
+        for c in D:
+            if isheld(c.get("sheet_builder") or ""):
+                bad.append(f"{c.get('sheet_builder')}: a held name on the Pool board")
+    hp = os.path.join(run, "hubspot-creates.json")
+    if os.path.exists(hp):
+        for o in json.load(open(hp, encoding="utf-8")).get("rows", []):
+            if isheld(o.get("builder") or "") and o.get("status") != "held":
+                bad.append(f"{o.get('builder')}: a held name in the HubSpot create plan ({o.get('op')})")
+    return sorted(set(bad))
+
+
+def check_pool_card_link(run, root):
+    """Ryan, 2026-12-11 (gap 5): a Pool card whose builder has a HubSpot company (registry or the companies this team
+    created, data/hubspot-writes.csv) shows that company's link."""
+    bp = os.path.join(run, "launch", "allocation.html")
+    if not os.path.exists(bp):
+        return []
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F, registry as _R, release_creates as _RC
+    made = set()
+    for r in _RC.rd(_RC.LEDGER):
+        if r.get("op") == "create_company" and r.get("status") == "verified" and str(r.get("company_id") or "").isdigit():
+            made |= {r["key"], _F.bkey(r.get("builder") or "")}
+    vals = _page_data(open(bp, encoding="utf-8").read())
+    D = next((v for v in vals if isinstance(v, list) and v and isinstance(v[0], dict) and "sheet_builder" in v[0]), [])
+    bad = []
+    for c in D:
+        b = c.get("sheet_builder") or ""
+        if b and not c.get("hs") and (_R.best_company(b) or _RC.key_of(b) in made or _F.bkey(b) in made):
+            bad.append(f"{b}: in HubSpot but its Pool card shows no company link")
+    return bad
+
+
 def check_health_time(run, root):
     """Ryan, 2026-12-11 ("how many time has this happened?" — the fifth wrong HubSpot age): the time the app ages
     (sources.hubspot.at, UTC) must be the oldest of the pull times the same panel lists ("pulled 2:05 PM ET")."""
@@ -1051,6 +1099,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("web_hold", "Web presence: nobody held without a complete lookup", check_web_presence_hold),
           ("one_row", "Pool: one row per builder (registry id)", check_one_row_per_builder),
           ("card_link", "Rough: every card links a live HubSpot company in its state", check_card_link),
+          ("held_off", "Held names: on no Call List, Pool card or create plan", check_held_off_lists),
+          ("pool_link", "Pool: every card in HubSpot shows its company link", check_pool_card_link),
           ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time)]
 
 
@@ -1273,7 +1323,9 @@ def self_test():
         _end = _i + 8 + json.JSONDecoder().raw_decode(_txt[_i + 8:])[1]
         _txt = _txt[:_i] + "const D=" + json.dumps(_D0 + [{"band": 1.7, "sheet_builder": "Planted Web Builder", "key": "X-WEB|Planted Web Builder"},
                                                          {"band": 1, "sheet_builder": "Planted Twin Builder", "key": "X-T1|Planted Twin Builder"},
-                                                         {"band": 1.5, "sheet_builder": "Planted Twin Builder", "key": "X-T2|Planted Twin Builder"}]) + _txt[_end:]
+                                                         {"band": 1.5, "sheet_builder": "Planted Twin Builder", "key": "X-T2|Planted Twin Builder"},
+                                                         {"band": 3, "sheet_builder": "Rock Service Station, LLC", "key": "X-H|Rock Service Station, LLC"},
+                                                         {"band": 1, "sheet_builder": "SHAIL CONSTRUCTION LLC", "key": "X-L|SHAIL CONSTRUCTION LLC", "hs": ""}]) + _txt[_end:]
         open(_ap_, "w", encoding="utf-8").write(_txt)
     _dhp = os.path.join(tmp, "data-health.json")   # plant: an Eastern time written back as UTC (5 hours off)
     _dh = json.load(open(_dhp, encoding="utf-8")) if os.path.exists(_dhp) else {"sources": {}}

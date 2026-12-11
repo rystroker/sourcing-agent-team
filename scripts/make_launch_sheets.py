@@ -1329,6 +1329,9 @@ def main():
     # word and no HubSpot company goes to its own group, out of the queue, until Keenan's parent-builder map names the builder.
     _ent = re.compile(r"\b(llc|l\.l\.c|lp|l\.p|llp|ltd|lllp)\b", re.I)
     _word = re.compile(r"home|builder|build|construct|communit|residential|custom|develop|design|propert|realty|craft|contract", re.I)
+    # A name Ryan held by hand leaves the board entirely (Ryan, 2026-12-01: Rock Service Station; facts.held_by_ryan)
+    _hbr = _F.held_by_ryan()
+    board[:] = [c for c in board if not _F.is_held(c.get("sheet_builder") or "", _hbr)]
     unmapped = []
     # Parent-builder map (Ryan 2026-12-01: "we must keep a log of what we find and how we are mapping"): the latest
     # research/parent-builder-map/log-*.csv. A builder found at high or medium confidence returns the entity to the board
@@ -1383,13 +1386,25 @@ def main():
             c["kept"] = INROUGH.get(c["sheet_builder"], "")
         # Ryan, 2026-12-11 (Mike: RiverWILD; Ben: Impression Homes): the board links the same HubSpot company as the call
         # sheet: registry.best_company, which drops ids HubSpot no longer returns (merged) and prefers the builder's own state
-        import registry as _REGB
+        import registry as _REGB, release_creates as _RCB
+        # Ryan, 2026-12-11 (gap 5: Speight, Shail, MX4, Clear, Lamco, Arthur Rutenberg, New Home Inc showed no link): a card
+        # with no id from the morning pull reads the registry, then the companies this team created (data/hubspot-writes.csv)
+        _made = {}
+        for _r in _RCB.rd(_RCB.LEDGER):
+            if _r.get("op") == "create_company" and _r.get("status") == "verified" and str(_r.get("company_id") or "").isdigit():
+                _made[_r["key"]] = _made[_F.bkey(_r.get("builder") or "")] = _r["company_id"]
         for c in board:
             _cur = str(c.get("hubspot_company_id") or "").strip()
-            if not _cur.isdigit():
-                continue
             _mk = (c.get("market") or "").split(" / ")
-            _b = _REGB.best_company(c["sheet_builder"], _cur, state=_F.state_of(_mk[0], _mk[1] if len(_mk) > 1 else ""))
+            _st = _F.state_of(_mk[0], _mk[1] if len(_mk) > 1 else "")
+            if not _cur.isdigit():
+                _cur = _REGB.best_company(c["sheet_builder"], state=_st) or _made.get(_RCB.key_of(c["sheet_builder"])) \
+                    or _made.get(_F.bkey(c["sheet_builder"])) or ""
+                if not _cur:
+                    continue
+                c["hubspot_company_id"] = _cur
+                c["hs"] = f"https://app.hubspot.com/contacts/{PORTAL}/company/{_cur}"
+            _b = _REGB.best_company(c["sheet_builder"], _cur, state=_st)
             if _b and _b != _cur:
                 c["hubspot_company_id"] = _b
                 c["hs"] = f"https://app.hubspot.com/contacts/{PORTAL}/company/{_b}"

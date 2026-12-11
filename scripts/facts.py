@@ -393,6 +393,19 @@ def held_names():
     return out
 
 
+
+def held_by_ryan():
+    """Only the names Ryan or a thread held by hand (rules/prioritization.json filters.held_names), each with its reason.
+    These leave every list (Call List, Pool, HubSpot create plan). The list for Keenan (bare LLCs) stays visible on the
+    Pool's held group so Keenan can map it; removing those would also empty the list that names them."""
+    out = {}
+    p = os.path.join(ROOT, "rules", "prioritization.json")
+    if os.path.exists(p):
+        for x in json.load(open(p, encoding="utf-8")).get("filters", {}).get("held_names", {}).get("held", []):
+            out[bkey(x["name"])] = x.get("why", "held")
+    out.pop("", None)
+    return out
+
 def is_held(name, held=None):
     return bkey(name) in (held if held is not None else held_names())
 
