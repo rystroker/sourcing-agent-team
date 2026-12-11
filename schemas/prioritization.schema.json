@@ -2165,6 +2165,40 @@
       },
       "personal_email_note": {
        "type": "string"
+      },
+      "isp_domains": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9.-]+\\.[a-z]+$"
+       },
+       "uniqueItems": true
+      },
+      "not_a_website": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9.-]+\\.[a-z]+$"
+       },
+       "uniqueItems": true
+      },
+      "relook_days": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 365
+      },
+      "daily_cap": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 200
+      },
+      "hold_label": {
+       "type": "string",
+       "minLength": 3
+      },
+      "name": {
+       "type": "string",
+       "minLength": 3
       }
      }
     },

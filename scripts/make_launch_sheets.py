@@ -905,7 +905,7 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join(""),r.others.length)+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 const BH=Kit.bh(r,{rank:cur+1});
 const pk=P[key(r)]||"",ST=pk==="Ben"||pk==="Mike"?Kit.chip((r.kept===pk?"In ":"Allocated to ")+pk+(r.kept===pk?"'s Rough":""),"ok"):pk==="Pass"?Kit.chip("Passed","neutral"):Kit.chip("Not allocated","warn");
-const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}${r.entity_flag?Kit.chip(r.entity_flag,"warn"):""}</section>`;
+const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}${r.entity_flag?Kit.chip(r.entity_flag,"warn"):""}${/^https:\/\//.test(r.web_url||"")?`<a class="k-link" href="${e(r.web_url)}" target="_blank" rel="noopener" style="margin-left:6px;font-size:13px">Website ↗</a>`:""}</section>`;
 document.getElementById("file").innerHTML=`${SB}<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
@@ -1538,23 +1538,27 @@ def main():
     # personal-domain emails waits in "Priority NEEDS REVIEW" (Ryan picks to release it); every hold is logged for the
     # Dec 18 review. A builder with no lookup yet keeps its group and is queued (runs/<d>/web-lookup-queue.csv).
     _WL = _F.web_lookups()
-    BANDS[1.7] = "Priority NEEDS REVIEW (no website found)"
-    _holds, _queue = [], []
+    BANDS[1.7] = _F.WEB.get("hold_label", "Needs review: web presence")
+    _holds = []
     for c in board:
         _wb = c.get("sheet_builder") or c.get("builder") or ""
-        _v, _src, _hold = _F.web_status(_wb, str(c.get("hubspot_company_id") or "") or None, RUN, _WL)
-        c["web"] = _v
-        _F.mark_personal_emails(c.get("contacts"), _v)
+        # known to us (expert panel, Dec 11): a HubSpot relationship (an owner, a logged touch, a deal history) passes
+        c["known"] = bool(c.get("owner") or c.get("last_outreach") or c.get("hist") is True)
+        _em = _F.web_presence(_wb, str(c.get("hubspot_company_id") or "") or None, RUN)[0]
+        _v, _src, _hold, _url = _F.web_status(_wb, str(c.get("hubspot_company_id") or "") or None, RUN, _WL, known=c["known"])
+        c["web"], c["web_email"], c["web_src"], c["web_url"] = _v, _em, _src, _url
+        _F.mark_personal_emails(c.get("contacts"), _em)
         c["entity_flag"] = _F.entity_name_flag(_wb)
-        if str(c.get("group_label", "")).startswith("Priority") and not c.get("kept"):
-            if _hold:
-                c["band"], c["group_label"] = 1.7, BANDS[1.7]
-                c["verdict"] = "needs review: no website found after a lookup, only personal-domain email (D-020)"
-                _holds.append({"builder": _wb, "project": c.get("project", ""), "reason": _src, "held_on": RUN})
-            elif _v != "yes" and _F.bkey(_wb) not in _WL:
-                _queue.append({"builder": _wb, "web": _v, "source": _src})
+        if str(c.get("group_label", "")).startswith("Priority") and not c.get("kept") and _hold:
+            c["band"], c["group_label"] = 1.7, BANDS[1.7]
+            c["web_held"] = True
+            c["verdict"] = "needs review, web presence: " + _src.replace("web lookup: ", "") + " and no company email (D-020)"
+            _holds.append({"builder": _wb, "project": c.get("project", ""), "reason": _src, "held_on": RUN})
+    _wlq = _iu.spec_from_file_location("web_lookup", os.path.join(ROOT, "scripts", "web_lookup.py"))
+    _WLQ = _iu.module_from_spec(_wlq); _wlq.loader.exec_module(_WLQ)
+    _queue = _WLQ.queue(board, RUN)
     for _name, _rows, _cols in (("web-holds.csv", _holds, ["builder", "project", "reason", "held_on"]),
-                                ("web-lookup-queue.csv", _queue, ["builder", "web", "source"])):
+                                ("web-lookup-queue.csv", _queue, ["builder", "web", "why"])):
         with open(os.path.join(ROOT, "runs", RUN, _name), "w", newline="", encoding="utf-8") as _f:
             _w = _c2.DictWriter(_f, fieldnames=_cols); _w.writeheader(); _w.writerows(_rows)
     board.sort(key=lambda c: (c["band"], _F.web_last(c["web"]), c.pop("_sub", 0)))

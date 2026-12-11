@@ -911,6 +911,28 @@ def check_meter_parity(run, root):
     return bad
 
 
+def check_web_presence_hold(run, root):
+    """Ryan, 2026-12-11 (Web presence, D-020; expert panel: "nothing held on a guess"): every builder in the Pool's
+    "Needs review: web presence" group has a complete lookup in data/registry/web-lookups.csv with a "no" answer."""
+    bp = os.path.join(run, "launch", "allocation.html")
+    if not os.path.exists(bp):
+        return []
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F, web_lookup as _WL
+    vals = _page_data(open(bp, encoding="utf-8").read())
+    D = next((v for v in vals if isinstance(v, list) and v and isinstance(v[0], dict) and "sheet_builder" in v[0]), [])
+    L = _F.web_lookups()
+    bad = []
+    for c in D:
+        if c.get("band") != 1.7:
+            continue
+        b = c.get("sheet_builder") or c.get("builder") or ""
+        r = L.get(_F.bkey(b))
+        if not r or not _WL.complete(r) or "no" not in [(r.get(k) or "").lower() for k in ("site_found", "is_builder", "legit")]:
+            bad.append(f"{b} is held for web presence without a complete lookup that answered no: run scripts/web_lookup.py --record")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -942,7 +964,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("not_theirs", "Not theirs: no excluded project on any card or board", check_not_theirs),
           ("lead_door", "Leads: the Signal Radar is the only door to the Call List", check_lead_door),
           ("decisions", "Decisions register: valid, and its view is generated", check_decisions),
-          ("meter", "Rough meters: the Pool board holds exactly each rep's Rough", check_meter_parity)]
+          ("meter", "Rough meters: the Pool board holds exactly each rep's Rough", check_meter_parity),
+          ("web_hold", "Web presence: nobody held without a complete lookup", check_web_presence_hold)]
 
 
 def run_checks(run, root, only=None):
@@ -1155,6 +1178,15 @@ def self_test():
         _w.writerow({**dict.fromkeys(_DD.COLS, ""), "id": "D-900", "topic": "x", "rule_in_force": "new", "ryan_words": "w", "date": "2026-12-11", "status": "settled", "supersedes": "D-901"})
         _w.writerow({**dict.fromkeys(_DD.COLS, ""), "id": "D-901", "topic": "x", "rule_in_force": "old", "ryan_words": "w", "date": "2026-12-10", "status": "settled"})
     DEC_HOME["path"], DEC_HOME["view"] = _dp, _dp + ".md"
+    _ap_ = os.path.join(tmp, "launch", "allocation.html")   # plant: a builder held for web presence with no lookup
+    _txt = open(_ap_, encoding="utf-8").read()
+    _vals = _page_data(_txt)
+    _D0 = next((v for v in _vals if isinstance(v, list) and v and isinstance(v[0], dict) and "sheet_builder" in v[0]), [])
+    _i = _txt.find("const D=")
+    if _i >= 0:
+        _end = _i + 8 + json.JSONDecoder().raw_decode(_txt[_i + 8:])[1]
+        _txt = _txt[:_i] + "const D=" + json.dumps(_D0 + [{"band": 1.7, "sheet_builder": "Planted Web Builder", "key": "X-WEB|Planted Web Builder"}]) + _txt[_end:]
+        open(_ap_, "w", encoding="utf-8").write(_txt)
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     tracked = _tr
     LOOP_HOME["scripts"] = None

@@ -105,6 +105,14 @@ def main():
                  and "Claude" in str(v.get("owner", ""))]
     except (OSError, ValueError, KeyError):
         _todo = []
+    try:   # Web presence (D-020): the day's lookup queue is work too (daily SKILL step 1a6)
+        import csv as _csv
+        _q = list(_csv.DictReader(open(os.path.join(ROOT, "runs", a.date, "web-lookup-queue.csv"), encoding="utf-8")))
+        if _q:
+            _todo.append(f"Web presence: look up {len(_q)} builder(s) and record each with scripts/web_lookup.py --record "
+                         f"(queue: runs/{a.date}/web-lookup-queue.csv; daily SKILL step 1a6)")
+    except OSError:
+        pass
     if _todo:
         print("\nBEFORE YOU PUBLISH (D-021: run these, then rebuild):\n  - " + "\n  - ".join(_todo))
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()

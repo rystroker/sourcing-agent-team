@@ -567,6 +567,9 @@ for rep, hand in HANDS.items():
             cards.append(c)
         sc.update({k: c[k] for k in ("history", "lenders", "lend_meta", "comps", "implied", "others", "more")})
         sc["hsid"] = hsid if hsid.isdigit() else ""
+        # Web presence (Ryan, 2026-12-11, leads call: "these shouldn't be Gmails"): a contact on a personal or ISP address at
+        # a builder with a company domain carries "personal email: ask for the company email" on the rep's card
+        WR.F.mark_personal_emails(sc.get("contacts"), WR.F.web_presence(n, sc["hsid"] or None, RUN_DATE.isoformat())[0])
         # the prospect's last effort inside 9 months (facts.efforts; Ryan, 2026-12-09: a voicemail is not an engagement)
         _eff = [d for d in _EFF.get(WR.F.bkey(n, sc["hsid"] or None), []) if d >= _EFF_SINCE]
         sc["effort"] = c["effort"] = _eff[-1] if _eff else ""

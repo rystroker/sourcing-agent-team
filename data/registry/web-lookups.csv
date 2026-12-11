@@ -1,8 +1,8 @@
-builder,found,url,checked_on,by
-Phil Stone Homes,no,,2026-12-11,Claude web search (Angi directory listing only; no company site)
-MX4 Real Estate & Investments Group / MX4 Construction,no,,2026-12-11,Claude web search (no matching company found)
-LAMCO CUSTOM BUILDERS,no,,2026-12-11,Claude web search (business directories only; Raleigh LLC)
-Evans Coghill Homes,yes,https://www.guildquality.com/evanscoghill,2026-12-11,Claude web search (Charlotte builder since 2001; division of Keystone Custom Homes)
-CLEAR CONSTRUCTION GROUP,no,,2026-12-11,Claude web search (BuildZoom listing only; Raleigh builder founded 2022)
-Speight Built,yes,https://speightbuilt.com,2026-12-11,Claude web search (Raleigh custom builder; 2025 Parade of Homes entry)
-LKI Realty,no,,2026-12-11,Claude web search (no matching company found)
+builder_id,builder,site_found,is_builder,legit,url,checked_on,by
+B36826dc2,Phil Stone Homes,no,unknown,unknown,,2026-12-11,Claude web search (Angi listing only)
+B35f26ccf,MX4 Real Estate & Investments Group / MX4 Construction,no,unknown,unknown,,2026-12-11,Claude web search (no matching company)
+Bff3669c7,LAMCO CUSTOM BUILDERS,no,unknown,unknown,,2026-12-11,Claude web search (business directories only)
+B9e12e93d,CLEAR CONSTRUCTION GROUP,no,unknown,unknown,,2026-12-11,Claude web search (BuildZoom listing only)
+B8bb5d37d,LKI Realty,no,unknown,unknown,,2026-12-11,Claude web search (no matching company)
+B9204694a,Speight Built,yes,yes,yes,https://speightbuilt.com,2026-12-11,Claude web search (Raleigh custom builder; 2025 Parade of Homes)
+B547425d0,Evans Coghill Homes,yes,yes,yes,https://www.keystonecustomhome.com/blog/keystone-custom-homes-expands-into-the-carolinas/,2026-12-11,"Claude web search (Charlotte builder since 2001, now Keystone Custom Homes' NC division; evanscoghill.com per Jome)"

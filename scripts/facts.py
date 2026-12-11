@@ -614,7 +614,7 @@ def _web_sources(date):
 def web_verdict(company_domains, email_domains, freemail=None):
     """-> (yes / no / unknown, source kind). yes: a non-freemail domain on the company or on a contact email. no: only
     freemail addresses and no company domain. unknown: no data. The pure rule; web_presence() feeds it."""
-    free = set(freemail if freemail is not None else WEB["freemail"])
+    free = set(freemail if freemail is not None else WEB["freemail"] + WEB.get("isp_domains", []))
     cd, ed = [d for d in company_domains if d], [d for d in email_domains if d]
     if any(d not in free for d in cd):
         return "yes", "hubspot domain"
@@ -643,27 +643,36 @@ WEB_LOOKUPS = os.path.join(ROOT, "data", "registry", "web-lookups.csv")
 
 
 def web_lookups(path=None):
-    """{bkey: (found yes/no, url, checked_on)} from data/registry/web-lookups.csv: a person or agent looked the builder up
-    on the web (Ryan, 2026-12-11, D-020 condition 1: "no website" means none found after a lookup)."""
+    """{bkey: ledger row} from data/registry/web-lookups.csv (the one writer: scripts/web_lookup.py). Each row answers
+    site_found / is_builder / legit (yes / no / unknown) with the URL read (Ryan, 2026-12-11: "Web presence", D-020)."""
     p = path or WEB_LOOKUPS
     out = {}
     for r in (rd(p) if os.path.exists(p) else []):
-        if (r.get("builder") or "").strip():
-            out[bkey(r["builder"])] = ((r.get("found") or "").strip().lower(), (r.get("url") or "").strip(), r.get("checked_on", ""))
+        k = (r.get("builder_id") or "").strip() or (bkey(r["builder"]) if (r.get("builder") or "").strip() else "")
+        if k:
+            out[k] = r
     return out
 
 
-def web_status(builder, hubspot_id=None, date=None, lookups=None):
-    """-> (value, source, hold). The lookup wins over the inferred fact: found -> yes; none found + the inferred fact 'no'
-    (only personal-domain emails) -> no, hold (Ryan's Needs review group, D-020); no lookup yet -> the inferred fact, no
-    hold (a 'no' or 'unknown' is queued for a lookup)."""
+def web_status(builder, hubspot_id=None, date=None, lookups=None, known=False):
+    """-> (value, source, hold, url). Web presence, a check inside gate 2 (Real homebuilder):
+       pass  known to us (a HubSpot relationship), a company email or domain, or a lookup with site, builder and legit all yes;
+       hold  a complete lookup with any "no" AND no company email (only personal or ISP addresses, or none) -> Ryan's
+             "Needs review: web presence";
+       wait  no lookup yet (or incomplete): never held on a guess; the builder is queued for a lookup."""
     v, src = web_presence(builder, hubspot_id, date)
-    lk = (web_lookups() if lookups is None else lookups).get(bkey(builder or ""))
-    if lk and lk[0] == "yes":
-        return "yes", "web lookup", False
-    if lk and lk[0] == "no":
-        return ("no", "web lookup: none found", v == "no")
-    return v, src, False
+    if known:
+        return ("yes" if v == "yes" else v), "known to us (HubSpot relationship)", False, ""
+    r = (web_lookups() if lookups is None else lookups).get(bkey(builder or ""))
+    if not r or (r.get("site_found") or "").lower() not in ("yes", "no"):
+        return v, src, False, ""
+    site, isb, legit = ((r.get(k) or "").lower() for k in ("site_found", "is_builder", "legit"))
+    url = r.get("url") or ""
+    if site == "yes" and isb == "yes" and legit == "yes":
+        return "yes", "web lookup", False, url
+    failed = site == "no" or isb == "no" or legit == "no"
+    why = "web lookup: " + ("no website found" if site == "no" else "not a homebuilder" if isb == "no" else "does not look legitimate" if legit == "no" else "incomplete")
+    return ("no" if failed else v), why, failed and v != "yes", url
 
 
 def entity_name_flag(name):

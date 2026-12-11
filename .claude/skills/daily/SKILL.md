@@ -127,6 +127,17 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    `runs/<today>/loan-clarity.csv`. Then rebuild the board. Wake County is exempt (no mortgage data). `check_run.py`
    "Elementix" fails while a Priority project has no usable screen, and nothing is republished (1c). This applies
    whenever Keenan's new leads or a midday update add Priority projects, not only in the morning.
+1a6. **Web presence, a check inside gate 2 (Ryan, 2026-12-11: "go to the website, determine that it's a builder, determine
+   that it's legitimate, or notify us if there's not a website or it doesn't look legit"; D-020, trial to 2026-12-18).**
+   After the board is built: `python3 -I scripts/web_lookup.py --queue --date <today>` lists the Pool builders to look up
+   (not allocated, not known to us, no company email, no complete lookup or one older than 30 days; up to 20 a day). For
+   each, a `haiku` subagent runs a web search ("<builder> <metro> home builder") and answers three questions with the URL
+   it read: own website found? homebuilder? legitimate? A directory listing (Angi, Houzz, BuildZoom, BBB, Zillow, LinkedIn,
+   Facebook…; rules `intake.web_presence.not_a_website`) is not a website. Record each answer only through
+   `python3 -I scripts/web_lookup.py --record --builder "…" --site yes|no --is-builder yes|no|unknown --legit yes|no|unknown
+   --url … --by "…"` (the one writer; never edit `data/registry/web-lookups.csv` by hand). Then rebuild: a builder with any
+   "no" and no company email moves to "Needs review: web presence" for Ryan; a search outage leaves it queued, never held.
+   `refresh_today.py` lists a non-empty queue under BEFORE YOU PUBLISH (D-021).
 1a5. **The sourcing app (Ryan, 2026-12-03: "Combine the Call Sheet and the Rough Allocation under one artifact as if this
    was a SAAS application").** After the board (`make_launch_sheets.py --date <today>`) and the call sheets
    (`make_callsheets_from_picks.py --out runs/<today>/call-sheets`) are rebuilt and the checks pass:

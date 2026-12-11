@@ -70,6 +70,9 @@ self-check. Run every script with `python3 -I`.
    UNCLEAR, ENTITY MATCH, LOAN INTEL, NO ADDRESS and NO DATA load to the Pool in their board groups (Ryan, 2026-12-07,
    "A: 3 groups"); LOAN IN PLACE and not-yet-checked leads stay on the Radar. The Strategist saves
    `runs/<today>/radar-triage.json` and runs the queued loan checks first (daily SKILL, "Radar approvals").
+   **Web presence (gate 2; Ryan, 2026-12-11, D-020).** After the board is built, work `runs/<today>/web-lookup-queue.csv`
+   as daily SKILL step 1a6 says: web search, three answers (site, homebuilder, legit), recorded only through
+   `scripts/web_lookup.py --record`; directories are not websites; up to 20 a day.
    **Parcel owner (gate 3, "truly theirs"; rules `intake.address_check`).** `python3 -I scripts/verify_queue.py --date <today>
    --parcel-todo` records leads with no usable address and lists the rest in `runs/<today>/verify/parcel-todo.csv`. For each
    row, read only: Elementix `match_address` (address, state); if none, `search` (entityFilter address, state) for the
