@@ -1,7 +1,7 @@
-# Plan: HubSpot sequence tasks that complete themselves (revised 2026-12-11, v2)
+# Plan: HubSpot sequence tasks that complete themselves (revised 2026-12-11, v3)
 
-**Status:** plan only. Nothing here is built. Merges three reviews (systems, HubSpot, risk and rep experience) of the
-first plan. Verified facts and the enroll steps: `reference/hubspot-sequence-enroll.md`. HubSpot behaviour marked
+**Status:** plan only. Nothing here is built. v2 merged three reviews (systems, HubSpot, risk and rep experience) of
+the first plan; v3 adds the four-reviewer panel's second round (section "Panel round 2"; all four: ship with changes). Verified facts and the enroll steps: `reference/hubspot-sequence-enroll.md`. HubSpot behaviour marked
 **(test)** is unproven until Stage 0 shows it.
 
 ## Goal and Ryan's rules
@@ -30,13 +30,13 @@ HubSpot pull (pull_queue) ──► scripts/loop.py  = the ONE matcher (dots, pl
 | # | Design choice | Why | From |
 |---|---|---|---|
 | 1 | `loop.py` is the only matcher. The job completes the task of each step `loop.py` marks done; a call task closes only on a logged call, an email task only on a logged rep email | dots and tasks can never disagree | systems, risk |
-| 2 | **Enroll at the first logged effort, not when the builder enters the Rough** (option X below) | HubSpot's own timers then count from the first effort, which is Ryan's rule, without depending on our job | merge (new) |
+| 2 | **Enroll at the first logged effort, not when the builder enters the Rough** (option X below) | HubSpot's timers count from the enrollment moment, so enrolling right after the first effort keeps them within the job's lag of Ryan's rule (an effort logged Friday evening and enrolled Monday shifts every date) | merge (new) |
 | 3 | Tick "Continue without completing task" on every step **(test)** | a call that is never logged cannot freeze the sequence; our job only tidies the task list | HubSpot, risk |
 | 4 | Match touches by builder (company); use the enrolled contact only to find its tasks | a call logged on another contact at the builder still counts | systems |
 | 5 | Plan file + narrowed guard: a completion or an enrollment is allowed only for ids in the script-written plan file; capped per run | today any agent can complete any task, and direct API calls are not inspected | systems, risk |
 | 6 | Re-read each task right before the write; skip if not open or the contact is no longer enrolled; log task id + matched activity id; skip ids already logged | races, double runs, audit trail | systems, HubSpot, risk |
 | 7 | Run hourly on weekdays in work hours (code decides; the agent step runs only when the plan file is not empty) | a rep who logs at 10:05 sees the task close within the hour, so nobody ticks by hand | risk, systems |
-| 8 | The Call Sheet stays the rep's list; HubSpot tasks are the mirror. Dot hover names the task state; "replied, leaves the Loop" when a reply unenrolls | one to-do list, no surprise when tasks vanish | risk |
+| 8 | The Call Sheet stays the rep's list; HubSpot tasks are the mirror. Dot hover names the task state. A reply may NOT unenroll the contact (only a reply to a sequence email is documented, and ours are manual task emails): the job flags replied builders for a manual unenroll in the UI (rep or Ron) | one to-do list; a builder who replied must not keep getting tasks | risk |
 | 9 | Leave the Day 2 CEO to-do alone until that step is live | `live: false` in the Loop today | systems |
 | 10 | `ZZZ-TEST` prefix excluded in every pull and count, with a check | test records are typed Homebuilder | risk |
 
@@ -44,7 +44,7 @@ HubSpot pull (pull_queue) ──► scripts/loop.py  = the ONE matcher (dots, pl
 
 | | When a builder is enrolled | Day 2 timing | Cost |
 |---|---|---|---|
-| **X (pick)** | when the rep's first effort is logged | HubSpot counts from the first effort by itself | no HubSpot task exists before the first effort (the Call Sheet shows "not started"); needs a standing yes from Ryan to enroll Loop-arm builders in a rep's Rough |
+| **X (pick)** | when the rep's first effort is logged | HubSpot counts from enrollment = first effort + the job's lag | no HubSpot task exists before the first effort (the Call Sheet shows "not started"); needs a standing yes from Ryan to enroll Loop-arm builders in a rep's Rough |
 | Y | when the builder enters the Rough | counts from enrollment, or waits for our job to complete Day 1 | either breaks "counts from the first effort" or forces the job to close the open half of Day 1 |
 
 ## Stages
@@ -79,3 +79,32 @@ Sheet dot stays grey or red. Log every call.
 1. Option X (enroll at first effort) or Y. 2. Standing yes to enroll Loop-arm builders in a rep's Rough, or a yes per
 batch. 3. Hourly runs in work hours. 4. The service key stays on the daily-run environment behind the new guard, or
 moves to its own environment. 5. Rollback: a wrong completion is reopened by Ron (agents cannot reopen).
+
+## Panel round 2 (2026-12-11): required changes before Stage 1 is called done
+
+Four reviewers (systems, HubSpot, risk and rep experience, experiment design). Model output; file references unchecked.
+
+| # | Change | Why | Blocks |
+|---|---|---|---|
+| 1 | The guard is weaker than v2 said: the hook matcher does not cover Bash, and the guard fails open on an error. Add Bash to the matcher, fail closed for HubSpot shapes, and treat a curl pattern check as a speed bump only. The real boundary is the key's scopes and where the key lives: an enroll-only key for the job, none for general sessions, or its own environment | a direct API call is not inspected today | Stage 1 |
+| 2 | Hard caps in the guard, not the planner: enrollments per run and per day (e.g. 5 and 10), objects per completion call; a kill-switch file | worst failure = a bug enrolling dozens of wrong contacts; unenroll is UI-only | Stage 1 |
+| 3 | Plan file is tamper-evident: the script writes the plan and its hash to the ledger in the same run; the guard checks the hash | an agent can write any file | Stage 1 |
+| 4 | Enroll trigger: Loop arm only, first effort by that rep after the builder entered their Rough; never old history, never Control, never an engaged builder. Idempotent: ledger key enroll:<contact>:<sequence>, read existing enrollments first, a 4xx = blocked, not retry | stops bulk and double enrollment | Stage 2 |
+| 5 | Write the standing-yes scope in ryan-principles.md if Ryan gives one, so "no enrollment without Ryan's yes" and the practice agree | rule and practice must match | Stage 2 |
+| 6 | The done half of Day 1 closes in the same run as the enrollment | the rep must not see an open task for work already done | Stage 2 |
+| 7 | Rule for a call task whose call is never logged (skip or close when its day passes), and a weekly cleanup of stale open tasks (Ron) | tasks pile up and reps learn to ignore the list | Stage 3 |
+| 8 | Split test: record arm, rep, draw and entry date for every builder at entry (Control too); analyse all assigned builders; freeze the Loop timing and the Day 1 rule before the first real enrollment and tag `loop_version`; outcome = engaged within 21 days of assignment; touch counts are process measures only; tasks are part of the Loop treatment unless Control gets them | enrolling at first effort conditions on behaviour after assignment; tasks are a second treatment; auto-closing changes logging | Stage 3, 4 |
+| 9 | Stage 3 is mechanics only (no effect read at n = 3). Stage 4 gates for its first 4 weeks: 2% or fewer wrong completions; a task closes within 1 hour for 95% of logged activity | honest thresholds | Stage 3, 4 |
+
+**X or Y after round 2:** systems X; HubSpot X; risk and rep experience X (after changes 1, 2, 4); experiment design Y
+is cleaner, X acceptable with change 8. A third option (Z: a Day 1 sequence at entry, a second sequence at first
+effort) was raised and not preferred: it doubles sequences and unenrollments.
+
+**Added Stage 0 tests:** log a call and an email first, then enroll (the X path); reply to that earlier email; enroll on
+a Friday evening; enroll twice; a contact with no email; a connected call (does it unenroll?); confirm TEST-A has no
+automatic send step. Several need a second test contact, and same-company unenroll needs two contacts at one company.
+
+**Note to reps under X (draft):** HubSpot tasks start after you first call or email a builder. Make that first touch
+from your Call Sheet. Then you will see tasks for the next steps. Do not tick them. When you log a call or send an
+email in HubSpot, the matching task closes by itself within the hour. If you did not log it, the task stays open and
+your Call Sheet dot stays grey or red. Log every call.
