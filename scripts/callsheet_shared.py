@@ -308,9 +308,17 @@ if(!R.length&&!LV.length)h+=`<p class="cs-none">No builders in this Rough today.
 const mp=S.reps[rep].mine_pulled;h+=`<section class="cs-card" aria-label="My Engaged Builders"><div class="cs-sub">My Engaged Builders <span>${M.length}</span><small>engaged builders with a live project</small></div>`+(M.length?head+(()=>{/* Ryan, 2026-12-08: "group the builders in My Engaged Builders that have a deal, together, at the bottom" */
 /* Ryan, 2026-12-08: "any builders that need to have those questions verified get moved to My Engaged Builders, at the very
    top - and each row should have a light yellow highlight" */
-const hasDeal=r=>!!(r.myp||{}).deal,Q0=M.filter(([r])=>needsCheck(r)),QA=M.filter(([r])=>!r.my&&engagedCard(r)&&!needsCheck(r)),M2=M.filter(([r])=>r.my&&!needsCheck(r)),A=M2.filter(([r])=>!hasDeal(r)),B=M2.filter(([r])=>hasDeal(r));
+/* Ryan, 2026-12-11: "group and prioritize the projects (and builders) ... to the top (just below the, needs to be answered).
+   Call that group 'Active Projects' instead of grouping 'with a deal'". Active = the lead project qualifies (call window,
+   5+ lots, not building) and the rep's Quick check doesn't rule it out, or another qualifying project is on record.
+   Order: the builder is looking for financing now, then the master rank. */
+const ruledOut=x=>!!x&&(x.project_ok==="Not theirs"||x.stage_fix==="Already built"||x.financing==="Self-funded"||x.financing==="Yes, lined up");
+const isActive=r=>{const p=r.myp||{};return (!!p.active_lead&&!ruledOut(chkOf(r)))||(p.active_other||0)>0};
+const looking=r=>{const x=chkOf(r);return x&&x.financing==="Not yet, still looking"?0:1};
+const Q0=M.filter(([r])=>needsCheck(r)),QA=M.filter(([r])=>!r.my&&engagedCard(r)&&!needsCheck(r)),M2=M.filter(([r])=>r.my&&!needsCheck(r)),
+A=M2.filter(([r])=>isActive(r)).sort((a,b)=>looking(a[0])-looking(b[0])||((a[0].myp||{}).rank||9999)-((b[0].myp||{}).rank||9999)),B=M2.filter(([r])=>!isActive(r));
 return (Q0.length?`<div class="grp-h now">Answer to unlock a slot <span>(${Q0.length})</span></div>`+Q0.map(([r,i])=>row(r,i)).join(""):"")
-+(QA.length?`<div class="grp-h now">Answered · the slot opens at the next update <span>(${QA.length})</span></div>`+QA.map(([r,i])=>row(r,i)).join(""):"")+((B.length||Q0.length)&&A.length?`<div class="grp-h now">No deal yet <span>(${A.length})</span></div>`:"")+A.map(([r,i])=>row(r,i)).join("")+(B.length?`<div class="grp-h next">With a deal <span>(${B.length})</span></div>`+B.map(([r,i])=>row(r,i)).join(""):"")})():`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
++(QA.length?`<div class="grp-h now">Answered · the slot opens at the next update <span>(${QA.length})</span></div>`+QA.map(([r,i])=>row(r,i)).join(""):"")+(A.length?`<div class="grp-h now">Active Projects <span>(${A.length})</span></div>`+A.map(([r,i])=>row(r,i)).join(""):"")+(B.length?`<div class="grp-h next">No active project <span>(${B.length})</span></div>`+B.map(([r,i])=>row(r,i)).join(""):"")})():`<p class="cs-none">${mp===false?"Not pulled from HubSpot for this run.":"No engaged builder with a live project yet."}</p>`)+`</section>`;
 document.getElementById("list").innerHTML=h}
 
 /* Ryan, 2026-12-07: "the final barrier to a rep freeing up a slot by virtue of a formal engagement ... the rep can validate

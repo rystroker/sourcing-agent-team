@@ -139,6 +139,21 @@ def last_connection(hist):
     return best
 
 
+
+def active_fields(m):
+    """Ryan, 2026-12-11 ("group and prioritize the projects ... call that group 'Active Projects'"): from the master row,
+    whether the lead project qualifies (in its call window, 5+ lots, not already building) and how many other qualifying
+    projects are on record. The app applies the rep's Quick check on top (Not theirs, Already built, Self-funded, Yes lined up)."""
+    if not m:
+        return {"active_lead": False, "active_other": 0}
+    try:
+        lots = int(float(m.get("lots") or 0))
+    except ValueError:
+        lots = 0
+    lead = m.get("group") == "in window" and "building" not in (m.get("status") or "") and lots >= 5
+    other = len([x for x in (m.get("other_projects") or "").split(" | ") if x.strip()])
+    return {"active_lead": lead, "active_other": other}
+
 def my_projects(run, day):
     """Per rep: builders the rep owns at Engaged, Pipeline or Customer that have a live project on the master ranking."""
     raw = os.path.join(run, "raw", "my-projects")
@@ -183,7 +198,7 @@ def my_projects(run, day):
             "deal": pick["dealname"] if pick else "", "deal_stage": STAGE.get(pick["dealstage"], pick["dealstage"]) if pick else "",
             "deal_open": bool(open_), "deal_days": (day - ent).days if ent and open_ else None,   # days only for an open deal
             "deals_total": len(ds), "last_attempt": la, "snap": {"call": c.get("last_call") or "", "email": c.get("last_email") or ""},
-            "last_connection": last_connection(h)})
+            "last_connection": last_connection(h), **active_fields(m)})
     # Ryan, 2026-12-11 ("Sangster and Level Up builders both disappeared from Bens Call Sheet"): a builder that left the
     # rep's Rough for an engagement stays in My Engaged Builders even before HubSpot shows the rep as owner (Sangster had
     # no owner) or Engaged. Inside 30 days of leaving; flagged so the owner gap goes on Ron's list.
@@ -208,7 +223,7 @@ def my_projects(run, day):
                 "engaged_date": ed.isoformat() if ed else "", "new_tag": f"Engaged {ed.strftime('%b')} {ed.day}" if ed and mon <= ed <= sun else "",
                 "deal": "", "deal_stage": "", "deal_open": False, "deal_days": None, "deals_total": 0,
                 "last_attempt": x.get("event_date") or "", "snap": {}, "last_connection": None,
-                "owner_gap": "HubSpot does not show this rep as owner at Engaged yet (from the Rough's engagement)"})
+                "owner_gap": "HubSpot does not show this rep as owner at Engaged yet (from the Rough's engagement)", **active_fields(m)})
             have |= {str(x.get("company_id") or ""), F.bkey(x["builder"])}
     for t in out:
         # engaged this week first, so they show in the first 6 (UX Lead, 2026-12-04); then oldest last attempt, then rank
