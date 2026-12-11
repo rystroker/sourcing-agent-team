@@ -2032,3 +2032,9 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Why it came up: testing the TEST-A sequence (325798224) needed a fake company, contact and lead. The guard let the company (62509832755) and contact (269742126255) through and refused the lead.
 - Became: ground rule 2 gains one line: agents may create lead records, each linked to a contact or company; never update or delete one. `.claude/guardrails.json` 2026-12-11.1 (allowed_object_types + LEAD, 0-136, leads); `scripts/tool_guard.py` message and two self-test cases (lead create allowed, lead update blocked). On branch `claude/serene-faraday-06489v`; `main` needs Ryan's yes.
 - Open: direct API calls with the HubSpot service key are not covered by the guard (it checks connector tools only).
+
+## 2026-12-11 · First sequence enrollment from Claude; runbook
+- Said: "yes, enroll the test contact"; then "first make sure that you are memorializing this process so that it can be repeatd for all other users".
+- Done: test contact 269742126255 enrolled in TEST-A (325798224) through the sequences API with a HubSpot service key (enrollment 3986568109); one task appeared (Day 1 call, owner Ryan); nothing sent.
+- Became: `reference/hubspot-sequence-enroll.md` is the runbook (what is verified, what each user needs, the steps, what is still to test). The HubSpot connector cannot enroll; a Personal Access Key does not work; a Service Key does.
+- Open: per-rep seat, inbox and userId; enrolling on a rep's behalf; whether a step waits for the previous task; guard for direct API calls.

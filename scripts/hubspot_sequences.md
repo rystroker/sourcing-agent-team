@@ -15,6 +15,8 @@ Writes only each rep's own Loop sequence (steps and messages from the rep's dash
 
 The Day 3 CEO reply joins when Ron's item 7 lands (its step is `live: false`). `python3 -I scripts/hubspot_sequences.py --test` fails if this spec and the Loop ever disagree.
 
+**2026-12-11: a real enrollment worked by another route.** The verified endpoints, key type and steps are in `reference/hubspot-sequence-enroll.md`; this script still has the old guesses below and stays OFF until it is fixed to match.
+
 **UNVERIFIED: confirm against developers.hubspot.com before first apply.** Every endpoint and body field in the script (sequence create/update `POST|PUT /automation/sequences/2026-09/serviceaccounts/sequences[/<id>]`, enroll `POST /automation/sequences/2026-09/enrollments` or `/automation/v4/sequences/enrollments`, companies `POST /crm/v3/objects/companies/batch/update`, and the settings and step field names) was written without access to the docs. Also confirm: a service/private app may enroll with a sender email; per-contact "send from" is the rep's connected inbox; step type names; task-queue assignment.
 
 ## Setup
