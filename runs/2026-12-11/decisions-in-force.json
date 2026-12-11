@@ -8,7 +8,7 @@
   },
   {
    "id": "D-002",
-   "line": "The Lead is created when the project is sent to the Allocation Pool, owner blank (D-002)"
+   "line": "The Lead is created when the project is released from the Signal Radar to the Allocation Pool: one Lead per project, owner blank, on its company and contact, after a duplicate check (D-002)"
   },
   {
    "id": "D-003",
@@ -26,7 +26,7 @@
   },
   {
    "id": "D-002",
-   "line": "The Lead is created when the project is sent to the Allocation Pool, owner blank (D-002)"
+   "line": "The Lead is created when the project is released from the Signal Radar to the Allocation Pool: one Lead per project, owner blank, on its company and contact, after a duplicate check (D-002)"
   },
   {
    "id": "D-003",
@@ -96,7 +96,7 @@
   },
   {
    "id": "D-002",
-   "line": "The Lead is created when the project is sent to the Allocation Pool, owner blank (D-002)"
+   "line": "The Lead is created when the project is released from the Signal Radar to the Allocation Pool: one Lead per project, owner blank, on its company and contact, after a duplicate check (D-002)"
   },
   {
    "id": "D-003",

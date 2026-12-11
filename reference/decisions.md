@@ -8,7 +8,7 @@ Ryan's narrative and how each decision came about: `.claude/agent-memory/gtm-str
 | Id | Topic | Rule in force | Ryan's words | Date | Replaces |
 |---|---|---|---|---|---|
 | D-001 | hubspot.lead_create | The app creates the HubSpot company (after the duplicate check) and the Lead together | "we're going to create both a company and a lead at the same time" | 2026-12-10 | — |
-| D-002 | hubspot.lead_when | The Lead is created when the project is sent to the Allocation Pool, owner blank | "no, the lead Is created when It Is sent to the Allocation Pool" | 2026-12-11 | D-002a |
+| D-002 | hubspot.lead_when | The Lead is created when the project is released from the Signal Radar to the Allocation Pool: one Lead per project, owner blank, on its company and contact, after a duplicate check | "no, the lead Is created when It Is sent to the Allocation Pool / yes on the app creating the hubSpot leads upon release from the Signals Radar tab (2026-12-11)" | 2026-12-11 | D-002a |
 | D-003 | hubspot.owner | Ryan's assignment to a rep sets the owner on the company, contacts and Lead; the rep starts the sequence; creating a Lead sends nothing | "no the lead Is created by the sales manager" | 2026-12-11 | — |
 | D-004 | hubspot.lead_unit | One Lead per project; one company per builder | "a lead is unique per project (Ron, Dec 10)" | 2026-12-10 | — |
 | D-005 | leads.funnel_inputs | One funnel: Projects & land live rows plus the lead tabs; site_code + builder deduped; 24-month cap; estimated dates wait | "A with conditions" | 2026-12-10 | — |
