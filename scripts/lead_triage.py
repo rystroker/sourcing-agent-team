@@ -139,7 +139,7 @@ def worked_index(date):
     hm = os.path.join(ROOT, "dashboards", "gtm-strategist", "radar", "data", "hubspot_matches.json")
     if os.path.exists(hm):
         d = json.load(open(hm, encoding="utf-8"))
-        for x in (d["rows"] if isinstance(d, dict) else d):
+        for x in REG.drop_wrong_matches(d["rows"] if isinstance(d, dict) else d):
             if x.get("match_confidence") != WK["hubspot_match_confidence"]:
                 continue
             if (x.get("hubspot_owner") or "") in DEPARTED:

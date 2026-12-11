@@ -600,7 +600,9 @@ def _web_sources(date):
                 co[i] = _dom(r.get("domain")) or co.get(i, "")
     em = {}
     sp = _newest_on(glob.glob(os.path.join(ROOT, "data", "sheet-*", "new-leads.csv")), date)
-    for r in (rd(sp) if sp else []):
+    # Ryan, 2026-12-11: a newer snapshot with blank contacts never erases emails on record (lead_contact_rows: per builder,
+    # the newest snapshot that carries its contacts), so "no data" means no data, not a blank day
+    for r in (rd(sp) if sp else []) + [x for rs in lead_contact_rows(date)[0].values() for x in rs]:
         ds = [_dom(e) for c in ("contact_1_emails", "contact_2_emails") for e in (r.get(c) or "").split(";")]
         ds = [d for d in ds if d]
         if ds and (r.get("builder") or "").strip():
@@ -635,6 +637,54 @@ def web_presence(builder, hubspot_id=None, date=None):
         ids.add(str(hubspot_id))
     keys = {bkey(builder or "", hubspot_id), bkey(builder or "")}
     return web_verdict([co.get(i, "") for i in ids], [d for k in keys for d in em.get(k, [])])
+
+
+WEB_LOOKUPS = os.path.join(ROOT, "data", "registry", "web-lookups.csv")
+
+
+def web_lookups(path=None):
+    """{bkey: (found yes/no, url, checked_on)} from data/registry/web-lookups.csv: a person or agent looked the builder up
+    on the web (Ryan, 2026-12-11, D-020 condition 1: "no website" means none found after a lookup)."""
+    p = path or WEB_LOOKUPS
+    out = {}
+    for r in (rd(p) if os.path.exists(p) else []):
+        if (r.get("builder") or "").strip():
+            out[bkey(r["builder"])] = ((r.get("found") or "").strip().lower(), (r.get("url") or "").strip(), r.get("checked_on", ""))
+    return out
+
+
+def web_status(builder, hubspot_id=None, date=None, lookups=None):
+    """-> (value, source, hold). The lookup wins over the inferred fact: found -> yes; none found + the inferred fact 'no'
+    (only personal-domain emails) -> no, hold (Ryan's Needs review group, D-020); no lookup yet -> the inferred fact, no
+    hold (a 'no' or 'unknown' is queued for a lookup)."""
+    v, src = web_presence(builder, hubspot_id, date)
+    lk = (web_lookups() if lookups is None else lookups).get(bkey(builder or ""))
+    if lk and lk[0] == "yes":
+        return "yes", "web lookup", False
+    if lk and lk[0] == "no":
+        return ("no", "web lookup: none found", v == "no")
+    return v, src, False
+
+
+def entity_name_flag(name):
+    """The board's flag for a builder known only by its legal entity name (Ryan, 2026-12-11, leads call: SPVs like
+    "BUILD RALEIGH, LLC" are traced to a parent by the sales manager before reps see them; D-019). Rules intake.entity_name."""
+    en = RULES["intake"].get("entity_name") or {}
+    return en.get("flag", "") if en and re.search(en["suffix_pattern"], (name or "").strip(), re.I) else ""
+
+
+def mark_personal_emails(contacts, web_value):
+    """Notes a contact whose email is on a personal domain (intake.web_presence.freemail) when the builder has a company
+    domain (Ryan, 2026-12-11, leads call: Gmail addresses where the builder has company email). A builder with no company
+    domain keeps its freemail address un-noted: that is their real email (JSJ Builders). Returns the same list."""
+    if web_value != "yes":
+        return contacts
+    free, note = set(WEB["freemail"]), WEB.get("personal_email_note", "personal email")
+    for k in contacts or []:
+        dom = (str(k.get("email") or "").rsplit("@", 1)[-1]).strip().lower()
+        if "@" in str(k.get("email") or "") and dom in free:
+            k["email_note"] = note
+    return contacts
 
 
 def web_last(value):

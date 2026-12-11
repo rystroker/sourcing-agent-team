@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "built_at": "2026-12-11T14:41:40Z",
+ "built_at": "2026-12-11T16:03:55Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -97,7 +97,7 @@
    "status": "warn",
    "headline": "7 checks due",
    "detail": [
-    "9 are in Wake County, which has no mortgage data on record.",
+    "8 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 3 to Dec 11.",
     "Due: JR Homes \u00b7 last checked 2026-12-03: re-check after 7 days",
     "Due: Cross Custom Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",

@@ -888,7 +888,12 @@
     "contact email domain (Keenan's new-leads tab)"
    ],
    "effect": "sort last within group",
-   "flag": "NO WEBSITE"
+   "flag": "NO WEBSITE",
+   "personal_email_note": "personal email; the builder has a company domain"
+  },
+  "entity_name": {
+   "suffix_pattern": "[,\\s](llc|l\\.l\\.c|lp|l\\.p|inc|ltd)\\.?$",
+   "flag": "LLC NAME: CHECK PARENT"
   }
  },
  "geography": {
@@ -1018,5 +1023,19 @@
   ],
   "flag_escalate_days": 3,
   "publish_rule": "no_regression"
+ },
+ "quick_check": {
+  "stages": [
+   "Plan in review",
+   "Plan approved",
+   "Plat in review",
+   "Platted",
+   "Building",
+   "Already built",
+   "No project yet"
+  ],
+  "excludes_project": [
+   "Already built"
+  ]
  }
 }

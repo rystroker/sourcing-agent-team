@@ -35,6 +35,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
 | Decisions register: valid, and its view is generated | pass | 0 |
+| Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
 
 ## Priority dates: every Priority project dated
 

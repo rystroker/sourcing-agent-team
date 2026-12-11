@@ -754,7 +754,7 @@ DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call 
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
 .pq-g{display:inline-flex;gap:4px}.pq{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:6px;border:1px dashed var(--k-border-2,#9AA3AF);color:var(--muted);font:700 11px/1 var(--k-f-body);cursor:pointer;background:var(--panel)}
-.pq:hover{border-style:solid;color:var(--fg)}.pq.on{border:1.5px dashed #0073E6;color:#0073E6;background:#E8F2FD}
+.pq:hover{border-style:solid;color:var(--fg)}.pq.on{border:1.5px dashed #0073E6;color:#0073E6;background:#E8F2FD}.pq.sug{border:1.5px dashed #98A2B3;color:#475467;background:#FFFFFF}
 .pq.pq-no,.pk.pq-no{background:#D92D20!important;border:1.5px solid #D92D20!important;color:#FFFFFF!important;transition:none}
 .pkst{display:inline-flex;align-items:center;gap:3px}.pkst em{font-style:normal;color:#0073E6;font-size:12px}.pkst.rel .k-rep i{background:#0073E6}
 .relbtn{margin-left:auto;background:#FFFFFF;color:#0073E6;border:0;border-radius:6px;font:600 12px/1 var(--k-f-body);padding:6px 10px;cursor:pointer}.relbtn:hover{background:#E8F2FD}
@@ -814,7 +814,7 @@ const mon=d=>Kit.date(d);
 const WEBFLAG=__WEBFLAG__;   /* rules intake.web_presence.flag: only freemail addresses, no company domain (Ryan, 2026-12-10) */
 const LTONE=(l,r)=>l==="CLEAR"?"ok":(r&&r.band===1.6)||/IN PLACE/.test(l||"")?"bad":/^(NO ADDRESS|ENTITY MATCH|NO DATA|LOAN INTEL)$/.test(l||"")?"neutral":l?"warn":"neutral";
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,1.3:true,1.4:true,1.5:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
+let cur=0;const open={1:true,1.3:true,1.4:true,1.5:true,1.6:true,1.7:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
 /* Ryan, 2026-12-06: "Once a builder Is allocated on the allocation page, It needs to move to an "Allocated" section at the
    very bottom." A Ben or Mike pick leaves its group for Allocated; a Pass stays where it is. */
 /* Ryan, 2026-12-07: "I just clicked 'B' ... they seemed to disappear ... That should not happen until I release the picks":
@@ -835,13 +835,13 @@ const RUN="__RUN__",COL="picks",OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID=""
 const did=k=>k.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,140);
 function pmsg(t){const m=document.getElementById("share");if(m)m.textContent=t}
 function save(){save0();push()}
-async function push(){if(!DB)return;for(const r of D){const k=key(r),v=(k in P)?P[k]:"";if((k in SYNC?SYNC[k]:"")===v)continue;SYNC[k]=v;delete REL[k];
+async function push(){if(!DB)return;for(const r of D){const k=key(r),v=(k in P)?P[k]:"";if((k in SYNC?SYNC[k]:"")===v)continue;SYNC[k]=v;delete REL[k];delete SUG[k];
 try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:v,at:new Date().toISOString(),by:UID||""})}catch(e){pmsg("A pick was not saved for everyone ("+((e&&e.code)||"error")+"); it stays in this browser.")}}}
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){pmsg("Picks are saved in this browser only.");return}
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>pmsg("Shared picks have not loaded yet; picks stay in this browser for now."),10000);
 db.collection(COL).onSnapshot(sn=>{clearTimeout(t);if(!DB){DB=db;P={};preset();SYNC=Object.assign({},P)}
-REL={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK){P[x.builder]=x.pick;SYNC[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")}}});
+REL={};SUG={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK){P[x.builder]=x.pick;SYNC[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});
 save0();draw();pmsg("Picks are shared: everyone who opens this board sees the same picks.")},
 e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
 /* Engagement checks answered on the Call Sheets tab (db engage_checks) free a locked dot at once (Ryan, 2026-12-07). */
@@ -853,21 +853,27 @@ function count(w){return D.filter(r=>P[key(r)]===w).length}
    open = an empty slot. A builder that left the Rough (engaged, removed) is not counted again. */
 /* Ryan, 2026-12-07: "when I select 'B' ... show the circles 'filling up' in the meter ... I should not be able to choose more
    than are available up top"; "A: Block it". Picked-here counts until it is loaded (or skipped at the load). */
+/* Ryan, 2026-12-11 (leads call: "the pool had arrived pre-allocated"; systems-engineer plan, "A"): a pick has one state:
+   suggested (the refill's, waiting on Ryan) / picked (Ryan's, not released) / released / in the Rough. Every meter counts
+   by state: a suggestion is a hollow dot and never takes a slot; only Ryan's pick or release does. */
+let SUG={};
+function pstate(r){const k=key(r),p=P[k];if(!(p==="Ben"||p==="Mike"))return "";if(r.kept===p)return "in";if(REL[k])return "released";return SUG[k]?"suggested":"picked"}
 function slots(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);
 /* Ryan, 2026-12-11 ("The rough meter is incorrect"): a locked builder (engaged, waiting on the rep's Quick check) is one
    slot, counted once as "waiting on a check", never also "in the Rough"; once its check is answered the slot opens. */
 const LK=(RS[t]||{}).locked||[],isLk=r=>LK.some(([c,b])=>b===r.sheet_builder||b===r.builder||(c&&String(c)===String(r.hsid||r.company_id||"")));
-const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&!isLk(r)).length,add=D.filter(r=>{const k=key(r);return P[k]===w&&r.kept!==w&&!(typeof REL!=="undefined"&&REL[k]&&REL[k].l)}).length;
+const inR=D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&!isLk(r)).length,add=D.filter(r=>{const k=key(r),s_=pstate(r);return P[k]===w&&(s_==="picked"||(s_==="released"&&!REL[k].l))}).length,
+sug=D.filter(r=>P[key(r)]===w&&pstate(r)==="suggested").length;
 const lk=((RS[t]||{}).locked||[]).filter(([c,b])=>!(ECKA[c]||ECKA[b])).length;   /* engaged, waiting on the rep's check */
-return {inR,add,lk,open:Math.max(0,CAP-inR-add-lk)}}
+return {inR,add,lk,sug,open:Math.max(0,CAP-inR-add-lk)}}
 function noRoom(el){if(!el)return;el.classList.add("pq-no");setTimeout(()=>el.classList.toggle("pq-no",false),650);pmsg("No open slot: that rep's Rough is full ("+CAP+" of "+CAP+" with today's picks).")}
 function strip(w){const t=w.toLowerCase(),gone=new Set((RS[t]||{}).gone||[]);const LK=(RS[t]||{}).locked||[],isLk=r=>LK.some(([c,b])=>b===r.sheet_builder||b===r.builder||(c&&String(c)===String(r.hsid||r.company_id||"")));
-const {inR,add,lk}=slots(w);
+const {inR,add,lk,sug}=slots(w);
 const used=Math.min(CAP,inR+add+lk),open=CAP-used,eng=(RS[t]||{}).engaged||0,DU=(RS[t]||{}).due||{};
 const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&!isLk(r)&&Kit.lateDue(DU[r.sheet_builder])).length);
-const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":i<inR+add+lk?" lock":""}"></i>`).join("");
+const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":i<inR+add+lk?" lock":i<inR+add+lk+sug?" sug":""}"></i>`).join("");
 /* Ryan, 2026-12-10: the Call Sheets meter, one per rep (Ben, Mike), no text beside it; the counts stay on hover */
-const tip=`${w}: ${inR} in the Rough${late?` (${late} late)`:""}, ${add} just allocated, ${lk} waiting on a check, ${open} open, ${eng} engaged this week`;
+const tip=`${w}: ${inR} in the Rough${late?` (${late} late)`:""}, ${add} just allocated, ${lk} waiting on a check, ${open} open${sug?` (${sug} suggested, not yet picked)`:""}, ${eng} engaged this week`;
 return `<div class="rs-big" role="img" aria-label="${tip}" title="${tip}">${Kit.rep(w)}<span class="rs-dots">${dots}</span></div>`}
 function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
 const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
@@ -899,7 +905,7 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join(""),r.others.length)+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 const BH=Kit.bh(r,{rank:cur+1});
 const pk=P[key(r)]||"",ST=pk==="Ben"||pk==="Mike"?Kit.chip((r.kept===pk?"In ":"Allocated to ")+pk+(r.kept===pk?"'s Rough":""),"ok"):pk==="Pass"?Kit.chip("Passed","neutral"):Kit.chip("Not allocated","warn");
-const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}</section>`;
+const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}${r.entity_flag?Kit.chip(r.entity_flag,"warn"):""}</section>`;
 document.getElementById("file").innerHTML=`${SB}<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
@@ -944,13 +950,15 @@ function pending(){return D.filter(r=>{const k=key(r),p=P[k];return (p==="Ben"||
 function pickCell(r){const k=key(r),p=P[k]||"";if(p==="Pass")return Kit.chip("Pass","neutral");
 if((p==="Ben"||p==="Mike")&&r.kept===p)return `<span class="pkst in" title="In ${p}'s Rough">${Kit.rep(p)}</span>`;
 if((p==="Ben"||p==="Mike")&&REL[k])return `<span class="pkst rel" title="Released ${e(String(REL[k].r).slice(0,10))}: loads into ${p}'s Rough at the next update">${Kit.rep(p)}<em>◷</em></span>`;
-return `<span class="pq-g" role="group" aria-label="Pick a rep">${["Ben","Mike"].map(w=>`<span class="pq${p===w?" on":""}" role="button" tabindex="0" data-pq="${w}" aria-pressed="${p===w}" title="${p===w?"Picked for "+w+", not released yet: click to undo":"Pick for "+w}">${w[0]}</span>`).join("")}</span>`}
-function quick(i,w,el){const k=key(D[i]);if(P[k]===w)delete P[k];else{if(slots(w).open<=0){noRoom(el);return}P[k]=w}save();draw()}
+return `<span class="pq-g" role="group" aria-label="Pick a rep">${["Ben","Mike"].map(w=>`<span class="pq${p===w?(SUG[k]?" sug":" on"):""}" role="button" tabindex="0" data-pq="${w}" aria-pressed="${p===w&&!SUG[k]}" title="${p===w?(SUG[k]?"Suggested for "+w+" by the refill: click to accept":"Picked for "+w+", not released yet: click to undo"):"Pick for "+w}">${w[0]}</span>`).join("")}</span>`}
+/* a suggested pick: clicking its rep accepts it (it becomes Ryan's pick and takes the slot) */
+function accept(k,w,el){if(slots(w).open<=0){noRoom(el);return true}delete SUG[k];delete SYNC[k];save();draw();return true}
+function quick(i,w,el){const k=key(D[i]);if(P[k]===w&&SUG[k]){accept(k,w,el);return}if(P[k]===w)delete P[k];else{if(slots(w).open<=0){noRoom(el);return}P[k]=w}save();draw()}
 async function release(){const L=pending();if(!L.length)return;if(!DB){pmsg("Release needs the shared store, which is not available here; tell Claude in chat instead.");return}
 const at=new Date().toISOString();L.forEach(r=>REL[key(r)]={r:at,l:""});draw();let bad=0;
 for(const r of L){const k=key(r);try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:P[k],at,by:UID||"",released_at:at,released_by:UID||""})}catch(_){bad++;delete REL[k]}}
 draw();pmsg(bad?`${bad} release${bad===1?"":"s"} not saved; try again.`:`Released ${L.length} pick${L.length===1?"":"s"}: they load into the reps' Roughs and Call Sheets at the next update.`)}
-function pick(w){const k=key(D[cur]);if(P[k]===w){delete P[k]}else{if((w==="Ben"||w==="Mike")&&slots(w).open<=0){noRoom(document.querySelector('#file .pk[data-w="'+w+'"]'));return}const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
+function pick(w){const k=key(D[cur]);if(P[k]===w&&SUG[k]){accept(k,w,document.querySelector('#file .pk[data-w="'+w+'"]'));return}if(P[k]===w){delete P[k]}else{if((w==="Ben"||w==="Mike")&&slots(w).open<=0){noRoom(document.querySelector('#file .pk[data-w="'+w+'"]'));return}const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&eb(D[cur])===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{if(ev.target.closest("#release")){release();return}const q=ev.target.closest(".pq");if(q){const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq,q);return}const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;alOk=true;draw()});
 document.getElementById("list").addEventListener("keydown",ev=>{const q=ev.target.closest(".pq");if(q&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();ev.stopPropagation();const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq,q)}});
@@ -1526,8 +1534,29 @@ def main():
             c["loanp"] = lp
     # Ryan, 2026-12-10 (from Ben, after Level Up Contracting declined): a builder with no website (only freemail addresses, no
     # company domain; facts.web_presence) sorts last inside its group and shows a NO WEBSITE flag. A fact, never a gate.
+    # Ryan, 2026-12-11 ("A with the 3 conditions", D-020): a Priority builder with no website found after a lookup and only
+    # personal-domain emails waits in "Priority NEEDS REVIEW" (Ryan picks to release it); every hold is logged for the
+    # Dec 18 review. A builder with no lookup yet keeps its group and is queued (runs/<d>/web-lookup-queue.csv).
+    _WL = _F.web_lookups()
+    BANDS[1.7] = "Priority NEEDS REVIEW (no website found)"
+    _holds, _queue = [], []
     for c in board:
-        c["web"] = _F.web_presence(c.get("sheet_builder") or c.get("builder") or "", str(c.get("hubspot_company_id") or "") or None, RUN)[0]
+        _wb = c.get("sheet_builder") or c.get("builder") or ""
+        _v, _src, _hold = _F.web_status(_wb, str(c.get("hubspot_company_id") or "") or None, RUN, _WL)
+        c["web"] = _v
+        _F.mark_personal_emails(c.get("contacts"), _v)
+        c["entity_flag"] = _F.entity_name_flag(_wb)
+        if str(c.get("group_label", "")).startswith("Priority") and not c.get("kept"):
+            if _hold:
+                c["band"], c["group_label"] = 1.7, BANDS[1.7]
+                c["verdict"] = "needs review: no website found after a lookup, only personal-domain email (D-020)"
+                _holds.append({"builder": _wb, "project": c.get("project", ""), "reason": _src, "held_on": RUN})
+            elif _v != "yes" and _F.bkey(_wb) not in _WL:
+                _queue.append({"builder": _wb, "web": _v, "source": _src})
+    for _name, _rows, _cols in (("web-holds.csv", _holds, ["builder", "project", "reason", "held_on"]),
+                                ("web-lookup-queue.csv", _queue, ["builder", "web", "source"])):
+        with open(os.path.join(ROOT, "runs", RUN, _name), "w", newline="", encoding="utf-8") as _f:
+            _w = _c2.DictWriter(_f, fieldnames=_cols); _w.writeheader(); _w.writerows(_rows)
     board.sort(key=lambda c: (c["band"], _F.web_last(c["web"]), c.pop("_sub", 0)))
     # CLAUDE.md: "Engaged or later never enters the Rough." A builder in a rep's My Projects (owned, Engaged or later, with a
     # live project; scripts/rough_kpi.py my_projects) is not allocatable: it leaves the Priority groups for the Flow tab

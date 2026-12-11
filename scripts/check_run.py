@@ -881,6 +881,36 @@ def check_decisions(run, root):
 DEC_HOME = {"path": None, "view": None}   # None = data/decisions.csv (the self-test points it at a plant)
 
 
+def check_meter_parity(run, root):
+    """Ryan, 2026-12-11 (the meter was wrong three ways in one day; systems-engineer plan, "A"): every Rough meter counts the
+    same builders. The Allocation Pool board (launch/allocation.html: rows kept by a rep, and its locked list) must hold
+    exactly the builders in each rep's Rough (rough-state.json slots), so the Pool meter, the Call Sheets meter and the
+    Rough record agree."""
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import team as _T
+    bp, sp = os.path.join(run, "launch", "allocation.html"), os.path.join(run, "rough-state.json")
+    if not (os.path.exists(bp) and os.path.exists(sp)):
+        return []
+    vals = _page_data(open(bp, encoding="utf-8").read())
+    D = next((v for v in vals if isinstance(v, list) and v and isinstance(v[0], dict) and "sheet_builder" in v[0]), None)
+    RS = next((v for v in vals if isinstance(v, dict) and any(isinstance(x, dict) and "locked" in x for x in v.values())), {})
+    if D is None:
+        return []
+    first = {r["tag"]: r["first"] for r in _T.TEAM["reps"]}
+    bad = []
+    for tag, r in json.load(open(sp, encoding="utf-8")).get("reps", {}).items():
+        st = {x["builder"] for x in r.get("slots") or [] if isinstance(x, dict) and x.get("builder")}
+        bd = {x.get("sheet_builder") for x in D if x.get("kept") == first.get(tag)}
+        lk = {b for _c, b in (RS.get(tag) or {}).get("locked", [])}
+        for b in sorted(st - bd):   # one finding per builder, so a new mismatch always shows
+            bad.append(f"{first.get(tag, tag)}: {b} is in the Rough but not counted on the Pool meter")
+        for b in sorted(bd - st):
+            bad.append(f"{first.get(tag, tag)}: {b} is counted on the Pool meter but not in the Rough")
+        for b in sorted(lk - st):
+            bad.append(f"{first.get(tag, tag)}: {b} is locked on the Pool meter but not in the Rough")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -911,7 +941,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
           ("not_theirs", "Not theirs: no excluded project on any card or board", check_not_theirs),
           ("lead_door", "Leads: the Signal Radar is the only door to the Call List", check_lead_door),
-          ("decisions", "Decisions register: valid, and its view is generated", check_decisions)]
+          ("decisions", "Decisions register: valid, and its view is generated", check_decisions),
+          ("meter", "Rough meters: the Pool board holds exactly each rep's Rough", check_meter_parity)]
 
 
 def run_checks(run, root, only=None):
