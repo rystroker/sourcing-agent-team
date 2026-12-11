@@ -235,7 +235,7 @@ const chip=(label,tone,cls)=>`<span class="k-chip${cls?" "+cls:""}"${tone&&tone!
 /* stage bar (Ryan, 2026-12-08: "use the length of the label to convey a timeline ... Plan (r) or Plan (a), Plat (r) Plat (a)
    ... the smaller text is fine bc the bar is intuitive"): length = how far along, short name inside, full name on hover */
 const SB=[null,["Plan (r)","Plan in review"],["Plan (a)","Plan approved"],["Plat (r)","Plat in review"],["Plat (a)","Platted"],["Building","Building"]];
-const stageBar=(rank,name)=>{const s=SB[rank];if(!s)return `<span class="k-sb k-sb0" title="${e(name||"")}">—</span>`;
+const stageBar=(rank,name)=>{const s=SB[rank];if(!s)return `<span class="k-sb k-sb0" title="${e(name||"")}">${name==="No live project"?"No live project":"—"}</span>`;
  return `<span class="k-sb" title="${e(s[1])} · step ${rank} of 5"><i class="k-sb${rank}" style="width:${40+(rank-1)*14}px">${e(s[0])}</i></span>`};
 const rep=n=>{const s=String(n||"").trim();return s?`<span class="k-rep"><i aria-hidden="true">${e(s[0].toUpperCase())}</i>${e(s.split(/\s+/)[0])}</span>`:""};
 const tile=(label,value,sub,o)=>`<div class="k-tile${o&&o.sm?" k-sm":""}"><div class="k-tl">${label}</div><div class="k-tv">${value}</div>${sub?`<div class="k-ts">${sub}</div>`:""}${o&&o.meter!=null?`<div class="k-meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,o.meter))}%"></i></div>`:""}</div>`;

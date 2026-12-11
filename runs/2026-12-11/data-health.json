@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "built_at": "2026-12-11T11:06:03Z",
+ "built_at": "2026-12-11T11:49:08Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -93,13 +93,14 @@
    "fix": "Ask Keenan to load the latest plat index for the counties listed."
   },
   "elementix": {
-   "status": "ok",
-   "headline": "52 of 55 Priority projects checked",
+   "status": "warn",
+   "headline": "1 check due",
    "detail": [
     "9 are in Wake County, which has no mortgage data on record.",
-    "Checks dated Dec 7 to Dec 11."
+    "Checks dated Dec 3 to Dec 11.",
+    "Due: JR Homes \u00b7 last checked 2026-12-03: re-check after 7 days"
    ],
-   "oldest": "2026-12-07",
+   "oldest": "2026-12-03",
    "label": "Elementix",
    "kind": "refresh",
    "owner": "Claude's morning run",
@@ -107,7 +108,7 @@
     "allocation"
    ],
    "affects_text": "loan checks on Allocation",
-   "fix": ""
+   "fix": "Re-run today's Elementix loan checks. A Priority project with no check already blocks publishing."
   }
  },
  "history": [
@@ -153,7 +154,7 @@
     "hubspot": "ok",
     "sheet": "ok",
     "filings": "ok",
-    "elementix": "ok"
+    "elementix": "warn"
    }
   }
  ]

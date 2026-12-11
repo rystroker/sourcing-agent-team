@@ -10,17 +10,12 @@
   {
    "gate": "Timing",
    "in": 888,
-   "kept": 358,
+   "kept": 379,
    "stops": [
     {
      "result": "unknown",
      "why": "no date on record",
      "n": 167
-    },
-    {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record",
-     "n": 24
     },
     {
      "result": "fail",
@@ -238,6 +233,11 @@
      "n": 2
     },
     {
+     "result": "unknown",
+     "why": "no date on record: plan approved, approval date not on record",
+     "n": 1
+    },
+    {
      "result": "fail",
      "why": "already building: 10 of 10 lots permitted or sold (Keenan's tab)",
      "n": 1
@@ -355,6 +355,16 @@
     {
      "result": "fail",
      "why": "in review over 12 months (filed 2025-07-15)",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01",
+     "n": 1
+    },
+    {
+     "result": "fail",
+     "why": "plan approved 2025-09-25, over 12 months ago (est. from the 2025-05-05",
      "n": 1
     },
     {
@@ -1171,13 +1181,13 @@
   },
   {
    "gate": "Fit",
-   "in": 358,
+   "in": 379,
    "kept": 62,
    "stops": [
     {
      "result": "unknown",
      "why": "no facts yet",
-     "n": 100
+     "n": 121
     },
     {
      "result": "fail",
@@ -18025,9 +18035,9 @@
    "metro": "Raleigh",
    "lots": "5",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18042,8 +18052,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-12-11 (0 days ago) (est. from the 2026-09-15 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "pass",
@@ -18103,9 +18113,9 @@
    "metro": "Houston",
    "lots": "12",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18120,8 +18130,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-12-11 (0 days ago) (est. from the 2026-07-25 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -18142,9 +18152,9 @@
    "metro": "Raleigh",
    "lots": "5",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18159,8 +18169,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-12-11 (0 days ago) (est. from the 2026-07-23 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "pass",
@@ -18259,9 +18269,9 @@
    "metro": "Charlotte",
    "lots": "14",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18276,8 +18286,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-12-10 (1 days ago) (est. from the 2026-07-20 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "pass",
@@ -18337,9 +18347,9 @@
    "metro": "Charlotte",
    "lots": "32",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18354,8 +18364,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-11-27 (14 days ago) (est. from the 2026-07-07 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -18454,9 +18464,9 @@
    "metro": "Houston",
    "lots": "6",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18471,8 +18481,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-09-07 (95 days ago) (est. from the 2026-04-17 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "pass",
@@ -18571,9 +18581,9 @@
    "metro": "Charlotte",
    "lots": "6",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18588,8 +18598,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-07-11 (153 days ago) (est. from the 2026-02-18 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "pass",
@@ -18610,9 +18620,9 @@
    "metro": "Houston",
    "lots": "55",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18627,8 +18637,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-06-29 (165 days ago) (est. from the 2026-02-06 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -18688,9 +18698,9 @@
    "metro": "Charlotte",
    "lots": "5",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18705,8 +18715,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-06-08 (186 days ago) (est. from the 2026-01-16 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -18727,9 +18737,9 @@
    "metro": "Raleigh",
    "lots": "6",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -18744,8 +18754,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-06-07 (187 days ago) (est. from the 2026-01-15 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -19156,9 +19166,9 @@
    "metro": "Raleigh",
    "lots": "9",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -19173,8 +19183,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-03-26 (260 days ago) (est. from the 2025-11-03 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "pass",
@@ -19234,9 +19244,9 @@
    "metro": "Houston",
    "lots": "42",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -19251,8 +19261,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-01-12 (333 days ago) (est. from the 2025-08-22 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -19586,8 +19596,8 @@
    "lots": "72",
    "source": "Projects & land",
    "stop": "Timing",
-   "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_result": "fail",
+   "stop_why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01 filing; Site work permitted); plat not on record",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -19602,8 +19612,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "fail",
+     "why": "plan approved 2025-10-22, over 12 months ago (est. from the 2025-06-01 filing; Site work permitted); plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -19664,8 +19674,8 @@
    "lots": "35",
    "source": "Projects & land",
    "stop": "Timing",
-   "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_result": "fail",
+   "stop_why": "plan approved 2025-09-25, over 12 months ago (est. from the 2025-05-05 filing; Bonding / platting lots); plat not on record",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -19680,8 +19690,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "fail",
+     "why": "plan approved 2025-09-25, over 12 months ago (est. from the 2025-05-05 filing; Bonding / platting lots); plat not on record"
     },
     "not_financed": {
      "result": "pass",
@@ -30622,9 +30632,9 @@
    "metro": "Charlotte",
    "lots": "",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -30639,8 +30649,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-10-30 (42 days ago) (est. from the 2026-06-09 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -30661,9 +30671,9 @@
    "metro": "Charlotte",
    "lots": "",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -30678,8 +30688,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-12-11 (0 days ago) (est. from the 2026-09-09 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -31870,9 +31880,9 @@
    "metro": "Houston",
    "lots": "90",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -31887,8 +31897,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-12-11 (0 days ago) (est. from the 2026-07-24 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -31948,9 +31958,9 @@
    "metro": "Houston",
    "lots": "37",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -31965,8 +31975,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-12-11 (0 days ago) (est. from the 2026-07-24 filing; Bonding / platting lots); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -32260,9 +32270,9 @@
    "metro": "Houston",
    "lots": "",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -32277,8 +32287,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-11-07 (34 days ago) (est. from the 2026-06-17 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -33664,9 +33674,9 @@
    "metro": "Raleigh",
    "lots": "",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -33681,8 +33691,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-05-31 (194 days ago) (est. from the 2026-01-08 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -33703,9 +33713,9 @@
    "metro": "Raleigh",
    "lots": "",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -33720,8 +33730,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-09-17 (85 days ago) (est. from the 2026-04-27 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "unknown",
@@ -35731,9 +35741,9 @@
    "metro": "Raleigh",
    "lots": "",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -35748,8 +35758,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-09-21 (81 days ago) (est. from the 2026-05-01 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "pass",
@@ -35770,9 +35780,9 @@
    "metro": "Raleigh",
    "lots": "",
    "source": "Projects & land",
-   "stop": "Timing",
+   "stop": "Fit",
    "stop_result": "unknown",
-   "stop_why": "no date on record: plan approved, approval date not on record",
+   "stop_why": "no facts yet",
    "gates": {
     "homebuilder": {
      "result": "unknown",
@@ -35787,8 +35797,8 @@
      "why": "address check not run yet"
     },
     "timely": {
-     "result": "unknown",
-     "why": "no date on record: plan approved, approval date not on record"
+     "result": "pass",
+     "why": "plan approved 2026-11-13 (28 days ago) (est. from the 2026-06-23 filing; Site work permitted); AD&C typically closes at approval; plat not on record"
     },
     "not_financed": {
      "result": "pass",
