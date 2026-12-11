@@ -17,6 +17,9 @@
   "gtm": [],
   "health": [],
   "health_time": [],
+  "held_off": [
+   "Rock Service Station, LLC: a held name on the Call List"
+  ],
   "hubspot": [],
   "hubspot_link": [
    "ben: SKYLINE HOME BUILDERS has no HubSpot company; run scripts/pull_company_match.py and rough.py",
@@ -37,6 +40,7 @@
    "LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it",
    "Rock Service Station, LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
   ],
+  "pool_link": [],
   "pulls": [],
   "ron": [],
   "rough": [],

@@ -39,6 +39,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Web presence: nobody held without a complete lookup | pass | 0 |
 | Pool: one row per builder (registry id) | pass | 0 |
 | Rough: every card links a live HubSpot company in its state | pass | 0 |
+| Held names: on no Call List, Pool card or create plan | FAIL | 1 |
+| Pool: every card in HubSpot shows its company link | pass | 0 |
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
 
 ## HubSpot link: every Rough builder has its company
@@ -67,6 +69,10 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - LEMA Properties is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 - LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 - Rock Service Station, LLC is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
+
+## Held names: on no Call List, Pool card or create plan
+
+- Rock Service Station, LLC: a held name on the Call List
 
 ## Publish gate
 
