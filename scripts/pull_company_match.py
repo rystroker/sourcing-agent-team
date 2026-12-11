@@ -33,7 +33,7 @@ import registry as REG  # noqa: E402
 
 NAME = "company-match"
 SINCE = "2026-11-24"   # a week before the Rough's first day: records made for it
-FIELDS = "hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted"
+FIELDS = "hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state"   # state: Ryan, 2026-12-11 (Impression Homes TX vs NC)
 SQL = {
     "known": "SELECT " + FIELDS + " FROM COMPANY WHERE hs_object_id IN ({ids}) LIMIT 500",
     "recent": "SELECT " + FIELDS + " FROM COMPANY WHERE createdate >= '{since}' ORDER BY createdate DESC LIMIT 500",
@@ -122,7 +122,7 @@ def grade(builders, recs, date):
             verdict = "match" if cid in matching else ("wrong" if matching else "match")
             rows.append({"builder": b, "company_id": cid, "company_name": r["name"], "domain": r.get("domain", ""),
                          "owner_id": r.get("owner", ""), "created": r.get("created", ""), "last_activity": r.get("last", ""),
-                         "verdict": verdict, "checked_on": date, "source": "hubspot lookup"})
+                         "verdict": verdict, "checked_on": date, "source": "hubspot lookup", "state": r.get("state", "")})
         if not matching and not tied:
             rows.append({"builder": b, "company_id": "", "company_name": "", "domain": "", "owner_id": "", "created": "",
                          "last_activity": "", "verdict": "none", "checked_on": date,
@@ -147,7 +147,7 @@ def build(date):
             cid = (r.get("hs_object_id") or "").strip()
             if cid:
                 recs[cid] = {"name": html.unescape((r.get("name") or "").strip()), "domain": (r.get("domain") or "").strip(),
-                             "owner": (r.get("hubspot_owner_id") or "").strip(),
+                             "owner": (r.get("hubspot_owner_id") or "").strip(), "state": F.state_code(r.get("state")),
                              "created": (r.get("createdate_iso") or "")[:10], "last": (r.get("notes_last_contacted_iso") or "")[:10]}
     rows = grade(pl["builders"], recs, date)
     write(rows, date)

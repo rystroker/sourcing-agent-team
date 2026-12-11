@@ -147,6 +147,10 @@ def build(date):
     pl = json.load(open(os.path.join(d, "plan.json"), encoding="utf-8"))
     co2b = {v: k for k, v in pl["builders"].items() if v}
     prev = rd(os.path.join(ROOT, pl["previous_history"])) if pl.get("previous_history") else []
+    # Ryan, 2026-12-11 (JSJ Builders flip-flopped into Ben's Rough): a builder that left the Rough mid-day is no longer
+    # read, so its rows from today's earlier pull are carried too, never dropped
+    _today = os.path.join(ROOT, "runs", date, "builder-history.csv")
+    prev = (rd(_today) if os.path.exists(_today) else []) + prev
     new, read = [], []
     for name in pl["queries"]:
         p = os.path.join(d, name + ".tsv")

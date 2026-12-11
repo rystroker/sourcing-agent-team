@@ -37,7 +37,7 @@ REG = os.path.join(ROOT, "data", "registry", "builders.csv")
 # The daily company lookup (scripts/pull_company_match.py) writes what HubSpot itself says about builders we could not
 # link: one row per (builder, company) seen, with the owner and last activity used to pick the record a rep works.
 LOOKUP = os.path.join(ROOT, "data", "registry", "hubspot-lookup.csv")
-LOOKUP_COLS = ["builder", "company_id", "company_name", "domain", "owner_id", "created", "last_activity", "verdict", "checked_on", "source"]
+LOOKUP_COLS = ["builder", "company_id", "company_name", "domain", "owner_id", "created", "last_activity", "verdict", "checked_on", "source", "state"]
 NOT_THEIRS = os.path.join(ROOT, "data", "registry", "not-theirs.csv")
 NT_COLS = ["builder_id", "builder", "site_code", "project", "source", "decided_on"]
 VERDICTS = os.path.join(ROOT, "data", "registry", "dupe-verdicts.csv")   # a person's verdict on (builder, company): final
@@ -293,7 +293,7 @@ def load_lookup(path=None):
     return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
 
 
-def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=None):
+def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=None, state=None):
     """The HubSpot company a rep works for this builder, or "". One builder can hold 2+ company ids (Impression Homes:
     an ownerless LLC record and the rep's record). Order: a lookup row marked "chosen"; then the company the rep owns;
     then the latest logged activity; then the given id; then the first registered id."""
@@ -307,6 +307,14 @@ def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=Non
     info = {r["company_id"]: r for r in rows if r.get("company_id") and r.get("verdict") != "wrong"}
     wrong = {r["company_id"] for r in rows if r.get("verdict") == "wrong"} | wrong_ids(bid, reg=reg)
     ids = [h for h in ids if h not in wrong] + [h for h in info if h not in ids]
+    # Ryan, 2026-12-11 (Mike's RiverWILD, Ben's Impression Homes): after Ron's merges an old id no longer comes back from
+    # HubSpot, and a merge survivor can be another builder of the same name in another state (Impression Homes TX vs NC).
+    # When the builder has a record in its own state, records in another state are set aside (builders do work across
+    # states: one record in another state is kept). Prefer ids HubSpot still returns (a lookup row today).
+    if state and any((info.get(h) or {}).get("state") == state for h in ids):
+        ids = [h for h in ids if not (info.get(h) or {}).get("state") or info[h]["state"] == state]
+    if any(h in info for h in ids):
+        ids = [h for h in ids if h in info]
     if not ids:
         return ""
     chosen = [h for h in ids if (info.get(h) or {}).get("verdict") == "chosen"]

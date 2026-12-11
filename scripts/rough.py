@@ -612,13 +612,14 @@ def run(a):
     # problematic, It tells me that the seamless Integration does not work"). A blank or wrong id is replaced by the
     # registry's pick (the daily company lookup, scripts/pull_company_match.py): the rep's own record first.
     import registry as _REGM, team as _TM
+    _st_of = lambda s: F.state_of(*((str(s.get("metro") or "").split(" / ") + [""])[:2]))   # "Charlotte / Mecklenburg" -> NC
     for tag in REPS:
         _own = _TM.field("owner_id").get(tag, "")
         for s in reps[tag]["slots"] + reps[tag]["exited"]:
             if not s.get("builder"):
                 continue
             cur = str(s.get("company_id") or "")
-            best = _REGM.best_company(s["builder"], cur or None, owner_id=_own)
+            best = _REGM.best_company(s["builder"], cur or None, owner_id=_own, state=_st_of(s))
             if best and best != cur:
                 s["company_id"] = best
                 flags.append(f"{tag}: {s['builder']} linked to HubSpot company {best}" + (f" (was {cur})" if cur else " (had none)"))
@@ -945,7 +946,7 @@ def run(a):
         _own = _TM.field("owner_id").get(tag, "")
         for s in reps[tag]["slots"]:
             if s.get("status") == "filled" and s.get("builder") and not s.get("company_id"):
-                best = _REGM.best_company(s["builder"], None, owner_id=_own)
+                best = _REGM.best_company(s["builder"], None, owner_id=_own, state=_st_of(s))
                 if best:
                     s["company_id"] = best
                     flags.append(f"{tag}: {s['builder']} linked to HubSpot company {best} (had none)")

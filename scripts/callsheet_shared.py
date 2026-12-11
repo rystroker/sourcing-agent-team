@@ -206,7 +206,8 @@ const hm=x=>new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})
 rf.title=live.state==="live"?"HubSpot checked "+hm(live.at)+" (calls, emails, stage); full update every hour at :17":live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+(live.msg?" · "+live.msg:"");
 /* Ryan, 2026-12-11 (noon call): "show last-refreshed time under the HubSpot refresh button"; amber after an hour */
 const old_=live.state==="live"&&Date.now()-live.at>36e5;el.classList.toggle("old",!!old_);
-el.textContent=RFMSG||(live.state==="live"?"HubSpot checked "+hm(live.at):live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label)}
+/* Ryan, 2026-12-11 (Mike saw an older build of RiverWILD): say which build the rep is looking at */
+el.textContent=RFMSG||("Built "+String(BUILT.label||"").replace(/^[A-Z][a-z]{2} \d+, /,"")+" · "+(live.state==="live"?"HubSpot checked "+hm(live.at):live.state==="loading"?"checking HubSpot…":"HubSpot as of build"))}
 function bar(){document.getElementById("sw").innerHTML=ORDER.map(k=>`<button class="swb" data-k="${e(k)}" aria-pressed="${k===rep}">${e(S.reps[k].first)}<span>${S.reps[k].cards.filter(c=>!c.my).length}</span></button>`).join("");
 const R=S.reps[rep];document.getElementById("who").textContent="Call Sheets";
 const v=document.getElementById("viewing"),other=!!(viewer&&viewer!==rep);v.hidden=!other;v.textContent=other?"You are viewing "+R.first+"'s list, not yours.":"";fresh()}

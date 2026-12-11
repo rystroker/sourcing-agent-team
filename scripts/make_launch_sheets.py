@@ -1381,6 +1381,18 @@ def main():
                     INROUGH[_sl["builder"]] = {"ben": "Ben", "mike": "Mike"}.get(_rk, _rk.title())
         for c in board:
             c["kept"] = INROUGH.get(c["sheet_builder"], "")
+        # Ryan, 2026-12-11 (Mike: RiverWILD; Ben: Impression Homes): the board links the same HubSpot company as the call
+        # sheet: registry.best_company, which drops ids HubSpot no longer returns (merged) and prefers the builder's own state
+        import registry as _REGB
+        for c in board:
+            _cur = str(c.get("hubspot_company_id") or "").strip()
+            if not _cur.isdigit():
+                continue
+            _mk = (c.get("market") or "").split(" / ")
+            _b = _REGB.best_company(c["sheet_builder"], _cur, state=_F.state_of(_mk[0], _mk[1] if len(_mk) > 1 else ""))
+            if _b and _b != _cur:
+                c["hubspot_company_id"] = _b
+                c["hs"] = f"https://app.hubspot.com/contacts/{PORTAL}/company/{_b}"
         # Ryan, 2026-12-11 (noon call: "New Home Inc appeared in the pool despite already sitting on his call sheet";
         # systems engineer: identity in one place): one builder = one registry id (facts.bkey), whatever name a tab uses.
         # A builder in a rep's Rough is one row on the board; every other row of that builder folds into it (its project

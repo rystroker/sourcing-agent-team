@@ -23,6 +23,20 @@ def metro_of(county):
     return RULES["geography"]["metro_by_county"].get((county or "").strip(), (county or "").strip())
 
 
+US_STATES = {"alabama": "AL", "arizona": "AZ", "arkansas": "AR", "california": "CA", "colorado": "CO", "florida": "FL",
+             "georgia": "GA", "illinois": "IL", "indiana": "IN", "kentucky": "KY", "louisiana": "LA", "maryland": "MD",
+             "mississippi": "MS", "missouri": "MO", "new york": "NY", "north carolina": "NC", "ohio": "OH", "oklahoma": "OK",
+             "pennsylvania": "PA", "south carolina": "SC", "tennessee": "TN", "texas": "TX", "utah": "UT", "virginia": "VA",
+             "washington": "WA", "west virginia": "WV", "new jersey": "NJ", "new mexico": "NM", "nevada": "NV", "michigan": "MI",
+             "delaware": "DE", "district of columbia": "DC", "wisconsin": "WI", "minnesota": "MN", "iowa": "IA", "kansas": "KS"}
+
+
+def state_code(v):
+    """HubSpot's company state (a name like "North Carolina", or "NC") -> two letters, or "" when unknown."""
+    v = (v or "").strip()
+    return v.upper() if len(v) == 2 else US_STATES.get(v.lower(), "")
+
+
 def state_of(metro, county=""):
     """Two-letter state: a county listed in loan_screen.state_by_county first (York, Lancaster, Chester are SC), else the
     metro's state (loan_screen.state_by_metro). One home (load_approved, release_creates)."""

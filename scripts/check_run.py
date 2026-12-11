@@ -955,6 +955,43 @@ def check_one_row_per_builder(run, root):
     return bad
 
 
+def check_card_link(run, root):
+    """Ryan, 2026-12-11 (Mike: RiverWILD showed no touches; Ben's Impression Homes about to link the Texas company): every
+    filled Rough slot points at a HubSpot company that HubSpot returned in today's lookup (not a merged-away id) and that
+    is in the builder's own state."""
+    sp = os.path.join(run, "rough-state.json")
+    if not os.path.exists(sp):
+        return []
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F, registry as _R
+    _st = json.load(open(sp, encoding="utf-8"))
+    day = _st.get("date") or os.path.basename(run.rstrip(os.sep))
+    rows = [r for r in _R.load_lookup() if r.get("company_id")]
+    days = sorted({r.get("checked_on") or "" for r in rows})
+    day = day if day in days else (days[-1] if days else "")   # an older run (the self-test's) reads the newest lookup
+    look = {}
+    for r in rows:
+        if r.get("checked_on") == day:
+            look.setdefault(r["company_id"], r)
+    if not look:
+        return []
+    bad = []
+    for tag, rep in (_st.get("reps") or {}).items():
+        for s in rep.get("slots") or []:
+            cid = str(s.get("company_id") or "")
+            if s.get("status") not in ("filled", "locked") or not cid:
+                continue
+            st = _F.state_of(*((str(s.get("metro") or "").split(" / ") + [""])[:2]))
+            if cid not in look:
+                bad.append(f"{tag}: {s.get('builder')} links HubSpot {cid}, which HubSpot did not return today (merged or deleted)")
+            elif st and look[cid].get("state") and look[cid]["state"] != st:
+                same = sorted(i for i, r in look.items() if r.get("state") == st and i != cid
+                              and (_R.resolve(r.get("builder")) or r.get("builder")) == (_R.resolve(s.get("builder")) or s.get("builder")))
+                if same:   # the builder has a record in its own state, and the card links another state's
+                    bad.append(f"{tag}: {s.get('builder')} links HubSpot {cid} ({look[cid]['state']}); its {st} record is {', '.join(same)}")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -988,7 +1025,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("decisions", "Decisions register: valid, and its view is generated", check_decisions),
           ("meter", "Rough meters: the Pool board holds exactly each rep's Rough", check_meter_parity),
           ("web_hold", "Web presence: nobody held without a complete lookup", check_web_presence_hold),
-          ("one_row", "Pool: one row per builder (registry id)", check_one_row_per_builder)]
+          ("one_row", "Pool: one row per builder (registry id)", check_one_row_per_builder),
+          ("card_link", "Rough: every card links a live HubSpot company in its state", check_card_link)]
 
 
 def run_checks(run, root, only=None):
@@ -1212,6 +1250,14 @@ def self_test():
                                                          {"band": 1, "sheet_builder": "Planted Twin Builder", "key": "X-T1|Planted Twin Builder"},
                                                          {"band": 1.5, "sheet_builder": "Planted Twin Builder", "key": "X-T2|Planted Twin Builder"}]) + _txt[_end:]
         open(_ap_, "w", encoding="utf-8").write(_txt)
+    _rsp = os.path.join(tmp, "rough-state.json")   # plant: a Rough slot on a merged-away HubSpot id
+    if os.path.exists(_rsp):
+        _rs = json.load(open(_rsp, encoding="utf-8"))
+        for _rep in (_rs.get("reps") or {}).values():
+            _rep.setdefault("slots", []).append({"slot": 99, "status": "filled", "builder": "Planted Merged Builder",
+                                                 "company_id": "99999999999", "metro": "Raleigh / Wake"})
+            break
+        json.dump(_rs, open(_rsp, "w", encoding="utf-8"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     tracked = _tr
     LOOP_HOME["scripts"] = None

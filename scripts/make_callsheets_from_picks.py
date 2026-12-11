@@ -473,7 +473,9 @@ for rep, hand in HANDS.items():
         # work." The card links to the company the registry and the daily lookup hold (scripts/pull_company_match.py),
         # the rep's own record first, never one marked wrong; not the id frozen on the board card.
         _cur = (c.get("hs") or "").rstrip("/").split("/")[-1]
-        _best = _REGM.best_company(n, _cur if _cur.isdigit() else None, owner_id=_team.field("owner_id").get(first.lower(), ""))
+        _mk = (c.get("market") or "").split(" / ")
+        _best = _REGM.best_company(n, _cur if _cur.isdigit() else None, owner_id=_team.field("owner_id").get(first.lower(), ""),
+                                   state=WR.F.state_of(_mk[0], _mk[1] if len(_mk) > 1 else ""))
         if _best and _best != _cur:
             c["hs"] = f"https://app.hubspot.com/contacts/20687613/company/{_best}"
         elif not _best and _cur.isdigit() and _REGM.is_wrong_company(n, _cur):
