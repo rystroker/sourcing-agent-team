@@ -30,15 +30,14 @@
   "ben: callbacks not on record (CB1 pull missing or capped)",
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",
   "refill suggests, the Pool decides: mike 7; ben 13 suggested on the Allocation Pool, waiting for Ryan's release",
-  "board picks loaded on Ryan's word (2026-12-11): 15 change(s)",
-  "removed on Ryan's word (2026-12-11): NEW HOME INC"
+  "board picks loaded on Ryan's word (2026-12-11): 14 change(s)"
  ],
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-11)",
  "reps": {
   "ben": {
    "allowed": 25,
    "callbacks": null,
-   "entry_seq": 30,
+   "entry_seq": 29,
    "exited": [
     {
      "arm": "loop",
@@ -3449,45 +3448,40 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "slot": 15,
-     "status": "open",
-     "vacated_on": "2026-12-11"
-    },
-    {
-     "arm": "control",
+     "arm": "loop",
      "builder": "SKYLINE HOME BUILDERS",
      "calls": 0,
      "calls_without_disposition": 0,
      "circles": [
       [
        "o",
-       "Attempt 1: your own cadence",
-       "touch"
+       "Day 1 call + Email 1: not started",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
       ],
       [
        "o",
-       "Attempt 2: your own cadence",
-       "touch"
+       "Day 5 follow-up call: not started",
+       "call"
       ],
       [
        "o",
-       "Attempt 3: your own cadence",
-       "touch"
+       "Day 6 Email 2: not started",
+       "email"
       ],
       [
        "o",
-       "Attempt 4: your own cadence",
-       "touch"
+       "Day 8 follow-up call: not started",
+       "call"
       ],
       [
        "o",
-       "Attempt 5: your own cadence",
-       "touch"
-      ],
-      [
-       "o",
-       "Attempt 6: your own cadence",
-       "touch"
+       "Day 10 Email 3: not started",
+       "email"
       ]
      ],
      "company_id": "",
@@ -3505,9 +3499,9 @@
       "days_late": 0,
       "finished": false,
       "group": "notstarted",
-      "live_steps": 7,
+      "live_steps": 6,
       "next_due": "",
-      "next_label": "Your own cadence",
+      "next_label": "Day 1 call · starts with your first attempt",
       "overdue": 0,
       "steps_done": 0,
       "window_closed": false
@@ -3527,7 +3521,7 @@
        "kind": "call",
        "label": "Day 1 call",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 1
       },
       {
@@ -3539,7 +3533,7 @@
        "kind": "email",
        "label": "Day 1 Email 1",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 2
       },
       {
@@ -3551,7 +3545,7 @@
        "kind": "email",
        "label": "Day 3 CEO reply",
        "live": false,
-       "status": "control",
+       "status": "off",
        "step": 3
       },
       {
@@ -3563,7 +3557,7 @@
        "kind": "call",
        "label": "Day 5 follow-up call",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 4
       },
       {
@@ -3575,7 +3569,7 @@
        "kind": "email",
        "label": "Day 6 Email 2",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 5
       },
       {
@@ -3587,7 +3581,7 @@
        "kind": "call",
        "label": "Day 8 follow-up call",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 6
       },
       {
@@ -3599,22 +3593,29 @@
        "kind": "email",
        "label": "Day 10 Email 3",
        "live": true,
-       "status": "control",
+       "status": "not started",
        "step": 7
       }
      ],
      "project": "Cullen Living",
      "project_set_by": "Ryan's pick on the allocation board (2026-12-11)",
      "refill": false,
-     "seq": 30,
+     "seq": 29,
      "site_code": "NL-E4602F0C",
-     "slot": 16,
+     "slot": 15,
      "status": "filled",
      "steps_done": 0,
      "texts": 0,
      "touches": 0,
      "type": "plat recorded",
      "why": "Ryan's pick on the allocation board"
+    },
+    {
+     "new_capacity": true,
+     "slot": 16,
+     "status": "open",
+     "vacated_on": "2026-12-10",
+     "why": "rules size 25 (was 15)"
     },
     {
      "new_capacity": true,

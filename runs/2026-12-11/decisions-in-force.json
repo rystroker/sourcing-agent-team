@@ -181,6 +181,10 @@
   {
    "id": "D-022",
    "line": "A logged effort (Connected, inbound call or email, meeting) moves the builder out of the Rough on the call sheet at once, marked provisional; the slot opens and the move confirms at the next update. A mis-tap can be undone on the card. One Pool row per builder (registry id). (D-022)"
+  },
+  {
+   "id": "D-023",
+   "line": "A Quick check belongs to one project, not a company: one saved answer per company + project (db key chk_<company>_<project>); an Edit keeps every earlier answer (history); the card shows this project's answers, earlier answers and the builder's other projects. The Rough opens a slot on an answer for the slot's own project; a 'Not theirs' answer covers the slot's project. Answers are never deleted. (D-023)"
   }
  ]
 }

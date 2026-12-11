@@ -324,7 +324,7 @@ document.getElementById("list").innerHTML=h}
 const STAGES=__STAGES__;   /* one stage list: rules quick_check.stages (Ryan, 2026-12-11: "Already built", D-018) */
 const FIN=["Not asked","Not yet, still looking","Yes, lined up","Self-funded"],KINDQ=new Set(["Not yet, still looking","Yes, lined up"]);
 const KINDS=["Construction (finished lots)","A,D&C (land + build)","Land development only","Bank line"];
-let ECK={},EDB=null,EUID="",EDR={},ECKSEL={},ECKPOP={};
+let ECKPREV={},ECK={},EDB=null,EUID="",EDR={},ECKSEL={},ECKPOP={};
 /* Ryan, 2026-12-10, "a" (trust audit: Saves): Ben's answers never reached engage_checks and the page didn't say so.
    Now: a view that can't write says so up front; "Saved" only after the answer is read back from the store;
    unsent answers stay on this device until a save is confirmed. */
@@ -338,7 +338,14 @@ const connectedHere=r=>(CALLS[eckey(r)]||[]).some(c=>(c.outcome==="Connected"||c
 const engagedCard=r=>!!r&&(!!r.lock||(!r.my&&(engagedNow(r)||connectedHere(r))));
 const provisional=r=>engagedCard(r)&&!r.lock&&!(ENG.has((LIVE[r.hsid]||{}).life||"")&&!!r.effort);
 const leavingCard=r=>{const c=(CALLS[eckey(r)]||[])[0];return !!(r&&!r.my&&!engagedCard(r)&&c&&c.outcome==="Not interested"&&!c.undone)};
-const needsCheck=r=>!!r&&!ECK[eckey(r)]&&engagedCard(r);
+/* Ryan, 2026-12-11: "always keep the saved answers to the Quick Check for each specific project". One answer per company
+   and project (ckey); an Edit keeps the earlier answers in its history; answers on the builder's other projects show too */
+const pnorm=v=>String(v||"").trim().toLowerCase();
+const ckey=r=>eckey(r)+"|"+pnorm(r&&r.project);
+/* a "Not theirs" answer covers the slot's project (the card then showed no project): stored under company|* */
+const chkOf=r=>ECK[ckey(r)]||ECK[eckey(r)+"|*"];
+const otherChecks=r=>Object.entries(ECK).filter(([k,x])=>k.startsWith(eckey(r)+"|")&&x!==chkOf(r)).map(([,x])=>x);
+const needsCheck=r=>!!r&&!chkOf(r)&&(engagedCard(r)||!!ECKPREV[ckey(r)]);   /* an Edit reopens the form, in My Engaged too */
 const ourLoan=r=>{const v=String(r.loan_check||(r.noLoan?"CLEAR":"not screened"));return /not screened/i.test(v)?"not screened":v.toUpperCase().replace("LOAN UNCLEAR","UNCLEAR")};
 function loanResult(r,f){const o=ourLoan(r);if(!f||f==="Not asked")return "";
 if(/IN PLACE/.test(o))return f==="Yes, lined up"?"matches":"loan may not be in place";
@@ -356,12 +363,16 @@ function eckDefaults(d){if(!d.project_ok)d.project_ok="Not asked";if(!d.lots_ok)
 /* Ryan, 2026-12-11 (noon call, Ben: "I can't find or revisit what I entered"): after Save, the answers stay on the card,
    read-only, with Edit (which reopens the Quick check prefilled; a new Save replaces the answer). */
 /* Ryan, 2026-12-11 ("I don't see Bens answers to the Quick Check"): answers stay on the card after the builder moves to My Engaged */
-function eckSaved(r){const k=eckey(r),x=ECK[k];if(!x||!(engagedCard(r)||r.my))return "";
+function eckSaved(r){const x=chkOf(r),k=x&&ECK[eckey(r)+"|*"]===x&&!ECK[ckey(r)]?eckey(r)+"|*":ckey(r),oth=otherChecks(r);if((!x&&!oth.length)||!(engagedCard(r)||r.my))return "";
 const f=(ok,fix,ours)=>ok==="Fix"?"fixed to "+(fix||"?"):ok==="Right"?(ours?ours+" is right":"right"):ok||"not asked";
-const when=x.at?new Date(x.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
-return `<section class="eckbox eck-saved" aria-label="Your Quick check"><div class="eck-hd"><b>Your Quick check</b><small>saved ${e(when)}${r.my&&!r.lock?" · slot opened":r.lock||engagedCard(r)?" · the slot opens at the next update":""}</small> <button type="button" class="callb" id="eckedit" data-k="${e(k)}">Edit</button></div>`
-+`<div class="eck-line"><span>Project: <b>${e(x.project_ok==="Right"?"theirs, right":x.project_ok||"not asked")}</b></span><span>Lots: <b>${e(f(x.lots_ok,x.lots_fix,x.lots_ours))}</b></span><span>Stage: <b>${e(f(x.stage_ok,x.stage_fix,x.stage_ours))}</b></span><span>Financing: <b>${e(x.financing||"not asked")}${x.loan_kind?" · "+e(x.loan_kind):""}</b></span></div></section>`}
-function eckSection(r){if(!needsCheck(r))return eckSaved(r);const k=eckey(r),d=EDR[k]=eckDefaults(EDR[k]||{});
+const when=x&&x.at?new Date(x.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const line=y=>`<div class="eck-line"><span>Project: <b>${e(y.project_ok==="Right"?"theirs, right":y.project_ok||"not asked")}</b></span><span>Lots: <b>${e(f(y.lots_ok,y.lots_fix,y.lots_ours))}</b></span><span>Stage: <b>${e(f(y.stage_ok,y.stage_fix,y.stage_ours))}</b></span><span>Financing: <b>${e(y.financing||"not asked")}${y.loan_kind?" · "+e(y.loan_kind):""}</b></span></div>`;
+const dd=y=>y&&y.at?new Date(y.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const hist=x&&(x.history||[]).length?`<details class="eck-hist"><summary>Earlier answers (${x.history.length})</summary>${x.history.map(y=>`<small>${e(dd(y))}</small>`+line(y)).join("")}</details>`:"";
+const others=oth.length?`<div class="eck-oth"><small><b>Other projects</b></small>${oth.map(y=>`<small>${e(y.project||"project not on record")} · ${e(dd(y))}</small>`+line(y)).join("")}</div>`:"";
+if(!x)return `<section class="eckbox eck-saved" aria-label="Your Quick check"><div class="eck-hd"><b>Your Quick check</b><small>not answered for this project</small></div>${others}</section>`;
+return `<section class="eckbox eck-saved" aria-label="Your Quick check"><div class="eck-hd"><b>Your Quick check</b><small>saved ${e(when)}${r.my&&!r.lock?" · slot opened":r.lock||engagedCard(r)?" · the slot opens at the next update":""}</small> <button type="button" class="callb" id="eckedit" data-k="${e(k)}">Edit</button></div>`+line(x)+hist+others+`</section>`}
+function eckSection(r){if(!needsCheck(r))return eckSaved(r);const k=ckey(r),d=EDR[k]=eckDefaults(EDR[k]||{});
 const stage=r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",res=loanResult(r,d.financing),lots=String(r.lots||"");
 const op=(v,t,sel)=>`<option value="${e(v)}"${sel?" selected":""}>${e(t)}</option>`;
 const sel=(f,lab,opts)=>`<label class="eck-s"><span>${e(lab)}</span><select class="eck-in" data-k="${e(k)}" data-f="${f}">${opts}</select></label>`;
@@ -377,7 +388,7 @@ return `<section class="eckbox" aria-label="Quick check"><div class="eck-hd"><b>
 +(KINDQ.has(d.financing)?sel("loan_kind","Kind",op("","Pick",!d.loan_kind)+KINDS.map(x=>op(x,x,d.loan_kind===x)).join("")):"")
 +`</div><div class="eck-ft">Our loan check: <b>${e(ourLoan(r))}</b>${res?` · <span class="eck-res${/missed|may not|in place/.test(res)?" off":" ok"}">your answer: ${e(res)}</span>`:""}</div>`
 +(EERR[k]?`<div class="eck-err" role="alert">Not saved. Your answers are kept on this device. Press Save again, or tell Ryan. <small class="k-muted">(code: ${e(EERR[k])})</small></div>`:"")+`</section>`}
-function eckSync(){const b=document.getElementById("ecksave"),r=D[cur];if(!b||!r)return;const ok=edone(eckDefaults(EDR[eckey(r)]=EDR[eckey(r)]||{}))&&ECAN!==false;b.disabled=!ok;b.title=ok?"Save and unlock a slot":"Answer every row to unlock a slot";
+function eckSync(){const b=document.getElementById("ecksave"),r=D[cur];if(!b||!r)return;const ok=edone(eckDefaults(EDR[ckey(r)]=EDR[ckey(r)]||{}))&&ECAN!==false;b.disabled=!ok;b.title=ok?"Save and unlock a slot":"Answer every row to unlock a slot";
 const h=0}
 function eckDecorate(){const r=D[cur],m=document.getElementById("mark");if(!m||!needsCheck(r))return;
 m.outerHTML=`<button class="k-btn k-sm k-primary" id="ecksave" disabled>Save to unlock a slot</button>`;
@@ -388,15 +399,19 @@ const c=document.createElement("div");c.className="eck-coin";c.setAttribute("ari
 const x0=a.left+a.width/2-20,y0=a.top-20,x1=tg.left+tg.width/2-20,y1=tg.top+tg.height/2-20;c.style.left=x0+"px";c.style.top=y0+"px";
 const an=c.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${(x1-x0)*0.35}px,${Math.min(-90,(y1-y0)*0.5-90)}px) scale(1.25)`,offset:.35},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.4)`}],{duration:1300,easing:"cubic-bezier(.3,.7,.4,1)"});
 an.onfinish=()=>{c.remove();const t=document.createElement("div");t.className="eck-plus";t.textContent="+1 slot open";t.style.left=(x1+34)+"px";t.style.top=(y1+30)+"px";(document.querySelector(".ws")||document.body).appendChild(t);setTimeout(()=>t.remove(),1400)};return an}catch(_){}}
-async function eckSave(r,btn){const k=eckey(r),d=eckDefaults(EDR[k]||{});if(!edone(d))return;
-const doc={kind:"check",builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",rep:rep,
+async function eckSave(r,btn){const k=ckey(r),d=eckDefaults(EDR[k]||{});if(!edone(d))return;
+const doc={kind:"check",builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",site_code:String(r.site_code||""),rep:rep,
 project_ok:d.project_ok,lots_ours:String(r.lots||""),lots_ok:d.lots_ok,lots_fix:d.lots_ok==="Fix"?String(d.lots_fix||""):"",
 stage_ours:r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",stage_ok:d.stage_ok,stage_fix:d.stage_ok==="Fix"?String(d.stage_fix||""):"",
 financing:d.financing,loan_kind:KINDQ.has(d.financing)?d.loan_kind:"",loan_check_ours:ourLoan(r),loan_check_result:loanResult(r,d.financing),by:EUID,at:new Date().toISOString()};
 const fail=c=>{EERR[k]=String(c||"unavailable");edKeep();btn.textContent="Save again";draw()};
 if(!EDB)return fail("no shared store in this view");
 btn.disabled=true;btn.textContent="Saving…";
-try{const ref=EDB.collection("engage_checks").doc(rkey(k));await ref.set(doc);
+try{const ref=EDB.collection("engage_checks").doc(rkey("chk_"+eckey(r)+"_"+pnorm(r.project)));
+/* keep every earlier answer for this project: the saved one (also an old company-level doc) goes into history */
+const prev=ECKPREV[k]||null;const strip=y=>{const z=Object.assign({},y);delete z.history;return z};
+doc.history=prev?[strip(prev)].concat(prev.history||[]).slice(0,25):[];
+await ref.set(doc);
 const s=await ref.get(),x=s&&s.exists?s.data():null;
 if(!x||(s.metadata&&s.metadata.fromCache)||x.at!==doc.at||x.financing!==doc.financing)return fail("not confirmed");
 if(d.project_ok==="Not theirs"){const nt={kind:"not_theirs",builder:r.builder,company_id:String(r.hsid||""),project:r.project||"",site_code:String(r.site_code||""),rep:rep,by:EUID,at:doc.at};
@@ -404,8 +419,8 @@ await EDB.collection("engage_checks").doc(rkey("nt_"+k+"_"+(nt.site_code||nt.pro
 catch(err){return fail(err&&err.code)}
 delete EERR[k];delete EDR[k];edKeep();
 /* v2 (Ryan, 2026-12-11): the Quick check's answers also go onto today's logged HubSpot call, in its notes */
-{const lc=(CALLS[k]||[])[0];if(lc&&lc.hs_call_id&&isToday(lc.at))cbAddNote(r,`Quick check: project ${doc.project_ok}; lots ${doc.lots_fix||doc.lots_ok}; stage ${doc.stage_fix||doc.stage_ok}; financing ${doc.financing}${doc.loan_kind?" ("+doc.loan_kind+")":""}`).catch(()=>{})}
-const an=coin(btn);const fin=()=>{ECK[k]=doc;ECKPOP[rep]=1;draw();setTimeout(()=>{ECKPOP[rep]=0;summary()},1200)};if(an)an.finished.then(fin,fin);else fin()}
+{const lc=(CALLS[eckey(r)]||[])[0];if(lc&&lc.hs_call_id&&isToday(lc.at))cbAddNote(r,`Quick check: project ${doc.project_ok}; lots ${doc.lots_fix||doc.lots_ok}; stage ${doc.stage_fix||doc.stage_ok}; financing ${doc.financing}${doc.loan_kind?" ("+doc.loan_kind+")":""}`).catch(()=>{})}
+const an=coin(btn);const fin=()=>{ECK[doc.project_ok==="Not theirs"?eckey(r)+"|*":k]=doc;delete ECKPREV[k];ECKPOP[rep]=1;draw();setTimeout(()=>{ECKPOP[rep]=0;summary()},1200)};if(an)an.finished.then(fin,fin);else fin()}
 document.addEventListener("click",ev=>{const b=ev.target.closest(".eckbox .eckb");if(!b)return;ev.stopPropagation();const k=b.dataset.k,d=EDR[k]=EDR[k]||{};
 d[b.dataset.q]=b.dataset.v;if(b.dataset.q==="financing"&&!KINDQ.has(b.dataset.v))delete d.loan_kind;draw()},true);
 document.addEventListener("input",ev=>{const t=ev.target.closest&&ev.target.closest(".eckbox .eck-in");if(!t)return;(EDR[t.dataset.k]=EDR[t.dataset.k]||{})[t.dataset.f]=t.value;edKeep();eckSync()},true);
@@ -414,7 +429,7 @@ if(f==="stage"){delete d.stage_fix;d.stage_ok=v==="__right"?"Right":v==="Not ask
 else{d[f]=v;if(f==="financing"&&!KINDQ.has(v))delete d.loan_kind}edKeep();draw()},true);
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;try{const u=c.use?await c.use("user"):null;EUID=u?String((await u.me()).id||""):"";if(u&&u.can){ECAN=await u.can("data.write");if(ECAN===false)draw()}}catch(_){}
 db.collection("engage_checks").onSnapshot(sn=>{EDB=db;const n={},c={};(sn.docs||[]).forEach(d=>{const x=d.data?d.data():d;if(!x)return;const ck=String(x.company_id||x.builder||"");
-if(x.kind==="call"){if(x.rep===rep)(c[ck]=c[ck]||[]).push(x)}else if((x.kind||"check")==="check"&&(x.financing||x.q1||x.q2))n[ck]=x});
+if(x.kind==="call"){if(x.rep===rep)(c[ck]=c[ck]||[]).push(x)}else if((x.kind||"check")==="check"&&(x.financing||x.q1||x.q2)){const pk=ck+"|"+(x.project_ok==="Not theirs"?"*":pnorm(x.project));if(!n[pk]||String(x.at)>String(n[pk].at))n[pk]=x}});
 Object.values(c).forEach(a=>a.sort((p,q)=>String(q.at).localeCompare(String(p.at))));ECK=Object.assign(n,ECK);CALLS=Object.assign(c,CALLS);draw()},()=>{})}catch(_){}})();
 
 /* Ryan, 2026-12-10 (Outreach Alignment): the rep marks each PHONE call's outcome at the moment of the call ("only need
@@ -550,7 +565,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .cbw"
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#cbpush");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;
 b.disabled=true;if(DICT&&DICTK){try{await DICT.stop()}catch(_){}}callSave(r)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;COPEN[k]=!COPEN[k];draw()},true);
-document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#eckedit");if(!b)return;ev.stopPropagation();const k=b.dataset.k,x=ECK[k];if(!x)return;
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#eckedit");if(!b)return;ev.stopPropagation();const k0=b.dataset.k,x=ECK[k0],r0=D[cur];if(!x||!r0)return;const k=ckey(r0);ECKPREV[k]=x;delete ECK[k0];
 EDR[k]={project_ok:x.project_ok,lots_ok:x.lots_ok,lots_fix:x.lots_fix,stage_ok:x.stage_ok,stage_fix:x.stage_fix,financing:x.financing,loan_kind:x.loan_kind};delete ECK[k];draw()},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbundo");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r)return;const d=(CALLS[eckey(r)]||[])[0];if(!d)return;
 cbMark(r,d,{undone:true});toast(d.outcome==="Not interested"?"Undone: "+r.builder+" stays in the Rough":"Undone here · now change the call's outcome in HubSpot (link on the card)")},true);
@@ -597,7 +612,7 @@ const t=String(n.t||"").replace(/^Step (\d+) of (\d+): /,"Step $1 of $2 · ").re
 const d=L.dots||[];const done=x=>x&&(x[0]==="g"||(x[0]==="r"&&/done late/.test(x[1])));
 const icons=d.length?`<span class="lbi" role="img" aria-label="Loop: ${d.map(x=>e(x[1])).join("; ")}">${d.map(x=>`<i class="lbi-i${String(x[2]||"").includes("+")?" lbi-2":""}${x[0]==="x"?" lbi-off":done(x)?" lbi-done":""}" data-tip="${e(Kit.dates(x[1]||""))}">${lbIcon(x[2])}</i>`).join("")}</span>`:"";
 return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">The Rough</span>${icons}</section>`}
-function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>(!r.my||r.lock)&&!((r.lock||engagedNow(r))&&ECK[eckey(r)]));   /* a locked engagement holds its slot (Ryan, 2026-12-08) */
+function summary(){const el=document.getElementById("sum");if(!el)return;const R=S.reps[rep],X=R.rough||{};const DR=D.filter(r=>(!r.my||r.lock)&&!((r.lock||engagedNow(r))&&chkOf(r)));   /* a locked engagement holds its slot (Ryan, 2026-12-08) */
 const cnt=G=>DR.filter(r=>grp(r)===G).length;let calls=0,emails=0,last=0;
 DR.forEach(r=>{const L=r.loop||{};calls+=L.calls||0;emails+=L.emails||0;const a=att(r);if(a&&a.t>last)last=a.t});
 const cap=X.cap,open=Math.max(0,cap-DR.length),eng=X.engaged||[];const dd=last?daysAgo(last):null;

@@ -1,38 +1,129 @@
 {
- "$comment": "One rep-input record (Ryan, 2026-12-10, systems-engineer changes S1, S7, S9: 'A'). Every row a rep writes from the app lives in the app db collection engage_checks, one shape, keyed and idempotent. kind: check = the Quick check (rows written before 2026-12-10 carry no kind and are read as check); call = one phone call outcome (phone calls only: 'HubSpot will automatically track the replies'); not_theirs = the listed project is not this builder's. Reader and validator: scripts/rep_inputs.py. v2 (Ryan, 2026-12-11): a call row is also the receipt of the HubSpot call the rep logged from the app: hs_status (logged / sending / sent / not linked / other list / no hubspot / failed <why>), hs_call_id, contact (name only), note (the rep's notes, phone numbers and emails removed).",
+ "$comment": "One rep-input record (Ryan, 2026-12-10, systems-engineer changes S1, S7, S9: 'A'). Every row a rep writes from the app lives in the app db collection engage_checks, one shape, keyed and idempotent. kind: check = the Quick check (rows written before 2026-12-10 carry no kind and are read as check); call = one phone call outcome (phone calls only: 'HubSpot will automatically track the replies'); not_theirs = the listed project is not this builder's. Reader and validator: scripts/rep_inputs.py. v2 (Ryan, 2026-12-11): a call row is also the receipt of the HubSpot call the rep logged from the app: hs_status (logged / sending / sent / not linked / other list / no hubspot / failed <why>), hs_call_id, contact (name only), note (the rep's notes, phone numbers and emails removed). v3 (Ryan, 2026-12-11): a Quick check belongs to one project, not a company (\"A company can have many projects. this Is aligned w how HubSpot also records\"): key chk_<company>_<project>; history keeps every earlier answer.",
  "type": "object",
- "required": ["kind", "builder", "rep", "at"],
+ "required": [
+  "kind",
+  "builder",
+  "rep",
+  "at"
+ ],
  "properties": {
-  "kind": {"enum": ["check", "call", "not_theirs"]},
-  "key": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9_-]{1,120}$"},
-  "tap": {"type": "string"},
-  "builder": {"type": "string", "minLength": 1},
-  "company_id": {"type": "string"},
-  "project": {"type": "string"},
-  "site_code": {"type": "string"},
-  "rep": {"type": "string", "minLength": 1},
-  "by": {"type": "string"},
-  "at": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T"},
-  "outcome": {"enum": ["Connected", "Voicemail", "Gatekeeper", "No answer", "Not interested", "Callback"]},
-  "callback": {"type": "string", "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"},
-  "project_ok": {"type": "string"},
-  "lots_ours": {"type": "string"},
-  "lots_ok": {"type": "string"},
-  "lots_fix": {"type": "string"},
-  "stage_ours": {"type": "string"},
-  "stage_ok": {"type": "string"},
-  "stage_fix": {"type": "string"},
-  "financing": {"type": "string"},
-  "loan_kind": {"type": "string"},
-  "loan_check_ours": {"type": "string"},
-  "loan_check_result": {"type": "string"},
-  "hs_status": {"type": "string"},
-  "hs_call_id": {"type": "string", "pattern": "^\\d*$"},
-  "contact": {"type": "string"},
-  "contact_id": {"type": "string", "pattern": "^(\\d*|admin)$"},
-  "note": {"type": "string"},
-  "undone": {"type": "boolean"},
-  "q1": {}, "q2": {}
+  "kind": {
+   "enum": [
+    "check",
+    "call",
+    "not_theirs"
+   ]
+  },
+  "key": {
+   "type": "string",
+   "minLength": 1,
+   "pattern": "^[A-Za-z0-9_-]{1,120}$"
+  },
+  "tap": {
+   "type": "string"
+  },
+  "builder": {
+   "type": "string",
+   "minLength": 1
+  },
+  "company_id": {
+   "type": "string"
+  },
+  "project": {
+   "type": "string"
+  },
+  "site_code": {
+   "type": "string"
+  },
+  "rep": {
+   "type": "string",
+   "minLength": 1
+  },
+  "by": {
+   "type": "string"
+  },
+  "at": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T"
+  },
+  "outcome": {
+   "enum": [
+    "Connected",
+    "Voicemail",
+    "Gatekeeper",
+    "No answer",
+    "Not interested",
+    "Callback"
+   ]
+  },
+  "callback": {
+   "type": "string",
+   "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+  },
+  "project_ok": {
+   "type": "string"
+  },
+  "lots_ours": {
+   "type": "string"
+  },
+  "lots_ok": {
+   "type": "string"
+  },
+  "lots_fix": {
+   "type": "string"
+  },
+  "stage_ours": {
+   "type": "string"
+  },
+  "stage_ok": {
+   "type": "string"
+  },
+  "stage_fix": {
+   "type": "string"
+  },
+  "financing": {
+   "type": "string"
+  },
+  "loan_kind": {
+   "type": "string"
+  },
+  "loan_check_ours": {
+   "type": "string"
+  },
+  "loan_check_result": {
+   "type": "string"
+  },
+  "hs_status": {
+   "type": "string"
+  },
+  "hs_call_id": {
+   "type": "string",
+   "pattern": "^\\d*$"
+  },
+  "contact": {
+   "type": "string"
+  },
+  "contact_id": {
+   "type": "string",
+   "pattern": "^(\\d*|admin)$"
+  },
+  "note": {
+   "type": "string"
+  },
+  "undone": {
+   "type": "boolean"
+  },
+  "q1": {},
+  "q2": {},
+  "history": {
+   "type": "array",
+   "maxItems": 25,
+   "items": {
+    "type": "object"
+   },
+   "description": "Earlier answers to this project's Quick check, newest first (Ryan, 2026-12-11: always keep the saved answers for each specific project)"
+  }
  },
  "additionalProperties": false
 }

@@ -80,14 +80,30 @@ def load_checks(path):
         j = json.load(open(path, encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+    # Ryan, 2026-12-11 ("always keep the saved answers to the Quick Check for each specific project"): keyed by company
+    # and project; a company-only key is kept only for an answer saved without a project. Newest answer wins per key.
     out = {}
     for d in j.get("docs", []):
         x = d.get("data", d)
         if x.get("financing") or x.get("q1") or x.get("q2"):
+            pj = (x.get("project") or "").strip().lower()
             for k in (str(x.get("company_id") or ""), F.bkey(x.get("builder") or "")):
-                if k:
-                    out[k] = x
+                if not k:
+                    continue
+                # "Not theirs": the card then shows no project, so the answer covers the slot's project (Concept 8)
+                kk = f"{k}|{pj}" if pj and x.get("project_ok") != "Not theirs" else k
+                if kk not in out or str(x.get("at") or "") > str(out[kk].get("at") or ""):
+                    out[kk] = x
     return out
+
+
+def check_for(checks, rec):
+    """The Quick check answer for this Rough record's own project (company id or builder key + project)."""
+    pj = (rec.get("project") or "").strip().lower()
+    for k in (str(rec.get("company_id") or ""), F.bkey(rec.get("builder") or "")):
+        if k and (checks.get(f"{k}|{pj}") or checks.get(k)):
+            return checks.get(f"{k}|{pj}") or checks.get(k)
+    return None
 TIE_ORDER = ["ben", "mike"]
 NOT_APPROVED = "allocation not approved: no slots filled"
 
@@ -637,7 +653,7 @@ def run(a):
     for tag in REPS:
         for s in reps[tag]["slots"]:
             if s.get("status") == "locked":
-                ans = checks.get(str(s.get("company_id") or "")) or checks.get(F.bkey(s.get("builder") or ""))
+                ans = check_for(checks, s)
                 if ans:
                     for r_ in reversed(reps[tag]["exited"]):
                         if r_.get("builder") == s.get("builder"):
@@ -658,7 +674,7 @@ def run(a):
                 continue
             if (x.get("check") or {}).get("financing") or (x.get("check") or {}).get("q1") or x.get("builder") in held:
                 continue
-            ans = checks.get(str(x.get("company_id") or "")) or checks.get(F.bkey(x.get("builder") or ""))
+            ans = check_for(checks, x)
             if ans:
                 x["check"] = {k: ans.get(k, "") for k in ("project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "q1", "q2", "q2b", "by", "at") if ans.get(k) is not None}
                 continue
@@ -780,7 +796,7 @@ def run(a):
                 rep["exited"].append(rec)
                 left_today[tag].append(rec)
                 s.clear()
-                ans_ = checks.get(str(rec.get("company_id") or "")) or checks.get(F.bkey(rec.get("builder") or ""))
+                ans_ = check_for(checks, rec)
                 if ans_:
                     rec["check"] = {k: ans_.get(k, "") for k in ("q1", "q2", "q2b", "project_ok", "lots_ok", "lots_fix", "stage_ok", "stage_fix", "financing", "loan_kind", "loan_check_ours", "loan_check_result", "by", "at") if ans_.get(k) is not None}
                 if reason.startswith("engaged") and (ev_date or today) >= CHECK_FROM and not ans_:

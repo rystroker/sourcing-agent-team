@@ -83,7 +83,11 @@ def load_checks(date_s):
         for d in json.load(open(p, encoding="utf-8")).get("docs", []):
             x = d.get("data", d)
             if x.get("financing") or x.get("q1") or x.get("q2"):
-                out[F.bkey(x.get("builder", ""))] = x
+                # Ryan, 2026-12-11: a Quick check belongs to one project; a company-only key only for answers with none
+                pj = (x.get("project") or "").strip().lower()
+                k = F.bkey(x.get("builder", "")) + ("|" + pj if pj and x.get("project_ok") != "Not theirs" else "")
+                if k not in out or str(x.get("at") or "") > str(out[k].get("at") or ""):
+                    out[k] = x
     return out
 
 
@@ -114,7 +118,7 @@ def build(state, hist, today, checks=None, live_locks=None, live_eng=None):
             eng = R.parse_day(s.get("event_date")) if where == "exited" and "engaged" in (s.get("reason") or "") else None
             if where == "slot" and (rep, F.bkey(b)) in live_eng:
                 eng, where = R.parse_day(live_eng[(rep, F.bkey(b))]), "exited"
-            chk = checks.get(F.bkey(b))
+            chk = checks.get(F.bkey(b) + "|" + (s.get("project") or "").strip().lower()) or checks.get(F.bkey(b))
             if where == "removed":
                 result, tone = "Removed by Ryan", "mute"
             elif where == "exited" and eng:

@@ -15,8 +15,7 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - ben: callbacks not on record (CB1 pull missing or capped)
 - rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)
 - refill suggests, the Pool decides: mike 7; ben 13 suggested on the Allocation Pool, waiting for Ryan's release
-- board picks loaded on Ryan's word (2026-12-11): 15 change(s)
-- removed on Ryan's word (2026-12-11): NEW HOME INC
+- board picks loaded on Ryan's word (2026-12-11): 14 change(s)
 
 ### Ben Conte: refills today
 
@@ -26,7 +25,7 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - slot 8: Family Building Company (control; Subdivision - Regulated SUB26-0062; Raleigh / Orange)
 - slot 13: JSJ Builders (loop; Earp Farm East Subdivision ( Lots # 1 thru 13 ); Raleigh / Johnston)
 - slot 14: LEMA Properties (control; Napoleon Gardens; Houston / Harris)
-- slot 16: SKYLINE HOME BUILDERS (control; Cullen Living; Houston / Harris)
+- slot 15: SKYLINE HOME BUILDERS (loop; Cullen Living; Houston / Harris)
 
 ### Michael Lipman: refills today
 
