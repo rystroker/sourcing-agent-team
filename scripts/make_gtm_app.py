@@ -538,14 +538,20 @@ def gtm_page(date):
 
 
 GTM_BTN_CSS = """
-.appbar .gtmbtn{display:inline-flex;align-items:center;min-height:34px;padding:0 14px;border-radius:8px;background:#FFF6CC;color:#111317;font:600 13px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;border:2px solid transparent}
-.appbar .gtmbtn:hover{background:#FFEFA3}.appbar .gtmbtn[aria-current=page]{border-color:#111317}
-.appbar .gtmbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.appbar .gtmbtn{display:inline-flex;align-items:center;align-self:stretch;min-height:56px;padding:0 14px;border-radius:0;background:#FFF6CC;color:#111317;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.appbar .gtmbtn:hover{background:#FFEFA3}.appbar .gtmbtn[aria-current=page]{border-bottom-color:#111317}
+.appbar .gtmbtn:focus-visible{outline:2px solid #111317;outline-offset:-4px}
 .appbar .dh{margin-left:auto}.appbar .dh+.gtmbtn{margin-left:0}
+.appbar .gtmbtn .sl{display:flex;flex-direction:column;line-height:1.1}.appbar .gtmbtn small{font:500 11px Inter,system-ui,sans-serif;opacity:.7}
+.appbar nav a[data-m=explorer]+a[data-m=radar]{box-shadow:inset 1px 0 0 #E8D88A}
+@media(min-width:701px) and (max-width:1380px){.appbar{column-gap:12px}.appbar .prod{display:none}.appbar nav a.stg,.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer],.appbar .gtmbtn{padding:0 10px}}
+.appbar nav{gap:0}
+@media(min-width:701px) and (max-width:1240px){.appbar{flex-wrap:nowrap}.appbar nav{flex:1 1 auto;overflow-x:auto;scrollbar-width:none}.appbar nav::-webkit-scrollbar{display:none}.appbar nav a{flex:0 0 auto}}
+.appbar nav a[data-m=radar] .sn,.appbar nav a[data-m=explorer] .sn{background:#FFE666}
 /* Ryan, 2026-12-07: the GTM-only tabs share the GTM Strategist button's pale yellow, so every yellow item is GTM-only */
-.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{background:#FFF6CC;color:#111317;border-radius:8px;margin:0 2px;align-self:center;min-height:34px;display:inline-flex;align-items:center;padding:0 12px;border:2px solid transparent}
+.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{background:#FFF6CC;color:#111317;border-radius:0;margin:0;align-self:stretch;display:inline-flex;align-items:center;padding:0 14px;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
 .appbar nav a[data-m=radar]:hover,.appbar nav a[data-m=explorer]:hover{background:#FFEFA3}
-.appbar nav a[data-m=radar][aria-current=page],.appbar nav a[data-m=explorer][aria-current=page]{border-color:#111317;color:#111317!important;background:#FFF6CC!important}
+.appbar nav a[data-m=radar][aria-current=page],.appbar nav a[data-m=explorer][aria-current=page]{border-bottom-color:#111317;color:#111317!important;background:#FFF6CC!important}
 .appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{color:#111317!important}
 @media(max-width:700px){.appbar .gtmbtn{order:2}.appbar nav{overflow-x:auto;flex-wrap:nowrap}.appbar nav a{flex:0 0 auto}}
 """
@@ -556,14 +562,16 @@ def build(date, out_dir=None):
     mods_def = [(m, l, open(os.path.join(run, r), encoding="utf-8").read()) for m, l, r in A.MODULES]
     mods_def = [(m, l, s.replace('const db=c&&c.use?await c.use("db"):null;', 'const db=null;') if m == "allocation" else s) for m, l, s in mods_def]
     mods_def += [("radar", "Signal Radar", signal_radar_page(date)), ("explorer", "Signal Explorer", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
-    links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, GTM_BTN_CSS], [], []
+    links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, A.NAV_CSS, GTM_BTN_CSS], [], []
     logo = None
     for mid, label, s in mods_def:
         c, sec, j, lg = A.module(mid, label, s, links)
         logo = logo or lg
         css.append(c); mods.append(sec); js.append(j)
     ids = [m[0] for m in mods_def]
-    nav = "".join(f'<a href="#{m}" data-m="{m}">{l}</a>' for m, l, _ in mods_def if m != "gtm")
+    order = ["explorer", "radar", "allocation", "call-sheets", "scoreboard", "flow"]  # funnel order, left to right (Ryan, 2026-12-11)
+    labels = {m: l for m, l, _ in mods_def}
+    nav = "".join(A.nav_link(m, labels[m]) for m in order if m in labels) + "".join(A.nav_link(m, l) for m, l, _ in mods_def if m not in order and m != "gtm")
     boot = ('{show(location.hash.slice(1)||"gtm");scrollTo(0,0)}\n'
             'addEventListener("hashchange",()=>requestAnimationFrame(()=>scrollTo(0,0)));')  # a tab id can match an element id (the Radar's #radar)
     page = ("<meta charset=\"utf-8\">\n<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +
@@ -572,7 +580,7 @@ def build(date, out_dir=None):
             f'<span class="prod">Builder Coverage</span><nav aria-label="Modules">{nav}</nav>'
             '<div class="dh"><button type="button" class="dhchip" id="dhchip" aria-expanded="false" aria-controls="dhpanel"><span class="dhi" aria-hidden="true"></span><span class="dht">Data health</span></button>'
             '<div class="dhpanel" id="dhpanel" role="dialog" aria-label="Data health" hidden></div></div>'
-            '<a class="gtmbtn" href="#gtm" data-m="gtm">GTM Strategist</a></header>\n' + "\n".join(mods) +
+            '<a class="gtmbtn stg" href="#gtm" data-m="gtm"><span class="sl">GTM Strategist<small>RevOps</small></span></a></header>\n' + "\n".join(mods) +
             "\n<script>\n" + A.UI.KIT_JS + "\n" + A.HEALTH_JS.replace("__HEALTH__", A._health(run)) + "\n" +
             A.SHELL_JS.replace("__IDS__", json.dumps(ids)).replace("try{localStorage.setItem(\"app-module\",id)}catch(_){}", "") +
             "\n" + "\n".join(js) + "\n" + boot + "\n</script>\n")
