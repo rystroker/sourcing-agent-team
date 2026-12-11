@@ -911,10 +911,11 @@ const chips=(k,q,opts,v)=>opts.map(o=>`<button type="button" class="eckb" data-k
 function eckDefaults(d){if(!d.project_ok)d.project_ok="Not asked";if(!d.lots_ok)d.lots_ok="Not asked";if(!d.stage_ok)d.stage_ok="Not asked";if(!d.financing)d.financing="Not asked";return d}
 /* Ryan, 2026-12-11 (noon call, Ben: "I can't find or revisit what I entered"): after Save, the answers stay on the card,
    read-only, with Edit (which reopens the Quick check prefilled; a new Save replaces the answer). */
-function eckSaved(r){const k=eckey(r),x=ECK[k];if(!x||!engagedCard(r))return "";
+/* Ryan, 2026-12-11 ("I don't see Bens answers to the Quick Check"): answers stay on the card after the builder moves to My Engaged */
+function eckSaved(r){const k=eckey(r),x=ECK[k];if(!x||!(engagedCard(r)||r.my))return "";
 const f=(ok,fix,ours)=>ok==="Fix"?"fixed to "+(fix||"?"):ok==="Right"?(ours?ours+" is right":"right"):ok||"not asked";
 const when=x.at?new Date(x.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
-return `<section class="eckbox eck-saved" aria-label="Your Quick check"><div class="eck-hd"><b>Your Quick check</b><small>saved ${e(when)}${r.lock||engagedCard(r)?" · the slot opens at the next update":""}</small> <button type="button" class="callb" id="eckedit" data-k="${e(k)}">Edit</button></div>`
+return `<section class="eckbox eck-saved" aria-label="Your Quick check"><div class="eck-hd"><b>Your Quick check</b><small>saved ${e(when)}${r.my&&!r.lock?" · slot opened":r.lock||engagedCard(r)?" · the slot opens at the next update":""}</small> <button type="button" class="callb" id="eckedit" data-k="${e(k)}">Edit</button></div>`
 +`<div class="eck-line"><span>Project: <b>${e(x.project_ok==="Right"?"theirs, right":x.project_ok||"not asked")}</b></span><span>Lots: <b>${e(f(x.lots_ok,x.lots_fix,x.lots_ours))}</b></span><span>Stage: <b>${e(f(x.stage_ok,x.stage_fix,x.stage_ours))}</b></span><span>Financing: <b>${e(x.financing||"not asked")}${x.loan_kind?" · "+e(x.loan_kind):""}</b></span></div></section>`}
 function eckSection(r){if(!needsCheck(r))return eckSaved(r);const k=eckey(r),d=EDR[k]=eckDefaults(EDR[k]||{});
 const stage=r.stage_name||String(r.stage_short||"").split(" · ")[0]||"",res=loanResult(r,d.financing),lots=String(r.lots||"");
