@@ -73,7 +73,10 @@ def hubspot(date, run, now):
     status = "fail" if missing or age_h is None or age_h > R["warn_hours"] else "warn" if age_h > R["ok_hours"] else "ok"
     detail = [f"{n}: pulled {t.astimezone(dt.timezone(dt.timedelta(hours=-5))).strftime('%-I:%M %p ET')}" if t else f"{n}: not pulled today"
               for n, t in parts]
-    detail += [f"{n}: {'pulled today' if t else 'not pulled today'}" for n, t in extra]
+    _et = lambda t: t.astimezone(dt.timezone(dt.timedelta(hours=-5))).strftime('%-I:%M %p ET')
+    _mp = mp and mp.get("date") == date and ts(mp.get("pulled_at"))
+    detail.append(f"My Projects: pulled {_et(_mp)}" if _mp else "My Projects: not pulled today")
+    detail += [f"{n}: {'pulled today' if t else 'not pulled today'}" for n, t in extra if n != "My Projects"]
     detail.append("Engagement rate: pulled today" if er and er.get("date") == date else "Engagement rate: not pulled today (the Scoreboard shows the last good day)")
     detail.append("Call Sheets also check a few fields live every 2 minutes while open; engagements, slots and the Loop come from the pulls above.")
     # Systems engineer, Dec 11: a call the rep undid in the app that HubSpot still records as Connected
@@ -86,7 +89,7 @@ def hubspot(date, run, now):
     detail.append("Fix: one full HubSpot refresh (every pull, owners and activity): scripts/pull_queue.py --plan --refresh, then the Scoreboard.")
     return {"status": status, "at": oldest.strftime("%Y-%m-%dT%H:%M:%SZ") if oldest else None,
             "headline": ("Not pulled today: " + ", ".join(missing)) if missing else ("Fresh" if status == "ok" else
-                         f"{len(und)} undone call(s) still Connected in HubSpot" if und and age_h <= R["ok_hours"] else f"Oldest pull {age_h:.0f} hours ago ({oldest_n})"),
+                         f"{len(und)} undone call(s) still Connected in HubSpot" if und and age_h <= R["ok_hours"] else f"Oldest pull: {oldest_n}, {_et(oldest)} ({age_h:.0f} h ago)"),
             "detail": detail}
 
 

@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-11T17:13:02Z",
+ "_pulled_at": "2026-12-11T19:02:25Z",
  "_date": "2026-12-11",
  "Accent Homes": {
   "hubspot_company_id": "42473555539",
@@ -143,6 +143,30 @@
   ],
   "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Arthur Rutenberg Homes franchise": {
+  "hubspot_company_id": "56005535671",
+  "hubspot_company_name": "Arthur Rutenberg Homes franchise",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Bill Goreschak",
+    "title": "Building Company President",
+    "phone": "",
+    "email": "bgoreschak@arhomes.com"
+   },
+   {
+    "name": "Thomas Plocharczyk",
+    "title": "Vice President Operations",
+    "phone": "",
+    "email": "thomasp@arhomes.com"
+   }
+  ],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 2,
   "note": ""
  },
  "Ascot Homes": {
@@ -2943,69 +2967,17 @@
  "RiverWILD": {
   "hubspot_company_id": "31952098156",
   "hubspot_company_name": "RiverWild",
-  "owner": "Michael Lipman",
-  "last_outreach": "2026-12-08",
+  "owner": "Ben Conte",
+  "lifecycle": "3 - Working",
+  "last_builder_reply": "",
+  "last_outreach": "2026-06-23",
   "open_or_past_deals": 0,
   "contacts": [
-   {
-    "name": "David Belsinger",
-    "title": "Owner",
-    "phone": "",
-    "email": ""
-   },
-   {
-    "name": "Alyssa Semple",
-    "title": "Purchasing Coordinator",
-    "phone": "",
-    "email": "alyssa@staywild.com"
-   },
-   {
-    "name": "Bobby Carroll",
-    "title": "REALTOR®-Sales and Engagement Coordinator",
-    "phone": "+1 919-247-2481",
-    "email": "bobby@staywild.com"
-   },
-   {
-    "name": "Chase Woodall",
-    "title": "Project Coordinator",
-    "phone": "",
-    "email": "chase@staywild.com"
-   },
-   {
-    "name": "Aftab Hashmi",
-    "title": "Purchasing Coordinator",
-    "phone": "",
-    "email": "christy@staywild.com"
-   },
-   {
-    "name": "Connor Fagan",
-    "title": "Quality Coordinator",
-    "phone": "",
-    "email": "connor@staywild.com"
-   },
-   {
-    "name": "Danielle Lantz",
-    "title": "Vice President of Operations",
-    "phone": "",
-    "email": "danielle@staywild.com"
-   },
    {
     "name": "David DeYoung",
     "title": "Vice President of Development",
     "phone": "9199013178",
     "email": "david@staywild.com"
-   },
-   {
-    "name": "Fayre Carroll",
-    "title": "Director of Human Resources",
-    "phone": "",
-    "email": "fayre@staywild.com"
-   },
-   {
-    "name": "GL Woodard",
-    "title": "",
-    "phone": "(919) 813-0123",
-    "email": "gl@staywild.com"
    },
    {
     "name": "James Lipscomb",
@@ -3014,57 +2986,28 @@
     "email": "info@myhtr.com"
    },
    {
-    "name": "Jennifer Albert",
-    "title": "Vice President, REALTOR",
-    "phone": "919.813.0123",
-    "email": "jennifer@staywild.com"
-   },
-   {
-    "name": "Mark Pahlmann",
-    "title": "Sales Coordinator",
-    "phone": "",
-    "email": "mark.pahlmann@staywild.com"
-   },
-   {
-    "name": "",
-    "title": "",
-    "phone": "",
-    "email": "matt@staywild.com"
-   },
-   {
-    "name": "Nick McKeel",
-    "title": "President",
-    "phone": "",
-    "email": "nick@staywild.com"
-   },
-   {
-    "name": "Reid Smith",
-    "title": "CEO",
-    "phone": "+1 919-422-6815",
-    "email": "reid@staywild.com"
-   },
-   {
-    "name": "Travis Nicholson",
-    "title": "Director of Strategy",
-    "phone": "",
-    "email": "travis@staywild.com"
-   },
-   {
-    "name": "Walter Karstens",
-    "title": "Project Coordinator",
-    "phone": "",
-    "email": "walter@staywild.com"
-   },
-   {
     "name": "Zach Stewart",
     "title": "President",
     "phone": "+1 919-291-1736",
     "email": "zach@staywild.com"
+   },
+   {
+    "name": "Bobby Carroll",
+    "title": "REALTOR®-Sales and Engagement Coordinator",
+    "phone": "+1 919-247-2481",
+    "email": "bobby@staywild.com"
+   },
+   {
+    "name": "Danielle Lantz",
+    "title": "Vice President of Operations",
+    "phone": "",
+    "email": "danielle@staywild.com"
    }
   ],
-  "contacts_with_phone": 7,
-  "contacts_with_email_only": 11,
-  "note": ""
+  "contacts_with_phone": 4,
+  "contacts_with_email_only": 1,
+  "note": "HubSpot company 31952098156 was not returned on 2026-12-11 (merged or deleted?): ask Ron. Contacts as of 2026-11-30.",
+  "carried_from": "2026-11-30"
  },
  "Riverway Homes": {
   "hubspot_company_id": "36311530405",
@@ -3169,8 +3112,8 @@
  "Sangster Investments": {
   "hubspot_company_id": "39089855536",
   "hubspot_company_name": "Sangster Investments",
-  "owner": "no owner",
-  "last_outreach": "2026-12-10",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-12-11",
   "open_or_past_deals": 0,
   "contacts": [
    {

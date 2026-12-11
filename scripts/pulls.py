@@ -153,25 +153,22 @@ def label(v):
 
 
 def keep_stamp(path, new, key="_pulled_at", raw_dir=None):
-    """One build, byte-identical (systems plan step 5): rebuilding a pulled file from the same saved results keeps the
-    earlier pull time, so a rebuild changes nothing that did not change. But a NEW pull is fresh even when HubSpot
-    returned the same data (Ryan, 2026-12-11: data health read "6 hours ago" after a full refresh that changed nothing):
-    when raw_dir holds a result file saved after the earlier pull time, the new time stands. Returns new (key set in place)."""
+    """One honest pull time (Ryan, 2026-12-11: "didn't we already discuss this problem?"). With raw_dir, the stamp is the
+    time the newest saved HubSpot result was written: the query time, never the build time. A rebuild from the same
+    results keeps the same stamp (one build, byte-identical); a re-pull is fresh even when HubSpot returned the same data.
+    Without raw_dir: the earlier stamp is kept when nothing else changed. Returns new (key set in place)."""
+    if raw_dir and os.path.isdir(raw_dir):
+        import datetime as _dt
+        newest = max((os.path.getmtime(os.path.join(raw_dir, f)) for f in os.listdir(raw_dir)
+                      if f.endswith((".tsv", ".json")) and not f.endswith(".prev") and f != "plan.json" and f != "pulled.json"), default=0)
+        if newest:
+            new[key] = _dt.datetime.fromtimestamp(newest, _dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            return new
     try:
         prev = json.load(open(path, encoding="utf-8"))
     except (OSError, ValueError):
         return new
     if isinstance(prev, dict) and prev.get(key) and dict(prev, **{key: ""}) == dict(new, **{key: ""}):
-        if raw_dir and os.path.isdir(raw_dir):
-            import datetime as _dt
-            try:
-                t0 = _dt.datetime.fromisoformat(str(prev[key]).replace("Z", "+00:00")).timestamp()
-            except ValueError:
-                t0 = 0
-            newest = max((os.path.getmtime(os.path.join(raw_dir, f)) for f in os.listdir(raw_dir)
-                          if f.endswith((".tsv", ".json")) and not f.endswith(".prev") and f != "plan.json"), default=0)
-            if newest > t0 + 60:
-                return new   # re-pulled since: fresh
         new[key] = prev[key]
     return new
 

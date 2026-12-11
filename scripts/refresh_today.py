@@ -66,6 +66,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--ack", default="", help="publish anyway with due fixes listed; the reason goes into launch/build.json")
     ap.add_argument("--no-sync-check", action="store_true", help="tests only: skip the origin/main check")
     a = ap.parse_args()
     if not a.dry_run and not a.no_sync_check:
@@ -124,8 +125,21 @@ def main():
         _todo.insert(0, f"Rep answers and Ryan's releases: {', '.join(_old)} older than 1 hour. ArtifactData list engage_checks and "
                         f"picks to runs/{a.date}/launch/, then rough.py, load_picks.py --released-only --apply (set loaded_at), "
                         "funnel.py --sync (daily SKILL, Rough block)")
+    # Ryan, 2026-12-11 ("didn't we already discuss this problem?"): a printed list was skipped all afternoon. A due fix
+    # now blocks the build; the only way past it is --ack "<reason>", recorded in launch/build.json for the GTM page.
     if _todo:
         print("\nBEFORE YOU PUBLISH (D-021: run these, then rebuild):\n  - " + "\n  - ".join(_todo))
+        if not a.ack:
+            print("\nNOT READY TO PUBLISH: D-021 fixes are due (above). Run them and rebuild, or rerun with --ack \"<reason>\".")
+            return 1
+        try:
+            _bp = os.path.join(ROOT, "runs", a.date, "launch", "build.json")
+            _b = json.load(open(_bp, encoding="utf-8"))
+            _b["d021_ack"] = {"reason": a.ack, "due": _todo}
+            json.dump(_b, open(_bp, "w", encoding="utf-8"), indent=1)
+        except (OSError, ValueError):
+            pass
+        print(f"\nPUBLISHING WITH DUE FIXES, acknowledged: {a.ack}")
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     print(f"\nREADY TO PUBLISH: runs/{a.date}/launch/app.html and gtm-app.html (build record: launch/build.json), built on {head}. "
           "Publish now, then commit and push the launch files to main at once (reference/app-threads.md).")

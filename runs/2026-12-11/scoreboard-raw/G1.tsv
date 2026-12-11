@@ -1,8 +1,8 @@
-# query: G1 [pulled 2026-12-11 refresh]
-# footer: none [3rd 2026-12-11 refresh: re-read live, unchanged]
+# query: G1 [pulled 2026-12-11 4th refresh]
+# footer: none [4th 2026-12-11 refresh: re-read live]
 Company owner [hubspot_owner_id]	(Count) Companies [count]
 Ben Conte (404745642)	30
-Unassigned	25
+Unassigned	24
 Ryan Stroker (522778524)	23
 Michael Lipman (81820750)	14
 Gavin OHara (80449183)	7

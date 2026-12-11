@@ -1,5 +1,5 @@
 # query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '404745642' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-11 3rd refresh]
-# footer: Showing 3 of 1350 total results.
+# footer: Showing 3 of 1350 total results. [4th 2026-12-11 refresh: tail from 2026-12-08 re-pulled]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Concept Eight	123127035507	2026-12-10	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
 Level Up Contracting	123136868932	2026-12-10	Outbound (OUTBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7

@@ -1,5 +1,5 @@
-# query: X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 refresh; result identical to earlier pull, re-read]
-# footer: none (row-level; 12 + 17 = 29 of 29 total objects; blank = property empty) [3rd 2026-12-11 refresh: re-read live, unchanged]
+# query: X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]
+# footer: none (row-level; 12 + 18 = 30 of 30 total objects; blank = property empty) [4th 2026-12-11 refresh: re-read live]
 name	owner	engaged_date	notes_last_contacted
 Roofstock	Michael Lipman	2025-07-21	2026-07-15
 Google	Michael Lipman		2026-11-17
@@ -30,3 +30,4 @@ ARK Homes	Ben Conte		2026-12-03
 cmllcs.com	Ben Conte		2026-11-19
 Axhoj Enterprises	Ben Conte		2026-12-10
 Level Up Contracting	Ben Conte		2026-12-10
+Sangster Investments, LLC	Ben Conte		2026-12-11

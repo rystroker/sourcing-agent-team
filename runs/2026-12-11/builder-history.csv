@@ -2,8 +2,8 @@ builder,company_id,date,kind,direction,who,what,outcome,id
 WEAVER HOMES,61859839855,2026-12-09,email,out,Michael Lipman,Reconnecting / Carolinas Construction,,123062369974
 WEAVER HOMES,61859839855,2026-12-09,call,out,Michael Lipman,Call with Frank Weaver,Left voicemail,123064990004
 TruForge Homes,62139887013,2026-12-07,email,out,Ben Conte,"141 Wilkinson Ct SE Concord, NC 28025",,122981923473
-TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122980021870
 TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122979857475
+TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122980021870
 TRIPLE A HOMES INC,25182864790,2026-12-04,email,out,Ben Conte,Re: BTR oppoirtunity,,122695448249
 TRIPLE A HOMES INC,25182864790,2026-12-04,email,out,Ben Conte,Re: New Homebuilder Finance Program ,,122695740673
 TRIPLE A HOMES INC,25182864790,2026-12-04,call,out,Ben Conte,Call with Gerry Felton,No answer,122695805953
@@ -229,8 +229,6 @@ Stoneworks,21468796524,2025-08-07,email,out,Audley Clarke,Happy Vacation,,853234
 Stoneworks,21468796524,2025-08-07,email,out,Audley Clarke,Follow-Up,,85320966564
 Stoneworks,21468796524,2025-08-07,call,out,Audley Clarke,Call with David Blake,Left live message,85323387509
 Stoneworks,21468796524,2025-07-23,call,out,Audley Clarke,Call with David Blake,Left live message,84088363831
-Sangster Investments,39089855536,2026-12-10,email,out,Ben Conte,Avenue One | Sangster Investments - Follow Up,,123145396258
-Sangster Investments,39089855536,2026-12-10,call,out,Ben Conte,Call with John Sangster,Connected,123150711112
 Sangster Investments,39089855536,2025-01-16,call,out,Audley Clarke,Call with John Sangster,Left voicemail,69282549126
 Sangster Investments,39089855536,2024-04-17,call,out,Michael MacNeil,"Call with Sangster, Doobay",No answer,51179803033
 Sangster Investments,39089855536,2024-04-10,call,out,Michael MacNeil,"Call with Sangster, Doobay",Connected,50729581741
@@ -670,8 +668,6 @@ NEW HOME INC LLC,19238114686,2025-08-11,email,out,Ben Conte,Builder-Focused Lend
 NEW HOME INC LLC,19238114686,2025-08-06,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,85243184928
 NEW HOME INC LLC,19238114686,2025-02-25,call,out,Ben Conte,Call with Debra Nagle,Connected,73712855812
 Massengill Design-Build,30631757861,2026-12-03,email,out,Michael Lipman,Reconnecting / Wake County Construction,,122548418398
-Level Up Contracting,62247088476,2026-12-10,email,out,Ben Conte,Avenue One | Level Up - Follow Up,,123137045922
-Level Up Contracting,62247088476,2026-12-10,call,out,Ben Conte,Call with Brad Barringer,Connected,123136868932
 Kinger Homes,20360324871,2026-12-09,email,out,Michael Lipman,Reconnecting / Charlotte Construction,,123069277855
 Kinger Homes,20360324871,2026-12-09,call,out,Michael Lipman,Call with Dhanesh Kinger,Left voicemail,123071721341
 Kinger Homes,20360324871,2026-06-15,email,out,Ben Conte,New Homebuilder Finance Program ,,111073243299
@@ -705,6 +701,36 @@ Kinger Homes,20360324871,2024-08-15,email,out,Audley Clarke,Email: >> Re: Inquir
 Kinger Homes,20360324871,2024-08-15,email,out,Audley Clarke,Inquiry on Available Lots and Homes for Purchase,,58279409746
 Kinger Homes,20360324871,2024-08-15,call,out,Audley Clarke,Call with Dhanesh Kinger,No answer,58280039214
 Kinger Homes,20360324871,2024-08-15,call,out,Audley Clarke,Call with Veeral Kinger,Left voicemail,58280043865
+JSJ Builders,29214346911,2026-10-21,email,out,Ben Conte,Re: Avenue One Homebuilder Finance – Program Update,,119218183471
+JSJ Builders,29214346911,2026-09-17,meeting,,Ben Conte,Avenue One | JSJ Builders - Catch up,,116884192802
+JSJ Builders,29214346911,2026-09-14,email,in,Ben Conte,Re: Avenue One Homebuilder Finance – Program Update,,116869719390
+JSJ Builders,29214346911,2026-09-14,email,in,Christopher Hubler,"Invitation: Avenue One | JSJ Builders - Catch up @ Thu Sep 17, 2026 10am - 10:30am (EDT) (Christopher Hubler)",,116883868981
+JSJ Builders,29214346911,2026-09-14,email,in,Ben Conte,"Accepted: Avenue One | JSJ Builders - Catch up @ Thu Sep 17, 2026 10am - 10:30am (EDT) (ben.conte@aveone.com)",,116885782665
+JSJ Builders,29214346911,2026-09-14,email,out,Ben Conte,Re: Avenue One Homebuilder Finance – Program Update,,116859652211
+JSJ Builders,29214346911,2026-09-14,email,in,Ben Conte,Re: Avenue One Homebuilder Finance – Program Update,,116889563020
+JSJ Builders,29214346911,2026-09-14,email,out,Ben Conte,Re: Avenue One Homebuilder Finance – Program Update,,116884226964
+JSJ Builders,29214346911,2026-09-14,email,in,Ben Conte,"Accepted: Avenue One | JSJ Builders - Catch up @ Thu Sep 17, 2026 10am - 10:30am (EDT) (ben.conte@aveone.com)",,116888545035
+JSJ Builders,29214346911,2026-09-14,email,in,Ben Conte,Re: Avenue One Homebuilder Finance – Program Update,,116859613462
+JSJ Builders,29214346911,2026-09-14,email,out,Ben Conte,Re: Avenue One Homebuilder Finance – Program Update,,116880224779
+JSJ Builders,29214346911,2026-08-25,email,in,Ben Conte,Dinner & drink invitation from Jay Johnson,,115598576188
+JSJ Builders,29214346911,2026-04-15,email,out,Ben Conte,Avenue One Homebuilder Finance – Program Update,,108075231053
+JSJ Builders,29214346911,2025-08-21,email,in,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,86920053338
+JSJ Builders,29214346911,2025-08-21,email,out,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,86914147609
+JSJ Builders,29214346911,2025-08-21,email,in,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,86888026502
+JSJ Builders,29214346911,2025-08-20,email,out,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,86767683504
+JSJ Builders,29214346911,2025-07-21,email,out,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,83900095391
+JSJ Builders,29214346911,2025-07-18,email,in,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,83730976814
+JSJ Builders,29214346911,2025-07-17,email,out,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,83609086285
+JSJ Builders,29214346911,2025-07-16,email,in,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,83470117251
+JSJ Builders,29214346911,2025-07-16,email,in,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,83476800590
+JSJ Builders,29214346911,2025-07-16,email,out,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,83465388608
+JSJ Builders,29214346911,2025-07-16,email,in,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,83490906725
+JSJ Builders,29214346911,2025-07-16,email,in,Ben Conte,Re: JSJ Builders | Avenue One - Follow Up & Next Steps,,83479890035
+JSJ Builders,29214346911,2025-07-02,email,out,Ben Conte,JSJ Builders | Avenue One - Follow Up & Next Steps,,82510480649
+JSJ Builders,29214346911,2025-07-02,meeting,,Ben Conte,Avenue One | JSJ Builders,Completed,82368549678
+JSJ Builders,29214346911,2025-06-30,call,in,Ben Conte,Call with Jay Johnson,Connected,82369939805
+JSJ Builders,29214346911,2025-06-23,call,out,Ben Conte,Call with Jay Johnson,Voice message confirmed,81964416692
+JSJ Builders,29214346911,2025-06-23,call,out,Ben Conte,Call with Devin Duke,Left voicemail,81964658960
 JR Homes,31650454351,2026-12-02,email,out,Ben Conte,Avenue One – A&D / AD&C overview,,122495187456
 JR Homes,31650454351,2026-12-02,call,out,Ben Conte,Call with John Ray,Connected,122450614022
 Impression Homes,44952823968,2026-04-27,email,out,Ben Conte,New Homebuilder Finance Program ,,108734839166
@@ -729,11 +755,29 @@ Hopper Communities,20360293642,2024-09-05,call,out,Michael MacNeil,Call with HOP
 Hopper Communities,20360293642,2024-08-22,call,out,Michael MacNeil,Call with HOPPER COMMUNITIES,Left voicemail,58745473702
 Hopper Communities,20360293642,2024-08-13,call,out,Michael MacNeil,Call with HOPPER COMMUNITIES,Left voicemail,58162678858
 Hopper Communities,20360293642,2024-05-07,call,out,Michael MacNeil,Call with Bart Hopper,Left voicemail,52299690333
+Four Corners of Charlotte,17254256248,2025-07-29,call,out,Ben Conte,Call with Romil Chudgar,Left voicemail,84548955688
+Four Corners of Charlotte,17254256248,2025-07-29,call,out,Ben Conte,Call with Romil Chudgar,Texted,84548980031
+Four Corners of Charlotte,17254256248,2025-01-17,call,out,Ben Conte,Call with Romil Chudgar,Left voicemail,69381081927
+Four Corners of Charlotte,17254256248,2024-09-18,email,out,Audley Clarke,Inquiry on Available Lots and Homes for Purchase,,60521813417
+Four Corners of Charlotte,17254256248,2024-09-18,call,out,Audley Clarke,Call with Romil Chudgar,Left voicemail,60529720159
+Four Corners of Charlotte,17254256248,2023-12-06,call,out,Audley Clarke,Call with Romil Chudgar,Connected,43759271454
+Four Corners of Charlotte,17254256248,2023-10-05,call,out,Audley Clarke,Call with ROMIL CHUDGAR,Connected,40839301144
+Family Building Company,55592634253,2026-06-15,email,out,Ben Conte,New Homebuilder Finance Program ,,111073764147
+Family Building Company,55592634253,2025-02-27,email,out,Audley Clarke,Exploring Bulk BTR Home Acquisition Opportunities,,73857169548
+Family Building Company,55592634253,2025-02-27,call,out,Audley Clarke,Call with Matt Szalecki,Left voicemail,73857167872
 DURHAM BUILDING CO LLC,61846616928,2026-12-10,call,out,Michael Lipman,Call with Eric Hedden,Left voicemail,123132186717
 DURHAM BUILDING CO LLC,61846616928,2026-12-01,email,out,Michael Lipman,Reconnecting / Raleigh Construction,,122332738374
 DESIGNER CONSTRUCTION,61846618006,2026-12-07,email,in,Ben Conte,Re: Avenue One | Axhoj | Factory Visit – Wed 12/16,,122929860120
 DESIGNER CONSTRUCTION,61846618006,2026-12-04,email,out,Ben Conte,Avenue One | Axhoj | Factory Visit – Wed 12/16,,122757466246
 DESIGNER CONSTRUCTION,61846618006,2026-12-04,call,out,Ben Conte,Call with Kris Axhoj,Connected,122726364549
+Cross Custom Homes,31664329076,2025-09-24,email,out,Ben Conte,Connect in Dallas Next Week,,89578976602
+Cross Custom Homes,31664329076,2025-09-24,call,out,Ben Conte,Call with Cross Custom Homes,Left voicemail,89579957614
+Cross Custom Homes,31664329076,2025-08-20,email,out,Ben Conte,Re: Builder-Focused Lending Backed by Institutional Capital,,86780970891
+Cross Custom Homes,31664329076,2025-08-19,email,out,Ben Conte,Re: Builder-Focused Lending Backed by Institutional Capital,,86656761501
+Cross Custom Homes,31664329076,2025-08-04,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,85001696938
+Cross Custom Homes,31664329076,2025-08-04,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,85001485606
+Cross Custom Homes,31664329076,2025-07-30,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,84617995440
+Cross Custom Homes,31664329076,2025-07-30,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,84612161440
 Concept 8 Llc,39089794103,2026-12-03,email,out,Ben Conte,Re: New Homebuilder Finance Program ,,122672724298
 Concept 8 Llc,39089794103,2026-12-03,email,out,Ben Conte,Re: New Homebuilder Finance Program ,,122670444428
 Concept 8 Llc,39089794103,2026-09-21,email,out,Ben Conte,New Homebuilder Finance Program&nbsp;,,117180486464

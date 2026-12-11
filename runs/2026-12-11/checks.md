@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | FAIL | 6 |
+| HubSpot link: every Rough builder has its company | FAIL | 5 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -23,7 +23,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | FAIL | 10 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
+| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 1 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
@@ -41,7 +41,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## HubSpot link: every Rough builder has its company
 
-- ben: LEMA Properties has no HubSpot company; run scripts/pull_company_match.py and rough.py
 - ben: SKYLINE HOME BUILDERS has no HubSpot company; run scripts/pull_company_match.py and rough.py
 - mike: Exeter Building Company has no HubSpot company; run scripts/pull_company_match.py and rough.py
 - mike: SHAIL CONSTRUCTION has no HubSpot company; run scripts/pull_company_match.py and rough.py
@@ -61,9 +60,13 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - Four Corners of Charlotte (pi:1650531): already worked (company in a Rough) but on the triage list
 - Four Corners of Charlotte (pi:1650092): already worked (company in a Rough) but on the triage list
 
+## Funnel log: the one record; the Rough view and Rough log match it
+
+- Rough log: Sangster Investments calls: 2 (rough-state) vs 1 (funnel log)
+
 ## Every logged touch reaches its Rough card
 
-- mike: RiverWILD shows 0 touches but 2 are logged since 2026-12-01 (HubSpot record 31952098156; the slot tracks 31952098156)
+- mike: RiverWILD shows 0 touches but 2 are logged since 2026-12-01 (HubSpot record 62362749024; the slot tracks 31952098156)
 
 ## Every Allocation builder has a HubSpot company
 

@@ -4,7 +4,7 @@ Approved by Ryan Stroker (2026-12-01). Activity: ok. Only activity dated before 
 
 | Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |
 |---|---|---|---|---|---|---|
-| Ben Conte | 15 / 25 | Level Up Contracting (engaged: moves to My Projects), Concept 8 Llc (engaged: moves to My Projects), Sangster Investments (engaged: moves to My Projects) | 7 (7 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Ben Conte | 14 / 25 | Level Up Contracting (engaged: moves to My Projects), Concept 8 Llc (engaged: moves to My Projects), Sangster Investments (engaged: moves to My Projects) | 6 (6 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 | Michael Lipman | 21 / 25 | none | 7 (7 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 
 Window for the growth check: 2026-11-19 to 2026-12-10. Ceiling 115 (rules daily_cap.hand_ceiling).
@@ -14,8 +14,10 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: callbacks not on record (CB1 pull missing or capped)
 - ben: callbacks not on record (CB1 pull missing or capped)
 - rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)
-- refill suggests, the Pool decides: mike 7; ben 13 suggested on the Allocation Pool, waiting for Ryan's release
-- board picks loaded on Ryan's word (2026-12-11): 14 change(s)
+- mike: RiverWILD linked to HubSpot company 62362749024 (was 31952098156)
+- ben: Impression Homes linked to HubSpot company 62362748263 (was 62356610688)
+- refill suggests, the Pool decides: mike 6; ben 13 suggested on the Allocation Pool, waiting for Ryan's release
+- board picks loaded on Ryan's word (2026-12-11): 13 change(s)
 
 ### Ben Conte: refills today
 
@@ -23,9 +25,8 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - slot 4: Cross Custom Homes (control; FULSHEAR ROSE ESTATES; Houston / Fort Bend)
 - slot 6: Evans Coghill Homes (loop; The Childers Subdivision; Charlotte / Mecklenburg)
 - slot 8: Family Building Company (control; Subdivision - Regulated SUB26-0062; Raleigh / Orange)
-- slot 13: JSJ Builders (loop; Earp Farm East Subdivision ( Lots # 1 thru 13 ); Raleigh / Johnston)
-- slot 14: LEMA Properties (control; Napoleon Gardens; Houston / Harris)
-- slot 15: SKYLINE HOME BUILDERS (loop; Cullen Living; Houston / Harris)
+- slot 13: LEMA Properties (loop; Napoleon Gardens; Houston / Harris)
+- slot 14: SKYLINE HOME BUILDERS (control; Cullen Living; Houston / Harris)
 
 ### Michael Lipman: refills today
 

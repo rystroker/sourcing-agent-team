@@ -5778,7 +5778,7 @@
     },
     "reachable": {
      "result": "pass",
-     "why": "a phone on record"
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -18959,8 +18959,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -19310,8 +19310,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -20480,8 +20480,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -22937,8 +22937,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -23210,8 +23210,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -24809,8 +24809,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -26798,8 +26798,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -33701,8 +33701,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -33779,8 +33779,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -33896,8 +33896,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -33935,8 +33935,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -35339,8 +35339,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },

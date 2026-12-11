@@ -1,5 +1,5 @@
-# query: G2 WSTART=2026-10-12 [pulled 2026-12-11 refresh]
-# footer: none [3rd 2026-12-11 refresh: re-read live, unchanged]
+# query: G2 WSTART=2026-10-12 [pulled 2026-12-11 4th refresh]
+# footer: none [4th 2026-12-11 refresh: re-read live]
 week	owner	count
 2026-10-12	Michael Lipman (81820750)	0
 2026-10-12	Ben Conte (404745642)	0
@@ -18,4 +18,4 @@ week	owner	count
 2026-11-30	Michael Lipman (81820750)	2
 2026-11-30	Ben Conte (404745642)	8
 2026-12-07	Michael Lipman (81820750)	2
-2026-12-07	Ben Conte (404745642)	5
+2026-12-07	Ben Conte (404745642)	6
