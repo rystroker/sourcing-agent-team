@@ -1,4 +1,4 @@
-# Call List, 2026-12-11 (Houston,Charlotte,Raleigh,Austin,Atlanta)
+# Call List, 2026-12-11 (Houston,Charlotte)
 
 Source: Keenan's sheet snapshot 2026-12-11; HubSpot and Elementix checked 2026-12-11; rules 2026-12-10.2.
 
@@ -18,10 +18,10 @@ Callbacks due: not on record (property not created yet)
 
 ## Counts
 
-- Ranked rows: 85 (no cap); Next up: 43; Needs a person: 0; Clean-up list: 25; Unverified stage: 28; Stale filing: 108.
-- By tier (ranked + next up): tier 1 plat recorded: 32, tier 3 plan filed: 37, tier 4 other fit: 59.
-- Flags: new name (create in HubSpot): 68, not screened: infill builder, screened when a rep picks it: 31, unverified stage: 28, loan screen not possible (no stage date): 28, builder not on Builders tab: 22, loan screen unsure: 18, no mortgage data for Wake County: financing not checked: 13, not screened: no project in a call window: 12, 3 qualifying plats on the sheet: 9, loan screen not possible (Wake): 7, lost a deal before (disposition: Lost deal): ask why: 7, DQ in HubSpot: confirm the status with the rep: 6, known builder: 4 - Engaged: 5, HubSpot match unsure: 5, 6 qualifying plats on the sheet: 3, 4 qualifying plats on the sheet: 3, 8 qualifying plats on the sheet, most of any Raleigh builder on this list: 2, known builder: 5 - Pipeline: 2, Elementix entity not found: 2, known builder: 6 - Customer: 2, 3 qualifying plats on the sheet, most of any Austin builder on this list: 2, 12 qualifying plats on the sheet: 1, bank line in metro: First Citizens Bank loans on 4909/4921 Stough Rd SW warehous: ask about the line: 1, bank line in metro: Town Bank 4000000 refinance Robeson 2026-10-19 (not Harnett;: ask about the line: 1, 6 qualifying plats on the sheet, most of any Houston builder on this list: 1, bank line in metro: 3 x $9,000,000 within 12 months, no site tie: 2026-07-31 Har: ask about the line: 1, open deal: Stoneworks_718Curtin_HOU (stage 1387982883): 1, bank line in metro: Regions Bank $60,000,000 extension 2026-05-05 (with Austin M: ask about the line: 1, bank line in metro: Regions Bank $40M master facility (126 loans, 4 counties): 1, o: ask about the line: 1, open deal: Northway_CenterCreek_69_CLT (stage 1387982883): 1, 5 qualifying plats on the sheet: 1, bank line in metro: Regions Bank $20M master facility on single lots 2026-04 and: ask about the line: 1, building one loan at a time: 1 of 24 lots financed (Citizens State Bank, Frost Bank, The MINT National Bank): 1, bank line in metro: 2026-07-29 Frost Bank $6,000,000 Montgomery: ask about the line: 1, building one loan at a time: 4 of 24 lots financed (ARTHUR STATE BANK, Bank of York): 1, 13 qualifying plats on the sheet, most of any Charlotte builder on this list: 1, bank line in metro: 2025-09-25 International Bank of Commerce $12,000,000 Montgo: ask about the line: 1, building one loan at a time: 5 of 17 lots financed (George Mason Mortgage (United Bank)): 1, bank line in metro: City Bank, College Station (3 per-lot loans, all repaid): 1, no: ask about the line: 1, building one loan at a time: 12 of 35 lots financed (HML Investments, Roc Capital / Roc360): 1, building one loan at a time: 5 of 18 lots financed (BUFFALO CREEK INVESTMENTS, INC., Lima One Capital): 1, building one loan at a time: 2 of 16 lots financed (Builders Capital): 1, DQ in HubSpot (Not a target / disqualified): confirm the status with the rep: 1.
-- Dropped by the script: outside_lot_band: 4249, stage_not_a_fit: 2710, homes_mostly_permitted: 386, builder_unverified: 6 (project rows; excluded-builder drops: 0, their projects are not on the sheet).
+- Ranked rows: 84 (no cap); Next up: 43; Needs a person: 0; Clean-up list: 25; Unverified stage: 28; Stale filing: 108.
+- By tier (ranked + next up): tier 1 plat recorded: 32, tier 3 plan filed: 36, tier 4 other fit: 59.
+- Flags: new name (create in HubSpot): 67, not screened: infill builder, screened when a rep picks it: 31, unverified stage: 28, loan screen not possible (no stage date): 28, builder not on Builders tab: 22, loan screen unsure: 18, no mortgage data for Wake County: financing not checked: 12, not screened: no project in a call window: 12, 3 qualifying plats on the sheet: 9, loan screen not possible (Wake): 7, lost a deal before (disposition: Lost deal): ask why: 7, DQ in HubSpot: confirm the status with the rep: 6, known builder: 4 - Engaged: 5, HubSpot match unsure: 5, 6 qualifying plats on the sheet: 3, 4 qualifying plats on the sheet: 3, 8 qualifying plats on the sheet, most of any Raleigh builder on this list: 2, known builder: 5 - Pipeline: 2, Elementix entity not found: 2, known builder: 6 - Customer: 2, 3 qualifying plats on the sheet, most of any Austin builder on this list: 2, 12 qualifying plats on the sheet: 1, bank line in metro: First Citizens Bank loans on 4909/4921 Stough Rd SW warehous: ask about the line: 1, bank line in metro: Town Bank 4000000 refinance Robeson 2026-10-19 (not Harnett;: ask about the line: 1, 6 qualifying plats on the sheet, most of any Houston builder on this list: 1, bank line in metro: 3 x $9,000,000 within 12 months, no site tie: 2026-07-31 Har: ask about the line: 1, open deal: Stoneworks_718Curtin_HOU (stage 1387982883): 1, bank line in metro: Regions Bank $60,000,000 extension 2026-05-05 (with Austin M: ask about the line: 1, bank line in metro: Regions Bank $40M master facility (126 loans, 4 counties): 1, o: ask about the line: 1, open deal: Northway_CenterCreek_69_CLT (stage 1387982883): 1, 5 qualifying plats on the sheet: 1, bank line in metro: Regions Bank $20M master facility on single lots 2026-04 and: ask about the line: 1, building one loan at a time: 1 of 24 lots financed (Citizens State Bank, Frost Bank, The MINT National Bank): 1, bank line in metro: 2026-07-29 Frost Bank $6,000,000 Montgomery: ask about the line: 1, building one loan at a time: 4 of 24 lots financed (ARTHUR STATE BANK, Bank of York): 1, 13 qualifying plats on the sheet, most of any Charlotte builder on this list: 1, bank line in metro: 2025-09-25 International Bank of Commerce $12,000,000 Montgo: ask about the line: 1, building one loan at a time: 5 of 17 lots financed (George Mason Mortgage (United Bank)): 1, bank line in metro: City Bank, College Station (3 per-lot loans, all repaid): 1, no: ask about the line: 1, building one loan at a time: 12 of 35 lots financed (HML Investments, Roc Capital / Roc360): 1, building one loan at a time: 5 of 18 lots financed (BUFFALO CREEK INVESTMENTS, INC., Lima One Capital): 1, building one loan at a time: 2 of 16 lots financed (Builders Capital): 1, DQ in HubSpot (Not a target / disqualified): confirm the status with the rep: 1.
+- Dropped by the script: outside_lot_band: 4248, stage_not_a_fit: 2709, homes_mostly_permitted: 385, builder_unverified: 6 (project rows; excluded-builder drops: 0, their projects are not on the sheet).
 - Dropped by the judgment calls: recorded_loan: 2.
 
 ## Ranked
@@ -91,28 +91,27 @@ Callbacks due: not on record (property not created yet)
 | 61 | HOWARD STREET CONDOS LP | Houston / Brazoria | Building homes | 2025-12-15 | 361 | Palm Point Sd | 10 lots on plat, 1 permitted | +2 undated incl. The Village Sd 19, West Palm Village 9 | 14 | 2 | 0.7 | 0.52 | not in HubSpot |  |  | not logged | new name (create in HubSpot); 3 qualifying plats on the sheet | Tier 4: Plat recorded 2025-12-15 (Keenan's sheet, Brazoria County record), 10 lots, 1 homes permitted. Score 0.52: recency 0.51, stage_need 0.8, unfinanced 0.3, relationship 0.5, lots_in_play 0.09. | S-48039-00168 | plat recorded | 10 | 1 | HOWARD STREET CONDOS LP | no, was #61 |
 | 62 | NEW HOME INC | Raleigh / Johnston | Lots planned or platted, no homes started | 2026-06-11 | 183 | Fish Hawk Ranch- Phase 3, Lots 81-88 | 8 lots on plan | none | 8 | 1 | 0.6 | 0.508 | 4 - Engaged | Engaged 2025-08-26 · outreach attempted 2025-08-27 | Ben Conte | last touch 2026-12-02; cadence approved (6 touches in 15 business days), dates start when hands are dealt | builder not on Builders tab; known builder: 4 - Engaged; loan screen unsure | Tier 3: Plan filed 2026-06-11 (Keenan's sheet, Johnston County record), 8 lots, no homes started. Score 0.508: recency 0.5, stage_need 0.7, unfinanced 0.4, relationship 1.0, lots_in_play 0.05. | NL-7330A68E | plan filed | 8 | 0 | NEW HOME INC LLC | no, was #62 |
 | 63 | Arthur Rutenberg Homes franchise | Charlotte / Mecklenburg | Lots planned or platted, no homes started | 2026-06-08 | 186 | Ferguson Farms Farmhouse Cluster - Future Lot 9 | 12 lots on plan | none | 12 | 1 | 0.6 | 0.505 | 3 - Working |  |  | no touch logged | builder not on Builders tab; loan screen unsure | Tier 3: Plan filed 2026-06-08 (Keenan's sheet, Mecklenburg County record), 12 lots, no homes started. Score 0.505: recency 0.49, stage_need 0.7, unfinanced 0.4, relationship 0.6, lots_in_play 0.08. | NL-BAAB8970 | plan filed | 12 | 0 | Arthur Rutenberg Homes franchise (Monterey Bay Construction) | no, was #63 |
-| 64 | Rock Service Station, LLC | Raleigh / Wake | Lots planned or platted, no homes started | 2025-11-03 | 403 | Sword Development Subdivision - Old Stage Rd | 9 lots on plan | none | 9 | 1 | 0.5 | 0.493 | not in HubSpot |  |  | not logged | new name (create in HubSpot); no mortgage data for Wake County: financing not checked | Tier 3: Plan filed 2025-11-03 (Keenan's sheet, Wake County record), 9 lots, no homes started. Score 0.493: recency 0.29, stage_need 0.9, unfinanced 0.5, relationship 0.5, lots_in_play 0.06. | P-37183-05007 | plan filed | 9 | not on record | Rock Service Station, LLC | no, was #72 |
-| 65 | HCH SANTA FE LLC | Houston / Montgomery | Building homes | 2025-09-12 | 455 | The Enclave At Spring Branch | 31 lots on plat, 6 permitted | +1 building | 0 | 0 | 0.7 | 0.458 | not in HubSpot |  |  | not logged | new name (create in HubSpot); bank line in metro: 2025-09-25 International Bank of Commerce $12,000,000 Montgo: ask about the line; loan screen unsure | Tier 4: Plat recorded 2025-09-12 (Keenan's sheet, Montgomery County record), 31 lots, 6 homes permitted. Score 0.458: recency 0.38, stage_need 0.8, unfinanced 0.3, relationship 0.5, lots_in_play 0.0. | S-48339-00381 | plat recorded | 31 | 6 | HCH SANTA FE LLC | no, was #65 |
-| 66 | Ravenna Homes | Houston / Montgomery | Building homes | 2025-07-08 | 521 | Audubon Heron Run | 35 lots on plat, 6 permitted | +1 building | 0 | 0 | 0.7 | 0.418 | 3 - Working | outreach attempted 2025-07-22 | 488628763 | last touch 2026-06-23; cadence approved (6 touches in 15 business days), dates start when hands are dealt |  | Tier 4: Plat recorded 2025-07-08 (Keenan's sheet, Montgomery County record), 35 lots, 6 homes permitted. Score 0.418: recency 0.29, stage_need 0.8, unfinanced 0.3, relationship 0.6, lots_in_play 0.0. | S-48339-00089 | plat recorded | 35 | 6 | Ravenna Homes | no, was #66 |
-| 67 | North State Development (with Madison Simmons Homes & Communities) | Charlotte / Iredell | Lots planned or platted, no homes started | 2025-07-03 | 526 | Meadow Springs | 17 lots on plat | none | 17 | 1 | 0.45 | 0.406 | 2 - Sales Ready | outreach attempted 2026-07-13 | Michael Lipman | last touch 2026-07-13; cadence approved (6 touches in 15 business days), dates start when hands are dealt | building one loan at a time: 5 of 17 lots financed (George Mason Mortgage (United Bank)) | Tier 1: Plat recorded 2025-07-03 (Keenan's sheet, Iredell County record), 17 lots, no homes started. Score 0.406: recency 0.0, stage_need 1.0, unfinanced 0.55, relationship 0.6, lots_in_play 0.11. | S-37097-00179 | plat recorded | 17 | 0 | Madison Simmons Homes & Communities | no, was #67 |
-| 68 | STONEMANOR HOMES | Houston / Harris | Lots planned or platted, no homes started | 2026-04-17 | 238 | Sur | 9 lots on plat | Summer Place 6 (Aug 23); Alicante 9 (Jun 22) | 24 | 3 | 0.48 | 0.402 | 3 - Working |  | Ben Conte | last touch 2026-04-01; cadence approved (6 touches in 15 business days), dates start when hands are dealt | loan screen unsure; 3 qualifying plats on the sheet | Tier 1: Plat recorded 2026-04-17 (Keenan's sheet, Harris County record), 9 lots, no homes started. Score 0.402: recency 0.0, stage_need 1.0, unfinanced 0.52, relationship 0.6, lots_in_play 0.16. | S-48201-00509 | plat recorded | 9 | 0 | STONEMANOR HOMES | no, was #68 |
-| 69 | Risewell Homes | Austin / Williamson | Lots planned or platted, no homes started | 2026-02-04 | 310 | Bluffview | 20 lots on plat | Tidwell Landing South 19 (Jan 25); Tidwell Landing North 28 (Dec 24); +3 building | 67 | 3 | 0.57 | 0.399 | 3 - Working | no status | Ben Conte | last touch 2026-06-29; cadence approved (6 touches in 15 business days), dates start when hands are dealt | 3 qualifying plats on the sheet, most of any Austin builder on this list | Tier 1: Plat recorded 2026-02-04 (Keenan's sheet, Williamson County record), 20 lots, no homes started. Score 0.399: recency 0.0, stage_need 1.0, unfinanced 0.43, relationship 0.6, lots_in_play 0.45. | S-48491-00258 | plat recorded | 20 | 0 | Tnhc Austin LLC | no, was #69 |
-| 70 | Stylecraft | Austin / Williamson | Lots planned or platted, no homes started | 2025-12-11 | 365 | Rancho San Gabriel | 71 lots on plat | +1 building | 71 | 1 | 0.65 | 0.382 | 1 - Known |  | 488628763 | no touch logged | bank line in metro: City Bank, College Station (3 per-lot loans, all repaid); no: ask about the line | Tier 1: Plat recorded 2025-12-11 (Keenan's sheet, Williamson County record), 71 lots, no homes started. Score 0.382: recency 0.0, stage_need 1.0, unfinanced 0.35, relationship 0.4, lots_in_play 0.47. | S-48491-00129 | plat recorded | 71 | 0 | STYLECRAFT CENTRAL TEXAS LP | no, was #70 |
-| 71 | Level Up Contracting | Charlotte / Cabarrus | Lots planned or platted, no homes started | 2025-12-16 | 360 | 82 Sumner Ave Townhomes | 13 lots on plan | none | 13 | 1 | 0.25 | 0.371 | not in HubSpot |  |  | not logged | builder not on Builders tab; new name (create in HubSpot); loan screen unsure | Tier 3: Plan filed 2025-12-16 (Keenan's sheet, Cabarrus County record), 13 lots, no homes started. Score 0.371: recency 0.01, stage_need 0.7, unfinanced 0.75, relationship 0.5, lots_in_play 0.09. | NL-D4AF6717 | plan filed | 13 | 0 | Level Up Contracting | no, was #71 |
-| 72 | GARMAN HOMES LLC | Raleigh / Wake | Building homes | 2026-07-16 | 148 | Ponder | 28 lots on plat, 13 permitted | Tupelo Junction South Ph3 30 (Jul 26); +1 building | 30 | 1 | 0.5 | 0.547 | 3 - Working | Disengaged · outreach attempted 2025-12-08 | Ben Conte | last touch 2026-04-16; cadence approved (6 touches in 15 business days), dates start when hands are dealt | no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-07-16 (Keenan's sheet, Wake County record), 28 lots, 13 homes permitted. Score 0.547: recency 0.8, stage_need 0.25, unfinanced 0.5, relationship 0.6, lots_in_play 0.2. | S-37183-70050 | plat recorded | 28 | 13 | GARMAN HOMES LLC | no, was #73 |
-| 73 | ICG Homes, LLC | Raleigh / Wake | Building homes | 2026-07-24 | 140 | Summerlin Estates | 10 lots on plat, 3 permitted | +1 undated incl. Earp Farm West 9; +2 building | 4 | 1 | 0.5 | 0.542 | 3 - Working | Engaged 2025-07-22 · outreach attempted 2025-09-11 | Ben Conte | last touch 2025-10-28; cadence approved (6 touches in 15 business days), dates start when hands are dealt | no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-07-24 (Keenan's sheet, Wake County record), 10 lots, 3 homes permitted. Score 0.542: recency 0.81, stage_need 0.25, unfinanced 0.5, relationship 0.6, lots_in_play 0.03. | S-37183-05082 | plat recorded | 10 | 3 | ICG Homes, LLC | no, was #74 |
-| 74 | Upright Builders | Raleigh / Wake | Building homes | 2026-07-08 | 156 | Summerlin Estates | 8 lots on plat, 3 permitted | +2 building | 0 | 0 | 0.5 | 0.531 | not in HubSpot |  |  | not logged | new name (create in HubSpot); no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-07-08 (Keenan's sheet, Wake County record), 8 lots, 3 homes permitted. Score 0.531: recency 0.79, stage_need 0.25, unfinanced 0.5, relationship 0.5, lots_in_play 0.0. | S-37183-05082 | plat recorded | 8 | 3 | UPRIGHT BUILDERS | no, was #75 |
-| 75 | CATES BUILDING INC | Raleigh / Wake | Building homes | 2026-06-22 | 172 | Shadow Ridge | 13 lots on plat, 5 permitted | +1 undated incl. Maggie Way Ph 3C 6 | 3 | 1 | 0.5 | 0.519 | 1 - Known | no status | 488628763 | no touch logged | no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-06-22 (Keenan's sheet, Wake County record), 13 lots, 5 homes permitted. Score 0.519: recency 0.76, stage_need 0.25, unfinanced 0.5, relationship 0.4, lots_in_play 0.02. | S-37183-70058 | plat recorded | 13 | 5 | CATES BUILDING INC | no, was #76 |
-| 76 | Raleigh Custom Homes Inc. | Raleigh / Wake | Building homes | 2026-06-04 | 190 | Wellington Reserve | 5 lots on plat, 2 permitted | none | 0 | 0 | 0.5 | 0.509 | Disqualified |  | Michael Lipman | last touch 2024-10-24; cadence approved (6 touches in 15 business days), dates start when hands are dealt | DQ in HubSpot: confirm the status with the rep; no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-06-04 (Keenan's sheet, Wake County record), 5 lots, 2 homes permitted. Score 0.509: recency 0.74, stage_need 0.25, unfinanced 0.5, relationship 0.2, lots_in_play 0.0. | S-37183-30047 | plat recorded | 5 | 2 | Raleigh Custom Homes Inc. | no, was #77 |
-| 77 | Poythress Construction Co., Inc. | Raleigh / Wake | Building homes | 2026-04-20 | 235 | Summerlin Estates | 9 lots on plat, 3 permitted | none | 0 | 0 | 0.5 | 0.482 | not in HubSpot |  |  | not logged | new name (create in HubSpot); no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-04-20 (Keenan's sheet, Wake County record), 9 lots, 3 homes permitted. Score 0.482: recency 0.68, stage_need 0.25, unfinanced 0.5, relationship 0.5, lots_in_play 0.0. | S-37183-05082 | plat recorded | 9 | 3 | Poythress Construction Co., Inc. | no, was #78 |
-| 78 | CANNON VILLAGE TMT LP | Charlotte / York | Building homes | 2026-05-28 | 197 | Cannon Village | 30 lots on plat, 0 permitted | none | 0 | 0 | 0.62 | 0.478 | not in HubSpot |  |  | not logged | new name (create in HubSpot) | Tier 4: Plat recorded 2026-05-28 (Keenan's sheet, York County record), 30 lots, 0 homes permitted. Score 0.478: recency 0.73, stage_need 0.25, unfinanced 0.38, relationship 0.5, lots_in_play 0.0. | S-45091-00103 | plat recorded | 30 | 0 | CANNON VILLAGE TMT LP | no, was #79 |
-| 79 | LEGACY CUSTOM HOMES INC | Raleigh / Wake | Building homes | 2025-12-19 | 357 | Grant Avenue Townhomes | 26 lots on plat, 11 permitted | +1 building | 0 | 0 | 0.5 | 0.407 | 1 - Known | no status |  | no touch logged | no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2025-12-19 (Keenan's sheet, Wake County record), 26 lots, 11 homes permitted. Score 0.407: recency 0.51, stage_need 0.25, unfinanced 0.5, relationship 0.4, lots_in_play 0.0. | S-37183-35022 | plat recorded | 26 | 11 | LEGACY CUSTOM HOMES INC | no, was #80 |
-| 80 | Prespro Homes | Charlotte / Rowan | Building homes | 2026-01-06 | 339 | Map Of The L.J. Kluttz Farm | 30 lots on plat, 10 permitted | Hillside St Townhomes 13 (Jul 20) | 13 | 1 | 0.77 | 0.365 | 1 - Known | no status |  | no touch logged |  | Tier 4: Plat recorded 2026-01-06 (Keenan's sheet, Rowan County record), 30 lots, 10 homes permitted. Score 0.365: recency 0.54, stage_need 0.25, unfinanced 0.23, relationship 0.4, lots_in_play 0.09. | S-37159-00084 | plat recorded | 30 | 10 | PresPro, LLC | no, was #81 |
-| 81 | Psalms Fine Homes | Houston / Fort Bend | Building homes | 2025-09-29 | 438 | Monet Estates | 35 lots on plat, 9 permitted | none | 0 | 0 | 0.47 | 0.365 | not in HubSpot |  |  | not logged | new name (create in HubSpot); building one loan at a time: 12 of 35 lots financed (HML Investments, Roc Capital / Roc360) | Tier 4: Plat recorded 2025-09-29 (Keenan's sheet, Fort Bend County record), 35 lots, 9 homes permitted. Score 0.365: recency 0.4, stage_need 0.25, unfinanced 0.53, relationship 0.5, lots_in_play 0.0. | S-48157-00277 | plat recorded | 35 | 9 | Psalms Fine Homes | no, was #82 |
-| 82 | WARDSON CONSTRUCTION INC | Raleigh / Wake | Building homes | 2025-08-14 | 484 | Carriage Farm | 8 lots on plat, 3 permitted | +1 building | 0 | 0 | 0.5 | 0.331 | not in HubSpot |  |  | not logged | new name (create in HubSpot); no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2025-08-14 (Keenan's sheet, Wake County record), 8 lots, 3 homes permitted. Score 0.331: recency 0.34, stage_need 0.25, unfinanced 0.5, relationship 0.5, lots_in_play 0.0. | S-37183-35011 | plat recorded | 8 | 3 | WARDSON CONSTRUCTION INC | no, was #83 |
-| 83 | Spencer Lane Construction | Charlotte / Rowan | Building homes | 2025-07-15 | 514 | Plat 11149 (Goodnight) | 11 lots on plat, 4 permitted | +1 building | 0 | 0 | 0.8 | 0.247 | 3 - Working | no status | Ben Conte | last touch 2025-07-28; cadence approved (6 touches in 15 business days), dates start when hands are dealt |  | Tier 4: Plat recorded 2025-07-15 (Keenan's sheet, Rowan County record), 11 lots, 4 homes permitted. Score 0.247: recency 0.3, stage_need 0.25, unfinanced 0.2, relationship 0.6, lots_in_play 0.0. | S-37159-00978 | plat recorded | 11 | 4 | Spencer Lane Construction | no, was #84 |
-| 84 | Victory Builders of America | Charlotte / Union | Building homes | 2025-03-11 | 640 | Rural Buford / State Line | 18 lots on plat, 0 permitted | none | 0 | 0 | 0.44 | 0.247 | not checked |  |  | not logged | building one loan at a time: 5 of 18 lots financed (BUFFALO CREEK INVESTMENTS, INC., Lima One Capital); HubSpot match unsure | Tier 4: Plat recorded 2025-03-11 (Keenan's sheet, Union County record), 18 lots, 0 homes permitted. Score 0.247: recency 0.12, stage_need 0.25, unfinanced 0.56, relationship 0.5, lots_in_play 0.0. | S-37179-00034 | plat recorded | 18 | 0 | VICTORY BUILDERS OF AMERCIA INC | no, was #85 |
-| 85 | Grand living Homes | Charlotte / Union | Building homes | 2025-03-15 | 636 | The Bluffs At Wesley Chapel | 16 lots on plat, 0 permitted | none | 0 | 0 | 0.36 | 0.212 | 3 - Working | outreach attempted 2025-07-30 | Ben Conte | last touch 2026-07-13; cadence approved (6 touches in 15 business days), dates start when hands are dealt | building one loan at a time: 2 of 16 lots financed (Builders Capital) | Tier 4: Plat recorded 2025-03-15 (Keenan's sheet, Union County record), 16 lots, 0 homes permitted. Score 0.212: recency 0.0, stage_need 0.25, unfinanced 0.64, relationship 0.6, lots_in_play 0.0. | S-37179-00118 | plat recorded | 16 | 0 | Grand living Homes | no, was #86 |
+| 64 | HCH SANTA FE LLC | Houston / Montgomery | Building homes | 2025-09-12 | 455 | The Enclave At Spring Branch | 31 lots on plat, 6 permitted | +1 building | 0 | 0 | 0.7 | 0.458 | not in HubSpot |  |  | not logged | new name (create in HubSpot); bank line in metro: 2025-09-25 International Bank of Commerce $12,000,000 Montgo: ask about the line; loan screen unsure | Tier 4: Plat recorded 2025-09-12 (Keenan's sheet, Montgomery County record), 31 lots, 6 homes permitted. Score 0.458: recency 0.38, stage_need 0.8, unfinanced 0.3, relationship 0.5, lots_in_play 0.0. | S-48339-00381 | plat recorded | 31 | 6 | HCH SANTA FE LLC | no, was #65 |
+| 65 | Ravenna Homes | Houston / Montgomery | Building homes | 2025-07-08 | 521 | Audubon Heron Run | 35 lots on plat, 6 permitted | +1 building | 0 | 0 | 0.7 | 0.418 | 3 - Working | outreach attempted 2025-07-22 | 488628763 | last touch 2026-06-23; cadence approved (6 touches in 15 business days), dates start when hands are dealt |  | Tier 4: Plat recorded 2025-07-08 (Keenan's sheet, Montgomery County record), 35 lots, 6 homes permitted. Score 0.418: recency 0.29, stage_need 0.8, unfinanced 0.3, relationship 0.6, lots_in_play 0.0. | S-48339-00089 | plat recorded | 35 | 6 | Ravenna Homes | no, was #66 |
+| 66 | North State Development (with Madison Simmons Homes & Communities) | Charlotte / Iredell | Lots planned or platted, no homes started | 2025-07-03 | 526 | Meadow Springs | 17 lots on plat | none | 17 | 1 | 0.45 | 0.406 | 2 - Sales Ready | outreach attempted 2026-07-13 | Michael Lipman | last touch 2026-07-13; cadence approved (6 touches in 15 business days), dates start when hands are dealt | building one loan at a time: 5 of 17 lots financed (George Mason Mortgage (United Bank)) | Tier 1: Plat recorded 2025-07-03 (Keenan's sheet, Iredell County record), 17 lots, no homes started. Score 0.406: recency 0.0, stage_need 1.0, unfinanced 0.55, relationship 0.6, lots_in_play 0.11. | S-37097-00179 | plat recorded | 17 | 0 | Madison Simmons Homes & Communities | no, was #67 |
+| 67 | STONEMANOR HOMES | Houston / Harris | Lots planned or platted, no homes started | 2026-04-17 | 238 | Sur | 9 lots on plat | Summer Place 6 (Aug 23); Alicante 9 (Jun 22) | 24 | 3 | 0.48 | 0.402 | 3 - Working |  | Ben Conte | last touch 2026-04-01; cadence approved (6 touches in 15 business days), dates start when hands are dealt | loan screen unsure; 3 qualifying plats on the sheet | Tier 1: Plat recorded 2026-04-17 (Keenan's sheet, Harris County record), 9 lots, no homes started. Score 0.402: recency 0.0, stage_need 1.0, unfinanced 0.52, relationship 0.6, lots_in_play 0.16. | S-48201-00509 | plat recorded | 9 | 0 | STONEMANOR HOMES | no, was #68 |
+| 68 | Risewell Homes | Austin / Williamson | Lots planned or platted, no homes started | 2026-02-04 | 310 | Bluffview | 20 lots on plat | Tidwell Landing South 19 (Jan 25); Tidwell Landing North 28 (Dec 24); +3 building | 67 | 3 | 0.57 | 0.399 | 3 - Working | no status | Ben Conte | last touch 2026-06-29; cadence approved (6 touches in 15 business days), dates start when hands are dealt | 3 qualifying plats on the sheet, most of any Austin builder on this list | Tier 1: Plat recorded 2026-02-04 (Keenan's sheet, Williamson County record), 20 lots, no homes started. Score 0.399: recency 0.0, stage_need 1.0, unfinanced 0.43, relationship 0.6, lots_in_play 0.45. | S-48491-00258 | plat recorded | 20 | 0 | Tnhc Austin LLC | no, was #69 |
+| 69 | Stylecraft | Austin / Williamson | Lots planned or platted, no homes started | 2025-12-11 | 365 | Rancho San Gabriel | 71 lots on plat | +1 building | 71 | 1 | 0.65 | 0.382 | 1 - Known |  | 488628763 | no touch logged | bank line in metro: City Bank, College Station (3 per-lot loans, all repaid); no: ask about the line | Tier 1: Plat recorded 2025-12-11 (Keenan's sheet, Williamson County record), 71 lots, no homes started. Score 0.382: recency 0.0, stage_need 1.0, unfinanced 0.35, relationship 0.4, lots_in_play 0.47. | S-48491-00129 | plat recorded | 71 | 0 | STYLECRAFT CENTRAL TEXAS LP | no, was #70 |
+| 70 | Level Up Contracting | Charlotte / Cabarrus | Lots planned or platted, no homes started | 2025-12-16 | 360 | 82 Sumner Ave Townhomes | 13 lots on plan | none | 13 | 1 | 0.25 | 0.371 | not in HubSpot |  |  | not logged | builder not on Builders tab; new name (create in HubSpot); loan screen unsure | Tier 3: Plan filed 2025-12-16 (Keenan's sheet, Cabarrus County record), 13 lots, no homes started. Score 0.371: recency 0.01, stage_need 0.7, unfinanced 0.75, relationship 0.5, lots_in_play 0.09. | NL-D4AF6717 | plan filed | 13 | 0 | Level Up Contracting | no, was #71 |
+| 71 | GARMAN HOMES LLC | Raleigh / Wake | Building homes | 2026-07-16 | 148 | Ponder | 28 lots on plat, 13 permitted | Tupelo Junction South Ph3 30 (Jul 26); +1 building | 30 | 1 | 0.5 | 0.547 | 3 - Working | Disengaged · outreach attempted 2025-12-08 | Ben Conte | last touch 2026-04-16; cadence approved (6 touches in 15 business days), dates start when hands are dealt | no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-07-16 (Keenan's sheet, Wake County record), 28 lots, 13 homes permitted. Score 0.547: recency 0.8, stage_need 0.25, unfinanced 0.5, relationship 0.6, lots_in_play 0.2. | S-37183-70050 | plat recorded | 28 | 13 | GARMAN HOMES LLC | no, was #73 |
+| 72 | ICG Homes, LLC | Raleigh / Wake | Building homes | 2026-07-24 | 140 | Summerlin Estates | 10 lots on plat, 3 permitted | +1 undated incl. Earp Farm West 9; +2 building | 4 | 1 | 0.5 | 0.542 | 3 - Working | Engaged 2025-07-22 · outreach attempted 2025-09-11 | Ben Conte | last touch 2025-10-28; cadence approved (6 touches in 15 business days), dates start when hands are dealt | no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-07-24 (Keenan's sheet, Wake County record), 10 lots, 3 homes permitted. Score 0.542: recency 0.81, stage_need 0.25, unfinanced 0.5, relationship 0.6, lots_in_play 0.03. | S-37183-05082 | plat recorded | 10 | 3 | ICG Homes, LLC | no, was #74 |
+| 73 | Upright Builders | Raleigh / Wake | Building homes | 2026-07-08 | 156 | Summerlin Estates | 8 lots on plat, 3 permitted | +2 building | 0 | 0 | 0.5 | 0.531 | not in HubSpot |  |  | not logged | new name (create in HubSpot); no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-07-08 (Keenan's sheet, Wake County record), 8 lots, 3 homes permitted. Score 0.531: recency 0.79, stage_need 0.25, unfinanced 0.5, relationship 0.5, lots_in_play 0.0. | S-37183-05082 | plat recorded | 8 | 3 | UPRIGHT BUILDERS | no, was #75 |
+| 74 | CATES BUILDING INC | Raleigh / Wake | Building homes | 2026-06-22 | 172 | Shadow Ridge | 13 lots on plat, 5 permitted | +1 undated incl. Maggie Way Ph 3C 6 | 3 | 1 | 0.5 | 0.519 | 1 - Known | no status | 488628763 | no touch logged | no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-06-22 (Keenan's sheet, Wake County record), 13 lots, 5 homes permitted. Score 0.519: recency 0.76, stage_need 0.25, unfinanced 0.5, relationship 0.4, lots_in_play 0.02. | S-37183-70058 | plat recorded | 13 | 5 | CATES BUILDING INC | no, was #76 |
+| 75 | Raleigh Custom Homes Inc. | Raleigh / Wake | Building homes | 2026-06-04 | 190 | Wellington Reserve | 5 lots on plat, 2 permitted | none | 0 | 0 | 0.5 | 0.509 | Disqualified |  | Michael Lipman | last touch 2024-10-24; cadence approved (6 touches in 15 business days), dates start when hands are dealt | DQ in HubSpot: confirm the status with the rep; no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-06-04 (Keenan's sheet, Wake County record), 5 lots, 2 homes permitted. Score 0.509: recency 0.74, stage_need 0.25, unfinanced 0.5, relationship 0.2, lots_in_play 0.0. | S-37183-30047 | plat recorded | 5 | 2 | Raleigh Custom Homes Inc. | no, was #77 |
+| 76 | Poythress Construction Co., Inc. | Raleigh / Wake | Building homes | 2026-04-20 | 235 | Summerlin Estates | 9 lots on plat, 3 permitted | none | 0 | 0 | 0.5 | 0.482 | not in HubSpot |  |  | not logged | new name (create in HubSpot); no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2026-04-20 (Keenan's sheet, Wake County record), 9 lots, 3 homes permitted. Score 0.482: recency 0.68, stage_need 0.25, unfinanced 0.5, relationship 0.5, lots_in_play 0.0. | S-37183-05082 | plat recorded | 9 | 3 | Poythress Construction Co., Inc. | no, was #78 |
+| 77 | CANNON VILLAGE TMT LP | Charlotte / York | Building homes | 2026-05-28 | 197 | Cannon Village | 30 lots on plat, 0 permitted | none | 0 | 0 | 0.62 | 0.478 | not in HubSpot |  |  | not logged | new name (create in HubSpot) | Tier 4: Plat recorded 2026-05-28 (Keenan's sheet, York County record), 30 lots, 0 homes permitted. Score 0.478: recency 0.73, stage_need 0.25, unfinanced 0.38, relationship 0.5, lots_in_play 0.0. | S-45091-00103 | plat recorded | 30 | 0 | CANNON VILLAGE TMT LP | no, was #79 |
+| 78 | LEGACY CUSTOM HOMES INC | Raleigh / Wake | Building homes | 2025-12-19 | 357 | Grant Avenue Townhomes | 26 lots on plat, 11 permitted | +1 building | 0 | 0 | 0.5 | 0.407 | 1 - Known | no status |  | no touch logged | no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2025-12-19 (Keenan's sheet, Wake County record), 26 lots, 11 homes permitted. Score 0.407: recency 0.51, stage_need 0.25, unfinanced 0.5, relationship 0.4, lots_in_play 0.0. | S-37183-35022 | plat recorded | 26 | 11 | LEGACY CUSTOM HOMES INC | no, was #80 |
+| 79 | Prespro Homes | Charlotte / Rowan | Building homes | 2026-01-06 | 339 | Map Of The L.J. Kluttz Farm | 30 lots on plat, 10 permitted | Hillside St Townhomes 13 (Jul 20) | 13 | 1 | 0.77 | 0.365 | 1 - Known | no status |  | no touch logged |  | Tier 4: Plat recorded 2026-01-06 (Keenan's sheet, Rowan County record), 30 lots, 10 homes permitted. Score 0.365: recency 0.54, stage_need 0.25, unfinanced 0.23, relationship 0.4, lots_in_play 0.09. | S-37159-00084 | plat recorded | 30 | 10 | PresPro, LLC | no, was #81 |
+| 80 | Psalms Fine Homes | Houston / Fort Bend | Building homes | 2025-09-29 | 438 | Monet Estates | 35 lots on plat, 9 permitted | none | 0 | 0 | 0.47 | 0.365 | not in HubSpot |  |  | not logged | new name (create in HubSpot); building one loan at a time: 12 of 35 lots financed (HML Investments, Roc Capital / Roc360) | Tier 4: Plat recorded 2025-09-29 (Keenan's sheet, Fort Bend County record), 35 lots, 9 homes permitted. Score 0.365: recency 0.4, stage_need 0.25, unfinanced 0.53, relationship 0.5, lots_in_play 0.0. | S-48157-00277 | plat recorded | 35 | 9 | Psalms Fine Homes | no, was #82 |
+| 81 | WARDSON CONSTRUCTION INC | Raleigh / Wake | Building homes | 2025-08-14 | 484 | Carriage Farm | 8 lots on plat, 3 permitted | +1 building | 0 | 0 | 0.5 | 0.331 | not in HubSpot |  |  | not logged | new name (create in HubSpot); no mortgage data for Wake County: financing not checked | Tier 4: Plat recorded 2025-08-14 (Keenan's sheet, Wake County record), 8 lots, 3 homes permitted. Score 0.331: recency 0.34, stage_need 0.25, unfinanced 0.5, relationship 0.5, lots_in_play 0.0. | S-37183-35011 | plat recorded | 8 | 3 | WARDSON CONSTRUCTION INC | no, was #83 |
+| 82 | Spencer Lane Construction | Charlotte / Rowan | Building homes | 2025-07-15 | 514 | Plat 11149 (Goodnight) | 11 lots on plat, 4 permitted | +1 building | 0 | 0 | 0.8 | 0.247 | 3 - Working | no status | Ben Conte | last touch 2025-07-28; cadence approved (6 touches in 15 business days), dates start when hands are dealt |  | Tier 4: Plat recorded 2025-07-15 (Keenan's sheet, Rowan County record), 11 lots, 4 homes permitted. Score 0.247: recency 0.3, stage_need 0.25, unfinanced 0.2, relationship 0.6, lots_in_play 0.0. | S-37159-00978 | plat recorded | 11 | 4 | Spencer Lane Construction | no, was #84 |
+| 83 | Victory Builders of America | Charlotte / Union | Building homes | 2025-03-11 | 640 | Rural Buford / State Line | 18 lots on plat, 0 permitted | none | 0 | 0 | 0.44 | 0.247 | not checked |  |  | not logged | building one loan at a time: 5 of 18 lots financed (BUFFALO CREEK INVESTMENTS, INC., Lima One Capital); HubSpot match unsure | Tier 4: Plat recorded 2025-03-11 (Keenan's sheet, Union County record), 18 lots, 0 homes permitted. Score 0.247: recency 0.12, stage_need 0.25, unfinanced 0.56, relationship 0.5, lots_in_play 0.0. | S-37179-00034 | plat recorded | 18 | 0 | VICTORY BUILDERS OF AMERCIA INC | no, was #85 |
+| 84 | Grand living Homes | Charlotte / Union | Building homes | 2025-03-15 | 636 | The Bluffs At Wesley Chapel | 16 lots on plat, 0 permitted | none | 0 | 0 | 0.36 | 0.212 | 3 - Working | outreach attempted 2025-07-30 | Ben Conte | last touch 2026-07-13; cadence approved (6 touches in 15 business days), dates start when hands are dealt | building one loan at a time: 2 of 16 lots financed (Builders Capital) | Tier 4: Plat recorded 2025-03-15 (Keenan's sheet, Union County record), 16 lots, 0 homes permitted. Score 0.212: recency 0.0, stage_need 0.25, unfinanced 0.64, relationship 0.6, lots_in_play 0.0. | S-37179-00118 | plat recorded | 16 | 0 | Grand living Homes | no, was #86 |
 
 ## Builder project view (every qualifying project of each ranked builder; lead first)
 
@@ -619,33 +618,27 @@ Callbacks due: not on record (property not created yet)
 |---|---|---|---|---|---|---|---|
 | Ferguson Farms Farmhouse Cluster - Future Lot 9 | plan filed | Lots planned or platted, no homes started | 186 | 12 | 0 | NL-BAAB8970 | 2026-06-08 |
 
-**64. Rock Service Station, LLC** (Raleigh / Wake; 1 projects in play, 9 lots)
-
-| project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
-|---|---|---|---|---|---|---|---|
-| Sword Development Subdivision - Old Stage Rd | plan filed | Lots planned or platted, no homes started | 403 | 9 | not on record | P-37183-05007 | 2025-11-03 |
-
-**65. HCH SANTA FE LLC** (Houston / Montgomery; 0 projects in play, 0 lots)
+**64. HCH SANTA FE LLC** (Houston / Montgomery; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | The Enclave At Spring Branch | plat recorded | Building homes | 455 | 31 | 6 | S-48339-00381 | 2025-09-12 |
 | Hill And Dale Ranch | plat recorded | Building homes | 641 | 50 | 14 | S-48339-00234 | 2025-03-10 |
 
-**66. Ravenna Homes** (Houston / Montgomery; 0 projects in play, 0 lots)
+**65. Ravenna Homes** (Houston / Montgomery; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Audubon Heron Run | plat recorded | Building homes | 521 | 35 | 6 | S-48339-00089 | 2025-07-08 |
 | Bridgeland Creekland Village | plat recorded | Building homes | 987 | 25 | 11 | S-48201-00127 | 2024-03-29 |
 
-**67. North State Development (with Madison Simmons Homes & Communities)** (Charlotte / Iredell; 1 projects in play, 17 lots)
+**66. North State Development (with Madison Simmons Homes & Communities)** (Charlotte / Iredell; 1 projects in play, 17 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Meadow Springs | plat recorded | Lots planned or platted, no homes started | 526 | 17 | 0 | S-37097-00179 | 2025-07-03 |
 
-**68. STONEMANOR HOMES** (Houston / Harris; 3 projects in play, 24 lots)
+**67. STONEMANOR HOMES** (Houston / Harris; 3 projects in play, 24 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
@@ -653,7 +646,7 @@ Callbacks due: not on record (property not created yet)
 | Summer Place | plat recorded | Lots planned or platted, no homes started | 1221 | 6 | 0 | S-48339-00415 | 2023-08-08 |
 | Alicante | plat recorded | Lots planned or platted, no homes started | 1628 | 9 | 0 | S-48201-00571 | 2022-06-27 |
 
-**69. Risewell Homes** (Austin / Williamson; 3 projects in play, 67 lots)
+**68. Risewell Homes** (Austin / Williamson; 3 projects in play, 67 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
@@ -664,20 +657,20 @@ Callbacks due: not on record (property not created yet)
 | The Canopies | plat recorded | Building homes | 787 | 43 | 17 | S-48339-00152 | 2024-10-15 |
 | Lariat Secs 3 & | plat recorded | Building homes | 1001 | 83 | 0 | S-48491-00255 | 2024-03-15 |
 
-**70. Stylecraft** (Austin / Williamson; 1 projects in play, 71 lots)
+**69. Stylecraft** (Austin / Williamson; 1 projects in play, 71 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Rancho San Gabriel | plat recorded | Lots planned or platted, no homes started | 365 | 71 | 0 | S-48491-00129 | 2025-12-11 |
 | Eastern Wells | plat recorded | Building homes | 1065 | 142 | 7 | S-48491-00069 | 2024-01-11 |
 
-**71. Level Up Contracting** (Charlotte / Cabarrus; 1 projects in play, 13 lots)
+**70. Level Up Contracting** (Charlotte / Cabarrus; 1 projects in play, 13 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | 82 Sumner Ave Townhomes | plan filed | Lots planned or platted, no homes started | 360 | 13 | 0 | NL-D4AF6717 | 2025-12-16 |
 
-**72. GARMAN HOMES LLC** (Raleigh / Wake; 1 projects in play, 30 lots)
+**71. GARMAN HOMES LLC** (Raleigh / Wake; 1 projects in play, 30 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
@@ -685,7 +678,7 @@ Callbacks due: not on record (property not created yet)
 | Tupelo Junction South Ph3 | plat recorded | Lots planned or platted, no homes started | 143 | 30 | 0 | S-37135-00029 | 2026-07-21 |
 | Live Oaks | plat recorded | Building homes | 1107 | 25 | 0 | S-37183-70041 | 2023-11-30 |
 
-**73. ICG Homes, LLC** (Raleigh / Wake; 1 projects in play, 4 lots)
+**72. ICG Homes, LLC** (Raleigh / Wake; 1 projects in play, 4 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
@@ -694,7 +687,7 @@ Callbacks due: not on record (property not created yet)
 | Carriage Farm | plat recorded | Building homes | 543 | 13 | 5 | S-37183-35011 | 2025-06-16 |
 | Earp Farm West | plat recorded | Lots planned or platted, no homes started | undated | 9 | 0 | S-37101-10064 | not on record |
 
-**74. Upright Builders** (Raleigh / Wake; 0 projects in play, 0 lots)
+**73. Upright Builders** (Raleigh / Wake; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
@@ -702,72 +695,72 @@ Callbacks due: not on record (property not created yet)
 | Ellsworth Subdiv | plat recorded | Building homes | 875 | 9 | 0 | S-37183-10028 | 2024-07-19 |
 | Jordan Pointe | plat recorded | Building homes | 2360 | 8 | 0 | S-37183-10048 | 2020-06-25 |
 
-**75. CATES BUILDING INC** (Raleigh / Wake; 1 projects in play, 3 lots)
+**74. CATES BUILDING INC** (Raleigh / Wake; 1 projects in play, 3 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Shadow Ridge | plat recorded | Building homes | 172 | 13 | 5 | S-37183-70058 | 2026-06-22 |
 | Maggie Way Ph 3C | plat recorded | Lots planned or platted, no homes started | undated | 6 | 0 | S-37101-10148 | not on record |
 
-**76. Raleigh Custom Homes Inc.** (Raleigh / Wake; 0 projects in play, 0 lots)
+**75. Raleigh Custom Homes Inc.** (Raleigh / Wake; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Wellington Reserve | plat recorded | Building homes | 190 | 5 | 2 | S-37183-30047 | 2026-06-04 |
 
-**77. Poythress Construction Co., Inc.** (Raleigh / Wake; 0 projects in play, 0 lots)
+**76. Poythress Construction Co., Inc.** (Raleigh / Wake; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Summerlin Estates | plat recorded | Building homes | 235 | 9 | 3 | S-37183-05082 | 2026-04-20 |
 
-**78. CANNON VILLAGE TMT LP** (Charlotte / York; 0 projects in play, 0 lots)
+**77. CANNON VILLAGE TMT LP** (Charlotte / York; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Cannon Village | plat recorded | Building homes | 197 | 30 | 0 | S-45091-00103 | 2026-05-28 |
 
-**79. LEGACY CUSTOM HOMES INC** (Raleigh / Wake; 0 projects in play, 0 lots)
+**78. LEGACY CUSTOM HOMES INC** (Raleigh / Wake; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Grant Avenue Townhomes | plat recorded | Building homes | 357 | 26 | 11 | S-37183-35022 | 2025-12-19 |
 | Ellsworth Subdiv | plat recorded | Building homes | 970 | 6 | 0 | S-37183-10028 | 2024-04-15 |
 
-**80. Prespro Homes** (Charlotte / Rowan; 1 projects in play, 13 lots)
+**79. Prespro Homes** (Charlotte / Rowan; 1 projects in play, 13 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Map Of The L.J. Kluttz Farm | plat recorded | Building homes | 339 | 30 | 10 | S-37159-00084 | 2026-01-06 |
 | Hillside St Townhomes | plat recorded | Lots planned or platted, no homes started | 2353 | 13 | 0 | S-37025-00161 | 2020-07-02 |
 
-**81. Psalms Fine Homes** (Houston / Fort Bend; 0 projects in play, 0 lots)
+**80. Psalms Fine Homes** (Houston / Fort Bend; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Monet Estates | plat recorded | Building homes | 438 | 35 | 9 | S-48157-00277 | 2025-09-29 |
 
-**82. WARDSON CONSTRUCTION INC** (Raleigh / Wake; 0 projects in play, 0 lots)
+**81. WARDSON CONSTRUCTION INC** (Raleigh / Wake; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Carriage Farm | plat recorded | Building homes | 484 | 8 | 3 | S-37183-35011 | 2025-08-14 |
 | Ellsworth Subdiv | plat recorded | Building homes | 975 | 8 | 0 | S-37183-10028 | 2024-04-10 |
 
-**83. Spencer Lane Construction** (Charlotte / Rowan; 0 projects in play, 0 lots)
+**82. Spencer Lane Construction** (Charlotte / Rowan; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Plat 11149 (Goodnight) | plat recorded | Building homes | 514 | 11 | 4 | S-37159-00978 | 2025-07-15 |
 | Southern Oaks | plat recorded | Building homes | 1024 | 29 | 12 | S-37159-00380 | 2024-02-21 |
 
-**84. Victory Builders of America** (Charlotte / Union; 0 projects in play, 0 lots)
+**83. Victory Builders of America** (Charlotte / Union; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
 | Rural Buford / State Line | plat recorded | Building homes | 640 | 18 | 0 | S-37179-00034 | 2025-03-11 |
 
-**85. Grand living Homes** (Charlotte / Union; 0 projects in play, 0 lots)
+**84. Grand living Homes** (Charlotte / Union; 0 projects in play, 0 lots)
 
 | project | type | stage | days since filed | lots | homes_permitted | site_code | entered_stage_on |
 |---|---|---|---|---|---|---|---|
