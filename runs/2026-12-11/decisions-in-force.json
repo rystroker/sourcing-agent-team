@@ -185,6 +185,10 @@
   {
    "id": "D-023",
    "line": "A Quick check belongs to one project, not a company: one saved answer per company + project (db key chk_<company>_<project>); an Edit keeps every earlier answer (history); the card shows this project's answers, earlier answers and the builder's other projects. The Rough opens a slot on an answer for the slot's own project; a 'Not theirs' answer covers the slot's project. Answers are never deleted. (D-023)"
+  },
+  {
+   "id": "D-024",
+   "line": "My Engaged Builders, every rep, in this order: (1) Answer to unlock a slot; (2) Answered · the slot opens at the next update; (3) Active Projects: a qualifying project (call window, 5+ lots, not building) the rep's Quick check does not rule out (Not theirs, Already built, Self-funded, Yes lined up), or another qualifying project on record; ordered by 'Not yet, still looking' first, then master rank; (4) No active project. Deals no longer form a group. (D-024)"
   }
  ]
 }
