@@ -201,6 +201,14 @@
   {
    "id": "D-025",
    "line": "Leads are created through the HubSpot MCP connector (manage_crm_objects, through Ryan's access, after the guardrail and the confirmation table), never the HubSpot REST API or a private-app token. Ron's Loop handoff supplies the field names, pipeline and association ids only; one Lead per project with Ron's 5 fields and a unique signal_id; create only. (D-025)"
+  },
+  {
+   "id": "D-026",
+   "line": "The app tab bar runs in funnel order, numbered, each tab with its RevOps stage: 1 Signal Explorer (Signals), 2 Signal Radar (Validation), 3 Allocation Pool (Qualified Leads), 4 Call Sheets (Outreach), 5 Scoreboard (Pipeline), Flow (Pipeline detail), GTM Strategist (RevOps); full-height buttons (D-026)"
+  },
+  {
+   "id": "D-027",
+   "line": "Names Ryan holds by hand (rules filters.held_names) leave the Call List, the Pool and the HubSpot create plan; Pool cards with no id from the morning pull link HubSpot from the registry, then the create ledger (D-027)"
   }
  ]
 }

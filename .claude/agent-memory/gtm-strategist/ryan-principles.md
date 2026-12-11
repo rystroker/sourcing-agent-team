@@ -2052,3 +2052,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Became: .claude/guardrails.json conditional.HubSpot allows LEAD creates (with COMPANY, CONTACT); tool_guard self-test: Lead create passes, Lead update blocked (35/35); CLAUDE.md ground rule 2 lists Lead creates (create only). First use: LEMA Properties · Napoleon Gardens, after its "is it theirs" check.
 - The Elementix ownership lookup for LEMA (match_entity) was declined at the permission prompt; not retried.
 - 2026-12-11: "remember that the Lead Creation needs to use the Hubspot MCP, not the API" → D-025: Leads go through the HubSpot MCP connector (manage_crm_objects), never the REST API or a private-app token; Ron's handoff gives field names and ids only. Loop enrollment (a sequences API call) is not available through the MCP: the rep starts the Loop.
+
+## 2026-12-11 · Lead Process + HubSpot Integration thread handed off (to be archived)
+- Ryan: "align w the Lead Process + Hubspot Integration thread - I want to archive that but bring all to dos here". Handoff received; all its work is on main (f4ce8a7, 379cf07, 6b7d6b1, 47b36d8). Decisions recorded: D-026 (tab bar), D-027 (held names + Pool links).
+- Ryan (via that thread): "Ron is not creating 16 fields - he's has created a few others". Checked live 2026-12-11: the LEAD object has 5 custom fields (project_name, filing_date, filing_to_mention, loop_track, signal_id) and the company has the Loop fields; the 16-field plan is superseded.
+- Found: another session (branch claude/serene-faraday-06489v, commit bdc2976, not on main) also allowed Lead creates on Ryan's "B" and created a ZZZ-TEST company 62509832755, contact 269742126255 and Lead 614298776232 in HubSpot (ledger row on that branch).
