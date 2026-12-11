@@ -41,7 +41,7 @@ h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0
 h2{font-size:22px;font-weight:800;margin:34px 0 4px}
 .sub2{margin:0 0 12px;color:var(--soft)}
 .gates{display:grid;gap:10px}
-.gate{display:grid;grid-template-columns:210px minmax(0,1fr) 260px;gap:18px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;scroll-margin-top:16px}
+.gate{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:18px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px;scroll-margin-top:16px}
 .gh{display:flex;gap:12px;align-items:flex-start}
 .gn{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--navyt);display:grid;place-items:center;font-weight:800;flex:none}
 .gate h3{margin:0;font-size:20px;font-weight:800;line-height:1.2}
@@ -86,7 +86,7 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
   <div class="foot">One Lead per project. One company per builder.</div>
 
   <h2>Step 2: the six gates, in order</h2>
-  <p class="sub2">In order. The first miss stops the lead. A missing fact means waiting, never a pass.</p>
+  <p class="sub2">First miss stops the lead. Missing fact = waiting.</p>
   <div class="gates" id="gates"></div>
 
   <h2>For Friday</h2>
@@ -119,12 +119,12 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
 {
   const M=t=>`<span class="p m">HubSpot match · ${t}</span>`,N=t=>`<span class="p n">+ ${t}</span>`,O=`<span class="p o">Owner = rep</span>`;
   const G=[
-    {h:"Timely",q:"Is the loan need now?",d:"A builder needs a loan between plan approval and its first homes. A date alone rules out about 1 in 5.",f:[["Filing date on record","plan, plat or permit date from Keenan"],["Inside the call window","24 months max"],["Not already building","permits or sales on under half the lots"]]},
-    {h:"Real homebuilder",q:"Do they build homes for sale?",d:"We fund homebuilders. Land developers, vendors and nonprofits are out.",f:[["Builder on record","Keenan's Builders tab, not excluded"],["Builds homes for sale","Keenan \"confirmed\" or our check"]]},
-    {h:"Real project",q:"Is there a real project?",d:"We fund single-family projects of 5+ lots on a plan or plat.",f:[["Project named","a named plan or subdivision"],["Not commercial","by project name"],["5+ single-family lots","lot count on record"]]},
-    {h:"Not financed",q:"Is it not already financed?",d:"Financed means no need. Land and lot loans become talking points.",f:[["Loan check run","Elementix, inside the call window only"],["Loan type readable","construction vs lot, land or A&D"],["Construction loans under 75% of lots","otherwise out"]]},
-    {h:"Truly theirs",q:"Is the project theirs?",d:"Two sources: Keenan's filing and the parcel owner. Owned by someone else means out.",f:[["Exact parcel found","site address or APN from Keenan"],["Owner is the builder or its LLC","Elementix parcel owner"]]},
-    {h:"Reachable",q:"Can a rep reach a decision maker?",d:"Free sources first. We pay for a contact last, after the loan check passes.",f:[["Decision maker named","an owner or officer"],["Verified email or phone","HubSpot, then Keenan, then a paid Elementix unlock (25 a day)"]]}
+    {h:"Timely",q:"Need is now?",d:"Loan need sits between plan and first homes.",f:[["Filing dated","Keenan"],["In call window","24 months max"],["Not building","permits under half the lots"]]},
+    {h:"Real homebuilder",q:"Builds homes?",d:"No land developers or vendors.",f:[["On record","Keenan's Builders tab"],["Builds for sale","Keenan \"confirmed\" counts"]]},
+    {h:"Real project",q:"Fundable size?",d:"Single-family, 5+ lots, plan or plat.",f:[["Named","plan or subdivision"],["Not commercial","by name"],["5+ lots","single-family"]]},
+    {h:"Not financed",q:"No loan yet?",d:"Financed means no need.",f:[["Loan check run","Elementix"],["Loan type clear","construction vs land"],["Under 75% financed","of the lots"]]},
+    {h:"Truly theirs",q:"Their project?",d:"Owned by someone else means out.",f:[["Parcel found","address or APN"],["Owner matches","builder or its LLC"]]},
+    {h:"Reachable",q:"Can we reach them?",d:"Free sources first; paid unlock last.",f:[["Decision maker","owner or officer"],["Verified email or phone","HubSpot, Keenan, Elementix"]]}
   ];
   const S=[
     {h:"Signal",a:"Plan or plat filed (Keenan)",t:M("name"),s:"Existing company found, or none",n:"owner unchanged"},
