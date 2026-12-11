@@ -114,8 +114,8 @@
  "conditional": {
   "HubSpot": {
    "tool": "manage_crm_objects",
-   "rule": "Ground rule 2 (changed 2026-12-01, Ryan: \"A - Agents can already create contacts so there is no need for permissioning\"; widened 2026-12-10, Ryan: \"If the contact has been Identified, and we've already paid for that contact Info, then It should be stored In HubSpot, no matter whether It's assigned or not\" and \"the allocation release should set the owner\"): agents may CREATE company and contact records (and associate them) for builders on a rep's approved list or with a contact we paid for (owner blank until released); the release sets the owner of a company this team created. Nothing else is written. No deletes; no other updates.",
-   "allow_only_if": "the call has a createRequest only (no updateRequest), every objectType is COMPANY or CONTACT, and nothing is deleted, archived, merged or restored. A new record may carry an owner; an existing record's owner is never changed (that stays Ron's).",
+   "rule": "Ground rule 2 (changed 2026-12-01, Ryan: \"A - Agents can already create contacts so there is no need for permissioning\"; widened 2026-12-10, Ryan: \"If the contact has been Identified, and we've already paid for that contact Info, then It should be stored In HubSpot, no matter whether It's assigned or not\" and \"the allocation release should set the owner\"): agents may CREATE company and contact records (and associate them) for builders on a rep's approved list or with a contact we paid for (owner blank until released); the release sets the owner of a company this team created. Nothing else is written. No deletes; no other updates. Widened 2026-12-11, Ryan: \"yes, allow Lead creation\" (D-001: the company and the Lead together; one Lead per project): agents may also CREATE Lead records (signal_id, Ron's 5 Lead fields), associated to the company and its primary contact. Create only: never update, delete or merge a Lead.",
+   "allow_only_if": "the call has a createRequest only (no updateRequest), every objectType is COMPANY, CONTACT or LEAD, and nothing is deleted, archived, merged or restored. A new record may carry an owner; an existing record's owner is never changed (that stays Ron's).",
    "block_words": [
     "delete",
     "archive",
@@ -128,7 +128,10 @@
     "0-1",
     "0-2",
     "companies",
-    "contacts"
+    "contacts",
+    "LEAD",
+    "0-136",
+    "leads"
    ],
    "owner_updates": "Ryan, 2026-12-01: \"I have permissions to set the owner - so you can change the owners for me\". An updateRequest is allowed only when every object is a company and the only property is hubspot_owner_id, with no associations. Agents still never delete, merge or archive; owner changes go only to the rep Ryan approved and are logged in runs/<date>/hubspot-writes.csv."
   }

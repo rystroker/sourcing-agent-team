@@ -86,6 +86,8 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
      list (owner = the rep), and for every contact we paid Elementix for, assigned or not (owner blank; Ryan, 2026-12-10).
      The release sets the owner of a company this team created with a blank owner. Never delete or merge; no other update.
      The repo holds keys only (`data/hubspot-writes.csv`); phones and emails live in HubSpot, never in git;
+   - create one Lead per released project (Ron's 5 Lead fields, `signal_id` unique), associated to its company and primary
+     contact; create only, never update, delete or merge a Lead (D-001, D-004; Ryan, 2026-12-11: "yes, allow Lead creation");
    - change an existing company's owner only with Ryan's yes, through his access (company owner field only);
    - write each rep's own Loop sequence (steps, messages, enrolling that rep's Loop builders, the Loop company fields:
      Loop arm, Loop start date, Filing to mention), once Ron approves the permissions.

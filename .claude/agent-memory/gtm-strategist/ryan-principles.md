@@ -2046,3 +2046,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "run a full audit of this issue and make sure it doesn't happen agin". Audit found two more: (a) ET labels used a fixed -5 h (wrong in daylight saving), (b) pull times read files' modified time, which a copy, checkout or fresh clone resets (a file restore showed "pulled 5:12 PM" with no query).
 - Done: data_health.ts → every time UTC; et() labels via America/New_York; the pull queue records each save in raw/<pull>/_pulled.json and pulls.keep_stamp reads that, never mtime; build check health_time (the age the app shows = the oldest pull listed) with a planted 5-hour error; one genuine full refresh. Panel now: "Data OK · HubSpot Fresh · 3 h ago". Reps v165, GTM v110.
 - 2026-12-11: Ryan on contact files in git: "the git is a personal git, i'm not worried about this" → the 4 input files (board data, board HubSpot pull, call history, Ron list) are committed again; the .gitignore for built pages and raw contact pulls stays (they are rebuilt each run). Merged the Lead thread's Pool fixes; Reps v166, GTM v111.
+
+## 2026-12-11 · Lead creation allowed (create only)
+- Said: "yes, allow Lead creation and start the Elementix check".
+- Became: .claude/guardrails.json conditional.HubSpot allows LEAD creates (with COMPANY, CONTACT); tool_guard self-test: Lead create passes, Lead update blocked (35/35); CLAUDE.md ground rule 2 lists Lead creates (create only). First use: LEMA Properties · Napoleon Gardens, after its "is it theirs" check.
+- The Elementix ownership lookup for LEMA (match_entity) was declined at the permission prompt; not retried.
