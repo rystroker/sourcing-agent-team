@@ -184,6 +184,32 @@ def my_projects(run, day):
             "deal_open": bool(open_), "deal_days": (day - ent).days if ent and open_ else None,   # days only for an open deal
             "deals_total": len(ds), "last_attempt": la, "snap": {"call": c.get("last_call") or "", "email": c.get("last_email") or ""},
             "last_connection": last_connection(h)})
+    # Ryan, 2026-12-11 ("Sangster and Level Up builders both disappeared from Bens Call Sheet"): a builder that left the
+    # rep's Rough for an engagement stays in My Engaged Builders even before HubSpot shows the rep as owner (Sangster had
+    # no owner) or Engaged. Inside 30 days of leaving; flagged so the owner gap goes on Ron's list.
+    try:
+        _rs = json.load(open(os.path.join(run, "rough-state.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        _rs = {}
+    for t in out:
+        have = {r["company_id"] for r in out[t]} | {F.bkey(r["builder"]) for r in out[t]}
+        for x in ((_rs.get("reps") or {}).get(t) or {}).get("exited", []):
+            lo = _d(x.get("left_on"))
+            if not lo or "engaged" not in (x.get("reason") or "") or (day - lo).days > 30:
+                continue
+            if str(x.get("company_id") or "") in have or F.bkey(x.get("builder", "")) in have:
+                continue
+            m = by_id.get(str(x.get("company_id") or "")) or by_name.get(F.bkey(x.get("builder", ""))) or {}
+            ed = _d(x.get("event_date"))
+            out[t].append({
+                "company_id": str(x.get("company_id") or ""), "builder": m.get("builder") or x["builder"], "hs_name": "",
+                "project": x.get("project") or m.get("lead_project", ""), "lots": m.get("lots", ""), "project_stage": m.get("status", ""),
+                "rank": int(m.get("master_rank") or 9999), "stage": "Engaged",
+                "engaged_date": ed.isoformat() if ed else "", "new_tag": f"Engaged {ed.strftime('%b')} {ed.day}" if ed and mon <= ed <= sun else "",
+                "deal": "", "deal_stage": "", "deal_open": False, "deal_days": None, "deals_total": 0,
+                "last_attempt": x.get("event_date") or "", "snap": {}, "last_connection": None,
+                "owner_gap": "HubSpot does not show this rep as owner at Engaged yet (from the Rough's engagement)"})
+            have |= {str(x.get("company_id") or ""), F.bkey(x["builder"])}
     for t in out:
         # engaged this week first, so they show in the first 6 (UX Lead, 2026-12-04); then oldest last attempt, then rank
         out[t].sort(key=lambda r: (0 if r["new_tag"] else 1, r["last_attempt"] or "0000", r["rank"]))

@@ -461,7 +461,7 @@ for rep, hand in HANDS.items():
     _byk = {WR.F.bkey(k): v for k, v in by.items()}
     _byg = lambda nm: by.get(nm) or _byk.get(WR.F.bkey(nm))
     _myk = {WR.F.bkey(k) for k in MYROW}
-    for pos, n, arm, slot_project in list(hand) + [(0, b_, "mine", MYROW[b_].get("project") or None) for b_ in MYROW if _byg(b_)]:
+    for pos, n, arm, slot_project in list(hand) + [(0, b_, "mine", MYROW[b_].get("project") or None) for b_ in MYROW if _byg(b_) or lead_card(b_, MYROW[b_].get("project") or None)]:   # a builder newer than the 30 Nov board keeps its lead card (Level Up, 2026-12-11)
         if arm == "lock" and WR.F.bkey(n) in _myk and _byg(n):
             continue   # shown once, in My Engaged Builders, with the check (Ryan, 2026-12-08)
         r = _byg(n) or lead_card(n, slot_project)   # a builder from Keenan's new leads tab has no board card yet
