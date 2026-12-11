@@ -1594,12 +1594,18 @@ def main():
     # personal-domain emails waits in "Priority NEEDS REVIEW" (Ryan picks to release it); every hold is logged for the
     # Dec 18 review. A builder with no lookup yet keeps its group and is queued (runs/<d>/web-lookup-queue.csv).
     _WL = _F.web_lookups()
+    _wp = os.path.join(ROOT, "data", "hubspot-writes.csv")
+    _OURS = {r["company_id"] for r in (_c2.DictReader(open(_wp, encoding="utf-8")) if os.path.exists(_wp) else [])
+             if r.get("company_id") and (r.get("op") in ("create_company", "") ) and r.get("status") in ("created", "verified")}
     BANDS[1.7] = _F.WEB.get("hold_label", "Needs review: web presence")
     _holds = []
     for c in board:
         _wb = c.get("sheet_builder") or c.get("builder") or ""
         # known to us (expert panel, Dec 11): a HubSpot relationship (an owner, a logged touch, a deal history) passes
-        c["known"] = bool(c.get("owner") or c.get("last_outreach") or c.get("hist") is True)
+        # An owner this team set on a company it created (data/hubspot-writes.csv) is not a relationship (Ryan, 2026-12-11,
+        # LEMA: "this example needs to be verified further and should not make it to the allocation pool").
+        _own = c.get("owner") and str(c.get("hubspot_company_id") or "") not in _OURS
+        c["known"] = bool(_own or c.get("last_outreach") or c.get("hist") is True)
         _em = _F.web_presence(_wb, str(c.get("hubspot_company_id") or "") or None, RUN)[0]
         _v, _src, _hold, _url = _F.web_status(_wb, str(c.get("hubspot_company_id") or "") or None, RUN, _WL, known=c["known"])
         c["web"], c["web_email"], c["web_src"], c["web_url"] = _v, _em, _src, _url

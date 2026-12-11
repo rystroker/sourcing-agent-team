@@ -2057,3 +2057,10 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Ryan: "align w the Lead Process + Hubspot Integration thread - I want to archive that but bring all to dos here". Handoff received; all its work is on main (f4ce8a7, 379cf07, 6b7d6b1, 47b36d8). Decisions recorded: D-026 (tab bar), D-027 (held names + Pool links).
 - Ryan (via that thread): "Ron is not creating 16 fields - he's has created a few others". Checked live 2026-12-11: the LEAD object has 5 custom fields (project_name, filing_date, filing_to_mention, loop_track, signal_id) and the company has the Loop fields; the 16-field plan is superseded.
 - Found: another session (branch claude/serene-faraday-06489v, commit bdc2976, not on main) also allowed Lead creates on Ryan's "B" and created a ZZZ-TEST company 62509832755, contact 269742126255 and Lead 614298776232 in HubSpot (ledger row on that branch).
+
+## 2026-12-11 · Web presence: an employer's email domain is not a website (LEMA)
+- Quote: "a - this example needs to be verfied further and should not make it to the allocation pool"
+- Became: a contact email domain counts as the builder's website only when it carries the builder's name
+  (rules intake.web_presence.email_domain_must_name_builder; facts.domain_names_builder). An owner this team set on a
+  company it created is not "known to us". LEMA Properties pulled from Ben's Rough (removed record, slot 14) into
+  Needs review: web presence; its HubSpot company, contact and Lead stay (create-only). Website yes 147 -> 139 leads.

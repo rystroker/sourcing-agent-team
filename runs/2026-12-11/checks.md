@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | pass | 0 |
+| HubSpot link: every Rough builder has its company | FAIL | 5 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -23,7 +23,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | pass | 0 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 13 |
+| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
@@ -43,21 +43,13 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Pool: every card in HubSpot shows its company link | pass | 0 |
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
 
-## Funnel log: the one record; the Rough view and Rough log match it
+## HubSpot link: every Rough builder has its company
 
-- Rough log: Four Corners of Charlotte (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: Tiara Homes (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: SHAIL CONSTRUCTION (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: Exeter Building Company (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: Cross Custom Homes (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: SKYLINE HOME BUILDERS (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: Scott Lee Homes (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: Speight Built (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: LEMA Properties (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: Family Building Company (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: Arthur Rutenberg Homes franchise (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: Evans Coghill Homes (ben, 2026-12-11, slot) is in the funnel log but not in rough-state.json
-- Rough log: CMC Enterprises (mike, 2026-12-11, slot) is in the funnel log but not in rough-state.json
+- ben: SKYLINE HOME BUILDERS has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Exeter Building Company has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: SHAIL CONSTRUCTION has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Speight Built has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Tiara Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
 
 ## Every Allocation builder has a HubSpot company
 

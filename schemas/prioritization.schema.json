@@ -2199,6 +2199,15 @@
       "name": {
        "type": "string",
        "minLength": 3
+      },
+      "email_domain_must_name_builder": {
+       "type": "boolean"
+      },
+      "name_generic_words": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
       }
      }
     },

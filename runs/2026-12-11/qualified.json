@@ -1317,11 +1317,6 @@
     },
     {
      "result": "unknown",
-     "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house",
-     "n": 1
-    },
-    {
-     "result": "unknown",
      "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC",
      "n": 1
     },
@@ -1332,17 +1327,22 @@
     },
     {
      "result": "unknown",
-     "why": "parcel owner MONTEREY BAY CONSTRUCTION RALEIGH LLC not tied to the bui",
-     "n": 1
-    },
-    {
-     "result": "unknown",
      "why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
      "n": 1
     },
     {
      "result": "unknown",
      "why": "parcel owner ML CONSULTING OF SANFORD LLC not tied to the builder",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "parcel owner MONTEREY BAY CONSTRUCTION RALEIGH LLC not tied to the bui",
      "n": 1
     },
     {
@@ -1406,45 +1406,6 @@
    }
   },
   {
-   "id": "pi:1676325",
-   "builder": "Evans Coghill Homes",
-   "builder_id": "B547425d0",
-   "project": "The Childers Subdivision",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 13,
-   "source": "lead tab",
-   "stop": null,
-   "stop_result": "pass",
-   "stop_why": "qualified",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 38 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "13 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "pass",
-     "why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi:10025501",
    "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
    "builder_id": "B35f26ccf",
@@ -1476,45 +1437,6 @@
     "theirs": {
      "result": "pass",
      "why": "parcel owner MX4 REAL ESTATE & INVESTMENTS GROUP LLC is the builder (registry)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "pi:10025658",
-   "builder": "SKYLINE HOME BUILDERS LLC",
-   "builder_id": "B55ca2772",
-   "project": "Cullen Living",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": 10,
-   "source": "lead tab",
-   "stop": null,
-   "stop_result": "pass",
-   "stop_why": "qualified",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "7 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "10 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "pass",
-     "why": "parcel owner SKYLINE HOME BUILDERS LLC is the builder (registry)"
     },
     "reachable": {
      "result": "pass",
@@ -1593,6 +1515,84 @@
     "theirs": {
      "result": "pass",
      "why": "parcel owner AISLA LLC is the builder (registry)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:1676325",
+   "builder": "Evans Coghill Homes",
+   "builder_id": "B547425d0",
+   "project": "The Childers Subdivision",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 13,
+   "source": "lead tab (worked)",
+   "stop": null,
+   "stop_result": "pass",
+   "stop_why": "qualified",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 38 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "13 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "pass",
+     "why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:10025658",
+   "builder": "SKYLINE HOME BUILDERS LLC",
+   "builder_id": "B55ca2772",
+   "project": "Cullen Living",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": 10,
+   "source": "lead tab (worked)",
+   "stop": null,
+   "stop_result": "pass",
+   "stop_why": "qualified",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "7 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "10 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "pass",
+     "why": "parcel owner SKYLINE HOME BUILDERS LLC is the builder (registry)"
     },
     "reachable": {
      "result": "pass",
@@ -1767,45 +1767,6 @@
    }
   },
   {
-   "id": "pi:1676325",
-   "builder": "Evans Coghill Homes",
-   "builder_id": "B547425d0",
-   "project": "The Childers Subdivision",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 13,
-   "source": "lead tab",
-   "stop": null,
-   "stop_result": "pass",
-   "stop_why": "qualified",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 38 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "13 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "pass",
-     "why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi_raleigh:987975",
    "builder": "Mangum Design-Build",
    "builder_id": "B94693bc7",
@@ -1880,45 +1841,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi_raleigh:10699066",
-   "builder": "Tiara Homes",
-   "builder_id": "B0639ae20",
-   "project": "Hickory Mountain Reserve First Plat 7-27-2026",
-   "county": "Chatham",
-   "metro": "Raleigh",
-   "lots": 48,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-07-27 (137 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "48 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -2036,45 +1958,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:10018407",
-   "builder": "CMC Enterprises Inc (Sandy Leonard)",
-   "builder_id": "B6ee7a137",
-   "project": "Highland Crossing replat no 1",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": 18,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner not on record not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 91 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "18 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner not on record not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -3054,45 +2937,6 @@
    }
   },
   {
-   "id": "pi:10025658",
-   "builder": "SKYLINE HOME BUILDERS LLC",
-   "builder_id": "B55ca2772",
-   "project": "Cullen Living",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": 10,
-   "source": "lead tab",
-   "stop": null,
-   "stop_result": "pass",
-   "stop_why": "qualified",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "7 days past typical first permit, no permit on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "10 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "pass",
-     "why": "parcel owner SKYLINE HOME BUILDERS LLC is the builder (registry)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi:10025647",
    "builder": "AZ Homes LLC (Mohammad Albitar)",
    "builder_id": "B66ba7f5a",
@@ -3557,45 +3401,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi_raleigh:508137",
-   "builder": "Exeter Building Company",
-   "builder_id": "B0ecd7459",
-   "project": "ROSEWOOD ESTATES",
-   "county": "Wake",
-   "metro": "Raleigh",
-   "lots": 9,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner not on record not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-09-04 (review date equals the filing date: confirm with Keenan), recording est. 2026-09-28: in the window, 46 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "9 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner not on record not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -4263,45 +4068,6 @@
    }
   },
   {
-   "id": "pi:11500627",
-   "builder": "Cross Custom Homes",
-   "builder_id": "B8eea6d28",
-   "project": "LONGMIRE CREEK ESTATES",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-10-16 (56 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi_raleigh:477419",
    "builder": "CR 1306 & 0 LLC (project LLC)",
    "builder_id": "Be6adfb5b",
@@ -4571,45 +4337,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi_raleigh:1408175",
-   "builder": "Speight Built, Llc",
-   "builder_id": "B9204694a",
-   "project": "6812 BRIXLEY CIR RALEIGH 27614",
-   "county": "Wake",
-   "metro": "Raleigh",
-   "lots": 21,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner MONTEREY BAY CONSTRUCTION RALEIGH LLC not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-09-21 (81 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "21 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner MONTEREY BAY CONSTRUCTION RALEIGH LLC not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -5472,84 +5199,6 @@
    }
   },
   {
-   "id": "pi:6724566",
-   "builder": "Cross Custom Homes",
-   "builder_id": "B8eea6d28",
-   "project": "FULSHEAR ROSE ESTATES",
-   "county": "Fort Bend",
-   "metro": "Houston",
-   "lots": 41,
-   "source": "lead tab",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check entity match",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-06-23 (171 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "41 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check entity match"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner ELIZABETH GLOWACZ not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
-   "id": "pi_raleigh:2502283",
-   "builder": "Scott Lee Homes",
-   "builder_id": "B8cba763b",
-   "project": "Big Pine 2",
-   "county": "Johnston",
-   "metro": "Raleigh",
-   "lots": 24,
-   "source": "lead tab",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check unclear",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-06-23 (171 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "24 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check unclear"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: no street address on record; site at 35.59596, -78.48801"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi:11528834",
    "builder": "Risewell Homes",
    "builder_id": "Bd87d8f9f",
@@ -5624,45 +5273,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1650362",
-   "builder": "Four Corners of Charlotte",
-   "builder_id": "B9064c11c",
-   "project": "Hirva Rose",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 28,
-   "source": "lead tab",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check no address",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-06-16 (178 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "28 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: no address on record (see source link)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -5780,45 +5390,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1676257",
-   "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
-   "builder_id": "B0ffc1111",
-   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 12,
-   "source": "lead tab",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check loan intel",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-06-08 (186 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "12 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check loan intel"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -8046,84 +7617,6 @@
    }
   },
   {
-   "id": "pi_raleigh:484236",
-   "builder": "SHAIL CONSTRUCTION LLC",
-   "builder_id": "Ba81e7077",
-   "project": "DSLC - Carolina Pines Multi-Family",
-   "county": "Wake",
-   "metro": "Raleigh",
-   "lots": 5,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner not on record not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "still in review, 6 days past typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "5 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner not on record not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "pi:4934347",
-   "builder": "Four Corners of Charlotte",
-   "builder_id": "B9064c11c",
-   "project": "2100000038 Four Corners - Traylor Road",
-   "county": "York",
-   "metro": "Charlotte",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "still in review, 7 days past typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi:2709675",
    "builder": "Mission Properties (Jason McArthur)",
    "builder_id": "B56421425",
@@ -8315,45 +7808,6 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "pi_raleigh:19399255",
-   "builder": "Family Building Company",
-   "builder_id": "B3275de00",
-   "project": "Subdivision - Regulated SUB26-0062",
-   "county": "Orange",
-   "metro": "Raleigh",
-   "lots": 10,
-   "source": "lead tab",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check entity match",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "still in review, 21 days past typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "10 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check entity match"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: no address on record (see source link)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -10425,45 +9879,6 @@
    }
   },
   {
-   "id": "pi:1674917",
-   "builder": "Exeter Building Company",
-   "builder_id": "B0ecd7459",
-   "project": "Davidson Farms (Sub-Infra/BMP)",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 15,
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "no facts yet"
-    },
-    "project": {
-     "result": "pass",
-     "why": "15 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
-    }
-   }
-  },
-  {
    "id": "pi:1651124",
    "builder": "",
    "builder_id": "",
@@ -12141,45 +11556,6 @@
    }
   },
   {
-   "id": "pi:1650056",
-   "builder": "Four Corners of Charlotte",
-   "builder_id": "B9064c11c",
-   "project": "Sunlit Farms - RTAP",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 50,
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "50 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi:1449242",
    "builder": "FrontDoor Communities",
    "builder_id": "Be07ce9ef",
@@ -12843,45 +12219,6 @@
    }
   },
   {
-   "id": "pi_raleigh:6699335",
-   "builder": "SHAIL CONSTRUCTION LLC",
-   "builder_id": "Ba81e7077",
-   "project": "Cottages at Wellington",
-   "county": "Wake",
-   "metro": "Raleigh",
-   "lots": 13,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "fail",
-   "stop_why": "parcel owner MANGRUM BUILDING LLC is another builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 30 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "13 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "fail",
-     "why": "parcel owner MANGRUM BUILDING LLC is another builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi:1650709",
    "builder": "",
    "builder_id": "",
@@ -13155,45 +12492,6 @@
    }
   },
   {
-   "id": "pi:1650531",
-   "builder": "Four Corners of Charlotte",
-   "builder_id": "B9064c11c",
-   "project": "8408 McClure Cir - RTAP #2",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 25,
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "pass",
-     "why": "25 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check unclear"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi:1453889",
    "builder": "David Patterson Homes; Rivermont Homes",
    "builder_id": "B97b2ce05",
@@ -13307,45 +12605,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1650092",
-   "builder": "Four Corners of Charlotte",
-   "builder_id": "B9064c11c",
-   "project": "Valleyview Townhomes - RTAP #3",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 31,
-   "source": "lead tab",
-   "stop": "Timely",
-   "stop_result": "fail",
-   "stop_why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)",
-   "gates": {
-    "timely": {
-     "result": "fail",
-     "why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "product or stage to confirm"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -15027,6 +14286,45 @@
    }
   },
   {
+   "id": "pi:4934347",
+   "builder": "Four Corners of Charlotte",
+   "builder_id": "B9064c11c",
+   "project": "2100000038 Four Corners - Traylor Road",
+   "county": "York",
+   "metro": "Charlotte",
+   "lots": "",
+   "source": "lead tab (worked)",
+   "stop": "Real project",
+   "stop_result": "unknown",
+   "stop_why": "lot count not on record",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "still in review, 7 days past typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "unknown",
+     "why": "lot count not on record"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "pi_raleigh:24137020",
    "builder": "DURHAM BUILDING CO LLC",
    "builder_id": "B280102f5",
@@ -15140,6 +14438,45 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:11500627",
+   "builder": "Cross Custom Homes",
+   "builder_id": "B8eea6d28",
+   "project": "LONGMIRE CREEK ESTATES",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "",
+   "source": "lead tab (worked)",
+   "stop": "Real project",
+   "stop_result": "unknown",
+   "stop_why": "lot count not on record",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-10-16 (56 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "unknown",
+     "why": "lot count not on record"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -15335,6 +14672,45 @@
     "reachable": {
      "result": "pass",
      "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi_raleigh:10699066",
+   "builder": "Tiara Homes",
+   "builder_id": "B0639ae20",
+   "project": "Hickory Mountain Reserve First Plat 7-27-2026",
+   "county": "Chatham",
+   "metro": "Raleigh",
+   "lots": 48,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-07-27 (137 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "48 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -15573,6 +14949,45 @@
    }
   },
   {
+   "id": "pi:6724566",
+   "builder": "Cross Custom Homes",
+   "builder_id": "B8eea6d28",
+   "project": "FULSHEAR ROSE ESTATES",
+   "county": "Fort Bend",
+   "metro": "Houston",
+   "lots": 41,
+   "source": "lead tab (worked)",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check entity match",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-06-23 (171 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "41 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check entity match"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner ELIZABETH GLOWACZ not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "pi:1675738",
    "builder": "Kinger Homes",
    "builder_id": "B4d40a271",
@@ -15729,6 +15144,84 @@
    }
   },
   {
+   "id": "pi:1650362",
+   "builder": "Four Corners of Charlotte",
+   "builder_id": "B9064c11c",
+   "project": "Hirva Rose",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 28,
+   "source": "lead tab (worked)",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check no address",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-06-16 (178 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "28 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: no address on record (see source link)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi_raleigh:2502283",
+   "builder": "Scott Lee Homes",
+   "builder_id": "B8cba763b",
+   "project": "Big Pine 2",
+   "county": "Johnston",
+   "metro": "Raleigh",
+   "lots": 24,
+   "source": "lead tab (worked)",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check unclear",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-06-23 (171 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "24 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check unclear"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: no street address on record; site at 35.59596, -78.48801"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "xedce94c035",
    "builder": "Sangster Investments",
    "builder_id": "B0b3c97e4",
@@ -15803,6 +15296,84 @@
     "reachable": {
      "result": "pass",
      "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi_raleigh:1408175",
+   "builder": "Speight Built, Llc",
+   "builder_id": "B9204694a",
+   "project": "6812 BRIXLEY CIR RALEIGH 27614",
+   "county": "Wake",
+   "metro": "Raleigh",
+   "lots": 21,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner MONTEREY BAY CONSTRUCTION RALEIGH LLC not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-09-21 (81 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "21 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner MONTEREY BAY CONSTRUCTION RALEIGH LLC not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:10018407",
+   "builder": "CMC Enterprises Inc (Sandy Leonard)",
+   "builder_id": "B6ee7a137",
+   "project": "Highland Crossing replat no 1",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": 18,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner not on record not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 91 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "18 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner not on record not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -16041,6 +15612,45 @@
    }
   },
   {
+   "id": "pi_raleigh:6699335",
+   "builder": "SHAIL CONSTRUCTION LLC",
+   "builder_id": "Ba81e7077",
+   "project": "Cottages at Wellington",
+   "county": "Wake",
+   "metro": "Raleigh",
+   "lots": 13,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "fail",
+   "stop_why": "parcel owner MANGRUM BUILDING LLC is another builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 30 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "13 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "fail",
+     "why": "parcel owner MANGRUM BUILDING LLC is another builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
    "id": "x9340e7dbca",
    "builder": "Level Up Contracting",
    "builder_id": "B56e86f91",
@@ -16072,6 +15682,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:1676325",
+   "builder": "Evans Coghill Homes",
+   "builder_id": "B547425d0",
+   "project": "The Childers Subdivision",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 13,
+   "source": "lead tab (worked)",
+   "stop": null,
+   "stop_result": "pass",
+   "stop_why": "qualified",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-06-12 (review date equals the filing date: confirm with Keenan), recording est. 2026-07-06: 38 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "13 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "pass",
+     "why": "parcel owner KEY COG HOLDINGS NC II LLC shares a principal with the builder (Alan Banks)"
     },
     "reachable": {
      "result": "pass",
@@ -16115,6 +15764,45 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:1676257",
+   "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
+   "builder_id": "B0ffc1111",
+   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 12,
+   "source": "lead tab (worked)",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check loan intel",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-06-08 (186 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "12 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check loan intel"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: near 9600 HAMBRIGHT RD HUNTERSVILLE, NC"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -16193,6 +15881,123 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "pi_raleigh:19399255",
+   "builder": "Family Building Company",
+   "builder_id": "B3275de00",
+   "project": "Subdivision - Regulated SUB26-0062",
+   "county": "Orange",
+   "metro": "Raleigh",
+   "lots": 10,
+   "source": "lead tab (worked)",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check entity match",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "still in review, 21 days past typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "10 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check entity match"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: no address on record (see source link)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:10025658",
+   "builder": "SKYLINE HOME BUILDERS LLC",
+   "builder_id": "B55ca2772",
+   "project": "Cullen Living",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": 10,
+   "source": "lead tab (worked)",
+   "stop": null,
+   "stop_result": "pass",
+   "stop_why": "qualified",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "7 days past typical first permit, no permit on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "10 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "pass",
+     "why": "parcel owner SKYLINE HOME BUILDERS LLC is the builder (registry)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi_raleigh:508137",
+   "builder": "Exeter Building Company",
+   "builder_id": "B0ecd7459",
+   "project": "ROSEWOOD ESTATES",
+   "county": "Wake",
+   "metro": "Raleigh",
+   "lots": 9,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner not on record not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-09-04 (review date equals the filing date: confirm with Keenan), recording est. 2026-09-28: in the window, 46 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "9 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner not on record not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -16306,6 +16111,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi_raleigh:484236",
+   "builder": "SHAIL CONSTRUCTION LLC",
+   "builder_id": "Ba81e7077",
+   "project": "DSLC - Carolina Pines Multi-Family",
+   "county": "Wake",
+   "metro": "Raleigh",
+   "lots": 5,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner not on record not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "still in review, 6 days past typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "5 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner not on record not tied to the builder"
     },
     "reachable": {
      "result": "pass",
@@ -16782,6 +16626,45 @@
    }
   },
   {
+   "id": "pi:1650056",
+   "builder": "Four Corners of Charlotte",
+   "builder_id": "B9064c11c",
+   "project": "Sunlit Farms - RTAP",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 50,
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "50 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "pi:1650029",
    "builder": "Kinger Homes",
    "builder_id": "B4d40a271",
@@ -16973,6 +16856,84 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "pi:1650531",
+   "builder": "Four Corners of Charlotte",
+   "builder_id": "B9064c11c",
+   "project": "8408 McClure Cir - RTAP #2",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 25,
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "pass",
+     "why": "25 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check unclear"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:1650092",
+   "builder": "Four Corners of Charlotte",
+   "builder_id": "B9064c11c",
+   "project": "Valleyview Townhomes - RTAP #3",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 31,
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "already building: 9 of 9 lots permitted or sold (Keenan's tab)"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "unknown",
+     "why": "product or stage to confirm"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -17519,6 +17480,45 @@
     "reachable": {
      "result": "pass",
      "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:1674917",
+   "builder": "Exeter Building Company",
+   "builder_id": "B0ecd7459",
+   "project": "Davidson Farms (Sub-Infra/BMP)",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 15,
+   "source": "lead tab (worked)",
+   "stop": "Timely",
+   "stop_result": "fail",
+   "stop_why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
+   "gates": {
+    "timely": {
+     "result": "fail",
+     "why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "no facts yet"
+    },
+    "project": {
+     "result": "pass",
+     "why": "15 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },

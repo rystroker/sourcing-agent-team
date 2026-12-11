@@ -237,11 +237,12 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "LEMA Properties",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "loaded_at": "2026-12-11T18:30:00Z",
-   "pick": "Ben",
+   "loaded_at": "removed 2026-12-11",
+   "pick": "",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "LEMA_Properties"
+   "id": "LEMA_Properties",
+   "skip_reason": "Needs review: web presence (Ryan, 2026-12-11)"
   },
   {
    "at": "2026-12-11T13:37:11.064Z",

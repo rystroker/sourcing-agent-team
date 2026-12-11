@@ -638,15 +638,37 @@ def _web_sources(date):
     return co, em
 
 
-def web_verdict(company_domains, email_domains, freemail=None):
-    """-> (yes / no / unknown, source kind). yes: a non-freemail domain on the company or on a contact email. no: only
-    freemail addresses and no company domain. unknown: no data. The pure rule; web_presence() feeds it."""
+def _name_tokens(builder):
+    """The distinctive words of a builder's name (rules intake.web_presence.name_generic_words dropped), 3+ letters."""
+    gen = set(WEB.get("name_generic_words", []))
+    return {w for w in re.findall(r"[a-z0-9]+", re.sub(r"\(.*?\)", " ", builder or "").lower()) if len(w) >= 3 and w not in gen}
+
+
+def domain_names_builder(domain, builder):
+    """True when an email domain carries the builder's name: 'lemaproperties.com' or 'lema-homes.com' for LEMA Properties;
+    'urologix.com' is not (Ryan, 2026-12-11, "a": an employer's domain is not the builder's website)."""
+    label = re.sub(r"[^a-z0-9]", "", (domain or "").lower().split(".")[0])
+    toks = _name_tokens(builder)
+    if not label or not toks:
+        return False
+    return any(t in label for t in toks) or "".join(sorted(toks, key=(builder or "").lower().find)) in label
+
+
+def web_verdict(company_domains, email_domains, freemail=None, builder=None):
+    """-> (yes / no / unknown, source kind). yes: a non-freemail domain on the company, or a contact email domain that
+    names the builder (rules intake.web_presence.email_domain_must_name_builder; Ryan, 2026-12-11, "a"). no: only
+    freemail addresses and no company domain. unknown: no data, or only email domains that do not name the builder
+    (an employer's): the builder is queued for a web lookup. The pure rule; web_presence() feeds it."""
     free = set(freemail if freemail is not None else WEB["freemail"] + WEB.get("isp_domains", []))
     cd, ed = [d for d in company_domains if d], [d for d in email_domains if d]
     if any(d not in free for d in cd):
         return "yes", "hubspot domain"
-    if any(d not in free for d in ed):
+    biz = [d for d in ed if d not in free]
+    must = WEB.get("email_domain_must_name_builder") and builder is not None
+    if any((not must) or domain_names_builder(d, builder) for d in biz):
         return "yes", "contact email"
+    if biz:
+        return "unknown", "contact email: domain not the builder's"
     if ed or cd:
         return "no", "contact email" if ed else "hubspot domain"
     return "unknown", "no data"
@@ -663,7 +685,7 @@ def web_presence(builder, hubspot_id=None, date=None):
     if hubspot_id:
         ids.add(str(hubspot_id))
     keys = {bkey(builder or "", hubspot_id), bkey(builder or "")}
-    return web_verdict([co.get(i, "") for i in ids], [d for k in keys for d in em.get(k, [])])
+    return web_verdict([co.get(i, "") for i in ids], [d for k in keys for d in em.get(k, [])], builder=builder or "")
 
 
 WEB_LOOKUPS = os.path.join(ROOT, "data", "registry", "web-lookups.csv")
@@ -790,6 +812,10 @@ def self_test():
     fm = ["gmail.com", "yahoo.com"]
     eq(web_verdict(["acme.com"], ["gmail.com"], fm), ("yes", "hubspot domain"), "web: a company domain is a website")
     eq(web_verdict([""], ["gmail.com", "acmehomes.com"], fm), ("yes", "contact email"), "web: one business email is a website")
+    eq(web_verdict([""], ["gmail.com", "urologix.com", "laborie.com"], fm, builder="LEMA Properties LP"),
+       ("unknown", "contact email: domain not the builder's"), "web: an employer's domain is not the builder's site (LEMA)")
+    eq(web_verdict([""], ["lemaproperties.com"], fm, builder="LEMA Properties LP"), ("yes", "contact email"), "web: a domain naming the builder")
+    eq(web_verdict([""], ["acmehomes.com"], fm, builder="Acme Homes"), ("yes", "contact email"), "web: acmehomes.com names Acme Homes")
     eq(web_verdict([], ["gmail.com", "yahoo.com"], fm), ("no", "contact email"), "web: only freemail, no company domain")
     eq(web_verdict(["gmail.com"], [], fm), ("no", "hubspot domain"), "web: a freemail company domain")
     eq(web_verdict([""], [], fm), ("unknown", "no data"), "web: no data")
