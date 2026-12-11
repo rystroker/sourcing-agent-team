@@ -1,4 +1,4 @@
-# query: D8 [pulled 2026-12-11; result identical to 2026-12-10, re-read]
+# query: D8 [pulled 2026-12-11 refresh; result identical to earlier 2026-12-11 pull, re-read]
 # footer: Showing 11 of 11 total results.
 Deal Name [dealname]	Deal Stage [dealstage]	Company name [name]	Deal [hs_object_id]	Deal owner [hubspot_owner_id]	Date entered "LOI Issued (Builder Deal Pipeline)" [hs_v2_date_entered_1158225589]
 Edgehill_LeoTerra_Brigham_GSO	Lost/Dead (1158225664)	Anchor Loans	65162429248	Michael Lipman (81820750)	2026-11-04

@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum]
-# footer: Showing 1 of 1 total results. [2026-12-11 tail from 2026-12-08 appended; total not re-read via LIMIT 1]
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]
+# footer: Showing 4 of 4 total results. [2026-12-11 refresh: total re-read via LIMIT 1]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 baker residential of the carolinas	2026-12-01T21:29:53.034Z	60502219407
 kinger development & investments llc	2026-12-09T17:33:12.411Z	20360324871

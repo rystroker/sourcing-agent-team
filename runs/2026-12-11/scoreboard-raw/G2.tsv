@@ -1,4 +1,4 @@
-# query: G2 WSTART=2026-10-12 [pulled 2026-12-11]
+# query: G2 WSTART=2026-10-12 [pulled 2026-12-11 refresh]
 # footer: none
 week	owner	count
 2026-10-12	Michael Lipman (81820750)	0

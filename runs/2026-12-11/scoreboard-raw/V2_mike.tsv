@@ -1,4 +1,4 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864') GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: none (2026-12-09: 2 candidate ids, returned empty; positive control 27098610571 returned 63 emails)
+# footer: none (2026-12-11 refresh: 2 candidate ids, returned empty)
 Company [hs_object_id]	Company name [name]	Count
 # empty

@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2025-09-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
-# footer: Showing 446 of 446 total results.
+# footer: Showing 446 of 446 total results. [2026-12-11 refresh: beauxwright id corrected 21136363804 -> 61846631462, verified by direct query]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 Unassigned	2025-09-02T16:16:34.127Z	Unassigned
 svn® international corp	2026-04-29T21:20:58.858Z	9127636591
@@ -68,7 +68,7 @@ caruso homes	2025-09-17T13:15:52.011Z	21136298077
 blandford homes	2025-09-02T12:42:06.972Z	21136307526
 corner lot development group	2026-04-21T21:37:15.460Z	21136339248
 newstar asset management	2026-05-08T14:25:07.248Z	21136354897
-beauxwright	2026-03-27T17:53:37.485Z	21136363804
+beauxwright	2026-03-27T17:53:37.485Z	61846631462
 shelton mcnally real estate partners	2025-09-02T17:39:04.969Z	21136397202
 watermark	2025-09-02T20:04:41.104Z	21136410667
 eaglewood homes	2025-10-21T13:44:19.765Z	21136486262

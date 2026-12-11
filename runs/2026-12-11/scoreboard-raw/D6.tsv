@@ -1,4 +1,4 @@
-# query: D6 WSTART=2026-10-12 [pulled 2026-12-11; result identical to 2026-12-10, re-read]
+# query: D6 WSTART=2026-10-12 [pulled 2026-12-11 refresh]
 # footer: none
 week	owner	count
 2026-10-12	Michael Lipman (81820750)	1

@@ -1,6 +1,6 @@
-# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-10]
-# footer: Showing 3 of 40 total results.
+# query: SELECT hs_timestamp, hs_call_direction, hs_call_disposition, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' ORDER BY hs_timestamp DESC LIMIT 3 [pulled 2026-12-11 refresh]
+# footer: Showing 3 of 41 total results.
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
-Ascot Homes	123064911967	2026-12-09	Unassigned	a4c4c377-d246-4b32-a13b-75a56a4cd0ff
-Weaver Homes	123064990004	2026-12-09	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+Durham Building Co LLC	123132186717	2026-12-10	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 KINGER DEVELOPMENT & INVESTMENTS LLC	123071721341	2026-12-09	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+Ascot Homes	123064911967	2026-12-09	Unassigned	a4c4c377-d246-4b32-a13b-75a56a4cd0ff

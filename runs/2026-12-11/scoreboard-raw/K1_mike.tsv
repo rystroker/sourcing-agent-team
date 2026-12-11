@@ -1,5 +1,5 @@
-# query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11]
-# footer: tail since 2026-12-08 re-pulled 2026-12-11 (34 rows); earlier rows carried from 2026-12-10 file
+# query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled]
+# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (34 rows); earlier rows carried
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121993711109	2026-11-24	Unassigned
 Unassigned	122002812544	2026-11-24	Unassigned

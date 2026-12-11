@@ -1,5 +1,5 @@
-# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum]
-# footer: Showing 9 of 9 total results. [window set: 2026-12-07 file plus tail pulled 2026-12-09 from 2026-12-04; total not re-read via LIMIT 1] [2026-12-11 tail from 2026-12-08 appended; total not re-read via LIMIT 1]
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]
+# footer: Showing 14 of 14 total results. [2026-12-11 refresh: full set re-read; added new home inc llc (missing)]
 Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
 kdm development	2026-10-14T16:58:06.911Z	50795994908
 lnd homes	2026-10-14T17:07:46.793Z	54150679342
@@ -14,3 +14,4 @@ partners in building	2026-12-10T17:04:59.521Z	35134229784
 concept eight	2026-12-10T15:30:46.636Z	39089794103
 sangster investments, llc	2026-12-10T19:21:48.215Z	39089855536
 level up contracting	2026-12-10T17:32:47.835Z	62247088476
+new home inc llc	2026-12-02T14:36:05.601Z	19238114686

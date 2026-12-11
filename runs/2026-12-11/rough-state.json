@@ -30,7 +30,7 @@
   "ben: callbacks not on record (CB1 pull missing or capped)",
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",
   "ben: JR Homes slot locked since 2026-12-09 with no saved Quick check (engage_checks has none): ask ben whether it was answered; if yes, the save failed",
-  "refill suggests, the Pool decides: mike 6; ben 9 suggested on the Allocation Pool, waiting for Ryan's release"
+  "refill suggests, the Pool decides: mike 5; ben 9 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-11)",
  "reps": {
@@ -2599,24 +2599,14 @@
      "why": "plat recorded 2026-10-01 (71 days ago), 39 lots, no construction loan on record"
     },
     {
-     "builder": "Cotton Oaks Estates LLC",
+     "builder": "Onyx Land Partners / BB Residential Group",
      "company_id": "",
-     "key": "NL-15B7BE81|Cotton Oaks Estates LLC",
-     "lots": "27",
+     "key": "NL-25781727|Onyx Land Partners / BB Residential Group",
+     "lots": "51",
      "pick": "Ben",
-     "project": "Cotton Oaks Reserve",
+     "project": "Fellows Village",
      "rank": 5,
-     "why": "plan filed 2026-08-06 (127 days ago), 27 lots, no construction loan on record"
-    },
-    {
-     "builder": "Evans Coghill Homes",
-     "company_id": "",
-     "key": "NL-29529308|Evans Coghill Homes",
-     "lots": "13",
-     "pick": "Ben",
-     "project": "The Childers Subdivision",
-     "rank": 6,
-     "why": "plan filed 2026-06-12 (182 days ago), 13 lots, no construction loan on record"
+     "why": "plat recorded 2026-09-17 (85 days ago), 51 lots"
     },
     {
      "builder": "Family Building Company",
@@ -2625,7 +2615,7 @@
      "lots": "10",
      "pick": "Ben",
      "project": "Subdivision - Regulated SUB26-0062",
-     "rank": 7,
+     "rank": 6,
      "why": "plan filed 2026-06-30 (164 days ago), 10 lots"
     },
     {
@@ -2635,8 +2625,18 @@
      "lots": "28",
      "pick": "Ben",
      "project": "Hirva Rose",
-     "rank": 8,
+     "rank": 7,
      "why": "plan filed 2026-06-16 (178 days ago), 28 lots, no construction loan on record"
+    },
+    {
+     "builder": "Scott Lee Homes",
+     "company_id": "56015122979",
+     "key": "NL-755C6957|Scott Lee Homes",
+     "lots": "24",
+     "pick": "Ben",
+     "project": "Big Pine 2",
+     "rank": 8,
+     "why": "plan filed 2026-06-23 (171 days ago), 24 lots"
     },
     {
      "builder": "Cross Custom Homes",
@@ -5302,14 +5302,14 @@
      "why": "plat recorded 2026-08-06 (127 days ago), 7 lots, no construction loan on record"
     },
     {
-     "builder": "Onyx Land Partners / BB Residential Group",
+     "builder": "Evans Coghill Homes",
      "company_id": "",
-     "key": "NL-25781727|Onyx Land Partners / BB Residential Group",
-     "lots": "51",
+     "key": "NL-29529308|Evans Coghill Homes",
+     "lots": "13",
      "pick": "Mike",
-     "project": "Fellows Village",
+     "project": "The Childers Subdivision",
      "rank": 2,
-     "why": "plat recorded 2026-09-17 (85 days ago), 51 lots"
+     "why": "plan filed 2026-06-12 (182 days ago), 13 lots, no construction loan on record"
     },
     {
      "builder": "Tiara Homes",
@@ -5332,23 +5332,13 @@
      "why": "plan filed 2026-07-15 (149 days ago), 56 lots, no construction loan on record"
     },
     {
-     "builder": "Scott Lee Homes",
-     "company_id": "56015122979",
-     "key": "NL-755C6957|Scott Lee Homes",
-     "lots": "24",
-     "pick": "Mike",
-     "project": "Big Pine 2",
-     "rank": 5,
-     "why": "plan filed 2026-06-23 (171 days ago), 24 lots"
-    },
-    {
      "builder": "Arthur Rutenberg Homes franchise",
      "company_id": "56005535671",
      "key": "NL-BAAB8970|Arthur Rutenberg Homes franchise",
      "lots": "12",
      "pick": "Mike",
      "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-     "rank": 6,
+     "rank": 5,
      "why": "plan filed 2026-06-08 (186 days ago), 12 lots"
     }
    ]

@@ -1,3 +1,3 @@
-# query: SELECT hs_object_id, name, hubspot_owner_id, callback_date, call_outcome FROM COMPANY WHERE hubspot_owner_id = '81820750' AND callback_date >= '2026-11-16' AND callback_date <= '2026-12-06' [pulled 2026-12-09 (query window widened to 2026-12-13); property still absent]
+# query: SELECT hs_object_id, name, hubspot_owner_id, callback_date, call_outcome FROM COMPANY WHERE hubspot_owner_id = '81820750' AND callback_date >= '2026-11-16' AND callback_date <= '2026-12-06' [pulled 2026-12-11 refresh]
 # footer: property callback_date / call_outcome not in COMPANY (search_properties 2026-11-30: only latest_call_outcome, hs_last_logged_call_date exist)
 # error: property callback_date does not exist on COMPANY

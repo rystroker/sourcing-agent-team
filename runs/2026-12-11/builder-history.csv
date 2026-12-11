@@ -1,4 +1,6 @@
 builder,company_id,date,kind,direction,who,what,outcome,id
+WEAVER HOMES,61859839855,2026-12-09,email,out,Michael Lipman,Reconnecting / Carolinas Construction,,123062369974
+WEAVER HOMES,61859839855,2026-12-09,call,out,Michael Lipman,Call with Frank Weaver,Left voicemail,123064990004
 TruForge Homes,62139887013,2026-12-07,email,out,Ben Conte,"141 Wilkinson Ct SE Concord, NC 28025",,122981923473
 TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122980021870
 TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122979857475
@@ -320,10 +322,10 @@ PresPro Homes & Neighborhoods,21134433689,2024-12-05,email,out,,Catching Up &amp
 PresPro Homes & Neighborhoods,21134433689,2024-12-03,email,out,,Catching Up &amp; Exploring Opportunities,,65826387555
 PresPro Homes & Neighborhoods,21134433689,2024-06-11,call,in,Umang Shah,Call with John Lambert,Connected,54255517733
 PresPro Homes & Neighborhoods,21134433689,2024-05-30,call,out,Tyler VanWagoner,Call with John Lambert,Connected,53596148595
-Partners in Building,35134229784,2026-12-10,email,out,Ben Conte,New Homebuilder Finance Program ,,123140865702
 Partners in Building,35134229784,2026-12-10,email,out,Ben Conte,Financing for 41 Lots at Deer Run Estates,,123140804631
-Partners in Building,35134229784,2026-12-10,call,out,Ben Conte,Call with Christopher A. Lemming,Left voicemail,123132210087
+Partners in Building,35134229784,2026-12-10,email,out,Ben Conte,New Homebuilder Finance Program ,,123140865702
 Partners in Building,35134229784,2026-12-10,call,out,Ben Conte,Call with Michael Nijoka,Left voicemail,123132399261
+Partners in Building,35134229784,2026-12-10,call,out,Ben Conte,Call with Christopher A. Lemming,Left voicemail,123132210087
 Partners in Building,35134229784,2025-09-17,email,out,Michael Lipman,Texas & Nashville New Construction Opportunities,,88777234592
 Partners in Building,35134229784,2025-08-20,email,out,Michael Lipman,Build for Rent / New Construction Opportunities,,86793284177
 Partners in Building,35134229784,2025-08-20,email,in,Michael Lipman,Automatic reply: Build for Rent / New Construction Opportunities,,86788585505
