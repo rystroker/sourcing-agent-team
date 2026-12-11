@@ -2,7 +2,7 @@ group,label,internal_name,type,options_or_format,example,source,mvp,copies_to_de
 Identity,AO project key,ao_project_key,single-line text (unique),<builder_id>|<site_code>,B-0412|S-37119-0081,our registry,yes,new on deal,one lead per project; the app's duplicate check
 Identity,Project name,project_name,single-line text,as filed,Hawthorne Ridge Ph 2,Keenan filing,yes,new on deal,what the rep says on the call
 Identity,Site code,site_code,single-line text,S-<FIPS>-<n> or P-...,S-37119-0081,Keenan sheet,yes,new on deal,ties back to county data
-Identity,Parcel APN,parcel_apn,single-line text,county format,04512-301,Keenan / Elementix,no,new on deal,parcel lookups
+Identity,Parcel APN,parcel_apn,single-line text,county format,04512-301,Keenan / Elementix,yes,new on deal,parcel lookups
 Location,Street,street,single-line text,,1200 Example Rd,Keenan filing,yes,street (exists),same name as the deal field
 Location,City,city,single-line text,,Huntersville,Keenan filing,yes,city (exists),same name as the deal field
 Location,County,county,single-line text,Name County,Mecklenburg County,Keenan filing,yes,new on deal,loan screen and market are by county
@@ -18,9 +18,11 @@ Project,Project stage,project_stage,dropdown,Planned or platted / Building / Sta
 Project,Homes permitted,homes_permitted,number,whole,0,Keenan filing,no,new on deal,already building check
 Signal,Signal type,signal_type,dropdown,Plat recorded / Plan filed / Plan approved / Lot purchase deed / Loan paid off,Plat recorded,Keenan / Elementix,yes,new on deal,why now; the opener names it
 Signal,Signal date,signal_date,date,YYYY-MM-DD,2026-11-14,the dated county record,yes,new on deal,call window
-Signal,Signal source,signal_source,single-line text,record + date,Mecklenburg plat book 82 p 114 (2026-11-14),Keenan / Elementix,no,new on deal,every fact names its source
-Qualification,Loan check,loan_check,dropdown,CLEAR / NO ADDRESS / NO DATA / LOAN INTEL / UNCLEAR / LOAN IN PLACE,CLEAR,Elementix loan check,yes,new on deal,gate 5 not financed
+Signal,Signal source,signal_source,single-line text,record + date,Mecklenburg plat book 82 p 114 (2026-11-14),Keenan / Elementix,yes,new on deal,every fact names its source
+Qualification,Loan check at Pool,loan_check,dropdown,CLEAR / NO ADDRESS / NO DATA / LOAN INTEL / UNCLEAR / LOAN IN PLACE,CLEAR,Elementix loan check,yes,new on deal,gate 4 not financed; a snapshot from the day it entered the Pool
 Qualification,Parcel owner match,parcel_owner_match,dropdown,Pass / Unknown / Fail,Pass,Elementix parcel owner,no,new on deal,gate 3 truly theirs
-Qualification,Qualified date,qualified_date,date,YYYY-MM-DD,2026-12-11,the app,yes,new on deal,time from signal to first touch
-Qualification,Qualified by,qualified_by,dropdown,Auto (6 gates) / Ryan (exception),Auto (6 gates),the app,no,new on deal,precision by path
+Qualification,Pool date,pool_date,date,YYYY-MM-DD,2026-12-11,the app,yes,new on deal,the day it entered the Allocation Pool and the Lead was created (D-002)
+Qualification,Pooled by,pooled_by,dropdown,Auto (6 gates) / Ryan (exception),Auto (6 gates),the app,no,new on deal,precision by path
 Loop,Loop arm,loop_arm,dropdown,Loop / Control,Loop,the app,no,new on deal,split test (moves from company to lead)
+Later,Plat party,plat_party,dropdown,Builder / Developer,Developer,Keenan (not yet on the sheet),no,new on deal,a developer plat means the loan comes at takedown
+Later,Financing note,financing_note,single-line text,lender + loan kind,"Local bank lot loan, 2025",Elementix,no,new on deal,a talking point for the rep

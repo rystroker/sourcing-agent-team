@@ -26,14 +26,14 @@ Sources: the Dec 10 "Systems Outreach Alignment" transcript, open items, the 10:
 | [ ] | Ask: 0 inbound calls logged in 30 days. Feed gap, or none? | Ron |
 | [ ] | 2-email sequence, builder name in Email 2 ("I'll give it my best") | Ron |
 | [ ] | One test lead end to end | Ryan + Ron |
-| [ ] | Review the 14 Lead fields together: [lead-fields-for-ron.md](lead-fields-for-ron.md) | Ryan + Ron |
+| [ ] | Review the 16 must-have Lead fields together: [lead-fields-for-ron.md](lead-fields-for-ron.md) | Ryan + Ron |
 
 ## Ron, next
 
 | ✓ | Item | When |
 |---|---|---|
 | [ ] | Owner optional on create: companies, contacts and Leads (urgent; Pool Leads have no owner yet) | this week |
-| [ ] | 14 Lead properties: [list](lead-fields-for-ron.md) · [full spec](lead-fields-for-ron.csv) | this week |
+| [ ] | 16 Lead properties: [list](lead-fields-for-ron.md) · [full spec](lead-fields-for-ron.csv) | this week |
 | [ ] | Our disqualification reasons, required | this week |
 | [ ] | Post the Monday-board task list for Justin and Trevor | this week |
 | [ ] | Share the Domestique deal-creation criteria, to match against definition 2 | before ratifying |
