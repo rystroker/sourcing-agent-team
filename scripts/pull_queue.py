@@ -66,7 +66,11 @@ def status(item, root=ROOT):
     return "done" if os.path.exists(os.path.join(root, item["save"])) else "todo"
 
 
-def plan(date, only=None, root=ROOT, run=True):
+def plan(date, only=None, root=ROOT, run=True, refresh=False):
+    """refresh (Ryan, 2026-12-10: "any HubSpot refresh must include ALL Hubspot checks - activity and owners etc"):
+    every pull is queued again, none kept from earlier in the day; --refresh refuses --only."""
+    if refresh and only:
+        raise SystemExit("--refresh pulls everything; it takes no --only (Ryan, 2026-12-10)")
     run_dir = os.path.join(root, "runs", date)
     queue, notes = [], []
     for p in registry():
@@ -83,6 +87,11 @@ def plan(date, only=None, root=ROOT, run=True):
                 notes.append(f"{p['id']}: --plan failed: {(r.stderr or r.stdout).strip().splitlines()[-1:]}")
                 continue
         queue += items_for(p, date, root)
+    if refresh:   # the earlier copy stays as <file>.prev until the new one is harvested
+        for it in queue:
+            f = os.path.join(root, it["save"])
+            if os.path.exists(f):
+                os.replace(f, f + ".prev")
     for it in queue:
         it["status"] = status(it, root)
     os.makedirs(os.path.dirname(queue_path(date, root)), exist_ok=True)
@@ -271,6 +280,7 @@ def main():
     for k in ("plan", "harvest", "build", "status", "test"):
         g.add_argument("--" + k, action="store_true")
     ap.add_argument("--force", action="store_true", help="--harvest: rewrite files already saved")
+    ap.add_argument("--refresh", action="store_true", help="--plan: queue EVERY pull again (a HubSpot refresh is all or nothing)")
     a = ap.parse_args()
     if a.test:
         return self_test()
@@ -278,7 +288,7 @@ def main():
         ap.error("--date is required")
     only = set(x for x in a.only.split(",") if x) or None
     if a.plan:
-        q, notes = plan(a.date, only)
+        q, notes = plan(a.date, only, refresh=a.refresh)
         todo = [i for i in q if i["status"] == "todo"]
         for n in notes:
             print("NOTE", n)
