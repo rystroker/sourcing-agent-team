@@ -1,0 +1,16 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum]
+# footer: Showing 9 of 9 total results. [window set: 2026-12-07 file plus tail pulled 2026-12-09 from 2026-12-04; total not re-read via LIMIT 1] [2026-12-11 tail from 2026-12-08 appended; total not re-read via LIMIT 1]
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+kdm development	2026-10-14T16:58:06.911Z	50795994908
+lnd homes	2026-10-14T17:07:46.793Z	54150679342
+jr homes of alabama llc	2026-12-02T16:35:10.152Z	31650454351
+precision custom homes	2026-12-03T20:54:35.503Z	31197305698
+dalamar homes	2026-12-04T15:23:40.507Z	22831272813
+triple a homes	2026-12-04T14:40:25.593Z	25182864790
+axhoj enterprises	2026-12-04T18:38:07.390Z	61846618006
+riverway homes	2026-12-07T23:20:14.859Z	36311530405
+truforge homes	2026-12-07T22:42:01.741Z	62139887013
+partners in building	2026-12-10T17:04:59.521Z	35134229784
+concept eight	2026-12-10T15:30:46.636Z	39089794103
+sangster investments, llc	2026-12-10T19:21:48.215Z	39089855536
+level up contracting	2026-12-10T17:32:47.835Z	62247088476

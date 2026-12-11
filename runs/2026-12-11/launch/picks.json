@@ -1,0 +1,483 @@
+{
+ "docs": [
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "America Intownhomes",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "America_Intownhomes"
+  },
+  {
+   "builder": "Arthur Rutenberg Homes franchise",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-06-08 (185 days ago), 12 lots",
+   "id": "Arthur_Rutenberg_Homes_franchise"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Ascot Homes",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "Ascot_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "BUILD RALEIGH, LLC",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "BUILD_RALEIGH__LLC"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Baker Residential",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "Baker_Residential"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Ben Stout Construction",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "Ben_Stout_Construction"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Better Path Homes",
+   "by": "claude-on-ryan",
+   "pick": "Pass",
+   "id": "Better_Path_Homes"
+  },
+  {
+   "builder": "CLEAR CONSTRUCTION GROUP",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-10-19 (52 days ago), 5 lots",
+   "id": "CLEAR_CONSTRUCTION_GROUP"
+  },
+  {
+   "builder": "CMC Enterprises",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plat recorded 2026-11-12 (28 days ago), 18 lots, no construction loan on record",
+   "id": "CMC_Enterprises"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Caruso Homes",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "Caruso_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "City Choice Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: HubSpot lifecycle Pipeline (owner departed)",
+   "id": "City_Choice_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Concept 8 Llc",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "Concept_8_Llc"
+  },
+  {
+   "builder": "Cross Custom Homes",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-06-23 (170 days ago), 41 lots",
+   "id": "Cross_Custom_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "DESIGNER CONSTRUCTION",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "DESIGNER_CONSTRUCTION"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "DURHAM BUILDING CO LLC",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "DURHAM_BUILDING_CO_LLC"
+  },
+  {
+   "builder": "Evans Coghill Homes",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-06-12 (181 days ago), 13 lots, no construction loan on record",
+   "id": "Evans_Coghill_Homes"
+  },
+  {
+   "builder": "Exeter Building Company",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-09-04 (97 days ago), 9 lots",
+   "id": "Exeter_Building_Company"
+  },
+  {
+   "builder": "Family Building Company",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-06-30 (163 days ago), 10 lots",
+   "id": "Family_Building_Company"
+  },
+  {
+   "builder": "Four Corners of Charlotte",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-06-16 (177 days ago), 28 lots, no construction loan on record",
+   "id": "Four_Corners_of_Charlotte"
+  },
+  {
+   "builder": "Heaven Dream Homes",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plat recorded 2026-08-06 (126 days ago), 14 lots, no construction loan on record",
+   "id": "Heaven_Dream_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Hopper Communities",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "Hopper_Communities"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Impression Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Impression_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "JR Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "JR_Homes"
+  },
+  {
+   "builder": "JSJ Builders",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-09-30 (71 days ago), 14 lots, no construction loan on record",
+   "id": "JSJ_Builders"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Kinger Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Kinger_Homes"
+  },
+  {
+   "builder": "LAMCO CUSTOM BUILDERS",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-06-30 (163 days ago), 19 lots, no construction loan on record",
+   "id": "LAMCO_CUSTOM_BUILDERS"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Level Up Contracting",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Level_Up_Contracting"
+  },
+  {
+   "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plat recorded 2026-11-12 (28 days ago), 20 lots, no construction loan on record",
+   "id": "MX4_Real_Estate___Investments_Group___MX4_Construction"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Massengill Design-Build",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "Massengill_Design-Build"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "NEW HOME INC LLC",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "NEW_HOME_INC_LLC"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Nest Homes",
+   "by": "claude-on-ryan",
+   "pick": "Pass",
+   "id": "Nest_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Newmark Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Newmark_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Niblock Homes",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "Niblock_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Northway Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Mike's My Engaged Builders",
+   "id": "Northway_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Olympia & Wright Homes",
+   "by": "claude-on-ryan",
+   "pick": "Pass",
+   "id": "Olympia___Wright_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "PRECISION CUSTOM HOMES & RENOVATIONS",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "PRECISION_CUSTOM_HOMES___RENOVATIONS"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Partners in Building",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Partners_in_Building"
+  },
+  {
+   "builder": "Phil Stone Homes",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plat recorded 2026-08-13 (119 days ago), 14 lots, no construction loan on record",
+   "id": "Phil_Stone_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "Pinnacle Homes USA",
+   "by": "claude-on-ryan",
+   "pick": "Pass",
+   "id": "Pinnacle_Homes_USA"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Raleigh Custom Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Raleigh_Custom_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "RiverWILD",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "RiverWILD"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Riverway Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Riverway_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Robuck Homes",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: HubSpot lifecycle Engaged (owner departed)",
+   "id": "Robuck_Homes"
+  },
+  {
+   "builder": "SHAIL CONSTRUCTION",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-08-20 (112 days ago), 13 lots",
+   "id": "SHAIL_CONSTRUCTION"
+  },
+  {
+   "builder": "SKYLINE HOME BUILDERS",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plat recorded 2026-08-06 (126 days ago), 10 lots, no construction loan on record",
+   "id": "SKYLINE_HOME_BUILDERS"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "SSC",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "SSC"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Sangster Investments",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "Sangster_Investments"
+  },
+  {
+   "builder": "Scott Lee Homes",
+   "by": "claude-suggested",
+   "pick": "Ben",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-06-23 (170 days ago), 24 lots",
+   "id": "Scott_Lee_Homes"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "South Creek Construction",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "South_Creek_Construction"
+  },
+  {
+   "builder": "Speight Built",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-09-21 (80 days ago), 21 lots",
+   "id": "Speight_Built"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "Stoneworks",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "skipped 2026-12-07",
+   "pick": "Ben",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "skip_reason": "Engaged or later: in Ben's My Engaged Builders",
+   "id": "Stoneworks"
+  },
+  {
+   "at": "2026-12-07T20:54:26.816Z",
+   "builder": "TL Hardin Group",
+   "by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "loaded_at": "2026-12-07T21:10:00Z",
+   "pick": "Mike",
+   "released_at": "2026-12-07T20:54:26.816Z",
+   "released_by": "u_NXxNgLGlYHN4l5DZamJlTw",
+   "id": "TL_Hardin_Group"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "TRIPLE A HOMES INC",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "TRIPLE_A_HOMES_INC"
+  },
+  {
+   "builder": "Tiara Homes",
+   "by": "claude-suggested",
+   "pick": "Mike",
+   "suggested_at": "2026-12-10T22:08:08Z",
+   "why": "plan filed 2026-07-27 (136 days ago), 48 lots, no construction loan on record",
+   "id": "Tiara_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "TruForge Homes",
+   "by": "claude-on-ryan",
+   "pick": "Ben",
+   "id": "TruForge_Homes"
+  },
+  {
+   "at": "2026-12-03T18:30:00Z",
+   "builder": "WEAVER HOMES",
+   "by": "claude-on-ryan",
+   "pick": "Mike",
+   "id": "WEAVER_HOMES"
+  }
+ ]
+}

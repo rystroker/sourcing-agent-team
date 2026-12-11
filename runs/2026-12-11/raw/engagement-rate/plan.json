@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-11",
+ "from_state": "runs/2026-12-10/engagement-rate.json",
+ "window": [
+  "2026-12-11",
+  "2026-12-12"
+ ],
+ "queries": {
+  "TE_ben": "SELECT COMPANY.hs_object_id, COUNT(*), MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-11' AND hs_timestamp < '2026-12-12' GROUP BY COMPANY.hs_object_id",
+  "TC_ben": "SELECT COMPANY.hs_object_id, COUNT(*), MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-11' AND hs_timestamp < '2026-12-12' GROUP BY COMPANY.hs_object_id",
+  "TE_mike": "SELECT COMPANY.hs_object_id, COUNT(*), MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-11' AND hs_timestamp < '2026-12-12' GROUP BY COMPANY.hs_object_id",
+  "TC_mike": "SELECT COMPANY.hs_object_id, COUNT(*), MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-11' AND hs_timestamp < '2026-12-12' GROUP BY COMPANY.hs_object_id"
+ }
+}

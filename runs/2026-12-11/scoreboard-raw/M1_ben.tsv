@@ -1,0 +1,82 @@
+# query: SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11]
+# footer: none
+Activity date [hs_timestamp]	Meeting outcome [hs_meeting_outcome]	(Count) Meetings [count]
+2026-10-05	Unassigned	1
+2026-10-06	Unassigned	1
+2026-10-07	Unassigned	1
+2026-10-08	Unassigned	0
+2026-10-09	Unassigned	0
+2026-10-10	Unassigned	0
+2026-10-11	Unassigned	0
+2026-10-12	Unassigned	0
+2026-10-13	Unassigned	0
+2026-10-14	Unassigned	0
+2026-10-15	Unassigned	1
+2026-10-16	Unassigned	0
+2026-10-17	Unassigned	0
+2026-10-18	Unassigned	0
+2026-10-19	Unassigned	0
+2026-10-20	Unassigned	0
+2026-10-21	Unassigned	0
+2026-10-22	Unassigned	0
+2026-10-23	Unassigned	1
+2026-10-24	Unassigned	0
+2026-10-25	Unassigned	0
+2026-10-26	Unassigned	0
+2026-10-27	Unassigned	0
+2026-10-28	Unassigned	1
+2026-10-29	Unassigned	0
+2026-10-30	Unassigned	1
+2026-10-31	Unassigned	0
+2026-11-01	Unassigned	0
+2026-11-02	Unassigned	0
+2026-11-03	Unassigned	0
+2026-11-04	Unassigned	2
+2026-11-05	Unassigned	2
+2026-11-06	Unassigned	0
+2026-11-07	Unassigned	0
+2026-11-08	Unassigned	0
+2026-11-09	Unassigned	2
+2026-11-10	Unassigned	1
+2026-11-11	Unassigned	0
+2026-11-12	Unassigned	0
+2026-11-13	Unassigned	0
+2026-11-14	Unassigned	0
+2026-11-15	Unassigned	0
+2026-11-16	Unassigned	1
+2026-11-17	Unassigned	1
+2026-11-18	Unassigned	1
+2026-11-19	Unassigned	2
+2026-11-20	Unassigned	1
+2026-11-21	Unassigned	0
+2026-11-22	Unassigned	0
+2026-11-23	Unassigned	0
+2026-11-24	Unassigned	0
+2026-11-25	Unassigned	0
+2026-11-26	Unassigned	0
+2026-11-27	Unassigned	0
+2026-11-28	Unassigned	0
+2026-11-29	Unassigned	0
+2026-11-30	Unassigned	1
+2026-12-03	Unassigned	0
+2026-12-04	Unassigned	0
+2026-12-05	Unassigned	0
+2026-12-06	Unassigned	0
+2026-12-07	Unassigned	0
+2026-12-07	Completed (COMPLETED)	0
+2026-12-08	Unassigned	2
+2026-12-08	Completed (COMPLETED)	1
+2026-12-09	Unassigned	1
+2026-12-09	Completed (COMPLETED)	0
+2026-12-10	Unassigned	1
+2026-12-10	Completed (COMPLETED)	0
+2026-12-11	Unassigned	2
+2026-12-11	Completed (COMPLETED)	0
+2026-12-12	Unassigned	0
+2026-12-12	Completed (COMPLETED)	0
+2026-12-13	Unassigned	0
+2026-12-13	Completed (COMPLETED)	0
+2026-12-14	Unassigned	1
+2026-12-14	Completed (COMPLETED)	0
+2026-12-15	Unassigned	2
+2026-12-15	Completed (COMPLETED)	0

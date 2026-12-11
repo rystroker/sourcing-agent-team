@@ -1,0 +1,5 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17682205445','21136307526','31385767760','56848781414')  GROUP BY COMPANY.hs_object_id, COMPANY.name  [supplementary pre-window rows, pulled 2026-12-02]
+# footer: Showing 2 of 2 total results.
+Company name [name]	Company [hs_object_id]	(Count) Calls [count]
+lgi homes	17682205445	1
+blandford homes	21136307526	4

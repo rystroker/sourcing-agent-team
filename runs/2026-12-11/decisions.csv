@@ -1,0 +1,10 @@
+kind,key,choice,p_choice,jev_confidence,gated,mode,act,threshold,cached,dry_run,model,input_tokens,agent,evidence
+hubspot_match,NL-25781727|Onyx Land Partners / BB Residential Group|20621824931,unsure,0.76,0.64,escalate,live,False,0.8,False,False,jev-1.14.0,555,builder-prioritization,Jev jev-1.14.0: unsure at p=0.76 (threshold 0.8)
+hubspot_match,NL-E8A694FD|Impression Homes|17254236760,no_match,0.69,0.53,escalate,live,False,0.8,True,False,jev-1.14.0,530,builder-prioritization,Jev jev-1.14.0: no_match at p=0.69 (threshold 0.8)
+hubspot_match,NL-BF8C6419|Famori family|20621793438,no_match,0.95,0.92,auto,live,True,0.8,False,False,jev-1.14.0,538,builder-prioritization,Jev jev-1.14.0: no_match at p=0.95 (threshold 0.8)
+hubspot_match,NL-E4602F0C|SKYLINE HOME BUILDERS|39089917359,unsure,0.67,0.5,escalate,live,False,0.8,True,False,jev-1.14.0,534,builder-prioritization,Jev jev-1.14.0: unsure at p=0.67 (threshold 0.8)
+hubspot_match,NL-15B7BE81|Cotton Oaks Estates LLC|20622005411,no_match,0.96,0.94,auto,live,True,0.8,False,False,jev-1.14.0,531,builder-prioritization,Jev jev-1.14.0: no_match at p=0.96 (threshold 0.8)
+hubspot_match,S-37069-00084|BRANDYWINE HOMES INC|20360460341,match,0.57,0.35,escalate,live,False,0.8,True,False,jev-1.14.0,536,builder-prioritization,Jev jev-1.14.0: match at p=0.57 (threshold 0.8)
+hubspot_match,S-48339-00089|CW Audubon Two LLC|20360332371,no_match,0.69,0.53,escalate,live,False,0.8,True,False,jev-1.14.0,534,builder-prioritization,Jev jev-1.14.0: no_match at p=0.69 (threshold 0.8)
+hubspot_match,S-37179-00034|Victory Builders of America|26963481626,no_match,0.65,0.48,escalate,live,False,0.8,True,False,jev-1.14.0,548,builder-prioritization,Jev jev-1.14.0: no_match at p=0.65 (threshold 0.8)
+hubspot_match,NL-25781727|Onyx Land Partners / BB Residential Group|20621824931,unsure,0.76,0.64,escalate,live,False,0.8,True,False,jev-1.14.0,555,builder-prioritization,Jev jev-1.14.0: unsure at p=0.76 (threshold 0.8)

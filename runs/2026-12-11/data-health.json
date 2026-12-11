@@ -1,0 +1,159 @@
+{
+ "date": "2026-12-11",
+ "built_at": "2026-12-11T10:47:10Z",
+ "hubspot_ok_hours": 6,
+ "hubspot_warn_hours": 24,
+ "sources": {
+  "hubspot": {
+   "status": "ok",
+   "at": "2026-12-11T10:45:22Z",
+   "headline": "Fresh",
+   "detail": [
+    "Allocation and Call Sheets: pulled 5:45 AM ET",
+    "Scoreboard: pulled 5:38 AM ET",
+    "My Projects: pulled today",
+    "Scoreboard calendar: pulled today",
+    "Call Sheets history: pulled today",
+    "Engagement rate: pulled today",
+    "Call Sheets also check HubSpot live every 2 minutes while open."
+   ],
+   "label": "HubSpot",
+   "kind": "refresh",
+   "owner": "Claude's morning run",
+   "affects": [
+    "call-sheets",
+    "scoreboard",
+    "allocation"
+   ],
+   "affects_text": "Call Sheets, Scoreboard, contacts on Allocation",
+   "fix": ""
+  },
+  "sheet": {
+   "status": "ok",
+   "headline": "Since yesterday: 28 new projects, 0 projects newly dated, 99 new leads",
+   "detail": [
+    "Pulled today (2026-12-11).",
+    "Since the last pull (2026-12-10): 28 new projects, 0 projects newly dated, 99 new leads.",
+    "Keenan last edited the sheet Dec 10, 5:14 PM ET."
+   ],
+   "last_edit": "2026-12-10T22:14:01.221Z",
+   "label": "Keenan's sheet",
+   "kind": "source",
+   "owner": "Keenan",
+   "affects": [
+    "allocation",
+    "flow"
+   ],
+   "affects_text": "Allocation, Flow",
+   "fix": ""
+  },
+  "filings": {
+   "status": "ok",
+   "headline": "Newest plat 4 weeks old",
+   "detail": [
+    "Newest plat recorded: Nov 12, 2026 (4 weeks ago)",
+    "Newest plat in review: Nov 13, 2026",
+    "Newest plan filed: Nov 11, 2026",
+    "Newest lead added: Dec 3, 2026",
+    "No new plat on Keenan's sheet in over 60 days: Brazoria (Houston) (none since 1982), Fort Bend (Houston) (last Nov 2024), Rowan (Charlotte) (last Feb 2025), Gaston (Charlotte) (last May 2025), Forsyth (Atlanta) (last Nov 2025), Galveston (Houston) (last Nov 2025), Iredell (Charlotte) (last Dec 2025), Montgomery (Houston) (last Feb 2026) and more.",
+    "2 new leads are scheduled ahead (e.g. on a council agenda); see the new leads tab."
+   ],
+   "newest": {
+    "plat": "2026-11-12",
+    "review": "2026-11-13",
+    "plan": "2026-11-11",
+    "lead": "2026-12-03"
+   },
+   "future_dated": 0,
+   "lagging_counties": [
+    "Brazoria (Houston)",
+    "Fort Bend (Houston)",
+    "Rowan (Charlotte)",
+    "Gaston (Charlotte)",
+    "Forsyth (Atlanta)",
+    "Galveston (Houston)",
+    "Iredell (Charlotte)",
+    "Montgomery (Houston)",
+    "Johnston (Raleigh)",
+    "Mecklenburg (Charlotte)",
+    "Williamson (Austin)",
+    "Wake (Raleigh)",
+    "Cabarrus (Charlotte)",
+    "Chatham (Raleigh)"
+   ],
+   "label": "County filings",
+   "kind": "source",
+   "owner": "Keenan",
+   "affects": [
+    "allocation",
+    "flow"
+   ],
+   "affects_text": "which builders can reach the call window (Allocation, Flow)",
+   "fix": "Ask Keenan to load the latest plat index for the counties listed."
+  },
+  "elementix": {
+   "status": "ok",
+   "headline": "52 of 55 Priority projects checked",
+   "detail": [
+    "9 are in Wake County, which has no mortgage data on record.",
+    "Checks dated Dec 7 to Dec 11."
+   ],
+   "oldest": "2026-12-07",
+   "label": "Elementix",
+   "kind": "refresh",
+   "owner": "Claude's morning run",
+   "affects": [
+    "allocation"
+   ],
+   "affects_text": "loan checks on Allocation",
+   "fix": ""
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-04",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "ok"
+   }
+  },
+  {
+   "date": "2026-12-07",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "ok"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "warn"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "status": {
+    "hubspot": "warn",
+    "sheet": "ok",
+    "filings": "warn",
+    "elementix": "ok"
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "status": {
+    "hubspot": "ok",
+    "sheet": "ok",
+    "filings": "ok",
+    "elementix": "ok"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+id,result,lender,checked_on,note
+pi:7080904,CLEAR,,2026-12-11,"entity PELICAN BUILDERS INC (TX) found, 0 mortgages since 2026-09-17; site-level check not run; HubSpot Pelican Builders 35134540911 (3 - Working, no owner)"
+pi_raleigh:23996343,UNCLEAR,,2026-12-11,"entity HOMES BY DICKERSON INC (NC) found, 6 mortgages since 2026-07-23 not placed at the site; site-level check not run; HubSpot 56009678410 (1 - Known, no owner)"
+pi:2712485,CLEAR,,2026-12-11,"entity ALAN SIMONINI HOMES LLC (NC) found, 0 mortgages since 2026-09-23; site-level check not run; HubSpot 58428897426 (3 - Working, owner Ben Conte)"
+pi:1650484,CLEAR,,2026-12-11,"entity VEER HOMES LLC (NC) found, 0 mortgages since 2026-09-15; site-level check not run; HubSpot Veer Development 61770317589 (3 - Working, owner Ben Conte)"
+pi_raleigh:24075171,CLEAR,,2026-12-11,"entity TOLEDO BUILDERS LLC (NC) found, 0 mortgages since 2026-06-27; site-level check not run; HubSpot 22958597923 (1 - Known, no owner)"
+pi_raleigh:508129,UNCLEAR,,2026-12-11,no Elementix entity 'Morgan Development' in NC (match_entity none); not checked in HubSpot
