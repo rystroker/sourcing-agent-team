@@ -4,7 +4,7 @@ Draft 2026-12-10 for Ryan to send. Checked in HubSpot today: the Lead object has
 already has Number of Lots, Street, City, State, Zip Code and Market, so the Lead uses the **same internal names**
 and a workflow can copy them to the deal at New Submission.
 
-Ask: create these as Lead properties in a group "Project". MVP = the 16 marked yes, needed for tomorrow's test lead.
+Ask: create these as Lead properties in a group "Project". MVP = the 16 marked yes, needed for today's test lead.
 Full list with examples: `lead-fields-for-ron.csv`.
 
 | Group | Field (internal name) | Type | MVP | On the deal today |
@@ -36,9 +36,9 @@ Full list with examples: `lead-fields-for-ron.csv`.
 | Later | Plat party (`plat_party`) | dropdown: Builder / Developer | | add |
 | Later | Financing note (`financing_note`) | text: lender + loan kind | | add |
 
-**Built-in Lead fields we use as-is:** Lead Name (naming rule to decide tomorrow), Lead Owner (the rep), Lead Type
+**Built-in Lead fields we use as-is:** Lead Name (naming rule to decide tomorrow), Lead Owner (blank in the Pool; the rep once Ryan assigns it), Lead Type
 (New business; Re-attempting for a builder's repeat project), Lead stage.
 
 **Two changes to built-in fields:**
-- Disqualification Reason: add Already financed, Not their project, Not a builder, Too late (building), No capital need, Wrong contact.
+- Disqualification Reason: add Already financed, Not their project, Not a builder, Too late (building), No capital need, Wrong contact, No response.
 - No phone or email on the Lead: they stay on the contact.
