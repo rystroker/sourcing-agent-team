@@ -23,6 +23,26 @@ MODULES = [("allocation", "Allocation Pool", os.path.join("launch", "allocation.
            ("flow", "Flow", os.path.join("launch", "flow.html"))]                      # scripts/flow_page.py (Ryan, 2026-12-04)
 
 
+
+# The tab bar reads as one lead funnel, left to right (Ryan, 2026-12-11: "all i care about Is changing the App Tab Bar -
+# the Decription words can be smaller"). Each tab keeps its name; the RevOps stage sits under it in small type.
+STAGES = {"explorer": (1, "Signals"), "radar": (2, "Validation"), "allocation": (3, "Qualified Leads"),
+          "call-sheets": (4, "Outreach"), "scoreboard": (5, "Pipeline"), "flow": (None, "Pipeline detail"),
+          "gtm": (None, "RevOps")}
+NAV_CSS = """
+.appbar nav a.stg{flex-direction:row;gap:7px;line-height:1.1;align-self:stretch;padding:0 12px;font-size:14px}
+.appbar nav a.stg .sn{font:700 11px var(--k-f-num,Inter);min-width:18px;height:18px;border-radius:99px;display:inline-grid;place-items:center;background:rgba(255,255,255,.22);color:inherit}
+.appbar nav a.stg .sl{display:flex;flex-direction:column;align-items:flex-start}
+.appbar nav a.stg small{font:500 11px Inter,system-ui,sans-serif;opacity:.78;letter-spacing:0}
+"""
+
+
+def nav_link(m, label):
+    n, stage = STAGES.get(m, (None, ""))
+    num = f'<span class="sn">{n}</span>' if n else ""
+    sub = f"<small>{stage}</small>" if stage else ""
+    return f'<a href="#{m}" data-m="{m}" class="stg">{num}<span class="sl">{label}{sub}</span></a>'
+
 def split_page(s):
     styles = re.findall(r"<style[^>]*>(.*?)</style>", s, re.S)
     scripts = re.findall(r"<script>(.*?)</script>", s, re.S)
@@ -313,7 +333,7 @@ def rules_footer(run):
 
 def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
-    links, css, mods, js = [UI.FONTS], [kit_css(), SHELL_CSS], [], []
+    links, css, mods, js = [UI.FONTS], [kit_css(), SHELL_CSS, NAV_CSS], [], []
     for mid, label, rel in MODULES:
         c, sec, j, lg = module(mid, label, open(os.path.join(run, rel), encoding="utf-8").read(), links)
         if lg and not globals().get("_LOGO"):
@@ -322,7 +342,7 @@ def build(date, out_dir=None):
             sec = sec[:sec.rfind("</section>")] + rules_footer(run) + "</section>"
         css.append(c); mods.append(sec); js.append(j)
     ids = [m[0] for m in MODULES]
-    nav = "".join(f'<a href="#{m}" data-m="{m}">{l}</a>' for m, l, _ in MODULES)
+    nav = "".join(nav_link(m, l) for m, l, _ in MODULES)
     # a first visit opens on Call Sheets, the rep's job (Ryan, 2026-12-05: "Keep" the four shared tabs, reps open on
     # Call Sheets); a link with #tab or the tab last opened in this browser still wins
     boot = ('{let h=location.hash.slice(1),s="";try{s=localStorage.getItem("app-module")||""}catch(_){}'
