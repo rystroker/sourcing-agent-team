@@ -485,8 +485,8 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 #list{background:none;border:0;border-radius:0;overflow:visible;max-height:none;position:static}
 .cs-card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:0 0 14px}
 .cs-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
-.callbar{margin:0 0 12px;padding:12px 14px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;font:500 14px var(--k-f-body);color:var(--k-text)}
-.cb-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 8px}.cb-hd b{font:700 16px var(--k-f-body)}.cb-hd small{font:400 13px var(--k-f-body);color:#475467}
+.callbar{margin:0 0 12px;padding:8px 14px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;font:500 14px var(--k-f-body);color:var(--k-text)}
+.cb-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}.callbar.open .cb-hd{margin:0 0 4px}.cb-tog{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;cursor:pointer;color:var(--k-text)}.cb-chev{font-size:14px;color:#0073E6;width:14px}.cb-st:empty{display:none}.cb-hint{margin:8px 0 0;font:400 13px var(--k-f-body)}.cb-hd b{font:700 16px var(--k-f-body)}.cb-hd small{font:400 13px var(--k-f-body);color:#475467}
 .cb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .callb{font:600 15px var(--k-f-body);min-height:44px;border:1.5px solid #D0D5DD;border-radius:10px;padding:8px 12px;background:#FFFFFF;color:var(--k-text);cursor:pointer}
 .callb:hover{border-color:#0073E6}.callb[aria-pressed=true]{background:#0073E6;border-color:#0073E6;color:#FFFFFF}.callb:disabled{opacity:.5;cursor:default}
@@ -496,7 +496,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .cb-note .cb-act{display:flex;flex-direction:column;gap:6px}.cb-note button{font:600 14px var(--k-f-body);min-height:40px;border-radius:8px;padding:6px 12px;cursor:pointer;border:1.5px solid #0073E6;background:#0073E6;color:#FFFFFF}
 .cb-note button.mic{background:#FFFFFF;color:#0073E6}.cb-note button.mic[aria-pressed=true]{background:#FEF3F2;border-color:#D92D20;color:#D92D20}.cb-note button:disabled{opacity:.5;cursor:default}
 .cb-step{margin:10px 0 6px;font:700 13px var(--k-f-body);color:#344054;text-transform:uppercase;letter-spacing:.03em}.cb-step small{font:400 12px var(--k-f-body);text-transform:none;letter-spacing:0;color:#667085}
-.cb-push{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0}.cb-push button{font:800 16px var(--k-f-body);min-height:48px;padding:8px 22px;border-radius:10px;border:1.5px solid #F79009;background:#F79009;color:#111317;cursor:pointer;letter-spacing:.02em}.cb-push button:disabled{opacity:.45;cursor:default}
+.cb-pushb{margin-left:auto;font:800 16px var(--k-f-body);min-height:48px;padding:8px 22px;border-radius:10px;border:1.5px solid #F79009;background:#F79009;color:#111317;cursor:pointer;letter-spacing:.02em}.cb-pushb:disabled{opacity:.45;cursor:default}
 .cb-notes{margin:8px 0 0;font:400 13px var(--k-f-body);color:#475467;white-space:pre-wrap}
 @media (max-width:520px){.cb-grid{grid-template-columns:repeat(2,1fr)}}
 .eckbox{background:#FEF7C3;border:1.5px solid #F0B429;border-radius:8px;padding:6px 10px;margin:0 0 12px}
@@ -820,16 +820,18 @@ return `Last: ${e(d.outcome)}${d.callback?" → "+e(d.callback):""} · ${e(ago(d
    'PUSH Call Log' to HubSpot". Pick a result (it only selects), type or dictate notes, then one PUSH sends both in a
    single HubSpot call; the form clears for the next call. A failed push keeps the receipt and offers Retry (same call
    id, so HubSpot is searched first and never gets the call twice). */
-let CSEL={};
+let CSEL={},COPEN={};
 const cbReady=k=>{const s=CSEL[k]||{},p=CPEND[k]||{};return !!(s.o&&(s.o!=="Callback"||s.cb)&&!p.busy&&!CBUSY[k]&&ECAN!==false)};
 function callBar(r){if(!r)return "";const k=eckey(r),last=(CALLS[k]||[])[0],p=CPEND[k]||{},s=CSEL[k]||{},busy=!!(p.busy||CBUSY[k]);
 const ct=((r.contacts||[])[0]||{}).name||"";
 if(last&&(last.hs_status==="sent"||last.hs_status==="sending")&&!CBUSY[k]&&!CONF[last.tap])setTimeout(()=>cbConfirm(r,last),0);
-return `<section class="callbar" role="group" aria-label="Log this phone call"><div class="cb-hd"><b>Log this call</b><small>${r.hsid?"to HubSpot as you"+(ct?" · "+e(ct):""):"not linked to a HubSpot company"}</small></div>`
-+`<div class="cb-step">1 · Call result</div><div class="cb-grid">`+COUT.map(o=>`<button type="button" class="callb" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${s.o===o}" ${ECAN===false||busy?"disabled":""}>${e(o)}</button>`).join("")+`</div>`
+const open=!!COPEN[k],hint=s.o?(s.o==="Callback"&&!s.cb?"Pick the callback date":"Sends the result and notes to HubSpot"):"Pick a call result first";
+/* Ryan, 2026-12-11: "move the 'Push Call Log' button on the right side of the header ... start with this section collapsed under 'Log a call'" */
+return `<section class="callbar${open?" open":""}" role="group" aria-label="Log a phone call"><div class="cb-hd"><button type="button" class="cb-tog" id="cbtog" data-k="${e(k)}" aria-expanded="${open}"><span class="cb-chev" aria-hidden="true">${open?"▾":"▸"}</span><b>Log a call</b></button><small>${r.hsid?"to HubSpot as you"+(ct?" · "+e(ct):""):"not linked to a HubSpot company"}</small>${open?`<button type="button" id="cbpush" class="cb-pushb" data-k="${e(k)}" title="${e(hint)}" ${cbReady(k)?"":"disabled"}>${busy?"Pushing…":"PUSH Call Log"}</button>`:""}</div>`
++(open?`<div class="cb-step">1 · Call result</div><div class="cb-grid">`+COUT.map(o=>`<button type="button" class="callb" data-k="${e(k)}" data-o="${e(o)}" aria-pressed="${s.o===o}" ${ECAN===false||busy?"disabled":""}>${e(o)}</button>`).join("")+`</div>`
 +(s.o==="Callback"?`<div class="cb-cb"><label>Callback date <input type="date" class="callcb" data-k="${e(k)}" value="${e(s.cb||"")}" ${busy?"disabled":""}></label></div>`:"")
 +`<div class="cb-step">2 · Notes <small>optional · no phone numbers or emails</small></div><div class="cb-note"><textarea id="cbn" data-k="${e(k)}" placeholder="Who you spoke with, the project, stage, financing, next step" aria-label="Call notes" ${busy?"disabled":""}>${e(CNOTE[k]||"")}</textarea>${DICT?`<div class="cb-act"><button type="button" class="mic" id="cbmic" data-k="${e(k)}" aria-pressed="${DICTK===k}" ${busy?"disabled":""}>${DICTK===k?"Stop":"🎤 Speak"}</button></div>`:""}</div>`
-+`<div class="cb-push"><button type="button" id="cbpush" data-k="${e(k)}" ${cbReady(k)?"":"disabled"}>${busy?"Pushing…":"PUSH Call Log"}</button><span class="k-muted">${s.o?(s.o==="Callback"&&!s.cb?"Pick the callback date":"Sends the result and notes to HubSpot"):"Pick a call result first"}</span></div>`
++`<div class="cb-hint k-muted">${e(hint)}</div>`:"")
 +`<div class="cb-st" aria-live="polite">${p.err?`<span class="eck-err" role="alert">Not saved (${e(p.err)}). Press PUSH again, or tell Ryan.</span>`:busy?`<span class="wait">Pushing to HubSpot…</span>`:last?cbStatus(r,last):""}</div>`
 +(last&&isToday(last.at)&&last.note?`<div class="cb-notes">${e(last.note)}</div>`:"")
 +`</section>`}
@@ -882,6 +884,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest(".callbar .call
 CSEL[k]={o,cb:o==="Callback"?s.cb||"":""};delete CPEND[k];draw()},true);
 document.addEventListener("click",async ev=>{const b=ev.target.closest&&ev.target.closest("#cbpush");if(!b||b.disabled)return;ev.stopPropagation();const r=D[cur];if(!r)return;
 b.disabled=true;if(DICT&&DICTK){try{await DICT.stop()}catch(_){}}callSave(r)},true);
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbtog");if(!b)return;ev.stopPropagation();const k=b.dataset.k;COPEN[k]=!COPEN[k];draw()},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbretry");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r)return;const d=(CALLS[eckey(r)]||[])[0];if(d)hsLog(r,d)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbmic");if(!b||!DICT)return;ev.stopPropagation();const k=b.dataset.k;
 if(DICTK===k){DICT.stop().catch(()=>{});return}DICTK=k;draw();DICT.start().catch(()=>{DICTK="";draw()})},true);
