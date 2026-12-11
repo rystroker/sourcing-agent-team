@@ -244,7 +244,9 @@ watchEfforts();
    build (facts.efforts: a connected or verified call, an inbound call or email, a meeting), for the last 14 days. A card
    with a live effort moves to My Engaged Builders at once, marked "confirms at the next update". */
 var EFF={},effAt=0;   /* var: read by sig() before this line runs */
-const EFFQ=(()=>{const since=new Date(Date.now()-14*864e5).toISOString().slice(0,10),hb="COMPANY.company_sub_type = 'Homebuilder'",grp=" GROUP BY COMPANY.hs_object_id";
+/* Systems engineer, Dec 11: no company_sub_type filter. 5 of 32 call-sheet builders were tagged "Not a Target" or blank,
+   so their efforts never showed live. Results are matched to cards by company id; anything else is ignored. */
+const EFFQ=(()=>{const since=new Date(Date.now()-14*864e5).toISOString().slice(0,10),hb="COMPANY.hs_object_id IS NOT NULL",grp=" GROUP BY COMPANY.hs_object_id";
 return [["call","SELECT COMPANY.hs_object_id, MAX(hs_timestamp) FROM CALL WHERE hs_call_disposition = 'f240bbac-87c9-4f6e-bf70-924b57d47db7' AND hs_timestamp >= '"+since+"' AND "+hb+grp],
 ["verified","SELECT COMPANY.hs_object_id, MAX(hs_timestamp) FROM CALL WHERE hs_call_disposition = '734d1a5e-3aee-47cf-97fc-d5abbaafb056' AND hs_timestamp >= '"+since+"' AND "+hb+grp],
 ["inbound","SELECT COMPANY.hs_object_id, MAX(hs_timestamp) FROM CALL WHERE hs_call_direction = 'INBOUND' AND hs_timestamp >= '"+since+"' AND "+hb+grp],
@@ -279,7 +281,10 @@ const grp=r=>(r.loop||{}).group||"later";
 /* noon call, Dec 11 (systems engineer: one function, the build's rule): a card is engaged when the build saw an effort
    (r.lock, or HubSpot Engaged with r.effort), when HubSpot shows an effort now (EFF, read live), or when the rep logged a
    Connected or Callback call in the app. Live and app moves are provisional until the next update confirms them. */
-const effortLive=r=>!!(r&&r.hsid&&typeof EFF!=="undefined"&&EFF[r.hsid]&&EFF[r.hsid].t);
+/* an undone Connected/Callback in the app is not an effort here; a later call, any inbound email or call, or a meeting still is */
+const effortLive=r=>{if(!(r&&r.hsid&&typeof EFF!=="undefined"&&EFF[r.hsid]&&EFF[r.hsid].t))return false;const x=EFF[r.hsid];
+const u=(typeof CALLS!=="undefined"?CALLS[eckey(r)]||[]:[]).find(c=>c.undone&&(c.outcome==="Connected"||c.outcome==="Callback"));if(!u)return true;
+const ut=(Date.parse(u.at)||0)+15*60e3;return !!(x.inbound||x.email||x.meeting||(x.call||0)>ut||(x.verified||0)>ut)};
 const engagedNow=r=>(ENG.has((LIVE[r.hsid]||{}).life||"")&&!!r.effort)||effortLive(r);
 function nextTxt(r){const L=r.loop||{};if(engagedNow(r))return {cls:"",t:"Engaged in HubSpot · moves to My Engaged Builders tomorrow"};
 /* Ryan, 2026-12-06 ("switch the status column too"): lateness is live: business days only, 12-hour buffer (Kit.bizLate) */
@@ -450,7 +455,13 @@ if(HSWHY[s])return `<span class="wait">${e(d.outcome)} · ${e(ago(d.at))}</span>
 if(s.startsWith("failed"))return `<span class="eck-err" role="alert">${e(d.outcome)} saved here, not in HubSpot (${e(s.slice(7)||"error")}). </span> <button type="button" class="callb" id="cbretry">Retry HubSpot</button>`;
 return `Last: ${e(d.outcome)}${d.callback?" → "+e(d.callback):""} · ${e(ago(d.at))}${nx}`}
 /* Ben, noon call panel: a mistaken "Not interested" can be undone the same day (the HubSpot call stays as a record) */
-const undoBtn=d=>d&&d.outcome==="Not interested"&&!d.undone&&isToday(d.at)?` <button type="button" class="callb" id="cbundo">Undo "Not interested"</button>`:"";
+/* Systems engineer, Dec 11: a mis-tapped Connected or Callback can be undone too. The app never edits HubSpot: the receipt
+   is marked undone (the Rough count skips it) and the rep fixes the call's outcome in HubSpot with the link shown */
+const UNDOABLE=["Not interested","Connected","Callback"];
+const hsCallUrl=d=>/^\d+$/.test(String(d&&d.hs_call_id||""))?"https://app.hubspot.com/contacts/20687613/record/0-48/"+d.hs_call_id:"";
+const undoBtn=d=>{if(!d)return "";const u=hsCallUrl(d);
+if(d.undone)return d.outcome!=="Not interested"&&u?` <a class="maplink" href="${u}" target="_blank" rel="noopener">Change the outcome in HubSpot</a> <small>or the builder still leaves at the next update</small>`:"";
+return UNDOABLE.includes(d.outcome)&&isToday(d.at)?` <button type="button" class="callb" id="cbundo">Undo "${e(d.outcome)}"</button>`:""};
 /* v3, Ryan 2026-12-11: "Allow the rep to first choose the type of call result, and add notes at the same time, then
    'PUSH Call Log' to HubSpot". Pick a result (it only selects), type or dictate notes, then one PUSH sends both in a
    single HubSpot call; the form clears for the next call. A failed push keeps the receipt and offers Retry (same call
@@ -541,8 +552,8 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#eckedit");if(!b)return;ev.stopPropagation();const k=b.dataset.k,x=ECK[k];if(!x)return;
 EDR[k]={project_ok:x.project_ok,lots_ok:x.lots_ok,lots_fix:x.lots_fix,stage_ok:x.stage_ok,stage_fix:x.stage_fix,financing:x.financing,loan_kind:x.loan_kind};delete ECK[k];draw()},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbundo");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r)return;const d=(CALLS[eckey(r)]||[])[0];if(!d)return;
-cbMark(r,d,{undone:true});toast("Undone: "+r.builder+" stays in the Rough")},true);
-function toast(t){try{let x=document.getElementById("cs-toast");if(!x){x=document.createElement("div");x.id="cs-toast";x.setAttribute("role","status");x.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#101828;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px var(--k-f-body);z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)";document.body.appendChild(x)}
+cbMark(r,d,{undone:true});toast(d.outcome==="Not interested"?"Undone: "+r.builder+" stays in the Rough":"Undone here · now change the call's outcome in HubSpot (link on the card)")},true);
+let TOASTEL=null;function toast(t){try{let x=TOASTEL&&TOASTEL.isConnected?TOASTEL:document.getElementById("cs-toast");if(!x){x=document.createElement("div");x.id="cs-toast";x.setAttribute("role","status");x.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#101828;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px var(--k-f-body);z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)";document.body.appendChild(x)}TOASTEL=x;
 x.textContent=t;x.hidden=false;clearTimeout(x._t);x._t=setTimeout(()=>{x.hidden=true},4000)}catch(_){}}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbretry");if(!b)return;ev.stopPropagation();const r=D[cur];if(!r)return;const d=(CALLS[eckey(r)]||[])[0];if(d)hsLog(r,d)},true);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("#cbmic");if(!b||!DICT)return;ev.stopPropagation();const k=b.dataset.k;

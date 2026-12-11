@@ -30,3 +30,8 @@ One line per change (builder, what, why, status). Items 1 to 20 carry over from 
 | 19 | Raleigh Custom Homes (17254262139) | Associate existing contact 31527 with the company | Now linked (checked 2026-12-11: CONTACT 31527 → COMPANY 17254262139). Drops next Friday | Done (checked) |
 | 20 | Arthur Rutenberg Homes franchise (56005535671) | Is contact 91894833997 (no email, no company) the same person as the paid contact? If so, associate it | Possible duplicate stopped the write | To do |
 | 21 | Ascot Homes (Mike): call 123064911967 on 2026-12-09 | Set the call direction (outbound) and link it to the Ascot Homes company | The Scoreboard does not count it (no direction); the Loop engine does, so the two read Ascot's Day 5 call differently | To do |
+| 22 | Northway Homes (29285186464) | Set Company Sub-Type to Homebuilder (now "Not a Target") | On a rep's call sheet; a homebuilder (northwayhomes.com). Checked read-only 2026-12-11 | To do |
+| 23 | Ravenna Homes (35137607299) | Set Company Sub-Type to Homebuilder (now "Not a Target") | On a rep's call sheet; a homebuilder (ravennahomes.com). Checked read-only 2026-12-11 | To do |
+| 24 | Gracepoint Homes (35147584072) | Set Company Sub-Type to Homebuilder (now "Not a Target") | On a rep's call sheet; a homebuilder (gracepointhomes.com). Checked read-only 2026-12-11 | To do |
+| 25 | J Patrick Homes (39314243106) | Set Company Sub-Type to Homebuilder (now "Not a Target") | On a rep's call sheet; a homebuilder (jpatrickhomes.com). Checked read-only 2026-12-11 | To do |
+| 26 | City Choice Homes (36267256757) | Set Company Sub-Type to Homebuilder (now blank) | On a rep's call sheet; a homebuilder (citychoicehomes.com). Checked read-only 2026-12-11 | To do |

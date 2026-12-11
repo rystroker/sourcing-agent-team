@@ -711,11 +711,17 @@ def run(a):
     # "app" until HubSpot shows it. Connected opens the slot as an engagement; Not interested opens it as disqualified.
     # A HubSpot call on the same company and day wins (no double count). Emails stay HubSpot's alone.
     import rep_inputs as RI
-    APP = {}
+    APP, UNDONE_HS = {}, []
     for c in RI.by_kind(a.checks or os.path.join(run_dir, "launch", "engage-checks.json"), "call"):
         t_, d = c.get("rep"), parse_day(c.get("at"))
         cid = str(c.get("company_id") or "")
         if t_ not in REPS or not d or d > today or not cid or c.get("undone"):
+            # Systems engineer, Dec 11: the app's Undo never edits HubSpot. If the HubSpot copy still reads Connected,
+            # it counts as the record and data health warns the rep to fix the outcome there
+            if c.get("undone") and c.get("hs_call_id") and any(str(e.get("act_id", "")) == str(c["hs_call_id"]) and e.get("connected")
+                                                               for es in by_co.values() for e in es):
+                UNDONE_HS.append({"rep": t_, "builder": c.get("builder", ""), "company_id": cid, "hs_call_id": str(c["hs_call_id"]),
+                                  "outcome": c.get("outcome"), "at": c.get("at")})
             continue   # an app call the rep undid the same day (Dec 11, noon call panel) never counts
         if any(e["kind"] == "call" and e["date"] == d for e in by_co.get((t_, cid), [])):
             continue
@@ -725,6 +731,10 @@ def run(a):
         APP.setdefault((t_, cid), []).append({"rep": t_, "company_id": cid, "name": c.get("builder", ""), "kind": "call", "date": d,
                                               "disposition": c.get("outcome"), "texted": False, "connected": c.get("outcome") == "Connected",
                                               "duration_min": None, "act_id": "app:" + str(c.get("tap", "")), "app": True})
+    try:
+        json.dump(UNDONE_HS, open(os.path.join(run_dir, "undone-in-hubspot.json"), "w", encoding="utf-8"), indent=1)
+    except OSError:
+        pass
     refill_log = {t: [] for t in REPS}
     left_today = {t: [] for t in REPS}
     for tag in REPS:
