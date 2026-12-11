@@ -270,8 +270,23 @@ def rough_size_section(date):
             'if(w)say("Waiting for the next update: "+CUR+" to "+w.size+" per rep (asked "+String(w.at).slice(0,16).replace("T"," ")+" UTC).")},()=>{})}catch(_){}})()})();</script></section>')
 
 
+def decisions_section(date):
+    """Ryan, 2026-12-11 ("C"): the rules in force, one line each, generated from data/decisions.csv (scripts/decisions.py);
+    no history here (that lives in ryan-principles.md). Ron reads the HubSpot ones on this page."""
+    p = os.path.join(ROOT, "runs", date, "decisions-in-force.json")
+    if not os.path.exists(p):
+        return ""
+    m = json.load(open(p, encoding="utf-8"))
+    e = lambda v: html.escape(str(v if v is not None else ""))
+    ron = {x["id"] for x in m.get("ron", [])}
+    chip = ' <span class="k-chip">Ron</span>'
+    li = "".join("<li>" + e(x["line"]) + (chip if x["id"] in ron else "") + "</li>" for x in m.get("all", []))
+    return ('<section class="card" id="rules-in-force"><h2>Rules in force</h2><p class="note">One line per settled or trial decision, '
+            'from the decisions register (reference/decisions.md). Items marked Ron are his HubSpot rules.</p><ul>' + li + '</ul></section>\n')
+
+
 def funnel_section(date):
-    """Ryan, 2026-12-10 ("A with conditions"; "a" shadow first): one funnel for every live project, five gates in order.
+    """Ryan, 2026-12-10 ("A with conditions"; "a" shadow first): one funnel for every live project, the 6 gates in the rules' order.
     Shown here only; nothing is dealt from it until Ryan turns it live (rules intake.verify.one_funnel.mode)."""
     p = os.path.join(ROOT, "runs", date, "qualified.json")
     if not os.path.exists(p):
@@ -517,7 +532,7 @@ def gtm_page(date):
             f'<section class="card" id="decisions-ryan"><h2>Your decisions</h2><p class="note">Only items the GTM Strategist has a recommendation on.</p>{ryan}</section>\n'
             f'<section class="card" id="decisions-hubspot"><h2>HubSpot Implementation</h2><p class="note">For Ron or others. Ron works the latest list every Friday at 3 pm ET. '
             f'Status: To do, Done, or Blocked (with who it waits on). Done items drop off the following Friday.</p>{hub}</section>'
-            + funnel_section(date) + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
+            + decisions_section(date) + funnel_section(date) + intel_section(date) + rough_log_section(date) + rules_timeline_section() + journey_section(date) + keenan_section(date) + refill_section(date) + passed_section(date) + filings_section(date))
 
 
 GTM_BTN_CSS = """

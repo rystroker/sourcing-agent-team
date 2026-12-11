@@ -868,6 +868,19 @@ def check_lead_door(run, root):
     return bad
 
 
+def check_decisions(run, root):
+    """Ryan, 2026-12-11 ("C"): the decisions register is valid (ids, statuses, a trial's review date, what supersedes
+    what) and reference/decisions.md is what it generates."""
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import decisions as _D
+    date = os.path.basename(os.path.normpath(run))
+    path = DEC_HOME["path"] or _D.REG
+    return _D.check(date if re.match(r"\d{4}-\d{2}-\d{2}$", date) else "2099-01-01", path, DEC_HOME["view"] or _D.VIEW)
+
+
+DEC_HOME = {"path": None, "view": None}   # None = data/decisions.csv (the self-test points it at a plant)
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -897,7 +910,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
           ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
           ("not_theirs", "Not theirs: no excluded project on any card or board", check_not_theirs),
-          ("lead_door", "Leads: the Signal Radar is the only door to the Call List", check_lead_door)]
+          ("lead_door", "Leads: the Signal Radar is the only door to the Call List", check_lead_door),
+          ("decisions", "Decisions register: valid, and its view is generated", check_decisions)]
 
 
 def run_checks(run, root, only=None):
@@ -1103,10 +1117,18 @@ def self_test():
     open(os.path.join(tmp, "launch", "planted-nt.html"), "w").write(
         'const D=[{"builder": "Planted NT Builder", "project": "Other", "key": "X-OK|Planted NT Builder",'
         ' "others": [{"name": "Planted NT Project", "lots": 9}]}];')
+    _dp = os.path.join(os.path.dirname(tmp), "decisions.csv")   # plant: a register where a replaced decision is still settled
+    import decisions as _DD
+    with open(_dp, "w", newline="", encoding="utf-8") as _f:
+        _w = csv.DictWriter(_f, fieldnames=_DD.COLS); _w.writeheader()
+        _w.writerow({**dict.fromkeys(_DD.COLS, ""), "id": "D-900", "topic": "x", "rule_in_force": "new", "ryan_words": "w", "date": "2026-12-11", "status": "settled", "supersedes": "D-901"})
+        _w.writerow({**dict.fromkeys(_DD.COLS, ""), "id": "D-901", "topic": "x", "rule_in_force": "old", "ryan_words": "w", "date": "2026-12-10", "status": "settled"})
+    DEC_HOME["path"], DEC_HOME["view"] = _dp, _dp + ".md"
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     tracked = _tr
     LOOP_HOME["scripts"] = None
     NT_HOME["path"] = None
+    DEC_HOME["path"] = DEC_HOME["view"] = None
     ok = True
     for key, label, _ in CHECKS:
         caught = len(after[key]) > len(base[key])
