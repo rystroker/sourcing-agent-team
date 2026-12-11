@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "built_at": "2026-12-11T16:21:30Z",
+ "built_at": "2026-12-11T16:24:41Z",
  "hubspot_ok_hours": 6,
  "hubspot_warn_hours": 24,
  "sources": {
@@ -95,20 +95,15 @@
   },
   "elementix": {
    "status": "warn",
-   "n_due": 7,
+   "n_due": 1,
    "n_blocking": 0,
-   "headline": "7 checks due",
+   "headline": "1 check due",
    "detail": [
     "8 are in Wake County, which has no mortgage data on record.",
-    "Checks dated Dec 3 to Dec 11.",
-    "Due: JR Homes \u00b7 last checked 2026-12-03: re-check after 7 days",
-    "Due: Cross Custom Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
-    "Due: Four Corners of Charlotte \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
-    "Due: Arthur Rutenberg Homes franchise \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
-    "Due: Family Building Company \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07",
-    "Due: Scott Lee Homes \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07"
+    "Checks dated Dec 7 to Dec 11.",
+    "Due: NEW HOME INC \u00b7 unsure: re-check every 1 day(s); last checked 2026-12-07"
    ],
-   "oldest": "2026-12-03",
+   "oldest": "2026-12-07",
    "label": "Elementix",
    "kind": "refresh",
    "owner": "Claude: the morning run, and any thread that rebuilds before it publishes",
@@ -116,7 +111,7 @@
     "allocation"
    ],
    "affects_text": "loan checks on Allocation",
-   "fix": "Run the 7 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+   "fix": "Run the 1 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
   }
  },
  "history": [
