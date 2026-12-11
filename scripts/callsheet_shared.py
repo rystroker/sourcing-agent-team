@@ -642,7 +642,7 @@ el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-labe
   [...ml.children].forEach(c=>{if(c.id!=="sw")c.hidden=true});const sw=document.getElementById("sw"),fr=document.querySelector(".fresh");
   const rc=document.createElement("div");rc.className="mh-rc";if(sw)rc.appendChild(sw);if(fr)rc.appendChild(fr);
   const key=document.createElement("div");key.className="ltl-key";key.setAttribute("aria-label","Circle key");
-  key.innerHTML='<span><i class="k-g"></i>Done on pace</span><span><i class="k-r"></i>Missed or done late</span><span><i class="k-y"></i>Day 1: email sent, no call logged</span><span><i></i>Not yet · all empty = not started</span><span><i class="k-x"></i>Not live yet (CEO reply)</span>';
+  key.innerHTML='<span><i class="k-g"></i>Done on pace</span><span><i class="k-r"></i>Missed or done late</span><span><i class="k-y"></i>Day 1 half done: call or Email 1 still to log</span><span><i></i>Not yet · all empty = not started</span><span><i class="k-x"></i>Not live yet (CEO reply)</span>';
   const wrap=document.createElement("div");wrap.className="ltl-wrap";wrap.appendChild(key);ml.appendChild(wrap);hr.appendChild(rc)}   /* Ryan, 2026-12-09: "remove the visual in the main header bar"; the six icons live in each Project Status bar */
  if(hr&&(el.parentNode!==hr||hr.lastElementChild!==el))hr.appendChild(el)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}

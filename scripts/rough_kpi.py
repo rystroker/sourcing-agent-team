@@ -49,7 +49,7 @@ def week_of(day):
 
 def loop_dots(slot):
     """The circles scripts/loop.py derived for this builder (Ryan, 2026-12-10: one definition, one function, readers
-    only). [state, hover]: g done on pace, r missed or late, y Day 1 email with no call logged, o not yet, x not live."""
+    only). [state, hover]: g done on pace, r missed or late, y Day 1 half done (call or Email 1 still to log), o not yet, x not live."""
     return slot.get("circles") or []
 
 

@@ -9,8 +9,13 @@ up step is not yet live - so grey that out the second dot and don't count it for
 live=false is shown as "off" and never counts. Then "improve ... from the lens of a systems engineer ... simple
 architecture": one definition (data), one function (here), many readers.
 
-Statuses (plays): done on time · done late · overdue · due · upcoming · not started · email only · control · off.
-Circles: g done on pace · r missed or late · y Day 1 email with no call logged · o not yet · x off (not live).
+Ryan, 2026-12-11: Day 1 is two efforts, a call and Email 1, in either order. The first one logged turns the Day 1 circle
+yellow; the second turns it green ("Both must be determined prior to green"). The half still open is "day 1 open": never
+late, and it takes the next call or rep email whenever that comes. Every later step counts from the first effort ("the
+second sequence stage should always trigger off of the first effort").
+
+Statuses (plays): done on time · done late · overdue · due · upcoming · not started · day 1 open · control · off.
+Circles: g done on pace · r missed or late · y Day 1 half done (call or Email 1 still to log) · o not yet · x off (not live).
 
   python3 -I scripts/loop.py --test
 """
@@ -51,8 +56,6 @@ def assign(arm, touches, today, holidays=frozenset(), loop=None):
     emails = sorted([t for t in touches if t["kind"] == "email"], key=lambda t: t["date"])
     rep_emails = [t for t in emails if not t.get("ceo")]
     ceo_emails = [t for t in emails if t.get("ceo")]
-    # an email as the first attempt does not make the Day 1 call late; that circle shows yellow (Ryan, 2026-12-08)
-    email_only = first is not None and not any(t["date"] == first for t in calls)
     used, plays = set(), []
     prev_live_due = {}                     # day -> due date of live steps, to open each window
 
@@ -74,8 +77,11 @@ def assign(arm, touches, today, holidays=frozenset(), loop=None):
             status = "off"
         elif first is None:
             status = "not started"
-        elif st["step"] == 1 and email_only:
-            status = "email only"
+        elif st["day"] == 1:
+            # Day 1's call and Email 1, either order: each takes the first of its kind whenever it is logged; the half
+            # still open is never late (Ryan, 2026-12-08 for email first; 2026-12-11 for both orders)
+            done = take(calls if st["kind"] == "call" else rep_emails, None)
+            status = "done on time" if done else "day 1 open"
         else:
             pool = ceo_emails if st["owner"] == "ceo" else (calls if st["kind"] == "call" else rep_emails)
             done = take(pool, opens)
@@ -125,12 +131,12 @@ def _circle(ps):
     a, b = ps[0], ps[1]                                     # Day 1: the call and Email 1
     if a["status"] == "not started":
         return ["o", "Day 1 call + Email 1: not started"]
-    if a["status"] == "email only":
-        return ["y", f"Day 1: Email 1 sent {b['done'] or ''} · no call logged".replace("sent  ·", "sent ·")]
     if a["done"] and b["done"]:
-        return ["r" if "late" in a["status"] + b["status"] else "g", f"Day 1: call {a['done']} + Email 1 {b['done']}"]
+        return ["g", f"Day 1: call {a['done']} + Email 1 {b['done']}"]
+    if b["done"]:
+        return ["y", f"Day 1: Email 1 sent {b['done']} · no call logged"]
     if a["done"]:
-        return ["r" if b["status"] == "overdue" else "o", f"Day 1: call {a['done']} · Email 1 " + ("missed" if b["status"] == "overdue" else f"due {b['due']}")]
+        return ["y", f"Day 1: call {a['done']} · Email 1 not sent"]
     return _one(a)
 
 
@@ -139,7 +145,8 @@ def summary(arm, plays, touches, today, holidays, loop=None):
     live = [p for p in plays if p["live"]]
     done = [p for p in live if p["done"]]
     over = [p for p in live if p["status"] == "overdue"]
-    nxt = next((p for p in live if p["status"] in ("due", "upcoming")), None)
+    half = next((p for p in live if p["status"] == "day 1 open"), None)      # Day 1's other half: do it now, never late
+    nxt = half or next((p for p in live if p["status"] in ("due", "upcoming")), None)
     n = len(touches)
     if arm == "control":
         ctl = loop["arms"]["control"]
@@ -152,7 +159,7 @@ def summary(arm, plays, touches, today, holidays, loop=None):
         group, nl, nd = "notstarted", "Day 1 call · starts with your first attempt", ""
     elif over:
         group, nl, nd = "overdue", over[0]["label"], over[0]["due"]
-    elif nxt and (nxt["status"] == "due" or nxt["due"] == today.isoformat()):
+    elif nxt and (nxt["status"] in ("due", "day 1 open") or nxt["due"] == today.isoformat()):
         group, nl, nd = "today", nxt["label"], nxt["due"]
     else:
         group, nl, nd = "later", (nxt or {}).get("label", ""), (nxt or {}).get("due", "")
@@ -187,9 +194,19 @@ def _test():
     r = assign("loop", [ev(D(2026, 12, 7), "call"), ev(D(2026, 12, 7)), ev(D(2026, 12, 8)), ev(D(2026, 12, 9), ceo=True)], D(2026, 12, 10), loop=on)
     p = {x["step"]: x for x in r["plays"]}
     ok["ceo step when live"] = p[3]["done"] == "2026-12-09" and p[5]["done"] is None   # a Day 2 rep email is too early for Email 2
-    # email-only first attempt: yellow Day 1, later call fills the follow-up call
-    r = assign("loop", [ev(D(2026, 12, 7)), ev(D(2026, 12, 9), "call")], D(2026, 12, 10), loop=loop)
-    ok["email only"] = r["circles"][0][0] == "y" and {p["step"]: p for p in r["plays"]}[4]["done"] == "2026-12-09"
+    # Day 1, either order (Ryan, 2026-12-11): the first effort is yellow, the second makes it green, the open half is never late
+    r = assign("loop", [ev(D(2026, 12, 7))], D(2026, 12, 9), loop=loop)
+    ok["email first is yellow"] = r["circles"][0][0] == "y" and r["summary"]["overdue"] == 0 and r["summary"]["next_label"] == r["plays"][0]["label"]
+    r = assign("loop", [ev(D(2026, 12, 7), "call")], D(2026, 12, 9), loop=loop)
+    ok["call first is yellow"] = r["circles"][0][0] == "y" and r["summary"]["overdue"] == 0 and r["summary"]["next_label"] == r["plays"][1]["label"]
+    r = assign("loop", [ev(D(2026, 12, 7)), ev(D(2026, 12, 9), "call")], D(2026, 12, 9), loop=loop)
+    ok["email then call is green"] = r["circles"][0][0] == "g" and {p["step"]: p for p in r["plays"]}[4]["done"] is None
+    r = assign("loop", [ev(D(2026, 12, 7), "call"), ev(D(2026, 12, 8))], D(2026, 12, 9), loop=loop)
+    ok["call then email is green"] = r["circles"][0][0] == "g" and {p["step"]: p for p in r["plays"]}[5]["done"] is None
+    # later steps count from the first effort, whichever it was and whenever Day 1 is finished
+    a = assign("loop", [ev(D(2026, 12, 7))], D(2026, 12, 9), loop=loop)["plays"]
+    b = assign("loop", [ev(D(2026, 12, 7), "call"), ev(D(2026, 12, 9))], D(2026, 12, 9), loop=loop)["plays"]
+    ok["later steps count from the first effort"] = [p["due"] for p in a] == [p["due"] for p in b] and a[3]["due"] == add_bd(D(2026, 12, 7), a[3]["day"] - 1, frozenset()).isoformat()
     # not started; control arm
     ok["not started"] = assign("loop", [], D(2026, 12, 10), loop=loop)["summary"]["group"] == "notstarted"
     r = assign("control", [ev(D(2026, 12, 7), "call")], D(2026, 12, 10), loop=loop)
