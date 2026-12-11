@@ -87,6 +87,10 @@
   {
    "id": "D-020",
    "line": "Web presence, a check inside gate 2 (Real homebuilder): known to us, a company email, or a lookup that finds the builder's own site, a homebuilder and legitimate -> pass; a complete lookup with any 'no' and no company email (only personal or ISP addresses) -> Ryan's 'Needs review: web presence' (one tap to release); no lookup yet -> queued, never held. Holds logged; review 2026-12-18: over 20% released -> back to lowering rank only (D-020; trial, review 2026-12-18)"
+  },
+  {
+   "id": "D-022",
+   "line": "A logged effort (Connected, inbound call or email, meeting) moves the builder out of the Rough on the call sheet at once, marked provisional; the slot opens and the move confirms at the next update. A mis-tap can be undone on the card. One Pool row per builder (registry id). (D-022)"
   }
  ],
  "all": [
@@ -173,6 +177,10 @@
   {
    "id": "D-021",
    "line": "A data-health Fix that Claude can do is work for whichever thread rebuilds: it runs the fix (e.g. due Elementix re-checks) and rebuilds before it publishes; the build prints these under BEFORE YOU PUBLISH (D-021)"
+  },
+  {
+   "id": "D-022",
+   "line": "A logged effort (Connected, inbound call or email, meeting) moves the builder out of the Rough on the call sheet at once, marked provisional; the slot opens and the move confirms at the next update. A mis-tap can be undone on the card. One Pool row per builder (registry id). (D-022)"
   }
  ]
 }
