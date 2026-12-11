@@ -24,7 +24,13 @@ h1{font-size:32px;line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0
 .p.o{background:var(--navy);color:var(--navyt)}
 .fx{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid color-mix(in srgb,var(--blue) 18%,transparent);display:grid;gap:4px}
 .fx li{font-size:13.5px;line-height:1.4;display:flex;gap:8px;align-items:baseline}
-.io{flex:none;font-size:11.5px;font-weight:800;border-radius:5px;padding:0 6px;white-space:nowrap}
+.io{flex:none;min-width:78px;text-align:center;font-size:11.5px;font-weight:800;border-radius:5px;padding:0 6px;white-space:nowrap}
+.key .io{min-width:0}
+.fx a{color:var(--blue);font-weight:700}
+.flds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.flds div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+.flds b{display:block;font-size:12.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.flds span{font-size:14.5px;line-height:1.5}
 .io.w{background:var(--blue);color:#fff}.io.r{border:1.5px solid var(--blue);color:var(--blue)}.io.h{background:var(--rule);color:var(--soft)}
 .cols{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr);gap:0 16px;margin:26px 0 8px;font-size:13px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
 .flow{position:relative}
@@ -62,7 +68,7 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
 .box.y li::before{border-color:var(--yelk);border-radius:50%}
 .box.y li{border-color:color-mix(in srgb,var(--yelk) 25%,transparent)}
 .box small{display:block;color:var(--soft);font-size:13.5px}
-@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.flds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.gate{grid-template-columns:32px minmax(0,1fr);gap:8px 10px}.gate ul{grid-column:2}.gate li{white-space:normal}.gl h3{white-space:normal}.gd{-webkit-line-clamp:unset}}
 @media(max-width:640px){
  .cols{display:none}
@@ -73,18 +79,29 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
  .app h3{font-size:18px}
  .app::before{content:"In our app";display:block;font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
  .hs::before{content:"In HubSpot";display:block;font-size:12px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
- .key{flex-direction:column;align-items:flex-start;gap:6px}
+ .key{gap:6px}
+ .fx li{flex-direction:column;align-items:flex-start;gap:2px}
+ .flds{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 
 <div class="wrap">
   <h1>From county filing to HubSpot deal</h1>
-  <div class="key"><span class="ki"><span class="p m">HubSpot match</span>checks for an existing record</span><span class="ki"><span class="p n">+ New</span>adds a record</span><span class="ki"><span class="p o">Owner = rep</span>owner set</span></div>
-  <div class="key"><span class="ki"><span class="io w">App writes</span>our integration writes these fields</span><span class="ki"><span class="io r">App reads</span>our integration reads them</span><span class="ki"><span class="io h">HubSpot / rep</span>no integration</span></div>
+  <div class="key"><span class="p m">HubSpot match</span><span class="p n">+ New</span><span class="p o">Owner = rep</span><span class="io w">We write</span><span class="io r">We read</span><span class="io h">Rep does it</span></div>
 
   <div class="cols"><span></span><span>In our app</span><span>In HubSpot</span></div>
   <div class="flow" id="flow"></div>
   <div class="foot">One Lead per project. One company per builder.</div>
+
+  <h2 id="fields">The 16 Lead fields (written at step 3)</h2>
+  <p class="sub2">Same names as the Deal where they exist, so a workflow can copy them.</p>
+  <div class="flds">
+    <div><b>Identity</b><span>Project key · Project name · Site code · Parcel APN</span></div>
+    <div><b>Location</b><span>Street · City · County · State · Market</span></div>
+    <div><b>Project</b><span>Lots · Project type</span></div>
+    <div><b>Signal</b><span>Type · Date · Source</span></div>
+    <div><b>Pool</b><span>Loan check at Pool · Pool date</span></div>
+  </div>
 
   <h2>Step 2: the six gates, in order</h2>
   <p class="sub2">First miss stops the lead. Missing fact = waiting.</p>
@@ -128,15 +145,15 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
     {h:"Reachable",d:"Free sources first; paid unlock last.",f:[["Decision maker","owner or officer"],["Verified email or phone","HubSpot, Keenan, Elementix"]]}
   ];
   const S=[
-    {h:"Signal",a:"Plan or plat filed (Keenan)",t:M("name"),s:"Existing company found, or none",n:"owner unchanged",fx:[["r","Company: name, owner, lifecycle, deals"]]},
-    {h:"Six gates",a:"Checked in order, free checks first",chips:true,t:M("exact key")+N("Company & Contact"),s:"Only for a contact we pay for",n:"new company: owner blank",fx:[["r","Contact: email, phone · Company: domain"],["w","Company: name, domain · Contact: name, title, email, phone"]]},
-    {h:"Allocation Pool",a:"Passed all six gates; sent to the Pool",t:M("live search")+N("Company & Contact if new")+N("Lead"),s:"Lead: New",n:"Lead owner blank",fx:[["w","Lead: name + 16 project fields"],["w","Lead → Company, Contact links"]]},
-    {h:"Allocated",a:"Ryan assigns it to a rep",t:O,s:"On company, contacts and Lead",n:"no emails sent yet",fx:[["w","Owner on Company, Contacts, Lead"]]},
-    {h:"Sequence",a:"Rep starts it; app shows the day",t:"",s:"Lead: Attempting",fx:[["h","Enrolled in sequence; Lead stage"],["r","Date entered Attempting → day N"]]},
-    {h:"Engaged",a:"Reply, connected call or meeting",t:"",s:"Lead: Connected",n:"9 quiet months → owner blank",fx:[["h","Calls, emails (Granola or the app)"],["r","Lead stage; last activity"]]},
-    {h:"Project",a:"Rep confirms project and need",t:N("Deal"),s:"Lead: Qualified · Deal: New Submission",n:"No → Lead: Disqualified, with reason",fx:[["h","Deal created by the rep"],["h","Workflow copies Lead fields → Deal"]]}
+    {h:"Signal",a:"Plan or plat filed (Keenan)",t:M("name"),s:"Existing company found, or none",fx:[["r","Company: name, owner, lifecycle, deals"]]},
+    {h:"Six gates",a:"Checked in order, free checks first",chips:true,t:M("exact key")+N("Company & Contact"),s:"Only for a contact we pay for",n:"new company: owner blank",fx:[["r","Contact: email, phone · Company: domain"],["w","Company + Contact: name, domain, title, email, phone"]]},
+    {h:"Allocation Pool",a:"Passed all six gates; sent to the Pool",t:M("live search")+N("Company & Contact if new")+N("Lead"),s:"Lead: New",n:"Lead owner blank",fx:[["w","Lead: name + <a href=\"#fields\">16 project fields ↓</a>"],["w","Lead → Company, Contact links"]]},
+    {h:"Allocated",a:"Ryan assigns it to a rep",t:O,s:"On company, contacts and Lead",n:"no emails sent yet"},
+    {h:"Sequence",a:"Rep starts it; app shows the day",t:"",s:"Lead: Attempting",fx:[["h","Rep enrolls; Lead stage"],["r","Day N from Attempting date"]]},
+    {h:"Engaged",a:"Reply, connected call or meeting",t:"",s:"Lead: Connected",n:"9 quiet months → owner blank",fx:[["h","Rep logs calls and emails"],["r","Lead stage; last activity"]]},
+    {h:"Project",a:"Rep confirms project and need",t:N("Deal"),s:"Lead: Qualified · Deal: New Submission",n:"No → Lead: Disqualified, with reason",fx:[["h","Rep creates Deal; workflow copies Lead fields"]]}
   ];
-  document.getElementById("flow").innerHTML=S.map((x,i)=>`<div class="row"><span class="num">${i+1}</span><div class="app"><h3>${x.h}</h3><p>${x.a}</p>${x.chips?`<div class="chips">${G.map((g,j)=>`<a href="#g${j+1}">${g.h}</a>`).join("")}</div>`:""}</div><div class="hs"><div class="tags">${x.t}</div><p>${x.s}</p>${x.n?`<span class="note">${x.n}</span>`:""}${x.fx?`<ul class="fx">${x.fx.map(f=>`<li><span class="io ${f[0]}">${{r:"App reads",w:"App writes",h:"HubSpot / rep"}[f[0]]}</span>${f[1]}</li>`).join("")}</ul>`:""}</div></div>`).join("");
+  document.getElementById("flow").innerHTML=S.map((x,i)=>`<div class="row"><span class="num">${i+1}</span><div class="app"><h3>${x.h}</h3><p>${x.a}</p>${x.chips?`<div class="chips">${G.map((g,j)=>`<a href="#g${j+1}">${g.h}</a>`).join("")}</div>`:""}</div><div class="hs"><div class="tags">${x.t}</div><p>${x.s}</p>${x.n?`<span class="note">${x.n}</span>`:""}${x.fx?`<ul class="fx">${x.fx.map(f=>`<li><span class="io ${f[0]}">${{r:"We read",w:"We write",h:"Rep does it"}[f[0]]}</span><span>${f[1]}</span></li>`).join("")}</ul>`:""}</div></div>`).join("");
   document.getElementById("gates").innerHTML=G.map((g,i)=>`<div class="gate" id="g${i+1}"><span class="gn">${i+1}</span><div class="gl"><h3>${g.h}</h3><p class="gd">${g.d}</p></div><ul>${g.f.map(t=>`<li><b>${t[0]}</b> · <span>${t[1]}</span></li>`).join("")}</ul></div>`).join("");
 }
 </script>
