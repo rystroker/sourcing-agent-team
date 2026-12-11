@@ -42,12 +42,16 @@
   "elementix": {
    "label": "Elementix",
    "kind": "refresh",
-   "owner": "Claude's morning run",
-   "fix": "Re-run today's Elementix loan checks. A Priority project with no check already blocks publishing.",
+   "owner": "Claude: the morning run, and any thread that rebuilds before it publishes",
+   "fix": "Run the due Elementix re-checks (any thread, before publishing). A Priority project with no check at all blocks publishing.",
    "affects": [
     "allocation"
    ],
-   "affects_text": "loan checks on Allocation"
+   "affects_text": "loan checks on Allocation",
+   "fix_by_status": {
+    "warn": "Run the {n} due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked.",
+    "fail": "Run the Elementix loan check for the {n} unchecked Priority project(s) now. Publishing is blocked until they are screened."
+   }
   }
  }
 }

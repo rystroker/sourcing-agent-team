@@ -17,7 +17,7 @@ Order (each step reads only what the steps before it wrote, and the newest pull 
   6. check_run.py --date --baseline <the live build's findings>, check_picks.py --date: check_run blocks only on a
      blocking check with a finding the live build did not have; flags never block (rules "checks"; Ryan, 2026-12-10).
 Rebuilding the same sources twice gives byte-identical apps. Stdlib only; no connector call."""
-import argparse, os, subprocess, sys
+import argparse, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (script, raw folder whose plan.json marks a pull planned today)
@@ -97,6 +97,16 @@ def main():
         print("\nNOT READY TO PUBLISH: " + ", ".join(f"{k} {c}" for k, c in failed)
               + " (a pull that failed keeps its earlier file; a failed check means do not publish)")
         return 1
+    # Ryan, 2026-12-11 (D-021): a data-health Fix is work for the thread that rebuilds, not text. Every source that is not
+    # ok and has a fix Claude can do is printed here, first, so the thread runs it and rebuilds before it publishes.
+    try:
+        _dh = json.load(open(os.path.join(ROOT, "runs", a.date, "data-health.json"), encoding="utf-8"))["sources"]
+        _todo = [f"{v.get('label', k)}: {v['fix']}" for k, v in _dh.items() if v.get("status") != "ok" and v.get("fix")
+                 and "Claude" in str(v.get("owner", ""))]
+    except (OSError, ValueError, KeyError):
+        _todo = []
+    if _todo:
+        print("\nBEFORE YOU PUBLISH (D-021: run these, then rebuild):\n  - " + "\n  - ".join(_todo))
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     print(f"\nREADY TO PUBLISH: runs/{a.date}/launch/app.html and gtm-app.html (build record: launch/build.json), built on {head}. "
           "Publish now, then commit and push the launch files to main at once (reference/app-threads.md).")

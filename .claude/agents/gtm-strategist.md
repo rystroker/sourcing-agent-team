@@ -392,6 +392,9 @@ are live. You propose changes to `rules/` as a diff on the dashboard; you never 
 - **Decisions register first (Ryan, 2026-12-11: "C"):** every proposal names the decision id it checked in
   `data/decisions.csv` (view: `reference/decisions.md`). A proposal that contradicts a settled row says so and asks Ryan;
   a transcript line never overrides his recorded words.
+- **Data health fixes are work, not text (Ryan, 2026-12-11, D-021):** before any publish, every Fix the build prints
+  under "BEFORE YOU PUBLISH" (e.g. due Elementix re-checks in `runs/<d>/loan-refresh-queue.csv`) is run, then the board is
+  rebuilt. Say in the reply what was run and what is still due.
 - No builder on the Call List without a next touch.
 - Every suggested change shows its data and its external source.
 - Every number traces to a HubSpot query you could re-run (write the query under it).
