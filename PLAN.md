@@ -165,15 +165,15 @@ the optimal process" → "A yes". Builder-first, trigger-driven, verify once; th
 7 Learn (weekly)                            trigger -> engaged -> submitted by trigger type and source; Keenan's weekly number
 ```
 
-**Qualified = 6 gates, every one proven (Ryan, 2026-12-09: "a").** Unknown is a fail, never a pass.
+**Qualified = 6 gates, every one proven (Ryan, 2026-12-09: "a").** Unknown is a fail, never a pass. The gates run in this order, free checks first, paid last; a lead is reported at its first miss (Ryan, 2026-12-11: "the order Is Important", then "a").
 
 | Gate | Passes only if | Proof |
 |---|---|---|
+| Timely | in or near the call window, not already building | filing date + permit count |
 | Real homebuilder | builds homes for sale; not a land developer, vendor or nonprofit | registry + Elementix company |
 | Real project | 5+ single-family lots, named, plan or plat | Keenan's filing |
-| Truly theirs | the parcel owner or deed matches the builder | two sources: Keenan + Elementix deed / parcel owner |
-| Timely | in or near the call window, not already building | filing date + permit count |
 | Not financed | open construction loans cover under 75% of the lots | Elementix loan check |
+| Truly theirs | the parcel owner or deed matches the builder | two sources: Keenan + Elementix deed / parcel owner |
 | Reachable | a deliverable email or working phone for a decision maker | contact order, confidence "verified" |
 
 Only all six at "verified" go to the Pool automatically; "likely" is an exception. Precision is measured by the rep's
@@ -257,5 +257,6 @@ Ryan, 2026-12-10: "I want to tidyup all of my ongoing efforts and stamp the MVP.
 - 2026-12-09: step 6 done (Ryan: "a - you don't need my approval to finish this out. continue until completed"): the funnel log is the one record of the Rough; rough-state.json is its daily view.
 - 2026-12-09: section 11 added: the target lead process, builder-first and trigger-driven (Ryan: "A yes").
 - 2026-12-09: section 11: qualified = 6 proven gates, two sources for the builder-project tie; exceptions as patterns (Ryan: "a").
+- 2026-12-11: section 11: the 6 gates run in a fixed order (Timely, Real homebuilder, Real project, Not financed, Truly theirs, Reachable); first miss reported; the 5-gate "Fit" grouping retired (Ryan: "the order Is Important", "a").
 - 2026-12-09: section 11: the sales manager workflow, auto-approve to the Pool with undo (Ryan: "a").
 - 2026-12-10: section 12 added: the MVP stamp, what is live and what is open (Ryan: "I want to tidyup all of my ongoing efforts and stamp the MVP").

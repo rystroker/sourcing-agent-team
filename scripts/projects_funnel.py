@@ -13,8 +13,9 @@ speak to any builder that has a live, qualified project").
 One project = one site of one builder, deduped across the tabs: a lead row on a Projects site (same builder, same
 project name) is the same project; the lead row wins (it carries Verify facts and contacts).
 
-Five gates in order, each from scripts/verify_rule.py gates() (one engine): Timing -> Fit (homebuilder + project) ->
-Financing -> Address (theirs) -> Contact. Unknown is waiting, never a pass. A project's stop = its first gate that is not
+The 6 gates in the rules' order (intake.gates; Ryan, 2026-12-11: "the order Is Important", free checks first, paid last),
+each from scripts/verify_rule.py gates() (one engine): Timely -> Real homebuilder -> Real project -> Not financed ->
+Truly theirs -> Reachable. Unknown is waiting, never a pass. A project's stop = its first gate that is not
 a pass. Mode "shadow" (rules intake.verify.one_funnel.mode): the file is shown, nothing is dealt from it.
 """
 import argparse, collections, csv, datetime as dt, json, os, re, sys
@@ -26,8 +27,9 @@ import verify_rule as VR     # noqa: E402
 import registry as RG        # noqa: E402
 
 LIVE = "Lots planned or platted, no homes started"
-ORDER = [("Timing", ["timely"]), ("Fit", ["homebuilder", "project"]), ("Financing", ["not_financed"]),
-         ("Address", ["theirs"]), ("Contact", ["reachable"])]
+GATE_NAME = {"timely": "Timely", "homebuilder": "Real homebuilder", "project": "Real project",
+             "not_financed": "Not financed", "theirs": "Truly theirs", "reachable": "Reachable"}
+ORDER = [(GATE_NAME.get(g, g), [g]) for g in VR.GATES]   # one stage per gate, in the rules' order
 PASS_SCREEN = {"CLEAR", "NO DATA"}
 
 
@@ -145,10 +147,14 @@ def self_test():
     g = {k: ("pass", "ok") for k in VR.GATES}
     assert stop_of(g) == (None, "pass", "qualified")
     g2 = {**g, "timely": ("unknown", "waiting: the date is an estimate")}
-    assert stop_of(g2)[0] == "Timing" and stop_of(g2)[1] == "unknown"
+    assert stop_of(g2)[0] == "Timely" and stop_of(g2)[1] == "unknown"
     g3 = {**g, "theirs": ("fail", "another builder")}
     c, q = cascade([({"id": 1}, g), ({"id": 2}, g2), ({"id": 3}, g3)])
-    assert [x["kept"] for x in c] == [2, 2, 2, 1, 1] and len(q) == 1, c
+    assert [x["kept"] for x in c] == [2, 2, 2, 2, 1, 1] and len(q) == 1, c
+    # Ryan, 2026-12-11: "the order Is Important": free checks first, paid last; the reported stop is the first miss
+    assert [x["gate"] for x in c] == ["Timely", "Real homebuilder", "Real project", "Not financed", "Truly theirs", "Reachable"]
+    g4 = {**g, "homebuilder": ("fail", "land developer"), "reachable": ("unknown", "no contact")}
+    assert stop_of(g4)[0] == "Real homebuilder"
     assert pkey("B1", "Oak Ridge, Phase 2") == pkey("B1", "oak ridge phase 2")
     assert loan_of("x", "Wake", {}) == "NO DATA" and loan_of("k", "", {"k": {"decision": "drop"}}) == "LOAN IN PLACE"
     print("projects_funnel self-test: PASS")

@@ -599,6 +599,19 @@
   },
   "gates": [
    {
+    "id": "timely",
+    "question": "Is it in or near its call window, and not already building?",
+    "sources": [
+     "Keenan's stage and filing date"
+    ],
+    "on_fail": [
+     "TOO_LATE"
+    ],
+    "on_unknown": [
+     "NO_DATE"
+    ]
+   },
+   {
     "id": "homebuilder",
     "question": "Is it a real homebuilder (not a land developer, nonprofit or held name)?",
     "sources": [
@@ -628,6 +641,19 @@
     ]
    },
    {
+    "id": "not_financed",
+    "question": "Is it not already financed (open construction loans under 75% of its lots)?",
+    "sources": [
+     "Elementix loan check"
+    ],
+    "on_fail": [
+     "LOAN_IN_PLACE"
+    ],
+    "on_unknown": [
+     "LOAN_UNCLEAR"
+    ]
+   },
+   {
     "id": "theirs",
     "question": "Is the project truly theirs? Two sources: Keenan's filing and the Elementix parcel owner",
     "sources": [
@@ -640,32 +666,6 @@
     "on_unknown": [
      "NO_SITE",
      "OWNER_UNTIED"
-    ]
-   },
-   {
-    "id": "timely",
-    "question": "Is it in or near its call window, and not already building?",
-    "sources": [
-     "Keenan's stage and filing date"
-    ],
-    "on_fail": [
-     "TOO_LATE"
-    ],
-    "on_unknown": [
-     "NO_DATE"
-    ]
-   },
-   {
-    "id": "not_financed",
-    "question": "Is it not already financed (open construction loans under 75% of its lots)?",
-    "sources": [
-     "Elementix loan check"
-    ],
-    "on_fail": [
-     "LOAN_IN_PLACE"
-    ],
-    "on_unknown": [
-     "LOAN_UNCLEAR"
     ]
    },
    {
@@ -828,7 +828,10 @@
     "timing_cap_months": 24,
     "estimated_date_waits": false,
     "extrapolate_missing_dates": true,
-    "rep_confirms": ["exists", "stage"],
+    "rep_confirms": [
+     "exists",
+     "stage"
+    ],
     "missing_permits_waits": true,
     "developer_plat_from_first_lot_deed": true,
     "mode": "shadow"
