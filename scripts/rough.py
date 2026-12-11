@@ -719,6 +719,9 @@ def run(a):
             continue
         if any(e["kind"] == "call" and e["date"] == d for e in by_co.get((t_, cid), [])):
             continue
+        # v2 (Ryan, 2026-12-11): a call the app logged in HubSpot is that HubSpot call; never count it twice, any day
+        if c.get("hs_call_id") and any(str(e.get("act_id", "")) == str(c["hs_call_id"]) for es in by_co.values() for e in es):
+            continue
         APP.setdefault((t_, cid), []).append({"rep": t_, "company_id": cid, "name": c.get("builder", ""), "kind": "call", "date": d,
                                               "disposition": c.get("outcome"), "texted": False, "connected": c.get("outcome") == "Connected",
                                               "duration_min": None, "act_id": "app:" + str(c.get("tap", "")), "app": True})

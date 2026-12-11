@@ -1,5 +1,5 @@
 {
- "$comment": "One rep-input record (Ryan, 2026-12-10, systems-engineer changes S1, S7, S9: 'A'). Every row a rep writes from the app lives in the app db collection engage_checks, one shape, keyed and idempotent. kind: check = the Quick check (rows written before 2026-12-10 carry no kind and are read as check); call = one phone call outcome (phone calls only: 'HubSpot will automatically track the replies'); not_theirs = the listed project is not this builder's. Reader and validator: scripts/rep_inputs.py.",
+ "$comment": "One rep-input record (Ryan, 2026-12-10, systems-engineer changes S1, S7, S9: 'A'). Every row a rep writes from the app lives in the app db collection engage_checks, one shape, keyed and idempotent. kind: check = the Quick check (rows written before 2026-12-10 carry no kind and are read as check); call = one phone call outcome (phone calls only: 'HubSpot will automatically track the replies'); not_theirs = the listed project is not this builder's. Reader and validator: scripts/rep_inputs.py. v2 (Ryan, 2026-12-11): a call row is also the receipt of the HubSpot call the rep logged from the app: hs_status (logged / sending / sent / not linked / other list / no hubspot / failed <why>), hs_call_id, contact (name only), note (the rep's notes, phone numbers and emails removed).",
  "type": "object",
  "required": ["kind", "builder", "rep", "at"],
  "properties": {
@@ -26,6 +26,10 @@
   "loan_kind": {"type": "string"},
   "loan_check_ours": {"type": "string"},
   "loan_check_result": {"type": "string"},
+  "hs_status": {"type": "string"},
+  "hs_call_id": {"type": "string", "pattern": "^\\d*$"},
+  "contact": {"type": "string"},
+  "note": {"type": "string"},
   "q1": {}, "q2": {}
  },
  "additionalProperties": false
