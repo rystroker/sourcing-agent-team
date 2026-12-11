@@ -814,7 +814,7 @@ const mon=d=>Kit.date(d);
 const WEBFLAG=__WEBFLAG__;   /* rules intake.web_presence.flag: only freemail addresses, no company domain (Ryan, 2026-12-10) */
 const LTONE=(l,r)=>l==="CLEAR"?"ok":(r&&r.band===1.6)||/IN PLACE/.test(l||"")?"bad":/^(NO ADDRESS|ENTITY MATCH|NO DATA|LOAN INTEL)$/.test(l||"")?"neutral":l?"warn":"neutral";
 let armed=false;let P={};try{P=JSON.parse(localStorage.getItem("picks2")||"{}")}catch(_){}
-let cur=0;const open={1:true,1.3:true,1.4:true,1.5:true,1.6:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
+let cur=0;const open={1:true,1.3:true,1.4:true,1.5:true,1.6:true,1.7:true,2:false,3:false,4:false,5:false,6:false,7:false,8:false,99:false};let alOk=false;   /* Ryan, 2026-12-06: "always start the Allocated section ... collapsed" */
 /* Ryan, 2026-12-06: "Once a builder Is allocated on the allocation page, It needs to move to an "Allocated" section at the
    very bottom." A Ben or Mike pick leaves its group for Allocated; a Pass stays where it is. */
 /* Ryan, 2026-12-07: "I just clicked 'B' ... they seemed to disappear ... That should not happen until I release the picks":
@@ -905,7 +905,7 @@ const know=[r.heads,r.note].filter(Boolean).join(" ");
 const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.detail)}</div>`).join(""),r.others.length)+(r.more?`<small>and ${r.more} more</small>`:""):"None on record.";
 const BH=Kit.bh(r,{rank:cur+1});
 const pk=P[key(r)]||"",ST=pk==="Ben"||pk==="Mike"?Kit.chip((r.kept===pk?"In ":"Allocated to ")+pk+(r.kept===pk?"'s Rough":""),"ok"):pk==="Pass"?Kit.chip("Passed","neutral"):Kit.chip("Not allocated","warn");
-const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}</section>`;
+const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}${r.entity_flag?Kit.chip(r.entity_flag,"warn"):""}</section>`;
 document.getElementById("file").innerHTML=`${SB}<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
@@ -1534,8 +1534,29 @@ def main():
             c["loanp"] = lp
     # Ryan, 2026-12-10 (from Ben, after Level Up Contracting declined): a builder with no website (only freemail addresses, no
     # company domain; facts.web_presence) sorts last inside its group and shows a NO WEBSITE flag. A fact, never a gate.
+    # Ryan, 2026-12-11 ("A with the 3 conditions", D-020): a Priority builder with no website found after a lookup and only
+    # personal-domain emails waits in "Priority NEEDS REVIEW" (Ryan picks to release it); every hold is logged for the
+    # Dec 18 review. A builder with no lookup yet keeps its group and is queued (runs/<d>/web-lookup-queue.csv).
+    _WL = _F.web_lookups()
+    BANDS[1.7] = "Priority NEEDS REVIEW (no website found)"
+    _holds, _queue = [], []
     for c in board:
-        c["web"] = _F.web_presence(c.get("sheet_builder") or c.get("builder") or "", str(c.get("hubspot_company_id") or "") or None, RUN)[0]
+        _wb = c.get("sheet_builder") or c.get("builder") or ""
+        _v, _src, _hold = _F.web_status(_wb, str(c.get("hubspot_company_id") or "") or None, RUN, _WL)
+        c["web"] = _v
+        _F.mark_personal_emails(c.get("contacts"), _v)
+        c["entity_flag"] = _F.entity_name_flag(_wb)
+        if str(c.get("group_label", "")).startswith("Priority") and not c.get("kept"):
+            if _hold:
+                c["band"], c["group_label"] = 1.7, BANDS[1.7]
+                c["verdict"] = "needs review: no website found after a lookup, only personal-domain email (D-020)"
+                _holds.append({"builder": _wb, "project": c.get("project", ""), "reason": _src, "held_on": RUN})
+            elif _v != "yes" and _F.bkey(_wb) not in _WL:
+                _queue.append({"builder": _wb, "web": _v, "source": _src})
+    for _name, _rows, _cols in (("web-holds.csv", _holds, ["builder", "project", "reason", "held_on"]),
+                                ("web-lookup-queue.csv", _queue, ["builder", "web", "source"])):
+        with open(os.path.join(ROOT, "runs", RUN, _name), "w", newline="", encoding="utf-8") as _f:
+            _w = _c2.DictWriter(_f, fieldnames=_cols); _w.writeheader(); _w.writerows(_rows)
     board.sort(key=lambda c: (c["band"], _F.web_last(c["web"]), c.pop("_sub", 0)))
     # CLAUDE.md: "Engaged or later never enters the Rough." A builder in a rep's My Projects (owned, Engaged or later, with a
     # live project; scripts/rough_kpi.py my_projects) is not allocatable: it leaves the Priority groups for the Flow tab

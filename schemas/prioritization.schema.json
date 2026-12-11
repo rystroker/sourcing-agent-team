@@ -2162,8 +2162,29 @@
       "flag": {
        "type": "string",
        "minLength": 1
+      },
+      "personal_email_note": {
+       "type": "string"
       }
      }
+    },
+    "entity_name": {
+     "type": "object",
+     "required": [
+      "suffix_pattern",
+      "flag"
+     ],
+     "properties": {
+      "suffix_pattern": {
+       "type": "string",
+       "minLength": 3
+      },
+      "flag": {
+       "type": "string",
+       "minLength": 3
+      }
+     },
+     "additionalProperties": false
     }
    }
   },
