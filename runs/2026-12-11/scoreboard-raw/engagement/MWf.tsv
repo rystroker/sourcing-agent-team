@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM MEETING_EVENT WHERE COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-12' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [pulled 2026-12-11 refresh]
-# footer: Showing 3 of 3 total results. [3rd 2026-12-11 refresh: 2 Ben meetings on 2026-12-11 (18003574052, 21134974356) no longer in HubSpot]
+# footer: Showing 3 of 3 total results. [4th 2026-12-11 refresh: re-read live, unchanged]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-12-10T21:30:00Z	Ben Conte (404745642)	22831272813
 2026-12-10T15:00:00Z	Michael Lipman (81820750)	39739680635

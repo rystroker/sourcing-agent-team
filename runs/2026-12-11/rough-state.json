@@ -32,7 +32,7 @@
   "mike: RiverWILD linked to HubSpot company 62362749024 (was 31952098156)",
   "ben: Impression Homes linked to HubSpot company 62362748263 (was 62356610688)",
   "refill suggests, the Pool decides: mike 6; ben 13 suggested on the Allocation Pool, waiting for Ryan's release",
-  "board picks loaded on Ryan's word (2026-12-11): 13 change(s)"
+  "board picks loaded on Ryan's word (2026-12-11): 14 change(s)"
  ],
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-11)",
  "reps": {
@@ -1171,6 +1171,18 @@
      "slot": 15,
      "touches": 0,
      "why": "duplicate_builder"
+    },
+    {
+     "builder": "JSJ Builders",
+     "by": "Ryan Stroker",
+     "company_id": "29214346911",
+     "entered": "2026-12-11",
+     "quote": "Any company lifecycle stage that is engaged or further along does not qualify for the \"loop\" or the Rough. ... Remove them and put them in a new bucket called \"My Projects\"",
+     "removed_on": "2026-12-11",
+     "slot": null,
+     "to": "My Projects",
+     "touches": 0,
+     "why": "engaged at entry (in Ben's My Engaged Builders; seen in a later pull the same day)"
     }
    ],
    "slots": [

@@ -23,14 +23,14 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Triage: no lead from a builder already worked | FAIL | 10 |
 | Rules: one home, every change logged | pass | 0 |
 | Rules schema: types, required keys, ranges | pass | 0 |
-| Funnel log: the one record; the Rough view and Rough log match it | FAIL | 1 |
+| Funnel log: the one record; the Rough view and Rough log match it | pass | 0 |
 | Pulls: every pulled file matches its schema | pass | 0 |
 | One build: published apps match a fresh build | pass | 0 |
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
-| Every logged touch reaches its Rough card | FAIL | 1 |
+| Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company | FAIL | 3 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
@@ -59,14 +59,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - Four Corners of Charlotte (pi:1650056): already worked (company in a Rough) but on the triage list
 - Four Corners of Charlotte (pi:1650531): already worked (company in a Rough) but on the triage list
 - Four Corners of Charlotte (pi:1650092): already worked (company in a Rough) but on the triage list
-
-## Funnel log: the one record; the Rough view and Rough log match it
-
-- Rough log: Sangster Investments calls: 2 (rough-state) vs 1 (funnel log)
-
-## Every logged touch reaches its Rough card
-
-- mike: RiverWILD shows 0 touches but 2 are logged since 2026-12-01 (HubSpot record 62362749024; the slot tracks 31952098156)
 
 ## Every Allocation builder has a HubSpot company
 

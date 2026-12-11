@@ -135,6 +135,11 @@ def main():
     run = os.path.join(ROOT, "runs", a.date)
     st = R.F.rough_state(a.date)   # today's view, through facts.py (systems plan step 6)
     picks = read_picks(a.picks, a.released_only, a.date)
+    _raw = json.load(open(a.picks, encoding="utf-8"))
+    _raw = _raw.get("docs", _raw) if isinstance(_raw, dict) else _raw
+    LOADED = {(d.get("data", d) or {}).get("builder"): (d.get("data", d) or {}).get("loaded_at") for d in _raw if isinstance(d, dict)}
+    RULE_ENGAGED = ('Any company lifecycle stage that is engaged or further along does not qualify for the "loop" or the Rough. '
+                    '... Remove them and put them in a new bucket called "My Projects"')
     where = {s["builder"]: (t, s) for t, rep in st["reps"].items() for s in rep["slots"] if s.get("status") == "filled"}
     cands = {R.norm(c["builder"]): c for c in R.load_candidates(os.path.join(run, "call-list.csv"), None, today)}
     # A pick is Ryan's judgment: a builder the refill's gates would skip (loan screen, contact on record) still loads
@@ -158,6 +163,15 @@ def main():
         if picks[b] in TAG and (b in engaged or lc in ("opportunity", "customer")):
             why = f"in {engaged[b].title()}'s My Engaged Builders" if b in engaged else f"HubSpot lifecycle {LATE[lc]}"
             skipped.append((b, picks[b], why)); problems.append(f"{b}: picked for {picks[b]}, not added: Engaged or later ({why})")
+            # Ryan, 2026-12-11 (JSJ Builders): a pick loaded earlier today that a later pull shows engaged left the Rough today.
+            # rough.py rebuilt today without it, so close its entry in the record (Ryan's standing rule, 2026-12-04)
+            if a.apply and str(LOADED.get(b) or "").startswith(a.date):
+                _c = cands.get(R.norm(b)) or {}
+                st["reps"][TAG[picks[b]]].setdefault("removed", []).append({
+                    "builder": _c.get("builder") or b, "company_id": _c.get("company_id"), "slot": None, "entered": a.date,
+                    "touches": 0, "removed_on": a.date, "by": "Ryan Stroker",
+                    "quote": RULE_ENGAGED, "why": f"engaged at entry ({why}; seen in a later pull the same day)", "to": "My Projects"})
+                plan.append(f"close   {b}: loaded earlier today, engaged ({why}); moves to My Engaged Builders")
             del picks[b]
         elif picks[b] in TAG and lc == "164524984":
             # Ryan, 2026-12-09 (Raleigh Custom Homes): "take it off If It's disqualified"
