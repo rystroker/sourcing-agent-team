@@ -294,7 +294,7 @@ small{color:var(--muted)}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
 .item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
 .pq-g{display:inline-flex;gap:4px}.pq{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:6px;border:1px dashed var(--k-border-2,#9AA3AF);color:var(--muted);font:700 11px/1 var(--k-f-body);cursor:pointer;background:var(--panel)}
-.pq:hover{border-style:solid;color:var(--fg)}.pq.on{border:1.5px dashed #0073E6;color:#0073E6;background:#E8F2FD}
+.pq:hover{border-style:solid;color:var(--fg)}.pq.on{border:1.5px dashed #0073E6;color:#0073E6;background:#E8F2FD}.pq.sug{border:1.5px dashed #98A2B3;color:#475467;background:#FFFFFF}
 .pq.pq-no,.pk.pq-no{background:#D92D20!important;border:1.5px solid #D92D20!important;color:#FFFFFF!important;transition:none}
 .pkst{display:inline-flex;align-items:center;gap:3px}.pkst em{font-style:normal;color:#0073E6;font-size:12px}.pkst.rel .k-rep i{background:#0073E6}
 .relbtn{margin-left:auto;background:#FFFFFF;color:#0073E6;border:0;border-radius:6px;font:600 12px/1 var(--k-f-body);padding:6px 10px;cursor:pointer}.relbtn:hover{background:#E8F2FD}
@@ -693,7 +693,7 @@ document.getElementById("list").innerHTML=h}
 /* v2, Ryan 2026-12-08: "What kind of a loan is secondary to 'have they lined up financing?' We need them to adjust any of the
    data that is incorrect. Units, stage, loan clear?" Part 1 checks our facts (Right / Fix / Not asked); Part 2 asks about
    financing, then the loan kind; the loan check is graded from that answer. Every row needs an answer before Save. */
-const STAGES=["Plan in review","Plan approved","Plat in review","Platted","Building","No project yet"];
+const STAGES=["Plan in review", "Plan approved", "Plat in review", "Platted", "Building", "Already built", "No project yet"];   /* one stage list: rules quick_check.stages (Ryan, 2026-12-11: "Already built", D-018) */
 const FIN=["Not asked","Not yet, still looking","Yes, lined up","Self-funded"],KINDQ=new Set(["Not yet, still looking","Yes, lined up"]);
 const KINDS=["Construction (finished lots)","A,D&C (land + build)","Land development only","Bank line"];
 let ECK={},EDB=null,EUID="",EDR={},ECKSEL={},ECKPOP={};

@@ -1018,5 +1018,19 @@
   ],
   "flag_escalate_days": 3,
   "publish_rule": "no_regression"
+ },
+ "quick_check": {
+  "stages": [
+   "Plan in review",
+   "Plan approved",
+   "Plat in review",
+   "Platted",
+   "Building",
+   "Already built",
+   "No project yet"
+  ],
+  "excludes_project": [
+   "Already built"
+  ]
  }
 }

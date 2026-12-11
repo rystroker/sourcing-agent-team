@@ -289,7 +289,7 @@ document.getElementById("list").innerHTML=h}
 /* v2, Ryan 2026-12-08: "What kind of a loan is secondary to 'have they lined up financing?' We need them to adjust any of the
    data that is incorrect. Units, stage, loan clear?" Part 1 checks our facts (Right / Fix / Not asked); Part 2 asks about
    financing, then the loan kind; the loan check is graded from that answer. Every row needs an answer before Save. */
-const STAGES=["Plan in review","Plan approved","Plat in review","Platted","Building","No project yet"];
+const STAGES=__STAGES__;   /* one stage list: rules quick_check.stages (Ryan, 2026-12-11: "Already built", D-018) */
 const FIN=["Not asked","Not yet, still looking","Yes, lined up","Self-funded"],KINDQ=new Set(["Not yet, still looking","Yes, lined up"]);
 const KINDS=["Construction (finished lots)","A,D&C (land + build)","Land development only","Bank line"];
 let ECK={},EDB=null,EUID="",EDR={},ECKSEL={},ECKPOP={};
@@ -612,6 +612,11 @@ def _swaps(logo_uri):
          '<div class="ws"><div class="lcol"><nav class="list" id="list" aria-label="Builders"></nav></div>'),
         ("function draw(){list();file();bul();", NEWJS + "function draw(){list();summary();mine();file();bul();eckDecorate();"),
     ]
+
+
+# the Quick check's stage list lives in the rules (Ryan, 2026-12-11, leads call: "Add an 'already completed' stage option";
+# systems-engineer plan: one stage list, read by every page)
+NEWJS = NEWJS.replace("__STAGES__", json.dumps(json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["quick_check"]["stages"]))
 
 
 def built_label(now=None):

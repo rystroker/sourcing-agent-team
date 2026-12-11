@@ -421,7 +421,12 @@ def ingest_not_theirs(date, path=None, checks_path=None, sites=None, reg=None, r
     checks_path = checks_path or os.path.join(ROOT, "runs", date, "launch", "engage-checks.json")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import rep_inputs as RI
-    rows = RI.by_kind(checks_path, "not_theirs") + [r for r in RI.by_kind(checks_path, "check") if r.get("project_ok") == "Not theirs"]
+    # Ryan, 2026-12-11 (leads call; D-018): a project the rep says is "Already built" leaves every card, board and Rough the
+    # same way, through this one exclusion list (its source names the reason)
+    _built = set(json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8")).get("quick_check", {}).get("excludes_project", []))
+    rows = RI.by_kind(checks_path, "not_theirs") + [r for r in RI.by_kind(checks_path, "check")
+                                                     if r.get("project_ok") == "Not theirs"
+                                                     or (r.get("stage_ok") == "Fix" and r.get("stage_fix") in _built)]
     sites = _sites(date) if sites is None else sites
     if rep_names is None:
         import team as _T
@@ -447,7 +452,8 @@ def ingest_not_theirs(date, path=None, checks_path=None, sites=None, reg=None, r
         rep = rep_names.get(x.get("rep") or "", (x.get("rep") or "rep").title())
         day = (x.get("at") or date)[:10]
         added.append({"builder_id": bid, "builder": b or reg.get(bid).get("name", ""), "site_code": sc, "project": proj,
-                      "source": f"rep: {rep}, {day}", "decided_on": day})
+                      "source": f"rep: {rep}, {day}" + (" (already built)" if x.get("stage_fix") in _built and x.get("project_ok") != "Not theirs" else ""),
+                      "decided_on": day})
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=NT_COLS)
