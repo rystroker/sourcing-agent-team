@@ -107,7 +107,7 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
       <ul>
         <li><span>Lead name<small>pick: Builder – Project (County ST)</small></span></li>
         <li><span>Sequence runs on the Lead?</span></li>
-        <li><span>Lead created at qualify or allocation?<small>pick: allocation, so creating it starts the sequence (Ron's model)</small></span></li>
+        <li><span>Ryan creates the Lead at assignment; the rep starts the sequence<small>confirm with Ron</small></span></li>
         <li><span>Sequence ends, no reply: Lead status?<small>pick: Disqualified, "no response"; back in the Pool after 2 quiet weeks</small></span></li>
         <li><span>How the app reads "day N"</span></li>
       </ul>
@@ -129,8 +129,8 @@ h2{font-size:22px;font-weight:800;margin:34px 0 4px}
     {h:"Signal",a:"Plan or plat filed (Keenan)",t:M("name"),s:"Existing company found, or none",n:"owner unchanged"},
     {h:"Five gates",a:"Checked automatically",chips:true,t:M("exact key")+N("Company & Contact"),s:"Only for a contact we pay for",n:"new company: owner blank"},
     {h:"Qualified",a:"Passed all five gates",t:M("live search")+N("Company & Contact if new"),s:"Ready for a rep",n:"owner unchanged"},
-    {h:"Allocated",a:"Ryan approves; goes to a rep",t:N("Lead")+O,s:"Lead: New, created with the rep as owner",n:"creating it starts the sequence"},
-    {h:"Sequence",a:"Runs on its own; app shows the day",t:"",s:"Lead: Attempting"},
+    {h:"Allocated",a:"Ryan assigns it to a rep",t:N("Lead")+O,s:"Ryan creates the Lead: New",n:"no emails sent yet"},
+    {h:"Sequence",a:"Rep starts it; app shows the day",t:"",s:"Lead: Attempting"},
     {h:"Engaged",a:"Reply, connected call or meeting",t:"",s:"Lead: Connected",n:"9 quiet months → owner blank"},
     {h:"Project",a:"Rep confirms project and need",t:N("Deal"),s:"Lead: Qualified · Deal: New Submission",n:"No → Lead: Disqualified, with reason"}
   ];

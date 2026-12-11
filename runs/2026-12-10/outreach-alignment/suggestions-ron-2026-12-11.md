@@ -8,7 +8,7 @@ Page: https://claude.ai/artifact/2fw5Tvv28K87PNDtt6TVMk · full prep: `prep-ron-
 
 | Time | Block |
 |---|---|
-| 10:15 | Lead edit access + 3 quick decisions (name, Lead created at allocation, no-reply) |
+| 10:15 | Lead edit access + 3 quick decisions (name, Ryan creates the Lead, no-reply) |
 | 10:25 | Ron builds the 2-email sequence and the must-have Lead fields |
 | 10:40 | One test lead end to end, assigned to a rep first |
 | 10:50 | One question for Ron; what's next |
@@ -20,8 +20,8 @@ Page: https://claude.ai/artifact/2fw5Tvv28K87PNDtt6TVMk · full prep: `prep-ron-
 | 1 | One test lead, live in the session | You check one record yourself |
 | 2 | Every write the app makes goes on a list you can see | You can audit anything |
 | 3 | Lead name: Builder – Project (County ST) | Easy to find; no duplicates across counties |
-| 4 | Create the Lead when Ryan assigns it, owner = rep; your workflow starts the sequence (your model: "create the lead, that will start the sequence") | One write, no blank owner |
-| 5 | Fallback if the auto-start isn't ready today: the rep adds the contact to the sequence by hand (one click) | Today's test still runs |
+| 4 | Ryan creates the Lead when he assigns the project to a rep (owner = rep) | One write, no blank owner |
+| 5 | The rep starts the sequence (one click); creating the Lead doesn't send anything | No surprise emails; no workflow to build |
 | 6 | Our own disqualification reasons, required (142 of 155 lost deals have no reason; the field was optional) | Clean reporting |
 
 ## Later, if time

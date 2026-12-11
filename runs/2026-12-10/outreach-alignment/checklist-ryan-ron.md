@@ -2,11 +2,9 @@
 
 Sources: the Dec 10 "Systems Outreach Alignment" transcript, open items, the 10:15 sheet.
 
-## One change from the transcript
+## Who creates the Lead (Ryan, Dec 11)
 
-Ron, Dec 10: "call the HubSpot API, create the lead. **That will start the sequence.**"
-
-That means the sequence starts on its own when the Lead is created, so the rep has to be the owner at that moment. **New pick:** create the Lead at allocation, owner = rep, and Ron's workflow starts the sequence. This replaces "create at qualify" and "reps enroll by hand", and it no longer needs a blank owner on the Lead.
+**The sales manager creates the Lead** when he assigns a qualified project to a rep (in the app, written through Ryan's access; owner = rep). Creating the Lead does not start the emails; **the rep starts the sequence.**
 
 ## Today, 10:15–10:55
 
@@ -15,7 +13,7 @@ That means the sequence starts on its own when the Lead is created, so the rep h
 | [ ] | Accept the 10:15 invite | Ron |
 | [ ] | Lead edit access for Ryan's user (**blocks everything**) | Ron |
 | [ ] | Decide: Lead name (pick: Builder – Project (County ST)) | Ryan + Ron |
-| [ ] | Decide: Lead created at allocation, owner = rep, sequence starts on create | Ryan + Ron |
+| [ ] | Confirm: Ryan creates the Lead at assignment (owner = rep); the rep starts the sequence | Ryan + Ron |
 | [ ] | Decide: sequence ends with no reply → Lead Disqualified, "no response" | Ryan + Ron |
 | [ ] | 2-email sequence, builder name in Email 2 ("I'll give it my best") | Ron |
 | [ ] | One test lead end to end | Ryan + Ron |
@@ -45,7 +43,7 @@ That means the sequence starts on its own when the Lead is created, so the rep h
 | ✓ | Item | When |
 |---|---|---|
 | [ ] | Rule change: ground rule 2, guardrails, tool guard (Lead create) | on Ryan's yes |
-| [ ] | Create the Lead at allocation: one per project, duplicate check, logged and read back | after Ron's access |
+| [ ] | Ryan's "assign" in the app creates the Lead: one per project, duplicate check, logged and read back | after Ron's access |
 | [ ] | Show "sequence day N" on the call sheet | after the sequence runs |
 | [ ] | One funnel for Projects & land and the lead tabs (Architecture thread) | planned with Ryan |
 
