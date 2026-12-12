@@ -241,8 +241,8 @@
    "pick": "",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "id": "LEMA_Properties",
-   "skip_reason": "Needs review: web presence (Ryan, 2026-12-11)"
+   "skip_reason": "Needs review: web presence (no builder website; employer email domains). Ryan: \"this example needs to be verfied further and should not make it to the allocation pool\"",
+   "id": "LEMA_Properties"
   },
   {
    "at": "2026-12-11T13:37:11.064Z",
@@ -528,10 +528,11 @@
    "at": "2026-12-11T17:17:44.639Z",
    "builder": "Tiara Homes",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "loaded_at": "2026-12-11T18:30:00Z",
-   "pick": "Mike",
+   "loaded_at": "removed 2026-12-11",
+   "pick": "",
    "released_at": "2026-12-11T17:17:44.639Z",
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "skip_reason": "Needs review: web presence (no Tiara site; contact's firm Cotton Custom Homes, tie unconfirmed). Ryan: B",
    "id": "Tiara_Homes"
   },
   {

@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | FAIL | 5 |
+| HubSpot link: every Rough builder has its company | FAIL | 4 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -49,7 +49,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - mike: Exeter Building Company has no HubSpot company; run scripts/pull_company_match.py and rough.py
 - mike: SHAIL CONSTRUCTION has no HubSpot company; run scripts/pull_company_match.py and rough.py
 - mike: Speight Built has no HubSpot company; run scripts/pull_company_match.py and rough.py
-- mike: Tiara Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
 
 ## Every Allocation builder has a HubSpot company
 

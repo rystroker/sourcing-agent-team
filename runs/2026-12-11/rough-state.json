@@ -33,6 +33,7 @@
   "refill suggests, the Pool decides: mike 6; ben 13 suggested on the Allocation Pool, waiting for Ryan's release",
   "board picks loaded on Ryan's word (2026-12-11): 13 change(s)",
   "board picks loaded on Ryan's word (2026-12-11): 1 change(s)",
+  "board picks loaded on Ryan's word (2026-12-11): 1 change(s)",
   "board picks loaded on Ryan's word (2026-12-11): 1 change(s)"
  ],
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-11)",
@@ -3822,6 +3823,17 @@
      "slot": 22,
      "touches": 0,
      "why": "returned_to_pool"
+    },
+    {
+     "builder": "Tiara Homes",
+     "by": "Ryan Stroker",
+     "company_id": "",
+     "entered": "2026-12-11",
+     "quote": "B",
+     "removed_on": "2026-12-11",
+     "slot": 21,
+     "touches": 0,
+     "why": "board pick: cleared"
     }
    ],
    "slots": [
@@ -7078,167 +7090,9 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "arm": "loop",
-     "builder": "Tiara Homes",
-     "calls": 0,
-     "calls_without_disposition": 0,
-     "circles": [
-      [
-       "o",
-       "Day 1 call + Email 1: not started",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "o",
-       "Day 5 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 6 Email 2: not started",
-       "email"
-      ],
-      [
-       "o",
-       "Day 8 follow-up call: not started",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: not started",
-       "email"
-      ]
-     ],
-     "company_id": "",
-     "day": 0,
-     "emails": 0,
-     "entered": "2026-12-11",
-     "filed": "2026-07-27",
-     "flag": "builder not on Builders tab; new name (create in HubSpot)",
-     "from_warm_list": false,
-     "key": "NL-FB7D191F|Tiara Homes",
-     "last_touch": null,
-     "loop_start": "2026-12-11",
-     "loop_started": null,
-     "loop_summary": {
-      "days_late": 0,
-      "finished": false,
-      "group": "notstarted",
-      "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
-      "overdue": 0,
-      "steps_done": 0,
-      "window_closed": false
-     },
-     "lots": "48",
-     "metro": "Raleigh / Chatham",
-     "noLoan": true,
-     "owner": "",
-     "p_financed": "0.16",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-11",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "not started",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-11",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "not started",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-15",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-18",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "not started",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-22",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "not started",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-24",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "not started",
-       "step": 7
-      }
-     ],
-     "project": "Hickory Mountain Reserve First Plat 7-27-2026",
-     "project_set_by": "Ryan's pick on the allocation board (2026-12-11)",
-     "refill": false,
-     "seq": 29,
-     "site_code": "NL-FB7D191F",
      "slot": 21,
-     "status": "filled",
-     "steps_done": 0,
-     "texts": 0,
-     "touches": 0,
-     "type": "plan filed",
-     "why": "Ryan's pick on the allocation board"
+     "status": "open",
+     "vacated_on": "2026-12-11"
     },
     {
      "new_capacity": true,

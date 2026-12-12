@@ -1317,6 +1317,11 @@
     },
     {
      "result": "unknown",
+     "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house",
+     "n": 1
+    },
+    {
+     "result": "unknown",
      "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC",
      "n": 1
     },
@@ -1333,11 +1338,6 @@
     {
      "result": "unknown",
      "why": "parcel owner ML CONSULTING OF SANFORD LLC not tied to the builder",
-     "n": 1
-    },
-    {
-     "result": "unknown",
-     "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house",
      "n": 1
     },
     {
@@ -1841,6 +1841,45 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "pi_raleigh:10699066",
+   "builder": "Tiara Homes",
+   "builder_id": "B0639ae20",
+   "project": "Hickory Mountain Reserve First Plat 7-27-2026",
+   "county": "Chatham",
+   "metro": "Raleigh",
+   "lots": 48,
+   "source": "lead tab",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-07-27 (137 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "48 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -14672,45 +14711,6 @@
     "reachable": {
      "result": "pass",
      "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
-   "id": "pi_raleigh:10699066",
-   "builder": "Tiara Homes",
-   "builder_id": "B0639ae20",
-   "project": "Hickory Mountain Reserve First Plat 7-27-2026",
-   "county": "Chatham",
-   "metro": "Raleigh",
-   "lots": 48,
-   "source": "lead tab (worked)",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-07-27 (137 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "48 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },

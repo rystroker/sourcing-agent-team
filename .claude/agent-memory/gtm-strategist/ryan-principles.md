@@ -2064,3 +2064,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
   (rules intake.web_presence.email_domain_must_name_builder; facts.domain_names_builder). An owner this team set on a
   company it created is not "known to us". LEMA Properties pulled from Ben's Rough (removed record, slot 14) into
   Needs review: web presence; its HubSpot company, contact and Lead stay (create-only). Website yes 147 -> 139 leads.
+
+## 2026-12-11 · Tiara Homes to Needs review
+- Quote: "B. Then merge to main."
+- Became: Tiara Homes (no Tiara website; contact's firm Cotton Custom Homes, tie unconfirmed) pulled from Mike's Rough
+  (removed record, slot 21) into Needs review: web presence, the same as LEMA. Reps v169 / GTM v114.

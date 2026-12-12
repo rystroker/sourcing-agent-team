@@ -3,12 +3,12 @@
 "snap": "2026-12-11",
 "source": "runs/2026-12-11/lead-triage.json",
 "stages": {
-"Worked": 100,
+"Worked": 99,
 "Not a fit": 154,
 "Checking": 87,
 "Waiting on Keenan": 63,
 "Ready": 0,
-"Pool": 6,
+"Pool": 7,
 "Needs contact": 9
 },
 "web_presence": {
@@ -383,6 +383,63 @@
 "codes": "OK",
 "fixes": "",
 "placed": "Needs contact",
+"loan": "CLEAR",
+"checks": []
+}
+},
+{
+"id": "pi_raleigh:10699066",
+"builder": "Tiara Homes",
+"builder_id": "B0639ae20",
+"project": "Hickory Mountain Reserve First Plat 7-27-2026",
+"county": "Chatham",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-07-27",
+"lots": 48,
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plan approved 2026-07-27 (137 days ago); AD&C typically closes at approval; plat not on record"
+},
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "48 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house number)"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "contact email: domain not the builder's"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": []
 }
@@ -20408,33 +20465,6 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
-}
-},
-{
-"id": "pi_raleigh:10699066",
-"builder": "Tiara Homes",
-"builder_id": "B0639ae20",
-"project": "Hickory Mountain Reserve First Plat 7-27-2026",
-"county": "Chatham",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-07-27",
-"lots": 48,
-"stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
-"gates": {},
-"web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"attached": "rough",
-"why": "in Mike's Rough"
 }
 },
 {
