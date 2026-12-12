@@ -108,3 +108,21 @@ automatic send step. Several need a second test contact, and same-company unenro
 from your Call Sheet. Then you will see tasks for the next steps. Do not tick them. When you log a call or send an
 email in HubSpot, the matching task closes by itself within the hour. If you did not log it, the task stays open and
 your Call Sheet dot stays grey or red. Log every call.
+
+## Decided 2026-12-12 and the send-timing paths
+
+Ryan: the rep sends Email 1 from the Call Sheet; that click is the approval to send and enroll (Loop-arm builder, the
+rep's own Rough, daily cap). "Sent" within the hour is accepted for the pilot; improve the timing next. Email 1 is not
+editable at launch and carries no comparable sentence (UX Lead and Strategist; Ryan has not confirmed this one).
+This replaces "enroll at the first logged effort" (option X): Email 1 is the sequence's first step, so the send is
+the enrollment.
+
+| Path | How the click reaches HubSpot | "Sent" appears | Needs | State |
+|---|---|---|---|---|
+| 1 | click saves a request in the app db; a scheduled job enrolls through the API | within the hour | our job, the service key | buildable now |
+| 2 | click sets one field on the contact through the rep's own HubSpot connector (the page's `mcp` capability); a HubSpot workflow enrolls the contact when the field is set | seconds to a few minutes (estimate) | Sales Enterprise (the account has the seat type; per rep unverified); Ron builds one field and one workflow; each rep's HubSpot connector connected in Claude | unverified: the workflow action, its sender setting, its delay |
+| 3 | click wakes a cloud Claude task that enrolls through the API | about 1 to 2 minutes (estimate) | each rep's Claude Code access | unverified |
+| 4 | an always-on service holds the key | seconds | a backend (Keenan's Avenue OS) | not ours to build |
+
+Pick: path 2 as the target, path 1 as the pilot fallback. Path 2 keeps every write inside the rep's own HubSpot
+access and needs no key on our side for the send.
