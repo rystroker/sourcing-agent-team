@@ -126,3 +126,29 @@ the enrollment.
 
 Pick: path 2 as the target, path 1 as the pilot fallback. Path 2 keeps every write inside the rep's own HubSpot
 access and needs no key on our side for the send.
+
+## Panel round 3 (2026-12-12): the send-from-Call-Sheet design
+
+All four reviewers: agree with changes. Model output; HubSpot points come from public docs or are assumptions, none tested.
+
+| # | Change | From | Blocks |
+|---|---|---|---|
+| 1 | The HubSpot workflow checks the limits itself on HubSpot data (Loop arm, the contact's owner is that rep, not already enrolled, no reply). The page's checks are advisory; our tool guard never sees a click made through the rep's own connector | systems, risk | first real builder |
+| 2 | The trigger field carries a one-time value (rep + time or a token), is write-once, and re-enrollment is off; Ron restricts who can edit the field. A field set by hand must be refused (test it) | systems, risk | first real builder |
+| 3 | Sender = a specific user per rep (or one workflow per rep), not "contact owner"; confirm each rep holds a Sales seat and a connected inbox. Docs: the workflow action needs Sales or Service Hub Enterprise; if the sender is over the daily send limit the contact silently skips | HubSpot | path 2 test |
+| 4 | Personalisation: HubSpot's docs warn against placeholder tokens in workflow-enrolled sequences (they cannot be filled before enrollment). Whether ordinary contact and company property tokens (e.g. Filing to mention) are safe, and what an empty one sends, is untested. Block Send when any value is empty; the preview must equal the sent text | HubSpot, risk | first real builder |
+| 5 | A read-back path: the card shows Queued, then Sent only once HubSpot confirms, or Failed after a timeout (about 30 minutes) | systems | pilot |
+| 6 | The daily cap lives in HubSpot (send limit) or the workflow, not only in the page | risk | first real builder |
+| 7 | Pilot on path 1 (hourly job, no unverified workflow dependency); path 2 is the target once its tests pass | systems | pilot |
+| 8 | Write ground rules 1 and 2 and the decisions register, and brief Ron, Ben and Mike, before the first real builder | risk | first real builder |
+| 9 | Docs: step 1 of a sequence runs immediately on enrollment, whatever the send window; a reply to a sequence email unenrolls (switch on); one sequence per contact at a time | HubSpot | (facts) |
+
+Path 2 tests on a test contact: set the field through the connector and time the email; enroll on a Friday evening;
+enroll with an empty value and read the email; check the sent email is logged on the contact and the company and that a
+reply unenrolls.
+
+**Decision 3 designs (experiment reviewer):** A bundled two-arm test "Loop system vs own cadence" (about 360 builders,
+verdict near month 9, mechanics at 4 weeks); B three arms separating the tool from the timing (540 or more, month 13
+or later); C no randomised test, compare to the 20.7% baseline (about 2 months, cannot show cause). Freeze the email
+text, timing, Day 1 rule, outcome (engaged within 21 days of entry) and the assignment rule; change only at 4-week
+boundaries with a `loop_version` tag. Open: may Control reps copy the fixed Email 1 text?
