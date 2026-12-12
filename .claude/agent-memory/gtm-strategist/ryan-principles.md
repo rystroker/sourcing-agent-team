@@ -2062,3 +2062,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Decision 3 (name the test "Loop system vs own cadence"; freeze the email text, timing and Day 1 rule before the first real builder): NOT decided; Ryan wants to go deeper on it.
 - Not yet written into CLAUDE.md ground rules 1 and 2 or `data/decisions.csv`: the module is not built, and the register feeds the reps' and Ron's pages. Register it (and retire D-009, reps paste) when the Send module ships.
 - Found 2026-12-12 (read-only): the HubSpot account has Sales Enterprise seats (Ryan holds one). A HubSpot workflow could enroll a contact when a field is set, which is the fastest route we can reach without a backend; whether each rep holds that seat and whether the workflow action can send from the contact owner's inbox are unverified.
+
+## 2026-12-12 · Send module: pilot on the hourly job, test the workflow route alongside
+- Asked: pilot on the hourly job while the workflow test is specified for Ron? Said: "yes". (Before it: "adhd", meaning the reply was too long; keep replies to the answer, three bullets and one next step.)
+- Became: `reference/handoffs/RON-SEND-MODULE-SETUP.md` (four HubSpot items for the test, ZZZ-TEST records only). Decision 3 (test design and freeze) is next.
