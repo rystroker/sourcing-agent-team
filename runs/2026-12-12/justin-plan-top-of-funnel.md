@@ -91,3 +91,32 @@ Builders needed per month = deals per month ÷ (engagement × submissions per en
 First action (Strategist): measure the gated Rough since 2026-11-30 in HubSpot (attempted, engaged, submissions) and
 split 2026 submissions Rough vs Corral. Questions for Justin: which HubSpot stage is a "deal sourced"; does "10 per
 sourcer" include relationship and referral deals; was the ramp set from the $1.6B closed target.
+
+## Reconciled with the outside analysis (2026-12-12)
+
+Outside analysis (artifact "2027 Top-of-Funnel Goals", built on the Monthly Builder Funnel): 833 new builders reached
+→ 262 replied (31%) → 90 first deals (10.8%); 55% of deals from new builders, 45% from builders with a prior deal;
+about 3,159 new builders to reach in 2027. HubSpot count (subagent, `reconcile-first-deals.md`): 93 Homebuilder
+companies with a first deal in May 2025 to Oct 2026; 163 deals by New Submission date; 76 repeat. The 833 is not
+confirmed (first-ever touches could not be counted exactly; email alone suggests at least 878).
+
+The two rates measure different things. Ours (3.9%) is three reps' own cold builders, with 327 of 1,198 touched
+builders dropped for earlier replies (the warmest), and a deal counted only if it entered New Submission after that
+rep's first touch. Theirs (10.8%) is any rep, any builder, any first deal. All 34 of our submissions had a logged
+reply, so "deals with no logged reply" is not what our count was missing. Deal create dates are partly import
+batches (46 in Sep 2025, 28 in Jun 2026), so first-deal timing is loose. Both rates come from lists that were not
+gated on a timely project.
+
+Planning range, new builders to reach per month = deals × share from new builders ÷ yield:
+
+| | Optimistic (55% new, 10.8%) | Middle (55% to 80% new, 6.7%) | Stress (80% new, 3.9%) | Capacity at about 52 a rep |
+|---|---|---|---|---|
+| Q1-27 (20 deals a month) | 102 | 164 to 239 | 410 | 156 (3 reps); 104 with today's 2 |
+| Q4-27 (60 deals a month) | 306 | 493 to 716 | 1,231 | 312 (6 reps) |
+
+Not safe to plan on (measurement reviewer): the 45% from existing builders rests on a 20% a month yield per builder
+worked that the outside analysis itself labels an assumption (one departed rep's book ran 22%; the team's is 5 to 6%).
+At 5.5%, Q4's 27 existing-builder deals need 491 builders worked a month, not 135.
+
+The one count that narrows the range most: builders first touched May 2025 to Jun 2026, any rep; how many had their
+first-ever pipeline deal within 120 days of that touch; split by whether a reply was logged first.
