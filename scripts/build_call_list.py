@@ -15,9 +15,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import callbacks as cbk
-import facts as F               # state_of (one home)
-import registry as REG          # live_id: merged-away HubSpot ids
-import team as TM
+import registry as REG          # relink: merged-away HubSpot ids (the one relink step)
 import window_rank as wr     # place(): where a project sits in its call window (no side effects on import)
 
 def rd(p):
@@ -173,7 +171,7 @@ def main():
     cands = [c for c in cands if not wr.F.is_held(c["builder"], held_)]
     if held_out_:
         print("held names kept off the Call List: " + ", ".join(held_out_))
-    hub = {r["builder"]: r for r in rd(os.path.join(run, "decisions-hubspot.csv"))}
+    hub = {r["builder"]: r for r in REG.relink(rd(os.path.join(run, "decisions-hubspot.csv")))}   # the one relink step
     loan = {r["key"]: r for r in rd(os.path.join(run, "decisions-loan.csv"))}
     dc_ = rules["daily_cap"]
     # Ryan, 2026-12-01: the daily cap is retired; the open Rough slots are the only limit on new builders.
@@ -328,13 +326,6 @@ def main():
                 person.append(("HubSpot match unsure", f"({h['confidence']}) candidate {h['hubspot_name'] or 'none'}: {h['reason']}"))
             elif h["decision"] == "match":
                 row["HubSpot stage"] = h["lifecycle_label"] or "stage blank"; row["owner"] = h["owner"]; row["hubspot_company_id"] = h["hubspot_company_id"]
-                # a matched id HubSpot no longer returns (merged away) moves to the live record, with that record's owner
-                # (registry.live_id; Ryan, 2026-12-13, Mike's RiverWILD: Longleaf Village kept 31952098156 and "Ben Conte")
-                _lid, _lrow = REG.live_id(b, h["hubspot_company_id"], F.state_of(*((x["metro"].split(" / ") + [""])[:2])))
-                if _lid != h["hubspot_company_id"]:
-                    _oid = (_lrow.get("owner_id") or "").strip()
-                    row["hubspot_company_id"] = _lid
-                    row["owner"] = {r_["owner_id"]: r_["hubspot_name"] for r_ in TM.reps()}.get(_oid) or (f"HubSpot owner {_oid}" if _oid else "")
                 st_ = status.get(row["hubspot_company_id"], {})
                 parts_ = []
                 if st_.get("engagement_status"): parts_.append(st_["engagement_status"] + (" " + st_["engaged_date"][:10] if st_.get("engaged_date") else ""))

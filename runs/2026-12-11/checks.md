@@ -38,7 +38,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
 | Web presence: nobody held without a complete lookup | pass | 0 |
 | Pool: one row per builder (registry id) | pass | 0 |
-| Rough: every card links a live HubSpot company in its state | FAIL | 2 |
+| Rough: every card links a live HubSpot company in its state | pass | 0 |
 | Held names: on no Call List, Pool card or create plan | pass | 0 |
 | Pool: every card in HubSpot shows its company link | pass | 0 |
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
@@ -58,14 +58,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 
-## Rough: every card links a live HubSpot company in its state
-
-- app.html: a card carries merged-away HubSpot 31952098156 (now 62362749024)
-- gtm-app.html: a card carries merged-away HubSpot 31952098156 (now 62362749024)
-
 ## Publish gate
 
 Rule: no_regression; flags never block (county, dates, hubspot_link, pool_hubspot, touches).
 
-- BLOCKS: health: 1 new finding(s), e.g. HubSpot refresh failed: Oldest pull: Scoreboard, 2:05 PM ET (32 h ago)
-- BLOCKS: card_link: 2 new finding(s), e.g. app.html: a card carries merged-away HubSpot 31952098156 (now 62362749024)
+- Nothing blocks the publish.

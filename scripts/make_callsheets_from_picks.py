@@ -41,6 +41,7 @@ CI = importlib.util.module_from_spec(_ci); _ci.loader.exec_module(CI)
 SHEET_BODY = open(os.path.join(ROOT, "scripts", "callsheet_body.html"), encoding="utf-8").read()
 i = s.find("const D=") + 8
 D, _ = json.JSONDecoder().raw_decode(s[i:])
+D = _REGM.relink(D)   # the one relink step: the 30 Nov cards carry ids HubSpot merged since (RiverWILD, 2026-12-13)
 by = {r["sheet_builder"]: r for r in D}
 # Project addresses: Keenan's sheet (newest snapshot). Plats carry a street address or a point; plans filed carry none,
 # so the map link searches the project name in its county (labelled as a search, never as an address).

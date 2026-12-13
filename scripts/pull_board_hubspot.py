@@ -16,6 +16,8 @@ Stdlib only."""
 import argparse, csv, datetime as dt, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import registry as REG  # noqa: E402  relink: the one relink step for merged-away HubSpot ids
 CHUNK = 150
 # Aggregate forms return a compact "Dataset TSV" (a plain COMPANY select returns JSON records instead); the reporting
 # API keeps at most 2 GROUP BY dimensions. The board reads owner, last contacted and contacts (make_launch_sheets.py).
@@ -43,7 +45,7 @@ def board_cards(date):
 def builder_ids(date):
     ids = {}
     old = os.path.join(ROOT, "runs", "2026-11-30", "launch", "board-hubspot.json")
-    for b, v in (json.load(open(old, encoding="utf-8")) if os.path.exists(old) else {}).items():
+    for b, v in (REG.relink(json.load(open(old, encoding="utf-8"))) if os.path.exists(old) else {}).items():   # the one relink step
         if not b.startswith("_") and v.get("hubspot_company_id"):
             ids[b] = v["hubspot_company_id"]
     for c in board_cards(date):
@@ -120,7 +122,7 @@ def build(date):
             else:
                 co.setdefault(r["hs_object_id"].strip(), {}).update(r)
     old = os.path.join(ROOT, "runs", "2026-11-30", "launch", "board-hubspot.json")
-    prev = json.load(open(old, encoding="utf-8")) if os.path.exists(old) else {}
+    prev = REG.relink(json.load(open(old, encoding="utf-8"))) if os.path.exists(old) else {}   # the one relink step
     out = {"_pulled_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "_date": date}
     nohit = []
     n_ = lambda v: int(float(v)) if re.match(r"^\d+(\.0+)?$", (v or "").strip()) else 0

@@ -2,7 +2,13 @@
  "date": "2026-12-11",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "7549cc99845c2cb2581b74d32a06622475fa373d94e89615e3e66cf4c4bb4bba",
-  "gtm-app.html": "d876218a19f2a58a083cb58df94c03de19babfaf67a33f440bc20a78f88236bf"
+  "app.html": "176e83d44eaafb946a0d2886d267468695f3efd02d5994559b5496f286f475b2",
+  "gtm-app.html": "5488f65d1d294ba97982ed5df8d92be86dbf5b9575552857df698e941737e015"
+ },
+ "d021_ack": {
+  "reason": "relink-only republish of the Dec 11 build (merged HubSpot ids); same HubSpot data as live v169, pulled 2026-12-11; no weekday run since",
+  "due": [
+   "HubSpot: Re-run today's HubSpot refresh. If a pull fails, nothing publishes."
+  ]
  }
 }

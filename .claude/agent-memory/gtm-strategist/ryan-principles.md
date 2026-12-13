@@ -2069,3 +2069,11 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Quote: "B. Then merge to main."
 - Became: Tiara Homes (no Tiara website; contact's firm Cotton Custom Homes, tie unconfirmed) pulled from Mike's Rough
   (removed record, slot 21) into Needs review: web presence, the same as LEMA. Reps v169 / GTM v114.
+
+## 2026-12-13 · One relink step for merged HubSpot ids (RiverWILD follow-up)
+- Quote: "go with the revised plan, single relink step"
+- Became: registry.relink() is the one step that moves a merged-away company id to the surviving record, from HubSpot's
+  own merge list (hs_merged_object_ids -> data/registry/merged-ids.csv, refreshed by the company-match pull). Every reader
+  of an earlier run's file calls it (Nov 28/30 cards, old board pull, Radar matches, HubSpot match decisions). An id merely
+  missing from a day's lookup never moves (Sullivan Brothers, Blackburn: live). check_run card_link scans every app page
+  and call sheet. Reps v170 / GTM v115.
