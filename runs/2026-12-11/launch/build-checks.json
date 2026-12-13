@@ -4,7 +4,10 @@
   "briefs": [],
   "build": [],
   "call_list": [],
-  "card_link": [],
+  "card_link": [
+   "app.html: a card carries merged-away HubSpot 31952098156 (now 62362749024)",
+   "gtm-app.html: a card carries merged-away HubSpot 31952098156 (now 62362749024)"
+  ],
   "contacts_git": [],
   "county": [],
   "dates": [],
@@ -15,7 +18,9 @@
   "facts": [],
   "funnel": [],
   "gtm": [],
-  "health": [],
+  "health": [
+   "HubSpot refresh failed: Oldest pull: Scoreboard, 2:05 PM ET (32 h ago)"
+  ],
   "health_time": [],
   "held_off": [],
   "hubspot": [],

@@ -989,7 +989,21 @@ def check_card_link(run, root):
                               and (_R.resolve(r.get("builder")) or r.get("builder")) == (_R.resolve(s.get("builder")) or s.get("builder")))
                 if same:   # the builder has a record in its own state, and the card links another state's
                     bad.append(f"{tag}: {s.get('builder')} links HubSpot {cid} ({look[cid]['state']}); its {st} record is {', '.join(same)}")
-    return bad
+    # Ryan, 2026-12-13 (RiverWILD follow-up): no Call List row and no card on the built pages carries an id HubSpot merged
+    # away (registry.merged_ids, from hs_merged_object_ids)
+    gone = _R.merged_ids()
+    cl = os.path.join(run, "call-list.csv")
+    for r in (rd(cl) if os.path.exists(cl) else []):
+        if str(r.get("hubspot_company_id") or "") in gone:
+            bad.append(f"Call List: {r.get('builder')} carries merged-away HubSpot {r['hubspot_company_id']} (now {gone[r['hubspot_company_id']]})")
+    for page in ("app.html", "gtm-app.html"):
+        pp = os.path.join(run, "launch", page)
+        if os.path.exists(pp) and gone:
+            txt = open(pp, encoding="utf-8").read()
+            for m in re.finditer(r'"(?:hubspot_company_id|hubspot_record_id)":\s*"(\d+)"', txt):
+                if m.group(1) in gone:
+                    bad.append(f"{page}: a card carries merged-away HubSpot {m.group(1)} (now {gone[m.group(1)]})")
+    return sorted(set(bad))
 
 
 def check_held_off_lists(run, root):
@@ -1341,7 +1355,16 @@ def self_test():
                                                  "company_id": "99999999999", "metro": "Raleigh / Wake"})
             break
         json.dump(_rs, open(_rsp, "w", encoding="utf-8"))
+    _clp = os.path.join(tmp, "call-list.csv")   # plant: a Call List row on a merged-away id (RiverWILD's old record)
+    if os.path.exists(_clp):
+        _cr = list(csv.DictReader(open(_clp, encoding="utf-8")))
+        if _cr and "hubspot_company_id" in _cr[0]:
+            _cr.append(dict({k: "" for k in _cr[0]}, builder="Planted Merged Row", hubspot_company_id="31952098156"))
+            with open(_clp, "w", newline="", encoding="utf-8") as _f:
+                _w = csv.DictWriter(_f, fieldnames=list(_cr[0])); _w.writeheader(); _w.writerows(_cr)
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    if os.path.exists(_clp) and not any(x.startswith("Call List: Planted Merged Row") for x in after["card_link"]):
+        print("FAIL card_link: a Call List row on a merged-away id was not caught"); return 1
     tracked = _tr
     LOOP_HOME["scripts"] = None
     NT_HOME["path"] = None

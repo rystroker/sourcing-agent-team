@@ -626,6 +626,14 @@ def build(rep_key, rep_name, fname, fund, unverified, areas, rows=None):
         note = re.sub(r"\byou's\b", "your", you(note))
         note = re.sub(r"(^|[.!?]\s+)(you)", lambda m: m.group(1) + m.group(2).capitalize(), note)
         keeps = b in OWNER_KEEP or (b not in OWNER_BLANK and bool(spoke and spoke["date"] >= ENGAGED_SINCE))
+        # a card id HubSpot no longer returns (merged away) moves to the live record and its owner (registry.live_id;
+        # Ryan, 2026-12-13, Mike's RiverWILD: Longleaf Village kept 31952098156 and "Ben Conte")
+        import registry as _REGL, team as _TML
+        _lid, _lrow = _REGL.live_id(x.get("_orig", b), x.get("hubspot_company_id"), _F.state_of(*(((x.get("metro") or x.get("market") or "").split(" / ") + [""])[:2])))
+        if _lid and _lid != str(x.get("hubspot_company_id") or ""):
+            _oid = (_lrow.get("owner_id") or "").strip()
+            x = dict(x, hubspot_company_id=_lid,
+                     current_owner={r_["owner_id"]: r_["hubspot_name"] for r_ in _TML.reps()}.get(_oid) or (f"HubSpot owner {_oid}" if _oid else "No owner"))
         cards.append({
             "bucket": "Warm" if keeps else "Rough", "sheet_builder": x.get("_orig", b), "sheet_project": x.get("project"), "key": x.get("key"),
             "owner_blank": not keeps, "hubspot_company_id": x.get("hubspot_company_id"),

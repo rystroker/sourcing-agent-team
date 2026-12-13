@@ -33,7 +33,7 @@ import registry as REG  # noqa: E402
 
 NAME = "company-match"
 SINCE = "2026-11-24"   # a week before the Rough's first day: records made for it
-FIELDS = "hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state"   # state: Ryan, 2026-12-11 (Impression Homes TX vs NC)
+FIELDS = "hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids"   # state: Ryan, 2026-12-11 (Impression Homes TX vs NC); merged ids: 2026-12-13 (RiverWILD)
 SQL = {
     "known": "SELECT " + FIELDS + " FROM COMPANY WHERE hs_object_id IN ({ids}) LIMIT 500",
     "recent": "SELECT " + FIELDS + " FROM COMPANY WHERE createdate >= '{since}' ORDER BY createdate DESC LIMIT 500",
@@ -158,6 +158,10 @@ def build(date):
                 recs[cid] = {"name": html.unescape((r.get("name") or "").strip()), "domain": (r.get("domain") or "").strip(),
                              "owner": (r.get("hubspot_owner_id") or "").strip(), "state": F.state_code(r.get("state")),
                              "created": (r.get("createdate_iso") or "")[:10], "last": (r.get("notes_last_contacted_iso") or "")[:10]}
+    # HubSpot's own merge list on each surviving record feeds the merge map (registry.live_id; Ryan, 2026-12-13, RiverWILD)
+    REG.add_merges([(o.strip(), cid) for n in pl["queries"] for l in open(os.path.join(d, n + ".jsonl"), encoding="utf-8") if l.strip()
+                    for cid, pr in [((json.loads(l).get("properties", {}).get("hs_object_id") or "").strip(), json.loads(l).get("properties", {}))]
+                    for o in (pr.get("hs_merged_object_ids") or "").split(";") if cid and o.strip()], date)
     rows = grade(pl["builders"], recs, date)
     write(rows, date)
     return 0

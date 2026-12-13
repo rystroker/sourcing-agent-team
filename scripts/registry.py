@@ -293,6 +293,49 @@ def load_lookup(path=None):
     return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
 
 
+MERGED = os.path.join(ROOT, "data", "registry", "merged-ids.csv")   # old_id,new_id,seen_on: HubSpot's own merge list
+_MERGED = {}
+
+
+def merged_ids(path=None):
+    """{merged-away id: surviving id} from data/registry/merged-ids.csv, written from HubSpot's hs_merged_object_ids on the
+    surviving record (scripts/pull_company_match.py --build). Only HubSpot's list moves an id: an id that is merely
+    missing from a day's lookup is not treated as merged (Sullivan Brothers and Blackburn: still live, 2026-12-13)."""
+    p = path or MERGED
+    if p not in _MERGED:
+        _MERGED[p] = {r["old_id"]: r["new_id"] for r in (csv.DictReader(open(p, encoding="utf-8")) if os.path.exists(p) else [])
+                      if r.get("old_id") and r.get("new_id")}
+    return _MERGED[p]
+
+
+def add_merges(pairs, seen_on, path=None):
+    """Adds (old id, new id) pairs to the merge map; the one writer."""
+    p = path or MERGED
+    cur = {r["old_id"]: r for r in (csv.DictReader(open(p, encoding="utf-8")) if os.path.exists(p) else [])}
+    for old, new in pairs:
+        if old and new and old != new:
+            cur[old] = {"old_id": old, "new_id": new, "seen_on": (cur.get(old) or {}).get("seen_on") or seen_on}
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["old_id", "new_id", "seen_on"]); w.writeheader(); w.writerows(sorted(cur.values(), key=lambda r: r["old_id"]))
+    _MERGED.pop(p, None)
+
+
+def live_id(name=None, hubspot_id=None, state=None, lookup=None):
+    """A HubSpot company id HubSpot still holds: a merged-away id (HubSpot's merge list, merged_ids) is swapped for the
+    surviving record, following chains; any other id is kept as given. -> (id, newest lookup row for it or {}).
+    Ryan, 2026-12-13 (Mike's RiverWILD, follow-up): the Longleaf Village card and the Radar match still carried the
+    merged-away 31952098156 with its old owner after the Rough slot was relinked."""
+    hid = str(hubspot_id or "").strip()
+    m, seen = merged_ids(), set()
+    new = hid
+    while new in m and new not in seen:
+        seen.add(new); new = m[new]
+    rows = [r for r in (load_lookup() if lookup is None else lookup) if r.get("company_id") == new]
+    rows.sort(key=lambda r: r.get("checked_on") or "")
+    return new, (rows[-1] if rows else {})
+
+
 def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=None, state=None):
     """The HubSpot company a rep works for this builder, or "". One builder can hold 2+ company ids (Impression Homes:
     an ownerless LLC record and the rep's record). Order: a lookup row marked "chosen"; then the company the rep owns;
@@ -354,7 +397,31 @@ def is_wrong_company(name, company_id, reg=None):
 def drop_wrong_matches(rows, name_key="builder", id_key="hubspot_record_id"):
     """Radar name-match rows without any whose company a person marked "different" for that builder (dupe-verdicts.csv).
     Ryan, 2026-12-11: WEAVER HOMES matched the Mars PA record by name; the Fayetteville NC record is the builder."""
-    return [x for x in rows if not (x.get(id_key) and is_wrong_company(x.get(name_key), x.get(id_key)))]
+    keep = [x for x in rows if not (x.get(id_key) and is_wrong_company(x.get(name_key), x.get(id_key)))]
+    return [_relink_match(x, name_key, id_key) for x in keep]
+
+
+def _relink_match(x, name_key="builder", id_key="hubspot_record_id"):
+    """A Radar match whose record HubSpot no longer returns (merged away) points at the live record, with that record's
+    owner (live_id; Ryan, 2026-12-13, Mike's RiverWILD: the Radar kept 31952098156 and "Ben Conte"). A copy; the
+    match file itself is Keenan's and stays as he wrote it."""
+    old = str(x.get(id_key) or "")
+    if not old:
+        return x
+    st = (x.get("hubspot_state") or "").strip() or None
+    new, row = live_id(x.get(name_key), old, st)
+    if new == old:
+        return x
+    import team as _TM
+    oid = (row.get("owner_id") or "").strip()
+    y = dict(x)
+    y[id_key] = new
+    if y.get("hubspot_url"):
+        y["hubspot_url"] = y["hubspot_url"].replace(old, new)
+    y["hubspot_owner"] = {r["owner_id"]: r["hubspot_name"] for r in _TM.reps()}.get(oid) or (f"HubSpot owner {oid}" if oid else "")
+    y["hubspot_status"] = ""   # the old record's stage; the live record's is read by the lead pull
+    y["merged_from"] = old
+    return y
 
 
 # ------------------------------------------------------------------ not theirs (Ryan, 2026-12-10)
