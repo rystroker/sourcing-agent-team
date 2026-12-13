@@ -3,7 +3,7 @@
 2026-11-30 21:07 UTC). Cards come from the allocation board (runs/2026-11-30/launch/allocation.html, Keenan's 30 Nov
 sheet), in the order the email lists them. Split-test arm per rules/prioritization.json hand_growth: "alternating Loop /
 Control by entry order per rep" (entry order = the email's order; first = Loop). Writes runs/2026-11-30/launch/ben.html,
-mike.html and runs/2026-12-01/cadence-arms.csv. Stdlib only."""
+mike.html and (with no Rough state) runs/<run date>/cadence-arms.csv. Stdlib only."""
 import copy, csv, glob, importlib.util, json, os, re
 import sys as _sys_cs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -637,9 +637,11 @@ if _order:
     if _DN["mike"] in _pages and "ben" in SHARED:
         open(os.path.join(_out, "ben-moved.html"), "w", encoding="utf-8").write(CSS_.moved(HEAD, _DN["ben"], _pages[_DN["mike"]]))
     print("shared call sheet:", ", ".join(f"{SHARED[k][0]} {len(SHARED[k][1])}" for k in _order))
-if STATE_SRC.startswith("PICKS"):  # the 2026-12-01 arms record is written only from the original picks
-    os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)
-    with open(os.path.join(ROOT, "runs", "2026-12-01", "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
+if STATE_SRC.startswith("PICKS"):  # no Rough state yet: the arms record goes in today's run, never an earlier one
+    # (CLAUDE.md: "Yesterday's files are never overwritten"; this wrote runs/2026-12-01 until 2026-12-13)
+    _arms_dir = os.path.join(ROOT, "runs", RUN_DATE.isoformat())
+    os.makedirs(_arms_dir, exist_ok=True)
+    with open(os.path.join(_arms_dir, "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(arms[0])); w.writeheader(); w.writerows(arms)
 print("arms:", sum(a["arm"] == "loop" for a in arms), "loop,", sum(a["arm"] == "control" for a in arms), "control")
 for _rep, _n in MISSING:

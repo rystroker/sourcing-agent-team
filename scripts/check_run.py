@@ -759,6 +759,21 @@ LOOP_COPIES = [(r"\[\s*1\s*,\s*1\s*,\s*3\s*,\s*5\s*,\s*6\s*,\s*8\s*,\s*10\s*\]",
                (r'"Email 1",\s*"CEO', "its own list of Loop step names")]
 
 
+def check_no_old_run_writes(run, root):
+    """CLAUDE.md: "Yesterday's files are never overwritten." No script writes into a hard-coded dated run folder
+    (make_callsheets_from_picks.py wrote runs/2026-12-01/cadence-arms.csv until 2026-12-13). Reading one is allowed."""
+    d = LOOP_HOME["scripts"] or os.path.join(root, "scripts")
+    pat = re.compile(r'"runs",\s*"20\d\d-\d\d-\d\d"')
+    bad = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".py") or f == "check_run.py":
+            continue
+        for n, line in enumerate(open(os.path.join(d, f), encoding="utf-8"), 1):
+            if pat.search(line) and re.search(r'open\([^#]*,\s*"[wa]"|makedirs\(', line):
+                bad.append(f"scripts/{f}:{n} writes into a dated earlier run folder: write to runs/<run date>/ instead")
+    return bad
+
+
 def check_loop_single_source(run, root):
     """Ryan, 2026-12-10 ("simple architecture ... data organization and systems scaling"): the Loop has one definition
     (rules/prioritization.json "loop") and one function (scripts/loop.py). No other script may carry Loop days, step
@@ -1111,7 +1126,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("card_link", "Rough: every card links a live HubSpot company in its state", check_card_link),
           ("held_off", "Held names: on no Call List, Pool card or create plan", check_held_off_lists),
           ("pool_link", "Pool: every card in HubSpot shows its company link", check_pool_card_link),
-          ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time)]
+          ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time),
+          ("old_run_write", "No script writes into an earlier run's folder", check_no_old_run_writes)]
 
 
 def run_checks(run, root, only=None):
@@ -1292,7 +1308,8 @@ def self_test():
          "entered": "2026-12-01", "company_id": "1"})
     json.dump(_st, open(_ps, "w"))
     _lp = os.path.join(os.path.dirname(tmp), "loop-plant"); os.makedirs(_lp, exist_ok=True)   # plant: a script with its own Loop days
-    open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n")
+    open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n"   # + a write into an earlier run's folder
+                                                     'open(os.path.join(ROOT, "runs", "2026-12-01", "x.csv"), "w")\n')
     LOOP_HOME["scripts"] = _lp
     _cl = os.path.join(tmp, "call-list.csv")   # plant: an Allocation builder not in HubSpot
     _rows = list(csv.DictReader(open(_cl, encoding="utf-8"))) if os.path.exists(_cl) else []
