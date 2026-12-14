@@ -60,3 +60,14 @@ stars say they count HubSpot's Engaged stage. Split test caption reads the Loop 
 A14, Started). Not done in Build 1: the Cadence card is still scored on 6 touches in 15 days (cut or rescore is
 Ryan's choice); the calendar stars still use HubSpot's stage; percentages on small samples remain. Screenshot:
 `runs/2026-12-14/mocks/scoreboard-build1.png`. Not on main, not published.
+
+## Build 1 reviewed by the UX Lead and the Strategist (2026-12-14)
+
+UX Lead: PASS WITH CHANGES. Strategist: SHIP WITH CHANGES; no unbuilt row blocks shipping. Applied on the branch:
+the submissions tile reads "0 of 20 / Ben + Mike · 10 each, Dec 14 to Jan 10 / Day 1 of 28 · previous 4 weeks: 4";
+the calendar row is "Reached Engaged stage" and its total says "reached the stage"; the 3 earlier weeks on the goal
+card are lighter and the Nov 23 cell reads "not tracked"; "Calls vs emails" shows once, in Activity logged; the two
+deals with no company link sit in the "For Ron" fold. Page 2,706 px at desktop width; no sideways overflow at phone
+width (phone layout not reviewed by the UX Lead). Open: the Cadence card (Strategist: cut; Ryan to choose); stars
+still count HubSpot's stage; Build 2 order per the Strategist: open slots and builders ready to release, funnel
+picture per rep, Capital Review share per rep, Rough vs Corral moved up, lead time.

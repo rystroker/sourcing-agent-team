@@ -189,6 +189,7 @@ def weekly_goal(sb, st, today, rules=None):
     pick = lambda xs, i: xs[min(i, len(xs) - 1)]
     weeks = [(w0 + dt.timedelta(days=7 * i), w0 + dt.timedelta(days=7 * i + 6)) for i in range(n)]
     out = {"start": g["start"], "window": [w0.isoformat(), weeks[-1][1].isoformat()], "window_no": win + 1, "week_no": wk % n + 1,
+           "day_no": (today - w0).days + 1, "days": 7 * n,
            "weeks_in_window": n, "weeks_note": holiday_note(weeks), "goals": {"engaged": pick(g["engaged_per_window"], win), "started": pick(g["started_per_week"], wk),
                                            "submissions": g["submissions_per_window"]}, "reps": {}}
     prior = [(w0 - dt.timedelta(days=7 * i), w0 - dt.timedelta(days=7 * i - 6)) for i in (3, 2, 1)]   # Ryan, 2026-12-14: "show the past 3 weeks"
@@ -215,7 +216,9 @@ def weekly_goal(sb, st, today, rules=None):
         live = [r for r in rows if not r["future"]]
         tot = lambda k: (sum(r[k] for r in live if r.get(k) is not None) if any(r.get(k) is not None for r in live) else None)
         cur = next((r for r in live if r.get("current")), None) or {}
-        out["reps"][tag] = {"before": before, "weeks": rows, "engaged": sum(len(r["engaged"]) for r in live), "started_this_week": cur.get("started"),
+        p4 = [by.get((w0 - dt.timedelta(days=7 * i)).isoformat()) or {} for i in (4, 3, 2, 1)]
+        prev4 = sum(w["submissions"] for w in p4 if w.get("submissions") is not None) if all(w.get("submissions") is not None for w in p4) else None
+        out["reps"][tag] = {"before": before, "prev4_submissions": prev4, "weeks": rows, "engaged": sum(len(r["engaged"]) for r in live), "started_this_week": cur.get("started"),
                             "submissions": tot("submissions"), "capital_review": tot("capital_review")}
     return out
 
@@ -277,6 +280,12 @@ def attention(out, sb, date):
     if nt:
         items.append({"kind": "not_tracked", "owner": "Ron", "title": "Not tracked yet", "count": len(nt), "data": nt,
                       "action": "Ron: add the callback date field (on his HubSpot list).", "source": "HubSpot properties"})
+    ul = re.search(r"Deals with no company link \(([^)]*)\)", " ".join(str(v) for v in (sb.get("notes") or {}).values()))
+    if ul:
+        deals_ul = [x.strip() for x in ul.group(1).split(";") if x.strip() and not re.match(r"(?i)both |all ", x.strip())]
+        items.append({"kind": "unlinked_deals", "owner": "Ron", "title": "Deals with no company link", "count": len(deals_ul), "data": deals_ul,
+                      "action": "Ron: link each deal to its builder company; per-rep submissions are understated until then.",
+                      "source": "HubSpot Builder Deal Pipeline, deal to company associations"})
     m = re.search(r"Decision for Ryan:\s*([^.]*)", notes)
     if m and m.group(1).strip().lower() not in ("", "none"):
         items.append({"kind": "decision", "owner": "Ryan", "title": "Decision for you", "count": 1, "data": m.group(1).strip(),
@@ -359,7 +368,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 .sb-det{margin:var(--k-sp-4) 0}.sb-det>summary{cursor:pointer;font-weight:600;color:var(--k-action);padding:10px 4px}.sb-det>.k-card{margin-top:var(--k-sp-3)}
 .at-fold{margin-top:10px}.at-fold>summary{cursor:pointer;color:var(--k-action);font-weight:600}
 #s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
-#s-goal .gl-p td{color:var(--k-text-2)}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
+#s-goal .gl-p td{color:var(--k-text-3,var(--k-text-2));font-size:12.5px}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
 #s-att details{margin-top:6px;font-size:13px}#s-att summary{cursor:pointer;color:var(--k-action);font-weight:600}
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
@@ -404,7 +413,7 @@ seg("persw",Object.entries(PER),per,k=>{per=k;save();draw()})}
 function save(){try{localStorage.setItem("sb-rep",rep);localStorage.setItem("sb-per",per)}catch(_){}}
 /* Ryan, 2026-12-07: "everything In the Needs Attention ... should be visually determined Intuitively": typed items from
    scoreboard_page.attention(), one visual per kind, a tile row on top, a "Do:" line and an owner chip on every block */
-const AK={late_loop:["Late","bad"],logging_gap:["Logging","warn"],hold_no_reason:["HOLD","bad"],data_check:["Check","warn"],not_tracked:["Not tracked","neutral"],decision:["Decide","bad"]};
+const AK={late_loop:["Late","bad"],logging_gap:["Logging","warn"],hold_no_reason:["HOLD","bad"],data_check:["Check","warn"],not_tracked:["Not tracked","neutral"],unlinked_deals:["Link","warn"],decision:["Decide","bad"]};
 const RN={ben:"Ben",mike:"Mike"};
 function reps(){return rep==="team"?["ben","mike"]:[rep]}
 function attLate(a){const mx=Math.max(1,...reps().flatMap(t=>(a.data[t]||[]).map(x=>x.days)));
@@ -418,13 +427,14 @@ function attCheck(a){const R=reps(),ar=(n,w)=>w==null||n==null||n===w?"":n<w?`<s
 return `<table class="k-table at-t"><thead><tr><th>Field</th>${R.map(t=>`<th class="n">${RN[t]}</th>`).join("")}<th>Since ${e(Kit.date(a.data.since))}</th></tr></thead><tbody>${a.data.rows.map(r=>`<tr class="${r.neutral?"at-neu":""}"><td>${e(r.label)}</td>${R.map(t=>`<td class="n"><b>${r.now[t]==null?"–":r.now[t]}</b></td>`).join("")}<td>${R.map(t=>{const x=ar(r.now[t],r.was[t]);return x?`${RN[t]} ${x}`:""}).filter(Boolean).join(" · ")||'<span class="empty">no change</span>'}</td></tr>`).join("")}
 <tr><td>Latest outreach-attempted date</td>${R.map(t=>`<td class="n">${a.data.latest_outreach[t]?e(Kit.date(a.data.latest_outreach[t])):"–"}</td>`).join("")}<td><span class="empty">no longer being filled</span></td></tr></tbody></table>`}
 function attNT(a){return `<div class="at-row">${a.data.map(x=>`<span title="${e(x.why)}">${Kit.chip(x.what,"neutral")}</span>`).join(" ")}<span class="empty">${a.data.map(x=>x.what+": "+x.why).join(" · ")}</span></div>`}
-const AV={late_loop:attLate,logging_gap:attLog,hold_no_reason:attHold,data_check:attCheck,not_tracked:attNT,decision:a=>`<div class="at-row">${e(a.data)}</div>`};
+const AV={late_loop:attLate,logging_gap:attLog,hold_no_reason:attHold,data_check:attCheck,not_tracked:attNT,unlinked_deals:a=>`<div class="at-row">${a.data.map(x=>`<span>${e(x)}</span>`).join(" · ")}</div>`,decision:a=>`<div class="at-row">${e(a.data)}</div>`};
 function tileTxt(a){if(a.kind==="logging_gap"){const R=reps();return `${R.reduce((s,t)=>s+(a.data[t].calls||0),0)} calls · ${R.reduce((s,t)=>s+(a.data[t].emails||0),0)} emails`}
 if(a.kind==="late_loop")return `${reps().reduce((s,t)=>s+(a.data[t]||[]).length,0)} builders`;return String(a.count)}
 /* Audit, 2026-12-14 (four reviewers): the first screen shows the top 3 things to do; the rest folds; Ron's HubSpot items
    sit in their own fold so they stop crowding the late builders. Order: a decision, late steps, HOLD, then logging. */
-const APRI={decision:0,late_loop:1,hold_no_reason:2,logging_gap:3,data_check:4,not_tracked:5};
-function flag(){const el=document.getElementById("s-att"),A=(D.attention||[]).filter(a=>a.kind!=="late_loop"||reps().some(t=>(a.data[t]||[]).length)).sort((a,b)=>APRI[a.kind]-APRI[b.kind]);
+const APRI={decision:0,late_loop:1,hold_no_reason:2,logging_gap:3,unlinked_deals:4,data_check:5,not_tracked:6};
+function flag(){const el=document.getElementById("s-att"),A=(D.attention||[]).filter(a=>a.kind!=="late_loop"||reps().some(t=>(a.data[t]||[]).length)).filter(a=>a.kind!=="logging_gap")   /* UX Lead, 2026-12-14: calls vs emails lives in Activity logged, once */
+.sort((a,b)=>APRI[a.kind]-APRI[b.kind]);
 if(!A.length){el.hidden=true;return}el.hidden=false;
 const blk=a=>`<div class="at-blk" id="at-${a.kind}"><div class="at-h">${Kit.chip(AK[a.kind][0],AK[a.kind][1])}<b>${e(a.title)}</b><span class="at-own">Owner: ${e(a.owner)}</span></div>${AV[a.kind](a)}<div class="at-do"><b>Do:</b> ${e(a.action)} <span class="at-src">Source: ${e(a.source)}</span></div></div>`;
 const mine=A.filter(a=>a.owner!=="Ron"),ron=A.filter(a=>a.owner==="Ron"),top=mine.slice(0,3),more=mine.slice(3);
@@ -444,10 +454,11 @@ const deals=(H.deals_this_month||[]);
 /* Audit, 2026-12-14: one target for submissions, the weekly goal's (per rep, over its 4-week window); no "a month" target beside it */
 const G=D.goal,gd0=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
 const gN=G?G.goals.submissions*shown().length:null,gsub=G?shown().reduce((a,r)=>{const x=(G.reps[r]||{}).submissions;return x==null||a==null?null:a+x},0):null;
+const gprev=G?shown().reduce((a,r)=>{const x=(G.reps[r]||{}).prev4_submissions;return x==null||a==null?null:a+x},0):null;
 const curM=String(D.date||"").slice(0,7),ownerShort=o=>{const r=Object.values(D.reps).find(x=>x.name&&o&&x.name.split(" ").pop()===String(o).split(" ").pop());return r?r.short:o};
 document.getElementById("s-out").innerHTML=`<h2>The score: projects to capital</h2><p class="k-cn">What counts: Project submissions, Capital Review and Deals. Calls and emails are hygiene, below.</p>
 <div class="k-tiles">
-${G?TL(`Project submissions · ${e(who)}`,`${gsub==null?NR:gsub} <small style="font-weight:400;color:var(--k-text-2)">of ${gN}</small>`,`4 weeks from ${e(gd0(G.window[0]))} · ${e(perLabel())}: ${subs==null?NR:subs}`,gsub!=null?{meter:100*gsub/gN}:null)
+${G?TL("Project submissions",`${gsub==null?NR:gsub} <small style="font-weight:400;color:var(--k-text-2)">of ${gN}</small>`,`${e(who)}${shown().length>1?` · ${G.goals.submissions} each`:""}, ${e(gd0(G.window[0]))} to ${e(gd0(G.window[1]))}<br>Day ${G.day_no} of ${G.days} · previous 4 weeks: ${gprev==null?NR:gprev}`,gsub!=null?{meter:100*gsub/gN}:null)
 :TL(`Project submissions · ${e(who)}`,v(subs),e(perLabel()))}
 ${TL(`Capital Review · ${e(who)}`,v(crRep),e(perLabel()))}
 ${TL("Capital Review · company, this month",v(cm),diff(cm,lm))}
@@ -510,7 +521,7 @@ const cards=shown().map(r=>{const R=G.reps[r];if(!R)return "";
 const names=R.weeks.flatMap(w=>w.future?[]:w.engaged.map(x=>`${e(x.builder)} <small>(${e(dshort(x.date))})</small>`));
 const rows=R.weeks.map((w,i)=>w.future?`<tr><td>Week ${i+1} <small>${e(gd(w.week[0]))}</small></td><td class="n" colspan="4"><span class="empty">starts ${e(gd(w.week[0]))}</span></td></tr>`:
 `<tr${w.current?' style="font-weight:600"':""}><td>Week ${i+1} <small>${e(gd(w.week[0]))}${w.current?" · now":""}</small></td><td class="n">${nv(w.started)} <small>of ${w.started_goal}</small></td><td class="n">${w.engaged.length}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
-const past=(R.before||[]).map(w=>`<tr class="gl-p"><td>${e(gd(w.week[0]))} <small>before the goal</small></td><td class="n">${nv(w.started)}</td><td class="n">${w.engaged==null?'<span title="The Rough had not started">–</span>':w.engaged}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
+const past=(R.before||[]).map(w=>`<tr class="gl-p"><td>${e(gd(w.week[0]))} <small>before the goal</small></td><td class="n">${nv(w.started)}</td><td class="n">${w.engaged==null?'<span class="empty" title="The Rough had not started">not tracked</span>':w.engaged}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
 return `<div class="repcard"><h3>${e(D.reps[r].name)}</h3>
 <div class="k-tiles gl-h">${TL("New builders engaged",of(R.engaged,G.goals.engaged),`Goal · ${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}`)}</div>
 <div class="k-tiles gl-s">${TL("New builders started this week",of(R.started_this_week,G.goals.started),"weekly floor",{sm:1})}${TL("Project submissions",of(R.submissions,G.goals.submissions),"the score · same 4 weeks",{sm:1})}</div>
@@ -541,15 +552,15 @@ const step=n=>n<=0?0:Math.min(4,Math.ceil(4*n/mx)),gap=d=>d===days[5]?" cl-gap":
 const effort=(t,d)=>{const v=C.reps[t][d],h=C.holidays[d];if(h)return `<td class="cl-c cl-h${gap(d)}" title="${e(h)}">Holiday</td>`;const n=tch(v);
 return `<td class="cl-c s${step(n)}${gap(d)}" title="${e(`${dl(d)} · ${NM[t]}: ${v.calls} call${v.calls===1?"":"s"}, ${v.emails} email${v.emails===1?"":"s"}, ${v.replies} repl${v.replies===1?"y":"ies"}, ${v.meetings} meeting${v.meetings===1?"":"s"}`)}"><b>${n}</b></td>`};
 const engaged=(t,d)=>{const v=C.reps[t][d],E=eng(v);if(C.holidays[d])return `<td class="cl-e0 cl-hx${gap(d)}"></td>`;
-return E.length?`<td class="cl-e1${gap(d)}" title="${e(dl(d)+" · New engagement: "+E.map(w=>w.name).join(", "))}"><span class="cl-stars">${E.length<=3?"★".repeat(E.length):"★ ×"+E.length}</span></td>`:`<td class="cl-e0${gap(d)}"></td>`};
+return E.length?`<td class="cl-e1${gap(d)}" title="${e(dl(d)+" · Reached Engaged stage: "+E.map(w=>w.name).join(", "))}"><span class="cl-stars">${E.length<=3?"★".repeat(E.length):"★ ×"+E.length}</span></td>`:`<td class="cl-e0${gap(d)}"></td>`};
 const sum=(t,k)=>days.reduce((a,d)=>a+(C.reps[t][d][k]||0),0),ne=t=>days.reduce((a,d)=>a+eng(C.reps[t][d]).length,0);
 const lastWk=t=>days.slice(5).reduce((a,d)=>a+eng(C.reps[t][d]).length,0);
 const names=R.flatMap(t=>days.flatMap(d=>eng(C.reps[t][d]).map(w=>`<span><b>★ ${e(w.name)}</b> · ${NM[t]}, ${dl(d)}</span>`)));
 const deals=R.flatMap(t=>days.flatMap(d=>{const g={};C.reps[t][d].wins.filter(w=>w.kind!=="engaged").forEach(w=>{(g[w.name]=g[w.name]||[]).push(w.kind==="submitted"?"Project submission":"Capital Review")});return Object.entries(g).map(([n,k])=>`${e(n)} (${k.join(" and ")}, ${NM[t]}, ${dl(d)})`)}));
-el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i class="cl-sw"></i>Effort: darker = more touches (calls + emails)<span class="cl-stars">★</span>= a builder on our list reached HubSpot's Engaged stage. The weekly goal counts real responses only, so the two can differ.</span></div>
+el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i class="cl-sw"></i>Effort: darker = more touches (calls + emails)<span class="cl-stars">★</span>= a builder on our list reached HubSpot's Engaged stage. This is not the goal count (real responses only), so the numbers differ.</span></div>
 <div class="cl-wrap"><table class="cl"><thead><tr><th></th><th></th>${days.map(d=>`<th class="${gap(d).trim()}">${dl(d)}</th>`).join("")}<th class="cl-tot">2 weeks</th></tr></thead>
 <tbody>${R.map(t=>`<tr class="cl-rf"><th class="cl-r" rowspan="2">${Kit.rep(NM[t])}</th><th class="cl-l">Effort</th>${days.map(d=>effort(t,d)).join("")}<td class="cl-tot"><b>${sum(t,"calls")+sum(t,"emails")}</b> touches · ☎ ${sum(t,"calls")}</td></tr>
-<tr class="cl-rg"><th class="cl-l">New engagements</th>${days.map(d=>engaged(t,d)).join("")}<td class="cl-tot">${ne(t)?`<b class="cl-g">★ ${ne(t)}</b> new · ${lastWk(t)} last week`:'<span class="cl-none">none yet</span>'}</td></tr>`).join("")}</tbody></table></div>
+<tr class="cl-rg"><th class="cl-l">Reached Engaged stage</th>${days.map(d=>engaged(t,d)).join("")}<td class="cl-tot">${ne(t)?`<b class="cl-g">★ ${ne(t)}</b> reached the stage · ${lastWk(t)} last week`:'<span class="cl-none">none yet</span>'}</td></tr>`).join("")}</tbody></table></div>
 ${names.length?`<p class="cl-wins">${names.join(" · ")}</p>`:'<p class="cl-wins">No new engagements on builders on our list in these two weeks.</p>'}
 ${deals.length?`<p class="cl-wins">Also: ${deals.join(" · ")}</p>`:""}
 <p class="cl-src">HubSpot: effort from the morning Scoreboard pull; engagements = companies on our builder list entering Engaged (pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}). Hover a day for details.</p>`}
