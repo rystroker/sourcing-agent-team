@@ -53,14 +53,14 @@ go on Blocked / flagged.
 
 **Radar approvals (Ryan, 2026-12-07: "once they are approved on the radar, kick them automatically to the loan check. Those
 that don't clear the loan check, keep them on the radar tab, they don't pass to the allocation tab").** **Backstop first
-(Ryan, 2026-12-14, D-028: "Release button launches the run, morning run as backstop"):** before anything else in this
+(Ryan, 2026-12-14, D-029: "Release button launches the run, morning run as backstop"):** before anything else in this
 section, run `.claude/skills/daily/release.md` for every release doc still `requested`, or `running` for over 60 minutes
 (its lock, order and pushes apply). Before Builder
 Prioritization: read the private app's db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S) with `ArtifactData` `list`,
 collections `triage` and `loan_requests`, and save the triage docs to `runs/<today>/radar-triage.json`
 (`{"pulled","source","docs":[{id, decision, builder, project, at, by, override}]}`). Then
 `python3 -I scripts/load_approved.py --date <today> --todo` lists, in order, each approved lead's web presence lookup
-(D-029: before the loan check, approvals from 2026-12-14; record through `scripts/web_lookup.py --record`; run `--todo`
+(D-030: before the loan check, approvals from 2026-12-14; record through `scripts/web_lookup.py --record`; run `--todo`
 again after) and then its loan check. Only a `step == loan` lead (a street address or coordinates; Ryan, 2026-12-07: a plan-stage lead with neither
 skips the check and goes to Allocation as "No address" until Keenan adds lat/long) gets the Elementix loan check (four checks; construction loans covering 75%+ of the lots fail
 it); write `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`; result CLEAR, LOAN IN PLACE or

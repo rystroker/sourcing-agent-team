@@ -2087,6 +2087,9 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
   every Rough slot's project row and loan screen are carried into today's candidates (Radar builders loaded on an
   earlier day lost their card: Speight, Skyline, Evans Coghill, CMC, SHAIL, Impression, Exeter). Reps v171 / GTM v116.
 
+## 2026-12-14 · Owner changes on contacts and Leads (D-028)
+- Quote: "clear Ben as owner of LEMA in HubSpot", then "I can adjust those owners to blank - you can do for me" and "I have a specific permission to be able to do this".
+- Became: owner-only updates allowed on companies, contacts and Leads, on Ryan's yes (guardrails owner_update_types; tool_guard 38/38). LEMA company and contact owners cleared (read back blank). The Lead's first read-back still showed Ben (read before HubSpot caught up); Ryan: "Leads don't need to have an owner, set to blank" -> re-sent, read back blank. Lesson: re-read once after a short wait before calling a write failed.
 ## 2026-12-14 · Signal Radar: Release launches the checks (thread "Signal Radar")
 - Said: "if I already approved them, why didn't they automatically get a contacts check?" Found: no runner since the hourly
   Publisher was retired 12-11 (0 lookups 12-10/11; a release stuck since 12-11), the lookup queue followed the rule's
@@ -2095,14 +2098,15 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
   approved-only unlock queue, oldest first; data/registry/contact-lookups.csv (status only, never bought twice);
   facts.usable_contact (rules intake.placement, logged).
 - Said: "why can't a button both release the leads, and then launch the process?", then "Release button launches the run,
-  morning run as backstop". Became: D-028; release.md rewritten (lock, order, intents before writes, resume); the button
+  morning run as backstop". Became: D-029; release.md rewritten (lock, order, intents before writes, resume); the button
   fires the on-demand task through Claude Code Remote; check_run release_stale (it caught the 12-11 SHAIL release, closed).
 - Said: "why didn't you think of that in the first place? would the UX Agent had considered that?" Became: the systems
   voice's "capabilities first" (expert-panel.md); the UX Lead's "every promise has a runner".
 - Said: "the web presence check should happen before the loan check. and we need to show that check in a column on the
-  signal radar". Became: D-029 (gate_from 2026-12-14, facts.web_gate), the Radar "Web presence" column, Release anyway.
-- Said: "review the plan and run it by the expert panel"; then "Allow owner update" (panel MUST 1). Became: D-030;
-  guardrail owner_update_types adds Leads (owner only); create_lead and set_lead_owner in hubspot_sync.
+  signal radar". Became: D-030 (gate_from 2026-12-14, facts.web_gate), the Radar "Web presence" column, Release anyway.
+- Said: "review the plan and run it by the expert panel"; then "Allow owner update" (panel MUST 1). Became: the same
+  rule as D-028 (owner-only updates on companies, contacts and Leads, set the same day in another thread);
+  create_lead and set_lead_owner in hubspot_sync.
 - Lookups (12 approved leads): 5 usable (Veer, JS Development, MX4, LAMCO, Clear Construction), 3 flagged email only
   (W & W, Videlle, Hayden Marshburn), 4 none (Giddens, R & A, Mangum, AISLA); 1 paid unlock.
 - Open: Ryan's yes for the release task to push run outputs and ledgers to main (release.md step 5).

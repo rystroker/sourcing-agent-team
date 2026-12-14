@@ -121,7 +121,7 @@ return `<tr class="tg-gh"><td colspan="11"><div class="tg-ghi"><button type="but
    the load to Allocation, then marks it done. Call sheets still change only in the morning. */
 const pend=()=>R.filter(r=>D[r.id]==="Approve"&&!OFF(r)).map(r=>r.id);
 const hm=t=>{try{return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})}catch(_){return ""}};
-/* Ryan, 2026-12-14 (D-028): "Release button launches the run, morning run as backstop". The button saves the release, then
+/* Ryan, 2026-12-14 (D-029): "Release button launches the run, morning run as backstop". The button saves the release, then
    starts the on-demand task "Radar release" through the Claude Code Remote connector (as Ryan). If that cannot start, the
    release waits for the 6:02 am run, and the page says so. The run writes its result lines back to this doc. */
 const TASK=T.task||"";let FIRE="";
@@ -208,7 +208,7 @@ def triage_section(date):
             f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve your leads, then press Release: each gets its web presence check, loan check and contact, goes into HubSpot, then to Allocation. A web check that fails or a loan in place keeps the lead here with the reason. '
             f'Suggested by our checks and the Verify rule (Keenan\'s grade is shown, never used): approve {c["Approve"]} (the rule passes it), '
             f'verify {c["Verify"]} (waiting on facts or a fix), held {c["Hold"]} (one of our checks fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
-    rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-028)
+    rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
     task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
     js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
     return head, js

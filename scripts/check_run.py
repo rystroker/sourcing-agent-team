@@ -610,7 +610,7 @@ def check_contacts_out_of_git(run, root):
 
 
 def check_release_stale(run, root):
-    """Ryan, 2026-12-14 (D-028: "Release button launches the run, morning run as backstop"): a Release press never waits
+    """Ryan, 2026-12-14 (D-029: "Release button launches the run, morning run as backstop"): a Release press never waits
     silently. Fails on a release doc (the GTM app's loan_requests, saved under raw/loan-requests) still "requested" from an
     earlier day, or "running" since an earlier day: the button's run and this morning's backstop both missed it."""
     d = os.path.join(run, "raw", "loan-requests", "loan_requests")

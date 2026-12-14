@@ -23,8 +23,8 @@
    "line": "Leads are created through the HubSpot MCP connector (manage_crm_objects, through Ryan's access, after the guardrail and the confirmation table), never the HubSpot REST API or a private-app token. Ron's Loop handoff supplies the field names, pipeline and association ids only; one Lead per project with Ron's 5 fields and a unique signal_id; create only. (D-025)"
   },
   {
-   "id": "D-030",
-   "line": "A Lead is created at the Allocation Pool with owner blank; when Ryan assigns it, agents set its owner (hubspot_owner_id only), the only update ever made to a Lead (D-030)"
+   "id": "D-028",
+   "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
   }
  ],
  "reps": [
@@ -106,15 +106,15 @@
   },
   {
    "id": "D-028",
-   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank at the Pool), then the Allocation Pool; the Pool does not wait on HubSpot (D-028)"
+   "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
   },
   {
    "id": "D-029",
-   "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-029)"
+   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank at the Pool), then the Allocation Pool; the Pool does not wait on HubSpot (D-029)"
   },
   {
    "id": "D-030",
-   "line": "A Lead is created at the Allocation Pool with owner blank; when Ryan assigns it, agents set its owner (hubspot_owner_id only), the only update ever made to a Lead (D-030)"
+   "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-030)"
   }
  ],
  "all": [
@@ -228,15 +228,15 @@
   },
   {
    "id": "D-028",
-   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank at the Pool), then the Allocation Pool; the Pool does not wait on HubSpot (D-028)"
+   "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
   },
   {
    "id": "D-029",
-   "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-029)"
+   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank at the Pool), then the Allocation Pool; the Pool does not wait on HubSpot (D-029)"
   },
   {
    "id": "D-030",
-   "line": "A Lead is created at the Allocation Pool with owner blank; when Ryan assigns it, agents set its owner (hubspot_owner_id only), the only update ever made to a Lead (D-030)"
+   "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-030)"
   }
  ]
 }

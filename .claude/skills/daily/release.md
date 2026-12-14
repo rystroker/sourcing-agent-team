@@ -1,8 +1,8 @@
 # Release approvals (on demand: the Release button; the morning run is the backstop)
 
-Ryan, 2026-12-14 (D-028): "Release button launches the run, morning run as backstop"; "the contact check should only be
+Ryan, 2026-12-14 (D-029): "Release button launches the run, morning run as backstop"; "the contact check should only be
 triggered once new leads are approved to go to the Allocation Pool"; "the web presence check should happen before the loan
-check" (D-029). Expert panel, 2026-12-14: a lock, pushes before writes, the Pool never waits on HubSpot.
+check" (D-030). Expert panel, 2026-12-14: a lock, pushes before writes, the Pool never waits on HubSpot.
 
 The button saves a doc in Ryan's private app db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S), collection
 `loan_requests`: `kind: "release"`, `status: "requested"`, `ids` (approved lead ids), `at`; then it fires the on-demand
@@ -50,7 +50,7 @@ Order for each released lead:  ① web presence → ② loan check → ③ paid 
 - `load_approved.py --merge` and `leads.py` again: leads with a usable contact go to the Pool; the rest to Needs contact
   with the reason.
 
-## 4. ④ HubSpot: company, contact, Lead (ground rule 2; D-001, D-004, D-025, D-030)
+## 4. ④ HubSpot: company, contact, Lead (ground rule 2; D-001, D-004, D-025, D-028)
 1. `python3 -I scripts/release_creates.py --plan --date <today>` writes `runs/<today>/hubspot-creates.json` (git-ignored).
    Work rows with status `ready`, in this order: `create_company`, `create_contact`, `set_owner`, `create_lead`,
    `set_lead_owner`. List `held` and `blocked` rows in the result line (e.g. "waiting on Ron 17").

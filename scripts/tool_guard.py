@@ -71,12 +71,12 @@ def decide(event, env, g):
             allowed = {t.lower() for t in spec.get("allowed_object_types", [])}
             ti = event.get("tool_input") or {}
             upd = (ti.get("updateRequest") or {}).get("objects") or []
-            own_types = {t.lower() for t in spec.get("owner_update_types", ["companies", "company", "0-2"])}
+            own_types = {t.lower() for t in spec.get("owner_update_types", ["companies", "company", "0-2"])}   # data: guardrails.json
             owner_only = bool(upd) and all(str(o.get("objectType", "")).lower() in own_types
                                            and set((o.get("properties") or {})) == {"hubspot_owner_id"}
                                            and not o.get("associations") for o in upd)
             if upd and not owner_only:
-                bad = bad + ["an update other than a company or Lead owner"]
+                bad = bad + ["an update other than an owner (company, contact or Lead)"]
             if bad or ("create" not in blob and not owner_only) or (types - allowed - {"create", "createoperation", "create_objects"}):
                 return True, (f"Blocked by the team's guardrails ({system}): {spec.get('rule', '')} "
                               f"Only creating company, contact and Lead records is allowed (found: {bad or sorted(types - allowed) or 'no create'}). "
@@ -186,15 +186,15 @@ def test():
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "companies", "properties": {"name": "Paid Contact Builder", "hubspot_owner_id": ""}}]}}),   # a paid contact's company, no rep yet
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"updateRequest": {"objects": [{"objectType": "companies", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "companies", "objectId": 5, "properties": {"hubspot_owner_id": "2", "name": "X"}}]}}),
-        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "contacts", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"updateRequest": {"objects": [{"objectType": "contacts", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),   # Ryan, 2026-12-14
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"updateRequest": {"objects": [{"objectType": "LEAD", "objectId": 5, "properties": {"hubspot_owner_id": ""}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "contacts", "objectId": 5, "properties": {"hubspot_owner_id": "2", "email": "x@y.z"}}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "LEAD", "objectId": 5, "properties": {"project_name": "X"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "deals", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"createRequest": {"objects": [{"objectType": "deals", "properties": {"dealname": "X"}}]}}),
         # Ryan, 2026-12-11 ("yes, allow Lead creation"): a Lead create passes; a Lead update or delete never does
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"confirmationStatus": "CONFIRMED", "createRequest": {"objects": [{"objectType": "leads", "properties": {"hs_lead_name": "X", "signal_id": "AO-1"}, "associations": [{"targetObjectId": 5, "targetObjectType": "COMPANY"}]}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "leads", "objectId": 5, "properties": {"hs_pipeline_stage": "x"}}]}}),
-        # Ryan, 2026-12-14 ("Allow owner update"): at assignment, a Lead's owner may be set; nothing else on a Lead changes
-        ("mcp__HubSpot__manage_crm_objects", attended, False, {"updateRequest": {"objects": [{"objectType": "leads", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
-        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "leads", "objectId": 5, "properties": {"hubspot_owner_id": "2", "hs_pipeline_stage": "x"}}]}}),
         ("Bash", unatt, False),
     ]
     fails = []
