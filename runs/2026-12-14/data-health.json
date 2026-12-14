@@ -1,12 +1,12 @@
 {
  "date": "2026-12-14",
- "built_at": "2026-12-14T21:04:24Z",
+ "built_at": "2026-12-14T21:50:28Z",
  "built_on_et": "2026-12-14",
  "sources": {
   "hubspot": {
    "status": "warn",
    "at": "2026-12-14T19:51:31Z",
-   "headline": "Oldest pull: Scoreboard, 2:51 PM ET (1 h before this build)",
+   "headline": "Oldest pull: Scoreboard, 2:51 PM ET (2 h before this build)",
    "detail": [
     "Allocation and Call Sheets: pulled 4:04 PM ET",
     "Scoreboard: pulled 2:51 PM ET",

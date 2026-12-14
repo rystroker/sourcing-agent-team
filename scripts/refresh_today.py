@@ -114,6 +114,15 @@ def main():
                          f"(queue: runs/{a.date}/web-lookup-queue.csv; daily SKILL step 1a6)")
     except OSError:
         pass
+    try:   # Ryan, 2026-12-14 ("a"): Radar leads are looked up before approval (web_lookup.py --lead-queue; daily SKILL 1a6)
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import web_lookup as _WL
+        _lq = _WL.lead_queue(a.date)
+        if _lq:
+            _todo.append(f"Web presence (Radar, before approval): look up {len(_lq)} builder(s): python3 -I scripts/web_lookup.py "
+                         f"--lead-queue --date {a.date}, then --record each (daily SKILL step 1a6)")
+    except Exception:
+        pass
     # Ryan, 2026-12-11 ("why are they still yellow w no automatic slot opening?"; "the most recent allocations did not make
     # it to the call sheets"): a rebuild reads copies of the app db (Quick check answers, Ryan's picks). A copy older than
     # an hour means saves and releases since then are missing: pull both, then run the Rough block, then rebuild
