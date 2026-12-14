@@ -2066,3 +2066,10 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-12 · Send module: pilot on the hourly job, test the workflow route alongside
 - Asked: pilot on the hourly job while the workflow test is specified for Ron? Said: "yes". (Before it: "adhd", meaning the reply was too long; keep replies to the answer, three bullets and one next step.)
 - Became: `reference/handoffs/RON-SEND-MODULE-SETUP.md` (four HubSpot items for the test, ZZZ-TEST records only). Decision 3 (test design and freeze) is next.
+
+## 2026-12-14 · Weekly KPI for the reps: new engagements is the headline
+- Said: "I need to establish a weekly KPI for the sales team to let them know what their goal is for each week"; on the ladder: "new builder prospects started -> engaged -> then project submissions. from an incentive standpoint, should we first focus on new engagements?"; then "yes".
+- Decided: the headline goal is **new builders engaged**, as a count per rep, read over 4 weeks (8 in the first 4 weeks, then 12, then 16; 16 = 12 started a week at the 33% goal). New builders started is the weekly floor (7, then 9, then 12). Project submissions stay the score, read over 4 weeks (10); the share reaching Capital Review is shown, not targeted.
+- Guard: an engagement counts only when the builder responded (inbound email or call, connected call or meeting; never an auto-reply, a bounce or "not interested") and the rep has answered the Quick check on a real project. Count, not rate.
+- Why (panel, four reviewers): 12 / 4 / 2 to 3 a week does not chain (4 engaged gives about 0.7 submissions); a weekly outcome target is missed by chance about 1 week in 3; reps control starts and can influence engagement within days.
+- Not yet done: baseline of the last 4 weeks per rep from HubSpot ("about 1 engaged a week today" is an estimate); the rep card (UX Lead); the Scoreboard line; CLAUDE.md Goals and `data/decisions.csv` (register when it is published to reps). Working: `runs/2026-12-14/weekly-kpi-ladder.md`.

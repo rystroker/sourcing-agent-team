@@ -38,3 +38,10 @@ excluded; week = Monday to Sunday ET.
 
 Before reps see it: pull the last 4 weeks of each line per rep from HubSpot for a baseline; get Justin's answer on
 what a "deal sourced" is.
+
+## Decided (Ryan, 2026-12-14: "yes")
+
+Headline goal = **new builders engaged**, a count per rep read over 4 weeks: 8 in the first 4 weeks, then 12, then 16.
+Weekly floor = new builders started (7, then 9, then 12). Project submissions = the score, 10 over 4 weeks. Capital
+Review share shown only. An engagement counts only when the builder responded and the rep answered the Quick check on
+a real project. Not yet published to reps; baseline pull and the rep card come first.
