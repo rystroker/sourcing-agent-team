@@ -1,15 +1,11 @@
 # Sourcing Scoreboard — 2026-12-14            (previous: 2026-12-11)
 
 ## Blocked / flagged
-Calls are still the gap: this month Ben has 18 calls vs 49 emails, Michael 4 calls vs 63 emails (month to date, C1/E1 pulled 2026-12-14); Michael's last logged call is 2026-12-10, Ben's 2026-12-11 (C3). Top three logging gaps: (1) Loop calls: counting Day 1 from the rep's first logged attempt (Rough slots from runs/2026-12-11/rough-state.json, no 2026-12-14 file yet), Michael has Ascot Homes, Caruso Homes and RiverWILD with the Day 5 follow-up call 5 business days late and the Day 8 call 2 bd late (Ascot also Day 6 email 4 bd late); their Day 10 Email 3 is due today, 2026-12-14. Ben has NEW HOME INC LLC (Day 5 call 4 bd, Day 6 email 3 bd late) and TRIPLE A HOMES INC (Day 5 call 2 bd late) (K1, K2, ARM-E, ARM-C). (2) Engaged builders with no outreach-attempted date: Ben 18, Michael 12; no engaged_date: Ben 17, Michael 11; Ben also has 1 Engaged builder with nothing logged (X4/X5/X6); latest outreach-attempted date is Ben 2026-11-04, Michael 2026-08-06 (X3), so that property is no longer filled. (3) Callbacks cannot be measured: callback_date, call_outcome and cadence_arm do not exist on COMPANY; texts are not logged anywhere; Michael's 2026-12-09 call on Ascot Homes (record 123064911967) has no direction set in HubSpot and no company link, so it is not counted as a touch (C3). Also: HDI_VCI_KNX (Michael) and DalamarHomes_BorrowingBase (Ben) have no company link, so they are in D1/D2/D5/D6 totals but not in the per-rep month lists (D3/D4); and WickendenPartners_Facility_CLT (Michael) now shows New Submission and Capital Review dates of 2026-12-11 (earlier pulls showed 2026-11-01, stage HOLD). Decision for Ryan: none.
+Calls are still the gap: this month Ben has 18 calls vs 49 emails, Michael 5 calls vs 68 emails (month to date, C1/E1 re-pulled 2026-12-14 afternoon); Michael's last logged call is 2026-12-14 (SHAIL CONSTRUCTION, a disposition id 9d9162e7 that is not in the known list), Ben's 2026-12-11 (C3). Top three logging gaps: (1) Loop calls: counting Day 1 from the rep's first logged attempt (Rough slots from runs/2026-12-11/rough-state.json; the 2026-12-14 rough-state shows no new late steps), Michael has Ascot Homes, Caruso Homes and RiverWILD with the Day 5 follow-up call 5 business days late and the Day 8 call 2 bd late (Ascot also Day 6 email 4 bd late); their Day 10 Email 3 is due today, 2026-12-14. Ben has NEW HOME INC LLC (Day 5 call 4 bd, Day 6 email 3 bd late) and TRIPLE A HOMES INC (Day 5 call 2 bd late) (K1, K2, ARM-E, ARM-C). (2) Engaged builders with no outreach-attempted date: Ben 18, Michael 13 (Exeter Building Company added today); no engaged_date: Ben 17, Michael 12; Ben also has 1 Engaged builder with nothing logged (X4/X5/X6); latest outreach-attempted date is Ben 2026-11-04, Michael 2026-08-06 (X3), so that property is no longer filled. (3) Callbacks cannot be measured: callback_date, call_outcome and cadence_arm do not exist on COMPANY; texts are not logged anywhere; Michael's 2026-12-09 call on Ascot Homes (record 123064911967) has no direction set in HubSpot and no company link, so it is not counted as a touch (C3). Also: HDI_VCI_KNX (Michael) and DalamarHomes_BorrowingBase (Ben) have no company link, so they are in D1/D2/D5/D6 totals but not in the per-rep month lists (D3/D4); and WickendenPartners_Facility_CLT (Michael) now shows New Submission and Capital Review dates of 2026-12-11 (earlier pulls showed 2026-11-01, stage HOLD). Decision for Ryan: none.
 
 **Data gaps found by the pull (generated):**
 - Michael Lipman: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
 - Ben Conte: callbacks not on record (CB1 pull missing, capped, or the callback property is not created yet)
-
-**Overdue 2+ business days (Strategist, from today's rough-state.json and the HubSpot Rough activity pulled 2026-12-14; a missing log counts as not done):**
-- Michael Lipman: Ascot Homes (Day 5 call 5 bd, Day 6 Email 2 4 bd, Day 8 call 2 bd); Caruso Homes (Day 5 call 5 bd, Day 8 call 2 bd); RiverWILD (Day 5 call 5 bd, Day 8 call 2 bd). Day 10 Email 3 due today on all three.
-- Ben Conte: NEW HOME INC LLC (Day 5 call 4 bd, Day 6 Email 2 3 bd); TRIPLE A HOMES INC (Day 5 call 2 bd).
 
 ## Headline
 Projects delivered to the Capital Team this month:  **4** (+0)  | target: not approved (Ryan has not set a monthly figure) | last month: 2
@@ -24,17 +20,17 @@ Projects delivered to the Capital Team this month:  **4** (+0)  | target: not ap
   Capital Review by month (D1): 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 4
 
 ## Engaged → Project submissions
-Engaged builders that became Project submissions this month: **3 of 116 Engaged**  (Project submissions this month: 4 Projects, 3 from a builder that had entered Engaged at some point; 116 = companies at lifecycle Engaged right now, all owners; queries D4, G1)
+Engaged builders that became Project submissions this month: **3 of 118 Engaged**  (Project submissions this month: 4 Projects, 3 from a builder that had entered Engaged at some point; 118 = companies at lifecycle Engaged right now, all owners; queries D4, G1)
   - NovaCasa_BellaBrooke_RDU: owner Ben Conte, submitted 2026-12-01, now HOLD; builder entered Engaged 2026-11-03, 2026-11-06
   - HDI_VCI_KNX: owner Michael Lipman, submitted 2026-12-11, now Capital Review; builder never entered Engaged (HubSpot has no Engaged date)
   - WickendenPartners_Facility_CLT: owner Michael Lipman, submitted 2026-12-11, now New Submission; builder entered Engaged 2025-09-10
   - DalamarHomes_BorrowingBase: owner Ben Conte, submitted 2026-12-11, now New Submission; builder entered Engaged 2026-11-12
-  Engaged right now by owner: Ben Conte 30, Unassigned 25, Ryan Stroker 24, Michael Lipman 14, Gavin OHara 8, Jeremy King 5, Christopher Hubler 3, Kyle Beyer 2, Justin Martina 2, Max Weaver 1, Trevor Barran 1, Jason Savage 1
+  Engaged right now by owner: Ben Conte 30, Unassigned 25, Ryan Stroker 24, Michael Lipman 15, Gavin OHara 8, Jeremy King 5, Christopher Hubler 4, Kyle Beyer 2, Justin Martina 2, Max Weaver 1, Trevor Barran 1, Jason Savage 1
 
 ## New builders per rep (replied or met)             vs volume target
 | Rep | yesterday | this week | this month | target/day | target/month | replies (MTD) | Engaged (MTD) | Project submissions (MTD) |
 |---|---|---|---|---|---|---|---|---|
-| Michael Lipman | 0 | 0 (-3) | 8 (+0) | not approved* | not approved* | not logged (Michael) | 3 | 2 |
+| Michael Lipman | 0 | 3 (+0) | 11 (+3) | not approved* | not approved* | not logged (Michael) | 4 | 2 |
 | Ben Conte | 0 | 0 (-5) | 9 (+0) | not approved* | not approved* | not logged (Ben) | 14 | 2 |
 
 \* target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A).
@@ -43,20 +39,20 @@ New builders = companies whose first logged outbound touch (call or sent email, 
 
 ## Cadence
 Touches per builder vs cadence (approved by Ryan 2026-11-28, Option A: 6 touches in 15 business days, at least 3 calls, each tied to the builder's own filing; then stop, re-queue after 14 quiet days). Window: 2026-11-30 to 2026-12-14 (queries K1, K2).
-- **Michael Lipman**: 53 builders touched in the window; 0 meet 6 touches + 3 calls; 9 have 6+ touches but fewer than 3 calls; 44 have fewer than 6 touches; **49 have no logged call at all** (last call logged by Michael: 2026-12-10).
+- **Michael Lipman**: 56 builders touched in the window; 0 meet 6 touches + 3 calls; 9 have 6+ touches but fewer than 3 calls; 47 have fewer than 6 touches; **51 have no logged call at all** (last call logged by Michael: 2026-12-14).
 - **Ben Conte**: 53 builders touched in the window; 0 meet 6 touches + 3 calls; 7 have 6+ touches but fewer than 3 calls; 46 have fewer than 6 touches; **41 have no logged call at all** (last call logged by Ben: 2026-12-11).
 
 New builders in the window, worst first (up to 8 per rep; every builder is in scoreboard-data.json):
 | Builder | rep | touches in window | calls | last touch | next touch due | status |
 |---|---|---|---|---|---|---|
 | Build Raleigh LLC | Michael Lipman | 1 | 0 | 2026-12-07 | now (5 more touch(es), 3 call(s)) | touches short (window closes 2026-12-29) |
+| CMC Homes | Michael Lipman | 1 | 0 | 2026-12-14 | now (5 more touch(es), 3 call(s)) | touches short (window closes 2027-01-06) |
+| Exeter Building Company | Michael Lipman | 1 | 0 | 2026-12-14 | now (5 more touch(es), 3 call(s)) | touches short (window closes 2027-01-06) |
 | Massengill Deisgn and Build | Michael Lipman | 1 | 0 | 2026-12-03 | now (5 more touch(es), 3 call(s)) | touches short (window closes 2026-12-24) |
 | TL Hardin | Michael Lipman | 1 | 0 | 2026-12-08 | now (5 more touch(es), 3 call(s)) | touches short (window closes 2026-12-30) |
 | Durham Building Co LLC | Michael Lipman | 2 | 1 | 2026-12-10 | now (4 more touch(es), 2 call(s)) | touches short (window closes 2026-12-22) |
 | KINGER DEVELOPMENT & INVESTMENTS LLC | Michael Lipman | 2 | 1 | 2026-12-09 | now (4 more touch(es), 2 call(s)) | touches short (window closes 2026-12-31) |
 | RiverWild | Michael Lipman | 2 | 0 | 2026-12-08 | now (4 more touch(es), 3 call(s)) | touches short (window closes 2026-12-22) |
-| Weaver Homes | Michael Lipman | 3 | 1 | 2026-12-09 | now (3 more touch(es), 2 call(s)) | touches short (window closes 2026-12-22) |
-| Information Management Network | Michael Lipman | 7 | 0 | 2026-12-03 | call now (3 more call(s)) | calls short (window closes 2026-12-22) |
 | JR Homes of Alabama LLC | Ben Conte | 2 | 1 | 2026-12-02 | now (4 more touch(es), 2 call(s)) | touches short (window closes 2026-12-23) |
 | Level Up Contracting | Ben Conte | 2 | 1 | 2026-12-10 | now (4 more touch(es), 2 call(s)) | touches short (window closes 2027-01-04) |
 | Precision Custom Homes | Ben Conte | 2 | 1 | 2026-12-03 | now (4 more touch(es), 2 call(s)) | touches short (window closes 2026-12-24) |
@@ -72,14 +68,14 @@ Fell behind yesterday: none whose 15-business-day window closed yesterday (the e
 - **Ben Conte**: Callbacks: not on record (property not created yet, or CB1 not pulled) (Ben).
 
 **Split test: cadence loop vs control** (approved by Ryan 2026-11-28, dashboard row B2; queries ARM-E, ARM-C, ARM-R, ARM-M, ARM-D)
-Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 42 builders matched to HubSpot, 18 row(s) not in HubSpot and left out.
+Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 46 builders matched to HubSpot, 20 row(s) not in HubSpot and left out.
 | Arm | builders | touches | logged calls | replied | met | replied or met | Project submissions |
 |---|---|---|---|---|---|---|---|
-| Loop | 20 | 28 | 10 | 1 | 0 | 1 | 0 |
-| Control | 22 | 29 | 11 | 1 | 0 | 1 | 0 |
-Loop adherence: 0 of 20 loop builders have had 6 touches including 3 logged calls inside 15 business days; 20 of them are still inside their 15 business days.
+| Loop | 21 | 28 | 10 | 1 | 0 | 1 | 0 |
+| Control | 25 | 32 | 12 | 3 | 0 | 3 | 0 |
+Loop adherence: 0 of 21 loop builders have had 6 touches including 3 logged calls inside 15 business days; 21 of them are still inside their 15 business days.
 Call exit condition (logged calls connect below 1 in 20): too few logged calls to read (10; the flag needs 20).
-**Arm difference: too early to compare: loop 20, control 22 builders; needs 120 in each arm.** Counts only; nothing is concluded from them.
+**Arm difference: too early to compare: loop 21, control 25 builders; needs 120 in each arm.** Counts only; nothing is concluded from them.
 
 ## Activity logged
 | Rep | calls yesterday | emails yesterday | meetings yesterday | flag |
@@ -89,26 +85,26 @@ Call exit condition (logged calls connect below 1 in 20): too few logged calls t
 
 Unlogged-activity flags:
 - Michael Lipman: outreach-attempted date set on 184 companies, latest date **2026-08-06** (property is not being kept current; X2, X3); 0 of them have no call, email or meeting logged on the company (X1).
-- Michael Lipman: 12 of 14 Engaged builders have no outreach-attempted date, 11 have no Engaged date, 0 have nothing logged at all (X4, X5, X6). Names: Roofstock, Google, Maymont Homes, Zenodro Homes, Roots Real Estate, Option One, Viera Builders, Flint Development, GEM Venture Partners, Merino & Associates, BUILDI, BBE Law
+- Michael Lipman: 13 of 15 Engaged builders have no outreach-attempted date, 12 have no Engaged date, 0 have nothing logged at all (X4, X5, X6). Names: Roofstock, Google, Maymont Homes, Zenodro Homes, Roots Real Estate, Option One, Viera Builders, Flint Development, GEM Venture Partners, Merino & Associates, BUILDI, BBE Law, Exeter Building Company
 - Ben Conte: outreach-attempted date set on 295 companies, latest date **2026-11-04** (property is not being kept current; X2, X3); 0 of them have no call, email or meeting logged on the company (X1).
 - Ben Conte: 18 of 30 Engaged builders have no outreach-attempted date, 17 have no Engaged date, 1 have nothing logged at all (X4, X5, X6). Names: Mandrake Capital Partners, LLC, RCM, Precision Custom Homes, MMG Real Estate Advisors, Davis Homes, JR Homes of Alabama LLC, Widewaters, Your Business, Broadtail Homes, The Beach Company, Centennial Homes, Equilibrium Advisory Partners, LLC, ARK Homes, (no name), cmllcs.com, Axhoj Enterprises, Level Up Contracting, Sangster Investments, LLC
 - Michael Lipman: Loop steps overdue 2+ business days as of 2026-12-14: Ascot Homes (Day 5 call 5 bd, Day 6 Email 2 4 bd, Day 8 call 2 bd), Caruso Homes (Day 5 call 5 bd, Day 8 call 2 bd), RiverWILD (Day 5 call 5 bd, Day 8 call 2 bd). Their 10-business-day clock ends today (Day 10 Email 3 due 2026-12-14) (K1/K2/ARM-E/ARM-C; Day 3 CEO reply is not live and not scored)
 - Ben Conte: Loop steps overdue 2+ business days as of 2026-12-14: NEW HOME INC LLC (Day 5 call 4 bd, Day 6 Email 2 3 bd; Day 8 call 1 bd), TRIPLE A HOMES INC (Day 5 call 2 bd). 1 bd late (not yet 2): TruForge Homes Day 5 call; Michael's BUILD RALEIGH and America Intownhomes Day 5 call. Not started (no attempt logged, not late): Hopper Communities, Niblock Homes
 - Michael Lipman: one call on 2026-12-09 (Ascot Homes, record 123064911967) has no direction set in HubSpot, so it is not counted as a touch; if counted, Ascot's Day 5 call is done late and the Day 6 email and Day 8 call stay overdue (C3)
-- Ben Conte: Mandrake Capital Partners, LLC and 17 other Engaged builders have no outreach-attempted date; Michael Lipman: Roofstock and 11 others (X4/X7)
+- Ben Conte: Mandrake Capital Partners, LLC and 17 other Engaged builders have no outreach-attempted date; Michael Lipman: Roofstock and 12 others (X4/X7)
 - Ben Conte: Sangster Investments, LLC is Engaged with no outreach-attempted date and no engaged_date; Ben logged an email and two calls (12-10, 12-11) on it (X7, ARM-C)
 - Deals with no company link (HDI_VCI_KNX, Michael; DalamarHomes_BorrowingBase, Ben; both entered 2026-12-11) are counted in D1/D2/D5/D6 but not by D3/D4/D8 (COMPANY.* columns); per-rep month-to-date submissions and Capital Review from the lists are understated until linked (Ron)
 
 ## Weekly view
 | Rep | new builders week to date | trailing full week | replies WTD | trailing | Engaged WTD | trailing | Project submissions WTD | trailing |
 |---|---|---|---|---|---|---|---|---|
-| Michael Lipman | 0 | 3 | 0 | 4 | 0 | 2 | 0 | 2 |
-| Ben Conte | 0 | 5 | 2 | 16 | 0 | 6 | 0 | 1 |
+| Michael Lipman | 3 | 3 | not logged (Michael) | 4 | 1 | 2 | 0 | 2 |
+| Ben Conte | 0 | 5 | 4 | 16 | 0 | 6 | 0 | 1 |
 (Monday to today: 2026-12-14 to 2026-12-14; previous Monday to Sunday: 2026-12-07 to 2026-12-13. Same definitions as above.)
 
 ## Not logged / data gaps
 - Texts: not logged (Michael Lipman); HubSpot has no text object. Calls carrying the Texted disposition this month: not logged (Michael).
-- Calls: Michael Lipman has no outbound call logged since 2026-12-10.
+- Calls: Michael Lipman has no outbound call logged since 2026-12-14.
 - Meeting outcome: not logged (Michael Lipman); outcome is blank on every meeting row (values seen: Unassigned), so meetings are counted as logged, not as held.
 - Texts: not logged (Ben Conte); HubSpot has no text object. Calls carrying the Texted disposition this month: not logged (Ben).
 - Calls: Ben Conte has no outbound call logged since 2026-12-11.
@@ -117,7 +113,8 @@ Unlogged-activity flags:
 - Engaged list contains non-builders (Google, BBE Law, Roofstock, Asteris Lending and others sit at lifecycle Engaged under the reps' ownership); the Engaged counts include them (X7).
 - Texts: not logged (no HubSpot object; only the Texted disposition exists), both reps
 - callback_date, call_outcome and cadence_arm: properties do not exist on COMPANY (callbacks and the arm property cannot be read)
-- ARM pulls use the same 47 ids as 2026-12-11 (no 2026-12-14 rough-state or cadence-arms file yet); arm rows with no HubSpot company id cannot be scored; ARM-M and ARM-D are empty
+- ARM pulls: 51 ids (the 47 of 2026-12-11 plus Exeter Building Company, SHAIL CONSTRUCTION, Speight Built and Skyline Home Builders from the 2026-12-14 rough-state slots); arm rows with no HubSpot company id cannot be scored; ARM-M and ARM-D are empty
+- Michael Lipman: a 2026-12-14 call on SHAIL CONSTRUCTION carries disposition 9d9162e7-6cf3-4944-bf63-4dff82258764, not in the known disposition list, so it counts as a touch but not as connected (C2/C3)
 
 ## Queries
 Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw results are in `runs/2026-12-14/scoreboard-raw/<ID>[_mike|_ben].tsv`; the first two lines of every raw file hold the exact SQL that ran and HubSpot's row footer.
@@ -169,9 +166,9 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 - **M1 (Ben Conte)**: `SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]`
 - **M1 (Michael Lipman)**: `SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]`
 - **V2 (Ben Conte)**: `SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31197305698','31385767760','31441044760','31544989261','31650454351','35134229784','35376042924','36311530405','39089855536','39089917359','39505265202','43251208863','45165131032','45366948725','53545187162','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','58963950500','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','61770317589','61846618006','62139887013','62247088476','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name`
-- **V2 (Michael Lipman)**: `SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864') GROUP BY COMPANY.hs_object_id, COMPANY.name`
+- **V2 (Michael Lipman)**: `SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864','20622672555','62356544840','62356547696') GROUP BY COMPANY.hs_object_id, COMPANY.name`
 - **V5 (Ben Conte)**: `SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31197305698','31385767760','31441044760','31544989261','31650454351','35134229784','35376042924','36311530405','39089855536','39089917359','39505265202','43251208863','45165131032','45366948725','53545187162','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','58963950500','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','61770317589','61846618006','62139887013','62247088476','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name`
-- **V5 (Michael Lipman)**: `SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864') GROUP BY COMPANY.hs_object_id, COMPANY.name`
+- **V5 (Michael Lipman)**: `SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864','20622672555','62356544840','62356547696') GROUP BY COMPANY.hs_object_id, COMPANY.name`
 - **X1**: `X1 [pulled 2026-12-11 4th refresh]`
 - **X2**: `X2 [pulled 2026-12-11 4th refresh]`
 - **X3**: `X3 [pulled 2026-12-11 4th refresh]`
@@ -183,7 +180,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Re-ran with query_crm_data: Michael's sent emails since 2026-12-01 = 63 (screen 63, E1) and Ben's outbound calls since 2026-12-01 = 18 (screen 18, C1); Capital Review entries in December = 4 (D1; D3 lists HDI, Wickenden, NovaCasa, TNG). Raw dir copied from 2026-12-11; WSTART moved to 2026-10-19 (D5/D6/G2 re-pulled from it; the B window sets stay at 2026-10-05 and are valid). D1-D8, G1, G2, G2d, X1-X7 re-read live; C/E/M/K/ARM tails re-pulled from 2026-12-07 and merged by script; B1/B4 total footers unchanged (Michael 74/4, Ben 85/14) and no new first-touch company, so no V2/V5 needed; K1 mike 39 tail rows, K1 ben 28, K2 mike 3, K2 ben 11 (match HubSpot footers). Engagement raw RWh/MWf re-pulled from 2026-12-09, EM December Michael 24 to 25; engagement rate 21.0% (163 of 778) from the pull queue; weekend 12-12 to 12-14 queries empty. Calendar wins pulled read-only (window 2026-11-30 to 2026-12-11). Loop lateness from scripts/loop.py with ARM-E/ARM-C touches against the 2026-12-11 rough-state slots; the Strategist's own overdue flags after rough.py take precedence. Nothing estimated; every 'not logged' names a rep.
+Afternoon refresh 2026-12-14 (pull ~13:00 ET; the morning pull was 05:40 ET): D1-D8, G1, G2, G2d, X1-X7 re-read live (deals unchanged since morning; G1 Michael 14 to 15, Christopher Hubler 3 to 4; Michael entered Engaged 2026-12-14 = 1; X4 Michael 12 to 13, X5 11 to 12, X7 adds Exeter Building Company). E1/E2/E3/C1/C2/C3/M1 tails re-pulled from 2026-12-07/08 and merged by script (Michael 2026-12-14: 5 emails, 1 call; Ben 2026-12-14: 2 incoming emails on sourcing companies). K1/K2 tails from 2026-12-08 re-pulled (Michael K1 41 tail rows, K2 4; Ben K1 25, K2 7, unchanged). B1 total re-read via LIMIT 1: Michael 74 to 77 (CMC Homes, SHAIL CONSTRUCTION, Exeter Building Company first emailed 2026-12-14), B4 Michael 4 to 5 (SHAIL call), Ben 85/14 unchanged; V2/V5 for Michael re-run with the 3 new candidate ids, both empty. ARM pulls re-run with 51 ids (4 added from rough-state), tails from 2026-12-08; ARM-R gains Exeter Building Company reply 2026-12-14 (also 2 other replies on loop builders); ARM-M and ARM-D empty. Re-ran with query_crm_data: Capital Review entries in December = 4 (D1 and D3 agree: HDI, Wickenden, NovaCasa, TNG) and Michael's sent emails since 2026-12-01 = 68 (spot check count; E1 daily sum matched after a fifth 2026-12-14 email appeared during the run and was added to E1). Engagement files (scoreboard-engagement.json) and the calendar were not re-pulled this afternoon. Callbacks (CB1) still not on record. Nothing estimated; every 'not logged' names a rep.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-19.
@@ -199,9 +196,9 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-23 | 33 | 0 | 33 | 3 | 2 | 1 | 3 | 0 | 0 |
 | 2026-11-30 | 38 | 1 | 39 | 5 | 6 | 2 | 2 | 0 | 0 |
 | 2026-12-07 | 31 | 3 | 34 | 3 | 4 | 3 | 2 | 2 | 2 |
-| 2026-12-14 (to date) | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-14 (to date) | 5 | 1 | 6 | 3 | not logged (Michael) | 0 | 1 | 0 | 0 |
 | **8-week average** | 27.1 | 0.5 | 27.6 | 2.6 | 7.1 | 1.4 | 1.2 | 0.9 | 0.4 |
-(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 0 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 1 (E3); only those on sourcing-flagged companies count as replies.)
 
 **Ben Conte**
 | week of | emails sent | calls out | touches | new builders | replies | meetings | Engaged | Project submissions | Capital Review |
@@ -214,10 +211,10 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-23 | 18 | 0 | 18 | 5 | 10 | 0 | 1 | 0 | 1 |
 | 2026-11-30 | 43 | 7 | 50 | 6 | 16 | 1 | 8 | 1 | 1 |
 | 2026-12-07 | 18 | 11 | 29 | 5 | 16 | 6 | 6 | 1 | 1 |
-| 2026-12-14 (to date) | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 0 | 0 |
+| 2026-12-14 (to date) | 0 | 0 | 0 | 0 | 4 | 2 | 0 | 0 | 0 |
 | **8-week average** | 29.0 | 2.2 | 31.2 | 5.1 | 17.0 | 2.9 | 2.9 | 1.0 | 0.8 |
-(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 0 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 4 (E3); only those on sourcing-flagged companies count as replies.)
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 4 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 4 (D2).
 
-_Generated 2026-12-14T05:40:06-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-14T13:02:24-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
