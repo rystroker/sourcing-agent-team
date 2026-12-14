@@ -609,6 +609,27 @@ def check_contacts_out_of_git(run, root):
     return bad
 
 
+def check_release_stale(run, root):
+    """Ryan, 2026-12-14 (D-028: "Release button launches the run, morning run as backstop"): a Release press never waits
+    silently. Fails on a release doc (the GTM app's loan_requests, saved under raw/loan-requests) still "requested" from an
+    earlier day, or "running" since an earlier day: the button's run and this morning's backstop both missed it."""
+    d = os.path.join(run, "raw", "loan-requests", "loan_requests")
+    day = os.path.basename(run.rstrip("/"))
+    bad = []
+    for p in sorted(glob.glob(os.path.join(d, "*.json"))):
+        try:
+            x = json.load(open(p, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if x.get("kind") != "release":
+            continue
+        st, when = x.get("status"), (x.get("started_at") if x.get("status") == "running" else x.get("at")) or ""
+        if st in ("requested", "running") and when[:10] < day:
+            bad.append(f"{os.path.basename(p)}: release {st} since {when[:16]} ({len(x.get('ids') or [])} leads); run "
+                       f".claude/skills/daily/release.md for it, or mark it blocked with the reason")
+    return bad
+
+
 def check_leads(run, root):
     """Leads plan, chunk 2: runs/<d>/leads.json is the one file for every lead. The triage list and the unlock queue must
     agree with it, and no lead in the Pool (or Ready) may carry a failed gate (PLAN.md section 11, the 6 gates)."""
@@ -1130,6 +1151,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
           ("web", "Leads: every lead has its website fact", check_web_presence),
           ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
+          ("release_stale", "Releases: no Release press left waiting past a run", check_release_stale),
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
           ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
@@ -1390,6 +1412,9 @@ def self_test():
     open(_pgp, "w", encoding="utf-8").write('<script>const D=[{"builder":"Planted","hubspot_company_id":"31952098156"}]</script>')
     RS_HOME["from"] = "0000-00-00"   # plant: a run-status with no publish line
     open(os.path.join(tmp, "run-status.md"), "w", encoding="utf-8").write("# Run status\n\nThis was a cloud run.\n")
+    _lr = os.path.join(tmp, "raw", "loan-requests", "loan_requests"); os.makedirs(_lr, exist_ok=True)   # plant: a Release nobody ran
+    json.dump({"kind": "release", "status": "requested", "at": "2000-01-01T12:00:00Z", "ids": ["planted"]},
+              open(os.path.join(_lr, "release-planted.json"), "w"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     RS_HOME["from"] = "2026-12-15"
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):

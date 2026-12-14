@@ -1,76 +1,86 @@
-# Release approvals (hourly, weekdays 8 am–6 pm ET)
+# Release approvals (on demand: the Release button; the morning run is the backstop)
 
-Ryan, 2026-12-09: "lets just have a Approval Release button on that Signal Radar page". The button queues a release in
-Ryan's private app db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S), collection `loan_requests`, a doc with
-`kind: "release"`, `status: "requested"`, `ids` (approved lead ids), `at`. This runbook moves those leads to Allocation.
-Call sheets do not change here: they change only in the morning run ("there's a difference between the sales manager
-moving leads to the allocation page, and then the call sheets updating").
+Ryan, 2026-12-14 (D-028): "Release button launches the run, morning run as backstop"; "the contact check should only be
+triggered once new leads are approved to go to the Allocation Pool"; "the web presence check should happen before the loan
+check" (D-029). Expert panel, 2026-12-14: a lock, pushes before writes, the Pool never waits on HubSpot.
 
-## 0. Is there anything to do? (stop here if not)
-`ArtifactData` `list` on the GTM app, collection `loan_requests`. If no doc has `kind == "release"` and
-`status == "requested"`, end the session at once: no other tool calls, no commit, no message.
+The button saves a doc in Ryan's private app db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S), collection
+`loan_requests`: `kind: "release"`, `status: "requested"`, `ids` (approved lead ids), `at`; then it fires the on-demand
+task "Radar release" with the doc id. The morning run (daily SKILL, "Radar approvals") runs this same runbook first for any
+doc still `requested`, or `running` for more than 60 minutes. Call sheets do not change here: they change only in the
+morning run. This run never publishes either app (D-014): the Radar reads each doc's result lines live.
+
+Order for each released lead:  ① web presence → ② loan check → ③ paid contact → ④ HubSpot → ⑤ Allocation Pool.
+④ never blocks ⑤: a HubSpot write that fails or waits (Ron item 17) is recorded, and the lead still goes to the Pool.
+
+## 0. Anything to do? Take the lock
+- `ArtifactData` `list` on the GTM app, collection `loan_requests`. Work docs with `kind == "release"` and `status ==
+  "requested"` (or `running` with `started_at` over 60 minutes ago). The doc id in the task's text goes first. None: end at
+  once: no other tool calls, no commit, no message.
+- **Lock:** `ArtifactData` `update` the doc with `if_version` = the version you read: `status: "running"`, `run`: this
+  session's id, `started_at` (clock: `date -u +%Y-%m-%dT%H:%M:%SZ`). If the pinned write fails, another run has it: stop.
 
 ## 1. Set up
-- `git pull --ff-only origin main`. Today = US Eastern date. Read CLAUDE.md ground rules (no contact with anyone,
-  HubSpot read-only, Gmail drafts only, every fact sourced).
-- `ArtifactData` `list` collection `triage`; save `runs/<today>/radar-triage.json` as the daily SKILL describes
-  (`{"pulled","source","docs":[{id, decision, builder, project, at, by}]}`).
+- `git fetch origin main && git checkout -f -B main origin/main` (never work on the copy the container woke up with:
+  `reference/publisher-task-retired.md`). Today = US Eastern date. Read CLAUDE.md ground rules: no contact with anyone;
+  HubSpot creates only as ground rule 2 allows; every fact sourced.
+- `ArtifactData` `list` collection `triage`; save `runs/<today>/radar-triage.json`
+  (`{"pulled","source","docs":[{id, decision, builder, project, at, by, override}]}`; keep `override` when a doc has it).
 - If `runs/<today>/lead-triage.json` is missing, run `python3 -I scripts/lead_triage.py --snap <newest lead snapshot> --date <today>`.
+- `python3 -I scripts/load_approved.py --date <today> --todo --ids <the doc's ids>`: the web and loan steps to run.
 
-## 2. Loan check, then contacts (the daily SKILL's "Radar approvals" steps, for the released ids only)
-- Each released lead with no result in `runs/*/lead-loan-checks*.csv` and an address or "lat, long": the Elementix
-  loan check (four checks; open construction loans covering 75%+ of the lots → LOAN IN PLACE). Append to
-  `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`). No address → skipped (NO ADDRESS).
-- A released lead with no phone or email on Keenan's tab or in HubSpot, and on `scripts/unlock_queue.py`'s list (loan CLEAR or NO ADDRESS): Elementix contact lookup, within the 25-a-day
-  cap enforced by `scripts/tool_guard.py`; write `runs/<today>/lead-contacts-elementix.csv`.
+## 2. ① Web presence, ② loan check
+- **Web** (each `step == web`): a `haiku` subagent searches "<builder> <metro> home builder" and answers site found /
+  homebuilder / legitimate with the URL it read (a directory is not a website: rules `intake.web_presence.not_a_website`).
+  Record only through `python3 -I scripts/web_lookup.py --record --builder "…" --site … --is-builder … --legit … --url … --by "…"`.
+  Then `--todo` again: a lead that passed now shows `step == loan`; a held one drops out (it waits for Ryan's review).
+- **Loan** (each `step == loan`): the Elementix loan check (four checks; open construction loans covering 75%+ of the lots
+  → LOAN IN PLACE). Append to `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`).
 
-## 2b. Contacts: check before you unlock
-- Before any `submit_contact_enrichment`, call `get_contact_status` (free). If the person is already unlocked (Keenan
-  unlocked many on 2026-12-04), read it with `get_contact_info`: no credit, and it does not count toward the daily cap (25, `.claude/guardrails.json`).
-- A contact found under a common name must match the builder (same company or entity in the result). Otherwise don't use it.
+## 3. Load, then ③ paid contacts
+- `python3 -I scripts/load_approved.py --date <today> --merge`, then `python3 -I scripts/leads.py --date <today>`, then
+  `python3 -I scripts/unlock_queue.py --date <today>`: the queue holds only approved leads whose web check passed and whose
+  loan is CLEAR / NO ADDRESS / NO DATA, oldest approval first, never one already looked up.
+- For each queued lead (cap 25 a day, `scripts/tool_guard.py`): Elementix `search` (entity) → `get_entity_associated_people`
+  → the officer per `intake.contacts.officer` → `get_contact_status` (free); already unlocked → `get_contact_info` (free);
+  else `submit_contact_enrichment` then `get_contact_info`. A contact under a common name must match the builder.
+  Write `runs/<today>/lead-contacts-elementix.csv` (git-ignored; columns as in the 2026-12-14 file, with `lookup_status`).
+- `python3 -I scripts/unlock_queue.py --record --date <today>`, then **commit and push at once**
+  `data/registry/contact-lookups.csv` and `data/elementix-unlocks.csv` (the outcome and the cap must reach every run).
+- `load_approved.py --merge` and `leads.py` again: leads with a usable contact go to the Pool; the rest to Needs contact
+  with the reason.
 
-## 2c. HubSpot sync: paid contacts, release creates, release owners (Ryan, 2026-12-09 and 2026-12-10)
-1. `python3 -I scripts/release_creates.py --plan --date <today>` (the reconcile, `scripts/hubspot_sync.py`) writes
-   `runs/<today>/hubspot-creates.json`: the smallest set of ops. Work only on rows with status `ready`; list `held` rows
-   (no deliverable email) for Ryan.
-   - `create_company`: a builder with a contact we paid for, or released by Ryan, and no HubSpot company. Owner = the
-     released rep, else blank. Its `contacts` go in the same call, associated.
-   - `create_contact`: one contact on the builder's existing company (`company_id`).
-   - `set_owner`: a company this team created with a blank owner, now released: `hubspot_owner_id` = `owner_id`, nothing else.
-2. For each ready op, in order. Never skip a step:
-   - `--intent --key <key> --date <today>`. Refused = already in progress or done (ledger `data/hubspot-writes.csv`); stop for that op.
-   - **Live duplicate check, read-only** (create ops): `search_crm_objects` companies by the description containing
-     `search.company_description_contains` and by each of `search.company_names`; contacts by each of
-     `search.contact_emails` and `search.contact_phones`.
-     - One clear hit → `--record --key K --status linked --company-id <id>` (a company) or `--contact-ids <id>` (a contact). No create.
-     - An unclear hit → `--record --key K --status failed --note "possible duplicate: <ids>"` and a line for Ryan.
-   - **One write.** `create_company`: one `manage_crm_objects` createRequest with the `company` and each `contacts[].properties`,
-     associated. `create_contact`: a createRequest with `contact.properties`, associated to `company_id`. `set_owner`: an
-     updateRequest on `company_id` with only `hubspot_owner_id`. Then `--record --key K --status created --company-id <id>
-     --contact-ids <a,b>` (contacts in the plan's order).
-   - **Read back.** `get_crm_objects`: the company's owner and associated contacts match the op. Then `--record --key K
-     --status verified`, or `failed` with the difference (a line on Ron's list).
-3. Never put a phone or an email in the ledger, a note or a commit: the ledger holds ids.
+## 4. ④ HubSpot: company, contact, Lead (ground rule 2; D-001, D-004, D-025, D-030)
+1. `python3 -I scripts/release_creates.py --plan --date <today>` writes `runs/<today>/hubspot-creates.json` (git-ignored).
+   Work rows with status `ready`, in this order: `create_company`, `create_contact`, `set_owner`, `create_lead`,
+   `set_lead_owner`. List `held` and `blocked` rows in the result line (e.g. "waiting on Ron 17").
+2. **Intents first, pushed:** `--intent --key <key> --date <today>` for every op you will write, then commit
+   `data/hubspot-writes.csv` and push. Push rejected → `git fetch origin main && git rebase origin/main`, re-run `--intent`
+   (a key now open elsewhere is refused: skip it), push again once; still rejected → stop and leave the doc `running`.
+3. For each op:
+   - **Live duplicate check, read-only.** Companies by `search.company_description_contains` and each of
+     `search.company_names`; contacts by each `search.contact_emails` and `search.contact_phones`; Leads by
+     `signal_id` = `search.lead_signal_id`. One clear hit → `--record --status linked` with the id (`--lead-id` for a
+     Lead). An unclear hit → `--status failed --note "possible duplicate: <ids>"`, a line for Ryan.
+   - **One write** with `manage_crm_objects`: `create_company` (company + its contacts, associated); `create_contact`
+     (associated to `company_id`); `set_owner` (updateRequest, company, `hubspot_owner_id` only); `create_lead`
+     (createRequest, objectType leads, `lead.properties`, associated to `company_id` and to `contact_id` when present;
+     no owner); `set_lead_owner` (updateRequest, objectType leads, `lead_id`, `hubspot_owner_id` only).
+     Then `--record --status created` with `--company-id`, `--contact-ids`, `--lead-id` as they apply.
+     A refusal for a missing owner (Ron item 17) → `--status failed --note "waiting on Ron 17"`; carry on.
+   - **Read back** with `get_crm_objects`: owner, associations and properties match the op → `--status verified`;
+     else `failed` with the difference (a line on Ron's list).
+4. **Resume:** a key left at `intent` by a run that died → live duplicate search first: found → `linked`; not found →
+   `failed --note "resumed: no record"`, then it plans again tomorrow. Never write twice.
+5. Never put a phone or an email in the ledger, a note, a doc or a commit: ids only.
 
-## 3. Load and rebuild Allocation
-- `python3 -I scripts/load_approved.py --date <today> --merge` (merges only the loaded builders into today's files).
-- `python3 -I scripts/leads.py --date <today>` then `python3 -I scripts/unlock_queue.py --date <today>`: the one lead file and
-  its unlock view; check_run "leads" fails when they disagree or a Pool lead carries a failed gate.
-- Then rebuild the triage list so the Radar knows which leads were placed (Ryan, 2026-12-09: the page kept offering
-  released leads as "Goes to Allocation on the next load"): `python3 -I scripts/lead_triage.py --snap <snap in runs/<today>/lead-triage.json> --date <today>`.
-- Timestamps written to the db (`done_at`) come from the clock (`date -u +%Y-%m-%dT%H:%M:%SZ`), never typed by hand.
-- Rebuild, the one way (systems plan step 5, "one build, no live patching"): `python3 -I scripts/refresh_today.py --date <today>`.
-  It re-runs the saved pulls' builds, then make_launch_sheets → make_callsheets_from_picks → data_health → make_app, then
-  `check_run.py` and `check_picks.py`. Picks are unchanged, so call sheets carry the same builders. Never edit a built or
-  published HTML file. If it does not print "READY TO PUBLISH", do not publish: set the release doc to
-  `status: "blocked"` with `result` naming the failure, commit, stop.
-
-## 4. Publish and close
-- Publish `runs/<today>/launch/app.html` to https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz and
-  `runs/<today>/launch/gtm-app.html` to https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S (omit `capabilities`).
-- `ArtifactData` `update` each requested release doc: `status: "done"`, `done_at` (ISO), `result` like
-  "6 to Allocation · 3 need a contact · 1 stays (loan in place)" from `runs/<today>/radar-loaded.json`.
-  Set each covered per-lead `loan_requests` doc to `status: "done"` with `result` and `done_at` too.
-- `python3 -I scripts/leads.py --date <today>`, then `python3 -I scripts/funnel.py --sync --date <today>` (adds one `qualified` event per lead whose stage or gates changed).
-- Commit `runs/<today>/`, `data/sheet-<today>/projects.csv` and `data/events/funnel.csv` to main with message
-  "Release <time> ET: N to Allocation" and push (the same paths the morning run pushes).
+## 5. ⑤ Close
+- `python3 -I scripts/lead_triage.py --snap <snap in runs/<today>/lead-triage.json> --date <today>`, then
+  `python3 -I scripts/leads.py --date <today>` and `python3 -I scripts/funnel.py --sync --date <today>`.
+- Commit `runs/<today>/` (not the git-ignored files), `data/sheet-<today>/projects.csv`, `data/events/funnel.csv`,
+  `data/registry/`, `data/hubspot-writes.csv`, `data/elementix-unlocks.csv` to main: "Release <time> ET: N to Allocation".
+  Push (rejected → fetch, rebase, push once). Ryan's standing yes for these paths: ryan-principles.md, 2026-12-14.
+- `ArtifactData` `update` the doc (pinned): `status: "done"`, `done_at` (clock), `result` like
+  "6 to Allocation · 2 need review (web) · 1 needs a contact · 1 stays (loan in place) · HubSpot 5 verified, 2 waiting on Ron 17",
+  and `results`: {lead id: one short line} from `runs/<today>/radar-loaded.json`. Any step that stopped the run:
+  `status: "blocked"`, `result` naming it.
