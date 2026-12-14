@@ -8,8 +8,8 @@
 "Checking": 86,
 "Waiting on Keenan": 63,
 "Ready": 0,
-"Pool": 4,
-"Needs contact": 12
+"Pool": 9,
+"Needs contact": 7
 },
 "web_presence": {
 "yes": 139,
@@ -29,9 +29,9 @@
 "date": "2026-10-01",
 "lots": 42,
 "stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"pattern": "lookup found only a flagged email (2026-12-14)",
+"owner": "Ryan",
+"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -55,31 +55,21 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 11,
-"unlock_row": {
-"order": 11,
-"id": "pi:10009651",
-"builder": "W & W Builders (Craig Weinstock)",
-"project": "Riverside Terrace Sec 6",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Approve",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Approve",
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Needs email",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -98,9 +88,9 @@
 "date": "2026-08-20",
 "lots": 22,
 "stage": "Needs contact",
-"pattern": "bad contact info",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"pattern": "lookup found only a flagged email (2026-12-14)",
+"owner": "Ryan",
+"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -123,8 +113,8 @@
 "why": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -138,7 +128,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Needs email",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -214,9 +204,9 @@
 "date": "2026-10-13",
 "lots": 35,
 "stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"pattern": "lookup found no officer (2026-12-14)",
+"owner": "Ryan",
+"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -247,18 +237,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 15,
-"unlock_row": {
-"order": 15,
-"id": "pi:11529258",
-"builder": "Giddens Homes",
-"project": "Scofield Farms Phase 2",
-"metro": "Austin",
-"window": "Plat in review: construction loan next",
-"loan": "CLEAR",
-"suggest": "Approve",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Approve",
 "verify": "Approve",
@@ -283,9 +263,9 @@
 "date": "2026-10-06",
 "lots": 13,
 "stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"pattern": "lookup found no matching entity (2026-12-14)",
+"owner": "Ryan",
+"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -316,18 +296,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 28,
-"unlock_row": {
-"order": 28,
-"id": "pi_raleigh:987975",
-"builder": "Mangum Design-Build",
-"project": "800 STRADELLA RD RALEIGH 27614",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Approve",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Approve",
 "verify": "Approve",
@@ -351,10 +321,10 @@
 "order": 3,
 "date": "2026-09-15",
 "lots": 31,
-"stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -377,8 +347,8 @@
 "why": "no exact parcel: no address on record (see source link)"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -392,7 +362,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": []
 }
@@ -522,10 +492,10 @@
 "order": 3,
 "date": "2026-07-01",
 "lots": 60,
-"stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -548,8 +518,8 @@
 "why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -563,7 +533,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -582,9 +552,9 @@
 "date": "2026-12-03",
 "lots": 5,
 "stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"pattern": "lookup found no officer (2026-12-14)",
+"owner": "Ryan",
+"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -615,18 +585,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 90,
-"unlock_row": {
-"order": 90,
-"id": "pi:10025281",
-"builder": "R & A Custom Builders LLC",
-"project": "Liberty Green",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Approve",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Approve",
 "verify": "Approve",
@@ -650,10 +610,10 @@
 "order": 5,
 "date": "2026-11-12",
 "lots": 20,
-"stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -676,32 +636,22 @@
 "why": "parcel owner MX4 REAL ESTATE & INVESTMENTS GROUP LLC is the builder (registry)"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
 "value": "no",
 "source": "contact email"
 },
-"unlock": 61,
-"unlock_row": {
-"order": 61,
-"id": "pi:10025501",
-"builder": "MX4 Real Estate & Investments Group / MX4 Construction",
-"project": "Oasis Residences",
-"metro": "Houston",
-"window": "Plat recorded, window not open yet",
-"loan": "CLEAR",
-"suggest": "Approve",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Approve",
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -753,18 +703,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 2,
-"unlock_row": {
-"order": 2,
-"id": "pi:10017471",
-"builder": "CEDA Investments LLC",
-"project": "White Oak Terrace Estates replat no 1",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -822,18 +762,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 10,
-"unlock_row": {
-"order": 10,
-"id": "pi:10026528",
-"builder": "Shepherd D. Smith (individual owner)",
-"project": "Camay Oaks",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -891,18 +821,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 66,
-"unlock_row": {
-"order": 66,
-"id": "pi_raleigh:11269607",
-"builder": "Unknown (possible Caviness family)",
-"project": "RYDERBROOK (PRELIM/A)",
-"metro": "Raleigh",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -1009,8 +929,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -1077,18 +997,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 62,
-"unlock_row": {
-"order": 62,
-"id": "pi_raleigh:11270004",
-"builder": "BBNE Development LLC",
-"project": "HERITAGE HOLLOW (PRELIM/A)",
-"metro": "Raleigh",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -1146,18 +1056,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 63,
-"unlock_row": {
-"order": 63,
-"id": "pi:10026350",
-"builder": "Juan Carlos Garcia Sanchez & Mencia Mara Santodomingo (individual owners)",
-"project": "Hazard Homes Enclave",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -1215,18 +1115,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 65,
-"unlock_row": {
-"order": 65,
-"id": "pi_raleigh:11438128",
-"builder": "TLM Properties of NC LLC",
-"project": "LAKEN RIDGE (PRELIM/A)",
-"metro": "Raleigh",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -1284,18 +1174,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 4,
-"unlock_row": {
-"order": 4,
-"id": "pi_raleigh:11269822",
-"builder": "Epic Construction Services LLC",
-"project": "PRAP2609-0003 (PREDEV/A)",
-"metro": "Raleigh",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -1411,18 +1291,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 3,
-"unlock_row": {
-"order": 3,
-"id": "pi:10025232",
-"builder": "Cabletex Communications LLC",
-"project": "Schurmier Residences",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -1529,8 +1399,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -1596,18 +1466,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 7,
-"unlock_row": {
-"order": 7,
-"id": "pi:10026205",
-"builder": "Mesa Vieyra Enterprise LLC",
-"project": "Toliver Street Townhomes",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -1665,18 +1525,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 64,
-"unlock_row": {
-"order": 64,
-"id": "pi_raleigh:10639138",
-"builder": "Multiple custom builders",
-"project": "LAUREL RIDGE ESTATE",
-"metro": "Raleigh",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -1734,18 +1584,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 1,
-"unlock_row": {
-"order": 1,
-"id": "pi:10026370",
-"builder": "AV Properties Joint Venture LLC (VMA Portfolios)",
-"project": "Brookfield Residences Park",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -1860,18 +1700,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 9,
-"unlock_row": {
-"order": 9,
-"id": "pi:10026291",
-"builder": "Parker Keaton Properties LLC",
-"project": "Farmer Park Residences",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -1929,18 +1759,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 6,
-"unlock_row": {
-"order": 6,
-"id": "pi:10025656",
-"builder": "Jose Huerta Medina",
-"project": "Martin View Heights",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -1998,18 +1818,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 5,
-"unlock_row": {
-"order": 5,
-"id": "pi:10021124",
-"builder": "J & S Ventures LLC",
-"project": "Orange Grove Sec 2",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -2118,8 +1928,8 @@
 "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -2185,18 +1995,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 8,
-"unlock_row": {
-"order": 8,
-"id": "pi:11529161",
-"builder": "PHAU - LARIAT 108 LLC",
-"project": "Lariat Section 12A",
-"metro": "Austin",
-"window": "Plat recorded, in the window: construction loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -2246,8 +2046,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -2548,18 +2348,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 67,
-"unlock_row": {
-"order": 67,
-"id": "pi:7080990",
-"builder": "Lakhany family (LK POP Holdings / Lakhany Holdings)",
-"project": "Cordoba Estates",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -2617,18 +2407,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 18,
-"unlock_row": {
-"order": 18,
-"id": "pi:2714205",
-"builder": "Marius Covaci",
-"project": "8940 Shields Drive",
-"metro": "Charlotte",
-"window": "Plat in review: construction loan next",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -2743,18 +2523,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 14,
-"unlock_row": {
-"order": 14,
-"id": "pi:10313227",
-"builder": "CHAMBERS TELGE LLC",
-"project": "Chambers Creek Sec 13 Amending Plat No. 1",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -2872,18 +2642,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 69,
-"unlock_row": {
-"order": 69,
-"id": "pi:11731102",
-"builder": "Reese & Katie Phillips (Phillips Realty)",
-"project": "Dawsons Crossing",
-"metro": "Austin",
-"window": "Plat in review: construction loan next",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -2941,18 +2701,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 17,
-"unlock_row": {
-"order": 17,
-"id": "pi:11730963",
-"builder": "Josh Becker development LLCs",
-"project": "Spoonts Ranch",
-"metro": "Austin",
-"window": "Plat in review: construction loan next",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -3002,8 +2752,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -3070,18 +2820,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 13,
-"unlock_row": {
-"order": 13,
-"id": "pi_raleigh:24202760",
-"builder": "Buildology Ventures",
-"project": "2803 Rochelle",
-"metro": "Raleigh",
-"window": "Plat in review: construction loan next",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -3256,18 +2996,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 16,
-"unlock_row": {
-"order": 16,
-"id": "pi:10011445",
-"builder": "Gore Investment Corp",
-"project": "Replat of York Runnels Villas",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -3384,18 +3114,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 68,
-"unlock_row": {
-"order": 68,
-"id": "pi:10315833",
-"builder": "Northtex Construction",
-"project": "Granger Pines Way Sec 4B",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -3454,18 +3174,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 12,
-"unlock_row": {
-"order": 12,
-"id": "pi:7080753",
-"builder": "Brad Sweitzer (developer)",
-"project": "East Aldine Estates",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -3582,18 +3292,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 32,
-"unlock_row": {
-"order": 32,
-"id": "pi_raleigh:24075137",
-"builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
-"project": "Shaw Ridge III",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -3651,18 +3351,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 29,
-"unlock_row": {
-"order": 29,
-"id": "pi_raleigh:24137031",
-"builder": "Modern Real Estate Holdings (Fowler family)",
-"project": "1212 University Drive",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -3956,18 +3646,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 26,
-"unlock_row": {
-"order": 26,
-"id": "pi:7075450",
-"builder": "Giddens Homes",
-"project": "RIVERSTONE PHASE C",
-"metro": "Austin",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -3992,10 +3672,10 @@
 "order": 3,
 "date": "2026-10-19",
 "lots": 5,
-"stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4018,32 +3698,22 @@
 "why": "parcel owner CLEAR CONSTRUCTION GROUP LLC is the builder (registry)"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
 "value": "no",
 "source": "contact email"
 },
-"unlock": 33,
-"unlock_row": {
-"order": 33,
-"id": "pi_raleigh:484350",
-"builder": "CLEAR CONSTRUCTION GROUP LLC",
-"project": "DSLC - 1013 GARDNER STREET",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
 "codes": "",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -4095,18 +3765,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 22,
-"unlock_row": {
-"order": 22,
-"id": "pi_raleigh:477419",
-"builder": "CR 1306 & 0 LLC (project LLC)",
-"project": "1306 Creech Road Homes",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -4164,18 +3824,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 76,
-"unlock_row": {
-"order": 76,
-"id": "pi_raleigh:18503586",
-"builder": "PAKT CONSTRUCTION",
-"project": "Preserve West - Phase 1",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -4293,18 +3943,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 31,
-"unlock_row": {
-"order": 31,
-"id": "pi:2712201",
-"builder": "Trails End Custom Homes",
-"project": "13711 Hagers Ferry Density Avg",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -4362,18 +4002,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 23,
-"unlock_row": {
-"order": 23,
-"id": "pi_raleigh:506210",
-"builder": "CSC Group LLC",
-"project": "0 GIDEON DR WAKE FOREST 27587",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -4431,18 +4061,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 95,
-"unlock_row": {
-"order": 95,
-"id": "pi_raleigh:1408238",
-"builder": "Goetze / Deacon Development",
-"project": "Wynstan",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO DATA",
-"suggest": "Verify",
-"why": "no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -4559,18 +4179,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 19,
-"unlock_row": {
-"order": 19,
-"id": "pi_raleigh:24136710",
-"builder": "443 Infinity LLC",
-"project": "443 Infinity Rd",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -4687,18 +4297,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 75,
-"unlock_row": {
-"order": 75,
-"id": "pi:10315699",
-"builder": "Nuway Homes Texas LP (affiliate Lexington 26 LP)",
-"project": "OAK HILLS MONTGOMERY",
-"metro": "Houston",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -4757,18 +4357,8 @@
 "value": "yes",
 "source": "hubspot domain"
 },
-"unlock": 72,
-"unlock_row": {
-"order": 72,
-"id": "pi:1674735",
-"builder": "Keystone Custom Homes (Evans Coghill Homes)",
-"project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -4824,18 +4414,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 74,
-"unlock_row": {
-"order": 74,
-"id": "pi:1650502",
-"builder": "Monarch Park LLC",
-"project": "Monarch Park",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -4953,18 +4533,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 78,
-"unlock_row": {
-"order": 78,
-"id": "pi:11528887",
-"builder": "WHITESTONE CIVIL CONSTRUCTION, LLC",
-"project": "BERRY CREEK CROSSING",
-"metro": "Austin",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -5109,9 +4679,9 @@
 "date": "2026-08-11",
 "lots": 18,
 "stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"pattern": "lookup found only a flagged email (2026-12-14)",
+"owner": "Ryan",
+"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5135,31 +4705,21 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 27,
-"unlock_row": {
-"order": 27,
-"id": "pi_raleigh:1408173",
-"builder": "Hayden Marshburn Custom Homes LLC",
-"project": "3636 BAILEY MEADOWS DR",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
 "codes": "",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Needs email",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -5211,18 +4771,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 70,
-"unlock_row": {
-"order": 70,
-"id": "pi_raleigh:24136885",
-"builder": "Aland Corp",
-"project": "1014 W Murray Ave",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -5281,18 +4831,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 21,
-"unlock_row": {
-"order": 21,
-"id": "pi_raleigh:24136886",
-"builder": "Aland Corp",
-"project": "1004 W Murray Ave",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -5351,18 +4891,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 79,
-"unlock_row": {
-"order": 79,
-"id": "pi:11510688",
-"builder": "Wan Bridge",
-"project": "BELLAIRE TOWNHOMES",
-"metro": "Houston",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -5480,18 +5010,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 24,
-"unlock_row": {
-"order": 24,
-"id": "pi:1649947",
-"builder": "Classic Homes",
-"project": "Redbud Place",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -5550,18 +5070,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 73,
-"unlock_row": {
-"order": 73,
-"id": "pi:6724854",
-"builder": "Legacy At Harvest Green LLC",
-"project": "LEGACY MANOR SUBDIVISION",
-"metro": "Houston",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -5738,18 +5248,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 77,
-"unlock_row": {
-"order": 77,
-"id": "pi:11530489",
-"builder": "RCG (Lynn Yuan land-fund family)",
-"project": "RCG 48",
-"metro": "Austin",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -6042,18 +5542,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 25,
-"unlock_row": {
-"order": 25,
-"id": "pi:1649912",
-"builder": "FOX CREEK ESTATES LLC",
-"project": "Fox Creek Estates",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -6111,18 +5601,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 30,
-"unlock_row": {
-"order": 30,
-"id": "pi_raleigh:19589512",
-"builder": "St. Clair Construction Group",
-"project": "7132 STONY HILL RD WAKE FOREST 27587",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -6181,18 +5661,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 71,
-"unlock_row": {
-"order": 71,
-"id": "pi_raleigh:24075060",
-"builder": "Hillandale Partners LLC (James Anthony)",
-"project": "Hillandale Partners Assemblage",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -6250,18 +5720,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 20,
-"unlock_row": {
-"order": 20,
-"id": "pi_raleigh:484319",
-"builder": "AC Homes I LLC",
-"project": "Ayinza Homes",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -6319,18 +5779,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 80,
-"unlock_row": {
-"order": 80,
-"id": "pi:1674739",
-"builder": "likely Northwood Ravin",
-"project": "Greenway Gartens",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -6412,9 +5862,9 @@
 "date": "2026-12-03",
 "lots": 10,
 "stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"pattern": "lookup found no phone or email (2026-12-14)",
+"owner": "Ryan",
+"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6445,18 +5895,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 37,
-"unlock_row": {
-"order": 37,
-"id": "pi:10083168",
-"builder": "AISLA LLC",
-"project": "Aisla Villas",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -6630,18 +6070,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 34,
-"unlock_row": {
-"order": 34,
-"id": "pi:10083241",
-"builder": "3300 Anita Gardens LLC",
-"project": "Anita Trails",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -6699,18 +6129,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 36,
-"unlock_row": {
-"order": 36,
-"id": "pi:10023593",
-"builder": "AFMC Holding Inc",
-"project": "Loduc Creek",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -6768,18 +6188,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 40,
-"unlock_row": {
-"order": 40,
-"id": "pi:10010958",
-"builder": "Cortlandt Hights LLC",
-"project": "Residence at New Heights",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -6837,18 +6247,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 44,
-"unlock_row": {
-"order": 44,
-"id": "pi:10018859",
-"builder": "Grand Estates Mutual LLC",
-"project": "Bellknap South Development",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -6906,18 +6306,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 45,
-"unlock_row": {
-"order": 45,
-"id": "pi:10019507",
-"builder": "Grand Estates Mutual LLC",
-"project": "Bellknap North Development",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -6975,18 +6365,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 57,
-"unlock_row": {
-"order": 57,
-"id": "pi:10025579",
-"builder": "Ultramar Investments LLC",
-"project": "Galicia",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -7103,18 +6483,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 38,
-"unlock_row": {
-"order": 38,
-"id": "pi:10026858",
-"builder": "Aeric Oaks LLC (Dhanesh Kumar; plat owner)",
-"project": "Aeric Oaks",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -7172,18 +6542,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 51,
-"unlock_row": {
-"order": 51,
-"id": "pi:10026910",
-"builder": "Larsa Properties LLC (plat owner)",
-"project": "Bennington Homes",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -7301,18 +6661,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 94,
-"unlock_row": {
-"order": 94,
-"id": "pi:10026288",
-"builder": "WISTERIA INTERESTS LLC",
-"project": "West 99 GP",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -7371,18 +6721,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 43,
-"unlock_row": {
-"order": 43,
-"id": "pi:1449711",
-"builder": "Edward Andrews Homes (eahomes.com)",
-"project": "Heirloom",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -7500,18 +6840,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 48,
-"unlock_row": {
-"order": 48,
-"id": "pi_raleigh:19550784",
-"builder": "Heffner Properties Inc (not resolved)",
-"project": "Major Subdivision SUB26-0110 (Dimmock�s Mill Partners, LLC)",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -7569,18 +6899,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 83,
-"unlock_row": {
-"order": 83,
-"id": "pi_raleigh:24292667",
-"builder": "Highlands at Highgrove LLC (David Raynor)",
-"project": "Highlands at Highgrove: Preliminary",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -7638,18 +6958,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 49,
-"unlock_row": {
-"order": 49,
-"id": "pi:10026586",
-"builder": "JG Hollins Investment Inc (plat owner)",
-"project": "Esther Residences Square",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -7825,18 +7135,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 59,
-"unlock_row": {
-"order": 59,
-"id": "pi:10019126",
-"builder": "ZC Estates LLC (Daniel Zairick)",
-"project": "Escatta",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -7894,18 +7194,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 50,
-"unlock_row": {
-"order": 50,
-"id": "pi:1650757",
-"builder": "Lanier/Van Sickle Construction Services",
-"project": "Park South Towns RTAP",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -7964,18 +7254,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 91,
-"unlock_row": {
-"order": 91,
-"id": "pi:1650324",
-"builder": "Rea Farms Construction",
-"project": "Rea Farms Major Infrastructure",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -8033,18 +7313,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 84,
-"unlock_row": {
-"order": 84,
-"id": "pi:4934505",
-"builder": "Homegrown Outdoor Services LLC",
-"project": "2470000054 Gillespie - Invitation Lane",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -8103,18 +7373,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 96,
-"unlock_row": {
-"order": 96,
-"id": "pi_raleigh:484175",
-"builder": "Development Partners",
-"project": "DSLC - Winters Hollow",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "NO DATA",
-"suggest": "Verify",
-"why": "no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -8172,18 +7432,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 89,
-"unlock_row": {
-"order": 89,
-"id": "pi_raleigh:484005",
-"builder": "North Hills Investment Partners LLC / Pinellas Corporation",
-"project": "DSLC - PARC VUE PHASE 2",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -8241,18 +7491,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 81,
-"unlock_row": {
-"order": 81,
-"id": "pi:1650745",
-"builder": "Carmel Crossings LLC",
-"project": "Avalon Camel Commons II",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -8428,18 +7668,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 42,
-"unlock_row": {
-"order": 42,
-"id": "pi_raleigh:15734853",
-"builder": "East Facing Construction Inc",
-"project": "Everest Subdivision",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -8498,18 +7728,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 56,
-"unlock_row": {
-"order": 56,
-"id": "pi_raleigh:484450",
-"builder": "Tephra / Habitat Improvement (Stuart Cullinan)",
-"project": "DSLC - HOLMES ST TOWNS",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -8567,18 +7787,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 98,
-"unlock_row": {
-"order": 98,
-"id": "pi_raleigh:483798",
-"builder": "Goetze / Deacon Development",
-"project": "DSLC - The Townes at Worthelen",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "NO DATA",
-"suggest": "Verify",
-"why": "no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -8752,18 +7962,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 93,
-"unlock_row": {
-"order": 93,
-"id": "pi:2709521",
-"builder": "Terwilliger Pappas",
-"project": "Matthews Gateway Residential - Phase 2",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -8821,18 +8021,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 88,
-"unlock_row": {
-"order": 88,
-"id": "pi:4934458",
-"builder": "Norman Merritt Investments LLC",
-"project": "2500000013 Norman Merritt Investments - Sutton Springs Rd",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -8950,18 +8140,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 52,
-"unlock_row": {
-"order": 52,
-"id": "pi:1651436",
-"builder": "Real Estate Properties Holding LLC",
-"project": "Sledge Road",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -9019,18 +8199,8 @@
 "value": "yes",
 "source": "hubspot domain"
 },
-"unlock": 39,
-"unlock_row": {
-"order": 39,
-"id": "pi:1451101",
-"builder": "Almont Homes",
-"project": "Sierra Lake",
-"metro": "Atlanta",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -9145,18 +8315,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 82,
-"unlock_row": {
-"order": 82,
-"id": "pi:4923321",
-"builder": "D.R. Horton; DRB Homes; Lennar (site builders)",
-"project": "4840201087 - Warbler Eay",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -9274,18 +8434,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 47,
-"unlock_row": {
-"order": 47,
-"id": "pi:10010357",
-"builder": "Hearthstone Homes",
-"project": "Magnolia Oaks",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -9343,18 +8493,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 55,
-"unlock_row": {
-"order": 55,
-"id": "pi_raleigh:484436",
-"builder": "Tall Pines Custom Homes",
-"project": "DSLC - Litchford Road Townhomes",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -9472,18 +8612,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 54,
-"unlock_row": {
-"order": 54,
-"id": "pi_raleigh:21607198",
-"builder": "SSN Builders",
-"project": "1001 HARRIS MILL RD MORRISVILLE NC",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -9601,18 +8731,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 53,
-"unlock_row": {
-"order": 53,
-"id": "pi:10024238",
-"builder": "S Ramirez Investments LLC / BC Encompass Holding LLC (plat owners)",
-"project": "Martin Develop Design McDaniels",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -9729,18 +8849,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 86,
-"unlock_row": {
-"order": 86,
-"id": "pi:1651028",
-"builder": "MCSW ALTURA LLC",
-"project": "Sam Wilson Residential",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -9798,18 +8908,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 99,
-"unlock_row": {
-"order": 99,
-"id": "pi_raleigh:477597",
-"builder": "JAKS Development Group (Schuller family)",
-"project": "Bridgeberry South",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "NO DATA",
-"suggest": "Verify",
-"why": "no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -9868,18 +8968,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 35,
-"unlock_row": {
-"order": 35,
-"id": "pi:6724867",
-"builder": "AB Square Ventures LLC",
-"project": "Bluebonnet Meadows",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -9937,18 +9027,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 58,
-"unlock_row": {
-"order": 58,
-"id": "pi:1651023",
-"builder": "Wayfare Homes",
-"project": "1712 Dunkirk",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -10007,18 +9087,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 92,
-"unlock_row": {
-"order": 92,
-"id": "pi_raleigh:19550786",
-"builder": "Telesis Construction Management LLC",
-"project": "Subdivision - Regulated SUB26-0068",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -10076,18 +9146,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 87,
-"unlock_row": {
-"order": 87,
-"id": "pi:2709675",
-"builder": "Mission Properties (Jason McArthur)",
-"project": "Mission Huntersville Cottages",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -10145,18 +9205,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 46,
-"unlock_row": {
-"order": 46,
-"id": "pi:10025267",
-"builder": "Hany Ahmed (landowner)",
-"project": "White Wing Village",
-"metro": "Houston",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -10214,18 +9264,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 41,
-"unlock_row": {
-"order": 41,
-"id": "pi_raleigh:508156",
-"builder": "Darryl Evans Development",
-"project": "Riley Hill Farm",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -10283,18 +9323,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 100,
-"unlock_row": {
-"order": 100,
-"id": "pi_raleigh:7236685",
-"builder": "White Oak Estates LLC",
-"project": "White Oak Estates Subdivison",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "NO DATA",
-"suggest": "Verify",
-"why": "no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -10318,10 +9348,10 @@
 "order": 4,
 "date": "2026-06-30",
 "lots": 19,
-"stage": "Needs contact",
-"pattern": "no contact found",
-"owner": "Claude",
-"next": "contact lookup or analysis",
+"stage": "Pool",
+"pattern": "loan CLEAR",
+"owner": "REPS (allocation)",
+"next": "dealt from the Pool to a Rough",
 "gates": {
 "timely": {
 "result": "pass",
@@ -10344,32 +9374,22 @@
 "why": "parcel owner ML CONSULTING OF SANFORD LLC not tied to the builder"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
 "value": "no",
 "source": "contact email"
 },
-"unlock": 60,
-"unlock_row": {
-"order": 60,
-"id": "pi_raleigh:11271190",
-"builder": "LAMCO CUSTOM BUILDERS LLC",
-"project": "Bella Brook Place",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "CLEAR",
-"suggest": "Verify",
-"why": "no contact on record; loan CLEAR"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
 "codes": "",
 "fixes": "",
-"placed": "Needs contact",
+"placed": "Allocation",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -10481,18 +9501,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 85,
-"unlock_row": {
-"order": 85,
-"id": "pi:4934323",
-"builder": "Karrus Design, LLC",
-"project": "4560000015 Couick Place - Charlotte Highway",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"loan": "NO ADDRESS",
-"suggest": "Verify",
-"why": "no contact on record; loan NO ADDRESS (no address: plan stage, waiting on Keenan's APN)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
@@ -10728,18 +9738,8 @@
 "value": "unknown",
 "source": "no data"
 },
-"unlock": 97,
-"unlock_row": {
-"order": 97,
-"id": "pi_raleigh:988003",
-"builder": "Gander Development (land developer)",
-"project": "Stancil Farms - Phase II",
-"metro": "Raleigh",
-"window": "Plan filed: land development loan coming",
-"loan": "NO DATA",
-"suggest": "Verify",
-"why": "no contact on record; loan NO DATA (Wake County: no mortgage records; last in line)"
-},
+"unlock": null,
+"unlock_row": null,
 "was": {
 "suggest": "Verify",
 "verify": "",
@@ -10968,8 +9968,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -21353,9 +20353,9 @@
 "date": "2026-09-04",
 "lots": 9,
 "stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
+"pattern": "HubSpot Engaged",
+"owner": "Ron",
+"next": "joins the builder's record (owner cleanup)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -21364,8 +20364,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "rough",
-"why": "in Mike's Rough"
+"attached": "owner cleanup",
+"why": "HubSpot Engaged"
 }
 },
 {
@@ -22406,9 +21406,9 @@
 "date": "2026-06-17",
 "lots": 15,
 "stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
+"pattern": "HubSpot Engaged",
+"owner": "Ron",
+"next": "joins the builder's record (owner cleanup)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -22417,8 +21417,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "rough",
-"why": "in Mike's Rough"
+"attached": "owner cleanup",
+"why": "HubSpot Engaged"
 }
 },
 {

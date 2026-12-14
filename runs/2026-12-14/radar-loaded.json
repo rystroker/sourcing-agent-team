@@ -9,8 +9,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Needs email",
+"why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact"
 },
 {
 "id": "pi:10020720",
@@ -19,6 +20,7 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Riverway Builders LLC borrows from Hancock Whitney Bank",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-7ADDD948",
@@ -31,8 +33,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; bad contact info: the Elementix email is flagged (risky, unknown or an employer address), not a validated contact; needs analysis"
+"web": "pass",
+"where": "Needs email",
+"why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact"
 },
 {
 "id": "pi:10025281",
@@ -41,6 +44,7 @@
 "loan": "NO ADDRESS",
 "lender": "",
 "checked_on": "2026-12-09",
+"web": "pass",
 "where": "Needs contact",
 "why": "approved, loan check NO ADDRESS; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
 },
@@ -51,8 +55,11 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-D2C734EC",
+"builder_on_board": "MX4 Real Estate & Investments Group / MX4 Construction"
 },
 {
 "id": "pi:10025658",
@@ -61,8 +68,11 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Skyline Home Builders borrows from Third Coast Bank and Virgo Finance elsewhere in Houston",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E4602F0C",
+"builder_on_board": "SKYLINE HOME BUILDERS"
 },
 {
 "id": "pi:10026167",
@@ -71,6 +81,7 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-10",
+"web": "pass",
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check CLEAR",
 "site_code": "NL-98FD9A0F",
@@ -83,6 +94,7 @@
 "loan": "CLEAR",
 "lender": "no loan on the site or for the entity since Jan 2025",
 "checked_on": "2026-12-09",
+"web": "pass",
 "where": "Needs contact",
 "why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
 },
@@ -93,6 +105,7 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
+"web": "pass",
 "where": "Needs contact",
 "why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
 },
@@ -103,6 +116,7 @@
 "loan": "CLEAR",
 "lender": "partial only: Genesis Capital $3.9M open on 19 addresses incl. Hayden Way (19 of 46 lots, 41%)",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-C1E54791",
@@ -115,6 +129,7 @@
 "loan": "NO ADDRESS",
 "lender": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
 "site_code": "NL-B71F8C17",
@@ -127,16 +142,20 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-11",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-62122EC3",
+"builder_on_board": "Veer Homes"
 },
 {
 "id": "pi:1674727",
 "builder": "Impression Homes",
 "project": "The Reserve At Smith Circle",
 "loan": "CLEAR",
-"lender": "no loan on the site; Impression Homes LLC borrows from private lenders in Iredell County, none open",
-"checked_on": "2026-12-07",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
 "where": "Needs contact",
 "why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
 },
@@ -147,6 +166,7 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; South Creek Construction Inc borrows from United Bank (George Mason Mortgage) and Epic Loan Holdings",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-57BBFD28",
@@ -159,6 +179,7 @@
 "loan": "CLEAR",
 "lender": "no loan found in Mint Hill; Kinger Homes LLC borrows from Lima One, Builders Capital, Conquest Funds and others in Matthews",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-96CACF97",
@@ -171,6 +192,7 @@
 "loan": "LOAN INTEL",
 "lender": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check LOAN INTEL",
 "site_code": "NL-BAAB8970",
@@ -183,6 +205,7 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-10",
+"web": "pass",
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check CLEAR",
 "site_code": "NL-E914BCFD",
@@ -195,6 +218,7 @@
 "loan": "NO ADDRESS",
 "lender": "cannot test the site; Northway Homes borrows from Regions Bank (bank line) and others elsewhere",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
 "site_code": "NL-1E1D7BFB",
@@ -207,6 +231,7 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Partners in Building LP borrows from US Bank and Veritex Community Bank",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-802299C6",
@@ -219,6 +244,7 @@
 "loan": "ENTITY MATCH",
 "lender": "cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check ENTITY MATCH",
 "site_code": "NL-444F8925",
@@ -231,6 +257,7 @@
 "loan": "CLEAR",
 "lender": "no loan for the entity since Jun 2025",
 "checked_on": "2026-12-09",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-E71BEE78",
@@ -243,6 +270,7 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
+"web": "pass",
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check CLEAR",
 "site_code": "NL-FB7D191F",
@@ -255,8 +283,11 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Lamco's only loan since 2025 is United Community Bank in Montgomery County, superseded",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-794DFB0E",
+"builder_on_board": "LAMCO CUSTOM BUILDERS"
 },
 {
 "id": "pi_raleigh:11517480",
@@ -265,6 +296,7 @@
 "loan": "CLEAR",
 "lender": "no construction loan on the site; Pace Land Development LLC has a $399k private land loan on Briggs Rd",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-249226CA",
@@ -277,8 +309,9 @@
 "loan": "CLEAR",
 "lender": "no loan on record for the entity since Jun 2024",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Needs email",
+"why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact"
 },
 {
 "id": "pi_raleigh:1408175",
@@ -287,8 +320,11 @@
 "loan": "CLEAR",
 "lender": "land purchase loan only: private lender Zhang Jun $717K on 6812 Brixley Cir (vacant land); no construction loan",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-1A957E00",
+"builder_on_board": "Speight Built"
 },
 {
 "id": "pi_raleigh:14880695",
@@ -297,6 +333,7 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Robuck Homes Triangle LLC borrows from Pinnacle Bank and United Community Bank",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-14A4808F",
@@ -309,6 +346,7 @@
 "loan": "ENTITY MATCH",
 "lender": "cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check ENTITY MATCH",
 "site_code": "NL-963E09EF",
@@ -321,6 +359,7 @@
 "loan": "UNCLEAR",
 "lender": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
 "site_code": "NL-755C6957",
@@ -333,6 +372,7 @@
 "loan": "UNCLEAR",
 "lender": "open $10.0M Town Bank loan on Meadowfern Pl lots, kind and lot coverage not shown",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
 "site_code": "NL-7330A68E",
@@ -345,6 +385,7 @@
 "loan": "CLEAR",
 "lender": "no site-tied loan; RiverWILD Homes LLC borrows from United Community Bank and North State Bank",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-D42617C3",
@@ -357,6 +398,7 @@
 "loan": "CLEAR",
 "lender": "no site-tied loan; JSJ Builders Inc borrows from United Community Bank and First National Bank lenders",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-38D55749",
@@ -369,8 +411,11 @@
 "loan": "CLEAR",
 "lender": "land loans only: Providence Bank $4,507,100 and Metrolina Funding 1 $1,000,000 (JS Development Co LLC), both purchase loans on farm land",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-E199417D",
+"builder_on_board": "JS Development / Envision Homes group"
 },
 {
 "id": "pi_raleigh:484236",
@@ -379,8 +424,11 @@
 "loan": "CLEAR",
 "lender": "no loan on the site or for the entity since Jan 2025",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-79FCB5AA",
+"builder_on_board": "SHAIL CONSTRUCTION"
 },
 {
 "id": "pi_raleigh:484350",
@@ -389,8 +437,11 @@
 "loan": "CLEAR",
 "lender": "land acquisition loan only: Anchor Loans $420K on 1013 Gardner St (purchase, open past 2026-07-01 maturity); no construction loan",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-684165C2",
+"builder_on_board": "CLEAR CONSTRUCTION GROUP"
 },
 {
 "id": "pi_raleigh:504993",
@@ -399,6 +450,7 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Caruso entities borrow from Flagstar Bank and a mortgage banker elsewhere",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-B04F8B64",
@@ -411,6 +463,7 @@
 "loan": "CLEAR",
 "lender": "open Farmers & Merchants loans on 3 of 17 lots (about 18%); below the 75% line",
 "checked_on": "2026-12-07",
+"web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-58004326",
@@ -423,8 +476,11 @@
 "loan": "CLEAR",
 "lender": "no loan on Rosewood Estates found; Exeter Building Co borrows from North State Bank and Central Trust Bank on land and houses elsewhere",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-9427132A",
+"builder_on_board": "Exeter Building Company"
 },
 {
 "id": "pi_raleigh:6699335",
@@ -433,8 +489,11 @@
 "loan": "CLEAR",
 "lender": "no loan on the site or for the entity since Jan 2025",
 "checked_on": "2026-12-09",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"web": "pass",
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-B847A8C4",
+"builder_on_board": "SHAIL CONSTRUCTION"
 },
 {
 "id": "pi_raleigh:987975",
@@ -443,28 +502,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
+"web": "pass",
 "where": "Needs contact",
 "why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
-},
-{
-"id": "pi:10018407",
-"builder": "CMC Enterprises Inc",
-"project": "Highland Crossing replat no 1",
-"loan": "CLEAR",
-"lender": "",
-"checked_on": "2026-12-09",
-"where": "Radar",
-"why": "held: the Verify rule withdrew its approval (no verdict: )"
-},
-{
-"id": "pi:1676325",
-"builder": "Evans Coghill Homes",
-"project": "The Childers Subdivision",
-"loan": "CLEAR",
-"lender": "Key Cog Holdings NC II (private, repaid 2025-11-18)",
-"checked_on": "2026-12-09",
-"where": "Radar",
-"why": "held: the Verify rule withdrew its approval (no verdict: )"
 }
 ]
 }
