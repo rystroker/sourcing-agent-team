@@ -295,7 +295,7 @@ def refill_section(date):
 def rough_size_section(date):
     """Ryan, 2026-12-10: "Add the functionality to the GTM Strategist to be able to change the size of the rough". The size
     lives in rules daily_cap.hand_per_rep_per_loop; this card queues a change (db loan_requests, kind "rough_size") that the
-    hourly update applies with scripts/rough_size.py and rough.py, logged with Ryan's words. Every page reads the new size."""
+    morning run applies with scripts/rough_size.py and rough.py, logged with Ryan's words. Every page reads the new size."""
     import facts as _F
     n = _F.rough_size()
     hi = int(_F.RULES["daily_cap"].get("hand_ceiling") or 115)
@@ -310,7 +310,7 @@ def rough_size_section(date):
             'if(!(v>=5&&v<=HI)){say("Pick a size from 5 to "+HI+".");return}if(v===CUR){say("The Rough is already "+CUR+".");return}'
             'if(!DB){say("Changing the size needs the saved store, which is not available here; tell Claude in chat instead.");return}'
             'const at=new Date().toISOString();DB.collection("loan_requests").doc(did("rough-size-"+at)).set({kind:"rough_size",size:v,at,by:UID,status:"requested"})'
-            '.then(()=>say("Queued: the Rough goes from "+CUR+" to "+v+" per rep at the next hourly update."))'
+            '.then(()=>say("Queued: the Rough goes from "+CUR+" to "+v+" per rep at the next morning run (6:02 am ET)."))'
             '.catch(er=>say("Not saved ("+((er&&er.code)||"error")+"). Try again, or tell Claude in chat."))});'
             '(async()=>{try{const c=window.claude;DB=c&&c.use?await c.use("db"):null;try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}'
             'if(DB)DB.collection("loan_requests").onSnapshot(sn=>{let w=null;sn.docs.forEach(d=>{const x=d.data()||{};if(x.kind==="rough_size"&&x.status==="requested"&&(!w||x.at>w.at))w=x});'
