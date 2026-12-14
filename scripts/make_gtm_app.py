@@ -58,7 +58,7 @@ TRIAGE_CSS = """
 #triage .tg-acts .k-btn[data-v=Hold][aria-pressed=true],#triage .tg-acts .k-btn[data-v=Out][aria-pressed=true]{background:var(--k-neutral);border-color:var(--k-neutral)}
 #triage .tg-more{background:var(--k-surface-2)}#triage .tg-more td{font-size:12.5px;color:var(--k-text-2)}#triage .tg-more b{color:var(--k-text)}
 #triage .tg-tog{all:unset;cursor:pointer;color:var(--k-action);font-size:12px;font-weight:600}
-#triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.7}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}#triage .tg-cis{display:inline-flex;gap:2px;margin:0 6px 0 0;align-items:center;vertical-align:middle}#triage .tg-cc{background:var(--k-surface-2)}#triage .tg-ck{display:inline-block;min-width:18px;font-weight:700;font-size:16px;text-align:center}#triage{--tg-pass:#067647}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #triage{--tg-pass:#75E0A7}}:root[data-theme="dark"] #triage{--tg-pass:#75E0A7}#triage .tg-ck.ok{color:var(--tg-pass)}#triage .tg-1row>td.tg-co{white-space:normal;min-width:160px}#triage .tg-co>div{flex-wrap:wrap!important}#triage .tg-ck.bad{color:var(--k-bad)}#triage .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#triage .tg-cil{display:inline;font-size:12px;color:var(--k-muted,inherit);margin:0 4px}#triage details.k-cn summary{cursor:pointer}
+#triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.7}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}#triage .tg-cis{display:inline-flex;gap:2px;margin:0 6px 0 0;align-items:center;vertical-align:middle}#triage .tg-cc{background:var(--k-surface-2)}#triage .tg-ck{display:inline-block;min-width:18px;font-weight:700;font-size:16px;text-align:center}#triage{--tg-pass:#067647;--tg-warn:#FDB022;--tg-warn-ink:#B54708}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #triage{--tg-pass:#75E0A7}}:root[data-theme="dark"] #triage{--tg-pass:#75E0A7}#triage .tg-ck.ok{color:var(--tg-pass)}#triage .tg-1row>td.tg-co{white-space:normal;min-width:160px}#triage .tg-co>div{flex-wrap:wrap!important}#triage .tg-ck.bad{color:var(--k-bad)}#triage .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#triage .tg-cil{display:inline;font-size:12px;color:var(--k-muted,inherit);margin:0 4px}#triage details.k-cn summary{cursor:pointer}
 #triage .tg-flow{font:500 13px var(--k-f-body,Inter);margin-left:12px;white-space:nowrap}
 #triage .tg-msg{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0}
 #triage tr.tg-done td{opacity:.55}
@@ -129,17 +129,20 @@ ic(c.email,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><
    other. If there Is no County Data, say 'No County Data' In other". Blank = not run; the detail is on hover. */
 const ckOk=(tt)=>`<span class="tg-ck ok" role="img" tabindex="0" aria-label="Passed: ${e(tt)}" title="${e(tt)}">✓</span>`,
 ckBad=(tt)=>`<span class="tg-ck bad" role="img" tabindex="0" aria-label="Failed: ${e(tt)}" title="${e(tt)}">✗</span>`,
+ckWarn=(tt)=>`<span class="tg-ck warn" role="img" tabindex="0" aria-label="Unclear: ${e(tt)}" title="${e(tt)}"><svg viewBox="0 0 20 18" width="18" height="16" aria-hidden="true"><path d="M1.5 1.5h17L10 16.5z" fill="var(--tg-warn)" stroke="var(--tg-warn-ink)" stroke-width="1.5" stroke-linejoin="round"/></svg></span>`,
 ckNo=(tt)=>`<span class="tg-ck no" title="${e(tt)}"><span class="k-sr">Not run: ${e(tt)}</span></span>`;
 const isPlat=r=>/^plat/i.test(r.window||"")||/^plat/i.test(r.stage||"");
 function webCk(r){const w=r.wg||["wait","",""],why=WSRC[w[1]]||w[1]||"";
 if(w[0]==="pass")return ckOk("Passed: "+why);
 if(w[0]==="hold")return ckBad("Needs review: "+String(why).replace(/^web lookup: /,"")+(OV[r.id]?" · Released anyway by you":""));
 return ckNo("Not checked yet; runs at Release")}
-/* Loan: CLEAR, ENTITY MATCH and LOAN INTEL pass (they release the lead today); LOAN IN PLACE and UNCLEAR fail (they hold it).
+/* Loan: CLEAR, ENTITY MATCH and LOAN INTEL pass (they release the lead today); LOAN IN PLACE fails (it holds the lead).
+   UNCLEAR shows a yellow yield sign (Ryan, 2026-12-14: "Yellow Yield Sign"); approved, it releases to the Pool's Priority UNCLEAR group (load_approved.py).
    NO ADDRESS and NO DATA are not a result: blank here, the reason in Other */
 function loanCk(r){const l=loanOf(r),d=r.loan_detail||r.loan_note||"";
 if(/^(CLEAR|ENTITY|LOAN INTEL)/i.test(l))return ckOk(l+(d?" · "+d:""));
-if(/LOAN IN PLACE|DROP|UNCLEAR|UNSURE/i.test(l))return ckBad(l+(d?" · "+d:""));
+if(/UNCLEAR|UNSURE/i.test(l))return ckWarn(l+(d?" · "+d:""));
+if(/LOAN IN PLACE|DROP/i.test(l))return ckBad(l+(d?" · "+d:""));
 return ckNo(l==="Requested"?"Loan check requested":/NO DATA/i.test(l)?"No county mortgage data":/address/i.test(l)?"No address to check":"Not run yet; runs at Release")}
 /* Contact: passed = a phone or email on record (icons show which); failed = the lookup ran and found none */
 function conCk(r){const c=r.contact||{};

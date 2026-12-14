@@ -2131,3 +2131,4 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - "I want to see a column for each check, web presence, loan check and contact check. Each must show a green check or a red X, If the check was run"
 - "Only show 'no address' If Its a plat filing, a plan won't have an address. Show that In 'Other' checks. Highlight the Check Columns using the same color, all next to each other. If there Is no County Data, say 'No County Data' In other"
 - Became: Radar columns Web presence / Loan check / Contact check / Other, one shaded block; blank = not run. Loan ✓ = CLEAR, ENTITY MATCH, LOAN INTEL; ✗ = LOAN IN PLACE, UNCLEAR (default, pending Ryan's confirmation). GTM v126.
+- 2026-12-14, asked how an UNCLEAR loan result shows in the Loan check column: "Yellow Yield Sign". Became: a yellow inverted triangle; LOAN IN PLACE stays red ✗. Release rule unchanged (approved UNCLEAR goes to the Pool's Priority UNCLEAR group). GTM v127.
