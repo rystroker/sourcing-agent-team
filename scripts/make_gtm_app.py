@@ -75,7 +75,7 @@ TRIAGE_CSS = """
 #triage .tg-co small{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;cursor:help}
 #triage th:last-child,#triage .tg-1row>td:last-child{position:sticky;right:0;z-index:1;background:var(--k-surface);box-shadow:-6px 0 6px -6px rgba(0,0,0,.25)}#triage tr.tg-done>td:last-child{opacity:1}#triage tr.tg-done .tg-acts{opacity:.55}
 /* Ryan, 2026-12-14: one look in every view: fixed column widths (Verify, Held, Needs contact, Needs email line up) */
-#triage .tg-sort{all:unset;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}#triage td.tg-os,#triage th:first-child{padding-right:12px}#triage .tg-sort:hover{color:var(--k-text)}#triage .tg-si{opacity:.45;font-size:10px}#triage th[aria-sort=ascending] .tg-si,#triage th[aria-sort=descending] .tg-si{opacity:1}#triage .tg-wt{color:var(--k-text-2);font-size:12px}#triage .tg-sort:focus-visible{outline:2px solid var(--k-action);outline-offset:2px;border-radius:2px}#triage th[aria-sort=ascending] .tg-sort,#triage th[aria-sort=descending] .tg-sort{color:var(--k-action)}
+#triage .tg-sort{all:unset;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}#triage td.tg-os,#triage th:first-child{padding-right:16px}#triage .tg-sort:hover{color:var(--k-text)}#triage .tg-si{opacity:.45;font-size:10px}#triage th[aria-sort=ascending] .tg-si,#triage th[aria-sort=descending] .tg-si{opacity:1}#triage .tg-wt{color:var(--k-text-2);font-size:12px}#triage .tg-sort:focus-visible{outline:2px solid var(--k-action);outline-offset:2px;border-radius:2px}#triage th[aria-sort=ascending] .tg-sort,#triage th[aria-sort=descending] .tg-sort{color:var(--k-action)}
 #triage table.tg-fix{table-layout:fixed;min-width:1544px}#triage table.tg-fix .tg-1row>td{overflow:hidden;text-overflow:ellipsis}#triage table.tg-fix .tg-1row .tg-b{display:inline-flex;max-width:100%;min-width:0;gap:4px;align-items:center}#triage .tg-bn{overflow:hidden;text-overflow:ellipsis;min-width:0}#triage .tg-b a{flex:none}#triage table.tg-fix .tg-cis{white-space:nowrap}
 #triage .tg-ck{font-size:14px;line-height:18px;min-width:14px}#triage .tg-ck svg{width:15px;height:13px;vertical-align:-1px}#triage .tg-ci svg{width:14px;height:14px}#triage .tg-cis,#triage .tg-ci{margin-right:2px}
 #triage .tg-reqd,#triage .tg-reqd[disabled]{opacity:1;background:var(--k-neutral-soft);color:var(--k-text-2);border-color:var(--k-border);cursor:default}   /* Ryan, 2026-12-07: grey once requested */
@@ -168,11 +168,14 @@ if(c.phone&&c.email)return `<span class="tg-cis">${ckOk("Phone and email on reco
 if(c.phone||c.email)return `<span class="tg-cis">${ckWarn(c.phone?"Phone only, no good email":"Email only, no phone","Check")}${conHtml(r).replace(/<b aria-hidden="true">✓<\/b>/g,"")}</span>`;
 if(r.placed==="Needs contact")return ckBad("Approved, but no phone or email from Keenan's tab, HubSpot or the contact lookup");
 return ckNo("Not checked yet; the contact lookup runs at Release")}
+/* UX Lead, 2026-12-14: Other's chips are short labels; the full reason is on hover */
+const SHORT={"lot count not on record":"No lot count","builder not on record":"No builder","not a home-building project":"Not homebuilding","already building":"Already building"};
+const shortCk=c=>{const k=String(c).replace(/\s*\(.*$/,"").replace(/:.*$/,"").trim();return SHORT[k.toLowerCase()]||(k.length>20?k.slice(0,18)+"…":k)};
 function otherCk(r){const P=[],l=loanOf(r),w=r.wg||["wait","",""],t=(x,y,tt)=>P.push(`<span title="${e(tt||"")}" style="cursor:help">${Kit.chip(x,y)}</span>`);
 if(/address/i.test(l)&&isPlat(r))t("No address","warn","Plat filing with no address or coordinates on record; the loan check can't run until Keenan adds them");
 if(/NO DATA/i.test(l))t("No County Data","neutral","This county has no mortgage records; the loan check can't run");
-(r.checks||[]).filter(c=>!/no contact|address/i.test(c)).forEach(c=>t(c,"warn",c));
-if(r.verify&&r.verify!=="Approve")t("Verify: "+r.verify,r.verify==="Reconsider"?"bad":"warn",r.verify_fixes||"");
+(r.checks||[]).filter(c=>!/no contact|address/i.test(c)).forEach(c=>t(shortCk(c),"warn",c));
+if(r.verify&&r.verify!=="Approve")t("Verify: "+String(r.verify).replace(/^Clear path$/,"clear"),r.verify==="Reconsider"?"bad":"warn",r.verify_fixes||"");
 const ov=w[0]==="hold"&&D[r.id]==="Approve"&&!OV[r.id]?`<button type="button" class="k-btn k-sm" data-ov="${e(r.id)}">Release anyway</button>`:"";
 return (P.length?`<div style="display:inline-flex;flex-wrap:nowrap;gap:4px">${P.join("")}</div>`:"")+ov+placeHtml(r)}
 /* Ryan, 2026-12-14: "add a first column for each section called Opportunity Status", then "a": where the lead is on the
