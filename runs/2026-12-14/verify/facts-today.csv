@@ -11,7 +11,7 @@ pi_raleigh:477677,JS Development / Envision Homes group (Raleigh),CLEAR,11916183
 pi:10025281,R & A Custom Builders LLC,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,5,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10025501,MX4 Real Estate & Investments Group / MX4 Construction,CLEAR,,,no,no,no,homebuilder,unknown,yes,20,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10026528,Shepherd D. Smith (individual owner),CLEAR,,,no,no,no,unknown,unknown,yes,5,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
-pi:10024355,Marbella Homes LLC,UNCLEAR,marketingqualifiedlead,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
+pi:10024355,Marbella Homes LLC,LOAN INTEL,marketingqualifiedlead,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:10025708,D & L Building Services LLC (Ali Akhavan),CLEAR,,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix, 2026-12-14; loan check CLEAR (lead-loan-checks); not in HubSpot lead pull; Elementix contact summary: developer and builder, principal of D & L Building Services"
 pi_raleigh:11270004,BBNE Development LLC,NO ADDRESS,,,no,no,no,unknown,unknown,yes,14,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:11269822,Epic Construction Services LLC,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
@@ -22,23 +22,24 @@ pi:10026205,Mesa Vieyra Enterprise LLC,CLEAR,,,no,no,no,unknown,townhome,yes,6,n
 pi:10022365,Adeo Homes LLC,CLEAR,,,no,no,no,unknown,unknown,yes,5,yes,"Elementix + HubSpot read-only, 2026-12-10; entity ADEO HOMES LLC found, 0 mortgages since 2026-09-03; site-level check not run; not found in HubSpot by name search"
 pi:10025656,Jose Huerta Medina,CLEAR,,,no,no,no,unknown,unknown,yes,19,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:10021124,J & S Ventures LLC,CLEAR,,,no,no,no,land_entity,unknown,yes,13,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
-pi:10013949,KOA Group Inc,CLEAR,,,no,no,no,developer,unknown,yes,14,yes,"Elementix, 2026-12-14; loan check CLEAR (lead-loan-checks); not in HubSpot lead pull; Elementix contact summary: commercial real estate investment and development firm (multi-family, retail)"
-pi:1451351,Peachland Homes,NOT CHECKED,,,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only, 2026-12-10; no Elementix entity 'Peachland Homes' in GA (match_entity none); not in HubSpot by name search"
+pi:1451351,Peachland Homes,NOT CHECKED,,,no,no,no,unknown,unknown,yes,1,yes,"Elementix + HubSpot read-only, 2026-12-10; no Elementix entity 'Peachland Homes' in GA (match_entity none); not in HubSpot by name search"
 pi:11529161,PHAU - LARIAT 108 LLC,CLEAR,,,no,no,no,land_entity,single-family,yes,,,panel learn csv (Dec 8)
 pi:10025647,AZ Homes LLC (Mohammad Albitar),CLEAR,,,no,no,no,unknown,unknown,yes,6,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
+pi:10025688,D&KW Properties I LLC (plat owner),CLEAR,,,,,,,,,,,
 pi:10022686,SFA Caywood No 2 LLC,CLEAR,,,no,no,no,unknown,unknown,yes,12,yes,"Elementix + HubSpot read-only, 2026-12-10; entity SFA CAYWOOD NO 2 LLC found, 0 mortgages since 2026-08-06; site-level check not run; not found in HubSpot by name search"
-pi:10314658,Risewell Homes,CLEAR,1191618385,Ben Conte,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
-pi:10314669,Gracepoint Homes,CLEAR,Working,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
+pi:10314658,Risewell Homes,CLEAR,1191618385,Ben Conte,no,no,no,unknown,unknown,yes,82,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
+pi:10314669,Gracepoint Homes,CLEAR,Working,,no,no,no,homebuilder,single-family,yes,54,,panel learn csv (Dec 8)
 pi_raleigh:1454113,Marquis Homes / Snyder Hankins Custom Homes,NO DATA,,,no,no,no,unknown,unknown,yes,31,yes,"Elementix + HubSpot read-only, 2026-12-10; Wake County: no mortgage records; not found in HubSpot by name search ('Marquis')"
-pi:10313227,CHAMBERS TELGE LLC,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
+pi:10313227,CHAMBERS TELGE LLC,CLEAR,,,no,no,no,unknown,unknown,yes,2,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:7080904,Pelican Builders,CLEAR,Working,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only, 2026-12-11; entity PELICAN BUILDERS INC (TX) found, 0 mortgages since 2026-09-17; site-level check not run; HubSpot Pelican Builders 35134540911 (3 - Working, no owner)"
 pi:11731102,Reese & Katie Phillips (Phillips Realty),NO ADDRESS,,,no,no,no,land_entity,unknown,yes,7,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
-pi:10313421,Imagination Homes LLC,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
-pi:10311602,Lamerie / Justin Tipler,UNCLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
+pi:10313421,Imagination Homes LLC,CLEAR,,,no,no,no,unknown,unknown,yes,196,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
+pi:10311602,Lamerie / Justin Tipler,LOAN INTEL,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:7078641,Cotton Oaks Estates LLC,CLEAR,,,no,no,no,land_entity,unknown,yes,27,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:23996343,HOMES BY DICKERSON INC,UNCLEAR,Known,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only, 2026-12-11; entity HOMES BY DICKERSON INC (NC) found, 6 mortgages since 2026-07-23 not placed at the site; site-level check not run; HubSpot 56009678410 (1 - Known, no owner)"
 pi:7080753,Brad Sweitzer (developer),CLEAR,,,no,no,no,land_entity,unknown,yes,47,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:19399487,Telesis Construction Management LLC (not in Elementix),UNCLEAR,,,no,no,no,unknown,unknown,yes,12,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
+pi:11520097,CRH WU Investments (Richard Buxbaum),LOAN INTEL,,,,,,,,,,,
 pi_raleigh:2574296,M.T. Murphy Construction,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:508129,Morgan Development,NOT CHECKED,,,no,no,no,unknown,unknown,yes,40,yes,"Elementix + HubSpot read-only, 2026-12-11; no Elementix entity 'Morgan Development' in NC (match_entity none); not checked in HubSpot"
 pi_raleigh:23996378; pi_raleigh:23996246,Triangle Wholesale Buyer (Olurinmade),CLEAR,,,no,no,no,unknown,unknown,yes,10,yes,"Elementix + HubSpot read-only, 2026-12-10; entity TRIANGLE WHOLESALE BUYER LLC found, 0 mortgages since 2026-10-27; site-level check not run; not found in HubSpot by name search"
@@ -48,7 +49,7 @@ pi_raleigh:506210,CSC Group LLC,CLEAR,,,no,no,no,unknown,unknown,yes,24,no,"Elem
 pi:2712485,Alan Simonini Homes,CLEAR,Working,Ben Conte,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only, 2026-12-11; entity ALAN SIMONINI HOMES LLC (NC) found, 0 mortgages since 2026-09-23; site-level check not run; HubSpot 58428897426 (3 - Working, owner Ben Conte)"
 pi_raleigh:24202625,C L Harris Group,CLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:1674735,Keystone Custom Homes,NO ADDRESS,Working,Ben Conte,no,no,no,unknown,single-family,yes,,,panel learn csv (Dec 8)
-pi_raleigh:19550038,America's Home Place,NOT CHECKED,marketingqualifiedlead,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; HubSpot company AMERICAS HOME PLACE (17253998108) found by exact-name search; loan check not run: Elementix address lookup was denied"
+pi_raleigh:19550038,America's Home Place,CLEAR,marketingqualifiedlead,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; HubSpot company AMERICAS HOME PLACE (17253998108) found by exact-name search; loan check not run: Elementix address lookup was denied"
 pi:10315572,Elk Ridge Homes LLC,UNCLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:24136992,Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs),CLEAR,,,no,no,no,homebuilder,townhome,yes,,yes,"Elementix + HubSpot read-only, 2026-12-10; entity BROADWAY TOWNHOMES LLC found; 1 mortgage since 2026-08-18 (CoreVest Finance, $1.90M, purchase, 4 addresses on Moody Ln Durham): not this project (710 North St); product is townhomes; not found in HubSpot"
 pi_raleigh:24136885,Aland Corp,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
@@ -56,18 +57,19 @@ pi_raleigh:24136886,Aland Corp,CLEAR,,,no,no,no,homebuilder,unknown,yes,,no,"Ele
 pi_raleigh:24075252,Florencio Gonzalez companies,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:1649947,Classic Homes,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:484100,Habitech Builders,CLEAR,,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
-pi:11500804,COOLEY CONSTRUCTION LLC,UNCLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
+pi:11500804,COOLEY CONSTRUCTION LLC,LOAN INTEL,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:508144,Marquis Homes & Co,NO DATA,,,no,no,no,unknown,unknown,yes,19,yes,"Elementix + HubSpot read-only, 2026-12-10; Wake County: no mortgage records; not found in HubSpot by name search ('Marquis')"
 pi_raleigh:24075171,Toledo Builders,CLEAR,Known,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only, 2026-12-11; entity TOLEDO BUILDERS LLC (NC) found, 0 mortgages since 2026-06-27; site-level check not run; HubSpot 22958597923 (1 - Known, no owner)"
-pi:11528909,Turnstyle Homes LLC,UNCLEAR,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
+pi:11528909,Turnstyle Homes LLC,LOAN INTEL,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
 pi:11528834,Risewell Homes,NO ADDRESS,1191618385,Ben Conte,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
 pi:1649912,FOX CREEK ESTATES LLC,CLEAR,,,no,no,no,unknown,unknown,yes,74,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:484319,AC Homes I LLC,CLEAR,,,no,no,no,unknown,unknown,yes,11,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),NO ADDRESS,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,39,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
-pi:10027385,BB Residential Group Inc,UNCLEAR,,,no,no,no,unknown,single-family,yes,,,panel learn csv (Dec 8)
+pi:10026904,Ecuahomes LLC,LOAN INTEL,,,,,,,,,,,
+pi:10027385,BB Residential Group Inc,LOAN INTEL,,,no,no,no,unknown,single-family,yes,,,panel learn csv (Dec 8)
 pi:10023593,AFMC Holding Inc,CLEAR,,,no,no,no,land_entity,unknown,yes,23,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10019507,Grand Estates Mutual LLC,CLEAR,,,no,no,no,land_entity,unknown,yes,7,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
-pi:10026348,Brittmoore Founders District LLC (plat owner),UNCLEAR,,,no,no,no,land_entity,unknown,yes,20,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
+pi:10026348,Brittmoore Founders District LLC (plat owner),LOAN INTEL,,,no,no,no,land_entity,unknown,yes,20,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10083225,CV Group LLC,UNCLEAR,,,no,no,no,land_entity,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:1449711,Edward Andrews Homes (eahomes.com),CLEAR,,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
 pi_raleigh:484340,"ENVISION HOMES, LLC",CLEAR,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09"
@@ -78,14 +80,15 @@ pi:1650757,Lanier/Van Sickle Construction Services,CLEAR,,,no,no,no,unknown,town
 pi:4934505,Homegrown Outdoor Services LLC,NO ADDRESS,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:484005,North Hills Investment Partners LLC / Pinellas Corporation,NO ADDRESS,,,no,no,no,unknown,unknown,yes,22,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:484345,Waypoint Builders (Andrew Thompson),NO DATA,,,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only, 2026-12-10; Wake County: no mortgage records; not found in HubSpot by name search ('Waypoint')"
-pi:4934479,JSII Builders LLC,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
+pi:4934479,JSII Builders LLC,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,6,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:15734853,East Facing Construction Inc,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:484450,Tephra / Habitat Improvement (Stuart Cullinan),CLEAR,,,no,no,no,unknown,townhome,yes,29,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:10010412,Alexandra McCauley (Alexandra Megan Homes / Del Vega Investments),CLEAR,,,no,no,no,unknown,unknown,yes,22,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
-pi:1454240,SR Homes,NOT CHECKED,marketingqualifiedlead,Michael Lipman,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; loan check not run: Elementix address lookup was denied"
+pi:1454240,SR Homes,CLEAR,marketingqualifiedlead,Michael Lipman,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; loan check not run: Elementix address lookup was denied"
 pi:1451197,Peachtree Residential,CLEAR,1191618385,Ben Conte,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09"
 pi:1451101,Almont Homes,CLEAR,1191618385,Michael Lipman,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09"
 pi:1650716,Doval Builders,CLEAR,,,no,no,no,unknown,townhome,yes,,,panel learn csv (Dec 8)
+pi:1456664,Rockhaven Homes,CLEAR,,,,,,,,,,,
 pi:10010357,Hearthstone Homes,CLEAR,,,no,no,no,unknown,unknown,yes,12,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:484436,Tall Pines Custom Homes,CLEAR,,,no,no,no,homebuilder,townhome,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:21607198,SSN Builders,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
@@ -93,12 +96,13 @@ pi:4934392,GBM Land & Construction LLC,NO ADDRESS,,,no,no,no,homebuilder,unknown
 pi:1451165,Silver Hill Homes,CLEAR,,,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only, 2026-12-10; entity SILVER HILL HOMES LLC (GA) found, 0 mortgages since 2026-08-04; site-level check not run; not found in HubSpot by name search"
 pi:1651023,Wayfare Homes,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:508156,Darryl Evans Development,CLEAR,,,no,no,no,unknown,unknown,yes,17,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
-pi:12720075,VALE BUILDING GROUP INC,UNCLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
+pi:12720075,VALE BUILDING GROUP INC,CLEAR,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
 pi:4934323,"Karrus Design, LLC",NO ADDRESS,,,no,no,no,unknown,unknown,yes,,no,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi:1651423,Durr Construction / Durr Capital Group,NOT CHECKED,,,no,no,no,unknown,unknown,yes,,yes,"Elementix + HubSpot read-only, 2026-12-10; no Elementix entity 'Durr Construction' in NC (match_entity none); not in HubSpot by name search"
 pi:1651015,Ujenzi Partners,UNCLEAR,,,no,no,no,homebuilder,unknown,yes,,yes,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
-pi_raleigh:477593,Mangrum Building Custom Homes,UNCLEAR,,,no,no,no,homebuilder,townhome,no,,,panel learn csv (Dec 8)
+pi_raleigh:477593,Mangrum Building Custom Homes,NO DATA,,,no,no,no,homebuilder,townhome,no,,,panel learn csv (Dec 8)
 pi:6733051,,CLEAR,,,no,no,no,unknown,unknown,yes,11,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
+pi:10013949,KOA Group Inc,CLEAR,,,no,no,no,developer,unknown,yes,14,yes,"Elementix, 2026-12-14; loan check CLEAR (lead-loan-checks); not in HubSpot lead pull; Elementix contact summary: commercial real estate investment and development firm (multi-family, retail)"
 pi:6724873,,NO ADDRESS,,,no,no,no,unknown,unknown,yes,12,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10018843,Heaven Dream Homes LLC,CLEAR,,,no,no,no,homebuilder,unknown,yes,14,yes,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 x725a84e15b,New Life Developers,NO ADDRESS,,,no,no,no,homebuilder,single-family,yes,,,panel learn csv (Dec 8)
@@ -106,10 +110,10 @@ xc0a643171e,Brookwood Home Building & Remodeling,NO ADDRESS,marketingqualifiedle
 x52e901297b,Red Dirt Properties of NC (owner-builder),CLEAR,,,no,no,no,homebuilder,townhome,yes,10,yes,"Elementix + HubSpot read-only + todo-30 csv, 2026-12-09; not found in HubSpot by name search"
 pi_raleigh:19551195,,NO ADDRESS,,,no,no,no,unknown,unknown,yes,6,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi:10312983,Magnolia Escondido LLC,UNCLEAR,,,no,no,no,developer,unknown,yes,,,panel learn csv (Dec 8)
-pi:10312747,DAVIS BUILDERS INC; Dunn & Stone Builders; HUNTER JAMES CUSTOM HOMES INC,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
+pi:10312747,DAVIS BUILDERS INC; Dunn & Stone Builders; HUNTER JAMES CUSTOM HOMES INC,NO ADDRESS,,,no,no,no,homebuilder,unknown,yes,1,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:1408275,Multiple local builders,NO ADDRESS,,,no,no,no,unknown,unknown,yes,65,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:19399458,,NO ADDRESS,,,no,no,no,unknown,unknown,yes,5,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
-pi:10315810,BALLATER LTD; DAVIS BUILDERS INC; David Weekley Homes,CLEAR,,,no,no,no,homebuilder,unknown,yes,,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
+pi:10315810,BALLATER LTD; DAVIS BUILDERS INC; David Weekley Homes,CLEAR,,,no,no,no,homebuilder,unknown,yes,1,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
 pi_raleigh:523782,GARMAN HOMES LLC,CLEAR,1191618385,,no,no,no,unknown,unknown,yes,12,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09"
 pi_raleigh:13796712,Matthew Winslow / Michael Moss group (Youngsville NC),CLEAR,164524984,,no,no,no,developer,unknown,no,27,no,"Elementix + HubSpot read-only + input json, 2026-12-08"
 pi:1649971,,NO ADDRESS,,,no,no,no,unknown,unknown,yes,8,no,"Elementix + HubSpot read-only + backfill-3 csv, 2026-12-09; not found in HubSpot by exact-name search"
