@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import registry as REG  # noqa: E402  relink: the one relink step for merged-away HubSpot ids
 CHUNK = 150
+CONTACT_CHUNK = 50   # 2026-12-14: a contacts query over 150 companies came back too large for the connector to return (56 KB)
 # Aggregate forms return a compact "Dataset TSV" (a plain COMPANY select returns JSON records instead); the reporting
 # API keeps at most 2 GROUP BY dimensions. The board reads owner, last contacted and contacts (make_launch_sheets.py).
 SQL = {
@@ -75,10 +76,10 @@ def plan(date):
     ids = builder_ids(date)
     uniq = sorted(set(ids.values()))
     q = {}
-    for n in range(0, len(uniq), CHUNK):
-        part = ",".join(f"'{i}'" for i in uniq[n:n + CHUNK])
-        for kind, tpl in SQL.items():
-            q[f"{kind}-{n // CHUNK}"] = tpl.format(ids=part)
+    for kind, tpl in SQL.items():
+        size = CONTACT_CHUNK if kind == "contacts" else CHUNK
+        for n in range(0, len(uniq), size):
+            q[f"{kind}-{n // size}"] = tpl.format(ids=",".join(f"'{i}'" for i in uniq[n:n + size]))
     d = os.path.join(ROOT, "runs", date, "raw", "board-hubspot")
     os.makedirs(d, exist_ok=True)
     json.dump({"date": date, "builders": ids, "queries": q}, open(os.path.join(d, "plan.json"), "w", encoding="utf-8"), indent=1)

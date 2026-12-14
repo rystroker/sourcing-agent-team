@@ -1266,29 +1266,19 @@
     {
      "result": "unknown",
      "why": "loan check unclear",
-     "n": 4
+     "n": 6
     },
     {
      "result": "unknown",
      "why": "loan check no address",
-     "n": 3
-    },
-    {
-     "result": "unknown",
-     "why": "loan check entity match",
-     "n": 2
-    },
-    {
-     "result": "unknown",
-     "why": "loan check loan intel",
-     "n": 1
+     "n": 4
     }
    ]
   },
   {
    "gate": "Truly theirs",
    "in": 35,
-   "kept": 7,
+   "kept": 9,
    "stops": [
     {
      "result": "unknown",
@@ -1307,12 +1297,7 @@
     },
     {
      "result": "unknown",
-     "why": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
-     "n": 1
-    },
-    {
-     "result": "unknown",
-     "why": "no exact parcel: near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626",
+     "why": "parcel owner BABAFEMI TAIWO not tied to the builder",
      "n": 1
     },
     {
@@ -1337,11 +1322,6 @@
     },
     {
      "result": "unknown",
-     "why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
-     "n": 1
-    },
-    {
-     "result": "unknown",
      "why": "parcel owner ML CONSULTING OF SANFORD LLC not tied to the builder",
      "n": 1
     },
@@ -1359,9 +1339,14 @@
   },
   {
    "gate": "Reachable",
-   "in": 7,
+   "in": 9,
    "kept": 6,
    "stops": [
+    {
+     "result": "unknown",
+     "why": "bad contact info: every email is flagged",
+     "n": 2
+    },
     {
      "result": "unknown",
      "why": "no contact on record",
@@ -1663,9 +1648,9 @@
    "metro": "Houston",
    "lots": 22,
    "source": "lead tab",
-   "stop": "Truly theirs",
+   "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
+   "stop_why": "bad contact info: every email is flagged",
    "gates": {
     "timely": {
      "result": "pass",
@@ -1684,8 +1669,8 @@
      "why": "loan check CLEAR"
     },
     "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045"
+     "result": "pass",
+     "why": "Keenan's plat: owner matches the builder"
     },
     "reachable": {
      "result": "unknown",
@@ -1743,7 +1728,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "no exact parcel: near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626",
+   "stop_why": "parcel owner not on record not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -1763,11 +1748,11 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "no exact parcel: near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626"
+     "why": "parcel owner not on record not tied to the builder"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -1782,7 +1767,7 @@
    "source": "lead tab",
    "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "parcel owner not on record not tied to the builder",
+   "stop_why": "parcel owner BABAFEMI TAIWO not tied to the builder",
    "gates": {
     "timely": {
      "result": "pass",
@@ -1802,11 +1787,11 @@
     },
     "theirs": {
      "result": "unknown",
-     "why": "parcel owner not on record not tied to the builder"
+     "why": "parcel owner BABAFEMI TAIWO not tied to the builder"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -2000,8 +1985,8 @@
      "why": "no exact parcel: no address on record (see source link)"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -4028,8 +4013,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -4705,9 +4690,9 @@
    "metro": "Raleigh",
    "lots": 18,
    "source": "lead tab",
-   "stop": "Truly theirs",
+   "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
+   "stop_why": "bad contact info: every email is flagged",
    "gates": {
     "timely": {
      "result": "pass",
@@ -4726,8 +4711,8 @@
      "why": "loan check CLEAR"
     },
     "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
+     "result": "pass",
+     "why": "parcel owner HAYDEN MARSHBURN CUSTOM HOMES LLC is the builder (registry)"
     },
     "reachable": {
      "result": "unknown",
@@ -7031,8 +7016,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -11360,8 +11345,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -11984,8 +11969,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -14519,8 +14504,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -14964,7 +14949,7 @@
    "source": "lead tab (worked)",
    "stop": "Not financed",
    "stop_result": "unknown",
-   "stop_why": "loan check entity match",
+   "stop_why": "loan check unclear",
    "gates": {
     "timely": {
      "result": "pass",
@@ -14980,15 +14965,15 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check entity match"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
      "why": "parcel owner ELIZABETH GLOWACZ not tied to the builder"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -15783,7 +15768,7 @@
    "source": "lead tab (worked)",
    "stop": "Not financed",
    "stop_result": "unknown",
-   "stop_why": "loan check loan intel",
+   "stop_why": "loan check unclear",
    "gates": {
     "timely": {
      "result": "pass",
@@ -15799,7 +15784,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check loan intel"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -15900,7 +15885,7 @@
    "source": "lead tab (worked)",
    "stop": "Not financed",
    "stop_result": "unknown",
-   "stop_why": "loan check entity match",
+   "stop_why": "loan check no address",
    "gates": {
     "timely": {
      "result": "pass",
@@ -15916,7 +15901,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check entity match"
+     "why": "loan check no address"
     },
     "theirs": {
      "result": "unknown",

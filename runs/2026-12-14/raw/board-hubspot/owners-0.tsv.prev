@@ -18,13 +18,14 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 19100374808	Unassigned	1
 19237220212	Unassigned	1
 19238068049	Unassigned	1
+19238081075	Unassigned	1
 19238114686	Ben Conte (404745642)	1
 19401609329	Ben Conte (404745642)	1
 19401618307	Unassigned	1
 19797255012	Unassigned	1
+20160864516	Ben Conte (404745642)	1
 20360293642	Ben Conte (404745642)	1
 20360324871	Ben Conte (404745642)	1
-20360460341	Unassigned	1
 20360486456	Unassigned	1
 20564796596	Ben Conte (404745642)	1
 20621674291	Ben Conte (404745642)	1
@@ -64,7 +65,6 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 25182864790	Ben Conte (404745642)	1
 25338824324	Unassigned	1
 25816061981	Unassigned	1
-26963481626	Unassigned	1
 28313974927	Unassigned	1
 28533902613	Unassigned	1
 28573748312	Ben Conte (404745642)	1
@@ -105,7 +105,6 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 30625826603	Unassigned	1
 30626601808	Unassigned	1
 30629169545	Ben Conte (404745642)	1
-30629171047	Unassigned	1
 30631140158	Ben Conte (404745642)	1
 30631757861	Michael Lipman (81820750)	1
 30632686252	Unassigned	1
@@ -124,7 +123,6 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 31375001207	Unassigned	1
 31375308352	Ben Conte (404745642)	1
 31377376517	Ben Conte (404745642)	1
-31378098068	Michael Lipman (81820750)	1
 31378098813	Ben Conte (404745642)	1
 31378662243	Ben Conte (404745642)	1
 31380595816	Ben Conte (404745642)	1
@@ -148,4 +146,6 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 31664329076	Ben Conte (404745642)	1
 31671474101	Ben Conte (404745642)	1
 31831666031	Michael Lipman (81820750)	1
+32107152646	Unassigned	1
 32131183511	Michael Lipman (81820750)	1
+32377998656	Unassigned	1

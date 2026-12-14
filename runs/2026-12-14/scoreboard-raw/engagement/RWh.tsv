@@ -1,5 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, hubspot_owner_id, MIN(hs_timestamp) FROM EMAIL WHERE hs_email_direction = 'INCOMING_EMAIL' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-09' AND hs_timestamp < '2026-12-15' GROUP BY COMPANY.hs_object_id, hubspot_owner_id [pulled 2026-12-14 mid-day refresh]
-# footer: Showing 22 of 22 total results. [2026-12-14 mid-day refresh]
+# footer: Showing 22 of 22 total results. [2026-12-14 mid-day refresh] [second afternoon refresh 14:55 ET re-read]
 (Minimum) Activity date [MIN|hs_timestamp]	Activity assigned to [hubspot_owner_id]	Company [hs_object_id]
 2026-12-10T20:38:58Z	Justin Martina (98062500)	9127760448
 2026-12-09T18:03:25Z	Michael Lipman (81820750)	19109070614

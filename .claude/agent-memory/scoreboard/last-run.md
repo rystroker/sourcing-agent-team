@@ -22,3 +22,5 @@ Update: last run **2026-12-11** (Friday, unattended cloud run; previous 2026-12-
 Update: last run **2026-12-14** (Monday, unattended cloud run; previous 2026-12-11; weekend has no folders). WSTART moved to 2026-10-19 (D5/D6/G2 re-pulled; B window files keep 2026-10-05 and still valid). CSTART 2026-11-30.
 
 Update: 2026-12-14 afternoon refresh (13:02 ET, second pull same day; requested re-run, not committed). Previous 2026-12-11.
+
+Update: 2026-12-14 second afternoon refresh (14:47-14:55 ET, build 14:51; requested re-run, not committed). Tails from 2026-12-08 re-pulled; late-logged calls appear within minutes (Michael 12-14 calls 1 to 5), so pull 12-14 rows last.

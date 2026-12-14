@@ -1,16 +1,16 @@
 {
  "date": "2026-12-14",
- "built_at": "2026-12-14T18:32:10Z",
+ "built_at": "2026-12-14T19:52:11Z",
  "built_on_et": "2026-12-14",
  "sources": {
   "hubspot": {
    "status": "ok",
-   "at": "2026-12-14T17:58:44Z",
-   "headline": "Data as of 12:58 PM ET",
+   "at": "2026-12-14T19:51:01Z",
+   "headline": "Data as of 2:51 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 12:59 PM ET",
-    "Scoreboard: pulled 1:02 PM ET",
-    "My Projects: pulled 12:58 PM ET",
+    "Allocation and Call Sheets: pulled 2:52 PM ET",
+    "Scoreboard: pulled 2:51 PM ET",
+    "My Projects: pulled 2:51 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -30,10 +30,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 3 new projects, 0 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 6 new projects, 0 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-14).",
-    "Since the last pull (2026-12-11): 3 new projects, 0 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-11): 6 new projects, 0 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 11, 5:49 PM ET."
    ],
    "last_edit": "2026-12-11T22:49:54.940Z",
@@ -96,9 +96,9 @@
    "status": "ok",
    "n_due": 0,
    "n_blocking": 0,
-   "headline": "33 of 36 Priority projects checked",
+   "headline": "35 of 38 Priority projects checked",
    "detail": [
-    "9 are in Wake County, which has no mortgage data on record.",
+    "10 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 7 to Dec 14."
    ],
    "oldest": "2026-12-07",
