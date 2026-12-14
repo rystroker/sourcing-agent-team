@@ -29,6 +29,7 @@
   "mike: callbacks not on record (CB1 pull missing or capped)",
   "ben: callbacks not on record (CB1 pull missing or capped)",
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",
+  "mike: CMC Enterprises linked to HubSpot company 20622672555 (had none)",
   "mike: Exeter Building Company linked to HubSpot company 62356547696 (had none)",
   "mike: SHAIL CONSTRUCTION linked to HubSpot company 62356544840 (had none)",
   "mike: Speight Built linked to HubSpot company 62356545637 (had none)",
@@ -38,8 +39,8 @@
  ],
  "inputs_sha256": {
   "builder-history.csv": "31eb1342caeb06424f3188b00508111e0266165fd0eddc4b061313632eaad3dd",
-  "launch/engage-checks.json": "7edde46ffb3c538326f2d6ce3e405d53c166a00a7f545a5e4b65332a9473f0ce",
-  "rough-activity-hubspot.csv": "d91b736d8929b43d55cc7442ceab06685ccaee774d2e7f1b577bf2ba3faecfe4"
+  "launch/engage-checks.json": "81562082f011b45d1495b410175c269a2fd080ec108c0179d5bcc8b496777f3b",
+  "rough-activity-hubspot.csv": "72a3e48e27732a9fa7ed3004b2b6c17accc8eb911d75777aab17716834cf2528"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-14)",
  "reps": {
@@ -6398,8 +6399,8 @@
      "calls_without_disposition": 0,
      "circles": [
       [
-       "o",
-       "Day 1 call + Email 1: not started",
+       "y",
+       "Day 1: Email 1 sent 2026-12-14 · no call logged",
        "call+email"
       ],
       [
@@ -6409,45 +6410,45 @@
       ],
       [
        "o",
-       "Day 5 follow-up call: not started",
+       "Day 5 follow-up call: due 2026-12-18",
        "call"
       ],
       [
        "o",
-       "Day 6 Email 2: not started",
+       "Day 6 Email 2: due 2026-12-21",
        "email"
       ],
       [
        "o",
-       "Day 8 follow-up call: not started",
+       "Day 8 follow-up call: due 2026-12-23",
        "call"
       ],
       [
        "o",
-       "Day 10 Email 3: not started",
+       "Day 10 Email 3: due 2026-12-28",
        "email"
       ]
      ],
-     "company_id": "",
-     "day": 0,
-     "emails": 0,
+     "company_id": "20622672555",
+     "day": 1,
+     "emails": 1,
      "entered": "2026-12-11",
      "filed": "2026-11-12",
      "flag": "builder not on Builders tab; new name (create in HubSpot)",
      "from_warm_list": false,
      "key": "NL-782C7F3E|CMC Enterprises",
-     "last_touch": null,
+     "last_touch": "2026-12-14",
      "loop_start": "2026-12-11",
-     "loop_started": null,
+     "loop_started": "2026-12-14",
      "loop_summary": {
       "days_late": 0,
       "finished": false,
-      "group": "notstarted",
+      "group": "later",
       "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
+      "next_due": "2026-12-18",
+      "next_label": "Day 5 follow-up call",
       "overdue": 0,
-      "steps_done": 0,
+      "steps_done": 1,
       "window_closed": false
      },
      "lots": "18",
@@ -6465,19 +6466,19 @@
        "kind": "call",
        "label": "Day 1 call",
        "live": true,
-       "status": "not started",
+       "status": "email only",
        "step": 1
       },
       {
        "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": null,
+       "done": "2026-12-14",
        "due": "2026-12-14",
        "kind": "email",
        "label": "Day 1 Email 1",
        "live": true,
-       "status": "not started",
+       "status": "done on time",
        "step": 2
       },
       {
@@ -6501,7 +6502,7 @@
        "kind": "call",
        "label": "Day 5 follow-up call",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 4
       },
       {
@@ -6513,7 +6514,7 @@
        "kind": "email",
        "label": "Day 6 Email 2",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 5
       },
       {
@@ -6525,7 +6526,7 @@
        "kind": "call",
        "label": "Day 8 follow-up call",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 6
       },
       {
@@ -6537,7 +6538,7 @@
        "kind": "email",
        "label": "Day 10 Email 3",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 7
       }
      ],
@@ -6548,9 +6549,9 @@
      "site_code": "NL-782C7F3E",
      "slot": 12,
      "status": "filled",
-     "steps_done": 0,
+     "steps_done": 1,
      "texts": 0,
-     "touches": 0,
+     "touches": 1,
      "type": "plat recorded",
      "why": "Ryan's pick on the allocation board"
     },

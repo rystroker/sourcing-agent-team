@@ -22,7 +22,11 @@
   "health_time": [],
   "held_off": [],
   "hubspot": [],
-  "hubspot_link": [],
+  "hubspot_link": [
+   "ben: Mangum Design-Build has no HubSpot company; run scripts/pull_company_match.py and rough.py",
+   "ben: Veer Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py",
+   "mike: Giddens Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py"
+  ],
   "lead_door": [],
   "leads": [],
   "loop": [],
