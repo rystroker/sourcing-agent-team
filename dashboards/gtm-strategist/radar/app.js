@@ -1,7 +1,7 @@
 (() => {
 const BX = window.BX = {
 metro: '', hs: '', owner: '', conf: '', stage: '', age: '', inv: true, excl: false, q: '', hideSold: true, group: true,
-view: 'b', liveSel: null, sel: null, open: null, selStage: null, selProject: null, tab: 'sel', paneOpen: false, anim: null, anchor: null, closeT: null,
+view: 'b', liveOpen: null, sel: null, open: null, selStage: null, selProject: null, tab: 'sel', paneOpen: false, anim: null, anchor: null, closeT: null,
 };
 const STAGES = ['Land', 'Lots ready', 'Building', 'Stalled', 'Built out', 'Sold out'];
 const COLLAPSED = ['Built out', 'Sold out'];
@@ -44,15 +44,15 @@ ids.forEach((id, i) => { cache[id] = ds[i].data; });
 cache.m = {status: 'ok', projects, byBuilder, builders, owners, byName: new Map(builders.map((b) => [b.builder, b]))};
 return cache.m;
 }
-/* ---------- Projects view: every row of the live Projects & land tab (Keenan, 2026-12-14) ---------- */
+/* ---------- Projects view: Keenan's consolidated projects list, every project with its dates and loan check (Keenan, 2026-12-14) ---------- */
 function liveModel() {
 const ds = ['projects_live', 'project_live_view'].map((id) => dash.data(id));
 if (ds.some((d) => d.status !== 'ok')) return {status: 'missing'};
 if (cache.live && cache.live.src === ds[0].data) return cache.live;
-const pv = new Map(ds[1].data.map((r) => [r.sheet_row, r]));
+const pv = new Map(ds[1].data.map((r) => [r.row_id, r]));
 const projects = ds[0].data.map((p) => {
-const r = Object.assign({}, p, pv.get(p.sheet_row) || {});
-r._q = [r.project, r.builder, r.builder_entity, r.address, r.site_code, r.county].filter(Boolean).join(' ').toLowerCase();
+const r = Object.assign({}, p, pv.get(p.row_id) || {});
+r._q = [r.project, r.builder, r.builder_entity, r.address, r.site_code, r.county, r.jurisdiction, r.loan_lender, r.loan_lender_ex, r.lead_id].filter(Boolean).join(' ').toLowerCase();
 return r;
 });
 cache.live = {status: 'ok', src: ds[0].data, projects};
@@ -64,12 +64,13 @@ return lm.projects.filter((p) => (!BX.metro || p.metro === BX.metro) && projStag
 const GRIDS = {b: 'bgrid', p: 'pgrid', pa: 'pagrid'};
 function setView(v) {
 BX.view = v;
+if (v === 'b' && BX.metro === 'Dallas') document.querySelector('#metros .chip[data-metro=""]').click();   // Dallas has projects but no builders view yet
 document.querySelectorAll('#vsw .tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === v)));
 document.querySelectorAll('#radar').forEach((r) => r.classList.toggle('v-p', v === 'p'));
 setHidden('#builders, #projects', v === 'p');
 setHidden('#plive', v !== 'p');
 if (v === 'p') setHidden('#split', true); else paneChrome();
-refresh(v === 'p' ? 'pagrid' : 'bgrid', 'pacount', 'parec');
+refresh(v === 'p' ? 'pagrid' : 'bgrid', 'pacount');
 }
 const AGE = {'3': 3, '6': 6, '12': 12};
 function projStageAge(p) {
@@ -121,7 +122,7 @@ const m = model();
 if (m.status !== 'ok' || !BX.selStage || !BX.sel) return;
 if (!hasStage(BX.sel, BX.selStage, m)) { BX.selStage = null; BX.selProject = null; }
 }
-function refreshAll() { validStage(); if (BX.view !== 'p') paneChrome(); refresh('bgrid', 'bcount', 'pgrid', 'pcount', 'prec', 'pagrid', 'pacount', 'parec', 'colpick'); }
+function refreshAll() { validStage(); if (BX.view !== 'p') paneChrome(); refresh('bgrid', 'bcount', 'pgrid', 'pcount', 'prec', 'pagrid', 'pacount', 'colpick'); }
 function setTab(t) {
 BX.tab = t;
 document.querySelectorAll('#projects .tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
@@ -463,13 +464,6 @@ const p = BX.selProject == null ? null : m.projects.find((x) => x.sheet_row === 
 setHidden('#rec-empty', !!p);
 record(el, p, 'p', 'projects', 'project_view');
 });
-dash.draw('parec', (el) => {
-const lm = liveModel();
-if (lm.status !== 'ok') return;
-const p = BX.liveSel == null ? null : lm.projects.find((x) => x.sheet_row === BX.liveSel);
-setHidden('#parec-empty', !!p);
-record(el, p, 'pa', 'projects_live', 'project_live_view');
-});
 function record(el, p, group, SP, SV) {
 if (!p) { el.replaceChildren(); return; }
 const cols = window.BXGrid.catalog(group);
@@ -513,16 +507,92 @@ dl.append(dt, dd);
 frag.append(dl);
 el.replaceChildren(frag);
 }
+const LIVE_SECTIONS = [
+['Loan check', ['loan_check', 'loan_check_reason', 'research_next', 'loan_type', 'land_dev_loans_found', 'loan_on', 'loan_amount', 'loan_lender_ex', 'loan_borrower_ex', 'loan_term_months', 'loan_maturity', 'loan_url', 'latest_loan_on', 'loan_lender', 'loan_borrower', 'loans_last_2y', 'builder_loans_in_county_since_2024_06']],
+['Signals', ['lead_tier', 'latest_signal', 'days_since_signal', 'signals_last_6mo', 'what_comes_next', 'call_window', 'new_phase', 'already_building', 'phase_check', 'latest_filing', 'latest_filing_url', 'filing_url', 'expected_but_missing', 'signal_date_basis', 'plan_filed_source', 'plan_approved_source', 'plan_approved_basis', 'plat_source', 'land_deed_buyer', 'lots_bought_last_6mo', 'site_home_permits_last_6mo', 'site_home_sales_last_6mo']],
+['Project', ['stage', 'type', 'lots', 'acres', 'size_band', 'in_10_75_band', 'homes_permitted', 'homes_sold', 'pct_sold', 'sales_pace', 'months_to_sell_out', 'permitted_not_sold', 'lots_not_permitted', 'months_since_activity', 'style', 'target_fit', 'lead_grade', 'lead_grade_reason']],
+['Builder', ['builder', 'builder_entity', 'builder_confidence', 'builder_basis', 'builder_projects_in_list', 'builder_projects_10_75', 'in_hubspot', 'call_sheet', 'new_to_our_list', 'contact_1_name', 'contact_1_title', 'contact_2_name', 'contact_2_title', 'elementix_url']],
+['Site and source', ['address', 'county', 'jurisdiction', 'metro', 'site_code', 'parcel_apn', 'lat', 'lon', 'location_basis', 'outline_acres', 'land_use', 'tract_of_site', 'source_tab', 'also_on', 'source', 'note', 'plat_pdf_owner', 'lead_id', 'sheet_row', 'row_id']],
+];
+const LIVE_SKIP = new Set(['project', 'why', 'stage_short', 'stage_age', 'units_in_stage', 'months_in_stage', 'loan_checked', 'stage_from_sales_only']);
+function liveVal(c, v) {
+if (c.t === 'link' && /^https?:\/\//.test(String(v))) {
+const a = document.createElement('a'); a.href = v; a.target = '_blank'; a.rel = 'noopener'; a.textContent = W('open');
+a.addEventListener('click', (e) => e.stopPropagation());
+return a;
+}
+if (c.t === 'pct') return document.createTextNode(d3.format('.0%')(+v));
+if (typeof v === 'number') return document.createTextNode(d3.format(c.t === 'dec1' ? ',.1f' : c.t === 'dec2' ? ',.2f' : ',')(v));
+if (c.t === 'bool') return document.createTextNode(v ? W('yes') : W('no'));
+return document.createTextNode(String(v));
+}
+function liveDetail(p, td) {
+const lab = new Map(window.BXGrid.catalog('pa').map((c) => [c.k, c]));
+const col = (k) => lab.get(k) || {k, label: k.replace(/_/g, ' '), t: 'text', src: 'projects_live'};
+const row = p.row_id;
+const box = div('pd');
+const eb = div('eyebrow');
+const st = span('pill st-' + String(p.stage_short).toLowerCase().replace(/[^a-z]+/g, '-'), p.stage_short);
+eb.append(st);
+if (p.stage_age) eb.append(span('pill', p.stage_age));
+if (p.loan_check) eb.append(span('pill lc-' + String(p.loan_check).toLowerCase().replace(/[^a-z]+/g, '-'), 'Loan: ' + p.loan_check));
+eb.append(span('muted', [p.builder, p.county, p.source_tab].filter(Boolean).join(' · ')));
+box.append(eb);
+if (p.why) { const why = document.createElement('p'); why.className = 'callout'; why.textContent = p.why; box.append(why); }
+const grid = div('pd-grid');
+const used = new Set(LIVE_SKIP);
+// Every date on the row, oldest first; dates written as words (n/a in county, none found) follow
+const dates = [];
+for (const [k, v] of Object.entries(p)) {
+const c = col(k);
+if (c.t !== 'date' && k !== 'builder_land_date') continue;
+used.add(k);
+if (!blank(v)) dates.push({c, v: String(v), real: /^\d{4}-\d{2}/.test(String(v))});
+}
+dates.sort((a, b) => (a.real === b.real ? (a.real ? a.v.localeCompare(b.v) : 0) : a.real ? -1 : 1));
+const sec = (title, items, cls) => {
+if (!items.length) return;
+const s = div('pd-sec' + (cls ? ' ' + cls : ''));
+const h = document.createElement('h4'); h.textContent = title; s.append(h);
+const dl = document.createElement('dl');
+items.forEach(([c, v, dim]) => {
+const dt = document.createElement('dt'); dt.textContent = c.label; if (c.title) dt.title = c.title;
+const dd = document.createElement('dd'); if (dim) dd.className = 'dim';
+dd.append(liveVal(c, v));
+mark(dd, c.src, c.k, row);
+dl.append(dt, dd);
+});
+s.append(dl); grid.append(s);
+};
+sec('Every date', dates.map((d) => [d.c, d.v, !d.real]), 'pd-dates');
+LIVE_SECTIONS.forEach(([title, keys]) => {
+const items = [];
+keys.forEach((k) => { used.add(k); if (!blank(p[k])) items.push([col(k), p[k]]); });
+sec(title, items, title === 'Loan check' ? 'pd-loan' : '');
+});
+const rest = Object.keys(p).filter((k) => !used.has(k) && !k.startsWith('_') && !blank(p[k]) && typeof p[k] !== 'boolean');
+sec('Other fields', rest.map((k) => [col(k), p[k]]));
+if (!p.loan_checked) { const n = document.createElement('p'); n.className = 'muted pd-nol'; n.textContent = 'No loan check yet: only recent-signal leads on the sheet’s consolidated projects list tab have one.'; grid.prepend(n); }
+box.append(grid);
+td.append(box);
+}
+function toggleLive(p) { BX.liveOpen = BX.liveOpen === p.row_id ? null : p.row_id; refresh('pagrid'); }
 dash.draw('pagrid', (el) => {
 if (BX.view !== 'p') return;
 const lm = liveModel();
 if (lm.status !== 'ok') { el.textContent = W('norows'); return; }
+el.style.setProperty('--gw', el.clientWidth + 'px');
+if (!el.bxRO && window.ResizeObserver) { el.bxRO = new ResizeObserver(() => el.style.setProperty('--gw', el.clientWidth + 'px')); el.bxRO.observe(el); }
 window.BXGrid.render(el, {
-id: 'pa', group: 'pa', rows: liveRows(lm), rowKey: 'sheet_row', source: 'projects_live',
-ctl: true, filterRow: true, selKey: BX.liveSel,
+id: 'pa', group: 'pa', rows: liveRows(lm), rowKey: 'row_id', source: 'projects_live',
+ctl: true, filterRow: true, expandable: true, expanded: new Set(BX.liveOpen == null ? [] : [BX.liveOpen]),
+showWord: 'showrecord', hideWord: 'hiderecord',
+rowClass: (r) => (r.row_id === BX.liveOpen ? 'open' : ''),
 defaultSort: [{k: 'stage_short', dir: 'asc'}, {k: 'months_in_stage', dir: 'asc'}],
 redraw: () => { dash.draw('pagrid'); dash.draw('pacount'); },
-onRow: (p) => { BX.liveSel = p.sheet_row; refresh('pagrid', 'parec'); },
+onRow: toggleLive,
+onToggle: toggleLive,
+renderSub: liveDetail,
 });
 });
 dash.draw('pacount', (el) => {
@@ -533,7 +603,7 @@ el.textContent = fmt(liveRows(lm).length) + ' / ' + fmt(lm.projects.length);
 dash.draw('pasrc', (el) => {
 const d = dash.data('projects_live_meta');
 const m = d.status === 'ok' && d.data[0];
-el.textContent = m && m.snapshot ? 'Projects & land tab, sheet last edited ' + (m.sheet_modified || 'not on record') + ', copied ' + m.snapshot + ' · click a project for its full record' : 'No copy of the Projects & land tab for this run.';
+el.textContent = m && m.snapshot ? 'Consolidated projects list, copied ' + m.snapshot + ' (' + fmt(m.loan_checked || 0) + ' with a loan check) · click a project to open every date and the loan check' : 'No copy of the consolidated projects list for this run.';
 });
 dash.draw('colpick', (el) => {
 const g = el.dataset.grid;

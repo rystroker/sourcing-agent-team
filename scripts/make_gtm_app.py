@@ -263,44 +263,79 @@ def triage_section(date):
     return head, js
 
 
-LIVE_NUM = {"months_in_stage", "acres", "lots", "homes_permitted", "homes_sold", "lat", "lon",
-            "builder_projects_in_list", "builder_projects_10_75"}
+LIVE_NUM = {"months_in_stage", "acres", "lots", "homes_permitted", "homes_sold", "lat", "lon", "outline_acres",
+            "builder_projects_in_list", "builder_projects_10_75", "days_since_signal", "signals_last_6mo",
+            "lots_bought_last_6mo", "site_home_permits_last_6mo", "site_home_sales_last_6mo", "loans_last_2y",
+            "loan_amount", "loan_term_months", "builder_loans_in_county_since_2024_06"}
+LIVE_FLOAT = {"acres", "lat", "lon", "months_in_stage", "outline_acres"}
 
 
 def live_projects(date=None):
-    """Signal Explorer's Projects view (Keenan, 2026-12-14): every row of the Projects & land tab, from the newest
-    full sheet snapshot on or before the run date (data/sheet-<d>/projects.csv). Lead rows the Radar loader appends
-    (site code NL-...) are not on the tab and are left out. sheet_row = the row number in the Google Sheet."""
+    """Signal Explorer's Projects view (Keenan, 2026-12-14): Keenan's consolidated projects list (every project:
+    Projects & land, Dallas, held and new leads) joined with the sheet's "consolidated projects list" tab (the loan
+    check, signals and filing dates), copied by scripts/import_consolidated.py to data/sheet-<d>/consolidated.csv.
+    The newest copy on or before the run date is used. row_id = row order in that file; sheet_row = the Projects &
+    land row number, for the rows from that tab."""
     import csv, glob
     snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??"))
-                   if os.path.exists(os.path.join(d, "projects.csv")) and (not date or os.path.basename(d) <= f"sheet-{date}"))
+                   if os.path.exists(os.path.join(d, "consolidated.csv")) and (not date or os.path.basename(d) <= f"sheet-{date}"))
     if not snaps:
         return [], [{"snapshot": "", "rows": 0}]
-    rows = []
-    with open(os.path.join(snaps[-1], "projects.csv"), newline="", encoding="utf-8") as fh:
+    rows, pl = [], 0
+    with open(os.path.join(snaps[-1], "consolidated.csv"), newline="", encoding="utf-8") as fh:
         for i, r in enumerate(csv.DictReader(fh)):
-            if (r.get("site_code") or "").startswith("NL-"):
-                continue
-            row = {"sheet_row": i + 2}
+            row = {"row_id": i + 1}
+            if r.get("source_tab") == "Projects & land":
+                pl += 1
+                row["sheet_row"] = pl + 1
             for k, v in r.items():
                 v = (v or "").strip()
                 if not v:
                     continue   # blank cells are left out; the page reads a missing key as blank
                 if k in LIVE_NUM:
                     try:
-                        v = float(v)
-                        v = int(v) if v.is_integer() and k not in ("acres", "lat", "lon", "months_in_stage") else v
+                        v = float(v.replace(",", "").replace("$", ""))
+                        v = int(v) if v.is_integer() and k not in LIVE_FLOAT else v
                     except ValueError:
                         pass
                 row[k] = v
             rows.append(row)
     meta = {}
     try:
-        meta = json.load(open(os.path.join(snaps[-1], "raw", "meta.json"), encoding="utf-8"))
+        meta = json.load(open(os.path.join(snaps[-1], "consolidated-meta.json"), encoding="utf-8"))
     except (OSError, ValueError):
         pass
     return rows, [{"snapshot": os.path.basename(snaps[-1])[6:], "rows": len(rows),
-                   "sheet_modified": (meta.get("modifiedTime") or "")[:10]}]
+                   "loan_checked": meta.get("loan_checked_joined", 0) + meta.get("loan_checked_added", 0)}]
+
+
+def pack_columns(rows):
+    """Column by column, about a third of the bytes of one object per row: a column filled on most rows is a
+    list with null for blanks; a sparse one is [row gaps, values]. A column with few distinct values sends each
+    once and the rows carry its index. LIVE_UNPACK turns it back into one object per row in the page."""
+    out, n = [], len(rows)
+    for k in sorted({k for r in rows for k in r}):
+        vals = [r.get(k) for r in rows]
+        filled = [(i, v) for i, v in enumerate(vals) if v is not None]
+        uniq = sorted({json.dumps(v) for _, v in filled})
+        U = None
+        if len(uniq) < len(filled) / 3:
+            d = {u: j for j, u in enumerate(uniq)}
+            U = [json.loads(u) for u in uniq]
+            enc = lambda v: d[json.dumps(v)]
+        else:
+            enc = lambda v: v
+        if len(filled) > n / 2:
+            out.append([k, "d", U, [None if v is None else enc(v) for v in vals]])
+        else:
+            idx = [i for i, _ in filled]
+            gaps = idx[:1] + [b - a for a, b in zip(idx, idx[1:])]
+            out.append([k, "s", U, [gaps, [enc(v) for _, v in filled]]])
+    return json.dumps(out, separators=(",", ":"))
+
+
+LIVE_UNPACK = ("((n,E)=>{const R=Array.from({length:n},()=>({}));for(const[k,t,U,b]of E){const f=U?(j)=>U[j]:(v)=>v;"
+               "if(t==='d')b.forEach((v,i)=>{if(v!==null)R[i][k]=f(v)});else{let i=0;b[0].forEach((g,j)=>{i+=g;R[i][k]=f(b[1][j])})}}return R})")
 
 
 def radar_page(date=None):
@@ -313,10 +348,8 @@ def radar_page(date=None):
         data[k] = d["rows"] if isinstance(d, dict) else d
     data["hubspot_matches"] = REG.drop_wrong_matches(data["hubspot_matches"])   # a person's "different" verdict is final
     live, data["projects_live_meta"] = live_projects(date)
-    cols = sorted({k for r in live for k in r})
-    packed = json.dumps([cols, [[r.get(k) for k in cols] for r in live]], separators=(",", ":"))
-    data["projects_live"] = "__LIVE__"   # sent as column names + value rows (about half the bytes), unpacked on load
-    unpack = "((c,R)=>R.map(a=>{const o={};a.forEach((v,i)=>{if(v!==null)o[c[i]]=v});return o}))(..." + packed + ")"
+    data["projects_live"] = "__LIVE__"   # sent column by column, unpacked on load (pack_columns)
+    unpack = LIVE_UNPACK + "(" + str(len(live)) + "," + pack_columns(live) + ")"
     shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace('"__LIVE__"', unpack, 1).replace("</", "<\\/"))
     code = "\n".join(open(os.path.join(RADAR, f), encoding="utf-8").read() for f in ("calc.js", "grid.js", "app.js"))
     # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"

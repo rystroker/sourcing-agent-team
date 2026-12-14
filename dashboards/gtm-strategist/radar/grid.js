@@ -94,7 +94,7 @@ if (m) return x != null && Math.abs(x - +m[1]) < 1e-9;
 const s = blank(v) ? '' : String(v).toLowerCase();
 if (t === 'date') {
 const m = q.match(/^(>=|<=|>|<)\s*(\S+)$/);
-if (m) { if (!s) return false; return m[1] === '>' ? s > m[2] : m[1] === '<' ? s < m[2] : m[1] === '>=' ? s >= m[2] : s <= m[2]; }
+if (m) { if (!/^\d{4}/.test(s)) return false; return m[1] === '>' ? s > m[2] : m[1] === '<' ? s < m[2] : m[1] === '>=' ? s >= m[2] : s <= m[2]; }
 }
 if (q.startsWith('!')) return !s.includes(q.slice(1));
 if (q.startsWith('=')) return s === q.slice(1);
@@ -383,7 +383,7 @@ if (tr.className !== rc) tr.className = rc;
 if (!o.expandable) continue;
 const open = o.expanded.has(key);
 const b = tr.querySelector('td.ctl .cx');
-if (b && b.getAttribute('aria-expanded') !== String(open)) { b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-label', words(open ? 'hideprojects' : 'showprojects')); }
+if (b && b.getAttribute('aria-expanded') !== String(open)) { b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-label', words(open ? (o.hideWord || 'hideprojects') : (o.showWord || 'showprojects'))); }
 let sr = tr.nextElementSibling && tr.nextElementSibling.classList.contains('sub') ? tr.nextElementSibling : null;
 if (open) {
 const td = document.createElement('td'); td.colSpan = nCols;
@@ -414,7 +414,7 @@ const open = o.expanded.has(key);
 const b = document.createElement('button');
 b.type = 'button'; b.className = 'cx'; b.textContent = '▸';
 b.setAttribute('aria-expanded', String(open));
-b.setAttribute('aria-label', words(open ? 'hideprojects' : 'showprojects'));
+b.setAttribute('aria-label', words(open ? (o.hideWord || 'hideprojects') : (o.showWord || 'showprojects')));
 b.addEventListener('click', (e) => { e.stopPropagation(); o.onToggle(r); });
 td.append(b);
 }

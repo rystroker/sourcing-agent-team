@@ -230,3 +230,23 @@ padding: 20px max(16px, env(safe-area-inset-left, 0px)) 28px; display: grid; gap
 .bx .vsw { margin: 0 0 6px }
 .bx .vsw .tab { font-size: 14px; font-weight: 600; padding: 8px 14px }
 .bx.v-p #f-hs, .bx.v-p #f-owner, .bx.v-p #f-conf, .bx.v-p .tog:has(#f-inv), .bx.v-p .tog:has(#f-excl) { display: none }
+/* Projects view record: the row opens in place (Keenan, 2026-12-14) */
+.bx #plive .pane-body { grid-template-columns: minmax(0, 1fr) }
+.bx .pd { position: sticky; left: 0; box-sizing: border-box; width: min(var(--gw, 100%), 100%); padding: 10px 16px 16px 58px; display: grid; gap: 10px }
+.bx .pd .eyebrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px }
+.bx .pd .callout { margin: 0; max-width: 110ch }
+.bx .pd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; align-items: start }
+.bx .pd-sec { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--surface) }
+.bx .pd-sec h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+.bx .pd-sec dl { display: grid; grid-template-columns: minmax(110px, 40%) 1fr; gap: 3px 10px; margin: 0; font-size: 12.5px }
+.bx .pd-sec dt { color: var(--muted) }
+.bx .pd-sec dd { margin: 0; overflow-wrap: anywhere }
+.bx .pd-sec dd.dim { color: var(--faint) }
+.bx .pd-dates dd { font-family: var(--mono) }
+.bx .pd-loan { box-shadow: inset 3px 0 0 var(--accent) }
+.bx .pd-nol { grid-column: 1 / -1; margin: 0; font-size: 12px }
+.bx .pill.lc-clear { color: var(--good, #2e7d32) }
+.bx .pill.lc-loan-found { color: var(--bad, #c62828) }
+.bx .pill.lc-research-further { color: var(--warn, #b26a00) }
+@media (max-width: 760px) { .bx .pd { padding-left: 14px } }
+.bx .p-only { display: none } .bx.v-p .p-only { display: inline-flex }

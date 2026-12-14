@@ -63,6 +63,7 @@ why = 'No permit or sale since ' + mon(d) + ' (' + n1(m) + ' months, over 3 year
 }
 return {
 sheet_row: p.sheet_row,
+row_id: p.row_id,
 builder: p.builder,
 stage_short: st,
 units_in_stage: units,
