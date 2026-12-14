@@ -786,6 +786,12 @@ def web_status(builder, hubspot_id=None, date=None, lookups=None, known=False):
     if known:
         return ("yes" if v == "yes" else v), "known to us (HubSpot relationship)", False, ""
     r = (web_lookups() if lookups is None else lookups).get(bkey(builder or ""))
+    # Ryan, 2026-12-14 ("a", the re-check): a lookup that searched and could not confirm a site of its own records site
+    # "unknown". It is never a hold on its own (never held on a guess); "not a homebuilder" still holds
+    if r and (r.get("site_found") or "").lower() == "unknown":
+        if (r.get("is_builder") or "").lower() == "no" and v != "yes":
+            return "no", "web lookup: not a homebuilder", True, r.get("url") or ""
+        return v, ("checked: no website of its own confirmed" if v != "yes" else src), False, r.get("url") or ""
     if not r or (r.get("site_found") or "").lower() not in ("yes", "no"):
         return v, src, False, ""
     site, isb, legit = ((r.get(k) or "").lower() for k in ("site_found", "is_builder", "legit"))
@@ -817,6 +823,8 @@ def web_gate(builder, hubspot_id=None, date=None, lookups=None, override=False):
         return "hold", why, url
     if v == "yes":
         return "pass", why, url
+    if why.startswith("checked"):
+        return "wait", why, url   # looked up, unclear: shown as a yield sign on the Radar, not looked up again until relook_days
     return "wait", "not checked yet" + (" (personal email only)" if v == "no" else ""), url
 
 

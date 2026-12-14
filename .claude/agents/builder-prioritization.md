@@ -72,7 +72,8 @@ self-check. Run every script with `python3 -I`.
    `runs/<today>/radar-triage.json` and runs the queued loan checks first (daily SKILL, "Radar approvals").
    **Web presence (gate 2; Ryan, 2026-12-11, D-020).** After the board is built, work `runs/<today>/web-lookup-queue.csv`
    as daily SKILL step 1a6 says: web search, three answers (site, homebuilder, legit), recorded only through
-   `scripts/web_lookup.py --record`; directories are not websites; up to 20 a day.
+   `scripts/web_lookup.py --record`; directories are not websites; up to 20 a day. Signal Radar leads are looked up before
+   approval from `web_lookup.py --lead-queue` (Ryan, 2026-12-14; cap 350; `--site unknown` when no own site can be confirmed).
    **Parcel owner (gate 3, "truly theirs"; rules `intake.address_check`).** `python3 -I scripts/verify_queue.py --date <today>
    --parcel-todo` records leads with no usable address and lists the rest in `runs/<today>/verify/parcel-todo.csv`. For each
    row, read only: Elementix `match_address` (address, state); if none, `search` (entityFilter address, state) for the
