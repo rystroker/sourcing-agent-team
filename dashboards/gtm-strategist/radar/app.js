@@ -45,7 +45,7 @@ cache.m = {status: 'ok', projects, byBuilder, builders, owners, byName: new Map(
 return cache.m;
 }
 /* Review status (Keenan, 2026-12-14): built from the app's records; Radar choices made after the build are read live */
-const REVIEW_GROUPS = ['Needs review', 'In progress', 'Assigned', 'On hold', 'Not a fit'];
+const REVIEW_GROUPS = ['New', 'In progress', 'Assigned', 'Held', 'Not a fit'];
 let LIVE_TRIAGE = {};
 (async () => {
 try {
@@ -65,8 +65,8 @@ const pv = new Map(ds[1].data.map((r) => [r.row_id, r]));
 const projects = ds[0].data.map((p) => {
 const r = Object.assign({}, p, pv.get(p.row_id) || {});
 const t = LIVE_TRIAGE[r.lead_id];   // a Radar choice made since the build
-if (t && (t.decision === 'Out' || t.decision === 'Hold')) Object.assign(r, {review_status: t.decision === 'Out' ? 'Not a fit' : 'On hold', review_group: t.decision === 'Out' ? 'Not a fit' : 'On hold', review_detail: 'Ryan on the Signal Radar, ' + String(t.at || '').slice(0, 10)});
-else if (t && t.decision === 'Approve' && r.review_group === 'Needs review') Object.assign(r, {review_status: 'Approved, not released', review_group: 'In progress', review_detail: 'Ryan approved on the Signal Radar, ' + String(t.at || '').slice(0, 10) + '; not released yet'});
+if (t && (t.decision === 'Out' || t.decision === 'Hold')) Object.assign(r, {review_status: t.decision === 'Out' ? 'Not a fit' : 'Held', review_group: t.decision === 'Out' ? 'Not a fit' : 'Held', review_detail: 'Ryan on the Signal Radar, ' + String(t.at || '').slice(0, 10)});
+else if (t && t.decision === 'Approve' && r.review_group === 'New') Object.assign(r, {review_status: 'Approved', review_group: 'In progress', review_detail: 'Ryan approved on the Signal Radar, ' + String(t.at || '').slice(0, 10) + '; not released yet'});
 r._q = [r.project, r.builder, r.builder_entity, r.address, r.site_code, r.county, r.jurisdiction, r.loan_lender, r.loan_lender_ex, r.lead_id].filter(Boolean).join(' ').toLowerCase();
 return r;
 });
@@ -523,7 +523,7 @@ frag.append(dl);
 el.replaceChildren(frag);
 }
 const LIVE_SECTIONS = [
-['Review', ['review_status', 'review_group', 'review_detail']],
+['Status', ['review_status', 'review_group', 'review_detail']],
 ['Loan check', ['loan_check', 'loan_check_reason', 'research_next', 'loan_type', 'land_dev_loans_found', 'loan_on', 'loan_amount', 'loan_lender_ex', 'loan_borrower_ex', 'loan_term_months', 'loan_maturity', 'loan_url', 'latest_loan_on', 'loan_lender', 'loan_borrower', 'loans_last_2y', 'builder_loans_in_county_since_2024_06']],
 ['Signals', ['lead_tier', 'latest_signal', 'days_since_signal', 'signals_last_6mo', 'what_comes_next', 'call_window', 'new_phase', 'already_building', 'phase_check', 'latest_filing', 'latest_filing_url', 'filing_url', 'expected_but_missing', 'signal_date_basis', 'plan_filed_source', 'plan_approved_source', 'plan_approved_basis', 'plat_source', 'land_deed_buyer', 'lots_bought_last_6mo', 'site_home_permits_last_6mo', 'site_home_sales_last_6mo']],
 ['Project', ['stage', 'type', 'lots', 'acres', 'size_band', 'in_10_75_band', 'homes_permitted', 'homes_sold', 'pct_sold', 'sales_pace', 'months_to_sell_out', 'permitted_not_sold', 'lots_not_permitted', 'months_since_activity', 'style', 'target_fit', 'lead_grade', 'lead_grade_reason']],
@@ -633,7 +633,7 @@ return b;
 dash.draw('pasrc', (el) => {
 const d = dash.data('projects_live_meta');
 const m = d.status === 'ok' && d.data[0];
-el.textContent = m && m.snapshot ? 'Consolidated projects list tab, copied ' + m.snapshot + ' · ' + fmt(m.rows || 0) + ' projects (one row per project + builder' + (m.merged ? '; ' + fmt(m.merged) + ' repeat rows folded in' : '') + '), ' + fmt(m.loan_checked || 0) + ' with a loan check · click a project to open every date and the loan check' : 'No copy of the consolidated projects list for this run.';
+el.textContent = m && m.snapshot ? 'Consolidated projects list tab, copied ' + m.snapshot + ' · ' + fmt(m.rows || 0) + ' projects (one row per project + builder' + (m.merged ? '; ' + fmt(m.merged) + ' duplicate rows merged' : '') + '), ' + fmt(m.loan_checked || 0) + ' with a loan check. Click a project to open its dates and loan check.' : 'No copy of the consolidated projects list for this run.';
 });
 dash.draw('colpick', (el) => {
 const g = el.dataset.grid;

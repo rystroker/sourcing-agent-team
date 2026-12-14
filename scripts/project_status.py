@@ -14,8 +14,8 @@ One status per project, the first that applies:
   project level: Ryan's Radar choice and what its release did; the project in a rep's Rough
   builder level: the builder in a rep's Rough or engaged with one; picked or passed in Allocation; removed from a
                  Rough; owned by a rep in HubSpot
-  else "Needs review".
-A new project of a builder already with a rep counts as Assigned, not Needs review: it goes to that rep
+  else "New".
+A new project of a builder already with a rep counts as Assigned, not New: it goes to that rep
 (Keenan, 2026-12-14, "a").
 
     python3 -I scripts/project_status.py --date 2026-12-14     # counts by status
@@ -26,14 +26,14 @@ import argparse, collections, csv, glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-# group: what the status means for review. "Needs review" is the only group still waiting on someone.
-GROUP = {"Not a fit": "Not a fit", "On hold": "On hold", "Passed in Allocation": "Not a fit",
-         "Approved, not released": "In progress", "Released: in Allocation": "In progress",
-         "Released: needs contact": "In progress", "Approved, kept on the Radar": "In progress",
+# group: what the status means for review. "New" is the only group still waiting on someone.
+GROUP = {"Not a fit": "Not a fit", "Held": "Held", "Passed in Allocation": "Not a fit",
+         "Approved": "In progress", "On Allocation": "In progress",
+         "Needs contact": "In progress", "Released": "In progress",
          "With a rep": "Assigned", "Engaged with a rep": "Assigned", "Builder with a rep": "Assigned",
          "Builder allocated": "Assigned", "Builder owned by a rep": "Assigned",
-         "Removed from a Rough": "On hold", "Needs review": "Needs review"}
-RADAR_WORD = {"Out": "Not a fit", "Hold": "On hold"}
+         "Removed from a Rough": "Held", "New": "New"}
+RADAR_WORD = {"Out": "Not a fit", "Hold": "Held"}
 
 
 def norm(s):
@@ -137,14 +137,14 @@ def status(row, S, IX):
         if d.get("decision") == "Approve":
             L = S["loaded"].get(lid)
             if not L:
-                return "Approved, not released", f"Ryan approved on the Signal Radar, {when}; not released yet"
+                return "Approved", f"Ryan approved on the Signal Radar, {when}; not released yet"
             w = L.get("where") or ""
             why = f"; {L['why']}" if L.get("why") else ""
             if w == "Allocation":
-                return "Released: in Allocation", f"approved {when}, released{why}"
+                return "On Allocation", f"approved {when}, released{why}"
             if w.startswith("Needs"):
-                return "Released: needs contact", f"approved {when}, released: {w.lower()}{why}"
-            return "Approved, kept on the Radar", f"approved {when}, kept on the Radar{why}"
+                return "Needs contact", f"approved {when}, released: {w.lower()}{why}"
+            return "Released", f"approved {when}, kept on the Radar{why}"
     for k in (lid, site):
         if k and (k, b) in rough_site:
             rep, s = rough_site[(k, b)]
@@ -170,7 +170,7 @@ def status(row, S, IX):
         return "Builder owned by a rep", f"HubSpot company owner: {rep.capitalize()}"
     g = S["suggest"].get(lid)
     hint = f"; the script suggests {g.get('triage') or g.get('suggest') or ''}".rstrip() if g and (g.get("triage") or g.get("suggest")) else ""
-    return "Needs review", "no choice on record" + hint
+    return "New", "no choice on record" + hint
 
 
 def apply(rows, date):
@@ -199,18 +199,18 @@ def self_test():
     IX = index(S)
     t = lambda **r: status(r, S, IX)[0]
     assert t(lead_id="pi:1") == "Not a fit"
-    assert t(lead_id="pi:2") == "Approved, not released"
-    assert t(lead_id="pi:3") == "Released: needs contact"
+    assert t(lead_id="pi:2") == "Approved"
+    assert t(lead_id="pi:3") == "Needs contact"
     assert t(site_code="S-1", builder="Acme Homes") == "With a rep"
     assert t(site_code="S-9", builder="ACME HOMES (John)") == "Builder with a rep"
     assert t(builder="JR Homes") == "Engaged with a rep"
     assert t(builder="Gone LLC") == "Removed from a Rough"
     assert t(builder="Pass Co") == "Passed in Allocation"
-    assert t(builder="Undo Co") == "Needs review"
+    assert t(builder="Undo Co") == "New"
     assert t(builder="Owned Homes") == "Builder owned by a rep"
     assert t(builder="x", in_hubspot="yes: https://app.hubspot.com/contacts/1/record/0-2/99") == "Builder owned by a rep"
-    assert t(builder="Nobody") == "Needs review"
-    assert set(GROUP.values()) == {"Not a fit", "On hold", "In progress", "Assigned", "Needs review"}
+    assert t(builder="Nobody") == "New"
+    assert set(GROUP.values()) == {"Not a fit", "Held", "In progress", "Assigned", "New"}
     print("project_status: ok")
 
 
