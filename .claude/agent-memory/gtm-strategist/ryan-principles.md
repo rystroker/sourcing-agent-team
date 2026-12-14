@@ -2113,3 +2113,5 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - 2026-12-14, Ryan: "yes, create the Radar release task". Became: scheduled task trig_01PX8Ri9rQxuCCpvc3YueEqq "Radar
   release" (on demand, no schedule, fresh session per fire, push notice on finish); id in reference/release-task.json.
   The org refused storing connectors through the API: HubSpot and Elementix must be added on the task's page.
+- 2026-12-14, Ryan: "merge now and publish". Became: branch claude/radar-release-autolookup merged to main and both apps
+  republished (the GTM app's Release button now starts "Radar release" through Claude Code Remote).
