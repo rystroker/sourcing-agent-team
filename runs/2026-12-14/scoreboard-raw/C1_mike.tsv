@@ -19,4 +19,4 @@ Activity date [hs_timestamp]	Call direction [hs_call_direction]	(Count) Calls [c
 2026-12-13	Unassigned	0
 2026-12-13	Outbound (OUTBOUND)	0
 2026-12-14	Unassigned	0
-2026-12-14	Outbound (OUTBOUND)	0
+2026-12-14	Outbound (OUTBOUND)	1

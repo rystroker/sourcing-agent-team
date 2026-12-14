@@ -1,13 +1,12 @@
 {
  "date": "2026-12-14",
- "built_at": "2026-12-14T14:09:58Z",
- "hubspot_ok_hours": 6,
- "hubspot_warn_hours": 24,
+ "built_at": "2026-12-14T17:59:58Z",
+ "built_on_et": "2026-12-14",
  "sources": {
   "hubspot": {
-   "status": "ok",
+   "status": "warn",
    "at": "2026-12-14T10:40:06Z",
-   "headline": "Fresh",
+   "headline": "Oldest pull: Scoreboard, 5:40 AM ET (7 h before this build)",
    "detail": [
     "Allocation and Call Sheets: pulled 9:06 AM ET",
     "Scoreboard: pulled 5:40 AM ET",
@@ -27,7 +26,7 @@
     "allocation"
    ],
    "affects_text": "Call Sheets, Scoreboard, contacts on Allocation",
-   "fix": ""
+   "fix": "Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes."
   },
   "sheet": {
    "status": "ok",
@@ -95,14 +94,13 @@
    "fix": "Ask Keenan to load the latest plat index for the counties listed."
   },
   "elementix": {
-   "status": "warn",
-   "n_due": 1,
+   "status": "ok",
+   "n_due": 0,
    "n_blocking": 0,
-   "headline": "1 check due",
+   "headline": "30 of 33 Priority projects checked",
    "detail": [
     "8 are in Wake County, which has no mortgage data on record.",
-    "Checks dated Dec 7 to Dec 14.",
-    "Due: Impression Homes \u00b7 last checked 2026-12-07: re-check after 7 days"
+    "Checks dated Dec 7 to Dec 14."
    ],
    "oldest": "2026-12-07",
    "label": "Elementix",
@@ -112,7 +110,7 @@
     "allocation"
    ],
    "affects_text": "loan checks on Allocation",
-   "fix": "Run the 1 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+   "fix": ""
   }
  },
  "history": [
@@ -164,10 +162,10 @@
   {
    "date": "2026-12-14",
    "status": {
-    "hubspot": "ok",
+    "hubspot": "warn",
     "sheet": "ok",
     "filings": "warn",
-    "elementix": "warn"
+    "elementix": "ok"
    }
   }
  ]

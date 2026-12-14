@@ -2115,3 +2115,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
   The org refused storing connectors through the API: HubSpot and Elementix must be added on the task's page.
 - 2026-12-14, Ryan: "merge now and publish". Became: branch claude/radar-release-autolookup merged to main and both apps
   republished (the GTM app's Release button now starts "Radar release" through Claude Code Remote).
+
+## 2026-12-14 · "HubSpot 7 h ago" again (D-031)
+- Quote: "why is this happening again?" (screenshot 12:58 pm: 1 needs attention, HubSpot last pulled 7 h ago).
+- Found: (1) the 9:05 am refresh skipped the Scoreboard pull (its own agent path), so the oldest pull stayed 5:40 am; (2) the page aged pulls against the viewer's clock with ok_hours 6, and since D-014 nothing refreshes mid-day, so every afternoon read yellow.
+- Became: D-031. The badge judges the build: fail = a pull missing or a build from an earlier ET day; warn = oldest pull more than 1 h before the build (refresh_today lists it under BEFORE YOU PUBLISH); the page says "Data as of <time> ET". data_health --test covers the 5:40-in-a-9:06-build case.

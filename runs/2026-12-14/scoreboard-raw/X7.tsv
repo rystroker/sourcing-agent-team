@@ -1,5 +1,5 @@
 # query: X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]
-# footer: none (row-level; 12 + 18 = 30 of 30 total objects; blank = property empty) [4th 2026-12-11 refresh: re-read live] [2026-12-14: re-read live, identical to 2026-12-11]
+# footer: none (row-level; 13 + 18 = 31 of 31 total objects; blank = property empty) [4th 2026-12-11 refresh: re-read live] [2026-12-14: re-read live, identical to 2026-12-11] [2026-12-14 afternoon refresh re-read live]
 name	owner	engaged_date	notes_last_contacted
 Roofstock	Michael Lipman	2025-07-21	2026-07-15
 Google	Michael Lipman		2026-11-17
@@ -13,6 +13,7 @@ GEM Venture Partners	Michael Lipman		2026-12-08
 Merino & Associates	Michael Lipman		2026-12-08
 BUILDI	Michael Lipman		2026-12-07
 BBE Law	Michael Lipman		2026-12-08
+Exeter Building Company	Michael Lipman		2026-12-14
 Mandrake Capital Partners, LLC	Ben Conte	2025-09-12	2026-12-09
 RCM	Ben Conte		2024-08-26
 Precision Custom Homes	Ben Conte		2026-12-03

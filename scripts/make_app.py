@@ -269,17 +269,18 @@ const HEALTH=(()=>{const H=__HEALTH__;const chip=document.getElementById("dhchip
 const e=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ICON={ok:"✓",warn:"!",fail:"×"},RANK={ok:0,warn:1,fail:2},ORDER=["hubspot","elementix","sheet"];   /* County filings left the meter for the GTM tab (Ryan, 2026-12-06: "behind the scenes") */
 let tab="allocation";
-function live(k,v){if(k!=="hubspot"||!v.at||v.status==="fail")return v.status;const h=(Date.now()-Date.parse(v.at))/36e5;
-return h>H.hubspot_warn_hours?"fail":h>H.hubspot_ok_hours?"warn":"ok"}
-function age(at){if(!at)return"";const m=Math.round((Date.now()-Date.parse(at))/6e4);return m<60?m+" min ago":Math.round(m/60)+" h ago"}
+/* D-031 (Ryan, 2026-12-14): the build's own status holds all day; the only live rule is a build from an earlier ET day */
+const TODAY_ET=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date());
+function live(k,v){if(k!=="hubspot"||v.status==="fail")return v.status;return (H.built_on_et||H.date)<TODAY_ET?"fail":v.status}
+function age(at){if(!at)return"";return "as of "+new Date(at).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET"}
 function render(t){if(t)tab=t;if(!chip)return;
 if(!H){chip.dataset.s="warn";chip.querySelector(".dhi").textContent="!";chip.querySelector(".dht").textContent="Data health not on record";panel.innerHTML="<p>The data health check did not run for this build.</p>";return}
 const S=H.sources,inTab=ORDER.filter(k=>(S[k].affects||[]).includes(tab));
 const st=k=>live(k,S[k]);const bad=inTab.filter(k=>st(k)!=="ok");const worst=inTab.reduce((a,k)=>RANK[st(k)]>RANK[a]?st(k):a,"ok");
 chip.dataset.s=worst;chip.querySelector(".dhi").textContent=ICON[worst];
 chip.querySelector(".dht").textContent=worst==="ok"?"Data OK":worst==="fail"?"Refresh failed":`${bad.length} need${bad.length===1?"s":""} attention`;
-chip.title=inTab.map(k=>`${S[k].label}: ${k==="hubspot"&&S[k].at&&st(k)!==S[k].status?"last pulled "+age(S[k].at):S[k].headline}`).join("\n");   /* the headline is written at build time; the age is live (Ryan, 2026-12-09) */
-const row=k=>{const v=S[k],s=st(k),here=inTab.includes(k);return `<div class="dhr${here?"":" dim"}" data-s="${s}"><div class="dhh"><span class="dhi" aria-hidden="true">${ICON[s]}</span><b>${e(v.label)}</b><span class="dhs">${e(k==="hubspot"&&v.at&&s!==v.status?"Last pulled":v.headline)}${k==="hubspot"&&v.at?" · "+age(v.at):""}</span></div>
+chip.title=inTab.map(k=>`${S[k].label}: ${k==="hubspot"&&S[k].at&&st(k)!==S[k].status?"data "+age(S[k].at)+" (not today's build)":S[k].headline}`).join("\n");   /* the headline is written at build time; the age is live (Ryan, 2026-12-09) */
+const row=k=>{const v=S[k],s=st(k),here=inTab.includes(k);return `<div class="dhr${here?"":" dim"}" data-s="${s}"><div class="dhh"><span class="dhi" aria-hidden="true">${ICON[s]}</span><b>${e(v.label)}</b><span class="dhs">${e(k==="hubspot"&&v.at&&s!==v.status?"Not today's build":v.headline)}${k==="hubspot"&&v.at?" · "+age(v.at):""}</span></div>
 <div class="dhm">Affects ${e(v.affects_text)}${here?"":" (not this tab)"} · ${v.kind==="refresh"?"updated by the morning run":"data from Keenan"} · owner: ${e(v.owner)}</div>
 <ul>${(v.detail||[]).map(d=>`<li>${e(d)}</li>`).join("")}</ul>${v.fix?`<p class="dhfix"><b>Fix:</b> ${e(v.fix)}</p>`:""}</div>`};
 const strip=`<div class="dhstrip"><div class="dhsh">Last ${H.history.length} day${H.history.length===1?"":"s"}</div><table><tbody>${ORDER.map(k=>`<tr><td>${e(S[k].label)}</td>${H.history.map(h=>`<td><span class="dot" data-s="${h.status[k]||"none"}" title="${e(h.date)}: ${e(h.status[k]||"not on record")}"></span></td>`).join("")}</tr>`).join("")}<tr><td></td>${H.history.map(h=>`<td class="dd">${e(h.date.slice(5).replace("-","/"))}</td>`).join("")}</tr></tbody></table></div>`;
