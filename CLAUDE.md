@@ -98,10 +98,12 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
    tool, Sheets writes and Drive update/trash/share, for both connector prefixes. `scripts/tool_guard.py` (PreToolUse
    hook) blocks them under any prefix. Policy is data in `.claude/guardrails.json`. After editing it or settings.json,
    run `python3 -I scripts/tool_guard.py --check` and `--test`.
-3. **Mortgage data has two uses, and only two:** (a) `p_financed`, the graded probability a project is already
+3. **Mortgage data has three uses, and only three (D-032):** (a) `p_financed`, the graded probability a project is already
    financed (entity, site box, related LLCs); it can only lower or drop a row (site-tied loan ≥ 0.85 drops it).
    (b) **Outreach intel** for the rep, with confidence: how the builder finances today, one line in the brief; a bank
-   line in the metro becomes a call topic. Never rank by loan amount; never use as a comparable in an opener.
+   line in the metro becomes a call topic. (c) **Learning** (Ryan, 2026-12-14): loan dates and kinds a check finds are kept
+   in the findings ledger to learn timing and calibrate the call window and (a). Never rank by loan amount; never use as a
+   comparable in an opener.
 4. **Every fact names its source:** a dated county record (via Keenan's sheet), HubSpot or Elementix. Missing =
    "not on record" / "not logged". Nothing estimated, smoothed or filled in, with one exception: a project whose stage is
    on record but whose stage date is not gets an extrapolated date (first filing + the county median for that step), always
