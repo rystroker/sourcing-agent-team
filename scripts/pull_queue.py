@@ -124,7 +124,9 @@ def _text(content):
 
 def results(paths):
     """-> {normalized SQL: newest result text} for every query_crm_data call in the transcripts."""
-    uses, out = {}, {}
+    # Newest by the result's own timestamp, not by file order (2026-12-14: a subagent's earlier, incomplete result read
+    # after the main transcript overwrote a newer complete re-run of the same SQL; Kinger's callback went missing).
+    uses, out, when = {}, {}, {}
     for p in paths:
         try:
             f = open(p, encoding="utf-8")
@@ -133,8 +135,10 @@ def results(paths):
         with f:
             for line in f:
                 try:
-                    m = (json.loads(line).get("message") or {})
-                except ValueError:
+                    _o = json.loads(line)
+                    m = (_o.get("message") or {})
+                    ts = str(_o.get("timestamp") or "")
+                except (ValueError, AttributeError):
                     continue
                 for c in m.get("content") if isinstance(m.get("content"), list) else []:
                     if not isinstance(c, dict):
@@ -142,7 +146,9 @@ def results(paths):
                     if c.get("type") == "tool_use" and str(c.get("name", "")).endswith(TOOL):
                         uses[c.get("id")] = norm_sql((c.get("input") or {}).get("sql"))
                     elif c.get("type") == "tool_result" and c.get("tool_use_id") in uses and not c.get("is_error"):
-                        out[uses[c["tool_use_id"]]] = _text(c.get("content"))
+                        k = uses[c["tool_use_id"]]
+                        if ts >= when.get(k, ""):
+                            out[k], when[k] = _text(c.get("content")), ts
     return out
 
 
