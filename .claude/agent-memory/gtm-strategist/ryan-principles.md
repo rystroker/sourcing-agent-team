@@ -2110,3 +2110,6 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Lookups (12 approved leads): 5 usable (Veer, JS Development, MX4, LAMCO, Clear Construction), 3 flagged email only
   (W & W, Videlle, Hayden Marshburn), 4 none (Giddens, R & A, Mangum, AISLA); 1 paid unlock.
 - Open: Ryan's yes for the release task to push run outputs and ledgers to main (release.md step 5).
+- 2026-12-14, Ryan: "yes, create the Radar release task". Became: scheduled task trig_01PX8Ri9rQxuCCpvc3YueEqq "Radar
+  release" (on demand, no schedule, fresh session per fire, push notice on finish); id in reference/release-task.json.
+  The org refused storing connectors through the API: HubSpot and Elementix must be added on the task's page.
