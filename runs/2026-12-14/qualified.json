@@ -1270,12 +1270,12 @@
     },
     {
      "result": "unknown",
-     "why": "loan check no address",
+     "why": "loan check unclear",
      "n": 5
     },
     {
      "result": "unknown",
-     "why": "loan check unclear",
+     "why": "loan check no address",
      "n": 4
     },
     {
@@ -2039,45 +2039,6 @@
    }
   },
   {
-   "id": "pi:4934479",
-   "builder": "JSII Builders LLC",
-   "builder_id": "Bad32990f",
-   "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
-   "county": "York",
-   "metro": "Charlotte",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check no address",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 62 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "6 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: near 916 JASON LYLE DR, York County, SC"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi:10025501",
    "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
    "builder_id": "B35f26ccf",
@@ -2299,7 +2260,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -2376,8 +2337,8 @@
      "why": "25 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -3117,8 +3078,8 @@
      "why": "45 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -3274,7 +3235,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -3585,8 +3546,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -3819,8 +3780,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -4054,7 +4015,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -4366,7 +4327,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -4444,7 +4405,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -4521,8 +4482,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -4677,8 +4638,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -4872,8 +4833,8 @@
      "why": "20 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -5262,8 +5223,8 @@
      "why": "81 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -5380,7 +5341,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -5925,8 +5886,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -6081,8 +6042,8 @@
      "why": "50 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -6315,8 +6276,8 @@
      "why": "33 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -6355,7 +6316,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -6432,8 +6393,8 @@
      "why": "22 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "no mortgage records (Wake County)"
     },
     "theirs": {
      "result": "unknown",
@@ -6471,8 +6432,8 @@
      "why": "51 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -6516,6 +6477,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:4934479",
+   "builder": "JSII Builders LLC",
+   "builder_id": "Bad32990f",
+   "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
+   "county": "York",
+   "metro": "Charlotte",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check unclear",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 62 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "6 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check unclear"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: near 916 JASON LYLE DR, York County, SC"
     },
     "reachable": {
      "result": "pass",
@@ -6783,8 +6783,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -6979,7 +6979,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -7134,8 +7134,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -7213,7 +7213,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check unclear"
     },
     "theirs": {
      "result": "unknown",
@@ -7329,8 +7329,8 @@
      "why": "13 lots"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -7759,7 +7759,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check no address"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
