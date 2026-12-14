@@ -47,6 +47,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -97,6 +105,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -149,6 +164,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -199,6 +221,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -249,6 +278,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -299,6 +335,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -349,6 +392,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -399,6 +449,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -452,6 +509,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -505,6 +567,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -555,6 +625,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -605,6 +680,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -651,11 +733,19 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "no loan on the site; South Creek Construction Inc borrows from United Bank (George Mason Mortgage) and Epic Loan Holdings; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SOUTH CREEK CONSTRUCTION INC (7 mortgages since Jun 2024); land side Forestyle LLC and Bluestream Partners LLC also checked; where = no recorded document at 18841 Davidson-Concord Rd, Davidson since Jun 2024 (address matched exactly); no loan found for any of the three entities on the site; still open / kind = nothing on the site to test. Other loans elsewhere (intel): open George Mason Mortgage (United Bank) $3,000,000 2026-03-20 on 13021 McCord Rd and $1,000,000 2025-09-16 on 14909 Black Farms Rd Huntersville; open Epic Loan Holdings $500,000 x2 2026-10-08 (17532 Sail View Dr Cornelius, 14925 Black Farms Rd); Builders Capital and Metrolina Loan Holdings loans satisfied. Land side: Forestyle LLC has an open $2,500,000 United Bank refinance 2026-10-08 on 11536 Dublin Crescent Rd Cornelius and 18375 Barnhardt Rd Davidson, not tied to the site and a land loan, so it would not fail the screen. Bluestream loans are 2016 and satisfied.",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "re-check: South Creek Construction Inc: no new loans; none on site",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -704,6 +794,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -752,6 +849,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -800,6 +904,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -851,6 +962,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -899,6 +1018,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -947,6 +1073,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -995,6 +1128,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1038,11 +1178,18 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "no loan on the site; Partners in Building LP borrows from US Bank and Veritex Community Bank; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = Partners in Building company (adb6caf2; borrower PARTNERS IN BUILDING LP, Houston, 414 recorded mortgages) and related entities incl. TOWN & COUNTRY VENTURES LLC (confirmed link); where = 3103 Bowser Rd matched exactly in Elementix (shown as Fulshear 77441) and has only 2016-2017 personal transactions (Kelly) with no builder loan; no Partners in Building loan on Bowser Rd or on Deer Run Estates in ZIP 77441 since Jun 2024 (6 loans in the ZIP, all on Water Ash Way and Westgate Ln); still open / kind = nothing on the site to test (0 of 41 lots covered). Intel: PIB LP has 5 loans in 77441 on single homes elsewhere in Fulshear (US Bank 2025-05, 2025-12 satisfied 2026-07 and 2026-11-12 $1.14M; Veritex 2025-04 and 2024-10) = spec-home refinance, not site. Related TOWN & COUNTRY VENTURES LLC has an open $2.0M NewFirst National Bank loan recorded 2025-01-30 on a commercial Bowser Rd parcel in Fulshear (purchase/land; not tied to the 3103 address; land loan, does not fail the screen). PIB has 40 loans in Fort Bend since Jun 2024, none matched to this site.",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "re-check: Partners in Building LP: no new loans",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -1093,6 +1240,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1135,14 +1289,21 @@
 "loaded_on": "2026-11-16",
 "checks": [],
 "suggest": "Verify",
-"loan": "ENTITY MATCH",
-"loan_note": "cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = only CROSS CUSTOM HOMES LLC (TX, 9fbcde9b) found by name; its 9 loans since Jun 2024 are all Parker, Hood and Tarrant-area (Weatherford, Granbury, Fort Worth) with borrower address 1802 Martin Dr, Weatherford, so a link to the Fulshear stormwater applicant is not confirmed (the Cross Custom Homes company roll-up 63b8f190 also carries unrelated borrowers and was not used); where = 32526 Hunt Rd, Fulshear 77441 has no Elementix address record (nearest 32526 Hunt Rd is in Brookshire 77423, a different ZIP, residential lots sold by Long Lake Ltd, not this site) and no site, plat or subdivision record for Fulshear Rose Estates was found; the entity has 0 loans in Fort Bend County or ZIP 77441 since Jun 2024; still open / kind = nothing on the site to test. Missing: confirmation that the Houston-area builder is CROSS CUSTOM HOMES LLC (or a related Fort Bend LLC), and a parcel or APN for the site. Intel: entity borrows short-term (12 to 24 months) from PrimeLending (PlainsCapital) and Community Bank & Trust in DFW, for homes and lots.",
+"loan": "UNCLEAR",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "re-check: Cross Custom Homes LLC: 0 loans since 2026-06-01; entity link unconfirmed",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Elementix"
+]
+},
 "placed": "Allocation",
-"placed_why": "approved and loan check ENTITY MATCH",
+"placed_why": "approved and loan check UNCLEAR",
 "parcel_checked_on": "",
 "site_known": true,
 "where": "rough",
@@ -1187,11 +1348,18 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "no loan found in Mint Hill; Kinger Homes LLC borrows from Lima One, Builders Capital, Conquest Funds and others in Matthews; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = KINGER HOMES LLC (73 mortgages since Jun 2024, 42 open) and KINGER DEVELOPMENT & INVESTMENTS LLC (listed as owner on the filing; 2 loans since Jun 2024); where = 3401 Dan Hood Rd did not match any address in Elementix, so the site was tested by city: 0 Kinger Homes loans recorded in Mint Hill since Jun 2024 (all 22 open loans in Matthews and Mint Hill are in Matthews); Kinger Development's loans are at Berryhill Towns Dr, Charlotte 28270; still open / kind = nothing in Mint Hill to test. Confidence lower than an address match; a loan recorded with no city would be missed. Intel: open Matthews loans elsewhere: Genesis Capital $3.9M, Renovo Financial $4.54M, $4.025M and $2.28M, Lima One Capital, Builders Capital, Conquest Funds, United Bank (George Mason); Kinger Development & Investments has an open First Community Bank $700,000 (2025-04-29) on 6109 Berryhill Towns Dr.",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "re-check: Kinger Homes LLC: no new loans",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -1240,6 +1408,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -1288,6 +1463,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check NO ADDRESS",
 "parcel_checked_on": "",
@@ -1339,6 +1521,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1382,11 +1572,18 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "NO ADDRESS",
-"loan_note": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = FOUR CORNERS OF CHARLOTTE LLC (716 mortgages, 195 open since Jun 2024) matched by name; related entities RP LLC, II LLC, III LLC not screened; where = NOT TESTABLE: Hirva Rose has no address, parcel or subdivision on record, and Elementix address search for the name found nothing; still open / kind = not tested because no loan could be tied to the site. Missing: street address or parcel (APN) for Hirva Rose. Intel: latest open loans are small single-house loans in Charlotte (Kiavi $300k extension 8116 Harriett Ave and $230k 401 Skyland Ave, Anchor Loans $84k 344 Nance Rd, all Nov 2026); this builder finances flips and infill with private money.",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "re-check: Four Corners of Charlotte LLC: no new loans; site not testable (no address)",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check NO ADDRESS",
 "parcel_checked_on": "",
@@ -1430,11 +1627,18 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "UNCLEAR",
-"loan_note": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = SCOTT LEE HOMES INC (exact match, 322 mortgages); where = $2.7M United Community Bank mortgage recorded 2025-05-20 on 181 Big Pine Rd, Clayton, about 80 m from the site point (35.59596, -78.48801); the same address was sold by Scott Lee Homes to a household on 2026-05-18; whether the loan is a blanket over Big Pine 2 lots is not on the record; still open / kind = no satisfaction recorded, 12-month term matured 2026-05-15, so open or extended/unrecorded payoff cannot be told; flagged refinance, kind (blanket lot/land/A&D vs construction) not stated. Other Scott Lee ZIP 27520 open loan: 196 Cozy Brook Ct $300k United Community Bank, 2025-01-23, matured 2026-01-20. Missing: lot list covered by the $2.7M loan and its kind.",
+"loan_note": "United Community Bank; checked 2026-12-14",
+"loan_detail": "re-check: Scott Lee Homes Inc: no new loans; UCB $2.7M (2025-05-20, matured, no satisfaction) near site unchanged",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check UNCLEAR",
 "parcel_checked_on": "",
@@ -1485,6 +1689,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1535,6 +1747,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1585,6 +1804,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -1636,6 +1862,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1684,6 +1917,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -1735,6 +1975,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1783,6 +2031,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -1833,6 +2088,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1881,6 +2143,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -1932,6 +2201,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1983,6 +2260,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "2026-12-10",
@@ -2033,6 +2317,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2084,6 +2376,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2134,8 +2433,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "Needs contact",
-"placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
+"placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup",
 "parcel_checked_on": "",
 "site_known": true,
 "where": "owner cleanup",
@@ -2179,14 +2483,21 @@
 "loaded_on": "2026-11-05",
 "checks": [],
 "suggest": "Verify",
-"loan": "LOAN INTEL",
-"loan_note": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = MONTEREY BAY CONSTRUCTION CHARLOTTE LLC matched (27 mortgages, 17 since Jun 2024); where = no recorded document at 9600 Hambright Rd, Huntersville since Jun 2024 (address matched exactly; project is only 'near' it), BUT three open Mecklenburg loans carry no property address in Elementix: Ascent Developer Solutions $1,875,000 recorded 2026-08-28 (purchase) and two Ascent assignments of $296,250 each recorded 2026-09-16, so they cannot be tied to or excluded from Ferguson Farms; still open / kind = all three show no satisfaction; kind not determinable (Ascent is private money). Missing: property address or parcel on those three Mecklenburg loans (a county record pull would settle it). Other open loans elsewhere: Ascent $1,820,000 recorded 2026-09-28 at 7828 Midnight Farm Rd Huntersville (a different address); Truist Bank $8,000,000 2026-07-14 on 123 Hunt Camp Trl Davidson (Iredell County, co-borrower Monterey Bay Construction Raleigh LLC); Copper Pine Partners and Ascent lot loans in Davidson (Iredell), several satisfied or superseded. Southcraft, also named on site, not screened.",
+"loan": "UNCLEAR",
+"loan_note": "Ascent Developer Solutions (private money, unaddressed); checked 2026-12-14",
+"loan_detail": "re-check: Monterey Bay Construction Charlotte LLC: no new loans; Ascent Developer Solutions loans unaddressed, still open, kind undeterminable",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
-"placed_why": "approved and loan check LOAN INTEL",
+"placed_why": "approved and loan check UNCLEAR",
 "parcel_checked_on": "",
 "site_known": true,
 "where": "rough",
@@ -2233,6 +2544,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2284,6 +2602,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2326,14 +2649,21 @@
 "loaded_on": "2026-11-20",
 "checks": [],
 "suggest": "Verify",
-"loan": "ENTITY MATCH",
-"loan_note": "cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = lead builder 'Family Building Company' has no exact entity; closest are FAMILY BUILDING CO II LLC (182 mortgages, name similarity 0.82) and FAMILY BUILDING CO LLC (2 mortgages, none since Jun 2024); match not confirmed; where = site has no street address (sketch plan SUB26-0062, Orange); county-filtered count for Orange County since Jun 2024 is 0 for Family Building Co II LLC, but the county filter is known to miss loans and 136 recent loans were not all paged; still open / kind = nothing found to test. Missing: confirmed entity, parcel or address for the sketch plan. Plan stage only, so a construction loan is not expected yet.",
+"loan": "NO ADDRESS",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "re-check: Family Building Co II LLC: no new loans; entity unconfirmed; site not testable",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
-"placed_why": "approved and loan check ENTITY MATCH",
+"placed_why": "approved and loan check NO ADDRESS",
 "parcel_checked_on": "",
 "site_known": false,
 "where": "rough",
@@ -2382,6 +2712,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -2432,6 +2769,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -2482,6 +2826,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2530,6 +2882,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check UNCLEAR",
 "parcel_checked_on": "",
@@ -2581,6 +2940,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2631,6 +2998,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -2677,11 +3051,19 @@
 "checks": [],
 "suggest": "Verify",
 "loan": "CLEAR",
-"loan_note": "no construction loan on the site; Pace Land Development LLC has a $399k private land loan on Briggs Rd; checked 2026-12-07",
-"loan_detail": "Elementix, checked 2026-12-07 (four checks): who = TL HARDIN GROUP LLC (exact match) and its plat owner PACE LAND DEVELOPMENT LLC (related by shared principals per the lead); where = TL Hardin has no Harnett County loan since Jun 2024, all 9 of its loans are in Moore County (Vass, Southern Pines); Pace Land Development borrowed $399,000 on 2026-08-28 against BRIGGS RD, Cameron 28326 (the site street), 24-month term to 2028-08-28, lender GARNER DOUGLAS (private individual), deed $420k; still open / kind = open, but a land purchase loan (vacant rural land), not construction, so it does not count against the 5 lots. Intel: TL Hardin finances finished homes in Moore County with The Fidelity Bank (open $286.5k on 660 Titmouse Ct, $328.5k on 308 Chestnut Dr) and Lumbee Guaranty Bank; Fidelity loans are refinances recorded after the build.",
+"loan_note": "Garner Douglas (land, Pace Land); checked 2026-12-14",
+"loan_detail": "re-check: TL Hardin Group LLC: no new loans; Pace Land $399k Garner Douglas land loan unchanged (not construction)",
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -2730,6 +3112,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2781,6 +3170,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2832,6 +3229,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2883,6 +3288,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2935,6 +3348,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2985,6 +3406,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3035,6 +3463,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3085,6 +3518,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3139,6 +3579,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3189,6 +3636,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3240,6 +3694,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3290,6 +3751,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3343,6 +3811,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3397,6 +3872,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3452,6 +3934,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3506,6 +3995,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3556,6 +4052,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3606,6 +4109,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3656,6 +4166,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3707,6 +4224,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3757,6 +4281,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3808,6 +4339,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3861,6 +4399,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3911,6 +4456,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3961,6 +4513,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4011,6 +4570,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4059,6 +4625,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4112,6 +4685,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4163,6 +4744,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4211,6 +4797,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4259,6 +4852,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4309,6 +4909,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4359,6 +4966,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4410,6 +5024,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4461,6 +5082,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4511,6 +5139,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4561,6 +5196,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4611,6 +5253,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4661,6 +5310,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4713,6 +5369,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4763,6 +5426,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4811,6 +5481,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4861,6 +5538,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4911,6 +5595,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4961,6 +5652,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",

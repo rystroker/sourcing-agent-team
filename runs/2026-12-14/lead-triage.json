@@ -53,8 +53,15 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"Elementix"
+]
+},
 "placed": "Needs email",
-"placed_why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact",
+"placed_why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -104,8 +111,15 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"Elementix"
+]
+},
 "placed": "Needs email",
-"placed_why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact",
+"placed_why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -152,6 +166,14 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check CLEAR",
 "parcel_checked_on": "",
@@ -200,8 +222,15 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
-"placed": "Needs contact",
-"placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Elementix"
+]
+},
+"placed": "Allocation",
+"placed_why": "approved by the Verify rule and loan check CLEAR",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -248,8 +277,15 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
-"placed": "Needs contact",
-"placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Elementix"
+]
+},
+"placed": "Allocation",
+"placed_why": "approved by the Verify rule and loan check CLEAR",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -297,6 +333,14 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot",
+"Elementix"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check CLEAR",
 "parcel_checked_on": "",
@@ -346,6 +390,13 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check CLEAR",
 "parcel_checked_on": "",
@@ -394,6 +445,13 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check CLEAR",
 "parcel_checked_on": "",
@@ -445,6 +503,13 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Elementix"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check CLEAR",
 "parcel_checked_on": "",
@@ -491,13 +556,20 @@
 ],
 "suggest": "Approve",
 "loan": "NO ADDRESS",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09: no address on record: no site-level check possible",
+"loan_note": "checked 2026-12-14",
+"loan_detail": "R & A CUSTOM BUILDERS LLC (TX): 0 mortgages as borrower since 2025-01-01; candidate parcel 4705 Liberty Rd (builder-owned since 2025-04-16) shows no recorded mortgage; related LLCs share one person only; site not testable (plan stage, no address or coordinates)",
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
-"placed": "Needs contact",
-"placed_why": "approved, loan check NO ADDRESS; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Elementix"
+]
+},
+"placed": "Allocation",
+"placed_why": "approved by the Verify rule and loan check NO ADDRESS",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -544,6 +616,14 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot",
+"Elementix"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check CLEAR",
 "parcel_checked_on": "",
@@ -594,6 +674,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -642,6 +727,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -690,6 +780,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -739,6 +834,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the loan record: on this project's lots, and what kind (Claude)",
 "verify_codes": "LOAN_UNCLEAR",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -790,6 +892,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -838,6 +945,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -886,6 +998,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -936,6 +1053,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -987,6 +1109,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1036,6 +1163,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1084,6 +1218,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1132,6 +1271,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1182,6 +1328,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1233,6 +1384,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1281,6 +1437,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1329,6 +1490,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1377,6 +1543,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1427,6 +1600,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1477,6 +1655,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1528,6 +1711,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1578,6 +1766,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1629,6 +1824,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Elementix"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -1677,6 +1879,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1727,6 +1934,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1776,6 +1988,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1824,6 +2041,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1872,6 +2096,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1920,6 +2151,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -1971,6 +2209,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2019,6 +2262,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2067,6 +2315,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2116,6 +2371,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2164,6 +2424,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2215,6 +2482,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2265,6 +2537,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2317,6 +2594,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2368,6 +2650,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2418,6 +2705,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2467,6 +2761,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2515,6 +2816,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2563,6 +2869,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2612,6 +2923,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2660,6 +2976,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2711,6 +3032,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2761,6 +3087,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2813,6 +3144,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2864,6 +3200,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2914,6 +3255,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -2964,6 +3312,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3012,6 +3365,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3061,6 +3421,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3109,6 +3474,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot",
+"Elementix"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -3159,6 +3532,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3208,6 +3586,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3256,6 +3639,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3304,6 +3692,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3355,6 +3748,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3406,6 +3804,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3457,6 +3860,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3507,6 +3917,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3557,6 +3972,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3608,6 +4030,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3656,6 +4083,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3706,6 +4138,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3755,6 +4192,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3804,6 +4248,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3856,6 +4305,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3907,6 +4361,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -3955,8 +4416,15 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"Elementix"
+]
+},
 "placed": "Needs email",
-"placed_why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact",
+"placed_why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4007,6 +4475,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4059,6 +4532,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4110,6 +4588,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4160,6 +4643,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4209,6 +4699,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4260,6 +4755,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4311,6 +4811,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4363,6 +4870,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4414,6 +4926,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4462,6 +4979,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4511,6 +5035,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4562,6 +5091,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4610,6 +5146,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4658,6 +5201,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4709,6 +5257,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4760,6 +5313,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4808,6 +5366,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4856,6 +5419,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4904,6 +5472,14 @@
 "verify": "Clear path",
 "verify_fixes": "Date the filing (Keenan)",
 "verify_codes": "NO_DATE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -4954,8 +5530,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "Needs contact",
-"placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar",
+"placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5003,6 +5584,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5051,6 +5639,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5101,6 +5694,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5151,6 +5749,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5199,6 +5802,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5247,6 +5855,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5295,6 +5908,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5346,6 +5964,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5397,6 +6020,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5445,6 +6073,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5495,6 +6128,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5547,6 +6185,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5596,6 +6239,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5648,6 +6296,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5696,6 +6349,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5744,6 +6404,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5794,6 +6459,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5842,6 +6512,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5893,6 +6568,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5944,6 +6626,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -5994,6 +6683,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6045,6 +6739,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6093,6 +6792,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6144,6 +6848,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6195,6 +6904,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6246,6 +6960,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6296,6 +7015,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6346,6 +7070,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6396,6 +7127,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6445,6 +7183,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6496,6 +7239,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6547,6 +7295,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6595,6 +7348,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6645,6 +7405,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6693,6 +7460,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6745,6 +7517,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6796,6 +7573,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6847,6 +7631,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6895,6 +7684,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6944,6 +7738,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -6993,6 +7794,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7041,6 +7847,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7089,6 +7902,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7140,6 +7958,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "verify_codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7188,6 +8011,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7237,6 +8067,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7288,6 +8123,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7336,6 +8178,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7386,6 +8233,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7434,6 +8288,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7486,6 +8345,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7537,6 +8401,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7586,6 +8455,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7634,6 +8508,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7684,6 +8563,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7732,6 +8616,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7782,6 +8671,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7832,6 +8726,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7880,6 +8779,14 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot",
+"Elementix"
+]
+},
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
@@ -7929,6 +8836,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -7978,6 +8890,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8029,6 +8946,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8080,6 +9004,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8131,6 +9062,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "verify_codes": "LOAN_UNCLEAR;LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8179,6 +9117,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8228,6 +9171,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8279,6 +9227,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8328,6 +9283,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8378,6 +9338,11 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8428,6 +9393,11 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8479,6 +9449,13 @@
 "verify": "Approve",
 "verify_fixes": "",
 "verify_codes": "OK",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8529,6 +9506,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8578,6 +9562,13 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "TOO_LATE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8626,6 +9617,13 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "TOO_LATE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8674,6 +9672,13 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "TOO_LATE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8723,6 +9728,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8772,6 +9782,11 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8822,6 +9837,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8872,6 +9892,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8921,6 +9946,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -8970,6 +10000,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9019,6 +10054,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9067,6 +10107,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9116,6 +10163,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9166,6 +10218,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9215,6 +10272,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9263,6 +10325,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9311,6 +10378,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9360,6 +10432,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9408,6 +10485,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9459,6 +10543,11 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9508,6 +10597,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9557,6 +10651,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9606,6 +10705,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9655,6 +10759,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9704,6 +10813,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9753,6 +10867,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9802,6 +10921,13 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9853,6 +10979,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9902,6 +11035,13 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -9951,6 +11091,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10000,6 +11147,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10050,6 +11202,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10099,6 +11256,11 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10150,6 +11312,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10201,6 +11368,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10252,6 +11424,13 @@
 "verify": "Clear path",
 "verify_fixes": "Read the loan record: on this project's lots, and what kind (Claude)",
 "verify_codes": "LOAN_UNCLEAR",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10302,6 +11481,11 @@
 "verify": "Clear path",
 "verify_fixes": "Read the lot count from the plat or agenda (Claude)",
 "verify_codes": "LOTS_UNKNOWN",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10353,6 +11537,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10404,6 +11595,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10454,6 +11652,11 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10503,6 +11706,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10552,6 +11760,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10601,6 +11814,11 @@
 "verify": "Clear path",
 "verify_fixes": "Name the builder on this filing (Keenan)",
 "verify_codes": "BUILDER_UNCONFIRMED",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10650,6 +11868,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10699,6 +11922,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10750,6 +11978,11 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10800,6 +12033,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10849,6 +12089,13 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "TOO_LATE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10898,6 +12145,13 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "TOO_LATE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10946,6 +12200,14 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "TOO_LATE",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan",
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -10995,6 +12257,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11047,6 +12314,11 @@
 "verify": "Reconsider",
 "verify_fixes": "",
 "verify_codes": "NOT_A_BUILDER",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11097,6 +12369,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11147,6 +12426,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11196,6 +12482,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11248,6 +12539,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11299,6 +12597,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11349,6 +12654,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11398,6 +12708,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11449,6 +12764,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11498,6 +12818,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11548,6 +12873,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11597,6 +12927,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11647,6 +12982,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11696,6 +13036,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11746,6 +13091,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11798,6 +13150,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11847,6 +13206,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11899,6 +13263,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11948,6 +13319,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -11997,6 +13373,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12046,6 +13427,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12097,6 +13483,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12146,6 +13537,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12195,6 +13591,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12244,6 +13645,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12296,6 +13702,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12345,6 +13756,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12394,6 +13810,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12443,6 +13864,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12493,6 +13919,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12542,6 +13973,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12595,6 +14031,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12644,6 +14085,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12693,6 +14139,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12743,6 +14194,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12792,6 +14248,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12841,6 +14302,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12890,6 +14356,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12939,6 +14410,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -12988,6 +14464,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13037,6 +14518,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13088,6 +14574,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13137,6 +14628,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13186,6 +14682,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13235,6 +14736,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13286,6 +14792,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13337,6 +14850,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13387,6 +14907,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13436,6 +14961,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13485,6 +15015,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13534,6 +15069,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13584,6 +15124,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13633,6 +15178,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13685,6 +15235,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13736,6 +15291,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13787,6 +15349,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13839,6 +15408,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13888,6 +15464,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13940,6 +15521,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -13989,6 +15577,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14038,6 +15631,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14087,6 +15685,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14136,6 +15739,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14188,6 +15796,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": false,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14237,6 +15852,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14288,6 +15908,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14337,6 +15964,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14389,6 +16021,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14440,6 +16077,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14489,6 +16133,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14538,6 +16187,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14587,6 +16241,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14636,6 +16295,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14685,6 +16349,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14735,6 +16404,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14784,6 +16458,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14833,6 +16512,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14882,6 +16566,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14931,6 +16620,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -14983,6 +16677,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15032,6 +16733,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15084,6 +16790,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15132,6 +16843,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15180,6 +16898,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15230,6 +16955,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15282,6 +17012,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15334,6 +17071,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15384,6 +17126,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15434,6 +17181,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15484,6 +17236,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15535,6 +17294,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15584,6 +17348,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15636,6 +17405,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15689,6 +17463,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15738,6 +17517,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15786,6 +17570,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"HubSpot"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15836,6 +17627,13 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": true,
+"email": true,
+"src": [
+"Keenan"
+]
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",
@@ -15886,6 +17684,11 @@
 "verify": "",
 "verify_fixes": "",
 "verify_codes": "",
+"contact": {
+"phone": false,
+"email": false,
+"src": []
+},
 "placed": "",
 "placed_why": "",
 "parcel_checked_on": "",

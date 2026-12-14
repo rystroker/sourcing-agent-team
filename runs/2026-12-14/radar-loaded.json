@@ -11,7 +11,7 @@
 "checked_on": "2026-12-09",
 "web": "pass",
 "where": "Needs email",
-"why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact"
+"why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact"
 },
 {
 "id": "pi:10020720",
@@ -35,7 +35,7 @@
 "checked_on": "2026-12-09",
 "web": "pass",
 "where": "Needs email",
-"why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact"
+"why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact"
 },
 {
 "id": "pi:10025281",
@@ -43,10 +43,12 @@
 "project": "Liberty Green",
 "loan": "NO ADDRESS",
 "lender": "",
-"checked_on": "2026-12-09",
+"checked_on": "2026-12-14",
 "web": "pass",
-"where": "Needs contact",
-"why": "approved, loan check NO ADDRESS; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check NO ADDRESS",
+"site_code": "NL-23D5FDA8",
+"builder_on_board": "R & A Custom Builders"
 },
 {
 "id": "pi:10025501",
@@ -96,7 +98,7 @@
 "checked_on": "2026-12-09",
 "web": "pass",
 "where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup"
 },
 {
 "id": "pi:11529258",
@@ -106,8 +108,10 @@
 "lender": "",
 "checked_on": "2026-12-09",
 "web": "pass",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-4DF1C0C8",
+"builder_on_board": "Giddens Homes"
 },
 {
 "id": "pi:1649959",
@@ -127,8 +131,8 @@
 "builder": "Four Corners of Charlotte",
 "project": "Hirva Rose",
 "loan": "NO ADDRESS",
-"lender": "cannot test the site; Four Corners of Charlotte LLC borrows from Kiavi and Anchor Loans on single houses elsewhere",
-"checked_on": "2026-12-07",
+"lender": "",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
@@ -157,15 +161,15 @@
 "checked_on": "2026-12-14",
 "web": "pass",
 "where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup"
 },
 {
 "id": "pi:1675468",
 "builder": "South Creek Construction (Bluestream Partners)",
 "project": "Bailey's Forest Ph 1 Map 1",
 "loan": "CLEAR",
-"lender": "no loan on the site; South Creek Construction Inc borrows from United Bank (George Mason Mortgage) and Epic Loan Holdings",
-"checked_on": "2026-12-07",
+"lender": "",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
@@ -177,8 +181,8 @@
 "builder": "Kinger Homes",
 "project": "Dan Hood Subdivision",
 "loan": "CLEAR",
-"lender": "no loan found in Mint Hill; Kinger Homes LLC borrows from Lima One, Builders Capital, Conquest Funds and others in Matthews",
-"checked_on": "2026-12-07",
+"lender": "",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
@@ -189,12 +193,12 @@
 "id": "pi:1676257",
 "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
 "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9",
-"loan": "LOAN INTEL",
-"lender": "cannot rule out 3 Mecklenburg loans with no address; Monterey Bay Construction Charlotte borrows from Ascent Developer Solutions and Truist",
-"checked_on": "2026-12-07",
+"loan": "UNCLEAR",
+"lender": "Ascent Developer Solutions (private money, unaddressed)",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
-"why": "approved and loan check LOAN INTEL",
+"why": "approved and loan check UNCLEAR",
 "site_code": "NL-BAAB8970",
 "builder_on_board": "Arthur Rutenberg Homes franchise"
 },
@@ -229,8 +233,8 @@
 "builder": "Partners in Building",
 "project": "Deer Run Estates",
 "loan": "CLEAR",
-"lender": "no loan on the site; Partners in Building LP borrows from US Bank and Veritex Community Bank",
-"checked_on": "2026-12-07",
+"lender": "",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
@@ -241,12 +245,12 @@
 "id": "pi:6724566",
 "builder": "Cross Custom Homes",
 "project": "FULSHEAR ROSE ESTATES",
-"loan": "ENTITY MATCH",
-"lender": "cannot match builder entity or site; no loan found for Cross Custom Homes LLC in Fort Bend",
-"checked_on": "2026-12-07",
+"loan": "UNCLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
-"why": "approved and loan check ENTITY MATCH",
+"why": "approved and loan check UNCLEAR",
 "site_code": "NL-444F8925",
 "builder_on_board": "Cross Custom Homes"
 },
@@ -294,8 +298,8 @@
 "builder": "TL Hardin Group",
 "project": "TL Hardin",
 "loan": "CLEAR",
-"lender": "no construction loan on the site; Pace Land Development LLC has a $399k private land loan on Briggs Rd",
-"checked_on": "2026-12-07",
+"lender": "Garner Douglas (land, Pace Land)",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
@@ -311,7 +315,7 @@
 "checked_on": "2026-12-09",
 "web": "pass",
 "where": "Needs email",
-"why": "approved, loan check CLEAR; phone only: every email on record is flagged (risky, unknown or an employer address); needs a good email before HubSpot can hold the contact"
+"why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact"
 },
 {
 "id": "pi_raleigh:1408175",
@@ -343,12 +347,12 @@
 "id": "pi_raleigh:19399255",
 "builder": "Family Building Company",
 "project": "Subdivision - Regulated SUB26-0062",
-"loan": "ENTITY MATCH",
-"lender": "cannot match builder entity or site; no Orange County loan found for Family Building Co II LLC",
-"checked_on": "2026-12-07",
+"loan": "NO ADDRESS",
+"lender": "",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
-"why": "approved and loan check ENTITY MATCH",
+"why": "approved and loan check NO ADDRESS",
 "site_code": "NL-963E09EF",
 "builder_on_board": "Family Building Company"
 },
@@ -357,8 +361,8 @@
 "builder": "Scott Lee Homes",
 "project": "Big Pine 2",
 "loan": "UNCLEAR",
-"lender": "open United Community Bank $2.7M loan at 181 Big Pine Rd, past maturity, tie to Big Pine 2 and kind not shown",
-"checked_on": "2026-12-07",
+"lender": "United Community Bank",
+"checked_on": "2026-12-14",
 "web": "pass",
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
@@ -503,8 +507,10 @@
 "lender": "",
 "checked_on": "2026-12-09",
 "web": "pass",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar"
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR",
+"site_code": "NL-0A998F1F",
+"builder_on_board": "Mangum Design-Build"
 }
 ]
 }
