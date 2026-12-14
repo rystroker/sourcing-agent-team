@@ -31,6 +31,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
+| Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company | FAIL | 1 |

@@ -1344,8 +1344,13 @@
    "stops": [
     {
      "result": "unknown",
+     "why": "bad contact info: every email is flagged",
+     "n": 3
+    },
+    {
+     "result": "unknown",
      "why": "no contact on record",
-     "n": 4
+     "n": 1
     }
    ]
   }
@@ -1590,7 +1595,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "no contact on record"
+     "why": "bad contact info: every email is flagged"
     }
    }
   },
@@ -1605,7 +1610,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "no contact on record",
+   "stop_why": "bad contact info: every email is flagged",
    "gates": {
     "timely": {
      "result": "pass",
@@ -1629,7 +1634,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "no contact on record"
+     "why": "bad contact info: every email is flagged"
     }
    }
   },
@@ -2837,8 +2842,8 @@
      "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -4647,7 +4652,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "no contact on record",
+   "stop_why": "bad contact info: every email is flagged",
    "gates": {
     "timely": {
      "result": "pass",
@@ -4671,7 +4676,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "no contact on record"
+     "why": "bad contact info: every email is flagged"
     }
    }
   },
@@ -5427,7 +5432,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "no contact on record",
+   "stop_why": "bad contact info: every email is flagged",
    "gates": {
     "timely": {
      "result": "pass",
@@ -5451,7 +5456,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "no contact on record"
+     "why": "bad contact info: every email is flagged"
     }
    }
   },
@@ -15707,8 +15712,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
