@@ -1,3 +1,12 @@
 id,result,lender,checked_on,note
 pi:1674727,CLEAR,,2026-12-14,"re-check: IMPRESSION HOMES LLC (NC) no loan at 19438 Smith Cir; 4 other loans all Iredell, repaid/superseded; no new loans since 2026-12-07"
 pi:1676325,CLEAR,,2026-12-14,"Evans Coghill Homes LLC and site owner Key Cog Holdings NC II: only site loan $950,000 (Key Cog NC II, private) satisfied 2025-11-18; 0 open construction loans"
+pi:1650362,NO ADDRESS,,2026-12-14,re-check: Four Corners of Charlotte LLC: no new loans; site not testable (no address)
+pi:1675468,CLEAR,,2026-12-14,re-check: South Creek Construction Inc: no new loans; none on site
+pi:1675738,CLEAR,,2026-12-14,re-check: Kinger Homes LLC: no new loans
+pi:1676257,LOAN INTEL,"Ascent Developer Solutions (private money, unaddressed)",2026-12-14,"re-check: Monterey Bay Construction Charlotte LLC: no new loans; Ascent Developer Solutions loans unaddressed, still open, kind undeterminable"
+pi:6591897,CLEAR,,2026-12-14,re-check: Partners in Building LP: no new loans
+pi:6724566,ENTITY MATCH,,2026-12-14,re-check: Cross Custom Homes LLC: 0 loans since 2026-06-01; entity link unconfirmed
+pi_raleigh:11517480,CLEAR,"Garner Douglas (land, Pace Land)",2026-12-14,re-check: TL Hardin Group LLC: no new loans; Pace Land $399k Garner Douglas land loan unchanged (not construction)
+pi_raleigh:19399255,ENTITY MATCH,,2026-12-14,re-check: Family Building Co II LLC: no new loans; entity unconfirmed; site not testable
+pi_raleigh:2502283,UNCLEAR,United Community Bank,2026-12-14,"re-check: Scott Lee Homes Inc: no new loans; UCB $2.7M (2025-05-20, matured, no satisfaction) near site unchanged"
