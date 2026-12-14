@@ -11,3 +11,5 @@ pi_raleigh:484350,CLEAR CONSTRUCTION GROUP LLC,2026-12-14,found,Already unlocked
 pi_raleigh:1408173,Hayden Marshburn Custom Homes LLC,2026-12-14,bad_email,Already unlocked [removed] (free read). One email is tagged undeliverable. Elementix lists two LinkedIn profiles for the name; phones tie to the builder.
 pi:10083168,AISLA LLC,2026-12-14,none_found,"Sole officer (member manager) has a very common name; his earlier unlock (2025-11) resolved to a different person (Clayton Homes sales manager, unrelated email)"
 pi_raleigh:11271190,LAMCO CUSTOM BUILDERS LLC,2026-12-14,found,Already unlocked [removed] (free read). Contact profile names Lamco Custom Builders among his companies (also owns L&L Concrete). Entity is Raleigh-area; projec
+pi:6724566,Cross Custom Homes,2026-12-09,found,backfill 2026-12-14: placed in Allocation with a paid Elementix contact held only in a git-ignored file on Ryan's Mac (radar-loaded main); contact not yet in HubSpot
+pi_raleigh:10639132,Phil Stone Homes,2026-12-09,found,backfill 2026-12-14: placed in Allocation with a paid Elementix contact held only in a git-ignored file on Ryan's Mac (radar-loaded main); contact not yet in HubSpot

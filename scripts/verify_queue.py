@@ -41,7 +41,7 @@ def leads(date, placed=False):
     triage lead, so a placed lead's rule verdict is re-decided each run and an approval the gate withdraws is withdrawn."""
     p = os.path.join(ROOT, "runs", date, "lead-triage.json")
     rows = json.load(open(p, encoding="utf-8"))["rows"]
-    return [r for r in rows if placed or r.get("placed") not in ("Allocation", "Needs contact")]
+    return [r for r in rows if placed or r.get("placed") not in ("Allocation", "Needs contact", "Needs email")]
 
 
 def store():

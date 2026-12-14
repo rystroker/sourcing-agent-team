@@ -269,6 +269,10 @@ def main():
         if p_.split(os.sep)[-2] <= a.date:
             ex.update({x["id"]: x for x in csv.DictReader(open(p_, newline="", encoding="utf-8"))})
     has_contact = LT.F.has_contact   # one home: facts.has_contact
+    # a paid lookup recorded "found" in the tracked ledger (data/registry/contact-lookups.csv) counts even where this machine
+    # has no copy of the git-ignored contact file (2026-12-14: the cloud run dropped Cross Custom and Phil Stone, whose
+    # contacts live in a file on Ryan's Mac); the contact itself reaches the rep only through HubSpot
+    found_led = {k for k, v in LT.F.lookups(a.date).items() if v.get("status") == "found"}
 
     def bad_contact(d):
         """Ryan, 2026-12-09: an Elementix contact whose emails are all flagged (risky, unknown, an employer address) is
@@ -314,10 +318,16 @@ def main():
             continue
         if t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
             line.update(where="Radar", why=f"loan check CLEAR, but {t['lots'] or 'no'} lots on record (buy box is {LT.MIN_LOTS}+): not loaded")
+        elif not has_contact(lead) and bad_contact(ex.get(i) or {}) and not in_hubspot(t, c) and \
+                any((ex.get(i, {}).get(f"contact_{n}_phones") or "").strip() for n in "12"):
+            # Ryan, 2026-12-14: "add a 'Needs Email' to these groups and put them there" ("a - just make sure the rep knows
+            # its only a phone #"): a phone on record, but every email flagged; HubSpot holds no contact without an email
+            line.update(where="Needs email", why=f"approved, loan check {result}; phone only: every email on record is flagged "
+                                                 f"(risky, unknown or an employer address); needs a good email before HubSpot can hold the contact")
         elif not has_contact(lead) and bad_contact(ex.get(i) or {}) and not in_hubspot(t, c):
             line.update(where="Needs contact", why=f"approved, loan check {result}; bad contact info: the Elementix email is flagged "
                                                    f"(risky, unknown or an employer address), not a validated contact; needs analysis")
-        elif not has_contact(lead) and not has_contact(ex.get(i) or {}) and not in_hubspot(t, c):
+        elif not has_contact(lead) and not has_contact(ex.get(i) or {}) and not in_hubspot(t, c) and i not in found_led:
             # Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank"
             line.update(where="Needs contact", why=f"approved, loan check {result}; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar")
         else:
@@ -421,8 +431,8 @@ def main():
     os.makedirs(rd, exist_ok=True)
     json.dump({"date": a.date, "triage": os.path.relpath(tp, ROOT), "rows": report},
               open(os.path.join(rd, "radar-loaded.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    n = {k: sum(1 for r in report if r["where"] == k) for k in ("Allocation", "Radar", "Needs contact")}
-    print(f"{len(report)} approved: {n['Allocation']} to Allocation, {n['Radar']} stay on the Radar, {n['Needs contact']} need a contact"
+    n = {k: sum(1 for r in report if r["where"] == k) for k in ("Allocation", "Radar", "Needs contact", "Needs email")}
+    print(f"{len(report)} approved: {n['Allocation']} to Allocation, {n['Radar']} stay on the Radar, {n['Needs contact']} need a contact, {n['Needs email']} need an email"
           + (" (dry run: nothing loaded)" if a.dry_run else "") + f"; runs/{a.date}/radar-loaded.json")
     for r in report:
         print(f"  {r['where']:<10} {r['builder'][:34]:<34} {r['why']}")

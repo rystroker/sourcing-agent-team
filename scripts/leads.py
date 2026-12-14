@@ -67,6 +67,8 @@ def stage_of(r, verdict, placed):
         return "Checking", "Needs review: web presence", "Ryan", "review the web lookup: release it anyway, or Not a fit"
     if placed.get("where") == "Radar" and (placed.get("why") or "").startswith("web presence not checked"):
         return "Checking", "web presence not checked yet", "Claude", "web lookup on the next release run, then the loan check"
+    if placed.get("where") == "Needs email":   # Ryan, 2026-12-14: phone only; the rep is told, HubSpot needs an email
+        return "Needs contact", "phone only: needs an email", "Ryan", "get a good email (Keenan, Ron or the rep's first call)"
     if placed.get("where") == "Needs contact":
         bad = "bad contact" in (placed.get("why") or "")
         return "Needs contact", "bad contact info" if bad else "no contact found", "Claude", "contact lookup or analysis"

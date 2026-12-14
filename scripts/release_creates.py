@@ -122,6 +122,8 @@ def contact_props(name, title, phones, emails, source):
     if good:
         props["email"] = good[0]
     note = f"Source: {source}." + (f" Unverified emails: {'; '.join(other)}." if other else "")
+    if ph and not good:   # Ryan, 2026-12-14: "just make sure the rep knows its only a phone #"
+        note = "PHONE ONLY: no good email on record; ask for one on the call. " + note
     held = "" if good else "no deliverable email (HubSpot requires one): contact held for Ryan"
     return props, note, held
 

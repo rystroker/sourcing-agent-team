@@ -65,8 +65,8 @@ def queue(rows, facts, have, allowed, in_hs=lambda r: False, web=lambda r: "unkn
             continue
         if r.get("phone") or r.get("email") or r["id"] in have or in_hs(r):
             continue
-        if (tried.get(r["id"]) or {}).get("status") in PL.get("unlock_terminal", []):
-            continue
+        if (tried.get(r["id"]) or {}).get("status") in PL.get("unlock_terminal", []) + ["found"]:
+            continue   # a finished lookup (found, or a dead end) is never bought again
         if gate(r) != "pass":   # Ryan, 2026-12-14: the web presence check comes before the loan check and any paid contact
             continue
         f = facts.get(r["id"], {})

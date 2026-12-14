@@ -86,9 +86,13 @@ function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"b
    the loan check, keep them on the radar tab": Approve queues the loan check; CLEAR goes to Allocation on the next load */
 /* Ryan, 2026-12-07: a plan-stage lead with no address or coordinates skips the loan check ("No address") until Keenan adds lat/long */
 function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:!r.site_known?"No address":Q[r.id]?"Requested":"Not run"}
-function placeHtml(r){if(RES[r.id])return `<small class="tg-on">${e(RES[r.id])}</small>`;if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
+function placeHtml(r){if(RES[r.id])return `<small class="tg-on">${e(RES[r.id])}</small>`;
+if(r.placed==="Needs email")return `<small class="tg-stay">Phone only: needs a good email</small>`;
+if(r.placed==="Needs contact")return `<small class="tg-stay">No phone or email found</small>`;
+if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
 if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
 if(r.placed==="Needs contact")return `<small class="tg-stay">Needs a contact: back on the Signal Radar</small>`;
+if(r.placed==="Needs email")return `<small class="tg-stay">Phone only: needs a good email</small>`;
 if(!/IN PLACE|DROP/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
 return `<small class="tg-stay">Stays on the Signal Radar</small>`}
 /* Ryan, 2026-12-14: "the web presence check should happen before the loan check. and we need to show that check in a column
@@ -101,8 +105,11 @@ if(st==="pass"||ov)return Kit.chip(ov?"Passed (you released it)":"Passed","ok")+
 if(st==="hold")return Kit.chip("Needs review","warn")+`<small>${e(why.replace(/^web lookup: /,""))}${D[r.id]!=="Approve"?" · approve to release anyway":""}</small>`+(D[r.id]==="Approve"?`<button type="button" class="k-btn k-sm" data-ov="${e(r.id)}">Release anyway</button>`:"");
 return Kit.chip("Not checked","neutral")+`<small>${why0.indexOf("personal email")>=0?"personal email only · ":""}checked when released</small>`}
 /* Ryan, 2026-12-07 ("A"): leads that reached Allocation leave the working list for a collapsed "Sent to Allocation" group */
-const OFF=r=>r.placed==="Allocation"||r.placed==="Needs contact";
-function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro)&&!OFF(r))}
+/* Ryan, 2026-12-14: "add a 'Needs Email' to these groups and put them there": approved leads waiting on a contact are their
+   own views (Needs contact, Needs email), never pinned above the suggestions */
+const OFF=r=>r.placed==="Allocation"||r.placed==="Needs contact"||r.placed==="Needs email";
+const inView=(r,k)=>k==="Needs contact"||k==="Needs email"?r.placed===k:r.suggest===k&&!OFF(r);
+function rows(){return R.filter(r=>inView(r,view)&&(!metro||r.metro===metro))}
 /* Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank": approved,
    loan checked, but no phone or email from Keenan's tab or the Elementix lookup. Leaves when a contact appears. */
 function needHtml(){const S=R.filter(r=>r.placed==="Needs contact");if(!S.length)return "";const c=!!shut.need;
@@ -142,7 +149,7 @@ REL&&REL.status==="done"?`Released ${e(hm(REL.done_at||REL.at))} ET${REL.result?
 REL&&REL.status==="blocked"?`Stopped ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:"";
 return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1"${n&&!q?"":" disabled"}>${q?(REL.status==="running"?"Release running":"Release saved"):`Release ${n} approval${n===1?"":"s"} to Allocation`}</button>${st?`<small>${st}</small>`:""}</span>`}
 function draw(){const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
-const mets=[...new Set(R.filter(r=>r.suggest===view).map(r=>r.metro))].sort();
+const mets=[...new Set(R.filter(r=>inView(r,view)).map(r=>r.metro))].sort();
 const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});
 const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
 const body=groups.map(([k,g])=>{const n=lim[view+gb+k]||25,run=g.rows.filter(r=>r.loan&&r.loan!=="Not run").length,req=g.rows.filter(r=>loanOf(r)==="Requested").length,todo=g.rows.filter(r=>loanOf(r)==="Not run");
@@ -150,12 +157,12 @@ const sk=view+gb+k,closed=!!shut[sk];
 return `<tr class="tg-gh"><td colspan="11"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"} · loan check: ${run} run, ${req} requested, ${todo.length} not run</span>
 ${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`+
 (closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="11"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
-root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${R.filter(r=>r.suggest===k&&!OFF(r)).length}</span></button>`).join("")}</div>
+root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold","Needs contact","Needs email"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":k==="Hold"?"Held":k}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span>${relHtml()}</div>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Keenan's grade</th><th>Our checks</th><th>Web presence</th><th>Loan check</th><th>HubSpot</th><th>Your call</th></tr></thead><tbody>
-${needHtml()}${body||`<tr><td colspan="11">No leads here.</td></tr>`}${sentHtml()}</tbody></table></div>`;}
+${body||`<tr><td colspan="11">No leads here.</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
