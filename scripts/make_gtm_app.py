@@ -91,8 +91,6 @@ if(r.placed==="Needs email")return `<small class="tg-stay">Phone only: needs a g
 if(r.placed==="Needs contact")return `<small class="tg-stay">No phone or email found</small>`;
 if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
 if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
-if(r.placed==="Needs contact")return `<small class="tg-stay">Needs a contact: back on the Signal Radar</small>`;
-if(r.placed==="Needs email")return `<small class="tg-stay">Phone only: needs a good email</small>`;
 if(!/IN PLACE|DROP/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
 return `<small class="tg-stay">Stays on the Signal Radar</small>`}
 /* Ryan, 2026-12-14: "the web presence check should happen before the loan check. and we need to show that check in a column
@@ -112,16 +110,14 @@ const inView=(r,k)=>k==="Needs contact"||k==="Needs email"?r.placed===k:r.sugges
 function rows(){return R.filter(r=>inView(r,view)&&(!metro||r.metro===metro))}
 /* Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank": approved,
    loan checked, but no phone or email from Keenan's tab or the Elementix lookup. Leaves when a contact appears. */
-function needHtml(){const S=R.filter(r=>r.placed==="Needs contact");if(!S.length)return "";const c=!!shut.need;
-return `<tr class="tg-gh"><td colspan="11"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="need" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Needs contact</b><span>${S.length} approved lead${S.length===1?"":"s"} with no phone or email · they go to Allocation once a contact is found</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
 function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
 <td>${e(r.metro)}<span class="tg-p">${e(r.county)}</span></td><td>${Kit.chip(r.kind,tone(r.kind))}<span class="tg-p">${e(r.window)}</span></td>
 <td class="tg-d">${e(r.date?Kit.date(r.date):"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
-<td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.checks.length?e(r.checks.join("; ")):"none"}${r.web==="no"?" "+Kit.chip("NO WEBSITE","neutral"):""}${r.verify?`<div class="tg-v">${Kit.chip("Verify: "+r.verify,r.verify==="Approve"?"ok":r.verify==="Reconsider"?"bad":"warn")}${r.verify_fixes?`<small>${e(r.verify_fixes)}</small>`:""}</div>`:""}</td>
+<td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.placed==="Needs email"?"Phone only: no good email":r.checks.length?e(r.checks.join("; ")):"none"}${r.web==="no"?" "+Kit.chip("NO WEBSITE","neutral"):""}${r.verify?`<div class="tg-v">${Kit.chip("Verify: "+r.verify,r.verify==="Approve"?"ok":r.verify==="Reconsider"?"bad":"warn")}${r.verify_fixes?`<small>${e(r.verify_fixes)}</small>`:""}</div>`:""}</td>
 <td class="tg-g">${webHtml(r)}</td>
 <td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${placeHtml(r)}</td>
 <td>${r.hubspot_url&&/^https:\/\//.test(r.hubspot_url)?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener">Open ↗</a>`:"not in HubSpot"}</td>
-<td><div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div></td></tr>
+<td>${r.placed==="Needs contact"||r.placed==="Needs email"?`<small>Approved, waiting on ${r.placed==="Needs email"?"an email":"a contact"}</small>`:`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div>`}</td></tr>
 ${open[r.id]?`<tr class="tg-more"><td colspan="11"><b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
@@ -162,7 +158,7 @@ root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg"
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span>${relHtml()}</div>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Keenan's grade</th><th>Our checks</th><th>Web presence</th><th>Loan check</th><th>HubSpot</th><th>Your call</th></tr></thead><tbody>
-${body||`<tr><td colspan="11">No leads here.</td></tr>`}${sentHtml()}</tbody></table></div>`;}
+${body||`<tr><td colspan="11">${view==="Needs contact"||view==="Needs email"?"None waiting on a contact.":"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
