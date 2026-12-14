@@ -100,3 +100,6 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-14T18:29:33Z,AO-Bff3669c7-NL-794DFB0E,LAMCO CUSTOM BUILDERS,verified,62356545638,270284209460,,"read back 2026-12-14: Lead 614811023627 on company 62356545638 + contact 270284209460; pipeline lead-pipeline-id, stage new-stage-id; owner blank",create_lead,,614811023627
 2026-12-14T18:29:33Z,AO-B9e12e93d-NL-684165C2,CLEAR CONSTRUCTION GROUP,created,62356544839,270284643362,,,create_lead,,614811023628
 2026-12-14T18:29:33Z,AO-B9e12e93d-NL-684165C2,CLEAR CONSTRUCTION GROUP,verified,62356544839,270284643362,,"read back 2026-12-14: Lead 614811023628 on company 62356544839 + contact 270284643362; pipeline lead-pipeline-id, stage new-stage-id; owner blank",create_lead,,614811023628
+2026-12-14T19:45:00Z,B1d7800a5,R & A Custom Builders LLC,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-14",create_company,,
+2026-12-14T19:45:00Z,B94693bc7,Mangum Design-Build,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-14",create_company,,
+2026-12-14T19:45:01Z,Be2dd994e,Giddens Homes,intent,,,,"create_company: live duplicate search to run, then write; plan 2026-12-14",create_company,,
