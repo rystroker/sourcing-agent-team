@@ -160,8 +160,12 @@ def main():
         lc = (life.get(b) or ["", ""])[0]
         # Ryan, 2026-12-09: Engaged needs the prospect's effort, so HubSpot "Engaged" alone no longer blocks a pick (My Engaged
         # Builders already requires an effort); Pipeline / Customer still do.
-        if picks[b] in TAG and (b in engaged or lc in ("opportunity", "customer")):
-            why = f"in {engaged[b].title()}'s My Engaged Builders" if b in engaged else f"HubSpot lifecycle {LATE[lc]}"
+        # Ryan, 2026-12-14: "If a project Is released to the allocation pool, and they are already egnaged, they go directly to
+        # the My Engaged Builders Section for the Rep that owns It. If they are engaged, but show no ownership, they still go
+        # the Rough". Only a builder owned by a rep and engaged (that rep's My Engaged Builders) is kept out; a HubSpot stage
+        # alone (Engaged, Pipeline, Customer) with no rep owner no longer blocks the load.
+        if picks[b] in TAG and b in engaged:
+            why = f"in {engaged[b].title()}'s My Engaged Builders"
             skipped.append((b, picks[b], why)); problems.append(f"{b}: picked for {picks[b]}, not added: Engaged or later ({why})")
             # Ryan, 2026-12-11 (JSJ Builders): a pick loaded earlier today that a later pull shows engaged left the Rough today.
             # rough.py rebuilt today without it, so close its entry in the record (Ryan's standing rule, 2026-12-04)

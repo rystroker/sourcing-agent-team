@@ -177,7 +177,8 @@ Finding: both reps log emails and almost no calls; HubSpot cannot say whether ca
 - **Land** (owned, no plan or plat): ranked after scored builders in two groups (deed inside 24 months; older or
   undated), by latest deed, no score. Not dealt to reps until Ryan approves a land opener.
 - **Projects already building** are not prioritized and get no loan check.
-- **Engaged or later never enters the Rough.**
+- **Engaged and owned by a rep never enters the Rough:** a released builder already engaged goes to the owning rep's My
+  Engaged Builders; engaged with no rep owner (blank or a departed rep) still goes to the Rough (Ryan, 2026-12-14).
 
 **Loan screen**
 

@@ -843,18 +843,21 @@ function save0(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}
 /* Ryan, 2026-12-14 ("the sourcing app should be a reflection of the GTM Strategy App"; Lead Ledger plan chunk 4): picks and
    releases are made on the GTM app only (its db "picks"). The Sourcing app shows them read-only from the build's snapshot. */
 const RO=/*RO*/false,SNAP=/*SNAP*/null;
+/* Ryan, 2026-12-14 ("why are there only 4 builders in the Allocation Pool?"): a released pick that was already loaded or
+   skipped, for a builder in no Rough now (taken off, or refused at load), no longer holds the builder: it is back in the Pool. */
+const STALE=x=>!!(x&&x.released_at&&x.loaded_at&&!D.some(r=>key(r)===x.builder&&r.kept));
 const RUN="__RUN__",COL="picks",OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID="",SYNC={},REL={};
 const did=k=>k.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,140);
 function pmsg(t){const m=document.getElementById("share");if(m)m.textContent=t}
 function save(){save0();push()}
 async function push(){if(!DB)return;for(const r of D){const k=key(r),v=(k in P)?P[k]:"";if((k in SYNC?SYNC[k]:"")===v)continue;SYNC[k]=v;delete REL[k];delete SUG[k];
 try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:v,at:new Date().toISOString(),by:UID||""})}catch(e){pmsg("A pick was not saved for everyone ("+((e&&e.code)||"error")+"); it stays in this browser.")}}}
-(async()=>{try{if(RO){P={};REL={};SUG={};(SNAP||[]).forEach(x=>{if(x&&typeof x.builder==="string"&&x.pick in OK){P[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});preset();draw();pmsg("Ryan picks and releases on the GTM app; shown here as of the last update.");const _rs=document.getElementById("reset");if(_rs)_rs.remove();const _pn=document.getElementById("picknote");if(_pn)_pn.textContent="View only. Ryan picks and releases on the GTM app. A released pick shows a clock icon; a pick with no clock is not released yet.";return}
+(async()=>{try{if(RO){P={};REL={};SUG={};(SNAP||[]).forEach(x=>{if(x&&typeof x.builder==="string"&&x.pick in OK&&!STALE(x)){P[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});preset();draw();pmsg("Ryan picks and releases on the GTM app; shown here as of the last update.");const _rs=document.getElementById("reset");if(_rs)_rs.remove();const _pn=document.getElementById("picknote");if(_pn)_pn.textContent="View only. Ryan picks and releases on the GTM app. A released pick shows a clock icon; a pick with no clock is not released yet.";return}
 const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){pmsg("Picks are saved in this browser only.");return}
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>pmsg("Shared picks have not loaded yet; picks stay in this browser for now."),10000);
 db.collection(COL).onSnapshot(sn=>{clearTimeout(t);if(!DB){DB=db;P={};preset();SYNC=Object.assign({},P)}
-REL={};SUG={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK){P[x.builder]=x.pick;SYNC[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});
+REL={};SUG={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK&&!STALE(x)){P[x.builder]=x.pick;SYNC[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});
 save0();draw();pmsg("Picks are shared: everyone who opens this board sees the same picks.")},
 e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
 /* Engagement checks answered on the Call Sheets tab (db engage_checks) free a locked dot at once (Ryan, 2026-12-07). */
@@ -1651,16 +1654,8 @@ def main():
         if t_ and not c.get("kept"):
             c["band"], c["group_label"] = 9, BANDS[9]
             c["heads"] = (f"Engaged: in {t_.title()}'s My Engaged Builders, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
-    # Same rule from the HubSpot lifecycle pulled for released picks (launch/picks-lifecycle.json, read-only): a builder at
-    # Engaged / Pipeline / Customer was skipped at the load, so it is not offered again (City Choice, 2026-12-07).
-    _lp = os.path.join(ROOT, "runs", RUN, "launch", "picks-lifecycle.json")
-    _life = json.load(open(_lp, encoding="utf-8")).get("builders", {}) if os.path.exists(_lp) else {}
-    _LATE = {"salesqualifiedlead": "Engaged", "opportunity": "Pipeline", "customer": "Customer"}
-    for c in board:
-        lc_ = (_life.get(c["sheet_builder"]) or _life.get(c.get("builder", "")) or ["", ""])[0]
-        if lc_ in _LATE and not c.get("kept") and c.get("band") != 9:
-            c["band"], c["group_label"] = 9, BANDS[9]
-            c["heads"] = (f"Engaged or later: HubSpot lifecycle {_LATE[lc_]}, so not allocated to the Rough. " + (c.get("heads") or "")).strip()
+    # Ryan, 2026-12-14 ("If they are engaged, but show no ownership, they still go the Rough"): the HubSpot stage alone no
+    # longer moves a builder to the Engaged group; only a rep's My Engaged Builders (above) keeps it off the Pool.
     page = DRAFT.replace("__DATA__", json.dumps(board).replace("</", "<\\/")).replace("__BANDS__", json.dumps(BANDS)).replace("__WEBFLAG__", json.dumps(_F.WEB["flag"])).replace("__RS__", json.dumps(rough_strip())).replace("__CAP__", str(_F.rough_size()))
     if INROUGH:   # picks start from today's Rough: a fresh store per run date, and the tally says "in Ben's Rough"
         page = page.replace('localStorage.getItem("picks2")', f'localStorage.getItem("picks-{RUN}")').replace('localStorage.setItem("picks2"', f'localStorage.setItem("picks-{RUN}"')
