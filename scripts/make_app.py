@@ -332,11 +332,26 @@ def rules_footer(run):
             '<ul style="margin:8px 0 0 18px;padding:0">' + li + '</ul></details>')
 
 
+def picks_snapshot(run):
+    """The GTM app's picks as copied into runs/<d>/launch/picks.json ({"docs": [...]}) -> a JS array literal (no markup)."""
+    p = os.path.join(run, "launch", "picks.json")
+    try:
+        docs = json.load(open(p, encoding="utf-8")).get("docs") or []
+    except (OSError, ValueError, AttributeError):
+        docs = []
+    keep = ("builder", "pick", "released_at", "loaded_at", "by")
+    rows = [{k: d.get(k) for k in keep if isinstance(d.get(k), str)} for d in docs if isinstance(d, dict)]
+    return json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
+
+
 def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
     links, css, mods, js = [UI.FONTS], [kit_css(), SHELL_CSS, NAV_CSS], [], []
     for mid, label, rel in MODULES:
-        c, sec, j, lg = module(mid, label, open(os.path.join(run, rel), encoding="utf-8").read(), links)
+        src = open(os.path.join(run, rel), encoding="utf-8").read()
+        if mid == "allocation":   # Lead Ledger plan chunk 4 (Ryan, 2026-12-14): a read-only mirror of the GTM app's picks
+            src = src.replace("/*RO*/false", "true").replace("/*SNAP*/null", picks_snapshot(run))
+        c, sec, j, lg = module(mid, label, src, links)
         if lg and not globals().get("_LOGO"):
             globals()["_LOGO"] = lg
         if mid == "call-sheets":

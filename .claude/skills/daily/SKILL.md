@@ -43,8 +43,9 @@ with no answer. Answers are read, never edited or deleted.
 
 **Released picks (Ryan, 2026-12-07: "the sales mgr needs the ability to select ben or mike - and show that In the PICK
 column, before those picks are released to the CALL SHEETs TAB"; "A": they load at the next update).** Right after
-`rough.py` (step 1 of the Rough block): read the shared app's db collection `picks` (ArtifactData `list`, url
-https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz) to `runs/<today>/launch/picks.json`, then
+`rough.py` (step 1 of the Rough block): read the **GTM app's** db collection `picks` (ArtifactData `list`, url
+https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S; Ryan, 2026-12-14: picks are made and released on the GTM app only, the Sourcing app shows them read-only)
+to `runs/<today>/launch/picks.json`, then
 `python3 -I scripts/load_picks.py --date <today> --picks runs/<today>/launch/picks.json --released-only --apply --quote "Released on the Allocation board by Ryan (<released_at>)"`.
 Only Ben / Mike picks with `released_at` and no `loaded_at` load; picks not released stay on the board. Then set
 `loaded_at` on each loaded pick document (ArtifactData `batch`, pinned to the version read) so it is not loaded twice,
@@ -188,8 +189,8 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    at each stage from Keenan's sheet to a Deal, against the last table, and the narrowest stage. Put the table and its
    narrowest stage at the top of Ryan's note. Any day may run it; Friday's is the one that picks the next module.
    **Passed builders (Ryan, 2026-12-06: "If they are PASSed, take them off of the Priority Projects and add to the GTM
-   Strategist tab for friday clean up").** Before `make_app.py`, read the shared app's db collection `picks` (ArtifactData
-   `list`) and write `runs/<today>/launch/picks-snapshot.json` as {builder: pick}; the GTM Strategist tab lists every
+   Strategist tab for friday clean up").** Before `make_app.py`, read the GTM app's db collection `picks` (ArtifactData
+   `list`, url https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S) and write `runs/<today>/launch/picks-snapshot.json` as {builder: pick}; the GTM Strategist tab lists every
    "Pass" from it. On Ryan's word on Friday, clear a pass by setting that pick to "" in the db (the builder returns to
    Allocation).
    **Fridays, map taps (Ryan, 2026-12-06: "put the count in my Friday note").** Read the shared app's db collection

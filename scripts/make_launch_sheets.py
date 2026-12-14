@@ -840,13 +840,17 @@ function save0(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}
 /* Shared picks (Ryan, 2026-12-03: "B, build the shared picks"): every pick is a document in the board's db, so all
    viewers see the same picks and Claude reads them to load the Rough on Ryan's word. Without the db the page works as
    before, with picks kept in this browser only. */
+/* Ryan, 2026-12-14 ("the sourcing app should be a reflection of the GTM Strategy App"; Lead Ledger plan chunk 4): picks and
+   releases are made on the GTM app only (its db "picks"). The Sourcing app shows them read-only from the build's snapshot. */
+const RO=/*RO*/false,SNAP=/*SNAP*/null;
 const RUN="__RUN__",COL="picks",OK={Ben:1,Mike:1,Pass:1,"":1};let DB=null,UID="",SYNC={},REL={};
 const did=k=>k.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,140);
 function pmsg(t){const m=document.getElementById("share");if(m)m.textContent=t}
 function save(){save0();push()}
 async function push(){if(!DB)return;for(const r of D){const k=key(r),v=(k in P)?P[k]:"";if((k in SYNC?SYNC[k]:"")===v)continue;SYNC[k]=v;delete REL[k];delete SUG[k];
 try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:v,at:new Date().toISOString(),by:UID||""})}catch(e){pmsg("A pick was not saved for everyone ("+((e&&e.code)||"error")+"); it stays in this browser.")}}}
-(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){pmsg("Picks are saved in this browser only.");return}
+(async()=>{try{if(RO){P={};REL={};SUG={};(SNAP||[]).forEach(x=>{if(x&&typeof x.builder==="string"&&x.pick in OK){P[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});preset();draw();pmsg("Ryan picks and releases on the GTM app; shown here as of the last update.");return}
+const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){pmsg("Picks are saved in this browser only.");return}
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>pmsg("Shared picks have not loaded yet; picks stay in this browser for now."),10000);
 db.collection(COL).onSnapshot(sn=>{clearTimeout(t);if(!DB){DB=db;P={};preset();SYNC=Object.assign({},P)}
@@ -902,7 +906,7 @@ h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed 
 /* Ryan, 2026-12-07: "add the same blue header ... as well as the section on the left. call the section on the left The Rough" */
 const toGo=D.filter(r=>callable(r)&&eb(r)!==AL&&eb(r)!==PS).length;
 const pend=pending();
-document.getElementById("list").innerHTML=`<div class="al-sub"><em class="np">New Prospects</em>The Rough <span>${toGo} to allocate</span>${pend.length?`<button type="button" class="relbtn" id="release" title="Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
+document.getElementById("list").innerHTML=`<div class="al-sub"><em class="np">New Prospects</em>The Rough <span>${toGo} to allocate</span>${pend.length&&!RO?`<button type="button" class="relbtn" id="release" title="Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
@@ -915,7 +919,7 @@ const oth=r.others.length?Kit.top3(r.others.map(o=>`<div>${e(o.name)}: ${e(o.det
 const BH=Kit.bh(r,{rank:cur+1});
 const pk=P[key(r)]||"",ST=pk==="Ben"||pk==="Mike"?Kit.chip((r.kept===pk?"In ":"Allocated to ")+pk+(r.kept===pk?"'s Rough":""),"ok"):pk==="Pass"?Kit.chip("Passed","neutral"):Kit.chip("Not allocated","warn");
 const SB=`<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">${e(eb(r)===AL?"Allocated":eb(r)===PS?"Passed":BANDS[r.band]||"")}</span>${ST}${r.loan_check?Kit.chip("Loan check: "+r.loan_check,LTONE(r.loan_check,r)):""}${r.web==="no"?Kit.chip(WEBFLAG,"neutral"):""}${r.entity_flag?Kit.chip(r.entity_flag,"warn"):""}${/^https:\/\//.test(r.web_url||"")?`<a class="k-link" href="${e(r.web_url)}" target="_blank" rel="noopener" style="margin-left:6px;font-size:13px">Website ↗</a>`:""}</section>`;
-document.getElementById("file").innerHTML=`${SB}<div class="pick">${["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
+document.getElementById("file").innerHTML=`${SB}<div class="pick">${RO?"":["Ben","Mike","Pass"].map(w=>`<button class="k-btn pk" data-w="${w}" aria-pressed="${p===w}">${w==="Pass"?"Pass (P)":w+" takes it ("+w[0]+")"}</button>`).join("")}</div>${BH.html}${BH.chart}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>Funding today</div><div>${e(r.fund)}</div></div>
@@ -957,17 +961,18 @@ function draw(){if(eb(D[cur])===AL&&!alOk){const j=order().find(i=>eb(D[i])!==AL
    released (dashed); Released = waiting for the next update (solid, clock); In Rough = loaded. */
 function pending(){return D.filter(r=>{const k=key(r),p=P[k];return (p==="Ben"||p==="Mike")&&r.kept!==p&&!REL[k]})}
 function pickCell(r){const k=key(r),p=P[k]||"";if(p==="Pass")return Kit.chip("Pass","neutral");
+if(RO&&(p==="Ben"||p==="Mike")&&r.kept!==p&&!REL[k])return `<span class="pkst" title="Picked by Ryan, not released yet">${Kit.rep(p)}</span>`;if(RO&&!p)return "";
 if((p==="Ben"||p==="Mike")&&r.kept===p)return `<span class="pkst in" title="In ${p}'s Rough">${Kit.rep(p)}</span>`;
 if((p==="Ben"||p==="Mike")&&REL[k])return `<span class="pkst rel" title="Released ${e(String(REL[k].r).slice(0,10))}: loads into ${p}'s Rough at the next update">${Kit.rep(p)}<em>◷</em></span>`;
 return `<span class="pq-g" role="group" aria-label="Pick a rep">${["Ben","Mike"].map(w=>`<span class="pq${p===w?(SUG[k]?" sug":" on"):""}" role="button" tabindex="0" data-pq="${w}" aria-pressed="${p===w&&!SUG[k]}" title="${p===w?(SUG[k]?"Suggested for "+w+" by the refill: click to accept":"Picked for "+w+", not released yet: click to undo"):"Pick for "+w}">${w[0]}</span>`).join("")}</span>`}
 /* a suggested pick: clicking its rep accepts it (it becomes Ryan's pick and takes the slot) */
 function accept(k,w,el){if(slots(w).open<=0){noRoom(el);return true}delete SUG[k];delete SYNC[k];save();draw();return true}
-function quick(i,w,el){const k=key(D[i]);if(P[k]===w&&SUG[k]){accept(k,w,el);return}if(P[k]===w)delete P[k];else{if(slots(w).open<=0){noRoom(el);return}P[k]=w}save();draw()}
-async function release(){const L=pending();if(!L.length)return;if(!DB){pmsg("Release needs the shared store, which is not available here; tell Claude in chat instead.");return}
+function quick(i,w,el){if(RO)return;const k=key(D[i]);if(P[k]===w&&SUG[k]){accept(k,w,el);return}if(P[k]===w)delete P[k];else{if(slots(w).open<=0){noRoom(el);return}P[k]=w}save();draw()}
+async function release(){if(RO)return;const L=pending();if(!L.length)return;if(!DB){pmsg("Release needs the shared store, which is not available here; tell Claude in chat instead.");return}
 const at=new Date().toISOString();L.forEach(r=>REL[key(r)]={r:at,l:""});draw();let bad=0;
 for(const r of L){const k=key(r);try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:P[k],at,by:UID||"",released_at:at,released_by:UID||""})}catch(_){bad++;delete REL[k]}}
 draw();pmsg(bad?`${bad} release${bad===1?"":"s"} not saved; try again.`:`Released ${L.length} pick${L.length===1?"":"s"}: they load into the reps' Roughs and Call Sheets at the next update.`)}
-function pick(w){const k=key(D[cur]);if(P[k]===w&&SUG[k]){accept(k,w,document.querySelector('#file .pk[data-w="'+w+'"]'));return}if(P[k]===w){delete P[k]}else{if((w==="Ben"||w==="Mike")&&slots(w).open<=0){noRoom(document.querySelector('#file .pk[data-w="'+w+'"]'));return}const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
+function pick(w){if(RO)return;const k=key(D[cur]);if(P[k]===w&&SUG[k]){accept(k,w,document.querySelector('#file .pk[data-w="'+w+'"]'));return}if(P[k]===w){delete P[k]}else{if((w==="Ben"||w==="Mike")&&slots(w).open<=0){noRoom(document.querySelector('#file .pk[data-w="'+w+'"]'));return}const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&eb(D[cur])===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{if(ev.target.closest("#release")){release();return}const q=ev.target.closest(".pq");if(q){const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq,q);return}const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;alOk=true;draw()});
 document.getElementById("list").addEventListener("keydown",ev=>{const q=ev.target.closest(".pq");if(q&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();ev.stopPropagation();const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq,q)}});

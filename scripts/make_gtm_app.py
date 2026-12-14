@@ -802,7 +802,12 @@ GTM_BTN_CSS = """
 def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
     mods_def = [(m, l, open(os.path.join(run, r), encoding="utf-8").read()) for m, l, r in A.MODULES]
-    mods_def = [(m, l, s.replace('const db=c&&c.use?await c.use("db"):null;', 'const db=null;') if m == "allocation" else s) for m, l, s in mods_def]
+    # Ryan, 2026-12-14 (Lead Ledger plan chunk 4): the GTM app is where picks are made and released, in its own db "picks"
+    # (it was db=null here since 2026-12-04, so picks stayed in the browser). Engagement-check answers stay in the Sourcing
+    # app's db, so only that reader is switched off here.
+    _ECK = 'let ECKA={};(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;'
+    mods_def = [(m, l, s.replace(_ECK, 'let ECKA={};(async()=>{try{const c=window.claude;const db=null;') if m == "allocation" else s)
+                for m, l, s in mods_def]
     mods_def += [("radar", "Signal Radar", signal_radar_page(date)), ("explorer", "Signal Explorer", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
     links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, A.NAV_CSS, GTM_BTN_CSS], [], []
     logo = None

@@ -50,7 +50,8 @@ republished the live page, and never reached git. Rules:
 Threads (Ryan, 2026-12-09, "A": split by concept): **LEADS** (the triage thread: Radar → triage → Verify → Allocation Pool → contacts → HubSpot creates) and **REPS** ("Agent Architecture v1.4": Rough → Loop → call sheets → Scoreboard → HubSpot pulls). They hand off at the Allocation Pool. See `reference/handoff-leads-2026-12-09.md`.
 
 ## Mid-day rebuild: pull the app db first (Ryan, 2026-12-11)
-A rebuild reads copies of the shared app db. Before any mid-day rebuild: ArtifactData `list` of `engage_checks` and `picks`
+A rebuild reads copies of the app dbs. Before any mid-day rebuild: ArtifactData `list` of `engage_checks` (Sourcing app) and
+`picks` (**GTM app**, https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S; Ryan, 2026-12-14: picks live only there, the Sourcing app mirrors them read-only)
 to `runs/<today>/launch/engage-checks.json` and `picks.json` (`{"docs": [...]}`), then `rough.py`, `load_picks.py
 --released-only --apply` (set `loaded_at` in the db, pinned), `funnel.py --sync`, then `refresh_today.py`. refresh_today
 prints this under BEFORE YOU PUBLISH when either copy is older than an hour.

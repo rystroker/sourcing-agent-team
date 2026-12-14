@@ -152,6 +152,11 @@
    "pattern": "hourly Publisher is the only publisher|the Publisher is the only publisher|only the (hourly )?Publisher publishes",
    "allow_if": "retired|D-014|no hourly Publisher|there is no",
    "why": "D-014 (Ryan, 2026-12-11): no hourly Publisher; the morning run publishes both apps, and the thread that changes main publishes. The 2026-12-14 run skipped publishing because of this line"
+  },
+  {
+   "pattern": "shared app's db collection `picks`|picks.{0,40}1MxkQPm8jLbTLzwjgRJqPz",
+   "allow_if": "retired|GTM app",
+   "why": "Lead Ledger chunk 4 (Ryan, 2026-12-14: \"the sourcing app should be a reflection of the GTM Strategy App\"): picks are made, released and stored on the GTM app only; the Sourcing app mirrors them read-only"
   }
  ],
  "rules_must_match": [
