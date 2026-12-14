@@ -1360,11 +1360,16 @@
   {
    "gate": "Reachable",
    "in": 7,
-   "kept": 6,
+   "kept": 5,
    "stops": [
     {
      "result": "unknown",
      "why": "no contact on record",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "bad contact info: every email is flagged",
      "n": 1
     }
    ]
@@ -1403,45 +1408,6 @@
     "theirs": {
      "result": "pass",
      "why": "parcel owner LEMA PROPERTIES LP is the builder (registry)"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "pi_raleigh:477677",
-   "builder": "JS Development / Envision Homes group (Raleigh)",
-   "builder_id": "B7fcc2103",
-   "project": "Randall Farms Subdivision",
-   "county": "Wake",
-   "metro": "Raleigh",
-   "lots": 60,
-   "source": "lead tab",
-   "stop": null,
-   "stop_result": "pass",
-   "stop_why": "qualified",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-07-01 (166 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "60 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "pass",
-     "why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
     },
     "reachable": {
      "result": "pass",
@@ -1609,7 +1575,6 @@
  "qualified_builders": [
   "CLEAR CONSTRUCTION GROUP LLC",
   "Evans Coghill Homes",
-  "JS Development / Envision Homes group (Raleigh)",
   "LEMA Properties LP",
   "MX4 Real Estate & Investments Group / MX4 Construction",
   "SKYLINE HOME BUILDERS LLC"
@@ -1844,8 +1809,8 @@
      "why": "no exact parcel: no address on record (see source link)"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -1936,9 +1901,9 @@
    "metro": "Raleigh",
    "lots": 60,
    "source": "lead tab",
-   "stop": null,
-   "stop_result": "pass",
-   "stop_why": "qualified",
+   "stop": "Reachable",
+   "stop_result": "unknown",
+   "stop_why": "no contact on record",
    "gates": {
     "timely": {
      "result": "pass",
@@ -1961,8 +1926,8 @@
      "why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -2897,8 +2862,8 @@
      "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -5487,7 +5452,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "no contact on record",
+   "stop_why": "bad contact info: every email is flagged",
    "gates": {
     "timely": {
      "result": "pass",
@@ -5511,7 +5476,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "no contact on record"
+     "why": "bad contact info: every email is flagged"
     }
    }
   },
@@ -14987,8 +14952,8 @@
      "why": "parcel owner ELIZABETH GLOWACZ not tied to the builder"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -15767,8 +15732,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },

@@ -4,16 +4,16 @@
   "hubspot": {
    "label": "HubSpot",
    "kind": "refresh",
-   "ok_hours": 6,
-   "warn_hours": 24,
    "owner": "Claude's morning run",
-   "fix": "Re-run today's HubSpot refresh. If a pull fails, nothing publishes.",
+   "fix": "Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes.",
    "affects": [
     "call-sheets",
     "scoreboard",
     "allocation"
    ],
-   "affects_text": "Call Sheets, Scoreboard, contacts on Allocation"
+   "affects_text": "Call Sheets, Scoreboard, contacts on Allocation",
+   "max_gap_to_build_hours": 1,
+   "stale_after": "previous ET day"
   },
   "sheet": {
    "label": "Keenan's sheet",
