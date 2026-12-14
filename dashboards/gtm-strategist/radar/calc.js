@@ -1,4 +1,4 @@
-dash.calc('project_view', {
+const BX_PROJECT_VIEW = {
 title: 'Project stage timing',
 description: 'Each project with homes in its stage, stage age, last permit or sale, % sold, sales pace and why it is in its stage.',
 inputs: ['projects'],
@@ -63,6 +63,7 @@ why = 'No permit or sale since ' + mon(d) + ' (' + n1(m) + ' months, over 3 year
 }
 return {
 sheet_row: p.sheet_row,
+row_id: p.row_id,
 builder: p.builder,
 stage_short: st,
 units_in_stage: units,
@@ -79,7 +80,10 @@ why,
 };
 });
 },
-});
+};
+dash.calc('project_view', BX_PROJECT_VIEW);
+// Signal Explorer's Projects view (Keenan, 2026-12-14): the same stage logic over the live Projects & land tab
+dash.calc('project_live_view', Object.assign({}, BX_PROJECT_VIEW, {title: 'Project stage timing (live tab)', inputs: ['projects_live']}));
 dash.calc('builder_view', {
 title: 'Builder time in stage',
 description: 'Per builder: homes that entered land, lots ready, building or stalled in the last 3, 6 and 12 months, newest stage start, and average months in each stage weighted by homes.',

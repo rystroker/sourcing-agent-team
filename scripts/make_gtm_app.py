@@ -306,6 +306,78 @@ def triage_section(date):
     return head, js
 
 
+LIVE_NUM = {"months_in_stage", "acres", "lots", "homes_permitted", "homes_sold", "lat", "lon", "outline_acres",
+            "builder_projects_in_list", "builder_projects_10_75", "days_since_signal", "signals_last_6mo",
+            "lots_bought_last_6mo", "site_home_permits_last_6mo", "site_home_sales_last_6mo", "loans_last_2y",
+            "loan_amount", "loan_term_months", "builder_loans_in_county_since_2024_06"}
+LIVE_FLOAT = {"acres", "lat", "lon", "months_in_stage", "outline_acres"}
+
+
+def live_projects(date=None):
+    """Signal Explorer's Projects view (Keenan, 2026-12-14): the sheet's "consolidated projects list" tab, and only
+    its rows (Keenan, "A"), copied by scripts/import_consolidated.py to data/sheet-<d>/consolidated.csv. The newest
+    copy on or before the run date is used. row_id = row order in that copy (the tab itself is sorted by project)."""
+    import csv, glob
+    snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??"))
+                   if os.path.exists(os.path.join(d, "consolidated.csv")) and (not date or os.path.basename(d) <= f"sheet-{date}"))
+    if not snaps:
+        return [], [{"snapshot": "", "rows": 0}]
+    rows = []
+    with open(os.path.join(snaps[-1], "consolidated.csv"), newline="", encoding="utf-8") as fh:
+        for i, r in enumerate(csv.DictReader(fh)):
+            row = {"row_id": i + 1}
+            for k, v in r.items():
+                v = (v or "").strip()
+                if not v:
+                    continue   # blank cells are left out; the page reads a missing key as blank
+                if k in LIVE_NUM:
+                    try:
+                        v = float(v.replace(",", "").replace("$", ""))
+                        v = int(v) if v.is_integer() and k not in LIVE_FLOAT else v
+                    except ValueError:
+                        pass
+                row[k] = v
+            rows.append(row)
+    import project_status as PS   # Keenan, 2026-12-14: which projects are already allocated, assigned or ruled out
+    review, review_src = PS.apply(rows, date)
+    try:
+        merged = json.load(open(os.path.join(snaps[-1], "consolidated-meta.json"), encoding="utf-8")).get("duplicates_merged", 0)
+    except (OSError, ValueError):
+        merged = 0
+    return rows, [{"snapshot": os.path.basename(snaps[-1])[6:], "rows": len(rows), "merged": merged,
+                   "review": review, "review_src": review_src,
+                   "loan_checked": sum(1 for r in rows if r.get("loan_check"))}]
+
+
+def pack_columns(rows):
+    """Column by column, about a third of the bytes of one object per row: a column filled on most rows is a
+    list with null for blanks; a sparse one is [row gaps, values]. A column with few distinct values sends each
+    once and the rows carry its index. LIVE_UNPACK turns it back into one object per row in the page."""
+    out, n = [], len(rows)
+    for k in sorted({k for r in rows for k in r}):
+        vals = [r.get(k) for r in rows]
+        filled = [(i, v) for i, v in enumerate(vals) if v is not None]
+        uniq = sorted({json.dumps(v) for _, v in filled})
+        U = None
+        if len(uniq) < len(filled) / 3:
+            d = {u: j for j, u in enumerate(uniq)}
+            U = [json.loads(u) for u in uniq]
+            enc = lambda v: d[json.dumps(v)]
+        else:
+            enc = lambda v: v
+        if len(filled) > n / 2:
+            out.append([k, "d", U, [None if v is None else enc(v) for v in vals]])
+        else:
+            idx = [i for i, _ in filled]
+            gaps = idx[:1] + [b - a for a, b in zip(idx, idx[1:])]
+            out.append([k, "s", U, [gaps, [enc(v) for _, v in filled]]])
+    return json.dumps(out, separators=(",", ":"))
+
+
+LIVE_UNPACK = ("((n,E)=>{const R=Array.from({length:n},()=>({}));for(const[k,t,U,b]of E){const f=U?(j)=>U[j]:(v)=>v;"
+               "if(t==='d')b.forEach((v,i)=>{if(v!==null)R[i][k]=f(v)});else{let i=0;b[0].forEach((g,j)=>{i+=g;R[i][k]=f(b[1][j])})}}return R})")
+
+
 def radar_page(date=None):
     idx = open(os.path.join(RADAR, "index.html"), encoding="utf-8").read()
     idx = re.sub(r'<meta[^>]*>|<link[^>]*href="bx\.css"[^>]*>|<script src="[^"]*"></script>', "", idx)
@@ -315,7 +387,10 @@ def radar_page(date=None):
         d = json.load(open(os.path.join(RADAR, "data", k + ".json"), encoding="utf-8"))
         data[k] = d["rows"] if isinstance(d, dict) else d
     data["hubspot_matches"] = REG.drop_wrong_matches(data["hubspot_matches"])   # a person's "different" verdict is final
-    shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
+    live, data["projects_live_meta"] = live_projects(date)
+    data["projects_live"] = "__LIVE__"   # sent column by column, unpacked on load (pack_columns)
+    unpack = LIVE_UNPACK + "(" + str(len(live)) + "," + pack_columns(live) + ")"
+    shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace('"__LIVE__"', unpack, 1).replace("</", "<\\/"))
     code = "\n".join(open(os.path.join(RADAR, f), encoding="utf-8").read() for f in ("calc.js", "grid.js", "app.js"))
     # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"
     return f"<style>{css}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script>"
