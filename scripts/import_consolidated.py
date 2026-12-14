@@ -16,6 +16,7 @@ import argparse, csv, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPORTS = os.path.expanduser('~/a1-parcel-intel/data/exports')
+NOFNCR = re.compile(r'\bFNCR\b\s*', re.I)
 DROP = re.compile(r'^contact_\d+_(phones|emails)$|^site_outline_geojson$')
 
 
@@ -65,6 +66,10 @@ def main():
                     t[c] = v
             t['loan_checked'] = 'yes'
     cols.append('loan_checked')
+    for t in rows:   # Keenan, 2026-12-14: no mention of FNCR in the data
+        for c, v in t.items():
+            if v and 'fncr' in v.lower():
+                t[c] = NOFNCR.sub('', v).strip()
     out = os.path.join(ROOT, 'data', 'sheet-' + a.date)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, 'consolidated.csv'), 'w', newline='', encoding='utf-8') as f:
