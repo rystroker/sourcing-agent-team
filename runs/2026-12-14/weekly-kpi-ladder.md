@@ -71,3 +71,12 @@ baseline. Submissions run at 2 per rep per 4 weeks against a goal of 10.
 
 New builders engaged, per rep: **5 in the first 4 weeks** (baseline about 2), then 8, 12 and 16. The weekly floor
 (new builders started: 7, then 9, then 12) and the 4-week score (10 Project submissions) are unchanged.
+
+## Past 3 weeks on the card, and what they show (2026-12-14)
+
+Ryan: "are you able to show the past 3 weeks?" The card now lists the 3 weeks before the goal from the Scoreboard's
+own weekly history. By the card's count (Rough builders who replied, had a connected call, met, or reached Engaged in
+HubSpot; the Rough began 2026-12-01): Ben 2 (week of Nov 30) and 4 (week of Dec 7); Mike 0 and 0. That is a wider
+count than the strict baseline above (2 each in 4 weeks: first-ever reply or meeting only). On the card's count Ben
+engaged 6 in the last 2 weeks, so 5 in 4 weeks is below his recent pace; Mike is at 0. One of Ben's 6 is marked
+"engaged (HubSpot lifecycle)", which a voicemail workflow can set.

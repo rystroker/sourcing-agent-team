@@ -188,8 +188,18 @@ def weekly_goal(sb, st, today, rules=None):
     out = {"start": g["start"], "window": [w0.isoformat(), weeks[-1][1].isoformat()], "window_no": win + 1, "week_no": wk % n + 1,
            "weeks_in_window": n, "weeks_note": holiday_note(weeks), "goals": {"engaged": pick(g["engaged_per_window"], win), "started": pick(g["started_per_week"], wk),
                                            "submissions": g["submissions_per_window"]}, "reps": {}}
+    prior = [(w0 - dt.timedelta(days=7 * i), w0 - dt.timedelta(days=7 * i - 6)) for i in (3, 2, 1)]   # Ryan, 2026-12-14: "show the past 3 weeks"
+    ent = [dt.date.fromisoformat(str(x["entered"])[:10]) for r in (st.get("reps") or {}).values()
+           for x in (r.get("exited") or []) + (r.get("slots") or []) if x.get("entered")]
+    rough_from = min(ent) if ent else None            # the engaged count only exists once the Rough does
     for tag, _n, _s in REPS:
         by = {w.get("week_start"): w for w in ((sb.get("reps") or {}).get(tag) or {}).get("weeks", [])}
+        before = []
+        for mon, sun in prior:
+            w = by.get(mon.isoformat()) or {}
+            before.append({"week": [mon.isoformat(), sun.isoformat()], "started": w.get("new_builders"),
+                           "engaged": len(RK.engaged_this_week(st, tag, mon)) if rough_from and sun >= rough_from else None,
+                           "submissions": w.get("submissions"), "capital_review": w.get("capital_review")})
         rows = []
         for i, (mon, sun) in enumerate(weeks):
             if mon > today:
@@ -202,7 +212,7 @@ def weekly_goal(sb, st, today, rules=None):
         live = [r for r in rows if not r["future"]]
         tot = lambda k: (sum(r[k] for r in live if r.get(k) is not None) if any(r.get(k) is not None for r in live) else None)
         cur = next((r for r in live if r.get("current")), None) or {}
-        out["reps"][tag] = {"weeks": rows, "engaged": sum(len(r["engaged"]) for r in live), "started_this_week": cur.get("started"),
+        out["reps"][tag] = {"before": before, "weeks": rows, "engaged": sum(len(r["engaged"]) for r in live), "started_this_week": cur.get("started"),
                             "submissions": tot("submissions"), "capital_review": tot("capital_review")}
     return out
 
@@ -344,7 +354,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 .at-t{font-size:13px}.at-neu .at-up,.at-neu .at-dn{color:var(--k-text-2)}.at-t td,.at-t th{padding:5px 8px}.at-up{color:#D92D20;font-weight:600}.at-dn{color:var(--k-ok);font-weight:600}
 .at-do{font-size:13px;margin-top:6px}.at-src{display:block;font-size:11.5px;color:var(--k-text-3)}
 #s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
-#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
+#s-goal .gl-p td{color:var(--k-text-2)}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
 #s-att details{margin-top:6px;font-size:13px}#s-att summary{cursor:pointer;color:var(--k-action);font-weight:600}
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
@@ -481,10 +491,11 @@ const cards=shown().map(r=>{const R=G.reps[r];if(!R)return "";
 const names=R.weeks.flatMap(w=>w.future?[]:w.engaged.map(x=>`${e(x.builder)} <small>(${e(dshort(x.date))})</small>`));
 const rows=R.weeks.map((w,i)=>w.future?`<tr><td>Week ${i+1} <small>${e(gd(w.week[0]))}</small></td><td class="n" colspan="4"><span class="empty">starts ${e(gd(w.week[0]))}</span></td></tr>`:
 `<tr${w.current?' style="font-weight:600"':""}><td>Week ${i+1} <small>${e(gd(w.week[0]))}${w.current?" · now":""}</small></td><td class="n">${nv(w.started)} <small>of ${w.started_goal}</small></td><td class="n">${w.engaged.length}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
+const past=(R.before||[]).map(w=>`<tr class="gl-p"><td>${e(gd(w.week[0]))} <small>before the goal</small></td><td class="n">${nv(w.started)}</td><td class="n">${w.engaged==null?'<span title="The Rough had not started">–</span>':w.engaged}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
 return `<div class="repcard"><h3>${e(D.reps[r].name)}</h3>
 <div class="k-tiles gl-h">${TL("New builders engaged",of(R.engaged,G.goals.engaged),`Goal · ${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}`)}</div>
 <div class="k-tiles gl-s">${TL("New builders started this week",of(R.started_this_week,G.goals.started),"weekly floor",{sm:1})}${TL("Project submissions",of(R.submissions,G.goals.submissions),"the score · same 4 weeks",{sm:1})}</div>
-<div class="k-tw"><table class="k-table"><thead><tr><th>Week</th><th class="n">Started</th><th class="n">Engaged</th><th class="n">Submissions</th><th class="n">Capital Review</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="k-tw"><table class="k-table"><thead><tr><th>Week</th><th class="n">Started</th><th class="n">Engaged</th><th class="n">Submissions</th><th class="n">Capital Review</th></tr></thead><tbody>${past}${rows}</tbody></table></div>
 ${names.length?`<p style="margin:8px 0 0;font-size:13.5px"><b>Engaged:</b> ${names.join(" · ")}</p>`:""}</div>`}).join("");
 const hol=G.weeks_note?` ${e(G.weeks_note)}`:"";
 el.innerHTML=`<h2>Weekly goal: week ${G.week_no} of ${G.weeks_in_window}</h2><p class="k-cn">${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. New builders engaged = a builder from the rep's Rough who replied, had a connected call, met, or reached Engaged in HubSpot. Started = the rep's first attempt, a logged call or email. One week swings by chance; read the 4-week total.${hol}</p><div class="repgrid">${cards}</div>`}
