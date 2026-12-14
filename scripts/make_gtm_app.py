@@ -58,7 +58,7 @@ TRIAGE_CSS = """
 #triage .tg-acts .k-btn[data-v=Hold][aria-pressed=true],#triage .tg-acts .k-btn[data-v=Out][aria-pressed=true]{background:var(--k-neutral);border-color:var(--k-neutral)}
 #triage .tg-more{background:var(--k-surface-2)}#triage .tg-more td{font-size:12.5px;color:var(--k-text-2)}#triage .tg-more b{color:var(--k-text)}
 #triage .tg-tog{all:unset;cursor:pointer;color:var(--k-action);font-size:12px;font-weight:600}
-#triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.7}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}#triage .tg-cis{display:inline-flex;gap:2px;margin:0 6px 0 0;align-items:center;vertical-align:middle}#triage .tg-cc{background:var(--k-surface-2)}#triage .tg-ck{display:inline-block;min-width:18px;font-weight:700;font-size:16px;text-align:center}#triage{--tg-pass:#067647;--tg-warn:#FDB022;--tg-warn-ink:#B54708}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #triage{--tg-pass:#75E0A7}}:root[data-theme="dark"] #triage{--tg-pass:#75E0A7}#triage .tg-ck.ok{color:var(--tg-pass)}#triage .tg-1row>td.tg-co{white-space:normal;min-width:160px}#triage .tg-co>div{flex-wrap:wrap!important}#triage .tg-ck.bad{color:var(--k-bad)}#triage .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#triage .tg-cil{display:inline;font-size:12px;color:var(--k-muted,inherit);margin:0 4px}#triage details.k-cn summary{cursor:pointer}
+#triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.7}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}#triage .tg-cis{display:inline-flex;gap:2px;margin:0 6px 0 0;align-items:center;vertical-align:middle}#triage .tg-cc{background:var(--k-surface-2)}#triage .tg-ck{display:inline-block;min-width:18px;font-weight:700;font-size:16px;text-align:center}#triage{--tg-pass:#067647;--tg-warn:#FDB022;--tg-warn-ink:#B54708}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #triage{--tg-pass:#75E0A7;--tg-warn-ink:#FDB022}}:root[data-theme="dark"] #triage{--tg-pass:#75E0A7;--tg-warn-ink:#FDB022}#triage .tg-ck.ok{color:var(--tg-pass)}#triage .tg-1row>td.tg-co{white-space:normal;min-width:160px}#triage .tg-co>div{flex-wrap:wrap!important}#triage .tg-ck.bad{color:var(--k-bad)}#triage .k-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#triage .tg-cil{display:inline;font-size:12px;color:var(--k-muted,inherit);margin:0 4px}#triage details.k-cn summary{cursor:pointer}
 #triage .tg-flow{font:500 13px var(--k-f-body,Inter);margin-left:12px;white-space:nowrap}
 #triage .tg-msg{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0}
 #triage tr.tg-done td{opacity:.55}
@@ -75,6 +75,7 @@ TRIAGE_CSS = """
 #triage .tg-co small{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;cursor:help}
 #triage th:last-child,#triage .tg-1row>td:last-child{position:sticky;right:0;z-index:1;background:var(--k-surface);box-shadow:-6px 0 6px -6px rgba(0,0,0,.25)}#triage tr.tg-done>td:last-child{opacity:1}#triage tr.tg-done .tg-acts{opacity:.55}
 /* Ryan, 2026-12-14: one look in every view: fixed column widths (Verify, Held, Needs contact, Needs email line up) */
+#triage .tg-tlv{font:600 13px var(--k-f-num);font-variant-numeric:tabular-nums;cursor:help;border-bottom:1px dotted currentColor}#triage .tg-tl0{color:var(--tg-pass)}#triage .tg-tl1{color:var(--tg-warn-ink)}#triage .tg-tl2,#triage .tg-tl3,#triage .tg-tl4{color:var(--k-text-3)}#triage .tg-tll{color:var(--k-text-2);font-size:12px}
 #triage .tg-sort{all:unset;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}#triage td.tg-os,#triage th:first-child{padding-right:16px}#triage .tg-sort:hover{color:var(--k-text)}#triage .tg-si{opacity:.45;font-size:10px}#triage th[aria-sort=ascending] .tg-si,#triage th[aria-sort=descending] .tg-si{opacity:1}#triage .tg-wt{color:var(--k-text-2);font-size:12px}#triage .tg-sort:focus-visible{outline:2px solid var(--k-action);outline-offset:2px;border-radius:2px}#triage th[aria-sort=ascending] .tg-sort,#triage th[aria-sort=descending] .tg-sort{color:var(--k-action)}
 #triage table.tg-fix{table-layout:fixed;min-width:1544px}#triage table.tg-fix .tg-1row>td{overflow:hidden;text-overflow:ellipsis}#triage table.tg-fix .tg-1row .tg-b{display:inline-flex;max-width:100%;min-width:0;gap:4px;align-items:center}#triage .tg-bn{overflow:hidden;text-overflow:ellipsis;min-width:0}#triage .tg-b a{flex:none}#triage table.tg-fix .tg-cis{white-space:nowrap}
 #triage .tg-ck{font-size:14px;line-height:18px;min-width:14px}#triage .tg-ck svg{width:15px;height:13px;vertical-align:-1px}#triage .tg-ci svg{width:14px;height:14px}#triage .tg-cis,#triage .tg-ci{margin-right:2px}
@@ -93,8 +94,8 @@ const did=k=>String(k).replace(/[^A-Za-z0-9_.~:@+-]/g,"_").slice(0,200);
 const V={Approve:"Approve",Hold:"Hold",Out:"Not a fit"};
 /* Ryan, 2026-12-06: "allow the ability to group by common stage or filiing"; the loan check is the next step, started by
    the Sales Manager per group ("Do not run a loan check yet"): a request is saved for Claude, nothing runs from the page */
-const GB={window:["Why now",r=>r.window,r=>r.order],stage:["Keenan's stage",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
-let D={},Q={},OV={},RES={},REL=null,DB=null,UID="",view="Approve",metro="",gb="window",open={},lim={},shut={sent:true};
+const GB={window:["Filing",r=>r.window,r=>r.order],stage:["Keenan's stage",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
+let D={},Q={},OV={},RES={},REL=null,DB=null,UID="",view="Approve",metro="",gb="none",open={},lim={},shut={sent:true};
 try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
 function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
 function tone(k){return k==="Finished lots"?"ok":k==="Land development"?"neutral":"warn"}
@@ -184,16 +185,21 @@ return (P.length?`<div style="display:inline-flex;flex-wrap:nowrap;gap:4px">${P.
 function osOf(r){if(r.placed==="Allocation")return ["On Allocation","ok"];if(r.placed==="Needs email")return ["Needs email","warn"];
 if(r.placed==="Needs contact")return ["Needs contact","warn"];const d=D[r.id]||"";if(d==="Approve")return RES[r.id]?["Released","ok"]:Q[r.id]?["Release queued","ok"]:["Approved","ok"];
 if(d==="Hold")return ["Held","neutral"];if(d==="Out")return ["Not a fit","bad"];return ["New","neutral"]}
+/* Ryan, 2026-12-14: "Timeline": days to the financing need (+X ahead, -X past), then Construction or Development; the hover
+   says it is an estimate. Green 0 to +lead days (the calling window), amber up to lead days past, grey otherwise */
+const TLW=__TLW__;
+const tlBand=v=>v==null?4:v>=0&&v<=TLW?0:v<0&&v>=-TLW?1:v>TLW?2:3;
+function tlHtml(r){const t=r.tl||[null,"",""],v=t[0],b=tlBand(v);
+return `<span class="tg-tlv tg-tl${b}" tabindex="0" role="img" aria-label="${e((v==null?"No date":(v>=0?v+" days to the financing need":(-v)+" days past the financing need"))+" ("+t[1]+"). "+t[2])}" title="${e(t[2])}">${v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v)}</span> <span class="tg-tll">${e(t[1])}</span>`}
 const osHtml=r=>{const[t,tone]=osOf(r);return Kit.chip(t,tone)};
 function rowHtml(r){const d=D[r.id]||"",hs=r.hubspot_url&&/^https:\/\//.test(r.hubspot_url);return `<tr class="tg-row tg-1row${d?" tg-done":""}"><td class="tg-os">${osHtml(r)}</td><td title="${e(r.builder)}${r.builder_basis?" · "+e(r.builder_basis):""}"><span class="tg-b"><span class="tg-bn">${e(r.builder)}</span>${hs?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener" title="Open in HubSpot">↗</a>`:""}</span></td><td class="tg-1" title="${e(r.project)}${r.address&&r.address!==r.project?" · "+e(r.address):""}${r.source?" · Source: "+e(r.source):""}">${e(r.project||r.address||"—")}</td>
-<td>${e(r.metro)}</td><td><span title="${e(r.window)}" style="cursor:help">${Kit.chip(r.kind,tone(r.kind))}</span></td>
-<td class="tg-d" title="${e(r.date_label)}">${e(r.date?Kit.date(r.date):"—")}</td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
+<td>${e(r.metro)}</td><td class="tg-tl">${tlHtml(r)}</td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
 <td class="tg-g"><span ${HV} title="${e(String(r.grade||"not graded")+(r.grade_reason?" · "+r.grade_reason:""))}">${e(gw(r.grade))}</span></td><td class="tg-cc">${webCk(r)}</td><td class="tg-cc">${loanCk(r)}</td><td class="tg-cc" title="${e(conTip(r))}">${conCk(r)}</td><td class="tg-cc tg-co" title="${e(otherTip(r))}">${otherCk(r)}</td>
 <td>${r.placed==="Needs contact"||r.placed==="Needs email"?`<small class="tg-wt">${r.placed==="Needs email"?"Phone only: tell the rep":"Ask Keenan or Ron for a contact"}</small>`:`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div>`}</td></tr>
-${false?`<tr class="tg-more"><td colspan="13"><b>Market:</b> ${e(r.metro)} / ${e(r.county)} · <b>Why now:</b> ${e(r.window)}${r.date_label?" ("+e(r.date_label)+")":""} · <b>Grade:</b> ${e(r.grade||"not graded")}${r.grade_reason?" ("+e(r.grade_reason)+")":""}${(r.checks||[]).length?` · <b>Our checks:</b> ${e(r.checks.join("; "))}`:""}${r.verify?` · <b>Verify:</b> ${e(r.verify)}${r.verify_fixes?" ("+e(r.verify_fixes)+")":""}`:""} · <b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
+${false?`<tr class="tg-more"><td colspan="12"><b>Market:</b> ${e(r.metro)} / ${e(r.county)} · <b>Why now:</b> ${e(r.window)}${r.date_label?" ("+e(r.date_label)+")":""} · <b>Grade:</b> ${e(r.grade||"not graded")}${r.grade_reason?" ("+e(r.grade_reason)+")":""}${(r.checks||[]).length?` · <b>Our checks:</b> ${e(r.checks.join("; "))}`:""}${r.verify?` · <b>Verify:</b> ${e(r.verify)}${r.verify_fixes?" ("+e(r.verify_fixes)+")":""}`:""} · <b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
-return `<tr class="tg-gh"><td colspan="13"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
+return `<tr class="tg-gh"><td colspan="12"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
 /* Ryan, 2026-12-09: "lets just have a Approval Release button on that Signal Radar page". The page queues the release
    (db loan_requests, kind "release"); Ryan, 2026-12-14 (D-029): the button starts the on-demand "Radar release" run (the
    hourly Publisher was retired 2026-12-11); it runs the web check, the loan check, the contact lookup and
@@ -219,9 +225,9 @@ REL&&REL.status==="blocked"?`Stopped ${e(hm(REL.done_at||REL.at))} ET${REL.resul
 return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1"${n&&!q?"":" disabled"}>${q?(REL.status==="running"?"Release running":"Release saved"):`Release ${n} approval${n===1?"":"s"} to Allocation`}</button>${st?`<small>${st}</small>`:""}</span>`}
 /* Ryan, 2026-12-14: "allow the ability to sort by each column": a header click sorts the rows inside every group by what the
    column shows; again reverses; a third click returns to the triage order. Checks sort pass, unclear, fail; blanks (not run, not on record) always last */
-const COLS=[["Opportunity Status"],["Builder"],["Project / address"],["Market"],["Why now"],["Date"],["Lots","n"],["Grade"],["Web","tg-cc","Web presence check"],["Loan","tg-cc","Loan check"],["Contact","tg-cc","Contact check"],["Other","tg-cc"],["Your call"]];
-let SRT={c:-1,d:1};
-function sortKey(r,i){const lab=COLS[i][0];if(lab==="Date")return r.date||null;if(lab==="Lots")return +r.lots>0?+r.lots:null;
+const COLS=[["Opportunity Status"],["Builder"],["Project / address"],["Market"],["Timeline","","Days to the estimated financing need: + ahead, − past (hover a number for its basis)"],["Lots","n"],["Grade"],["Web","tg-cc","Web presence check"],["Loan","tg-cc","Loan check"],["Contact","tg-cc","Contact check"],["Other","tg-cc"],["Your call"]];
+let SRT={c:4,d:1};   /* default: Timeline, calling window first (Ryan, 2026-12-14) */
+function sortKey(r,i){const lab=COLS[i][0];if(lab==="Timeline"){const v=(r.tl||[])[0];return v==null?null:tlBand(v)*1e5+Math.abs(v)}if(lab==="Date")return r.date||null;if(lab==="Lots")return +r.lots>0?+r.lots:null;
 const t=document.createElement("tbody");t.innerHTML=rowHtml(r);const c=t.rows[0]&&t.rows[0].cells[i];if(!c)return "";
 if(/tg-cc/.test(c.className)&&lab!=="Other"){const k=c.querySelector(".tg-ck");return !k?null:k.classList.contains("ok")?0:k.classList.contains("warn")?1:k.classList.contains("bad")?2:null}
 if(lab==="Your call"){const p=c.querySelector("[aria-pressed=true]");return (p?p.textContent:c.textContent||"").trim().toLowerCase()||null}
@@ -234,18 +240,18 @@ const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.h
 const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
 const body=groups.map(([k,g])=>{const n=lim[view+gb+k]||25,run=g.rows.filter(r=>r.loan&&r.loan!=="Not run").length,req=g.rows.filter(r=>loanOf(r)==="Requested").length,todo=g.rows.filter(r=>loanOf(r)==="Not run");
 const sk=view+gb+k,closed=!!shut[sk];
-return `<tr class="tg-gh"><td colspan="13"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"}</span>
-${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`+
-(closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="13"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
+return (gb==="none"?"":`<tr class="tg-gh"><td colspan="12"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"}</span>
+${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`)+
+(closed&&gb!=="none"?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="12"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
 root.querySelector(".tg-body").innerHTML=`<style>.tg-1row>td{white-space:nowrap;vertical-align:middle}.tg-1row .tg-b{display:inline-block;max-width:220px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.tg-1row>td.tg-1{max-width:240px;overflow:hidden;text-overflow:ellipsis;cursor:help}.tg-1row small{display:inline;margin-left:6px}.tg-1row .tg-acts{display:inline-flex;flex-wrap:nowrap;gap:4px}</style><div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold","Needs contact","Needs email"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":k==="Hold"?"Held":k}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally"><b>${dec("Approve")}</b> ready · <b>${R.filter(r=>r.placed==="Needs contact"||r.placed==="Needs email").length}</b> waiting on contact · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> left</span>${relHtml()}</div>
-<div class="k-tw"><table class="k-table tg-fix"><colgroup><col style="width:122px"><col style="width:200px"><col style="width:148px"><col style="width:84px"><col style="width:128px"><col style="width:62px"><col style="width:44px"><col style="width:78px"><col style="width:44px"><col style="width:44px"><col style="width:174px"><col style="width:220px"><col style="width:196px"></colgroup><thead><tr>${COLS.map(([lab,cls,tip],i)=>`<th${cls?` class="${cls}"`:""} aria-sort="${SRT.c===i?(SRT.d>0?"ascending":"descending"):"none"}"><button type="button" class="tg-sort" data-sort="${i}"${tip?` title="${tip}"`:""}>${lab}<span aria-hidden="true" class="tg-si">${SRT.c===i?(SRT.d>0?" ▲":" ▼"):" ⇅"}</span></button></th>`).join("")}</tr></thead><tbody>
-${body||`<tr><td colspan="13">${view==="Needs contact"||view==="Needs email"?"None waiting on a contact.":"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
+<div class="k-tw"><table class="k-table tg-fix"><colgroup><col style="width:122px"><col style="width:200px"><col style="width:186px"><col style="width:84px"><col style="width:152px"><col style="width:44px"><col style="width:78px"><col style="width:44px"><col style="width:44px"><col style="width:174px"><col style="width:220px"><col style="width:196px"></colgroup><thead><tr>${COLS.map(([lab,cls,tip],i)=>`<th${cls?` class="${cls}"`:""} aria-sort="${SRT.c===i?(SRT.d>0?"ascending":"descending"):"none"}"><button type="button" class="tg-sort" data-sort="${i}"${tip?` title="${tip}"`:""}>${lab}<span aria-hidden="true" class="tg-si">${SRT.c===i?(SRT.d>0?" ▲":" ▼"):" ⇅"}</span></button></th>`).join("")}</tr></thead><tbody>
+${body||`<tr><td colspan="12">${view==="Needs contact"||view==="Needs email"?"None waiting on a contact.":"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
-if(b.dataset.sort!=null){const i=+b.dataset.sort;SRT=SRT.c!==i?{c:i,d:1}:SRT.d>0?{c:i,d:-1}:{c:-1,d:1};draw();return}
+if(b.dataset.sort!=null){const i=+b.dataset.sort;SRT=SRT.c!==i?{c:i,d:1}:SRT.d>0?{c:i,d:-1}:{c:4,d:1};draw();return}
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
 if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
 if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
@@ -282,6 +288,36 @@ if(x.kind==="release"&&typeof x.at==="string"&&(!REL||x.at>REL.at))REL={status:S
 """
 
 
+def timeline(r, date):
+    """Ryan, 2026-12-14: "a column representing 'days to financing' need. use '+X' for days so, and '-X' for days past. then
+    we state Construction or Development", named "Timeline", with a hover that says it is an estimate. Days from today to the
+    estimated financing need, from the filing and its date with the rules call_window medians (facts): plat recorded + first
+    permit; plat in review + recording + first permit; plan filed + approval; plan approved = needed at approval.
+    -> [days or None, "Construction" | "Development", basis text]."""
+    import datetime as _dt
+    import facts as F
+    cw = F.RULES["call_window"]
+    lab, d = (r.get("date_label") or r.get("stage") or ""), (r.get("date") or "")[:10]
+    loan = "Construction" if lab.lower().startswith("plat") else "Development"
+    try:
+        filed = _dt.date.fromisoformat(d)
+    except ValueError:
+        return [None, loan, f"No filing date on record ({lab or 'filing not on record'})"]
+    low = lab.lower()
+    if low.startswith("plat recorded"):
+        add, how = cw["plat_to_first_permit_days"], f"plat recorded {d} + {cw['plat_to_first_permit_days']} days (typical first permit)"
+    elif low.startswith("plat"):
+        add = cw["plat_review_to_record_days"] + cw["plat_to_first_permit_days"]
+        how = f"plat in review {d} + {cw['plat_review_to_record_days']} days to record + {cw['plat_to_first_permit_days']} days (typical first permit)"
+    elif low.startswith("plan filed"):
+        add, how = cw["plan_to_approval_days"], f"plan filed {d} + {cw['plan_to_approval_days']} days (typical approval)"
+    else:
+        add, how = 0, f"{lab or 'approval'} {d}: development financing is needed at approval"
+    need = filed + _dt.timedelta(days=add)
+    days = (need - _dt.date.fromisoformat(date)).days
+    return [days, loan, f"Estimate, not a recorded date: {how} = {need.isoformat()}. Medians from Keenan's sheet"]
+
+
 def triage_section(date):
     """Ryan, 2026-12-06: Keenan's new leads are triaged on the Radar before any reaches Allocation."""
     import glob
@@ -296,13 +332,14 @@ def triage_section(date):
         r["web"] = F.web_presence(r.get("builder", ""), r.get("hubspot_id") or None, date)[0]
         # Ryan, 2026-12-14: "we need to show that check in a column on the signal radar" (web presence, before the loan check)
         r["wg"] = list(F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, date, _wl))
+        r["tl"] = timeline(r, date)
     t["rows"].sort(key=lambda r: F.web_last(r["web"]))   # stable: the triage order is kept inside each group
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
             '<details class="k-cn"><summary>ⓘ How it works</summary>Each lead is web-checked before you decide. Approve leads, then press Release: loan check, contact lookup, HubSpot, then Allocation. A failed web check or a loan in place keeps the lead here. Hover any chip for its detail.</details></div>'
             '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
     task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
-    js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
+    js = TRIAGE_JS.replace("__TLW__", str(int(F.RULES["call_window"]["lead_days"]))).replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
     return head, js
 
 
