@@ -73,6 +73,14 @@
    "after": "the Scoreboard pull",
    "needs": [],
    "format": "tsv_footer"
+  },
+  {
+   "id": "scoreboard-deals",
+   "script": "scripts/pull_scoreboard_deals.py",
+   "raw": "raw/scoreboard-deals",
+   "after": "the Scoreboard pull: the deal list and deal funnel on the Scoreboard page (build 3, 2026-12-14)",
+   "needs": [],
+   "format": "records_jsonl"
   }
  ]
 }
