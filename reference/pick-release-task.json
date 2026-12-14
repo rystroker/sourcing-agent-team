@@ -1,0 +1,8 @@
+{
+ "trigger_id": "trig_01XAsJPmPXWWcewEzFmX1Ztg",
+ "name": "Pick release",
+ "created": "2026-12-14",
+ "why": "D-032: Ryan, 2026-12-14, \"yes\" (Lead Ledger chunk 4b: the Allocation Release loads the picks within ~20 minutes)",
+ "fires": "on demand only (no schedule); fresh session per fire; the Allocation tab's Release button passes \"Pick release doc <id>\"",
+ "connectors": "none stored at create (the org's API refused the parameter); HubSpot must be added at https://claude.ai/code/routines/trig_01XAsJPmPXWWcewEzFmX1Ztg"
+}
