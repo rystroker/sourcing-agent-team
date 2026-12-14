@@ -348,7 +348,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -518,8 +518,8 @@
 "why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -637,7 +637,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -1928,8 +1928,8 @@
 "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -3699,7 +3699,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -5888,7 +5888,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "no contact on record"
+"why": "bad contact info: every email is flagged"
 }
 },
 "web_presence": {
@@ -9375,7 +9375,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
