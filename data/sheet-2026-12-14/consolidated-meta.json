@@ -1,10 +1,8 @@
 {
  "date": "2026-12-14",
- "rows": 9050,
- "columns": 109,
- "all_projects": "consolidated_projects_list_2026-12-14.csv",
- "loan_check": "recent_signal_leads_2026-12-14_loancheck.csv",
- "loan_checked_joined": 652,
- "loan_checked_added": 0,
+ "rows": 652,
+ "columns": 107,
+ "source": "recent_signal_leads_2026-12-14_loancheck.csv",
+ "tab": "consolidated projects list",
  "left_out": "contact phones and emails, site outline"
 }

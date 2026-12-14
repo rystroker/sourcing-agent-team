@@ -271,23 +271,18 @@ LIVE_FLOAT = {"acres", "lat", "lon", "months_in_stage", "outline_acres"}
 
 
 def live_projects(date=None):
-    """Signal Explorer's Projects view (Keenan, 2026-12-14): Keenan's consolidated projects list (every project:
-    Projects & land, Dallas, held and new leads) joined with the sheet's "consolidated projects list" tab (the loan
-    check, signals and filing dates), copied by scripts/import_consolidated.py to data/sheet-<d>/consolidated.csv.
-    The newest copy on or before the run date is used. row_id = row order in that file; sheet_row = the Projects &
-    land row number, for the rows from that tab."""
+    """Signal Explorer's Projects view (Keenan, 2026-12-14): the sheet's "consolidated projects list" tab, and only
+    its rows (Keenan, "A"), copied by scripts/import_consolidated.py to data/sheet-<d>/consolidated.csv. The newest
+    copy on or before the run date is used. row_id = row order in that copy (the tab itself is sorted by project)."""
     import csv, glob
     snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??"))
                    if os.path.exists(os.path.join(d, "consolidated.csv")) and (not date or os.path.basename(d) <= f"sheet-{date}"))
     if not snaps:
         return [], [{"snapshot": "", "rows": 0}]
-    rows, pl = [], 0
+    rows = []
     with open(os.path.join(snaps[-1], "consolidated.csv"), newline="", encoding="utf-8") as fh:
         for i, r in enumerate(csv.DictReader(fh)):
             row = {"row_id": i + 1}
-            if r.get("source_tab") == "Projects & land":
-                pl += 1
-                row["sheet_row"] = pl + 1
             for k, v in r.items():
                 v = (v or "").strip()
                 if not v:
@@ -300,13 +295,8 @@ def live_projects(date=None):
                         pass
                 row[k] = v
             rows.append(row)
-    meta = {}
-    try:
-        meta = json.load(open(os.path.join(snaps[-1], "consolidated-meta.json"), encoding="utf-8"))
-    except (OSError, ValueError):
-        pass
     return rows, [{"snapshot": os.path.basename(snaps[-1])[6:], "rows": len(rows),
-                   "loan_checked": meta.get("loan_checked_joined", 0) + meta.get("loan_checked_added", 0)}]
+                   "loan_checked": sum(1 for r in rows if r.get("loan_check"))}]
 
 
 def pack_columns(rows):
