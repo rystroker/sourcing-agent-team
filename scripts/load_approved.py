@@ -171,12 +171,17 @@ def approved_calls(date):
     held_by_checks = {r["id"] for r in lt["rows"] if r.get("suggest") == "Hold"}
     if LT.P["intake"]["verify"].get("auto_decide", {}).get("approve"):
         vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= date]
+        first = {}   # a rule approval keeps the date the rule FIRST approved it (stable "at"; web gate_from, oldest-first order)
+        for p_ in vps:
+            for v in csv.DictReader(open(p_, encoding="utf-8")):
+                if v.get("rule") == "Approve":
+                    first.setdefault(v["id"], p_.split(os.sep)[-3])
         for v in (csv.DictReader(open(vps[-1], encoding="utf-8")) if vps else []):
             # the rule approves only what our own checks let through (Ryan, 2026-12-09: the 6 gates; unknown is a fail):
             # a lead triage holds (held name, no builder, already building, past window ...) is never rule-approved
             if v.get("rule") == "Approve" and v["id"] not in calls and v["id"] not in held_by_checks:
                 calls[v["id"]] = {"id": v["id"], "decision": "Approve", "builder": v.get("builder", ""), "by": "rule",
-                                  "at": vps[-1].split(os.sep)[-3]}
+                                  "at": first.get(v["id"], vps[-1].split(os.sep)[-3])}
     rows = {r["id"]: r for r in lt["rows"]}
     # gate 3 (Ryan, 2026-12-10, "a"): a parcel found owned by someone else after Ryan approved the lead withdraws that
     # approval; an approval made after the parcel was read stands (Ryan saw the evidence)
@@ -188,6 +193,29 @@ def approved_calls(date):
     return calls, lt, lp
 
 
+def todo(date, ids=None):
+    """The release run's work list, in order (Ryan, 2026-12-14: web presence, then the loan check, then the paid contact):
+    [{id, builder, step, why}] for approved leads (or only `ids`, a release doc's), never placed in Allocation:
+       web   gated approval (intake.web_presence.gate_from) whose web gate is "wait": look it up (scripts/web_lookup.py)
+       loan  web gate passes (or not gated), no loan result yet, and a street address or coordinates
+    The paid contact step comes after the load: scripts/unlock_queue.py (approved, web passed, loan CLEAR or NO ADDRESS)."""
+    calls, lt, _ = approved_calls(date)
+    rows = {r["id"]: r for r in lt["rows"]}
+    loans = loan_results(date)
+    out = []
+    for i, c in sorted(calls.items(), key=lambda kv: kv[1].get("at") or ""):
+        t = rows.get(i)
+        if c.get("decision") != "Approve" or not t or t.get("placed") == "Allocation" or (ids and i not in ids):
+            continue
+        st = LT.F.web_gate(t.get("builder", ""), t.get("hubspot_id") or None, date, override=c.get("override") == "web")[0] \
+            if LT.F.web_gated(c.get("at")) else "pass"
+        if st == "wait":
+            out.append({"id": i, "builder": t.get("builder", ""), "step": "web", "why": "web presence not checked yet"})
+        elif st == "pass" and not (loans.get(i) or {}).get("result") and site_known(t):
+            out.append({"id": i, "builder": t.get("builder", ""), "step": "loan", "why": "web presence passed; no loan result yet"})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
@@ -195,7 +223,19 @@ def main():
     ap.add_argument("--merge", action="store_true", help="mid-day load: after today's run, rebuild candidates and the Call List in a "
                     "scratch folder and merge only the loaded builders' rows into today's files (the rest of the day's list stays as built)")
     ap.add_argument("--dry-run", action="store_true", help="say what would load; write nothing but radar-loaded.json")
+    ap.add_argument("--todo", action="store_true", help="print the release run's work list (web, then loan) and write runs/<d>/release-todo.csv")
+    ap.add_argument("--ids", default="", help="with --todo: only these lead ids (a release doc's), comma-separated")
     a = ap.parse_args()
+    if a.todo:
+        tl = todo(a.date, set(x for x in a.ids.split(",") if x) or None)
+        p_ = os.path.join(ROOT, "runs", a.date, "release-todo.csv")
+        os.makedirs(os.path.dirname(p_), exist_ok=True)
+        with open(p_, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["id", "builder", "step", "why"]); w.writeheader(); w.writerows(tl)
+        print(f"{sum(x['step'] == 'web' for x in tl)} web lookups, {sum(x['step'] == 'loan' for x in tl)} loan checks to run; runs/{a.date}/release-todo.csv")
+        for x in tl:
+            print(f"  {x['step']:5} {x['builder'][:40]:40} {x['why']}")
+        return 0
     rd = os.path.join(ROOT, "runs", a.date)
     calls, lt, lp = approved_calls(a.date)
     tp = newest("runs/*/radar-triage.json", a.date)
@@ -244,8 +284,17 @@ def main():
         result = (res.get("result") or "").strip().upper()
         line = {"id": i, "builder": c.get("builder") or (t or {}).get("builder", ""), "project": c.get("project") or (t or {}).get("project", ""),
                 "loan": result or "Not run", "lender": res.get("lender", ""), "checked_on": res.get("checked_on", "")}
+        wg = LT.F.web_gate(t.get("builder", ""), t.get("hubspot_id") or None, a.date, override=c.get("override") == "web") \
+            if t and LT.F.web_gated(c.get("at")) else ("pass", "", "")
+        line["web"] = wg[0]
         if not (t and lead):
             line.update(where="Radar", why="lead not on Keenan's tabs any more: not loaded")
+        elif wg[0] == "hold":
+            # Ryan, 2026-12-14: "the web presence check should happen before the loan check": held here, no loan check, no
+            # paid contact; Ryan releases it on the Radar after review (triage doc override "web")
+            line.update(where="Radar", why=f"Needs review: web presence ({wg[1]}): no loan check until you release it")
+        elif wg[0] == "wait":
+            line.update(where="Radar", why="web presence not checked yet: looked up on the next release run, then the loan check")
         elif not result and not site_known(t):
             # Ryan, 2026-12-07: "when a loan check is requested, skip the check due to the fact there is no address, until
             # Keenan implements a way to match them" -- it goes to Allocation as NO ADDRESS, no Elementix check

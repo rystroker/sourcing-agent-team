@@ -10,6 +10,8 @@ A lookup answers three questions, each yes / no / unknown, with the URL it read:
 A row is complete when site_found is yes/no and, if yes, is_builder and legit are yes/no. facts.web_status reads it.
 
     python3 -I scripts/web_lookup.py --queue --date D        -> runs/D/web-lookup-queue.csv (from the built board)
+    python3 -I scripts/web_lookup.py --lead-queue --date D   -> runs/D/web-lookup-leads.csv (approved Radar leads, before
+                                                                the loan check; Ryan, 2026-12-14)
     python3 -I scripts/web_lookup.py --record --builder "X" --site yes --is-builder yes --legit yes --url https://... --by "..."
     python3 -I scripts/web_lookup.py --test
 Stdlib only; no connector call. The morning run (step 1a6) does the web searches and records through --record."""
@@ -107,6 +109,27 @@ def queue(cards, today, ledger=None):
     return out[: int(WEB.get("daily_cap", 20)) * 5]
 
 
+def lead_queue(date, lookups=None, calls=None, rows=None):
+    """Approved Radar leads not yet in the Pool whose web gate is "wait" (facts.web_gate): looked up before their loan check
+    (Ryan, 2026-12-14). Oldest approval first; one row per builder; up to the daily cap."""
+    if calls is None or rows is None:
+        import load_approved as LA
+        calls, lt, _ = LA.approved_calls(date)
+        rows = {r["id"]: r for r in lt["rows"]}
+    L = F.web_lookups() if lookups is None else lookups
+    out, seen = [], set()
+    for i, c in sorted(calls.items(), key=lambda kv: kv[1].get("at") or ""):
+        r = rows.get(i)
+        if c.get("decision") != "Approve" or not r or r.get("placed") == "Allocation" or not F.web_gated(c.get("at")):
+            continue
+        b = r.get("builder", "")
+        st, why, _ = F.web_gate(b, r.get("hubspot_id") or None, date, L, c.get("override") == "web")
+        if st == "wait" and F.bkey(b) not in seen:
+            seen.add(F.bkey(b))
+            out.append({"id": i, "builder": b, "metro": r.get("metro", ""), "why": why})
+    return out[: int(WEB.get("daily_cap", 20))]
+
+
 def self_test():
     d = tempfile.mkdtemp()
     p = os.path.join(d, "w.csv")
@@ -126,6 +149,17 @@ def self_test():
         raise AssertionError("a directory was accepted as a website")
     except SystemExit:
         pass
+    # Ryan, 2026-12-14: approved leads are looked up before the loan check; a lead already looked up, in the Pool or not
+    # approved is not queued; oldest approval first
+    calls = {"a": {"decision": "Approve", "at": "2026-12-16"}, "b": {"decision": "Approve", "at": "2026-12-15"},
+             "c": {"decision": "Hold"}, "d": {"decision": "Approve", "at": "2026-12-15"}, "e": {"decision": "Approve", "at": "2026-12-15"},
+             "f": {"decision": "Approve", "at": "2026-12-01"}}   # f: approved before gate_from, keeps its old path
+    rows = {"a": {"builder": "Zeta Homes Qq"}, "b": {"builder": "Beta Homes Qq"}, "c": {"builder": "Gamma Homes Qq"},
+            "d": {"builder": "Example Builder Co"}, "e": {"builder": "Pool Homes Qq", "placed": "Allocation"}, "f": {"builder": "Old Homes Qq"}}
+    q = lead_queue("2026-12-14", L_ := {F.bkey("Example Builder Co"): L[0]}, calls, rows)
+    assert [x["id"] for x in q] == ["b", "a"], q
+    assert F.web_gate("Example Builder Co", None, "2026-12-14", L_)[0] in ("hold", "pass")
+    assert F.web_gate("Example Builder Co", None, "2026-12-14", L_, override=True)[0] == "pass"
     print("web_lookup self-test: PASS")
     return 0
 
@@ -133,6 +167,7 @@ def self_test():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--queue", action="store_true")
+    ap.add_argument("--lead-queue", action="store_true", help="approved Radar leads to look up before their loan check")
     ap.add_argument("--record", action="store_true")
     ap.add_argument("--test", action="store_true")
     ap.add_argument("--date", default=dt.date.today().isoformat())
@@ -148,6 +183,16 @@ def main():
     if a.record:
         r = record(a.builder, a.site, a.is_builder, a.legit, a.url, a.by, a.date)
         print(f"recorded {r['builder']}: site {r['site_found']}, builder {r['is_builder']}, legit {r['legit']}")
+        return 0
+    if a.lead_queue:
+        q = lead_queue(a.date)
+        p = os.path.join(ROOT, "runs", a.date, "web-lookup-leads.csv")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["id", "builder", "metro", "why"]); w.writeheader(); w.writerows(q)
+        print(f"{len(q)} approved lead(s) to look up before the loan check (cap {WEB.get('daily_cap', 20)}); runs/{a.date}/web-lookup-leads.csv")
+        for r in q:
+            print(f"  {r['builder']} · {r['why']}")
         return 0
     if a.queue:
         q = os.path.join(ROOT, "runs", a.date, "web-lookup-queue.csv")

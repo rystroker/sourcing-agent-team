@@ -63,6 +63,10 @@ def stage_of(r, verdict, placed):
     codes = [c for c in (verdict.get("codes") or "").split(";") if c and c != "OK"]
     if placed.get("where") == "Allocation":
         return "Pool", "loan " + (placed.get("loan") or "CLEAR"), "REPS (allocation)", "dealt from the Pool to a Rough"
+    if placed.get("where") == "Radar" and (placed.get("why") or "").startswith("Needs review: web presence"):
+        return "Checking", "Needs review: web presence", "Ryan", "review the web lookup: release it anyway, or Not a fit"
+    if placed.get("where") == "Radar" and (placed.get("why") or "").startswith("web presence not checked"):
+        return "Checking", "web presence not checked yet", "Claude", "web lookup on the next release run, then the loan check"
     if placed.get("where") == "Needs contact":
         bad = "bad contact" in (placed.get("why") or "")
         return "Needs contact", "bad contact info" if bad else "no contact found", "Claude", "contact lookup or analysis"
@@ -99,8 +103,12 @@ def build(date):
     for r in rows + attached:
         web[r["id"]] = F.web_presence(r.get("builder", ""), r.get("hubspot_id") or None, date)
     TRIED = F.lookups(date)   # Ryan, 2026-12-14 audit: each paid lookup's outcome, so a lead is never bought twice
+    APR = UQ.approvals(date)
+    # Ryan, 2026-12-14: no paid contact before the web check passes. The loader decided it (facts.web_gate, one home) and
+    # wrote it on radar-loaded.json as "web"; a lead the loader has not seen yet waits too when its approval is gated.
+    gate = lambda r: (PLC.get(r["id"]) or {}).get("web") or ("wait" if F.web_gated(APR.get(r["id"])) else "pass")
     uq = {x["id"]: x for x in UQ.queue(rows, FA, UQ.found_contacts(date), UQ.PL["unlock_loan_results"], lambda r: F.in_hubspot(r, date),
-                                         web=lambda r: web[r["id"]][0], approved=UQ.approvals(date), tried=TRIED)}
+                                         web=lambda r: web[r["id"]][0], approved=APR, tried=TRIED, gate=gate)}
     out = []
     for r in rows:
         f, v, pl = FA.get(r["id"], {}), V.get(r["id"], {}), PLC.get(r["id"], {})

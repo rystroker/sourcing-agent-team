@@ -873,6 +873,7 @@
    "never_verified_on_one_source": true
   },
   "web_presence": {
+   "gate_from": "2026-12-14",
    "freemail": [
     "gmail.com",
     "yahoo.com",

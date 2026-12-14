@@ -55,7 +55,7 @@ def approvals(date):
     return {i: c.get("at") or "" for i, c in calls.items() if c.get("decision") == "Approve"}
 
 
-def queue(rows, facts, have, allowed, in_hs=lambda r: False, web=lambda r: "unknown", approved=None, tried=None):
+def queue(rows, facts, have, allowed, in_hs=lambda r: False, web=lambda r: "unknown", approved=None, tried=None, gate=lambda r: "pass"):
     out, approved, tried = [], approved or {}, tried or {}
     need_ok = PL.get("unlock_requires", "suggested") == "approved"
     for r in rows:
@@ -66,6 +66,8 @@ def queue(rows, facts, have, allowed, in_hs=lambda r: False, web=lambda r: "unkn
         if r.get("phone") or r.get("email") or r["id"] in have or in_hs(r):
             continue
         if (tried.get(r["id"]) or {}).get("status") in PL.get("unlock_terminal", []):
+            continue
+        if gate(r) != "pass":   # Ryan, 2026-12-14: the web presence check comes before the loan check and any paid contact
             continue
         f = facts.get(r["id"], {})
         loan = r.get("loan") if r.get("loan") not in ("", "Not run", None) else (f.get("loan_result") or "Not run")
@@ -111,6 +113,8 @@ def self_test():
               tried={"done": {"status": "none_found"}, "cap": {"status": "cap"}})
     if PL.get("unlock_requires") == "approved":
         assert [x["id"] for x in q] == ["old", "cap", "new"], [x["id"] for x in q]
+    q = queue(three[:1], {}, set(), ["CLEAR"], approved={"new": "2026-12-14"}, gate=lambda r: "hold")
+    assert not q, "a lead held by the web check got a paid contact"
     assert not F.usable_contact({"contact_1_emails": "x@y.com (risky)"}) and F.usable_contact({"contact_1_emails": "x@y.com"})
     assert F.usable_contact({"contact_2_phones": "555"}) and not F.usable_contact({})
     assert not F.usable_contact({"contact_1_phones": "555", "contact_1_emails": "x@y.com (risky)"})   # Ryan, 2026-12-09

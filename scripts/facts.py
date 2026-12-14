@@ -752,6 +752,29 @@ def web_status(builder, hubspot_id=None, date=None, lookups=None, known=False):
     return ("no" if failed else v), why, failed and v != "yes", url
 
 
+def web_gated(approved_at):
+    """True when an approval falls under the web gate (rules intake.web_presence.gate_from): earlier approvals keep the path
+    they were approved under, so no lead already in the Pool or with a rep is pulled back."""
+    g = WEB.get("gate_from") or ""
+    return bool(g) and (approved_at or "9999")[:10] >= g
+
+
+def web_gate(builder, hubspot_id=None, date=None, lookups=None, override=False):
+    """-> (state, why, url) for an approved Radar lead, the step before its loan check (Ryan, 2026-12-14: "the web presence
+    check should happen before the loan check"). One home (web_lookup, unlock_queue, load_approved, the Radar column):
+       pass  a company email or domain, or a lookup with site, builder and legit all yes, or Ryan released it anyway;
+       hold  a complete lookup with a "no" and no company email -> "Needs review: web presence" (no loan check, no paid contact);
+       wait  no complete lookup yet -> looked up now; never held on a guess (expert panel, D-020)."""
+    if override:
+        return "pass", "released by Ryan after review", ""
+    v, why, hold, url = web_status(builder, hubspot_id, date, lookups)
+    if hold:
+        return "hold", why, url
+    if v == "yes":
+        return "pass", why, url
+    return "wait", "not checked yet" + (" (personal email only)" if v == "no" else ""), url
+
+
 def entity_name_flag(name):
     """The board's flag for a builder known only by its legal entity name (Ryan, 2026-12-11, leads call: SPVs like
     "BUILD RALEIGH, LLC" are traced to a parent by the sales manager before reps see them; D-019). Rules intake.entity_name."""
