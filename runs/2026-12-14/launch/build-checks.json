@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-14",
+ "findings": {
+  "briefs": [],
+  "build": [],
+  "call_list": [],
+  "card_link": [],
+  "contacts_git": [],
+  "county": [],
+  "dates": [],
+  "decisions": [
+   "reference/decisions.md differs from the register: run scripts/decisions.py --render"
+  ],
+  "elementix": [],
+  "engage": [],
+  "engaged_effort": [],
+  "facts": [
+   "Impression Homes is in a Rough but on no call sheet",
+   "CMC Enterprises is in a Rough but on no call sheet"
+  ],
+  "funnel": [],
+  "gtm": [],
+  "health": [],
+  "health_time": [],
+  "held_off": [],
+  "hubspot": [],
+  "hubspot_link": [],
+  "lead_door": [],
+  "leads": [],
+  "loop": [],
+  "meter": [
+   "Ben: Impression Homes is in the Rough but not counted on the Pool meter",
+   "Ben: SKYLINE HOME BUILDERS is in the Rough but not counted on the Pool meter",
+   "Mike: CMC Enterprises is in the Rough but not counted on the Pool meter",
+   "Mike: SHAIL CONSTRUCTION is in the Rough but not counted on the Pool meter",
+   "Mike: Speight Built is in the Rough but not counted on the Pool meter"
+  ],
+  "not_theirs": [],
+  "note": [],
+  "old_run_write": [],
+  "one_row": [],
+  "pool_hubspot": [
+   "LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
+  ],
+  "pool_link": [],
+  "pulls": [],
+  "ron": [],
+  "rough": [],
+  "rules": [],
+  "schema": [],
+  "scoreboard": [],
+  "touches": [
+   "mike: South Creek Construction shows 0 touches but 1 are logged since 2026-12-07 (HubSpot record 62247134311; the slot tracks 62247134311)"
+  ],
+  "triage": [],
+  "web": [],
+  "web_hold": []
+ }
+}

@@ -18,3 +18,5 @@ Update: last run **2026-12-09** (Wednesday, unattended; previous 2026-12-07; no 
 Update: last run **2026-12-10** (Thursday, unattended cloud run; previous 2026-12-09). WSTART 2026-10-12.
 
 Update: last run **2026-12-11** (Friday, unattended cloud run; previous 2026-12-10). WSTART 2026-10-12. Raw dir copied from 12-10 and tails re-pulled; Ben's V2/V5 re-run with 43 candidate ids when new first-touch ids appeared.
+
+Update: last run **2026-12-14** (Monday, unattended cloud run; previous 2026-12-11; weekend has no folders). WSTART moved to 2026-10-19 (D5/D6/G2 re-pulled; B window files keep 2026-10-05 and still valid). CSTART 2026-11-30.
