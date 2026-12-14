@@ -656,6 +656,16 @@ def check_contact_record(run, root):
 # stages and outcomes in rules/lifecycle.json, every funnel stage is in the lifecycle, and the field-ownership view is
 # current. The rest of the event contract is reported (scripts/events.py --report) until the chunk-2 migration.
 STD_HOME = {"log": None}
+FND_HOME = {"path": None}   # None = data/events/findings.csv (the self-test points it at a plant)
+
+
+def check_findings(run, root):
+    """Findings ledger (Ryan, 2026-12-14; D-032): every row meets schemas/events/finding.schema.json and rules/findings.json,
+    holds no phone, email or house number, and every supersedes / parent_id points to a finding that exists."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import findings as FD
+    return FD.problems(FND_HOME["path"] or FD.LEDGER)
+
 
 
 def check_standards(run, root):
@@ -1200,6 +1210,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("release_stale", "Releases: no Release press left waiting past a run", check_release_stale),
           ("contact_record", "Contacts: every lookup is in the tracked contact ledger", check_contact_record),
           ("standards", "Standards: events use the lifecycle's stages; field ownership current", check_standards),
+          ("findings", "Findings ledger: every check recorded to the contract, keys only", check_findings),
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
           ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
@@ -1471,8 +1482,14 @@ def self_test():
     with open(_stl, "w", encoding="utf-8") as _f:
         _f.write("ts,builder_id,project_id,stage,outcome,actor\n" + os.path.basename(tmp) + ",B00000000,B00000000,teleport,,script\n")
     STD_HOME["log"] = _stl
+    _fnd = os.path.join(tmp, "planted-findings.csv")   # plant: a finding that keeps a phone number and points to no parent
+    with open(_fnd, "w", encoding="utf-8") as _f:
+        _f.write("finding_id,row,parent_id,checked_on,recorded_time,builder_id,project_id,check,actor,source,note\n"
+                 "F0000000000,fact,F1111111111,2026-12-14,2026-12-14T00:00:00Z,B00000000,B00000000,loan,script,plant,call 919-555-0100\n")
+    FND_HOME["path"] = _fnd
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     STD_HOME["log"] = None
+    FND_HOME["path"] = None
     RS_HOME["from"] = "2026-12-15"
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
         print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1

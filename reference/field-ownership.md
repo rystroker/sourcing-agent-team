@@ -8,7 +8,8 @@ One writer and one system of record per field of a lead's journey (Lead Ledger p
 | filing_id, lead_id, builder_id | scripts (ingest_filings.py, registry.py) | data/registry/ | — |
 | triage suggestion, gates (qualified) | scripts (lead_triage.py, leads.py) | funnel log | — |
 | approve / hold / not a fit | Ryan, GTM app (Signal Radar) | funnel log (triage_decision) | — |
-| loan check verdict | scripts (loan screen, Elementix) | funnel log (loan_check) | — |
+| loan check verdict | scripts (loan screen, Elementix) | findings ledger (data/events/findings.csv, check loan) -> funnel log (loan_check) | — |
+| validation evidence (every check and what it found: loan dates, lots, address, web, contact status) | scripts/findings.py record() only | data/events/findings.csv (append-only; D-032) | — |
 | web presence | scripts (web_lookup.py) | data/registry/web-lookups.csv -> funnel log | — |
 | contact found (phone / email present) | scripts (unlock_queue.py, Elementix) | data/registry/contact-lookups.csv -> funnel log | contact record |
 | phone and email values | Elementix / HubSpot | HubSpot only (never git) | phone, email |

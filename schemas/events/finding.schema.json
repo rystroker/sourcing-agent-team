@@ -1,0 +1,24 @@
+{
+ "$id": "finding-v1",
+ "about": "One row of data/events/findings.csv (rules/findings.json holds the vocabulary). scripts/findings.py applies this file through scripts/events.py validate() (required, pattern, max_length) and then checks the vocabulary. Keys only: no names of people, no phones, no emails, no loan amounts, no house numbers.",
+ "version": 1,
+ "required": ["finding_id", "row", "checked_on", "recorded_time", "builder_id", "project_id", "check", "actor", "source"],
+ "fields": {
+  "finding_id":    {"pattern": "^F[0-9a-f]{10}$"},
+  "parent_id":     {"pattern": "^F[0-9a-f]{10}$"},
+  "supersedes":    {"pattern": "^F[0-9a-f]{10}$"},
+  "evidence_date": {"pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+  "checked_on":    {"pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+  "signal_date":   {"pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+  "recorded_time": {"pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"},
+  "builder_id":    {"pattern": "^B[0-9a-f]{8}$"},
+  "project_id":    {"pattern": "^B[0-9a-f]{8}(\\|.+)?$"},
+  "lender_id":     {"pattern": "^[0-9a-f-]{36}$"},
+  "cost_calls":    {"pattern": "^\\d+$"},
+  "cost_unlocks":  {"pattern": "^\\d+$"},
+  "note":          {"max_length": 200},
+  "supersede_reason": {"max_length": 120},
+  "evidence_ref":  {"max_length": 200},
+  "source":        {"max_length": 200}
+ }
+}

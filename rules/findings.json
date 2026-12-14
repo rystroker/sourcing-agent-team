@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "about": "The vocabulary of the findings ledger (data/events/findings.csv): every validation effort on a lead, project or builder, as a dated observation with two clocks (evidence_date: when it happened in the world; checked_on / recorded_time: when we learned it). Parameters only; the why and Ryan's words are in ryan-principles.md (2026-12-14, findings ledger) and D-032. Writer: scripts/findings.py record() only.",
+ "rows": ["check", "fact", "estimate", "actual"],
+ "checks": {
+  "loan":        {"methods": ["site", "builder_level", "recheck"], "results": ["CLEAR", "ENTITY MATCH", "LOAN INTEL", "UNCLEAR", "LOAN IN PLACE", "NO ADDRESS", "NO DATA", "DROP"]},
+  "web":         {"methods": ["lookup", "email_domain", "hubspot_domain"], "results": ["pass", "hold", "unclear", "not checked"]},
+  "lots":        {"methods": ["plat", "agenda", "case_page", "elementix", "sheet"], "results": ["found", "not found"]},
+  "address":     {"methods": ["sheet", "loan_record", "parcel", "elementix"], "results": ["found", "approximate", "not found"]},
+  "contact":     {"methods": ["sheet", "hubspot", "elementix_unlock"], "results": ["found", "email only", "phone only", "none", "bad email"]},
+  "parcel_owner":{"methods": ["elementix"], "results": ["theirs", "not theirs", "not found"]},
+  "stage_date":  {"methods": ["est", "county_record"], "results": ["estimated", "recorded"]},
+  "verify":      {"methods": ["rule"], "results": ["Approve", "Clear path", "Reconsider"]}
+ },
+ "obs": ["loan_recorded", "site_found", "lot_count", "address", "owner", "stage_date", "contact_channel", "verdict_code"],
+ "site_tie": ["on_site", "same_street", "near", "elsewhere", "unknown"],
+ "loan_kind": ["construction", "lot_or_land", "bank_line", "unsure"],
+ "still_open": ["yes", "no", "unknown"],
+ "searched": ["yes", "no"],
+ "lender_company_types": ["Bank", "Credit Union", "Debt Fund", "Agency", "Insurance Company", "Mortgage Banker", "Servicer", "Government"],
+ "evidence_date_basis": ["recorded", "parsed_from_note", "est"],
+ "recorded_time_basis": ["live", "backfill_git", "backfill_file"],
+ "note_max": 200,
+ "min_n": 5
+}
