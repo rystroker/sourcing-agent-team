@@ -2086,3 +2086,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
   with "APPS PUBLISHED" / "APPS NOT PUBLISHED: reason" (check_run run_status, from 2026-12-15); scripts/rough_rows.py:
   every Rough slot's project row and loan screen are carried into today's candidates (Radar builders loaded on an
   earlier day lost their card: Speight, Skyline, Evans Coghill, CMC, SHAIL, Impression, Exeter). Reps v171 / GTM v116.
+
+## 2026-12-14 · Owner changes on contacts and Leads (D-028)
+- Quote: "clear Ben as owner of LEMA in HubSpot", then "I can adjust those owners to blank - you can do for me" and "I have a specific permission to be able to do this".
+- Became: owner-only updates allowed on companies, contacts and Leads, on Ryan's yes (guardrails owner_update_types; tool_guard 38/38). LEMA company and contact owners cleared (read back blank). The Lead kept Ben Conte although HubSpot answered "updated": a Lead may require an owner; Ron line 32.
