@@ -45,3 +45,24 @@ Headline goal = **new builders engaged**, a count per rep read over 4 weeks: 8 i
 Weekly floor = new builders started (7, then 9, then 12). Project submissions = the score, 10 over 4 weeks. Capital
 Review share shown only. An engagement counts only when the builder responded and the rep answered the Quick check on
 a real project. Not yet published to reps; baseline pull and the rep card come first.
+
+## Baseline: the last 4 full weeks (2026-11-16 to 2026-12-13)
+
+Source: the 2026-12-14 morning Scoreboard pull on `main` (`runs/2026-12-14/scoreboard-data.json`,
+`scoreboard-engagement.json`, `engagement-rate.json`). No new HubSpot query was run. Weeks are Monday to Sunday.
+
+| Per rep, 4 weeks | Ben | Mike | How it is counted |
+|---|---|---|---|
+| New builders started | 24 (8, 5, 6, 5) | 11 (0, 3, 5, 3) | first logged outbound touch in the rep's history (`new_builders`) |
+| New builders started, never-engaged builders only | 18 | 9 | `engagement-rate.json` first touches (drops builders who had engaged before) |
+| **Newly engaged, strict** | **2** | **2** | first-ever incoming email or logged meeting from a Homebuilder, any history; connected calls not counted (`scoreboard-engagement.json`) |
+| Entered HubSpot's Engaged stage | 16 (1, 1, 8, 6) | 7 (0, 3, 2, 2) | lifecycle stage; a workflow can set it on a voicemail, so it is shown, never trusted alone (CLAUDE.md) |
+| Connected calls | 5 | 0 | `call_replies_connected` |
+| Outbound calls logged | 18 | 4 | all in the last 2 weeks; none logged in the 2 weeks before |
+| Project submissions | 2 | 2 | deal entering New Submission |
+| Capital Review entries | 3 | 2 | stage-entry date |
+
+Reading: the headline KPI (new builders engaged, builder responded + Quick check answered) has no exact history. Its
+closest baseline is the strict count, 2 per rep in 4 weeks, plus any connected calls on new builders (not split out).
+A first goal of 8 in 4 weeks is about 4 times that baseline. The Engaged-stage count (16 and 7) is not a usable
+baseline. Submissions run at 2 per rep per 4 weeks against a goal of 10.
