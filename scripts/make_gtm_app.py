@@ -72,6 +72,8 @@ TRIAGE_CSS = """
 #triage .tg-1row .tg-acts .k-btn,#triage .tg-1row .k-btn.k-sm{min-height:0;height:19px;padding:0 7px;font-size:11px;line-height:17px}
 #triage th.tg-cc,#triage td.tg-cc{text-align:center;padding-left:6px;padding-right:6px}#triage .tg-1row>td.tg-co{white-space:nowrap;min-width:0}
 #triage .tg-co>div{flex-wrap:nowrap!important}#triage .tg-1row .k-chip{padding:1px 6px;font-size:11px;line-height:16px}
+#triage .tg-co small{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;cursor:help}
+#triage th:last-child,#triage .tg-1row>td:last-child{position:sticky;right:0;z-index:1;background:var(--k-surface);box-shadow:-6px 0 6px -6px rgba(0,0,0,.25)}#triage tr.tg-done>td:last-child{opacity:1}#triage tr.tg-done .tg-acts{opacity:.55}
 #triage .tg-ck{font-size:14px;line-height:18px;min-width:14px}#triage .tg-ck svg{width:15px;height:13px;vertical-align:-1px}#triage .tg-ci svg{width:14px;height:14px}#triage .tg-cis,#triage .tg-ci{margin-right:2px}
 #triage .tg-reqd,#triage .tg-reqd[disabled]{opacity:1;background:var(--k-neutral-soft);color:var(--k-text-2);border-color:var(--k-border);cursor:default}   /* Ryan, 2026-12-07: grey once requested */
 #triage small.tg-on{color:var(--k-ok);font-weight:700}#triage small.tg-stay{color:var(--k-warn);font-weight:700}   /* Ryan, 2026-12-07: where an approved lead went */
@@ -98,12 +100,12 @@ function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"b
    the loan check, keep them on the radar tab": Approve queues the loan check; CLEAR goes to Allocation on the next load */
 /* Ryan, 2026-12-07: a plan-stage lead with no address or coordinates skips the loan check ("No address") until Keenan adds lat/long */
 function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:!r.site_known?"No address":Q[r.id]?"Requested":"Not run"}
-function placeHtml(r){if(RES[r.id])return `<small class="tg-on">${e(RES[r.id])}</small>`;
+function placeHtml(r){if(RES[r.id])return `<small class="tg-on" title="${e(RES[r.id])}">${e(RES[r.id])}</small>`;
 if(r.placed==="Needs email"||r.placed==="Needs contact")return "";
 if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
-if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
-if(!/IN PLACE|DROP/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
-return `<small class="tg-stay">Stays on the Signal Radar</small>`}
+if(r.placed==="Allocation")return `<small class="tg-on" title="On Allocation">On Allocation</small>`;
+if(!/IN PLACE|DROP/i.test(r.loan))return `<small title="Goes to Allocation on the next load">Goes to Allocation on the next load</small>`;
+return `<small class="tg-stay" title="Stays on the Signal Radar">Stays on the Signal Radar</small>`}
 /* Ryan, 2026-12-14: "the web presence check should happen before the loan check. and we need to show that check in a column
    on the signal radar". Passed: the site it read. Held: the reason, and Release anyway (Ryan's review). Not checked: it runs
    when the lead is released. The release run decides; the page only shows it and saves Ryan's override. */
