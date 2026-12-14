@@ -128,7 +128,7 @@ def pool_rows(cl):
     return {b: r for b, r in cl.items() if (r.get("call_window") or "") == "in window" and not F.is_held(b, held)}
 
 
-def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None):
+def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None, loaded=None):
     """-> list of op dicts (status ready / blocked / held, with why). Pure given its inputs (the self-test passes them)."""
     L = RC.ledger() if L is None else L
     cl = cl if cl is not None else {r["builder"]: r for r in RC.rd(os.path.join(ROOT, "runs", date, "call-list.csv"))}
@@ -240,6 +240,75 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
         if rel and ours_blank and owner and (L.get(k + "|owner") or {}).get("status") not in OPEN:
             ops.append({"op": "set_owner", "key": k + "|owner", "builder": b, "status": "ready", "why": "", "company_id": cid,
                         "owner_id": owner, "rep": rep})
+    loaded = loaded_projects(date) if loaded is None else loaded
+    ops += lead_ops(loaded, L, lambda b_: company_of(b_, RC.key_of(b_), L, cl_ids, look, bids), released, owners)
+    return ops
+
+
+# ---------------------------------------------------------------- Leads (D-001, D-002, D-004, D-025)
+# Ryan, 2026-12-11: "the lead Is created when It Is sent to the Allocation Pool" (owner blank); 2026-12-14: "Allow owner
+# update" (the rep is set on the Lead at assignment; the only update ever made to a Lead). One Lead per project; the key is
+# its signal_id "AO-<builder id>-<site code>" (LEMA's, 2026-12-11). Ron's 5 Lead fields: project_name, filing_date,
+# filing_to_mention, loop_track, signal_id.
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def loaded_projects(date):
+    """[{signal_id, id, builder, builder_id, project, site_code, kind, filed, label}] for every Radar lead loaded to the
+    Allocation Pool (newest runs/<d>/radar-loaded.json on or before date), with its stage facts from lead-triage.json."""
+    def newest(name):
+        c = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", name)) if x.split(os.sep)[-2] <= date)
+        return json.load(open(c[-1], encoding="utf-8")) if c else {}
+    tri = {r["id"]: r for r in newest("lead-triage.json").get("rows", [])}
+    bid = {l["id"]: l.get("builder_id", "") for l in newest("leads.json").get("leads", [])}
+    out = []
+    for r in newest("radar-loaded.json").get("rows", []):
+        if r.get("where") != "Allocation" or not r.get("site_code"):
+            continue
+        t, b_id = tri.get(r["id"], {}), bid.get(r["id"]) or (tri.get(r["id"]) or {}).get("builder_id", "")
+        if not b_id:
+            continue
+        out.append({"signal_id": f"AO-{b_id}-{r['site_code']}", "id": r["id"], "builder": r.get("builder_on_board") or r["builder"],
+                    "project": r.get("project", ""), "site_code": r["site_code"], "kind": t.get("kind", ""),
+                    "filed": t.get("date", ""), "label": t.get("date_label", "")})
+    return out
+
+
+def lead_props(p):
+    m = MONTHS[int(p["filed"][5:7]) - 1] + " " + p["filed"][:4] if re.match(r"\d{4}-\d{2}", p.get("filed") or "") else ""
+    props = {"hs_lead_name": f'{p["project"]} ({p["builder"]})', "project_name": p["project"], "signal_id": p["signal_id"],
+             "loop_track": "finished_lots" if p.get("kind") == "Finished lots" else "land_development"}
+    if p.get("filed"):
+        props["filing_date"] = p["filed"]
+    if p.get("label") and m:
+        props["filing_to_mention"] = f'{p["label"].lower()} in {m}'
+    return props
+
+
+def lead_ops(loaded, L, cid_of, released, owners):
+    """create_lead for each loaded project with no Lead yet (company first: no company id -> blocked, the lead still sits in
+    the Pool); set_lead_owner when its builder is released to a rep and our Lead has no owner. Ids from the ledger only."""
+    ops = []
+    for p in loaded:
+        k, led = p["signal_id"], L.get(p["signal_id"])
+        cid = cid_of(p["builder"])
+        if not (led and led.get("status") in OPEN):
+            if not cid:
+                ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "blocked",
+                            "why": "waiting on the company record (Ron item 17 if it has no owner)"})
+                continue
+            con = next((x["contact_ids"].split(",")[0] for x in L.values() if x.get("company_id") == cid and x.get("contact_ids")
+                        and x.get("status") in DONE), "")
+            ops.append({"op": "create_lead", "key": k, "builder": p["builder"], "status": "ready", "why": "" if con else "no contact id on record: company only",
+                        "company_id": cid, "contact_id": con, "lead": {"properties": lead_props(p)},
+                        "search": {"lead_signal_id": k}})
+            continue
+        rel = released.get(RC.key_of(p["builder"]))
+        owner = owners.get(rel[1]["pick"].lower(), "") if rel else ""
+        ok = (L.get(k + "|owner") or {}).get("status")
+        if rel and owner and led.get("status") in DONE and led.get("lead_id") and not led.get("owner_id") and ok not in OPEN:
+            ops.append({"op": "set_lead_owner", "key": k + "|owner", "builder": p["builder"], "status": "ready", "why": "",
+                        "company_id": led.get("company_id", ""), "lead_id": led["lead_id"], "owner_id": owner, "rep": rel[1]["pick"].lower()})
     return ops
 
 
@@ -282,7 +351,7 @@ def self_test():
     kk = RC.key_of("Known Builder")
     look = {"Known Builder": [{"verdict": "match", "company_id": "900"}]}
     board = {"900": {"9195550103"}}   # Cy Day is already on the company in HubSpot
-    ops = plan_ops("2026-12-10", L={}, cl={}, look=look, pk={}, board=board, paid=paid, owners={"ben": "404745642"}, bids={})
+    ops = plan_ops("2026-12-10", L={}, cl={}, look=look, pk={}, board=board, paid=paid, owners={"ben": "404745642"}, bids={}, loaded=[])
     by = {(o["op"], o["builder"], o["status"]) for o in ops}
     ok = [("create_company", "New Builder", "ready") in by,
           [o for o in ops if o["op"] == "create_company"][0]["company"]["hubspot_owner_id"] == "",
@@ -292,21 +361,37 @@ def self_test():
     L = {nk: {"key": nk, "status": "verified", "company_id": "901", "owner_id": ""}, "c:p1": {"status": "verified"}, "c:p2": {"status": "verified"}}
     look2 = {**look, "New Builder": [{"verdict": "chosen", "company_id": "901"}]}
     pk = {"New Builder": {"builder": "New Builder", "pick": "Ben", "released_at": "2026-12-11T10:00:00Z"}}
-    ops2 = plan_ops("2026-12-11", L=L, cl={}, look=look2, pk=pk, board=board, paid=paid[:3], owners={"ben": "404745642"}, bids={})
+    ops2 = plan_ops("2026-12-11", L=L, cl={}, look=look2, pk=pk, board=board, paid=paid[:3], owners={"ben": "404745642"}, bids={}, loaded=[])
     ok += [[(o["op"], o["owner_id"]) for o in ops2 if o["status"] == "ready"] == [("set_owner", "404745642")],
            not plan_ops("2026-12-11", L={**L, nk + "|owner": {"status": "verified"}}, cl={}, look=look2, pk=pk, board=board,
-                        paid=paid[:3], owners={"ben": "404745642"}, bids={}),   # re-run on the result: nothing left to do
+                        paid=paid[:3], owners={"ben": "404745642"}, bids={}, loaded=[]),   # re-run on the result: nothing left to do
            not [o for o in plan_ops("2026-12-11", L={**L, nk: {**L[nk], "owner_id": "81820750"}}, cl={}, look=look2, pk=pk, board=board,
-                                    paid=paid[:3], owners={"ben": "404745642"}, bids={}) if o["op"] == "set_owner"]]   # never over an owner
+                                    paid=paid[:3], owners={"ben": "404745642"}, bids={}, loaded=[]) if o["op"] == "set_owner"]]   # never over an owner
     # the Pool trigger (Ryan, 2026-12-10): a builder on the Allocation list with no HubSpot company gets one, owner blank,
     # contact or not; one already in HubSpot, or with an open ledger row, gets nothing
     pool = {"Pool Builder": {"call_window": "in window", "site_code": "S-1"}, "Known Builder": {"call_window": "in window", "site_code": "S-2"},
             "Busy Builder": {"call_window": "in window", "site_code": "S-3"}, "Late Builder": {"call_window": "too late", "site_code": "S-4"}}
     Lp = {RC.key_of("Busy Builder"): {"status": "intent"}}
-    ops3 = plan_ops("2026-12-10", L=Lp, cl=pool, look=look, pk={}, board=board, paid=[], owners={}, bids={})
+    ops3 = plan_ops("2026-12-10", L=Lp, cl=pool, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=[])
     cc = [o for o in ops3 if o["op"] == "create_company"]
     ok += [[o["builder"] for o in cc] == ["Pool Builder"], cc and cc[0]["company"]["hubspot_owner_id"] == "" and
            "Allocation Pool" in cc[0]["company"]["description"]]
+    # Leads (Ryan, 2026-12-11 / 2026-12-14): one per loaded project, after its company; owner set at release, once
+    lp = [{"signal_id": "AO-B1-NL-1", "id": "x", "builder": "Known Builder", "builder_id": "B1", "project": "Oaks", "site_code": "NL-1",
+           "kind": "Finished lots", "filed": "2026-10-01", "label": "Plat recorded"},
+          {"signal_id": "AO-B2-NL-2", "id": "y", "builder": "No Co Builder", "builder_id": "B2", "project": "Elms", "site_code": "NL-2",
+           "kind": "Land development", "filed": "", "label": ""}]
+    L4 = {"c:p2": {"status": "verified", "company_id": "900", "contact_ids": "77"}}
+    o4 = [o for o in plan_ops("2026-12-14", L=L4, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp) if o["op"] == "create_lead"]
+    ok += [[(o["builder"], o["status"]) for o in o4] == [("Known Builder", "ready"), ("No Co Builder", "blocked")],
+           o4[0]["company_id"] == "900" and o4[0]["contact_id"] == "77" and o4[0]["lead"]["properties"]["filing_to_mention"] == "plat recorded in October 2026"
+           and o4[0]["lead"]["properties"]["loop_track"] == "finished_lots" and "hubspot_owner_id" not in o4[0]["lead"]["properties"]]
+    L5 = {**L4, "AO-B1-NL-1": {"status": "verified", "company_id": "900", "lead_id": "555", "owner_id": ""}}
+    pk5 = {"Known Builder": {"builder": "Known Builder", "pick": "Ben", "released_at": "2026-12-14T10:00:00Z"}}
+    o5 = plan_ops("2026-12-14", L=L5, cl={}, look=look, pk=pk5, board=board, paid=[], owners={"ben": "404745642"}, bids={}, loaded=lp[:1])
+    ok += [[(o["op"], o.get("lead_id"), o.get("owner_id")) for o in o5 if o["status"] == "ready"] == [("set_lead_owner", "555", "404745642")],
+           not [o for o in plan_ops("2026-12-14", L={**L5, "AO-B1-NL-1|owner": {"status": "verified"}}, cl={}, look=look, pk=pk5, board=board,
+                                    paid=[], owners={"ben": "404745642"}, bids={}, loaded=lp[:1]) if o["status"] == "ready"]]
     print("hubspot_sync self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 

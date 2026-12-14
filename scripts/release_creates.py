@@ -33,9 +33,10 @@ import team as TM  # noqa: E402
 import facts as F  # noqa: E402  one home: facts.email_ok (deliverable email)
 
 LEDGER = os.path.join(ROOT, "data", "hubspot-writes.csv")
-LEDGER_COLS = ["time_utc", "key", "builder", "status", "company_id", "contact_ids", "owner_id", "note", "op", "person_id"]
+LEDGER_COLS = ["time_utc", "key", "builder", "status", "company_id", "contact_ids", "owner_id", "note", "op", "person_id", "lead_id"]
 # op: create_company / create_contact / set_owner (blank on rows before 2026-12-10: a release create, company + contacts).
-# person_id: the Elementix person a contact was paid for. Ids only: never a phone or an email.
+# person_id: the Elementix person a contact was paid for. lead_id: the HubSpot Lead (op create_lead; key = its signal_id;
+# added 2026-12-14 on the expert panel's finding that the Lead id sat only in a note). Ids only: never a phone or an email.
 OPEN = ("intent", "created", "verified", "linked")   # a key in any of these is never created again
 STAGES = re.compile(r"plan|plat", re.I)
 # HubSpot's record-creator settings (found 2026-12-09 on the first creates): a company needs company_sub_type, a contact
@@ -201,13 +202,13 @@ def intent(date, k):
         print(f"REFUSED: {k} is not ready in today's plan ({(r or {}).get('why', 'not planned')})")
         return 1
     append({"time_utc": now(), "key": k, "builder": r["builder"], "status": "intent", "owner_id": r.get("owner_id", ""),
-            "company_id": r.get("company_id", ""), "op": r.get("op", ""), "person_id": r.get("person_id", ""),
+            "company_id": r.get("company_id", ""), "op": r.get("op", ""), "person_id": r.get("person_id", ""), "lead_id": r.get("lead_id", ""),
             "note": f"{r.get('op', 'create')}: live duplicate search to run, then write; plan {date}"})
     print(f"intent logged: {k} {r['builder']}")
     return 0
 
 
-def record(date, k, status, cid="", contact_ids="", note=""):
+def record(date, k, status, cid="", contact_ids="", note="", lead_id=""):
     prev = ledger().get(k)
     if not prev:
         print(f"REFUSED: no intent row for {k}")
@@ -219,9 +220,12 @@ def record(date, k, status, cid="", contact_ids="", note=""):
     if status == "created" and op == "create_contact" and not contact_ids:
         print("REFUSED: --contact-ids is required for a contact")
         return 1
+    if status in ("created", "linked") and op == "create_lead" and not (lead_id or prev.get("lead_id")):
+        print("REFUSED: --lead-id is required for a Lead")
+        return 1
     append({"time_utc": now(), "key": k, "builder": prev["builder"], "status": status, "company_id": cid or prev.get("company_id", ""),
             "contact_ids": contact_ids or prev.get("contact_ids", ""), "owner_id": prev.get("owner_id", ""), "note": note,
-            "op": op, "person_id": prev.get("person_id", "")})
+            "op": op, "person_id": prev.get("person_id", ""), "lead_id": lead_id or prev.get("lead_id", "")})
     if status == "created" and op == "create_company":   # its contacts went in the same call: each contact key is done too
         pp = os.path.join(ROOT, "runs", date, "hubspot-creates.json")
         pl = {r["key"]: r for r in (json.load(open(pp, encoding="utf-8"))["rows"] if os.path.exists(pp) else [])}
@@ -273,6 +277,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date"); ap.add_argument("--key"); ap.add_argument("--status", choices=["created", "linked", "verified", "failed"])
     ap.add_argument("--company-id", default=""); ap.add_argument("--contact-ids", default=""); ap.add_argument("--note", default="")
+    ap.add_argument("--lead-id", default="")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--plan", action="store_true"); g.add_argument("--intent", action="store_true")
     g.add_argument("--record", action="store_true"); g.add_argument("--test", action="store_true")
@@ -283,4 +288,4 @@ if __name__ == "__main__":
         sys.exit(plan(a.date))
     if a.intent:
         sys.exit(intent(a.date, a.key))
-    sys.exit(record(a.date, a.key, a.status, a.company_id, a.contact_ids, a.note))
+    sys.exit(record(a.date, a.key, a.status, a.company_id, a.contact_ids, a.note, a.lead_id))

@@ -87,7 +87,8 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
      The release sets the owner of a company this team created with a blank owner. Never delete or merge; no other update.
      The repo holds keys only (`data/hubspot-writes.csv`); phones and emails live in HubSpot, never in git;
    - create one Lead per released project (Ron's 5 Lead fields, `signal_id` unique), associated to its company and primary
-     contact; create only, never update, delete or merge a Lead (D-001, D-004; Ryan, 2026-12-11: "yes, allow Lead creation");
+     contact; never delete or merge a Lead, and the only update is its owner when Ryan assigns it (D-001, D-004; Ryan, 2026-12-11:
+     "yes, allow Lead creation"; 2026-12-14: "Allow owner update");
    - change an existing company's owner only with Ryan's yes, through his access (company owner field only);
    - write each rep's own Loop sequence (steps, messages, enrolling that rep's Loop builders, the Loop company fields:
      Loop arm, Loop start date, Filing to mention), once Ron approves the permissions.
