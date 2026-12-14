@@ -1,6 +1,7 @@
 #!/usr/bin/env python3 -I
 """Scoreboard as a game (mock, Ryan 2026-12-14: "think of this as a video game scoreboard, incentivizing each rep to out do
-the other"). Points only for what counts; calls and emails score nothing. Point values are a DRAFT for Ryan.
+the other"). Points only for what counts; calls and emails score nothing. Point values and the guard are in rules/weekly-goals.json
+"points" (Ryan, 2026-12-14, option E: the panel median 1/3/3/6 plus the Capital Review guard).
 
     python3 -I scripts/scoreboard_game.py --date 2026-12-14 --out <file.html>
 
@@ -9,12 +10,21 @@ import argparse, datetime as dt, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scoreboard_page as SP   # noqa: E402
 
-POINTS = [("engaged", "New builder engaged", 1), ("submissions", "Project submission", 3),
-          ("capital_review", "Capital Review", 5), ("loi", "Deal (LOI issued)", 10)]   # draft, Ryan to approve
+LABELS = [("engaged", "New builder engaged"), ("submissions", "Project submission"), ("capital_review", "Capital Review"),
+          ("loi", "Deal (LOI issued)")]
 
 
-def lois(deals, owner, a, b):
-    return sum(1 for x in (deals or {}).get("cohort", []) if x.get("owner_id") == owner and x.get("loi") and a <= x["loi"] <= b)
+def deal_counts(deals, owner, a, b):
+    """Deal-stage counts for one rep in [a, b], from the deal pull (HubSpot stage dates). The guard: a submission banks its
+    points once the project has reached Capital Review; it is pending while the deal is open before Capital Review; it drops
+    if the deal went Lost/Dead or HOLD without reaching Capital Review."""
+    xs = [x for x in (deals or {}).get("cohort", []) if x.get("owner_id") == owner]
+    subs = [x for x in xs if x.get("submitted") and a <= x["submitted"] <= b]
+    banked = [x for x in subs if x.get("capital_review")]
+    dropped = [x for x in subs if not x.get("capital_review") and x.get("stage") in ("Lost/Dead", "HOLD")]
+    return {"submissions": len(banked), "pending": len(subs) - len(banked) - len(dropped), "dropped": len(dropped),
+            "capital_review": sum(1 for x in xs if x.get("capital_review") and a <= x["capital_review"] <= b),
+            "loi": sum(1 for x in xs if x.get("loi") and a <= x["loi"] <= b)}
 
 
 def main():
@@ -25,6 +35,8 @@ def main():
     D = SP.build(a.date)
     G = D["goal"]
     deals = SP.jl(os.path.join(SP.ROOT, "runs", a.date, "scoreboard-deals.json"))
+    PT = SP.jl(os.path.join(SP.ROOT, "rules", "weekly-goals.json"))["points"]
+    POINTS = [(k, l, PT[k]) for k, l in LABELS]
     w0, w1 = G["window"]
     p0 = (dt.date.fromisoformat(w0) - dt.timedelta(days=28)).isoformat()
     p1 = (dt.date.fromisoformat(w0) - dt.timedelta(days=1)).isoformat()
@@ -32,11 +44,8 @@ def main():
     reps = []
     for tag, _n, short in SP.REPS:
         R = G["reps"][tag]
-        now = {"engaged": R["engaged"] or 0, "submissions": R["submissions"] or 0, "capital_review": R["capital_review"] or 0,
-               "loi": lois(deals, owner[tag], w0, w1)}
-        P = R["prev"]
-        last = {"engaged": P.get("engaged") or 0, "submissions": P.get("submissions") or 0, "capital_review": P.get("capital_review") or 0,
-                "loi": lois(deals, owner[tag], p0, p1)}
+        now = dict(deal_counts(deals, owner[tag], w0, w1), engaged=R["engaged"] or 0)
+        last = dict(deal_counts(deals, owner[tag], p0, p1), engaged=(R["prev"].get("engaged") or 0))
         pts = lambda c: sum(c[k] * v for k, _l, v in POINTS)
         reps.append({"name": short, "now": now, "last": last, "score": pts(now), "last_score": pts(last)})
     reps.sort(key=lambda r: (-r["score"], -r["last_score"]))
@@ -44,9 +53,10 @@ def main():
     lead_last = max(reps, key=lambda r: r["last_score"])
     gd = lambda d: dt.date.fromisoformat(d).strftime("%b %-d")
     days_left = (dt.date.fromisoformat(w1) - dt.date.fromisoformat(a.date)).days + 1
+    pend = lambda c: (f"<small> · {c['pending']} pending</small>" if c["pending"] else "") + (f"<small> · {c['dropped']} dropped</small>" if c["dropped"] else "")
     card = lambda r, i: f"""<div class="p{' lead' if i == 0 and lead > 0 else ''}"><div class="nm">{r['name']}</div>
 <div class="sc">{r['score']}</div><div class="pts">points</div>
-<table>{''.join(f"<tr><td>{l}</td><td class='n'>{r['now'][k]}</td><td class='x'>× {v}</td></tr>" for k, l, v in POINTS)}</table>
+<table>{''.join(f"<tr><td>{l}{pend(r['now']) if k == 'submissions' else ''}</td><td class='n'>{r['now'][k]}</td><td class='x'>× {v}</td></tr>" for k, l, v in POINTS)}</table>
 <div class="lr">Last round: <b>{r['last_score']}</b></div></div>"""
     status = (f"{reps[0]['name']} leads by {lead}" if lead > 0 else "Tied at " + str(reps[0]["score"]))
     html = f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scoreboard</title>
@@ -62,7 +72,7 @@ def main():
 .p.lead .nm::before{{content:"👑 "}}.nm{{font-size:20px;font-weight:800}}.sc{{font-size:72px;font-weight:900;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}}
 .pts{{color:var(--t2);font-size:12px;letter-spacing:.12em;text-transform:uppercase}}
 table{{width:100%;margin-top:14px;border-collapse:collapse;font-size:14px}}td{{padding:5px 0;border-top:1px solid var(--line);text-align:left;color:var(--t2)}}
-td.n{{text-align:right;color:var(--t);font-weight:700;font-variant-numeric:tabular-nums}}td.x{{text-align:right;width:3.2em;color:var(--t2)}}
+td.n{{text-align:right;color:var(--t);font-weight:700;font-variant-numeric:tabular-nums}}td.x{{text-align:right;width:3.2em;color:var(--t2)}}td small{{color:var(--t2);font-size:12px}}
 .lr{{margin-top:12px;color:var(--t2);font-size:13px}}.lr b{{color:var(--t)}}
 .ft{{color:var(--t2);font-size:12px;text-align:center;margin-top:18px}}
 @media(max-width:520px){{.vs{{grid-template-columns:1fr}}.v{{display:none}}.sc{{font-size:56px}}}}
@@ -70,7 +80,8 @@ td.n{{text-align:right;color:var(--t);font-weight:700;font-variant-numeric:tabul
 <div class="rd">Round {G['window_no']} · {gd(w0)} to {gd(w1)} · {days_left} days left</div>
 <div class="st">{status}</div>
 <div class="vs">{card(reps[0], 0)}<div class="v">VS</div>{card(reps[1], 1)}</div>
-<div class="ft">Points: engaged 1 · submission 3 · Capital Review 5 · Deal 10. Calls and emails score nothing.<br>
+<div class="ft">Points: engaged {PT['engaged']} · submission {PT['submissions']} · Capital Review {PT['capital_review']} · Deal {PT['loi']}. Calls and emails score nothing.<br>
+A submission's points count once the project reaches Capital Review; until then it is pending, and it drops if the deal is lost or put on HOLD first.<br>
 Last round ({gd(p0)} to {gd(p1)}) winner: {lead_last['name']}, {lead_last['last_score']} points. Every count from HubSpot.</div>
 </div></body></html>"""
     open(a.out, "w", encoding="utf-8").write(html)

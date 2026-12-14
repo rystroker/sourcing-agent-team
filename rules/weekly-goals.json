@@ -1,8 +1,26 @@
 {
  "start": "2026-12-14",
  "window_weeks": 4,
- "engaged_per_window": [8, 12, 16],
- "started_per_week": [7, 7, 9, 9, 12],
+ "engaged_per_window": [
+  8,
+  12,
+  16
+ ],
+ "started_per_week": [
+  7,
+  7,
+  9,
+  9,
+  12
+ ],
  "submissions_per_window": 10,
- "approved": "Ryan, 2026-12-14: headline = new builders engaged (\"yes\"); \"set the first goal at 5\"; \"starts today - and we need to be able to track their results for each week on the scoreboard\". Later the same day: count only a real response (reply, connected call, meeting), not HubSpot's Engaged stage alone, until Ron fixes the workflow (OI-04); first goal 8 (\"yes\"). Working: runs/2026-12-14/weekly-kpi-ladder.md"
+ "approved": "Ryan, 2026-12-14: headline = new builders engaged (\"yes\"); \"set the first goal at 5\"; \"starts today - and we need to be able to track their results for each week on the scoreboard\". Later the same day: count only a real response (reply, connected call, meeting), not HubSpot's Engaged stage alone, until Ron fixes the workflow (OI-04); first goal 8 (\"yes\"). Working: runs/2026-12-14/weekly-kpi-ladder.md",
+ "points": {
+  "engaged": 1,
+  "submissions": 3,
+  "capital_review": 3,
+  "loi": 6,
+  "guard": "a submission's 3 points are provisional until the project reaches Capital Review; they drop if the deal goes Lost/Dead or HOLD first",
+  "approved": "Ryan, 2026-12-14: \"think of this as a video game scoreboard, Incentivizing each rep to out do the other\"; after the 12-persona panel (median 1/3/3/6, 10 of 12 asked for the Capital Review guard), Ryan picked \"e\""
+ }
 }
