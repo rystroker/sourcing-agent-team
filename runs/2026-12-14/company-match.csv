@@ -46,7 +46,7 @@ CATES BUILDING INC,30623722333,Cates Building,catesbuilding.com,,2025-03-03,,mat
 CLEAR CONSTRUCTION GROUP,62356544839,CLEAR CONSTRUCTION GROUP LLC,,,2026-12-10,,match,2026-12-14,hubspot lookup,
 CLEAR CONSTRUCTION GROUP LLC,62356544839,CLEAR CONSTRUCTION GROUP LLC,,,2026-12-10,,match,2026-12-14,hubspot lookup,
 CMC Enterprises,,,,,,,none,2026-12-14,"not in HubSpot: created on Release (Ryan, 2026-12-09)",
-CMC Homes,20622672555,CMC Homes,cmc-homes.com,404745642,2024-05-03,2025-09-16,match,2026-12-14,hubspot lookup,TX
+CMC Homes,20622672555,CMC Homes,cmc-homes.com,404745642,2024-05-03,2026-12-14,match,2026-12-14,hubspot lookup,TX
 COMFORT HOMES,42411344006,Comfort Homes,comforthomesinc.com,,2025-10-24,,match,2026-12-14,hubspot lookup,KS
 COMMUNITY DEVELOPMENT GROUP INC,21136363799,Community Development Group,abcinc.org,,2024-05-30,,match,2026-12-14,hubspot lookup,MN
 CUMBERLAND HOMES INC,19238081075,CUMBERLAND HOMES INC,,,2024-02-26,2025-06-02,match,2026-12-14,hubspot lookup,NC
@@ -95,7 +95,7 @@ Element Homes,42411499790,Element Homes,elementhomesllc.com,,2025-10-24,,match,2
 Empire  Homes,56004762419,Empire Homes,empirecompanies.com,,2026-06-24,,match,2026-12-14,hubspot lookup,
 Enterra Homes,31399409190,Enterra Homes LLC,enterrahomes.com,,2025-03-26,2025-09-02,match,2026-12-14,hubspot lookup,
 Evans Coghill Homes,,,,,,,none,2026-12-14,"not in HubSpot: created on Release (Ryan, 2026-12-09)",
-Exeter Building Company,62356547696,Exeter Building Company,,,2026-12-10,,match,2026-12-14,hubspot lookup,
+Exeter Building Company,62356547696,Exeter Building Company,,81820750,2026-12-10,2026-12-14,match,2026-12-14,hubspot lookup,
 ExperienceOne Homes,18925424132,EXPERIENCEONE HOMES LLC,experienceonehomes.com,404745642,2024-01-31,2026-06-29,match,2026-12-14,hubspot lookup,NC
 Faircloth Homes,32131183511,Faircloth Homes Inc,fairclothhomesga.com,81820750,2025-04-17,2025-09-17,match,2026-12-14,hubspot lookup,GA
 Family Building Company,55592634253,Family Building Company,familybuildingco.com,404745642,2025-02-27,2026-06-15,match,2026-12-14,hubspot lookup,NC
@@ -182,8 +182,8 @@ LAWRENCE HOMES,17254339714,LAWRENCE HOMES LLC,lawrencehomesllc.com,,2023-09-07,2
 LEGACY CUSTOM HOMES INC,56006155853,Legacy Custom Homes,legacyhomesoc.com,,2026-06-24,,match,2026-12-14,hubspot lookup,
 LEGACY CUSTOM HOMES INC,60776787811,Legacy Custom Homes,legacycustomhomes.com,,2026-11-05,,match,2026-12-14,hubspot lookup,NC
 LEGION CUSTOM HOMES LLC,31418879123,Legion Custom Homes,legionbuilder.com,,2025-03-26,,match,2026-12-14,hubspot lookup,TX
-LEMA Properties,62509833093,LEMA Properties,,404745642,2026-12-11,,match,2026-12-14,hubspot lookup,TX
-LEMA Properties LP,62509833093,LEMA Properties,,404745642,2026-12-11,,match,2026-12-14,hubspot lookup,TX
+LEMA Properties,62509833093,LEMA Properties,,,2026-12-11,,match,2026-12-14,hubspot lookup,TX
+LEMA Properties LP,62509833093,LEMA Properties,,,2026-12-11,,match,2026-12-14,hubspot lookup,TX
 LKI Realty (Troy Knight),,,,,,,none,2026-12-14,"not in HubSpot: created on Release (Ryan, 2026-12-09)",
 LONG LAKES LTD,30453288968,Long Lake Ltd.,longlakeltd.com,404745642,2025-02-27,2026-06-23,match,2026-12-14,hubspot lookup,TX
 "Legacy Building Co., Llc",56004452712,Legacy Building Company,legacy-building.com,,2026-06-24,,match,2026-12-14,hubspot lookup,NC
@@ -196,7 +196,7 @@ MTY Builders,19797255012,MTY Builders,mtybuilders.com,,2024-04-01,2026-11-24,mat
 MX4 Real Estate & Investments Group,62356546316,MX4 Real Estate & Investments Group,,,2026-12-10,,match,2026-12-14,hubspot lookup,
 MX4 Real Estate & Investments Group / MX4 Construction,62356546316,MX4 Real Estate & Investments Group,,,2026-12-10,,match,2026-12-14,hubspot lookup,
 Marbella Homes LLC,35140590456,Marbella Homes,marbellahomes.com,,2025-06-16,,match,2026-12-14,hubspot lookup,
-Massengill Design-Build,30631757861,Massengill Deisgn and Build,massengilldesignbuild.com,81820750,2025-03-03,2026-12-03,match,2026-12-14,hubspot lookup,NC
+Massengill Design-Build,30631757861,Massengill Design-Build,massengilldesignbuild.com,81820750,2025-03-03,2026-12-03,match,2026-12-14,hubspot lookup,NC
 McKee Homes,19100356782,MCKEE HOMES LLC,mckeehomesnc.com,,2024-02-15,2026-05-12,match,2026-12-14,hubspot lookup,NC
 McKinley Homes,60369826655,McKinley Homes,mckinleyhomes.com,404745642,2023-10-17,2026-07-07,match,2026-12-14,hubspot lookup,GA
 Mcgee Huntley,29948915298,McGee-Huntley,mcgeehuntley.com,,2025-02-13,,match,2026-12-14,hubspot lookup,NC
@@ -270,9 +270,10 @@ Robuck Homes,28686608824,Robuck Homes,robuckhomes.com,,2025-01-17,2026-06-10,mat
 Rockhaven Homes,31367822616,Rockhaven Homes,rockhavenga.com,,2025-03-24,2026-07-17,match,2026-12-14,hubspot lookup,
 Royal Texan Homes LLC,56006619462,Royal Texan Homes LLC,royaltexan.com,,2026-06-24,,match,2026-12-14,hubspot lookup,TX
 S S HOMES,35668430620,SS Homes,sshomes.info,404745642,2025-07-02,2025-09-22,match,2026-12-14,hubspot lookup,UT
-SHAIL CONSTRUCTION,62356544840,SHAIL CONSTRUCTION LLC,,,2026-12-10,,match,2026-12-14,hubspot lookup,
-SHAIL CONSTRUCTION LLC,62356544840,SHAIL CONSTRUCTION LLC,,,2026-12-10,,match,2026-12-14,hubspot lookup,
+SHAIL CONSTRUCTION,62356544840,SHAIL CONSTRUCTION LLC,,81820750,2026-12-10,2026-12-14,match,2026-12-14,hubspot lookup,
+SHAIL CONSTRUCTION LLC,62356544840,SHAIL CONSTRUCTION LLC,,81820750,2026-12-10,2026-12-14,match,2026-12-14,hubspot lookup,
 SKYLINE HOME BUILDERS,39089917359,Skyline Homes,skylinehomes.net,404745642,2025-03-24,2026-11-23,match,2026-12-14,hubspot lookup,TX
+SKYLINE HOME BUILDERS LLC,39089917359,Skyline Homes,skylinehomes.net,404745642,2025-03-24,2026-11-23,match,2026-12-14,hubspot lookup,TX
 SR Homes,35412085923,SR Homes LLC,srhomes.com,81820750,2025-03-26,2026-02-19,match,2026-12-14,hubspot lookup,
 SSC,62247277493,SSC,,81820750,2026-12-09,,match,2026-12-14,hubspot lookup,
 STAFFORD CUSTOM HOMES,29285045048,Stafford Custom Homes,staffordhomes.com,,2025-01-29,,match,2026-12-14,hubspot lookup,OR
@@ -289,6 +290,7 @@ Signature Home Builders,29284727982,Signature Home Builders Inc,signaturehomebui
 Signorelli Company,60369826890,Signorelli Company,signorellicompany.com,,2024-05-03,2026-07-07,match,2026-12-14,hubspot lookup,TX
 Sinacori Builders,37652802160,SINACORI BUILDERS LLC,sinacoribuilders.com,,2025-08-11,2025-08-11,match,2026-12-14,hubspot lookup,NC
 Sitterle Homes,31375001207,Sitterle Homes,sitterlehomes.com,,2025-03-24,2026-02-03,match,2026-12-14,hubspot lookup,TX
+Skyline Home Builders,39089917359,Skyline Homes,skylinehomes.net,404745642,2025-03-24,2026-11-23,match,2026-12-14,hubspot lookup,TX
 Slate building Group,56243294524,Slate Building Group LLC,slatebuildinggroup.com,404745642,2024-04-19,2026-12-11,match,2026-12-14,hubspot lookup,NC
 South Creek Construction,56020387354,South Creek Homes,southcreekbuilders.com,,2026-06-24,,wrong,2026-12-14,hubspot lookup,
 South Creek Construction,62247134311,South Creek Construction,,81820750,2026-12-08,,match,2026-12-14,hubspot lookup,
@@ -296,8 +298,8 @@ South Creek Construction (Bluestream Partners),56020387354,South Creek Homes,sou
 South Creek Construction (Bluestream Partners),62247134311,South Creek Construction,,81820750,2026-12-08,,match,2026-12-14,hubspot lookup,
 Southern Heritage Homes,32902868300,Southern Heritage Development,southernheritagehomesga.com,,2025-05-02,,match,2026-12-14,hubspot lookup,
 Southwyck Homes,35376042924,Southwyck Homes,southwyckhomes.com,81820750,2025-06-23,2026-11-18,match,2026-12-14,hubspot lookup,GA
-Speight Built,62356545637,"Speight Built, Llc",,,2026-12-10,,match,2026-12-14,hubspot lookup,
-"Speight Built, Llc",62356545637,"Speight Built, Llc",,,2026-12-10,,match,2026-12-14,hubspot lookup,
+Speight Built,62356545637,"Speight Built, Llc",,81820750,2026-12-10,,match,2026-12-14,hubspot lookup,
+"Speight Built, Llc",62356545637,"Speight Built, Llc",,81820750,2026-12-10,,match,2026-12-14,hubspot lookup,
 Spencer Lane Construction,22290318925,Spencer Lane Construction,spencerlaneconstruction.com,,2024-08-07,2025-07-28,match,2026-12-14,hubspot lookup,NC
 Starter Homes of Texas,31433096549,Starter Homes of TX LLC,starterhomesoftexas.com,,2025-03-26,2025-07-09,match,2026-12-14,hubspot lookup,TX
 Stoneworks,21468796524,"Stoneworks Building Group,",stoneworksgroup.com,404745642,2024-06-17,2026-11-16,match,2026-12-14,hubspot lookup,TX

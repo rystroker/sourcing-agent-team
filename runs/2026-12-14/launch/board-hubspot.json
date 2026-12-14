@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-14T14:06:44Z",
+ "_pulled_at": "2026-12-14T18:04:23Z",
  "_date": "2026-12-14",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -528,57 +528,27 @@
   "note": ""
  },
  "BRANDYWINE HOMES INC": {
-  "hubspot_company_id": "20360460341",
+  "hubspot_company_id": "55322153390",
   "hubspot_company_name": "BRANDYWINE HOMES INC",
   "owner": "no owner",
-  "last_outreach": "2025-07-31",
+  "last_outreach": "2026-06-08",
   "open_or_past_deals": 0,
   "contacts": [
    {
-    "name": "Catherine Capasso",
-    "title": "VP of Leasing",
-    "phone": "",
-    "email": "cat@brandywinehomesusa.com"
-   },
-   {
-    "name": "Christopher Carroll",
-    "title": "Vice President of Construction",
-    "phone": "",
-    "email": "christopher@brandywinehomesusa.com"
-   },
-   {
-    "name": "Clint Sorensen",
-    "title": "Vice President of Information Technology",
-    "phone": "",
-    "email": "clint@brandywinehomesusa.com"
-   },
-   {
-    "name": "Jackie Lee",
-    "title": "CEO",
-    "phone": "+1 904-302-9833",
-    "email": "jackie@brandywinehomesusa.com"
-   },
-   {
-    "name": "Johnathan James",
-    "title": "Vice President of Operations",
-    "phone": "",
-    "email": "jjames@brandywinehomesusa.com"
-   },
-   {
-    "name": "Marcia Hill",
-    "title": "HR Director",
-    "phone": "",
-    "email": "mhill@brandywinehomesusa.com"
-   },
-   {
-    "name": "Sally Riley",
+    "name": "",
     "title": "",
     "phone": "",
-    "email": "sriley@brandywinehomesusa.com"
+    "email": "jperri@brandywine-homes.com"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "mario@brandywine-homes.com"
    }
   ],
-  "contacts_with_phone": 1,
-  "contacts_with_email_only": 6,
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 2,
   "note": ""
  },
  "BRICKLAND HOMES": {
@@ -1197,7 +1167,7 @@
   "hubspot_company_id": "20622672555",
   "hubspot_company_name": "CMC Homes",
   "owner": "Ben Conte",
-  "last_outreach": "2025-09-16",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -1283,21 +1253,21 @@
   "note": ""
  },
  "CUMBERLAND HOMES INC": {
-  "hubspot_company_id": "30629171047",
+  "hubspot_company_id": "19238081075",
   "hubspot_company_name": "CUMBERLAND HOMES INC",
   "owner": "no owner",
-  "last_outreach": "",
+  "last_outreach": "2025-06-02",
   "open_or_past_deals": 0,
   "contacts": [
    {
-    "name": "Cumberland Homes",
-    "title": "",
-    "phone": "(910) 892-4345",
-    "email": ""
+    "name": "Matthew Norris",
+    "title": "President",
+    "phone": "",
+    "email": "bobbienorris1946@hotmail.com"
    }
   ],
-  "contacts_with_phone": 1,
-  "contacts_with_email_only": 0,
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "Caldwell Homes (Caldwell Companies)": {
@@ -3178,12 +3148,19 @@
  "Exeter Building Company": {
   "hubspot_company_id": "62356547696",
   "hubspot_company_name": "Exeter Building Company",
-  "owner": "no owner",
-  "last_outreach": "",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "John Finan",
+    "title": "Partner",
+    "phone": "",
+    "email": "jfinan@exeterbuilding.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "ExperienceOne Homes": {
@@ -3659,14 +3636,57 @@
   "note": ""
  },
  "GLENWOOD HOMES LLC": {
-  "hubspot_company_id": "42505302695",
+  "hubspot_company_id": "20160864516",
   "hubspot_company_name": "GLENWOOD HOMES LLC",
-  "owner": "no owner",
-  "last_outreach": "",
-  "open_or_past_deals": 1,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "owner": "Ben Conte",
+  "last_outreach": "2026-06-04",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Carla Sevilla",
+    "title": "Partner",
+    "phone": "+1 919 697 5141",
+    "email": "carla@cptriangle.com"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "damein@glenwoodhomes.com"
+   },
+   {
+    "name": "Dwayne Dixon",
+    "title": "Sales Manager/Broker In Charge",
+    "phone": "908.839.8909",
+    "email": "dwayne@cptriangle.com"
+   },
+   {
+    "name": "Guy Dark",
+    "title": "VP of Purchasing",
+    "phone": "",
+    "email": "guy@glenwoodhomes.com"
+   },
+   {
+    "name": "Mitch Murphy",
+    "title": "Business Owner",
+    "phone": "",
+    "email": "mitch@glenwoodhomes.com"
+   },
+   {
+    "name": "Morgan Jenkins",
+    "title": "tBusiness Owner",
+    "phone": "",
+    "email": "morgan@glenwoodhomes.com"
+   },
+   {
+    "name": "Tom Quackenbush",
+    "title": "",
+    "phone": "919-741-7993",
+    "email": "tom@glenwoodhomes.com"
+   }
+  ],
+  "contacts_with_phone": 3,
+  "contacts_with_email_only": 4,
   "note": ""
  },
  "GRAND TRADITION LLC": {
@@ -3747,14 +3767,57 @@
   "note": ""
  },
  "Glenwood Homes": {
-  "hubspot_company_id": "42505302695",
+  "hubspot_company_id": "20160864516",
   "hubspot_company_name": "Glenwood Homes",
-  "owner": "no owner",
-  "last_outreach": "",
-  "open_or_past_deals": 1,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "owner": "Ben Conte",
+  "last_outreach": "2026-06-04",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Carla Sevilla",
+    "title": "Partner",
+    "phone": "+1 919 697 5141",
+    "email": "carla@cptriangle.com"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "damein@glenwoodhomes.com"
+   },
+   {
+    "name": "Dwayne Dixon",
+    "title": "Sales Manager/Broker In Charge",
+    "phone": "908.839.8909",
+    "email": "dwayne@cptriangle.com"
+   },
+   {
+    "name": "Guy Dark",
+    "title": "VP of Purchasing",
+    "phone": "",
+    "email": "guy@glenwoodhomes.com"
+   },
+   {
+    "name": "Mitch Murphy",
+    "title": "Business Owner",
+    "phone": "",
+    "email": "mitch@glenwoodhomes.com"
+   },
+   {
+    "name": "Morgan Jenkins",
+    "title": "tBusiness Owner",
+    "phone": "",
+    "email": "morgan@glenwoodhomes.com"
+   },
+   {
+    "name": "Tom Quackenbush",
+    "title": "",
+    "phone": "919-741-7993",
+    "email": "tom@glenwoodhomes.com"
+   }
+  ],
+  "contacts_with_phone": 3,
+  "contacts_with_email_only": 4,
   "note": ""
  },
  "Gracepoint Homes": {
@@ -5365,7 +5428,7 @@
  "LEMA Properties": {
   "hubspot_company_id": "62509833093",
   "hubspot_company_name": "LEMA Properties",
-  "owner": "Ben Conte",
+  "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
   "contacts": [],
@@ -6129,21 +6192,33 @@
   "note": ""
  },
  "New Tradition Homes": {
-  "hubspot_company_id": "55329620013",
+  "hubspot_company_id": "45223176024",
   "hubspot_company_name": "New Tradition Homes",
-  "owner": "no owner",
+  "owner": "Ben Conte",
   "last_outreach": "2026-06-10",
   "open_or_past_deals": 0,
   "contacts": [
    {
-    "name": "",
-    "title": "",
+    "name": "Chris Helmes",
+    "title": "President",
     "phone": "",
-    "email": "jim@nthomes.com"
+    "email": "chris.helmes@newtraditionhomes.com"
+   },
+   {
+    "name": "Kelly Helmes",
+    "title": "Vice President",
+    "phone": "+1 360-907-0051",
+    "email": "kelly.helmes@newtraditionhomes.com"
+   },
+   {
+    "name": "Wendy Lepisto",
+    "title": "CFO",
+    "phone": "",
+    "email": "wendy.lepisto@newtraditionhomes.com"
    }
   ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 1,
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 2,
   "note": ""
  },
  "Newmark Homes": {
@@ -6979,15 +7054,8 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [
-   {
-    "name": "Jim Medlin",
-    "title": "president",
-    "phone": "+1 770-998-5413",
-    "email": "jmedlin@princetonclassichome.com"
-   }
-  ],
-  "contacts_with_phone": 1,
+  "contacts": [],
+  "contacts_with_phone": 0,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -7274,75 +7342,14 @@
   "note": ""
  },
  "Richmond American Homes": {
-  "hubspot_company_id": "34939635874",
+  "hubspot_company_id": "32107152646",
   "hubspot_company_name": "Richmond American Homes",
   "owner": "no owner",
-  "last_outreach": "2024-11-14",
+  "last_outreach": "2025-04-15",
   "open_or_past_deals": 0,
-  "contacts": [
-   {
-    "name": "Darlene Flaxman",
-    "title": "Sales Associate",
-    "phone": "+1 410-952-1918",
-    "email": "darlene.flaxman@richmondamericanhomes.com"
-   },
-   {
-    "name": "Derek Brown",
-    "title": "Vice President Operations",
-    "phone": "",
-    "email": "derek.brown@mdch.com"
-   },
-   {
-    "name": "Greg Martin, CPA",
-    "title": "Vice President Finance",
-    "phone": "",
-    "email": "gmartin@richmondamerican.com"
-   },
-   {
-    "name": "Jack Gallagher",
-    "title": "Regional President",
-    "phone": "303-842-2973",
-    "email": "jack.gallagher@mdch.com"
-   },
-   {
-    "name": "Kevin Canary",
-    "title": "Division President - Mid Atlantic",
-    "phone": "+1 216-288-5939",
-    "email": "kcanary@richmondamerican.com"
-   },
-   {
-    "name": "",
-    "title": "",
-    "phone": "",
-    "email": "kevin.canary@mdch.com"
-   },
-   {
-    "name": "Mark Jones - Personal",
-    "title": "Director Of Land Development",
-    "phone": "",
-    "email": "mark.jones@richmondamerican.com"
-   },
-   {
-    "name": "Nicole Bloom",
-    "title": "Division President",
-    "phone": "",
-    "email": "nicole.bloom@richmondamerican.com"
-   },
-   {
-    "name": "Paul Provenzano",
-    "title": "VP of Operations",
-    "phone": "(904) 545-5359",
-    "email": "paul.provenzano@mdch.com"
-   },
-   {
-    "name": "Ryan Meier",
-    "title": "Director Of Land Development",
-    "phone": "",
-    "email": "ryan.meier@richmondamerican.com"
-   }
-  ],
-  "contacts_with_phone": 4,
-  "contacts_with_email_only": 6,
+  "contacts": [],
+  "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Risewell Homes": {
@@ -7617,46 +7624,42 @@
  "SHAIL CONSTRUCTION": {
   "hubspot_company_id": "62356544840",
   "hubspot_company_name": "SHAIL CONSTRUCTION",
-  "owner": "no owner",
-  "last_outreach": "",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Manoj Jain",
+    "title": "Managing Member",
+    "phone": "+19197280408",
+    "email": "jainm@shailhomes.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
  "SHAIL CONSTRUCTION LLC": {
   "hubspot_company_id": "62356544840",
   "hubspot_company_name": "SHAIL CONSTRUCTION LLC",
-  "owner": "no owner",
-  "last_outreach": "",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Manoj Jain",
+    "title": "Managing Member",
+    "phone": "+19197280408",
+    "email": "jainm@shailhomes.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
  "SKYLINE HOME BUILDERS": {
   "hubspot_company_id": "39089917359",
   "hubspot_company_name": "SKYLINE HOME BUILDERS",
-  "owner": "Ben Conte",
-  "last_outreach": "2026-11-23",
-  "open_or_past_deals": 0,
-  "contacts": [
-   {
-    "name": "Mustafa Erkoc",
-    "title": "Manager",
-    "phone": "",
-    "email": "emre.erkoc@skylinehomes.net"
-   }
-  ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 1,
-  "note": ""
- },
- "SKYLINE HOME BUILDERS LLC": {
-  "hubspot_company_id": "39089917359",
-  "hubspot_company_name": "SKYLINE HOME BUILDERS LLC",
   "owner": "Ben Conte",
   "last_outreach": "2026-11-23",
   "open_or_past_deals": 0,
@@ -8236,24 +8239,6 @@
   "contacts_with_email_only": 7,
   "note": ""
  },
- "Skyline Home Builders": {
-  "hubspot_company_id": "39089917359",
-  "hubspot_company_name": "Skyline Home Builders",
-  "owner": "Ben Conte",
-  "last_outreach": "2026-11-23",
-  "open_or_past_deals": 0,
-  "contacts": [
-   {
-    "name": "Mustafa Erkoc",
-    "title": "Manager",
-    "phone": "",
-    "email": "emre.erkoc@skylinehomes.net"
-   }
-  ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 1,
-  "note": ""
- },
  "Slate building Group": {
   "hubspot_company_id": "56243294524",
   "hubspot_company_name": "Slate building Group",
@@ -8388,23 +8373,37 @@
  "Speight Built": {
   "hubspot_company_id": "62356545637",
   "hubspot_company_name": "Speight Built",
-  "owner": "no owner",
+  "owner": "Michael Lipman",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Ryan Speight",
+    "title": "Custom Home Builder",
+    "phone": "",
+    "email": "ryan@speightbuilt.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "Speight Built, Llc": {
   "hubspot_company_id": "62356545637",
   "hubspot_company_name": "Speight Built, Llc",
-  "owner": "no owner",
+  "owner": "Michael Lipman",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Ryan Speight",
+    "title": "Custom Home Builder",
+    "phone": "",
+    "email": "ryan@speightbuilt.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "Spencer Lane Construction": {
@@ -8473,10 +8472,10 @@
   "note": ""
  },
  "Stylecraft": {
-  "hubspot_company_id": "31378098068",
+  "hubspot_company_id": "42417058860",
   "hubspot_company_name": "Stylecraft",
-  "owner": "Michael Lipman",
-  "last_outreach": "2026-07-22",
+  "owner": "no owner",
+  "last_outreach": "",
   "open_or_past_deals": 0,
   "contacts": [],
   "contacts_with_phone": 0,
@@ -9211,14 +9210,39 @@
   "note": ""
  },
  "Victory Builders LLC": {
-  "hubspot_company_id": "26963481626",
+  "hubspot_company_id": "53074102167",
   "hubspot_company_name": "Victory Builders LLC",
-  "owner": "no owner",
-  "last_outreach": "",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-03-18",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Justin K",
+    "title": "Partner",
+    "phone": "",
+    "email": "justin@victorybuilt.com"
+   },
+   {
+    "name": "Kunle Ishola",
+    "title": "Managing Director",
+    "phone": "",
+    "email": "kunle@victorybuilt.com"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "patrick@victorybuilt.com"
+   },
+   {
+    "name": "Victor Perrotta",
+    "title": "",
+    "phone": "",
+    "email": "victor@victorybuilt.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 4,
   "note": ""
  },
  "Vista Homes": {

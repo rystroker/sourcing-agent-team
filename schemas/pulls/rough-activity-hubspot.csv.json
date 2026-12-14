@@ -18,7 +18,7 @@
    "direction": {"type": "string", "enum": ["in", "out"]},
    "who": {"type": "string"},
    "what": {"type": "string"},
-   "outcome": {"type": "string", "enum": ["", "Connected", "Verified Contact", "Left voicemail", "No answer", "Texted", "Voice message confirmed", "Wrong number", "Left live message"]},
+   "outcome": {"type": "string", "enum": ["", "Connected", "Verified Contact", "Left voicemail", "No answer", "Texted", "Voice message confirmed", "Wrong number", "Left live message", "Busy", "Number not in service"]},
    "id": {"type": "string", "pattern": "^\\d+$"}
   }
  },
