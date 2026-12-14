@@ -2152,3 +2152,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-14: Radar Timeline (Radar thread)
 - Quotes: "What if we created a column represetning 'days to financing' need. use '+X' for days so, and '-X' for days past. then we state Construction or Development?"; "Name the Column 'Timeline' and allow the users mouse to hover and be explained that this is an estimate"; then "a" (merge and publish).
 - Became: Timeline column replaces Why now, Date and the sections: days to the estimated financing need from filing + date + rules call_window medians, "+46 Construction" / "−4 Development", basis on hover ("Estimate, not a recorded date"); green inside the 90-day calling window, amber up to 90 days past, grey otherwise; default sort calling window first. GTM v132.
+
+## 2026-12-14: Radar Project type and fix chips (Radar thread)
+- Quotes: "split the Project Type from the Timeline, and make it a label with a color. Remove the 'no lot count' given we alraedy have a column for that. what does 'verify clear' mean?"; then "a" (show the fix and its owner).
+- Became: Project type column (Construction blue, Development purple pills); Timeline number only; no lot-count chip (Lots "?" with hover); Clear-path leads show "Name builder · Keenan", "Read loan · Strategist", "Confirm stage · Keenan", "Date filing · Keenan" instead of "Verify: clear" (vocabulary: Fix · owner). GTM v133.
