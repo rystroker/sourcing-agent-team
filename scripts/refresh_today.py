@@ -134,6 +134,22 @@ def main():
         _todo.insert(0, f"Rep answers and Ryan's releases: {', '.join(_old)} older than 1 hour. ArtifactData list engage_checks and "
                         f"picks to runs/{a.date}/launch/, then rough.py, load_picks.py --released-only --apply (set loaded_at), "
                         "funnel.py --sync (daily SKILL, Rough block)")
+    # Ryan, 2026-12-14 ("Something is wrong with Mike's The Rough"; then "a. alternatively, we can just make sure to run a
+    # HubSpot refresh every time a Build is requested"): a mid-day HubSpot pull refreshed the activity files but the Rough
+    # (circles, engagements, open slots) stayed at the morning build. The Rough records the content of the activity files
+    # it used; when today's files differ (or the HubSpot pull is over an hour old), the build is not ready.
+    try:
+        import rough as _RO
+        _rs = json.load(open(os.path.join(ROOT, "runs", a.date, "rough-state.json"), encoding="utf-8"))
+        _now = _RO.inputs_sha256(os.path.join(ROOT, "runs", a.date))
+        _was = _rs.get("inputs_sha256")
+        if _was is None or _was != _now:
+            _chg = sorted(k for k in set(_now) | set(_was or {}) if (_was or {}).get(k) != _now.get(k))
+            _todo.insert(0, "The Rough is older than today's HubSpot activity (" + (", ".join(_chg) or "no record of its inputs")
+                            + "): run the Rough block (ArtifactData list engage_checks and picks to launch/, rough.py, "
+                              "load_picks.py --released-only --apply, funnel.py --sync), then rebuild")
+    except (OSError, ValueError, ImportError):
+        pass
     # Ryan, 2026-12-14 (outside publishes from the chat on the app page): before publishing, the live pages are read and
     # checked against the publish ledger (scripts/publish_ledger.py). Missing or older than 1 hour = a due step; a
     # BLOCK result = an outside publish is live and must be ported (or overwritten on Ryan's yes, via --ack).

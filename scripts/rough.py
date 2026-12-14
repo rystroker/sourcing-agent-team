@@ -970,6 +970,9 @@ def run(a):
              "previous_state": (prev_path if not os.path.isabs(prev_path) else os.path.relpath(prev_path, ROOT)) if prev_path else None,
              "rules": {"size": size, "ceiling": ceiling, "ceiling_note": ceiling_note, "loop": LOOP},
              "activity_status": astatus, "flags": flags,
+             # Ryan, 2026-12-14 ("make sure to run a HubSpot refresh every time a Build is requested"): the activity
+             # files this Rough was built from, by content; refresh_today.py refuses a build whose pull is newer
+             "inputs_sha256": inputs_sha256(run_dir),
              "today": {t: {"left": [{"builder": r["builder"], "reason": r["reason"], "slot": r["slot"]} for r in left_today[t]],
                            "filled": refill_log[t]} for t in REPS},
              "reps": reps}
@@ -1048,6 +1051,20 @@ def test_ceo_step():
           refill_mode({}, date(2026, 12, 10)) == "fill"]
     print("rough CEO-step self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
+
+
+ROUGH_INPUTS = ("rough-activity-hubspot.csv", "builder-history.csv", "launch/engage-checks.json")
+
+
+def inputs_sha256(run_dir):
+    """{file: sha256} of the HubSpot activity and Quick-check answers a Rough is built from (missing file = absent)."""
+    import hashlib
+    out = {}
+    for n in ROUGH_INPUTS:
+        p = os.path.join(run_dir, n)
+        if os.path.exists(p):
+            out[n] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    return out
 
 
 def main():
