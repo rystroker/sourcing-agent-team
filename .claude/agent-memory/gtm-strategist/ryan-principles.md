@@ -2126,3 +2126,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
   Videlle, Hayden) in Needs email, HubSpot note "PHONE ONLY"; a recorded "found" lookup counts on any machine (Cross Custom,
   Phil Stone backfilled); HubSpot: 4 contacts + 4 Leads created and verified (Veer, MX4, LAMCO, Clear Construction);
   JS Development held as a possible duplicate of Envision Homes (30377209750, Ben).
+
+## 2026-12-14: Signal Radar check columns (relayed by the trunk thread)
+- "I want to see a column for each check, web presence, loan check and contact check. Each must show a green check or a red X, If the check was run"
+- "Only show 'no address' If Its a plat filing, a plan won't have an address. Show that In 'Other' checks. Highlight the Check Columns using the same color, all next to each other. If there Is no County Data, say 'No County Data' In other"
+- Became: Radar columns Web presence / Loan check / Contact check / Other, one shaded block; blank = not run. Loan ✓ = CLEAR, ENTITY MATCH, LOAN INTEL; ✗ = LOAN IN PLACE, UNCLEAR (default, pending Ryan's confirmation). GTM v126.
