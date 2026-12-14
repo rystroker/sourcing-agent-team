@@ -1224,12 +1224,12 @@
   {
    "gate": "Real project",
    "in": 126,
-   "kept": 62,
+   "kept": 65,
    "stops": [
     {
      "result": "unknown",
      "why": "lot count not on record",
-     "n": 52
+     "n": 48
     },
     {
      "result": "fail",
@@ -1248,6 +1248,11 @@
     },
     {
      "result": "fail",
+     "why": "2 lots, under 5",
+     "n": 1
+    },
+    {
+     "result": "fail",
      "why": "project not named",
      "n": 1
     }
@@ -1255,35 +1260,40 @@
   },
   {
    "gate": "Not financed",
-   "in": 62,
-   "kept": 35,
+   "in": 65,
+   "kept": 37,
    "stops": [
     {
      "result": "unknown",
      "why": "loan check not run",
-     "n": 17
-    },
-    {
-     "result": "unknown",
-     "why": "loan check unclear",
-     "n": 6
+     "n": 16
     },
     {
      "result": "unknown",
      "why": "loan check no address",
+     "n": 5
+    },
+    {
+     "result": "unknown",
+     "why": "loan check unclear",
      "n": 4
+    },
+    {
+     "result": "unknown",
+     "why": "loan check loan intel",
+     "n": 3
     }
    ]
   },
   {
    "gate": "Truly theirs",
-   "in": 35,
+   "in": 37,
    "kept": 9,
    "stops": [
     {
      "result": "unknown",
      "why": "address check not run yet",
-     "n": 13
+     "n": 15
     },
     {
      "result": "unknown",
@@ -1344,13 +1354,8 @@
    "stops": [
     {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged",
-     "n": 3
-    },
-    {
-     "result": "unknown",
      "why": "no contact on record",
-     "n": 1
+     "n": 4
     }
    ]
   }
@@ -1595,7 +1600,46 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "pi:10024355",
+   "builder": "Marbella Homes LLC (Nidal Abuata)",
+   "builder_id": "Be8a6c6b4",
+   "project": "Winzer Heights",
+   "county": "Harris",
+   "metro": "Houston",
+   "lots": 39,
+   "source": "lead tab",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check loan intel",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 46 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "39 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check loan intel"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -1610,7 +1654,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "bad contact info: every email is flagged",
+   "stop_why": "no contact on record",
    "gates": {
     "timely": {
      "result": "pass",
@@ -1634,7 +1678,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
     }
    }
   },
@@ -1674,6 +1718,45 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:10314669",
+   "builder": "Gracepoint Homes",
+   "builder_id": "Bb44bb7ca",
+   "project": "Kresston Sec 14",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "address check not run yet",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 119 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "54 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -1951,6 +2034,45 @@
    }
   },
   {
+   "id": "pi:4934479",
+   "builder": "JSII Builders LLC",
+   "builder_id": "Bad32990f",
+   "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
+   "county": "York",
+   "metro": "Charlotte",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Not financed",
+   "stop_result": "unknown",
+   "stop_why": "loan check no address",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 62 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "6 lots"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: near 916 JASON LYLE DR, York County, SC"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
    "id": "pi:10025501",
    "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
    "builder_id": "B35f26ccf",
@@ -2103,45 +2225,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:10024355",
-   "builder": "Marbella Homes LLC (Nidal Abuata)",
-   "builder_id": "Be8a6c6b4",
-   "project": "Winzer Heights",
-   "county": "Harris",
-   "metro": "Houston",
-   "lots": 39,
-   "source": "lead tab",
-   "stop": "Not financed",
-   "stop_result": "unknown",
-   "stop_why": "loan check unclear",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 46 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "39 lots"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check unclear"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -2770,45 +2853,6 @@
    }
   },
   {
-   "id": "pi:1451351",
-   "builder": "Peachland Homes",
-   "builder_id": "Bb00fc3a7",
-   "project": "Tony Brown Custom Homes",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 4 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check not checked"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi_raleigh:10639132",
    "builder": "Phil Stone Homes",
    "builder_id": "B36826dc2",
@@ -2842,8 +2886,8 @@
      "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -2951,8 +2995,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -3012,9 +3056,9 @@
    "metro": "Houston",
    "lots": "",
    "source": "lead tab",
-   "stop": "Real project",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "lot count not on record",
+   "stop_why": "address check not run yet",
    "gates": {
     "timely": {
      "result": "pass",
@@ -3025,47 +3069,8 @@
      "why": "Keenan: builder confirmed"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
      "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
-   "id": "pi:10314669",
-   "builder": "Gracepoint Homes",
-   "builder_id": "Bb44bb7ca",
-   "project": "Kresston Sec 14",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 119 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "why": "82 lots"
     },
     "not_financed": {
      "result": "pass",
@@ -3195,45 +3200,6 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
-    }
-   }
-  },
-  {
-   "id": "pi:10313227",
-   "builder": "CHAMBERS TELGE LLC",
-   "builder_id": "Bc8138a4e",
-   "project": "Chambers Creek Sec 13 Amending Plat No. 1",
-   "county": "Montgomery",
-   "metro": "Houston",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-10-08 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-01: in the window, 77 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
     }
    }
   },
@@ -3376,8 +3342,8 @@
      "why": "builder not confirmed"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "pass",
+     "why": "196 lots"
     },
     "not_financed": {
      "result": "pass",
@@ -3459,7 +3425,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -3810,7 +3776,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -4511,8 +4477,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not checked"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -4652,7 +4618,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "bad contact info: every email is flagged",
+   "stop_why": "no contact on record",
    "gates": {
     "timely": {
      "result": "pass",
@@ -4676,7 +4642,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
     }
    }
   },
@@ -4980,7 +4946,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -5136,7 +5102,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -5432,7 +5398,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "bad contact info: every email is flagged",
+   "stop_why": "no contact on record",
    "gates": {
     "timely": {
      "result": "pass",
@@ -5456,7 +5422,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
     }
    }
   },
@@ -5471,7 +5437,7 @@
    "source": "lead tab",
    "stop": "Not financed",
    "stop_result": "unknown",
-   "stop_why": "loan check not run",
+   "stop_why": "loan check loan intel",
    "gates": {
     "timely": {
      "result": "pass",
@@ -5487,7 +5453,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check not run"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -5510,7 +5476,7 @@
    "source": "lead tab",
    "stop": "Not financed",
    "stop_result": "unknown",
-   "stop_why": "loan check unclear",
+   "stop_why": "loan check loan intel",
    "gates": {
     "timely": {
      "result": "pass",
@@ -5526,7 +5492,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -5799,7 +5765,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -6553,45 +6519,6 @@
    }
   },
   {
-   "id": "pi:4934479",
-   "builder": "JSII Builders LLC",
-   "builder_id": "Bad32990f",
-   "project": "Reid Rd / Tuckaway Rd Lots # 1-6",
-   "county": "York",
-   "metro": "Charlotte",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 62 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "unknown",
-     "why": "loan check no address"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: near 916 JASON LYLE DR, York County, SC"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
-    }
-   }
-  },
-  {
    "id": "pi_raleigh:15734853",
    "builder": "East Facing Construction Inc",
    "builder_id": "Bb1fcd396",
@@ -6773,8 +6700,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not checked"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -7085,8 +7012,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check not run"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -7787,8 +7714,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check unclear"
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -7943,8 +7870,8 @@
      "why": "lot count not on record"
     },
     "not_financed": {
-     "result": "unknown",
-     "why": "loan check unclear"
+     "result": "pass",
+     "why": "no mortgage records (Wake County)"
     },
     "theirs": {
      "result": "unknown",
@@ -8148,6 +8075,45 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "pi:1451351",
+   "builder": "Peachland Homes",
+   "builder_id": "Bb00fc3a7",
+   "project": "Tony Brown Custom Homes",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Real homebuilder",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 4 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed"
+    },
+    "project": {
+     "result": "fail",
+     "why": "1 lots, under 5"
+    },
+    "not_financed": {
+     "result": "unknown",
+     "why": "loan check not checked"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
     }
    }
   },
@@ -8524,12 +8490,51 @@
      "why": "homebuilder (Verify facts)"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "1 lots, under 5"
     },
     "not_financed": {
      "result": "unknown",
      "why": "loan check no address"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "unknown",
+     "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "pi:10313227",
+   "builder": "CHAMBERS TELGE LLC",
+   "builder_id": "Bc8138a4e",
+   "project": "Chambers Creek Sec 13 Amending Plat No. 1",
+   "county": "Montgomery",
+   "metro": "Houston",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "2 lots, under 5",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-10-08 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-01: in the window, 77 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "fail",
+     "why": "2 lots, under 5"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
     },
     "theirs": {
      "result": "unknown",
@@ -8758,8 +8763,8 @@
      "why": "homebuilder (Verify facts)"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "1 lots, under 5"
     },
     "not_financed": {
      "result": "pass",
@@ -15712,8 +15717,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },

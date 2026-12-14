@@ -4,10 +4,10 @@
 "source": "runs/2026-12-14/lead-triage.json",
 "stages": {
 "Worked": 99,
-"Not a fit": 155,
-"Checking": 86,
-"Waiting on Keenan": 63,
-"Ready": 0,
+"Not a fit": 157,
+"Checking": 79,
+"Waiting on Keenan": 65,
+"Ready": 3,
 "Pool": 12,
 "Needs contact": 4
 },
@@ -55,7 +55,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -74,6 +74,63 @@
 "checks": [
 "no contact on record"
 ]
+}
+},
+{
+"id": "pi:10024355",
+"builder": "Marbella Homes LLC (Nidal Abuata)",
+"builder_id": "Be8a6c6b4",
+"project": "Winzer Heights",
+"county": "Harris",
+"metro": "Houston",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-10-01",
+"lots": 39,
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 46 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "39 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check loan intel"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "",
+"loan": "LOAN INTEL",
+"checks": []
 }
 },
 {
@@ -114,7 +171,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -193,6 +250,65 @@
 }
 },
 {
+"id": "pi:10314669",
+"builder": "Gracepoint Homes",
+"builder_id": "Bb44bb7ca",
+"project": "Kresston Sec 14",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-11-19",
+"lots": "",
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 119 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "54 lots"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a HubSpot contact"
+}
+},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record"
+]
+}
+},
+{
 "id": "pi:11529258",
 "builder": "Giddens Homes",
 "builder_id": "Be2dd994e",
@@ -230,7 +346,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -289,7 +405,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -518,8 +634,8 @@
 "why": "parcel owner JS DEVELOPMENT CO LLC is the builder (registry)"
 },
 "reachable": {
-"result": "pass",
-"why": "a phone on record"
+"result": "unknown",
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -578,7 +694,7 @@
 },
 "reachable": {
 "result": "pass",
-"why": "a phone on record"
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -596,6 +712,65 @@
 "loan": "NO ADDRESS",
 "checks": [
 "no contact on record"
+]
+}
+},
+{
+"id": "pi:4934479",
+"builder": "JSII Builders LLC",
+"builder_id": "Bad32990f",
+"project": "Reid Rd / Tuckaway Rd Lots # 1-6",
+"county": "York",
+"metro": "Charlotte",
+"window": "Plan filed: land development loan coming",
+"order": 4,
+"date": "2026-09-24",
+"lots": "",
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 62 days to typical approval"
+},
+"homebuilder": {
+"result": "pass",
+"why": "homebuilder (Verify facts)"
+},
+"project": {
+"result": "pass",
+"why": "6 lots"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check no address"
+},
+"theirs": {
+"result": "unknown",
+"why": "no exact parcel: near 916 JASON LYLE DR, York County, SC"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "no",
+"source": "contact email"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Approve",
+"verify": "Approve",
+"codes": "OK",
+"fixes": "",
+"placed": "",
+"loan": "NO ADDRESS",
+"checks": [
+"lot count not on record"
 ]
 }
 },
@@ -833,63 +1008,6 @@
 "checks": [
 "no contact on record"
 ]
-}
-},
-{
-"id": "pi:10024355",
-"builder": "Marbella Homes LLC (Nidal Abuata)",
-"builder_id": "Be8a6c6b4",
-"project": "Winzer Heights",
-"county": "Harris",
-"metro": "Houston",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-10-01",
-"lots": 39,
-"stage": "Checking",
-"pattern": "LOAN_UNCLEAR",
-"owner": "Claude",
-"next": "Read the loan record: on this project's lots, and what kind (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 46 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "homebuilder (Verify facts)"
-},
-"project": {
-"result": "pass",
-"why": "39 lots"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check unclear"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOAN_UNCLEAR",
-"fixes": "Read the loan record: on this project's lots, and what kind (Claude)",
-"placed": "",
-"loan": "Not run",
-"checks": []
 }
 },
 {
@@ -1833,65 +1951,6 @@
 }
 },
 {
-"id": "pi:1451351",
-"builder": "Peachland Homes",
-"builder_id": "Bb00fc3a7",
-"project": "Tony Brown Custom Homes",
-"county": "Forsyth",
-"metro": "Atlanta",
-"window": "Plat recorded, in the window: construction loan now",
-"order": 1,
-"date": "2026-08-20",
-"lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 4 days to typical first permit"
-},
-"homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check not checked"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "UNCLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
 "id": "pi_raleigh:10639132",
 "builder": "Phil Stone Homes",
 "builder_id": "B36826dc2",
@@ -2003,7 +2062,7 @@
 "codes": "BUILDER_UNCONFIRMED",
 "fixes": "Name the builder on this filing (Keenan)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": [
 "no contact on record"
 ]
@@ -2079,10 +2138,10 @@
 "order": 1,
 "date": "2026-08-06",
 "lots": "",
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Waiting on Keenan",
+"pattern": "BUILDER_UNCONFIRMED",
+"owner": "Keenan",
+"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2097,8 +2156,8 @@
 "why": "lot count not on record"
 },
 "not_financed": {
-"result": "unknown",
-"why": "loan check not run"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "unknown",
@@ -2117,11 +2176,11 @@
 "unlock_row": null,
 "was": {
 "suggest": "Verify",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": [
 "lot count not on record",
 "no contact on record"
@@ -2199,7 +2258,7 @@
 "stage": "Waiting on Keenan",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"next": "Name the builder on this filing (Keenan)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2210,8 +2269,8 @@
 "why": "Keenan: builder confirmed"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "pass",
+"why": "82 lots"
 },
 "not_financed": {
 "result": "pass",
@@ -2235,69 +2294,10 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Name the builder on this filing (Keenan)",
 "placed": "",
 "loan": "CLEAR",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
-"id": "pi:10314669",
-"builder": "Gracepoint Homes",
-"builder_id": "Bb44bb7ca",
-"project": "Kresston Sec 14",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-11-19",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-11-19 (review date equals the filing date: confirm with Keenan), recording est. 2026-12-13: in the window, 119 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "homebuilder (Verify facts)"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "Not run",
 "checks": [
 "lot count not on record"
 ]
@@ -2476,66 +2476,6 @@
 "placed": "",
 "loan": "NO DATA",
 "checks": []
-}
-},
-{
-"id": "pi:10313227",
-"builder": "CHAMBERS TELGE LLC",
-"builder_id": "Bc8138a4e",
-"project": "Chambers Creek Sec 13 Amending Plat No. 1",
-"county": "Montgomery",
-"metro": "Houston",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-10-08",
-"lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-10-08 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-01: in the window, 77 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Keenan: builder confirmed"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "unknown",
-"why": "no contact on record"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record",
-"no contact on record"
-]
 }
 },
 {
@@ -2729,7 +2669,7 @@
 "stage": "Waiting on Keenan",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"next": "Name the builder on this filing (Keenan)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2740,8 +2680,8 @@
 "why": "builder not confirmed"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "pass",
+"why": "196 lots"
 },
 "not_financed": {
 "result": "pass",
@@ -2765,8 +2705,8 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Name the builder on this filing (Keenan)",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -2847,9 +2787,9 @@
 "date": "2026-08-06",
 "lots": "",
 "stage": "Checking",
-"pattern": "LOAN_UNCLEAR",
+"pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2865,7 +2805,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -2885,10 +2825,10 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "LOTS_UNKNOWN",
+"fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "LOAN INTEL",
 "checks": [
 "lot count not on record"
 ]
@@ -3377,10 +3317,10 @@
 "order": 3,
 "date": "2026-11-11",
 "lots": "",
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Waiting on Keenan",
+"pattern": "BUILDER_UNCONFIRMED",
+"owner": "Keenan",
+"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3396,7 +3336,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check not run"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -3415,11 +3355,11 @@
 "unlock_row": null,
 "was": {
 "suggest": "Verify",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "LOAN INTEL",
 "checks": [
 "lot count not on record",
 "no contact on record"
@@ -3638,8 +3578,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -4246,7 +4186,7 @@
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": [
 "lot count not on record"
 ]
@@ -4365,7 +4305,7 @@
 "codes": "BUILDER_UNCONFIRMED",
 "fixes": "Name the builder on this filing (Keenan)",
 "placed": "",
-"loan": "Not run",
+"loan": "NO ADDRESS",
 "checks": []
 }
 },
@@ -4457,8 +4397,8 @@
 "why": "lot count not on record"
 },
 "not_financed": {
-"result": "unknown",
-"why": "loan check not checked"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "unknown",
@@ -4481,7 +4421,7 @@
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": [
 "lot count not on record",
 "no contact on record"
@@ -4705,7 +4645,7 @@
 },
 "reachable": {
 "result": "unknown",
-"why": "bad contact info: every email is flagged"
+"why": "no contact on record"
 }
 },
 "web_presence": {
@@ -5157,7 +5097,7 @@
 "stage": "Waiting on Keenan",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5173,7 +5113,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -5193,10 +5133,10 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": [
 "lot count not on record",
 "no contact on record"
@@ -5391,9 +5331,9 @@
 "date": "2026-06-23",
 "lots": "",
 "stage": "Checking",
-"pattern": "LOAN_UNCLEAR",
+"pattern": "LOTS_UNKNOWN",
 "owner": "Claude",
-"next": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5409,7 +5349,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -5429,10 +5369,10 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "LOTS_UNKNOWN",
+"fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "LOAN INTEL",
 "checks": [
 "lot count not on record"
 ]
@@ -5920,10 +5860,10 @@
 "order": 4,
 "date": "2026-12-03",
 "lots": 6,
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Waiting on Keenan",
+"pattern": "BUILDER_UNCONFIRMED",
+"owner": "Keenan",
+"next": "Name the builder on this filing (Keenan)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5939,7 +5879,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check not run"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -5958,11 +5898,11 @@
 "unlock_row": null,
 "was": {
 "suggest": "Verify",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Name the builder on this filing (Keenan)",
 "placed": "",
-"loan": "Not run",
+"loan": "LOAN INTEL",
 "checks": []
 }
 },
@@ -5980,7 +5920,7 @@
 "stage": "Waiting on Keenan",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
+"next": "Name the builder on this filing (Keenan)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5996,7 +5936,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -6016,10 +5956,10 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Name the builder on this filing (Keenan)",
 "placed": "",
-"loan": "Not run",
+"loan": "LOAN INTEL",
 "checks": [
 "no contact on record"
 ]
@@ -6393,7 +6333,7 @@
 "stage": "Waiting on Keenan",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
+"next": "Name the builder on this filing (Keenan)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6409,7 +6349,7 @@
 },
 "not_financed": {
 "result": "unknown",
-"why": "loan check unclear"
+"why": "loan check loan intel"
 },
 "theirs": {
 "result": "unknown",
@@ -6429,10 +6369,10 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR",
-"fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude)",
+"codes": "BUILDER_UNCONFIRMED",
+"fixes": "Name the builder on this filing (Keenan)",
 "placed": "",
-"loan": "UNCLEAR",
+"loan": "LOAN INTEL",
 "checks": [
 "no contact on record"
 ]
@@ -6729,7 +6669,7 @@
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": [
 "lot count not on record",
 "no contact on record"
@@ -7565,65 +7505,6 @@
 }
 },
 {
-"id": "pi:4934479",
-"builder": "JSII Builders LLC",
-"builder_id": "Bad32990f",
-"project": "Reid Rd / Tuckaway Rd Lots # 1-6",
-"county": "York",
-"metro": "Charlotte",
-"window": "Plan filed: land development loan coming",
-"order": 4,
-"date": "2026-09-24",
-"lots": "",
-"stage": "Checking",
-"pattern": "LOTS_UNKNOWN",
-"owner": "Claude",
-"next": "Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "in the window, 62 days to typical approval"
-},
-"homebuilder": {
-"result": "pass",
-"why": "homebuilder (Verify facts)"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "unknown",
-"why": "loan check no address"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: near 916 JASON LYLE DR, York County, SC"
-},
-"reachable": {
-"result": "pass",
-"why": "a phone on record"
-}
-},
-"web_presence": {
-"value": "no",
-"source": "contact email"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "NO ADDRESS",
-"checks": [
-"lot count not on record"
-]
-}
-},
-{
 "id": "pi_raleigh:15734853",
 "builder": "East Facing Construction Inc",
 "builder_id": "Bb1fcd396",
@@ -7887,8 +7768,8 @@
 "why": "lot count not on record"
 },
 "not_financed": {
-"result": "unknown",
-"why": "loan check not checked"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "unknown",
@@ -7911,7 +7792,7 @@
 "codes": "LOTS_UNKNOWN",
 "fixes": "Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": [
 "lot count not on record"
 ]
@@ -8191,8 +8072,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -8266,7 +8147,7 @@
 "codes": "BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE",
 "fixes": "Name the builder on this filing (Keenan); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": []
 }
 },
@@ -8341,10 +8222,10 @@
 "order": 4,
 "date": "2026-08-25",
 "lots": "",
-"stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"stage": "Waiting on Keenan",
+"pattern": "BUILDER_UNCONFIRMED",
+"owner": "Keenan",
+"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -8359,8 +8240,8 @@
 "why": "lot count not on record"
 },
 "not_financed": {
-"result": "unknown",
-"why": "loan check not run"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "unknown",
@@ -8379,11 +8260,11 @@
 "unlock_row": null,
 "was": {
 "suggest": "Verify",
-"verify": "",
-"codes": "",
-"fixes": "",
+"verify": "Clear path",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": [
 "lot count not on record"
 ]
@@ -9410,7 +9291,7 @@
 "stage": "Waiting on Keenan",
 "pattern": "BUILDER_UNCONFIRMED",
 "owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -9425,8 +9306,8 @@
 "why": "lot count not on record"
 },
 "not_financed": {
-"result": "unknown",
-"why": "loan check unclear"
+"result": "pass",
+"why": "loan check CLEAR"
 },
 "theirs": {
 "result": "unknown",
@@ -9446,10 +9327,10 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN",
-"fixes": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
+"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
 "placed": "",
-"loan": "Not run",
+"loan": "CLEAR",
 "checks": [
 "lot count not on record",
 "no contact on record"
@@ -9646,9 +9527,9 @@
 "date": "2026-06-11",
 "lots": "",
 "stage": "Waiting on Keenan",
-"pattern": "LOAN_UNCLEAR",
+"pattern": "LOTS_UNKNOWN",
 "owner": "Keenan",
-"next": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan)",
+"next": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -9663,8 +9544,8 @@
 "why": "lot count not on record"
 },
 "not_financed": {
-"result": "unknown",
-"why": "loan check unclear"
+"result": "pass",
+"why": "no mortgage records (Wake County)"
 },
 "theirs": {
 "result": "unknown",
@@ -9684,10 +9565,10 @@
 "was": {
 "suggest": "Verify",
 "verify": "Clear path",
-"codes": "LOAN_UNCLEAR;LOTS_UNKNOWN;PRODUCT_OR_STAGE",
-"fixes": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan)",
+"codes": "LOTS_UNKNOWN;PRODUCT_OR_STAGE",
+"fixes": "Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Keenan)",
 "placed": "",
-"loan": "Not run",
+"loan": "NO DATA",
 "checks": [
 "lot count not on record"
 ]
@@ -9987,6 +9868,65 @@
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
+]
+}
+},
+{
+"id": "pi:1451351",
+"builder": "Peachland Homes",
+"builder_id": "Bb00fc3a7",
+"project": "Tony Brown Custom Homes",
+"county": "Forsyth",
+"metro": "Atlanta",
+"window": "Plat recorded, in the window: construction loan now",
+"order": 1,
+"date": "2026-08-20",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "rule: UNDER_5_LOTS",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "in the window, 4 days to typical first permit"
+},
+"homebuilder": {
+"result": "unknown",
+"why": "builder not confirmed"
+},
+"project": {
+"result": "fail",
+"why": "1 lots, under 5"
+},
+"not_financed": {
+"result": "unknown",
+"why": "loan check not checked"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "pass",
+"why": "a phone on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Reconsider",
+"codes": "UNDER_5_LOTS",
+"fixes": "",
+"placed": "",
+"loan": "UNCLEAR",
+"checks": [
+"lot count not on record"
 ]
 }
 },
@@ -10546,8 +10486,8 @@
 "why": "homebuilder (Verify facts)"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "1 lots, under 5"
 },
 "not_financed": {
 "result": "unknown",
@@ -10570,15 +10510,75 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
+"verify": "Reconsider",
+"codes": "UNDER_5_LOTS",
+"fixes": "",
 "placed": "",
 "loan": "NO ADDRESS",
 "checks": [
 "lot count not on record",
 "no contact on record",
 "already building: 3 of 3 lots permitted or sold (Keenan's tab)"
+]
+}
+},
+{
+"id": "pi:10313227",
+"builder": "CHAMBERS TELGE LLC",
+"builder_id": "Bc8138a4e",
+"project": "Chambers Creek Sec 13 Amending Plat No. 1",
+"county": "Montgomery",
+"metro": "Houston",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-10-08",
+"lots": "",
+"stage": "Not a fit",
+"pattern": "rule: UNDER_5_LOTS",
+"owner": "nobody",
+"next": "watch for a new filing",
+"gates": {
+"timely": {
+"result": "pass",
+"why": "plat in review 2026-10-08 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-01: in the window, 77 days to typical first permit"
+},
+"homebuilder": {
+"result": "pass",
+"why": "Keenan: builder confirmed"
+},
+"project": {
+"result": "fail",
+"why": "2 lots, under 5"
+},
+"not_financed": {
+"result": "pass",
+"why": "loan check CLEAR"
+},
+"theirs": {
+"result": "unknown",
+"why": "address check not run yet"
+},
+"reachable": {
+"result": "unknown",
+"why": "no contact on record"
+}
+},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"suggest": "Hold",
+"verify": "Reconsider",
+"codes": "UNDER_5_LOTS",
+"fixes": "",
+"placed": "",
+"loan": "CLEAR",
+"checks": [
+"lot count not on record",
+"no contact on record"
 ]
 }
 },
@@ -10906,8 +10906,8 @@
 "why": "homebuilder (Verify facts)"
 },
 "project": {
-"result": "unknown",
-"why": "lot count not on record"
+"result": "fail",
+"why": "1 lots, under 5"
 },
 "not_financed": {
 "result": "pass",
@@ -10930,9 +10930,9 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "Clear path",
-"codes": "LOTS_UNKNOWN",
-"fixes": "Read the lot count from the plat or agenda (Claude)",
+"verify": "Reconsider",
+"codes": "UNDER_5_LOTS",
+"fixes": "",
 "placed": "",
 "loan": "CLEAR",
 "checks": [
@@ -13199,8 +13199,8 @@
 "unlock_row": null,
 "was": {
 "suggest": "Hold",
-"verify": "Reconsider",
-"codes": "NOT_A_BUILDER",
+"verify": "",
+"codes": "",
 "fixes": "",
 "placed": "",
 "loan": "UNCLEAR",
@@ -14811,8 +14811,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -15774,8 +15774,8 @@
 "why": "address check not run yet"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a HubSpot contact"
 }
 },
 "web_presence": {
@@ -19354,9 +19354,9 @@
 "date": "2026-09-04",
 "lots": "",
 "stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
+"pattern": "HubSpot Engaged",
+"owner": "Ron",
+"next": "joins the builder's record (owner cleanup)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -19365,8 +19365,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "rough",
-"why": "in Mike's Rough"
+"attached": "owner cleanup",
+"why": "HubSpot Engaged"
 }
 },
 {
@@ -19516,9 +19516,9 @@
 "date": "2026-07-17",
 "lots": 46,
 "stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
+"pattern": "HubSpot Engaged",
+"owner": "Ron",
+"next": "joins the builder's record (owner cleanup)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -19527,8 +19527,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "rough",
-"why": "in Mike's Rough"
+"attached": "owner cleanup",
+"why": "HubSpot Engaged"
 }
 },
 {
@@ -19678,9 +19678,9 @@
 "date": "2026-09-21",
 "lots": 38,
 "stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
+"pattern": "HubSpot Engaged",
+"owner": "Ron",
+"next": "joins the builder's record (owner cleanup)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -19689,8 +19689,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "rough",
-"why": "in Mike's Rough"
+"attached": "owner cleanup",
+"why": "HubSpot Engaged"
 }
 },
 {
@@ -20839,9 +20839,9 @@
 "date": "2026-08-29",
 "lots": 6,
 "stage": "Worked",
-"pattern": "in Mike's Rough",
-"owner": "the rep",
-"next": "joins the builder's record (rough)",
+"pattern": "HubSpot Engaged",
+"owner": "Ron",
+"next": "joins the builder's record (owner cleanup)",
 "gates": {},
 "web_presence": {
 "value": "yes",
@@ -20850,8 +20850,8 @@
 "unlock": null,
 "unlock_row": null,
 "was": {
-"attached": "rough",
-"why": "in Mike's Rough"
+"attached": "owner cleanup",
+"why": "HubSpot Engaged"
 }
 },
 {
