@@ -1,6 +1,6 @@
-# query: C3 mike [pulled 2026-12-14]
-# footer: Showing 3 of 41 total results.
+# query: C3 mike [pulled 2026-12-14 mid-day refresh]
+# footer: Showing 3 of 42 total results.
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
+SHAIL CONSTRUCTION LLC	123485813384	2026-12-14	Outbound (OUTBOUND)	9d9162e7-6cf3-4944-bf63-4dff82258764
 Durham Building Co LLC	123132186717	2026-12-10	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 Ascot Homes	123064911967	2026-12-09	Unassigned	a4c4c377-d246-4b32-a13b-75a56a4cd0ff
-Weaver Homes	123064990004	2026-12-09	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
