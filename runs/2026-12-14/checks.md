@@ -29,8 +29,9 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Leads: one file; views agree; no failed gate in the Pool | pass | 0 |
 | Leads: every lead has its website fact | pass | 0 |
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
+| Releases: no Release press left waiting past a run | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
-| Every logged touch reaches its Rough card | FAIL | 1 |
+| Every logged touch reaches its Rough card | FAIL | 3 |
 | Every Allocation builder has a HubSpot company | FAIL | 1 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
@@ -53,6 +54,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 ## Every logged touch reaches its Rough card
 
 - mike: South Creek Construction shows 0 touches but 1 are logged since 2026-12-07 (HubSpot record 62247134311; the slot tracks 62247134311)
+- mike: Exeter Building Company shows 0 touches but 1 are logged since 2026-12-11 (HubSpot record 62356547696; the slot tracks 62356547696)
+- mike: SHAIL CONSTRUCTION shows 0 touches but 2 are logged since 2026-12-11 (HubSpot record 62356544840; the slot tracks 62356544840)
 
 ## Every Allocation builder has a HubSpot company
 

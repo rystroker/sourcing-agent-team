@@ -243,7 +243,7 @@ Ryan, 2026-12-10: "I want to tidyup all of my ongoing efforts and stamp the MVP.
 | OI-18 | Ben | New Home Inc: Day 8 call to Dallas Poulk; Email 3 by Dec 15 | New Home's Loop |
 | FLAG-dates | REPS | Priority dates: every Priority project dated: 2 finding(s), e.g. Priority project with no date: Exeter Building Company · ROSEWOOD ESTATES (group 1) | a true card for the reps |
 | FLAG-pool_hubspot | REPS | Every Allocation builder has a HubSpot company: 1 finding(s), e.g. LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it | a true card for the reps |
-| FLAG-touches | REPS | Every logged touch reaches its Rough card: 1 finding(s), e.g. mike: South Creek Construction shows 0 touches but 1 are logged since 2026-12-07 (HubSpot record 62247134311; the slot tracks 62247134311) | a true card for the reps |
+| FLAG-touches | REPS | Every logged touch reaches its Rough card: 3 finding(s), e.g. mike: South Creek Construction shows 0 touches but 1 are logged since 2026-12-07 (HubSpot record 62247134311; the slot tracks 62247134311) | a true card for the reps |
 | OI-19 | REPS | Untrack runs/2026-12-0{7,8,9}/lead-contacts-elementix.csv once OI-01 lands and the 7 companies are written; give paid contacts a home outside git | contacts out of the repo |
 | OI-20 | REPS | Builder Coverage Guide update (branch claude/manual-2026-12-07, scheduled Fri Dec 11 noon) | an accurate guide for reps and Ron |
 
