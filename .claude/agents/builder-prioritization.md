@@ -161,7 +161,7 @@ only that the project exists and its stage; that answer, then a dated record, re
    12 months with no site check = `unsure`, with what would settle it. Write one row per
    candidate to `runs/<today>/decisions-loan.csv` (columns as in
    `scripts/build_call_list.py`, plus `loan_kind` and `still_open`; `method` = v3). Wake County rows cannot be screened (no mortgage
-   records): they rank and are eligible, each flagged "no mortgage data" (Ryan, 2026-12-01). Mortgage data has two uses (`CLAUDE.md` ground rule 3): this decision, and the
+   records): they rank and are eligible, each flagged "no mortgage data" (Ryan, 2026-12-01). Mortgage data has three uses (`CLAUDE.md` ground rule 3, D-032): this decision, and the
    "loan intel" flag the brief carries to the rep. It is never in a why-sentence and never orders rows. The daily `countyName` filter on Elementix mortgage
    calls returns nothing even when loans exist; filter by date and bounds instead.
 5. **Build.** `scripts/build_call_list.py --date <today> --markets <...>` (no `--cap`: the daily cap is retired,
@@ -268,7 +268,7 @@ to Ryan. The daily refresh then runs on its own.
 
 Add a builder with an `excluded` value, a project outside the lot band, or a project with a
 site-tied recorded loan. Never let a known builder (Engaged or later, open deal) onto the
-list without its flag. Mortgage data has two uses (`CLAUDE.md` ground rule 3): `p_financed` (the chance the
+list without its flag. Mortgage data has three uses (`CLAUDE.md` ground rule 3, D-032): `p_financed` (the chance the
 project is already financed), which can only lower or drop a row, and the "loan intel" flag that Outreach Prep
 carries into the brief. Never put it in a why-sentence or any other score. Never write to HubSpot, Gmail or a Google file.
 Never contact anyone. Never put a rule in this file instead of the rules file.
