@@ -338,31 +338,42 @@
 <i data-g="p" data-k="lon" data-t="text" data-src="projects" data-w="90" title="Longitude">Lon</i>
 <i data-g="p" data-k="builder_projects_in_list" data-t="int" data-src="projects" data-w="90" title="How many projects this builder has on the tab">Builder's projects</i>
 <i data-g="p" data-k="sheet_row" data-t="text" data-src="projects" data-w="70" title="Row in the Projects &amp; land tab of the Google Sheet">Sheet row</i>
-<i data-g="pa" data-k="project" data-t="name" data-src="projects_live" data-w="210" data-on data-in title="The development's name">Project</i>
-<i data-g="pa" data-k="builder" data-t="text" data-src="projects_live" data-w="170" data-on title="The home builder, under its parent brand where known">Builder</i>
-<i data-g="pa" data-k="stage_short" data-t="stage" data-src="project_live_view" data-w="96" data-on data-in title="Land, Lots ready, Building, Stalled, Sold out or Built out">Stage</i>
-<i data-g="pa" data-k="stage_age" data-t="age" data-src="project_live_view" data-w="100" data-on data-in title="How long the project has been in its stage">Stage age</i>
-<i data-g="pa" data-k="entered_stage_on" data-t="date" data-src="projects_live" data-w="104" data-on data-in title="Date the project entered its current stage">Stage started</i>
-<i data-g="pa" data-k="plat_recorded_on" data-t="date" data-src="projects_live" data-w="104" data-on title="Earliest plat date for the project's lots; how it was found is in Plat source">Plat recorded</i>
-<i data-g="pa" data-k="plat_source" data-t="text" data-src="projects_live" data-w="200" data-on title="Where the plat date came from">Plat source</i>
+<i data-g="pa" data-k="project" data-on data-t="name" data-src="projects_live" data-w="210" data-in title="The development's name">Project</i>
+<i data-g="pa" data-k="latest_signal" data-on data-t="text" data-src="projects_live" data-w="130" title="The newest county record on the site">Latest signal</i>
+<i data-g="pa" data-k="latest_signal_on" data-on data-t="date" data-src="projects_live" data-w="110" title="Date of the newest county record on the site">Latest signal date</i>
+<i data-g="pa" data-k="what_comes_next" data-on data-t="text" data-src="projects_live" data-w="260" title="The financing the next step usually needs">What comes next</i>
+<i data-g="pa" data-k="lead_tier" data-on data-t="text" data-src="projects_live" data-w="190" title="Tier of the lead on the consolidated projects list">Lead tier</i>
+<i data-g="pa" data-k="plan_filed_on" data-on data-t="date" data-src="projects_live" data-w="104" title="Preliminary or site plan filed">Plan filed</i>
+<i data-g="pa" data-k="plan_approved_on" data-on data-t="date" data-src="projects_live" data-w="150" title="Preliminary or site plan approved">Plan approved</i>
+<i data-g="pa" data-k="plat_recorded_on" data-on data-t="date" data-src="projects_live" data-w="104" title="Earliest plat date for the project's lots; how it was found is in Plat source">Plat recorded</i>
+<i data-g="pa" data-k="entered_stage_on" data-on data-t="date" data-src="projects_live" data-w="104" data-in title="Date the project entered its current stage">Stage started</i>
+<i data-g="pa" data-k="builder" data-on data-t="text" data-src="projects_live" data-w="170" title="The home builder, under its parent brand where known">Builder</i>
+<i data-g="pa" data-k="contact_1_name" data-on data-t="text" data-src="projects_live" data-w="150" title="First contact on record (phone and email in HubSpot)">Contact 1</i>
+<i data-g="pa" data-k="contact_1_title" data-on data-t="text" data-src="projects_live" data-w="130" title="First contact’s title">Contact 1 title</i>
+<i data-g="pa" data-k="metro" data-on data-t="text" data-src="projects_live" data-w="88" title="Metro area">Metro</i>
+<i data-g="pa" data-k="county" data-on data-t="text" data-src="projects_live" data-w="96" data-in title="County">County</i>
+<i data-g="pa" data-k="address" data-on data-t="text" data-src="projects_live" data-w="220" title="Street address">Address</i>
+<i data-g="pa" data-k="stage_short" data-on data-t="stage" data-src="project_live_view" data-w="96" data-in title="Land, Lots ready, Building, Stalled, Sold out or Built out">Stage</i>
+<i data-g="pa" data-k="lots" data-on data-t="int" data-src="projects_live" data-w="64" data-in title="Lots the builder has in the project">Lots</i>
+<i data-g="pa" data-k="acres" data-on data-t="dec2" data-src="projects_live" data-w="72" title="Size of the project or parcel in acres">Acres</i>
+<i data-g="pa" data-k="size_band" data-on data-t="text" data-src="projects_live" data-w="90" title="2-4, 5-9, 10-75, 76+ lots or unknown; land at acres x 4 homes">Size band</i>
+<i data-g="pa" data-k="loan_check" data-on data-t="text" data-src="projects_live" data-w="110" title="clear, loan found or research further, from the loan check on recent-signal leads">Loan check</i>
+<i data-g="pa" data-k="stage_age" data-on data-t="age" data-src="project_live_view" data-w="100" data-in title="How long the project has been in its stage">Stage age</i>
+<i data-g="pa" data-k="plat_source" data-on data-t="text" data-src="projects_live" data-w="200" title="Where the plat date came from">Plat source</i>
+<i data-g="pa" data-k="months_in_stage" data-on data-t="dec1" data-src="projects_live" data-w="84" data-in title="Months from the stage start to the sheet’s as-of date">Months in stage</i>
+<i data-g="pa" data-k="units_in_stage" data-on data-t="int" data-src="project_live_view" data-w="84" data-in title="Land at 4 homes per acre; lots ready at the lot count; building and stalled at lots minus homes sold">Homes in stage</i>
+<i data-g="pa" data-k="homes_permitted" data-on data-t="int" data-src="projects_live" data-w="84" title="Lots with a building permit">Permitted</i>
+<i data-g="pa" data-k="homes_sold" data-on data-t="int" data-src="projects_live" data-w="64" data-in title="Lots where the finished home sold to its first buyer">Sold</i>
+<i data-g="pa" data-k="pct_sold" data-on data-t="pct" data-src="project_live_view" data-w="70" data-in title="Homes sold over lots">% sold</i>
+<i data-g="pa" data-k="last_activity" data-on data-t="date" data-src="project_live_view" data-w="112" data-in title="Stalled: 12 months before the stage date. Built out: the stage date.">Last permit/sale</i>
+<i data-g="pa" data-k="months_since_activity" data-on data-t="dec1" data-src="project_live_view" data-w="96" title="Months since the last permit or sale (stalled and built out)">Months since activity</i>
+<i data-g="pa" data-k="sales_pace" data-on data-t="dec2" data-src="project_live_view" data-w="84" title="Building: homes sold per month since the first permit or sale">Sales / month</i>
+<i data-g="pa" data-k="why" data-on data-t="why" data-src="project_live_view" data-w="420" data-in title="Plain-words reason the project is in its stage">Why this stage</i>
+<i data-g="pa" data-k="source_tab" data-on data-t="text" data-src="projects_live" data-w="150" title="Which list the row comes from: Projects &amp; land, Dallas (new), held leads or just new project leads">From tab</i>
 <i data-g="pa" data-k="plat_review_on" data-t="date" data-src="projects_live" data-w="104" title="Earliest county plat review or approval record for the project's lots">Plat review</i>
 <i data-g="pa" data-k="bond_on" data-t="date" data-src="projects_live" data-w="104" title="Earliest subdivision bond record for the project's lots (Harris, Mecklenburg, Montgomery, Williamson)">Bond</i>
 <i data-g="pa" data-k="first_lot_deed_on" data-t="date" data-src="projects_live" data-w="104" title="The builder's first lot purchase on the project">First lot deed</i>
-<i data-g="pa" data-k="months_in_stage" data-t="dec1" data-src="projects_live" data-w="84" data-on data-in title="Months from the stage start to the sheet’s as-of date">Months in stage</i>
-<i data-g="pa" data-k="units_in_stage" data-t="int" data-src="project_live_view" data-w="84" data-on data-in title="Land at 4 homes per acre; lots ready at the lot count; building and stalled at lots minus homes sold">Homes in stage</i>
-<i data-g="pa" data-k="lots" data-t="int" data-src="projects_live" data-w="64" data-on data-in title="Lots the builder has in the project">Lots</i>
-<i data-g="pa" data-k="size_band" data-t="text" data-src="projects_live" data-w="90" data-on title="2-4, 5-9, 10-75, 76+ lots or unknown; land at acres x 4 homes">Size band</i>
 <i data-g="pa" data-k="in_10_75_band" data-t="text" data-src="projects_live" data-w="80" title="yes when the project (or land) is 10 to 75 homes: the buy box shortcut">In 10-75</i>
-<i data-g="pa" data-k="homes_permitted" data-t="int" data-src="projects_live" data-w="84" data-on title="Lots with a building permit">Permitted</i>
-<i data-g="pa" data-k="homes_sold" data-t="int" data-src="projects_live" data-w="64" data-on data-in title="Lots where the finished home sold to its first buyer">Sold</i>
-<i data-g="pa" data-k="pct_sold" data-t="pct" data-src="project_live_view" data-w="70" data-on data-in title="Homes sold over lots">% sold</i>
-<i data-g="pa" data-k="last_activity" data-t="date" data-src="project_live_view" data-w="112" data-on data-in title="Stalled: 12 months before the stage date. Built out: the stage date.">Last permit/sale</i>
-<i data-g="pa" data-k="months_since_activity" data-t="dec1" data-src="project_live_view" data-w="96" data-on title="Months since the last permit or sale (stalled and built out)">Months since activity</i>
-<i data-g="pa" data-k="sales_pace" data-t="dec2" data-src="project_live_view" data-w="84" data-on title="Building: homes sold per month since the first permit or sale">Sales / month</i>
-<i data-g="pa" data-k="why" data-t="why" data-src="project_live_view" data-w="420" data-on data-in title="Plain-words reason the project is in its stage">Why this stage</i>
-<i data-g="pa" data-k="county" data-t="text" data-src="projects_live" data-w="96" data-on data-in title="County">County</i>
-<i data-g="pa" data-k="metro" data-t="text" data-src="projects_live" data-w="88" data-on title="Metro area">Metro</i>
-<i data-g="pa" data-k="acres" data-t="dec2" data-src="projects_live" data-w="72" data-on title="Size of the project or parcel in acres">Acres</i>
 <i data-g="pa" data-k="months_to_sell_out" data-t="dec1" data-src="project_live_view" data-w="96" title="Building: homes left divided by sales per month">Months to sell out</i>
 <i data-g="pa" data-k="permitted_not_sold" data-t="int" data-src="project_live_view" data-w="96" title="Permitted homes not yet sold">Permitted, not sold</i>
 <i data-g="pa" data-k="lots_not_permitted" data-t="int" data-src="project_live_view" data-w="96" title="Lots with no permit">Lots not permitted</i>
@@ -371,7 +382,6 @@
 <i data-g="pa" data-k="type" data-t="text" data-src="projects_live" data-w="180" title="Project (subdivided), Project (plan filed) or Builder land (not subdivided)">Type</i>
 <i data-g="pa" data-k="builder_entity" data-t="text" data-src="projects_live" data-w="200" title="The company name on the records">Builder entity</i>
 <i data-g="pa" data-k="style" data-t="text" data-src="projects_live" data-w="90" title="subdivision, infill or infill_area">Style</i>
-<i data-g="pa" data-k="address" data-t="text" data-src="projects_live" data-w="180" title="Street address">Address</i>
 <i data-g="pa" data-k="site_code" data-t="text" data-src="projects_live" data-w="120" title="Permanent site ID">Site code</i>
 <i data-g="pa" data-k="parcel_apn" data-t="text" data-src="projects_live" data-w="110" title="County parcel number (land rows)">Parcel APN</i>
 <i data-g="pa" data-k="land_use" data-t="text" data-src="projects_live" data-w="150" title="County land-use code (land rows)">Land use</i>
@@ -381,7 +391,6 @@
 <i data-g="pa" data-k="lon" data-t="text" data-src="projects_live" data-w="90" title="Longitude">Lon</i>
 <i data-g="pa" data-k="builder_projects_in_list" data-t="int" data-src="projects_live" data-w="90" title="How many projects this builder has on the tab">Builder's projects</i>
 <i data-g="pa" data-k="builder_projects_10_75" data-t="int" data-src="projects_live" data-w="90" title="How many of the builder’s projects are 10 to 75 lots">Builder’s 10-75 projects</i>
-<i data-g="pa" data-k="loan_check" data-t="text" data-src="projects_live" data-w="110" data-on title="clear, loan found or research further, from the loan check on recent-signal leads">Loan check</i>
 <i data-g="pa" data-k="loan_check_reason" data-t="why" data-src="projects_live" data-w="360" title="What the loan check found on the site">Loan check reason</i>
 <i data-g="pa" data-k="research_next" data-t="why" data-src="projects_live" data-w="320" title="What to look at next to settle the loan check">Research next</i>
 <i data-g="pa" data-k="loan_type" data-t="text" data-src="projects_live" data-w="160" title="Kind of loan found on the site">Loan type</i>
@@ -398,12 +407,8 @@
 <i data-g="pa" data-k="loan_maturity" data-t="date" data-src="projects_live" data-w="104" title="Maturity of the loan the check is about">Loan maturity</i>
 <i data-g="pa" data-k="loan_url" data-t="link" data-src="projects_live" data-w="70" title="The loan in Elementix">Loan record</i>
 <i data-g="pa" data-k="builder_loans_in_county_since_2024_06" data-t="int" data-src="projects_live" data-w="90" title="Loans to the builder in this county since June 2024">Builder loans in county</i>
-<i data-g="pa" data-k="lead_tier" data-t="text" data-src="projects_live" data-w="170" title="Tier of the lead on the consolidated projects list">Lead tier</i>
-<i data-g="pa" data-k="latest_signal" data-t="text" data-src="projects_live" data-w="140" data-on title="The newest county record on the site">Latest signal</i>
-<i data-g="pa" data-k="latest_signal_on" data-t="date" data-src="projects_live" data-w="104" data-on title="Date of the newest county record on the site">Latest signal date</i>
 <i data-g="pa" data-k="days_since_signal" data-t="int" data-src="projects_live" data-w="80" title="Days from the latest signal to the copy date">Days since signal</i>
 <i data-g="pa" data-k="signals_last_6mo" data-t="text" data-src="projects_live" data-w="240" title="County records on the site in the last 6 months">Signals, last 6 mo</i>
-<i data-g="pa" data-k="what_comes_next" data-t="text" data-src="projects_live" data-w="240" title="The financing the next step usually needs">What comes next</i>
 <i data-g="pa" data-k="new_phase" data-t="text" data-src="projects_live" data-w="100" title="A new section on a site that is already building">New phase</i>
 <i data-g="pa" data-k="already_building" data-t="text" data-src="projects_live" data-w="100" title="Homes already permitted or sold on the site">Already building</i>
 <i data-g="pa" data-k="phase_check" data-t="text" data-src="projects_live" data-w="160" title="Kept or dropped by the already-building check, and why">Phase check</i>
@@ -420,9 +425,7 @@
 <i data-g="pa" data-k="latest_land_deed_on" data-t="date" data-src="projects_live" data-w="104" title="Newest land deed on the site">Latest land deed</i>
 <i data-g="pa" data-k="land_deed_buyer" data-t="text" data-src="projects_live" data-w="170" title="Buyer on the newest land deed">Land deed buyer</i>
 <i data-g="pa" data-k="concept_plan_on" data-t="date" data-src="projects_live" data-w="104" title="Concept or sketch plan date">Concept plan</i>
-<i data-g="pa" data-k="plan_filed_on" data-t="date" data-src="projects_live" data-w="104" title="Preliminary or site plan filed">Plan filed</i>
 <i data-g="pa" data-k="plan_filed_source" data-t="text" data-src="projects_live" data-w="160" title="Where the plan filed date came from">Plan filed source</i>
-<i data-g="pa" data-k="plan_approved_on" data-t="date" data-src="projects_live" data-w="104" title="Preliminary or site plan approved">Plan approved</i>
 <i data-g="pa" data-k="plan_approved_source" data-t="text" data-src="projects_live" data-w="160" title="Where the plan approved date came from">Plan approved source</i>
 <i data-g="pa" data-k="plan_approved_basis" data-t="text" data-src="projects_live" data-w="160" title="How the plan approved date was read">Plan approved basis</i>
 <i data-g="pa" data-k="construction_plan_on" data-t="date" data-src="projects_live" data-w="104" title="Construction plans filed or approved">Construction plans</i>
@@ -437,7 +440,6 @@
 <i data-g="pa" data-k="site_latest_home_sale_on" data-t="date" data-src="projects_live" data-w="104" title="Newest home sale on the site">Latest home sale</i>
 <i data-g="pa" data-k="site_home_sales_last_6mo" data-t="int" data-src="projects_live" data-w="80" title="Home sales on the site in the last 6 months">Home sales, 6 mo</i>
 <i data-g="pa" data-k="data_loaded_on" data-t="date" data-src="projects_live" data-w="104" title="When the row was loaded">Loaded on</i>
-<i data-g="pa" data-k="source_tab" data-t="text" data-src="projects_live" data-w="150" data-on title="Which list the row comes from: Projects &amp; land, Dallas (new), held leads or just new project leads">From tab</i>
 <i data-g="pa" data-k="also_on" data-t="text" data-src="projects_live" data-w="130" title="Other lists the row is on">Also on</i>
 <i data-g="pa" data-k="jurisdiction" data-t="text" data-src="projects_live" data-w="120" title="City or county that handles the filing">Jurisdiction</i>
 <i data-g="pa" data-k="builder_confidence" data-t="conf" data-src="projects_live" data-w="96" title="How sure the builder match is">Builder match</i>
@@ -448,8 +450,6 @@
 <i data-g="pa" data-k="new_to_our_list" data-t="text" data-src="projects_live" data-w="160" title="Whether the project was already on our lists">New to our list</i>
 <i data-g="pa" data-k="call_sheet" data-t="text" data-src="projects_live" data-w="100" title="Whether the builder is on a rep’s call sheet">On a call sheet</i>
 <i data-g="pa" data-k="in_hubspot" data-t="text" data-src="projects_live" data-w="100" title="Whether the builder is in HubSpot">In HubSpot</i>
-<i data-g="pa" data-k="contact_1_name" data-t="text" data-src="projects_live" data-w="150" title="First contact on record (phone and email in HubSpot)">Contact 1</i>
-<i data-g="pa" data-k="contact_1_title" data-t="text" data-src="projects_live" data-w="140" title="First contact’s title">Contact 1 title</i>
 <i data-g="pa" data-k="contact_2_name" data-t="text" data-src="projects_live" data-w="150" title="Second contact on record">Contact 2</i>
 <i data-g="pa" data-k="contact_2_title" data-t="text" data-src="projects_live" data-w="140" title="Second contact’s title">Contact 2 title</i>
 <i data-g="pa" data-k="elementix_url" data-t="link" data-src="projects_live" data-w="70" title="The builder in Elementix">Elementix</i>
@@ -458,6 +458,7 @@
 <i data-g="pa" data-k="source" data-t="text" data-src="projects_live" data-w="240" title="Where the row came from">Source</i>
 <i data-g="pa" data-k="plat_pdf_owner" data-t="text" data-src="projects_live" data-w="150" title="Owner named on the plat PDF">Plat PDF owner</i>
 <i data-g="pa" data-k="lead_id" data-t="text" data-src="projects_live" data-w="110" title="ID of the lead">Lead ID</i>
+<i data-g="pa" data-k="merged_rows" data-t="text" data-src="projects_live" data-w="260" title="Other rows on the tab with the same project and builder, folded into this one">Merged rows</i>
 <i data-g="pa" data-k="row_id" data-t="text" data-src="projects_live" data-w="70" title="Row in the copy of the consolidated projects list tab">Row</i>
 </div>
 </div>

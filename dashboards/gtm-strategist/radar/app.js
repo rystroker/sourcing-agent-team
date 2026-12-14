@@ -512,7 +512,7 @@ const LIVE_SECTIONS = [
 ['Signals', ['lead_tier', 'latest_signal', 'days_since_signal', 'signals_last_6mo', 'what_comes_next', 'call_window', 'new_phase', 'already_building', 'phase_check', 'latest_filing', 'latest_filing_url', 'filing_url', 'expected_but_missing', 'signal_date_basis', 'plan_filed_source', 'plan_approved_source', 'plan_approved_basis', 'plat_source', 'land_deed_buyer', 'lots_bought_last_6mo', 'site_home_permits_last_6mo', 'site_home_sales_last_6mo']],
 ['Project', ['stage', 'type', 'lots', 'acres', 'size_band', 'in_10_75_band', 'homes_permitted', 'homes_sold', 'pct_sold', 'sales_pace', 'months_to_sell_out', 'permitted_not_sold', 'lots_not_permitted', 'months_since_activity', 'style', 'target_fit', 'lead_grade', 'lead_grade_reason']],
 ['Builder', ['builder', 'builder_entity', 'builder_confidence', 'builder_basis', 'builder_projects_in_list', 'builder_projects_10_75', 'in_hubspot', 'call_sheet', 'new_to_our_list', 'contact_1_name', 'contact_1_title', 'contact_2_name', 'contact_2_title', 'elementix_url']],
-['Site and source', ['address', 'county', 'jurisdiction', 'metro', 'site_code', 'parcel_apn', 'lat', 'lon', 'location_basis', 'outline_acres', 'land_use', 'tract_of_site', 'source_tab', 'also_on', 'source', 'note', 'plat_pdf_owner', 'lead_id', 'row_id']],
+['Site and source', ['address', 'county', 'jurisdiction', 'metro', 'site_code', 'parcel_apn', 'lat', 'lon', 'location_basis', 'outline_acres', 'land_use', 'tract_of_site', 'source_tab', 'also_on', 'source', 'note', 'plat_pdf_owner', 'lead_id', 'merged_rows', 'row_id']],
 ];
 const LIVE_SKIP = new Set(['project', 'why', 'stage_short', 'stage_age', 'units_in_stage', 'months_in_stage', 'loan_checked', 'stage_from_sales_only']);
 function liveVal(c, v) {
@@ -588,7 +588,7 @@ id: 'pa', group: 'pa', rows: liveRows(lm), rowKey: 'row_id', source: 'projects_l
 ctl: true, filterRow: true, expandable: true, expanded: new Set(BX.liveOpen == null ? [] : [BX.liveOpen]),
 showWord: 'showrecord', hideWord: 'hiderecord',
 rowClass: (r) => (r.row_id === BX.liveOpen ? 'open' : ''),
-defaultSort: [{k: 'stage_short', dir: 'asc'}, {k: 'months_in_stage', dir: 'asc'}],
+defaultSort: [{k: 'latest_signal_on', dir: 'desc'}],
 redraw: () => { dash.draw('pagrid'); dash.draw('pacount'); },
 onRow: toggleLive,
 onToggle: toggleLive,
@@ -603,7 +603,7 @@ el.textContent = fmt(liveRows(lm).length) + ' / ' + fmt(lm.projects.length);
 dash.draw('pasrc', (el) => {
 const d = dash.data('projects_live_meta');
 const m = d.status === 'ok' && d.data[0];
-el.textContent = m && m.snapshot ? 'Consolidated projects list tab, copied ' + m.snapshot + ' · ' + fmt(m.rows || 0) + ' projects, ' + fmt(m.loan_checked || 0) + ' with a loan check · click a project to open every date and the loan check' : 'No copy of the consolidated projects list for this run.';
+el.textContent = m && m.snapshot ? 'Consolidated projects list tab, copied ' + m.snapshot + ' · ' + fmt(m.rows || 0) + ' projects (one row per project + builder' + (m.merged ? '; ' + fmt(m.merged) + ' repeat rows folded in' : '') + '), ' + fmt(m.loan_checked || 0) + ' with a loan check · click a project to open every date and the loan check' : 'No copy of the consolidated projects list for this run.';
 });
 dash.draw('colpick', (el) => {
 const g = el.dataset.grid;

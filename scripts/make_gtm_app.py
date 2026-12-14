@@ -295,7 +295,11 @@ def live_projects(date=None):
                         pass
                 row[k] = v
             rows.append(row)
-    return rows, [{"snapshot": os.path.basename(snaps[-1])[6:], "rows": len(rows),
+    try:
+        merged = json.load(open(os.path.join(snaps[-1], "consolidated-meta.json"), encoding="utf-8")).get("duplicates_merged", 0)
+    except (OSError, ValueError):
+        merged = 0
+    return rows, [{"snapshot": os.path.basename(snaps[-1])[6:], "rows": len(rows), "merged": merged,
                    "loan_checked": sum(1 for r in rows if r.get("loan_check"))}]
 
 
