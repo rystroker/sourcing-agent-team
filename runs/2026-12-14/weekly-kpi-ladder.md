@@ -1,0 +1,40 @@
+# Weekly KPI for the reps: the ladder and the panel's review (2026-12-14)
+
+Ryan: "I need to establish a weekly KPI for the sales team to let them know what their goal is for each week."
+Not decided. Not published to reps. Four reviewers (Strategist, measurement, rep experience, budget analyst); model
+output. Funnel inputs: `runs/2026-12-12/justin-plan-top-of-funnel.md`.
+
+## First draft (reviewed): per rep per week
+
+12 new builders started → 4 engaged → 2 to 3 Project submissions.
+
+## What the panel found
+
+| # | Finding | From |
+|---|---|---|
+| 1 | The numbers do not chain: 12 × 33% = 4 engaged, but 4 × 16.8% = 0.7 submissions, not 2 to 3. 2.3 a week needs 19% of started builders to submit, 2 to 5 times what we measured. The rest must come from existing relationships (share not measured) | measurement, Strategist |
+| 2 | A weekly outcome goal is a coin flip: a rep exactly on target for 2.3 submissions gets 1 or fewer in 33% of weeks; on target for 4 engaged gets 2 or fewer in 24% of weeks. Over 4 weeks (target 10) an on-target rep falls to 4 or fewer only 3% of the time | measurement |
+| 3 | This week's results come from builders started weeks or months ago (70% of replies at touch 1; the rest 60 to 100 days later) | measurement |
+| 4 | Reps control only the first rung. 12 / 4 / 2 to 3 against today's 5 / 1 / 0 is dead on arrival; ramp it (about 7, then 9, then 12) | rep experience, Strategist |
+| 5 | 12 starts a week is a shared number: it needs all 25 slots to turn over every 10 days and about 12 picks released per rep a week. At 24 a week across both reps the 381 ranked builders last about 16 weeks | Strategist |
+| 6 | Outcome quotas invite weak submissions; show the share reaching Capital Review (goal over 80%, history 44%) beside them | rep experience, measurement |
+| 7 | Add a Corral line: contact every builder in Active Projects each week | rep experience, Strategist |
+| 8 | 2 to 3 submissions a week ties to Justin's model (10 a sourcer a month = 2.3 a week) only if "deal sourced" = Project submission. If it is a Capital Review-quality project, the model implies about 6 to 7 submissions a rep a week at the model's headcount. Downside / upside: 1.9 / 2.8. No per-rep quota found in the bonus tabs (partly read) | budget analyst |
+| 9 | Headline disagreement: rep-experience and measurement reviewers want a weekly goal on what the rep controls, outcomes over 4 weeks; the Strategist wants Project submissions as the headline (outcomes are the score) with a ramp (1 in week 1) | — |
+
+## Revised ladder (for Ryan's decision)
+
+| Line | Goal | Window | Green / yellow / red | Counted in HubSpot as |
+|---|---|---|---|---|
+| New builders started | 7 (weeks 1 to 2), 9 (weeks 3 to 4), then 12 | this week | steady state: 10+ / 7 to 9 / under 7 | the rep's first logged call or sent email on a builder released to their Rough |
+| Loops finished on pace | 80% (placeholder; Ryan to set) | builders started 2 weeks ago | 80%+ / 60 to 79% / under 60% | `scripts/loop.py` plays; emails only until calls are logged |
+| Active Projects contacted (Corral) | all | this week | — | a logged call or email on each builder in Active Projects (D-024) |
+| Engaged within 21 days | 33% | rolling 4 weeks | 28%+ / 20 to 27% / under 20% | `facts.efforts()`; never the lifecycle stage |
+| Project submissions | 10 | rolling 4 weeks | 8+ / 5 to 7 / 4 or fewer | deal entering New Submission, one per builder and site |
+| Share reaching Capital Review | over 80% | rolling 8 weeks, shown only | 80%+ / 60 to 79% / under 60% | stage-entry date (Gavin to confirm the dates) |
+
+Guards: exclude auto-replies and bounces from "engaged"; one submission per builder and `site_code`; ZZZ-TEST
+excluded; week = Monday to Sunday ET.
+
+Before reps see it: pull the last 4 weeks of each line per rep from HubSpot for a baseline; get Justin's answer on
+what a "deal sourced" is.
