@@ -534,6 +534,8 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
 #s-goal .gl-p td{color:var(--k-text-3,var(--k-text-2));font-size:12.5px}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
 #s-top{border-left:4px solid var(--k-action)}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
+.tp-sp{display:inline-flex;align-items:flex-end;gap:2px;height:18px;vertical-align:middle}.tp-sp i{display:block;width:5px;background:var(--k-neutral);border-radius:1px}
+.st-t td,.st-t th{padding:6px 10px}.fc-l{font-size:13.5px;margin:6px 0}
 .fn-g{font-size:11.5px;color:var(--k-text-2)}.fn-g.ok{color:var(--k-ok)}.fn-g.bad{color:var(--k-warn)}#s-top .tp-call{font-size:16px;margin:0 0 6px}#s-top .tp-l{margin:6px 0 0;font-size:13.5px}
 
 #s-goal .gl-who{display:flex;flex-direction:column;gap:5px;align-items:flex-start}#s-goal .gl-rank{font-size:11.5px;color:var(--k-text-2);font-weight:500}
@@ -547,17 +549,18 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-att details{margin-top:6px;font-size:13px}#s-att summary{cursor:pointer;color:var(--k-action);font-weight:600}
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
-<div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="View"></div></div></header>
-<section class="k-card" id="s-top" hidden></section>
-<section class="k-card" id="s-goal" hidden></section>
-<section class="k-card" id="s-att" hidden></section>
-<section class="k-card" id="s-out"></section>
+<div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Who"></div><div class="k-seg" id="vwsw" role="group" aria-label="View"></div></div></header>
+<section class="k-card" id="s-top" data-vw="today" hidden></section>
+<section class="k-card" id="s-goal" data-vw="today" hidden></section>
+<section class="k-card" id="s-att" data-vw="today" hidden></section>
+<section class="k-card" id="s-out" data-vw="pipeline"></section>
+<section class="k-card" id="s-rel" data-vw="relationships"></section>
 <section class="k-card" id="s-kpi" hidden></section>
-<details class="sb-det" id="s-det0"><summary>Daily effort and the Rough: last 2 weeks by day, slots and late steps</summary>
+<details class="sb-det" id="s-det0" data-vw="today"><summary>Daily effort and the Rough: last 2 weeks by day, slots and late steps</summary>
 <section class="k-card" id="s-cal" hidden></section>
 <section class="k-card" id="s-rough"></section>
 </details>
-<details class="sb-det" id="s-det"><summary>More detail: engagement rate, cadence, activity logged, split test</summary>
+<details class="sb-det" id="s-det" data-vw="today"><summary>More detail: engagement rate, cadence, activity logged, split test</summary>
 <div class="k-seg" id="persw" role="group" aria-label="Period for Activity logged"></div>
 <section class="k-card" id="s-eng"></section>
 <section class="k-card" id="s-cad"></section>
@@ -583,14 +586,17 @@ try{rep=localStorage.getItem("sb-rep")||rep;per=localStorage.getItem("sb-per")||
 /* Build 3 (outside panel, 2026-12-14): a rep's own link (#ben, #mike) opens that rep's private view: own numbers only, no
    switch, no ranking. The page with no # is the manager's view. The page cannot know who is looking; privacy is the default
    each link opens with, not a lock. */
-const HASH=(location.hash||"").replace("#","").toLowerCase(),LOCK=REPS.includes(HASH);if(LOCK)rep=HASH;
+const HASH=(location.hash||"").replace("#","").toLowerCase().split("/"),LOCK=REPS.includes(HASH[0]);if(LOCK)rep=HASH[0];
+/* Build 5 (panel round 4: "one screen" vs "show me every deal"): three views. Today is the short daily screen; Pipeline
+   holds every deal, the forecast and the funnels, open; Relationships lists every company the reps own at Engaged or later. */
+const VW={today:"Today",pipeline:"Pipeline",relationships:"Relationships"};let vw=VW[HASH[1]]?HASH[1]:VW[HASH[0]]?HASH[0]:"today";
 const my=d=>MO[+String(d).slice(5,7)-1]+" "+String(d).slice(0,4),pc=(a,b)=>b?Math.round(100*a/b):null;
 const fm=x=>x==null?null:!x?"no size":x>=1e6?"$"+(x/1e6).toFixed(x>=1e7?0:1)+"M":"$"+Math.round(x/1e3)+"K";
 const gdt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
 /* forecast: where the 4-week window lands at the pace HubSpot shows for the weeks just before it */
 function fcast(r){const G=D.goal,P=(G.reps[r]||{}).prev||{};return {engaged:P.engaged==null||!P.engaged_weeks?null:Math.round(P.engaged/P.engaged_weeks*G.weeks_in_window),submissions:P.submissions??null}}
 /* Build 4: amber or green only on goals a rep does not fully control (CRO5, SM5); red is kept for late Loop steps */
-const ftone=(x,g)=>x==null?null:x>=g?["on pace","ok"]:["behind pace","warn"];
+const ftone=(x,g)=>x==null?null:D.goal&&D.goal.day_no<8?["week 1: no call yet","neutral"]:x>=g?["on pace","ok"]:["behind pace","warn"];
 /* one engaged rate on the page (build 4, CRO3): the same-cohort funnel's, builders first attempted since May 2025 */
 function erate(r){const H=((D.cohort||{}).reps||{})[r];return H&&H.attempted?{p:H.engaged/H.attempted,n:H.attempted,e:H.engaged}:null}
 const shown=()=>rep==="team"?REPS:[rep];
@@ -602,7 +608,13 @@ function head(){const g=D.generated_at?new Date(D.generated_at):null;
 document.querySelector(".mhead h1").textContent=LOCK?D.reps[rep].short+"'s Scoreboard":"Scoreboard";
 document.getElementById("sub").textContent=(g&&!isNaN(g)?"HubSpot as of "+Kit.stamp(g):"HubSpot pull time "+NR)+" · every number from HubSpot · "+(LOCK?"your own view: only your numbers, no ranking":"manager view · each rep's own link shows only that rep");
 const sw=document.getElementById("repsw");sw.hidden=LOCK;if(!LOCK)seg("repsw",[["team","Team"],["ben","Ben"],["mike","Mike"]],rep,k=>{rep=k;save();draw()});
-seg("persw",Object.entries(PER),per,k=>{per=k;save();draw()})}
+seg("persw",Object.entries(PER),per,k=>{per=k;save();draw()});
+seg("vwsw",Object.entries(VW),vw,k=>{vw=k;draw();scrollTo(0,0)});
+document.querySelectorAll("[data-vw]").forEach(n=>{n.style.display=n.dataset.vw===vw?"":"none"});
+document.getElementById("s-src").style.display=vw==="today"?"":"none"}
+/* a link to a block inside a closed fold opens the fold and the right view */
+document.addEventListener("click",ev=>{const a=ev.target.closest('a[href^="#at-"],a[href="#rel"],a[href^="#pl-"]');if(!a)return;const id=a.getAttribute("href").slice(1);
+if(id==="rel"){vw="relationships";draw()}else if(id.startsWith("pl-")){vw="pipeline";draw()}const t=document.getElementById(id==="rel"?"s-rel":id);ev.preventDefault();if(!t)return;let d=t.closest("details");while(d){d.open=true;d=d.parentElement.closest("details")}t.scrollIntoView({block:"start"})});
 function save(){try{if(!LOCK)localStorage.setItem("sb-rep",rep);localStorage.setItem("sb-per",per)}catch(_){}}
 /* Ryan, 2026-12-07: "everything In the Needs Attention ... should be visually determined Intuitively": typed items from
    scoreboard_page.attention(), one visual per kind, a tile row on top, a "Do:" line and an owner chip on every block */
@@ -635,8 +647,7 @@ const blk=a=>`<div class="at-blk" id="at-${a.kind}"><div class="at-h">${Kit.chip
 const mine=A.filter(a=>a.owner!=="Ron"),ron=A.filter(a=>a.owner==="Ron"),top=mine.slice(0,4),more=mine.slice(4);
 el.innerHTML=`<h2>Needs attention</h2><p class="k-cn">Most urgent first. Each block says what to do and who does it.</p>
 <div class="at-tiles">${top.map(a=>`<a class="at-tile t-${AK[a.kind][1]}" href="#at-${a.kind}"><span>${e(a.title)}</span><b>${e(tileTxt(a))}</b></a>`).join("")}</div>
-${top.map(blk).join("")}
-${more.length?`<details class="at-fold"><summary>More (${more.length})</summary>${more.map(blk).join("")}</details>`:""}
+<details class="at-fold"><summary>Names and what to do (${top.length+more.length})</summary>${top.map(blk).join("")}${more.map(blk).join("")}</details>
 ${ron.length&&!LOCK?`<details class="at-fold"><summary>For Ron (${ron.length}): HubSpot fields and tracking</summary>${ron.map(blk).join("")}</details>`:""}`}
 /* Build 4 (panel round 3): the open deals come first, with close date, next step and a weighted LOI forecast; the two
    same-cohort funnels sit in one fold whose summary line carries the rates against their goals; every rate shows its n;
@@ -648,7 +659,7 @@ const cell=(n,of,lab,g)=>`<td class="n"><b>${n??NR}</b>${of==null?"":`<span clas
 const EG=((D.eng_rate||{}).goals||{}).expectation||33;
 const sumN=k=>S.reduce((a,t)=>a+((CO&&CO.reps[t]||{})[k]||0),0);
 const rowsN=CO?[...S,...(S.length>1?["team"]:[])].map(r=>{const x=r==="team"?{attempted:sumN("attempted"),engaged:sumN("engaged"),submitted:sumN("submitted"),capital_review:sumN("capital_review")}:(CO.reps[r]||{});
-return `<tr class="${r==="team"?"fn-team":""}"><th>${r==="team"?"Ben + Mike":Kit.rep(D.reps[r].short)}</th>${cell(x.attempted)}${cell(x.engaged,x.attempted,"of attempted",EG)}${cell(x.submitted,x.engaged,"of engaged")}${cell(x.capital_review,x.submitted,"of submitted",80)}</tr>`}).join(""):"";
+return `<tr class="${r==="team"?"fn-team":""}"><th>${r==="team"?"Ben + Mike":Kit.rep(D.reps[r].short)}</th>${cell(x.attempted)}${cell(x.engaged,x.attempted,"of attempted",EG)}${cell(x.submitted,x.engaged,"of engaged")}${cell(x.capital_review,x.submitted,"of submitted")}</tr>`}).join(""):"";
 const md=(x,n)=>x==null?"":`<span class="fn-r">median ${x} day${x===1?"":"s"} (n=${n})</span>`;
 const dRow=(lab,x,cls)=>`<tr class="${cls||""}"><th>${lab}</th><td class="n"><b>${x.submitted}</b></td><td class="n"><b>${x.capital_review}</b><span class="fn-r"><b>${pct(x.capital_review,x.submitted)}</b> of submitted ${goalTag(x.capital_review,x.submitted,80)}</span>${md(x.median_days_sub_to_cr,x.capital_review)}</td><td class="n"><b>${x.loi}</b><span class="fn-r"><b>${pct(x.loi,x.capital_review)}</b> of Capital Review</span>${md(x.median_days_sub_to_loi,x.loi)}</td><td class="n"><b>${x.lost}</b><span class="fn-r">${x.lost-x.lost_with_reason?x.lost-x.lost_with_reason+" with no reason":"all with a reason"}</span></td><td class="n"><b>${x.hold}</b></td></tr>`;
 const rowsD=DL?S.map(r=>dRow(Kit.rep(D.reps[r].short),DL.funnel[r])).join("")+(S.length>1?dRow("Ben + Mike",DL.funnel.team,"fn-team")+dRow("Other owners (departed reps and others)",DL.funnel.other)+dRow("Company",DL.company_funnel,"fn-team"):""):"";
@@ -668,12 +679,18 @@ const F=DL?(DL.funnel[S.length>1?"team":S[0]]):null,CN=CO?(S.length>1?{a:sumN("a
 const months=Object.keys(H.capital_review_by_month||{}).sort().slice(-12),mx=Math.max(1,...months.map(m=>H.capital_review_by_month[m]||0)),curM=String(D.date||"").slice(0,7);
 const REL=S.flatMap(r=>((D.relationships||{})[r]||[]).map(x=>Object.assign({rep:r},x))),RE=REL.filter(x=>x.stage==="Engaged");
 el.innerHTML=`<h2>The score: projects to capital</h2><p class="k-cn">What counts: Project submissions, Capital Review and Deals (LOI Issued). Company this month: <b>${v(H.capital_review_this_month)}</b> to Capital Review, <b>${v(H.deals_loi_this_month)}</b> LOI issued (last month ${v(H.deals_loi_last_month)}). No LOI budget is set in HubSpot; Justin's definition of a "deal sourced" is still open.</p>
-<h3 class="sc-h3">Open deals (${O.length}): ${fm(O.reduce((a,d)=>a+(d.requested_loan_amount||0),0))} requested</h3>
+<h3 class="sc-h3">Open deals (${O.length}): ${fm(O.reduce((a,d)=>a+(d.requested_loan_amount||0),0))} requested</h3><p class="k-cn">Next step on record: ${O.filter(d=>d.next_step).length} of ${O.length} (HubSpot's Next step field; reps own it).</p>
 <div class="dl-sum">${sumline}</div>
-<p class="k-cn"><b>Weighted:</b> the ${pre.length} deals before LOI are worth about <b>${xl.toFixed(1)} LOIs (${fm(xv)})</b> at 2026 conversion (${pct(DL.funnel.team.loi,DL.funnel.team.submitted)} of submissions and ${pct(DL.funnel.team.loi,DL.funnel.team.capital_review)} of Capital Review reached LOI); ${post.length} more are past LOI. Age in stage before LOI: ${ag}. Stuck = in New Submission or Capital Review over twice the 2026 median (${e(Object.entries(DL.stage_median_days).map(([k,x])=>k+" "+x+" days").join(", "))}, floor 7), or over ${DL.late_stage_days} days in a later stage. Size = requested loan amount.</p>
+${(()=>{const st=ORD.map(k=>{const xs=O.filter(d=>d.stage===k);if(!xs.length)return "";const dd=xs.map(d=>d.days_in_stage||0).sort((a,b)=>a-b),m=dd[Math.floor((dd.length-1)/2)];
+return `<tr><td>${e(k)}</td><td class="n">${xs.length}</td><td class="n">${fm(xs.reduce((a,d)=>a+(d.requested_loan_amount||0),0))}</td><td class="n">${m}</td><td class="n">${dd[dd.length-1]}</td><td class="n">${xs.filter(d=>d.stuck).length||""}</td></tr>`}).join("");
+const pl=(D.goal?D.goal.goals.submissions:10)*S.length,rate=DL.funnel.team.submitted?DL.funnel.team.loi/DL.funnel.team.submitted:0,tgt=pl*rate;
+const passed=O.filter(d=>d.close_passed),cm=O.filter(d=>d.next_step&&d.close_date&&!d.close_passed);
+return `<div class="k-tw"><table class="k-table st-t"><thead><tr><th>Stage</th><th class="n">Deals</th><th class="n">Requested</th><th class="n">Median days in stage</th><th class="n">Longest</th><th class="n">Stuck</th></tr></thead><tbody>${st}</tbody></table></div>
+<p class="fc-l"><b>LOI forecast, 4 weeks:</b> the plan's ${pl} submissions × ${Math.round(100*rate)}% (2026 share of submissions that reached LOI, ${DL.funnel.team.loi} of ${DL.funnel.team.submitted}) implies <b>${tgt.toFixed(1)} LOIs</b> per 4 weeks (derived from the plan; no LOI budget is in HubSpot). Open deals before LOI are worth <b>${xl.toFixed(1)} weighted LOIs (${fm(xv)})</b>: coverage <b>${tgt?(xl/tgt).toFixed(2):"–"}x</b>. Committed (a next step and a future close date): <b>${cm.length}</b>. Close date passed: ${passed.length} deals, ${fm(passed.reduce((a,d)=>a+(d.requested_loan_amount||0),0))}.</p>`})()}
+<p class="k-cn"><b>Weighted:</b> the ${pre.length} deals before LOI are worth about <b>${xl.toFixed(1)} LOIs (${fm(xv)})</b> at 2026 conversion (${pct(DL.funnel.team.loi,DL.funnel.team.submitted)} of submissions and ${pct(DL.funnel.team.loi,DL.funnel.team.capital_review)} of Capital Review reached LOI); ${post.length} more are at LOI Issued or later (Document Gathering, Underwriting and Clear to Close come after LOI). Age in stage, deals before LOI: ${ag}. Stuck = in New Submission or Capital Review over twice the 2026 median (${e(Object.entries(DL.stage_median_days).map(([k,x])=>k+" "+x+" days").join(", "))}, floor 7), or over ${DL.late_stage_days} days in a later stage. Size = requested loan amount.</p>
 ${O.length?`<div class="k-tw"><table class="k-table dl-t"><thead><tr><th>Deal</th>${S.length>1?"<th>Rep</th>":""}<th>Stage</th><th class="n">Days in stage</th><th class="n">Size</th><th class="n">Lots</th><th>Close date</th><th>Next step</th></tr></thead><tbody>${dl}</tbody></table></div>`:`<p class="empty">No open deals.</p>`}
 <p class="k-cn" style="margin-top:6px">Lots marked "check": under the 5-lot buy box or over 1,000 on one deal. Lost in ${e(DL.since.slice(0,4))}, by reason: ${((DL.lost_money||{})[S.length>1?"team":S[0]]||[]).map(([k,n,v_])=>`${e(k)} ${n} (${fm(v_)})`).join(" · ")}.</p>
-<details class="at-fold"><summary>Funnels: new builders ${CN?`${pct(CN.e,CN.a)} engaged (goal ${EG}%) · ${pct(CN.s,CN.e)} submit · ${pct(CN.c,CN.s)} reach Capital Review (goal 80%)`:""} · deals ${F?`${pct(F.capital_review,F.submitted)} to Capital Review · ${pct(F.loi,F.capital_review)} to LOI · median ${F.median_days_sub_to_loi} days to LOI`:""}</summary>
+<details class="at-fold" open id="pl-funnels"><summary>Funnels: new builders ${CN?`${pct(CN.e,CN.a)} engaged (goal ${EG}%) · ${pct(CN.s,CN.e)} submit · ${pct(CN.c,CN.s)} reach Capital Review (n=${CN.a})`:""} · deals ${F?`${pct(F.capital_review,F.submitted)} to Capital Review (goal 80%, n=${F.submitted}) · ${pct(F.loi,F.capital_review)} to LOI · median ${F.median_days_sub_to_loi} days to LOI`:""}</summary>
 <h3 class="sc-h3">New builders: the same builders at every step</h3><p class="k-cn">Builders first attempted ${e(my(CO?CO.since:""))} to ${e(gdt(CO?CO.run_date:D.date))} that had never engaged before; counted ${e(gdt(CO?CO.run_date:D.date))} in HubSpot (the engaged rate in the goal maths is this one). Recent builders have had less time to move.</p>
 ${CO?`<div class="k-tw"><table class="k-table fn-t"><thead><tr><th></th><th class="n">Attempted</th><th class="n">Engaged</th><th class="n">Project submission</th><th class="n">Capital Review</th></tr></thead><tbody>${rowsN}</tbody></table></div>`:`<p class="empty">${NR}</p>`}
 <h3 class="sc-h3">Deals: every deal submitted in ${e(DL?DL.since.slice(0,4):"")}, the same deals at every step</h3><p class="k-cn">By deal owner, HubSpot stage dates. Medians count days from submission; many deals are entered at Capital Review the day they are submitted, so the first median is near 0. Rows tie to the company total.</p>
@@ -681,16 +698,22 @@ ${DL?`<div class="k-tw"><table class="k-table fn-t"><thead><tr><th></th><th clas
 <p class="k-cn" style="margin-top:6px">In dollars requested: ${fm(DL.dollars.submitted)} submitted → ${fm(DL.dollars.capital_review)} reached Capital Review (${pct(DL.dollars.capital_review,DL.dollars.submitted)}) → ${fm(DL.dollars.loi)} reached LOI (${pct(DL.dollars.loi,DL.dollars.capital_review)})${DL.dollars.unsized?`; ${DL.dollars.unsized} deals have no size`:""}. Ben + Mike.</p>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Submitted in</th><th class="n">Deals</th><th class="n">To Capital Review</th><th class="n">To LOI</th><th class="n">Median days to LOI</th></tr></thead><tbody>${Q.map(([q,x])=>`<tr><td>${e(q)}</td><td class="n">${x.submitted}</td><td class="n">${pct(x.capital_review,x.submitted)}</td><td class="n">${pct(x.loi,x.capital_review)}</td><td class="n">${x.median_days_sub_to_loi??"–"} <small>(n=${x.loi})</small></td></tr>`).join("")}</tbody></table></div>`:""}
 </details>
-<details class="at-fold" id="rel"><summary>Existing relationships: ${RE.length} companies at Engaged, ${REL.length-RE.length} further on (${REL.filter(x=>x.quiet).length} of the ${REL.length} with no logged call or email in 30 days)</summary>
-<p class="k-cn" style="margin-top:8px">Companies the rep owns at Engaged or later in HubSpot. Most submissions come from here. "Quiet" = no logged call or email in 30 days.</p>
-<div class="k-tw"><table class="k-table dl-t"><thead><tr><th>Company</th>${S.length>1?"<th>Rep</th>":""}<th>Stage</th><th>Engaged</th><th>Last call or email</th><th class="n">Deals</th></tr></thead><tbody>${REL.map(x=>`<tr><td>${e(x.company)}</td>${S.length>1?`<td>${Kit.rep(D.reps[x.rep].short)}</td>`:""}<td>${e(x.stage)}</td><td>${x.engaged?e(gdt(x.engaged)):nn(null)}</td><td>${x.last_touch?e(gdt(x.last_touch)):nn(null)}${x.quiet?` ${Kit.chip("quiet","neutral")}`:""}</td><td class="n">${x.deals}</td></tr>`).join("")}</tbody></table></div></details>
-<details class="at-fold"><summary>On HOLD (${HL.length}) and Lost (${LS.length} in the last 45 days)</summary>
+<details class="at-fold" open><summary>On HOLD (${HL.length}, ${fm(HL.reduce((a,d)=>a+(d.requested_loan_amount||0),0))}) and Lost (${LS.length} in the last 45 days)</summary>
 <p class="k-cn" style="margin-top:8px">HubSpot has no HOLD reason field; it is on Ron's list.</p>
 ${HL.length?`<div class="k-tw"><table class="k-table dl-t"><thead><tr><th>On HOLD</th>${S.length>1?"<th>Rep</th>":""}<th>Since</th><th class="n">Days</th><th class="n">Size</th></tr></thead><tbody>${HL.map(d=>`<tr><td>${e(d.deal)}</td>${S.length>1?`<td>${Kit.rep(D.reps[d.rep].short)}</td>`:""}<td>${e(gdt(d.hold))}</td><td class="n">${d.days_in_stage??""}</td><td class="n">${sz(d)??nn(null)}</td></tr>`).join("")}</tbody></table></div>`:""}
 ${LS.length?`<div class="k-tw"><table class="k-table dl-t"><thead><tr><th>Lost</th>${S.length>1?"<th>Rep</th>":""}<th>When</th><th>Lost at</th><th>Reason</th></tr></thead><tbody>${LS.map(d=>`<tr><td>${e(d.deal)}</td>${S.length>1?`<td>${Kit.rep(D.reps[d.rep].short)}</td>`:""}<td>${e(gdt(d.lost))}</td><td>${e(d.former_stage||"")}</td><td>${d.lost_reason?e(d.lost_reason):'<span class="empty">no reason on record</span>'}${d.lost_note?` <small class="k-muted">${e(d.lost_note.slice(0,140))}${d.lost_note.length>140?"…":""}</small>`:""}</td></tr>`).join("")}</tbody></table></div>`:""}</details>
 <details class="at-fold"><summary>Capital Review and LOI by month, company</summary>
 <div class="bars" role="img" aria-label="Capital Review by month">${months.map(m=>`<div class="b${m===curM?" cur":""}"><span>${H.capital_review_by_month[m]??""}</span><i style="height:${100*(H.capital_review_by_month[m]||0)/mx}%"></i></div>`).join("")}</div>
 <div class="blab">${months.map(m=>`<span>${mon(m)}${m===curM?"*":""}</span>`).join("")}</div><p class="k-cn" style="margin-top:4px">Capital Review entries per month. LOI issued: ${months.map(m=>`${mon(m)} ${(H.deals_loi_by_month||{})[m]??"–"}`).join(" · ")}. * month so far</p></details>`}
+/* Build 5: the existing relationships, a view of their own (SM2, CRO6): every company each rep owns at Engaged or later,
+   quiet ones first, with repeat business (2+ deals). Call notes are not in the pull yet. */
+function relv(){const el=document.getElementById("s-rel"),S=shown(),nn=v_=>v_==null?'<span class="empty">'+NR+'</span>':v_;
+const REL=S.flatMap(r=>((D.relationships||{})[r]||[]).map(x=>Object.assign({rep:r},x))).sort((a,b)=>(b.quiet-a.quiet)||(b.deals-a.deals)||String(a.last_touch||"").localeCompare(String(b.last_touch||"")));
+const sumr=S.map(r=>{const X=REL.filter(x=>x.rep===r);return `<tr><th>${Kit.rep(D.reps[r].short)}</th><td class="n">${X.filter(x=>x.stage==="Engaged").length}</td><td class="n">${X.filter(x=>x.stage!=="Engaged").length}</td><td class="n">${X.filter(x=>x.deals>=2).length}</td><td class="n">${X.filter(x=>x.quiet).length}</td><td class="n">${X.filter(x=>x.quiet&&x.deals>0).length}</td></tr>`}).join("");
+el.innerHTML=`<h2>Existing relationships</h2><p class="k-cn">Companies each rep owns at Engaged or later in HubSpot. Most Project submissions come from here. Quiet = no logged call or email in 30 days. Repeat = 2 or more deals on record. Call notes are not in the pull yet.</p>
+<div class="k-tw"><table class="k-table"><thead><tr><th></th><th class="n">At Engaged</th><th class="n">Opportunity or customer</th><th class="n">Repeat</th><th class="n">Quiet</th><th class="n">Quiet, with deals</th></tr></thead><tbody>${sumr}</tbody></table></div>
+<h3 class="sc-h3">Every company, quiet first</h3>
+<div class="k-tw"><table class="k-table dl-t"><thead><tr><th>Company</th>${S.length>1?"<th>Rep</th>":""}<th>Stage</th><th>Engaged</th><th>Last call or email</th><th class="n">Deals</th></tr></thead><tbody>${REL.map(x=>`<tr><td>${e(x.company)}</td>${S.length>1?`<td>${Kit.rep(D.reps[x.rep].short)}</td>`:""}<td>${e(x.stage)}</td><td>${x.engaged?e(gdt(x.engaged)):nn(null)}</td><td>${x.last_touch?e(gdt(x.last_touch)):nn(null)}${x.quiet?` ${Kit.chip("quiet","warn")}`:""}</td><td class="n">${x.deals}${x.deals>=2?` ${Kit.chip("repeat","ok")}`:""}</td></tr>`).join("")}</tbody></table></div>`}
 function engagement(){const R=D.eng_rate,el=document.getElementById("s-eng");
 if(!R){el.innerHTML=`<h2>Engagement rate</h2><p class="empty">${NR}: the daily engagement pull did not run.</p>`;return}
 const G=R.goals,B=R.baseline;const bar=(pct,lab,sub)=>`<div class="erow"><div class="en"><b>${e(lab)}</b><small>${e(sub)}</small></div><div class="et" role="img" aria-label="${e(lab)} ${pct}% against ${G.expectation}% and ${G.gold}%"><i style="width:${Math.min(100,(pct||0)/50*100)}%"></i><span class="g1" style="left:${G.expectation/50*100}%"></span><span class="g2" style="left:${G.gold/50*100}%"></span></div><div class="ev">${pct==null?NR:pct+"%"}</div></div>`;
@@ -734,8 +757,10 @@ document.getElementById("s-split").innerHTML=`<h2>Split test: Loop vs Control</h
 ${S.comparison==null?`<div class="banner">${e(String(S.comparison_note||"Too early to compare").replace(/[.\s]+$/,""))}. Counts only; nothing is concluded yet.</div>`:""}`}
 function sources(){const Q=D.query_refs||{};
 document.getElementById("s-src").innerHTML=`<details class="src"><summary>Data gaps and sources</summary><ul>${(D.gaps||[]).concat((D.flags||[]).filter(f=>!/^Loop late/.test(f))).map(g=>`<li>${e(g)}</li>`).join("")}</ul><p>${e(D.check)}</p><ul>${Object.entries(Q).map(([k,q])=>`<li>${e(k.replace(/_/g," "))}: HubSpot queries ${e([].concat(q).join(", "))}</li>`).join("")}</ul><p>Full detail: runs/${e(D.date)}/scoreboard.md</p></details>`}
-/* Build 4: the top card is a short checklist and one row per rep (SM4, SM5, CRO4); then the verdict in one sentence and
-   the capacity line (CRO6). The rep's own link shows only that rep's row and no verdict on goals the rep does not control. */
+/* Build 5: the top card. Ryan's checklist (3 items), one row per rep on what the rep controls: Loop steps done of due
+   yesterday (green all, amber some, red none: the Loop sets the daily quota), calls, emails, meetings, and 10 working days of
+   touches. A rank appears only in the manager's view, only on Loop steps done (what a rep controls), and only when the
+   reps differ. Then the verdict in two lines and the fix, with the maths folded. */
 function topcard(){const el=document.getElementById("s-top"),G=D.goal;if(!G){el.hidden=true;return}el.hidden=false;const S=shown();
 const late=r=>(D.reps[r].rough.late||[]).length,open=r=>(D.reps[r].rough.cap||0)-(D.reps[r].rough.slots||0);
 const DL=D.deals||{},stuck=(DL.open||[]).filter(d=>d.stuck&&S.includes(d.rep)),holds=(D.attention||[]).find(a=>a.kind==="hold_no_reason");
@@ -747,20 +772,31 @@ const ck=[];if(!LOCK){if(stuck.length)ck.push(`Gavin: a dated next step on <a hr
 ck.push(`1:1s: ${S.map(r=>`<b>${e(D.reps[r].short)}</b> ${e(topic(r))}`).join("; ")}`);
 if(holds&&holds.data.length)ck.push(`HOLD reason on ${holds.data.map(d=>e(d.deal)).join(", ")}`)}
 const ld=(D.reps[S[0]].last_working_day||{}).date,ldl=ld?new Date(ld+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}):"last working day";
-const LD=D.loop_due||{},nx=(DL.open||[]).filter(d=>!d.next_step);
-const rows=S.map(r=>{const x=D.reps[r].last_working_day||{},L=(LD[r]||{}).last||{},T=(LD[r]||{}).today||{},f=fcast(r),t=ftone(f.engaged,G.goals.engaged),mn=nx.filter(d=>d.rep===r).length;
+const LD=D.loop_due||{},nx=(DL.open||[]).filter(d=>!d.next_step),C=D.calendar;
+const lp=r=>{const L=(LD[r]||{}).last||{};return L.due?L.done/L.due:null};
+const rank=!LOCK&&S.length>1&&lp(S[0])!=null&&lp(S[1])!=null&&lp(S[0])!==lp(S[1])?Object.fromEntries([...S].sort((a,b)=>lp(b)-lp(a)).map((r,i)=>[r,i+1])):null;
+const spark=r=>{if(!C)return "";const v=C.days.map(d=>{const x=(C.reps[r]||{})[d]||{};return (x.calls||0)+(x.emails||0)}),m=Math.max(1,...v);
+return `<span class="tp-sp" title="calls + emails, ${e(gdt(C.days[0]))} to ${e(gdt(C.days[C.days.length-1]))}">${v.map(x=>`<i style="height:${Math.max(2,Math.round(18*x/m))}px"></i>`).join("")}</span> <small class="k-muted">${v.reduce((a,b)=>a+b,0)}</small>`};
+const rows=S.map(r=>{const x=D.reps[r].last_working_day||{},L=(LD[r]||{}).last||{},T=(LD[r]||{}).today||{},mn=nx.filter(d=>d.rep===r).length;
+const tone=!L.due?"neutral":L.done>=L.due?"ok":L.done>0?"warn":"bad";
 const todo=[late(r)?`<a href="#at-late_loop">${late(r)} late Loop step${late(r)>1?"s":""}</a>`:"",T.due?`${T.due} Loop step${T.due>1?"s":""} due today`:"",open(r)>0?`fill ${open(r)} Rough slot${open(r)>1?"s":""}`:"",mn?`<a href="#at-no_next_step">next step on ${mn} deal${mn>1?"s":""}</a>`:""].filter(Boolean).join(" · ");
-return `<tr><th>${Kit.rep(D.reps[r].short)}</th><td>${t?Kit.chip(t[0],t[1]):""}</td><td>${todo||'<span class="empty">nothing due</span>'}</td><td class="n">${L.due?`${L.done} of ${L.due}`:"–"}</td><td class="n">${x.calls_outbound??0}</td><td class="n">${x.emails_sent??0}</td><td class="n">${x.meetings??0}</td></tr>`}).join("");
+return `<tr>${rank?`<td class="n"><b>#${rank[r]}</b></td>`:""}<th>${Kit.rep(D.reps[r].short)}</th><td class="n">${L.due?Kit.chip(`${L.done} of ${L.due}`,tone):"–"}</td><td class="n">${x.calls_outbound??0}</td><td class="n">${x.emails_sent??0}</td><td class="n">${x.meetings??0}</td><td>${spark(r)}</td><td>${todo||'<span class="empty">nothing due</span>'}</td></tr>`}).join("");
 const gE=G.goals.engaged*S.length,gS=G.goals.submissions*S.length,fE=S.reduce((a,r)=>{const x=fcast(r).engaged;return a==null||x==null?null:a+x},0),fS=S.reduce((a,r)=>{const x=fcast(r).submissions;return a==null||x==null?null:a+x},0);
 const P0=(G.reps[S[0]].prev||{}),wks=P0.engaged_weeks,eSo=S.reduce((a,r)=>a+((G.reps[r].prev||{}).engaged||0),0);
 const CH=(D.cohort||{}).reps||{},se=S.reduce((a,r)=>a+((CH[r]||{}).submitted||0),0),en=S.reduce((a,r)=>a+((CH[r]||{}).engaged||0),0),spe=en?se/en:null;
-const need=S.reduce((a,r)=>{const R=erate(r);return a+(R?Math.ceil(G.goals.engaged/R.p/G.weeks_in_window):0)},0),did=S.reduce((a,r)=>a+(((G.reps[r].prev||{}).started)||0),0)/4;
-const owned=S.reduce((a,r)=>a+(((D.relationships||{})[r])||[]).filter(x=>x.stage==="Engaged").length,0);
-const verdict=LOCK?`<p class="tp-l"><b>Your pace:</b> ${eSo} builder${eSo===1?"":"s"} engaged in the ${wks||"–"} weeks the Rough has run, about ${fE??NR} by ${e(gdt(G.window[1]))} (goal ${gE}). Project submissions are team context: most come from existing relationships and the Capital Team's timing.</p>`
-:`<p class="tp-l"><b>Verdict: the plan is not reachable at today's rates and headcount.</b> ${eSo} builders engaged in the ${wks} weeks the Rough has run, so about <b>${fE} by ${e(gdt(G.window[1]))}</b> (goal ${gE}); submissions at the last 4 weeks' pace: <b>${fS}</b> (goal ${gS}, ${Math.round(100*fS/gS)}%).</p>
-<p class="tp-l"><b>Why:</b> ${gE} engaged × ${spe==null?"–":Math.round(100*spe)+"%"} of engaged builders that submit (${se} of ${en}) = ${spe==null?"–":(gE*spe).toFixed(1)} submissions; the other ${spe==null?"–":(gS-gE*spe).toFixed(0)} must come from the <a href="#rel">${owned} companies at Engaged</a> the reps own. And ${gE} engaged at the reps' engaged rates needs <b>${need} starts a week</b>; the last 4 weeks averaged <b>${did.toFixed(1)}</b>, a gap of ${(need-did).toFixed(0)} a week (${(need/did).toFixed(1)}x). Options: more starts per rep, a higher engaged rate, or a lower goal.</p>`;
+const per=S.map(r=>{const R=erate(r);return R?{r,p:R.p,wk:Math.ceil(G.goals.engaged/R.p/G.weeks_in_window)}:null}).filter(Boolean);
+const need=per.reduce((a,x)=>a+x.wk,0),did=S.reduce((a,r)=>a+(((G.reps[r].prev||{}).started)||0),0)/4;
+const cap=S.reduce((a,r)=>a+(D.reps[r].rough.cap||0),0),capWk=Math.round(cap/2),empty=S.reduce((a,r)=>a+open(r),0);
+const REL=S.flatMap(r=>((D.relationships||{})[r]||[]).map(x=>Object.assign({rep:r},x))),top5=REL.filter(x=>x.quiet&&x.deals>0).sort((a,b)=>b.deals-a.deals).slice(0,5);
+const maths=`<details class="at-fold"><summary>The maths</summary><ul class="gl-takes">${per.map(x=>`<li><b>${e(D.reps[x.r].short)}:</b> ${G.goals.engaged} engaged ÷ ${Math.round(100*x.p)}% (his engaged rate, ${CH[x.r].engaged} of ${CH[x.r].attempted}) ÷ ${G.weeks_in_window} weeks = <b>${x.wk} starts a week</b></li>`).join("")}
+<li>Starts needed: ${per.map(x=>x.wk).join(" + ")} = <b>${need} a week</b>. Done: ${S.reduce((a,r)=>a+(((G.reps[r].prev||{}).started)||0),0)} starts in the 4 weeks before ÷ 4 = <b>${did.toFixed(1)} a week</b>.</li>
+<li>Submissions from new builders: ${gE} engaged × ${spe==null?"–":Math.round(100*spe)+"%"} (${se} of ${en} engaged builders submitted) = ${spe==null?"–":(gE*spe).toFixed(1)}; the rest of the ${gS} come from existing relationships.</li>
+<li>Rough capacity: ${cap} slots; a builder holds a slot for the Loop's 10 business days (2 weeks), so full Roughs start about ${cap} ÷ 2 = <b>${capWk} builders a week</b>.</li></ul></details>`;
+const verdict=LOCK?`<p class="tp-l"><b>Your pace:</b> ${eSo} builder${eSo===1?"":"s"} engaged in the ${wks||"–"} weeks the Rough has run (goal ${gE} in these 4 weeks). Project submissions are team context.</p>`
+:`<p class="tp-l"><b>Verdict: not reachable at today's pace.</b> About ${fE} engaged by ${e(gdt(G.window[1]))} (goal ${gE}) and ${fS} submissions (goal ${gS}). The reps start ${did.toFixed(1)} builders a week; the goal needs ${need}.</p>
+<p class="tp-l"><b>Fix:</b> keep both Roughs full. ${cap} slots × one builder per 2-week Loop = about <b>${capWk} starts a week</b>, enough for the ${need} needed; <b>${empty} slots are empty today</b>. Submissions: most must come from <a href="#rel">existing relationships</a>${top5.length?`; quiet ones with deals: ${top5.map(x=>`${e(x.company)} (${e(D.reps[x.rep].short)}, ${x.deals})`).join(", ")}`:""}.</p>${maths}`;
 el.innerHTML=`${ck.length?`<p class="tp-call"><b>Ryan today</b></p><ul class="tp-ck">${ck.map(x=>`<li>☐ ${x}</li>`).join("")}</ul>`:""}
-<div class="k-tw"><table class="k-table tp-t"><thead><tr><th>${LOCK?"":"Rep"}</th><th>Engaged pace</th><th>Do today</th><th class="n">Loop steps done ${e(ldl)}</th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="k-tw"><table class="k-table tp-t"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps ${e(ldl)}<small style="display:block;font-weight:400">done of due: the daily quota</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches, 10 days</th><th>Do today</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${verdict}`}
 /* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
    score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json. Build 3: forecast chip per rep, a
@@ -770,10 +806,12 @@ function goal(){const G=D.goal,el=document.getElementById("s-goal");if(!G){el.hi
 const gd=gdt,nv=x=>x==null?NR:x,S=shown(),add=(a,b)=>a==null||b==null?null:a+b;
 const tr=(now,was)=>now==null||was==null?"":now>was?` <span class="up">▲</span> from ${was}`:now<was?` <span class="dn">▼</span> from ${was}`:` = ${was} before`;
 const c=(x,g,sub)=>`<td class="n gl-c"><b>${nv(x)}</b>${g==null?"":` <small>of ${g}</small>`}<span class="gl-sub">${sub}</span></td>`;
-const rk=rep==="team"&&!LOCK?Object.fromEntries(REPS.map(r=>[r,(fcast(r).engaged||0)/G.goals.engaged]).sort((a,b)=>b[1]-a[1]).map(([r],i)=>[r,i+1])):null;
+const rk=null;   /* build 5: no rank on outcomes (CRO5, SM5); the top card ranks on Loop steps, which a rep controls */
+const ewk=r=>{const R=G.reps[r]||{},b=(R.before||[]).map(w=>w.engaged),c=(R.weeks||[]).filter(w=>!w.future).map(w=>w.engaged.length),v=[...b,...c],m=Math.max(1,...v.filter(x=>x!=null));
+return `<span class="tp-sp" title="engaged per week: 3 weeks before, then this window">${v.map((x,i)=>`<i style="height:${x==null?2:Math.max(2,Math.round(16*x/m))}px;${x==null?"opacity:.3;":""}${i>=b.length?"background:var(--k-action)":""}"></i>`).join("")}</span> <small class="k-muted">${b.map(x=>x??"–").join(" · ")} | ${c.join(" · ")}</small>`};
 const row=(name,r,X,P,late,open,cap,n)=>{const f=r?fcast(r):{engaged:null,submissions:null},tE=r?ftone(f.engaged,G.goals.engaged):null;
 return `<tr>${rk?`<td class="n gl-c"><b>${r?"#"+rk[r]:""}</b></td>`:""}<th><span class="gl-who">${name}${tE?`<span title="forecast: ${f.engaged} engaged by the end of the window">${Kit.chip(tE[0],tE[1])}</span>`:""}</span></th>
-${c(X.engaged,G.goals.engaged*n,`before: ${nv(P.engaged)} in ${P.engaged_weeks||4} wks${P.engaged_since?` (Rough from ${e(gd(P.engaged_since))})`:""}`)}
+${c(X.engaged,G.goals.engaged*n,`before: ${nv(P.engaged)} in ${P.engaged_weeks||4} wks${P.engaged_since?` (Rough from ${e(gd(P.engaged_since))})`:""}${r?"<br>"+ewk(r):""}`)}
 ${c(X.started,G.goals.started*n,`before: ${nv(P.started)}${tr(P.started,(P.before||{}).started)}`)}
 ${c(X.submissions,LOCK?null:G.goals.submissions*n,`before: ${nv(P.submissions)}${tr(P.submissions,(P.before||{}).submissions)}`)}
 ${c(X.capital_review,null,`before: ${nv(P.capital_review)}${tr(P.capital_review,(P.before||{}).capital_review)}`)}
@@ -797,7 +835,7 @@ el.innerHTML=`<h2>The goal: week ${G.week_no} of ${G.weeks_in_window} · day ${G
 <div class="k-tw"><table class="k-table gl-t"><thead><tr>${rk?'<th class="n" title="by engaged pace against the goal; manager view only">Rank</th>':""}<th></th><th class="n">New builders engaged<small>the goal, 4 weeks</small></th><th class="n">Started this week<small>weekly floor</small></th><th class="n">Project submissions<small>${LOCK?"team context, 4 weeks":"the score, 4 weeks"}</small></th><th class="n">Capital Review<small>4 weeks, shown only</small></th><th class="n">Late Loop steps<small>2+ business days</small></th><th class="n">Rough slots<small>to fill</small></th></tr></thead>
 <tbody>${per.map(x=>row(Kit.rep(D.reps[x.r].short),x.r,x.X,x.P,x.late,x.open,x.cap,1)).join("")}${team?team.replace("<tr>",'<tr class="gl-team">'):""}</tbody></table></div>
 <details class="at-fold"><summary>The maths: pace to plan and the starts each rep needs</summary><ul class="gl-takes">${plan}${takes}</ul></details>
-<div class="gl-eng"><b>Builders engaged from the Rough</b> <span class="k-muted">(a reply, a connected call or a meeting; what the rep recorded in the Quick check)</span><ul>${eng}</ul></div>
+<div class="gl-eng"><b>Builders engaged from the Rough, Dec 1 to 13 (before this window; none yet in it)</b> <span class="k-muted">(a reply, a connected call or a meeting; what the rep recorded in the Quick check)</span><ul>${eng}</ul></div>
 <details class="at-fold"><summary>By week</summary><div class="repgrid">${S.map(wk).join("")}</div></details>
 <details class="at-fold"><summary>How this is counted</summary><p class="k-cn">New builders engaged = a builder from the rep's Rough who replied, had a connected call or met. A voicemail or HubSpot's Engaged stage alone does not count. Started = the rep's first attempt, a logged call or email. Project submission = a project entering New Submission. Forecast = the last 4 weeks' count carried over 4 weeks: on track at or above the goal, at risk at half or more. One week swings by chance; read the 4-week total.${G.weeks_note?" "+e(G.weeks_note):""}</p></details>`}
 function kpi(){const K=D.kpi;const el=document.getElementById("s-kpi");
@@ -835,7 +873,7 @@ el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i 
 ${names.length?`<p class="cl-wins">${names.join(" · ")}</p>`:'<p class="cl-wins">No new engagements in these two weeks.</p>'}
 ${deals.length?`<p class="cl-wins">Also: ${deals.join(" · ")}</p>`:""}
 <p class="cl-src">HubSpot: effort from the morning Scoreboard pull; engagements = Rough builders with a real response, the same count as the goal (pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}). Hover a day for details.</p>`}
-function draw(){head();topcard();goal();cal();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
+function draw(){head();topcard();goal();cal();flag();kpi();outcomes();relv();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
 </script>
