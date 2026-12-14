@@ -109,8 +109,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045"
+"result": "pass",
+"why": "parcel owner MARIA FUENTES is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -226,11 +226,11 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "no exact parcel: near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -285,11 +285,11 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "parcel owner not on record not tied to the builder"
+"why": "parcel owner BABAFEMI TAIWO not tied to the builder"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -577,8 +577,8 @@
 "why": "no exact parcel: no address on record (see source link)"
 },
 "reachable": {
-"result": "unknown",
-"why": "no contact on record"
+"result": "pass",
+"why": "a phone on record"
 }
 },
 "web_presence": {
@@ -4700,8 +4700,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
+"result": "pass",
+"why": "parcel owner HAYDEN MARSHBURN CUSTOM HOMES LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",

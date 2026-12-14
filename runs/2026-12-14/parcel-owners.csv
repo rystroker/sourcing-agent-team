@@ -1,0 +1,5 @@
+id,parcel_id,parcel_match,owner_name,owner_type,owner_entity_id,owner_people,owner_since,deed_url,parcel_address,checked_on
+pi:10023688,2207433f-aa37-555f-9909-c43d34a6fe5f,exact,MARIA FUENTES,PERSON,6851dd04-6621-52dc-aa3e-38da55daa42b,,,,"13825 AMBROSE ST, HOUSTON, TX 77045",2026-12-14
+pi:11529258,0d011250-70bf-5112-afc9-ee2b488a3ca5,exact,,,,,,,"513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626",2026-12-14
+pi_raleigh:987975,b3b2d89a-f190-506f-ae0d-983c2dce69bf,exact,BABAFEMI TAIWO,PERSON,278e6a10-46fd-5a23-8897-d09411b8d60d,BABAFEMI TAIWO|TOLUWALOPE TAIWO,2025-09-10,https://app.elementix.com/documents/deed/4349a280-e56c-4d9f-ba4e-9760191b05cb,"800 STRADELLA RD, RALEIGH, NC 27614",2026-12-14
+pi_raleigh:1408173,c97db326-6b62-5de9-b571-c3b2567e10b8,street+county,HAYDEN MARSHBURN CUSTOM HOMES LLC,COMPANY,08a51e97-26ac-52b4-aa48-f8aff7dcda37,HAYDEN MARSHBURN,2026-01-07,https://app.elementix.com/documents/deed/a7e38367-30a1-4a49-bfed-ef65bcf490e5,"3636 BAILEY MEADOWS DR, WAKE FOREST, NC 27587",2026-12-14
