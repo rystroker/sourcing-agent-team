@@ -261,7 +261,7 @@ def relationships(date):
         if not t:
             continue
         last = max([x for x in (r.get("last_call"), r.get("last_email")) if x] or [""])
-        out[t].append({"company": r.get("name", ""), "stage": LIFE.get(r.get("lifecyclestage"), r.get("lifecyclestage")),
+        out[t].append({"company": __import__("html").unescape(r.get("name") or "").strip() or "(name not on record)", "stage": LIFE.get(r.get("lifecyclestage"), r.get("lifecyclestage")),
                        "engaged": r.get("engaged_date") or None, "last_touch": last or None, "deals": int(r.get("num_deals") or 0),
                        "quiet": (not last) or (dt.date.fromisoformat(date) - dt.date.fromisoformat(last)).days > 30})
     for t in out:
