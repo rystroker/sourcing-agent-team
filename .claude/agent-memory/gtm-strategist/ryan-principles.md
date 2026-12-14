@@ -2120,3 +2120,9 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Quote: "why is this happening again?" (screenshot 12:58 pm: 1 needs attention, HubSpot last pulled 7 h ago).
 - Found: (1) the 9:05 am refresh skipped the Scoreboard pull (its own agent path), so the oldest pull stayed 5:40 am; (2) the page aged pulls against the viewer's clock with ok_hours 6, and since D-014 nothing refreshes mid-day, so every afternoon read yellow.
 - Became: D-031. The badge judges the build: fail = a pull missing or a build from an earlier ET day; warn = oldest pull more than 1 h before the build (refresh_today lists it under BEFORE YOU PUBLISH); the page says "Data as of <time> ET". data_health --test covers the 5:40-in-a-9:06-build case.
+- 2026-12-14, Ryan: "we need a cleanup - so let's do that first"; "a - just make sure the rep knows its only a phone #"; "add a
+  'Needs Email' to these groups and put them there"; then "a" (UX check, merge, publish, write the 5 builders' HubSpot
+  records). Became: Radar views Needs contact and Needs email (nothing pinned under Suggest approve); phone-only leads (W & W,
+  Videlle, Hayden) in Needs email, HubSpot note "PHONE ONLY"; a recorded "found" lookup counts on any machine (Cross Custom,
+  Phil Stone backfilled); HubSpot: 4 contacts + 4 Leads created and verified (Veer, MX4, LAMCO, Clear Construction);
+  JS Development held as a possible duplicate of Envision Homes (30377209750, Ben).
