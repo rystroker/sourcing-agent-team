@@ -73,7 +73,7 @@ def call_order(cards, today_status, rank_of):
     return (GROUPS.index(st.get("group", "later")), -int(st.get("days_late") or 0), rank_of)
 
 
-def engaged_this_week(state, tag, day):
+def engaged_this_week(state, tag, day, effort_only=False):
     """Rough builders whose engagement (HubSpot Engaged date, a reply, a connected call or a meeting) fell in the Mon-Sun
     week of `day`, while they were in the Rough. Builders that were Engaged or later before they entered do not count."""
     mon, sun = week_of(day)
@@ -81,6 +81,8 @@ def engaged_this_week(state, tag, day):
     for x in (state.get("reps", {}).get(tag, {}) or {}).get("exited", []):
         if not str(x.get("reason", "")).startswith("engaged"):
             continue
+        if effort_only and "HubSpot lifecycle" in str(x.get("reason", "")):
+            continue      # Ryan, 2026-12-14: the weekly goal counts only a real response until Ron fixes the workflow (OI-04)
         ev = _d(x.get("event_date"))
         if ev and mon <= ev <= sun and (not _d(x.get("entered")) or ev >= _d(x.get("entered"))):
             out.append({"builder": x.get("builder", ""), "date": ev.isoformat(), "company_id": x.get("company_id") or ""})

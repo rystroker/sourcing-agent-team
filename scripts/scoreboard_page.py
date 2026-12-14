@@ -198,7 +198,7 @@ def weekly_goal(sb, st, today, rules=None):
         for mon, sun in prior:
             w = by.get(mon.isoformat()) or {}
             before.append({"week": [mon.isoformat(), sun.isoformat()], "started": w.get("new_builders"),
-                           "engaged": len(RK.engaged_this_week(st, tag, mon)) if rough_from and sun >= rough_from else None,
+                           "engaged": len(RK.engaged_this_week(st, tag, mon, effort_only=True)) if rough_from and sun >= rough_from else None,
                            "submissions": w.get("submissions"), "capital_review": w.get("capital_review")})
         rows = []
         for i, (mon, sun) in enumerate(weeks):
@@ -207,7 +207,7 @@ def weekly_goal(sb, st, today, rules=None):
             w = by.get(mon.isoformat()) or {}
             rows.append({"week": [mon.isoformat(), sun.isoformat()], "future": False, "current": mon <= today <= sun,
                          "started": w.get("new_builders"), "started_goal": pick(g["started_per_week"], n * win + i),
-                         "engaged": RK.engaged_this_week(st, tag, mon),
+                         "engaged": RK.engaged_this_week(st, tag, mon, effort_only=True),
                          "submissions": w.get("submissions"), "capital_review": w.get("capital_review")})
         live = [r for r in rows if not r["future"]]
         tot = lambda k: (sum(r[k] for r in live if r.get(k) is not None) if any(r.get(k) is not None for r in live) else None)
@@ -498,7 +498,7 @@ return `<div class="repcard"><h3>${e(D.reps[r].name)}</h3>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Week</th><th class="n">Started</th><th class="n">Engaged</th><th class="n">Submissions</th><th class="n">Capital Review</th></tr></thead><tbody>${past}${rows}</tbody></table></div>
 ${names.length?`<p style="margin:8px 0 0;font-size:13.5px"><b>Engaged:</b> ${names.join(" · ")}</p>`:""}</div>`}).join("");
 const hol=G.weeks_note?` ${e(G.weeks_note)}`:"";
-el.innerHTML=`<h2>Weekly goal: week ${G.week_no} of ${G.weeks_in_window}</h2><p class="k-cn">${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. New builders engaged = a builder from the rep's Rough who replied, had a connected call, met, or reached Engaged in HubSpot. Started = the rep's first attempt, a logged call or email. One week swings by chance; read the 4-week total.${hol}</p><div class="repgrid">${cards}</div>`}
+el.innerHTML=`<h2>Weekly goal: week ${G.week_no} of ${G.weeks_in_window}</h2><p class="k-cn">${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. New builders engaged = a builder from the rep's Rough who replied, had a connected call or met. A voicemail or HubSpot's Engaged stage alone does not count. Started = the rep's first attempt, a logged call or email. One week swings by chance; read the 4-week total.${hol}</p><div class="repgrid">${cards}</div>`}
 function kpi(){const K=D.kpi;const el=document.getElementById("s-kpi");
 if(D.goal){el.hidden=true;el.innerHTML="";return}   // UX Lead, 2026-12-14: the Weekly goal card carries this count; one count, one card
 el.hidden=false;if(!K){el.innerHTML="";return}

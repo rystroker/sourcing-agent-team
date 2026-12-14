@@ -80,3 +80,9 @@ HubSpot; the Rough began 2026-12-01): Ben 2 (week of Nov 30) and 4 (week of Dec 
 count than the strict baseline above (2 each in 4 weeks: first-ever reply or meeting only). On the card's count Ben
 engaged 6 in the last 2 weeks, so 5 in 4 weeks is below his recent pace; Mike is at 0. One of Ben's 6 is marked
 "engaged (HubSpot lifecycle)", which a voicemail workflow can set.
+
+## Count and goal changed (Ryan, 2026-12-14: "yes")
+
+The weekly goal counts only a real response (a reply, a connected call or a meeting). HubSpot's Engaged stage alone
+does not count until Ron fixes the workflow that sets it on a voicemail (OI-04). First goal: **8 in 4 weeks**, then 12,
+then 16 (replaces 5). On this count the two weeks before the goal were Ben 1 and 4, Mike 0 and 0.
