@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-14T17:59:15Z",
+ "_pulled_at": "2026-12-14T21:04:14Z",
  "_date": "2026-12-14",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -31,8 +31,15 @@
   "owner": "no owner",
   "last_outreach": "2025-07-03",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Chris Oliver",
+    "title": "Sales",
+    "phone": "972-921-5797",
+    "email": "agcoffice@agccustomhomes.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -42,8 +49,15 @@
   "owner": "no owner",
   "last_outreach": "2025-08-19",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Tim Stegall",
+    "title": "Owner",
+    "phone": "+1 970-409-2075",
+    "email": "tim@altavistabuilders.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -149,8 +163,21 @@
   "owner": "Michael Lipman",
   "last_outreach": "2026-06-29",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Scott White",
+    "title": "CFO",
+    "phone": "+1 770-614-4805",
+    "email": "swhite@almonthomes.com"
+   },
+   {
+    "name": "Tammi Bass",
+    "title": "New Home Sales Consultant",
+    "phone": "+1 770-614-1471",
+    "email": "tbass@almonthomes.com"
+   }
+  ],
+  "contacts_with_phone": 2,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -346,9 +373,16 @@
   "owner": "Ben Conte",
   "last_outreach": "2025-07-16",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Cole Aplin",
+    "title": "Co-Owner",
+    "phone": "",
+    "email": "cole@aplinhomes.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "Arcada Homes LLC": {
@@ -357,8 +391,15 @@
   "owner": "Ben Conte",
   "last_outreach": "2025-09-16",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Arcada Homes",
+    "title": "",
+    "phone": "+17044124130",
+    "email": ""
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -458,9 +499,22 @@
   "owner": "Michael Lipman",
   "last_outreach": "2026-11-24",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Anthony Boucher",
+    "title": "BIC & Sales Manager",
+    "phone": "",
+    "email": "aboucher@avenciahomes.com"
+   },
+   {
+    "name": "Tracy Rogers",
+    "title": "Construction Manager",
+    "phone": "",
+    "email": "trogers@avenciahomes.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 2,
   "note": ""
  },
  "BILL CLARK HOMES": {
@@ -1152,14 +1206,39 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "CLEAR CONSTRUCTION GROUP": {
+  "hubspot_company_id": "62356544839",
+  "hubspot_company_name": "CLEAR CONSTRUCTION GROUP",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Arya Asgari",
+    "title": "PRESIDENT",
+    "phone": "9194349848",
+    "email": "arya.asgari@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "CLEAR CONSTRUCTION GROUP LLC": {
   "hubspot_company_id": "62356544839",
   "hubspot_company_name": "CLEAR CONSTRUCTION GROUP LLC",
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Arya Asgari",
+    "title": "PRESIDENT",
+    "phone": "9194349848",
+    "email": "arya.asgari@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -1418,7 +1497,7 @@
   "hubspot_company_id": "21136298077",
   "hubspot_company_name": "Caruso Homes",
   "owner": "Michael Lipman",
-  "last_outreach": "2026-12-08",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -1948,9 +2027,22 @@
   "owner": "Ben Conte",
   "last_outreach": "2025-09-24",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Logan Cross",
+    "title": "Founder",
+    "phone": "",
+    "email": "logan@crosscustomhomes.com"
+   },
+   {
+    "name": "Michael Rojas",
+    "title": "Project Manager",
+    "phone": "",
+    "email": "michael@crosscustomhomes.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 2,
   "note": ""
  },
  "D R HOTON TEXAS LTD": {
@@ -2904,9 +2996,34 @@
   "owner": "Ben Conte",
   "last_outreach": "2026-11-17",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Eric Xue",
+    "title": "Chief Executive Officer",
+    "phone": "",
+    "email": "ericxue@dezhuus.com"
+   },
+   {
+    "name": "Jiaojiao Li",
+    "title": "Asset Manager",
+    "phone": "",
+    "email": "jiaojiao.li@dezhuus.com"
+   },
+   {
+    "name": "Jorgelina Camino",
+    "title": "Property Management Accounting Manager",
+    "phone": "",
+    "email": "jorgelina.camino@dezhuus.com"
+   },
+   {
+    "name": "Ming Liu",
+    "title": "Chief Financial Officer",
+    "phone": "",
+    "email": "ming.liu@dezhuus.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 4,
   "note": ""
  },
  "Design Tech Homes": {
@@ -3193,9 +3310,22 @@
   "owner": "Michael Lipman",
   "last_outreach": "2025-09-17",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Eddie Faircloth",
+    "title": "President",
+    "phone": "",
+    "email": "eddie@fairclothhomesga.com"
+   },
+   {
+    "name": "Heath Moore",
+    "title": "Superintendent / V.P",
+    "phone": "+1 706-829-2143",
+    "email": "heath@fairclothhomesga.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "Family Building Company": {
@@ -3252,10 +3382,52 @@
     "title": "Vice President of Sales",
     "phone": "+1 713-903-7442",
     "email": "dcarlson@firstamericahomes.com"
+   },
+   {
+    "name": "Duane Griffin",
+    "title": "Construction Manager",
+    "phone": "+1 713-903-7442",
+    "email": "dgriffin@firstamericahomes.com"
+   },
+   {
+    "name": "Dave Yelovich",
+    "title": "Director of Quality Assurance",
+    "phone": "",
+    "email": "dyelovich@firstamericahomes.com"
+   },
+   {
+    "name": "James Milton",
+    "title": "New Homes Sales Consultant",
+    "phone": "+1 713-903-7442",
+    "email": "jmilton@firstamericahomes.com"
+   },
+   {
+    "name": "Kristen Rinewalt",
+    "title": "Vice President of Product Development",
+    "phone": "",
+    "email": "krinewalt@firstamericahomes.com"
+   },
+   {
+    "name": "Steve Copsey",
+    "title": "Construction Manager",
+    "phone": "+1 713-903-7442",
+    "email": "scopsey@firstamericahomes.com"
+   },
+   {
+    "name": "Todd Bouchard",
+    "title": "New Homes Sales Consultant",
+    "phone": "+1 713-903-7442",
+    "email": "tbouchard@firstamericahomes.com"
+   },
+   {
+    "name": "Troy Robinson",
+    "title": "Vice President of Construction",
+    "phone": "+1 713-903-7442",
+    "email": "trobinson@firstamericahomes.com"
    }
   ],
-  "contacts_with_phone": 4,
-  "contacts_with_email_only": 1,
+  "contacts_with_phone": 9,
+  "contacts_with_email_only": 3,
   "note": ""
  },
  "First Texas Homes": {
@@ -3763,6 +3935,24 @@
   "open_or_past_deals": 0,
   "contacts": [],
   "contacts_with_phone": 0,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Giddens Homes": {
+  "hubspot_company_id": "62640898333",
+  "hubspot_company_name": "Giddens Homes",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Mason Giddens",
+    "title": "CFO",
+    "phone": "2145051731",
+    "email": "masongiddens@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -4698,9 +4888,58 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Darryn Sheppard",
+    "title": "Construction Project Manager",
+    "phone": "",
+    "email": "darryn.sheppard@jamestownestatehomes.com"
+   },
+   {
+    "name": "Greg Hawes",
+    "title": "President",
+    "phone": "",
+    "email": "greg.hawes@jamestownestatehomes.com"
+   },
+   {
+    "name": "Greg Miller",
+    "title": "Custom Home Sales Manager",
+    "phone": "",
+    "email": "greg.miller@jamestownestatehomes.com"
+   },
+   {
+    "name": "Jeremy Woolley",
+    "title": "Construction Manager",
+    "phone": "",
+    "email": "jeremy.woolley@jamestownestatehomes.com"
+   },
+   {
+    "name": "John Mingarelli",
+    "title": "Sales Manager",
+    "phone": "",
+    "email": "john.mingarelli@jamestownestatehomes.com"
+   },
+   {
+    "name": "Michael Milano",
+    "title": "Senior Construction Manager",
+    "phone": "",
+    "email": "michael.milano@jamestownestatehomes.com"
+   },
+   {
+    "name": "Tony Farahani",
+    "title": "Sales Manager",
+    "phone": "",
+    "email": "tony.farahani@jamestownestatehomes.com"
+   },
+   {
+    "name": "Victoria Devenney",
+    "title": "Project Manager",
+    "phone": "",
+    "email": "victoria.hawes@jamestownestatehomes.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 8,
   "note": ""
  },
  "Jeff Lindsey Communities": {
@@ -5276,7 +5515,7 @@
   "hubspot_company_id": "20360324871",
   "hubspot_company_name": "Kinger Homes",
   "owner": "Ben Conte",
-  "last_outreach": "2026-12-09",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -5350,14 +5589,39 @@
   "contacts_with_email_only": 1,
   "note": ""
  },
+ "LAMCO CUSTOM BUILDERS": {
+  "hubspot_company_id": "62356545638",
+  "hubspot_company_name": "LAMCO CUSTOM BUILDERS",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Nelson Loureiro",
+    "title": "MANAGER",
+    "phone": "9199951587",
+    "email": "nelsonlrr@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "LAMCO CUSTOM BUILDERS LLC": {
   "hubspot_company_id": "62356545638",
   "hubspot_company_name": "LAMCO CUSTOM BUILDERS LLC",
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Nelson Loureiro",
+    "title": "MANAGER",
+    "phone": "9199951587",
+    "email": "nelsonlrr@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -5431,8 +5695,15 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Eric McLaughlin",
+    "title": "Signer",
+    "phone": "8322334544",
+    "email": "texasmd@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -5603,9 +5874,22 @@
   "owner": "no owner",
   "last_outreach": "2025-09-01",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "info@mondelhomes.com"
+   },
+   {
+    "name": "Mondel Homes",
+    "title": "Home Builder",
+    "phone": "+15125955302",
+    "email": "mondel@mondelhomes.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "MTY Builders": {
@@ -5656,8 +5940,51 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Sandra Soto",
+    "title": "MANAGER",
+    "phone": "8322799566",
+    "email": "sanosvelih@hotmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "MX4 Real Estate & Investments Group / MX4 Construction": {
+  "hubspot_company_id": "62356546316",
+  "hubspot_company_name": "MX4 Real Estate & Investments Group / MX4 Construction",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Sandra Soto",
+    "title": "MANAGER",
+    "phone": "8322799566",
+    "email": "sanosvelih@hotmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Mangum Design-Build": {
+  "hubspot_company_id": "62640651127",
+  "hubspot_company_name": "Mangum Design-Build",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Kevin Mangum",
+    "title": "President",
+    "phone": "9194222126",
+    "email": "kdmangum@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -5928,9 +6255,136 @@
   "owner": "Ben Conte",
   "last_outreach": "2026-06-23",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Andrew Cortes",
+    "title": "Director of Licensing",
+    "phone": "",
+    "email": "acortes@mymilestone.com"
+   },
+   {
+    "name": "Che Barnett",
+    "title": "Vice President of Construction",
+    "phone": "+1 512-686-4986",
+    "email": "cbarnett@mymilestone.com"
+   },
+   {
+    "name": "Chuck Hughes",
+    "title": "Land Development Manager",
+    "phone": "",
+    "email": "chughes@mymilestone.com"
+   },
+   {
+    "name": "Chris Swyers",
+    "title": "Construction Superintendent",
+    "phone": "",
+    "email": "cswyers@mymilestone.com"
+   },
+   {
+    "name": "David Pleites",
+    "title": "New Home Sales Counselor",
+    "phone": "",
+    "email": "dpleites@mymilestone.com"
+   },
+   {
+    "name": "Garrett Martin",
+    "title": "CEO",
+    "phone": "",
+    "email": "garrett@mymilestone.com"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "gmartin@mymilestone.com"
+   },
+   {
+    "name": "Greg Miller",
+    "title": "Vice President of Sales",
+    "phone": "+1 512-686-4986",
+    "email": "gmiller@mymilestone.com"
+   },
+   {
+    "name": "Jorge Cubero",
+    "title": "Vice President of Operations",
+    "phone": "",
+    "email": "jcubero@mymilestone.com"
+   },
+   {
+    "name": "Jared Glazar",
+    "title": "Vice President of Marketing",
+    "phone": "",
+    "email": "jglazar@mymilestone.com"
+   },
+   {
+    "name": "Jeffrey Haslauer",
+    "title": "Vice President of Finance",
+    "phone": "",
+    "email": "jhaslauer@mymilestone.com"
+   },
+   {
+    "name": "Julie King",
+    "title": "VP of Finance",
+    "phone": "+15127350142",
+    "email": "jking@mymilestone.com"
+   },
+   {
+    "name": "James Marek",
+    "title": "Construction manager",
+    "phone": "+1 512-686-4986",
+    "email": "jmarek@mymilestone.com"
+   },
+   {
+    "name": "Jacob Pousson",
+    "title": "Staff Accountant",
+    "phone": "",
+    "email": "jpousson@mymilestone.com"
+   },
+   {
+    "name": "James Schuetze",
+    "title": "Area Construction Manager",
+    "phone": "+1 512-686-4986",
+    "email": "jschuetze@mymilestone.com"
+   },
+   {
+    "name": "Lance Jones",
+    "title": "Project Manager",
+    "phone": "",
+    "email": "ljones@mymilestone.com"
+   },
+   {
+    "name": "Murphy Slater",
+    "title": "Construction Manager",
+    "phone": "+1 512-686-4986",
+    "email": "mslater@mymilestone.com"
+   },
+   {
+    "name": "Paul Carey",
+    "title": "Division President",
+    "phone": "",
+    "email": "pcarey@mymilestone.com"
+   },
+   {
+    "name": "Rudy Maldonado",
+    "title": "Construction Manager",
+    "phone": "+1 512-686-4986",
+    "email": "rmaldonado@mymilestone.com"
+   },
+   {
+    "name": "Saul Pineda",
+    "title": "Construction Manager",
+    "phone": "+1 512-686-4986",
+    "email": "spineda@mymilestone.com"
+   },
+   {
+    "name": "Terry Lagrone",
+    "title": "Chief Financial Officer",
+    "phone": "",
+    "email": "tlagrone@mymilestone.com"
+   }
+  ],
+  "contacts_with_phone": 8,
+  "contacts_with_email_only": 13,
   "note": ""
  },
  "Modern Rising, Inc.": {
@@ -6045,7 +6499,7 @@
   "hubspot_company_id": "60516665646",
   "hubspot_company_name": "NOVA CASA HOMES LLC",
   "owner": "Ben Conte",
-  "last_outreach": "2026-12-03",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 1,
   "contacts": [
    {
@@ -6227,9 +6681,166 @@
   "owner": "no owner",
   "last_outreach": "2026-12-08",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Austin Garrett",
+    "title": "Director of Purchasing",
+    "phone": "",
+    "email": "agarrett@newmarkhomes.com"
+   },
+   {
+    "name": "Brian Shields",
+    "title": "Division President",
+    "phone": "",
+    "email": "bshields@newmarkhomes.com"
+   },
+   {
+    "name": "Doug Singleton",
+    "title": "Chief Financial Officer",
+    "phone": "",
+    "email": "dsingleton@newmarkhomes.com"
+   },
+   {
+    "name": "Daren Walker",
+    "title": "Builder",
+    "phone": "",
+    "email": "dwalker@newmarkhomes.com"
+   },
+   {
+    "name": "Fay Sanchez",
+    "title": "Human Resources Director",
+    "phone": "",
+    "email": "fsanchez@newmarkhomes.com"
+   },
+   {
+    "name": "Greg Carson",
+    "title": "SALES",
+    "phone": "",
+    "email": "gcarson@newmarkhomes.com"
+   },
+   {
+    "name": "Izzy Figueroa",
+    "title": "Builder",
+    "phone": "",
+    "email": "ifigueroa@newmarkhomes.com"
+   },
+   {
+    "name": "Jeff Dye",
+    "title": "President",
+    "phone": "+1 281-960-8284",
+    "email": "jdye@newmarkhomes.com"
+   },
+   {
+    "name": "James Ellison",
+    "title": "Builder",
+    "phone": "+1 832-256-8018",
+    "email": "jellison@newmarkhomes.com"
+   },
+   {
+    "name": "Jake Glidewell",
+    "title": "Vice President Newmark Homes Austin",
+    "phone": "",
+    "email": "jglidewell@newmarkhomes.com"
+   },
+   {
+    "name": "John Hewett",
+    "title": "Builder",
+    "phone": "",
+    "email": "jhewett@newmarkhomes.com"
+   },
+   {
+    "name": "Kendall Wadley",
+    "title": "Builder",
+    "phone": "",
+    "email": "kwadley@newmarkhomes.com"
+   },
+   {
+    "name": "Kevin Wilson",
+    "title": "Owner",
+    "phone": "",
+    "email": "kwilson@newmarkhomes.com"
+   },
+   {
+    "name": "Marty Coindreau",
+    "title": "IT Director",
+    "phone": "",
+    "email": "mcoindreau@newmarkhomes.com"
+   },
+   {
+    "name": "Melissa Guerra",
+    "title": "Marketing Director",
+    "phone": "",
+    "email": "mguerra@newmarkhomes.com"
+   },
+   {
+    "name": "Paul Evans",
+    "title": "Sales Director",
+    "phone": "",
+    "email": "pevans@newmarkhomes.com"
+   },
+   {
+    "name": "Pam Reas",
+    "title": "Marketing Director",
+    "phone": "",
+    "email": "preas@newmarkhomes.com"
+   },
+   {
+    "name": "Perry Shrimplin",
+    "title": "Builder",
+    "phone": "+18158751141",
+    "email": "pshrimplin@newmarkhomes.com"
+   },
+   {
+    "name": "Richard Alberque",
+    "title": "Vice President",
+    "phone": "",
+    "email": "ralberque@newmarkhomes.com"
+   },
+   {
+    "name": "Rhonda Alexander",
+    "title": "Sales",
+    "phone": "",
+    "email": "ralexander@newmarkhomes.com"
+   },
+   {
+    "name": "Ray Kash",
+    "title": "Director of Construction",
+    "phone": "",
+    "email": "rkash@newmarkhomes.com"
+   },
+   {
+    "name": "Scott Bauer",
+    "title": "Director of Construction",
+    "phone": "",
+    "email": "sbauer@newmarkhomes.com"
+   },
+   {
+    "name": "Stephanie Hopkinson",
+    "title": "Sales and Marketing Director",
+    "phone": "",
+    "email": "shopkinson@newmarkhomes.com"
+   },
+   {
+    "name": "Stephanie Lampe",
+    "title": "Director of Land at Newmark Homes",
+    "phone": "+1 713-253-6760",
+    "email": "slampe@newmarkhomes.com"
+   },
+   {
+    "name": "Scott Lane",
+    "title": "Vice President of Finance",
+    "phone": "",
+    "email": "slane@newmarkhomes.com"
+   },
+   {
+    "name": "Zachary Parker",
+    "title": "Builder",
+    "phone": "",
+    "email": "zparker@newmarkhomes.com"
+   }
+  ],
+  "contacts_with_phone": 4,
+  "contacts_with_email_only": 22,
   "note": ""
  },
  "Niblock Homes": {
@@ -6375,9 +6986,52 @@
   "owner": "Ben Conte",
   "last_outreach": "2026-07-17",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Brendan O'Dwyer",
+    "title": "Director of Construction",
+    "phone": "",
+    "email": ""
+   },
+   {
+    "name": "Dave Plante",
+    "title": "VP Construction",
+    "phone": "+1 770-328-6467",
+    "email": "davep@odwyerhomes.com"
+   },
+   {
+    "name": "Dee Alexander",
+    "title": "Sales Manager",
+    "phone": "",
+    "email": "deea@odwyerhomes.com"
+   },
+   {
+    "name": "Jonathan Wagner",
+    "title": "Project Manager",
+    "phone": "",
+    "email": "jonathanw@odwyerhomes.com"
+   },
+   {
+    "name": "Kathy O'Dwyer",
+    "title": "Director of Marketing",
+    "phone": "",
+    "email": "kathyb@odwyerhomes.com"
+   },
+   {
+    "name": "Rex Kindberg",
+    "title": "Area Manager",
+    "phone": "",
+    "email": "rexk@odwyerhomes.com"
+   },
+   {
+    "name": "Tim Burton",
+    "title": "Purchasing Manager",
+    "phone": "",
+    "email": "timb@odwyerhomes.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 5,
   "note": ""
  },
  "OCTAVE BUILT MAJORS ROAD LLC": {
@@ -6768,9 +7422,64 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Brian Bloom",
+    "title": "Project Manager",
+    "phone": "",
+    "email": "brian.bloom@pmcommunities.com"
+   },
+   {
+    "name": "Bryan Houston",
+    "title": "Project Manager",
+    "phone": "",
+    "email": "bryan.houston@pmcommunities.com"
+   },
+   {
+    "name": "Gary Sobeck",
+    "title": "CFO",
+    "phone": "",
+    "email": "gary@pmcommunities.com"
+   },
+   {
+    "name": "Jeff Cornwell",
+    "title": "Warranty Manager",
+    "phone": "",
+    "email": "jeff.cornwell@pmcommunities.com"
+   },
+   {
+    "name": "Kyle Jackson",
+    "title": "Construction Manager",
+    "phone": "",
+    "email": "kyle.jackson@pmcommunities.com"
+   },
+   {
+    "name": "Leigh Hasenfuss",
+    "title": "Chief Financial Officer",
+    "phone": "",
+    "email": "leigh@pmcommunities.com"
+   },
+   {
+    "name": "Nickie Lucrezia",
+    "title": "Operations Manager",
+    "phone": "",
+    "email": "nickie.lucrezia@pmcommunities.com"
+   },
+   {
+    "name": "Steve Strong",
+    "title": "Project manager",
+    "phone": "",
+    "email": "steve.strong@pmcommunities.com"
+   },
+   {
+    "name": "Tracy Webb",
+    "title": "Production Mgr",
+    "phone": "",
+    "email": "tracy.webb@pmcommunities.com"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 9,
   "note": ""
  },
  "Peachtree Residential": {
@@ -7054,8 +7763,15 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Jim Medlin",
+    "title": "president",
+    "phone": "+1 770-998-5413",
+    "email": "jmedlin@princetonclassichome.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -7142,15 +7858,112 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
+ "R & A Custom Builders": {
+  "hubspot_company_id": "62640651126",
+  "hubspot_company_name": "R & A Custom Builders",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Rosalia Martinez",
+    "title": "Principal",
+    "phone": "9794173279",
+    "email": "martinezasor7@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "R & A Custom Builders LLC": {
+  "hubspot_company_id": "62640651126",
+  "hubspot_company_name": "R & A Custom Builders LLC",
+  "owner": "no owner",
+  "last_outreach": "",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Rosalia Martinez",
+    "title": "Principal",
+    "phone": "9794173279",
+    "email": "martinezasor7@gmail.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
  "REGENCY HOMES INC": {
   "hubspot_company_id": "31831666031",
   "hubspot_company_name": "REGENCY HOMES INC",
   "owner": "Michael Lipman",
   "last_outreach": "2025-08-07",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Abbey Rike",
+    "title": "Design Studio Director",
+    "phone": "+1 901-350-5050",
+    "email": "abbey.rike@newregencyhomes.com"
+   },
+   {
+    "name": "Alleigh Moffett",
+    "title": "Marketing Director",
+    "phone": "+1 901-350-5050",
+    "email": "alleigh.moffett@newregencyhomes.com"
+   },
+   {
+    "name": "Brett Clark",
+    "title": "Builder",
+    "phone": "+1 901-350-5050",
+    "email": "brett.clark@newregencyhomes.com"
+   },
+   {
+    "name": "Elizabeth Barzizza",
+    "title": "Warranty Manager",
+    "phone": "+1 901-350-5050",
+    "email": "elizabeth.barzizza@newregencyhomes.com"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "gery.carlson@newregencyhomes.com"
+   },
+   {
+    "name": "Grant Gray",
+    "title": "Estimator",
+    "phone": "",
+    "email": "grant.gray@newregencyhomes.com"
+   },
+   {
+    "name": "Jere Bowden",
+    "title": "Owner",
+    "phone": "+1 901-350-5050",
+    "email": "jere.bowden@newregencyhomes.com"
+   },
+   {
+    "name": "Jill Sugg",
+    "title": "New Homes Data Management",
+    "phone": "+1 901-350-5050",
+    "email": "jill.sugg@newregencyhomes.com"
+   },
+   {
+    "name": "Kristen Spratlin",
+    "title": "Construction Support",
+    "phone": "+1 901-350-5050",
+    "email": "kristen.spratlin@newregencyhomes.com"
+   },
+   {
+    "name": "Maddie Reynolds",
+    "title": "Marketing Coordinator",
+    "phone": "",
+    "email": "maddie.reynolds@newregencyhomes.com"
+   }
+  ],
+  "contacts_with_phone": 7,
+  "contacts_with_email_only": 3,
   "note": ""
  },
  "RES NC RESTORATION LLC": {
@@ -7336,9 +8149,28 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
+  "contacts": [
+   {
+    "name": "Doug Edwards",
+    "title": "Chief Financial Officer",
+    "phone": "",
+    "email": "dedwards@remingtonhomes.net"
+   },
+   {
+    "name": "Guillaume",
+    "title": "President",
+    "phone": "",
+    "email": "gp@remingtonhomes.net"
+   },
+   {
+    "name": "Jim Horn",
+    "title": "Vice President Of Construction",
+    "phone": "",
+    "email": "jhorn@remingtonhomes.net"
+   }
+  ],
   "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 3,
   "note": ""
  },
  "Richmond American Homes": {
@@ -7347,9 +8179,64 @@
   "owner": "no owner",
   "last_outreach": "2025-04-15",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Jason Clayton",
+    "title": "Real Estate Broker",
+    "phone": "+1 714-914-3007",
+    "email": "clayton@claytonpropertiesgroup.com"
+   },
+   {
+    "name": "Derek Branyan",
+    "title": "Senior Land and Inventory Auditor",
+    "phone": "",
+    "email": "derek.branyan@claytonpropertiesgroup.com"
+   },
+   {
+    "name": "Jakob Merle",
+    "title": "Sales Manager",
+    "phone": "+1 419-571-8649",
+    "email": "jakob.merle@claytonhomes.com"
+   },
+   {
+    "name": "Jeff Johanson",
+    "title": "MIT",
+    "phone": "+1 503-625-9596",
+    "email": "jeff.johanson@claytonhomes.com"
+   },
+   {
+    "name": "Kelly Ledford",
+    "title": "New Home Sales Consultant",
+    "phone": "",
+    "email": "kelly.ledford@claytonpropertiesgroup.com"
+   },
+   {
+    "name": "Matthew Campbell",
+    "title": "Senior Financial Analyst",
+    "phone": "",
+    "email": "matthew.campbell@claytonpropertiesgroup.com"
+   },
+   {
+    "name": "Richard Toal",
+    "title": "MIT Sales",
+    "phone": "+1 609-784-2637",
+    "email": "richard.toal@claytonhomes.com"
+   },
+   {
+    "name": "Scott Thorson",
+    "title": "",
+    "phone": "+17042360686",
+    "email": "scott.thorson@claytonpropertiesgroup.com"
+   },
+   {
+    "name": "Tom Walsh",
+    "title": "Vice President",
+    "phone": "+1 850-393-9692",
+    "email": "tom.walsh@claytonpropertiesgroup.com"
+   }
+  ],
+  "contacts_with_phone": 6,
+  "contacts_with_email_only": 3,
   "note": ""
  },
  "Risewell Homes": {
@@ -7436,10 +8323,118 @@
     "title": "Vice President of Business Development",
     "phone": "",
     "email": "aldridge@theriverwildteam.com"
+   },
+   {
+    "name": "Alyssa Semple",
+    "title": "Purchasing Coordinator",
+    "phone": "",
+    "email": "alyssa@staywild.com"
+   },
+   {
+    "name": "Bobby Carroll",
+    "title": "REALTOR®-Sales and Engagement Coordinator",
+    "phone": "+1 919-247-2481",
+    "email": "bobby@staywild.com"
+   },
+   {
+    "name": "Chase Woodall",
+    "title": "Project Coordinator",
+    "phone": "",
+    "email": "chase@staywild.com"
+   },
+   {
+    "name": "Aftab Hashmi",
+    "title": "Purchasing Coordinator",
+    "phone": "",
+    "email": "christy@staywild.com"
+   },
+   {
+    "name": "Connor Fagan",
+    "title": "Quality Coordinator",
+    "phone": "",
+    "email": "connor@staywild.com"
+   },
+   {
+    "name": "Danielle Lantz",
+    "title": "Vice President of Operations",
+    "phone": "",
+    "email": "danielle@staywild.com"
+   },
+   {
+    "name": "David DeYoung",
+    "title": "Vice President of Development",
+    "phone": "9199013178",
+    "email": "david@staywild.com"
+   },
+   {
+    "name": "Fayre Carroll",
+    "title": "Director of Human Resources",
+    "phone": "",
+    "email": "fayre@staywild.com"
+   },
+   {
+    "name": "GL Woodard",
+    "title": "",
+    "phone": "(919) 813-0123",
+    "email": "gl@staywild.com"
+   },
+   {
+    "name": "James Lipscomb",
+    "title": "Owner",
+    "phone": "+19194224704",
+    "email": "info@myhtr.com"
+   },
+   {
+    "name": "Jennifer Albert",
+    "title": "Vice President, REALTOR",
+    "phone": "919.813.0123",
+    "email": "jennifer@staywild.com"
+   },
+   {
+    "name": "Mark Pahlmann",
+    "title": "Sales Coordinator",
+    "phone": "",
+    "email": "mark.pahlmann@staywild.com"
+   },
+   {
+    "name": "",
+    "title": "",
+    "phone": "",
+    "email": "matt@staywild.com"
+   },
+   {
+    "name": "Nick McKeel",
+    "title": "President",
+    "phone": "",
+    "email": "nick@staywild.com"
+   },
+   {
+    "name": "Reid Smith",
+    "title": "CEO",
+    "phone": "+1 919-422-6815",
+    "email": "reid@staywild.com"
+   },
+   {
+    "name": "Travis Nicholson",
+    "title": "Director of Strategy",
+    "phone": "",
+    "email": "travis@staywild.com"
+   },
+   {
+    "name": "Walter Karstens",
+    "title": "Project Coordinator",
+    "phone": "",
+    "email": "walter@staywild.com"
+   },
+   {
+    "name": "Zach Stewart",
+    "title": "President",
+    "phone": "+1 919-291-1736",
+    "email": "zach@staywild.com"
    }
   ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 1,
+  "contacts_with_phone": 7,
+  "contacts_with_email_only": 12,
   "note": ""
  },
  "Riverway Homes": {
@@ -7871,8 +8866,15 @@
   "owner": "no owner",
   "last_outreach": "",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Dennis Schenk",
+    "title": "owner",
+    "phone": "+1 936-648-4823",
+    "email": "dennis@schenckbuilders.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -8374,36 +9376,36 @@
   "hubspot_company_id": "62356545637",
   "hubspot_company_name": "Speight Built",
   "owner": "Michael Lipman",
-  "last_outreach": "",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
   "contacts": [
    {
     "name": "Ryan Speight",
     "title": "Custom Home Builder",
-    "phone": "",
+    "phone": "+17139699809",
     "email": "ryan@speightbuilt.com"
    }
   ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 1,
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Speight Built, Llc": {
   "hubspot_company_id": "62356545637",
   "hubspot_company_name": "Speight Built, Llc",
   "owner": "Michael Lipman",
-  "last_outreach": "",
+  "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
   "contacts": [
    {
     "name": "Ryan Speight",
     "title": "Custom Home Builder",
-    "phone": "",
+    "phone": "+17139699809",
     "email": "ryan@speightbuilt.com"
    }
   ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 1,
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Spencer Lane Construction": {
@@ -8430,9 +9432,28 @@
   "owner": "no owner",
   "last_outreach": "2025-07-09",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Eric Maksym",
+    "title": "Managing Partner",
+    "phone": "+18323970454",
+    "email": "eric@starterhomesoftexas.com"
+   },
+   {
+    "name": "Shane Medford",
+    "title": "Business Development Manager",
+    "phone": "+1 281-367-4200",
+    "email": "shane@cornerstonerealtytx.com"
+   },
+   {
+    "name": "Stacye Maksym",
+    "title": "Managing Partner",
+    "phone": "",
+    "email": "stacye@starterhomesoftexas.com"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "Stoneworks": {
@@ -9198,15 +10219,106 @@
   "contacts_with_email_only": 1,
   "note": ""
  },
+ "Veer Homes": {
+  "hubspot_company_id": "61770317589",
+  "hubspot_company_name": "Veer Homes",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-11-30",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Chandni Lalchandani",
+    "title": "MANAGER",
+    "phone": "2762240446",
+    "email": "chand82991@gmail.com"
+   },
+   {
+    "name": "Chandni Lalchandani",
+    "title": "Founding Partner",
+    "phone": "",
+    "email": "chandni@veerdevelopment.com"
+   },
+   {
+    "name": "Parmeet Singh",
+    "title": "Partner",
+    "phone": "",
+    "email": "parmeet@veerdevelopment.com"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 2,
+  "note": ""
+ },
  "Veranda Homes": {
   "hubspot_company_id": "31605167498",
   "hubspot_company_name": "Veranda Homes",
   "owner": "Michael Lipman",
   "last_outreach": "2026-06-24",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Cameron Young",
+    "title": "Vice President Operations",
+    "phone": "",
+    "email": "cdyoung@verandahomesusa.com"
+   },
+   {
+    "name": "Frank Berry",
+    "title": "VP of Land",
+    "phone": "",
+    "email": "fberry@verandahomesusa.com"
+   },
+   {
+    "name": "Joe Halbert",
+    "title": "VP of Construction Services",
+    "phone": "",
+    "email": "jhalbert@verandahomesusa.com"
+   },
+   {
+    "name": "Karl Haslinger",
+    "title": "CEO",
+    "phone": "+1 803-476-5193",
+    "email": "kahaslinger@verandahomesusa.com"
+   },
+   {
+    "name": "Ken Boyd",
+    "title": "Architectural Manager",
+    "phone": "",
+    "email": "kboyd@verandahomesusa.com"
+   },
+   {
+    "name": "Patrick McNair",
+    "title": "President",
+    "phone": "+18035183169",
+    "email": "mcnair.patrick@verandahomesusa.com"
+   },
+   {
+    "name": "Patrick McNair",
+    "title": "President",
+    "phone": "",
+    "email": "spmcnair@verandahomesusa.com"
+   },
+   {
+    "name": "Traci Bynarowicz",
+    "title": "Marketing Manager",
+    "phone": "",
+    "email": "tabynarowicz@verandahomesusa.com"
+   },
+   {
+    "name": "Walker Griffin",
+    "title": "Director of Finance and Reporting",
+    "phone": "",
+    "email": "wcgriffin@verandahomesusa.com"
+   },
+   {
+    "name": "Wayne Sharpe",
+    "title": "Director of Construction",
+    "phone": "",
+    "email": "wdsharpe@verandahomesusa.com"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 8,
   "note": ""
  },
  "Victory Builders LLC": {
@@ -9377,9 +10489,28 @@
   "owner": "Ben Conte",
   "last_outreach": "2026-04-28",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 0,
+  "contacts": [
+   {
+    "name": "Adam Rogers",
+    "title": "VP of Purchasing",
+    "phone": "",
+    "email": "adam.rogers@wespeopleshomes.com"
+   },
+   {
+    "name": "Brad Martin",
+    "title": "Operations Manager",
+    "phone": "+1 706-412-9307",
+    "email": "brad.martin@wespeopleshomes.com"
+   },
+   {
+    "name": "Wesley Peoples",
+    "title": "Owner",
+    "phone": "+15124132704",
+    "email": "wes@wespeopleshomes.com"
+   }
+  ],
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "WESTWOOD HOMES": {

@@ -2132,3 +2132,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - "Only show 'no address' If Its a plat filing, a plan won't have an address. Show that In 'Other' checks. Highlight the Check Columns using the same color, all next to each other. If there Is no County Data, say 'No County Data' In other"
 - Became: Radar columns Web presence / Loan check / Contact check / Other, one shaded block; blank = not run. Loan ✓ = CLEAR, ENTITY MATCH, LOAN INTEL; ✗ = LOAN IN PLACE, UNCLEAR (default, pending Ryan's confirmation). GTM v126.
 - 2026-12-14, asked how an UNCLEAR loan result shows in the Loan check column: "Yellow Yield Sign". Became: a yellow inverted triangle; LOAN IN PLACE stays red ✗. Release rule unchanged (approved UNCLEAR goes to the Pool's Priority UNCLEAR group). GTM v127.
+
+## 2026-12-14: Signal Radar row height and check columns (Radar thread)
+- Quote: "each row should be 65% of the smallest row (height) across all rows, whcih means you'll have to shrink the approve / hold / not a fit buttons. second, the check section columns need to be centered horizontally, "web presences" shortened to "web" "loan" and "contact. all tightened as tight as Is comfortable"; then "a" (merge and publish).
+- Became: every Radar row 22px (smallest was 34.5px), buttons 19px / 11px text, check headers Web / Loan / Contact centered (full names on hover), Other chips on one line, "Your call" pinned right (UX Lead fix). GTM v128 + Reps v181.
