@@ -37,7 +37,7 @@ REG = os.path.join(ROOT, "data", "registry", "builders.csv")
 # The daily company lookup (scripts/pull_company_match.py) writes what HubSpot itself says about builders we could not
 # link: one row per (builder, company) seen, with the owner and last activity used to pick the record a rep works.
 LOOKUP = os.path.join(ROOT, "data", "registry", "hubspot-lookup.csv")
-LOOKUP_COLS = ["builder", "company_id", "company_name", "domain", "owner_id", "created", "last_activity", "verdict", "checked_on", "source"]
+LOOKUP_COLS = ["builder", "company_id", "company_name", "domain", "owner_id", "created", "last_activity", "verdict", "checked_on", "source", "state"]
 NOT_THEIRS = os.path.join(ROOT, "data", "registry", "not-theirs.csv")
 NT_COLS = ["builder_id", "builder", "site_code", "project", "source", "decided_on"]
 VERDICTS = os.path.join(ROOT, "data", "registry", "dupe-verdicts.csv")   # a person's verdict on (builder, company): final
@@ -293,7 +293,102 @@ def load_lookup(path=None):
     return list(csv.DictReader(open(path, encoding="utf-8"))) if os.path.exists(path) else []
 
 
-def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=None):
+MERGED = os.path.join(ROOT, "data", "registry", "merged-ids.csv")   # old_id,new_id,seen_on: HubSpot's own merge list
+_MERGED = {}
+
+
+def merged_ids(path=None):
+    """{merged-away id: surviving id} from data/registry/merged-ids.csv, written from HubSpot's hs_merged_object_ids on the
+    surviving record (scripts/pull_company_match.py --build). Only HubSpot's list moves an id: an id that is merely
+    missing from a day's lookup is not treated as merged (Sullivan Brothers and Blackburn: still live, 2026-12-13)."""
+    p = path or MERGED
+    if p not in _MERGED:
+        _MERGED[p] = {r["old_id"]: r["new_id"] for r in (csv.DictReader(open(p, encoding="utf-8")) if os.path.exists(p) else [])
+                      if r.get("old_id") and r.get("new_id")}
+    return _MERGED[p]
+
+
+def add_merges(pairs, seen_on, path=None):
+    """Adds (old id, new id) pairs to the merge map; the one writer."""
+    p = path or MERGED
+    cur = {r["old_id"]: r for r in (csv.DictReader(open(p, encoding="utf-8")) if os.path.exists(p) else [])}
+    for old, new in pairs:
+        if old and new and old != new:
+            cur[old] = {"old_id": old, "new_id": new, "seen_on": (cur.get(old) or {}).get("seen_on") or seen_on}
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["old_id", "new_id", "seen_on"]); w.writeheader(); w.writerows(sorted(cur.values(), key=lambda r: r["old_id"]))
+    _MERGED.pop(p, None)
+
+
+def live_id(name=None, hubspot_id=None, state=None, lookup=None):
+    """A HubSpot company id HubSpot still holds: a merged-away id (HubSpot's merge list, merged_ids) is swapped for the
+    surviving record, following chains; any other id is kept as given. -> (id, newest lookup row for it or {}).
+    Ryan, 2026-12-13 (Mike's RiverWILD, follow-up): the Longleaf Village card and the Radar match still carried the
+    merged-away 31952098156 with its old owner after the Rough slot was relinked."""
+    hid = str(hubspot_id or "").strip()
+    m, seen = merged_ids(), set()
+    new = hid
+    while new in m and new not in seen:
+        seen.add(new); new = m[new]
+    rows = [r for r in (load_lookup() if lookup is None else lookup) if r.get("company_id") == new]
+    rows.sort(key=lambda r: r.get("checked_on") or "")
+    return new, (rows[-1] if rows else {})
+
+
+ID_KEYS = ("hubspot_company_id", "hubspot_record_id", "company_id")
+OWNER_KEYS = ("current_owner", "owner", "hubspot_owner")
+_HSURL = re.compile(r"(app\.hubspot\.com/contacts/\d+/(?:company|record/0-2)/)(\d+)")
+
+
+def relink(obj, merged=None):
+    """THE relink step (Ryan, 2026-12-13, "single relink step"): walks any loaded input (dicts, lists, HubSpot URLs) and
+    moves every company id HubSpot merged away (merged_ids, from hs_merged_object_ids) to the surviving record. In a
+    record whose id moved, the owner fields take the surviving record's owner from the newest lookup, and merged_from
+    keeps the old id. Earlier runs' files are never rewritten: every reader calls this on what it loads. -> obj."""
+    m = merged_ids() if merged is None else merged
+    if not m:
+        return obj
+    def fix(v):
+        seen, n = set(), str(v)
+        while n in m and n not in seen:
+            seen.add(n); n = m[n]
+        return n
+    def walk(o):
+        if isinstance(o, dict):
+            moved = None
+            for k in ID_KEYS:
+                v = o.get(k)
+                if isinstance(v, (str, int)) and str(v) in m:
+                    moved = (str(v), fix(v)); o[k] = moved[1]
+            if moved:
+                import team as _TM
+                row = live_id(None, moved[1])[1]
+                oid = (row.get("owner_id") or "").strip()
+                name = {r["owner_id"]: r["hubspot_name"] for r in _TM.reps()}.get(oid) or (f"HubSpot owner {oid}" if oid else "No owner")
+                for k in OWNER_KEYS:
+                    if k in o and not isinstance(o[k], (dict, list)):
+                        o[k] = name
+                for k in ("hubspot_status", "lifecycle_label", "lifecyclestage", "lifecycle"):
+                    if k in o and isinstance(o[k], str):
+                        o[k] = ""   # the old record's stage; the surviving record's comes from today's pulls
+                o["merged_from"] = moved[0]
+            for k, v in list(o.items()):
+                if isinstance(v, str) and "hubspot.com" in v:
+                    o[k] = _HSURL.sub(lambda x: x.group(1) + fix(x.group(2)), v)
+                elif isinstance(v, (dict, list)):
+                    walk(v)
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                if isinstance(v, (dict, list)):
+                    walk(v)
+                elif isinstance(v, str) and "hubspot.com" in v:
+                    o[i] = _HSURL.sub(lambda x: x.group(1) + fix(x.group(2)), v)
+        return o
+    return walk(obj)
+
+
+def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=None, state=None):
     """The HubSpot company a rep works for this builder, or "". One builder can hold 2+ company ids (Impression Homes:
     an ownerless LLC record and the rep's record). Order: a lookup row marked "chosen"; then the company the rep owns;
     then the latest logged activity; then the given id; then the first registered id."""
@@ -307,6 +402,14 @@ def best_company(name=None, hubspot_id=None, owner_id=None, reg=None, lookup=Non
     info = {r["company_id"]: r for r in rows if r.get("company_id") and r.get("verdict") != "wrong"}
     wrong = {r["company_id"] for r in rows if r.get("verdict") == "wrong"} | wrong_ids(bid, reg=reg)
     ids = [h for h in ids if h not in wrong] + [h for h in info if h not in ids]
+    # Ryan, 2026-12-11 (Mike's RiverWILD, Ben's Impression Homes): after Ron's merges an old id no longer comes back from
+    # HubSpot, and a merge survivor can be another builder of the same name in another state (Impression Homes TX vs NC).
+    # When the builder has a record in its own state, records in another state are set aside (builders do work across
+    # states: one record in another state is kept). Prefer ids HubSpot still returns (a lookup row today).
+    if state and any((info.get(h) or {}).get("state") == state for h in ids):
+        ids = [h for h in ids if not (info.get(h) or {}).get("state") or info[h]["state"] == state]
+    if any(h in info for h in ids):
+        ids = [h for h in ids if h in info]
     if not ids:
         return ""
     chosen = [h for h in ids if (info.get(h) or {}).get("verdict") == "chosen"]
@@ -346,7 +449,8 @@ def is_wrong_company(name, company_id, reg=None):
 def drop_wrong_matches(rows, name_key="builder", id_key="hubspot_record_id"):
     """Radar name-match rows without any whose company a person marked "different" for that builder (dupe-verdicts.csv).
     Ryan, 2026-12-11: WEAVER HOMES matched the Mars PA record by name; the Fayetteville NC record is the builder."""
-    return [x for x in rows if not (x.get(id_key) and is_wrong_company(x.get(name_key), x.get(id_key)))]
+    keep = [dict(x) for x in rows if not (x.get(id_key) and is_wrong_company(x.get(name_key), x.get(id_key)))]
+    return relink(keep)   # the one relink step: merged-away ids move to the surviving record (Keenan's file is untouched)
 
 
 # ------------------------------------------------------------------ not theirs (Ryan, 2026-12-10)
@@ -547,7 +651,18 @@ def self_test():
     vd = os.path.join(t, "v.csv")
     open(vd, "w").write("builder,company_id,verdict,by,date,note\nWeaver Homes,57101861239,different,Ben,2026-12-10,x\n")
     assert wrong_ids(b, reg=R3, path=vd) == {"57101861239"}, "a person's 'different' verdict marks the company wrong"
-    print("registry self-test: 22 passed")
+    # the one relink step, real cases (2026-12-13): HubSpot merged RiverWILD and Weaver; Sullivan and Blackburn are live
+    mg = {"31952098156": "62362749024", "46177026860": "62362749024", "57101861239": "61859839855"}
+    cards = [{"builder": "RiverWILD", "hubspot_company_id": "31952098156", "current_owner": "Ben Conte",
+              "hs": "https://app.hubspot.com/contacts/20687613/company/31952098156"},
+             {"builder": "WEAVER DEV", "hubspot_record_id": "57101861239", "hubspot_status": "3 - Working"},
+             {"builder": "Sullivan", "hubspot_record_id": "31380595820"}, {"builder": "Blackburn", "company_id": "39614709028"}]
+    out = relink(cards, merged=mg)
+    assert out[0]["hubspot_company_id"] == "62362749024" and out[0]["merged_from"] == "31952098156", "RiverWILD moves"
+    assert out[0]["current_owner"] != "Ben Conte" and out[0]["hs"].endswith("/62362749024"), "owner and link follow the merge"
+    assert out[1]["hubspot_record_id"] == "61859839855" and out[1]["hubspot_status"] == "", "Weaver moves; old stage cleared"
+    assert out[2]["hubspot_record_id"] == "31380595820" and out[3]["company_id"] == "39614709028", "live records never move"
+    print("registry self-test: 26 passed")
 
 
 def main():

@@ -193,6 +193,9 @@ def test():
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "contacts", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "deals", "objectId": 5, "properties": {"hubspot_owner_id": "2"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"createRequest": {"objects": [{"objectType": "deals", "properties": {"dealname": "X"}}]}}),
+        # Ryan, 2026-12-11 ("yes, allow Lead creation"): a Lead create passes; a Lead update or delete never does
+        ("mcp__HubSpot__manage_crm_objects", attended, False, {"confirmationStatus": "CONFIRMED", "createRequest": {"objects": [{"objectType": "leads", "properties": {"hs_lead_name": "X", "signal_id": "AO-1"}, "associations": [{"targetObjectId": 5, "targetObjectType": "COMPANY"}]}]}}),
+        ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "leads", "objectId": 5, "properties": {"hs_pipeline_stage": "x"}}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"createRequest": {"objects": [{"objectType": "LEAD", "properties": {"hs_lead_name": "X"}, "associations": [{"targetObjectId": 5, "targetObjectType": "CONTACT"}]}]}}),   # Ryan, 2026-12-11: lead creates
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "LEAD", "objectId": 5, "properties": {"hs_lead_name": "Y"}}]}}),   # a lead is created, never updated
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"updateRequest": {"objects": [{"objectType": "tasks", "objectId": 5, "properties": {"hs_task_status": "COMPLETED"}}]}}),   # Ryan, 2026-12-11: complete a sequence task

@@ -255,6 +255,13 @@ TODAY = _dt.date(2026, 11, 30)
 # launch files (areas, fund lines, HubSpot contacts, extra rows) stay the inputs. Without --date: the 2026-11-30 build.
 import sys as _sys_ml
 RUN = _sys_ml.argv[_sys_ml.argv.index("--date") + 1] if "--date" in _sys_ml.argv else "2026-11-30"
+if RUN != "2026-11-30" and __name__ == "__main__":   # every Rough slot's project row is in today's candidates (Ryan, 2026-12-14)
+    import importlib.util as _ilu_rr
+    _rr_ = _ilu_rr.spec_from_file_location("rough_rows", os.path.join(os.path.dirname(os.path.abspath(__file__)), "rough_rows.py"))
+    _RR = _ilu_rr.module_from_spec(_rr_); _rr_.loader.exec_module(_RR)
+    _carried = _RR.carry(RUN)
+    if _carried:
+        print("rough rows carried into candidates.csv:", ", ".join(_carried))
 if RUN != "2026-11-30":
     TODAY = _dt.date.fromisoformat(RUN)
 BOARD_OUT = OUT if RUN == "2026-11-30" else os.path.join(ROOT, "runs", RUN, "launch")
@@ -589,6 +596,8 @@ def must_get(x):
 
 def build(rep_key, rep_name, fname, fund, unverified, areas, rows=None):
     rows = rows if rows is not None else json.load(open(os.path.join(SRC, fname), encoding="utf-8"))
+    import registry as _REGL
+    rows = _REGL.relink(rows)   # the one relink step: merged-away HubSpot ids (Ryan, 2026-12-13)
     cards, left = [], []
     for x in rows:
         b = x["builder"]
@@ -1329,6 +1338,9 @@ def main():
     # word and no HubSpot company goes to its own group, out of the queue, until Keenan's parent-builder map names the builder.
     _ent = re.compile(r"\b(llc|l\.l\.c|lp|l\.p|llp|ltd|lllp)\b", re.I)
     _word = re.compile(r"home|builder|build|construct|communit|residential|custom|develop|design|propert|realty|craft|contract", re.I)
+    # A name Ryan held by hand leaves the board entirely (Ryan, 2026-12-01: Rock Service Station; facts.held_by_ryan)
+    _hbr = _F.held_by_ryan()
+    board[:] = [c for c in board if not _F.is_held(c.get("sheet_builder") or "", _hbr)]
     unmapped = []
     # Parent-builder map (Ryan 2026-12-01: "we must keep a log of what we find and how we are mapping"): the latest
     # research/parent-builder-map/log-*.csv. A builder found at high or medium confidence returns the entity to the board
@@ -1381,6 +1393,30 @@ def main():
                     INROUGH[_sl["builder"]] = {"ben": "Ben", "mike": "Mike"}.get(_rk, _rk.title())
         for c in board:
             c["kept"] = INROUGH.get(c["sheet_builder"], "")
+        # Ryan, 2026-12-11 (Mike: RiverWILD; Ben: Impression Homes): the board links the same HubSpot company as the call
+        # sheet: registry.best_company, which drops ids HubSpot no longer returns (merged) and prefers the builder's own state
+        import registry as _REGB, release_creates as _RCB
+        # Ryan, 2026-12-11 (gap 5: Speight, Shail, MX4, Clear, Lamco, Arthur Rutenberg, New Home Inc showed no link): a card
+        # with no id from the morning pull reads the registry, then the companies this team created (data/hubspot-writes.csv)
+        _made = {}
+        for _r in _RCB.rd(_RCB.LEDGER):
+            if _r.get("op") == "create_company" and _r.get("status") == "verified" and str(_r.get("company_id") or "").isdigit():
+                _made[_r["key"]] = _made[_F.bkey(_r.get("builder") or "")] = _r["company_id"]
+        for c in board:
+            _cur = str(c.get("hubspot_company_id") or "").strip()
+            _mk = (c.get("market") or "").split(" / ")
+            _st = _F.state_of(_mk[0], _mk[1] if len(_mk) > 1 else "")
+            if not _cur.isdigit():
+                _cur = _REGB.best_company(c["sheet_builder"], state=_st) or _made.get(_RCB.key_of(c["sheet_builder"])) \
+                    or _made.get(_F.bkey(c["sheet_builder"])) or ""
+                if not _cur:
+                    continue
+                c["hubspot_company_id"] = _cur
+                c["hs"] = f"https://app.hubspot.com/contacts/{PORTAL}/company/{_cur}"
+            _b = _REGB.best_company(c["sheet_builder"], _cur, state=_st)
+            if _b and _b != _cur:
+                c["hubspot_company_id"] = _b
+                c["hs"] = f"https://app.hubspot.com/contacts/{PORTAL}/company/{_b}"
         # Ryan, 2026-12-11 (noon call: "New Home Inc appeared in the pool despite already sitting on his call sheet";
         # systems engineer: identity in one place): one builder = one registry id (facts.bkey), whatever name a tab uses.
         # A builder in a rep's Rough is one row on the board; every other row of that builder folds into it (its project
@@ -1567,12 +1603,18 @@ def main():
     # personal-domain emails waits in "Priority NEEDS REVIEW" (Ryan picks to release it); every hold is logged for the
     # Dec 18 review. A builder with no lookup yet keeps its group and is queued (runs/<d>/web-lookup-queue.csv).
     _WL = _F.web_lookups()
+    _wp = os.path.join(ROOT, "data", "hubspot-writes.csv")
+    _OURS = {r["company_id"] for r in (_c2.DictReader(open(_wp, encoding="utf-8")) if os.path.exists(_wp) else [])
+             if r.get("company_id") and (r.get("op") in ("create_company", "") ) and r.get("status") in ("created", "verified")}
     BANDS[1.7] = _F.WEB.get("hold_label", "Needs review: web presence")
     _holds = []
     for c in board:
         _wb = c.get("sheet_builder") or c.get("builder") or ""
         # known to us (expert panel, Dec 11): a HubSpot relationship (an owner, a logged touch, a deal history) passes
-        c["known"] = bool(c.get("owner") or c.get("last_outreach") or c.get("hist") is True)
+        # An owner this team set on a company it created (data/hubspot-writes.csv) is not a relationship (Ryan, 2026-12-11,
+        # LEMA: "this example needs to be verified further and should not make it to the allocation pool").
+        _own = c.get("owner") and str(c.get("hubspot_company_id") or "") not in _OURS
+        c["known"] = bool(_own or c.get("last_outreach") or c.get("hist") is True)
         _em = _F.web_presence(_wb, str(c.get("hubspot_company_id") or "") or None, RUN)[0]
         _v, _src, _hold, _url = _F.web_status(_wb, str(c.get("hubspot_company_id") or "") or None, RUN, _WL, known=c["known"])
         c["web"], c["web_email"], c["web_src"], c["web_url"] = _v, _em, _src, _url

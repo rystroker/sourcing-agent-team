@@ -33,7 +33,7 @@ import registry as REG  # noqa: E402
 
 NAME = "company-match"
 SINCE = "2026-11-24"   # a week before the Rough's first day: records made for it
-FIELDS = "hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted"
+FIELDS = "hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids"   # state: Ryan, 2026-12-11 (Impression Homes TX vs NC); merged ids: 2026-12-13 (RiverWILD)
 SQL = {
     "known": "SELECT " + FIELDS + " FROM COMPANY WHERE hs_object_id IN ({ids}) LIMIT 500",
     "recent": "SELECT " + FIELDS + " FROM COMPANY WHERE createdate >= '{since}' ORDER BY createdate DESC LIMIT 500",
@@ -122,7 +122,7 @@ def grade(builders, recs, date):
             verdict = "match" if cid in matching else ("wrong" if matching else "match")
             rows.append({"builder": b, "company_id": cid, "company_name": r["name"], "domain": r.get("domain", ""),
                          "owner_id": r.get("owner", ""), "created": r.get("created", ""), "last_activity": r.get("last", ""),
-                         "verdict": verdict, "checked_on": date, "source": "hubspot lookup"})
+                         "verdict": verdict, "checked_on": date, "source": "hubspot lookup", "state": r.get("state", "")})
         if not matching and not tied:
             rows.append({"builder": b, "company_id": "", "company_name": "", "domain": "", "owner_id": "", "created": "",
                          "last_activity": "", "verdict": "none", "checked_on": date,
@@ -138,6 +138,15 @@ def build(date):
         print("NOT PULLED: " + ", ".join(miss) + " (nothing written)")
         return 1
     recs = {}
+    # Lead thread, 2026-12-11: results saved before the query read company state would write the lookup with no state
+    # and undo the state rule (Impression Homes back to Texas). A result whose query asks for state but where no record
+    # carries one is an old copy: nothing is written.
+    for n, q in pl["queries"].items():
+        if "state" in q.split("FROM")[0]:
+            _rs = [json.loads(l).get("properties", {}) for l in open(os.path.join(d, n + ".jsonl"), encoding="utf-8") if l.strip()]
+            if len(_rs) > 5 and not any("state" in r for r in _rs):
+                print(f"STALE: {n} has no company state on any record (an old copy; re-pull) (nothing written)")
+                return 1
     for n in pl["queries"]:
         rs = [json.loads(l).get("properties", {}) for l in open(os.path.join(d, n + ".jsonl"), encoding="utf-8") if l.strip()]
         if len(rs) >= P.MAX_ROWS:
@@ -147,8 +156,12 @@ def build(date):
             cid = (r.get("hs_object_id") or "").strip()
             if cid:
                 recs[cid] = {"name": html.unescape((r.get("name") or "").strip()), "domain": (r.get("domain") or "").strip(),
-                             "owner": (r.get("hubspot_owner_id") or "").strip(),
+                             "owner": (r.get("hubspot_owner_id") or "").strip(), "state": F.state_code(r.get("state")),
                              "created": (r.get("createdate_iso") or "")[:10], "last": (r.get("notes_last_contacted_iso") or "")[:10]}
+    # HubSpot's own merge list on each surviving record feeds the merge map (registry.live_id; Ryan, 2026-12-13, RiverWILD)
+    REG.add_merges([(o.strip(), cid) for n in pl["queries"] for l in open(os.path.join(d, n + ".jsonl"), encoding="utf-8") if l.strip()
+                    for cid, pr in [((json.loads(l).get("properties", {}).get("hs_object_id") or "").strip(), json.loads(l).get("properties", {}))]
+                    for o in (pr.get("hs_merged_object_ids") or "").split(";") if cid and o.strip()], date)
     rows = grade(pl["builders"], recs, date)
     write(rows, date)
     return 0

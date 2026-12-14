@@ -4,8 +4,8 @@ Approved by Ryan Stroker (2026-12-01). Activity: ok. Only activity dated before 
 
 | Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |
 |---|---|---|---|---|---|---|
-| Ben Conte | 14 / 25 | Level Up Contracting (engaged: moves to My Projects), Concept 8 Llc (engaged: moves to My Projects), Sangster Investments (engaged: moves to My Projects) | 6 (6 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
-| Michael Lipman | 21 / 25 | none | 7 (7 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Ben Conte | 13 / 25 | Level Up Contracting (engaged: moves to My Projects), Concept 8 Llc (engaged: moves to My Projects), Sangster Investments (engaged: moves to My Projects) | 5 (5 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Michael Lipman | 20 / 25 | none | 6 (6 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 
 Window for the growth check: 2026-11-19 to 2026-12-10. Ceiling 115 (rules daily_cap.hand_ceiling).
 Definitions: a play is on time when its Loop step is done on or before its due business day; every call must be logged with a disposition.
@@ -15,9 +15,11 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - ben: callbacks not on record (CB1 pull missing or capped)
 - rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)
 - mike: RiverWILD linked to HubSpot company 62362749024 (was 31952098156)
-- ben: Impression Homes linked to HubSpot company 62362748263 (was 62356610688)
 - refill suggests, the Pool decides: mike 6; ben 13 suggested on the Allocation Pool, waiting for Ryan's release
-- board picks loaded on Ryan's word (2026-12-11): 14 change(s)
+- board picks loaded on Ryan's word (2026-12-11): 13 change(s)
+- board picks loaded on Ryan's word (2026-12-11): 1 change(s)
+- board picks loaded on Ryan's word (2026-12-11): 1 change(s)
+- board picks loaded on Ryan's word (2026-12-11): 1 change(s)
 
 ### Ben Conte: refills today
 
@@ -25,8 +27,7 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - slot 4: Cross Custom Homes (control; FULSHEAR ROSE ESTATES; Houston / Fort Bend)
 - slot 6: Evans Coghill Homes (loop; The Childers Subdivision; Charlotte / Mecklenburg)
 - slot 8: Family Building Company (control; Subdivision - Regulated SUB26-0062; Raleigh / Orange)
-- slot 13: LEMA Properties (loop; Napoleon Gardens; Houston / Harris)
-- slot 14: SKYLINE HOME BUILDERS (control; Cullen Living; Houston / Harris)
+- slot 13: SKYLINE HOME BUILDERS (loop; Cullen Living; Houston / Harris)
 
 ### Michael Lipman: refills today
 
@@ -36,4 +37,3 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - slot 18: SHAIL CONSTRUCTION (control; DSLC - Carolina Pines Multi-Family; Raleigh / Wake)
 - slot 19: Scott Lee Homes (loop; Big Pine 2; Raleigh / Johnston)
 - slot 20: Speight Built (control; 6812 BRIXLEY CIR RALEIGH 27614; Raleigh / Wake)
-- slot 21: Tiara Homes (loop; Hickory Mountain Reserve First Plat 7-27-2026; Raleigh / Chatham)

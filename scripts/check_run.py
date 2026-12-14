@@ -759,6 +759,37 @@ LOOP_COPIES = [(r"\[\s*1\s*,\s*1\s*,\s*3\s*,\s*5\s*,\s*6\s*,\s*8\s*,\s*10\s*\]",
                (r'"Email 1",\s*"CEO', "its own list of Loop step names")]
 
 
+def check_no_old_run_writes(run, root):
+    """CLAUDE.md: "Yesterday's files are never overwritten." No script writes into a hard-coded dated run folder
+    (make_callsheets_from_picks.py wrote runs/2026-12-01/cadence-arms.csv until 2026-12-13). Reading one is allowed."""
+    d = LOOP_HOME["scripts"] or os.path.join(root, "scripts")
+    pat = re.compile(r'\bROOT\b[^\n]*"runs",\s*"20\d\d-\d\d-\d\d"')   # the repo's runs/, not a self-test's temp root
+    bad = []
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".py") or f == "check_run.py":
+            continue
+        for n, line in enumerate(open(os.path.join(d, f), encoding="utf-8"), 1):
+            if pat.search(line) and re.search(r'open\([^#]*,\s*"[wa]"|makedirs\(', line):
+                bad.append(f"scripts/{f}:{n} writes into a dated earlier run folder: write to runs/<run date>/ instead")
+    return bad
+
+
+RS_HOME = {"from": "2026-12-15"}   # the first run the rule applies to (the self-test sets it earlier for its plant)
+
+
+def check_run_status_publish(run, root):
+    """Ryan, 2026-12-14 (the morning run published nothing and reported success): from 2026-12-15, a run's run-status.md
+    starts with "APPS PUBLISHED: ..." or "APPS NOT PUBLISHED: <reason>" (D-014: the morning run is the publisher)."""
+    p = os.path.join(run, "run-status.md")
+    day = os.path.basename(run.rstrip(os.sep))
+    if not os.path.exists(p) or not re.match(r"\d{4}-\d{2}-\d{2}$", day) or day < RS_HOME["from"]:
+        return []
+    first = next((l.strip() for l in open(p, encoding="utf-8") if l.strip() and not l.startswith("#")), "")
+    if not re.match(r"\**APPS (NOT )?PUBLISHED\b", first):
+        return [f"run-status.md does not start with APPS PUBLISHED / APPS NOT PUBLISHED (first line: {first[:80]!r})"]
+    return []
+
+
 def check_loop_single_source(run, root):
     """Ryan, 2026-12-10 ("simple architecture ... data organization and systems scaling"): the Loop has one definition
     (rules/prioritization.json "loop") and one function (scripts/loop.py). No other script may carry Loop days, step
@@ -955,6 +986,125 @@ def check_one_row_per_builder(run, root):
     return bad
 
 
+def check_card_link(run, root):
+    """Ryan, 2026-12-11 (Mike: RiverWILD showed no touches; Ben's Impression Homes about to link the Texas company): every
+    filled Rough slot points at a HubSpot company that HubSpot returned in today's lookup (not a merged-away id) and that
+    is in the builder's own state."""
+    sp = os.path.join(run, "rough-state.json")
+    if not os.path.exists(sp):
+        return []
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F, registry as _R
+    _st = json.load(open(sp, encoding="utf-8"))
+    day = _st.get("date") or os.path.basename(run.rstrip(os.sep))
+    rows = [r for r in _R.load_lookup() if r.get("company_id")]
+    days = sorted({r.get("checked_on") or "" for r in rows})
+    day = day if day in days else (days[-1] if days else "")   # an older run (the self-test's) reads the newest lookup
+    look = {}
+    for r in rows:
+        if r.get("checked_on") == day:
+            look.setdefault(r["company_id"], r)
+    if not look:
+        return []
+    bad = []
+    for tag, rep in (_st.get("reps") or {}).items():
+        for s in rep.get("slots") or []:
+            cid = str(s.get("company_id") or "")
+            if s.get("status") not in ("filled", "locked") or not cid:
+                continue
+            st = _F.state_of(*((str(s.get("metro") or "").split(" / ") + [""])[:2]))
+            if cid not in look:
+                bad.append(f"{tag}: {s.get('builder')} links HubSpot {cid}, which HubSpot did not return today (merged or deleted)")
+            elif st and look[cid].get("state") and look[cid]["state"] != st:
+                same = sorted(i for i, r in look.items() if r.get("state") == st and i != cid
+                              and (_R.resolve(r.get("builder")) or r.get("builder")) == (_R.resolve(s.get("builder")) or s.get("builder")))
+                if same:   # the builder has a record in its own state, and the card links another state's
+                    bad.append(f"{tag}: {s.get('builder')} links HubSpot {cid} ({look[cid]['state']}); its {st} record is {', '.join(same)}")
+    # Ryan, 2026-12-13 (RiverWILD follow-up, "single relink step"): no page a rep or Ryan sees carries an id HubSpot merged
+    # away (registry.merged_ids, from hs_merged_object_ids): every app page and every call sheet
+    gone = _R.merged_ids()
+    pages = sorted(glob.glob(os.path.join(run, "launch", "*.html")) + glob.glob(os.path.join(run, "call-sheets", "*.html")))
+    for pp in (pages if gone else []):
+        txt = open(pp, encoding="utf-8").read()
+        for m in re.finditer(r'"(?:hubspot_company_id|hubspot_record_id|company_id)":\s*"?(\d+)"?|(?:company|record/0-2)/(\d+)', txt):
+            i_ = m.group(1) or m.group(2)
+            if i_ in gone:
+                bad.append(f"{os.path.relpath(pp, run)}: carries merged-away HubSpot {i_} (now {gone[i_]})")
+    return sorted(set(bad))
+
+
+def check_held_off_lists(run, root):
+    """Ryan, 2026-12-01 (Rock Service Station, LLC removed; rules filters.held_names, facts.held_by_ryan): a name held by hand is on no Call List row,
+    no Pool card and no HubSpot create plan row (it reached the Pool and the plan until 2026-12-11)."""
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F
+    held, bad = set(_F.held_by_ryan()), []
+    isheld = lambda b: bool(b) and _F.bkey(b) in held
+    cl = os.path.join(run, "call-list.csv")
+    for r in (rd(cl) if os.path.exists(cl) else []):
+        if isheld(r.get("builder", "")):
+            bad.append(f"{r['builder']}: a held name on the Call List")
+    bp = os.path.join(run, "launch", "allocation.html")
+    if os.path.exists(bp):
+        vals = _page_data(open(bp, encoding="utf-8").read())
+        D = next((v for v in vals if isinstance(v, list) and v and isinstance(v[0], dict) and "sheet_builder" in v[0]), [])
+        for c in D:
+            if isheld(c.get("sheet_builder") or ""):
+                bad.append(f"{c.get('sheet_builder')}: a held name on the Pool board")
+    hp = os.path.join(run, "hubspot-creates.json")
+    if os.path.exists(hp):
+        for o in json.load(open(hp, encoding="utf-8")).get("rows", []):
+            if isheld(o.get("builder") or "") and o.get("status") != "held":
+                bad.append(f"{o.get('builder')}: a held name in the HubSpot create plan ({o.get('op')})")
+    return sorted(set(bad))
+
+
+def check_pool_card_link(run, root):
+    """Ryan, 2026-12-11 (gap 5): a Pool card whose builder has a HubSpot company (registry or the companies this team
+    created, data/hubspot-writes.csv) shows that company's link."""
+    bp = os.path.join(run, "launch", "allocation.html")
+    if not os.path.exists(bp):
+        return []
+    sys.path.insert(0, os.path.join(root, "scripts"))
+    import facts as _F, registry as _R, release_creates as _RC
+    made = set()
+    for r in _RC.rd(_RC.LEDGER):
+        if r.get("op") == "create_company" and r.get("status") == "verified" and str(r.get("company_id") or "").isdigit():
+            made |= {r["key"], _F.bkey(r.get("builder") or "")}
+    vals = _page_data(open(bp, encoding="utf-8").read())
+    D = next((v for v in vals if isinstance(v, list) and v and isinstance(v[0], dict) and "sheet_builder" in v[0]), [])
+    bad = []
+    for c in D:
+        b = c.get("sheet_builder") or ""
+        if b and not c.get("hs") and (_R.best_company(b) or _RC.key_of(b) in made or _F.bkey(b) in made):
+            bad.append(f"{b}: in HubSpot but its Pool card shows no company link")
+    return bad
+
+
+def check_health_time(run, root):
+    """Ryan, 2026-12-11 ("how many time has this happened?" — the fifth wrong HubSpot age): the time the app ages
+    (sources.hubspot.at, UTC) must be the oldest of the pull times the same panel lists ("pulled 2:05 PM ET")."""
+    p = os.path.join(run, "data-health.json")
+    if not os.path.exists(p):
+        return []
+    h = (json.load(open(p, encoding="utf-8")).get("sources") or {}).get("hubspot") or {}
+    at = h.get("at")
+    times = re.findall(r"pulled (\d{1,2}:\d{2} [AP]M) ET", " ".join(h.get("detail") or []))
+    if not at or not times:
+        return []
+    if not str(at).endswith("Z"):
+        return [f"Data health: HubSpot time {at} is not marked UTC"]
+    import datetime as _d
+    try:
+        from zoneinfo import ZoneInfo
+        loc = _d.datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York"))
+    except Exception:
+        return []
+    shown = loc.strftime("%-I:%M %p")
+    oldest = min(times, key=lambda t: _d.datetime.strptime(t, "%I:%M %p"))
+    return [] if shown == oldest else [f"Data health: the app ages HubSpot from {shown} ET, but the oldest pull listed is {oldest} ET"]
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -988,7 +1138,13 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("decisions", "Decisions register: valid, and its view is generated", check_decisions),
           ("meter", "Rough meters: the Pool board holds exactly each rep's Rough", check_meter_parity),
           ("web_hold", "Web presence: nobody held without a complete lookup", check_web_presence_hold),
-          ("one_row", "Pool: one row per builder (registry id)", check_one_row_per_builder)]
+          ("one_row", "Pool: one row per builder (registry id)", check_one_row_per_builder),
+          ("card_link", "Rough: every card links a live HubSpot company in its state", check_card_link),
+          ("held_off", "Held names: on no Call List, Pool card or create plan", check_held_off_lists),
+          ("pool_link", "Pool: every card in HubSpot shows its company link", check_pool_card_link),
+          ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time),
+          ("old_run_write", "No script writes into an earlier run's folder", check_no_old_run_writes),
+          ("run_status", "Morning run: run-status says whether the apps were published", check_run_status_publish)]
 
 
 def run_checks(run, root, only=None):
@@ -1169,7 +1325,8 @@ def self_test():
          "entered": "2026-12-01", "company_id": "1"})
     json.dump(_st, open(_ps, "w"))
     _lp = os.path.join(os.path.dirname(tmp), "loop-plant"); os.makedirs(_lp, exist_ok=True)   # plant: a script with its own Loop days
-    open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n")
+    open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n"   # + a write into an earlier run's folder
+                                                     'open(os.path.join(ROOT, "runs", "2026-12-01", "x.csv"), "w")\n')
     LOOP_HOME["scripts"] = _lp
     _cl = os.path.join(tmp, "call-list.csv")   # plant: an Allocation builder not in HubSpot
     _rows = list(csv.DictReader(open(_cl, encoding="utf-8"))) if os.path.exists(_cl) else []
@@ -1210,9 +1367,33 @@ def self_test():
         _end = _i + 8 + json.JSONDecoder().raw_decode(_txt[_i + 8:])[1]
         _txt = _txt[:_i] + "const D=" + json.dumps(_D0 + [{"band": 1.7, "sheet_builder": "Planted Web Builder", "key": "X-WEB|Planted Web Builder"},
                                                          {"band": 1, "sheet_builder": "Planted Twin Builder", "key": "X-T1|Planted Twin Builder"},
-                                                         {"band": 1.5, "sheet_builder": "Planted Twin Builder", "key": "X-T2|Planted Twin Builder"}]) + _txt[_end:]
+                                                         {"band": 1.5, "sheet_builder": "Planted Twin Builder", "key": "X-T2|Planted Twin Builder"},
+                                                         {"band": 3, "sheet_builder": "Rock Service Station, LLC", "key": "X-H|Rock Service Station, LLC"},
+                                                         {"band": 1, "sheet_builder": "SHAIL CONSTRUCTION LLC", "key": "X-L|SHAIL CONSTRUCTION LLC", "hs": ""}]) + _txt[_end:]
         open(_ap_, "w", encoding="utf-8").write(_txt)
+    _dhp = os.path.join(tmp, "data-health.json")   # plant: an Eastern time written back as UTC (5 hours off)
+    _dh = json.load(open(_dhp, encoding="utf-8")) if os.path.exists(_dhp) else {"sources": {}}
+    _hs = _dh.setdefault("sources", {}).setdefault("hubspot", {})
+    _hs["at"] = "2026-12-11T14:05:36Z"
+    _hs["detail"] = list(_hs.get("detail") or []) + ["Scoreboard: pulled 2:05 PM ET", "Board: pulled 5:12 PM ET"]
+    json.dump(_dh, open(_dhp, "w", encoding="utf-8"))
+    _rsp = os.path.join(tmp, "rough-state.json")   # plant: a Rough slot on a merged-away HubSpot id
+    if os.path.exists(_rsp):
+        _rs = json.load(open(_rsp, encoding="utf-8"))
+        for _rep in (_rs.get("reps") or {}).values():
+            _rep.setdefault("slots", []).append({"slot": 99, "status": "filled", "builder": "Planted Merged Builder",
+                                                 "company_id": "99999999999", "metro": "Raleigh / Wake"})
+            break
+        json.dump(_rs, open(_rsp, "w", encoding="utf-8"))
+    _pgp = os.path.join(tmp, "call-sheets", "planted.html")   # plant: a call sheet on RiverWILD's merged-away record
+    os.makedirs(os.path.dirname(_pgp), exist_ok=True)
+    open(_pgp, "w", encoding="utf-8").write('<script>const D=[{"builder":"Planted","hubspot_company_id":"31952098156"}]</script>')
+    RS_HOME["from"] = "0000-00-00"   # plant: a run-status with no publish line
+    open(os.path.join(tmp, "run-status.md"), "w", encoding="utf-8").write("# Run status\n\nThis was a cloud run.\n")
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    RS_HOME["from"] = "2026-12-15"
+    if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
+        print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1
     tracked = _tr
     LOOP_HOME["scripts"] = None
     NT_HOME["path"] = None

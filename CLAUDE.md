@@ -86,7 +86,8 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
      list (owner = the rep), and for every contact we paid Elementix for, assigned or not (owner blank; Ryan, 2026-12-10).
      The release sets the owner of a company this team created with a blank owner. Never delete or merge; no other update.
      The repo holds keys only (`data/hubspot-writes.csv`); phones and emails live in HubSpot, never in git;
-   - create lead records, each linked to a contact or company (Ryan, 2026-12-11); never update or delete one;
+   - create one Lead per released project (Ron's 5 Lead fields, `signal_id` unique), associated to its company and primary
+     contact; create only, never update, delete or merge a Lead (D-001, D-004; Ryan, 2026-12-11: "yes, allow Lead creation");
    - mark a sequence task Completed (status only, logged; Ryan, 2026-12-11) and enroll a contact in a sequence on Ryan's
      yes for that contact (`reference/hubspot-sequence-enroll.md`);
    - change an existing company's owner only with Ryan's yes, through his access (company owner field only);

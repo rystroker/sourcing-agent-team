@@ -1,0 +1,108 @@
+{
+ "callbacks": [],
+ "callbacks_status": "not on record",
+ "date": "2026-12-14",
+ "due": [
+  {
+   "builder": "Ascot Homes",
+   "filing": "plat recorded 2026-07-22 (145 days ago)",
+   "kind": "email",
+   "project": "The Haven",
+   "step": "Day 10 Email 3"
+  },
+  {
+   "builder": "BUILD RALEIGH, LLC",
+   "filing": "plan filed 2025-12-18 (361 days ago)",
+   "kind": "email",
+   "project": "DSLC- POWELL COTTAGE COURT",
+   "step": "Day 6 Email 2"
+  },
+  {
+   "builder": "Caruso Homes",
+   "filing": "plat recorded 2025-12-16 (363 days ago)",
+   "kind": "email",
+   "project": "Copia Pines",
+   "step": "Day 10 Email 3"
+  },
+  {
+   "builder": "RiverWILD",
+   "filing": "plat recorded 2025-12-17 (362 days ago)",
+   "kind": "email",
+   "project": "Sommerset Pond",
+   "step": "Day 10 Email 3"
+  },
+  {
+   "builder": "America Intownhomes",
+   "filing": "plan filed 2026-04-17 (241 days ago)",
+   "kind": "email",
+   "project": "Mid Lane Reserve",
+   "step": "Day 6 Email 2"
+  }
+ ],
+ "overdue": [
+  {
+   "builder": "Ascot Homes",
+   "filing": "plat recorded 2026-07-22 (145 days ago)",
+   "kind": "call",
+   "project": "The Haven",
+   "step": "Day 5 follow-up call, 5 business days late"
+  },
+  {
+   "builder": "Ascot Homes",
+   "filing": "plat recorded 2026-07-22 (145 days ago)",
+   "kind": "email",
+   "project": "The Haven",
+   "step": "Day 6 Email 2, 4 business days late"
+  },
+  {
+   "builder": "Ascot Homes",
+   "filing": "plat recorded 2026-07-22 (145 days ago)",
+   "kind": "call",
+   "project": "The Haven",
+   "step": "Day 8 follow-up call, 2 business days late"
+  },
+  {
+   "builder": "BUILD RALEIGH, LLC",
+   "filing": "plan filed 2025-12-18 (361 days ago)",
+   "kind": "call",
+   "project": "DSLC- POWELL COTTAGE COURT",
+   "step": "Day 5 follow-up call, 1 business day late"
+  },
+  {
+   "builder": "Caruso Homes",
+   "filing": "plat recorded 2025-12-16 (363 days ago)",
+   "kind": "call",
+   "project": "Copia Pines",
+   "step": "Day 5 follow-up call, 5 business days late"
+  },
+  {
+   "builder": "Caruso Homes",
+   "filing": "plat recorded 2025-12-16 (363 days ago)",
+   "kind": "call",
+   "project": "Copia Pines",
+   "step": "Day 8 follow-up call, 2 business days late"
+  },
+  {
+   "builder": "RiverWILD",
+   "filing": "plat recorded 2025-12-17 (362 days ago)",
+   "kind": "call",
+   "project": "Sommerset Pond",
+   "step": "Day 5 follow-up call, 5 business days late"
+  },
+  {
+   "builder": "RiverWILD",
+   "filing": "plat recorded 2025-12-17 (362 days ago)",
+   "kind": "call",
+   "project": "Sommerset Pond",
+   "step": "Day 8 follow-up call, 2 business days late"
+  },
+  {
+   "builder": "America Intownhomes",
+   "filing": "plan filed 2026-04-17 (241 days ago)",
+   "kind": "call",
+   "project": "Mid Lane Reserve",
+   "step": "Day 5 follow-up call, 1 business day late"
+  }
+ ],
+ "sample": false
+}

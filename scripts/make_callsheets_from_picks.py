@@ -3,7 +3,7 @@
 2026-11-30 21:07 UTC). Cards come from the allocation board (runs/2026-11-30/launch/allocation.html, Keenan's 30 Nov
 sheet), in the order the email lists them. Split-test arm per rules/prioritization.json hand_growth: "alternating Loop /
 Control by entry order per rep" (entry order = the email's order; first = Loop). Writes runs/2026-11-30/launch/ben.html,
-mike.html and runs/2026-12-01/cadence-arms.csv. Stdlib only."""
+mike.html and (with no Rough state) runs/<run date>/cadence-arms.csv. Stdlib only."""
 import copy, csv, glob, importlib.util, json, os, re
 import sys as _sys_cs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +41,7 @@ CI = importlib.util.module_from_spec(_ci); _ci.loader.exec_module(CI)
 SHEET_BODY = open(os.path.join(ROOT, "scripts", "callsheet_body.html"), encoding="utf-8").read()
 i = s.find("const D=") + 8
 D, _ = json.JSONDecoder().raw_decode(s[i:])
+D = _REGM.relink(D)   # the one relink step: the 30 Nov cards carry ids HubSpot merged since (RiverWILD, 2026-12-13)
 by = {r["sheet_builder"]: r for r in D}
 # Project addresses: Keenan's sheet (newest snapshot). Plats carry a street address or a point; plans filed carry none,
 # so the map link searches the project name in its county (labelled as a search, never as an address).
@@ -473,7 +474,9 @@ for rep, hand in HANDS.items():
         # work." The card links to the company the registry and the daily lookup hold (scripts/pull_company_match.py),
         # the rep's own record first, never one marked wrong; not the id frozen on the board card.
         _cur = (c.get("hs") or "").rstrip("/").split("/")[-1]
-        _best = _REGM.best_company(n, _cur if _cur.isdigit() else None, owner_id=_team.field("owner_id").get(first.lower(), ""))
+        _mk = (c.get("market") or "").split(" / ")
+        _best = _REGM.best_company(n, _cur if _cur.isdigit() else None, owner_id=_team.field("owner_id").get(first.lower(), ""),
+                                   state=WR.F.state_of(_mk[0], _mk[1] if len(_mk) > 1 else ""))
         if _best and _best != _cur:
             c["hs"] = f"https://app.hubspot.com/contacts/20687613/company/{_best}"
         elif not _best and _cur.isdigit() and _REGM.is_wrong_company(n, _cur):
@@ -634,9 +637,11 @@ if _order:
     if _DN["mike"] in _pages and "ben" in SHARED:
         open(os.path.join(_out, "ben-moved.html"), "w", encoding="utf-8").write(CSS_.moved(HEAD, _DN["ben"], _pages[_DN["mike"]]))
     print("shared call sheet:", ", ".join(f"{SHARED[k][0]} {len(SHARED[k][1])}" for k in _order))
-if STATE_SRC.startswith("PICKS"):  # the 2026-12-01 arms record is written only from the original picks
-    os.makedirs(os.path.join(ROOT, "runs", "2026-12-01"), exist_ok=True)
-    with open(os.path.join(ROOT, "runs", "2026-12-01", "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
+if STATE_SRC.startswith("PICKS"):  # no Rough state yet: the arms record goes in today's run, never an earlier one
+    # (CLAUDE.md: "Yesterday's files are never overwritten"; this wrote runs/2026-12-01 until 2026-12-13)
+    _arms_dir = os.path.join(ROOT, "runs", RUN_DATE.isoformat())
+    os.makedirs(_arms_dir, exist_ok=True)
+    with open(os.path.join(_arms_dir, "cadence-arms.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(arms[0])); w.writeheader(); w.writerows(arms)
 print("arms:", sum(a["arm"] == "loop" for a in arms), "loop,", sum(a["arm"] == "control" for a in arms), "control")
 for _rep, _n in MISSING:

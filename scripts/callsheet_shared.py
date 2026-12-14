@@ -150,8 +150,9 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 @keyframes eckup{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
 .rsum .rs-d.pop{animation:eckpop .6s ease-out}@keyframes eckpop{0%{transform:scale(1.9);box-shadow:0 0 0 4px #FFD43B}100%{transform:scale(1);box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.eck-coin b,.eck-plus,.rsum .rs-d.pop{animation:none}}
-.cs-head.cs-r,.cs-row.cs-r{grid-template-columns:24px minmax(110px,1fr) 30px 96px 30px 120px}
-@media (max-width:760px){.cs-head.cs-r,.cs-row.cs-r{grid-template-columns:22px minmax(100px,1fr) 30px 92px 30px 112px}}
+/* One column grid for the Rough and My Engaged Builders (Ryan, 2026-12-14: "align these two sections re: columns"): the
+   Rough keeps the 7-column template and its Loop cell spans Status + Last action, so #, Builder, Lots, Stage, Mo. line up */
+.cs-head.cs-r>:nth-child(6),.cs-row.cs-r>:nth-child(6){grid-column:6/span 2}
 .ld{display:inline-flex;gap:5px;align-items:center}.ld i{position:relative;cursor:default}
 #ldtip{position:fixed;transform:translateX(-50%);background:#101828;color:#FFFFFF;font:500 11.5px/1.3 var(--k-f-body);padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:50;pointer-events:none;box-shadow:0 2px 8px rgba(16,24,40,.25)}
 .ld i:hover{outline:2px solid #0073E6;outline-offset:1px}.ld i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2;background:transparent}
@@ -206,7 +207,8 @@ const hm=x=>new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})
 rf.title=live.state==="live"?"HubSpot checked "+hm(live.at)+" (calls, emails, stage); full update every hour at :17":live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+(live.msg?" · "+live.msg:"");
 /* Ryan, 2026-12-11 (noon call): "show last-refreshed time under the HubSpot refresh button"; amber after an hour */
 const old_=live.state==="live"&&Date.now()-live.at>36e5;el.classList.toggle("old",!!old_);
-el.textContent=RFMSG||(live.state==="live"?"HubSpot checked "+hm(live.at):live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label)}
+/* Ryan, 2026-12-11 (Mike saw an older build of RiverWILD): say which build the rep is looking at */
+el.textContent=RFMSG||("Built "+String(BUILT.label||"").replace(/^[A-Z][a-z]{2} \d+, /,"")+" · "+(live.state==="live"?"HubSpot checked "+hm(live.at):live.state==="loading"?"checking HubSpot…":"HubSpot as of build"))}
 function bar(){document.getElementById("sw").innerHTML=ORDER.map(k=>`<button class="swb" data-k="${e(k)}" aria-pressed="${k===rep}">${e(S.reps[k].first)}<span>${S.reps[k].cards.filter(c=>!c.my).length}</span></button>`).join("");
 const R=S.reps[rep];document.getElementById("who").textContent="Call Sheets";
 const v=document.getElementById("viewing"),other=!!(viewer&&viewer!==rep);v.hidden=!other;v.textContent=other?"You are viewing "+R.first+"'s list, not yours.":"";fresh()}

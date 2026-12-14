@@ -158,11 +158,15 @@ def keep_stamp(path, new, key="_pulled_at", raw_dir=None):
     results keeps the same stamp (one build, byte-identical); a re-pull is fresh even when HubSpot returned the same data.
     Without raw_dir: the earlier stamp is kept when nothing else changed. Returns new (key set in place)."""
     if raw_dir and os.path.isdir(raw_dir):
-        import datetime as _dt
-        newest = max((os.path.getmtime(os.path.join(raw_dir, f)) for f in os.listdir(raw_dir)
-                      if f.endswith((".tsv", ".json")) and not f.endswith(".prev") and f != "plan.json" and f != "pulled.json"), default=0)
-        if newest:
-            new[key] = _dt.datetime.fromtimestamp(newest, _dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        # the time the pull queue saved the results (raw/<pull>/_pulled.json), never a file's modified time: a copy,
+        # checkout or fresh clone resets that and would show an old pull as fresh (Ryan, 2026-12-11)
+        sc = os.path.join(raw_dir, "_pulled.json")
+        try:
+            rec = json.load(open(sc, encoding="utf-8")) if os.path.exists(sc) else {}
+        except ValueError:
+            rec = {}
+        if rec:
+            new[key] = max(rec.values())
             return new
     try:
         prev = json.load(open(path, encoding="utf-8"))

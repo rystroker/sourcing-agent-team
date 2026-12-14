@@ -206,6 +206,16 @@ def harvest(date, root=ROOT, paths=None, force=False):
         dest = os.path.join(root, it["save"])
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         open(dest, "w", encoding="utf-8").write(body)
+        # Ryan, 2026-12-11 (data health "8 h ago", then "pulled 5:12 PM" after a file restore): the pull time is recorded
+        # when a result is saved, in raw/<pull>/_pulled.json, never read from the file's modified time (a copy, checkout
+        # or fresh clone resets that)
+        sc = os.path.join(os.path.dirname(dest), "_pulled.json")
+        try:
+            rec = json.load(open(sc, encoding="utf-8")) if os.path.exists(sc) else {}
+        except ValueError:
+            rec = {}
+        rec[os.path.basename(dest)] = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        json.dump(rec, open(sc, "w", encoding="utf-8"), indent=1, sort_keys=True)
         done.append(it["id"])
     for it in q["items"]:
         it["status"] = status(it, root)

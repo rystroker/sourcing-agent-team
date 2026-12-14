@@ -23,3 +23,15 @@ runs/*/raw/dedupe/
 
 # the hourly build's copy of the live findings (a working file)
 runs/*/launch/build-checks.live.json
+
+# Ryan, 2026-12-11 ("A"): phones and emails live in HubSpot, never in git. Built pages and raw contact pulls are
+# outputs (published from disk; each run rebuilds them), so they are not committed. Still committed because a later run
+# reads them across days: launch/board-hubspot.json, launch/allocation.html, builder-history.csv, ron-hubspot.md (open item).
+runs/*/launch/app.html
+runs/*/launch/gtm-app.html
+runs/*/call-sheets/*.html
+runs/*/raw/board-hubspot/contacts-*
+runs/*/raw/company-match/*.jsonl*
+runs/*/raw/lead-hubspot/*.jsonl*
+runs/*/raw/dedupe/*.jsonl*
+runs/*/raw/pulls-queue.json

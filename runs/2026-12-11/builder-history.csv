@@ -2,8 +2,8 @@ builder,company_id,date,kind,direction,who,what,outcome,id
 WEAVER HOMES,61859839855,2026-12-09,email,out,Michael Lipman,Reconnecting / Carolinas Construction,,123062369974
 WEAVER HOMES,61859839855,2026-12-09,call,out,Michael Lipman,Call with Frank Weaver,Left voicemail,123064990004
 TruForge Homes,62139887013,2026-12-07,email,out,Ben Conte,"141 Wilkinson Ct SE Concord, NC 28025",,122981923473
-TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122979857475
 TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122980021870
+TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122979857475
 TRIPLE A HOMES INC,25182864790,2026-12-04,email,out,Ben Conte,Re: BTR oppoirtunity,,122695448249
 TRIPLE A HOMES INC,25182864790,2026-12-04,email,out,Ben Conte,Re: New Homebuilder Finance Program ,,122695740673
 TRIPLE A HOMES INC,25182864790,2026-12-04,call,out,Ben Conte,Call with Gerry Felton,No answer,122695805953
@@ -244,7 +244,7 @@ Riverway Homes,36311530405,2026-04-27,email,out,Daniele Colbertaldo,Re: AD&C Fin
 Riverway Homes,36311530405,2026-04-01,email,out,Daniele Colbertaldo,AD&C Financing. In Houston Next Week,,107317713795
 Riverway Homes,36311530405,2025-07-25,email,out,Christopher Hubler,Re: Saw the Article in Houston Business Journal from A Month Ago,,84294225541
 Riverway Homes,36311530405,2025-07-17,email,out,Christopher Hubler,Saw the Article in Houston Business Journal from A Month Ago,,83599917483
-RiverWILD,31952098156,2026-12-08,email,out,Michael Lipman,Re: Carolinas Construction,,123008781103
+RiverWILD,62362749024,2026-12-08,email,out,Michael Lipman,Re: Carolinas Construction,,123008781103
 RiverWILD,31952098156,2026-12-01,email,out,Michael Lipman,Carolinas Construction,,122358295160
 RiverWILD,31952098156,2026-06-23,email,out,Ben Conte,New Homebuilder Finance Program&nbsp;,,111589243032
 RiverWILD,31952098156,2025-09-02,call,out,Audley Clarke,Call with Jennifer Albert,Left voicemail,87824529549
@@ -774,8 +774,8 @@ Cross Custom Homes,31664329076,2025-09-24,email,out,Ben Conte,Connect in Dallas 
 Cross Custom Homes,31664329076,2025-09-24,call,out,Ben Conte,Call with Cross Custom Homes,Left voicemail,89579957614
 Cross Custom Homes,31664329076,2025-08-20,email,out,Ben Conte,Re: Builder-Focused Lending Backed by Institutional Capital,,86780970891
 Cross Custom Homes,31664329076,2025-08-19,email,out,Ben Conte,Re: Builder-Focused Lending Backed by Institutional Capital,,86656761501
-Cross Custom Homes,31664329076,2025-08-04,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,85001696938
 Cross Custom Homes,31664329076,2025-08-04,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,85001485606
+Cross Custom Homes,31664329076,2025-08-04,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,85001696938
 Cross Custom Homes,31664329076,2025-07-30,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,84617995440
 Cross Custom Homes,31664329076,2025-07-30,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,84612161440
 Concept 8 Llc,39089794103,2026-12-03,email,out,Ben Conte,Re: New Homebuilder Finance Program ,,122672724298

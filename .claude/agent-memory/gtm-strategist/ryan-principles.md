@@ -2075,3 +2075,62 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Not yet done: baseline of the last 4 weeks per rep from HubSpot ("about 1 engaged a week today" is an estimate); the rep card (UX Lead); the Scoreboard line; CLAUDE.md Goals and `data/decisions.csv` (register when it is published to reps). Working: `runs/2026-12-14/weekly-kpi-ladder.md`.
 - 2026-12-14, later: baseline from the 12-14 Scoreboard pull: about 2 new builders engaged per rep in the last 4 weeks (strict count; Ben also 5 connected calls). Ryan: "set the first goal at 5". The engaged goal is now 5 in the first 4 weeks, then 8, 12 and 16. Still not published to reps, the Scoreboard, CLAUDE.md or the decisions register.
 - 2026-12-14, later: asked when the first 4 weeks start (A 2027-01-04, B now, C when the Send module is live). Ryan: "starts today - and we need to be able to track their results for each week on the scoreboard". The first 4 weeks are 2026-12-14 to 2027-01-10 (two holiday weeks inside, flagged to Ryan). The Scoreboard gets a weekly goal block per rep.
+## 2026-12-11 · Mike's RiverWILD report → merged-record links (plan approved after the expert panel)
+- Mike: RiverWILD showed 6 empty Loop dots despite emails Dec 1 and Dec 8; suspected two HubSpot records.
+- Found: dots were already right after the 2:02 PM refresh (Mike saw an older build). Ron had merged the two records into 62362749024, but the card still linked the merged-away id. Second case: Ron's merge folded old Impression Homes ids into the Texas Impression Homes (62362748263); Ben's builder is Charlotte NC (62356610688), and his card was showing Texas contacts.
+- Done: company-match reads each company's state; registry.best_company drops ids HubSpot no longer returns and, when the builder has a record in its own state, sets other-state records aside; the board uses the same link; build check card_link; pull_history carries today's earlier rows (JSJ flip-flop); Call Sheets show "Built h:mm". Ron line 28: RiverWild lifecycle Recycle → Working. Reps v162, GTM v107.
+- Not done: a verdict row attributed to Ryan was refused (a person's verdict must come from that person); the state rule replaced it.
+- Found while committing: raw HubSpot contact files and built pages with phones/emails are tracked in git (against "phones and emails live in HubSpot, never in git"). Not committed this time; decision for Ryan.
+
+## 2026-12-11 · The app tab bar reads as one lead funnel (LEADS thread)
+- Said: "Going from left to right, I want to show the top of funnel to the bottom of funnel - Signal Explorer to all the way to the Call Sheets", "add terminology for each of these Lead stages", then "all i care about Is changing the App Tab Bar - the Decription words can be smaller", "use the full height of the tab bar for each button", "ship it, merge and republish both apps".
+- Became: tabs in funnel order, numbered, each with its RevOps stage in small type: 1 Signal Explorer (Signals), 2 Signal Radar (Validation), 3 Allocation Pool (Qualified Leads), 4 Call Sheets (Outreach), 5 Scoreboard (Pipeline), Flow (Pipeline detail); GTM Strategist button (RevOps). Every button fills the bar's height. scripts/make_app.py STAGES + nav_link (one place for both apps). Not built: merging Flow into the Scoreboard and slimming the GTM page (mockup only, https://claude.ai/artifact/XxYmkQLKAhoKsCRzqK34nX).
+
+## 2026-12-11 · Pool fixes: Rock Service Station removed everywhere; Pool cards link HubSpot (LEADS thread)
+- Said: "fix the Rock Service Station and HubSpot link bugs", then "Ship both" (this fix plus the Agent Architecture thread's link fixes to main together).
+- Became: names held by hand (rules filters.held_names; facts.held_by_ryan) leave the Call List, the Pool board and the HubSpot create plan; the bare-LLC list for Keenan stays in the Pool's held group. A Pool card with no id from the morning pull reads the registry, then data/hubspot-writes.csv. check_run "held_off" and "pool_link" guard both.
+## 2026-12-11 · "how many time has this happened?" → full audit of the HubSpot age on Data health
+- Count: 5 wrong HubSpot ages, each a different cause: Dec 6 meter not rebuilt (49 h); Dec 7 Data OK with My Projects missing; Dec 11 identical data kept the morning time (6 h); Dec 11 refresh skipped (7 h, D-021 enforced); Dec 11 evening "8 h ago": the Scoreboard stamps Eastern time and data_health wrote it back labelled UTC (5 h off; real age 3 h).
+- Ryan: "run a full audit of this issue and make sure it doesn't happen agin". Audit found two more: (a) ET labels used a fixed -5 h (wrong in daylight saving), (b) pull times read files' modified time, which a copy, checkout or fresh clone resets (a file restore showed "pulled 5:12 PM" with no query).
+- Done: data_health.ts → every time UTC; et() labels via America/New_York; the pull queue records each save in raw/<pull>/_pulled.json and pulls.keep_stamp reads that, never mtime; build check health_time (the age the app shows = the oldest pull listed) with a planted 5-hour error; one genuine full refresh. Panel now: "Data OK · HubSpot Fresh · 3 h ago". Reps v165, GTM v110.
+- 2026-12-11: Ryan on contact files in git: "the git is a personal git, i'm not worried about this" → the 4 input files (board data, board HubSpot pull, call history, Ron list) are committed again; the .gitignore for built pages and raw contact pulls stays (they are rebuilt each run). Merged the Lead thread's Pool fixes; Reps v166, GTM v111.
+
+## 2026-12-11 · Lead creation allowed (create only)
+- Said: "yes, allow Lead creation and start the Elementix check".
+- Became: .claude/guardrails.json conditional.HubSpot allows LEAD creates (with COMPANY, CONTACT); tool_guard self-test: Lead create passes, Lead update blocked (35/35); CLAUDE.md ground rule 2 lists Lead creates (create only). First use: LEMA Properties · Napoleon Gardens, after its "is it theirs" check.
+- The Elementix ownership lookup for LEMA (match_entity) was declined at the permission prompt; not retried.
+- 2026-12-11: "remember that the Lead Creation needs to use the Hubspot MCP, not the API" → D-025: Leads go through the HubSpot MCP connector (manage_crm_objects), never the REST API or a private-app token; Ron's handoff gives field names and ids only. Loop enrollment (a sequences API call) is not available through the MCP: the rep starts the Loop.
+
+## 2026-12-11 · Lead Process + HubSpot Integration thread handed off (to be archived)
+- Ryan: "align w the Lead Process + Hubspot Integration thread - I want to archive that but bring all to dos here". Handoff received; all its work is on main (f4ce8a7, 379cf07, 6b7d6b1, 47b36d8). Decisions recorded: D-026 (tab bar), D-027 (held names + Pool links).
+- Ryan (via that thread): "Ron is not creating 16 fields - he's has created a few others". Checked live 2026-12-11: the LEAD object has 5 custom fields (project_name, filing_date, filing_to_mention, loop_track, signal_id) and the company has the Loop fields; the 16-field plan is superseded.
+- Found: another session (branch claude/serene-faraday-06489v, commit bdc2976, not on main) also allowed Lead creates on Ryan's "B" and created a ZZZ-TEST company 62509832755, contact 269742126255 and Lead 614298776232 in HubSpot (ledger row on that branch).
+
+## 2026-12-11 · Web presence: an employer's email domain is not a website (LEMA)
+- Quote: "a - this example needs to be verfied further and should not make it to the allocation pool"
+- Became: a contact email domain counts as the builder's website only when it carries the builder's name
+  (rules intake.web_presence.email_domain_must_name_builder; facts.domain_names_builder). An owner this team set on a
+  company it created is not "known to us". LEMA Properties pulled from Ben's Rough (removed record, slot 14) into
+  Needs review: web presence; its HubSpot company, contact and Lead stay (create-only). Website yes 147 -> 139 leads.
+
+## 2026-12-11 · Tiara Homes to Needs review
+- Quote: "B. Then merge to main."
+- Became: Tiara Homes (no Tiara website; contact's firm Cotton Custom Homes, tie unconfirmed) pulled from Mike's Rough
+  (removed record, slot 21) into Needs review: web presence, the same as LEMA. Reps v169 / GTM v114.
+
+## 2026-12-13 · One relink step for merged HubSpot ids (RiverWILD follow-up)
+- Quote: "go with the revised plan, single relink step"
+- Became: registry.relink() is the one step that moves a merged-away company id to the surviving record, from HubSpot's
+  own merge list (hs_merged_object_ids -> data/registry/merged-ids.csv, refreshed by the company-match pull). Every reader
+  of an earlier run's file calls it (Nov 28/30 cards, old board pull, Radar matches, HubSpot match decisions). An id merely
+  missing from a day's lookup never moves (Sullivan Brothers, Blackburn: live). check_run card_link scans every app page
+  and call sheet. Reps v170 / GTM v115.
+
+## 2026-12-14 · The morning run published nothing (and reported success)
+- Quote: "it seems that the GTM Strategist morning refresh failed", then the systems-engineer plan v2 (approved).
+- Found: the run finished at 5:45 but skipped publishing ("the hourly Publisher is the only publisher", a stale line in
+  PLAN.md:211 that D-014 retired) and 5 checks failed. Became: PLAN.md corrected; check_alignment scans PLAN.md and
+  reference/app-threads.md and retires that line; SKILL.md: the run publishes both apps (D-014) and run-status.md starts
+  with "APPS PUBLISHED" / "APPS NOT PUBLISHED: reason" (check_run run_status, from 2026-12-15); scripts/rough_rows.py:
+  every Rough slot's project row and loan screen are carried into today's candidates (Radar builders loaded on an
+  earlier day lost their card: Speight, Skyline, Evans Coghill, CMC, SHAIL, Impression, Exeter). Reps v171 / GTM v116.

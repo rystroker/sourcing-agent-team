@@ -15,6 +15,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import callbacks as cbk
+import registry as REG          # relink: merged-away HubSpot ids (the one relink step)
 import window_rank as wr     # place(): where a project sits in its call window (no side effects on import)
 
 def rd(p):
@@ -163,7 +164,14 @@ def main():
     hold_policy = rules["judgment_calls"].get("below_min_action", "hold")  # "hold" = needs a person; "flag" = rank, list for clean-up
     seed_loan_decisions(run)  # guard: a missing file would otherwise hold every unscreened row
     cands = rd(os.path.join(run, "candidates.csv"))
-    hub = {r["builder"]: r for r in rd(os.path.join(run, "decisions-hubspot.csv"))}
+    # Held names never reach the Call List, the Pool or the HubSpot create plan (Ryan, 2026-12-01: Rock Service Station
+    # removed; one home for held names: scripts/facts.py held_names). check_run "held_off_lists" guards it.
+    held_ = wr.F.held_by_ryan()
+    held_out_ = sorted({c["builder"] for c in cands if wr.F.is_held(c["builder"], held_)})
+    cands = [c for c in cands if not wr.F.is_held(c["builder"], held_)]
+    if held_out_:
+        print("held names kept off the Call List: " + ", ".join(held_out_))
+    hub = {r["builder"]: r for r in REG.relink(rd(os.path.join(run, "decisions-hubspot.csv")))}   # the one relink step
     loan = {r["key"]: r for r in rd(os.path.join(run, "decisions-loan.csv"))}
     dc_ = rules["daily_cap"]
     # Ryan, 2026-12-01: the daily cap is retired; the open Rough slots are the only limit on new builders.
@@ -318,7 +326,7 @@ def main():
                 person.append(("HubSpot match unsure", f"({h['confidence']}) candidate {h['hubspot_name'] or 'none'}: {h['reason']}"))
             elif h["decision"] == "match":
                 row["HubSpot stage"] = h["lifecycle_label"] or "stage blank"; row["owner"] = h["owner"]; row["hubspot_company_id"] = h["hubspot_company_id"]
-                st_ = status.get(h["hubspot_company_id"], {})
+                st_ = status.get(row["hubspot_company_id"], {})
                 parts_ = []
                 if st_.get("engagement_status"): parts_.append(st_["engagement_status"] + (" " + st_["engaged_date"][:10] if st_.get("engaged_date") else ""))
                 if st_.get("lead_disposition"): parts_.append("disposition: " + st_["lead_disposition"])

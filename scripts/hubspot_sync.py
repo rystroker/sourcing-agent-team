@@ -124,7 +124,8 @@ def held_dupes():
 def pool_rows(cl):
     """The Allocation list: every Call List builder with a project in its call window (Ryan, 2026-12-10: "I'm trying to
     create a system that adds companies when leads are identified ... create a company without yet allocating to a rep")."""
-    return {b: r for b, r in cl.items() if (r.get("call_window") or "") == "in window"}
+    held = F.held_by_ryan()   # a held name never gets a HubSpot company (Ryan, 2026-12-01: Rock Service Station)
+    return {b: r for b, r in cl.items() if (r.get("call_window") or "") == "in window" and not F.is_held(b, held)}
 
 
 def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None):
@@ -156,6 +157,8 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
                 if (_rid(b) and _rid(w_["builder"]) == _rid(b)) or _nm(w_["builder"]) == _nm(b)]
         k0 = same[0] if same else RC.key_of(b)   # one builder under two spellings stays one company (MX4, 2026-12-10)
         by_builder.setdefault(k0, {"builder": b, "contacts": [], "lead": ""})["pool"] = r.get("site_code", "")
+    _held_ = F.held_by_ryan()
+    by_builder = {k_: w_ for k_, w_ in by_builder.items() if not F.is_held(w_["builder"], _held_)}
     released = {}
     for b, p in pk.items():
         if b and p.get("pick") in ("Ben", "Mike") and p.get("released_at"):
@@ -173,9 +176,11 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
             wanted.append({"key": c["key"], "person_id": c["person_id"], "properties": props, "note": note, "held": held})
         if rel:   # a released builder also wants Keenan's contacts on its company (today's release path)
             row = cl.get(rel[0]) or cl_k.get(k) or {}
+            # A paid contact is wanted once, under its own key (above): the per-person dedupe below drops this copy.
+            # (Was: skip any "Source: Elementix" note, which also dropped officer names Elementix gave Keenan's tab
+            # that were never a paid unlock, so a released builder got a company with no contact: LEMA, 2026-12-11.)
             for i, c in enumerate(RC.contacts_for(rel[0], row.get("site_code", "")) if RC.DATE else []):
-                if "Source: Elementix" not in c["note"]:   # a paid contact is wanted once, under its own key (above)
-                    wanted.append({"key": f"c:{k}|release|{i + 1}", "person_id": "", **c})
+                wanted.append({"key": f"c:{k}|release|{i + 1}", "person_id": "", **c})
         elif "pool" in w:   # a Pool builder brings the contacts on Keenan's lead tab (deliverable email only)
             for i, c in enumerate(RC.contacts_for(b, w["pool"]) if RC.DATE else []):
                 wanted.append({"key": f"c:{k}|pool|{i + 1}", "person_id": "", **c})

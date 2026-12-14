@@ -154,6 +154,10 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    Scoreboard and Flow tabs, Ryan 2026-12-04: "two separate tabs"; Flow shows the newest Friday table), then
    `python3 -I scripts/make_app.py --date <today>` writes `runs/<today>/launch/app.html`: Allocation, Call Sheets,
    Scoreboard and Flow under one top bar.
+   **D-014: this run publishes both apps; there is no other publisher (the hourly Publisher was retired 2026-12-11).
+   `run-status.md` and the run's final reply start with `APPS PUBLISHED: Reps vN / GTM vM` or
+   `APPS NOT PUBLISHED: <reason>` (Ryan, 2026-12-14: the Dec 14 run published nothing and still reported success);
+   check_run "run_status" fails a run-status without that first line.**
    Publish it to the board's URL (https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz), omitting `capabilities` so the
    stored set (db for picks, user, HubSpot search_crm_objects for live call dates) carries forward. The two pages stay
    the one home for their own logic; never edit app.html by hand (check_run "One build" fails a hand edit).

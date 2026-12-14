@@ -1,0 +1,14 @@
+{
+ "date": "2026-12-14",
+ "built_by": "scripts/make_app.py",
+ "outputs": {
+  "app.html": "45b90dbd6db7c4934ce82b2c855e20d8ce4eba8d294192b6a5e6120deadf4674",
+  "gtm-app.html": "3a57f366d315abdda6a8282aa9d23baf85f2bead980a78cc0428fe948b33ea7d"
+ },
+ "d021_ack": {
+  "reason": "Impression Homes 7-day Elementix re-check (non-blocking) left for the 2026-12-15 morning run",
+  "due": [
+   "Elementix: Run the 1 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+  ]
+ }
+}

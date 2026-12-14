@@ -18,9 +18,9 @@
  "reps": {
   "ben": {
    "name": "Ben Conte",
-   "attempted": 402,
+   "attempted": 403,
    "engaged": 100,
-   "pct": 24.9,
+   "pct": 24.8,
    "excluded": {
     "engaged_before_window": 90,
     "engaged_before_rep_first_touch": 40
@@ -64,9 +64,9 @@
     },
     {
      "quarter": "2026 Q4",
-     "attempted": 18,
+     "attempted": 19,
      "engaged": 3,
-     "pct": 16.7
+     "pct": 15.8
     }
    ]
   },
@@ -652,7 +652,8 @@
    "31385767760": "2026-12-01T13:51:33-05:00",
    "31650454351": "2026-12-02T11:35:10-05:00",
    "53545187162": "2026-11-30T12:36:09-05:00",
-   "61770317589": "2026-11-30T13:10:26-05:00"
+   "61770317589": "2026-11-30T13:10:26-05:00",
+   "39089855536": "2026-12-11T12:13:10-05:00"
   },
   "mike": {
    "17236611680": "2025-09-25T09:45:57-04:00",
@@ -1127,7 +1128,7 @@
   }
  },
  "team": {
-  "attempted": 777,
+  "attempted": 778,
   "engaged": 163,
   "pct": 21.0,
   "note": "Ben and Michael added together; a builder both touched counts once for each"

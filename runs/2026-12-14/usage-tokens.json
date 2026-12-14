@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-14",
+ "source": "subagent task notifications (subagent_tokens); the Strategist's own session is metered by scripts/session_usage.py",
+ "agents": [
+  {
+   "agent": "builder-prioritization",
+   "step": "Call List, Radar, Verify, contacts",
+   "model": "sonnet",
+   "tokens": 187832
+  },
+  {
+   "agent": "scoreboard",
+   "step": "Scoreboard, calendar, engagement rate (with one resume)",
+   "model": "sonnet",
+   "tokens": 177071
+  },
+  {
+   "agent": "general-purpose (pull worker)",
+   "step": "HubSpot pull queue (17 queries)",
+   "model": "haiku",
+   "tokens": 120848
+  },
+  {
+   "agent": "builder-prioritization",
+   "step": "Elementix Priority re-check (10)",
+   "model": "sonnet",
+   "tokens": 125370
+  }
+ ]
+}
