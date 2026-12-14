@@ -66,3 +66,8 @@ Reading: the headline KPI (new builders engaged, builder responded + Quick check
 closest baseline is the strict count, 2 per rep in 4 weeks, plus any connected calls on new builders (not split out).
 A first goal of 8 in 4 weeks is about 4 times that baseline. The Engaged-stage count (16 and 7) is not a usable
 baseline. Submissions run at 2 per rep per 4 weeks against a goal of 10.
+
+## First goal set (Ryan, 2026-12-14: "set the first goal at 5")
+
+New builders engaged, per rep: **5 in the first 4 weeks** (baseline about 2), then 8, 12 and 16. The weekly floor
+(new builders started: 7, then 9, then 12) and the 4-week score (10 Project submissions) are unchanged.
