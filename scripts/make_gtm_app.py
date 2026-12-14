@@ -263,6 +263,46 @@ def triage_section(date):
     return head, js
 
 
+LIVE_NUM = {"months_in_stage", "acres", "lots", "homes_permitted", "homes_sold", "lat", "lon",
+            "builder_projects_in_list", "builder_projects_10_75"}
+
+
+def live_projects(date=None):
+    """Signal Explorer's Projects view (Keenan, 2026-12-14): every row of the Projects & land tab, from the newest
+    full sheet snapshot on or before the run date (data/sheet-<d>/projects.csv). Lead rows the Radar loader appends
+    (site code NL-...) are not on the tab and are left out. sheet_row = the row number in the Google Sheet."""
+    import csv, glob
+    snaps = sorted(d for d in glob.glob(os.path.join(ROOT, "data", "sheet-????-??-??"))
+                   if os.path.exists(os.path.join(d, "projects.csv")) and (not date or os.path.basename(d) <= f"sheet-{date}"))
+    if not snaps:
+        return [], [{"snapshot": "", "rows": 0}]
+    rows = []
+    with open(os.path.join(snaps[-1], "projects.csv"), newline="", encoding="utf-8") as fh:
+        for i, r in enumerate(csv.DictReader(fh)):
+            if (r.get("site_code") or "").startswith("NL-"):
+                continue
+            row = {"sheet_row": i + 2}
+            for k, v in r.items():
+                v = (v or "").strip()
+                if not v:
+                    continue   # blank cells are left out; the page reads a missing key as blank
+                if k in LIVE_NUM:
+                    try:
+                        v = float(v)
+                        v = int(v) if v.is_integer() and k not in ("acres", "lat", "lon", "months_in_stage") else v
+                    except ValueError:
+                        pass
+                row[k] = v
+            rows.append(row)
+    meta = {}
+    try:
+        meta = json.load(open(os.path.join(snaps[-1], "raw", "meta.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    return rows, [{"snapshot": os.path.basename(snaps[-1])[6:], "rows": len(rows),
+                   "sheet_modified": (meta.get("modifiedTime") or "")[:10]}]
+
+
 def radar_page(date=None):
     idx = open(os.path.join(RADAR, "index.html"), encoding="utf-8").read()
     idx = re.sub(r'<meta[^>]*>|<link[^>]*href="bx\.css"[^>]*>|<script src="[^"]*"></script>', "", idx)
@@ -272,7 +312,12 @@ def radar_page(date=None):
         d = json.load(open(os.path.join(RADAR, "data", k + ".json"), encoding="utf-8"))
         data[k] = d["rows"] if isinstance(d, dict) else d
     data["hubspot_matches"] = REG.drop_wrong_matches(data["hubspot_matches"])   # a person's "different" verdict is final
-    shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
+    live, data["projects_live_meta"] = live_projects(date)
+    cols = sorted({k for r in live for k in r})
+    packed = json.dumps([cols, [[r.get(k) for k in cols] for r in live]], separators=(",", ":"))
+    data["projects_live"] = "__LIVE__"   # sent as column names + value rows (about half the bytes), unpacked on load
+    unpack = "((c,R)=>R.map(a=>{const o={};a.forEach((v,i)=>{if(v!==null)o[c[i]]=v});return o}))(..." + packed + ")"
+    shim = SHIM.replace("__RADAR_DATA__", json.dumps(data, separators=(",", ":")).replace('"__LIVE__"', unpack, 1).replace("</", "<\\/"))
     code = "\n".join(open(os.path.join(RADAR, f), encoding="utf-8").read() for f in ("calc.js", "grid.js", "app.js"))
     # Ryan, 2026-12-07: "move the Builder Stage Radar section to a new tab called Signal Explorer, Next to the Signal Radar"
     return f"<style>{css}</style>\n{idx}\n<script>\n{shim}\n{code}\ndash._all();\n</script>"

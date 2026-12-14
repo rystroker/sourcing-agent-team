@@ -104,6 +104,10 @@
 </div>
 </div>
 </details>
+<div class="tabs vsw" role="tablist" aria-label="Explorer view" id="vsw">
+<button class="tab" role="tab" type="button" data-view="b" aria-selected="true">Builders</button>
+<button class="tab" role="tab" type="button" data-view="p" aria-selected="false">Projects</button>
+</div>
 <div class="ws" id="workspace">
 <section class="gsec" id="builders" aria-label="Builders">
 <div class="gtool">
@@ -162,6 +166,31 @@
 </aside>
 </div>
 </section>
+<section class="gsec" id="plive" aria-label="Projects" hidden>
+<div class="gtool">
+<h2>Projects</h2>
+<span class="cnt" data-draw="pacount" data-source="projects_live project_live_view"></span>
+<span class="hint" data-draw="pasrc" data-source="projects_live_meta"></span>
+<button class="btn sm" type="button" data-colbtn="pa" aria-expanded="false">Columns</button>
+<button class="btn sm" type="button" data-resetgrid="pa">Reset layout</button>
+<div class="colpick" data-grid="pa" hidden>
+<div class="cp-head">
+<input type="search" class="cp-q" placeholder="Find a column" aria-label="Find a column">
+<button class="btn sm" type="button" data-cp="all">Show all</button>
+<button class="btn sm" type="button" data-cp="def">Defaults</button>
+<button class="btn sm" type="button" data-cp="close">Done</button>
+</div>
+<div class="cp-list" data-draw="colpick" data-grid="pa"></div>
+</div>
+</div>
+<div class="pane-body">
+<div class="gbox" data-draw="pagrid" data-source="projects_live project_live_view"></div>
+<aside class="rec" aria-label="Project record">
+<p class="empty" id="parec-empty">Click a project to see every field and why it is in its stage.</p>
+<div data-draw="parec" data-source="projects_live project_live_view"></div>
+</aside>
+</div>
+</section>
 </div>
 <p class="note" id="sources-note">Builder and project data: Google Sheet “builders and projects for Elington”, as of 24 Nov 2026. HubSpot: company records read 24 Nov 2026 and fuzzy-matched to builders. Column layout, widths and sorts are remembered in this browser.</p>
 <div class="bx-cols" hidden>
@@ -211,6 +240,8 @@
 <b data-g="b" data-src="hubspot_matches">HubSpot match</b>
 <b data-g="p" data-src="projects">Projects &amp; land tab</b>
 <b data-g="p" data-src="project_view">Stage timing and reasons</b>
+<b data-g="pa" data-src="projects_live">Projects &amp; land tab (live)</b>
+<b data-g="pa" data-src="project_live_view">Stage timing and reasons</b>
 <i data-g="b" data-k="builder" data-t="name" data-src="builders" data-w="210" data-on title="The home builder, under its parent brand where known">Builder</i>
 <i data-g="b" data-k="hubspot_status" data-t="hs" data-src="hubspot_matches" data-w="138" data-on title="Lifecycle stage of the matched HubSpot company; Not in HubSpot or Unconfirmed match otherwise">HubSpot status</i>
 <i data-g="b" data-k="homes_new_3mo" data-t="int" data-src="builder_view" data-w="104" data-on title="Homes in land, lots ready, building or stalled whose stage began in the last 3 months">New ≤3 mo</i>
@@ -308,6 +339,50 @@
 <i data-g="p" data-k="lon" data-t="text" data-src="projects" data-w="90" title="Longitude">Lon</i>
 <i data-g="p" data-k="builder_projects_in_list" data-t="int" data-src="projects" data-w="90" title="How many projects this builder has on the tab">Builder's projects</i>
 <i data-g="p" data-k="sheet_row" data-t="text" data-src="projects" data-w="70" title="Row in the Projects &amp; land tab of the Google Sheet">Sheet row</i>
+<i data-g="pa" data-k="project" data-t="name" data-src="projects_live" data-w="210" data-on data-in title="The development's name">Project</i>
+<i data-g="pa" data-k="builder" data-t="text" data-src="projects_live" data-w="170" data-on title="The home builder, under its parent brand where known">Builder</i>
+<i data-g="pa" data-k="stage_short" data-t="stage" data-src="project_live_view" data-w="96" data-on data-in title="Land, Lots ready, Building, Stalled, Sold out or Built out">Stage</i>
+<i data-g="pa" data-k="stage_age" data-t="age" data-src="project_live_view" data-w="100" data-on data-in title="How long the project has been in its stage">Stage age</i>
+<i data-g="pa" data-k="entered_stage_on" data-t="date" data-src="projects_live" data-w="104" data-on data-in title="Date the project entered its current stage">Stage started</i>
+<i data-g="pa" data-k="plat_recorded_on" data-t="date" data-src="projects_live" data-w="104" data-on title="Earliest plat date for the project's lots; how it was found is in Plat source">Plat recorded</i>
+<i data-g="pa" data-k="plat_source" data-t="text" data-src="projects_live" data-w="200" data-on title="Where the plat date came from">Plat source</i>
+<i data-g="pa" data-k="plat_review_on" data-t="date" data-src="projects_live" data-w="104" title="Earliest county plat review or approval record for the project's lots">Plat review</i>
+<i data-g="pa" data-k="bond_on" data-t="date" data-src="projects_live" data-w="104" title="Earliest subdivision bond record for the project's lots (Harris, Mecklenburg, Montgomery, Williamson)">Bond</i>
+<i data-g="pa" data-k="first_lot_deed_on" data-t="date" data-src="projects_live" data-w="104" title="The builder's first lot purchase on the project">First lot deed</i>
+<i data-g="pa" data-k="months_in_stage" data-t="dec1" data-src="projects_live" data-w="84" data-on data-in title="Months from the stage start to the sheet’s as-of date">Months in stage</i>
+<i data-g="pa" data-k="units_in_stage" data-t="int" data-src="project_live_view" data-w="84" data-on data-in title="Land at 4 homes per acre; lots ready at the lot count; building and stalled at lots minus homes sold">Homes in stage</i>
+<i data-g="pa" data-k="lots" data-t="int" data-src="projects_live" data-w="64" data-on data-in title="Lots the builder has in the project">Lots</i>
+<i data-g="pa" data-k="size_band" data-t="text" data-src="projects_live" data-w="90" data-on title="2-4, 5-9, 10-75, 76+ lots or unknown; land at acres x 4 homes">Size band</i>
+<i data-g="pa" data-k="in_10_75_band" data-t="text" data-src="projects_live" data-w="80" title="yes when the project (or land) is 10 to 75 homes: the buy box shortcut">In 10-75</i>
+<i data-g="pa" data-k="homes_permitted" data-t="int" data-src="projects_live" data-w="84" data-on title="Lots with a building permit">Permitted</i>
+<i data-g="pa" data-k="homes_sold" data-t="int" data-src="projects_live" data-w="64" data-on data-in title="Lots where the finished home sold to its first buyer">Sold</i>
+<i data-g="pa" data-k="pct_sold" data-t="pct" data-src="project_live_view" data-w="70" data-on data-in title="Homes sold over lots">% sold</i>
+<i data-g="pa" data-k="last_activity" data-t="date" data-src="project_live_view" data-w="112" data-on data-in title="Stalled: 12 months before the stage date. Built out: the stage date.">Last permit/sale</i>
+<i data-g="pa" data-k="months_since_activity" data-t="dec1" data-src="project_live_view" data-w="96" data-on title="Months since the last permit or sale (stalled and built out)">Months since activity</i>
+<i data-g="pa" data-k="sales_pace" data-t="dec2" data-src="project_live_view" data-w="84" data-on title="Building: homes sold per month since the first permit or sale">Sales / month</i>
+<i data-g="pa" data-k="why" data-t="why" data-src="project_live_view" data-w="420" data-on data-in title="Plain-words reason the project is in its stage">Why this stage</i>
+<i data-g="pa" data-k="county" data-t="text" data-src="projects_live" data-w="96" data-on data-in title="County">County</i>
+<i data-g="pa" data-k="metro" data-t="text" data-src="projects_live" data-w="88" data-on title="Metro area">Metro</i>
+<i data-g="pa" data-k="acres" data-t="dec2" data-src="projects_live" data-w="72" data-on title="Size of the project or parcel in acres">Acres</i>
+<i data-g="pa" data-k="months_to_sell_out" data-t="dec1" data-src="project_live_view" data-w="96" title="Building: homes left divided by sales per month">Months to sell out</i>
+<i data-g="pa" data-k="permitted_not_sold" data-t="int" data-src="project_live_view" data-w="96" title="Permitted homes not yet sold">Permitted, not sold</i>
+<i data-g="pa" data-k="lots_not_permitted" data-t="int" data-src="project_live_view" data-w="96" title="Lots with no permit">Lots not permitted</i>
+<i data-g="pa" data-k="stage_from_sales_only" data-t="bool" data-src="project_live_view" data-w="96" title="The county publishes few permits, so the stage is read from sales">Stage from sales only</i>
+<i data-g="pa" data-k="stage" data-t="text" data-src="projects_live" data-w="200" title="Stage as written in the sheet">Stage (full)</i>
+<i data-g="pa" data-k="type" data-t="text" data-src="projects_live" data-w="180" title="Project (subdivided), Project (plan filed) or Builder land (not subdivided)">Type</i>
+<i data-g="pa" data-k="builder_entity" data-t="text" data-src="projects_live" data-w="200" title="The company name on the records">Builder entity</i>
+<i data-g="pa" data-k="style" data-t="text" data-src="projects_live" data-w="90" title="subdivision, infill or infill_area">Style</i>
+<i data-g="pa" data-k="address" data-t="text" data-src="projects_live" data-w="180" title="Street address">Address</i>
+<i data-g="pa" data-k="site_code" data-t="text" data-src="projects_live" data-w="120" title="Permanent site ID">Site code</i>
+<i data-g="pa" data-k="parcel_apn" data-t="text" data-src="projects_live" data-w="110" title="County parcel number (land rows)">Parcel APN</i>
+<i data-g="pa" data-k="land_use" data-t="text" data-src="projects_live" data-w="150" title="County land-use code (land rows)">Land use</i>
+<i data-g="pa" data-k="tract_of_site" data-t="text" data-src="projects_live" data-w="120" title="If this parcel is the parent tract of an existing site, that site's code">Tract of site</i>
+<i data-g="pa" data-k="note" data-t="text" data-src="projects_live" data-w="240" title="Caveats on the row">Note</i>
+<i data-g="pa" data-k="lat" data-t="text" data-src="projects_live" data-w="90" title="Latitude">Lat</i>
+<i data-g="pa" data-k="lon" data-t="text" data-src="projects_live" data-w="90" title="Longitude">Lon</i>
+<i data-g="pa" data-k="builder_projects_in_list" data-t="int" data-src="projects_live" data-w="90" title="How many projects this builder has on the tab">Builder's projects</i>
+<i data-g="pa" data-k="builder_projects_10_75" data-t="int" data-src="projects_live" data-w="90" title="How many of the builder’s projects are 10 to 75 lots">Builder’s 10-75 projects</i>
+<i data-g="pa" data-k="sheet_row" data-t="text" data-src="projects_live" data-w="70" title="Row in the Projects &amp; land tab of the Google Sheet">Sheet row</i>
 </div>
 </div>
 <script src="calc.js"></script>

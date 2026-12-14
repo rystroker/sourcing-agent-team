@@ -1,7 +1,7 @@
 (() => {
 const BX = window.BX = {
 metro: '', hs: '', owner: '', conf: '', stage: '', age: '', inv: true, excl: false, q: '', hideSold: true, group: true,
-sel: null, open: null, selStage: null, selProject: null, tab: 'sel', paneOpen: false, anim: null, anchor: null, closeT: null,
+view: 'b', liveSel: null, sel: null, open: null, selStage: null, selProject: null, tab: 'sel', paneOpen: false, anim: null, anchor: null, closeT: null,
 };
 const STAGES = ['Land', 'Lots ready', 'Building', 'Stalled', 'Built out', 'Sold out'];
 const COLLAPSED = ['Built out', 'Sold out'];
@@ -43,6 +43,33 @@ const owners = [...new Set(builders.map((b) => b.hubspot_owner).filter(Boolean))
 ids.forEach((id, i) => { cache[id] = ds[i].data; });
 cache.m = {status: 'ok', projects, byBuilder, builders, owners, byName: new Map(builders.map((b) => [b.builder, b]))};
 return cache.m;
+}
+/* ---------- Projects view: every row of the live Projects & land tab (Keenan, 2026-12-14) ---------- */
+function liveModel() {
+const ds = ['projects_live', 'project_live_view'].map((id) => dash.data(id));
+if (ds.some((d) => d.status !== 'ok')) return {status: 'missing'};
+if (cache.live && cache.live.src === ds[0].data) return cache.live;
+const pv = new Map(ds[1].data.map((r) => [r.sheet_row, r]));
+const projects = ds[0].data.map((p) => {
+const r = Object.assign({}, p, pv.get(p.sheet_row) || {});
+r._q = [r.project, r.builder, r.builder_entity, r.address, r.site_code, r.county].filter(Boolean).join(' ').toLowerCase();
+return r;
+});
+cache.live = {status: 'ok', src: ds[0].data, projects};
+return cache.live;
+}
+function liveRows(lm) {
+return lm.projects.filter((p) => (!BX.metro || p.metro === BX.metro) && projStageAge(p) && notSold(p) && (!BX.q || p._q.includes(BX.q)));
+}
+const GRIDS = {b: 'bgrid', p: 'pgrid', pa: 'pagrid'};
+function setView(v) {
+BX.view = v;
+document.querySelectorAll('#vsw .tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === v)));
+document.querySelectorAll('#radar').forEach((r) => r.classList.toggle('v-p', v === 'p'));
+setHidden('#builders, #projects', v === 'p');
+setHidden('#plive', v !== 'p');
+if (v === 'p') setHidden('#split', true); else paneChrome();
+refresh(v === 'p' ? 'pagrid' : 'bgrid', 'pacount', 'parec');
 }
 const AGE = {'3': 3, '6': 6, '12': 12};
 function projStageAge(p) {
@@ -94,7 +121,7 @@ const m = model();
 if (m.status !== 'ok' || !BX.selStage || !BX.sel) return;
 if (!hasStage(BX.sel, BX.selStage, m)) { BX.selStage = null; BX.selProject = null; }
 }
-function refreshAll() { validStage(); paneChrome(); refresh('bgrid', 'bcount', 'pgrid', 'pcount', 'prec', 'colpick'); }
+function refreshAll() { validStage(); if (BX.view !== 'p') paneChrome(); refresh('bgrid', 'bcount', 'pgrid', 'pcount', 'prec', 'pagrid', 'pacount', 'parec', 'colpick'); }
 function setTab(t) {
 BX.tab = t;
 document.querySelectorAll('#projects .tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
@@ -434,23 +461,33 @@ const m = model();
 if (m.status !== 'ok') return;
 const p = BX.selProject == null ? null : m.projects.find((x) => x.sheet_row === BX.selProject);
 setHidden('#rec-empty', !!p);
+record(el, p, 'p', 'projects', 'project_view');
+});
+dash.draw('parec', (el) => {
+const lm = liveModel();
+if (lm.status !== 'ok') return;
+const p = BX.liveSel == null ? null : lm.projects.find((x) => x.sheet_row === BX.liveSel);
+setHidden('#parec-empty', !!p);
+record(el, p, 'pa', 'projects_live', 'project_live_view');
+});
+function record(el, p, group, SP, SV) {
 if (!p) { el.replaceChildren(); return; }
-const cols = window.BXGrid.catalog('p');
+const cols = window.BXGrid.catalog(group);
 const lab = new Map(cols.map((c) => [c.k, c]));
 const row = p.sheet_row;
 const frag = document.createDocumentFragment();
 const eb = document.createElement('div'); eb.className = 'eyebrow';
 const st = document.createElement('span'); st.className = 'pill st-' + String(p.stage_short).toLowerCase().replace(/[^a-z]+/g, '-');
-st.textContent = p.stage_short; mark(st, 'project_view', 'stage_short', row);
-const ag = document.createElement('span'); ag.className = 'pill'; ag.textContent = p.stage_age; mark(ag, 'project_view', 'stage_age', row);
-const bn = document.createElement('span'); bn.className = 'muted'; bn.textContent = p.builder; mark(bn, 'projects', 'builder', row);
+st.textContent = p.stage_short; mark(st, SV, 'stage_short', row);
+const ag = document.createElement('span'); ag.className = 'pill'; ag.textContent = p.stage_age; mark(ag, SV, 'stage_age', row);
+const bn = document.createElement('span'); bn.className = 'muted'; bn.textContent = p.builder; mark(bn, SP, 'builder', row);
 eb.append(st, ag, bn);
-const h = document.createElement('h3'); h.textContent = p.project || ''; mark(h, 'projects', 'project', row);
-const why = document.createElement('p'); why.className = 'callout'; why.textContent = p.why; mark(why, 'project_view', 'why', row);
+const h = document.createElement('h3'); h.textContent = p.project || ''; mark(h, SP, 'project', row);
+const why = document.createElement('p'); why.className = 'callout'; why.textContent = p.why; mark(why, SV, 'why', row);
 frag.append(eb, h, why);
 const tiles = document.createElement('div'); tiles.className = 'tiles';
-[['units_in_stage', 'project_view', (v) => fmt(v)], ['months_in_stage', 'projects', f1],
-['pct_sold', 'project_view', d3.format('.0%')], ['months_since_activity', 'project_view', f1]].forEach(([k, src, f]) => {
+[['units_in_stage', SV, (v) => fmt(v)], ['months_in_stage', SP, f1],
+['pct_sold', SV, d3.format('.0%')], ['months_since_activity', SV, f1]].forEach(([k, src, f]) => {
 const v = p[k];
 if (blank(v)) return;
 const t = document.createElement('div'); t.className = 'tile';
@@ -475,12 +512,34 @@ dl.append(dt, dd);
 });
 frag.append(dl);
 el.replaceChildren(frag);
+}
+dash.draw('pagrid', (el) => {
+if (BX.view !== 'p') return;
+const lm = liveModel();
+if (lm.status !== 'ok') { el.textContent = W('norows'); return; }
+window.BXGrid.render(el, {
+id: 'pa', group: 'pa', rows: liveRows(lm), rowKey: 'sheet_row', source: 'projects_live',
+ctl: true, filterRow: true, selKey: BX.liveSel,
+defaultSort: [{k: 'stage_short', dir: 'asc'}, {k: 'months_in_stage', dir: 'asc'}],
+redraw: () => { dash.draw('pagrid'); dash.draw('pacount'); },
+onRow: (p) => { BX.liveSel = p.sheet_row; refresh('pagrid', 'parec'); },
+});
+});
+dash.draw('pacount', (el) => {
+const lm = liveModel();
+if (lm.status !== 'ok') { el.textContent = ''; return; }
+el.textContent = fmt(liveRows(lm).length) + ' / ' + fmt(lm.projects.length);
+});
+dash.draw('pasrc', (el) => {
+const d = dash.data('projects_live_meta');
+const m = d.status === 'ok' && d.data[0];
+el.textContent = m && m.snapshot ? 'Projects & land tab, sheet last edited ' + (m.sheet_modified || 'not on record') + ', copied ' + m.snapshot + ' · click a project for its full record' : 'No copy of the Projects & land tab for this run.';
 });
 dash.draw('colpick', (el) => {
 const g = el.dataset.grid;
 const box = el.closest('.colpick');
 if (box && box.hidden) return;
-window.BXGrid.picker(el, g, g, false, () => { refresh(g === 'b' ? 'bgrid' : 'pgrid'); });
+window.BXGrid.picker(el, g, g, false, () => { refresh(GRIDS[g]); });
 });
 document.querySelectorAll('#metros .chip').forEach((chip) => {
 chip.addEventListener('click', () => {
@@ -548,7 +607,7 @@ const a = b.dataset.cp;
 if (a === 'all') window.BXGrid.showAll(g);
 else if (a === 'def') window.BXGrid.defaults(g);
 else if (a === 'close') { box.hidden = true; document.querySelectorAll('[data-colbtn="' + g + '"]').forEach((x) => x.setAttribute('aria-expanded', 'false')); }
-refresh('colpick', g === 'b' ? 'bgrid' : 'pgrid');
+refresh('colpick', GRIDS[g]);
 }));
 box.querySelectorAll('.cp-q').forEach((inp) => inp.addEventListener('input', () => {
 window.BXGrid.state(g, g, false).find = inp.value; refresh('colpick');
@@ -560,7 +619,7 @@ document.querySelectorAll('.colpick').forEach((box) => { box.hidden = true; });
 document.querySelectorAll('[data-resetgrid]').forEach((btn) => btn.addEventListener('click', () => {
 const g = btn.dataset.resetgrid;
 window.BXGrid.reset(g);
-refresh(g === 'b' ? 'bgrid' : 'pgrid', 'colpick');
+refresh(GRIDS[g], 'colpick');
 }));
 document.querySelectorAll('#projects').forEach((pane) => {
 const bar = pane.querySelector(':scope > .gtool');
@@ -599,5 +658,6 @@ if (e.key === 'ArrowUp') { e.preventDefault(); setH(h + 32); }
 if (e.key === 'ArrowDown') { e.preventDefault(); setH(h - 32); }
 });
 });
+document.querySelectorAll('#vsw .tab').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 paneChrome();
 })();

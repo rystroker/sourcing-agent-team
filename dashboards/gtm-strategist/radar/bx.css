@@ -226,3 +226,7 @@ padding: 20px max(16px, env(safe-area-inset-left, 0px)) 28px; display: grid; gap
 .bx .ru, .bx .ru.opening, .bx .ru.opening .sc, .bx .sc, .bx .pane, .bx .bxg .cx, .bx .bxg tr.opening .cx, .bx .ptog .chev { animation: none !important; transition: none !important }
 .bx .sc:hover:not(:disabled) { transform: none }
 }
+/* Projects view (Keenan, 2026-12-14): Builders | Projects switch; builder-only filters hide while Projects is open */
+.bx .vsw { margin: 0 0 6px }
+.bx .vsw .tab { font-size: 14px; font-weight: 600; padding: 8px 14px }
+.bx.v-p #f-hs, .bx.v-p #f-owner, .bx.v-p #f-conf, .bx.v-p .tog:has(#f-inv), .bx.v-p .tog:has(#f-excl) { display: none }
