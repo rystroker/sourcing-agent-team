@@ -121,7 +121,7 @@ Call dispositions (`hs_call_disposition` ids): Connected `f240bbac-87c9-4f6e-bf7
 Verified Contact `734d1a5e-3aee-47cf-97fc-d5abbaafb056`, Left voicemail
 `b2cf5968-551e-4856-9783-52b3da59a7d0`, No answer `73a0d17f-1163-4015-bdd5-ec830791da20`,
 Texted `96643d3f-e3ca-4ffb-803f-adbbfe5731fb`, Voice message confirmed `04cf9847-df73-4de3-9ba0-5162918c2ed2`,
-Wrong number `17b47fee-58de-441e-a44c-c6300d46f273`, Left live message `a4c4c377-d246-4b32-a13b-75a56a4cd0ff`.
+Wrong number `17b47fee-58de-441e-a44c-c6300d46f273`, Left live message `a4c4c377-d246-4b32-a13b-75a56a4cd0ff`, Busy `9d9162e7-6cf3-4944-bf63-4dff82258764`, Number not in service `a6e08046-02cf-4fff-9dbe-a1c93c8a2b68` (read live 2026-12-14).
 The one map in code is `scripts/pull_history.py` DISP; a new id fails the Rough activity pull's schema until added to both.
 
 **Scripted pulls (systems plan step 4, 2026-12-09).** Pulled files are built by script and validated against
