@@ -813,7 +813,7 @@ details.k-more>summary::-webkit-details-marker{display:none}details.k-more>summa
 <div class="bar" id="bar"></div>
 <div class="ws"><nav class="list" id="list" aria-label="Pool, ranked"></nav><div class="rcol"><article class="file" id="file" aria-live="polite"></article><div class="split" id="split" role="separator" aria-orientation="horizontal" aria-label="Drag to resize the two panels" tabindex="0"></div><aside class="file loanp" id="loan" aria-label="Loan check" aria-live="polite"></aside></div></div>
 <section style="margin-top:14px"><div class="acts"><button class="k-btn" id="reset">Clear all picks</button><span id="share" role="status" style="color:var(--muted);font-size:13px"></span><span id="msg" role="status"></span></div>
-<p><small>Each pick saves the moment you make it, for everyone. Pick Ben or Mike in the Pick column (dashed = not released). Release sends them to the Call Sheets at the next update (6:02 am, or when Claude rebuilds); the load is recorded in each rep's Rough.</small></p></section>
+<p><small id="picknote">Each pick saves the moment you make it, for everyone. Pick Ben or Mike in the Pick column (dashed = not released). Release sends them to the Call Sheets at the next update (6:02 am, or when Claude rebuilds); the load is recorded in each rep's Rough.</small></p></section>
 <script>
 const D=__DATA__, BANDS=__BANDS__, CAP=__CAP__, RS=__RS__;
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -849,7 +849,7 @@ function pmsg(t){const m=document.getElementById("share");if(m)m.textContent=t}
 function save(){save0();push()}
 async function push(){if(!DB)return;for(const r of D){const k=key(r),v=(k in P)?P[k]:"";if((k in SYNC?SYNC[k]:"")===v)continue;SYNC[k]=v;delete REL[k];delete SUG[k];
 try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:v,at:new Date().toISOString(),by:UID||""})}catch(e){pmsg("A pick was not saved for everyone ("+((e&&e.code)||"error")+"); it stays in this browser.")}}}
-(async()=>{try{if(RO){P={};REL={};SUG={};(SNAP||[]).forEach(x=>{if(x&&typeof x.builder==="string"&&x.pick in OK){P[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});preset();draw();pmsg("Ryan picks and releases on the GTM app; shown here as of the last update.");return}
+(async()=>{try{if(RO){P={};REL={};SUG={};(SNAP||[]).forEach(x=>{if(x&&typeof x.builder==="string"&&x.pick in OK){P[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});preset();draw();pmsg("Ryan picks and releases on the GTM app; shown here as of the last update.");const _rs=document.getElementById("reset");if(_rs)_rs.remove();const _pn=document.getElementById("picknote");if(_pn)_pn.textContent="View only. Ryan picks and releases on the GTM app. A released pick shows a clock icon; a pick with no clock is not released yet.";return}
 const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){pmsg("Picks are saved in this browser only.");return}
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>pmsg("Shared picks have not loaded yet; picks stay in this browser for now."),10000);
@@ -980,7 +980,7 @@ document.getElementById("list").addEventListener("click",ev=>{const s=ev.target.
 document.getElementById("file").addEventListener("click",ev=>{const b=ev.target.closest("[data-w]");if(b)pick(b.dataset.w)});
 document.addEventListener("keydown",ev=>{if(ev.target.closest("textarea,input")||ev.metaKey||ev.ctrlKey||ev.altKey)return;const k=ev.key.toLowerCase();
 if(k==="b")pick("Ben");else if(k==="m")pick("Mike");else if(k==="p")pick("Pass");else if(k==="j"){const O=order(),p=O.indexOf(cur);cur=O[Math.min(O.length-1,p+1)];draw()}else if(k==="k"){const O=order(),p=O.indexOf(cur);cur=O[Math.max(0,p-1)];draw()}});
-function clearAll(ev){if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};D.forEach(r=>{if(r.kept)P[key(r)]=""});save();armed=false;const r=document.getElementById("reset");if(r)r.textContent="Clear all picks";draw()}
+function clearAll(ev){if(RO)return;if(!armed){armed=true;ev.target.textContent="Click again to clear";return}P={};D.forEach(r=>{if(r.kept)P[key(r)]=""});save();armed=false;const r=document.getElementById("reset");if(r)r.textContent="Clear all picks";draw()}
 document.getElementById("reset").onclick=clearAll;
 preset();draw();
 </script>
