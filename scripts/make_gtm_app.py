@@ -58,7 +58,7 @@ TRIAGE_CSS = """
 #triage .tg-acts .k-btn[data-v=Hold][aria-pressed=true],#triage .tg-acts .k-btn[data-v=Out][aria-pressed=true]{background:var(--k-neutral);border-color:var(--k-neutral)}
 #triage .tg-more{background:var(--k-surface-2)}#triage .tg-more td{font-size:12.5px;color:var(--k-text-2)}#triage .tg-more b{color:var(--k-text)}
 #triage .tg-tog{all:unset;cursor:pointer;color:var(--k-action);font-size:12px;font-weight:600}
-#triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.45}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}
+#triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.7}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}
 #triage .tg-flow{font:500 13px var(--k-f-body,Inter);margin-left:12px;white-space:nowrap}
 #triage .tg-msg{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0}
 #triage tr.tg-done td{opacity:.55}
@@ -99,7 +99,7 @@ return `<small class="tg-stay">Stays on the Signal Radar</small>`}
    when the lead is released. The release run decides; the page only shows it and saves Ryan's override. */
 /* Ryan, 2026-12-14: "just show checkbox for phone number and/or email - show an icon for each if passed". Booleans from
    facts.contact_state (Keenan's tab, HubSpot, the lookup ledger); never a number or an address on the page */
-function conHtml(r){const c=r.contact||{},src=(c.src||[]).join(", ")||"none on record",
+function conHtml(r){const c=r.contact||{},src=(c.src||[]).map(s=>s==="Keenan"?"Keenan's tab":s).join(", ")||"none on record",
 ic=(on,svg,lab)=>`<span class="tg-ci${on?" on":""}" role="img" aria-label="${lab}${on?" on record":" not on record"}" title="${lab}${on?" on record ("+e(src)+")":(lab==="Email"&&c.phone?": no good email":" not on record")}">${svg}${on?'<b aria-hidden="true">✓</b>':""}</span>`;
 return ic(c.phone,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',"Phone")+
 ic(c.email,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4.2V18h16V8.2l-8 5-8-5zM4.6 6 12 10.6 19.4 6z"/></svg>',"Email")}
@@ -126,12 +126,13 @@ function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d
 <td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${placeHtml(r)}</td>
 <td>${r.hubspot_url&&/^https:\/\//.test(r.hubspot_url)?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener">Open ↗</a>`:"not in HubSpot"}</td>
 <td>${r.placed==="Needs contact"||r.placed==="Needs email"?`<small>Approved, waiting on ${r.placed==="Needs email"?"an email":"a contact"}</small>`:`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div>`}</td></tr>
-${open[r.id]?`<tr class="tg-more"><td colspan="12"><b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
+${open[r.id]?`<tr class="tg-more"><td colspan="12"><b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
 return `<tr class="tg-gh"><td colspan="12"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
 /* Ryan, 2026-12-09: "lets just have a Approval Release button on that Signal Radar page". The page queues the release
-   (db loan_requests, kind "release"); an hourly weekday check (8 am-6 pm ET) runs the loan check, the contact lookup and
+   (db loan_requests, kind "release"); Ryan, 2026-12-14 (D-029): the button starts the on-demand "Radar release" run (the
+   hourly Publisher was retired 2026-12-11); it runs the web check, the loan check, the contact lookup and
    the load to Allocation, then marks it done. Call sheets still change only in the morning. */
 const pend=()=>R.filter(r=>D[r.id]==="Approve"&&!OFF(r)).map(r=>r.id);
 const hm=t=>{try{return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})}catch(_){return ""}};
@@ -300,7 +301,7 @@ def rough_size_section(date):
     hi = int(_F.RULES["daily_cap"].get("hand_ceiling") or 115)
     return (f'<section class="card" id="rough-size"><h2>Rough size</h2>'
             f'<p class="note">Slots per rep in the Rough. Today: <b>{n}</b>. A larger size opens slots that fill through the Allocation Pool; '
-            f'a smaller size closes open slots only (no builder loses a slot). Applied at the next hourly update (weekdays 8 am to 6 pm ET) or the morning run, and logged on the Rules timeline.</p>'
+            f'a smaller size closes open slots only (no builder loses a slot). Applied at the next morning run (6:02 am ET, weekdays), and logged on the Rules timeline.</p>'
             f'<div class="k-bh-chips" style="align-items:center;gap:8px"><label>New size <input id="rsz-n" type="number" min="5" max="{hi}" value="{n}" style="width:5em"></label>'
             f'<button type="button" class="k-btn k-primary k-sm" id="rsz-go">Change size</button><span id="rsz-msg" class="note" role="status"></span></div>'
             f'<script>(()=>{{const CUR={n},HI={hi};let DB=null,UID="";const m=document.getElementById("rsz-msg"),say=t=>{{m.textContent=t}};'
