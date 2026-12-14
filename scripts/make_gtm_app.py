@@ -75,6 +75,7 @@ TRIAGE_CSS = """
 #triage .tg-co small{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;cursor:help}
 #triage th:last-child,#triage .tg-1row>td:last-child{position:sticky;right:0;z-index:1;background:var(--k-surface);box-shadow:-6px 0 6px -6px rgba(0,0,0,.25)}#triage tr.tg-done>td:last-child{opacity:1}#triage tr.tg-done .tg-acts{opacity:.55}
 /* Ryan, 2026-12-14: one look in every view: fixed column widths (Verify, Held, Needs contact, Needs email line up) */
+#triage .tg-sort{all:unset;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}#triage .tg-sort:hover{color:var(--k-text)}#triage .tg-sort:focus-visible{outline:2px solid var(--k-action);outline-offset:2px;border-radius:2px}#triage th[aria-sort=ascending] .tg-sort,#triage th[aria-sort=descending] .tg-sort{color:var(--k-action)}
 #triage table.tg-fix{table-layout:fixed;min-width:1492px}#triage table.tg-fix .tg-1row>td{overflow:hidden;text-overflow:ellipsis}#triage table.tg-fix .tg-1row .tg-b{display:inline-flex;max-width:100%;min-width:0;gap:4px;align-items:center}#triage .tg-bn{overflow:hidden;text-overflow:ellipsis;min-width:0}#triage .tg-b a{flex:none}#triage table.tg-fix .tg-cis{white-space:nowrap}
 #triage .tg-ck{font-size:14px;line-height:18px;min-width:14px}#triage .tg-ck svg{width:15px;height:13px;vertical-align:-1px}#triage .tg-ci svg{width:14px;height:14px}#triage .tg-cis,#triage .tg-ci{margin-right:2px}
 #triage .tg-reqd,#triage .tg-reqd[disabled]{opacity:1;background:var(--k-neutral-soft);color:var(--k-text-2);border-color:var(--k-border);cursor:default}   /* Ryan, 2026-12-07: grey once requested */
@@ -204,9 +205,20 @@ REL&&REL.status==="requested"?`Saved ${e(hm(REL.at))} ET · `+(FIRE==="started"?
 REL&&REL.status==="done"?`Released ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:
 REL&&REL.status==="blocked"?`Stopped ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:"";
 return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1"${n&&!q?"":" disabled"}>${q?(REL.status==="running"?"Release running":"Release saved"):`Release ${n} approval${n===1?"":"s"} to Allocation`}</button>${st?`<small>${st}</small>`:""}</span>`}
+/* Ryan, 2026-12-14: "allow the ability to sort by each column": a header click sorts the rows inside every group by what the
+   column shows; again reverses; a third click returns to the triage order. Checks sort pass, unclear, fail; blanks (not run, not on record) always last */
+const COLS=[["Builder"],["Project / address"],["Market"],["Why now"],["Date"],["Lots","n"],["Grade"],["Web","tg-cc","Web presence check"],["Loan","tg-cc","Loan check"],["Contact","tg-cc","Contact check"],["Other","tg-cc"],["Your call"]];
+let SRT={c:-1,d:1};
+function sortKey(r,i){const lab=COLS[i][0];if(lab==="Date")return r.date||null;if(lab==="Lots")return +r.lots>0?+r.lots:null;
+const t=document.createElement("tbody");t.innerHTML=rowHtml(r);const c=t.rows[0]&&t.rows[0].cells[i];if(!c)return "";
+if(/tg-cc/.test(c.className)&&lab!=="Other"){const k=c.querySelector(".tg-ck");return !k?null:k.classList.contains("ok")?0:k.classList.contains("warn")?1:k.classList.contains("bad")?2:null}
+if(lab==="Your call"){const p=c.querySelector("[aria-pressed=true]");return (p?p.textContent:c.textContent||"").trim().toLowerCase()||null}
+return (c.textContent||"").trim().toLowerCase()||null}
+function sortRows(a){if(SRT.c<0)return a;const K=new Map(a.map(r=>[r.id,sortKey(r,SRT.c)]));
+return a.slice().sort((x,y)=>{const p=K.get(x.id),q=K.get(y.id);if(p==null||q==null)return (p==null)-(q==null);return (p<q?-1:p>q?1:0)*SRT.d})}
 function draw(){const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
 const mets=[...new Set(R.filter(r=>inView(r,view)).map(r=>r.metro))].sort();
-const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});
+const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});G.forEach(g=>{g.rows=sortRows(g.rows)});
 const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
 const body=groups.map(([k,g])=>{const n=lim[view+gb+k]||25,run=g.rows.filter(r=>r.loan&&r.loan!=="Not run").length,req=g.rows.filter(r=>loanOf(r)==="Requested").length,todo=g.rows.filter(r=>loanOf(r)==="Not run");
 const sk=view+gb+k,closed=!!shut[sk];
@@ -217,10 +229,11 @@ root.querySelector(".tg-body").innerHTML=`<style>.tg-1row>td{white-space:nowrap;
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally"><b>${dec("Approve")}</b> ready · <b>${R.filter(r=>r.placed==="Needs contact"||r.placed==="Needs email").length}</b> waiting on contact · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> out · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> left</span>${relHtml()}</div>
-<div class="k-tw"><table class="k-table tg-fix"><colgroup><col style="width:260px"><col style="width:200px"><col style="width:84px"><col style="width:128px"><col style="width:62px"><col style="width:44px"><col style="width:78px"><col style="width:44px"><col style="width:44px"><col style="width:174px"><col style="width:176px"><col style="width:196px"></colgroup><thead><tr><th>Builder</th><th>Project / address</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Grade</th><th class="tg-cc" title="Web presence check">Web</th><th class="tg-cc" title="Loan check">Loan</th><th class="tg-cc" title="Contact check">Contact</th><th class="tg-cc">Other</th><th>Your call</th></tr></thead><tbody>
+<div class="k-tw"><table class="k-table tg-fix"><colgroup><col style="width:260px"><col style="width:200px"><col style="width:84px"><col style="width:128px"><col style="width:62px"><col style="width:44px"><col style="width:78px"><col style="width:44px"><col style="width:44px"><col style="width:174px"><col style="width:176px"><col style="width:196px"></colgroup><thead><tr>${COLS.map(([lab,cls,tip],i)=>`<th${cls?` class="${cls}"`:""} aria-sort="${SRT.c===i?(SRT.d>0?"ascending":"descending"):"none"}"><button type="button" class="tg-sort" data-sort="${i}"${tip?` title="${tip}"`:""}>${lab}<span aria-hidden="true">${SRT.c===i?(SRT.d>0?" ▲":" ▼"):""}</span></button></th>`).join("")}</tr></thead><tbody>
 ${body||`<tr><td colspan="12">${view==="Needs contact"||view==="Needs email"?"None waiting on a contact.":"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
+if(b.dataset.sort!=null){const i=+b.dataset.sort;SRT=SRT.c!==i?{c:i,d:1}:SRT.d>0?{c:i,d:-1}:{c:-1,d:1};draw();return}
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
 if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
 if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
