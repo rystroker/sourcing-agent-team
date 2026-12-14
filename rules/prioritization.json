@@ -844,10 +844,18 @@
     "NO DATA"
    ],
    "unlock_order": [
+    "approved",
     "loan",
     "window",
     "web",
     "builder"
+   ],
+   "unlock_requires": "approved",
+   "unlock_terminal": [
+    "none_found",
+    "no_entity",
+    "no_officer",
+    "bad_email"
    ]
   },
   "contacts": {

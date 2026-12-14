@@ -155,17 +155,12 @@ def merge_today(date, builders):
             print(f"merged {len(new)} rows for {len(builders)} loaded builder(s) into runs/{date}/{name}")
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--date", required=True)
-    ap.add_argument("--snap", default="", help="the lead-tab snapshot (default: the one lead-triage.json names)")
-    ap.add_argument("--merge", action="store_true", help="mid-day load: after today's run, rebuild candidates and the Call List in a "
-                    "scratch folder and merge only the loaded builders' rows into today's files (the rest of the day's list stays as built)")
-    ap.add_argument("--dry-run", action="store_true", help="say what would load; write nothing but radar-loaded.json")
-    a = ap.parse_args()
-    rd = os.path.join(ROOT, "runs", a.date)
-    tp = newest("runs/*/radar-triage.json", a.date)
-    lp = newest("runs/*/lead-triage.json", a.date)
+def approved_calls(date):
+    """(calls, lead-triage dict, lead-triage path): every lead approved on or before date, by Ryan on the Radar or by the
+    Verify rule. One home of "approved" (this loader and scripts/unlock_queue.py; Ryan, 2026-12-14: the contact check runs
+    only for leads approved to go to the Allocation Pool). A rule approval carries "at" = the verdict file's date."""
+    tp = newest("runs/*/radar-triage.json", date)
+    lp = newest("runs/*/lead-triage.json", date)
     if not (tp and lp):
         raise SystemExit("no radar-triage.json or lead-triage.json on or before this date: nothing to load")
     calls = {d["id"]: d for d in json.load(open(tp, encoding="utf-8"))["docs"]}
@@ -175,12 +170,13 @@ def main():
     lt = json.load(open(lp, encoding="utf-8"))
     held_by_checks = {r["id"] for r in lt["rows"] if r.get("suggest") == "Hold"}
     if LT.P["intake"]["verify"].get("auto_decide", {}).get("approve"):
-        vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
+        vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= date]
         for v in (csv.DictReader(open(vps[-1], encoding="utf-8")) if vps else []):
             # the rule approves only what our own checks let through (Ryan, 2026-12-09: the 6 gates; unknown is a fail):
             # a lead triage holds (held name, no builder, already building, past window ...) is never rule-approved
             if v.get("rule") == "Approve" and v["id"] not in calls and v["id"] not in held_by_checks:
-                calls[v["id"]] = {"id": v["id"], "decision": "Approve", "builder": v.get("builder", ""), "by": "rule"}
+                calls[v["id"]] = {"id": v["id"], "decision": "Approve", "builder": v.get("builder", ""), "by": "rule",
+                                  "at": vps[-1].split(os.sep)[-3]}
     rows = {r["id"]: r for r in lt["rows"]}
     # gate 3 (Ryan, 2026-12-10, "a"): a parcel found owned by someone else after Ryan approved the lead withdraws that
     # approval; an approval made after the parcel was read stands (Ryan saw the evidence)
@@ -189,6 +185,22 @@ def main():
         if c.get("decision") == "Approve" and c.get("by") != "rule" and r_.get("parcel_checked_on") \
                 and r_["parcel_checked_on"] > (c.get("at") or "")[:10]:
             del calls[i]
+    return calls, lt, lp
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--snap", default="", help="the lead-tab snapshot (default: the one lead-triage.json names)")
+    ap.add_argument("--merge", action="store_true", help="mid-day load: after today's run, rebuild candidates and the Call List in a "
+                    "scratch folder and merge only the loaded builders' rows into today's files (the rest of the day's list stays as built)")
+    ap.add_argument("--dry-run", action="store_true", help="say what would load; write nothing but radar-loaded.json")
+    a = ap.parse_args()
+    rd = os.path.join(ROOT, "runs", a.date)
+    calls, lt, lp = approved_calls(a.date)
+    tp = newest("runs/*/radar-triage.json", a.date)
+    vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
+    rows = {r["id"]: r for r in lt["rows"]}
     # a lead Ryan approved whose builder is now worked (in a Rough, owner cleanup) is attached at intake, not triaged
     # (scripts/lead_triage.py); it still loads, so its project joins the builder's card (2026-12-09 regression fix)
     ap_ = os.path.join(os.path.dirname(lp), "lead-attached.json")
@@ -220,9 +232,8 @@ def main():
 
     def bad_contact(d):
         """Ryan, 2026-12-09: an Elementix contact whose emails are all flagged (risky, unknown, an employer address) is
-        not a validated contact: bad contact info, filtered out until analysed."""
-        ems = [e.strip() for n in "12" for e in re.split(r";", d.get(f"contact_{n}_emails") or "") if e.strip()]
-        return bool(ems) and not any(LT.F.email_ok(e) for e in ems)
+        not a validated contact: bad contact info, filtered out until analysed. One definition: facts.usable_contact."""
+        return has_contact(d) and not LT.F.usable_contact(d)
     # a contact already in HubSpot (newest board pull, by company id then builder name): one home, facts.in_hubspot
     in_hubspot = lambda t, c: bool(t) and (LT.F.in_hubspot(t, a.date) or LT.F.in_hubspot({"builder": c.get("builder")}, a.date))
     report, load = [], []

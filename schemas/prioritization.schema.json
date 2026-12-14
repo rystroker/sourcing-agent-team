@@ -2030,7 +2030,9 @@
      "type": "object",
      "required": [
       "unlock_loan_results",
-      "unlock_order"
+      "unlock_order",
+      "unlock_requires",
+      "unlock_terminal"
      ],
      "additionalProperties": false,
      "properties": {
@@ -2048,6 +2050,7 @@
        "items": {
         "type": "string",
         "enum": [
+         "approved",
          "loan",
          "window",
          "builder",
@@ -2055,6 +2058,26 @@
         ]
        },
        "minItems": 1,
+       "uniqueItems": true
+      },
+      "unlock_requires": {
+       "type": "string",
+       "enum": [
+        "approved",
+        "suggested"
+       ]
+      },
+      "unlock_terminal": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "none_found",
+         "no_entity",
+         "no_officer",
+         "bad_email"
+        ]
+       },
        "uniqueItems": true
       }
      }

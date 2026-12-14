@@ -559,6 +559,34 @@ def has_contact(d):
     return any((d.get(f"contact_{n}_{k}") or "").strip() for n in "12" for k in ("phones", "emails"))
 
 
+def usable_contact(d):
+    """A contact row the loader can place: a phone, or an email that passes email_ok. One home for "has a contact" in the
+    lead chain (unlock_queue, load_approved, leads): a row whose only emails are flagged is NOT usable (Ryan, 2026-12-14
+    audit: two definitions left Veer, JS Development and Famori stuck in Needs contact, never queued)."""
+    ems = [e for n in "12" for e in (d.get(f"contact_{n}_emails") or "").split(";") if e.strip()]
+    if ems:
+        # Ryan, 2026-12-09: "this example is appropriately flagged and should not qualify as a validated contact": a row whose
+        # emails are all flagged is bad contact info, even with a phone (load_approved.bad_contact)
+        return any(email_ok(e) for e in ems)
+    return any((d.get(f"contact_{n}_phones") or "").strip() for n in "12")
+
+
+LOOKUPS = os.path.join(ROOT, "data", "registry", "contact-lookups.csv")
+LOOKUP_COLS = ["id", "builder", "date", "status", "note"]
+
+
+def lookups(date):
+    """{lead id: newest row} of data/registry/contact-lookups.csv on or before date: the outcome of each paid contact lookup
+    (found / none_found / no_entity / no_officer / bad_email / cap). Statuses only, never a phone, email or name, so it is
+    tracked in git and the cloud run sees it (Ryan, 2026-12-14 audit: a lookup that found nothing left no record)."""
+    out = {}
+    if os.path.exists(LOOKUPS):
+        for r in csv.DictReader(open(LOOKUPS, encoding="utf-8")):
+            if r["date"] <= date and (r["id"] not in out or r["date"] >= out[r["id"]]["date"]):
+                out[r["id"]] = r
+    return out
+
+
 def email_ok(e):
     """An email fit for outreach and the HubSpot email field: untagged, or tagged "(deliverable)". Any other tag (risky,
     unknown, employer) fails. One home (load_approved.bad_contact, release_creates)."""

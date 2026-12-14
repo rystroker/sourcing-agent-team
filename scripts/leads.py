@@ -51,10 +51,9 @@ def contact_of(r, ex, date):
     if F.in_hubspot(r, date):
         return "hubspot"
     if ex and F.has_contact(ex):
-        if any((ex.get(f"contact_{n}_phones") or "").strip() for n in "12"):
-            return "phone"
-        ems = [e for n in "12" for e in (ex.get(f"contact_{n}_emails") or "").split(";") if e.strip()]
-        return "email" if any(F.email_ok(e) for e in ems) else "bad"
+        if not F.usable_contact(ex):   # one definition (facts.usable_contact): all emails flagged = bad, even with a phone
+            return "bad"
+        return "phone" if any((ex.get(f"contact_{n}_phones") or "").strip() for n in "12") else "email"
     return ""
 
 
@@ -99,12 +98,22 @@ def build(date):
     web = {}   # the website fact per lead (facts.web_presence; Ryan 2026-12-10): yes / no / unknown + source kind, never the domain
     for r in rows + attached:
         web[r["id"]] = F.web_presence(r.get("builder", ""), r.get("hubspot_id") or None, date)
+    TRIED = F.lookups(date)   # Ryan, 2026-12-14 audit: each paid lookup's outcome, so a lead is never bought twice
     uq = {x["id"]: x for x in UQ.queue(rows, FA, UQ.found_contacts(date), UQ.PL["unlock_loan_results"], lambda r: F.in_hubspot(r, date),
-                                         web=lambda r: web[r["id"]][0])}
+                                         web=lambda r: web[r["id"]][0], approved=UQ.approvals(date), tried=TRIED)}
     out = []
     for r in rows:
         f, v, pl = FA.get(r["id"], {}), V.get(r["id"], {}), PLC.get(r["id"], {})
         st, pat, own, nxt = stage_of(r, v, pl)
+        if st == "Needs contact":
+            # Ryan, 2026-12-14 audit: Needs contact always names what happened and who acts next
+            t_ = TRIED.get(r["id"]) or {}
+            if t_.get("status") in UQ.PL.get("unlock_terminal", []):
+                pat = {"none_found": "lookup found no phone or email", "no_entity": "lookup found no matching entity",
+                       "no_officer": "lookup found no officer", "bad_email": "lookup found only a flagged email"}[t_["status"]] + f" ({t_['date']})"
+                own, nxt = "Ryan", "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit"
+            elif r["id"] in uq:
+                own, nxt = "Claude", "contact lookup on the next Release run (or the morning run)"
         g = VR.gates(r, f, day, contact_of(r, EX.get(r["id"]), date), VR.tie_inputs(r, f, date))
         _shadow = set() if VR.AC["fail_holds"] else {"theirs"}
         _failed = [k for k in VR.GATES if g[k][0] == "fail" and k not in _shadow]
