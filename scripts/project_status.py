@@ -15,6 +15,8 @@ One status per project, the first that applies:
   builder level: the builder in a rep's Rough or engaged with one; picked or passed in Allocation; removed from a
                  Rough; owned by a rep in HubSpot
   else "Needs review".
+A new project of a builder already with a rep counts as Assigned, not Needs review: it goes to that rep
+(Keenan, 2026-12-14, "a").
 
     python3 -I scripts/project_status.py --date 2026-12-14     # counts by status
     python3 -I scripts/project_status.py --test
