@@ -1,0 +1,8 @@
+{
+ "trigger_id": "trig_01PX8Ri9rQxuCCpvc3YueEqq",
+ "name": "Radar release",
+ "created": "2026-12-14",
+ "why": "D-029: Ryan, 2026-12-14, \"Release button launches the run, morning run as backstop\"; \"yes, create the Radar release task\"",
+ "fires": "on demand only (no schedule); fresh session per fire; the Release button passes \"Release doc <id>\"",
+ "connectors": "none stored at create (the org's API refused the parameter); HubSpot and Elementix must be added at https://claude.ai/code/routines/trig_01PX8Ri9rQxuCCpvc3YueEqq"
+}
