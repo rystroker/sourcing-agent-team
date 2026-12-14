@@ -133,7 +133,7 @@ def lead_queue(date, lookups=None, calls=None, rows=None):
     # Allocation is looked up before approval, approved ones first, so the Web column shows a result when he decides
     for i, r in sorted(rows.items(), key=lambda kv: (kv[1].get("order") or 0)):
         b = r.get("builder", "")
-        if r.get("placed") == "Allocation" or F.bkey(b) in seen:
+        if r.get("placed") == "Allocation" or not b.strip() or F.bkey(b) in seen:   # no builder name: nothing to search
             continue
         st, why, _ = F.web_gate(b, r.get("hubspot_id") or None, date, L)
         if st == "wait" and not why.startswith("checked"):
