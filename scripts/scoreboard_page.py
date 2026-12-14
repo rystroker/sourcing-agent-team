@@ -153,6 +153,16 @@ def build(date):
     out["loop_terms"] = f"{len(_ld['arms']['loop']['steps'])} touches in {_ld['length_bd']} business days"
     out["attention"] = attention(out, sb, date)
     out["calendar"] = jl(os.path.join(run, "calendar.json"))   # Ryan, 2026-12-07: the rolling 2-week calendar (pull_calendar.py)
+    C = out["calendar"]
+    if C and out.get("goal"):                      # audit + outside panel, 2026-12-14: one "engaged" count on the page, the goal's
+        for tag, _n, _s in REPS:
+            real = [x for x in (((st.get("reps") or {}).get(tag) or {}).get("exited") or [])
+                    if str(x.get("reason", "")).startswith("engaged") and "HubSpot lifecycle" not in str(x.get("reason", ""))]
+            for d_ in C.get("days", []):
+                v = ((C.get("reps") or {}).get(tag) or {}).get(d_)
+                if v is not None:
+                    v["wins"] = [w for w in v.get("wins", []) if w.get("kind") != "engaged"] + [
+                        {"tracked": True, "kind": "engaged", "name": x.get("builder", "")} for x in real if str(x.get("event_date", ""))[:10] == d_]
     return out
 
 
@@ -216,9 +226,19 @@ def weekly_goal(sb, st, today, rules=None):
         live = [r for r in rows if not r["future"]]
         tot = lambda k: (sum(r[k] for r in live if r.get(k) is not None) if any(r.get(k) is not None for r in live) else None)
         cur = next((r for r in live if r.get("current")), None) or {}
-        p4 = [by.get((w0 - dt.timedelta(days=7 * i)).isoformat()) or {} for i in (4, 3, 2, 1)]
-        prev4 = sum(w["submissions"] for w in p4 if w.get("submissions") is not None) if all(w.get("submissions") is not None for w in p4) else None
-        out["reps"][tag] = {"before": before, "prev4_submissions": prev4, "weeks": rows, "engaged": sum(len(r["engaged"]) for r in live), "started_this_week": cur.get("started"),
+        p4m = [w0 - dt.timedelta(days=7 * i) for i in (4, 3, 2, 1)]
+        p4 = [by.get(m.isoformat()) or {} for m in p4m]
+        tot4 = lambda k: sum(w[k] for w in p4) if all(w.get(k) is not None for w in p4) else None
+        prev4 = tot4("submissions")
+        tracked = [m for m in p4m if rough_from and m + dt.timedelta(days=6) >= rough_from]
+        rs = (st.get("reps") or {}).get(tag) or {}
+        real = [x for x in (rs.get("exited") or []) if str(x.get("reason", "")).startswith("engaged") and "HubSpot lifecycle" not in str(x.get("reason", ""))]
+        entered_n = sum(1 for s in (rs.get("slots") or []) if s.get("status") == "filled") + len(rs.get("exited") or [])
+        prev = {"started": tot4("new_builders"), "submissions": prev4, "capital_review": tot4("capital_review"),
+                "engaged": sum(len(RK.engaged_this_week(st, tag, m, effort_only=True)) for m in tracked) if tracked else None,
+                "engaged_since": rough_from.isoformat() if tracked and rough_from > p4m[0] else None}
+        cohort = {"entered": entered_n, "engaged": len(real), "since": rough_from.isoformat() if rough_from else None}
+        out["reps"][tag] = {"before": before, "prev4_submissions": prev4, "prev": prev, "cohort": cohort, "weeks": rows, "engaged": sum(len(r["engaged"]) for r in live), "started_this_week": cur.get("started"),
                             "submissions": tot("submissions"), "capital_review": tot("capital_review")}
     return out
 
@@ -367,6 +387,9 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 .at-do{font-size:13px;margin-top:6px}.at-src{display:block;font-size:11.5px;color:var(--k-text-3)}
 .sb-det{margin:var(--k-sp-4) 0}.sb-det>summary{cursor:pointer;font-weight:600;color:var(--k-action);padding:10px 4px}.sb-det>.k-card{margin-top:var(--k-sp-3)}
 .at-fold{margin-top:10px}.at-fold>summary{cursor:pointer;color:var(--k-action);font-weight:600}
+#s-goal .gl-t th small{display:block;font-weight:400;color:var(--k-text-2);font-size:11.5px}#s-goal .gl-c b{font:600 22px/1.2 var(--k-f-num)}#s-goal .gl-c small{color:var(--k-text-2)}
+#s-goal .gl-sub{display:block;font-size:12px;color:var(--k-text-2);margin-top:2px}#s-goal .gl-t td,#s-goal .gl-t th{padding:10px 10px;vertical-align:top}#s-goal .gl-t tbody th{text-align:left;white-space:nowrap}
+#s-goal .gl-team td,#s-goal .gl-team th{border-top:2px solid var(--k-border-2);background:var(--k-surface-2)}.gl-takes{margin:10px 0 0;padding-left:18px;font-size:13.5px}.gl-takes li{margin:3px 0}
 #s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
 #s-goal .gl-p td{color:var(--k-text-3,var(--k-text-2));font-size:12.5px}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
 #s-att details{margin-top:6px;font-size:13px}#s-att summary{cursor:pointer;color:var(--k-action);font-weight:600}
@@ -374,11 +397,13 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Rep"></div><div class="k-seg" id="persw" role="group" aria-label="Period"></div></div></header>
 <section class="k-card" id="s-goal" hidden></section>
-<section class="k-card" id="s-out"></section>
 <section class="k-card" id="s-att" hidden></section>
-<section class="k-card" id="s-cal" hidden></section>
+<section class="k-card" id="s-out"></section>
 <section class="k-card" id="s-kpi" hidden></section>
+<details class="sb-det" id="s-det0"><summary>Daily effort and the Rough: last 2 weeks by day, slots and late steps</summary>
+<section class="k-card" id="s-cal" hidden></section>
 <section class="k-card" id="s-rough"></section>
+</details>
 <details class="sb-det" id="s-det"><summary>More detail: engagement rate, cadence, activity logged, split test</summary>
 <section class="k-card" id="s-eng"></section>
 <section class="k-card" id="s-cad"></section>
@@ -468,7 +493,7 @@ ${TL("Pull-through to Capital Review",e(ptxt),`Capital Review entries ÷ submiss
 <div class="cols"><div><div class="k-label">Capital Review by month, company</div>
 <div class="bars" role="img" aria-label="Capital Review by month">${months.map((m,i)=>`<div class="b${i===months.length-1?" cur":""}"><span>${H.capital_review_by_month[m]??""}</span><i style="height:${100*(H.capital_review_by_month[m]||0)/mx}%"></i></div>`).join("")}</div>
 <div class="blab">${months.map(m=>`<span>${mon(m)}${m===curM?"*":""}</span>`).join("")}</div>${months.includes(curM)?`<p class="k-cn" style="margin-top:4px">* month so far</p>`:""}</div>
-<div><div class="k-label">This month's deals</div>${deals.length?deals.map(d=>`<div class="deal"><b>${e(d.deal)}</b>${Kit.rep(ownerShort(d.owner))}<span>entered ${e(dshort(d.entered))}</span>${Kit.chip("now "+d.stage,/HOLD/i.test(d.stage)?"warn":/Lost|Dead/i.test(d.stage)?"bad":"neutral")}</div>`).join(""):`<p class="empty">None this month.</p>`}</div></div>`}
+<div><div class="k-label">This month's deals</div>${deals.length?deals.map(d=>`<div class="deal"><b>${e(d.deal)}</b>${Kit.rep(ownerShort(d.owner))}<span>entered ${e(dshort(d.entered))} · ${Math.max(0,Math.round((new Date(D.date+"T12:00:00")-new Date(d.entered+"T12:00:00"))/864e5))} days ago</span>${Kit.chip("now "+d.stage,/HOLD/i.test(d.stage)?"warn":/Lost|Dead/i.test(d.stage)?"bad":"neutral")}</div>`).join(""):`<p class="empty">None this month.</p>`}</div></div>`}
 function engagement(){const R=D.eng_rate,el=document.getElementById("s-eng");
 if(!R){el.innerHTML=`<h2>Engagement rate</h2><p class="empty">${NR}: the daily engagement pull did not run.</p>`;return}
 const G=R.goals,B=R.baseline;const bar=(pct,lab,sub)=>`<div class="erow"><div class="en"><b>${e(lab)}</b><small>${e(sub)}</small></div><div class="et" role="img" aria-label="${e(lab)} ${pct}% against ${G.expectation}% and ${G.gold}%"><i style="width:${Math.min(100,(pct||0)/50*100)}%"></i><span class="g1" style="left:${G.expectation/50*100}%"></span><span class="g2" style="left:${G.gold/50*100}%"></span></div><div class="ev">${pct==null?NR:pct+"%"}</div></div>`;
@@ -513,22 +538,46 @@ ${S.comparison==null?`<div class="banner">${e(String(S.comparison_note||"Too ear
 function sources(){const Q=D.query_refs||{};
 document.getElementById("s-src").innerHTML=`<details class="src"><summary>Data gaps and sources</summary><ul>${(D.gaps||[]).concat((D.flags||[]).filter(f=>!/^Loop late/.test(f))).map(g=>`<li>${e(g)}</li>`).join("")}</ul><p>${e(D.check)}</p><ul>${Object.entries(Q).map(([k,q])=>`<li>${e(k.replace(/_/g," "))}: HubSpot queries ${e([].concat(q).join(", "))}</li>`).join("")}</ul><p>Full detail: runs/${e(D.date)}/scoreboard.md</p></details>`}
 /* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
-   score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json. */
+   score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json.
+   Build 2 (four reviewers + a 12-person outside panel, same day): one row per rep; the last 4 weeks under every goal so
+   day 1 is not a wall of zeros; late steps and open slots in the same row; one line on what the goal takes. */
 function goal(){const G=D.goal,el=document.getElementById("s-goal");if(!G){el.hidden=true;return}el.hidden=false;
 const gd=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});   // week dates cross the year end
-const nv=x=>x==null?NR:x,of=(x,g)=>`${nv(x)} <small style="font-weight:400;color:var(--k-text-2)">of ${g}</small>`;
-const cards=shown().map(r=>{const R=G.reps[r];if(!R)return "";
-const names=R.weeks.flatMap(w=>w.future?[]:w.engaged.map(x=>`${e(x.builder)} <small>(${e(dshort(x.date))})</small>`));
+const nv=x=>x==null?NR:x,S=shown(),add=(a,b)=>a==null||b==null?null:a+b;
+const pace=(x,g)=>{if(x==null||G.day_no<=1)return "";const need=g*G.day_no/G.days;return x>=need?Kit.chip("on pace","ok"):Kit.chip("behind pace","warn")};
+const c=(x,g,sub,p)=>`<td class="n gl-c"><b>${nv(x)}</b>${g==null?"":` <small>of ${g}</small>`} ${p||""}<span class="gl-sub">${sub}</span></td>`;
+const lastW=(v,extra)=>`last 4 weeks: ${nv(v)}${extra||""}`;
+const row=(name,X,P,late,open,cap,n)=>`<tr><th>${name}</th>
+${c(X.engaged,G.goals.engaged*n,lastW(P.engaged,P.engaged_since?` since ${e(gd(P.engaged_since))}`:""),pace(X.engaged,G.goals.engaged*n))}
+${c(X.started,G.goals.started*n,lastW(P.started,P.started==null?"":` · ${(P.started/4).toFixed(1)} a week`))}
+${c(X.submissions,G.goals.submissions*n,lastW(P.submissions),pace(X.submissions,G.goals.submissions*n))}
+${c(X.capital_review,null,lastW(P.capital_review))}
+<td class="n gl-c">${late?Kit.chip(late+" late","bad"):'<span class="empty">none</span>'}</td>
+<td class="n gl-c">${open>5?Kit.chip(open+" open","warn"):`<b>${open}</b> open`}<span class="gl-sub">of ${cap} slots</span></td></tr>`;
+const per=S.map(r=>{const R=G.reps[r],K=D.reps[r].rough||{};return {r,X:{engaged:R.engaged,started:R.started_this_week,submissions:R.submissions,capital_review:R.capital_review},P:R.prev||{},late:(K.late||[]).length,open:(K.cap||0)-(K.slots||0),cap:K.cap||0}});
+const sumK=(k,o)=>per.reduce((a,x)=>add(a,x[o][k]),0);
+const team=per.length>1?row("Ben + Mike",{engaged:sumK("engaged","X"),started:sumK("started","X"),submissions:sumK("submissions","X"),capital_review:sumK("capital_review","X")},
+{engaged:sumK("engaged","P"),started:sumK("started","P"),submissions:sumK("submissions","P"),capital_review:sumK("capital_review","P"),engaged_since:(per[0].P||{}).engaged_since},per.reduce((a,x)=>a+x.late,0),per.reduce((a,x)=>a+x.open,0),per.reduce((a,x)=>a+x.cap,0),per.length):"";
+/* what the goal takes, from the rep's own numbers: the Rough's own engaged share when it has one, else the lifetime rate */
+const takes=S.map(r=>{const R=G.reps[r],C=R.cohort||{},L=((D.eng_rate||{}).reps||{})[r]||{};
+const own=C.entered>=10&&C.engaged>0?C.engaged/C.entered:null,rate=own!=null?own:(L.pct?L.pct/100:null);if(!rate)return "";
+const need=Math.ceil(G.goals.engaged/rate),wk=Math.ceil(need/G.weeks_in_window);
+return `<li><b>${e(D.reps[r].short)}:</b> ${C.entered?`${C.engaged} of ${C.entered} builders in the Rough since ${e(gd(C.since))} have engaged`:""}${own!=null?` (${Math.round(100*own)}%)`:`; lifetime rate ${L.pct}%`}. At that rate ${G.goals.engaged} engaged takes about ${need} starts in ${G.weeks_in_window} weeks, <b>${wk} a week</b>${wk>G.goals.started?` ${Kit.chip("above the floor of "+G.goals.started,"warn")}`:""}.</li>`}).join("");
+const names=S.flatMap(r=>G.reps[r].weeks.flatMap(w=>w.future?[]:w.engaged.map(x=>`${e(x.builder)} <small>(${e(D.reps[r].short)}, ${e(gd(x.date))})</small>`)));
+const wk=r=>{const R=G.reps[r];
+const past=(R.before||[]).map(w=>`<tr class="gl-p"><td>${e(gd(w.week[0]))} <small>before the goal</small></td><td class="n">${nv(w.started)}</td><td class="n">${w.engaged==null?'<span class="empty" title="The Rough had not started">not tracked</span>':w.engaged}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
 const rows=R.weeks.map((w,i)=>w.future?`<tr><td>Week ${i+1} <small>${e(gd(w.week[0]))}</small></td><td class="n" colspan="4"><span class="empty">starts ${e(gd(w.week[0]))}</span></td></tr>`:
 `<tr${w.current?' style="font-weight:600"':""}><td>Week ${i+1} <small>${e(gd(w.week[0]))}${w.current?" · now":""}</small></td><td class="n">${nv(w.started)} <small>of ${w.started_goal}</small></td><td class="n">${w.engaged.length}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
-const past=(R.before||[]).map(w=>`<tr class="gl-p"><td>${e(gd(w.week[0]))} <small>before the goal</small></td><td class="n">${nv(w.started)}</td><td class="n">${w.engaged==null?'<span class="empty" title="The Rough had not started">not tracked</span>':w.engaged}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
-return `<div class="repcard"><h3>${e(D.reps[r].name)}</h3>
-<div class="k-tiles gl-h">${TL("New builders engaged",of(R.engaged,G.goals.engaged),`Goal · ${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}`)}</div>
-<div class="k-tiles gl-s">${TL("New builders started this week",of(R.started_this_week,G.goals.started),"weekly floor",{sm:1})}${TL("Project submissions",of(R.submissions,G.goals.submissions),"the score · same 4 weeks",{sm:1})}</div>
-<div class="k-tw"><table class="k-table"><thead><tr><th>Week</th><th class="n">Started</th><th class="n">Engaged</th><th class="n">Submissions</th><th class="n">Capital Review</th></tr></thead><tbody>${past}${rows}</tbody></table></div>
-${names.length?`<p style="margin:8px 0 0;font-size:13.5px"><b>Engaged:</b> ${names.join(" · ")}</p>`:""}</div>`}).join("");
-const hol=G.weeks_note?` ${e(G.weeks_note)}`:"";
-el.innerHTML=`<h2>Weekly goal: week ${G.week_no} of ${G.weeks_in_window}</h2><p class="k-cn">${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. New builders engaged = a builder from the rep's Rough who replied, had a connected call or met. A voicemail or HubSpot's Engaged stage alone does not count. Started = the rep's first attempt, a logged call or email. One week swings by chance; read the 4-week total.${hol}</p><div class="repgrid">${cards}</div>`}
+return `<div class="repcard"><h3>${e(D.reps[r].name)}</h3><div class="k-tw"><table class="k-table"><thead><tr><th>Week</th><th class="n">Started</th><th class="n">Engaged</th><th class="n">Submissions</th><th class="n">Capital Review</th></tr></thead><tbody>${past}${rows}</tbody></table></div></div>`};
+el.innerHTML=`<h2>This week: week ${G.week_no} of ${G.weeks_in_window} · day ${G.day_no} of ${G.days}</h2><p class="k-cn">Goals run ${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. Under each number: the 4 weeks before.</p>
+<div class="k-tw"><table class="k-table gl-t"><thead><tr><th></th><th class="n">New builders engaged<small>the goal</small></th><th class="n">Started this week<small>weekly floor</small></th><th class="n">Project submissions<small>the score</small></th><th class="n">Capital Review<small>these 4 weeks</small></th><th class="n">Late Loop steps<small>2+ days</small></th><th class="n">Rough slots<small>to fill</small></th></tr></thead>
+<tbody>${per.map(x=>row(Kit.rep(D.reps[x.r].short),x.X,x.P,x.late,x.open,x.cap,1)).join("")}${team?team.replace("<tr>",'<tr class="gl-team">'):""}</tbody></table></div>
+${(()=>{const pl=G.goals.submissions*S.length,l4=sumK("submissions","P");
+const plan=`<li><b>Pace to plan:</b> the plan is ${pl} Project submissions every 4 weeks (${G.goals.submissions} per rep). The last 4 weeks produced <b>${nv(l4)}</b>${l4==null?"":` ${Kit.chip(Math.round(100*l4/pl)+"% of plan",l4>=pl?"ok":l4>=pl/2?"warn":"bad")}`}.</li>`;
+return `<ul class="gl-takes">${plan}${takes}</ul>`})()}
+${names.length?`<p style="margin:8px 0 0;font-size:13.5px"><b>Engaged in this window:</b> ${names.join(" · ")}</p>`:""}
+<details class="at-fold"><summary>By week</summary><div class="repgrid">${S.map(wk).join("")}</div></details>
+<details class="at-fold"><summary>How this is counted</summary><p class="k-cn">New builders engaged = a builder from the rep's Rough who replied, had a connected call or met. A voicemail or HubSpot's Engaged stage alone does not count. Started = the rep's first attempt, a logged call or email. Project submission = a project entering New Submission. One week swings by chance; read the 4-week total.${G.weeks_note?" "+e(G.weeks_note):""}</p></details>`}
 function kpi(){const K=D.kpi;const el=document.getElementById("s-kpi");
 if(D.goal){el.hidden=true;el.innerHTML="";return}   // UX Lead, 2026-12-14: the Weekly goal card carries this count; one count, one card
 el.hidden=false;if(!K){el.innerHTML="";return}
@@ -552,18 +601,18 @@ const step=n=>n<=0?0:Math.min(4,Math.ceil(4*n/mx)),gap=d=>d===days[5]?" cl-gap":
 const effort=(t,d)=>{const v=C.reps[t][d],h=C.holidays[d];if(h)return `<td class="cl-c cl-h${gap(d)}" title="${e(h)}">Holiday</td>`;const n=tch(v);
 return `<td class="cl-c s${step(n)}${gap(d)}" title="${e(`${dl(d)} · ${NM[t]}: ${v.calls} call${v.calls===1?"":"s"}, ${v.emails} email${v.emails===1?"":"s"}, ${v.replies} repl${v.replies===1?"y":"ies"}, ${v.meetings} meeting${v.meetings===1?"":"s"}`)}"><b>${n}</b></td>`};
 const engaged=(t,d)=>{const v=C.reps[t][d],E=eng(v);if(C.holidays[d])return `<td class="cl-e0 cl-hx${gap(d)}"></td>`;
-return E.length?`<td class="cl-e1${gap(d)}" title="${e(dl(d)+" · Reached Engaged stage: "+E.map(w=>w.name).join(", "))}"><span class="cl-stars">${E.length<=3?"★".repeat(E.length):"★ ×"+E.length}</span></td>`:`<td class="cl-e0${gap(d)}"></td>`};
+return E.length?`<td class="cl-e1${gap(d)}" title="${e(dl(d)+" · New engagement: "+E.map(w=>w.name).join(", "))}"><span class="cl-stars">${E.length<=3?"★".repeat(E.length):"★ ×"+E.length}</span></td>`:`<td class="cl-e0${gap(d)}"></td>`};
 const sum=(t,k)=>days.reduce((a,d)=>a+(C.reps[t][d][k]||0),0),ne=t=>days.reduce((a,d)=>a+eng(C.reps[t][d]).length,0);
 const lastWk=t=>days.slice(5).reduce((a,d)=>a+eng(C.reps[t][d]).length,0);
 const names=R.flatMap(t=>days.flatMap(d=>eng(C.reps[t][d]).map(w=>`<span><b>★ ${e(w.name)}</b> · ${NM[t]}, ${dl(d)}</span>`)));
 const deals=R.flatMap(t=>days.flatMap(d=>{const g={};C.reps[t][d].wins.filter(w=>w.kind!=="engaged").forEach(w=>{(g[w.name]=g[w.name]||[]).push(w.kind==="submitted"?"Project submission":"Capital Review")});return Object.entries(g).map(([n,k])=>`${e(n)} (${k.join(" and ")}, ${NM[t]}, ${dl(d)})`)}));
-el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i class="cl-sw"></i>Effort: darker = more touches (calls + emails)<span class="cl-stars">★</span>= a builder on our list reached HubSpot's Engaged stage. This is not the goal count (real responses only), so the numbers differ.</span></div>
+el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i class="cl-sw"></i>Effort: darker = more touches (calls + emails)<span class="cl-stars">★</span>= a new engagement: a builder in the Rough replied, had a connected call or met (the goal's count)</span></div>
 <div class="cl-wrap"><table class="cl"><thead><tr><th></th><th></th>${days.map(d=>`<th class="${gap(d).trim()}">${dl(d)}</th>`).join("")}<th class="cl-tot">2 weeks</th></tr></thead>
 <tbody>${R.map(t=>`<tr class="cl-rf"><th class="cl-r" rowspan="2">${Kit.rep(NM[t])}</th><th class="cl-l">Effort</th>${days.map(d=>effort(t,d)).join("")}<td class="cl-tot"><b>${sum(t,"calls")+sum(t,"emails")}</b> touches · ☎ ${sum(t,"calls")}</td></tr>
-<tr class="cl-rg"><th class="cl-l">Reached Engaged stage</th>${days.map(d=>engaged(t,d)).join("")}<td class="cl-tot">${ne(t)?`<b class="cl-g">★ ${ne(t)}</b> reached the stage · ${lastWk(t)} last week`:'<span class="cl-none">none yet</span>'}</td></tr>`).join("")}</tbody></table></div>
-${names.length?`<p class="cl-wins">${names.join(" · ")}</p>`:'<p class="cl-wins">No new engagements on builders on our list in these two weeks.</p>'}
+<tr class="cl-rg"><th class="cl-l">New engagements</th>${days.map(d=>engaged(t,d)).join("")}<td class="cl-tot">${ne(t)?`<b class="cl-g">★ ${ne(t)}</b> new · ${lastWk(t)} last week`:'<span class="cl-none">none yet</span>'}</td></tr>`).join("")}</tbody></table></div>
+${names.length?`<p class="cl-wins">${names.join(" · ")}</p>`:'<p class="cl-wins">No new engagements in these two weeks.</p>'}
 ${deals.length?`<p class="cl-wins">Also: ${deals.join(" · ")}</p>`:""}
-<p class="cl-src">HubSpot: effort from the morning Scoreboard pull; engagements = companies on our builder list entering Engaged (pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}). Hover a day for details.</p>`}
+<p class="cl-src">HubSpot: effort from the morning Scoreboard pull; engagements = Rough builders with a real response, the same count as the goal (pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}). Hover a day for details.</p>`}
 function draw(){head();goal();cal();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
