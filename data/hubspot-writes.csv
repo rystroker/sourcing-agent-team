@@ -70,3 +70,4 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id
 2026-12-11T22:43:52Z,c:B98640020|release|1,LEMA Properties,created,62509833093,269741631844,,created with company 62509833093,create_contact,
 2026-12-11T22:44:07Z,B98640020,LEMA Properties,verified,62509833093,269741631844,404745642,"read back 2026-12-11: company owner Ben, sub-type Homebuilder, 1 contact; contact a1_team Sourcing, owner Ben; Lead 614298653482 assoc contact+company",create_company,
 2026-12-11T22:44:07Z,AO-B98640020-NL-98FD9A0F,LEMA Properties,verified,62509833093,269741631844,404745642,"Lead 614298653482 (Napoleon Gardens, finished_lots) created via HubSpot MCP (D-025), read back",create_lead,
+2026-12-14T15:59:52Z,B98640020,LEMA Properties,owner_set,62509833093,,,"owner Ben Conte -> blank on Ryan's request (""clear Ben as owner of LEMA in HubSpot""); LEMA in Needs review: web presence; read back 2026-12-14: blank",owner_change,
