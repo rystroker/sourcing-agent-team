@@ -29,7 +29,7 @@ import registry as REG  # noqa: E402
 import team as TM  # noqa: E402
 import facts as F  # noqa: E402
 
-DONE = ("created", "verified", "linked")   # an op in one of these is in HubSpot
+DONE = ("created", "verified", "linked", "owner_set")   # an op in one of these is in HubSpot (owner_set: an owner change on it)
 OPEN = RC.OPEN
 
 
@@ -392,6 +392,10 @@ def self_test():
     ok += [[(o["op"], o.get("lead_id"), o.get("owner_id")) for o in o5 if o["status"] == "ready"] == [("set_lead_owner", "555", "404745642")],
            not [o for o in plan_ops("2026-12-14", L={**L5, "AO-B1-NL-1|owner": {"status": "verified"}}, cl={}, look=look, pk=pk5, board=board,
                                     paid=[], owners={"ben": "404745642"}, bids={}, loaded=lp[:1]) if o["status"] == "ready"]]
+    # 2026-12-14 (LEMA): a key whose newest row is an owner change is still in HubSpot: never created again
+    L6 = {**L4, "AO-B1-NL-1": {"status": "owner_set", "company_id": "900", "lead_id": "", "owner_id": ""}}
+    ok += [not [o for o in plan_ops("2026-12-14", L=L6, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp[:1])
+                if o["op"] == "create_lead"]]
     print("hubspot_sync self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 

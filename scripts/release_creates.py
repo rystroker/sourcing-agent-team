@@ -37,7 +37,9 @@ LEDGER_COLS = ["time_utc", "key", "builder", "status", "company_id", "contact_id
 # op: create_company / create_contact / set_owner (blank on rows before 2026-12-10: a release create, company + contacts).
 # person_id: the Elementix person a contact was paid for. lead_id: the HubSpot Lead (op create_lead; key = its signal_id;
 # added 2026-12-14 on the expert panel's finding that the Lead id sat only in a note). Ids only: never a phone or an email.
-OPEN = ("intent", "created", "verified", "linked")   # a key in any of these is never created again
+OPEN = ("intent", "created", "verified", "linked", "owner_set")   # a key in any of these is never created again
+# owner_set: an owner change logged under the record's own key (2026-12-14, LEMA): the record exists; without it here the
+# plan would create the contact and the Lead a second time
 STAGES = re.compile(r"plan|plat", re.I)
 # HubSpot's record-creator settings (found 2026-12-09 on the first creates): a company needs company_sub_type, a contact
 # needs a1_team and an email.
