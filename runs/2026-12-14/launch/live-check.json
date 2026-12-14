@@ -3,12 +3,12 @@
   "status": "pass",
   "message": "gtm: live page is v129 as published by Signal Radar optimization (recorded from live read; repo publish f96a974) (2026-12-14T21:53:56Z)",
   "live_sha256": "e0fc1a3bb412652f6e7a8caa80d107e23d89b2c5c0baf119ee5239590349dc10",
-  "checked_utc": "2026-12-14T21:53:56Z"
+  "checked_utc": "2026-12-14T22:11:09Z"
  },
  "reps": {
   "status": "pass",
   "message": "reps: live page is v182 as published by Signal Radar optimization (recorded from live read; repo publish f96a974) (2026-12-14T21:53:56Z)",
   "live_sha256": "985e94fb8870f7dbed44f29c3b71bb55dc65f254d052048eff5f45cd675df2fd",
-  "checked_utc": "2026-12-14T21:53:56Z"
+  "checked_utc": "2026-12-14T22:11:09Z"
  }
 }

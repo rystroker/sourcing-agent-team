@@ -1,16 +1,16 @@
 {
  "date": "2026-12-14",
- "built_at": "2026-12-14T21:50:28Z",
+ "built_at": "2026-12-14T22:10:28Z",
  "built_on_et": "2026-12-14",
  "sources": {
   "hubspot": {
-   "status": "warn",
-   "at": "2026-12-14T19:51:31Z",
-   "headline": "Oldest pull: Scoreboard, 2:51 PM ET (2 h before this build)",
+   "status": "ok",
+   "at": "2026-12-14T22:05:38Z",
+   "headline": "Data as of 5:05 PM ET",
    "detail": [
-    "Allocation and Call Sheets: pulled 4:04 PM ET",
-    "Scoreboard: pulled 2:51 PM ET",
-    "My Projects: pulled 4:03 PM ET",
+    "Allocation and Call Sheets: pulled 5:05 PM ET",
+    "Scoreboard: pulled 5:10 PM ET",
+    "My Projects: pulled 5:05 PM ET",
     "Scoreboard calendar: pulled today",
     "Call Sheets history: pulled today",
     "Engagement rate: pulled today",
@@ -26,7 +26,7 @@
     "allocation"
    ],
    "affects_text": "Call Sheets, Scoreboard, contacts on Allocation",
-   "fix": "Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes."
+   "fix": ""
   },
   "sheet": {
    "status": "ok",
@@ -96,9 +96,9 @@
    "status": "ok",
    "n_due": 0,
    "n_blocking": 0,
-   "headline": "35 of 38 Priority projects checked",
+   "headline": "34 of 37 Priority projects checked",
    "detail": [
-    "10 are in Wake County, which has no mortgage data on record.",
+    "9 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 7 to Dec 14."
    ],
    "oldest": "2026-12-07",
@@ -161,7 +161,7 @@
   {
    "date": "2026-12-14",
    "status": {
-    "hubspot": "warn",
+    "hubspot": "ok",
     "sheet": "ok",
     "filings": "warn",
     "elementix": "ok"

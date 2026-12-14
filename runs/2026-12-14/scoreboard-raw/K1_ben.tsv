@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled]
-# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (25 rows); earlier rows carried [4th 2026-12-11 refresh: tail from 2026-12-08 re-pulled, identical] [2026-12-14: tail from 2026-12-07 re-pulled] [2026-12-14 afternoon refresh: tail from 2026-12-08 re-read live, unchanged] [2026-12-14 second afternoon refresh 14:55 ET: tail re-pulled]
+# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (25 rows); earlier rows carried [4th 2026-12-11 refresh: tail from 2026-12-08 re-pulled, identical] [2026-12-14: tail from 2026-12-07 re-pulled] [2026-12-14 afternoon refresh: tail from 2026-12-08 re-read live, unchanged] [2026-12-14 second afternoon refresh 14:55 ET: tail re-pulled] [2026-12-14 third refresh 17:07 ET: re-pulled live]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121404466704	2026-11-18	Unassigned
 Unassigned	121941920342	2026-11-23	Unassigned
@@ -122,6 +122,8 @@ Axhoj Enterprises	122757466246	2026-12-04	61846618006
 Riverway Homes	122943325480	2026-12-07	36311530405
 Riverway Homes	122947015488	2026-12-07	36311530405
 TruForge Homes	122981923473	2026-12-07	62139887013
+Encore Finance	123587662760	2026-12-14	18003574052
+Jackson Becker Communities	123587662760	2026-12-14	21134974356
 Scott Communities	123087526560	2026-12-09	31385767760
 Setanta Development Capital	123145204789	2026-12-10	31544989261
 Setanta Development Capital	123148102183	2026-12-10	31544989261
@@ -139,15 +141,15 @@ Sylvan Road	123145204789	2026-12-10	57101812655
 Sylvan Road	123148102183	2026-12-10	57101812655
 Sylvan Road	123148111678	2026-12-10	57101812655
 Sylvan Road	123149021817	2026-12-10	57101812655
+Sylvan Road	123512982609	2026-12-14	57101812655
 Equilibrium Advisory Partners, LLC	123162980748	2026-12-10	58534812567
 Equilibrium Advisory Partners, LLC	123164222100	2026-12-10	58534812567
 TSG Residential	123002721162	2026-12-08	58963950500
 TSG Residential	123148102183	2026-12-10	58963950500
 TSG Residential	123148111678	2026-12-10	58963950500
 TSG Residential	123149021817	2026-12-10	58963950500
-Axhoj Enterprises	123148609084	2026-12-10	61846618006
-Level Up Contracting	123137045922	2026-12-10	62247088476
-Sylvan Road	123512982609	2026-12-14	57101812655
 TSG Residential	123512982609	2026-12-14	58963950500
 L&L Construction Group	123523117952	2026-12-14	59071986784
 Nova Casa	123523117952	2026-12-14	60516665646
+Axhoj Enterprises	123148609084	2026-12-10	61846618006
+Level Up Contracting	123137045922	2026-12-10	62247088476
