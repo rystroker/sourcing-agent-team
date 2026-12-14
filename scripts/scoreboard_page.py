@@ -160,6 +160,9 @@ def build(date):
     _ld = _LP.definition()
     out["loop_terms"] = f"{len(_ld['arms']['loop']['steps'])} touches in {_ld['length_bd']} business days"
     out["attention"] = attention(out, sb, date)
+    if out.get("goal"):   # Ryan, 2026-12-14 ("a"): the game sits at the top of the Scoreboard tab, the views below it
+        import scoreboard_game as _SG
+        out["game"] = _SG.game(out, date)
     out["calendar"] = jl(os.path.join(run, "calendar.json"))   # Ryan, 2026-12-07: the rolling 2-week calendar (pull_calendar.py)
     C = out["calendar"]
     if C and out.get("goal"):                      # audit + outside panel, 2026-12-14: one "engaged" count on the page, the goal's
@@ -533,6 +536,17 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-goal .gl-team td,#s-goal .gl-team th{border-top:2px solid var(--k-border-2);background:var(--k-surface-2)}.gl-takes{margin:10px 0 0;padding-left:18px;font-size:13.5px}.gl-takes li{margin:3px 0}
 #s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
 #s-goal .gl-p td{color:var(--k-text-3,var(--k-text-2));font-size:12.5px}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
+#s-game{background:#0B1020;color:#F4F6FB;border-radius:var(--k-r-lg);padding:18px 16px;margin:0 0 var(--k-sp-4)}
+#s-game .g-h{text-align:center;color:#9AA3BD;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+#s-game .g-r{text-align:center;color:#9AA3BD;font-size:13px;margin:2px 0 10px}#s-game .g-st{text-align:center;font-size:24px;font-weight:800;margin:0 0 12px}
+#s-game .g-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;max-width:760px;margin:0 auto}#s-game .g-v{align-self:center;color:#9AA3BD;font-weight:800}
+#s-game .g-p{background:#141B33;border:2px solid #26304F;border-radius:14px;padding:14px 16px;text-align:center}#s-game .g-p.lead{border-color:#F5B700}
+#s-game .g-p.lead .g-nm::before{content:"👑 "}#s-game .g-nm{font-size:18px;font-weight:800}
+#s-game .g-sc{font:900 60px/1 var(--k-f-num);margin-top:6px;font-variant-numeric:tabular-nums}#s-game .g-pt{color:#9AA3BD;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+#s-game table{width:100%;margin-top:10px;border-collapse:collapse;font-size:13.5px}#s-game td{padding:4px 0;border-top:1px solid #26304F;text-align:left;color:#9AA3BD}
+#s-game td.n{text-align:right;color:#F4F6FB;font-weight:700}#s-game td.x{text-align:right;width:3em}#s-game small{color:#9AA3BD}
+#s-game .g-lr{margin-top:8px;color:#9AA3BD;font-size:12.5px}#s-game .g-lr b{color:#F4F6FB}#s-game .g-ft{color:#9AA3BD;font-size:12px;text-align:center;margin-top:12px}
+@media(max-width:560px){#s-game .g-vs{grid-template-columns:1fr}#s-game .g-v{display:none}#s-game .g-sc{font-size:48px}}
 #s-top{border-left:4px solid var(--k-action)}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
 @media(max-width:600px){table.k-stack,table.k-stack tbody,table.k-stack tr,table.k-stack td,table.k-stack th{display:block;width:auto;text-align:left}
 table.k-stack thead{display:none}table.k-stack tr{border:1px solid var(--k-border);border-radius:var(--k-r-md);padding:8px 10px;margin:0 0 8px}
@@ -554,6 +568,7 @@ table.k-stack td:empty{display:none}}
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Who"></div><div class="k-seg" id="vwsw" role="group" aria-label="View"></div></div></header>
+<section id="s-game" hidden></section>
 <section class="k-card" id="s-top" data-vw="today" hidden></section>
 <section class="k-card" id="s-goal" data-vw="today" hidden></section>
 <section class="k-card" id="s-att" data-vw="today" hidden></section>
@@ -610,7 +625,7 @@ function seg(id,opts,cur,fn){const el=document.getElementById(id);el.innerHTML=o
 el.onclick=ev=>{const b=ev.target.closest("button");if(b)fn(b.dataset.k)}}
 function head(){const g=D.generated_at?new Date(D.generated_at):null;
 document.querySelector(".mhead h1").textContent=LOCK?D.reps[rep].short+"'s Scoreboard":"Scoreboard";
-document.getElementById("sub").textContent=(g&&!isNaN(g)?"HubSpot as of "+Kit.stamp(g):"HubSpot pull time "+NR)+" · every number from HubSpot · "+(LOCK?"your own view: only your numbers, no ranking":"manager view · each rep's own link shows only that rep");
+document.getElementById("sub").textContent=(g&&!isNaN(g)?"HubSpot as of "+Kit.stamp(g):"HubSpot pull time "+NR)+" · every number from HubSpot · "+(LOCK?"your own view: the game shows both reps; everything below is only yours":"manager view · each rep's own link shows the game and only that rep's detail");
 const sw=document.getElementById("repsw");sw.hidden=LOCK;if(!LOCK)seg("repsw",[["team","Team"],["ben","Ben"],["mike","Mike"]],rep,k=>{rep=k;save();draw()});
 seg("persw",Object.entries(PER),per,k=>{per=k;save();draw()});
 seg("vwsw",Object.entries(VW),vw,k=>{vw=k;draw();scrollTo(0,0)});
@@ -881,7 +896,20 @@ function stack(){document.querySelectorAll("table.k-stack").forEach(t=>{const h=
 t.querySelectorAll("tbody tr").forEach(tr=>[...tr.children].forEach((c,i)=>{if(c.tagName==="TD"&&h[i]&&h[i].trim())c.dataset.l=h[i].trim()}))})}
 /* tiles in Needs attention jump to their block (UX Lead gate) */
 document.addEventListener("click",ev=>{const a=ev.target.closest("a.at-tile");if(!a)return;const t=document.querySelector(a.getAttribute("href"));if(!t)return;ev.preventDefault();const d=t.closest("details");if(d)d.open=true;t.scrollIntoView({block:"start"})});
-function draw(){head();topcard();goal();cal();flag();kpi();outcomes();relv();stack();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
+/* Ryan, 2026-12-14: "think of this as a video game scoreboard, Incentivizing each rep to out do the other"; points
+   1 / 3 / 3 / 6 with the Capital Review guard (option "e", rules/weekly-goals.json "points"); "a": the game on top of the
+   Scoreboard tab, on every link, the views one tap below. */
+function gamecard(){const el=document.getElementById("s-game"),Gm=D.game;if(!Gm){el.hidden=true;return}el.hidden=false;
+const R=Gm.reps,lead=R[0].score-R[1].score,P=Gm.points,last=[...R].sort((a,b)=>b.last_score-a.last_score)[0];
+const pend=c=>(c.pending?` <small>· ${c.pending} pending</small>`:"")+(c.dropped?` <small>· ${c.dropped} dropped</small>`:"");
+const card=(r,i)=>`<div class="g-p${i===0&&lead>0?" lead":""}"><div class="g-nm">${e(r.name)}</div><div class="g-sc">${r.score}</div><div class="g-pt">points</div>
+<table>${Gm.labels.map(([k,l])=>`<tr><td>${e(l)}${k==="submissions"?pend(r.now):""}</td><td class="n">${r.now[k]}</td><td class="x">× ${P[k]}</td></tr>`).join("")}</table>
+<div class="g-lr">Last round: <b>${r.last_score}</b></div></div>`;
+el.innerHTML=`<div class="g-h">Round ${Gm.round} · ${e(gdt(Gm.window[0]))} to ${e(gdt(Gm.window[1]))} · ${Gm.days_left} days left</div>
+<div class="g-st">${lead>0?`${e(R[0].name)} leads by ${lead}`:`Tied at ${R[0].score}`}</div>
+<div class="g-vs">${card(R[0],0)}<div class="g-v">VS</div>${card(R[1],1)}</div>
+<div class="g-ft">Points: engaged ${P.engaged} · submission ${P.submissions} · Capital Review ${P.capital_review} · Deal ${P.loi}. Calls and emails score nothing. A submission counts once the project reaches Capital Review; it drops if the deal is lost or put on HOLD first.<br>Last round (${e(gdt(Gm.last_window[0]))} to ${e(gdt(Gm.last_window[1]))}): ${e(last.name)} won, ${last.last_score} points. Every count from HubSpot.</div>`}
+function draw(){head();gamecard();topcard();goal();cal();flag();kpi();outcomes();relv();stack();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
 </script>

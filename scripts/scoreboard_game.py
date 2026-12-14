@@ -27,6 +27,27 @@ def deal_counts(deals, owner, a, b):
             "loi": sum(1 for x in xs if x.get("loi") and a <= x["loi"] <= b)}
 
 
+def game(D, date):
+    """The head-to-head for one run date: points per rep this round and last round, from HubSpot counts."""
+    G = D["goal"]
+    deals = SP.jl(os.path.join(SP.ROOT, "runs", date, "scoreboard-deals.json"))
+    PT = SP.jl(os.path.join(SP.ROOT, "rules", "weekly-goals.json"))["points"]
+    w0, w1 = G["window"]
+    p0 = (dt.date.fromisoformat(w0) - dt.timedelta(days=28)).isoformat()
+    p1 = (dt.date.fromisoformat(w0) - dt.timedelta(days=1)).isoformat()
+    owner = {r["tag"]: r["owner_id"] for r in SP.T.reps("page")}
+    pts = lambda c: sum(c[k] * PT[k] for k, _l in LABELS)
+    reps = []
+    for tag, _n, short in SP.REPS:
+        R = G["reps"][tag]
+        now = dict(deal_counts(deals, owner[tag], w0, w1), engaged=R["engaged"] or 0)
+        last = dict(deal_counts(deals, owner[tag], p0, p1), engaged=(R["prev"].get("engaged") or 0))
+        reps.append({"tag": tag, "name": short, "now": now, "last": last, "score": pts(now), "last_score": pts(last)})
+    reps.sort(key=lambda r: (-r["score"], -r["last_score"]))
+    return {"points": PT, "labels": LABELS, "round": G["window_no"], "window": [w0, w1], "last_window": [p0, p1],
+            "days_left": (dt.date.fromisoformat(w1) - dt.date.fromisoformat(date)).days + 1, "reps": reps}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
@@ -34,25 +55,15 @@ def main():
     a = ap.parse_args()
     D = SP.build(a.date)
     G = D["goal"]
-    deals = SP.jl(os.path.join(SP.ROOT, "runs", a.date, "scoreboard-deals.json"))
-    PT = SP.jl(os.path.join(SP.ROOT, "rules", "weekly-goals.json"))["points"]
+    g = game(D, a.date)
+    PT, reps = g["points"], g["reps"]
     POINTS = [(k, l, PT[k]) for k, l in LABELS]
-    w0, w1 = G["window"]
-    p0 = (dt.date.fromisoformat(w0) - dt.timedelta(days=28)).isoformat()
-    p1 = (dt.date.fromisoformat(w0) - dt.timedelta(days=1)).isoformat()
-    owner = {r["tag"]: r["owner_id"] for r in SP.T.reps("page")}
-    reps = []
-    for tag, _n, short in SP.REPS:
-        R = G["reps"][tag]
-        now = dict(deal_counts(deals, owner[tag], w0, w1), engaged=R["engaged"] or 0)
-        last = dict(deal_counts(deals, owner[tag], p0, p1), engaged=(R["prev"].get("engaged") or 0))
-        pts = lambda c: sum(c[k] * v for k, _l, v in POINTS)
-        reps.append({"name": short, "now": now, "last": last, "score": pts(now), "last_score": pts(last)})
-    reps.sort(key=lambda r: (-r["score"], -r["last_score"]))
+    w0, w1 = g["window"]
+    p0, p1 = g["last_window"]
     lead = reps[0]["score"] - reps[1]["score"]
     lead_last = max(reps, key=lambda r: r["last_score"])
     gd = lambda d: dt.date.fromisoformat(d).strftime("%b %-d")
-    days_left = (dt.date.fromisoformat(w1) - dt.date.fromisoformat(a.date)).days + 1
+    days_left = g["days_left"]
     pend = lambda c: (f"<small> · {c['pending']} pending</small>" if c["pending"] else "") + (f"<small> · {c['dropped']} dropped</small>" if c["dropped"] else "")
     card = lambda r, i: f"""<div class="p{' lead' if i == 0 and lead > 0 else ''}"><div class="nm">{r['name']}</div>
 <div class="sc">{r['score']}</div><div class="pts">points</div>
