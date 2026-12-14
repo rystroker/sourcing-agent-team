@@ -61,7 +61,7 @@ def problems(row):
             out.append("a found site needs its URL")
         elif is_directory(row["url"]):
             out.append(f"{_dom(row['url'])} is a directory listing, not the builder's website (rules not_a_website)")
-    if not complete(row):
+    if not complete(row) and (row.get("site_found") or "").lower() != "unknown":
         out.append("incomplete: site_found yes/no, and for a found site is_builder and legit yes/no")
     return out
 
@@ -136,7 +136,7 @@ def lead_queue(date, lookups=None, calls=None, rows=None):
         if r.get("placed") == "Allocation" or F.bkey(b) in seen:
             continue
         st, why, _ = F.web_gate(b, r.get("hubspot_id") or None, date, L)
-        if st == "wait":
+        if st == "wait" and not why.startswith("checked"):
             seen.add(F.bkey(b))
             out.append({"id": i, "builder": b, "metro": r.get("metro", ""), "why": why})
     return out[: int(WEB.get("before_approval_cap", 350))]

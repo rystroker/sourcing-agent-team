@@ -146,9 +146,11 @@ ckWarn=(tt,pre="Unclear")=>`<span class="tg-ck warn" role="img" tabindex="0" ari
 ckNo=(tt)=>`<span class="tg-ck no" title="${e(tt)}"><span class="k-sr">Not run: ${e(tt)}</span></span>`;
 const isPlat=r=>/^plat/i.test(r.window||"")||/^plat/i.test(r.stage||"");
 function webCk(r){const w=r.wg||["wait","",""],why=WSRC[w[1]]||w[1]||"";
+if(!String(r.builder||"").trim())return ckNo("No builder name on Keenan's sheet: nothing to look up");
 if(w[0]==="pass")return ckOk("Passed: "+why);
 if(w[0]==="hold")return ckBad("Needs review: "+String(why).replace(/^web lookup: /,"")+(OV[r.id]?" · Released anyway by you":""));
-return ckNo("Not checked yet; runs at Release")}
+if(/^checked/.test(why))return ckWarn("Searched: no website of its own confirmed (person, holding LLC or no site found); approve only if you know the builder","Check");
+return ckNo("Not checked yet")}
 /* Loan: CLEAR, ENTITY MATCH and LOAN INTEL pass (they release the lead today); LOAN IN PLACE fails (it holds the lead).
    UNCLEAR shows a yellow yield sign (Ryan, 2026-12-14: "Yellow Yield Sign"); approved, it releases to the Pool's Priority UNCLEAR group (load_approved.py).
    NO ADDRESS and NO DATA are not a result: blank here, the reason in Other */
