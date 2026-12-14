@@ -84,7 +84,7 @@ function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"b
 /* Ryan, 2026-12-07: "once they are approved on the radar, kick them automatically to the loan check. Those that don't clear
    the loan check, keep them on the radar tab": Approve queues the loan check; CLEAR goes to Allocation on the next load */
 /* Ryan, 2026-12-07: a plan-stage lead with no address or coordinates skips the loan check ("No address") until Keenan adds lat/long */
-function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:!r.site_known?"No address":(Q[r.id]||D[r.id]==="Approve")?"Requested":"Not run"}
+function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:!r.site_known?"No address":Q[r.id]?"Requested":"Not run"}
 function placeHtml(r){if(RES[r.id])return `<small class="tg-on">${e(RES[r.id])}</small>`;if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
 if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
 if(r.placed==="Needs contact")return `<small class="tg-stay">Needs a contact: back on the Signal Radar</small>`;
@@ -93,10 +93,12 @@ return `<small class="tg-stay">Stays on the Signal Radar</small>`}
 /* Ryan, 2026-12-14: "the web presence check should happen before the loan check. and we need to show that check in a column
    on the signal radar". Passed: the site it read. Held: the reason, and Release anyway (Ryan's review). Not checked: it runs
    when the lead is released. The release run decides; the page only shows it and saves Ryan's override. */
-function webHtml(r){const w=r.wg||["wait","not checked yet",""],[st,why,url]=w,ov=OV[r.id];
-if(st==="pass"||ov)return Kit.chip(ov?"Released by you":"Passed","ok")+`<small>${url&&/^https:\/\//.test(url)?`<a class="k-link" href="${e(url)}" target="_blank" rel="noopener">${e(why)} ↗</a>`:e(why)}</small>`;
-if(st==="hold")return Kit.chip("Needs review","warn")+`<small>${e(why.replace(/^web lookup: /,""))}</small>`+(D[r.id]==="Approve"?`<button type="button" class="k-btn k-sm" data-ov="${e(r.id)}">Release anyway</button>`:"");
-return Kit.chip("Not checked","neutral")+`<small>${D[r.id]==="Approve"?"checked when you release it":"checked after you approve and release"}</small>`}
+const WSRC={"hubspot domain":"company website in HubSpot","contact email":"company email on file","web lookup":"website found",
+"known to us (HubSpot relationship)":"known to us in HubSpot"};
+function webHtml(r){const w=r.wg||["wait","not checked yet",""],[st,why0,url]=w,ov=OV[r.id],why=WSRC[why0]||why0;
+if(st==="pass"||ov)return Kit.chip(ov?"Passed (you released it)":"Passed","ok")+`<small>${url&&/^https:\/\//.test(url)?`<a class="k-link" href="${e(url)}" target="_blank" rel="noopener">${e(why)} ↗</a>`:e(why)}</small>`;
+if(st==="hold")return Kit.chip("Needs review","warn")+`<small>${e(why.replace(/^web lookup: /,""))}${D[r.id]!=="Approve"?" · approve to release anyway":""}</small>`+(D[r.id]==="Approve"?`<button type="button" class="k-btn k-sm" data-ov="${e(r.id)}">Release anyway</button>`:"");
+return Kit.chip("Not checked","neutral")+`<small>${why0.indexOf("personal email")>=0?"personal email only · ":""}checked when released</small>`}
 /* Ryan, 2026-12-07 ("A"): leads that reached Allocation leave the working list for a collapsed "Sent to Allocation" group */
 const OFF=r=>r.placed==="Allocation"||r.placed==="Needs contact";
 function rows(){return R.filter(r=>r.suggest===view&&(!metro||r.metro===metro)&&!OFF(r))}
@@ -129,12 +131,12 @@ async function fireRun(docId){if(!TASK){FIRE="morning";draw();return}
 try{const m=window.claude&&window.claude.use?await window.claude.use("mcp"):null;if(!m){FIRE="morning";draw();return}
 await m.callTool("Claude Code Remote","fire_trigger",{trigger_id:TASK,text:"Release doc "+docId});FIRE="started";draw()}
 catch(er){const c=(er&&er.code)||"";FIRE=c==="server_unavailable"||c==="upstream_error"||c==="cancelled"?"unsure":"morning";
-if(c==="approval_required")msg("Starting the run needs your OK for Claude Code Remote on this page. Press Release again to allow it, or it runs at 6:02 am.");
-else if(c==="server_not_connected"||c==="needs_reauth")msg("Claude Code Remote isn't connected for this page (claude.ai Settings → Connectors). The release runs at 6:02 am.");
+if(c==="approval_required")msg("Allow the Release run on this page, then press Release again. Otherwise it runs at 6:02 am on the next weekday.");
+else if(c==="server_not_connected"||c==="needs_reauth")msg("The Release run can't start from this page (Settings → Connectors). It runs at 6:02 am on the next weekday.");
 draw()}}
 function relHtml(){const n=pend().length,q=REL&&(REL.status==="requested"||REL.status==="running");
 const st=REL&&REL.status==="running"?`Running since ${e(hm(REL.started_at||REL.at))} ET · results appear here when it finishes`:
-REL&&REL.status==="requested"?`Saved ${e(hm(REL.at))} ET · `+(FIRE==="started"?"running now (about 15 min)":FIRE==="unsure"?"the run may have started; this line updates when it does":"runs at 6:02 am (the morning run)"):
+REL&&REL.status==="requested"?`Saved ${e(hm(REL.at))} ET · `+(FIRE==="started"?"running now (about 15 min)":FIRE==="unsure"?"the run may have started; this line updates when it does":"runs at 6:02 am on the next weekday (the morning run)"):
 REL&&REL.status==="done"?`Released ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:
 REL&&REL.status==="blocked"?`Stopped ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:"";
 return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1"${n&&!q?"":" disabled"}>${q?(REL.status==="running"?"Release running":"Release saved"):`Release ${n} approval${n===1?"":"s"} to Allocation`}</button>${st?`<small>${st}</small>`:""}</span>`}
@@ -145,7 +147,7 @@ const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].r
 const body=groups.map(([k,g])=>{const n=lim[view+gb+k]||25,run=g.rows.filter(r=>r.loan&&r.loan!=="Not run").length,req=g.rows.filter(r=>loanOf(r)==="Requested").length,todo=g.rows.filter(r=>loanOf(r)==="Not run");
 const sk=view+gb+k,closed=!!shut[sk];
 return `<tr class="tg-gh"><td colspan="11"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"} · loan check: ${run} run, ${req} requested, ${todo.length} not run</span>
-${todo.length?`<button type="button" class="k-btn k-sm" data-req="${e(k)}">Request loan check (${todo.length})</button>`:req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`+
+${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`+
 (closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="11"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
 root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":"Held"}<span>${R.filter(r=>r.suggest===k&&!OFF(r)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
@@ -161,7 +163,7 @@ if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
 if(b.dataset.rel){const ids=pend();if(!ids.length)return;if(!DB){msg("Releasing needs the saved store, which is not available here; tell Claude in chat instead.");return}
 const at=new Date().toISOString(),docId=did("release-"+at);REL={kind:"release",status:"requested",at,ids};FIRE="";draw();
 DB.collection("loan_requests").doc(docId).set({kind:"release",group_by:"Release",group:"Release",ids,at,by:UID,status:"requested"})
-.then(()=>{msg(`Released ${ids.length} approved lead${ids.length===1?"":"s"}: web check, loan check, contact, HubSpot, then Allocation.`);return fireRun(docId)})
+.then(()=>{msg(`Release saved for ${ids.length} approved lead${ids.length===1?"":"s"}. Next: web presence check, loan check, contact, HubSpot, Allocation.`);return fireRun(docId)})
 .catch(er=>{REL=null;draw();msg("The release was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.req!=null){const k=b.dataset.req,gk=GB[gb][1],ids=rows().filter(r=>gk(r)===k&&loanOf(r)==="Not run").map(r=>r.id);if(!ids.length)return;
 if(!DB){msg("A loan check request needs the saved store, which is not available here; tell Claude in chat instead.");return}
@@ -171,7 +173,7 @@ DB.collection("loan_requests").doc(did(gb+"-"+k+"-"+at)).set({group_by:GB[gb][0]
 .catch(er=>{ids.forEach(i=>delete Q[i]);draw();msg("The request was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.ov){const id=b.dataset.ov,r=R.find(x=>x.id===id)||{};if(!DB){msg("Releasing after review needs the saved store; tell Claude in chat instead.");return}
 OV[id]=1;draw();DB.collection("triage").doc(did(id)).set({id,decision:"Approve",override:"web",builder:r.builder||"",project:r.project||"",at:new Date().toISOString(),by:UID})
-.then(()=>msg(`${r.builder||"Lead"}: released after your web review. It gets its loan check on the next release run.`)).catch(er=>{delete OV[id];draw();msg("Not saved ("+((er&&er.code)||"error")+").")});return}
+.then(()=>msg(`${r.builder||"Lead"}: released after your web review. Press Release to run its loan check.`)).catch(er=>{delete OV[id];draw();msg("Not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.v){const id=b.dataset.id,v=D[id]===b.dataset.v?"":b.dataset.v;if(v)D[id]=v;else delete D[id];try{localStorage.setItem("triage",JSON.stringify(D))}catch(_){}draw();
 const r=R.find(x=>x.id===id)||{},at=new Date().toISOString();if(DB){DB.collection("triage").doc(did(id)).set({id,decision:v,builder:r.builder||"",project:r.project||"",at,by:UID}).catch(er=>msg("A choice was not saved ("+((er&&er.code)||"error")+"); it stays in this browser."));
 /* Ryan, 2026-12-14: nothing runs on Approve alone; Release starts the checks */if(v==="Approve")msg(`Approved: ${r.builder||"lead"}. Press Release to run its checks.`)}}});
@@ -205,7 +207,7 @@ def triage_section(date):
         r["wg"] = list(F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, date, _wl))
     t["rows"].sort(key=lambda r: F.web_last(r["web"]))   # stable: the triage order is kept inside each group
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan</h2>'
-            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve your leads, then press Release: each gets its web presence check, loan check and contact, goes into HubSpot, then to Allocation. A web check that fails or a loan in place keeps the lead here with the reason. '
+            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve your leads, then press Release: each gets its web presence check, loan check and contact lookup, goes into HubSpot, then to Allocation. A web presence check that fails or a loan in place keeps the lead here with the reason. '
             f'Suggested by our checks and the Verify rule (Keenan\'s grade is shown, never used): approve {c["Approve"]} (the rule passes it), '
             f'verify {c["Verify"]} (waiting on facts or a fix), held {c["Hold"]} (one of our checks fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
