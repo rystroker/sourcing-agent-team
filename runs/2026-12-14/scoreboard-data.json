@@ -16,7 +16,7 @@
    "ARM pulls: 51 ids (the 47 of 2026-12-11 plus Exeter Building Company, SHAIL CONSTRUCTION, Speight Built and Skyline Home Builders from the 2026-12-14 rough-state slots); arm rows with no HubSpot company id cannot be scored; ARM-M and ARM-D are empty",
    "Michael Lipman: a 2026-12-14 call on SHAIL CONSTRUCTION carries disposition 9d9162e7-6cf3-4944-bf63-4dff82258764, not in the known disposition list, so it counts as a touch but not as connected (C2/C3)"
   ],
-  "check": "Afternoon refresh 2026-12-14 (pull ~13:00 ET; the morning pull was 05:40 ET): D1-D8, G1, G2, G2d, X1-X7 re-read live (deals unchanged since morning; G1 Michael 14 to 15, Christopher Hubler 3 to 4; Michael entered Engaged 2026-12-14 = 1; X4 Michael 12 to 13, X5 11 to 12, X7 adds Exeter Building Company). E1/E2/E3/C1/C2/C3/M1 tails re-pulled from 2026-12-07/08 and merged by script (Michael 2026-12-14: 5 emails, 1 call; Ben 2026-12-14: 2 incoming emails on sourcing companies). K1/K2 tails from 2026-12-08 re-pulled (Michael K1 41 tail rows, K2 4; Ben K1 25, K2 7, unchanged). B1 total re-read via LIMIT 1: Michael 74 to 77 (CMC Homes, SHAIL CONSTRUCTION, Exeter Building Company first emailed 2026-12-14), B4 Michael 4 to 5 (SHAIL call), Ben 85/14 unchanged; V2/V5 for Michael re-run with the 3 new candidate ids, both empty. ARM pulls re-run with 51 ids (4 added from rough-state), tails from 2026-12-08; ARM-R gains Exeter Building Company reply 2026-12-14 (also 2 other replies on loop builders); ARM-M and ARM-D empty. Re-ran with query_crm_data: Capital Review entries in December = 4 (D1 and D3 agree: HDI, Wickenden, NovaCasa, TNG) and Michael's sent emails since 2026-12-01 = 68 (spot check count; E1 daily sum matched after a fifth 2026-12-14 email appeared during the run and was added to E1). Engagement files (scoreboard-engagement.json) and the calendar were not re-pulled this afternoon. Callbacks (CB1) still not on record. Nothing estimated; every 'not logged' names a rep. SECOND refresh 2026-12-14 (pull 14:47-14:55 ET, build 14:51): re-pulled tails from 2026-12-08 for E1/E2/E3/C1/C2/M1/K1/K2/B1/B4/ARM-E/ARM-C/ARM-R (ARM-M, ARM-D from 2026-11-30, empty), C3, G1, G2, G2d, D1-D8, X1-X7, engagement RWh/MWf. Changes vs 13:23: Michael 2026-12-14 emails 5 to 6, outbound calls 1 to 5 (4 were unlinked to a company at the first read, now linked; ARM-C and K2 add Kinger, Caruso, Flintrock, Speight), new builder Speight Built (B4), month calls 5 to 9; Ben 2026-12-14 emails 0 to 2 (L&L Construction, Nova Casa, Sylvan Road, TSG; one email to four companies), Engaged entered 1 (G1 30 to 31, X5 17 to 18). Deals D1-D8 and X1-X4, X6 unchanged. B1 tail ids were all already in the sets (no V2/V5 needed). Engagement and EM counts unchanged (Ben 19, Michael 28 December). Not re-run: a fresh E2/M1 spot check against the query tool beyond the E1 totals (E1 12-14 = 6 and 2 agree with the K1 activity-id counts). THIRD refresh 2026-12-14 (pull ~17:07 ET, build 17:09): every query in reference/scoreboard-queries.md re-run read-only: E1/E2/E3/C1/C2/M1/K1/K2 tails from 2026-12-08 (weekly E3/C2 from 2026-12-07), C3, G1, G2, G2d, D1-D8, X1-X7, ARM-E/C/R tails and ARM-M/ARM-D from 2026-11-30 (51 ids, no new ids; the rewritten 12-14 cadence-arms.csv/rough-state.json hold no ids outside it), engagement RWh/MWf and EM December; B1/B4 LIMIT 1 footers unchanged (Michael 77/8, Ben 85/14, file rows match), so no V2/V5. CB1 and cadence_arm still absent. Changes vs 14:55: Michael 2026-12-14 emails 6 to 7, one inbound call and one reply email on a sourcing company (Kinger, also ARM-R), Ben 12-14 emails 2 to 3; Ben December unique builders emailed 19 to 23 (EM); BUILDI and Equilibrium notes_last_contacted moved to 2026-12-14 (X7); control arm 25 to 24 builders because the 12-14 cadence-arms.csv was rewritten (split test still too early to compare). Spot re-run with count queries: Michael sent emails since 2026-12-01 = 70 (screen 70) and Capital Review entries in December = 4 (screen 4). Nothing estimated."
+  "check": "Afternoon refresh 2026-12-14 (pull ~13:00 ET; the morning pull was 05:40 ET): D1-D8, G1, G2, G2d, X1-X7 re-read live (deals unchanged since morning; G1 Michael 14 to 15, Christopher Hubler 3 to 4; Michael entered Engaged 2026-12-14 = 1; X4 Michael 12 to 13, X5 11 to 12, X7 adds Exeter Building Company). E1/E2/E3/C1/C2/C3/M1 tails re-pulled from 2026-12-07/08 and merged by script (Michael 2026-12-14: 5 emails, 1 call; Ben 2026-12-14: 2 incoming emails on sourcing companies). K1/K2 tails from 2026-12-08 re-pulled (Michael K1 41 tail rows, K2 4; Ben K1 25, K2 7, unchanged). B1 total re-read via LIMIT 1: Michael 74 to 77 (CMC Homes, SHAIL CONSTRUCTION, Exeter Building Company first emailed 2026-12-14), B4 Michael 4 to 5 (SHAIL call), Ben 85/14 unchanged; V2/V5 for Michael re-run with the 3 new candidate ids, both empty. ARM pulls re-run with 51 ids (4 added from rough-state), tails from 2026-12-08; ARM-R gains Exeter Building Company reply 2026-12-14 (also 2 other replies on loop builders); ARM-M and ARM-D empty. Re-ran with query_crm_data: Capital Review entries in December = 4 (D1 and D3 agree: HDI, Wickenden, NovaCasa, TNG) and Michael's sent emails since 2026-12-01 = 68 (spot check count; E1 daily sum matched after a fifth 2026-12-14 email appeared during the run and was added to E1). Engagement files (scoreboard-engagement.json) and the calendar were not re-pulled this afternoon. Callbacks (CB1) still not on record. Nothing estimated; every 'not logged' names a rep. SECOND refresh 2026-12-14 (pull 14:47-14:55 ET, build 14:51): re-pulled tails from 2026-12-08 for E1/E2/E3/C1/C2/M1/K1/K2/B1/B4/ARM-E/ARM-C/ARM-R (ARM-M, ARM-D from 2026-11-30, empty), C3, G1, G2, G2d, D1-D8, X1-X7, engagement RWh/MWf. Changes vs 13:23: Michael 2026-12-14 emails 5 to 6, outbound calls 1 to 5 (4 were unlinked to a company at the first read, now linked; ARM-C and K2 add Kinger, Caruso, Flintrock, Speight), new builder Speight Built (B4), month calls 5 to 9; Ben 2026-12-14 emails 0 to 2 (L&L Construction, Nova Casa, Sylvan Road, TSG; one email to four companies), Engaged entered 1 (G1 30 to 31, X5 17 to 18). Deals D1-D8 and X1-X4, X6 unchanged. B1 tail ids were all already in the sets (no V2/V5 needed). Engagement and EM counts unchanged (Ben 19, Michael 28 December). Not re-run: a fresh E2/M1 spot check against the query tool beyond the E1 totals (E1 12-14 = 6 and 2 agree with the K1 activity-id counts). THIRD refresh 2026-12-14 (pull ~17:07 ET, build 17:09): every query in reference/scoreboard-queries.md re-run read-only: E1/E2/E3/C1/C2/M1/K1/K2 tails from 2026-12-08 (weekly E3/C2 from 2026-12-07), C3, G1, G2, G2d, D1-D8, X1-X7, ARM-E/C/R tails and ARM-M/ARM-D from 2026-11-30 (51 ids, no new ids; the rewritten 12-14 cadence-arms.csv/rough-state.json hold no ids outside it), engagement RWh/MWf and EM December; B1/B4 LIMIT 1 footers unchanged (Michael 77/8, Ben 85/14, file rows match), so no V2/V5. CB1 and cadence_arm still absent. Changes vs 14:55: Michael 2026-12-14 emails 6 to 7, one inbound call and one reply email on a sourcing company (Kinger, also ARM-R), Ben 12-14 emails 2 to 3; Ben December unique builders emailed 19 to 23 (EM); BUILDI and Equilibrium notes_last_contacted moved to 2026-12-14 (X7); control arm 25 to 24 builders because the 12-14 cadence-arms.csv was rewritten (split test still too early to compare). Spot re-run with count queries: Michael sent emails since 2026-12-01 = 70 (screen 70) and Capital Review entries in December = 4 (screen 4). Nothing estimated. FOURTH refresh 2026-12-14 (18:16-18:19 ET, requested mid-day re-run, not committed): D1-D8, G1, G2, G2d, X1-X7, C3 both reps, CB1 (still error: callback_date/call_outcome do not exist on COMPANY) re-read live; E1/E2/E3/C1/C2/M1 and K1/K2 tails from 2026-12-07 re-pulled and merged by script; B1/B4 LIMIT 1 footers (Ben 85/14, Michael 77/8) match distinct ids in the files, so no V2/V5 re-run (Michael B4 footer corrected 5 to 8); ARM-E/C/R/M/D re-pulled in full from 2026-11-30 with 52 ids (51 + Robuck Homes 28686608824, a current Ben slot); engagement RWh/MWf and EM December re-read (23/3/Ben 23/Michael 28, unchanged). Changed since the 17:10 build: Ben incoming emails on sourcing companies and all companies up 2, Michael calls re-read (C3 top 3 now 2026-12-14), split test loop 21 to 22 builders. Spot re-run: Michael's sent emails since 2026-12-01 = 70 (matches screen) and Capital Review entries in December = 4 (matches). Nothing estimated."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]",
@@ -79,7 +79,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-14",
- "generated_at": "2026-12-14T17:10:08-05:00",
+ "generated_at": "2026-12-14T18:19:48-05:00",
  "previous_run": "2026-12-11",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -319,7 +319,7 @@
  "split_test": {
   "arms": {
    "loop": {
-    "builders": 21,
+    "builders": 22,
     "touches": 31,
     "emails_sent": 19,
     "calls_logged": 12,
@@ -329,7 +329,7 @@
     "replied_or_met": 2,
     "submitted": 0,
     "loop_complete": 0,
-    "window_open": 21,
+    "window_open": 22,
     "in_reply_window": 0
    },
    "control": {
@@ -347,12 +347,12 @@
     "in_reply_window": 0
    }
   },
-  "builders_matched": 45,
+  "builders_matched": 46,
   "unmatched_rows": 20,
   "cadence_arm_property_rows_used": 0,
   "min_per_arm": 120,
   "comparison": null,
-  "comparison_note": "too early to compare: loop 21, control 24 builders; needs 120 in each arm",
+  "comparison_note": "too early to compare: loop 22, control 24 builders; needs 120 in each arm",
   "call_exit": null,
   "call_exit_rule": "logged calls connect below 1 in 20 (spoken = Connected or Verified Contact); flag needs at least 20 logged calls",
   "pulls_missing": [],
@@ -1450,13 +1450,13 @@
      "calls_texted": 0,
      "meetings": 2,
      "touches": 3,
-     "email_replies": 2,
+     "email_replies": 4,
      "call_replies_connected": 0,
      "new_builders": 0,
      "engaged_entered": 1,
      "submissions": 0,
      "capital_review": 0,
-     "replies": 4
+     "replies": 6
     },
     "trailing_week": {
      "emails_sent": 18,
@@ -1482,7 +1482,7 @@
      "calls_texted": null,
      "meetings": 8,
      "touches": 70,
-     "email_replies": 19,
+     "email_replies": 21,
      "call_replies_connected": null,
      "new_builders": 9,
      "engaged_entered": 15,
@@ -1678,10 +1678,10 @@
      "calls_texted": 0,
      "meetings": 2,
      "touches": 3,
-     "email_replies": 2,
+     "email_replies": 4,
      "call_replies_connected": 0,
      "new_builders": 0,
-     "replies": 4,
+     "replies": 6,
      "engaged_entered": 1,
      "submissions": 0,
      "capital_review": 0
@@ -2397,7 +2397,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 7
+    "2026-12-14": 9
    },
    "last_14_days": {
     "window": [
@@ -2415,7 +2415,7 @@
      "Wrong number": 1
     },
     "emails_sent": 52,
-    "email_replies": 19,
+    "email_replies": 21,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",

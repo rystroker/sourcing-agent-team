@@ -115,6 +115,7 @@ def selftest():
         ("picked then released is legal", not order_errors([dict(good, stage="picked", outcome="Mike"),
                                                             dict(good, stage="released", outcome="Mike", ts="2026-12-15")], life)),
         ("every stage in funnel.ORDER is in the lifecycle", set(_funnel_order()) <= set(life["stages"])),
+        ("every leads.py stage is a qualified outcome", set(_leads_stages()) <= set(life["stages"]["qualified"]["outcomes"])),
     ]
     ok = True
     for n, g in cases:
@@ -122,6 +123,12 @@ def selftest():
         ok &= g
     print("events self-test " + ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
+
+
+def _leads_stages():
+    src = open(os.path.join(ROOT, "scripts", "leads.py"), encoding="utf-8").read()
+    m = re.search(r"^STAGES = \[(.*?)\]", src, re.M)
+    return re.findall(r'"([^"]+)"', m.group(1)) if m else []
 
 
 def _funnel_order():

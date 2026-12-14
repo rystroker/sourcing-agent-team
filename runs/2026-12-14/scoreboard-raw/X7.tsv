@@ -1,5 +1,5 @@
 # query: X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]
-# footer: none (row-level; 13 + 18 = 31 of 31 total objects; blank = property empty) [4th 2026-12-11 refresh: re-read live] [2026-12-14: re-read live, identical to 2026-12-11] [2026-12-14 afternoon refresh re-read live] [2026-12-14 second afternoon refresh 14:55 ET re-read live] [2026-12-14 third refresh 17:07 ET: re-read live]
+# footer: none (row-level; 13 + 18 = 31 of 31 total objects; blank = property empty) [4th 2026-12-11 refresh: re-read live] [2026-12-14: re-read live, identical to 2026-12-11] [2026-12-14 afternoon refresh re-read live] [2026-12-14 second afternoon refresh 14:55 ET re-read live] [2026-12-14 third refresh 17:07 ET: re-read live] [2026-12-14 fourth refresh 18:16 ET: re-read live, unchanged]
 name	owner	engaged_date	notes_last_contacted
 Roofstock	Michael Lipman	2025-07-21	2026-07-15
 Google	Michael Lipman		2026-11-17
