@@ -753,6 +753,13 @@
        "type": "boolean"
       }
      }
+    },
+    "no_address_check": {
+     "type": "string",
+     "enum": [
+      "builder",
+      "none"
+     ]
     }
    }
   },

@@ -232,6 +232,7 @@
    "Atlanta": "GA"
   },
   "drop_if_recorded_on_or_after": "entered_stage_on",
+  "no_address_check": "builder",
   "counties_without_mortgage_data": [
    "Wake"
   ],

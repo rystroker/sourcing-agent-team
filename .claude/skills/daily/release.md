@@ -36,6 +36,9 @@ Order for each released lead:  ① web presence → ② loan check → ③ paid 
   Then `--todo` again: a lead that passed now shows `step == loan`; a held one drops out (it waits for Ryan's review).
 - **Loan** (each `step == loan`): the Elementix loan check (four checks; open construction loans covering 75%+ of the lots
   → LOAN IN PLACE). Append to `runs/<today>/lead-loan-checks-<today>.csv` (`id,result,lender,checked_on,note`).
+  No address (approximate or missing; rules `loan_screen.no_address_check: builder`; Ryan, 2026-12-14): run the
+  builder-level check instead (the builder entity's loans in the county, last 24 months, four checks; a loan on a street the
+  project names counts as on the project). Note starts "builder-level check (site not testable)". Entity not found → NO ADDRESS.
 
 ## 3. Load, then ③ paid contacts
 - `python3 -I scripts/load_approved.py --date <today> --merge`, then `python3 -I scripts/leads.py --date <today>`, then
