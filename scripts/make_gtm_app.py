@@ -338,6 +338,14 @@ def live_projects(date=None):
                         pass
                 row[k] = v
             rows.append(row)
+    # the sheet's HubSpot links can name a record HubSpot has since merged away (The Reserve At Smith Circle, 2026-12-14):
+    # point them at the surviving record (registry.merged_ids, HubSpot's own list), as check_run card_link requires
+    gone = REG.merged_ids()
+    for row in rows:
+        for k in ("in_hubspot", "hubspot_company_id", "hubspot_record_id", "company_id"):
+            v = row.get(k)
+            if isinstance(v, str) and gone:
+                row[k] = re.sub(r"\d{6,}", lambda m: gone.get(m.group(0), m.group(0)), v)
     import project_status as PS   # Keenan, 2026-12-14: which projects are already allocated, assigned or ruled out
     review, review_src = PS.apply(rows, date)
     try:
