@@ -113,3 +113,19 @@ reachable and tie 10 submissions to 8 engaged; forecast to plan, red under 80%; 
 The Cadence card (cut or rescore: Ryan was asked, no answer); the Send module and Ron's setup list
 (`reference/handoffs/RON-SEND-MODULE-SETUP.md`); decision 3 on the split test; the question for Justin on what a "deal
 sourced" is. A Signal Radar redesign published to the GTM app today is on no pushed branch and is not from this branch.
+
+## Result of this thread (2026-12-14): stopped after 3 more rounds, not converging
+| Round | Build | Average | Range |
+|---|---|---|---|
+| 3 | build 3 | 7.4 | 7 to 8 |
+| 4 | build 4 | 7.3 | 6 to 8 |
+| 5 | build 5 (`runs/2026-12-14/mocks/scoreboard-build5-*.png`) | 7.4 | 7 to 8 |
+
+Round 5: SM1 7.5, SM2 8, SM3 7, SM4 7, SM5 7.5, SM6 7.5, CRO1 7, CRO2 7.5, CRO3 8, CRO4 7, CRO5 7, CRO6 8.
+Why it stopped: flat for three rounds. What still blocks is (1) HubSpot data that is blank or missing (Next step on 13 of 13
+open deals, no HOLD reason field, no LOI budget, call notes not pulled, lenders owned as builder relationships), which a
+read-only page cannot fill; and (2) personas who want opposite things (SM4: a ranking always on top and daily quotas on
+calls; CRO5 and SM5: no ranking, no red; CRO4 and SM5: shorter; SM2, SM3, CRO6: more detail). The page can't satisfy
+both sides of these.
+Build 5: Today / Pipeline / Relationships views; deal pull `scripts/pull_scoreboard_deals.py` (pull queue
+"scoreboard-deals"). UX Lead gate: PASS WITH FIXES; the blocking fix (phone tables clipped) and three others are in.

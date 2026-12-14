@@ -378,7 +378,7 @@ def attention(out, sb, date):
     late = {t: out["reps"][t]["rough"]["late"] for t, _n, _s in REPS}
     n = sum(len(v) for v in late.values())
     if n:
-        items.append({"kind": "late_loop", "owner": "Reps", "title": "Late loop steps", "count": n,
+        items.append({"kind": "late_loop", "owner": "Reps", "title": "Late Loop steps", "count": n,
                       "data": {t: late[t] for t, _n, _s in REPS},
                       "action": "Do the overdue Loop step today and log it; the builder's call sheet shows the step.",
                       "source": "HubSpot calls and emails since each builder entered the Rough"})
@@ -534,6 +534,10 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
 #s-goal .gl-p td{color:var(--k-text-3,var(--k-text-2));font-size:12.5px}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
 #s-top{border-left:4px solid var(--k-action)}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
+@media(max-width:600px){table.k-stack,table.k-stack tbody,table.k-stack tr,table.k-stack td,table.k-stack th{display:block;width:auto;text-align:left}
+table.k-stack thead{display:none}table.k-stack tr{border:1px solid var(--k-border);border-radius:var(--k-r-md);padding:8px 10px;margin:0 0 8px}
+table.k-stack td,table.k-stack th{border:0;padding:3px 0!important}table.k-stack td[data-l]::before{content:attr(data-l)": ";color:var(--k-text-2);font-size:12px;font-weight:600}
+table.k-stack td:empty{display:none}}
 .tp-sp{display:inline-flex;align-items:flex-end;gap:2px;height:18px;vertical-align:middle}.tp-sp i{display:block;width:5px;background:var(--k-neutral);border-radius:1px}
 .st-t td,.st-t th{padding:6px 10px}.fc-l{font-size:13.5px;margin:6px 0}
 .fn-g{font-size:11.5px;color:var(--k-text-2)}.fn-g.ok{color:var(--k-ok)}.fn-g.bad{color:var(--k-warn)}#s-top .tp-call{font-size:16px;margin:0 0 6px}#s-top .tp-l{margin:6px 0 0;font-size:13.5px}
@@ -792,11 +796,11 @@ const maths=`<details class="at-fold"><summary>The maths</summary><ul class="gl-
 <li>Starts needed: ${per.map(x=>x.wk).join(" + ")} = <b>${need} a week</b>. Done: ${S.reduce((a,r)=>a+(((G.reps[r].prev||{}).started)||0),0)} starts in the 4 weeks before ÷ 4 = <b>${did.toFixed(1)} a week</b>.</li>
 <li>Submissions from new builders: ${gE} engaged × ${spe==null?"–":Math.round(100*spe)+"%"} (${se} of ${en} engaged builders submitted) = ${spe==null?"–":(gE*spe).toFixed(1)}; the rest of the ${gS} come from existing relationships.</li>
 <li>Rough capacity: ${cap} slots; a builder holds a slot for the Loop's 10 business days (2 weeks), so full Roughs start about ${cap} ÷ 2 = <b>${capWk} builders a week</b>.</li></ul></details>`;
-const verdict=LOCK?`<p class="tp-l"><b>Your pace:</b> ${eSo} builder${eSo===1?"":"s"} engaged in the ${wks||"–"} weeks the Rough has run (goal ${gE} in these 4 weeks). Project submissions are team context.</p>`
+const verdict=LOCK?`<p class="tp-l"><b>Your pace:</b> ${eSo} builder${eSo===1?"":"s"} engaged in the ${wks||"–"} weeks the Rough has run (goal ${gE} in these 4 weeks). Project submissions are team context.</p><p class="tp-l"><b>Next:</b> ${late(S[0])?`do your ${late(S[0])} late Loop step${late(S[0])>1?"s":""}, then `:""}${open(S[0])>0?`fill your ${open(S[0])} open Rough slot${open(S[0])>1?"s":""}: each one is a builder you are not working yet.`:"work today's Loop steps."}</p>`
 :`<p class="tp-l"><b>Verdict: not reachable at today's pace.</b> About ${fE} engaged by ${e(gdt(G.window[1]))} (goal ${gE}) and ${fS} submissions (goal ${gS}). The reps start ${did.toFixed(1)} builders a week; the goal needs ${need}.</p>
 <p class="tp-l"><b>Fix:</b> keep both Roughs full. ${cap} slots × one builder per 2-week Loop = about <b>${capWk} starts a week</b>, enough for the ${need} needed; <b>${empty} slots are empty today</b>. Submissions: most must come from <a href="#rel">existing relationships</a>${top5.length?`; quiet ones with deals: ${top5.map(x=>`${e(x.company)} (${e(D.reps[x.rep].short)}, ${x.deals})`).join(", ")}`:""}.</p>${maths}`;
 el.innerHTML=`${ck.length?`<p class="tp-call"><b>Ryan today</b></p><ul class="tp-ck">${ck.map(x=>`<li>☐ ${x}</li>`).join("")}</ul>`:""}
-<div class="k-tw"><table class="k-table tp-t"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps ${e(ldl)}<small style="display:block;font-weight:400">done of due: the daily quota</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches, 10 days</th><th>Do today</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="k-tw"><table class="k-table tp-t k-stack"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps ${e(ldl)}<small style="display:block;font-weight:400">done of due: the daily quota</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches, 10 days</th><th>Do today</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${verdict}`}
 /* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
    score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json. Build 3: forecast chip per rep, a
@@ -832,7 +836,7 @@ const rows=R.weeks.map((w,i)=>w.future?`<tr><td>Week ${i+1} <small>${e(gd(w.week
 `<tr${w.current?' style="font-weight:600"':""}><td>Week ${i+1} <small>${e(gd(w.week[0]))}${w.current?" · now":""}</small></td><td class="n">${nv(w.started)} <small>of ${w.started_goal}</small></td><td class="n">${w.engaged.length}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
 return `<div class="repcard"><h3>${e(D.reps[r].name)}</h3><div class="k-tw"><table class="k-table"><thead><tr><th>Week</th><th class="n">Started</th><th class="n">Engaged</th><th class="n">Submissions</th><th class="n">Capital Review</th></tr></thead><tbody>${past}${rows}</tbody></table></div></div>`};
 el.innerHTML=`<h2>The goal: week ${G.week_no} of ${G.weeks_in_window} · day ${G.day_no} of ${G.days}</h2><p class="k-cn">Goal window ${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. "Before" under each number: Nov 16 to Dec 13 (4 weeks; the Rough ran 2 of them), and the trend against the 4 weeks before those. The chip under a name: on pace or behind pace for the engaged goal${rk?"; rank = engaged pace against the goal (this view only; a rep's own link shows no rank)":""}.</p>
-<div class="k-tw"><table class="k-table gl-t"><thead><tr>${rk?'<th class="n" title="by engaged pace against the goal; manager view only">Rank</th>':""}<th></th><th class="n">New builders engaged<small>the goal, 4 weeks</small></th><th class="n">Started this week<small>weekly floor</small></th><th class="n">Project submissions<small>${LOCK?"team context, 4 weeks":"the score, 4 weeks"}</small></th><th class="n">Capital Review<small>4 weeks, shown only</small></th><th class="n">Late Loop steps<small>2+ business days</small></th><th class="n">Rough slots<small>to fill</small></th></tr></thead>
+<div class="k-tw"><table class="k-table gl-t k-stack"><thead><tr>${rk?'<th class="n" title="by engaged pace against the goal; manager view only">Rank</th>':""}<th></th><th class="n">New builders engaged<small>the goal, 4 weeks</small></th><th class="n">Started this week<small>weekly floor</small></th><th class="n">Project submissions<small>${LOCK?"team context, 4 weeks":"the score, 4 weeks"}</small></th><th class="n">Capital Review<small>4 weeks, shown only</small></th><th class="n">Late Loop steps<small>2+ business days</small></th><th class="n">Rough slots<small>to fill</small></th></tr></thead>
 <tbody>${per.map(x=>row(Kit.rep(D.reps[x.r].short),x.r,x.X,x.P,x.late,x.open,x.cap,1)).join("")}${team?team.replace("<tr>",'<tr class="gl-team">'):""}</tbody></table></div>
 <details class="at-fold"><summary>The maths: pace to plan and the starts each rep needs</summary><ul class="gl-takes">${plan}${takes}</ul></details>
 <div class="gl-eng"><b>Builders engaged from the Rough, Dec 1 to 13 (before this window; none yet in it)</b> <span class="k-muted">(a reply, a connected call or a meeting; what the rep recorded in the Quick check)</span><ul>${eng}</ul></div>
@@ -873,7 +877,11 @@ el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i 
 ${names.length?`<p class="cl-wins">${names.join(" · ")}</p>`:'<p class="cl-wins">No new engagements in these two weeks.</p>'}
 ${deals.length?`<p class="cl-wins">Also: ${deals.join(" · ")}</p>`:""}
 <p class="cl-src">HubSpot: effort from the morning Scoreboard pull; engagements = Rough builders with a real response, the same count as the goal (pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}). Hover a day for details.</p>`}
-function draw(){head();topcard();goal();cal();flag();kpi();outcomes();relv();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
+function stack(){document.querySelectorAll("table.k-stack").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>(x.childNodes[0]||{}).textContent||"");
+t.querySelectorAll("tbody tr").forEach(tr=>[...tr.children].forEach((c,i)=>{if(c.tagName==="TD"&&h[i]&&h[i].trim())c.dataset.l=h[i].trim()}))})}
+/* tiles in Needs attention jump to their block (UX Lead gate) */
+document.addEventListener("click",ev=>{const a=ev.target.closest("a.at-tile");if(!a)return;const t=document.querySelector(a.getAttribute("href"));if(!t)return;ev.preventDefault();const d=t.closest("details");if(d)d.open=true;t.scrollIntoView({block:"start"})});
+function draw(){head();topcard();goal();cal();flag();kpi();outcomes();relv();stack();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
 </script>
