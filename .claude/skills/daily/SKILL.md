@@ -143,6 +143,12 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    --url … --by "…"` (the one writer; never edit `data/registry/web-lookups.csv` by hand). Then rebuild: a builder with any
    "no" and no company email moves to "Needs review: web presence" for Ryan; a search outage leaves it queued, never held.
    `refresh_today.py` lists a non-empty queue under BEFORE YOU PUBLISH (D-021).
+   **Radar leads, before approval (Ryan, 2026-12-14, "I thought the web presence was one of the first checks?", then "a"):**
+   `python3 -I scripts/web_lookup.py --lead-queue --date <today>` lists every Signal Radar lead not on Allocation with no
+   lookup yet (approved first; cap `intake.web_presence.before_approval_cap`, 350). Same search and `--record`, with a
+   `sonnet` subagent and two searches each. When no website of its own can be confirmed (a person, a holding LLC, two
+   searches found nothing), record `--site unknown`: the Radar shows a yellow yield sign, never a hold. `refresh_today.py`
+   lists this queue under BEFORE YOU PUBLISH too.
 1a5. **The sourcing app (Ryan, 2026-12-03: "Combine the Call Sheet and the Rough Allocation under one artifact as if this
    was a SAAS application").** After the board (`make_launch_sheets.py --date <today>`) and the call sheets
    (`make_callsheets_from_picks.py --out runs/<today>/call-sheets`) are rebuilt and the checks pass:
