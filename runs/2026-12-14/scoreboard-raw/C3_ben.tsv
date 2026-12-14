@@ -1,5 +1,5 @@
 # query: C3 ben [pulled 2026-12-14 mid-day refresh]
-# footer: Showing 3 of 1351 total results. [2026-12-14 third refresh 17:07 ET: re-pulled live]
+# footer: Showing 3 of 1351 total results. [2026-12-14 third refresh 17:07 ET: re-pulled live] [2026-12-14 fourth refresh 18:16 ET: re-read live, unchanged]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Sangster Investments, LLC	123264652555	2026-12-11	Outbound (OUTBOUND)	73a0d17f-1163-4015-bdd5-ec830791da20
 Sangster Investments, LLC	123150711112	2026-12-10	Outbound (OUTBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7
