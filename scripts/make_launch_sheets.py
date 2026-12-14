@@ -842,7 +842,17 @@ function save0(){try{localStorage.setItem("picks2",JSON.stringify(P))}catch(_){}
    before, with picks kept in this browser only. */
 /* Ryan, 2026-12-14 ("the sourcing app should be a reflection of the GTM Strategy App"; Lead Ledger plan chunk 4): picks and
    releases are made on the GTM app only (its db "picks"). The Sourcing app shows them read-only from the build's snapshot. */
-const RO=/*RO*/false,SNAP=/*SNAP*/null;
+const RO=/*RO*/false,SNAP=/*SNAP*/null,PRT=/*PRT*/"";
+/* Ryan, 2026-12-14 (Lead Ledger chunk 4b): Release starts the on-demand "Pick release" run (PRT, GTM app only), which loads
+   the released picks and republishes both apps in about 20 minutes; the 6:02 am run is the backstop. The run writes its
+   status and result line to db pick_releases; the newest one shows here. */
+let PRS=null;const hmET=t=>{try{return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})}catch(_){return ""}};
+function prsLine(){const x=PRS;if(!x)return "";const t=hmET(x.done_at||x.started_at||x.at);
+return x.status==="requested"?`Release saved ${t} ET: `+(x.fire==="morning"?"loads in the 6:02 am run.":"loading now (about 20 min).")
+:x.status==="running"?`Loading since ${t} ET (about 20 min).`:x.status==="done"?`Loaded ${t} ET: ${x.result||"done"}.`:x.status==="blocked"?`Release stopped ${t} ET: ${x.result||"see the GTM tab"}. It loads in the 6:02 am run.`:""}
+async function firePick(id){if(!PRT)return "morning";try{const m=window.claude&&window.claude.use?await window.claude.use("mcp"):null;if(!m)return "morning";
+await m.callTool("Claude Code Remote","fire_trigger",{trigger_id:PRT,text:"Pick release doc "+id});return "started"}catch(er){const c=(er&&er.code)||"";
+if(c==="approval_required")pmsg("Allow the Pick release run on this page, then press Release again. Otherwise it loads at 6:02 am.");return c==="server_unavailable"||c==="upstream_error"?"unsure":"morning"}}
 /* Ryan, 2026-12-14 ("why are there only 4 builders in the Allocation Pool?"): a released pick that was already loaded or
    skipped, for a builder in no Rough now (taken off, or refused at load), no longer holds the builder: it is back in the Pool. */
 const STALE=x=>!!(x&&x.released_at&&x.loaded_at&&!D.some(r=>key(r)===x.builder&&r.kept));
@@ -858,8 +868,10 @@ try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>pmsg("Shared picks have not loaded yet; picks stay in this browser for now."),10000);
 db.collection(COL).onSnapshot(sn=>{clearTimeout(t);if(!DB){DB=db;P={};preset();SYNC=Object.assign({},P)}
 REL={};SUG={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.builder==="string"&&typeof x.pick==="string"&&x.pick in OK&&!STALE(x)){P[x.builder]=x.pick;SYNC[x.builder]=x.pick;if(x.released_at)REL[x.builder]={r:String(x.released_at),l:String(x.loaded_at||"")};else if(x.by==="claude-suggested")SUG[x.builder]=1}});
-save0();draw();pmsg("Picks are shared: everyone who opens this board sees the same picks.")},
+save0();draw();pmsg(prsLine()||"Picks are shared: everyone who opens this board sees the same picks.")},
 e=>{clearTimeout(t);pmsg("Shared picks are unavailable ("+((e&&e.code)||"error")+"); picks stay in this browser.")})}catch(_){pmsg("Picks are saved in this browser only.")}})();
+(async()=>{try{if(RO||!PRT)return;const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;
+db.collection("pick_releases").onSnapshot(sn=>{let n=null;sn.docs.forEach(d=>{const x=d.data()||{};if(!n||String(x.at||"")>String(n.at||""))n=x});PRS=n;const l=prsLine();if(l)pmsg(l)},()=>{})}catch(_){}})();
 /* Engagement checks answered on the Call Sheets tab (db engage_checks) free a locked dot at once (Ryan, 2026-12-07). */
 let ECKA={};(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db)return;
 db.collection("engage_checks").onSnapshot(sn=>{const n={};sn.docs.forEach(d=>{const x=d.data()||{};if((x.kind||"check")==="check"&&(x.financing||x.q1||x.q2)){if(x.company_id)n[String(x.company_id)]=1;if(x.builder)n[x.builder]=1}});ECKA=n;draw()},()=>{})}catch(_){}})();
@@ -909,7 +921,7 @@ h+=`<div class="k-muted" style="padding:12px;font-size:13px">${ps?`${ps} passed 
 /* Ryan, 2026-12-07: "add the same blue header ... as well as the section on the left. call the section on the left The Rough" */
 const toGo=D.filter(r=>callable(r)&&eb(r)!==AL&&eb(r)!==PS).length;
 const pend=pending();
-document.getElementById("list").innerHTML=`<div class="al-sub"><em class="np">New Prospects</em>The Rough <span>${toGo} to allocate</span>${pend.length&&!RO?`<button type="button" class="relbtn" id="release" title="Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
+document.getElementById("list").innerHTML=`<div class="al-sub"><em class="np">New Prospects</em>The Rough <span>${toGo} to allocate</span>${pend.length&&!RO?`<button type="button" class="relbtn" id="release" title="${PRT?"Released picks load into the reps' Roughs and Call Sheets in about 20 minutes (the 6:02 am run is the backstop)":"Released picks load into the reps' Roughs and Call Sheets at the next update (the 6:02 am run, or when Claude rebuilds)"}">Release ${pend.length} pick${pend.length===1?"":"s"} to Call Sheets</button>`:""}</div><div class="trow thead" title="* out of scope: not on Keenan's project list; lots = total since 2016">${sh("rank","#","")}<span>Builder</span>${sh("lots","Lots","lt")}${sh("stage","Stage","st")}<span class="mo" title="Months since the most recent filing, rounded up">Mo.</span>${sh("market","Market","mk")}<span class="ct">Contact</span><span class="lc">Loan check</span>${sh("pick","Pick","")}</div>`+h}
 // Ryan 2026-11-30: YES when a phone and an email are on record; otherwise say which is missing
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
@@ -974,7 +986,10 @@ function quick(i,w,el){if(RO)return;const k=key(D[i]);if(P[k]===w&&SUG[k]){accep
 async function release(){if(RO)return;const L=pending();if(!L.length)return;if(!DB){pmsg("Release needs the shared store, which is not available here; tell Claude in chat instead.");return}
 const at=new Date().toISOString();L.forEach(r=>REL[key(r)]={r:at,l:""});draw();let bad=0;
 for(const r of L){const k=key(r);try{await DB.collection(COL).doc(did(k)).set({builder:k,pick:P[k],at,by:UID||"",released_at:at,released_by:UID||""})}catch(_){bad++;delete REL[k]}}
-draw();pmsg(bad?`${bad} release${bad===1?"":"s"} not saved; try again.`:`Released ${L.length} pick${L.length===1?"":"s"}: they load into the reps' Roughs and Call Sheets at the next update.`)}
+draw();if(bad){pmsg(`${bad} release${bad===1?"":"s"} not saved; try again.`);return}
+let fire="morning";if(PRT){try{const id="pr_"+at.replace(/[^0-9]/g,"").slice(0,14);await DB.collection("pick_releases").doc(id).set({status:"requested",at,by:UID||"",builders:L.map(key)});
+fire=await firePick(id);if(fire!=="started")try{await DB.collection("pick_releases").doc(id).set({status:"requested",at,by:UID||"",builders:L.map(key),fire})}catch(_){}}catch(_){}}
+pmsg(`Released ${L.length} pick${L.length===1?"":"s"}: `+(fire==="started"?"loading into the reps' Roughs and Call Sheets now (about 20 min).":"they load into the reps' Roughs and Call Sheets in the 6:02 am run."))}
 function pick(w){if(RO)return;const k=key(D[cur]);if(P[k]===w&&SUG[k]){accept(k,w,document.querySelector('#file .pk[data-w="'+w+'"]'));return}if(P[k]===w){delete P[k]}else{if((w==="Ben"||w==="Mike")&&slots(w).open<=0){noRoom(document.querySelector('#file .pk[data-w="'+w+'"]'));return}const O=order(),p=O.indexOf(cur);P[k]=w;if(p<O.length-1)cur=O[p+1]}save();draw()}
 document.getElementById("list").addEventListener("click",ev=>{const g=ev.target.closest(".bandbtn");if(g){const n=+g.dataset.band;if(open[n]&&eb(D[cur])===n){open[n]=false;bar();list();return}open[n]=!open[n];bar();list();return}});
 document.getElementById("list").addEventListener("click",ev=>{if(ev.target.closest("#release")){release();return}const q=ev.target.closest(".pq");if(q){const it=q.closest(".item");if(it)quick(+it.dataset.i,q.dataset.pq,q);return}const b=ev.target.closest(".item");if(!b)return;cur=+b.dataset.i;alOk=true;draw()});

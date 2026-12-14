@@ -812,7 +812,9 @@ def build(date, out_dir=None):
     # (it was db=null here since 2026-12-04, so picks stayed in the browser). Engagement-check answers stay in the Sourcing
     # app's db, so only that reader is switched off here.
     _ECK = 'let ECKA={};(async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;'
-    mods_def = [(m, l, s.replace(_ECK, 'let ECKA={};(async()=>{try{const c=window.claude;const db=null;') if m == "allocation" else s)
+    _prt = os.path.join(ROOT, "reference", "pick-release-task.json")   # Lead Ledger chunk 4b: Release starts "Pick release"
+    _prt = (json.load(open(_prt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(_prt) else ""
+    mods_def = [(m, l, s.replace(_ECK, 'let ECKA={};(async()=>{try{const c=window.claude;const db=null;').replace('PRT=/*PRT*/""', "PRT=" + json.dumps(_prt)) if m == "allocation" else s)
                 for m, l, s in mods_def]
     mods_def += [("radar", "Signal Radar", signal_radar_page(date)), ("explorer", "Signal Explorer", radar_page(date)), ("gtm", "GTM Strategist", gtm_page(date))]
     links, css, mods, js = [A.UI.FONTS], [A.kit_css(), A.SHELL_CSS, A.NAV_CSS, GTM_BTN_CSS], [], []

@@ -25,6 +25,19 @@ import rough as R
 TAG = {"Ben": "ben", "Mike": "mike"}
 
 
+def _et_day(t):
+    """The US Eastern date of an ISO time ("" when empty; a bare date or unparseable text is kept as its first 10 chars)."""
+    t = str(t or "").strip()
+    if not t:
+        return ""
+    try:
+        from zoneinfo import ZoneInfo
+        x = datetime.fromisoformat(t.replace("Z", "+00:00"))
+        return x.astimezone(ZoneInfo("America/New_York")).date().isoformat() if x.tzinfo else x.date().isoformat()
+    except Exception:
+        return t[:10]
+
+
 def read_picks(path, released_only=False, today=""):
     """{builder: pick}. released_only (Ryan, 2026-12-07: picks are released from the board before they reach the Call
     Sheets): only Ben / Mike picks carrying released_at and no loaded_at; Pass and cleared picks are left alone."""
@@ -37,8 +50,8 @@ def read_picks(path, released_only=False, today=""):
         b, p = d.get("builder"), d.get("pick")
         # Ryan, 2026-12-11 (mid-day rebuild): rough.py rebuilds today from yesterday's record, so a pick loaded earlier today
         # loads again (a builder already in the Rough is left alone); "skipped …" / "removed …" marks stay out
-        la = str(d.get("loaded_at") or "")
-        if released_only and not (p in ("Ben", "Mike") and d.get("released_at") and (not la or (today and la.startswith(today)))):
+        la = _et_day(d.get("loaded_at"))   # US Eastern day: a 7 pm ET load is "today", not tomorrow's UTC date
+        if released_only and not (p in ("Ben", "Mike") and d.get("released_at") and (not la or (today and la == today))):
             continue
         if isinstance(b, str) and p in ("Ben", "Mike", "Pass", ""):
             out[b] = p

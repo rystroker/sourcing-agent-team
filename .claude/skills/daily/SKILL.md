@@ -47,7 +47,7 @@ column, before those picks are released to the CALL SHEETs TAB"; "A": they load 
 https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S; Ryan, 2026-12-14: picks are made and released on the GTM app only, the Sourcing app shows them read-only)
 to `runs/<today>/launch/picks.json`, then
 `python3 -I scripts/load_picks.py --date <today> --picks runs/<today>/launch/picks.json --released-only --apply --quote "Released on the Allocation board by Ryan (<released_at>)"`.
-Only Ben / Mike picks with `released_at` and no `loaded_at` load; picks not released stay on the board. Then set
+(D-032: a Release normally loads at once through the on-demand "Pick release" run, `.claude/skills/daily/pick-release.md`; this step is the backstop. First mark any GTM `pick_releases` doc still `requested`, or `running` over 60 minutes, `done` with `result: "loaded in the morning run"` after the load.) Only Ben / Mike picks with `released_at` and no `loaded_at` load; picks not released stay on the board. Then set
 `loaded_at` on each loaded pick document (ArtifactData `batch`, pinned to the version read) so it is not loaded twice,
 and carry on with the call sheets rebuild (1b). Problems the script prints (no open slot, not on the Call List, held name)
 go on Blocked / flagged.

@@ -1,0 +1,51 @@
+# Pick release (on demand: the Allocation tab's Release button; the morning run is the backstop)
+
+Ryan, 2026-12-14 (Lead Ledger plan chunk 4b, approved): a Release on the GTM app's Allocation tab loads the released picks
+into the reps' Roughs and Call Sheets within about 20 minutes, and republishes both apps. This changes D-014 for pick
+releases only (the Radar release run still never publishes).
+
+The button saves `released_at` on each pick (GTM app db, collection `picks`), then a doc in collection `pick_releases`:
+`{status: "requested", at, by, builders: [...]}`, then fires the on-demand task "Pick release" with "Pick release doc <id>".
+GTM app: https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S · Sourcing app: https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz
+
+Hard rules: never contact anyone; HubSpot read-only here (no writes); never change scripts/ or rules/; one writer per app
+(`reference/app-threads.md`). A step that fails sets the doc `blocked` with the reason, and nothing is published.
+
+## 0. Anything to do? Take the lock
+- `ArtifactData` `list` on the GTM app, collection `pick_releases`. Work the doc named in the task text, plus any doc with
+  `status == "requested"` (or `running` with `started_at` over 60 minutes ago). None: end at once (no commit, no message).
+- **Lock:** `update` the newest such doc with `if_version` = the version read: `status: "running"`, `run`: this session's
+  id, `started_at` (`date -u +%Y-%m-%dT%H:%M:%SZ`). A failed pinned write = another run has it: stop. Older waiting docs
+  are covered by this run; mark them `done` with `result: "covered by <doc id>"` at the end.
+
+## 1. Set up
+- `git fetch origin main && git checkout -f -B main origin/main`. Today = `TZ=America/New_York date +%F`.
+- If `runs/<today>/rough-state.json` is missing, the morning run has not run today: set the doc `blocked` ("waiting for the
+  morning run") and stop. The 6:02 am run loads it.
+
+## 2. Fresh HubSpot (D-021), then the Rough
+1. `python3 -I scripts/pull_queue.py --plan --refresh --date <today>`; run each queued SQL verbatim with
+   `query_crm_data` (cloud prefix `mcp__HubSpot__`; call `tool_guidance` first); `--harvest --force`; `--build`.
+   Spot-check rough-activity: lines in `raw/rough-activity/calls.tsv` − 1 = calls in the built csv.
+2. `ArtifactData` `list` GTM `picks` → `runs/<today>/launch/picks.json`; Sourcing `engage_checks` →
+   `runs/<today>/launch/engage-checks.json` (both `{"docs":[{id,...}]}`).
+3. `python3 -I scripts/rough.py --date <today>` (same-day removals carry from the log).
+4. `python3 -I scripts/load_picks.py --date <today> --picks runs/<today>/launch/picks.json --released-only --apply --quote "Released on the Allocation board by Ryan (<released_at>)"`
+   (re-applies picks loaded earlier today, then the new ones; a rep-owned engaged builder goes to My Engaged Builders).
+5. `ArtifactData` `batch` on GTM `picks`: `loaded_at` (now) on each newly loaded pick, pinned to the version read;
+   `skip_reason` on each one refused, as load_picks printed it.
+6. `python3 -I scripts/funnel.py --sync --date <today>`.
+
+## 3. Build, check, publish
+1. `python3 -I scripts/refresh_today.py --date <today>` must end READY. NOT READY: doc `blocked` with its first line; stop.
+2. `Artifact` `read` both apps; `python3 -I scripts/publish_ledger.py --check --app gtm|reps --live <saved file> --date <today>`.
+   BLOCK (a page newer than main): doc `blocked: another thread published; the 6:02 am run loads it`; stop.
+3. Publish `runs/<today>/launch/app.html` to the Sourcing app URL and `gtm-app.html` to the GTM app URL.
+4. `publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Pick release"`.
+5. Commit `data/` + `runs/<today>/` (force-add the launch files) "Pick release: <n> loaded (GTM vN / Reps vN)"; push to main
+   (retry 4 times; on a non-fast-forward, `git pull --no-rebase origin main` and push again).
+
+## 4. Close
+- Doc: `status: "done"`, `done_at`, `result`: one line, e.g. "Loaded 4 to Rough (Ben 2, Mike 2), 1 to Mike's My Engaged
+  Builders, 1 skipped (Disqualified)". The Allocation tab shows it under the Release button.
+- End with that line and the versions.
