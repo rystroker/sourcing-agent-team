@@ -127,7 +127,19 @@ def lead_queue(date, lookups=None, calls=None, rows=None):
         if st == "wait" and F.bkey(b) not in seen:
             seen.add(F.bkey(b))
             out.append({"id": i, "builder": b, "metro": r.get("metro", ""), "why": why})
-    return out[: int(WEB.get("daily_cap", 20))]
+    if not WEB.get("before_approval"):
+        return out[: int(WEB.get("daily_cap", 20))]
+    # Ryan, 2026-12-14 ("I thought the web presence was one of the first checks?", then "a"): every Radar lead not yet on
+    # Allocation is looked up before approval, approved ones first, so the Web column shows a result when he decides
+    for i, r in sorted(rows.items(), key=lambda kv: (kv[1].get("order") or 0)):
+        b = r.get("builder", "")
+        if r.get("placed") == "Allocation" or F.bkey(b) in seen:
+            continue
+        st, why, _ = F.web_gate(b, r.get("hubspot_id") or None, date, L)
+        if st == "wait":
+            seen.add(F.bkey(b))
+            out.append({"id": i, "builder": b, "metro": r.get("metro", ""), "why": why})
+    return out[: int(WEB.get("before_approval_cap", 350))]
 
 
 def self_test():
@@ -157,7 +169,13 @@ def self_test():
     rows = {"a": {"builder": "Zeta Homes Qq"}, "b": {"builder": "Beta Homes Qq"}, "c": {"builder": "Gamma Homes Qq"},
             "d": {"builder": "Example Builder Co"}, "e": {"builder": "Pool Homes Qq", "placed": "Allocation"}, "f": {"builder": "Old Homes Qq"}}
     q = lead_queue("2026-12-14", L_ := {F.bkey("Example Builder Co"): L[0]}, calls, rows)
-    assert [x["id"] for x in q] == ["b", "a"], q
+    assert [x["id"] for x in q] == ["b", "a", "c", "f"], q   # Ryan, 2026-12-14 ("a"): approved first, then every other Radar lead
+    old = WEB.get("before_approval")
+    WEB["before_approval"] = False
+    try:
+        assert [x["id"] for x in lead_queue("2026-12-14", L_, calls, rows)] == ["b", "a"]
+    finally:
+        WEB["before_approval"] = old
     assert F.web_gate("Example Builder Co", None, "2026-12-14", L_)[0] in ("hold", "pass")
     assert F.web_gate("Example Builder Co", None, "2026-12-14", L_, override=True)[0] == "pass"
     print("web_lookup self-test: PASS")
@@ -190,7 +208,7 @@ def main():
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["id", "builder", "metro", "why"]); w.writeheader(); w.writerows(q)
-        print(f"{len(q)} approved lead(s) to look up before the loan check (cap {WEB.get('daily_cap', 20)}); runs/{a.date}/web-lookup-leads.csv")
+        print(f"{len(q)} Radar lead(s) to look up (approved first{'; every lead before approval' if WEB.get('before_approval') else ''}); runs/{a.date}/web-lookup-leads.csv")
         for r in q:
             print(f"  {r['builder']} · {r['why']}")
         return 0
