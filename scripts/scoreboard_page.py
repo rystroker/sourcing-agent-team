@@ -153,6 +153,22 @@ def build(date):
     return out
 
 
+def holiday_note(weeks):
+    """One line naming the weeks of the window that hold Dec 25 or Jan 1 (UX Lead, 2026-12-14: zeros there must not read as slacking)."""
+    hit = []
+    for mon, sun in weeks:
+        for m, d in ((12, 25), (1, 1)):
+            for y in {mon.year, sun.year}:
+                h = dt.date(y, m, d)
+                if mon <= h <= sun:
+                    hit.append((mon, h))
+    if not hit:
+        return ""
+    f = lambda x: x.strftime("%b ") + str(x.day)
+    return (f"Week{'s' if len(hit) > 1 else ''} of {' and '.join(f(m) for m, _ in hit)} include{'s' if len(hit) == 1 else ''} the "
+            f"{' and '.join(f(h) for _, h in hit)} holiday{'s' if len(hit) > 1 else ''}; the goals do not change.")
+
+
 def weekly_goal(sb, st, today, rules=None):
     """The reps' weekly goal (Ryan, 2026-12-14: "starts today - and we need to be able to track their results for each
     week on the scoreboard"). Headline = new builders engaged, counted over a 4-week window (the same count as the
@@ -170,7 +186,7 @@ def weekly_goal(sb, st, today, rules=None):
     pick = lambda xs, i: xs[min(i, len(xs) - 1)]
     weeks = [(w0 + dt.timedelta(days=7 * i), w0 + dt.timedelta(days=7 * i + 6)) for i in range(n)]
     out = {"start": g["start"], "window": [w0.isoformat(), weeks[-1][1].isoformat()], "window_no": win + 1, "week_no": wk % n + 1,
-           "weeks_in_window": n, "goals": {"engaged": pick(g["engaged_per_window"], win), "started": pick(g["started_per_week"], wk),
+           "weeks_in_window": n, "weeks_note": holiday_note(weeks), "goals": {"engaged": pick(g["engaged_per_window"], win), "started": pick(g["started_per_week"], wk),
                                            "submissions": g["submissions_per_window"]}, "reps": {}}
     for tag, _n, _s in REPS:
         by = {w.get("week_start"): w for w in ((sb.get("reps") or {}).get(tag) or {}).get("weeks", [])}
@@ -327,6 +343,8 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 .at-need{font-size:12px;color:var(--k-text-2)}
 .at-t{font-size:13px}.at-neu .at-up,.at-neu .at-dn{color:var(--k-text-2)}.at-t td,.at-t th{padding:5px 8px}.at-up{color:#D92D20;font-weight:600}.at-dn{color:var(--k-ok);font-weight:600}
 .at-do{font-size:13px;margin-top:6px}.at-src{display:block;font-size:11.5px;color:var(--k-text-3)}
+#s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
+#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
 #s-att details{margin-top:6px;font-size:13px}#s-att summary{cursor:pointer;color:var(--k-action);font-weight:600}
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
@@ -461,14 +479,18 @@ const gd=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",da
 const nv=x=>x==null?NR:x,of=(x,g)=>`${nv(x)} <small style="font-weight:400;color:var(--k-text-2)">of ${g}</small>`;
 const cards=shown().map(r=>{const R=G.reps[r];if(!R)return "";
 const names=R.weeks.flatMap(w=>w.future?[]:w.engaged.map(x=>`${e(x.builder)} <small>(${e(dshort(x.date))})</small>`));
-const rows=R.weeks.map((w,i)=>w.future?`<tr><td>Week ${i+1} <small>${e(gd(w.week[0]))}</small></td><td class="n" colspan="4"><span class="empty">not started</span></td></tr>`:
+const rows=R.weeks.map((w,i)=>w.future?`<tr><td>Week ${i+1} <small>${e(gd(w.week[0]))}</small></td><td class="n" colspan="4"><span class="empty">starts ${e(gd(w.week[0]))}</span></td></tr>`:
 `<tr${w.current?' style="font-weight:600"':""}><td>Week ${i+1} <small>${e(gd(w.week[0]))}${w.current?" · now":""}</small></td><td class="n">${nv(w.started)} <small>of ${w.started_goal}</small></td><td class="n">${w.engaged.length}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
 return `<div class="repcard"><h3>${e(D.reps[r].name)}</h3>
-<div class="k-tiles">${TL("New builders engaged",of(R.engaged,G.goals.engaged),`the goal · 4 weeks from ${e(gd(G.window[0]))}`)}${TL("New builders started this week",of(R.started_this_week,G.goals.started),"weekly floor",{sm:1})}${TL("Project submissions",of(R.submissions,G.goals.submissions),"the score · same 4 weeks",{sm:1})}</div>
+<div class="k-tiles gl-h">${TL("New builders engaged",of(R.engaged,G.goals.engaged),`Goal · ${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}`)}</div>
+<div class="k-tiles gl-s">${TL("New builders started this week",of(R.started_this_week,G.goals.started),"weekly floor",{sm:1})}${TL("Project submissions",of(R.submissions,G.goals.submissions),"the score · same 4 weeks",{sm:1})}</div>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Week</th><th class="n">Started</th><th class="n">Engaged</th><th class="n">Submissions</th><th class="n">Capital Review</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${names.length?`<p style="margin:8px 0 0;font-size:13.5px"><b>Engaged:</b> ${names.join(" · ")}</p>`:""}</div>`}).join("");
-el.innerHTML=`<h2>Weekly goal: week ${G.week_no} of ${G.weeks_in_window}</h2><p class="k-cn">${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. New builders engaged = a builder in the rep's Rough who replied, had a connected call, met or reached Engaged in HubSpot. Started = the rep's first logged call or email to a builder. One week swings by chance; read the 4-week total.</p><div class="repgrid">${cards}</div>`}
-function kpi(){const K=D.kpi;const el=document.getElementById("s-kpi");if(!K){el.innerHTML="";return}
+const hol=G.weeks_note?` ${e(G.weeks_note)}`:"";
+el.innerHTML=`<h2>Weekly goal: week ${G.week_no} of ${G.weeks_in_window}</h2><p class="k-cn">${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. New builders engaged = a builder from the rep's Rough who replied, had a connected call, met, or reached Engaged in HubSpot. Started = the rep's first attempt, a logged call or email. One week swings by chance; read the 4-week total.${hol}</p><div class="repgrid">${cards}</div>`}
+function kpi(){const K=D.kpi;const el=document.getElementById("s-kpi");
+if(D.goal){el.hidden=true;el.innerHTML="";return}   // UX Lead, 2026-12-14: the Weekly goal card carries this count; one count, one card
+el.hidden=false;if(!K){el.innerHTML="";return}
 const n=r=>K.reps[r]?K.reps[r].this.length:0,l=r=>K.reps[r]?K.reps[r].last.length:0;
 const tot=shown().reduce((a,r)=>a+n(r),0),ltot=shown().reduce((a,r)=>a+l(r),0);
 const names=shown().flatMap(r=>(K.reps[r]?K.reps[r].this:[]).map(x=>`${e(x.builder)} <small>(${e(D.reps[r].short)}, ${e(dshort(x.date))})</small>`));
