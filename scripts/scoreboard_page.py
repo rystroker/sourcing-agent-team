@@ -147,8 +147,47 @@ def build(date):
                   "last_week": [d_.isoformat() for d_ in RK.week_of(today - dt.timedelta(days=7))],
                   "reps": {tag: {"this": RK.engaged_this_week(st, tag, today),
                                  "last": RK.engaged_this_week(st, tag, today - dt.timedelta(days=7))} for tag, _n, _s in REPS}}
+    out["goal"] = weekly_goal(sb, st, today)
     out["attention"] = attention(out, sb, date)
     out["calendar"] = jl(os.path.join(run, "calendar.json"))   # Ryan, 2026-12-07: the rolling 2-week calendar (pull_calendar.py)
+    return out
+
+
+def weekly_goal(sb, st, today, rules=None):
+    """The reps' weekly goal (Ryan, 2026-12-14: "starts today - and we need to be able to track their results for each
+    week on the scoreboard"). Headline = new builders engaged, counted over a 4-week window (the same count as the
+    Rough KPI, scripts/rough_kpi.py); floor = new builders started each week; score = Project submissions over the
+    window. Goals are data in rules/weekly-goals.json. Every count is from HubSpot (ground rule 7)."""
+    g = rules or jl(os.path.join(ROOT, "rules", "weekly-goals.json"))
+    if not g:
+        return None
+    start, n = dt.date.fromisoformat(g["start"]), int(g["window_weeks"])
+    if today < start:
+        return None
+    wk = (today - start).days // 7                    # weeks since the start, 0-based
+    win = wk // n                                     # which 4-week window
+    w0 = start + dt.timedelta(days=7 * n * win)
+    pick = lambda xs, i: xs[min(i, len(xs) - 1)]
+    weeks = [(w0 + dt.timedelta(days=7 * i), w0 + dt.timedelta(days=7 * i + 6)) for i in range(n)]
+    out = {"start": g["start"], "window": [w0.isoformat(), weeks[-1][1].isoformat()], "window_no": win + 1, "week_no": wk % n + 1,
+           "weeks_in_window": n, "goals": {"engaged": pick(g["engaged_per_window"], win), "started": pick(g["started_per_week"], wk),
+                                           "submissions": g["submissions_per_window"]}, "reps": {}}
+    for tag, _n, _s in REPS:
+        by = {w.get("week_start"): w for w in ((sb.get("reps") or {}).get(tag) or {}).get("weeks", [])}
+        rows = []
+        for i, (mon, sun) in enumerate(weeks):
+            if mon > today:
+                rows.append({"week": [mon.isoformat(), sun.isoformat()], "future": True}); continue
+            w = by.get(mon.isoformat()) or {}
+            rows.append({"week": [mon.isoformat(), sun.isoformat()], "future": False, "current": mon <= today <= sun,
+                         "started": w.get("new_builders"), "started_goal": pick(g["started_per_week"], n * win + i),
+                         "engaged": RK.engaged_this_week(st, tag, mon),
+                         "submissions": w.get("submissions"), "capital_review": w.get("capital_review")})
+        live = [r for r in rows if not r["future"]]
+        tot = lambda k: (sum(r[k] for r in live if r.get(k) is not None) if any(r.get(k) is not None for r in live) else None)
+        cur = next((r for r in live if r.get("current")), None) or {}
+        out["reps"][tag] = {"weeks": rows, "engaged": sum(len(r["engaged"]) for r in live), "started_this_week": cur.get("started"),
+                            "submissions": tot("submissions"), "capital_review": tot("capital_review")}
     return out
 
 
@@ -292,6 +331,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Rep"></div><div class="k-seg" id="persw" role="group" aria-label="Period"></div></div></header>
+<section class="k-card" id="s-goal" hidden></section>
 <section class="k-card" id="s-cal" hidden></section>
 <section class="k-card" id="s-att" hidden></section>
 <section class="k-card" id="s-kpi"></section>
@@ -414,6 +454,20 @@ document.getElementById("s-split").innerHTML=`<h2>Split test: Loop vs Control</h
 ${S.comparison==null?`<div class="banner">${e(S.comparison_note||"Too early to compare.")} Counts only; nothing is concluded yet.</div>`:""}`}
 function sources(){const Q=D.query_refs||{};
 document.getElementById("s-src").innerHTML=`<details class="src"><summary>Data gaps and sources</summary><ul>${(D.gaps||[]).concat((D.flags||[]).filter(f=>!/^Loop late/.test(f))).map(g=>`<li>${e(g)}</li>`).join("")}</ul><p>${e(D.check)}</p><ul>${Object.entries(Q).map(([k,q])=>`<li>${e(k.replace(/_/g," "))}: HubSpot queries ${e([].concat(q).join(", "))}</li>`).join("")}</ul><p>Full detail: runs/${e(D.date)}/scoreboard.md</p></details>`}
+/* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
+   score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json. */
+function goal(){const G=D.goal,el=document.getElementById("s-goal");if(!G){el.hidden=true;return}el.hidden=false;
+const gd=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});   // week dates cross the year end
+const nv=x=>x==null?NR:x,of=(x,g)=>`${nv(x)} <small style="font-weight:400;color:var(--k-text-2)">of ${g}</small>`;
+const cards=shown().map(r=>{const R=G.reps[r];if(!R)return "";
+const names=R.weeks.flatMap(w=>w.future?[]:w.engaged.map(x=>`${e(x.builder)} <small>(${e(dshort(x.date))})</small>`));
+const rows=R.weeks.map((w,i)=>w.future?`<tr><td>Week ${i+1} <small>${e(gd(w.week[0]))}</small></td><td class="n" colspan="4"><span class="empty">not started</span></td></tr>`:
+`<tr${w.current?' style="font-weight:600"':""}><td>Week ${i+1} <small>${e(gd(w.week[0]))}${w.current?" · now":""}</small></td><td class="n">${nv(w.started)} <small>of ${w.started_goal}</small></td><td class="n">${w.engaged.length}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
+return `<div class="repcard"><h3>${e(D.reps[r].name)}</h3>
+<div class="k-tiles">${TL("New builders engaged",of(R.engaged,G.goals.engaged),`the goal · 4 weeks from ${e(gd(G.window[0]))}`)}${TL("New builders started this week",of(R.started_this_week,G.goals.started),"weekly floor",{sm:1})}${TL("Project submissions",of(R.submissions,G.goals.submissions),"the score · same 4 weeks",{sm:1})}</div>
+<div class="k-tw"><table class="k-table"><thead><tr><th>Week</th><th class="n">Started</th><th class="n">Engaged</th><th class="n">Submissions</th><th class="n">Capital Review</th></tr></thead><tbody>${rows}</tbody></table></div>
+${names.length?`<p style="margin:8px 0 0;font-size:13.5px"><b>Engaged:</b> ${names.join(" · ")}</p>`:""}</div>`}).join("");
+el.innerHTML=`<h2>Weekly goal: week ${G.week_no} of ${G.weeks_in_window}</h2><p class="k-cn">${e(gd(G.window[0]))} to ${e(gd(G.window[1]))}. New builders engaged = a builder in the rep's Rough who replied, had a connected call, met or reached Engaged in HubSpot. Started = the rep's first logged call or email to a builder. One week swings by chance; read the 4-week total.</p><div class="repgrid">${cards}</div>`}
 function kpi(){const K=D.kpi;const el=document.getElementById("s-kpi");if(!K){el.innerHTML="";return}
 const n=r=>K.reps[r]?K.reps[r].this.length:0,l=r=>K.reps[r]?K.reps[r].last.length:0;
 const tot=shown().reduce((a,r)=>a+n(r),0),ltot=shown().reduce((a,r)=>a+l(r),0);
@@ -447,7 +501,7 @@ el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i 
 ${names.length?`<p class="cl-wins">${names.join(" · ")}</p>`:'<p class="cl-wins">No new engagements on builders on our list in these two weeks.</p>'}
 ${deals.length?`<p class="cl-wins">Also: ${deals.join(" · ")}</p>`:""}
 <p class="cl-src">HubSpot: effort from the morning Scoreboard pull; engagements = companies on our builder list entering Engaged (pulled ${e(Kit.date(String(C.source.wins_pulled_at||"").slice(0,10)))}). Hover a day for details.</p>`}
-function draw(){head();cal();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
+function draw(){head();goal();cal();flag();kpi();outcomes();engagement();rough();cadence();activity();split();sources();document.querySelectorAll(".k-card").forEach(Kit.datesIn)}
 draw();
 }
 </script>
