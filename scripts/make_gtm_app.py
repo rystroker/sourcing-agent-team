@@ -176,7 +176,10 @@ function otherCk(r){const P=[],l=loanOf(r),w=r.wg||["wait","",""],t=(x,y,tt)=>P.
 if(/address/i.test(l)&&isPlat(r))t("No address","warn","Plat filing with no address or coordinates on record; the loan check can't run until Keenan adds them");
 if(/NO DATA/i.test(l))t("No County Data","neutral","This county has no mortgage records; the loan check can't run");
 (r.checks||[]).filter(c=>!/no contact|address|lot count not on record/i.test(c)).forEach(c=>t(shortCk(c),"warn",c));
-if(r.verify&&r.verify!=="Approve")t("Verify: "+String(r.verify).replace(/^Clear path$/,"clear"),r.verify==="Reconsider"?"bad":"warn",r.verify_fixes||"");
+/* Ryan, 2026-12-14 ("a"): show what a "Clear path" lead is waiting on and who clears it, not the verdict; lot count is the Lots column */
+if(r.verify==="Clear path"){const FX={BUILDER_UNCONFIRMED:"Name builder · Keenan",LOAN_UNCLEAR:"Read loan · Claude",PRODUCT_OR_STAGE:"Confirm stage · Keenan",NO_DATE:"Date filing · Keenan"},fx=String(r.verify_fixes||"").split("; ");
+String(r.verify_codes||"").split(";").forEach((c,k)=>{if(FX[c])t(FX[c],"warn",fx[k]||c)})}
+else if(r.verify&&r.verify!=="Approve")t("Verify: "+r.verify,r.verify==="Reconsider"?"bad":"warn",r.verify_fixes||"");
 const ov=w[0]==="hold"&&D[r.id]==="Approve"&&!OV[r.id]?`<button type="button" class="k-btn k-sm" data-ov="${e(r.id)}">Release anyway</button>`:"";
 return (P.length?`<div style="display:inline-flex;flex-wrap:nowrap;gap:4px">${P.join("")}</div>`:"")+ov+placeHtml(r)}
 /* Ryan, 2026-12-14: "add a first column for each section called Opportunity Status", then "a": where the lead is on the
