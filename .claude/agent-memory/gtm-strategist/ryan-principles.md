@@ -2089,4 +2089,4 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 
 ## 2026-12-14 · Owner changes on contacts and Leads (D-028)
 - Quote: "clear Ben as owner of LEMA in HubSpot", then "I can adjust those owners to blank - you can do for me" and "I have a specific permission to be able to do this".
-- Became: owner-only updates allowed on companies, contacts and Leads, on Ryan's yes (guardrails owner_update_types; tool_guard 38/38). LEMA company and contact owners cleared (read back blank). The Lead kept Ben Conte although HubSpot answered "updated": a Lead may require an owner; Ron line 32.
+- Became: owner-only updates allowed on companies, contacts and Leads, on Ryan's yes (guardrails owner_update_types; tool_guard 38/38). LEMA company and contact owners cleared (read back blank). The Lead's first read-back still showed Ben (read before HubSpot caught up); Ryan: "Leads don't need to have an owner, set to blank" -> re-sent, read back blank. Lesson: re-read once after a short wait before calling a write failed.
