@@ -114,6 +114,15 @@ def main():
                          f"(queue: runs/{a.date}/web-lookup-queue.csv; daily SKILL step 1a6)")
     except OSError:
         pass
+    try:   # Ryan, 2026-12-14 ("a"): Radar leads are looked up before approval (web_lookup.py --lead-queue; daily SKILL 1a6)
+        sys.path.insert(0, os.path.join(ROOT, "scripts"))
+        import web_lookup as _WL
+        _lq = _WL.lead_queue(a.date)
+        if _lq:
+            _todo.append(f"Web presence (Radar, before approval): look up {len(_lq)} builder(s): python3 -I scripts/web_lookup.py "
+                         f"--lead-queue --date {a.date}, then --record each (daily SKILL step 1a6)")
+    except Exception:
+        pass
     # Ryan, 2026-12-11 ("why are they still yellow w no automatic slot opening?"; "the most recent allocations did not make
     # it to the call sheets"): a rebuild reads copies of the app db (Quick check answers, Ryan's picks). A copy older than
     # an hour means saves and releases since then are missing: pull both, then run the Rough block, then rebuild
@@ -125,6 +134,21 @@ def main():
         _todo.insert(0, f"Rep answers and Ryan's releases: {', '.join(_old)} older than 1 hour. ArtifactData list engage_checks and "
                         f"picks to runs/{a.date}/launch/, then rough.py, load_picks.py --released-only --apply (set loaded_at), "
                         "funnel.py --sync (daily SKILL, Rough block)")
+    # Ryan, 2026-12-14 (outside publishes from the chat on the app page): before publishing, the live pages are read and
+    # checked against the publish ledger (scripts/publish_ledger.py). Missing or older than 1 hour = a due step; a
+    # BLOCK result = an outside publish is live and must be ported (or overwritten on Ryan's yes, via --ack).
+    _lc_p = os.path.join(ROOT, "runs", a.date, "launch", "live-check.json")
+    try:
+        _lc = json.load(open(_lc_p, encoding="utf-8"))
+    except (OSError, ValueError):
+        _lc = {}
+    _lc_age = (_t.time() - os.path.getmtime(_lc_p)) if os.path.exists(_lc_p) else 1e9
+    _blk = [f"{k}: {v.get('message', '')}" for k, v in _lc.items() if v.get("status") == "block"]
+    if _blk:
+        _todo.insert(0, "OUTSIDE PUBLISH LIVE (port it into code first, or --ack with Ryan's yes to overwrite): " + " | ".join(_blk))
+    elif _lc_age > 3600 or not {"gtm", "reps"} <= set(_lc):
+        _todo.insert(0, "Live apps: Artifact read both apps, then python3 -I scripts/publish_ledger.py --check --app gtm|reps "
+                        f"--live <saved read file> --date {a.date} (catches an outside publish; reference/app-threads.md step 6a)")
     # Ryan, 2026-12-11 ("didn't we already discuss this problem?"): a printed list was skipped all afternoon. A due fix
     # now blocks the build; the only way past it is --ack "<reason>", recorded in launch/build.json for the GTM page.
     if _todo:
@@ -142,7 +166,9 @@ def main():
         print(f"\nPUBLISHING WITH DUE FIXES, acknowledged: {a.ack}")
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     print(f"\nREADY TO PUBLISH: runs/{a.date}/launch/app.html and gtm-app.html (build record: launch/build.json), built on {head}. "
-          "Publish now, then commit and push the launch files to main at once (reference/app-threads.md).")
+          "Publish now, then record each publish (scripts/publish_ledger.py --record --app gtm|reps --file <published html> "
+          "--version vN --thread <name>) and commit data/publish-ledger.csv with the launch files to main at once "
+          "(reference/app-threads.md).")
     return 0
 
 

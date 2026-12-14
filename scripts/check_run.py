@@ -630,6 +630,9 @@ def check_release_stale(run, root):
     return bad
 
 
+CONTACT_LEDGER_FROM = {"from": "2026-12-14"}   # the contact ledger starts here; the self-test opens it to its fixture run
+
+
 def check_contact_record(run, root):
     """Systems review, 2026-12-14: the tracked ledger data/registry/contact-lookups.csv is the one record of contact state
     (has_phone / has_good_email). Fails when a lead in any lead-contacts-elementix.csv on this machine has no ledger row:
@@ -640,7 +643,7 @@ def check_contact_record(run, root):
     led = F.lookups("9999-12-31")
     bad = []
     for p in sorted(glob.glob(os.path.join(os.path.dirname(run.rstrip("/")), "*", "lead-contacts-elementix.csv"))):
-        if p.split(os.sep)[-2] > day or p.split(os.sep)[-2] < "2026-12-14":   # the ledger starts 2026-12-14
+        if p.split(os.sep)[-2] > day or p.split(os.sep)[-2] < CONTACT_LEDGER_FROM["from"]:   # the ledger starts 2026-12-14
             continue
         for r in csv.DictReader(open(p, encoding="utf-8")):
             if r.get("id") and r["id"] not in led:
@@ -1430,6 +1433,7 @@ def self_test():
     os.makedirs(os.path.dirname(_pgp), exist_ok=True)
     open(_pgp, "w", encoding="utf-8").write('<script>const D=[{"builder":"Planted","hubspot_company_id":"31952098156"}]</script>')
     RS_HOME["from"] = "0000-00-00"   # plant: a run-status with no publish line
+    CONTACT_LEDGER_FROM["from"] = "0000-00-00"   # the fixture run may predate the ledger (2026-12-14): its planted lookup must still be caught
     open(os.path.join(tmp, "run-status.md"), "w", encoding="utf-8").write("# Run status\n\nThis was a cloud run.\n")
     with open(os.path.join(tmp, "lead-contacts-elementix.csv"), "a", encoding="utf-8") as _f:   # plant: a lookup not in the ledger
         _f.write("" if os.path.getsize(_f.name) else "id,builder\n")

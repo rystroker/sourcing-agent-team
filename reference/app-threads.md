@@ -21,9 +21,22 @@ One protocol, for every thread:
 5a fix   run every fix the build prints under "BEFORE YOU PUBLISH" (e.g. due Elementix re-checks, runs/<d>/loan-refresh-queue.csv),
          then rebuild (Ryan, 2026-12-11, D-021: the thread that rebuilds runs the due checks; a Fix line is never left as text)
 6 check  READY TO PUBLISH (check_run + check_picks pass); read the picks db before and after
+6a live  Artifact read both apps; python3 -I scripts/publish_ledger.py --check --app gtm|reps --live <saved read file>
+         BLOCK = an outside publish is live: port it into code, never publish over it (refresh_today refuses without it)
 7 publish both apps in one response, from runs/<d>/launch/
-8 push   commit runs/<d>/launch/* to main at once, message "republished (vN / vM)"
+7a record python3 -I scripts/publish_ledger.py --record --app gtm|reps --file <published html> --version vN --thread <name>
+8 push   commit runs/<d>/launch/* and data/publish-ledger.csv to main at once, message "republished (vN / vM)"
 ```
+
+## One writer per app (Ryan, 2026-12-14)
+The Radar edits at 19:42Z and 19:52Z on Dec 14 came from the Claude chat on the GTM app page itself: it edited and
+republished the live page, and never reached git. Rules:
+- **Only repo threads publish the apps.** The chat on an app page is for questions. A change Ryan wants goes in as a
+  page comment; the owning thread (Radar tab: "Signal Radar optimization"; Reps app and everything else: the trunk
+  thread) makes it in git and publishes.
+- **Every publish is in `data/publish-ledger.csv`** (app, version, sha256 of the page body, commit, thread). Step 6a reads
+  the live page and checks it against the newest row; the 6:17 am check does the same each morning.
+- **Status comes from main and today's pulls, never a chat's memory.** Before saying "done" or "blocked", check main.
 
 | Situation | Do |
 |---|---|

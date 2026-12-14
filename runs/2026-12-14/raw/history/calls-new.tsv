@@ -1,7 +1,10 @@
 Record ID [hs_object_id]	Activity date [hs_timestamp]	Call Title [hs_call_title]	Activity assigned to [hubspot_owner_id]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]	Company [hs_object_id]
+123493683012	2026-12-14	Call with Dhanesh Kinger	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
+123566045078	2026-12-14	Call with Dhanesh Kinger	Michael Lipman (81820750)	Inbound (INBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7	20360324871
+123493867790	2026-12-14	Call with Mitchell Gordon	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	21136298077
 123132186717	2026-12-10	Call with Eric Hedden	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	61846616928
-123132399261	2026-12-10	Call with Michael Nijoka	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	35134229784
 123132210087	2026-12-10	Call with Christopher A. Lemming	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	35134229784
-123071721341	2026-12-09	Call with Dhanesh Kinger	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
+123132399261	2026-12-10	Call with Michael Nijoka	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	35134229784
 123064911967	2026-12-09	Call with Ryan Johnson	Michael Lipman (81820750)	Unassigned	a4c4c377-d246-4b32-a13b-75a56a4cd0ff	33759721627
+123071721341	2026-12-09	Call with Dhanesh Kinger	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
 123064990004	2026-12-09	Call with Frank Weaver	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	61859839855

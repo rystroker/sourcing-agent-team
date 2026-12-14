@@ -1,0 +1,5 @@
+time_utc,app,version,artifact_version,sha256,commit,thread
+2026-12-14T21:50:43Z,gtm,v128,1797282465-0770,f24d836a82550d6f06a23f544211ec05c5879cfb923f7df03273211dfc612a4d,e604d58,seed: live read 2026-12-14 (last repo publish 57ebd94)
+2026-12-14T21:50:43Z,reps,v181,1797282471-fff1,f9dddc9fbf54dd453dc1151e72a3c24624be7a72ee14115ea17803378a497c62,e604d58,seed: live read 2026-12-14 (last repo publish 57ebd94)
+2026-12-14T21:53:56Z,gtm,v129,1797285063-c16f,e0fc1a3bb412652f6e7a8caa80d107e23d89b2c5c0baf119ee5239590349dc10,720d113,Signal Radar optimization (recorded from live read; repo publish f96a974)
+2026-12-14T21:53:56Z,reps,v182,1797285064-fd00,985e94fb8870f7dbed44f29c3b71bb55dc65f254d052048eff5f45cd675df2fd,720d113,Signal Radar optimization (recorded from live read; repo publish f96a974)

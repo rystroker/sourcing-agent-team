@@ -120,6 +120,7 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 60502219407	Michael Lipman (81820750)	1
 60516665646	Ben Conte (404745642)	1
 61434790416	Michael Lipman (81820750)	1
+61770317589	Ben Conte (404745642)	1
 61846616676	Michael Lipman (81820750)	1
 61846616928	Michael Lipman (81820750)	1
 61846618006	Ben Conte (404745642)	1
@@ -142,3 +143,6 @@ Company [hs_object_id]	Company owner [hubspot_owner_id]	(Count) Companies [count
 62356610688	Ben Conte (404745642)	1
 62362749024	Michael Lipman (81820750)	1
 62509833093	Unassigned	1
+62640651126	Unassigned	1
+62640651127	Unassigned	1
+62640898333	Unassigned	1

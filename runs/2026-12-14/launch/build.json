@@ -2,7 +2,13 @@
  "date": "2026-12-14",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "c471f6fca0605c999e7baae95e06324ee6646ba97c2eedb3fea130042189a0e0",
-  "gtm-app.html": "d562d7e24ea7f5e914ba975ca6b7b966621be50bb3357854bdbd3058039c9c5b"
+  "app.html": "fe65f16767ab49f86115f8aa95990c6cc685d788c0267b9df7167b9ad2c6f326",
+  "gtm-app.html": "5a02785858abf3882c37a6bf23d9ebf32bb88b7cd1c20186f6db891df1c44c4a"
+ },
+ "d021_ack": {
+  "reason": "Scoreboard HubSpot pull from earlier today; all 48 queued HubSpot pulls refreshed 21:04Z (under 1 h); app db re-read 21:51Z",
+  "due": [
+   "HubSpot: Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes."
+  ]
  }
 }

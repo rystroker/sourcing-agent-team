@@ -874,6 +874,8 @@
   },
   "web_presence": {
    "gate_from": "2026-12-14",
+   "before_approval": true,
+   "before_approval_cap": 350,
    "freemail": [
     "gmail.com",
     "yahoo.com",
