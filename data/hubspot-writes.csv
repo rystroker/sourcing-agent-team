@@ -92,3 +92,11 @@ time_utc,key,builder,status,company_id,contact_ids,owner_id,note,op,person_id,le
 2026-12-14T18:29:01Z,AO-B163e1565-NL-62122EC3,Veer Homes,intent,61770317589,,,"create_lead: live duplicate search to run, then write; plan 2026-12-14",create_lead,,
 2026-12-14T18:29:01Z,AO-Bff3669c7-NL-794DFB0E,LAMCO CUSTOM BUILDERS,intent,62356545638,,,"create_lead: live duplicate search to run, then write; plan 2026-12-14",create_lead,,
 2026-12-14T18:29:01Z,AO-B9e12e93d-NL-684165C2,CLEAR CONSTRUCTION GROUP,intent,62356544839,,,"create_lead: live duplicate search to run, then write; plan 2026-12-14",create_lead,,
+2026-12-14T18:29:33Z,AO-B35f26ccf-NL-D2C734EC,MX4 Real Estate & Investments Group / MX4 Construction,created,62356546316,270284765881,,,create_lead,,614810281562
+2026-12-14T18:29:33Z,AO-B35f26ccf-NL-D2C734EC,MX4 Real Estate & Investments Group / MX4 Construction,verified,62356546316,270284765881,,"read back 2026-12-14: Lead 614810281562 on company 62356546316 + contact 270284765881; pipeline lead-pipeline-id, stage new-stage-id; owner blank",create_lead,,614810281562
+2026-12-14T18:29:33Z,AO-B163e1565-NL-62122EC3,Veer Homes,created,61770317589,270284581642,,,create_lead,,614810343734
+2026-12-14T18:29:33Z,AO-B163e1565-NL-62122EC3,Veer Homes,verified,61770317589,270284581642,,"read back 2026-12-14: Lead 614810343734 on company 61770317589 + contact 270284581642; pipeline lead-pipeline-id, stage new-stage-id; owner blank",create_lead,,614810343734
+2026-12-14T18:29:33Z,AO-Bff3669c7-NL-794DFB0E,LAMCO CUSTOM BUILDERS,created,62356545638,270284209460,,,create_lead,,614811023627
+2026-12-14T18:29:33Z,AO-Bff3669c7-NL-794DFB0E,LAMCO CUSTOM BUILDERS,verified,62356545638,270284209460,,"read back 2026-12-14: Lead 614811023627 on company 62356545638 + contact 270284209460; pipeline lead-pipeline-id, stage new-stage-id; owner blank",create_lead,,614811023627
+2026-12-14T18:29:33Z,AO-B9e12e93d-NL-684165C2,CLEAR CONSTRUCTION GROUP,created,62356544839,270284643362,,,create_lead,,614811023628
+2026-12-14T18:29:33Z,AO-B9e12e93d-NL-684165C2,CLEAR CONSTRUCTION GROUP,verified,62356544839,270284643362,,"read back 2026-12-14: Lead 614811023628 on company 62356544839 + contact 270284643362; pipeline lead-pipeline-id, stage new-stage-id; owner blank",create_lead,,614811023628
