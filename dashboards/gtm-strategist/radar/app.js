@@ -44,6 +44,18 @@ ids.forEach((id, i) => { cache[id] = ds[i].data; });
 cache.m = {status: 'ok', projects, byBuilder, builders, owners, byName: new Map(builders.map((b) => [b.builder, b]))};
 return cache.m;
 }
+/* Review status (Keenan, 2026-12-14): built from the app's records; Radar choices made after the build are read live */
+const REVIEW_GROUPS = ['Needs review', 'In progress', 'Assigned', 'On hold', 'Not a fit'];
+let LIVE_TRIAGE = {};
+(async () => {
+try {
+const c = window.claude; const db = c && c.use ? await c.use('db') : null; if (!db) return;
+db.collection('triage').onSnapshot((sn) => {
+const t = {}; sn.docs.forEach((d) => { const x = d.data() || {}; if (typeof x.id === 'string' && x.decision) t[x.id] = x; });
+LIVE_TRIAGE = t; cache.live = null; refresh('pagrid', 'pacount', 'pareview');
+}, () => {});
+} catch (_) { /* no saved store here: the built status stands */ }
+})();
 /* ---------- Projects view: Keenan's consolidated projects list, every project with its dates and loan check (Keenan, 2026-12-14) ---------- */
 function liveModel() {
 const ds = ['projects_live', 'project_live_view'].map((id) => dash.data(id));
@@ -52,14 +64,17 @@ if (cache.live && cache.live.src === ds[0].data) return cache.live;
 const pv = new Map(ds[1].data.map((r) => [r.row_id, r]));
 const projects = ds[0].data.map((p) => {
 const r = Object.assign({}, p, pv.get(p.row_id) || {});
+const t = LIVE_TRIAGE[r.lead_id];   // a Radar choice made since the build
+if (t && (t.decision === 'Out' || t.decision === 'Hold')) Object.assign(r, {review_status: t.decision === 'Out' ? 'Not a fit' : 'On hold', review_group: t.decision === 'Out' ? 'Not a fit' : 'On hold', review_detail: 'Ryan on the Signal Radar, ' + String(t.at || '').slice(0, 10)});
+else if (t && t.decision === 'Approve' && r.review_group === 'Needs review') Object.assign(r, {review_status: 'Approved, not released', review_group: 'In progress', review_detail: 'Ryan approved on the Signal Radar, ' + String(t.at || '').slice(0, 10) + '; not released yet'});
 r._q = [r.project, r.builder, r.builder_entity, r.address, r.site_code, r.county, r.jurisdiction, r.loan_lender, r.loan_lender_ex, r.lead_id].filter(Boolean).join(' ').toLowerCase();
 return r;
 });
 cache.live = {status: 'ok', src: ds[0].data, projects};
 return cache.live;
 }
-function liveRows(lm) {
-return lm.projects.filter((p) => (!BX.metro || p.metro === BX.metro) && projStageAge(p) && notSold(p) && (!BX.q || p._q.includes(BX.q)));
+function liveRows(lm, anyReview) {
+return lm.projects.filter((p) => (anyReview || !BX.review || p.review_group === BX.review) && (!BX.metro || p.metro === BX.metro) && projStageAge(p) && notSold(p) && (!BX.q || p._q.includes(BX.q)));
 }
 const GRIDS = {b: 'bgrid', p: 'pgrid', pa: 'pagrid'};
 function setView(v) {
@@ -70,7 +85,7 @@ document.querySelectorAll('#radar').forEach((r) => r.classList.toggle('v-p', v =
 setHidden('#builders, #projects', v === 'p');
 setHidden('#plive', v !== 'p');
 if (v === 'p') setHidden('#split', true); else paneChrome();
-refresh(v === 'p' ? 'pagrid' : 'bgrid', 'pacount');
+refresh(v === 'p' ? 'pagrid' : 'bgrid', 'pacount', 'pareview');
 }
 const AGE = {'3': 3, '6': 6, '12': 12};
 function projStageAge(p) {
@@ -122,7 +137,7 @@ const m = model();
 if (m.status !== 'ok' || !BX.selStage || !BX.sel) return;
 if (!hasStage(BX.sel, BX.selStage, m)) { BX.selStage = null; BX.selProject = null; }
 }
-function refreshAll() { validStage(); if (BX.view !== 'p') paneChrome(); refresh('bgrid', 'bcount', 'pgrid', 'pcount', 'prec', 'pagrid', 'pacount', 'colpick'); }
+function refreshAll() { validStage(); if (BX.view !== 'p') paneChrome(); refresh('bgrid', 'bcount', 'pgrid', 'pcount', 'prec', 'pagrid', 'pacount', 'pareview', 'colpick'); }
 function setTab(t) {
 BX.tab = t;
 document.querySelectorAll('#projects .tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
@@ -508,6 +523,7 @@ frag.append(dl);
 el.replaceChildren(frag);
 }
 const LIVE_SECTIONS = [
+['Review', ['review_status', 'review_group', 'review_detail']],
 ['Loan check', ['loan_check', 'loan_check_reason', 'research_next', 'loan_type', 'land_dev_loans_found', 'loan_on', 'loan_amount', 'loan_lender_ex', 'loan_borrower_ex', 'loan_term_months', 'loan_maturity', 'loan_url', 'latest_loan_on', 'loan_lender', 'loan_borrower', 'loans_last_2y', 'builder_loans_in_county_since_2024_06']],
 ['Signals', ['lead_tier', 'latest_signal', 'days_since_signal', 'signals_last_6mo', 'what_comes_next', 'call_window', 'new_phase', 'already_building', 'phase_check', 'latest_filing', 'latest_filing_url', 'filing_url', 'expected_but_missing', 'signal_date_basis', 'plan_filed_source', 'plan_approved_source', 'plan_approved_basis', 'plat_source', 'land_deed_buyer', 'lots_bought_last_6mo', 'site_home_permits_last_6mo', 'site_home_sales_last_6mo']],
 ['Project', ['stage', 'type', 'lots', 'acres', 'size_band', 'in_10_75_band', 'homes_permitted', 'homes_sold', 'pct_sold', 'sales_pace', 'months_to_sell_out', 'permitted_not_sold', 'lots_not_permitted', 'months_since_activity', 'style', 'target_fit', 'lead_grade', 'lead_grade_reason']],
@@ -599,6 +615,20 @@ dash.draw('pacount', (el) => {
 const lm = liveModel();
 if (lm.status !== 'ok') { el.textContent = ''; return; }
 el.textContent = fmt(liveRows(lm).length) + ' / ' + fmt(lm.projects.length);
+});
+dash.draw('pareview', (el) => {
+if (BX.view !== 'p') return;
+const lm = liveModel();
+if (lm.status !== 'ok') { el.textContent = ''; return; }
+const rows = liveRows(lm, true);
+const n = (g) => rows.filter((p) => !g || p.review_group === g).length;
+el.replaceChildren(...['', ...REVIEW_GROUPS].map((g) => {
+const b = document.createElement('button');
+b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', String((BX.review || '') === g));
+b.textContent = (g || 'All') + ' ' + fmt(n(g));
+b.addEventListener('click', () => { BX.review = g; refresh('pagrid', 'pacount', 'pareview'); });
+return b;
+}));
 });
 dash.draw('pasrc', (el) => {
 const d = dash.data('projects_live_meta');

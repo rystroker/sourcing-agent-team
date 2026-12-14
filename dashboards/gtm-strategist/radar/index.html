@@ -172,6 +172,7 @@
 <h2>Projects</h2>
 <span class="cnt" data-draw="pacount" data-source="projects_live project_live_view"></span>
 <span class="hint" data-draw="pasrc" data-source="projects_live_meta"></span>
+<div class="rv-chips" data-draw="pareview" data-source="projects_live project_live_view" role="group" aria-label="Review status"></div>
 <button class="btn sm" type="button" data-colbtn="pa" aria-expanded="false">Columns</button>
 <button class="btn sm" type="button" data-resetgrid="pa">Reset layout</button>
 <div class="colpick" data-grid="pa" hidden>
@@ -339,6 +340,9 @@
 <i data-g="p" data-k="builder_projects_in_list" data-t="int" data-src="projects" data-w="90" title="How many projects this builder has on the tab">Builder's projects</i>
 <i data-g="p" data-k="sheet_row" data-t="text" data-src="projects" data-w="70" title="Row in the Projects &amp; land tab of the Google Sheet">Sheet row</i>
 <i data-g="pa" data-k="project" data-on data-t="name" data-src="projects_live" data-w="210" data-in title="The development's name">Project</i>
+<i data-g="pa" data-k="review_status" data-on data-t="text" data-src="projects_live" data-w="170" title="Where this project stands: a choice on the Signal Radar, a release, a rep's Rough, an Allocation pick, a HubSpot owner, or Needs review">Review status</i>
+<i data-g="pa" data-k="review_detail" data-t="text" data-src="projects_live" data-w="260" title="Who decided or holds it, when">Review detail</i>
+<i data-g="pa" data-k="review_group" data-t="text" data-src="projects_live" data-w="120" title="Needs review, In progress, Assigned, On hold or Not a fit">Review group</i>
 <i data-g="pa" data-k="latest_signal" data-on data-t="text" data-src="projects_live" data-w="130" title="The newest county record on the site">Latest signal</i>
 <i data-g="pa" data-k="latest_signal_on" data-on data-t="date" data-src="projects_live" data-w="110" title="Date of the newest county record on the site">Latest signal date</i>
 <i data-g="pa" data-k="what_comes_next" data-on data-t="text" data-src="projects_live" data-w="260" title="The financing the next step usually needs">What comes next</i>

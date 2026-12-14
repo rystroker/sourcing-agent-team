@@ -250,3 +250,4 @@ padding: 20px max(16px, env(safe-area-inset-left, 0px)) 28px; display: grid; gap
 .bx .pill.lc-research-further { color: var(--warn, #b26a00) }
 @media (max-width: 760px) { .bx .pd { padding-left: 14px } }
 .bx .p-only { display: none } .bx.v-p .p-only { display: inline-flex }
+.bx .rv-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }

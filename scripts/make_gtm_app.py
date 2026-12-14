@@ -295,11 +295,14 @@ def live_projects(date=None):
                         pass
                 row[k] = v
             rows.append(row)
+    import project_status as PS   # Keenan, 2026-12-14: which projects are already allocated, assigned or ruled out
+    review, review_src = PS.apply(rows, date)
     try:
         merged = json.load(open(os.path.join(snaps[-1], "consolidated-meta.json"), encoding="utf-8")).get("duplicates_merged", 0)
     except (OSError, ValueError):
         merged = 0
     return rows, [{"snapshot": os.path.basename(snaps[-1])[6:], "rows": len(rows), "merged": merged,
+                   "review": review, "review_src": review_src,
                    "loan_checked": sum(1 for r in rows if r.get("loan_check"))}]
 
 
