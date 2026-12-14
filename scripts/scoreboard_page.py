@@ -148,6 +148,9 @@ def build(date):
                   "reps": {tag: {"this": RK.engaged_this_week(st, tag, today),
                                  "last": RK.engaged_this_week(st, tag, today - dt.timedelta(days=7))} for tag, _n, _s in REPS}}
     out["goal"] = weekly_goal(sb, st, today)
+    import loop as _LP                                # the Loop's terms from its one definition (audit, 2026-12-14)
+    _ld = _LP.definition()
+    out["loop_terms"] = f"{len(_ld['arms']['loop']['steps'])} touches in {_ld['length_bd']} business days"
     out["attention"] = attention(out, sb, date)
     out["calendar"] = jl(os.path.join(run, "calendar.json"))   # Ryan, 2026-12-07: the rolling 2-week calendar (pull_calendar.py)
     return out
@@ -227,7 +230,7 @@ def attention(out, sb, date):
     if n:
         items.append({"kind": "late_loop", "owner": "Reps", "title": "Late loop steps", "count": n,
                       "data": {t: late[t] for t, _n, _s in REPS},
-                      "action": "Log the overdue Day 1 calls today; the builder's call sheet shows the step.",
+                      "action": "Do the overdue Loop step today and log it; the builder's call sheet shows the step.",
                       "source": "HubSpot calls and emails since each builder entered the Rough"})
     mtd = {t: (out["reps"][t]["periods"].get("month_to_date") or {}) for t, _n, _s in REPS}
     if any(m.get("emails_sent") is not None for m in mtd.values()):
@@ -353,6 +356,8 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 .at-need{font-size:12px;color:var(--k-text-2)}
 .at-t{font-size:13px}.at-neu .at-up,.at-neu .at-dn{color:var(--k-text-2)}.at-t td,.at-t th{padding:5px 8px}.at-up{color:#D92D20;font-weight:600}.at-dn{color:var(--k-ok);font-weight:600}
 .at-do{font-size:13px;margin-top:6px}.at-src{display:block;font-size:11.5px;color:var(--k-text-3)}
+.sb-det{margin:var(--k-sp-4) 0}.sb-det>summary{cursor:pointer;font-weight:600;color:var(--k-action);padding:10px 4px}.sb-det>.k-card{margin-top:var(--k-sp-3)}
+.at-fold{margin-top:10px}.at-fold>summary{cursor:pointer;color:var(--k-action);font-weight:600}
 #s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
 #s-goal .gl-p td{color:var(--k-text-2)}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
 #s-att details{margin-top:6px;font-size:13px}#s-att summary{cursor:pointer;color:var(--k-action);font-weight:600}
@@ -360,15 +365,17 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Rep"></div><div class="k-seg" id="persw" role="group" aria-label="Period"></div></div></header>
 <section class="k-card" id="s-goal" hidden></section>
-<section class="k-card" id="s-cal" hidden></section>
-<section class="k-card" id="s-att" hidden></section>
-<section class="k-card" id="s-kpi"></section>
 <section class="k-card" id="s-out"></section>
-<section class="k-card" id="s-eng"></section>
+<section class="k-card" id="s-att" hidden></section>
+<section class="k-card" id="s-cal" hidden></section>
+<section class="k-card" id="s-kpi" hidden></section>
 <section class="k-card" id="s-rough"></section>
+<details class="sb-det" id="s-det"><summary>More detail: engagement rate, cadence, activity logged, split test</summary>
+<section class="k-card" id="s-eng"></section>
 <section class="k-card" id="s-cad"></section>
 <section class="k-card" id="s-act"></section>
 <section class="k-card" id="s-split"></section>
+</details>
 <section class="k-card" id="s-src"></section>
 <script>
 """+UI.script()+r"""
@@ -414,11 +421,18 @@ function attNT(a){return `<div class="at-row">${a.data.map(x=>`<span title="${e(
 const AV={late_loop:attLate,logging_gap:attLog,hold_no_reason:attHold,data_check:attCheck,not_tracked:attNT,decision:a=>`<div class="at-row">${e(a.data)}</div>`};
 function tileTxt(a){if(a.kind==="logging_gap"){const R=reps();return `${R.reduce((s,t)=>s+(a.data[t].calls||0),0)} calls · ${R.reduce((s,t)=>s+(a.data[t].emails||0),0)} emails`}
 if(a.kind==="late_loop")return `${reps().reduce((s,t)=>s+(a.data[t]||[]).length,0)} builders`;return String(a.count)}
-function flag(){const el=document.getElementById("s-att"),A=(D.attention||[]).filter(a=>a.kind!=="late_loop"||reps().some(t=>(a.data[t]||[]).length));
+/* Audit, 2026-12-14 (four reviewers): the first screen shows the top 3 things to do; the rest folds; Ron's HubSpot items
+   sit in their own fold so they stop crowding the late builders. Order: a decision, late steps, HOLD, then logging. */
+const APRI={decision:0,late_loop:1,hold_no_reason:2,logging_gap:3,data_check:4,not_tracked:5};
+function flag(){const el=document.getElementById("s-att"),A=(D.attention||[]).filter(a=>a.kind!=="late_loop"||reps().some(t=>(a.data[t]||[]).length)).sort((a,b)=>APRI[a.kind]-APRI[b.kind]);
 if(!A.length){el.hidden=true;return}el.hidden=false;
+const blk=a=>`<div class="at-blk" id="at-${a.kind}"><div class="at-h">${Kit.chip(AK[a.kind][0],AK[a.kind][1])}<b>${e(a.title)}</b><span class="at-own">Owner: ${e(a.owner)}</span></div>${AV[a.kind](a)}<div class="at-do"><b>Do:</b> ${e(a.action)} <span class="at-src">Source: ${e(a.source)}</span></div></div>`;
+const mine=A.filter(a=>a.owner!=="Ron"),ron=A.filter(a=>a.owner==="Ron"),top=mine.slice(0,3),more=mine.slice(3);
 el.innerHTML=`<h2>Needs attention</h2><p class="k-cn">Most urgent first. Each block says what to do and who does it.</p>
-<div class="at-tiles">${A.map(a=>`<a class="at-tile t-${AK[a.kind][1]}" href="#at-${a.kind}"><span>${e(a.title)}</span><b>${e(tileTxt(a))}</b></a>`).join("")}</div>
-${A.map(a=>`<div class="at-blk" id="at-${a.kind}"><div class="at-h">${Kit.chip(AK[a.kind][0],AK[a.kind][1])}<b>${e(a.title)}</b><span class="at-own">Owner: ${e(a.owner)}</span></div>${AV[a.kind](a)}<div class="at-do"><b>Do:</b> ${e(a.action)} <span class="at-src">Source: ${e(a.source)}</span></div></div>`).join("")}`}
+<div class="at-tiles">${top.map(a=>`<a class="at-tile t-${AK[a.kind][1]}" href="#at-${a.kind}"><span>${e(a.title)}</span><b>${e(tileTxt(a))}</b></a>`).join("")}</div>
+${top.map(blk).join("")}
+${more.length?`<details class="at-fold"><summary>More (${more.length})</summary>${more.map(blk).join("")}</details>`:""}
+${ron.length?`<details class="at-fold"><summary>For Ron (${ron.length}): HubSpot fields and tracking</summary>${ron.map(blk).join("")}</details>`:""}`}
 function outcomes(){const H=D.headline,T=D.targets||{},tgt=T.project_submissions_month_per_rep;
 const subs=sum("submissions"),crRep=sum("capital_review");const tgtN=tgt?tgt*shown().length:null;
 const cm=H.capital_review_this_month,lm=H.capital_review_last_month,dm=H.deals_loi_this_month,dl=H.deals_loi_last_month;
@@ -427,9 +441,14 @@ const pt=D.pull_through;const ptxt=pt.pct==null?NR:pt.pct+"%";
 const who=rep==="team"?"Ben + Mike":D.reps[rep].short;
 const months=Object.keys(H.capital_review_by_month||{}).sort().slice(-12);const mx=Math.max(1,...months.map(m=>H.capital_review_by_month[m]||0));
 const deals=(H.deals_this_month||[]);
+/* Audit, 2026-12-14: one target for submissions, the weekly goal's (per rep, over its 4-week window); no "a month" target beside it */
+const G=D.goal,gd0=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const gN=G?G.goals.submissions*shown().length:null,gsub=G?shown().reduce((a,r)=>{const x=(G.reps[r]||{}).submissions;return x==null||a==null?null:a+x},0):null;
+const curM=String(D.date||"").slice(0,7),ownerShort=o=>{const r=Object.values(D.reps).find(x=>x.name&&o&&x.name.split(" ").pop()===String(o).split(" ").pop());return r?r.short:o};
 document.getElementById("s-out").innerHTML=`<h2>The score: projects to capital</h2><p class="k-cn">What counts: Project submissions, Capital Review and Deals. Calls and emails are hygiene, below.</p>
 <div class="k-tiles">
-${TL(`Project submissions · ${e(who)}`,v(subs),`${e(perLabel())}${per==="month_to_date"&&tgtN?` · target ${tgtN} a month`:""}`,per==="month_to_date"&&tgtN&&subs!=null?{meter:100*subs/tgtN}:null)}
+${G?TL(`Project submissions · ${e(who)}`,`${gsub==null?NR:gsub} <small style="font-weight:400;color:var(--k-text-2)">of ${gN}</small>`,`4 weeks from ${e(gd0(G.window[0]))} · ${e(perLabel())}: ${subs==null?NR:subs}`,gsub!=null?{meter:100*gsub/gN}:null)
+:TL(`Project submissions · ${e(who)}`,v(subs),e(perLabel()))}
 ${TL(`Capital Review · ${e(who)}`,v(crRep),e(perLabel()))}
 ${TL("Capital Review · company, this month",v(cm),diff(cm,lm))}
 ${TL("Deals (LOI Issued) · company, this month",v(dm),diff(dm,dl))}
@@ -437,30 +456,30 @@ ${TL("Pull-through to Capital Review",e(ptxt),`Capital Review entries ÷ submiss
 </div>
 <div class="cols"><div><div class="k-label">Capital Review by month, company</div>
 <div class="bars" role="img" aria-label="Capital Review by month">${months.map((m,i)=>`<div class="b${i===months.length-1?" cur":""}"><span>${H.capital_review_by_month[m]??""}</span><i style="height:${100*(H.capital_review_by_month[m]||0)/mx}%"></i></div>`).join("")}</div>
-<div class="blab">${months.map(m=>`<span>${mon(m)}</span>`).join("")}</div></div>
-<div><div class="k-label">This month's deals</div>${deals.length?deals.map(d=>`<div class="deal"><b>${e(d.deal)}</b>${Kit.rep(d.owner)}<span>entered ${e(dshort(d.entered))}</span>${Kit.chip("now "+d.stage,/HOLD/i.test(d.stage)?"warn":/Lost|Dead/i.test(d.stage)?"bad":"neutral")}</div>`).join(""):`<p class="empty">None this month.</p>`}</div></div>`}
+<div class="blab">${months.map(m=>`<span>${mon(m)}${m===curM?"*":""}</span>`).join("")}</div>${months.includes(curM)?`<p class="k-cn" style="margin-top:4px">* month so far</p>`:""}</div>
+<div><div class="k-label">This month's deals</div>${deals.length?deals.map(d=>`<div class="deal"><b>${e(d.deal)}</b>${Kit.rep(ownerShort(d.owner))}<span>entered ${e(dshort(d.entered))}</span>${Kit.chip("now "+d.stage,/HOLD/i.test(d.stage)?"warn":/Lost|Dead/i.test(d.stage)?"bad":"neutral")}</div>`).join(""):`<p class="empty">None this month.</p>`}</div></div>`}
 function engagement(){const R=D.eng_rate,el=document.getElementById("s-eng");
 if(!R){el.innerHTML=`<h2>Engagement rate</h2><p class="empty">${NR}: the daily engagement pull did not run.</p>`;return}
 const G=R.goals,B=R.baseline;const bar=(pct,lab,sub)=>`<div class="erow"><div class="en"><b>${e(lab)}</b><small>${e(sub)}</small></div><div class="et" role="img" aria-label="${e(lab)} ${pct}% against ${G.expectation}% and ${G.gold}%"><i style="width:${Math.min(100,(pct||0)/50*100)}%"></i><span class="g1" style="left:${G.expectation/50*100}%"></span><span class="g2" style="left:${G.gold/50*100}%"></span></div><div class="ev">${pct==null?NR:pct+"%"}</div></div>`;
 const reps=shown().map(r=>{const x=R.reps[r];return bar(x.pct,x.name,`${x.engaged} of ${x.attempted} builders · was ${B[r]}% on ${dshort(B.date)}`)}).join("")+(rep==="team"?bar(R.team.pct,"Ben + Mike",`${R.team.engaged} of ${R.team.attempted}`):"");
 const qs=[...new Set(shown().flatMap(r=>R.reps[r].by_quarter_of_first_touch.map(q=>q.quarter)))].sort();
 const cell=(r,q)=>{const y=R.reps[r].by_quarter_of_first_touch.find(z=>z.quarter===q);return y?`${y.pct==null?"":y.pct+"%"} <small>(${y.engaged}/${y.attempted})</small>`:"—"};
-el.innerHTML=`<h2>Engagement rate vs goal</h2><p class="k-cn">Builders who replied or met ÷ builders the rep has attempted since ${dshort(R.since)} ${R.since.slice(0,4)}. Expectation ${G.expectation}%, gold standard ${G.gold}%. Measured the same way as the goals were set; builders someone else engaged first are left out.</p>
+el.innerHTML=`<h2>Engagement rate vs goal</h2><p class="k-cn">Builders who replied or met ÷ builders the rep has attempted since ${dshort(R.since)}. Expectation ${G.expectation}%, gold standard ${G.gold}%. Measured the same way as the goals were set; builders someone else engaged first are left out.</p>
 <div class="ebars">${reps}</div><div class="legend"><span><i style="background:var(--k-neutral)"></i>engagement rate</span><span><i style="background:var(--k-text-2)"></i>${G.expectation}% expectation</span><span><i style="background:var(--k-ok)"></i>${G.gold}% gold standard</span></div>
 <h3>By when the builder was first attempted</h3><p class="k-cn">Recent quarters are still young: builders often reply months after the first touch.</p>
 <div class="k-tw"><table class="k-table"><thead><tr><th>First attempted</th>${shown().map(r=>`<th class="n">${e(R.reps[r].name)}</th>`).join("")}</tr></thead><tbody>${qs.map(q=>`<tr><td>${e(q)}</td>${shown().map(r=>`<td class="n">${cell(r,q)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
 function rough(){const cards=shown().map(r=>{const R=D.reps[r],X=R.rough;return `<div class="repcard"><h3>${e(R.name)}</h3>
-<div class="k-tiles">${TL(`of ${X.cap} slots`,X.slots,"",{sm:1})}${TL("touched",X.touched,"",{sm:1})}${TL("Day-1 call logged",X.day1,"",{sm:1})}${TL("2+ days late",X.late.length,"",{sm:1})}${TL("engaged this week",X.engaged.length,"",{sm:1})}</div>
+<div class="k-tiles">${TL(`of ${X.cap} slots`,X.slots,"",{sm:1})}${TL("touched",X.touched,"",{sm:1})}${TL("Day-1 call logged",X.day1,"",{sm:1})}${TL("2+ days late",X.late.length,"",{sm:1})}${D.goal?"":TL("engaged this week",X.engaged.length,"",{sm:1})}</div>
 ${X.late.length?`<ul class="k-list">${X.late.map(l=>`<li>${Kit.chip(l.days+" days late","bad")}<span><b>${e(l.builder)}</b> · next: ${e(iso(l.next))}</span></li>`).join("")}</ul>`:`<p class="empty">No builder 2 or more business days late.</p>`}
-${X.engaged.length?`<p style="margin:8px 0 0"><b>Engaged this week:</b> ${X.engaged.map(e).join(", ")}</p>`:""}</div>`}).join("");
+${X.engaged.length&&!D.goal?`<p style="margin:8px 0 0"><b>Engaged this week:</b> ${X.engaged.map(e).join(", ")}</p>`:""}</div>`}).join("");
 document.getElementById("s-rough").innerHTML=`<h2>The Rough this week</h2><p class="k-cn">The builders each rep is working as new prospects. Late = a loop step logged, or still not logged, 2 or more business days after its due date.</p><div class="repgrid">${cards}</div>`}
 function cadence(){const T=D.targets||{};const cards=shown().map(r=>{const R=D.reps[r],C=R.cadence||{};return `<div class="repcard"><h3>${e(R.name)}</h3>
 <div class="k-tiles">${TL("touched",v(C.builders_touched),"",{sm:1})}${TL("on pace",v(C.meets),"",{sm:1})}${TL("short on calls",v(C.calls_short),"",{sm:1})}${TL("short on touches",v(C.touches_short),"",{sm:1})}${TL("no call logged",v(C.with_zero_calls),"",{sm:1})}</div>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Builder</th><th class="n">Touches</th><th class="n">Calls</th><th>Last touch</th><th>Still needed</th></tr></thead><tbody>${R.cadence_rows.map(c=>`<tr><td>${e(c.builder)}</td><td class="n">${c.touches}</td><td class="n">${c.calls}</td><td>${e(dshort(c.last_touch))}</td><td>${e(nx(c.next_touch_due))}</td></tr>`).join("")}</tbody></table></div>
 <p class="k-cn" style="margin-top:6px">Last call logged: ${e(dshort(R.last_call_logged))}</p></div>`}).join("");
 const w=(D.reps.ben.cadence||{}).window||[];
-document.getElementById("s-cad").innerHTML=`<h2>Cadence: ${e(T.cadence_touches||6)} touches in ${e(T.cadence_business_days||15)} business days, at least ${e(T.cadence_calls||3)} calls</h2><p class="k-cn">Companies touched ${w.length?dshort(w[0])+" to "+dshort(w[1]):""}; the 8 furthest behind shown per rep. HubSpot has no builder flag on activity, so a lender can appear here until it is tagged.</p><div class="repgrid">${cards}</div>`}
-function activity(){const K=[["calls_outbound","Calls"],["emails_sent","Emails"],["meetings","Meetings"],["touches","Touches"],["email_replies","Email replies"],["new_builders","New builders"]];
+document.getElementById("s-cad").innerHTML=`<h2>Cadence: ${e(T.cadence_touches||6)} touches in ${e(T.cadence_business_days||15)} business days, at least ${e(T.cadence_calls||3)} calls</h2><p class="k-cn">Companies touched ${w.length?dshort(w[0])+" to "+dshort(w[1]):""}; the 8 furthest behind shown per rep. This card still measures the earlier cadence; the Loop is ${e(D.loop_terms||"")} and shows as the circles on the Call Sheets. HubSpot has no builder flag on activity, so a lender can appear here until it is tagged.</p><div class="repgrid">${cards}</div>`}
+function activity(){const K=[["calls_outbound","Calls"],["emails_sent","Emails"],["meetings","Meetings"],["touches","Touches"],["email_replies","Email replies"],["new_builders","Started"]];
 const rows=shown().map(r=>{const P=D.reps[r].periods[per]||{};return `<tr><td>${e(D.reps[r].name)}</td>${K.map(([k])=>`<td class="n">${v(P[k])}</td>`).join("")}</tr>`}).join("");
 const lw=shown().map(r=>{const L=D.reps[r].last_working_day||{};return L.date&&!L.calls_outbound?`<li>${e(D.reps[r].name)}: 0 calls logged on ${e(dshort(L.date))}, a working day</li>`:""}).join("");
 const tsr=shown().map(r=>{const t=D.reps[r].time_split||{},c=t.counts||{};const f=x=>x?`${x.calls} / ${x.emails}`:NR;
@@ -474,12 +493,12 @@ document.getElementById("s-act").innerHTML=`<h2>Activity logged</h2><p class="k-
 ${lw?`<ul class="late" style="margin-top:8px;color:var(--k-bad)">${lw}</ul>`:""}
 <h3>Calls connecting vs emails: last 14 days</h3><p class="k-cn">${c14w.length?dshort(c14w[0])+" to "+dshort(c14w[1]):""}. Connected = a real conversation (Connected or Verified Contact); a voicemail or no answer is not.</p>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Rep</th><th class="n">Calls logged</th><th class="n">Connected</th><th class="n">Connect rate</th><th class="n">Emails sent</th><th class="n">Email replies</th><th>Call outcomes</th></tr></thead><tbody>${c14}</tbody></table></div>
-<h3>Time on new prospects (the Rough) vs relationships (the Corral)</h3><p class="k-cn">Calls / emails, ${tw.length?dshort(tw[0])+" to "+dshort(tw[1]):""}. Target: ${e(D.time_split_target||NR)} of activity on the Rough.</p>
+<h3>Time on new prospects (the Rough) vs relationships (the Corral)</h3><p class="k-cn">Calls / emails, ${tw.length?dshort(tw[0])+" to "+dshort(tw[1]):""}. Target: ${e(String(D.time_split_target||NR).replace(/\s*\(assumptions[^)]*\)/,""))} of activity on the Rough.</p>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Rep</th><th class="n">Rough</th><th class="n">Corral</th><th class="n">Other</th><th class="n">Rough share</th><th class="n">vs target</th></tr></thead><tbody>${tsr}</tbody></table></div>`}
 function split(){const S=D.split||{},A=S.arms||{};const K=[["builders","Builders"],["touches","Touches"],["calls_logged","Calls"],["replied","Replied"],["met","Met"],["submitted","Submissions"],["loop_complete","Loop done"]];
-document.getElementById("s-split").innerHTML=`<h2>Split test: Loop vs Control</h2><p class="k-cn">Loop: ${e(S.loop_terms||NR)}. Control: what the rep would have done. Arms set at entry since ${e(dshort(S.first_assigned))}.</p>
+document.getElementById("s-split").innerHTML=`<h2>Split test: Loop vs Control</h2><p class="k-cn">Loop: ${e(D.loop_terms||S.loop_terms||NR)}. Control: what the rep would have done. Arms set at entry since ${e(dshort(S.first_assigned))}.</p>
 <div class="k-tw"><table class="k-table"><thead><tr><th>Arm</th>${K.map(([,l])=>`<th class="n">${l}</th>`).join("")}</tr></thead><tbody>${["loop","control"].map(a=>`<tr><td>${a==="loop"?"Loop":"Control"}</td>${K.map(([k])=>`<td class="n">${v((A[a]||{})[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-${S.comparison==null?`<div class="banner">${e(S.comparison_note||"Too early to compare.")} Counts only; nothing is concluded yet.</div>`:""}`}
+${S.comparison==null?`<div class="banner">${e(String(S.comparison_note||"Too early to compare").replace(/[.\s]+$/,""))}. Counts only; nothing is concluded yet.</div>`:""}`}
 function sources(){const Q=D.query_refs||{};
 document.getElementById("s-src").innerHTML=`<details class="src"><summary>Data gaps and sources</summary><ul>${(D.gaps||[]).concat((D.flags||[]).filter(f=>!/^Loop late/.test(f))).map(g=>`<li>${e(g)}</li>`).join("")}</ul><p>${e(D.check)}</p><ul>${Object.entries(Q).map(([k,q])=>`<li>${e(k.replace(/_/g," "))}: HubSpot queries ${e([].concat(q).join(", "))}</li>`).join("")}</ul><p>Full detail: runs/${e(D.date)}/scoreboard.md</p></details>`}
 /* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
@@ -527,7 +546,7 @@ const sum=(t,k)=>days.reduce((a,d)=>a+(C.reps[t][d][k]||0),0),ne=t=>days.reduce(
 const lastWk=t=>days.slice(5).reduce((a,d)=>a+eng(C.reps[t][d]).length,0);
 const names=R.flatMap(t=>days.flatMap(d=>eng(C.reps[t][d]).map(w=>`<span><b>★ ${e(w.name)}</b> · ${NM[t]}, ${dl(d)}</span>`)));
 const deals=R.flatMap(t=>days.flatMap(d=>{const g={};C.reps[t][d].wins.filter(w=>w.kind!=="engaged").forEach(w=>{(g[w.name]=g[w.name]||[]).push(w.kind==="submitted"?"Project submission":"Capital Review")});return Object.entries(g).map(([n,k])=>`${e(n)} (${k.join(" and ")}, ${NM[t]}, ${dl(d)})`)}));
-el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i class="cl-sw"></i>Effort: darker = more touches (calls + emails)<span class="cl-stars">★</span>= a new engagement (a builder on our list reached Engaged)</span></div>
+el.innerHTML=`<div class="cl-head"><h2>Last 2 weeks</h2><span class="cl-key"><i class="cl-sw"></i>Effort: darker = more touches (calls + emails)<span class="cl-stars">★</span>= a builder on our list reached HubSpot's Engaged stage. The weekly goal counts real responses only, so the two can differ.</span></div>
 <div class="cl-wrap"><table class="cl"><thead><tr><th></th><th></th>${days.map(d=>`<th class="${gap(d).trim()}">${dl(d)}</th>`).join("")}<th class="cl-tot">2 weeks</th></tr></thead>
 <tbody>${R.map(t=>`<tr class="cl-rf"><th class="cl-r" rowspan="2">${Kit.rep(NM[t])}</th><th class="cl-l">Effort</th>${days.map(d=>effort(t,d)).join("")}<td class="cl-tot"><b>${sum(t,"calls")+sum(t,"emails")}</b> touches · ☎ ${sum(t,"calls")}</td></tr>
 <tr class="cl-rg"><th class="cl-l">New engagements</th>${days.map(d=>engaged(t,d)).join("")}<td class="cl-tot">${ne(t)?`<b class="cl-g">★ ${ne(t)}</b> new · ${lastWk(t)} last week`:'<span class="cl-none">none yet</span>'}</td></tr>`).join("")}</tbody></table></div>

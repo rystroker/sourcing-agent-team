@@ -48,3 +48,15 @@ today's build with the Weekly goal card on top (`runs/2026-12-14/mocks/scoreboar
 - 2 deals have no company link, so per-rep submissions are understated.
 - Stage dates can be rewritten after the fact (one deal's dates moved from 11-01 to 12-11), which inflates the 84%.
 - Both reps show exactly 53 builders on the Cadence card, which looks capped.
+
+## Build 1 done on the branch (2026-12-14; Ryan: "build it")
+
+`scripts/scoreboard_page.py`: order is Weekly goal, The score, Needs attention (top 3; "More" and "For Ron" folds),
+Last 2 weeks, The Rough, then a closed "More detail" fold (Engagement rate, Cadence, Activity logged, Split test).
+Page height 5,235 px to 2,880 px. The score's submissions tile reads against the weekly goal (X of 20, 4 weeks), no
+"20 a month" target; December marked "month so far". The Rough no longer repeats the engaged count; the calendar's
+stars say they count HubSpot's Engaged stage. Split test caption reads the Loop from its one definition (7 touches in
+10 business days); the Cadence card says it still measures the earlier cadence. Wording fixes (May 2025, Mike,
+A14, Started). Not done in Build 1: the Cadence card is still scored on 6 touches in 15 days (cut or rescore is
+Ryan's choice); the calendar stars still use HubSpot's stage; percentages on small samples remain. Screenshot:
+`runs/2026-12-14/mocks/scoreboard-build1.png`. Not on main, not published.
