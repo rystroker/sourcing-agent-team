@@ -274,10 +274,17 @@ def loaded_projects(date):
     return out
 
 
-def lead_props(p):
-    m = MONTHS[int(p["filed"][5:7]) - 1] + " " + p["filed"][:4] if re.match(r"\d{4}-\d{2}", p.get("filed") or "") else ""
-    props = {"hs_lead_name": f'{p["project"]} ({p["builder"]})', "project_name": p["project"], "signal_id": p["signal_id"],
-             "loop_track": "finished_lots" if p.get("kind") == "Finished lots" else "land_development"}
+LEAD_PIPELINE = {"hs_pipeline": "lead-pipeline-id", "hs_pipeline_stage": "new-stage-id"}   # as LEMA's Lead (read 2026-12-14)
+
+
+def lead_props(p, today=None):
+    """Ron's 5 fields plus the name, pipeline and stage, in the shape of LEMA's Lead 614298653482 (read back 2026-12-14):
+    name "<builder> <YYYY-MM> · <project>", filing_to_mention "plat recorded in August"."""
+    m = MONTHS[int(p["filed"][5:7]) - 1] if re.match(r"\d{4}-\d{2}", p.get("filed") or "") else ""
+    ym = (today or RC.DATE or "")[:7]
+    props = {"hs_lead_name": f'{p["builder"]} {ym} · {p["project"]}'.replace("  ", " "), "project_name": p["project"],
+             "signal_id": p["signal_id"], "loop_track": "finished_lots" if p.get("kind") == "Finished lots" else "land_development",
+             **LEAD_PIPELINE}
     if p.get("filed"):
         props["filing_date"] = p["filed"]
     if p.get("label") and m:
@@ -384,7 +391,8 @@ def self_test():
     L4 = {"c:p2": {"status": "verified", "company_id": "900", "contact_ids": "77"}}
     o4 = [o for o in plan_ops("2026-12-14", L=L4, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp) if o["op"] == "create_lead"]
     ok += [[(o["builder"], o["status"]) for o in o4] == [("Known Builder", "ready"), ("No Co Builder", "blocked")],
-           o4[0]["company_id"] == "900" and o4[0]["contact_id"] == "77" and o4[0]["lead"]["properties"]["filing_to_mention"] == "plat recorded in October 2026"
+           o4[0]["company_id"] == "900" and o4[0]["contact_id"] == "77" and o4[0]["lead"]["properties"]["filing_to_mention"] == "plat recorded in October"
+           and o4[0]["lead"]["properties"]["hs_pipeline"] == "lead-pipeline-id"
            and o4[0]["lead"]["properties"]["loop_track"] == "finished_lots" and "hubspot_owner_id" not in o4[0]["lead"]["properties"]]
     L5 = {**L4, "AO-B1-NL-1": {"status": "verified", "company_id": "900", "lead_id": "555", "owner_id": ""}}
     pk5 = {"Known Builder": {"builder": "Known Builder", "pick": "Ben", "released_at": "2026-12-14T10:00:00Z"}}
