@@ -2159,3 +2159,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-14: Radar Project type and fix chips (Radar thread)
 - Quotes: "split the Project Type from the Timeline, and make it a label with a color. Remove the 'no lot count' given we alraedy have a column for that. what does 'verify clear' mean?"; then "a" (show the fix and its owner).
 - Became: Project type column (Construction blue, Development purple pills); Timeline number only; no lot-count chip (Lots "?" with hover); Clear-path leads show "Name builder · Keenan", "Read loan · Strategist", "Confirm stage · Keenan", "Date filing · Keenan" instead of "Verify: clear" (vocabulary: Fix · owner). GTM v133.
+
+## 2026-12-14: Picks live on the GTM app; the Sourcing app mirrors them (trunk thread)
+- Quote: "I am clicking the 'Release 6 picks to Call Sheets' and it's not working"; "the sourcing app should be a reflection of the GTM Strategy App"; picked "a" (chunk 4 of the Lead Ledger plan first), then "yes" (main and publish).
+- Became: the GTM app's Allocation tab saves picks and releases in its own db "picks" (61 picks copied from the Sourcing app's db); load_picks and every rebuild read picks from the GTM app (SKILL, app-threads.md; check_alignment retires the old store). The Sourcing app's Allocation tab is a read-only mirror built from the snapshot ("View only. Ryan picks and releases on the GTM app."). GTM v134 / Reps v186.
