@@ -128,9 +128,7 @@ def record(date):
     src = os.path.join(ROOT, "runs", date, "lead-contacts-elementix.csv")
     if not os.path.exists(src):
         print(f"no runs/{date}/lead-contacts-elementix.csv: nothing to record"); return 0
-    seen = set()
-    if os.path.exists(F.LOOKUPS):
-        seen = {(r["id"], r["date"]) for r in csv.DictReader(open(F.LOOKUPS, encoding="utf-8"))}
+    old = list(csv.DictReader(open(F.LOOKUPS, encoding="utf-8"))) if os.path.exists(F.LOOKUPS) else []
     new = []
     for r in csv.DictReader(open(src, encoding="utf-8")):
         st = (r.get("lookup_status") or "").strip()
@@ -140,17 +138,16 @@ def record(date):
             st = "bad_email"   # only flagged emails: a re-buy of the same person cannot fix it
         elif st not in ("none_found", "no_entity", "no_officer", "cap"):
             st = "none_found"
-        if (r["id"], date) in seen:
-            continue
         note = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d ().-]{6,}\d", "[removed]", (r.get("lookup_note") or "").strip())[:160]
-        new.append({"id": r["id"], "builder": r.get("builder", ""), "date": date, "status": st, "note": note})
-    if new:
-        first = not os.path.exists(F.LOOKUPS)
-        with open(F.LOOKUPS, "a", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=F.LOOKUP_COLS)
-            if first:
-                w.writeheader()
-            w.writerows(new)
+        hp = any((r.get(f"contact_{n}_phones") or "").strip() for n in "12")
+        he = any(F.email_ok(e) for n in "12" for e in (r.get(f"contact_{n}_emails") or "").split(";") if e.strip())
+        new.append({"id": r["id"], "builder": r.get("builder", ""), "date": date, "status": st, "note": note,
+                    "has_phone": "yes" if hp else "no", "has_good_email": "yes" if he else "no"})
+    # one row per (id, date): a re-record replaces today's row (2026-12-14 systems review: the ledger is the contact record)
+    keep = [x for x in old if (x["id"], x["date"]) not in {(n["id"], n["date"]) for n in new}]
+    with open(F.LOOKUPS, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=F.LOOKUP_COLS, extrasaction="ignore"); w.writeheader()
+        w.writerows({c: x.get(c, "") or "" for c in F.LOOKUP_COLS} for x in keep + new)
     c = {}
     for x in new:
         c[x["status"]] = c.get(x["status"], 0) + 1

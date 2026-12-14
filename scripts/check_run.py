@@ -630,6 +630,24 @@ def check_release_stale(run, root):
     return bad
 
 
+def check_contact_record(run, root):
+    """Systems review, 2026-12-14: the tracked ledger data/registry/contact-lookups.csv is the one record of contact state
+    (has_phone / has_good_email). Fails when a lead in any lead-contacts-elementix.csv on this machine has no ledger row:
+    a lookup done without scripts/unlock_queue.py --record, invisible to every other run (the trunk's 4 lookups, 2026-12-14)."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import facts as F
+    day = os.path.basename(run.rstrip("/"))
+    led = F.lookups("9999-12-31")
+    bad = []
+    for p in sorted(glob.glob(os.path.join(os.path.dirname(run.rstrip("/")), "*", "lead-contacts-elementix.csv"))):
+        if p.split(os.sep)[-2] > day or p.split(os.sep)[-2] < "2026-12-14":   # the ledger starts 2026-12-14
+            continue
+        for r in csv.DictReader(open(p, encoding="utf-8")):
+            if r.get("id") and r["id"] not in led:
+                bad.append(f"{r['id']} ({r.get('builder', '')}): looked up in {p.split(os.sep)[-2]} but not in the contact ledger; run unlock_queue.py --record --date {p.split(os.sep)[-2]}")
+    return bad
+
+
 def check_leads(run, root):
     """Leads plan, chunk 2: runs/<d>/leads.json is the one file for every lead. The triage list and the unlock queue must
     agree with it, and no lead in the Pool (or Ready) may carry a failed gate (PLAN.md section 11, the 6 gates)."""
@@ -1152,6 +1170,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("web", "Leads: every lead has its website fact", check_web_presence),
           ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
           ("release_stale", "Releases: no Release press left waiting past a run", check_release_stale),
+          ("contact_record", "Contacts: every lookup is in the tracked contact ledger", check_contact_record),
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
           ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
@@ -1412,6 +1431,9 @@ def self_test():
     open(_pgp, "w", encoding="utf-8").write('<script>const D=[{"builder":"Planted","hubspot_company_id":"31952098156"}]</script>')
     RS_HOME["from"] = "0000-00-00"   # plant: a run-status with no publish line
     open(os.path.join(tmp, "run-status.md"), "w", encoding="utf-8").write("# Run status\n\nThis was a cloud run.\n")
+    with open(os.path.join(tmp, "lead-contacts-elementix.csv"), "a", encoding="utf-8") as _f:   # plant: a lookup not in the ledger
+        _f.write("" if os.path.getsize(_f.name) else "id,builder\n")
+        _f.write("planted:1,Planted Builder\n")
     _lr = os.path.join(tmp, "raw", "loan-requests", "loan_requests"); os.makedirs(_lr, exist_ok=True)   # plant: a Release nobody ran
     json.dump({"kind": "release", "status": "requested", "at": "2000-01-01T12:00:00Z", "ids": ["planted"]},
               open(os.path.join(_lr, "release-planted.json"), "w"))

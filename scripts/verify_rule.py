@@ -189,6 +189,14 @@ def theirs(row, facts, tie=None):
     return "unknown", f"parcel owner {owner or 'not on record'} not tied to the builder", "OWNER_UNTIED"
 
 
+def owner_tie_ok(result):
+    """True when a gate-3 pass proves the PARCEL OWNER is the builder (by name or a shared principal), so the owner's entity
+    may join the builder's registry record. A pass on Keenan's plat, or on an earlier registry tie, proves nothing about
+    this owner (2026-12-14, Videlle: the plat passed, and the street parcel's buyer, Maria Fuentes, was tied to the builder)."""
+    res, why = result[0], result[1]
+    return res == "pass" and why.startswith("parcel owner") and "(registry)" not in why
+
+
 _NAMES = {}
 
 
@@ -384,7 +392,10 @@ def self_test():
         for c in g["on_fail"] + g["on_unknown"]:
             assert PATTERNS[c]["gate"] == g["id"], f"{c} belongs to {PATTERNS[c]['gate']}, listed under {g['id']}"
     assert decide({"lots": ""}, {"builder_role": "homebuilder"})[2] == [fix("LOTS_UNKNOWN")]
-    print("verify_rule self-test: 38 passed")
+    assert not owner_tie_ok(("pass", "Keenan's plat: owner matches the builder", ""))
+    assert not owner_tie_ok(("pass", "parcel owner X is the builder (registry)", ""))
+    assert owner_tie_ok(("pass", "parcel owner JS DEVELOPMENT CO LLC is the builder (name)", ""))
+    print("verify_rule self-test: 41 passed")
 
 
 def main():

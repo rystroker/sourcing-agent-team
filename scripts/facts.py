@@ -572,7 +572,7 @@ def usable_contact(d):
 
 
 LOOKUPS = os.path.join(ROOT, "data", "registry", "contact-lookups.csv")
-LOOKUP_COLS = ["id", "builder", "date", "status", "note"]
+LOOKUP_COLS = ["id", "builder", "date", "status", "note", "has_phone", "has_good_email"]   # flags: yes / no / "" (not recorded)
 
 
 def lookups(date):
@@ -585,6 +585,51 @@ def lookups(date):
             if r["date"] <= date and (r["id"] not in out or r["date"] >= out[r["id"]]["date"]):
                 out[r["id"]] = r
     return out
+
+
+def _board_flags(date, _cache={}):
+    """{company id: (phone, email)} from the newest board pull on or before date: does HubSpot hold a contact with a phone /
+    with a deliverable email on the company (booleans only)."""
+    if date not in _cache:
+        out = {}
+        bp = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "launch", "board-hubspot.json")) if x.split(os.sep)[-3] <= date)
+        for x in bp[-1:]:
+            for k, v in json.load(open(x, encoding="utf-8")).items():
+                if not k.startswith("_") and isinstance(v, dict) and v.get("hubspot_company_id"):
+                    cs = v.get("contacts") or []
+                    out[str(v["hubspot_company_id"])] = (any((c.get("phone") or "").strip() for c in cs),
+                                                         any(email_ok(c.get("email") or "") for c in cs))
+        _cache[date] = out
+    return _cache[date]
+
+
+def contact_state(lead, date, ex=None, led=None):
+    """-> {"phone": bool, "email": bool, "src": [..]} for one lead: is there a usable phone, a deliverable email, and where from.
+    ONE derivation (Ryan, 2026-12-14: "just show checkbox for phone number and/or email - show an icon for each if passed";
+    systems review: the Radar column, the Needs views, the loader and the unlock queue read this, never their own copy).
+    Sources, any of: Keenan's lead tab (lead phone / email), HubSpot (the board pull, by company id, then name), the tracked
+    lookup ledger (data/registry/contact-lookups.csv has_phone / has_good_email), and the git-ignored Elementix file row `ex`
+    when this machine has it. Booleans only: no number or address leaves this function."""
+    ph, em, src = bool(lead.get("phone")), bool(lead.get("email")), []
+    if ph or em:
+        src.append("Keenan")
+    cid = str(lead.get("hubspot_id") or "")
+    hp, he = _board_flags(date).get(cid, (False, False)) if cid else (False, False)
+    if not (hp or he) and in_hubspot(lead, date):
+        hp, he = True, False   # a HubSpot contact we wrote (ledger) or one found by name: counted as reachable by phone
+    if hp or he:
+        src.append("HubSpot")
+    ph, em = ph or hp, em or he
+    r = (lookups(date) if led is None else led).get(lead.get("id"), {})
+    lp, le = r.get("has_phone") == "yes", r.get("has_good_email") == "yes"
+    if not (lp or le) and r.get("status") == "found" and not r.get("has_phone"):
+        lp = le = True   # an older "found" row recorded before the flags existed (a usable contact by the rule then)
+    if ex:
+        lp = lp or any((ex.get(f"contact_{n}_phones") or "").strip() for n in "12")
+        le = le or any(email_ok(e) for n in "12" for e in (ex.get(f"contact_{n}_emails") or "").split(";") if e.strip())
+    if lp or le:
+        src.append("Elementix")
+    return {"phone": ph or lp, "email": em or le, "src": src}
 
 
 def email_ok(e):

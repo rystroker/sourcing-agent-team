@@ -268,6 +268,11 @@ def main():
     AC_ = P["intake"]["address_check"]
     FS = {x["id"]: x for x in csv.DictReader(open(os.path.join(ROOT, "data", "verify", "facts.csv"), encoding="utf-8"))} \
         if os.path.exists(os.path.join(ROOT, "data", "verify", "facts.csv")) else {}
+    LEDC = F.lookups(a.date)
+    EXC = {}
+    for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):
+        if p_.split(os.sep)[-2] <= a.date:
+            EXC.update({x["id"]: x for x in csv.DictReader(open(p_, encoding="utf-8"))})
     for r in out:
         x = placed.get(r["id"], {})
         v_ = vv.get(r["id"], {})
@@ -280,6 +285,9 @@ def main():
             r["suggest"] = "Approve"
         if r["suggest"] == "Verify" and r["verify"] == "Reconsider" and P["intake"]["verify"].get("auto_decide", {}).get("reconsider_to_hold"):
             r["suggest"] = "Hold"   # Ryan, 2026-12-09 ("A. Rule decides"): the rule's Reconsider holds it, codes shown on the row
+        # Ryan, 2026-12-14: "just show checkbox for phone number and/or email - show an icon for each if passed" (one
+        # derivation, facts.contact_state; booleans only)
+        r["contact"] = F.contact_state(r, a.date, EXC.get(r["id"]), LEDC)
         r["placed"] = x.get("where", "")
         r["placed_why"] = x.get("why", "")
         if x.get("loan") and x.get("loan") != "Not run":

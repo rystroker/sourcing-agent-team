@@ -143,7 +143,7 @@ def main():
                 r, fs = allr.get(f["id"]), S.get(f["id"]) or {}
                 if r and fs.get("owner_entity_id"):
                     t = VR.tie_inputs(r, fs, a.date)
-                    if t["builder_id"] and VR.theirs(r, fs, t)[0] == "pass" and RG.tie(t["builder_id"], fs["owner_entity_id"], "parcel:" + f["id"]):
+                    if t["builder_id"] and VR.owner_tie_ok(VR.theirs(r, fs, t)) and RG.tie(t["builder_id"], fs["owner_entity_id"], "parcel:" + f["id"]):
                         tied += 1
             print(f"{tied} parcel owners tied to their builder in data/registry/builders.csv")
         print(f"merged {n} fact rows into {os.path.relpath(STORE, ROOT)} ({len(S)} leads with facts)")

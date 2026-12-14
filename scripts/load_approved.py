@@ -272,7 +272,7 @@ def main():
     # a paid lookup recorded "found" in the tracked ledger (data/registry/contact-lookups.csv) counts even where this machine
     # has no copy of the git-ignored contact file (2026-12-14: the cloud run dropped Cross Custom and Phil Stone, whose
     # contacts live in a file on Ryan's Mac); the contact itself reaches the rep only through HubSpot
-    found_led = {k for k, v in LT.F.lookups(a.date).items() if v.get("status") == "found"}
+    LED = LT.F.lookups(a.date)   # the tracked contact record (has_phone / has_good_email); facts.contact_state reads it
 
     def bad_contact(d):
         """Ryan, 2026-12-09: an Elementix contact whose emails are all flagged (risky, unknown, an employer address) is
@@ -318,18 +318,16 @@ def main():
             continue
         if t["lots"] == "" or (isinstance(t["lots"], int) and t["lots"] < LT.MIN_LOTS):
             line.update(where="Radar", why=f"loan check CLEAR, but {t['lots'] or 'no'} lots on record (buy box is {LT.MIN_LOTS}+): not loaded")
-        elif not has_contact(lead) and bad_contact(ex.get(i) or {}) and not in_hubspot(t, c) and \
-                any((ex.get(i, {}).get(f"contact_{n}_phones") or "").strip() for n in "12"):
-            # Ryan, 2026-12-14: "add a 'Needs Email' to these groups and put them there" ("a - just make sure the rep knows
-            # its only a phone #"): a phone on record, but every email flagged; HubSpot holds no contact without an email
-            line.update(where="Needs email", why=f"approved, loan check {result}; phone only: every email on record is flagged "
-                                                 f"(risky, unknown or an employer address); needs a good email before HubSpot can hold the contact")
-        elif not has_contact(lead) and bad_contact(ex.get(i) or {}) and not in_hubspot(t, c):
-            line.update(where="Needs contact", why=f"approved, loan check {result}; bad contact info: the Elementix email is flagged "
-                                                   f"(risky, unknown or an employer address), not a validated contact; needs analysis")
-        elif not has_contact(lead) and not has_contact(ex.get(i) or {}) and not in_hubspot(t, c) and i not in found_led:
-            # Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank"
-            line.update(where="Needs contact", why=f"approved, loan check {result}; no phone or email on Keenan's tab or from the Elementix lookup: back on the Signal Radar")
+        elif not (cs_ := LT.F.contact_state({**t, **{k: lead.get(k) for k in ("phone", "email") if lead.get(k)}}, a.date, ex.get(i), LED))["email"] \
+                and not in_hubspot(t, c):
+            if cs_["phone"]:
+                # Ryan, 2026-12-14: "add a 'Needs Email' to these groups and put them there" ("a - just make sure the rep knows
+                # its only a phone #"): a phone, no deliverable email; HubSpot holds no contact without an email
+                line.update(where="Needs email", why=f"approved, loan check {result}; phone only: no deliverable email on record "
+                                                     f"(flagged or none); needs a good email before HubSpot can hold the contact")
+            else:
+                # Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank"
+                line.update(where="Needs contact", why=f"approved, loan check {result}; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup")
         else:
             m = re.search(r"(-?\d+\.\d+),\s*(-?\d+\.\d+)", t.get("address") or "")
             metro = max(metro_of.get(t["county"], {t["metro"]: 1}).items(), key=lambda kv: kv[1])[0]
