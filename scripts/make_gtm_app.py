@@ -65,6 +65,14 @@ TRIAGE_CSS = """
 #triage tr.tg-gh td{background:var(--k-surface-2);border-top:2px solid var(--k-border)}
 #triage .tg-ghi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}#triage .tg-ghi>b{font-size:14px}#triage .tg-ghi>span{color:var(--k-text-2);font-size:12.5px}
 #triage .tg-ghi .k-btn{margin-left:auto}
+/* Ryan, 2026-12-14: "each row should be 65% of the smallest row (height) across all rows ... shrink the approve / hold / not a fit
+   buttons" (smallest was 34.5px, so 22px); "the check section columns need to be centered horizontally", headers Web, Loan, Contact,
+   "all tightened as tight as Is comfortable". One line per row: Other's chips sit side by side */
+#triage .tg-1row>td{padding:1px 8px 1px 0;height:22px;line-height:18px;vertical-align:middle}
+#triage .tg-1row .tg-acts .k-btn,#triage .tg-1row .k-btn.k-sm{min-height:0;height:19px;padding:0 7px;font-size:11px;line-height:17px}
+#triage th.tg-cc,#triage td.tg-cc{text-align:center;padding-left:6px;padding-right:6px}#triage .tg-1row>td.tg-co{white-space:nowrap;min-width:0}
+#triage .tg-co>div{flex-wrap:nowrap!important}#triage .tg-1row .k-chip{padding:1px 6px;font-size:11px;line-height:16px}
+#triage .tg-ck{font-size:14px;line-height:18px;min-width:14px}#triage .tg-ck svg{width:15px;height:13px;vertical-align:-1px}#triage .tg-ci svg{width:14px;height:14px}#triage .tg-cis,#triage .tg-ci{margin-right:2px}
 #triage .tg-reqd,#triage .tg-reqd[disabled]{opacity:1;background:var(--k-neutral-soft);color:var(--k-text-2);border-color:var(--k-border);cursor:default}   /* Ryan, 2026-12-07: grey once requested */
 #triage small.tg-on{color:var(--k-ok);font-weight:700}#triage small.tg-stay{color:var(--k-warn);font-weight:700}   /* Ryan, 2026-12-07: where an approved lead went */
 #triage .tg-gb{font-size:13px;color:var(--k-text-2);display:flex;align-items:center;gap:6px}#triage .tg-gb select{font:inherit;color:var(--k-text);background:var(--k-surface);border:1px solid var(--k-border-2);border-radius:6px;min-height:32px;padding:0 8px}
@@ -201,7 +209,7 @@ root.querySelector(".tg-body").innerHTML=`<style>.tg-1row>td{white-space:nowrap;
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
 <span class="tg-tally"><b>${dec("Approve")}</b> ready · <b>${R.filter(r=>r.placed==="Needs contact"||r.placed==="Needs email").length}</b> waiting on contact · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> out · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> left</span>${relHtml()}</div>
-<div class="k-tw"><table class="k-table"><thead><tr><th>Builder</th><th>Project / address</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Grade</th><th class="tg-cc">Web presence</th><th class="tg-cc">Loan check</th><th class="tg-cc">Contact check</th><th class="tg-cc">Other</th><th>Your call</th></tr></thead><tbody>
+<div class="k-tw"><table class="k-table"><thead><tr><th>Builder</th><th>Project / address</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Grade</th><th class="tg-cc" title="Web presence check">Web</th><th class="tg-cc" title="Loan check">Loan</th><th class="tg-cc" title="Contact check">Contact</th><th class="tg-cc">Other</th><th>Your call</th></tr></thead><tbody>
 ${body||`<tr><td colspan="12">${view==="Needs contact"||view==="Needs email"?"None waiting on a contact.":"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
