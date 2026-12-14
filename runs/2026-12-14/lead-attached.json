@@ -627,8 +627,10 @@
 "verify_codes": "",
 "contact": {
 "phone": false,
-"email": false,
-"src": []
+"email": true,
+"src": [
+"HubSpot"
+]
 },
 "placed": "",
 "placed_why": "",
@@ -662,7 +664,7 @@
 "hubspot_id": "20360324871",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/20360324871",
 "on_call_sheet": "",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "no address on record (see source link)",
@@ -691,8 +693,8 @@
 "placed_why": "",
 "parcel_checked_on": "",
 "site_known": false,
-"where": "rough",
-"why": "in Mike's Rough"
+"where": "owner cleanup",
+"why": "HubSpot Engaged"
 },
 {
 "id": "pi:1675468",
@@ -1002,7 +1004,7 @@
 "hubspot_id": "20360324871",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/20360324871",
 "on_call_sheet": "",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "N I-485 OUTER HY MATTHEWS, NC (no house number)",
@@ -1029,8 +1031,8 @@
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
 "site_known": true,
-"where": "rough",
-"why": "in Mike's Rough"
+"where": "owner cleanup",
+"why": "HubSpot Engaged"
 },
 {
 "id": "pi_raleigh:2574254",
@@ -1299,6 +1301,7 @@
 "phone": true,
 "email": true,
 "src": [
+"HubSpot",
 "Elementix"
 ]
 },
@@ -1334,7 +1337,7 @@
 "hubspot_id": "20360324871",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/20360324871",
 "on_call_sheet": "",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "near 3401 DAN HOOD RD MINT HILL, NC",
@@ -1364,8 +1367,8 @@
 "placed_why": "approved and loan check CLEAR",
 "parcel_checked_on": "",
 "site_known": true,
-"where": "rough",
-"why": "in Mike's Rough"
+"where": "owner cleanup",
+"why": "HubSpot Engaged"
 },
 {
 "id": "pi_raleigh:14880695",
@@ -2751,7 +2754,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "7000 ROSEWOOD GROVE LN, Wake County, NC",
@@ -3790,7 +3793,7 @@
 "hubspot_id": "20360324871",
 "hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/20360324871",
 "on_call_sheet": "",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "no address on record (see source link)",
@@ -3822,8 +3825,8 @@
 "placed_why": "",
 "parcel_checked_on": "",
 "site_known": false,
-"where": "rough",
-"why": "in Mike's Rough"
+"where": "owner cleanup",
+"why": "HubSpot Engaged"
 },
 {
 "id": "pi:1449881",
@@ -5005,7 +5008,7 @@
 "hubspot_id": "",
 "hubspot_url": "",
 "on_call_sheet": "",
-"in_rough": "mike",
+"in_rough": "",
 "phone": false,
 "email": false,
 "address": "no address on record (see source link)",
