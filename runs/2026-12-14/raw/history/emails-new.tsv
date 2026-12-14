@@ -1,11 +1,13 @@
 Activity [hs_object_id]	Activity date [hs_timestamp]	Email subject [hs_email_subject]	Activity assigned to [hubspot_owner_id]	Email Direction [hs_email_direction]	Company [hs_object_id]
 123501466689	2026-12-14	Re: Rosewood Estates	Michael Lipman (81820750)	Incoming (INCOMING_EMAIL)	62356547696
 123441511855	2026-12-14	Rosewood Estates	Michael Lipman (81820750)	Outgoing (EMAIL)	62356547696
+123523266452	2026-12-14	Re: Reconnecting / Charlotte Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	20360324871
+123494987703	2026-12-14	Re: Reconnecting / Charlotte Construction	Michael Lipman (81820750)	Incoming (INCOMING_EMAIL)	20360324871
 123140865702	2026-12-10	New Homebuilder Finance Program 	Ben Conte (404745642)	Outgoing (EMAIL)	35134229784
 123140804631	2026-12-10	Financing for 41 Lots at Deer Run Estates	Ben Conte (404745642)	Outgoing (EMAIL)	35134229784
 123062369974	2026-12-09	Reconnecting / Carolinas Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	61859839855
 123069277855	2026-12-09	Reconnecting / Charlotte Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	20360324871
-123013429624	2026-12-08	Raleigh Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	62247136864
 123008781103	2026-12-08	Re: Carolinas Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	62362749024
 123011257139	2026-12-08	Houston Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	31380946806
+123013429624	2026-12-08	Raleigh Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	62247136864
 123021877897	2026-12-08	Re: Dallas IMN	Michael Lipman (81820750)	Outgoing (EMAIL)	21136298077

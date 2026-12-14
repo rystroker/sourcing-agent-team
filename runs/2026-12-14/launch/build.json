@@ -2,7 +2,14 @@
  "date": "2026-12-14",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "c471f6fca0605c999e7baae95e06324ee6646ba97c2eedb3fea130042189a0e0",
-  "gtm-app.html": "d562d7e24ea7f5e914ba975ca6b7b966621be50bb3357854bdbd3058039c9c5b"
+  "app.html": "a49b98893660b3a0758e644454ddcd166fc59a7235a83cb6c5d2c9afb70336dd",
+  "gtm-app.html": "57c712f00093e385bb7e67aec94d47487daffba6af0a8ba4c294baa09cb97a89"
+ },
+ "d021_ack": {
+  "reason": "layout-only Radar change; app db picks/engage_checks re-read 21:05Z and identical to the copies (no new releases, rough.py not rerun); all 48 queued HubSpot pulls refreshed 21:04Z; Scoreboard pull left from earlier today",
+  "due": [
+   "Rep answers and Ryan's releases: engage-checks.json, picks.json older than 1 hour. ArtifactData list engage_checks and picks to runs/2026-12-14/launch/, then rough.py, load_picks.py --released-only --apply (set loaded_at), funnel.py --sync (daily SKILL, Rough block)",
+   "HubSpot: Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes."
+  ]
  }
 }

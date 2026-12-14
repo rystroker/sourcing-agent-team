@@ -1,2 +1,5 @@
 # query: SELECT COMPANY.hs_object_id, COUNT(*), MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-12' AND hs_timestamp < '2026-12-15' GROUP BY COMPANY.hs_object_id
-# footer: Showing 0 of 0 total results.
+# footer: Showing 2 of 2 total results.
+(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]	(Count) Activities [count]
+2026-12-14T19:31:26.674Z	59071986784	1
+2026-12-14T19:31:26.674Z	60516665646	1
