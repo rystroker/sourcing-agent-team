@@ -23,7 +23,7 @@ STAGES = {"1158225588": "New Submission", "1322133851": "Capital Review", "11582
 SUB, CR, LOI, LOST, HOLD = "1158225588", "1322133851", "1158225589", "1158225664", "1387982883"
 PRE_FUND = (SUB, CR, LOI, "1158225591", "1158225592", "1319909426")      # open and not yet funded
 COLS = ("hs_object_id, dealname, dealstage, hubspot_owner_id, amount, requested_loan_amount, number_of_units, number_of_lots, "
-        "hs_next_step, closed_lost_reason_dropdown, closed_lost_reason, former_deal_stage, hs_v2_date_entered_current_stage, "
+        "hs_next_step, closedate, closed_lost_reason_dropdown, closed_lost_reason, former_deal_stage, hs_v2_date_entered_current_stage, "
         f"createdate, hs_v2_date_entered_{SUB}, hs_v2_date_entered_{CR}, hs_v2_date_entered_{LOI}, hs_v2_date_entered_{LOST}")
 # HubSpot has no stage-entered date for HOLD (checked 2026-12-14): a HOLD deal's date is its entered-current-stage date
 QUERIES = {
@@ -77,7 +77,7 @@ def deal(r):
     return {"deal_id": r.get("hs_object_id"), "deal": (r.get("dealname") or "").strip(), "stage_id": code(r.get("dealstage")),
             "stage": STAGES.get(code(r.get("dealstage")) or "", text(r.get("dealstage"))), "owner_id": code(r.get("hubspot_owner_id")),
             "amount": num(r.get("amount")), "requested_loan_amount": num(r.get("requested_loan_amount")),
-            "units": num(r.get("number_of_units")), "lots": num(r.get("number_of_lots")), "next_step": text(r.get("hs_next_step")),
+            "units": num(r.get("number_of_units")), "lots": num(r.get("number_of_lots")), "next_step": text(r.get("hs_next_step")), "close_date": day(r.get("closedate")),
             "lost_reason": text(r.get("closed_lost_reason_dropdown")), "lost_note": text(r.get("closed_lost_reason")),
             "former_stage": STAGES.get(code(r.get("former_deal_stage")) or "", text(r.get("former_deal_stage"))),
             "entered_stage": day(r.get("hs_v2_date_entered_current_stage")), "created": day(r.get("createdate")),
