@@ -2077,3 +2077,12 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
   of an earlier run's file calls it (Nov 28/30 cards, old board pull, Radar matches, HubSpot match decisions). An id merely
   missing from a day's lookup never moves (Sullivan Brothers, Blackburn: live). check_run card_link scans every app page
   and call sheet. Reps v170 / GTM v115.
+
+## 2026-12-14 · The morning run published nothing (and reported success)
+- Quote: "it seems that the GTM Strategist morning refresh failed", then the systems-engineer plan v2 (approved).
+- Found: the run finished at 5:45 but skipped publishing ("the hourly Publisher is the only publisher", a stale line in
+  PLAN.md:211 that D-014 retired) and 5 checks failed. Became: PLAN.md corrected; check_alignment scans PLAN.md and
+  reference/app-threads.md and retires that line; SKILL.md: the run publishes both apps (D-014) and run-status.md starts
+  with "APPS PUBLISHED" / "APPS NOT PUBLISHED: reason" (check_run run_status, from 2026-12-15); scripts/rough_rows.py:
+  every Rough slot's project row and loan screen are carried into today's candidates (Radar builders loaded on an
+  earlier day lost their card: Speight, Skyline, Evans Coghill, CMC, SHAIL, Impression, Exeter). Reps v171 / GTM v116.

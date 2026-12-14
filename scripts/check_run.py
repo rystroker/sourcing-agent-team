@@ -763,7 +763,7 @@ def check_no_old_run_writes(run, root):
     """CLAUDE.md: "Yesterday's files are never overwritten." No script writes into a hard-coded dated run folder
     (make_callsheets_from_picks.py wrote runs/2026-12-01/cadence-arms.csv until 2026-12-13). Reading one is allowed."""
     d = LOOP_HOME["scripts"] or os.path.join(root, "scripts")
-    pat = re.compile(r'"runs",\s*"20\d\d-\d\d-\d\d"')
+    pat = re.compile(r'\bROOT\b[^\n]*"runs",\s*"20\d\d-\d\d-\d\d"')   # the repo's runs/, not a self-test's temp root
     bad = []
     for f in sorted(os.listdir(d)):
         if not f.endswith(".py") or f == "check_run.py":
@@ -772,6 +772,22 @@ def check_no_old_run_writes(run, root):
             if pat.search(line) and re.search(r'open\([^#]*,\s*"[wa]"|makedirs\(', line):
                 bad.append(f"scripts/{f}:{n} writes into a dated earlier run folder: write to runs/<run date>/ instead")
     return bad
+
+
+RS_HOME = {"from": "2026-12-15"}   # the first run the rule applies to (the self-test sets it earlier for its plant)
+
+
+def check_run_status_publish(run, root):
+    """Ryan, 2026-12-14 (the morning run published nothing and reported success): from 2026-12-15, a run's run-status.md
+    starts with "APPS PUBLISHED: ..." or "APPS NOT PUBLISHED: <reason>" (D-014: the morning run is the publisher)."""
+    p = os.path.join(run, "run-status.md")
+    day = os.path.basename(run.rstrip(os.sep))
+    if not os.path.exists(p) or not re.match(r"\d{4}-\d{2}-\d{2}$", day) or day < RS_HOME["from"]:
+        return []
+    first = next((l.strip() for l in open(p, encoding="utf-8") if l.strip() and not l.startswith("#")), "")
+    if not re.match(r"\**APPS (NOT )?PUBLISHED\b", first):
+        return [f"run-status.md does not start with APPS PUBLISHED / APPS NOT PUBLISHED (first line: {first[:80]!r})"]
+    return []
 
 
 def check_loop_single_source(run, root):
@@ -1127,7 +1143,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("held_off", "Held names: on no Call List, Pool card or create plan", check_held_off_lists),
           ("pool_link", "Pool: every card in HubSpot shows its company link", check_pool_card_link),
           ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time),
-          ("old_run_write", "No script writes into an earlier run's folder", check_no_old_run_writes)]
+          ("old_run_write", "No script writes into an earlier run's folder", check_no_old_run_writes),
+          ("run_status", "Morning run: run-status says whether the apps were published", check_run_status_publish)]
 
 
 def run_checks(run, root, only=None):
@@ -1371,7 +1388,10 @@ def self_test():
     _pgp = os.path.join(tmp, "call-sheets", "planted.html")   # plant: a call sheet on RiverWILD's merged-away record
     os.makedirs(os.path.dirname(_pgp), exist_ok=True)
     open(_pgp, "w", encoding="utf-8").write('<script>const D=[{"builder":"Planted","hubspot_company_id":"31952098156"}]</script>')
+    RS_HOME["from"] = "0000-00-00"   # plant: a run-status with no publish line
+    open(os.path.join(tmp, "run-status.md"), "w", encoding="utf-8").write("# Run status\n\nThis was a cloud run.\n")
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    RS_HOME["from"] = "2026-12-15"
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
         print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1
     tracked = _tr

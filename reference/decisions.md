@@ -37,7 +37,7 @@ Ryan's narrative and how each decision came about: `.claude/agent-memory/gtm-str
 | Id | Topic | Rule in force | Ryan's words | Date | Review |
 |---|---|---|---|---|---|
 | D-009 | outreach.templates | Email templating is not MVP; reps paste the emails for now | "(meeting decision, Dec 10)" | 2026-12-10 | 2026-12-18 |
-| D-010 | leads.recency | Recency window 24 months | "(CLAUDE.md open item: revisit after 2 weeks of calls)" | 2026-11-28 | 2026-12-12 |
+| D-010 | leads.recency | Recency window 24 months | "(CLAUDE.md open item: revisit after 2 weeks of calls)" | 2026-11-28 | 2026-12-12 (overdue) |
 | D-020 | leads.web_presence | Web presence, a check inside gate 2 (Real homebuilder): known to us, a company email, or a lookup that finds the builder's own site, a homebuilder and legitimate -> pass; a complete lookup with any 'no' and no company email (only personal or ISP addresses) -> Ryan's 'Needs review: web presence' (one tap to release); no lookup yet -> queued, never held. Holds logged; review 2026-12-18: over 20% released -> back to lowering rank only | "A with the 3 conditions / perfect lets name it that (Web presence) / one more review from the expert team, including another from the systems engineer" | 2026-12-11 | 2026-12-18 |
 
 ## Superseded (1)

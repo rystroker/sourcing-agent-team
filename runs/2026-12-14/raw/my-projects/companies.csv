@@ -17,7 +17,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 21136524448,Trilogy Investment Group,81820750,opportunity,2025-10-29,2026-05-05,2026-07-28,3,Trilogy Investment Group
 21468796524,"Stoneworks Building Group,",404745642,customer,2025-10-27,2025-10-21,2026-10-30,3,Stoneworks
 22288524114,Copper Builders,404745642,salesqualifiedlead,2025-11-03,2025-07-29,2026-08-03,1,Copper Builders
-22831272813,Dalamar Homes,404745642,opportunity,2026-11-12,2026-12-04,2026-12-11,1,Dalamar Homes
+22831272813,Dalamar Homes,404745642,salesqualifiedlead,2026-11-12,2026-12-04,2026-12-10,1,Dalamar Homes
 22840992538,Crosspointe Homes,404745642,opportunity,,2026-02-17,2026-09-02,1,Crosspointe Homes
 26592600219,Newcastle Homes,404745642,opportunity,2026-08-20,2025-01-14,2026-07-21,1,Newcastle Homes
 28234484895,RCM,404745642,salesqualifiedlead,2026-12-01,,2024-08-26,0,RCM
@@ -33,7 +33,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 31197305698,Precision Custom Homes,404745642,salesqualifiedlead,2026-12-03,2026-12-03,2026-12-03,0,PRECISION CUSTOM HOMES & RENOVATIONS
 31213872452,MMG Real Estate Advisors,404745642,salesqualifiedlead,2026-12-08,2026-03-12,2025-08-27,0,MMG Real Estate Advisors
 31374687509,Davis Homes,404745642,salesqualifiedlead,2025-09-15,2026-05-18,2026-05-18,2,Davis Homes
-31379989834,Flintrock Builders,81820750,opportunity,2025-09-15,2026-09-21,2026-12-11,2,Flintrock Builders
+31379989834,Flintrock Builders,81820750,opportunity,2025-09-15,2026-09-21,2026-11-30,2,Flintrock Builders
 31413599824,Oak and Willow Builders,404745642,opportunity,2025-09-15,2026-09-01,2025-09-22,2,Oak and Willow Builders
 31544989261,Setanta Development Capital,81820750,customer,2025-09-29,,2026-12-10,4,Setanta Development Capital
 31573496140,Itani Development,404745642,customer,2025-03-31,2025-08-27,2026-06-04,3,Itani Development
@@ -52,7 +52,6 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 38842182154,West Point Builders,81820750,opportunity,,2026-02-18,2026-12-08,1,West Point Builders
 39089794081,Better Path Homes,404745642,customer,,2026-01-15,2026-06-22,2,Better Path Homes
 39089794103,Concept Eight,404745642,salesqualifiedlead,2026-12-10,2026-12-10,2026-12-10,0,Concept 8 Llc
-39089855536,"Sangster Investments, LLC",404745642,salesqualifiedlead,2026-12-10,2026-12-11,2026-12-10,0,Sangster Investments
 39089917510,Roots,81820750,customer,,2025-09-17,2026-12-10,7,Roots
 39099211024,Widewaters,404745642,salesqualifiedlead,2026-06-15,2025-09-15,2026-02-24,1,Widewaters
 39300039832,Churchill Real Estate,81820750,customer,,2025-10-06,2026-10-07,2,Churchill Real Estate

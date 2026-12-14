@@ -4,7 +4,9 @@
   "CLAUDE.md",
   "README.md",
   ".claude/agents/*.md",
-  ".claude/skills/*/SKILL.md"
+  ".claude/skills/*/SKILL.md",
+  "PLAN.md",
+  "reference/app-threads.md"
  ],
  "retired": [
   {
@@ -145,6 +147,11 @@
    "pattern": "adds the leads to that day's `?projects\\.csv`? as ordinary",
    "allow_if": "Until 2026-12-11|superseded",
    "why": "Retired 2026-12-11: the Signal Radar is the only door for a lead onto the Call List (Ryan: \"leads should NOT make It to the call list without first going through the signal radar door\"); new_leads.py --emit clears lead rows, load_approved.py adds the approved ones"
+  },
+  {
+   "pattern": "hourly Publisher is the only publisher|the Publisher is the only publisher|only the (hourly )?Publisher publishes",
+   "allow_if": "retired|D-014|no hourly Publisher|there is no",
+   "why": "D-014 (Ryan, 2026-12-11): no hourly Publisher; the morning run publishes both apps, and the thread that changes main publishes. The 2026-12-14 run skipped publishing because of this line"
   }
  ],
  "rules_must_match": [

@@ -12,10 +12,10 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | The Rough | pass | 0 |
 | Strategist: Ron's list | pass | 0 |
 | Strategist: note and dashboard | pass | 0 |
-| One home per fact: Rough, arms, sheets | FAIL | 2 |
+| One home per fact: Rough, arms, sheets | pass | 0 |
 | HubSpot fresh: history and board pulled today | pass | 0 |
 | Elementix: every Priority project loan-screened | pass | 0 |
-| Priority dates: every Priority project dated | pass | 0 |
+| Priority dates: every Priority project dated | FAIL | 2 |
 | County notes: every fact sourced, under 90 days old | pass | 0 |
 | Data health: our refreshes ran | pass | 0 |
 | Ryan's private app in lock step | pass | 0 |
@@ -34,8 +34,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Every Allocation builder has a HubSpot company | FAIL | 1 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
-| Decisions register: valid, and its view is generated | FAIL | 1 |
-| Rough meters: the Pool board holds exactly each rep's Rough | FAIL | 5 |
+| Decisions register: valid, and its view is generated | pass | 0 |
+| Rough meters: the Pool board holds exactly each rep's Rough | pass | 0 |
 | Web presence: nobody held without a complete lookup | pass | 0 |
 | Pool: one row per builder (registry id) | pass | 0 |
 | Rough: every card links a live HubSpot company in its state | pass | 0 |
@@ -43,11 +43,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Pool: every card in HubSpot shows its company link | pass | 0 |
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
 | No script writes into an earlier run's folder | pass | 0 |
+| Morning run: run-status says whether the apps were published | pass | 0 |
 
-## One home per fact: Rough, arms, sheets
+## Priority dates: every Priority project dated
 
-- Impression Homes is in a Rough but on no call sheet
-- CMC Enterprises is in a Rough but on no call sheet
+- Priority project with no date: Exeter Building Company · ROSEWOOD ESTATES (group 1)
+- Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
 ## Every logged touch reaches its Rough card
 
@@ -57,22 +58,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
 
-## Decisions register: valid, and its view is generated
-
-- reference/decisions.md differs from the register: run scripts/decisions.py --render
-
-## Rough meters: the Pool board holds exactly each rep's Rough
-
-- Ben: Impression Homes is in the Rough but not counted on the Pool meter
-- Ben: SKYLINE HOME BUILDERS is in the Rough but not counted on the Pool meter
-- Mike: CMC Enterprises is in the Rough but not counted on the Pool meter
-- Mike: SHAIL CONSTRUCTION is in the Rough but not counted on the Pool meter
-- Mike: Speight Built is in the Rough but not counted on the Pool meter
-
 ## Publish gate
 
 Rule: no_regression; flags never block (county, dates, hubspot_link, pool_hubspot, touches).
 
-- BLOCKS: facts: 2 new finding(s), e.g. Impression Homes is in a Rough but on no call sheet
-- BLOCKS: decisions: 1 new finding(s), e.g. reference/decisions.md differs from the register: run scripts/decisions.py --render
-- BLOCKS: meter: 5 new finding(s), e.g. Ben: Impression Homes is in the Rough but not counted on the Pool meter
+- Nothing blocks the publish.

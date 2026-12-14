@@ -7,17 +7,15 @@
   "card_link": [],
   "contacts_git": [],
   "county": [],
-  "dates": [],
-  "decisions": [
-   "reference/decisions.md differs from the register: run scripts/decisions.py --render"
+  "dates": [
+   "Priority project with no date: Exeter Building Company \u00b7 ROSEWOOD ESTATES (group 1)",
+   "Priority project with no date: Evans Coghill Homes \u00b7 The Childers Subdivision (group 1)"
   ],
+  "decisions": [],
   "elementix": [],
   "engage": [],
   "engaged_effort": [],
-  "facts": [
-   "Impression Homes is in a Rough but on no call sheet",
-   "CMC Enterprises is in a Rough but on no call sheet"
-  ],
+  "facts": [],
   "funnel": [],
   "gtm": [],
   "health": [],
@@ -28,13 +26,7 @@
   "lead_door": [],
   "leads": [],
   "loop": [],
-  "meter": [
-   "Ben: Impression Homes is in the Rough but not counted on the Pool meter",
-   "Ben: SKYLINE HOME BUILDERS is in the Rough but not counted on the Pool meter",
-   "Mike: CMC Enterprises is in the Rough but not counted on the Pool meter",
-   "Mike: SHAIL CONSTRUCTION is in the Rough but not counted on the Pool meter",
-   "Mike: Speight Built is in the Rough but not counted on the Pool meter"
-  ],
+  "meter": [],
   "not_theirs": [],
   "note": [],
   "old_run_write": [],
@@ -47,6 +39,7 @@
   "ron": [],
   "rough": [],
   "rules": [],
+  "run_status": [],
   "schema": [],
   "scoreboard": [],
   "touches": [

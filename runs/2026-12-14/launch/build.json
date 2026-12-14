@@ -2,7 +2,13 @@
  "date": "2026-12-14",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "5ec1a73ced66a80d6d0e17edf0028d78caf7955bece869d720255a7e3ea664b7",
-  "gtm-app.html": "45ca3a739a99d06540dbb812b11e24346bec26e27a35e9b4cc492c2a6967c9e7"
+  "app.html": "dabe78a7feddbd0bcf40c266b8592b895e37c4ed23472bc1a9892a11bd864e82",
+  "gtm-app.html": "359110c4c345acb3110e00a5a67b3ac04c8bbb840d2b1ba09f7213def3fd82f5"
+ },
+ "d021_ack": {
+  "reason": "Impression Homes 7-day Elementix re-check (non-blocking) left for the 2026-12-15 morning run; reps on Friday's data since 5:30 am",
+  "due": [
+   "Elementix: Run the 1 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+  ]
  }
 }

@@ -255,6 +255,13 @@ TODAY = _dt.date(2026, 11, 30)
 # launch files (areas, fund lines, HubSpot contacts, extra rows) stay the inputs. Without --date: the 2026-11-30 build.
 import sys as _sys_ml
 RUN = _sys_ml.argv[_sys_ml.argv.index("--date") + 1] if "--date" in _sys_ml.argv else "2026-11-30"
+if RUN != "2026-11-30" and __name__ == "__main__":   # every Rough slot's project row is in today's candidates (Ryan, 2026-12-14)
+    import importlib.util as _ilu_rr
+    _rr_ = _ilu_rr.spec_from_file_location("rough_rows", os.path.join(os.path.dirname(os.path.abspath(__file__)), "rough_rows.py"))
+    _RR = _ilu_rr.module_from_spec(_rr_); _rr_.loader.exec_module(_RR)
+    _carried = _RR.carry(RUN)
+    if _carried:
+        print("rough rows carried into candidates.csv:", ", ".join(_carried))
 if RUN != "2026-11-30":
     TODAY = _dt.date.fromisoformat(RUN)
 BOARD_OUT = OUT if RUN == "2026-11-30" else os.path.join(ROOT, "runs", RUN, "launch")
