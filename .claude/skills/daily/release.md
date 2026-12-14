@@ -55,7 +55,7 @@ Order for each released lead:  ① web presence → ② loan check → ③ paid 
    Work rows with status `ready`, in this order: `create_company`, `create_contact`, `set_owner`, `create_lead`,
    `set_lead_owner`. List `held` and `blocked` rows in the result line (e.g. "waiting on Ron 17").
 2. **Intents first, pushed:** `--intent --key <key> --date <today>` for every op you will write, then commit
-   `data/hubspot-writes.csv` and push. Push rejected → `git fetch origin main && git rebase origin/main`, re-run `--intent`
+   `data/hubspot-writes.csv` and push (to main once Ryan's yes is recorded; see step 5). Push rejected → `git fetch origin main && git rebase origin/main`, re-run `--intent`
    (a key now open elsewhere is refused: skip it), push again once; still rejected → stop and leave the doc `running`.
 3. For each op:
    - **Live duplicate check, read-only.** Companies by `search.company_description_contains` and each of
@@ -79,7 +79,8 @@ Order for each released lead:  ① web presence → ② loan check → ③ paid 
   `python3 -I scripts/leads.py --date <today>` and `python3 -I scripts/funnel.py --sync --date <today>`.
 - Commit `runs/<today>/` (not the git-ignored files), `data/sheet-<today>/projects.csv`, `data/events/funnel.csv`,
   `data/registry/`, `data/hubspot-writes.csv`, `data/elementix-unlocks.csv` to main: "Release <time> ET: N to Allocation".
-  Push (rejected → fetch, rebase, push once). Ryan's standing yes for these paths: ryan-principles.md, 2026-12-14.
+  Push (rejected → fetch, rebase, push once). OPEN: pushing these paths to main from this task needs Ryan's own yes,
+  recorded in ryan-principles.md in his words; until it is there, push to branch `release/<today>` and say so in the result.
 - `ArtifactData` `update` the doc (pinned): `status: "done"`, `done_at` (clock), `result` like
   "6 to Allocation · 2 need review (web) · 1 needs a contact · 1 stays (loan in place) · HubSpot 5 verified, 2 waiting on Ron 17",
   and `results`: {lead id: one short line} from `runs/<today>/radar-loaded.json`. Any step that stopped the run:

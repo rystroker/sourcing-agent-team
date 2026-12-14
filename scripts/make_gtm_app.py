@@ -76,7 +76,7 @@ const V={Approve:"Approve",Hold:"Hold",Out:"Not a fit"};
 /* Ryan, 2026-12-06: "allow the ability to group by common stage or filiing"; the loan check is the next step, started by
    the Sales Manager per group ("Do not run a loan check yet"): a request is saved for Claude, nothing runs from the page */
 const GB={window:["Why now",r=>r.window,r=>r.order],stage:["Keenan's stage",r=>r.stage||"not on record",r=>0],metro:["Market",r=>r.metro,r=>0],none:["No grouping",r=>"All leads",r=>0]};
-let D={},Q={},OV={},REL=null,DB=null,UID="",view="Approve",metro="",gb="window",open={},lim={},shut={sent:true};
+let D={},Q={},OV={},RES={},REL=null,DB=null,UID="",view="Approve",metro="",gb="window",open={},lim={},shut={sent:true};
 try{D=JSON.parse(localStorage.getItem("triage")||"{}")||{}}catch(_){D={}}
 function msg(t){const m=root.querySelector(".tg-msg");if(m)m.textContent=t}
 function tone(k){return k==="Finished lots"?"ok":k==="Land development"?"neutral":"warn"}
@@ -85,7 +85,7 @@ function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"b
    the loan check, keep them on the radar tab": Approve queues the loan check; CLEAR goes to Allocation on the next load */
 /* Ryan, 2026-12-07: a plan-stage lead with no address or coordinates skips the loan check ("No address") until Keenan adds lat/long */
 function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:!r.site_known?"No address":(Q[r.id]||D[r.id]==="Approve")?"Requested":"Not run"}
-function placeHtml(r){if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
+function placeHtml(r){if(RES[r.id])return `<small class="tg-on">${e(RES[r.id])}</small>`;if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
 if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
 if(r.placed==="Needs contact")return `<small class="tg-stay">Needs a contact: back on the Signal Radar</small>`;
 if(!/IN PLACE|DROP/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
@@ -121,9 +121,23 @@ return `<tr class="tg-gh"><td colspan="11"><div class="tg-ghi"><button type="but
    the load to Allocation, then marks it done. Call sheets still change only in the morning. */
 const pend=()=>R.filter(r=>D[r.id]==="Approve"&&!OFF(r)).map(r=>r.id);
 const hm=t=>{try{return new Date(t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})}catch(_){return ""}};
-function relHtml(){const n=pend().length,q=REL&&REL.status==="requested";
-const st=q?`Queued ${e(hm(REL.at))} ET · goes to Allocation within the hour (weekdays 8 am–6 pm ET)`:REL&&REL.status==="done"?`Released ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:"";
-return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1"${n&&!q?"":" disabled"}>${q?"Release queued":`Release ${n} approval${n===1?"":"s"} to Allocation`}</button>${st?`<small>${st}</small>`:""}</span>`}
+/* Ryan, 2026-12-14 (D-028): "Release button launches the run, morning run as backstop". The button saves the release, then
+   starts the on-demand task "Radar release" through the Claude Code Remote connector (as Ryan). If that cannot start, the
+   release waits for the 6:02 am run, and the page says so. The run writes its result lines back to this doc. */
+const TASK=T.task||"";let FIRE="";
+async function fireRun(docId){if(!TASK){FIRE="morning";draw();return}
+try{const m=window.claude&&window.claude.use?await window.claude.use("mcp"):null;if(!m){FIRE="morning";draw();return}
+await m.callTool("Claude Code Remote","fire_trigger",{trigger_id:TASK,text:"Release doc "+docId});FIRE="started";draw()}
+catch(er){const c=(er&&er.code)||"";FIRE=c==="server_unavailable"||c==="upstream_error"||c==="cancelled"?"unsure":"morning";
+if(c==="approval_required")msg("Starting the run needs your OK for Claude Code Remote on this page. Press Release again to allow it, or it runs at 6:02 am.");
+else if(c==="server_not_connected"||c==="needs_reauth")msg("Claude Code Remote isn't connected for this page (claude.ai Settings → Connectors). The release runs at 6:02 am.");
+draw()}}
+function relHtml(){const n=pend().length,q=REL&&(REL.status==="requested"||REL.status==="running");
+const st=REL&&REL.status==="running"?`Running since ${e(hm(REL.started_at||REL.at))} ET · results appear here when it finishes`:
+REL&&REL.status==="requested"?`Saved ${e(hm(REL.at))} ET · `+(FIRE==="started"?"running now (about 15 min)":FIRE==="unsure"?"the run may have started; this line updates when it does":"runs at 6:02 am (the morning run)"):
+REL&&REL.status==="done"?`Released ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:
+REL&&REL.status==="blocked"?`Stopped ${e(hm(REL.done_at||REL.at))} ET${REL.result?" · "+e(REL.result):""}`:"";
+return `<span class="tg-rel"><button type="button" class="k-btn tg-relb" data-rel="1"${n&&!q?"":" disabled"}>${q?(REL.status==="running"?"Release running":"Release saved"):`Release ${n} approval${n===1?"":"s"} to Allocation`}</button>${st?`<small>${st}</small>`:""}</span>`}
 function draw(){const all=R.filter(r=>!OFF(r)).length,dec=k=>R.filter(r=>D[r.id]===k&&!OFF(r)).length;
 const mets=[...new Set(R.filter(r=>r.suggest===view).map(r=>r.metro))].sort();
 const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.has(k))G.set(k,{o:go(r),rows:[]});G.get(k).rows.push(r)});
@@ -145,9 +159,9 @@ if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro
 if(b.dataset.lim){lim[b.dataset.lim]=1e9;draw();return}if(b.dataset.shut){shut[b.dataset.shut]=!shut[b.dataset.shut];draw();return}
 if(b.dataset.open){open[b.dataset.open]=!open[b.dataset.open];draw();return}
 if(b.dataset.rel){const ids=pend();if(!ids.length)return;if(!DB){msg("Releasing needs the saved store, which is not available here; tell Claude in chat instead.");return}
-const at=new Date().toISOString();REL={kind:"release",status:"requested",at,ids};draw();
-DB.collection("loan_requests").doc(did("release-"+at)).set({kind:"release",group_by:"Release",group:"Release",ids,at,by:UID,status:"requested"})
-.then(()=>msg(`Release queued: ${ids.length} approved lead${ids.length===1?"":"s"}. Within the hour they get their loan check and contact lookup, then go to Allocation (or Needs contact).`))
+const at=new Date().toISOString(),docId=did("release-"+at);REL={kind:"release",status:"requested",at,ids};FIRE="";draw();
+DB.collection("loan_requests").doc(docId).set({kind:"release",group_by:"Release",group:"Release",ids,at,by:UID,status:"requested"})
+.then(()=>{msg(`Released ${ids.length} approved lead${ids.length===1?"":"s"}: web check, loan check, contact, HubSpot, then Allocation.`);return fireRun(docId)})
 .catch(er=>{REL=null;draw();msg("The release was not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.req!=null){const k=b.dataset.req,gk=GB[gb][1],ids=rows().filter(r=>gk(r)===k&&loanOf(r)==="Not run").map(r=>r.id);if(!ids.length)return;
 if(!DB){msg("A loan check request needs the saved store, which is not available here; tell Claude in chat instead.");return}
@@ -160,17 +174,17 @@ OV[id]=1;draw();DB.collection("triage").doc(did(id)).set({id,decision:"Approve",
 .then(()=>msg(`${r.builder||"Lead"}: released after your web review. It gets its loan check on the next release run.`)).catch(er=>{delete OV[id];draw();msg("Not saved ("+((er&&er.code)||"error")+").")});return}
 if(b.dataset.v){const id=b.dataset.id,v=D[id]===b.dataset.v?"":b.dataset.v;if(v)D[id]=v;else delete D[id];try{localStorage.setItem("triage",JSON.stringify(D))}catch(_){}draw();
 const r=R.find(x=>x.id===id)||{},at=new Date().toISOString();if(DB){DB.collection("triage").doc(did(id)).set({id,decision:v,builder:r.builder||"",project:r.project||"",at,by:UID}).catch(er=>msg("A choice was not saved ("+((er&&er.code)||"error")+"); it stays in this browser."));
-if(v==="Approve"&&r.site_known&&(!r.loan||r.loan==="Not run")&&!Q[id]){Q[id]=at;DB.collection("loan_requests").doc(did("approve-"+id)).set({group_by:"Approved",group:r.builder||id,view,metro:r.metro||"All",ids:[id],at,by:UID,status:"requested"})
-.then(()=>msg(`Approved: ${r.builder||"lead"} is queued for its loan check. If it clears, it goes to Allocation; if not, it stays here.`)).catch(()=>{delete Q[id];draw()})}}}});
+/* Ryan, 2026-12-14: nothing runs on Approve alone; Release starts the checks */if(v==="Approve")msg(`Approved: ${r.builder||"lead"}. Press Release to run its checks.`)}}});
 draw();
 (async()=>{try{const c=window.claude;const db=c&&c.use?await c.use("db"):null;if(!db){msg("Choices are saved in this browser only. Loan check requests need the saved store.");return}
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);DB=db;
 db.collection("triage").onSnapshot(sn=>{clearTimeout(t);D={};OV={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision;if(typeof x.id==="string"&&x.override==="web")OV[x.id]=1});
-draw();msg("Approve queues a lead's loan check. Leads that clear go to Allocation; the rest stay here with the result.")},
+draw();msg("Approve your leads, then press Release: web check, loan check, contact, HubSpot, then Allocation.")},
 er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")});
 db.collection("loan_requests").onSnapshot(sn=>{Q={};REL=null;sn.docs.forEach(d=>{const x=d.data()||{};if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"});
-if(x.kind==="release"&&typeof x.at==="string"&&(!REL||x.at>REL.at))REL={status:String(x.status||""),at:x.at,done_at:typeof x.done_at==="string"?x.done_at:"",result:typeof x.result==="string"?x.result.slice(0,160):""}});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
+if(x.kind==="release"&&x.results&&typeof x.results==="object")Object.keys(x.results).forEach(k=>{if(typeof x.results[k]==="string")RES[k]=x.results[k].slice(0,120)});
+if(x.kind==="release"&&typeof x.at==="string"&&(!REL||x.at>REL.at))REL={status:String(x.status||""),at:x.at,started_at:typeof x.started_at==="string"?x.started_at:"",done_at:typeof x.done_at==="string"?x.done_at:"",result:typeof x.result==="string"?x.result.slice(0,200):""}});draw()},()=>{})}catch(_){msg("Choices are saved in this browser only.")}})();
 })();
 """
 
@@ -191,10 +205,12 @@ def triage_section(date):
         r["wg"] = list(F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, date, _wl))
     t["rows"].sort(key=lambda r: F.web_last(r["web"]))   # stable: the triage order is kept inside each group
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan</h2>'
-            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve sends a lead to Allocation with its loan status: CLEAR, No address (check skipped until Keenan adds lat/long), Entity match or Loan unclear; a loan in place stays here. '
+            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve your leads, then press Release: each gets its web presence check, loan check and contact, goes into HubSpot, then to Allocation. A web check that fails or a loan in place keeps the lead here with the reason. '
             f'Suggested by our checks and the Verify rule (Keenan\'s grade is shown, never used): approve {c["Approve"]} (the rule passes it), '
             f'verify {c["Verify"]} (waiting on facts or a fix), held {c["Hold"]} (one of our checks fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
-    js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
+    rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-028)
+    task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
+    js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
     return head, js
 
 

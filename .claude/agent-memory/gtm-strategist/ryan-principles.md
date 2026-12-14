@@ -2086,3 +2086,23 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
   with "APPS PUBLISHED" / "APPS NOT PUBLISHED: reason" (check_run run_status, from 2026-12-15); scripts/rough_rows.py:
   every Rough slot's project row and loan screen are carried into today's candidates (Radar builders loaded on an
   earlier day lost their card: Speight, Skyline, Evans Coghill, CMC, SHAIL, Impression, Exeter). Reps v171 / GTM v116.
+
+## 2026-12-14 · Signal Radar: Release launches the checks (thread "Signal Radar")
+- Said: "if I already approved them, why didn't they automatically get a contacts check?" Found: no runner since the hourly
+  Publisher was retired 12-11 (0 lookups 12-10/11; a release stuck since 12-11), the lookup queue followed the rule's
+  suggestion not approval, two definitions of "has a contact", no record of failed lookups, no alarm.
+- Said: "the contact check should only be triggered once new leads are approved to go to the Allocation Pool". Became:
+  approved-only unlock queue, oldest first; data/registry/contact-lookups.csv (status only, never bought twice);
+  facts.usable_contact (rules intake.placement, logged).
+- Said: "why can't a button both release the leads, and then launch the process?", then "Release button launches the run,
+  morning run as backstop". Became: D-028; release.md rewritten (lock, order, intents before writes, resume); the button
+  fires the on-demand task through Claude Code Remote; check_run release_stale (it caught the 12-11 SHAIL release, closed).
+- Said: "why didn't you think of that in the first place? would the UX Agent had considered that?" Became: the systems
+  voice's "capabilities first" (expert-panel.md); the UX Lead's "every promise has a runner".
+- Said: "the web presence check should happen before the loan check. and we need to show that check in a column on the
+  signal radar". Became: D-029 (gate_from 2026-12-14, facts.web_gate), the Radar "Web presence" column, Release anyway.
+- Said: "review the plan and run it by the expert panel"; then "Allow owner update" (panel MUST 1). Became: D-030;
+  guardrail owner_update_types adds Leads (owner only); create_lead and set_lead_owner in hubspot_sync.
+- Lookups (12 approved leads): 5 usable (Veer, JS Development, MX4, LAMCO, Clear Construction), 3 flagged email only
+  (W & W, Videlle, Hayden Marshburn), 4 none (Giddens, R & A, Mangum, AISLA); 1 paid unlock.
+- Open: Ryan's yes for the release task to push run outputs and ledgers to main (release.md step 5).

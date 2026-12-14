@@ -12,6 +12,11 @@ Seven simulated viewpoints, each with 30+ years in the role. They are my reading
 | **Sales manager** (added by Ryan, 2026-11-28) | Does this make our data smarter, and how will the builder feel hearing it? Tact first: every question and touch should build a long-term relationship, not just this call. | The call-note questions: "we saw your filing" can read as surveillance; "what's not working with your lender" puts a builder on the defense; every answer should land in a field we can count, not only free text; "not now, call me in March" is a good outcome if the date is logged. |
 | **Systems engineer** (added by Ryan, 2026-12-10, from his own prompts of 2026-12-08 and 2026-12-09) | Is this the simplest structure that scales? One identity per builder, one record per fact, one writer, one build path; is every write keyed, checked for duplicates, logged and read back? | 2026-12-08, the plan: builders joined by name in eight scripts, two records of the Rough, hand-typed pulls → one builder_id, one funnel event log, schema-checked rules, scripted pulls, one build (`PLAN.md` §10). 2026-12-09, HubSpot creates: no ledger, no stable key, no duplicate search, no read-back → `release_creates.py` v2. |
 
+**Systems engineer, capabilities first (Ryan, 2026-12-14: "why didn't you think of that in the first place?").** Every
+audit opens by listing what the platform can already do (the app's runtime capabilities, connectors, scheduled tasks,
+tools) before judging the current design. On 2026-12-14 the audit fixed a retired poller instead of asking whether the
+Release button could start the run itself (it can: the page's mcp capability, Claude Code Remote fire_trigger).
+
 ## Evidence first (Ryan approved, 2026-11-29)
 
 The panel is seven roles, reasoning from general practice. It is not a source of facts and it only knows what it is handed. Before it speaks: read `research/FINDINGS.md`, read the section below, and search `research/` for the topic. Each voice cites a finding (file and number) or says "no data on record". On 2026-11-29 the panel was asked about loan timing without `research/stage-timing/findings.md`, and a finding we already held was presented to Ryan as new.

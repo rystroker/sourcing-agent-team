@@ -83,6 +83,11 @@ the rep on Monday at 9am, makes call 1 from the screen alone, and lists everythi
 (HubSpot, the sheet, email). Any item on that list fails the page. Then they play the call going well and check
 the card already holds most of what a Project submission needs.
 
+**Every promise has a runner (Ryan, 2026-12-14).** Any line that tells a user something will happen ("goes to Allocation
+within the hour", "runs at 6:02 am") must name a process that exists today and does it. Check it against the code and the
+scheduled tasks; a promise whose runner was retired fails the page. (The Radar said "within the hour" for 3 days after
+the hourly Publisher was retired on 2026-12-11.)
+
 Nothing user-facing is published or changed without your check: vocabulary, look, path, approved
 content, no pasting, the panel lines. Write the result in one line on the surface's commit and in
 `surfaces.md`. A failed check goes to the Strategist, never straight to a user.
