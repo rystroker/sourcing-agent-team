@@ -42,7 +42,7 @@ Hard rules: never contact anyone; HubSpot read-only here (no writes); never chan
    BLOCK (a page newer than main): doc `blocked: another thread published; the 6:02 am run loads it`; stop.
 3. Publish `runs/<today>/launch/app.html` to the Sourcing app URL and `gtm-app.html` to the GTM app URL.
 4. `publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Pick release"`.
-5. Commit `data/` + `runs/<today>/` (force-add the launch files) "Pick release: <n> loaded (GTM vN / Reps vN)"; push to main
+5. Commit with `git add -A data runs/<today>` (never `git add -f`: git-ignored run files hold raw HubSpot pulls and paid contacts; `git ls-files -ci --exclude-standard` must print nothing) "Pick release: <n> loaded (GTM vN / Reps vN)"; push to main
    (retry 4 times; on a non-fast-forward, `git pull --no-rebase origin main` and push again).
 
 ## 4. Close
