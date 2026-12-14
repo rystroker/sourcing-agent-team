@@ -33,11 +33,11 @@
   "mike: SHAIL CONSTRUCTION linked to HubSpot company 62356544840 (had none)",
   "mike: Speight Built linked to HubSpot company 62356545637 (had none)",
   "ben: SKYLINE HOME BUILDERS linked to HubSpot company 39089917359 (had none)",
-  "refill suggests, the Pool decides: mike 1; ben 7 suggested on the Allocation Pool, waiting for Ryan's release",
-  "board picks loaded on Ryan's word (2026-12-14): 1 change(s)"
+  "refill suggests, the Pool decides: ben 7 suggested on the Allocation Pool, waiting for Ryan's release",
+  "board picks loaded on Ryan's word (2026-12-14): 5 change(s)"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "e2caa95c5260ba6b378133ef2b2bfc909cd6ef7c5fb23b3c98dc6ce50bf1a398",
+  "builder-history.csv": "31eb1342caeb06424f3188b00508111e0266165fd0eddc4b061313632eaad3dd",
   "launch/engage-checks.json": "7edde46ffb3c538326f2d6ce3e405d53c166a00a7f545a5e4b65332a9473f0ce",
   "rough-activity-hubspot.csv": "d91b736d8929b43d55cc7442ceab06685ccaee774d2e7f1b577bf2ba3faecfe4"
  },
@@ -46,7 +46,7 @@
   "ben": {
    "allowed": 25,
    "callbacks": null,
-   "entry_seq": 29,
+   "entry_seq": 32,
    "exited": [
     {
      "arm": "loop",
@@ -3330,6 +3330,332 @@
     },
     {
      "arm": "loop",
+     "builder": "Mangum Design-Build",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Day 1 call + Email 1: not started",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "o",
+       "Day 5 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 6 Email 2: not started",
+       "email"
+      ],
+      [
+       "o",
+       "Day 8 follow-up call: not started",
+       "call"
+      ],
+      [
+       "o",
+       "Day 10 Email 3: not started",
+       "email"
+      ]
+     ],
+     "company_id": "",
+     "day": 0,
+     "emails": 0,
+     "entered": "2026-12-14",
+     "filed": "2026-10-06",
+     "flag": "builder not on Builders tab; new; call now; loan screen not possible (Wake)",
+     "from_warm_list": false,
+     "key": "NL-0A998F1F|Mangum Design-Build",
+     "last_touch": null,
+     "loop_start": "2026-12-14",
+     "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 6,
+      "next_due": "",
+      "next_label": "Day 1 call · starts with your first attempt",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
+     "lots": "13",
+     "metro": "Raleigh / Wake",
+     "noLoan": false,
+     "owner": "",
+     "p_financed": "0.13",
+     "plays": [
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "call",
+       "label": "Day 1 call",
+       "live": true,
+       "status": "not started",
+       "step": 1
+      },
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Day 1 Email 1",
+       "live": true,
+       "status": "not started",
+       "step": 2
+      },
+      {
+       "circle": 2,
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-16",
+       "kind": "email",
+       "label": "Day 3 CEO reply",
+       "live": false,
+       "status": "off",
+       "step": 3
+      },
+      {
+       "circle": 3,
+       "day": 5,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-18",
+       "kind": "call",
+       "label": "Day 5 follow-up call",
+       "live": true,
+       "status": "not started",
+       "step": 4
+      },
+      {
+       "circle": 4,
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-21",
+       "kind": "email",
+       "label": "Day 6 Email 2",
+       "live": true,
+       "status": "not started",
+       "step": 5
+      },
+      {
+       "circle": 5,
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-23",
+       "kind": "call",
+       "label": "Day 8 follow-up call",
+       "live": true,
+       "status": "not started",
+       "step": 6
+      },
+      {
+       "circle": 6,
+       "day": 10,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-28",
+       "kind": "email",
+       "label": "Day 10 Email 3",
+       "live": true,
+       "status": "not started",
+       "step": 7
+      }
+     ],
+     "project": "800 STRADELLA RD RALEIGH 27614",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-14)",
+     "refill": false,
+     "seq": 29,
+     "site_code": "NL-0A998F1F",
+     "slot": 14,
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
+    },
+    {
+     "arm": "control",
+     "builder": "Raleigh Custom Homes",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
+     "company_id": "17254262139",
+     "day": 0,
+     "emails": 0,
+     "entered": "2026-12-14",
+     "filed": "2026-11-09",
+     "flag": "builder not on Builders tab; loan screen not possible (Wake); DQ in HubSpot: confirm the status with the rep",
+     "from_warm_list": false,
+     "key": "NL-58004326|Raleigh Custom Homes",
+     "last_touch": null,
+     "loop_start": "2026-12-14",
+     "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
+     "lots": "17",
+     "metro": "Raleigh / Wake",
+     "noLoan": false,
+     "owner": "",
+     "p_financed": "0.11",
+     "plays": [
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "call",
+       "label": "Day 1 call",
+       "live": true,
+       "status": "control",
+       "step": 1
+      },
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Day 1 Email 1",
+       "live": true,
+       "status": "control",
+       "step": 2
+      },
+      {
+       "circle": 2,
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-16",
+       "kind": "email",
+       "label": "Day 3 CEO reply",
+       "live": false,
+       "status": "control",
+       "step": 3
+      },
+      {
+       "circle": 3,
+       "day": 5,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-18",
+       "kind": "call",
+       "label": "Day 5 follow-up call",
+       "live": true,
+       "status": "control",
+       "step": 4
+      },
+      {
+       "circle": 4,
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-21",
+       "kind": "email",
+       "label": "Day 6 Email 2",
+       "live": true,
+       "status": "control",
+       "step": 5
+      },
+      {
+       "circle": 5,
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-23",
+       "kind": "call",
+       "label": "Day 8 follow-up call",
+       "live": true,
+       "status": "control",
+       "step": 6
+      },
+      {
+       "circle": 6,
+       "day": 10,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-28",
+       "kind": "email",
+       "label": "Day 10 Email 3",
+       "live": true,
+       "status": "control",
+       "step": 7
+      }
+     ],
+     "project": "2101 RESERVE LN RALEIGH 27606",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-14)",
+     "refill": false,
+     "seq": 30,
+     "site_code": "NL-58004326",
+     "slot": 15,
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
+    },
+    {
+     "arm": "loop",
      "builder": "Robuck Homes",
      "calls": 0,
      "calls_without_disposition": 0,
@@ -3481,9 +3807,9 @@
      "project": "Summerdale II",
      "project_set_by": "Ryan's pick on the allocation board (2026-12-14)",
      "refill": false,
-     "seq": 29,
+     "seq": 31,
      "site_code": "NL-14A4808F",
-     "slot": 14,
+     "slot": 16,
      "status": "filled",
      "steps_done": 0,
      "texts": 0,
@@ -3492,22 +3818,167 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "slot": 15,
-     "status": "open"
-    },
-    {
-     "new_capacity": true,
-     "slot": 16,
-     "status": "open",
-     "vacated_on": "2026-12-10",
-     "why": "rules size 25 (was 15)"
-    },
-    {
-     "new_capacity": true,
+     "arm": "control",
+     "builder": "Veer Homes",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
+     "company_id": "",
+     "day": 0,
+     "emails": 0,
+     "entered": "2026-12-14",
+     "filed": "2026-09-15",
+     "flag": "builder not on Builders tab; new; call now",
+     "from_warm_list": false,
+     "key": "NL-62122EC3|Veer Homes",
+     "last_touch": null,
+     "loop_start": "2026-12-14",
+     "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
+     "lots": "31",
+     "metro": "Charlotte / Mecklenburg",
+     "noLoan": true,
+     "owner": "",
+     "p_financed": "0.14",
+     "plays": [
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "call",
+       "label": "Day 1 call",
+       "live": true,
+       "status": "control",
+       "step": 1
+      },
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Day 1 Email 1",
+       "live": true,
+       "status": "control",
+       "step": 2
+      },
+      {
+       "circle": 2,
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-16",
+       "kind": "email",
+       "label": "Day 3 CEO reply",
+       "live": false,
+       "status": "control",
+       "step": 3
+      },
+      {
+       "circle": 3,
+       "day": 5,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-18",
+       "kind": "call",
+       "label": "Day 5 follow-up call",
+       "live": true,
+       "status": "control",
+       "step": 4
+      },
+      {
+       "circle": 4,
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-21",
+       "kind": "email",
+       "label": "Day 6 Email 2",
+       "live": true,
+       "status": "control",
+       "step": 5
+      },
+      {
+       "circle": 5,
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-23",
+       "kind": "call",
+       "label": "Day 8 follow-up call",
+       "live": true,
+       "status": "control",
+       "step": 6
+      },
+      {
+       "circle": 6,
+       "day": 10,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-28",
+       "kind": "email",
+       "label": "Day 10 Email 3",
+       "live": true,
+       "status": "control",
+       "step": 7
+      }
+     ],
+     "project": "Aria Townes (Sardis Road)",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-14)",
+     "refill": false,
+     "seq": 32,
+     "site_code": "NL-62122EC3",
      "slot": 17,
-     "status": "open",
-     "vacated_on": "2026-12-10",
-     "why": "rules size 25 (was 15)"
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
     },
     {
      "new_capacity": true,
@@ -3568,23 +4039,13 @@
    ],
    "suggested": [
     {
-     "builder": "Robuck Homes",
-     "company_id": "28686608824",
-     "key": "NL-14A4808F|Robuck Homes",
-     "lots": "32",
-     "pick": "Ben",
-     "project": "Summerdale II",
-     "rank": 1,
-     "why": "plan filed 2026-10-15 (60 days ago), 32 lots"
-    },
-    {
      "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
      "company_id": "",
      "key": "NL-D2C734EC|MX4 Real Estate & Investments Group / MX4 Construction",
      "lots": "20",
      "pick": "Ben",
      "project": "Oasis Residences",
-     "rank": 2,
+     "rank": 1,
      "why": "plat recorded 2026-11-12 (32 days ago), 20 lots, no construction loan on record"
     },
     {
@@ -3594,7 +4055,7 @@
      "lots": "14",
      "pick": "Ben",
      "project": "GOVERNORS CLUB STONEBROOK",
-     "rank": 3,
+     "rank": 2,
      "why": "plat recorded 2026-08-13 (123 days ago), 14 lots, no construction loan on record"
     },
     {
@@ -3604,7 +4065,7 @@
      "lots": "19",
      "pick": "Ben",
      "project": "Bella Brook Place",
-     "rank": 4,
+     "rank": 3,
      "why": "plan filed 2026-06-30 (167 days ago), 19 lots, no construction loan on record"
     },
     {
@@ -3614,7 +4075,7 @@
      "lots": "7",
      "pick": "Ben",
      "project": "Napoleon Gardens",
-     "rank": 5,
+     "rank": 4,
      "why": "plat recorded 2026-08-06 (130 days ago), 7 lots, no construction loan on record"
     },
     {
@@ -3624,7 +4085,7 @@
      "lots": "5",
      "pick": "Ben",
      "project": "DSLC - 1013 GARDNER STREET",
-     "rank": 6,
+     "rank": 5,
      "why": "plan filed 2026-10-19 (56 days ago), 5 lots"
     },
     {
@@ -3634,15 +4095,25 @@
      "lots": "48",
      "pick": "Ben",
      "project": "Hickory Mountain Reserve First Plat 7-27-2026",
-     "rank": 7,
+     "rank": 6,
      "why": "plan filed 2026-07-27 (140 days ago), 48 lots, no construction loan on record"
+    },
+    {
+     "builder": "LKI Realty",
+     "company_id": "",
+     "key": "NL-E914BCFD|LKI Realty",
+     "lots": "56",
+     "pick": "Ben",
+     "project": "7235 THERMAL FDP",
+     "rank": 7,
+     "why": "plan filed 2026-07-15 (152 days ago), 56 lots, no construction loan on record"
     }
    ]
   },
   "mike": {
    "allowed": 25,
    "callbacks": null,
-   "entry_seq": 29,
+   "entry_seq": 30,
    "exited": [
     {
      "arm": "loop",
@@ -6573,9 +7044,167 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
+     "arm": "control",
+     "builder": "Giddens Homes",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
+     "company_id": "",
+     "day": 0,
+     "emails": 0,
+     "entered": "2026-12-14",
+     "filed": "2026-10-13",
+     "flag": "new; call now; new name (create in HubSpot)",
+     "from_warm_list": false,
+     "key": "NL-4DF1C0C8|Giddens Homes",
+     "last_touch": null,
+     "loop_start": "2026-12-14",
+     "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
+     "lots": "35",
+     "metro": "Austin / Williamson",
+     "noLoan": true,
+     "owner": "",
+     "p_financed": "0.13",
+     "plays": [
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "call",
+       "label": "Day 1 call",
+       "live": true,
+       "status": "control",
+       "step": 1
+      },
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-14",
+       "kind": "email",
+       "label": "Day 1 Email 1",
+       "live": true,
+       "status": "control",
+       "step": 2
+      },
+      {
+       "circle": 2,
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-16",
+       "kind": "email",
+       "label": "Day 3 CEO reply",
+       "live": false,
+       "status": "control",
+       "step": 3
+      },
+      {
+       "circle": 3,
+       "day": 5,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-18",
+       "kind": "call",
+       "label": "Day 5 follow-up call",
+       "live": true,
+       "status": "control",
+       "step": 4
+      },
+      {
+       "circle": 4,
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-21",
+       "kind": "email",
+       "label": "Day 6 Email 2",
+       "live": true,
+       "status": "control",
+       "step": 5
+      },
+      {
+       "circle": 5,
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-23",
+       "kind": "call",
+       "label": "Day 8 follow-up call",
+       "live": true,
+       "status": "control",
+       "step": 6
+      },
+      {
+       "circle": 6,
+       "day": 10,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-28",
+       "kind": "email",
+       "label": "Day 10 Email 3",
+       "live": true,
+       "status": "control",
+       "step": 7
+      }
+     ],
+     "project": "Scofield Farms Phase 2",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-14)",
+     "refill": false,
+     "seq": 30,
+     "site_code": "NL-4DF1C0C8",
      "slot": 16,
-     "status": "open",
-     "vacated_on": "2026-12-14"
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
     },
     {
      "arm": "loop",
@@ -7263,18 +7892,7 @@
      "why": "rules size 25 (was 15)"
     }
    ],
-   "suggested": [
-    {
-     "builder": "LKI Realty",
-     "company_id": "",
-     "key": "NL-E914BCFD|LKI Realty",
-     "lots": "56",
-     "pick": "Mike",
-     "project": "7235 THERMAL FDP",
-     "rank": 1,
-     "why": "plan filed 2026-07-15 (152 days ago), 56 lots, no construction loan on record"
-    }
-   ]
+   "suggested": []
   }
  },
  "rules": {

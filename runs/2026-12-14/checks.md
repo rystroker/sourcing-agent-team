@@ -5,7 +5,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Worker | Result | Findings |
 |---|---|---|
 | Engaged: the prospect made an effort | pass | 0 |
-| HubSpot link: every Rough builder has its company | pass | 0 |
+| HubSpot link: every Rough builder has its company | FAIL | 3 |
 | Builder Prioritization: Call List | pass | 0 |
 | Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
@@ -47,6 +47,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
 | No script writes into an earlier run's folder | pass | 0 |
 | Morning run: run-status says whether the apps were published | pass | 0 |
+
+## HubSpot link: every Rough builder has its company
+
+- ben: Mangum Design-Build has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- ben: Veer Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
+- mike: Giddens Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
 
 ## Priority dates: every Priority project dated
 
