@@ -651,6 +651,31 @@ def check_contact_record(run, root):
     return bad
 
 
+
+# Lead Ledger chunk 1 (Ryan, 2026-12-14, "architecture and data standardization"): the run day's events use only the
+# stages and outcomes in rules/lifecycle.json, every funnel stage is in the lifecycle, and the field-ownership view is
+# current. The rest of the event contract is reported (scripts/events.py --report) until the chunk-2 migration.
+STD_HOME = {"log": None}
+
+
+def check_standards(run, root):
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import events as EV
+    import field_ownership as FO
+    day = os.path.basename(run.rstrip("/"))
+    life = EV.lifecycle()
+    bad = [f"lifecycle: funnel stage {s!r} missing from rules/lifecycle.json" for s in EV._funnel_order() if s not in life["stages"]]
+    log = STD_HOME["log"] or EV.LOG
+    rows = list(csv.DictReader(open(log, encoding="utf-8"))) if os.path.exists(log) else []
+    for r in rows:
+        if (r.get("ts") or "")[:10] != day:
+            continue
+        for k, m in EV.validate(r, life):
+            if k in ("unknown_stage", "unknown_outcome"):
+                bad.append(f"event {r.get('event_id') or r.get('builder')}: {m} (add it to rules/lifecycle.json or fix the writer)")
+    bad += ["field ownership: " + x for x in FO.problems()]
+    return bad
+
 def check_leads(run, root):
     """Leads plan, chunk 2: runs/<d>/leads.json is the one file for every lead. The triage list and the unlock queue must
     agree with it, and no lead in the Pool (or Ready) may carry a failed gate (PLAN.md section 11, the 6 gates)."""
@@ -1174,6 +1199,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
           ("release_stale", "Releases: no Release press left waiting past a run", check_release_stale),
           ("contact_record", "Contacts: every lookup is in the tracked contact ledger", check_contact_record),
+          ("standards", "Standards: events use the lifecycle's stages; field ownership current", check_standards),
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
           ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
@@ -1441,7 +1467,12 @@ def self_test():
     _lr = os.path.join(tmp, "raw", "loan-requests", "loan_requests"); os.makedirs(_lr, exist_ok=True)   # plant: a Release nobody ran
     json.dump({"kind": "release", "status": "requested", "at": "2000-01-01T12:00:00Z", "ids": ["planted"]},
               open(os.path.join(_lr, "release-planted.json"), "w"))
+    _stl = os.path.join(tmp, "planted-funnel.csv")   # plant: an event on the run day with a stage not in the lifecycle
+    with open(_stl, "w", encoding="utf-8") as _f:
+        _f.write("ts,builder_id,project_id,stage,outcome,actor\n" + os.path.basename(tmp) + ",B00000000,B00000000,teleport,,script\n")
+    STD_HOME["log"] = _stl
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    STD_HOME["log"] = None
     RS_HOME["from"] = "2026-12-15"
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
         print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1
