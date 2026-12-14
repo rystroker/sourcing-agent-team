@@ -1,14 +1,14 @@
 {
  "gtm": {
   "status": "pass",
-  "message": "gtm: live page is v129 as published by Signal Radar optimization (recorded from live read; repo publish f96a974) (2026-12-14T21:53:56Z)",
-  "live_sha256": "e0fc1a3bb412652f6e7a8caa80d107e23d89b2c5c0baf119ee5239590349dc10",
-  "checked_utc": "2026-12-14T22:11:09Z"
+  "message": "gtm: live page is v131 as published by Explorer Projects tab (Keenan) (2026-12-14T22:15:16Z)",
+  "live_sha256": "ac3c62ed4e84c382b18c0f8e2603b63e3dc06cce5fe71867a34f806da9ffba65",
+  "checked_utc": "2026-12-14T22:28:55Z"
  },
  "reps": {
   "status": "pass",
-  "message": "reps: live page is v182 as published by Signal Radar optimization (recorded from live read; repo publish f96a974) (2026-12-14T21:53:56Z)",
-  "live_sha256": "985e94fb8870f7dbed44f29c3b71bb55dc65f254d052048eff5f45cd675df2fd",
-  "checked_utc": "2026-12-14T22:11:09Z"
+  "message": "reps: live page is v183 as published by MAIN TRUNK THREAD (2026-12-14T22:11:23Z)",
+  "live_sha256": "d90beef0a7108eca4a8b3e61b01bf7cec317d7de9b4dad18eaa0c4d29d13c860",
+  "checked_utc": "2026-12-14T22:28:55Z"
  }
 }
