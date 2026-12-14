@@ -1,0 +1,14 @@
+{
+ "gtm": {
+  "status": "pass",
+  "message": "gtm: live page is v128 as published by seed: live read 2026-12-14 (last repo publish 57ebd94) (2026-12-14T21:50:43Z)",
+  "live_sha256": "f24d836a82550d6f06a23f544211ec05c5879cfb923f7df03273211dfc612a4d",
+  "checked_utc": "2026-12-14T21:50:43Z"
+ },
+ "reps": {
+  "status": "pass",
+  "message": "reps: live page is v181 as published by seed: live read 2026-12-14 (last repo publish 57ebd94) (2026-12-14T21:50:43Z)",
+  "live_sha256": "f9dddc9fbf54dd453dc1151e72a3c24624be7a72ee14115ea17803378a497c62",
+  "checked_utc": "2026-12-14T21:50:44Z"
+ }
+}
