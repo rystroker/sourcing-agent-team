@@ -58,7 +58,7 @@ TRIAGE_CSS = """
 #triage .tg-acts .k-btn[data-v=Hold][aria-pressed=true],#triage .tg-acts .k-btn[data-v=Out][aria-pressed=true]{background:var(--k-neutral);border-color:var(--k-neutral)}
 #triage .tg-more{background:var(--k-surface-2)}#triage .tg-more td{font-size:12.5px;color:var(--k-text-2)}#triage .tg-more b{color:var(--k-text)}
 #triage .tg-tog{all:unset;cursor:pointer;color:var(--k-action);font-size:12px;font-weight:600}
-#triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.7}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}
+#triage .tg-ci{display:inline-flex;align-items:center;gap:2px;margin-right:8px;color:var(--k-text-2);opacity:.7}#triage .tg-ci.on{color:var(--k-ok);opacity:1}#triage .tg-ci b{font-size:12px}#triage .tg-cis{display:flex;gap:2px;margin:0 0 4px;align-items:center}#triage .tg-cil{display:block;font-size:12px;color:var(--k-muted,inherit);margin-left:4px}#triage details.k-cn summary{cursor:pointer}
 #triage .tg-flow{font:500 13px var(--k-f-body,Inter);margin-left:12px;white-space:nowrap}
 #triage .tg-msg{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0}
 #triage tr.tg-done td{opacity:.55}
@@ -71,6 +71,9 @@ TRIAGE_CSS = """
 """
 
 TRIAGE_JS = r"""
+/* 2026-12-14: this Radar layout (one Checks column, 8 columns, grade as one word) was published to the GTM app at 19:42Z by
+   a session that never pushed its code; ported here from the live page (Ryan via the trunk thread: "B", copy it so nothing
+   is lost), with the phone/email icons folded into the Checks column. */
 (function(){const T=__TRIAGE__,R=T.rows,root=document.getElementById("triage");if(!root)return;
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const did=k=>String(k).replace(/[^A-Za-z0-9_.~:@+-]/g,"_").slice(0,200);
@@ -88,8 +91,7 @@ function ltone(l){return /^CLEAR/i.test(l)?"ok":/LOAN IN PLACE|DROP/i.test(l)?"b
 /* Ryan, 2026-12-07: a plan-stage lead with no address or coordinates skips the loan check ("No address") until Keenan adds lat/long */
 function loanOf(r){return r.loan&&r.loan!=="Not run"?r.loan:!r.site_known?"No address":Q[r.id]?"Requested":"Not run"}
 function placeHtml(r){if(RES[r.id])return `<small class="tg-on">${e(RES[r.id])}</small>`;
-if(r.placed==="Needs email")return `<small class="tg-stay">Phone only: needs a good email</small>`;
-if(r.placed==="Needs contact")return `<small class="tg-stay">No phone or email found</small>`;
+if(r.placed==="Needs email"||r.placed==="Needs contact")return "";
 if(D[r.id]!=="Approve"||!r.loan||r.loan==="Not run")return "";
 if(r.placed==="Allocation")return `<small class="tg-on">On Allocation</small>`;
 if(!/IN PLACE|DROP/i.test(r.loan))return `<small>Goes to Allocation on the next load</small>`;
@@ -97,12 +99,6 @@ return `<small class="tg-stay">Stays on the Signal Radar</small>`}
 /* Ryan, 2026-12-14: "the web presence check should happen before the loan check. and we need to show that check in a column
    on the signal radar". Passed: the site it read. Held: the reason, and Release anyway (Ryan's review). Not checked: it runs
    when the lead is released. The release run decides; the page only shows it and saves Ryan's override. */
-/* Ryan, 2026-12-14: "just show checkbox for phone number and/or email - show an icon for each if passed". Booleans from
-   facts.contact_state (Keenan's tab, HubSpot, the lookup ledger); never a number or an address on the page */
-function conHtml(r){const c=r.contact||{},src=(c.src||[]).map(s=>s==="Keenan"?"Keenan's tab":s).join(", ")||"none on record",
-ic=(on,svg,lab)=>`<span class="tg-ci${on?" on":""}" role="img" aria-label="${lab}${on?" on record":" not on record"}" title="${lab}${on?" on record ("+e(src)+")":(lab==="Email"&&c.phone?": no good email":" not on record")}">${svg}${on?'<b aria-hidden="true">✓</b>':""}</span>`;
-return ic(c.phone,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',"Phone")+
-ic(c.email,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4.2V18h16V8.2l-8 5-8-5zM4.6 6 12 10.6 19.4 6z"/></svg>',"Email")}
 const WSRC={"hubspot domain":"company website in HubSpot","contact email":"company email on file","web lookup":"website found",
 "known to us (HubSpot relationship)":"known to us in HubSpot"};
 function webHtml(r){const w=r.wg||["wait","not checked yet",""],[st,why0,url]=w,ov=OV[r.id],why=WSRC[why0]||why0;
@@ -117,19 +113,34 @@ const inView=(r,k)=>k==="Needs contact"||k==="Needs email"?r.placed===k:r.sugges
 function rows(){return R.filter(r=>inView(r,view)&&(!metro||r.metro===metro))}
 /* Ryan, 2026-12-08: "if there is no contact identified, it should go back to the Signal Radar holding tank": approved,
    loan checked, but no phone or email from Keenan's tab or the Elementix lookup. Leaves when a contact appears. */
-function rowHtml(r){const d=D[r.id]||"",l=loanOf(r);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
-<td>${e(r.metro)}<span class="tg-p">${e(r.county)}</span></td><td>${Kit.chip(r.kind,tone(r.kind))}<span class="tg-p">${e(r.window)}</span></td>
-<td class="tg-d">${e(r.date?Kit.date(r.date):"not on record")}<small>${e(r.date_label)}</small></td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
-<td class="tg-g">${e(r.grade)}<small>${e(r.grade_reason)}</small></td><td>${r.placed==="Needs email"?"Phone only: no good email":r.checks.length?e(r.checks.join("; ")):"none"}${r.web==="no"?" "+Kit.chip("NO WEBSITE","neutral"):""}${r.verify?`<div class="tg-v">${Kit.chip("Verify: "+r.verify,r.verify==="Approve"?"ok":r.verify==="Reconsider"?"bad":"warn")}${r.verify_fixes?`<small>${e(r.verify_fixes)}</small>`:""}</div>`:""}</td>
-<td class="tg-g">${conHtml(r)}</td>
-<td class="tg-g">${webHtml(r)}</td>
-<td class="tg-g">${Kit.chip(l,l==="Requested"?"neutral":ltone(l))}${placeHtml(r)}</td>
-<td>${r.hubspot_url&&/^https:\/\//.test(r.hubspot_url)?`<a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener">Open ↗</a>`:"not in HubSpot"}</td>
-<td>${r.placed==="Needs contact"||r.placed==="Needs email"?`<small>Approved, waiting on ${r.placed==="Needs email"?"an email":"a contact"}</small>`:`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div>`}</td></tr>
-${open[r.id]?`<tr class="tg-more"><td colspan="12"><b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
+/* Ryan, 2026-12-14: grade shows one word, the rest on hover; a Contact check column */
+const gw=g=>{g=String(g||"").trim();if(!g)return "—";if(/^not graded/i.test(g))return "Ungraded";const w=g.split(/[\s:;,·]+/)[0];return w.charAt(0).toUpperCase()+w.slice(1)};
+const ctOf=r=>r.placed==="Needs contact"?["None found","bad","Approved, but no phone or email from Keenan's tab or the contact lookup"]:r.placed==="Needs email"?["Phone only","warn","Phone found; no good email"]:r.phone&&r.email?["Phone + email","ok","Phone and email on Keenan's tab"]:r.phone?["Phone only","warn","Phone on Keenan's tab; no email"]:r.email?["Email only","warn","Email on Keenan's tab; no phone"]:["None","bad","No phone or email on Keenan's tab; the contact lookup runs at Release"];
+const HV='style="cursor:help;border-bottom:1px dotted currentColor"';
+/* Ryan, 2026-12-14: "just show checkbox for phone number and/or email - show an icon for each if passed". Booleans from
+   facts.contact_state (Keenan's tab, HubSpot, the lookup ledger); never a number or an address on the page */
+function conHtml(r){const c=r.contact||{},src=(c.src||[]).map(s=>s==="Keenan"?"Keenan's tab":s).join(", ")||"none on record",
+ic=(on,svg,lab)=>`<span class="tg-ci${on?" on":""}" role="img" aria-label="${lab}${on?" on record":" not on record"}" title="${lab}${on?" on record ("+e(src)+")":(lab==="Email"&&c.phone?": no good email":" not on record")}">${svg}${on?'<b aria-hidden="true">✓</b>':""}</span>`;
+return ic(c.phone,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',"Phone")+
+ic(c.email,'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4.2V18h16V8.2l-8 5-8-5zM4.6 6 12 10.6 19.4 6z"/></svg>',"Email")+(c.phone&&!c.email?'<small class="tg-cil">Phone only</small>':c.email&&!c.phone?'<small class="tg-cil">Email only</small>':"")}
+/* Ryan, 2026-12-14 (UX audit, A): one Checks column shows problems only, each a chip with its detail on hover; "Clear" when none */
+function chkHtml(r){const P=[],ct=ctOf(r),l=loanOf(r),w=r.wg||["wait","",""],t=(x,y,tt)=>P.push(`<span title="${e(tt||"")}" style="cursor:help">${Kit.chip(x,y)}</span>`);
+if(w[0]==="hold"&&!OV[r.id])t("Web: review","warn",String(w[1]||"").replace(/^web lookup: /,""));else if(r.web==="no"&&w[0]!=="pass"&&!OV[r.id])t("No website","warn","No website found yet; the web check runs at Release");
+if(l!=="Not run"&&!/^CLEAR/i.test(l))t("Loan: "+l,l==="Requested"?"neutral":ltone(l),r.loan_detail||r.loan_note||"");
+(r.checks||[]).filter(c=>!/no contact/i.test(c)).forEach(c=>t(c,"warn",c));
+if(r.verify&&r.verify!=="Approve")t("Verify: "+r.verify,r.verify==="Reconsider"?"bad":"warn",r.verify_fixes||"");
+const ov=(w[0]==="hold"&&!OV[r.id]?`<small class="tg-cil">${e(String(w[1]||"").replace(/^web lookup: /,""))}</small>`:"")+(w[0]==="hold"&&D[r.id]==="Approve"&&!OV[r.id]?`<button type="button" class="k-btn k-sm" data-ov="${e(r.id)}">Release anyway</button>`:"");
+/* the phone and email icons lead the Checks cell (Ryan, 2026-12-14: "show an icon for each if passed") */
+return `<div class="tg-cis">${conHtml(r)}</div>`+(P.length?`<div style="display:flex;flex-wrap:wrap;gap:4px">${P.join("")}</div>`:(l==="Not run"||(w[0]==="wait"&&!OV[r.id])?Kit.chip("Not checked yet","neutral"):Kit.chip("Clear","ok")))+ov+placeHtml(r)}
+function rowHtml(r){const d=D[r.id]||"",hs=r.hubspot_url&&/^https:\/\//.test(r.hubspot_url);return `<tr class="tg-row${d?" tg-done":""}"><td><span class="tg-b">${e(r.builder)}${hs?` <a class="k-link" href="${e(r.hubspot_url)}" target="_blank" rel="noopener" title="Open in HubSpot">↗</a>`:""}</span><span class="tg-p">${e(r.project)}</span><button type="button" class="tg-tog" data-open="${e(r.id)}" aria-expanded="${!!open[r.id]}">${open[r.id]?"Less":"More"}</button></td>
+<td>${e(r.metro)}</td><td><span title="${e(r.window)}" style="cursor:help">${Kit.chip(r.kind,tone(r.kind))}</span></td>
+<td class="tg-d" title="${e(r.date_label)}">${e(r.date?Kit.date(r.date):"—")}</td><td class="n">${r.lots===""?"?":e(r.lots)}</td>
+<td class="tg-g"><span ${HV} title="${e(String(r.grade||"not graded")+(r.grade_reason?" · "+r.grade_reason:""))}">${e(gw(r.grade))}</span></td><td class="tg-g">${chkHtml(r)}</td>
+<td>${r.placed==="Needs contact"||r.placed==="Needs email"?Kit.chip(r.placed==="Needs email"?"Approved · needs email":"Approved · needs contact","warn"):`<div class="tg-acts">${Object.keys(V).map(v=>`<button type="button" class="k-btn" data-id="${e(r.id)}" data-v="${v}" aria-pressed="${d===v}">${V[v]}</button>`).join("")}</div>`}</td></tr>
+${open[r.id]?`<tr class="tg-more"><td colspan="8"><b>Market:</b> ${e(r.metro)} / ${e(r.county)} · <b>Why now:</b> ${e(r.window)}${r.date_label?" ("+e(r.date_label)+")":""} · <b>Grade:</b> ${e(r.grade||"not graded")}${r.grade_reason?" ("+e(r.grade_reason)+")":""}${(r.checks||[]).length?` · <b>Our checks:</b> ${e(r.checks.join("; "))}`:""}${r.verify?` · <b>Verify:</b> ${e(r.verify)}${r.verify_fixes?" ("+e(r.verify_fixes)+")":""}`:""} · <b>Address:</b> ${e(r.address||"not on record")} · <b>Keenan's stage:</b> ${e(r.stage||"not on record")} · <b>Builder:</b> ${e(r.builder_confidence)}${r.builder_basis?" ("+e(r.builder_basis)+")":""}${r.plat_owner?` · <b>Plat:</b> ${e(r.plat_owner)}`:""} · <b>New to our list:</b> ${e(r.new_to_list||"not said")}${r.on_call_sheet?` · <b>Call sheet:</b> ${e(r.on_call_sheet)}`:""}${r.in_rough?` · <b>In ${e(r.in_rough)}'s Rough</b>`:""} · <b>Contact:</b> ${r.phone?"phone":r.email?"email":"none on Keenan's tab"} · <b>Source:</b> ${e(r.source)}${r.loaded_on?` · loaded ${e(r.loaded_on)}`:""}${r.loan_detail?`<br><b>Loan check:</b> ${e(r.loan_detail)}`:""}</td></tr>`:""}`}
 /* Ryan, 2026-12-07: "Once projects have been approved to Allocation, there's no need to show them in the Radar Signal tab"; the record is the progress log on the GTM Strategist tab */
 function sentHtml(){return "";const S=R.filter(r=>r.placed==="Allocation");if(!S.length)return "";const c=!!shut.sent;
-return `<tr class="tg-gh"><td colspan="12"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
+return `<tr class="tg-gh"><td colspan="8"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="sent" aria-expanded="${!c}">${c?"Show":"Hide"}</button><b>Sent to Allocation</b><span>${S.length} lead${S.length===1?"":"s"} · approved; the Loan check column shows each one's status</span></div></td></tr>`+(c?"":S.map(rowHtml).join(""))}
 /* Ryan, 2026-12-09: "lets just have a Approval Release button on that Signal Radar page". The page queues the release
    (db loan_requests, kind "release"); Ryan, 2026-12-14 (D-029): the button starts the on-demand "Radar release" run (the
    hourly Publisher was retired 2026-12-11); it runs the web check, the loan check, the contact lookup and
@@ -159,15 +170,15 @@ const L=rows(),[gl,gk,go]=GB[gb],G=new Map();L.forEach(r=>{const k=gk(r);if(!G.h
 const groups=[...G.entries()].sort((a,b)=>a[1].o-b[1].o||b[1].rows.length-a[1].rows.length||String(a[0]).localeCompare(b[0]));
 const body=groups.map(([k,g])=>{const n=lim[view+gb+k]||25,run=g.rows.filter(r=>r.loan&&r.loan!=="Not run").length,req=g.rows.filter(r=>loanOf(r)==="Requested").length,todo=g.rows.filter(r=>loanOf(r)==="Not run");
 const sk=view+gb+k,closed=!!shut[sk];
-return `<tr class="tg-gh"><td colspan="12"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"} · loan check: ${run} run, ${req} requested, ${todo.length} not run</span>
+return `<tr class="tg-gh"><td colspan="8"><div class="tg-ghi"><button type="button" class="tg-tog" data-shut="${e(sk)}" aria-expanded="${!closed}">${closed?"Show":"Hide"}</button><b>${e(k)}</b><span>${g.rows.length} lead${g.rows.length===1?"":"s"}</span>
 ${req?`<button type="button" class="k-btn k-sm tg-reqd" disabled>Loan check requested (${req})</button>`:""}</div></td></tr>`+
-(closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="12"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
+(closed?"":g.rows.slice(0,n).map(rowHtml).join("")+(g.rows.length>n?`<tr><td colspan="8"><button type="button" class="k-btn k-sm" data-lim="${e(sk)}">Show all ${g.rows.length}</button></td></tr>`:""))}).join("");
 root.querySelector(".tg-body").innerHTML=`<div class="tg-bar"><div class="k-seg" role="group" aria-label="Suggestion">${["Approve","Verify","Hold","Needs contact","Needs email"].map(k=>`<button type="button" data-view="${k}" aria-pressed="${view===k}">${k==="Approve"?"Suggest approve":k==="Verify"?"Verify first":k==="Hold"?"Held":k}<span>${R.filter(r=>inView(r,k)).length}</span></button>`).join("")}</div>
 <div class="k-seg" role="group" aria-label="Market"><button type="button" data-metro="" aria-pressed="${!metro}">All</button>${mets.map(m=>`<button type="button" data-metro="${e(m)}" aria-pressed="${metro===m}">${e(m)}</button>`).join("")}</div>
 <label class="tg-gb">Group by <select data-gb="1">${Object.keys(GB).map(k=>`<option value="${k}"${gb===k?" selected":""}>${GB[k][0]}</option>`).join("")}</select></label>
-<span class="tg-tally"><b>${dec("Approve")}</b> approved · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> not a fit · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> not decided</span>${relHtml()}</div>
-<div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Keenan's grade</th><th>Our checks</th><th>Contact</th><th>Web presence</th><th>Loan check</th><th>HubSpot</th><th>Your call</th></tr></thead><tbody>
-${body||`<tr><td colspan="12">${view==="Needs contact"||view==="Needs email"?"None waiting on a contact.":"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
+<span class="tg-tally"><b>${dec("Approve")}</b> ready · <b>${R.filter(r=>r.placed==="Needs contact"||r.placed==="Needs email").length}</b> waiting on contact · <b>${dec("Hold")}</b> held · <b>${dec("Out")}</b> out · <b>${all-dec("Approve")-dec("Hold")-dec("Out")}</b> left</span>${relHtml()}</div>
+<div class="k-tw"><table class="k-table"><thead><tr><th>Builder · project</th><th>Market</th><th>Why now</th><th>Date</th><th class="n">Lots</th><th>Grade</th><th>Checks</th><th>Your call</th></tr></thead><tbody>
+${body||`<tr><td colspan="8">${view==="Needs contact"||view==="Needs email"?"None waiting on a contact.":"No leads here."}</td></tr>`}${sentHtml()}</tbody></table></div>`;}
 root.addEventListener("change",ev=>{if(ev.target.dataset.gb){gb=ev.target.value;draw()}});
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;
 if(b.dataset.view){view=b.dataset.view;metro="";draw();return}if(b.dataset.metro!=null&&!b.dataset.v){metro=b.dataset.metro;draw();return}
@@ -195,7 +206,7 @@ draw();
 try{const u=await c.use("user");UID=u?((await u.id())||""):""}catch(_){}
 const t=setTimeout(()=>msg("Saved choices have not loaded yet."),10000);DB=db;
 db.collection("triage").onSnapshot(sn=>{clearTimeout(t);D={};OV={};sn.docs.forEach(d=>{const x=d.data()||{};if(typeof x.id==="string"&&x.decision in V)D[x.id]=x.decision;if(typeof x.id==="string"&&x.override==="web")OV[x.id]=1});
-draw();msg("Approve your leads, then press Release: web check, loan check, contact, HubSpot, then Allocation.")},
+draw();msg("")},
 er=>{clearTimeout(t);msg("Saved choices are unavailable ("+((er&&er.code)||"error")+"); choices stay in this browser.")});
 db.collection("loan_requests").onSnapshot(sn=>{Q={};REL=null;sn.docs.forEach(d=>{const x=d.data()||{};if(x.status==="requested"&&Array.isArray(x.ids))x.ids.forEach(i=>{if(typeof i==="string")Q[i]=x.at||"1"});
 if(x.kind==="release"&&x.results&&typeof x.results==="object")Object.keys(x.results).forEach(k=>{if(typeof x.results[k]==="string")RES[k]=x.results[k].slice(0,120)});
@@ -220,9 +231,8 @@ def triage_section(date):
         r["wg"] = list(F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, date, _wl))
     t["rows"].sort(key=lambda r: F.web_last(r["web"]))   # stable: the triage order is kept inside each group
     head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
-            f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve your leads, then press Release: each gets its web presence check, loan check and contact lookup, goes into HubSpot, then to Allocation. A web presence check that fails or a loan in place keeps the lead here with the reason. '
-            f'Suggested by our checks and the Verify rule (Keenan\'s grade is shown, never used): approve {c["Approve"]} (the rule passes it), '
-            f'verify {c["Verify"]} (waiting on facts or a fix), held {c["Hold"]} (one of our checks fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
+            '<details class="k-cn"><summary>ⓘ How it works</summary>Approve leads, then press Release: web check, loan check, contact lookup, HubSpot, then Allocation. A failed web check or a loan in place keeps the lead here. Hover any chip for its detail.</details></div>'
+            '<div class="tg-body"></div><p class="tg-msg"></p></div></section>')
     rt = os.path.join(ROOT, "reference", "release-task.json")   # the on-demand task the Release button starts (D-029)
     task = (json.load(open(rt, encoding="utf-8")).get("trigger_id") or "") if os.path.exists(rt) else ""
     js = TRIAGE_JS.replace("__TRIAGE__", json.dumps({"rows": t["rows"], "counts": c, "task": task}, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/").replace("\ufffd", "\\ufffd"))   # Keenan's sheet has lost characters (U+FFFD); kept, escaped
