@@ -26,7 +26,7 @@ DISP = {"f240bbac-87c9-4f6e-bf70-924b57d47db7": "Connected", "734d1a5e-3aee-47cf
         "b2cf5968-551e-4856-9783-52b3da59a7d0": "Left voicemail", "73a0d17f-1163-4015-bdd5-ec830791da20": "No answer",
         "96643d3f-e3ca-4ffb-803f-adbbfe5731fb": "Texted", "04cf9847-df73-4de3-9ba0-5162918c2ed2": "Voice message confirmed",
         "17b47fee-58de-441e-a44c-c6300d46f273": "Wrong number", "a4c4c377-d246-4b32-a13b-75a56a4cd0ff": "Left live message",
-        # HubSpot's other standard outcomes (read 2026-12-14; Mike logged a "Busy" call on SHAIL): touches, never connected
+        # read live 2026-12-14 (HubSpot property hs_call_disposition): Mike logged a "Busy" call on SHAIL
         "9d9162e7-6cf3-4944-bf63-4dff82258764": "Busy", "a6e08046-02cf-4fff-9dbe-a1c93c8a2b68": "Number not in service"}
 SQL = {
     "emails": "SELECT hs_object_id, hs_timestamp, hs_email_direction, hs_email_subject, hubspot_owner_id, COMPANY.hs_object_id FROM EMAIL WHERE COMPANY.hs_object_id IN ({ids}){since} ORDER BY hs_timestamp DESC LIMIT 1000",

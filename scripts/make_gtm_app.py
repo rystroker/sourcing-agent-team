@@ -58,6 +58,7 @@ TRIAGE_CSS = """
 #triage .tg-acts .k-btn[data-v=Hold][aria-pressed=true],#triage .tg-acts .k-btn[data-v=Out][aria-pressed=true]{background:var(--k-neutral);border-color:var(--k-neutral)}
 #triage .tg-more{background:var(--k-surface-2)}#triage .tg-more td{font-size:12.5px;color:var(--k-text-2)}#triage .tg-more b{color:var(--k-text)}
 #triage .tg-tog{all:unset;cursor:pointer;color:var(--k-action);font-size:12px;font-weight:600}
+#triage .tg-flow{font:500 13px var(--k-f-body,Inter);margin-left:12px;white-space:nowrap}
 #triage .tg-msg{font-size:12.5px;color:var(--k-text-2);margin:8px 0 0}
 #triage tr.tg-done td{opacity:.55}
 #triage tr.tg-gh td{background:var(--k-surface-2);border-top:2px solid var(--k-border)}
@@ -206,7 +207,7 @@ def triage_section(date):
         # Ryan, 2026-12-14: "we need to show that check in a column on the signal radar" (web presence, before the loan check)
         r["wg"] = list(F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, date, _wl))
     t["rows"].sort(key=lambda r: F.web_last(r["web"]))   # stable: the triage order is kept inside each group
-    head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan</h2>'
+    head = (f'<section id="triage" aria-label="Leads to triage"><div class="k-card"><div class="k-ch"><h2>Leads to triage · {len(t["rows"])} from Keenan <a class="k-link tg-flow" href="#flow">Flow: pipeline detail →</a></h2>'
             f'<p class="k-cn">Keenan\'s lead tabs, snapshot {html.escape(t["snap"])}. Approve your leads, then press Release: each gets its web presence check, loan check and contact lookup, goes into HubSpot, then to Allocation. A web presence check that fails or a loan in place keeps the lead here with the reason. '
             f'Suggested by our checks and the Verify rule (Keenan\'s grade is shown, never used): approve {c["Approve"]} (the rule passes it), '
             f'verify {c["Verify"]} (waiting on facts or a fix), held {c["Hold"]} (one of our checks fails).</p></div><div class="tg-body"></div><p class="tg-msg"></p></div></section>')
@@ -601,9 +602,12 @@ def build(date, out_dir=None):
         logo = logo or lg
         css.append(c); mods.append(sec); js.append(j)
     ids = [m[0] for m in mods_def]
-    order = ["explorer", "radar", "allocation", "call-sheets", "scoreboard", "flow"]  # funnel order, left to right (Ryan, 2026-12-11)
+    order = ["explorer", "radar", "allocation", "call-sheets", "scoreboard"]  # funnel order, left to right (Ryan, 2026-12-11)
+    # Ryan, 2026-12-14: "Hide the Flow tab, put a link to it in the header of the signal radar tab": Flow keeps its page
+    # (#flow), reached from the Signal Radar header, not the tab bar
+    hidden = {"gtm", "flow"}
     labels = {m: l for m, l, _ in mods_def}
-    nav = "".join(A.nav_link(m, labels[m]) for m in order if m in labels) + "".join(A.nav_link(m, l) for m, l, _ in mods_def if m not in order and m != "gtm")
+    nav = "".join(A.nav_link(m, labels[m]) for m in order if m in labels) + "".join(A.nav_link(m, l) for m, l, _ in mods_def if m not in order and m not in hidden)
     boot = ('{show(location.hash.slice(1)||"gtm");scrollTo(0,0)}\n'
             'addEventListener("hashchange",()=>requestAnimationFrame(()=>scrollTo(0,0)));')  # a tab id can match an element id (the Radar's #radar)
     page = ("<meta charset=\"utf-8\">\n<title>GTM Strategist</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n" + "\n".join(links) +

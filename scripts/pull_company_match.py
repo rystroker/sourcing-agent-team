@@ -32,6 +32,7 @@ import pulls as P  # noqa: E402
 import registry as REG  # noqa: E402
 
 NAME = "company-match"
+KNOWN_BATCH = 60   # ids per "known" query (the connector refuses a result over ~100 KB)
 SINCE = "2026-11-24"   # a week before the Rough's first day: records made for it
 FIELDS = "hs_object_id, name, domain, hubspot_owner_id, createdate, notes_last_contacted, state, hs_merged_object_ids"   # state: Ryan, 2026-12-11 (Impression Homes TX vs NC); merged ids: 2026-12-13 (RiverWILD)
 SQL = {
@@ -101,7 +102,10 @@ def plan(date):
         return 1
     ids = sorted({i for v in bs.values() for i in v}) or ["0"]
     names = sorted({v for b in bs for v in variants(b)})
-    q = {k: t.format(ids=P.sql_list(ids), names=P.sql_list(names), since=SINCE) for k, t in SQL.items()}
+    q = {k: t.format(ids=P.sql_list(ids), names=P.sql_list(names), since=SINCE) for k, t in SQL.items() if k != "known"}
+    # 2026-12-14: one "known" query over ~400 ids came back too large for the connector to return (153 KB): batches of 60
+    for i in range(0, len(ids), KNOWN_BATCH):
+        q[f"known-{i // KNOWN_BATCH}"] = SQL["known"].format(ids=P.sql_list(ids[i:i + KNOWN_BATCH]))
     d = os.path.join(ROOT, "runs", date, "raw", NAME)
     os.makedirs(d, exist_ok=True)
     json.dump({"date": date, "since": SINCE, "builders": bs, "queries": q}, open(os.path.join(d, "plan.json"), "w", encoding="utf-8"), indent=1)

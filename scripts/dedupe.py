@@ -117,9 +117,10 @@ def plan(date):
     # email carries it. A phone-only match is the next step (see the open-items register).
     if domains:
         q["company_domain"] = f"SELECT hs_object_id, name, domain FROM COMPANY WHERE domain IN ({P.sql_list(domains)}) LIMIT 500"
-    for i in range(0, len(cores), 20):   # one LIKE per core; 20 per query keeps each query short
-        likes = " OR ".join(f"name LIKE '%{c.replace(chr(39), '')}%'" for c in cores[i:i + 20])
-        q[f"company_name_{i // 20}"] = f"SELECT hs_object_id, name, domain FROM COMPANY WHERE {likes} LIMIT 500"
+    n = 5   # one LIKE per core; 2026-12-14: 20 LIKEs per query timed out in HubSpot's search twice; 5 per query
+    for i in range(0, len(cores), n):
+        likes = " OR ".join(f"name LIKE '%{c.replace(chr(39), '')}%'" for c in cores[i:i + n])
+        q[f"company_name_{i // n}"] = f"SELECT hs_object_id, name, domain FROM COMPANY WHERE {likes} LIMIT 500"
     d = os.path.join(ROOT, "runs", date, "raw", NAME)
     os.makedirs(d, exist_ok=True)
     json.dump({"date": date, "builders": sorted(bs), "queries": q}, open(os.path.join(d, "plan.json"), "w", encoding="utf-8"), indent=1)
