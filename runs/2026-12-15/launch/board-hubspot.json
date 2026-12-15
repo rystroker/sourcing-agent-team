@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-15T18:41:21Z",
+ "_pulled_at": "2026-12-15T20:52:58Z",
  "_date": "2026-12-15",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -3941,10 +3941,16 @@
  "Giddens Homes": {
   "hubspot_company_id": "62640898333",
   "hubspot_company_name": "Giddens Homes",
-  "owner": "no owner",
-  "last_outreach": "",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
   "contacts": [
+   {
+    "name": "James Dorney",
+    "title": "Vice President - Land and Strategic Growth",
+    "phone": "",
+    "email": "[email:giddenshomes.com:dcd4dbb8a970ac07]"
+   },
    {
     "name": "Mason Giddens",
     "title": "CFO",
@@ -3953,7 +3959,7 @@
    }
   ],
   "contacts_with_phone": 1,
-  "contacts_with_email_only": 0,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "Glenwood Homes": {
@@ -4489,7 +4495,7 @@
   "hubspot_company_id": "20360293642",
   "hubspot_company_name": "HOPPER COMMUNITIES",
   "owner": "Ben Conte",
-  "last_outreach": "2026-05-08",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
   "contacts": [
    {

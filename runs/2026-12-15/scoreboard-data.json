@@ -1,6 +1,6 @@
 {
  "notes": {
-  "blocked": "Loop follow-up calls and the status fields are the gaps (HubSpot pulls 2026-12-15 mid-day; Loop lateness from rough-state.json 16:25 UTC). Three biggest logging gaps: (1) Calls vs emails this month: Michael 9 calls vs 74 emails sent; Ben 24 calls vs 59 emails sent (Ben logged 0 calls on 2026-12-14, 6 on 2026-12-15; texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 14 of 16, Ben 19 of 32 (and 13 / 19 with no engaged_date; Ben 1 Engaged builder with nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps: Michael Ascot Homes (Day 6 Email 2 5 bd, Day 8 call 3 bd), Caruso Homes and RiverWILD (Day 8 calls 3 bd; RiverWILD Day 5 call 6 bd), BUILD RALEIGH and America Intownhomes (Day 5 calls 2 bd); Ben NEW HOME INC LLC (Day 5 call 5 bd, Day 6 Email 2 4 bd, Day 8 call 2 bd) and TRIPLE A HOMES INC (Day 5 call 3 bd, Day 6 Email 2 2 bd). Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; CB1 re-tried today); meeting outcome is blank for Michael; 4 Deals have no company link in D3/D4/D8. Decision for Ryan: none.",
+  "blocked": "Loop follow-up calls and the status fields are the gaps (HubSpot pulls 2026-12-15 15:5x ET; Loop lateness from rough-state.json 16:25 UTC). Three biggest logging gaps: (1) Calls vs emails this month: Michael 9 calls vs 75 emails sent; Ben 29 calls vs 62 emails sent (Ben logged 0 calls on 2026-12-14, 11 on 2026-12-15; texts are not logged anywhere). (2) Engaged builders with no outreach-attempted date: Michael 15 of 17, Ben 19 of 31 (and 14 / 18 with no engaged_date; Ben 1 Engaged builder with nothing logged); the outreach date property is stale (latest 2026-08-06 Michael, 2026-11-04 Ben). (3) Late Loop steps: Michael Ascot Homes (Day 6 Email 2 5 bd, Day 8 call 3 bd), Caruso Homes and RiverWILD (Day 8 calls 3 bd; RiverWILD Day 5 call 6 bd), BUILD RALEIGH and America Intownhomes (Day 5 calls 2 bd); Ben NEW HOME INC LLC (Day 5 call 5 bd, Day 6 Email 2 4 bd, Day 8 call 2 bd) and TRIPLE A HOMES INC (Day 5 call 3 bd, Day 6 Email 2 2 bd). Not measurable: callbacks (callback_date and call_outcome do not exist on COMPANY; CB1 re-tried today); meeting outcome is blank for Michael; 4 Deals have no company link in D3/D4/D8. Decision for Ryan: none.",
   "flags": [
    "Overdue 2+ business days, 2026-12-15: Michael Lipman: Ascot Homes: Day 6 Email 2 5 bd late, Day 8 follow-up call 3 bd late",
    "Overdue 2+ business days, 2026-12-15: Michael Lipman: BUILD RALEIGH, LLC: Day 5 follow-up call 2 bd late",
@@ -10,13 +10,13 @@
    "Overdue 2+ business days, 2026-12-15: Ben Conte: TRIPLE A HOMES INC: Day 5 follow-up call 3 bd late, Day 6 Email 2 2 bd late",
    "Overdue 2+ business days, 2026-12-15: Ben Conte: NEW HOME INC LLC: Day 5 follow-up call 5 bd late, Day 6 Email 2 4 bd late, Day 8 follow-up call 2 bd late",
    "Overdue 2+ business days, 2026-12-15: Ben Conte: TruForge Homes: Day 5 follow-up call was 2 bd late, now done (logged 2026-12-15)",
-   "Engaged with no outreach-attempted date, 2026-12-15: Michael Lipman 14 (new: River North Real Estate Partners), Ben Conte 19 (new: Level Up Contracting, Axhoj Enterprises); Ben: Broadtail Homes has nothing logged"
+   "Engaged with no outreach-attempted date, 2026-12-15: Michael Lipman 15 (new: Exeter Building Company, Celestial Fund), Ben Conte 19; Ben: Broadtail Homes has nothing logged"
   ],
   "gaps": [
    "CB1 callbacks: callback_date / call_outcome not on COMPANY (error re-confirmed 2026-12-15)",
    "ARM-M and ARM-D empty for the 56 arm ids: no meetings or New Submissions yet"
   ],
-  "check": "Mid-day refresh 2026-12-15 (build 11:30 ET): tails re-pulled live from 2026-12-10 (E/C/M/K), 2026-12-07 (weekly, G2, D5/D6), D1-D8, G1, X1-X7, C3, ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered; 'removed' slots excluded), B1/B4 for Ben in full (86 and 18 rows, footers match; Michael B1 77/B4 8 footers unchanged). Ben's 43 candidate new-builder ids are all covered by V2/V5 (empty). Spot re-checks: Michael emails 12-14: E1 9 = 9 distinct K1 activity ids, Ben calls 12-15 = 6 = K2 rows 6; D2 December 4 = 4 distinct deals in D4. Engagement: RWh/MWf re-pulled to run date+1, EM Ben Dec 27, Michael 28. Layout unchanged; no number estimated. Raw header/footer tags added to every changed file. | 13:10 ET refresh: tails from 2026-12-12 re-pulled live for E1/E2/E3/C1/C2/M1/K1/K2 (both reps), D1-D8, G1, G2, G2d, X1-X6, C3 re-read; changes vs 11:30: D2 December 4 to 5, G1 Ben Engaged 32 to 31, Ben sent emails 12-15 7 to 8, Michael incoming emails week 12-14 6 to 11. B1/B4 LIMIT 1 footers unchanged (86/77/18/8) and file rows = footer+1. ARM-* and X7 not re-pulled this refresh (carried from 11:30). Spot re-run: D2 Dec count and Ben's 12-15 sent emails agree with the screen."
+  "check": "Mid-day refresh 2026-12-15 (build 11:30 ET): tails re-pulled live from 2026-12-10 (E/C/M/K), 2026-12-07 (weekly, G2, D5/D6), D1-D8, G1, X1-X7, C3, ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered; 'removed' slots excluded), B1/B4 for Ben in full (86 and 18 rows, footers match; Michael B1 77/B4 8 footers unchanged). Ben's 43 candidate new-builder ids are all covered by V2/V5 (empty). Spot re-checks: Michael emails 12-14: E1 9 = 9 distinct K1 activity ids, Ben calls 12-15 = 6 = K2 rows 6; D2 December 4 = 4 distinct deals in D4. Engagement: RWh/MWf re-pulled to run date+1, EM Ben Dec 27, Michael 28. Layout unchanged; no number estimated. Raw header/footer tags added to every changed file. | 13:10 ET refresh: tails from 2026-12-12 re-pulled live for E1/E2/E3/C1/C2/M1/K1/K2 (both reps), D1-D8, G1, G2, G2d, X1-X6, C3 re-read; changes vs 11:30: D2 December 4 to 5, G1 Ben Engaged 32 to 31, Ben sent emails 12-15 7 to 8, Michael incoming emails week 12-14 6 to 11. B1/B4 LIMIT 1 footers unchanged (86/77/18/8) and file rows = footer+1. ARM-* and X7 not re-pulled this refresh (carried from 11:30). Spot re-run: D2 Dec count and Ben's 12-15 sent emails agree with the screen. | 15:5x ET refresh: tails from 2026-12-11 re-pulled live for E1/E2/E3/C1/C2/M1/K1/K2/C3 (both reps), D1-D8, G1, G2, G2d, X1-X7 and ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered). B1/B4 LIMIT 1 footers moved (Ben B1 86 to 88, B4 18 to 20; Michael B1 77 to 78, B4 8): B1/B4 re-pulled in full for both reps; added giddens homes to B1_mike and hopper communities to B4_ben (Hopper already in Ben's pre-window set B3). Giddens Homes (new Michael builder, first email 2026-12-15) verified by V2_mike/V5_mike (empty). Ben V2/V5 unchanged (44 ids, no new candidate). Spot checks: D2 December 5 = 5 distinct deals in D4 (HDI_VCI_KNX and DalamarHomes counted by aggregate only); Ben sent emails 2026-12-15 E1 10 = 10 distinct K1 activity ids dated 12-15 (Robuck x2, Harpeth, Cross, Skyline, Roots, Bridgetower, Sylvan, Avenue One, Veer, TruForge, Impression minus shared ids). Changes since 13:4x: Ben calls 12-15 6 to 11, emails 8 to 10; Michael emails 12-15 3; D2 Dec 4 to 5 (Kinger_Alderwood_CLT), X4 Michael 14 to 15, ARM-E 51 to 52, ARM-C 32 to 36, ARM-R 16, ARM-D 1. CB1 not on record. Layout unchanged; nothing estimated."
  },
  "queries": {
   "B1 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name [tail from 2026-12-03 re-pulled 2026-12-04; ids already in the set keep their earlier minimum] [tail from 2026-12-04 re-pulled 2026-12-09; ids already in the set keep their earlier minimum] [tail from 2026-12-08 re-pulled 2026-12-11; ids already in the set keep their earlier minimum] [2026-12-11 refresh: tail from 2026-12-08 re-pulled; ids already in set keep earlier minimum]",
@@ -41,8 +41,8 @@
   "C1 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-11-30' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_call_direction [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
   "C2 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [week 2026-11-30 re-pulled 2026-12-04] [rows from 2026-12-07 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
   "C2 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-30' GROUP BY DATE_TRUNC(hs_timestamp, 'WEEK'), hs_call_disposition [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [week 2026-11-30 re-pulled 2026-12-04] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
-  "C3 (Ben Conte)": "C3 ben [pulled 2026-12-14 mid-day refresh]",
-  "C3 (Michael Lipman)": "C3 mike [pulled 2026-12-14]",
+  "C3 (Ben Conte)": "C3 ben [pulled 2026-12-15 15:5x ET refresh]",
+  "C3 (Michael Lipman)": "C3 mike [pulled 2026-12-15 15:5x ET refresh]",
   "D1": "D1 [pulled 2026-12-14]",
   "D2": "D2 [pulled 2026-12-14]",
   "D3": "D3 [pulled 2026-12-14]",
@@ -67,19 +67,19 @@
   "M1 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
   "M1 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
   "V2 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31197305698','31385767760','31441044760','31544989261','31650454351','35134229784','35376042924','36311530405','39089855536','39089917359','39505265202','43251208863','45165131032','45366948725','53545187162','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','58963950500','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','61770317589','61846618006','62139887013','62247088476','62356610688','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name",
-  "V2 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864','20622672555','62356544840','62356547696') GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "V2 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864','20622672555','62356544840','62356547696','62640898333') GROUP BY COMPANY.hs_object_id, COMPANY.name",
   "V5 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31197305698','31385767760','31441044760','31544989261','31650454351','35134229784','35376042924','36311530405','39089855536','39089917359','39505265202','43251208863','45165131032','45366948725','53545187162','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','58963950500','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','61770317589','61846618006','62139887013','62247088476','62356610688','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name",
-  "V5 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864','20622672555','62356544840','62356547696') GROUP BY COMPANY.hs_object_id, COMPANY.name",
-  "X1": "X1 [pulled 2026-12-11 4th refresh]",
-  "X2": "X2 [pulled 2026-12-11 4th refresh]",
-  "X3": "X3 [pulled 2026-12-11 4th refresh]",
-  "X4": "X4 [pulled 2026-12-11 4th refresh]",
-  "X5": "X5 [pulled 2026-12-11 4th refresh]",
-  "X6": "X6 [pulled 2026-12-11 4th refresh]",
+  "V5 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864','20622672555','62356544840','62356547696','62640898333') GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "X1": "X1 [pulled 2026-12-15 15:5x ET refresh]",
+  "X2": "X2 [pulled 2026-12-15 15:5x ET refresh]",
+  "X3": "X3 [pulled 2026-12-15 15:5x ET refresh]",
+  "X4": "X4 [pulled 2026-12-15 15:5x ET refresh]",
+  "X5": "X5 [pulled 2026-12-15 15:5x ET refresh]",
+  "X6": "X6 [pulled 2026-12-15 15:5x ET refresh]",
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-15",
- "generated_at": "2026-12-15T13:43:01-05:00",
+ "generated_at": "2026-12-15T15:54:59-05:00",
  "previous_run": "2026-12-14",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -313,12 +313,12 @@
   ],
   "from_builders_ever_engaged": 4,
   "submissions_total": 5,
-  "engaged_now_total": 120,
+  "engaged_now_total": 121,
   "engaged_now_by_owner": {
    "Ben Conte": 31,
    "Unassigned": 25,
    "Ryan Stroker": 24,
-   "Michael Lipman": 16,
+   "Michael Lipman": 17,
    "Gavin OHara": 8,
    "Jeremy King": 5,
    "Christopher Hubler": 4,
@@ -333,10 +333,10 @@
   "arms": {
    "loop": {
     "builders": 24,
-    "touches": 42,
+    "touches": 46,
     "emails_sent": 26,
-    "calls_logged": 16,
-    "calls_spoken": 4,
+    "calls_logged": 20,
+    "calls_spoken": 5,
     "replied": 3,
     "met": 0,
     "replied_or_met": 3,
@@ -347,8 +347,8 @@
    },
    "control": {
     "builders": 27,
-    "touches": 38,
-    "emails_sent": 22,
+    "touches": 39,
+    "emails_sent": 23,
     "calls_logged": 16,
     "calls_spoken": 3,
     "replied": 2,
@@ -366,7 +366,11 @@
   "min_per_arm": 120,
   "comparison": null,
   "comparison_note": "too early to compare: loop 24, control 27 builders; needs 120 in each arm",
-  "call_exit": null,
+  "call_exit": {
+   "connect_rate": 0.25,
+   "below_exit": false,
+   "calls_logged": 20
+  },
   "call_exit_rule": "logged calls connect below 1 in 20 (spoken = Connected or Verified Contact); flag needs at least 20 logged calls",
   "pulls_missing": [],
   "pulls_incomplete": [],
@@ -404,8 +408,8 @@
      "touches": 17,
      "email_replies": 2,
      "call_replies_connected": null,
-     "new_builders": 4,
-     "engaged_entered": 2,
+     "new_builders": 5,
+     "engaged_entered": 3,
      "submissions": 1,
      "capital_review": 0,
      "replies": null
@@ -436,8 +440,8 @@
      "touches": 84,
      "email_replies": 7,
      "call_replies_connected": null,
-     "new_builders": 12,
-     "engaged_entered": 5,
+     "new_builders": 13,
+     "engaged_entered": 6,
      "submissions": 3,
      "capital_review": 2,
      "replies": null
@@ -632,9 +636,9 @@
      "touches": 17,
      "email_replies": 2,
      "call_replies_connected": null,
-     "new_builders": 4,
+     "new_builders": 5,
      "replies": null,
-     "engaged_entered": 2,
+     "engaged_entered": 3,
      "submissions": 1,
      "capital_review": 0
     }
@@ -644,11 +648,11 @@
      "2026-11-30",
      "2026-12-15"
     ],
-    "builders_touched": 57,
+    "builders_touched": 58,
     "meets": 0,
     "calls_short": 10,
-    "touches_short": 47,
-    "with_zero_calls": 49,
+    "touches_short": 48,
+    "with_zero_calls": 50,
     "complete": true
    },
    "cadence_rows": [
@@ -777,6 +781,20 @@
      "next_touch_due": "now (5 more touch(es), 3 call(s))",
      "status": "touches short",
      "new_builder_in_window": false
+    },
+    {
+     "builder": "Giddens Homes",
+     "company_id": "62640898333",
+     "touches": 1,
+     "calls": 0,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-12-15",
+     "last_touch": "2026-12-15",
+     "next_touch_due": "now (5 more touch(es), 3 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2027-01-07",
+     "fell_behind_yesterday": false
     },
     {
      "builder": "Group Three Builders",
@@ -1365,6 +1383,7 @@
    "new_builder_names_window": [
     "cmc homes",
     "exeter building company",
+    "giddens homes",
     "shail construction llc",
     "speight built, llc"
    ],
@@ -1380,7 +1399,7 @@
     "2026-11-23": 45,
     "2026-11-30": 71,
     "2026-12-07": 47,
-    "2026-12-14": 11
+    "2026-12-14": 12
    },
    "last_14_days": {
     "window": [
@@ -1409,7 +1428,7 @@
    ],
    "b_set": {
     "pre_window_companies": 613,
-    "window_companies": 77,
+    "window_companies": 78,
     "pre_complete": true,
     "window_complete": true,
     "pre_sets_short_but_verified_directly": []
@@ -1456,14 +1475,14 @@
      "replies": 8
     },
     "week_to_date": {
-     "emails_sent": 12,
+     "emails_sent": 13,
      "emails_bounced": 0,
-     "calls_outbound": 7,
+     "calls_outbound": 11,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 19,
-     "email_replies": 9,
+     "touches": 24,
+     "email_replies": 10,
      "call_replies_connected": null,
      "new_builders": 1,
      "engaged_entered": 2,
@@ -1488,14 +1507,14 @@
      "replies": 16
     },
     "month_to_date": {
-     "emails_sent": 61,
+     "emails_sent": 62,
      "emails_bounced": 0,
-     "calls_outbound": 25,
+     "calls_outbound": 29,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 11,
-     "touches": 86,
-     "email_replies": 26,
+     "touches": 91,
+     "email_replies": 27,
      "call_replies_connected": null,
      "new_builders": 10,
      "engaged_entered": 16,
@@ -1684,14 +1703,14 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-15",
      "partial": true,
-     "emails_sent": 12,
+     "emails_sent": 13,
      "emails_bounced": 0,
-     "calls_outbound": 7,
+     "calls_outbound": 11,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 19,
-     "email_replies": 9,
+     "touches": 24,
+     "email_replies": 10,
      "call_replies_connected": null,
      "new_builders": 1,
      "replies": null,
@@ -1705,10 +1724,10 @@
      "2026-11-30",
      "2026-12-15"
     ],
-    "builders_touched": 58,
+    "builders_touched": 59,
     "meets": 0,
     "calls_short": 7,
-    "touches_short": 51,
+    "touches_short": 52,
     "with_zero_calls": 41,
     "complete": true
    },
@@ -2058,18 +2077,6 @@
      "fell_behind_yesterday": false
     },
     {
-     "builder": "Robuck Homes",
-     "company_id": "28686608824",
-     "touches": 2,
-     "calls": 1,
-     "texts_logged_as_calls": 0,
-     "first_in_window": "2026-12-15",
-     "last_touch": "2026-12-15",
-     "next_touch_due": "now (4 more touch(es), 2 call(s))",
-     "status": "touches short",
-     "new_builder_in_window": false
-    },
-    {
      "builder": "ARK Homes",
      "company_id": "60369826838",
      "touches": 3,
@@ -2104,6 +2111,18 @@
      "first_in_window": "2026-12-04",
      "last_touch": "2026-12-10",
      "next_touch_due": "now (3 more touch(es), 3 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
+    },
+    {
+     "builder": "HOPPER COMMUNITIES",
+     "company_id": "20360293642",
+     "touches": 3,
+     "calls": 3,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-12-15",
+     "last_touch": "2026-12-15",
+     "next_touch_due": "now (3 more touch(es), 0 call(s))",
      "status": "touches short",
      "new_builder_in_window": false
     },
@@ -2210,6 +2229,18 @@
      "new_builder_in_window": true,
      "window_closes": "2027-01-04",
      "fell_behind_yesterday": false
+    },
+    {
+     "builder": "Robuck Homes",
+     "company_id": "28686608824",
+     "touches": 4,
+     "calls": 2,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-12-15",
+     "last_touch": "2026-12-15",
+     "next_touch_due": "now (2 more touch(es), 1 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": false
     },
     {
      "builder": "Skyline Homes",
@@ -2450,7 +2481,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 21
+    "2026-12-14": 22
    },
    "last_14_days": {
     "window": [
@@ -2458,17 +2489,17 @@
      "2026-12-15"
     ],
     "days": 14,
-    "calls_outbound": 25,
-    "calls_connected": 7,
+    "calls_outbound": 29,
+    "calls_connected": 8,
     "connect_rate_pct": 28,
     "outcomes": {
-     "Left voicemail": 10,
-     "No answer": 7,
-     "Connected": 7,
+     "Left voicemail": 11,
+     "No answer": 9,
+     "Connected": 8,
      "Wrong number": 1
     },
-    "emails_sent": 55,
-    "email_replies": 26,
+    "emails_sent": 56,
+    "email_replies": 27,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",
@@ -2481,7 +2512,7 @@
    ],
    "b_set": {
     "pre_window_companies": 754,
-    "window_companies": 87,
+    "window_companies": 88,
     "pre_complete": true,
     "window_complete": true,
     "pre_sets_short_but_verified_directly": [
@@ -2519,9 +2550,9 @@
    "outreach_date_set_total": 185,
    "outreach_date_set_nothing_logged": 0,
    "latest_outreach_attempted_date": "2026-08-06",
-   "engaged_total_now": 16,
-   "engaged_no_outreach_date": 14,
-   "engaged_no_engaged_date": 13,
+   "engaged_total_now": 17,
+   "engaged_no_outreach_date": 15,
+   "engaged_no_engaged_date": 14,
    "engaged_nothing_logged": 0,
    "engaged_no_outreach_date_names": [
     "Roofstock",
@@ -2537,7 +2568,8 @@
     "Merino & Associates",
     "BUILDI",
     "BBE Law",
-    "Exeter Building Company"
+    "Exeter Building Company",
+    "Celestial Fund"
    ]
   },
   "ben": {
@@ -2770,6 +2802,12 @@
    "owner": "Ben Conte",
    "engaged_date": "",
    "last_logged": "2026-12-10"
+  },
+  {
+   "company": "Celestial Fund",
+   "owner": "Michael Lipman",
+   "engaged_date": "",
+   "last_logged": "2026-06-18"
   }
  ],
  "gaps": [

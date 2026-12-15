@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-15T18:41:23Z",
+ "_pulled_at": "2026-12-15T20:53:04Z",
  "_date": "2026-12-15",
  "_source": "HubSpot COMPANY query_crm_data, read-only; companies behind Keenan's lead tabs (data/sheet-2026-12-15)",
  "_query": {
@@ -758,7 +758,7 @@
    "lifecyclestage": "lead",
    "engagement_status": "",
    "lead_disposition": "",
-   "owner_id": "",
+   "owner_id": "81820750",
    "deals": 0
   }
  }

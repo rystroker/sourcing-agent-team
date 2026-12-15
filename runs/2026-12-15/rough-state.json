@@ -38,9 +38,9 @@
   "refill suggests, the Pool decides: mike 1; ben 3 suggested on the Allocation Pool, waiting for Ryan's release"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "736b3ab799cda7851352bdf841fb9df2eba7e0e35032f5ec93dc614542b1e06d",
-  "launch/engage-checks.json": "2dc067c9f55dd4d7d5499d1fdc15a10582bff02c602f73233c74059e62bd2021",
-  "rough-activity-hubspot.csv": "920f51332fa3d373d82e1d89137d93f1d9037e9fffc2ae757ef21bdd6e3fc17a"
+  "builder-history.csv": "4cac366fead2f40850626f654cac7042ec9eaffc22bfb21e6e9cef09956fabd3",
+  "launch/engage-checks.json": "52903db1eab7c3714892c52577fe1caa950f8c52f7196ae0450afb1dc3fe0c3c",
+  "rough-activity-hubspot.csv": "71f96589f28c91bdaca24af492984fc8f18481a42659562bfb593a61ae939cee"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-15)",
  "reps": {
@@ -1109,8 +1109,21 @@
     {
      "arm": "loop",
      "builder": "Robuck Homes",
-     "calls": 1,
+     "calls": 2,
      "calls_without_disposition": 0,
+     "check": {
+      "at": "2026-12-15T19:45:46.277Z",
+      "by": "u_b3GAALhjHGSHLBTiN1sGLg",
+      "financing": "Yes, lined up",
+      "loan_check_ours": "not screened",
+      "loan_check_result": "a loan is in place",
+      "loan_kind": "Bank line",
+      "lots_fix": "",
+      "lots_ok": "Right",
+      "project_ok": "Right",
+      "stage_fix": "Plan approved",
+      "stage_ok": "Fix"
+     },
      "circles": [
       [
        "g",
@@ -1145,7 +1158,7 @@
      ],
      "company_id": "28686608824",
      "day": 1,
-     "emails": 1,
+     "emails": 2,
      "entered": "2026-12-14",
      "event_date": "2026-12-15",
      "filed": "2026-10-15",
@@ -1267,7 +1280,7 @@
      "slot": 16,
      "steps_done": 2,
      "texts": 0,
-     "touches": 2,
+     "touches": 4,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     }
@@ -2215,12 +2228,12 @@
     {
      "arm": "loop",
      "builder": "Hopper Communities",
-     "calls": 0,
+     "calls": 3,
      "calls_without_disposition": 0,
      "circles": [
       [
        "o",
-       "Day 1 call + Email 1: not started",
+       "Day 1: call 2026-12-15 · Email 1 due 2026-12-15",
        "call+email"
       ],
       [
@@ -2230,45 +2243,45 @@
       ],
       [
        "o",
-       "Day 5 follow-up call: not started",
+       "Day 5 follow-up call: due 2026-12-21",
        "call"
       ],
       [
        "o",
-       "Day 6 Email 2: not started",
+       "Day 6 Email 2: due 2026-12-22",
        "email"
       ],
       [
        "o",
-       "Day 8 follow-up call: not started",
+       "Day 8 follow-up call: due 2026-12-24",
        "call"
       ],
       [
        "o",
-       "Day 10 Email 3: not started",
+       "Day 10 Email 3: due 2026-12-29",
        "email"
       ]
      ],
      "company_id": "20360293642",
-     "day": 0,
+     "day": 1,
      "emails": 0,
      "entered": "2026-12-01",
      "filed": "2026-09-30",
      "flag": "12 qualifying plats on the sheet",
      "from_warm_list": false,
      "key": "P-37119-00420|Hopper Communities",
-     "last_touch": null,
+     "last_touch": "2026-12-15",
      "loop_start": "2026-12-01",
-     "loop_started": null,
+     "loop_started": "2026-12-15",
      "loop_summary": {
       "days_late": 0,
       "finished": false,
-      "group": "notstarted",
+      "group": "today",
       "live_steps": 6,
-      "next_due": "",
-      "next_label": "Day 1 call · starts with your first attempt",
+      "next_due": "2026-12-15",
+      "next_label": "Day 1 Email 1",
       "overdue": 0,
-      "steps_done": 0,
+      "steps_done": 1,
       "window_closed": false
      },
      "lots": "20",
@@ -2281,12 +2294,12 @@
        "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": null,
+       "done": "2026-12-15",
        "due": "2026-12-15",
        "kind": "call",
        "label": "Day 1 call",
        "live": true,
-       "status": "not started",
+       "status": "done on time",
        "step": 1
       },
       {
@@ -2298,7 +2311,7 @@
        "kind": "email",
        "label": "Day 1 Email 1",
        "live": true,
-       "status": "not started",
+       "status": "due",
        "step": 2
       },
       {
@@ -2322,7 +2335,7 @@
        "kind": "call",
        "label": "Day 5 follow-up call",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 4
       },
       {
@@ -2334,7 +2347,7 @@
        "kind": "email",
        "label": "Day 6 Email 2",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 5
       },
       {
@@ -2346,7 +2359,7 @@
        "kind": "call",
        "label": "Day 8 follow-up call",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 6
       },
       {
@@ -2358,7 +2371,7 @@
        "kind": "email",
        "label": "Day 10 Email 3",
        "live": true,
-       "status": "not started",
+       "status": "upcoming",
        "step": 7
       }
      ],
@@ -2368,9 +2381,9 @@
      "site_code": "P-37119-00420",
      "slot": 5,
      "status": "filled",
-     "steps_done": 0,
+     "steps_done": 1,
      "texts": 0,
-     "touches": 0,
+     "touches": 3,
      "type": "plan filed",
      "why": "plan filed 2026-09-30 (62 days ago), 20 lots"
     },
@@ -3841,19 +3854,9 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "builder": "Robuck Homes",
-     "check": "pending",
-     "company_id": "28686608824",
-     "filed": "2026-10-15",
-     "flag": "loan screen not possible (Wake); lost a deal before (disposition: Lost deal): ask why; known builder: 4 - Engaged",
-     "locked_on": "2026-12-15",
-     "lots": "32",
-     "noLoan": false,
-     "project": "Summerdale II",
-     "site_code": "NL-14A4808F",
      "slot": 16,
-     "status": "locked",
-     "type": "plan filed"
+     "status": "open",
+     "vacated_on": "2026-12-15"
     },
     {
      "arm": "control",
@@ -4097,14 +4100,14 @@
      "why": "plan filed 2026-06-30 (168 days ago), 19 lots, no construction loan on record"
     },
     {
-     "builder": "CLEAR CONSTRUCTION GROUP",
+     "builder": "LEMA Properties",
      "company_id": "",
-     "key": "NL-684165C2|CLEAR CONSTRUCTION GROUP",
-     "lots": "5",
+     "key": "NL-98FD9A0F|LEMA Properties",
+     "lots": "7",
      "pick": "Ben",
-     "project": "DSLC - 1013 GARDNER STREET",
+     "project": "Napoleon Gardens",
      "rank": 3,
-     "why": "plan filed 2026-10-19 (57 days ago), 5 lots"
+     "why": "plat recorded 2026-08-06 (131 days ago), 7 lots, no construction loan on record"
     }
    ]
   },
@@ -7069,8 +7072,8 @@
      "calls_without_disposition": 0,
      "circles": [
       [
-       "o",
-       "Attempt 1: your own cadence",
+       "g",
+       "Attempt 1 logged",
        "touch"
       ],
       [
@@ -7100,25 +7103,25 @@
       ]
      ],
      "company_id": "62640898333",
-     "day": 0,
-     "emails": 0,
+     "day": 1,
+     "emails": 1,
      "entered": "2026-12-14",
      "filed": "2026-10-13",
      "flag": "new; call now; new name (create in HubSpot)",
      "from_warm_list": false,
      "key": "NL-4DF1C0C8|Giddens Homes",
-     "last_touch": null,
+     "last_touch": "2026-12-15",
      "loop_start": "2026-12-14",
-     "loop_started": null,
+     "loop_started": "2026-12-15",
      "loop_summary": {
       "days_late": 0,
       "finished": false,
-      "group": "notstarted",
+      "group": "later",
       "live_steps": 7,
       "next_due": "",
       "next_label": "Your own cadence",
       "overdue": 0,
-      "steps_done": 0,
+      "steps_done": 1,
       "window_closed": false
      },
      "lots": "35",
@@ -7219,9 +7222,9 @@
      "site_code": "NL-4DF1C0C8",
      "slot": 16,
      "status": "filled",
-     "steps_done": 0,
+     "steps_done": 1,
      "texts": 0,
-     "touches": 0,
+     "touches": 1,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     },
@@ -7913,14 +7916,14 @@
    ],
    "suggested": [
     {
-     "builder": "LEMA Properties",
+     "builder": "CLEAR CONSTRUCTION GROUP",
      "company_id": "",
-     "key": "NL-98FD9A0F|LEMA Properties",
-     "lots": "7",
+     "key": "NL-684165C2|CLEAR CONSTRUCTION GROUP",
+     "lots": "5",
      "pick": "Mike",
-     "project": "Napoleon Gardens",
+     "project": "DSLC - 1013 GARDNER STREET",
      "rank": 1,
-     "why": "plat recorded 2026-08-06 (131 days ago), 7 lots, no construction loan on record"
+     "why": "plan filed 2026-10-19 (57 days ago), 5 lots"
     }
    ]
   }

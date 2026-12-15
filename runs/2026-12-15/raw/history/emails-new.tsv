@@ -1,11 +1,13 @@
 Activity [hs_object_id]	Activity date [hs_timestamp]	Email subject [hs_email_subject]	Activity assigned to [hubspot_owner_id]	Email Direction [hs_email_direction]	Company [hs_object_id]
-123640718690	2026-12-15	41 Lots @ 32526 Hunt Rd Houston, TX	Ben Conte (404745642)	Outgoing (EMAIL)	31664329076
 123609563747	2026-12-15	Catching Up	Ben Conte (404745642)	Outgoing (EMAIL)	28686608824
-123618464579	2026-12-15	Re: Catching Up	Ben Conte (404745642)	Incoming (INCOMING_EMAIL)	28686608824
-123618409122	2026-12-15	Re: 141 Wilkinson Ct SE Concord, NC 28025	Ben Conte (404745642)	Outgoing (EMAIL)	62139887013
+123640718690	2026-12-15	41 Lots @ 32526 Hunt Rd Houston, TX	Ben Conte (404745642)	Outgoing (EMAIL)	31664329076
+123704520497	2026-12-15	Re: Catching Up	Ben Conte (404745642)	Outgoing (EMAIL)	28686608824
 123633688640	2026-12-15	Re: Alderwood Tega Cay	Michael Lipman (81820750)	Outgoing (EMAIL)	20360324871
+123618464579	2026-12-15	Re: Catching Up	Ben Conte (404745642)	Incoming (INCOMING_EMAIL)	28686608824
+123692288009	2026-12-15	12 lots @ 19438 Smith Circle Cornelius, NC	Ben Conte (404745642)	Outgoing (EMAIL)	62356610688
+123618409122	2026-12-15	Re: 141 Wilkinson Ct SE Concord, NC 28025	Ben Conte (404745642)	Outgoing (EMAIL)	62139887013
 123594037368	2026-12-15	Alderwood Tega Cay	Michael Lipman (81820750)	Incoming (INCOMING_EMAIL)	20360324871
 123444080166	2026-12-14	Reconnecting / Raleigh Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	62356544840
-123494987703	2026-12-14	Re: Reconnecting / Charlotte Construction	Michael Lipman (81820750)	Incoming (INCOMING_EMAIL)	20360324871
 123596121408	2026-12-14	Re: Reconnecting / Charlotte Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	20360324871
+123494987703	2026-12-14	Re: Reconnecting / Charlotte Construction	Michael Lipman (81820750)	Incoming (INCOMING_EMAIL)	20360324871
 123523266452	2026-12-14	Re: Reconnecting / Charlotte Construction	Michael Lipman (81820750)	Outgoing (EMAIL)	20360324871

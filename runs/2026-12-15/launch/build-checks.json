@@ -7,7 +7,6 @@
   "call_list": [],
   "card_link": [],
   "contact_record": [],
-  "contacts_git": [],
   "county": [],
   "dates": [
    "Priority project with no date: Evans Coghill Homes \u00b7 The Childers Subdivision (group 1)"
@@ -32,6 +31,7 @@
   "note": [],
   "old_run_write": [],
   "one_row": [],
+  "pii_tracked": [],
   "pool_hubspot": [],
   "pool_link": [],
   "pulls": [],

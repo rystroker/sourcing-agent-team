@@ -1,5 +1,5 @@
 {
- "pulled_at": "2026-12-15T18:39:20Z",
+ "pulled_at": "2026-12-15T20:50:31Z",
  "window_start": "2026-12-01",
  "engaged": [
   {
@@ -89,6 +89,12 @@
   {
    "id": "54348801352",
    "name": "River North Real Estate Partners",
+   "owner": "81820750",
+   "day": "2026-12-15"
+  },
+  {
+   "id": "55647434501",
+   "name": "Celestial Fund",
    "owner": "81820750",
    "day": "2026-12-15"
   },
