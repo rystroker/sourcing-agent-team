@@ -1,0 +1,15 @@
+{
+  "_about": "Every check scripts/refresh_today.py can raise before a publish (Ryan, 2026-12-15, 'a': parts 1 and 4). level 'app' blocks the publish and must name the runbook step that clears it (clears_by: a heading or text found in .claude/skills/daily/data-refresh.md); level 'lead' never blocks: the lead waits at its gate and the publish goes ahead; level 'stop' blocks and needs a person (owner). check_run's self-test fails an id used in refresh_today.py that is missing here, or an 'app' entry whose clears_by text is not in the runbook.",
+  "runbook": ".claude/skills/daily/data-refresh.md",
+  "checks": {
+    "app_db_copy": {"level": "app", "what": "Rep answers and Ryan's releases copied over an hour ago", "clears_by": "## 4. The Rough block"},
+    "rough_stale": {"level": "app", "what": "The Rough is older than today's HubSpot activity", "clears_by": "## 4. The Rough block"},
+    "live_check": {"level": "app", "what": "Live apps not read against the publish ledger in the last hour", "clears_by": "publish_ledger.py --check"},
+    "outside_publish": {"level": "stop", "what": "An outside publish is live on an app", "owner": "the thread that published it ports it into code; or Ryan says yes to overwrite"},
+    "health:hubspot": {"level": "app", "what": "HubSpot pull not ok", "clears_by": "## 2. Full HubSpot refresh"},
+    "health:elementix": {"level": "lead", "what": "Elementix loan re-checks due: those builders show 'not screened' and cannot fill a Rough slot until the morning run screens them"},
+    "health:*": {"level": "app", "what": "Any other data-health source with a Claude fix", "clears_by": "## 2. Full HubSpot refresh"},
+    "web_queue": {"level": "lead", "what": "Rough builders waiting for a web lookup: they wait at the web gate (daily SKILL step 1a6)"},
+    "radar_web": {"level": "lead", "what": "Radar leads waiting for a web lookup: they stay out of the Pool until looked up (daily SKILL step 1a6; at approval once the Signal Radar thread ships it)"}
+  }
+}

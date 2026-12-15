@@ -80,8 +80,8 @@
 ]
 },
 "homebuilder": {
-"held": 132,
-"flag": 116,
+"held": 133,
+"flag": 115,
 "pass": 68,
 "held_ids": [
 "pi:10009651",
@@ -214,14 +214,15 @@
 "pi:1650638",
 "pi:1650634",
 "pi:10025376",
+"pi:10025301",
 "pi:10025070",
 "pi_raleigh:11268823"
 ]
 },
 "project": {
 "held": 33,
-"flag": 90,
-"pass": 193,
+"flag": 95,
+"pass": 188,
 "held_ids": [
 "pi:1451351",
 "pi:6724873",
@@ -265,10 +266,15 @@
 "held_ids": []
 },
 "theirs": {
-"held": 0,
-"flag": 310,
-"pass": 6,
-"held_ids": []
+"held": 4,
+"flag": 272,
+"pass": 40,
+"held_ids": [
+"pi_raleigh:10639138",
+"pi_raleigh:24136992",
+"pi:1649947",
+"pi:12720075"
+]
 },
 "contact_on_file": {
 "held": 0,
@@ -307,5 +313,5 @@
 "held_ids": []
 }
 },
-"built_at": "2026-12-15 16:42 ET"
+"built_at": "2026-12-15 17:04 ET"
 }

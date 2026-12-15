@@ -6,15 +6,20 @@
 "steps": {
 "held: homebuilder": 124,
 "held: timely": 70,
-"waiting on homebuilder, theirs": 48,
+"waiting on homebuilder, theirs": 32,
 "your approval": 24,
+"waiting on homebuilder": 16,
 "held: project": 12,
-"waiting on homebuilder, not_financed, theirs": 11,
 "Needs HubSpot": 9,
-"waiting on homebuilder, project, theirs": 9,
+"waiting on homebuilder, not_financed, theirs": 9,
+"waiting on homebuilder, project": 5,
 "waiting on homebuilder, project, not_financed, theirs": 5,
-"waiting on project, not_financed, theirs": 2,
-"waiting on project, theirs": 2
+"waiting on homebuilder, project, theirs": 4,
+"waiting on project, theirs": 2,
+"held: theirs": 1,
+"waiting on project, not_financed": 1,
+"waiting on homebuilder, not_financed": 1,
+"waiting on project, not_financed, theirs": 1
 },
 "by_gate": {
 "timely": {
@@ -23,13 +28,13 @@
 "held": 70
 },
 "homebuilder": {
-"held": 132,
+"held": 133,
 "pass": 68,
-"flag": 116
+"flag": 115
 },
 "project": {
-"pass": 193,
-"flag": 90,
+"pass": 188,
+"flag": 95,
 "held": 33
 },
 "not_financed": {
@@ -37,8 +42,9 @@
 "flag": 125
 },
 "theirs": {
-"flag": 310,
-"pass": 6
+"flag": 272,
+"pass": 40,
+"held": 4
 },
 "contact_on_file": {
 "flag": 223,
@@ -135,10 +141,9 @@
 "builder": "Marbella Homes LLC (Nidal Abuata)",
 "project": "Winzer Heights",
 "step": "Needs HubSpot",
-"sig": "timely+ homebuilder+ project+ not_financed? theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilder+ project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "not_financed": "loan check loan intel",
-"theirs": "address check not run yet",
 "hubspot": "Needs HubSpot: contact, lead"
 },
 "gates": {
@@ -159,8 +164,8 @@
 "why": "loan check loan intel"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -311,7 +316,7 @@
 "step": "Needs HubSpot",
 "sig": "timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet",
+"theirs": "parcel owner SUSANA SALAZAR not tied to the builder",
 "hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
@@ -333,7 +338,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner SUSANA SALAZAR not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -427,7 +432,7 @@
 "sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 7235 THERMAL FDP, Mecklenburg County, NC",
 "hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
@@ -449,7 +454,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 7235 THERMAL FDP, Mecklenburg County, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -658,7 +663,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner CUDA INVESTMENTS LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -680,7 +685,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner CUDA INVESTMENTS LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -716,7 +721,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -738,7 +743,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -830,11 +835,10 @@
 "builder": "D & L Building Services LLC (Ali Akhavan)",
 "project": "Alabama Commons",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -855,8 +859,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner D & L BUILDING SERVICES LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -952,7 +956,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check no address",
-"theirs": "address check not run yet",
+"theirs": "parcel owner JUAN SANCHEZ & MENCIA SANTODOMINGO not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -974,7 +978,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner JUAN SANCHEZ & MENCIA SANTODOMINGO not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1010,7 +1014,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 17 TATER LN LILLINGTON, NC 27546",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1032,7 +1036,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 17 TATER LN LILLINGTON, NC 27546"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1065,11 +1069,10 @@
 "builder": "Epic Construction Services LLC",
 "project": "PRAP2609-0003 (PREDEV/A)",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1090,8 +1093,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner EPIC CONSTRUCTION SERVICES LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1124,11 +1127,10 @@
 "builder": "Bridgeport Homes",
 "project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "not_financed": "loan check not checked",
-"theirs": "address check not run yet",
 "hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
@@ -1149,8 +1151,8 @@
 "why": "loan check not checked"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner BRIDGEPORT HOMES LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -1183,10 +1185,9 @@
 "builder": "Cabletex Communications LLC",
 "project": "Schurmier Residences",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1207,8 +1208,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1241,11 +1242,10 @@
 "builder": "Chapter Investments HTX V LLC (plat owner)",
 "project": "Chapter at Bland replat no 1",
 "step": "your approval",
-"sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder? project+ not_financed? theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"not_financed": "loan check unclear",
-"theirs": "address check not run yet"
+"not_financed": "loan check unclear"
 },
 "gates": {
 "timely": {
@@ -1265,8 +1265,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CHAPTER INVESTMENTS HTX V LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -1302,7 +1302,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1324,7 +1324,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1356,12 +1356,11 @@
 "id": "pi:10026205",
 "builder": "Mesa Vieyra Enterprise LLC",
 "project": "Toliver Street Townhomes",
-"step": "waiting on homebuilder, project, theirs",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, project",
+"sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "product or stage to confirm",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1382,8 +1381,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner MESA VIEYRA ENTERPRISE LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1391,7 +1390,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, project, theirs"
+"why": "waits until gates 1-5 pass: homebuilder, project"
 },
 "approval": {
 "result": "n/a",
@@ -1415,12 +1414,12 @@
 "id": "pi_raleigh:10639138",
 "builder": "Multiple custom builders",
 "project": "LAUREL RIDGE ESTATE",
-"step": "waiting on homebuilder, not_financed, theirs",
-"sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: theirs",
+"sig": "timely+ homebuilder? project+ not_financed? theirsx contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "not_financed": "loan check no address",
-"theirs": "address check not run yet",
+"theirs": "parcel owner POYTHRESS CONSTRUCTION CO INC is another builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1441,8 +1440,8 @@
 "why": "loan check no address"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "held",
+"why": "parcel owner POYTHRESS CONSTRUCTION CO INC is another builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1450,11 +1449,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, not_financed, theirs"
+"why": "held at theirs"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "held at theirs"
 },
 "hubspot": {
 "result": "n/a",
@@ -1474,11 +1473,10 @@
 "id": "pi:10026370",
 "builder": "AV Properties Joint Venture LLC (VMA Portfolios)",
 "project": "Brookfield Residences Park",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1499,8 +1497,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner AV PROPERTIES JOINT VENTURE LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1508,7 +1506,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -1535,7 +1533,7 @@
 "step": "Needs HubSpot",
 "sig": "timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "hubspot": "Needs HubSpot: company, contact, lead"
 },
 "gates": {
@@ -1557,7 +1555,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -1589,11 +1587,10 @@
 "id": "pi:10026291",
 "builder": "Parker Keaton Properties LLC",
 "project": "Farmer Park Residences",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1614,8 +1611,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner PARKER KEATON PROPERTIES LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1623,7 +1620,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -1647,11 +1644,10 @@
 "id": "pi:10025656",
 "builder": "Jose Huerta Medina",
 "project": "Martin View Heights",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1672,8 +1668,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner BLUE ORCHID DEVELOPMENT LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1681,7 +1677,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -1709,7 +1705,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1731,7 +1727,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1880,11 +1876,10 @@
 "id": "pi:10025647",
 "builder": "AZ Homes LLC (Mohammad Albitar)",
 "project": "MDA Development",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -1905,8 +1900,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -1914,7 +1909,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -2057,7 +2052,7 @@
 "step": "Needs HubSpot",
 "sig": "timely+ homebuilder+ project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"theirs": "address check not run yet",
+"theirs": "parcel owner MARCIO FERREIRA not tied to the builder",
 "hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
@@ -2079,7 +2074,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner MARCIO FERREIRA not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -2173,7 +2168,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner THOMAS LALICATA not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2195,7 +2190,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner THOMAS LALICATA not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2288,7 +2283,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -2309,7 +2304,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -2404,7 +2399,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner DANIEL MILHOLLAND not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2426,7 +2421,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner DANIEL MILHOLLAND not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2462,7 +2457,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: web: web lookup",
-"theirs": "address check not run yet",
+"theirs": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2484,7 +2479,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2521,7 +2516,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2543,7 +2538,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2580,7 +2575,7 @@
 "evidence": {
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
-"theirs": "address check not run yet"
+"theirs": "parcel owner JARED BAIR & SARAH BAIR not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -2601,7 +2596,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner JARED BAIR & SARAH BAIR not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -2637,7 +2632,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet"
+"theirs": "parcel owner PATRICK DREWS & AMY DREWS not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -2658,7 +2653,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner PATRICK DREWS & AMY DREWS not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -2694,7 +2689,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner INTOWNHOMES LTD not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2716,7 +2711,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner INTOWNHOMES LTD not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2748,12 +2743,11 @@
 "id": "pi_raleigh:23996343",
 "builder": "HOMES BY DICKERSON INC",
 "project": "751 South, Excelsior Grand-Correction",
-"step": "waiting on project, not_financed, theirs",
-"sig": "timely+ homebuilder+ project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on project, not_financed",
+"sig": "timely+ homebuilder+ project? not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
 "not_financed": "loan check unclear",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2774,8 +2768,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner HOMES BY DICKERSON INC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2783,7 +2777,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: project, not_financed, theirs"
+"why": "waits until gates 1-5 pass: project, not_financed"
 },
 "approval": {
 "result": "n/a",
@@ -2870,7 +2864,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner MAYA ENTERPRISES GROUP LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2892,7 +2886,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner MAYA ENTERPRISES GROUP LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2924,12 +2918,11 @@
 "id": "pi_raleigh:19399487",
 "builder": "Telesis Construction Management LLC (not in Elementix)",
 "project": "6600 LEBANON RD MEBANE NC 27302",
-"step": "waiting on homebuilder, not_financed, theirs",
-"sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, not_financed",
+"sig": "timely+ homebuilder? project+ not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check unclear",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -2950,8 +2943,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner MEBANE DEVELOPMENT I LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -2959,7 +2952,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, not_financed, theirs"
+"why": "waits until gates 1-5 pass: homebuilder, not_financed"
 },
 "approval": {
 "result": "n/a",
@@ -2983,11 +2976,10 @@
 "id": "pi_raleigh:24075137",
 "builder": "Unknown; land sold to land-bank TPG AG EHC III Multi State 6 LLC",
 "project": "Shaw Ridge III",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3008,8 +3000,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CAPITAL PROPERTIES OF RALEIGH IV LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3017,7 +3009,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -3041,12 +3033,11 @@
 "id": "pi_raleigh:24137031",
 "builder": "Modern Real Estate Holdings (Fowler family)",
 "project": "1212 University Drive",
-"step": "waiting on homebuilder, project, theirs",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, project",
+"sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3067,8 +3058,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner MODERN REAL ESTATE HOLDINGS LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3076,7 +3067,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, project, theirs"
+"why": "waits until gates 1-5 pass: homebuilder, project"
 },
 "approval": {
 "result": "n/a",
@@ -3223,7 +3214,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "not_financed": "loan check not checked",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 5800 CHENOA DR, Wake County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3245,7 +3236,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 5800 CHENOA DR, Wake County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3281,7 +3272,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet"
+"theirs": "no exact parcel: 3328 A S ALSTON AVE, Durham County, NC"
 },
 "gates": {
 "timely": {
@@ -3302,7 +3293,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 3328 A S ALSTON AVE, Durham County, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -3391,11 +3382,10 @@
 "id": "pi_raleigh:477419",
 "builder": "CR 1306 & 0 LLC (project LLC)",
 "project": "1306 Creech Road Homes",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3416,8 +3406,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CR 1306 & 0 LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3425,7 +3415,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -3513,7 +3503,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check unclear",
-"theirs": "address check not run yet",
+"theirs": "parcel owner RCF I LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3535,7 +3525,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner RCF I LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3571,7 +3561,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner DEAN BYRNE & SUSAN BYRNE not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3593,7 +3583,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner DEAN BYRNE & SUSAN BYRNE not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3625,11 +3615,10 @@
 "id": "pi_raleigh:506210",
 "builder": "CSC Group LLC",
 "project": "0 GIDEON DR WAKE FOREST 27587",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3650,8 +3639,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner KENNETH INVESTMENT LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3659,7 +3648,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -3745,7 +3734,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC"
 },
 "gates": {
 "timely": {
@@ -3766,7 +3755,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -3802,7 +3791,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner MECLAND LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -3824,7 +3813,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner MECLAND LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -3857,11 +3846,10 @@
 "builder": "C L Harris Group",
 "project": "4717, 4716 Riverside-Property of Wilk W. Hix",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"project": "lot count not on record",
-"theirs": "address check not run yet"
+"project": "lot count not on record"
 },
 "gates": {
 "timely": {
@@ -3881,8 +3869,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner C L HARRIS GROUP INC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -4096,7 +4084,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner JOESPH KOEHLER not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -4117,7 +4105,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner JOESPH KOEHLER not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -4214,7 +4202,7 @@
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
 "not_financed": "loan check unclear",
-"theirs": "address check not run yet",
+"theirs": "parcel owner PINE ROCK SOUTH LTD not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4236,7 +4224,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner PINE ROCK SOUTH LTD not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4269,11 +4257,11 @@
 "builder": "Broadway Townhomes LLC (David Gorman / Patrick Conway project LLCs)",
 "project": "120 Broadway Townhomes-Correction",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirsx contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -4293,8 +4281,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "held",
+"why": "parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -4327,9 +4315,10 @@
 "builder": "Hayden Marshburn Custom Homes LLC",
 "project": "3636 BAILEY MEADOWS DR",
 "step": "Needs HubSpot",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval+ hubspot? owner_set- enrolled-",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup? approval+ hubspot? owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"theirs": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC",
 "contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email",
 "hubspot": "Needs HubSpot: not read back yet"
@@ -4352,8 +4341,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "pass",
-"why": "parcel owner HAYDEN MARSHBURN CUSTOM HOMES LLC is the builder (registry)"
+"result": "flag",
+"why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4390,7 +4379,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 1012 W MURRAY AVE, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4412,7 +4401,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 1012 W MURRAY AVE, Durham County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4449,7 +4438,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4471,7 +4460,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4569,7 +4558,7 @@
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
 "not_financed": "loan check no address",
-"theirs": "address check not run yet"
+"theirs": "no exact parcel: 3720 RANDOLPH RD, Durham County, NC"
 },
 "gates": {
 "timely": {
@@ -4590,7 +4579,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 3720 RANDOLPH RD, Durham County, NC"
 },
 "contact_on_file": {
 "result": "pass",
@@ -4623,11 +4612,11 @@
 "builder": "Classic Homes",
 "project": "Redbud Place",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirsx contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner DRP MULTISTATE D 2 LLC bought on 2026-09-29, after the filing (2026-07-20), not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4648,8 +4637,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "held",
+"why": "parcel owner DRP MULTISTATE D 2 LLC bought on 2026-09-29, after the filing (2026-07-20), not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4743,7 +4732,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner MAMDOUH KAHEEL not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -4764,7 +4753,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner MAMDOUH KAHEEL not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -4802,7 +4791,7 @@
 "homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
-"theirs": "address check not run yet",
+"theirs": "parcel owner MHC MAGNOLIA VILLAGE LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4824,7 +4813,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner MHC MAGNOLIA VILLAGE LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -4977,7 +4966,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 2634 KIRK RD, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -4999,7 +4988,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 2634 KIRK RD, Durham County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5152,7 +5141,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5174,7 +5163,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5211,7 +5200,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner JASON ROBERT BERG REVOCABLE TRUST & KAYLEE MARIE SCHATZ REVOCABLE TRUST not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5233,7 +5222,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner JASON ROBERT BERG REVOCABLE TRUST & KAYLEE MARIE SCHATZ REVOCABLE TRUST not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5269,7 +5258,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5291,7 +5280,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5323,11 +5312,10 @@
 "id": "pi_raleigh:484319",
 "builder": "AC Homes I LLC",
 "project": "Ayinza Homes",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5348,8 +5336,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner AC HOMES I LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5357,7 +5345,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -5620,7 +5608,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "not_financed": "loan check loan intel",
-"theirs": "address check not run yet",
+"theirs": "parcel owner ESTATE OF BARBARA BOBO ARNOLD DECEASED not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5642,7 +5630,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner ESTATE OF BARBARA BOBO ARNOLD DECEASED not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5678,7 +5666,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5700,7 +5688,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5732,11 +5720,10 @@
 "id": "pi:10023593",
 "builder": "AFMC Holding Inc",
 "project": "Loduc Creek",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5757,8 +5744,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner AFMC HOLDING INC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5766,7 +5753,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -5794,7 +5781,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner PETER BAHAM not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5816,7 +5803,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner PETER BAHAM not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5852,7 +5839,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5874,7 +5861,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5910,7 +5897,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5932,7 +5919,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5964,11 +5951,10 @@
 "id": "pi:10025579",
 "builder": "Ultramar Investments LLC",
 "project": "Galicia",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -5989,8 +5975,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -5998,7 +5984,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -6023,11 +6009,10 @@
 "builder": "Brittmoore Founders District LLC (plat owner)",
 "project": "Winged Oaks",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project+ not_financed? theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
 "not_financed": "loan check loan intel",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6048,8 +6033,8 @@
 "why": "loan check loan intel"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CANNON OFFICE OWNER LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6085,7 +6070,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner AERIC OAK LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6107,7 +6092,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner AERIC OAK LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6139,11 +6124,10 @@
 "id": "pi:10026910",
 "builder": "Larsa Properties LLC (plat owner)",
 "project": "Bennington Homes",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6164,8 +6148,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner LARSA PROPERTIES LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6173,7 +6157,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -6203,7 +6187,7 @@
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "not_financed": "loan check unclear",
-"theirs": "address check not run yet",
+"theirs": "parcel owner BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6225,7 +6209,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6320,7 +6304,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner FORSYTH COUNTY not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6342,7 +6326,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner FORSYTH COUNTY not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6378,7 +6362,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -6399,7 +6383,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -6435,7 +6419,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner CAROLINA FOREST PRODUCTS INC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6457,7 +6441,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner CAROLINA FOREST PRODUCTS INC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6610,7 +6594,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner KELLY DODSON not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -6631,7 +6615,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner KELLY DODSON not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -6664,12 +6648,11 @@
 "builder": "Carolinas Properties (Mukesh Guntaka)",
 "project": "Rayna Springs - RTAP",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"not_financed": "loan check unclear",
-"theirs": "address check not run yet"
+"not_financed": "loan check unclear"
 },
 "gates": {
 "timely": {
@@ -6689,8 +6672,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner RAYNA PROPERTIES LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -6726,7 +6709,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6748,7 +6731,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6957,11 +6940,10 @@
 "id": "pi_raleigh:484175",
 "builder": "Development Partners",
 "project": "DSLC - Winters Hollow",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -6982,8 +6964,8 @@
 "why": "no mortgage records (Wake County)"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner DEVELOPMENT PARTNERS LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -6991,7 +6973,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -7073,11 +7055,10 @@
 "id": "pi:1650745",
 "builder": "Carmel Crossings LLC",
 "project": "Avalon Camel Commons II",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7098,8 +7079,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CARMEL CROSSINGS LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7107,7 +7088,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -7136,7 +7117,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner BROOKLYN PARTNERS LLC not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -7157,7 +7138,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner BROOKLYN PARTNERS LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -7252,7 +7233,7 @@
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner KANCHO PARASHAR LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7274,7 +7255,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner KANCHO PARASHAR LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7306,12 +7287,11 @@
 "id": "pi_raleigh:484450",
 "builder": "Tephra / Habitat Improvement (Stuart Cullinan)",
 "project": "DSLC - HOLMES ST TOWNS",
-"step": "waiting on homebuilder, project, theirs",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, project",
+"sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "product or stage to confirm",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7332,8 +7312,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner TEPHRA DEVELOPMENT LLC; HABITAT IMPROVEMENT LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7341,7 +7321,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, project, theirs"
+"why": "waits until gates 1-5 pass: homebuilder, project"
 },
 "approval": {
 "result": "n/a",
@@ -7369,7 +7349,7 @@
 "sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7391,7 +7371,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7427,7 +7407,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet"
+"theirs": "parcel owner SEMHAR WOLDESLASSIE not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -7448,7 +7428,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner SEMHAR WOLDESLASSIE not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -7484,7 +7464,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner TARA HELLER not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -7505,7 +7485,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner TARA HELLER not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -7596,12 +7576,11 @@
 "id": "pi:4934458",
 "builder": "Norman Merritt Investments LLC",
 "project": "2500000013 Norman Merritt Investments - Sutton Springs Rd",
-"step": "waiting on homebuilder, project, theirs",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, project",
+"sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7622,8 +7601,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner NORMAN MERRITT INVESTMENTS LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7631,7 +7610,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, project, theirs"
+"why": "waits until gates 1-5 pass: homebuilder, project"
 },
 "approval": {
 "result": "n/a",
@@ -7659,7 +7638,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -7680,7 +7659,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -7712,11 +7691,10 @@
 "id": "pi:1651436",
 "builder": "Real Estate Properties Holding LLC",
 "project": "Sledge Road",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7737,8 +7715,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner REAL ESTATE PROPERTIES HOLDING LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7746,7 +7724,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -7774,7 +7752,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner SCOTT ADAMS not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -7795,7 +7773,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner SCOTT ADAMS not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -7828,11 +7806,10 @@
 "builder": "Doval Builders",
 "project": "HERSHEY STREET TOWNHOMES",
 "step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"project": "product or stage to confirm",
-"theirs": "address check not run yet"
+"project": "product or stage to confirm"
 },
 "gates": {
 "timely": {
@@ -7852,8 +7829,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner HERSHEY WELLINGFORD INVESTMENTS LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -7891,7 +7868,7 @@
 "homebuilder": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 218 KENTMERE LN, York County, SC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -7913,7 +7890,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 218 KENTMERE LN, York County, SC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -7949,7 +7926,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "parcel owner ETOWAH LANDING INC not tied to the builder"
 },
 "gates": {
 "timely": {
@@ -7970,7 +7947,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner ETOWAH LANDING INC not tied to the builder"
 },
 "contact_on_file": {
 "result": "pass",
@@ -8006,7 +7983,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8028,7 +8005,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8065,7 +8042,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 7015 LITCHFORD RD, Wake County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8087,7 +8064,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 7015 LITCHFORD RD, Wake County, NC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8181,7 +8158,7 @@
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner INDU GROCERY LLC not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8203,7 +8180,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner INDU GROCERY LLC not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8356,7 +8333,7 @@
 "sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "project": "lot count not on record",
-"theirs": "address check not run yet"
+"theirs": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
 },
 "gates": {
 "timely": {
@@ -8377,7 +8354,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
 },
 "contact_on_file": {
 "result": "pass",
@@ -8467,12 +8444,11 @@
 "id": "pi_raleigh:477597",
 "builder": "JAKS Development Group (Schuller family)",
 "project": "Bridgeberry South",
-"step": "waiting on homebuilder, project, theirs",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder, project",
+"sig": "timely+ homebuilder? project? not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8493,8 +8469,8 @@
 "why": "no mortgage records (Wake County)"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner JAKS DEVELOPMENT GROUP LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8502,7 +8478,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, project, theirs"
+"why": "waits until gates 1-5 pass: homebuilder, project"
 },
 "approval": {
 "result": "n/a",
@@ -8530,7 +8506,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8552,7 +8528,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8761,11 +8737,10 @@
 "id": "pi:10025267",
 "builder": "Hany Ahmed (landowner)",
 "project": "White Wing Village",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8786,8 +8761,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8795,7 +8770,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -8823,7 +8798,7 @@
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
-"theirs": "address check not run yet",
+"theirs": "parcel owner not on record not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8845,7 +8820,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8877,11 +8852,10 @@
 "id": "pi_raleigh:7236685",
 "builder": "White Oak Estates LLC",
 "project": "White Oak Estates Subdivison",
-"step": "waiting on homebuilder, theirs",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "waiting on homebuilder",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
-"theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -8902,8 +8876,8 @@
 "why": "no mortgage records (Wake County)"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner WHITE OAK ESTATES LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "flag",
@@ -8911,7 +8885,7 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "waits until gates 1-5 pass: homebuilder"
 },
 "approval": {
 "result": "n/a",
@@ -8994,11 +8968,11 @@
 "builder": "VALE BUILDING GROUP INC",
 "project": "Prairie Springs",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirsx contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"theirs": "address check not run yet",
+"theirs": "parcel owner BRYAN SUMMERS bought on 2026-07-01, after the filing (2026-06-29), not tied to the builder",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -9019,8 +8993,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "held",
+"why": "parcel owner BRYAN SUMMERS bought on 2026-07-01, after the filing (2026-06-29), not tied to the builder"
 },
 "contact_on_file": {
 "result": "flag",
@@ -9058,7 +9032,7 @@
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
-"theirs": "address check not run yet",
+"theirs": "no exact parcel: 1889 KEENER PL, York County, SC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
 "gates": {
@@ -9080,7 +9054,7 @@
 },
 "theirs": {
 "result": "flag",
-"why": "address check not run yet"
+"why": "no exact parcel: 1889 KEENER PL, York County, SC"
 },
 "contact_on_file": {
 "result": "flag",
@@ -9113,12 +9087,11 @@
 "builder": "Durr Construction / Durr Capital Group",
 "project": "3444 Marvin Road",
 "step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder? project? not_financed? theirs+ contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
-"not_financed": "loan check not checked",
-"theirs": "address check not run yet"
+"not_financed": "loan check not checked"
 },
 "gates": {
 "timely": {
@@ -9138,8 +9111,8 @@
 "why": "loan check not checked"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner DURR CONSTRUCTION CO LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -9172,12 +9145,11 @@
 "builder": "Ujenzi Partners",
 "project": "6213 Freedom Drive",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed? theirs+ contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
-"not_financed": "loan check unclear",
-"theirs": "address check not run yet"
+"not_financed": "loan check unclear"
 },
 "gates": {
 "timely": {
@@ -9197,8 +9169,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "flag",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner UJENZI PARTNERS LLC is the builder (registry)"
 },
 "contact_on_file": {
 "result": "pass",
@@ -10757,9 +10729,10 @@
 "builder": "LEGACY CUSTOM HOMES INC",
 "project": "DSLC - GARDEN TOWNS AT WADE AVENUE",
 "step": "held: timely",
-"sig": "timelyx homebuilder+ project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 3 of 3 lots permitted or sold (Keenan's tab)",
+"project": "product or stage to confirm",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -10773,8 +10746,8 @@
 "why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "pass",
-"why": "24 lots"
+"result": "flag",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "pass",
@@ -13755,9 +13728,10 @@
 "builder": "",
 "project": "DSLC - DURHAM DR TOWNHOMES",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
+"project": "product or stage to confirm",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -13771,8 +13745,8 @@
 "why": "builder not on record"
 },
 "project": {
-"result": "pass",
-"why": "8 lots"
+"result": "flag",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "pass",
@@ -16343,9 +16317,10 @@
 "builder": "",
 "project": "University East Towns",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
+"project": "product or stage to confirm",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -16360,8 +16335,8 @@
 "why": "builder not on record"
 },
 "project": {
-"result": "pass",
-"why": "12 lots"
+"result": "flag",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "flag",
@@ -17225,9 +17200,10 @@
 "builder": "",
 "project": "DSLC - 2321 NEW BERN TOWNHOMES",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
+"project": "product or stage to confirm",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -17241,8 +17217,8 @@
 "why": "builder not on record"
 },
 "project": {
-"result": "pass",
-"why": "15 lots"
+"result": "flag",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "pass",
@@ -17518,9 +17494,10 @@
 "builder": "",
 "project": "2002 Floral Avenue Retaining Walls",
 "step": "held: homebuilder",
-"sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "homebuilder": "builder not on record",
+"project": "product or stage to confirm",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -17534,8 +17511,8 @@
 "why": "builder not on record"
 },
 "project": {
-"result": "pass",
-"why": "10 lots"
+"result": "flag",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "pass",
@@ -18047,10 +18024,10 @@
 "builder": "KA Housing & Development LLC",
 "project": "Furray Estates",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "builder not confirmed: no evidence yet",
+"homebuilder": "a land developer",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -18059,8 +18036,8 @@
 "why": "Plat recorded, past the window"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed: no evidence yet"
+"result": "held",
+"why": "a land developer"
 },
 "project": {
 "result": "pass",

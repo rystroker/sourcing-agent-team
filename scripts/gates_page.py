@@ -79,6 +79,51 @@ def moved(prev, cur):
     return out
 
 
+CHECKS = [("builder", "Builder research"), ("web", "Web lookup"), ("parcel", "Parcel owner"), ("loan", "Loan check"),
+          ("contact", "HubSpot contact"), ("lots", "Lot count")]
+
+
+def checks(G, L, facts=None, web=None):
+    """Which checks have been run for each lead (Ryan, 2026-12-15: "a status box ... showing which checks have been run for
+    each lead"). Read only from what the run already wrote: Verify facts (builder role, parcel), the web lookup ledger, the
+    engine's own evidence (loan, contact) and the lead's lot count. Cell = [state run / not / na, short text]."""
+    import facts as F
+    if facts is None:
+        p = os.path.join(ROOT, "data", "verify", "facts.csv")
+        facts = {r["id"]: r for r in F.rd(p)} if os.path.exists(p) else {}
+    web = F.web_lookups() if web is None else web
+    rows = []
+    for r in G["rows"]:
+        f, g, x = facts.get(r["id"]) or {}, r["gates"], L.get(r["id"], {})
+        role = (f.get("builder_role") or "").strip()
+        b = ["run", f"{role} · {f.get('gathered_on', '')}".strip(" ·")] if role else ["not", "not run"]
+        w = web.get(F.bkey(r["builder"])) if (r.get("builder") or "").strip() else None
+        sf = (w or {}).get("site_found") or ""
+        if w and sf in ("yes", "no"):
+            wc = ["run", f"site {sf} · {w.get('checked_on', '')}".strip(" ·")]
+        elif w:
+            wc = ["run", f"no site confirmed · {w.get('checked_on', '')}".strip(" ·")]
+        else:   # no ledger row: the builder's own domain in HubSpot counts as the web evidence (facts.web_status)
+            v, why = (F.web_status(r["builder"], x.get("hubspot_id") or None, G.get("date"), web)[:2]
+                      if (r.get("builder") or "").strip() else ("", ""))
+            wc = ["run", why] if v == "yes" else ["not", "not run"]
+        pm = (f.get("parcel_match") or "").strip()
+        pc = ["run", f"{pm} · {f.get('checked_on', '')}".strip(" ·")] if f.get("checked_on") else ["not", "not run"]
+        lw = (g.get("not_financed") or {}).get("why", "")
+        lc = ["not", lw.replace("loan check ", "")] if lw.endswith(("not run", "not checked")) else \
+             ["na", lw.replace("loan check ", "")] if "no address" in lw or "no mortgage records" in lw else \
+             ["run", lw.replace("loan check ", "")] if lw else ["not", "not run"]
+        cw = (g.get("contact_on_file") or {}).get("why", "")
+        cc = ["run", "HubSpot checked" + (": none" if cw.startswith("none") else ": on file")] if cw else ["not", "not run"]
+        lots = next((str(v) for v in (x.get("lots"), f.get("lots_found")) if str(v or "").strip() not in ("", "0", "None")), "")
+        lo = ["run", lots + " lots"] if lots else ["not", "not on record"]
+        rows.append([r["builder"], r["project"], x.get("metro", ""), r["step"], [b, wc, pc, lc, cc, lo]])
+    rows.sort(key=lambda z: (z[3] != "your approval", z[3].startswith("held"), z[0].lower()))
+    summary = [{"name": n, "run": sum(z[4][i][0] == "run" for z in rows), "not": sum(z[4][i][0] == "not" for z in rows),
+                "na": sum(z[4][i][0] == "na" for z in rows)} for i, (_k, n) in enumerate(CHECKS)]
+    return {"rows": rows, "summary": summary}
+
+
 def model(G, L, prev):
     ge, gates = rules()
     cur = state_of(G)
@@ -101,7 +146,7 @@ def model(G, L, prev):
     clean = sum(all(r["gates"][k]["result"] == "pass" for k in pre) for r in G["rows"])
     return {"date": G["date"], "rules_hash": G.get("rules_hash", ""), "mode": ge["mode"], "leads": len(G["rows"]), "clean": clean,
             "ready": ready, "after": after, "steps": steps, "moved": moved(prev, cur),
-            "prev": (prev or {}).get("built_at", "")}, cur
+            "prev": (prev or {}).get("built_at", ""), "checks": checks(G, L)}, cur
 
 
 CSS = """:root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#111317);--card:light-dark(#FFFFFF,#1B1E25);--ink:light-dark(#111317,#F3F4F6);--ink2:light-dark(#4A5163,#B3B8C6);--line:light-dark(#DADDE3,#343946);--brand:#0073E6;--held:light-dark(#C62828,#FF8A80);--pass:light-dark(#1E7B4F,#5FD39A);--gate:light-dark(#EEF0F3,#23262F)}
@@ -118,6 +163,10 @@ details.st{background:var(--card);border:1px solid var(--line);border-radius:10p
 .body{padding:0 14px 12px}.rule{margin:2px 0}.plain{font-style:italic;color:var(--ink2);margin:2px 0 8px}
 .body h3{font:700 12.5px Inter;margin:10px 0 4px;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em}.body ul{margin:0;padding:0;list-style:none}
 .body li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}.body li b{font-weight:600}.body li.h b{color:var(--held)}.w{display:block;color:var(--ink2);font-size:13px}
+.ck-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0 12px}.ck-sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink2)}.ck-sum b{display:block;color:var(--ink);font:600 14px Inter}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}.ck-bar input[type=search]{flex:1 1 220px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:14px Inter}.ck-bar label{font-size:13px;color:var(--ink2)}
+.ck-wrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}.ck{border-collapse:collapse;width:100%;font-size:13px}.ck th,.ck td{padding:6px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}.ck th{font:600 12px Inter;color:var(--ink2);border-top:0}
+.ck td.lead{min-width:190px}.ck td.lead b{font-weight:600}.ck td.c{min-width:96px;overflow-wrap:anywhere}.c.run::before{content:"✓ ";color:var(--pass);font-weight:700}.c.not{color:var(--held)}.c.not::before{content:"○ ";font-weight:700}.c.na{color:var(--ink2)}.c.na::before{content:"– "}
 .list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 14px}.list li{list-style:none;padding:6px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0}.list ul{margin:0;padding:0}"""
 
 JS = r"""const D=__DATA__;
@@ -133,7 +182,14 @@ const L=(a,f)=>a.length?`<ul>${a.map(f).join("")}</ul>`:`<p class="note">None to
 document.getElementById("ready").innerHTML=L(D.ready,x=>`<li><b>${e(x[0])}</b> · ${e(x[1]||"no project name")}${x[2]?" · "+e(x[2]):""}</li>`);
 document.getElementById("after").innerHTML=L(D.after,x=>`<li><b>${e(x[0])}</b> · ${e(x[1]||"no project name")} · ${e(x[2])}</li>`);
 document.getElementById("moved").innerHTML=D.moved.length?`<ul style="margin:0;padding-left:18px">${D.moved.map(m=>`<li><b>${e((D.steps.find(s=>s.id===m.gate)||{}).name||m.gate)}:</b> ${e(m.text)}</li>`).join("")}</ul>`:
-`<span class="note">${D.prev?"No change since the last build.":"First build: changes show here after the next one."}</span>`;"""
+`<span class="note">${D.prev?"No change since the last build.":"First build: changes show here after the next one."}</span>`;
+const C=D.checks||{rows:[],summary:[]};
+document.getElementById("cksum").innerHTML=C.summary.map(s=>`<div><b>${e(s.name)}</b>${s.run} run · ${s.not} not run${s.na?` · ${s.na} can't run`:""}</div>`).join("");
+const ckDraw=()=>{const q=document.getElementById("ckq").value.toLowerCase(),o=document.getElementById("ckopen").checked;
+const rs=C.rows.filter(r=>(!q||(r[0]+" "+r[1]+" "+r[2]+" "+r[3]).toLowerCase().includes(q))&&(!o||r[4].some(c=>c[0]==="not")));
+document.getElementById("ckn").textContent=`${rs.length} of ${C.rows.length} leads`;
+document.getElementById("ckrows").innerHTML=rs.map(r=>`<tr><td class="lead"><b>${e(r[0])}</b> · ${e(r[1]||"no project name")}${r[2]?" · "+e(r[2]):""}<span class="w">${e(r[3])}</span></td>${r[4].map(c=>`<td class="c ${c[0]}">${e(c[1])}</td>`).join("")}</tr>`).join("");};
+document.getElementById("ckq").addEventListener("input",ckDraw);document.getElementById("ckopen").addEventListener("change",ckDraw);ckDraw();"""
 
 
 def render(M, built_at):
@@ -152,6 +208,10 @@ def render(M, built_at):
 <section class="band"><div class="wrap"><h2>Working: ready for your approval ({len(M['ready'])})</h2><div class="list" id="ready"></div>
 <h2 style="margin-top:18px">Approved: at HubSpot or in the Pool ({len(M['after'])})</h2><div class="list" id="after"></div>
 <p class="note">Held at gates 1–5 today: {held} gate results.</p></div></section>
+<section class="band"><div class="wrap"><h2>Checks run per lead</h2><p class="note"><b style="color:var(--pass)">✓</b> run (result and date) · <b style="color:var(--held)">○</b> not run yet · – can't run (no address, or a county with no mortgage records). Lot count is what is on record, not a check.</p>
+<div class="ck-sum" id="cksum"></div>
+<div class="ck-bar"><input type="search" id="ckq" placeholder="Filter by builder, project, metro or step" aria-label="Filter leads"><label><input type="checkbox" id="ckopen"> Only leads with a check not run</label><span class="note" id="ckn" style="margin:0"></span></div>
+<div class="ck-wrap"><table class="ck"><thead><tr><th>Lead · where it sits</th>{''.join(f'<th>{e(n)}</th>' for _k, n in CHECKS)}</tr></thead><tbody id="ckrows"></tbody></table></div></div></section>
 <script>{JS.replace('__DATA__', data)}</script></body></html>"""
 
 
@@ -192,7 +252,15 @@ def self_test():
     assert M2["moved"] and M2["moved"][0]["gate"] == "homebuilder" and "1 no longer held" in M2["moved"][0]["text"], M2["moved"]
     h = render(M2, "now")
     assert "<title>Lead gates</title>" in h and "�" not in h
-    print("gates_page self-test: 6 passed")
+    G["rows"][0]["gates"]["not_financed"] = {"result": "flag", "why": "loan check not run"}
+    G["rows"][0]["gates"]["contact_on_file"] = {"result": "flag", "why": "none on file (HubSpot checked first)"}
+    C = checks(G, {"a": {"lots": 12}}, facts={"a": {"builder_role": "homebuilder", "gathered_on": "2026-12-15",
+                                                     "checked_on": "2026-12-15", "parcel_match": "exact"}}, web={})
+    a = next(z for z in C["rows"] if z[0] == "A Homes")[4]
+    assert [c[0] for c in a] == ["run", "not", "run", "not", "run", "run"], a
+    assert C["summary"][0]["run"] == 1 and C["summary"][0]["not"] == 1, C["summary"]
+    assert 'id="ckrows"' in h and "Checks run per lead" in h
+    print("gates_page self-test: 9 passed")
 
 
 def main():
