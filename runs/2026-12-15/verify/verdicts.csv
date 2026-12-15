@@ -201,3 +201,11 @@ pi:1650689,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (C
 pi:1453889,David Patterson Homes; Rivermont Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
 pi_raleigh:484146,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:4929544,Turn Key Home Builders Inc,Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
+pi:4934351,HD Builders LLC,Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
+pi:1450098,WD Thomas Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT;NO_ADDRESS
+pi_raleigh:484411,Habitat for Humanity of Wake County,Reconsider,,,NOT_A_BUILDER,,name matches a not-a-builder pattern
+pi:1651422,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_ADDRESS
+pi:1651418,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
+pi:4928541,Constructing Up LLC / Gaston Builders Inc,Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
+pi_raleigh:505808,UPRIGHT BUILDERS,Approve,,,OK,,NO_CONTACT
+pi_raleigh:505582,SATTERWHITE CONSTRUCTION INC,Approve,,,OK,,NO_CONTACT
