@@ -82,12 +82,16 @@ def evaluate(lead, ctx):
     else:
         out["paid_lookup"] = ("n/a", "waits until gates 1-5 pass: " + ", ".join(k for k in PRE if out[k][0] == "flag"))
     reach = out["contact_on_file"][0] == "pass" or out["paid_lookup"][0] == "pass"
+    # the main trunk, 2026-12-15: no approved lead waits for a web lookup. A lead is offered for approval only once its web
+    # check has run (pass, or checked and inconclusive); one never looked up waits on the web check first
+    web_unrun = w == "wait" and not str(wwhy).startswith("checked")
     if ctx.get("approved"):
         out["approval"] = ("pass", "approved")
     elif held:
         out["approval"] = ("n/a", "held at " + held[0])
     else:
-        out["approval"] = ("wait", "ready for your approval") if reach else ("n/a", "not reachable yet")
+        out["approval"] = ("n/a", "web check first") if web_unrun else \
+            (("wait", "ready for your approval") if reach else ("n/a", "not reachable yet"))
     hm = ctx.get("hubspot_missing")
     if not ctx.get("approved"):
         out["hubspot"] = ("n/a", "runs after approval")
@@ -102,6 +106,8 @@ def evaluate(lead, ctx):
     nxt = next(((k, out[k]) for k in ORDER if out[k][0] in ("held",)), None) or \
         next(((k, out[k]) for k in ORDER if out[k][0] == "wait"), None) or \
         next(((k, out[k]) for k in ORDER[ORDER.index("hubspot"):] if out[k][0] == "flag"), None)
+    if not nxt and not ctx.get("approved") and out["approval"][1] == "web check first":
+        return out, "waiting on web check"
     step = ("held: " + nxt[0]) if nxt and nxt[1][0] == "held" else \
         ({"paid_lookup": "paid lookup", "approval": "your approval"}.get(nxt[0], nxt[0]) if nxt and nxt[1][0] == "wait" else
          ("Needs HubSpot" if nxt else ("Pool" if ctx.get("approved") else "waiting on " + (", ".join(k for k in PRE if out[k][0] == "flag" and not (k == "theirs" and not ctx.get("theirs_holds"))) or "contact"))))
@@ -228,8 +234,12 @@ def self_test():
             os.makedirs(os.path.join(d, day)); open(os.path.join(d, day, "gates-diff.csv"), "w").write(H + body)
         st, ready = streak(sorted(__import__("glob").glob(os.path.join(d, "*", "gates-diff.csv"))))
         assert st["paid_lookup"] == 3 and st["approval"] == 2 and "paid_lookup" in ready and "approval" not in ready, st
+    o, s = evaluate(P(), C(contact="phone", web=("wait", "no lookup yet")))
+    assert o["approval"][1] == "web check first" and s == "waiting on web check", "never offered for approval before its web check"
+    o, s = evaluate(P(), C(contact="phone", web=("wait", "checked: no website of its own confirmed")))
+    assert s == "your approval", "a checked, inconclusive web lookup is a flag, not a wait"
     assert len(rules_hash()) == 12
-    print("gates self-test: 16 passed")
+    print("gates self-test: 18 passed")
 
 
 def main():
