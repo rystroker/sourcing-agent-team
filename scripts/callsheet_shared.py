@@ -105,7 +105,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .ltl li{min-width:0}
 @container (max-width:755px){.ltl{gap:18px}.ltl li+li::before{left:-14px;width:10px}.lt-tx b,.lt-who{display:none}.lt-tx small{font-size:11px}}
 @container (max-width:515px){.ltl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 18px}.ltl li:nth-child(4)::before{display:none}}
-.lb-none{font-size:12.5px;color:var(--k-text-2,#475467)}
+
 .lbi{display:inline-flex;align-items:center;gap:6px;margin-left:4px}.lbi i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;grid-auto-flow:column;box-sizing:border-box;background:#EEF5FD;color:#003F80;box-shadow:inset 0 0 0 1.5px #0073E6}.lbi i svg{width:13px;height:13px}.lbi i.lbi-2{width:38px;border-radius:13px}.lbi i.lbi-2 svg{width:12px;height:12px}.lbi i.lbi-done{background:#98A2B3;color:#E4E7EC;box-shadow:none}
 /* a step that is not live yet (Ryan, 2026-12-10: the CEO reply; "same size as the others, and the grey should be filled in"): light grey fill, same size; done stays the darker grey */
 .lbi i.lbi-off{background:#E4E7EC;color:#98A2B3;box-shadow:inset 0 0 0 1.5px #D0D5DD}
@@ -138,8 +138,8 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .cb-notes{margin:8px 0 0;font:400 13px var(--k-f-body);color:#475467;white-space:pre-wrap}
 @media (max-width:520px){.cb-grid{grid-template-columns:repeat(2,1fr)}}
 .eckbox{background:#FEF7C3;border:1.5px solid #F0B429;border-radius:8px;padding:6px 10px;margin:0 0 12px}
-.eck-hd{display:flex;align-items:baseline;gap:8px;margin:0 0 4px;min-width:0}.eck-hd b{font:700 13px var(--k-f-body);color:#713B12;white-space:nowrap}
-.eck-hd small{font:400 12px var(--k-f-body);color:#713B12;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eck-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 0 4px;min-width:0}.eck-hd b{font:700 13px var(--k-f-body);color:#713B12;white-space:nowrap}
+.eck-hd small{font:400 12px/1.4 var(--k-f-body);color:#713B12;flex:1 1 260px;min-width:0}   /* Style thread, 2026-12-15 (Ryan, chunk 1 A): the full sentence wraps, never cut off */
 .eck-line{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.eck-s{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--k-f-body);color:var(--k-text)}
 .eck-in{font:500 12px var(--k-f-body);border:1px solid #D0D5DD;border-radius:5px;padding:2px 4px;background:#FFFFFF;max-width:190px}.eck-in:focus{border-color:#0073E6;outline:none}
 .eck-n{width:58px}.eck-ft{font:400 11.5px var(--k-f-body);color:#475467;margin:3px 0 0}.eck-res.ok{color:#05603A;font-weight:600}.eck-res.off{color:#B42318;font-weight:600}
@@ -609,7 +609,7 @@ if(r.my){const lc=(r.myp||{}).last_connection;const lt=lc&&lc.date?Date.parse(lc
 const dd=t?daysAgo(t):null;   /* Ryan, 2026-12-06: the day count follows in parentheses */
 return t?`<span class="la" title="${e(dd)} day${dd===1?"":"s"} ago">${e(String(k||"").toLowerCase())} ${e(dshort(t))} (${e(dd)}d)</span>`:`<span class="la none">none logged</span>`}
 function myBar(r){const m=r.myp||{},lc=m.last_connection;
-return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Engaged Builder</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):'<span class="lb-none">No submission yet</span>'}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
+return `<section class="loopbar" aria-label="Project status"><span class="lb-l">Project Status</span><span class="lb-k">My Engaged Builder</span>${Kit.chip("HubSpot: "+(m.stage||"Engaged"),"ok")}${m.deal?Kit.chip(m.deal_stage?`Deal ${m.deal_stage}${m.deal_days!=null?" · "+m.deal_days+" days":""}`:"Deal",/HOLD/i.test(m.deal_stage||"")?"warn":m.deal_open?"ok":"neutral"):Kit.chip("No submission yet","neutral")}${Kit.chip(lc?`Last connection: ${lc.kind} ${sd(lc.date)}`:"No connection logged",lc?"neutral":"warn")}</section>`}
 const LB_PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
 const LB_ML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>';
 /* Each circle carries its kinds from scripts/loop.py ("call", "email", "call+email"): the icons follow the Loop's data. */
