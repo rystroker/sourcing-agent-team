@@ -70,17 +70,16 @@ def main():
 <table>{''.join(f"<tr><td>{l}{pend(r['now']) if k == 'submissions' else ''}</td><td class='n'>{r['now'][k]}</td><td class='x'>× {v}</td></tr>" for k, l, v in POINTS)}</table>
 <div class="lr">Last round: <b>{r['last_score']}</b></div></div>"""
     status = (f"{reps[0]['name']} leads by {lead}" if lead > 0 else "Tied at " + str(reps[0]["score"]))
-    html = f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scoreboard</title>
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scoreboard</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
 <style>
-:root{{--bg:#0B1020;--panel:#141B33;--t:#F4F6FB;--t2:#9AA3BD;--gold:#F5B700;--line:#26304F}}
-@media (prefers-color-scheme: light){{:root:not([data-theme="dark"]){{--bg:#0B1020}}}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--t);font:500 16px/1.4 Inter,system-ui,sans-serif;padding:24px 16px}}
+:root{{--bg:#004080;--panel:#002952;--t:#FFFFFF;--t2:#B3D8FF;--gold:#FFE666;--line:#0059B2}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--t);font:400 16px/1.4 Montserrat,system-ui,sans-serif;padding:24px 16px}}
 .w{{max-width:760px;margin:0 auto}}h1{{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--t2);margin:0;text-align:center}}
 .rd{{text-align:center;color:var(--t2);font-size:13px;margin:4px 0 18px}}
 .st{{text-align:center;font-size:26px;font-weight:800;margin:0 0 18px}}
 .vs{{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}}.v{{align-self:center;color:var(--t2);font-weight:800}}
 .p{{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:center}}.p.lead{{border-color:var(--gold)}}
-.p.lead .nm::before{{content:"👑 "}}.nm{{font-size:20px;font-weight:800}}.sc{{font-size:72px;font-weight:900;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}}
+.p.lead .nm::before{{content:"👑 "}}.nm{{font-size:20px;font-weight:800}}.sc{{font-size:72px;font-weight:700;line-height:1;margin-top:8px;font-variant-numeric:tabular-nums}}
 .pts{{color:var(--t2);font-size:12px;letter-spacing:.12em;text-transform:uppercase}}
 table{{width:100%;margin-top:14px;border-collapse:collapse;font-size:14px}}td{{padding:5px 0;border-top:1px solid var(--line);text-align:left;color:var(--t2)}}
 td.n{{text-align:right;color:var(--t);font-weight:700;font-variant-numeric:tabular-nums}}td.x{{text-align:right;width:3.2em;color:var(--t2)}}td small{{color:var(--t2);font-size:12px}}

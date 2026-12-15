@@ -536,16 +536,17 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-goal .gl-team td,#s-goal .gl-team th{border-top:2px solid var(--k-border-2);background:var(--k-surface-2)}.gl-takes{margin:10px 0 0;padding-left:18px;font-size:13.5px}.gl-takes li{margin:3px 0}
 #s-goal .gl-h{display:grid;grid-template-columns:1fr}#s-goal .gl-s{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}#s-goal .k-tile{max-width:none;width:auto}
 #s-goal .gl-p td{color:var(--k-text-3,var(--k-text-2));font-size:12.5px}#s-goal .k-table td:first-child small{white-space:nowrap}#s-goal .k-table td:first-child{white-space:nowrap}
-#s-game{background:#0B1020;color:#F4F6FB;border-radius:var(--k-r-lg);padding:18px 16px;margin:0 0 var(--k-sp-4)}
-#s-game .g-h{text-align:center;color:#9AA3BD;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-#s-game .g-r{text-align:center;color:#9AA3BD;font-size:13px;margin:2px 0 10px}#s-game .g-st{text-align:center;font-size:24px;font-weight:800;margin:0 0 12px}
-#s-game .g-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;max-width:760px;margin:0 auto}#s-game .g-v{align-self:center;color:#9AA3BD;font-weight:800}
-#s-game .g-p{background:#141B33;border:2px solid #26304F;border-radius:14px;padding:14px 16px;text-align:center}#s-game .g-p.lead{border-color:#F5B700}
+/* Avenue One brand (Ryan, 2026-12-15: "use Avenue One colors"): Dark Blue band, Blue 800 cards alike, Yellow only on the leader */
+#s-game{font-family:Montserrat,var(--k-f-body);background:#004080;color:#FFFFFF;border-radius:var(--k-r-lg);padding:18px 16px;margin:0 0 var(--k-sp-4)}
+#s-game .g-h{text-align:center;color:#B3D8FF;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+#s-game .g-r{text-align:center;color:#B3D8FF;font-size:13px;margin:2px 0 10px}#s-game .g-st{text-align:center;font-size:24px;font-weight:800;margin:0 0 12px}
+#s-game .g-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;max-width:760px;margin:0 auto}#s-game .g-v{align-self:center;color:#B3D8FF;font-weight:800}
+#s-game .g-p{background:#002952;border:2px solid #0059B2;border-radius:14px;padding:14px 16px;text-align:center}#s-game .g-p.lead{border-color:#FFE666}
 #s-game .g-p.lead .g-nm::before{content:"👑 "}#s-game .g-nm{font-size:18px;font-weight:800}
-#s-game .g-sc{font:900 60px/1 var(--k-f-num);margin-top:6px;font-variant-numeric:tabular-nums}#s-game .g-pt{color:#9AA3BD;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-#s-game table{width:100%;margin-top:10px;border-collapse:collapse;font-size:13.5px}#s-game td{padding:4px 0;border-top:1px solid #26304F;text-align:left;color:#9AA3BD}
-#s-game td.n{text-align:right;color:#F4F6FB;font-weight:700}#s-game td.x{text-align:right;width:3em}#s-game small{color:#9AA3BD}
-#s-game .g-lr{margin-top:8px;color:#9AA3BD;font-size:12.5px}#s-game .g-lr b{color:#F4F6FB}#s-game .g-ft{color:#9AA3BD;font-size:12px;text-align:center;margin-top:12px}
+#s-game .g-sc{font:700 60px/1 Montserrat,var(--k-f-num);margin-top:6px;font-variant-numeric:tabular-nums}#s-game .g-pt{color:#B3D8FF;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+#s-game table{width:100%;margin-top:10px;border-collapse:collapse;font-size:13.5px}#s-game td{padding:4px 0;border-top:1px solid #0059B2;text-align:left;color:#B3D8FF}
+#s-game td.n{text-align:right;color:#FFFFFF;font-weight:700}#s-game td.x{text-align:right;width:3em}#s-game small{color:#B3D8FF}
+#s-game .g-lr{margin-top:8px;color:#B3D8FF;font-size:12.5px}#s-game .g-lr b{color:#FFFFFF}#s-game .g-ft{color:#B3D8FF;font-size:12px;text-align:center;margin-top:12px}
 @media(max-width:560px){#s-game .g-vs{grid-template-columns:1fr}#s-game .g-v{display:none}#s-game .g-sc{font-size:48px}}
 #s-top{border-left:4px solid var(--k-action)}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
 @media(max-width:600px){table.k-stack,table.k-stack tbody,table.k-stack tr,table.k-stack td,table.k-stack th{display:block;width:auto;text-align:left}
@@ -568,6 +569,7 @@ table.k-stack td:empty{display:none}}
 </style>
 <header class="mhead"><div class="mh-l"><h1>Scoreboard</h1><p class="mh-sub" id="sub"></p></div>
 <div class="mh-r"><div class="k-seg" id="repsw" role="group" aria-label="Who"></div><div class="k-seg" id="vwsw" role="group" aria-label="View"></div></div></header>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap">
 <section id="s-game" hidden></section>
 <section class="k-card" id="s-top" data-vw="today" hidden></section>
 <section class="k-card" id="s-goal" data-vw="today" hidden></section>
