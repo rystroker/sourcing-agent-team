@@ -86,7 +86,8 @@
     "Allocation",
     "Radar",
     "Needs contact",
-    "Needs email"
+    "Needs email",
+    "Needs HubSpot"
    ]
   },
   "hs_company": {
@@ -193,7 +194,8 @@
     "removed",
     "disqualified",
     "callback",
-    "finished"
+    "finished",
+    "window_closed"
    ]
   },
   "submitted": {

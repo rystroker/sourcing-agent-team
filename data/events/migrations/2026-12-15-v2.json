@@ -2,9 +2,9 @@
  "migration": "funnel-v2",
  "date": "2026-12-15",
  "why": "Lead Ledger chunk 2 (Ryan, 2026-12-14: \"start lead ledger chunk 2\")",
- "sha256_before": "1143ad4d2d82002f7ffad8884c165409cfc97cacbb3cc9bcd9d90c7fcceb3c62",
- "sha256_after": "26f8c7ba343826ea2884350ac09d31f65f895b8732482d5c2e11ab6c27979f75",
- "rows": 5182,
+ "sha256_before": "960473e5b2b1c4fbc81ddc3cfb7ea353ee8b85110aaecc07503d0ee19884f07a",
+ "sha256_after": "33ae79ecf6f29501d83a5c6658f19aeb6d0e87ccd8523d1c3fe985ef3a19cada",
+ "rows": 5612,
  "rekeyed": 7,
  "actor_builder": 7,
  "recorded_time_missing": 0,
@@ -205,5 +205,38 @@
    },
    "builder": "Stoneworks"
   }
- ]
+ ],
+ "outcome_fixes": [
+  {
+   "line": 5611,
+   "builder": "WEAVER HOMES",
+   "before": {
+    "outcome": "other"
+   },
+   "after": {
+    "outcome": "window_closed"
+   }
+  },
+  {
+   "line": 5612,
+   "builder": "DURHAM BUILDING CO LLC",
+   "before": {
+    "outcome": "other"
+   },
+   "after": {
+    "outcome": "window_closed"
+   }
+  },
+  {
+   "line": 5613,
+   "builder": "Baker Residential",
+   "before": {
+    "outcome": "other"
+   },
+   "after": {
+    "outcome": "window_closed"
+   }
+  }
+ ],
+ "outcome_fix_why": "left_rough 'other' whose reason says the Control window closed: outcome named window_closed (funnel._left_reason maps it from now on)"
 }

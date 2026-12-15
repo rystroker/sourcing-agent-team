@@ -66,9 +66,9 @@ def _site_of(slot):
 
 def _left_reason(r):
     r = (r or "").lower()
-    for k in ("engaged", "disqualif", "callback", "finished", "removed"):
+    for k in ("engaged", "disqualif", "callback", "finished", "removed", "window closed"):
         if k in r:
-            return {"disqualif": "disqualified"}.get(k, k)
+            return {"disqualif": "disqualified", "window closed": "window_closed"}.get(k, k)   # Control arm: 10 business days
     return "other"
 
 
@@ -236,10 +236,11 @@ def migrate(path=LOG):
     if head == COLS:
         return False
     rows = load(path)
+    extra = [c for c in head if c not in COLS]   # never drop a column this code does not know (chunk 2, guard 2)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLS)
+        w = csv.DictWriter(f, fieldnames=COLS + extra)
         w.writeheader()
-        w.writerows({c: r.get(c, "") or "" for c in COLS} for r in rows)
+        w.writerows({c: r.get(c, "") or "" for c in COLS + extra} for r in rows)
     return True
 
 

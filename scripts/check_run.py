@@ -668,6 +668,14 @@ def check_standards(run, root):
     log = STD_HOME["log"] or EV.LOG
     rows = list(csv.DictReader(open(log, encoding="utf-8"))) if os.path.exists(log) else []
     enforce = life.get("enforce_from") or ""
+    if enforce and day >= enforce and os.path.exists(log):
+        # Lead Ledger chunk 2, guard 2: a thread on older code rewrites the log without the v2 columns. Fail it loudly.
+        with open(log, newline="", encoding="utf-8") as _f:
+            _head = next(csv.reader(_f), [])
+        _lost = [c for c in ("event_time", "recorded_time", "schema_version") if c not in _head]
+        if _lost:
+            bad.append(f"event log is missing the v2 columns {_lost}: a writer on old code rewrote it; restore it from git "
+                       f"and pull main before writing (data/events/migrations/2026-12-15-v2.json)")
     for r in rows:
         if (r.get("ts") or "")[:10] != day:
             continue
@@ -1500,6 +1508,8 @@ def self_test():
     json.dump(_rl, open(POOL_HOME["loaded"], "w", encoding="utf-8"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     STD_HOME["log"] = None
+    if os.path.basename(tmp) >= "2026-12-15" and not any("missing the v2 columns" in x for x in after.get("standards", [])):
+        print("FAIL standards: an old-format event log (no v2 columns) was not caught"); return 1
     POOL_HOME["loaded"] = None
     RS_HOME["from"] = "2026-12-15"
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
