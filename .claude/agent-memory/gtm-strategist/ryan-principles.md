@@ -2186,3 +2186,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-15: Allocation Pool opens on "To be allocated" (Radar thread)
 - Quote: "the Allocation Pool should default to collapsing the Allocated group. and it should be showing me (0) To Be Allocated".
 - Became: a fixed "To be allocated (N)" header (N = builders with no pick yet, shown at 0; picked rows waiting for Release are counted in its note); the Allocated group no longer opens on its own when nothing is left to allocate; the blue bar's "to allocate" uses the same count.
+
+## 2026-12-15: Signal Radar tabs, two calls up front (Scoreboard thread)
+- Quotes: "the suggest approve, verify first, etc section needs to be cleaned up, put in order. I also need to you determine if all of these tabs are relevant, or if they should be a part of the process in the background"; "Only Elementix can provide emails or Contacts from raw leads. (Ron or Keenan cannot). B".
+- Became: the Radar shows two tabs, in order, where Ryan makes a call (1 Suggest approve, 2 Verify first). Held by rule, waiting on a contact (Needs contact + Needs email, owner: Elementix lookup) and waiting on HubSpot (Strategist) are one "In the background" line, each one click away; the old tally line is gone. Rows waiting on a contact name Elementix, never Keenan or Ron.

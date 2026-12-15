@@ -1,11 +1,9 @@
 Record ID [hs_object_id]	Activity date [hs_timestamp]	Call Title [hs_call_title]	Activity assigned to [hubspot_owner_id]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]	Company [hs_object_id]
-123678273034	2026-12-15	Call with Mustafa Erkoc	Ben Conte (404745642)	Outbound (OUTBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7	39089917359
-123678102108	2026-12-15	Call: Connected (app mxou5xof8k4u)	Ben Conte (404745642)	Outbound (OUTBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7	39089917359
 123678217831	2026-12-15	Call with Corey Lemoine	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	28686608824
 123677314144	2026-12-15	Call with Jason Gaddis	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	62139887013
 123678568213	2026-12-15	Call with Logan Cross	Ben Conte (404745642)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	31664329076
 123493810333	2026-12-14	Call with Ryan Speight	Michael Lipman (81820750)	Outbound (OUTBOUND)	a6e08046-02cf-4fff-9dbe-a1c93c8a2b68	62356545637
-123493683012	2026-12-14	Call with Dhanesh Kinger	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871
-123566045078	2026-12-14	Call with Dhanesh Kinger	Michael Lipman (81820750)	Inbound (INBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7	20360324871
-123493867790	2026-12-14	Call with Mitchell Gordon	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	21136298077
 123485813384	2026-12-14	Call with Manoj Jain	Michael Lipman (81820750)	Outbound (OUTBOUND)	9d9162e7-6cf3-4944-bf63-4dff82258764	62356544840
+123493867790	2026-12-14	Call with Mitchell Gordon	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	21136298077
+123566045078	2026-12-14	Call with Dhanesh Kinger	Michael Lipman (81820750)	Inbound (INBOUND)	f240bbac-87c9-4f6e-bf70-924b57d47db7	20360324871
+123493683012	2026-12-14	Call with Dhanesh Kinger	Michael Lipman (81820750)	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0	20360324871

@@ -5635,3 +5635,4 @@ ts,builder_id,project_id,stage,outcome,reason,rep,actor,rule_version,source_ref,
 2026-12-15,B55ca2772,B55ca2772|NL-E4602F0C,left_rough,engaged,engaged: moves to My Projects,ben,script,,runs/2026-12-15/rough-state.json,,SKYLINE HOME BUILDERS,Cullen Living,,2026-12-15,2026-12-15T16:25:26Z,2
 2026-12-15,B712d0d52,B712d0d52|NL-14A4808F,left_rough,engaged,engaged: moves to My Projects,ben,script,,runs/2026-12-15/rough-state.json,,Robuck Homes,Summerdale II,,2026-12-15,2026-12-15T16:25:26Z,2
 2026-12-15,B55ca2772,B55ca2772|NL-E4602F0C,check_answered,"Yes, lined up",,ben,rep,,runs/2026-12-15/rough-state.json,,SKYLINE HOME BUILDERS,,,2026-12-15,2026-12-15T16:25:26Z,2
+2026-12-15,B8eea6d28,B8eea6d28,touch,email out,,ben,Ben Conte,,runs/2026-12-15/builder-history.csv,123640718690,Cross Custom Homes,,,2026-12-15,2026-12-15T17:03:14Z,2
