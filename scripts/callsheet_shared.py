@@ -38,7 +38,7 @@ padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-are
 .swb[aria-pressed="true"]{background:var(--on-bar);color:var(--bar)}
 .swb:focus-visible,.rfb:focus-visible{outline:2px solid var(--on-bar);outline-offset:2px}
 .a1bar .fresh{margin-left:auto;font-size:12.5px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-width:0}
-.rfb{font:700 14.4px var(--f-body);background:#F79009;color:#111317;border:1.5px solid #F79009;border-radius:7px;padding:4px 12px;cursor:pointer}.rfb:hover{background:#DC6803;border-color:#DC6803}.rf-msg{display:block;font-size:12px;margin-top:4px}
+.rfb{font:700 14.4px var(--f-body);background:#0062C4;color:#FFFFFF;border:1.5px solid #0062C4;border-radius:7px;padding:4px 12px;cursor:pointer}.rfb:hover{background:#004F9E;border-color:#004F9E}.rf-msg{display:block;font-size:12px;margin-top:4px}
 @media (max-width:520px){.a1bar .fresh{margin-left:0;width:100%}}
 #viewing{font-weight:600;color:var(--k-warn);background:var(--k-warn-soft);border-radius:var(--k-r-pill);padding:3px 10px;margin:0;width:max-content}
 .st{font-weight:600}.st.ok{color:var(--ink,var(--accent))}.st.none{font-weight:400}
@@ -96,7 +96,7 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .lt-tx small{font:600 10.5px var(--k-f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--k-text-2,#475467);white-space:nowrap}
 .ltl-wrap{display:grid;gap:6px}.ltl-key{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 11.5px var(--k-f-body);color:var(--k-text-2,#475467)}
 .ltl-key span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.ltl-key i{width:10px;height:10px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2}
-.ltl-key i.k-g{background:#12B76A;border-color:#12B76A}.ltl-key i.k-r{background:#D92D20;border-color:#D92D20}.ltl-key i.k-y{background:#F0B429;border-color:#C98A00}.ltl-key i.k-x{background:#D0D5DD;border-color:#D0D5DD}
+.ltl-key i.k-g{background:#12B76A;border-color:#12B76A}.ltl-key i.k-r{background:#D92D20;border-color:#D92D20}.ltl-key i.k-y{background:linear-gradient(90deg,#12B76A 50%,transparent 50%);border-color:#12B76A}.ltl-key i.k-x{background:#D0D5DD;border-color:#D0D5DD}
 
 /* Ryan, 2026-12-08: "find a better way for the board to adjust when the window size changes". The Loop timeline sizes to
    the space left of the rep toggle (container query), never under it: full labels, then icons + day, then two rows. */
@@ -134,12 +134,23 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .cb-note .cb-act{display:flex;flex-direction:column;gap:6px}.cb-note button{font:600 14px var(--k-f-body);min-height:40px;border-radius:8px;padding:6px 12px;cursor:pointer;border:1.5px solid #0073E6;background:#0073E6;color:#FFFFFF}
 .cb-note button.mic{background:#FFFFFF;color:#0073E6}.cb-note button.mic[aria-pressed=true]{background:#FEF3F2;border-color:#D92D20;color:#D92D20}.cb-note button:disabled{opacity:.5;cursor:default}
 .cb-step{margin:10px 0 6px;font:700 13px var(--k-f-body);color:#344054;text-transform:uppercase;letter-spacing:.03em}.cb-step small{font:400 12px var(--k-f-body);text-transform:none;letter-spacing:0;color:#667085}
-.cb-pushb{margin-left:auto;font:800 16px var(--k-f-body);min-height:48px;padding:8px 22px;border-radius:10px;border:1.5px solid #F79009;background:#F79009;color:#111317;cursor:pointer;letter-spacing:.02em}.cb-pushb:disabled{opacity:.45;cursor:default}
+.cb-pushb{margin-left:auto;font:800 16px var(--k-f-body);min-height:48px;padding:8px 22px;border-radius:10px;border:1.5px solid #0062C4;background:#0062C4;color:#FFFFFF;cursor:pointer;letter-spacing:.02em}.cb-pushb:disabled{opacity:.45;cursor:default}
 .cb-notes{margin:8px 0 0;font:400 13px var(--k-f-body);color:#475467;white-space:pre-wrap}
 @media (max-width:520px){.cb-grid{grid-template-columns:repeat(2,1fr)}}
-.eckbox{background:#FEF7C3;border:1.5px solid #F0B429;border-radius:8px;padding:6px 10px;margin:0 0 12px}
-.eck-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 0 4px;min-width:0}.eck-hd b{font:700 13px var(--k-f-body);color:#713B12;white-space:nowrap}
-.eck-hd small{font:400 12px/1.4 var(--k-f-body);color:#713B12;flex:1 1 260px;min-width:0}   /* Style thread, 2026-12-15 (Ryan, chunk 1 A): the full sentence wraps, never cut off */
+/* 4-color palette (Ryan, 2026-12-15: "there are way too many colors"; 4 colors after the UX Lead walkthrough; "a" on the mock).
+   Blue = act/navigate · Red = the rep is late or owes an answer · Green = done · Grey = everything else. */
+.rs-num{display:flex!important;flex-direction:column;align-items:flex-end;gap:0;white-space:nowrap}.rs-num .rs-l{font:600 13px var(--k-f-body);color:var(--k-text-2)}
+.rs-num .rs-n{font:500 16px var(--k-f-body);color:var(--k-text-2)}.rs-num .rs-n b{font:700 28px/1.1 var(--k-f-num);color:var(--k-text)}.rs-num .rs-lt{font:700 13px var(--k-f-body);color:var(--k-bad)}
+.k-chip[data-tone=ok],.k-chip[data-tone=warn]{background:var(--k-neutral-soft);color:var(--k-neutral)}.k-chip[data-tone=ok]::before,.k-chip[data-tone=warn]::before{display:none}
+.k-sb1{background:#8A91A0}.k-sb2{background:#7A8191}.k-sb3{background:#6A7182}.k-sb4{background:#5E6575}.k-sb5{background:#3B4150}
+.k-hl{border-left-color:var(--k-border);color:var(--k-text)}.k-hl .k-hlbig .k-hlu{background:var(--k-neutral);color:var(--k-surface)}
+.k-map .k-st{fill:var(--k-border)}.k-map .k-co{fill:var(--k-border-2)}.k-map .k-xr{stroke:var(--k-text)}.k-map .k-city circle{fill:var(--k-surface);stroke:var(--k-text-2)}
+.lbi i{background:#FFFFFF;color:#4A5163;box-shadow:none}.lbi i.lbi-done{background:#12B76A;color:#FFFFFF}.lbi i.lbi-off{background:rgba(255,255,255,.35);color:#FFFFFF;box-shadow:none}
+.tcw-plan,.tcw-plat,.tcwrap{--k-tc-plan:var(--k-border-2);--k-tc-plat:var(--k-border-2);--k-tc-plan-ink:var(--k-text-2);--k-tc-plat-ink:var(--k-text-2)}.tcw-plan,.tcw-plat{border-color:var(--k-border-2)}.tcw-plan .tcstage,.tcw-plat .tcstage{color:var(--k-text-2)}
+svg rect[style*="12B76A"]{fill:var(--k-action-soft)!important}.tcwrap svg rect[fill^="#F"],.tcwrap svg rect[fill^="#E"]{fill:var(--k-neutral-soft)!important}.tcwrap svg text{fill:var(--k-text-2)!important}   /* the call window SVG is shared with Allocation: recolored here only */
+.eckbox{background:var(--k-surface-2);border:1.5px solid var(--k-border);border-radius:8px;padding:6px 10px;margin:0 0 12px}
+.eck-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 0 4px;min-width:0}.eck-hd b{font:700 13px var(--k-f-body);color:var(--k-bad);white-space:nowrap}
+.eck-hd small{font:400 12px/1.4 var(--k-f-body);color:var(--k-text-2);flex:1 1 260px;min-width:0}   /* Style thread, 2026-12-15 (Ryan, chunk 1 A): the full sentence wraps, never cut off */
 .eck-line{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.eck-s{display:inline-flex;align-items:center;gap:4px;font:600 12px var(--k-f-body);color:var(--k-text)}
 .eck-in{font:500 12px var(--k-f-body);border:1px solid #D0D5DD;border-radius:5px;padding:2px 4px;background:#FFFFFF;max-width:190px}.eck-in:focus{border-color:#0073E6;outline:none}
 .eck-n{width:58px}.eck-ft{font:400 11.5px var(--k-f-body);color:#475467;margin:3px 0 0}.eck-res.ok{color:#05603A;font-weight:600}.eck-res.off{color:#B42318;font-weight:600}
@@ -156,8 +167,8 @@ details.sumbox>summary .k-muted{font:400 13px var(--k-f-body)}
 .ld{display:inline-flex;gap:5px;align-items:center}.ld i{position:relative;cursor:default}
 #ldtip{position:fixed;transform:translateX(-50%);background:#101828;color:#FFFFFF;font:500 11.5px/1.3 var(--k-f-body);padding:4px 8px;border-radius:5px;white-space:nowrap;z-index:50;pointer-events:none;box-shadow:0 2px 8px rgba(16,24,40,.25)}
 .ld i:hover{outline:2px solid #0073E6;outline-offset:1px}.ld i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #C4C9D2;background:transparent}
-.ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:#F0B429;border-color:#C98A00}.ld i.ld-x{background:#D0D5DD;border-color:#D0D5DD}
-.cs-row.needck{background:#FEF7C3}.cs-row.needck[aria-current="true"]{background:#FDEBA0;box-shadow:inset 3px 0 0 #F0B429}.cs-row.needck .due{color:#93370D;font-weight:600}
+.ld i.ld-g{background:#12B76A;border-color:#12B76A}.ld i.ld-r{background:#D92D20;border-color:#D92D20}.ld i.ld-y{background:linear-gradient(90deg,#12B76A 50%,transparent 50%);border-color:#12B76A}.ld i.ld-x{background:#D0D5DD;border-color:#D0D5DD}
+.cs-row.needck{box-shadow:inset 3px 0 0 var(--k-bad)}.cs-row.needck[aria-current="true"]{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--k-bad)}.cs-row.needck .due{color:var(--k-bad);font-weight:700}
 .nocall{font:700 10px var(--k-f-body);color:#B54708;margin-left:3px;white-space:nowrap;letter-spacing:-.04em}
 .cs-sub span{font:600 13px var(--k-f-num);color:#FFFFFF;opacity:.85}.cs-sub small{font:400 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;margin-left:4px}
 .cs-card .cs-head{top:35px}.cs-none{margin:0;padding:12px;color:var(--k-text-2)}
@@ -633,7 +644,8 @@ const dots=Array.from({length:cap},(_,k)=>`<i class="rs-d${k<late?" late":k<DR.l
    section ... make it tight". UX Lead: timeline left, toggle at the right edge (it scopes everything below), slot dots
    last; no page title, no second Loop graphic; numbers on hover. */
 const tip=`${R.first}: ${DR.length} of ${cap} in the Rough · ${open} open · ${late} late · ${cnt("today")} due today · ${eng.length} engaged this week · attempts ${calls+emails} (${calls} call${calls===1?"":"s"}, ${emails} email${emails===1?"":"s"})`;
-el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-label="${e(tip)}" title="${e(tip)}"><span class="rs-dots">${dots}</span></div>`;
+/* 4-color palette (Ryan, 2026-12-15, "a" on the mock): the 25 dots become a number; red only for late */
+el.className="rsum meter";el.innerHTML=`<div class="rs-row rs-num" role="img" aria-label="${e(tip)}" title="${e(tip)}"><span class="rs-l">The Rough</span><span class="rs-n"><b>${DR.length}</b> of ${cap}</span>${late?`<span class="rs-lt">${late} late</span>`:""}</div>`;
 {const ml=document.querySelector(".mh-l"),hr=document.querySelector(".mh-r");
  if(ml&&hr&&!ml.querySelector(".ltl-wrap")){
   const PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>';
