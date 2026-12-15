@@ -247,6 +247,7 @@ def main():
     tp = newest("runs/*/radar-triage.json", a.date)
     vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
     rows = {r["id"]: r for r in lt["rows"]}
+    held_by_checks = {r["id"] for r in lt["rows"] if r.get("suggest") == "Hold"}   # was only defined in approved_calls (NameError)
     # a lead Ryan approved whose builder is now worked (in a Rough, owner cleanup) is attached at intake, not triaged
     # (scripts/lead_triage.py); it still loads, so its project joins the builder's card (2026-12-09 regression fix)
     ap_ = os.path.join(os.path.dirname(lp), "lead-attached.json")

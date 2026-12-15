@@ -882,7 +882,7 @@
    ]
   },
   "web_presence": {
-   "gate_from": "2026-12-14",
+   "gate_from": "2026-11-01",
    "before_approval": true,
    "before_approval_cap": 350,
    "freemail": [
