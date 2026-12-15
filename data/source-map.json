@@ -42,7 +42,7 @@
   "number_or_blank": "the number if the cell is a number, else blank",
   "rollup_unique": "sorted unique non-blank values of the column over the builder's rows",
   "first_value": "the column's value on the builder's first row",
-  "raw_in_memory": "never on the tab copy; read at run time only",
+  "raw_in_memory": "never on the tab copy; HubSpot holds the value (D-037)",
   "fallback_tab": "not on the tab; read from the old tab, labeled with its tab"
  },
  "targets": {
@@ -295,15 +295,15 @@
     "kind": "missing",
     "column": null,
     "rule": "raw_in_memory",
-    "owner": "Source Repoint thread",
-    "stopgap": "read from the raw lead tab in memory at run time; never written to git (phones and emails live in HubSpot)"
+    "owner": "Contact Info thread (D-037)",
+    "stopgap": "not on the tab copy; HubSpot is the only store of phones and emails (D-037); tracked files hold tokens (lib/pii.py)"
    },
    "contact_1_emails": {
     "kind": "missing",
     "column": null,
     "rule": "raw_in_memory",
-    "owner": "Source Repoint thread",
-    "stopgap": "read from the raw lead tab in memory at run time; never written to git (phones and emails live in HubSpot)"
+    "owner": "Contact Info thread (D-037)",
+    "stopgap": "not on the tab copy; HubSpot is the only store of phones and emails (D-037); tracked files hold tokens (lib/pii.py)"
    },
    "contact_2_name": {
     "kind": "exact",
@@ -319,15 +319,15 @@
     "kind": "missing",
     "column": null,
     "rule": "raw_in_memory",
-    "owner": "Source Repoint thread",
-    "stopgap": "read from the raw lead tab in memory at run time; never written to git (phones and emails live in HubSpot)"
+    "owner": "Contact Info thread (D-037)",
+    "stopgap": "not on the tab copy; HubSpot is the only store of phones and emails (D-037); tracked files hold tokens (lib/pii.py)"
    },
    "contact_2_emails": {
     "kind": "missing",
     "column": null,
     "rule": "raw_in_memory",
-    "owner": "Source Repoint thread",
-    "stopgap": "read from the raw lead tab in memory at run time; never written to git (phones and emails live in HubSpot)"
+    "owner": "Contact Info thread (D-037)",
+    "stopgap": "not on the tab copy; HubSpot is the only store of phones and emails (D-037); tracked files hold tokens (lib/pii.py)"
    },
    "source": {
     "kind": "exact",
