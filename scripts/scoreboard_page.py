@@ -470,8 +470,12 @@ PAGE = UI.head("Scoreboard") + UI.style() + r"""<style>
 /* layout only: color, type, cards, tiles, tables, chips and buttons are scripts/ui_kit.py */
 /* Avenue One colors on this tab, no red (Ryan, 2026-12-15: "adjust the rest of the tab to Avenue One colors too (no red)").
    Status reads by depth of blue: solid Dark Blue = act now, Blue 100 = watch, Blue 50 = fine. Yellow stays the game's one accent. */
-:root{--k-bad:#004080;--k-bad-soft:#B3D8FF;--k-warn:#0059B2;--k-warn-soft:#E5F2FF;--k-ok:#0073E6;--k-ok-soft:#E5F2FF}
-.k-chip[data-tone=bad]{background:#004080;color:#FFFFFF}.k-chip[data-tone=warn]{background:#B3D8FF;color:#004080}.k-chip[data-tone=ok]{background:#E5F2FF;color:#0073E6}
+/* 4-color palette (Ryan, 2026-12-15: "use the scoreboard mock, but make the white background in the top section grey"; replaces the
+   all-blue "no red" scheme above). Blue = act/navigate · Red (pastel) = a rep is late · Grey = everything else. */
+:root{--k-bad:#C0392B;--k-bad-soft:#FCE4E1;--k-warn:var(--k-neutral);--k-warn-soft:var(--k-neutral-soft);--k-ok:var(--k-neutral);--k-ok-soft:var(--k-neutral-soft);--sb-game:#E9EBEF}
+@media (prefers-color-scheme:dark){:root{--k-bad:#FF8A80;--k-bad-soft:#45191A;--sb-game:#23262F}}
+.k-chip[data-tone=bad]{background:var(--k-bad-soft);color:var(--k-bad)}.k-chip[data-tone=warn],.k-chip[data-tone=ok]{background:var(--k-neutral-soft);color:var(--k-neutral)}
+.k-chip[data-tone]::before{display:none}
 *{box-sizing:border-box;min-width:0}
 body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
 .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:16px}
@@ -569,7 +573,16 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 @media(max-width:760px){#s-game .g-strip{grid-template-columns:repeat(4,minmax(0,1fr))}#s-game .g-lg{grid-template-columns:1fr}}
 #s-game .g-lr{margin-top:8px;color:#B3D8FF;font-size:12.5px}#s-game .g-lr b{color:#FFFFFF}#s-game .g-ft{color:#B3D8FF;font-size:12px;text-align:center;margin-top:12px}
 @media(max-width:560px){#s-game .g-vs{grid-template-columns:1fr}#s-game .g-v{display:none}#s-game .g-sc{font-size:48px}}
-#s-top{border-left:4px solid var(--k-action)}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
+#s-top{border-left:4px solid var(--k-border)}
+/* the game, in the palette: a grey band, white cards, dark text; the leader keeps its crown, the live level a dark outline */
+#s-game{background:var(--sb-game);color:var(--k-text);border:1px solid var(--k-border)}
+#s-game .g-h,#s-game .g-r,#s-game .g-v,#s-game .g-pt,#s-game td,#s-game small,#s-game .g-wd,#s-game .g-ws,#s-game .g-li,#s-game .g-lr,#s-game .g-ft{color:var(--k-text-2)}
+#s-game td.n,#s-game .g-lr b,#s-game .g-li em{color:var(--k-text)}
+#s-game .g-p,#s-game .g-w{background:var(--k-surface);border-color:var(--k-border)}#s-game .g-p.lead{border-color:var(--k-text)}
+#s-game .g-w.past{background:var(--k-surface)}#s-game .g-w.live{border-color:var(--k-text)}
+#s-game td,#s-game .g-lg{border-color:var(--k-border)}#s-game .g-li b{background:var(--k-surface);color:var(--k-text);border:1px solid var(--k-border)}
+.dn{color:var(--k-text-2)}.at-tile.t-bad{border-left-color:var(--k-bad)}.at-tile.t-bad b{color:var(--k-bad)}.at-tile.t-warn{border-left-color:var(--k-border-2)}
+.tp-d i{background:#8A91A0!important}.at-bar i.c{background:#8A91A0}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
 @media(max-width:600px){table.k-stack,table.k-stack tbody,table.k-stack tr,table.k-stack td,table.k-stack th{display:block;width:auto;text-align:left}
 table.k-stack thead{display:none}table.k-stack tr{border:1px solid var(--k-border);border-radius:var(--k-r-md);padding:8px 10px;margin:0 0 8px}
 table.k-stack td,table.k-stack th{border:0;padding:3px 0!important}table.k-stack td[data-l]::before{content:attr(data-l)": ";color:var(--k-text-2);font-size:12px;font-weight:600}
