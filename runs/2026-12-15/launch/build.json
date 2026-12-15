@@ -2,14 +2,7 @@
  "date": "2026-12-15",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "28387c1a1b2fb3a1edf0190c6f06b930c796b12359fad38f7f006b5130678139",
-  "gtm-app.html": "1ec38a6de1e61cf159445f6f9b498a610fbc1c9579afc55f00e2d8f201fae298"
- },
- "d021_ack": {
-  "reason": "Scoreboard chart change only (Ryan, 2026-12-15: touches by day, rolling 2 weeks). Fresh HubSpot pulls run this afternoon; Rough block and web lookup left to the daily run",
-  "due": [
-   "The Rough is older than today's HubSpot activity (builder-history.csv, launch/engage-checks.json): run the Rough block (ArtifactData list engage_checks and picks to launch/, rough.py, load_picks.py --released-only --apply, funnel.py --sync), then rebuild",
-   "HubSpot: Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes."
-  ]
+  "app.html": "b960151127d546684cc644cf73137d554eebaa847e978c4bf06e970255832844",
+  "gtm-app.html": "cb338c3b8b11e205adcdf15eee7643ae2fd130dcde2e54c78de970dbfdab6401"
  }
 }
