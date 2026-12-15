@@ -5,7 +5,7 @@ Approved by Ryan Stroker (2026-12-01). Activity: ok. Only activity dated before 
 | Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |
 |---|---|---|---|---|---|---|
 | Michael Lipman | 17 / 25 | WEAVER HOMES (Control window closed (10 business days from the first attempt)), DURHAM BUILDING CO LLC (Control window closed (10 business days from the first attempt)), Baker Residential (Control window closed (10 business days from the first attempt)) | 0 (0 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
-| Ben Conte | 16 / 25 | SKYLINE HOME BUILDERS (engaged: moves to My Projects), Robuck Homes (engaged: moves to My Projects) | 0 (0 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Ben Conte | 15 / 25 | SKYLINE HOME BUILDERS (engaged: moves to My Projects), Robuck Homes (engaged: moves to My Projects) | 0 (0 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 
 Window for the growth check: 2026-11-23 to 2026-12-14. Ceiling 115 (rules daily_cap.hand_ceiling).
 Definitions: a play is on time when its Loop step is done on or before its due business day; every call must be logged with a disposition.
@@ -32,6 +32,3 @@ Locked: waiting on Michael Lipman's engagement check (Call Sheets tab):
 ### Ben Conte: refills today
 
 - none
-
-Locked: waiting on Ben Conte's engagement check (Call Sheets tab):
-- slot 16: Robuck Homes (engaged; locked since 2026-12-15)

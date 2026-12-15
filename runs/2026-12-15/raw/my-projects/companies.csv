@@ -10,7 +10,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 19206407948,Onyx+East,81820750,customer,,2024-12-05,2026-12-08,4,Onyx+East
 19238114686,NEW HOME INC LLC,404745642,salesqualifiedlead,2026-12-02,2026-12-02,2026-12-02,0,New Home Inc
 19700507187,Maymont Homes,81820750,salesqualifiedlead,2026-07-28,2024-10-10,2026-08-28,1,Maymont Homes
-20360324871,KINGER DEVELOPMENT &amp; INVESTMENTS LLC,404745642,opportunity,2026-12-14,2026-12-14,2026-12-15,0,Kinger Homes
+20360324871,KINGER DEVELOPMENT &amp; INVESTMENTS LLC,404745642,opportunity,2026-12-14,2026-12-14,2026-12-15,1,Kinger Homes
 20622644258,Brighton Communities,404745642,opportunity,,2026-03-23,2026-04-27,1,Brighton Communities
 21134433689,PRESPRO Homes &amp; Neighborhoods,81820750,opportunity,2025-09-25,2024-06-11,2026-12-01,1,Prespro Homes
 21136410667,Watermark,404745642,salesqualifiedlead,2026-07-30,2024-07-29,2026-08-28,2,Watermark
@@ -76,6 +76,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 54348801352,River North Real Estate Partners,81820750,salesqualifiedlead,2026-12-15,,2026-12-15,0,River North Real Estate Partners
 55375878957,The Beach Company,404745642,salesqualifiedlead,2026-07-28,,2026-08-14,1,The Beach Company
 55383804590,SouthVale,404745642,opportunity,2026-08-31,,2026-11-19,1,SouthVale
+55647434501,Celestial Fund,81820750,salesqualifiedlead,2026-12-15,,2026-06-18,0,Celestial Fund
 55829198641,Viera Builders,81820750,salesqualifiedlead,2026-12-10,,2026-12-10,0,Viera Builders
 56204470444,Holiday Builders,404745642,opportunity,2025-09-16,2025-01-08,2026-06-30,1,Holiday Builders
 56243294524,Slate Building Group LLC,404745642,salesqualifiedlead,2026-11-09,2024-12-11,2026-04-28,0,Slate building Group

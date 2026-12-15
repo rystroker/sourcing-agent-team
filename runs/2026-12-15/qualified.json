@@ -1187,12 +1187,12 @@
   {
    "gate": "Real homebuilder",
    "in": 377,
-   "kept": 126,
+   "kept": 131,
    "stops": [
     {
      "result": "unknown",
      "why": "no facts yet",
-     "n": 134
+     "n": 127
     },
     {
      "result": "fail",
@@ -1202,17 +1202,17 @@
     {
      "result": "unknown",
      "why": "builder not confirmed",
-     "n": 48
+     "n": 49
+    },
+    {
+     "result": "fail",
+     "why": "a land developer",
+     "n": 4
     },
     {
      "result": "fail",
      "why": "may not be a home builder",
      "n": 4
-    },
-    {
-     "result": "fail",
-     "why": "a land developer",
-     "n": 3
     },
     {
      "result": "fail",
@@ -1223,13 +1223,13 @@
   },
   {
    "gate": "Real project",
-   "in": 126,
-   "kept": 65,
+   "in": 131,
+   "kept": 69,
    "stops": [
     {
      "result": "unknown",
      "why": "lot count not on record",
-     "n": 48
+     "n": 49
     },
     {
      "result": "fail",
@@ -1260,8 +1260,8 @@
   },
   {
    "gate": "Not financed",
-   "in": 65,
-   "kept": 37,
+   "in": 69,
+   "kept": 40,
    "stops": [
     {
      "result": "unknown",
@@ -1282,18 +1282,23 @@
      "result": "unknown",
      "why": "loan check loan intel",
      "n": 3
+    },
+    {
+     "result": "unknown",
+     "why": "loan check not checked",
+     "n": 1
     }
    ]
   },
   {
    "gate": "Truly theirs",
-   "in": 37,
+   "in": 40,
    "kept": 8,
    "stops": [
     {
      "result": "unknown",
      "why": "address check not run yet",
-     "n": 15
+     "n": 16
     },
     {
      "result": "unknown",
@@ -1323,6 +1328,16 @@
     {
      "result": "unknown",
      "why": "no exact parcel: near 503 OUTRIDER CT, LIBERTY HILL, TX 78642",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)",
      "n": 1
     },
     {
@@ -2281,17 +2296,17 @@
    "metro": "Raleigh",
    "lots": 5,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Not financed",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed",
+   "stop_why": "loan check not checked",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 42 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed"
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "pass",
@@ -2478,7 +2493,7 @@
    "source": "lead tab",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "no facts yet",
+   "stop_why": "builder not confirmed",
    "gates": {
     "timely": {
      "result": "pass",
@@ -2486,7 +2501,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "no facts yet"
+     "why": "builder not confirmed"
     },
     "project": {
      "result": "pass",
@@ -2554,17 +2569,17 @@
    "metro": "Houston",
    "lots": 5,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed",
+   "stop_why": "address check not run yet",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 17 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed"
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "pass",
@@ -2915,7 +2930,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "pass",
@@ -3022,17 +3037,17 @@
    "metro": "Raleigh",
    "lots": 31,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed",
+   "stop_why": "no exact parcel: AVERETTE RD, Wake County, NC (no house number)",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plat in review 2026-10-14 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-07: in the window, 82 days to typical first permit"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed"
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "pass",
@@ -3414,7 +3429,7 @@
    "source": "lead tab",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "no facts yet",
+   "stop_why": "builder not confirmed",
    "gates": {
     "timely": {
      "result": "pass",
@@ -3422,7 +3437,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "no facts yet"
+     "why": "builder not confirmed"
     },
     "project": {
      "result": "unknown",
@@ -3851,7 +3866,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
@@ -4163,7 +4178,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
@@ -4311,7 +4326,7 @@
    "source": "lead tab",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "no facts yet",
+   "stop_why": "builder not confirmed",
    "gates": {
     "timely": {
      "result": "pass",
@@ -4319,7 +4334,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "no facts yet"
+     "why": "builder not confirmed"
     },
     "project": {
      "result": "unknown",
@@ -4358,7 +4373,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
@@ -4816,17 +4831,17 @@
    "metro": "Raleigh",
    "lots": 19,
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Truly theirs",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed",
+   "stop_why": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "plan approved 2026-07-01 (167 days ago); AD&C typically closes at approval; plat not on record"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed"
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "pass",
@@ -4943,7 +4958,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
@@ -6104,16 +6119,16 @@
    "lots": 33,
    "source": "lead tab",
    "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "no facts yet",
+   "stop_result": "fail",
+   "stop_why": "a land developer",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 72 days to typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "no facts yet"
+     "result": "fail",
+     "why": "a land developer"
     },
     "project": {
      "result": "pass",
@@ -6807,7 +6822,7 @@
    "source": "lead tab",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "no facts yet",
+   "stop_why": "builder not confirmed",
    "gates": {
     "timely": {
      "result": "pass",
@@ -6815,7 +6830,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "no facts yet"
+     "why": "builder not confirmed"
     },
     "project": {
      "result": "unknown",
@@ -6846,7 +6861,7 @@
    "source": "lead tab",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "no facts yet",
+   "stop_why": "builder not confirmed",
    "gates": {
     "timely": {
      "result": "pass",
@@ -6854,7 +6869,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "no facts yet"
+     "why": "builder not confirmed"
     },
     "project": {
      "result": "unknown",
@@ -7117,17 +7132,17 @@
    "metro": "Atlanta",
    "lots": "",
    "source": "lead tab",
-   "stop": "Real homebuilder",
+   "stop": "Real project",
    "stop_result": "unknown",
-   "stop_why": "builder not confirmed",
+   "stop_why": "lot count not on record",
    "gates": {
     "timely": {
      "result": "pass",
      "why": "in the window, 10 days to typical approval"
     },
     "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed"
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
@@ -7283,7 +7298,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
@@ -7314,7 +7329,7 @@
    "source": "lead tab",
    "stop": "Real homebuilder",
    "stop_result": "unknown",
-   "stop_why": "no facts yet",
+   "stop_why": "builder not confirmed",
    "gates": {
     "timely": {
      "result": "pass",
@@ -7322,7 +7337,7 @@
     },
     "homebuilder": {
      "result": "unknown",
-     "why": "no facts yet"
+     "why": "builder not confirmed"
     },
     "project": {
      "result": "pass",
@@ -7556,7 +7571,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
@@ -8804,7 +8819,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "pass",
@@ -9038,7 +9053,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
@@ -9194,7 +9209,7 @@
     },
     "homebuilder": {
      "result": "pass",
-     "why": "Keenan: builder confirmed"
+     "why": "homebuilder (Verify facts)"
     },
     "project": {
      "result": "unknown",
