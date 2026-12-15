@@ -1,5 +1,5 @@
 {
- "pulled_at": "2026-12-15T11:05:00Z",
+ "pulled_at": "2026-12-15T17:23:14Z",
  "window_start": "2026-12-01",
  "engaged": [
   {
@@ -73,6 +73,12 @@
    "name": "Sangster Investments, LLC",
    "owner": "404745642",
    "day": "2026-12-10"
+  },
+  {
+   "id": "39089917359",
+   "name": "Skyline Homes",
+   "owner": "404745642",
+   "day": "2026-12-15"
   },
   {
    "id": "53941782843",
