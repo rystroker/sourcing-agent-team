@@ -18,9 +18,19 @@ doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT
 stop, push nothing to main and never push with `-f`; if the Stop hook asks for a commit, commit to this session's own
 branch and push it plainly.
 
+**A stop is loud** (Ryan, 2026-12-15, "a": part 3): on any stop, before the final line, `PushNotification` to Ryan, one line:
+"Data refresh stopped at <step>: <reason>. Who fixes it: <owner>. Rep answers and HubSpot data are as of <last publish time>."
+The owner is the thread or person the blocking item names (`reference/publish-blockers.json` "owner", or the thread that
+last changed the failing file on main per `git log -1 --format=%s -- <file>`). Also `send_message` the MAIN TRUNK THREAD.
+Mark every `queued` lock doc (step 0) `blocked` with the same reason.
+
 ## 0. Lock
 - `ArtifactData` `list` on the GTM app, collection `data_refreshes`. A doc with `status == "running"` and `started_at`
-  under 60 minutes ago = another refresh has it: end at once with "DATA REFRESH SKIPPED: <doc id> is running".
+  under 60 minutes ago = another refresh has it. **Never drop the request** (Ryan, 2026-12-15, "a": part 5): `set` a doc
+  `{status: "queued", requested_at: <now UTC>, fired_by: <task text>, behind: <running doc id>}` and end with
+  "DATA REFRESH QUEUED behind <doc id>". The running refresh serves it (step 7).
+- A `running` doc 60 minutes old or more is dead: mark it `blocked` ("no result after 60 minutes"), alert as for a stop, and
+  take the lock.
 - `set` a new doc: `{status: "running", run: <this session id>, started_at: <date -u +%Y-%m-%dT%H:%M:%SZ>, fired_by: <task text>}`.
   If the db refuses the collection, go on without a lock and say so in the final line.
 
@@ -50,7 +60,7 @@ branch and push it plainly.
 
 ## 4. The Rough block (safe mid-day since 2026-12-14: same-day removals and loads carry)
 1. `ArtifactData` `list` GTM `picks` → `runs/<today>/launch/picks.json`; Sourcing `engage_checks` →
-   `runs/<today>/launch/engage-checks.json` (both `{"docs":[{id,...}]}`).
+   `runs/<today>/launch/engage-checks.json` (both `{"docs":[{id,...}]}`). Note this time (UTC) as the **app db read time**.
 2. `python3 -I scripts/rough.py --date <today>`.
 3. `python3 -I scripts/load_picks.py --date <today> --picks runs/<today>/launch/picks.json --released-only --apply --quote "Released on the Allocation board by Ryan (<released_at>)"`
    (re-applies picks loaded earlier today). Set `loaded_at` in GTM `picks` for any newly loaded pick, pinned to the version read.
@@ -58,7 +68,9 @@ branch and push it plainly.
 
 ## 5. Build and check
 1. `python3 -I scripts/refresh_today.py --date <today>` must end **READY TO PUBLISH**, with no `--ack`. NOT READY: run each
-   line it prints under BEFORE YOU PUBLISH that this runbook covers, rebuild once; still NOT READY = stop.
+   line it prints under BEFORE YOU PUBLISH that this runbook covers, rebuild once; still NOT READY = stop. Lines under
+   **HELD, NOT BLOCKING** are leads waiting at their gate (`reference/publish-blockers.json` level "lead"): never a reason
+   to stop; list their count in the final line.
 2. `Artifact` `read` both apps; `python3 -I scripts/publish_ledger.py --check --app gtm --live <saved file> --date <today>`
    and the same for `--app reps`. BLOCK (an outside publish is live) = stop: never publish over it.
 3. Confirm `runs/<today>/data-health.json` → `sources.hubspot.status == "ok"` and its headline reads "Last refresh <time> ET"
@@ -74,6 +86,10 @@ branch and push it plainly.
 
 ## 7. Close
 - Lock doc: `status: "done"`, `done_at`, `result`: "Badge green: oldest pull <time> ET (GTM vN / Reps vM)".
+- **Serve the queue** (part 5): `list` `data_refreshes` again. Each `queued` doc whose `requested_at` is before this run's
+  app db read time is served: mark it `done`, `result` "served by <this doc id>". If any `queued` doc is newer, run steps 2
+  to 7 once more (a new lock doc, `fired_by` "queued: <their fired_by>"), then serve them the same way. At most one extra pass.
+- Count today's lock docs: published (`done`) vs all; put "<n> of <m> refreshes published today" in the final line.
 - `send_message` the MAIN TRUNK THREAD, the Signal Radar optimization thread, "Scoreboard to 8.5" and the STYLE &
   FORMATTING THREAD (session ids in the latest `runs/<today>/run-status.md`, or `list_sessions`): one line, the versions.
-- End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM, oldest pull <time> ET`.
+- End with `DATA REFRESH PUBLISHED: GTM vN / Reps vM, oldest pull <time> ET, <h> leads held, <n> of <m> published today`.

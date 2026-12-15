@@ -27,6 +27,20 @@ PULLS = [("pull_company_match.py", "company-match"), ("pull_lead_hubspot.py", "l
          ("pull_scoreboard_deals.py", "scoreboard-deals")]   # the Scoreboard's deals and game points (2026-12-15)
 
 
+BLOCKERS_PATH = os.path.join(ROOT, "reference", "publish-blockers.json")
+try:
+    BLOCKERS = json.load(open(BLOCKERS_PATH, encoding="utf-8"))["checks"]
+except (OSError, ValueError, KeyError):
+    BLOCKERS = {}
+
+
+def blocker_level(check_id):
+    """'app', 'lead' or 'stop' from reference/publish-blockers.json; a 'health:<source>' id falls back to 'health:*';
+    an unknown id blocks ('app')."""
+    e = BLOCKERS.get(check_id) or (BLOCKERS.get("health:*") if str(check_id).startswith("health:") else None)
+    return (e or {}).get("level", "app")
+
+
 def steps(date):
     run = os.path.join(ROOT, "runs", date)
     out = []
@@ -116,16 +130,16 @@ def main():
     # ok and has a fix Claude can do is printed here, first, so the thread runs it and rebuilds before it publishes.
     try:
         _dh = json.load(open(os.path.join(ROOT, "runs", a.date, "data-health.json"), encoding="utf-8"))["sources"]
-        _todo = [f"{v.get('label', k)}: {v['fix']}" for k, v in _dh.items() if v.get("status") != "ok" and v.get("fix")
-                 and "Claude" in str(v.get("owner", ""))]
+        _todo = [("health:" + k, f"{v.get('label', k)}: {v['fix']}") for k, v in _dh.items() if v.get("status") != "ok"
+                 and v.get("fix") and "Claude" in str(v.get("owner", ""))]
     except (OSError, ValueError, KeyError):
         _todo = []
     try:   # Web presence (D-020): the day's lookup queue is work too (daily SKILL step 1a6)
         import csv as _csv
         _q = list(_csv.DictReader(open(os.path.join(ROOT, "runs", a.date, "web-lookup-queue.csv"), encoding="utf-8")))
         if _q:
-            _todo.append(f"Web presence: look up {len(_q)} builder(s) and record each with scripts/web_lookup.py --record "
-                         f"(queue: runs/{a.date}/web-lookup-queue.csv; daily SKILL step 1a6)")
+            _todo.append(("web_queue", f"Web presence: look up {len(_q)} builder(s) and record each with scripts/web_lookup.py --record "
+                         f"(queue: runs/{a.date}/web-lookup-queue.csv; daily SKILL step 1a6)"))
     except OSError:
         pass
     try:   # Ryan, 2026-12-14 ("a"): Radar leads are looked up before approval (web_lookup.py --lead-queue; daily SKILL 1a6)
@@ -133,8 +147,8 @@ def main():
         import web_lookup as _WL
         _lq = _WL.lead_queue(a.date)
         if _lq:
-            _todo.append(f"Web presence (Radar, before approval): look up {len(_lq)} builder(s): python3 -I scripts/web_lookup.py "
-                         f"--lead-queue --date {a.date}, then --record each (daily SKILL step 1a6)")
+            _todo.append(("radar_web", f"Web presence (Radar, before approval): look up {len(_lq)} builder(s): python3 -I scripts/web_lookup.py "
+                         f"--lead-queue --date {a.date}, then --record each (daily SKILL step 1a6)"))
     except Exception:
         pass
     # Ryan, 2026-12-11 ("why are they still yellow w no automatic slot opening?"; "the most recent allocations did not make
@@ -145,9 +159,9 @@ def main():
             if (_t.time() - os.path.getmtime(os.path.join(ROOT, "runs", a.date, "launch", n)) if
                 os.path.exists(os.path.join(ROOT, "runs", a.date, "launch", n)) else 1e9) > 3600]
     if _old:
-        _todo.insert(0, f"Rep answers and Ryan's releases: {', '.join(_old)} older than 1 hour. ArtifactData list engage_checks and "
+        _todo.insert(0, ("app_db_copy", f"Rep answers and Ryan's releases: {', '.join(_old)} older than 1 hour. ArtifactData list engage_checks and "
                         f"picks to runs/{a.date}/launch/, then rough.py, load_picks.py --released-only --apply (set loaded_at), "
-                        "funnel.py --sync (daily SKILL, Rough block)")
+                        "funnel.py --sync (daily SKILL, Rough block)"))
     # Ryan, 2026-12-14 ("Something is wrong with Mike's The Rough"; then "a. alternatively, we can just make sure to run a
     # HubSpot refresh every time a Build is requested"): a mid-day HubSpot pull refreshed the activity files but the Rough
     # (circles, engagements, open slots) stayed at the morning build. The Rough records the content of the activity files
@@ -159,9 +173,9 @@ def main():
         _was = _rs.get("inputs_sha256")
         if _was is None or _was != _now:
             _chg = sorted(k for k in set(_now) | set(_was or {}) if (_was or {}).get(k) != _now.get(k))
-            _todo.insert(0, "The Rough is older than today's HubSpot activity (" + (", ".join(_chg) or "no record of its inputs")
+            _todo.insert(0, ("rough_stale", "The Rough is older than today's HubSpot activity (" + (", ".join(_chg) or "no record of its inputs")
                             + "): run the Rough block (ArtifactData list engage_checks and picks to launch/, rough.py, "
-                              "load_picks.py --released-only --apply, funnel.py --sync), then rebuild")
+                              "load_picks.py --released-only --apply, funnel.py --sync), then rebuild"))
     except (OSError, ValueError, ImportError):
         pass
     # Ryan, 2026-12-14 (outside publishes from the chat on the app page): before publishing, the live pages are read and
@@ -175,14 +189,31 @@ def main():
     _lc_age = (_t.time() - os.path.getmtime(_lc_p)) if os.path.exists(_lc_p) else 1e9
     _blk = [f"{k}: {v.get('message', '')}" for k, v in _lc.items() if v.get("status") == "block"]
     if _blk:
-        _todo.insert(0, "OUTSIDE PUBLISH LIVE (port it into code first, or --ack with Ryan's yes to overwrite): " + " | ".join(_blk))
+        _todo.insert(0, ("outside_publish", "OUTSIDE PUBLISH LIVE (port it into code first, or --ack with Ryan's yes to overwrite): " + " | ".join(_blk)))
     elif _lc_age > 3600 or not {"gtm", "reps"} <= set(_lc):
-        _todo.insert(0, "Live apps: Artifact read both apps, then python3 -I scripts/publish_ledger.py --check --app gtm|reps "
-                        f"--live <saved read file> --date {a.date} (catches an outside publish; reference/app-threads.md step 6a)")
+        _todo.insert(0, ("live_check", "Live apps: Artifact read both apps, then python3 -I scripts/publish_ledger.py --check --app gtm|reps "
+                        f"--live <saved read file> --date {a.date} (catches an outside publish; reference/app-threads.md step 6a)"))
     # Ryan, 2026-12-11 ("didn't we already discuss this problem?"): a printed list was skipped all afternoon. A due fix
     # now blocks the build; the only way past it is --ack "<reason>" --ryan-yes "<his words>", recorded in launch/build.json for the GTM page.
+    # Ryan, 2026-12-15 ("we must stop this from happening", "a"): a problem with one lead holds that lead, never the app.
+    # Each item is typed in reference/publish-blockers.json: "lead" items are listed and the publish goes ahead (the leads
+    # wait at their gate); "app" and "stop" items block. An id missing from the registry blocks (and check_run fails it).
+    _held = [(k, m) for k, m in _todo if blocker_level(k) == "lead"]
+    _todo = [(k, m) for k, m in _todo if blocker_level(k) != "lead"]
+    if _held:
+        print("\nHELD, NOT BLOCKING (these leads wait at their gate; the publish goes ahead):\n  - "
+              + "\n  - ".join(f"[{k}] {m}" for k, m in _held))
+        try:
+            _bp = os.path.join(ROOT, "runs", a.date, "launch", "build.json")
+            _b = json.load(open(_bp, encoding="utf-8"))
+            _b["held"] = [{"id": k, "what": m} for k, m in _held]
+            json.dump(_b, open(_bp, "w", encoding="utf-8"), indent=1)
+        except (OSError, ValueError):
+            pass
     if _todo:
-        print("\nBEFORE YOU PUBLISH (D-021: run these, then rebuild):\n  - " + "\n  - ".join(_todo))
+        print("\nBEFORE YOU PUBLISH (D-021: run these, then rebuild):\n  - " + "\n  - ".join(
+            f"[{k}] {m}" + (f" (needs a person: {BLOCKERS.get(k, {}).get('owner')})" if blocker_level(k) == "stop" else "")
+            for k, m in _todo))
         if not a.ack:
             print("\nNOT READY TO PUBLISH: D-021 fixes are due (above). Run them and rebuild, or fire the \"Data refresh\" run "
                   "(.claude/skills/daily/data-refresh.md). Only Ryan can override: --ack \"<reason>\" --ryan-yes \"<his words>\".")
@@ -190,7 +221,7 @@ def main():
         try:
             _bp = os.path.join(ROOT, "runs", a.date, "launch", "build.json")
             _b = json.load(open(_bp, encoding="utf-8"))
-            _b["d021_ack"] = {"reason": a.ack, "ryan_yes": a.ryan_yes.strip(), "due": _todo}
+            _b["d021_ack"] = {"reason": a.ack, "ryan_yes": a.ryan_yes.strip(), "due": [m for _, m in _todo]}
             json.dump(_b, open(_bp, "w", encoding="utf-8"), indent=1)
         except (OSError, ValueError):
             pass

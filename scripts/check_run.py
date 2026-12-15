@@ -1230,6 +1230,39 @@ def check_health_time(run, root):
     return [] if shown == oldest else [f"Data health: the app ages HubSpot from {shown} ET, but the oldest pull listed is {oldest} ET"]
 
 
+BLOCK_HOME = {"registry": None, "script": None}   # None = the repo files (the self-test points them at plants)
+
+
+def check_publish_blockers(run, root):
+    """Ryan, 2026-12-15 ("we must stop this from happening", "a"; the mentor's miss 1): any thread can add a check that stops
+    the publish. Every id refresh_today.py raises must be in reference/publish-blockers.json, and an "app" check must name
+    a step the Data refresh runbook has (clears_by), so no check can block a refresh the refresh cannot clear."""
+    reg_p = BLOCK_HOME["registry"] or os.path.join(root, "reference", "publish-blockers.json")
+    scr_p = BLOCK_HOME["script"] or os.path.join(root, "scripts", "refresh_today.py")
+    try:
+        reg = json.load(open(reg_p, encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"reference/publish-blockers.json unreadable: {e}"]
+    checks = reg.get("checks") or {}
+    book = open(os.path.join(root, reg.get("runbook") or ".claude/skills/daily/data-refresh.md"), encoding="utf-8").read()
+    bad = []
+    for k, v in checks.items():
+        lv = v.get("level")
+        if lv not in ("app", "lead", "stop"):
+            bad.append(f"publish-blockers {k}: level {lv!r} is not app, lead or stop")
+        elif lv == "app" and (not v.get("clears_by") or v["clears_by"] not in book):
+            bad.append(f"publish-blockers {k}: blocks the publish but the Data refresh runbook has no step {v.get('clears_by')!r} that clears it")
+        elif lv == "stop" and not v.get("owner"):
+            bad.append(f"publish-blockers {k}: needs a person but names no owner")
+    src = open(scr_p, encoding="utf-8").read()
+    for k in sorted(set(re.findall(r'_todo\.(?:append|insert)\((?:0, )?\("([^"]+)"', src))):
+        if k not in checks:
+            bad.append(f"refresh_today.py raises {k!r}, which is not in reference/publish-blockers.json (it would block with no step to clear it)")
+    if re.search(r'_todo\.(?:append|insert)\((?:0, )?f?"', src):
+        bad.append("refresh_today.py adds an untyped item to _todo: give it an id from reference/publish-blockers.json")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -1273,7 +1306,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time),
           ("old_run_write", "No script writes into an earlier run's folder", check_no_old_run_writes),
           ("run_status", "Morning run: run-status says whether the apps were published", check_run_status_publish),
-          ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes)]
+          ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes),
+          ("blockers", "Publish blockers: each typed, and each blocking one cleared by a Data refresh step", check_publish_blockers)]
 
 
 def run_checks(run, root, only=None):
@@ -1458,6 +1492,12 @@ def self_test():
     open(os.path.join(_lp, "planted.py"), "w").write("DAYS = [1, 1, 3, 5, 6, 8, 10]\n"   # + a write into an earlier run's folder
                                                      'open(os.path.join(ROOT, "runs", "2026-12-01", "x.csv"), "w")\n')
     LOOP_HOME["scripts"] = _lp
+    _bk = json.load(open(os.path.join(ROOT, "reference", "publish-blockers.json"), encoding="utf-8"))   # plant: a blocker the refresh cannot clear
+    _bk["checks"]["planted_gate"] = {"level": "app", "what": "planted", "clears_by": "## 99. No such step"}
+    json.dump(_bk, open(os.path.join(_lp, "blockers.json"), "w"))
+    open(os.path.join(_lp, "refresh_plant.py"), "w").write(open(os.path.join(ROOT, "scripts", "refresh_today.py"), encoding="utf-8").read()
+                                                          + '\n_todo.append(("unregistered_gate", "x"))\n')
+    BLOCK_HOME["registry"], BLOCK_HOME["script"] = os.path.join(_lp, "blockers.json"), os.path.join(_lp, "refresh_plant.py")
     _cl = os.path.join(tmp, "call-list.csv")   # plant: an Allocation builder not in HubSpot
     _rows = list(csv.DictReader(open(_cl, encoding="utf-8"))) if os.path.exists(_cl) else []
     _cols = list(_rows[0].keys()) if _rows else ["builder", "call_window", "hubspot_company_id"]
@@ -1561,6 +1601,7 @@ def self_test():
         print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1
     tracked = _tr
     LOOP_HOME["scripts"] = None
+    BLOCK_HOME["registry"] = BLOCK_HOME["script"] = None
     NT_HOME["path"] = None
     DEC_HOME["path"] = DEC_HOME["view"] = None
     ok = True
