@@ -3,8 +3,8 @@
 "date": "2026-12-14",
 "source": "Keenan's sheet, lead tabs, snapshot data/sheet-2026-12-14",
 "counts": {
-"Approve": 13,
-"Verify": 150,
+"Approve": 10,
+"Verify": 149,
 "Hold": 157
 },
 "rows": [
@@ -60,8 +60,10 @@
 "Elementix"
 ]
 },
-"placed": "Needs email",
-"placed_why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact",
+"placed": "Radar",
+"placed_why": "web presence not checked yet: looked up on the next release run, then the loan check",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -103,7 +105,7 @@
 "loaded_on": "2026-11-16",
 "checks": [],
 "suggest": "Approve",
-"loan": "LOAN INTEL",
+"loan": "UNCLEAR",
 "loan_note": "Prosperity Bank; checked 2026-12-14",
 "loan_detail": "Entity MARBELLA HOMES LLC (TX) matched; 1 loan since 2024-12 (Prosperity Bank $1.6M refi 2025-02-28 at 6104 Gehring St, other site, open); site 1903 Dolly Wright St has no mortgages; A builder/Bank, B not this project, C open, D unsure; https://app.elementix.com/entity/02a598f9-9a48-5d37-9dff-0787336d81e7",
 "verify": "Approve",
@@ -116,8 +118,13 @@
 "Keenan"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check UNCLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
+"hs_missing": [
+"contact",
+"lead"
+],
+"placed_fix": "Strategist",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -176,6 +183,8 @@
 },
 "placed": "Needs email",
 "placed_why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -232,6 +241,8 @@
 },
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check CLEAR",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -285,179 +296,12 @@
 "HubSpot"
 ]
 },
-"placed": "",
-"placed_why": "",
+"placed": "Radar",
+"placed_why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
-},
-{
-"id": "pi:11529258",
-"tab": "new",
-"builder": "Giddens Homes",
-"project": "Scofield Farms Phase 2",
-"county": "Williamson",
-"metro": "Austin",
-"kind": "Finished lots",
-"order": 2,
-"window": "Plat in review: construction loan next",
-"keenan_window": "plat in review: construction loan coming",
-"stage": "Plat in review",
-"date": "2026-10-13",
-"date_label": "Plat review",
-"lots": 35,
-"grade": "good: verify",
-"grade_reason": "earlier sections already building (11 of 29 lots on the site permitted or sold): confirm this filing is a new section",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: applicant on stormwater permit",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "Be2dd994e",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "near 513 HARRISON MATTHEW LN, GEORGETOWN, TX 78626",
-"plat_owner": "",
-"principals": [],
-"source": "plat review (tx_williamson_commissioners_court); case 1994 14; https://public.destinyhosted.com/wilcodocs/2026/COM/20261013_2006/40960%5F2026%2D09%2D29%20%2D%20Final%20Plat%20%28CC%29%20%2D%20Scofield%20Farms%20Ph%202%2Epdf",
-"loaded_on": "2026-11-18",
-"checks": [
-"no contact on record"
-],
-"suggest": "Approve",
-"loan": "CLEAR",
-"loan_note": "",
-"loan_detail": "",
-"verify": "Approve",
-"verify_fixes": "",
-"verify_codes": "OK",
-"contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot",
-"Elementix"
-]
-},
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
-"id": "pi_raleigh:987975",
-"tab": "held",
-"builder": "Mangum Design-Build",
-"project": "800 STRADELLA RD RALEIGH 27614",
-"county": "Wake",
-"metro": "Raleigh",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-10-06",
-"date_label": "Plan approved",
-"lots": 13,
-"grade": "hold",
-"grade_reason": "builder probable, no shared-principal link (see builder_basis)",
-"builder_confidence": "probable",
-"builder_basis": "Applicant on the plat review; small builder in our data. No Elementix match. J B L Construction LLC is listed as contractor. Note: 13 lots. Not found in Elementix.",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target",
-"builder_id": "B94693bc7",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "5901 TOWER GROVE DR, Wake County, NC",
-"plat_owner": "",
-"principals": [],
-"source": "land disturbance (nc_wake_sec_permits); case SEC-181515-2026",
-"loaded_on": "2026-11-20",
-"checks": [
-"no contact on record"
-],
-"suggest": "Approve",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09: NO DATA: Wake County has no mortgage records in Elementix, so no loan check is possible (5901 Tower Grove Dr, Wake County); address not queried. 0 construction loans found (none visible).",
-"verify": "Approve",
-"verify_fixes": "",
-"verify_codes": "OK",
-"contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot",
-"Elementix"
-]
-},
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
-"id": "pi:1650484",
-"tab": "held",
-"builder": "Veer Homes",
-"project": "Aria Townes (Sardis Road)",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-09-15",
-"date_label": "Plan approved",
-"lots": 31,
-"grade": "hold",
-"grade_reason": "builder probable, no shared-principal link (see builder_basis)",
-"builder_confidence": "probable",
-"builder_basis": "Elementix: Veer Homes LLC (registry name Veer Development LLC, formed 2024-02, Matthews NC) owns the site and has 2 deeds, no home sales yet. Note: New small builder or developer; Aria Townes looks like its first project.",
-"new_to_list": "yes",
-"target_fit": "in target",
-"builder_id": "B163e1565",
-"hubspot_id": "61770317589",
-"hubspot_url": "https://app.hubspot.com/contacts/20687613/record/0-2/61770317589",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "no address on record (see source link)",
-"plat_owner": "",
-"principals": [
-"Chandni Lalchandani",
-"Parmeet Singh"
-],
-"source": "utility extension (nc_deq_sewer_extensions); case WQ0047808; https://edocs.deq.nc.gov/WaterResources/DocView.aspx?id=4679167&dbid=0&repo=WaterResources",
-"loaded_on": "2026-11-05",
-"checks": [],
-"suggest": "Approve",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-11",
-"loan_detail": "entity VEER HOMES LLC (NC) found, 0 mortgages since 2026-09-15; site-level check not run; HubSpot Veer Development 61770317589 (3 - Working, owner Ben Conte)",
-"verify": "Approve",
-"verify_fixes": "",
-"verify_codes": "OK",
-"contact": {
-"phone": true,
-"email": true,
-"src": [
-"HubSpot",
-"Elementix"
-]
-},
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
-"parcel_checked_on": "",
-"site_known": false
 },
 {
 "id": "pi_raleigh:10699066",
@@ -510,8 +354,13 @@
 "Keenan"
 ]
 },
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
+"hs_missing": [
+"contact",
+"lead"
+],
+"placed_fix": "Strategist",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -565,8 +414,14 @@
 "Keenan"
 ]
 },
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"hs_missing": [
+"company",
+"contact",
+"lead"
+],
+"placed_fix": "Strategist",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -623,8 +478,14 @@
 "Elementix"
 ]
 },
-"placed": "Allocation",
-"placed_why": "approved by the Verify rule and loan check CLEAR",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts); Ryan to decide link vs new company",
+"hs_missing": [
+"company",
+"contact",
+"lead"
+],
+"placed_fix": "Ryan: link or new",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -684,6 +545,8 @@
 },
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check NO ADDRESS",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -740,6 +603,8 @@
 },
 "placed": "Allocation",
 "placed_why": "approved by the Verify rule and loan check CLEAR",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -795,6 +660,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -848,6 +715,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -901,6 +770,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -957,6 +828,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1010,6 +883,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1063,6 +938,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1118,6 +995,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1174,6 +1053,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1230,6 +1111,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1283,6 +1166,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1338,6 +1223,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1393,6 +1280,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1449,6 +1338,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1502,6 +1393,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1555,6 +1448,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1610,6 +1505,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1665,6 +1562,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1720,6 +1619,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1776,6 +1677,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1832,8 +1735,13 @@
 "Elementix"
 ]
 },
-"placed": "Allocation",
-"placed_why": "approved and loan check CLEAR",
+"placed": "Needs HubSpot",
+"placed_why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: the paid contact sits only in a file on Ryan's Mac: run the HubSpot sync there",
+"hs_missing": [
+"contact",
+"lead"
+],
+"placed_fix": "Strategist (Mac)",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1887,6 +1795,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1942,6 +1852,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -1996,6 +1908,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2051,6 +1965,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2106,6 +2022,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2162,6 +2080,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2215,6 +2135,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2270,6 +2192,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2325,6 +2249,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2381,6 +2307,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2436,6 +2364,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2493,6 +2423,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2549,6 +2481,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2606,6 +2540,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2662,6 +2598,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2715,6 +2653,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2768,6 +2708,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2822,6 +2764,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -2875,6 +2819,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2931,6 +2877,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -2986,6 +2934,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3043,6 +2993,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3099,6 +3051,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3156,6 +3110,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3211,6 +3167,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3266,62 +3224,8 @@
 },
 "placed": "",
 "placed_why": "",
-"parcel_checked_on": "",
-"site_known": true
-},
-{
-"id": "pi:7075450",
-"tab": "new",
-"builder": "Giddens Homes",
-"project": "RIVERSTONE PHASE C",
-"county": "Williamson",
-"metro": "Austin",
-"kind": "Land development",
-"order": 3,
-"window": "Plan approved: AD&C loan now",
-"keenan_window": "plan approved: AD&C",
-"stage": "Site work / approval implied",
-"date": "2026-10-19",
-"date_label": "Plan approved",
-"lots": "",
-"grade": "good: verify",
-"grade_reason": "lot count not on record",
-"builder_confidence": "confirmed",
-"builder_basis": "Our data: parcel owner on plat review",
-"new_to_list": "no (site already on Projects & land)",
-"target_fit": "in target (builder from our data)",
-"builder_id": "Be2dd994e",
-"hubspot_id": "",
-"hubspot_url": "",
-"on_call_sheet": "",
-"in_rough": "",
-"phone": false,
-"email": false,
-"address": "1100 STORMY DR, GEORGETOWN, TX 78628",
-"plat_owner": "",
-"principals": [],
-"source": "stormwater permit (tx_tceq_txr15_summary_williamson); case TXR1587ZT; https://www2.tceq.texas.gov/wq_dpa/index.cfm?fuseaction=home.permit_summary&lgl_ident_txt=TXR1587ZT&lgl_id=33394395&pita_id=33394398&phys_id=33394397&princ_id=864336332013036&affil_role=2&reg_ent_id=587372242026292&permit_type_code=SWC&return_to=permit_list",
-"loaded_on": "2026-11-18",
-"checks": [
-"lot count not on record",
-"no contact on record"
-],
-"suggest": "Verify",
-"loan": "CLEAR",
-"loan_note": "checked 2026-12-09",
-"loan_detail": "Elementix, checked 2026-12-09 (four checks): who = not screened at entity level; where = 1100 Stormy Dr matched exactly, no documents recorded since 2024-01; 0 construction loans. Related entities not screened.",
-"verify": "Clear path",
-"verify_fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
-"verify_codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"contact": {
-"phone": true,
-"email": false,
-"src": [
-"HubSpot"
-]
-},
-"placed": "",
-"placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3378,6 +3282,8 @@
 },
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3433,6 +3339,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3487,6 +3395,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3540,6 +3450,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3593,6 +3505,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3649,6 +3563,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3705,6 +3621,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3763,6 +3681,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3818,6 +3738,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3875,6 +3797,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -3931,6 +3855,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -3984,6 +3910,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -4039,6 +3967,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -4095,6 +4025,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4149,6 +4081,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4206,6 +4140,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4264,6 +4200,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4319,6 +4257,8 @@
 },
 "placed": "Needs email",
 "placed_why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4376,6 +4316,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4433,6 +4375,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4489,6 +4433,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4546,6 +4492,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4600,6 +4548,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4656,6 +4606,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4714,6 +4666,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4771,6 +4725,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4827,6 +4783,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4882,6 +4840,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4936,6 +4896,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -4994,6 +4956,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5049,6 +5013,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5102,6 +5068,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5158,6 +5126,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5214,6 +5184,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5267,6 +5239,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5320,6 +5294,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -5376,6 +5352,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -5431,6 +5409,8 @@
 },
 "placed": "Needs contact",
 "placed_why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5487,6 +5467,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5540,6 +5522,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5595,6 +5579,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5650,6 +5636,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5703,6 +5691,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5756,6 +5746,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5809,6 +5801,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5865,6 +5859,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5921,6 +5917,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -5974,6 +5972,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6029,6 +6029,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6086,6 +6088,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6140,6 +6144,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -6197,6 +6203,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6252,6 +6260,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6305,6 +6315,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6360,6 +6372,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6413,6 +6427,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6471,6 +6487,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6529,6 +6547,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6584,6 +6604,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6640,6 +6662,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6693,6 +6717,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -6749,6 +6775,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6805,6 +6833,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6861,6 +6891,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6916,6 +6948,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -6973,6 +7007,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7030,6 +7066,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7084,6 +7122,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7140,6 +7180,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7196,6 +7238,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7251,6 +7295,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7308,6 +7354,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7361,6 +7409,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -7418,6 +7468,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7476,6 +7528,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7532,6 +7586,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7587,6 +7643,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7643,6 +7701,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7697,6 +7757,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7752,6 +7814,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7805,6 +7869,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7861,6 +7927,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7916,6 +7984,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -7970,6 +8040,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8028,6 +8100,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8081,6 +8155,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8138,6 +8214,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8191,6 +8269,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8248,6 +8328,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8304,6 +8386,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8358,6 +8442,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8411,6 +8497,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -8466,6 +8554,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -8519,6 +8609,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8574,6 +8666,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8629,6 +8723,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8685,6 +8781,8 @@
 },
 "placed": "Allocation",
 "placed_why": "approved and loan check CLEAR",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8739,6 +8837,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8793,6 +8893,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8851,6 +8953,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8909,6 +9013,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -8967,6 +9073,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9020,6 +9128,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9074,6 +9184,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9132,6 +9244,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9186,6 +9300,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9241,6 +9357,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9298,6 +9416,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9353,6 +9473,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9411,6 +9533,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9468,6 +9592,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9524,6 +9650,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -9579,6 +9707,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -9634,6 +9764,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9688,6 +9820,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -9742,6 +9876,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9797,6 +9933,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -9852,6 +9990,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -9906,6 +10046,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -9960,6 +10102,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10014,6 +10158,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10068,6 +10214,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -10123,6 +10271,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -10177,6 +10327,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10232,6 +10384,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10286,6 +10440,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10339,6 +10495,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10392,6 +10550,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10446,6 +10606,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10501,6 +10663,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10557,6 +10721,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10611,6 +10777,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10665,6 +10833,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10719,6 +10889,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10773,6 +10945,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10827,6 +11001,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10881,6 +11057,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10937,6 +11115,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -10995,6 +11175,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11051,6 +11233,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11107,6 +11291,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -11161,6 +11347,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11216,6 +11404,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -11270,6 +11460,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11326,6 +11518,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11382,6 +11576,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -11440,6 +11636,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11495,6 +11693,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11553,6 +11753,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11611,6 +11813,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11666,6 +11870,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11720,6 +11926,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11774,6 +11982,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11828,6 +12038,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11882,6 +12094,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11936,6 +12150,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -11992,6 +12208,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -12049,6 +12267,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12105,6 +12325,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -12161,6 +12383,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -12217,6 +12441,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -12271,6 +12497,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12328,6 +12556,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12385,6 +12615,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12442,6 +12674,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12496,6 +12730,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12555,6 +12791,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12613,6 +12851,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12668,6 +12908,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12722,6 +12964,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12778,6 +13022,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12832,6 +13078,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12887,6 +13135,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12941,6 +13191,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -12996,6 +13248,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13050,6 +13304,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13107,6 +13363,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13166,6 +13424,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13220,6 +13480,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13279,6 +13541,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13333,6 +13597,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13387,6 +13653,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13441,6 +13709,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -13497,6 +13767,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13551,6 +13823,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13605,6 +13879,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13659,6 +13935,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13716,6 +13994,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13770,6 +14050,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13826,6 +14108,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13880,6 +14164,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13935,6 +14221,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -13989,6 +14277,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -14047,6 +14337,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14101,6 +14393,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -14155,6 +14449,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14210,6 +14506,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14264,6 +14562,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14318,6 +14618,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14372,6 +14674,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14426,6 +14730,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14480,6 +14786,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14534,6 +14842,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14590,6 +14900,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14644,6 +14956,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14700,6 +15014,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14754,6 +15070,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14812,6 +15130,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14870,6 +15190,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14925,6 +15247,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -14979,6 +15303,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15033,6 +15359,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15087,6 +15415,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15142,6 +15472,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -15196,6 +15528,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15253,6 +15587,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15311,6 +15647,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15369,6 +15707,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15428,6 +15768,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15482,6 +15824,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -15541,6 +15885,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15595,6 +15941,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15649,6 +15997,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -15703,6 +16053,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15757,6 +16109,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15816,6 +16170,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15870,6 +16226,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15928,6 +16286,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -15982,6 +16342,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -16039,6 +16401,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16097,6 +16461,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16151,6 +16517,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -16205,6 +16573,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16259,6 +16629,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16313,6 +16685,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -16367,6 +16741,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16422,6 +16798,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16476,6 +16854,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16530,6 +16910,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -16584,6 +16966,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16638,6 +17022,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16697,6 +17083,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16751,6 +17139,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16808,6 +17198,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16863,6 +17255,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16918,6 +17312,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -16973,6 +17369,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17032,6 +17430,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": false
 },
@@ -17089,6 +17489,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17144,6 +17546,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17199,6 +17603,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17256,6 +17662,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17312,6 +17720,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17366,6 +17776,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17423,6 +17835,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17481,6 +17895,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17535,6 +17951,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17590,6 +18008,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17647,6 +18067,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 },
@@ -17702,6 +18124,8 @@
 },
 "placed": "",
 "placed_why": "",
+"hs_missing": [],
+"placed_fix": "",
 "parcel_checked_on": "",
 "site_known": true
 }

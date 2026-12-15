@@ -3,18 +3,18 @@
 "snap": "2026-12-14",
 "source": "runs/2026-12-14/lead-triage.json",
 "stages": {
-"Worked": 99,
+"Worked": 103,
 "Not a fit": 157,
-"Checking": 55,
-"Waiting on Keenan": 90,
-"Ready": 2,
-"Pool": 12,
-"Needs contact": 4
+"Checking": 57,
+"Waiting on Keenan": 89,
+"Ready": 5,
+"Pool": 5,
+"Needs contact": 3
 },
 "web_presence": {
-"yes": 139,
+"yes": 140,
 "no": 20,
-"unknown": 260
+"unknown": 259
 },
 "leads": [
 {
@@ -28,10 +28,10 @@
 "order": 1,
 "date": "2026-10-01",
 "lots": 42,
-"stage": "Needs contact",
-"pattern": "lookup found only a flagged email (2026-12-14)",
-"owner": "Ryan",
-"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
+"stage": "Checking",
+"pattern": "web presence not checked yet",
+"owner": "Claude",
+"next": "web lookup on the next release run, then the loan check",
 "gates": {
 "timely": {
 "result": "pass",
@@ -69,7 +69,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Needs email",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -128,8 +128,8 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
-"loan": "LOAN INTEL",
+"placed": "Needs HubSpot",
+"loan": "UNCLEAR",
 "checks": []
 }
 },
@@ -301,186 +301,11 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "",
+"placed": "Radar",
 "loan": "CLEAR",
 "checks": [
 "lot count not on record"
 ]
-}
-},
-{
-"id": "pi:11529258",
-"builder": "Giddens Homes",
-"builder_id": "Be2dd994e",
-"project": "Scofield Farms Phase 2",
-"county": "Williamson",
-"metro": "Austin",
-"window": "Plat in review: construction loan next",
-"order": 2,
-"date": "2026-10-13",
-"lots": 35,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plat in review 2026-10-13 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-06: in the window, 82 days to typical first permit"
-},
-"homebuilder": {
-"result": "pass",
-"why": "homebuilder (Verify facts)"
-},
-"project": {
-"result": "pass",
-"why": "35 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner not on record not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
-"id": "pi_raleigh:987975",
-"builder": "Mangum Design-Build",
-"builder_id": "B94693bc7",
-"project": "800 STRADELLA RD RALEIGH 27614",
-"county": "Wake",
-"metro": "Raleigh",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-10-06",
-"lots": 13,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-10-06 (69 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "homebuilder (Verify facts)"
-},
-"project": {
-"result": "pass",
-"why": "13 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "parcel owner BABAFEMI TAIWO not tied to the builder"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": [
-"no contact on record"
-]
-}
-},
-{
-"id": "pi:1650484",
-"builder": "Veer Homes",
-"builder_id": "B163e1565",
-"project": "Aria Townes (Sardis Road)",
-"county": "Mecklenburg",
-"metro": "Charlotte",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-09-15",
-"lots": 31,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-09-15 (90 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "homebuilder (Verify facts)"
-},
-"project": {
-"result": "pass",
-"why": "31 lots"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "no exact parcel: no address on record (see source link)"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "yes",
-"source": "hubspot domain"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Approve",
-"verify": "Approve",
-"codes": "OK",
-"fixes": "",
-"placed": "Allocation",
-"loan": "CLEAR",
-"checks": []
 }
 },
 {
@@ -494,10 +319,10 @@
 "order": 3,
 "date": "2026-07-27",
 "lots": 48,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
 "gates": {
 "timely": {
 "result": "pass",
@@ -535,7 +360,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Allocation",
+"placed": "Needs HubSpot",
 "loan": "CLEAR",
 "checks": []
 }
@@ -551,10 +376,10 @@
 "order": 3,
 "date": "2026-07-15",
 "lots": 56,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
 "gates": {
 "timely": {
 "result": "pass",
@@ -592,7 +417,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Allocation",
+"placed": "Needs HubSpot",
 "loan": "CLEAR",
 "checks": []
 }
@@ -608,10 +433,10 @@
 "order": 3,
 "date": "2026-07-01",
 "lots": 60,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Ready",
+"pattern": "rule passes",
+"owner": "Claude (load)",
+"next": "loads to the Pool on the next load",
 "gates": {
 "timely": {
 "result": "pass",
@@ -649,7 +474,7 @@
 "verify": "Approve",
 "codes": "OK",
 "fixes": "",
-"placed": "Allocation",
+"placed": "Needs HubSpot",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -1902,10 +1727,10 @@
 "order": 1,
 "date": "2026-08-13",
 "lots": 14,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1943,7 +1768,7 @@
 "verify": "",
 "codes": "",
 "fixes": "",
-"placed": "Allocation",
+"placed": "Needs HubSpot",
 "loan": "CLEAR",
 "checks": [
 "no contact on record"
@@ -3480,66 +3305,6 @@
 "placed": "",
 "loan": "CLEAR",
 "checks": []
-}
-},
-{
-"id": "pi:7075450",
-"builder": "Giddens Homes",
-"builder_id": "Be2dd994e",
-"project": "RIVERSTONE PHASE C",
-"county": "Williamson",
-"metro": "Austin",
-"window": "Plan approved: AD&C loan now",
-"order": 3,
-"date": "2026-10-19",
-"lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
-"gates": {
-"timely": {
-"result": "pass",
-"why": "plan approved 2026-10-19 (56 days ago); AD&C typically closes at approval; plat not on record"
-},
-"homebuilder": {
-"result": "pass",
-"why": "Keenan: builder confirmed"
-},
-"project": {
-"result": "unknown",
-"why": "lot count not on record"
-},
-"not_financed": {
-"result": "pass",
-"why": "loan check CLEAR"
-},
-"theirs": {
-"result": "unknown",
-"why": "address check not run yet"
-},
-"reachable": {
-"result": "pass",
-"why": "a HubSpot contact"
-}
-},
-"web_presence": {
-"value": "unknown",
-"source": "no data"
-},
-"unlock": null,
-"unlock_row": null,
-"was": {
-"suggest": "Verify",
-"verify": "Clear path",
-"codes": "BUILDER_UNCONFIRMED;LOTS_UNKNOWN",
-"fixes": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
-"placed": "",
-"loan": "CLEAR",
-"checks": [
-"lot count not on record",
-"no contact on record"
-]
 }
 },
 {
@@ -19316,6 +19081,33 @@
 }
 },
 {
+"id": "pi:7075450",
+"builder": "Giddens Homes",
+"builder_id": "Be2dd994e",
+"project": "RIVERSTONE PHASE C",
+"county": "Williamson",
+"metro": "Austin",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-10-19",
+"lots": "",
+"stage": "Worked",
+"pattern": "in Mike's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Mike's Rough"
+}
+},
+{
 "id": "pi:11500627",
 "builder": "Cross Custom Homes",
 "builder_id": "B8eea6d28",
@@ -19694,6 +19486,33 @@
 }
 },
 {
+"id": "pi:11529258",
+"builder": "Giddens Homes",
+"builder_id": "Be2dd994e",
+"project": "Scofield Farms Phase 2",
+"county": "Williamson",
+"metro": "Austin",
+"window": "Plat in review: construction loan next",
+"order": 2,
+"date": "2026-10-13",
+"lots": 35,
+"stage": "Worked",
+"pattern": "in Mike's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Mike's Rough"
+}
+},
+{
 "id": "pi_raleigh:14880695",
 "builder": "Robuck Homes",
 "builder_id": "B712d0d52",
@@ -19926,8 +19745,8 @@
 "next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
+"value": "yes",
+"source": "hubspot domain"
 },
 "unlock": null,
 "unlock_row": null,
@@ -21260,6 +21079,33 @@
 }
 },
 {
+"id": "pi:1650484",
+"builder": "Veer Homes",
+"builder_id": "B163e1565",
+"project": "Aria Townes (Sardis Road)",
+"county": "Mecklenburg",
+"metro": "Charlotte",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-09-15",
+"lots": 31,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "yes",
+"source": "hubspot domain"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
+}
+},
+{
 "id": "pi:1650481",
 "builder": "ResiBuilt (ResiCap affiliate)",
 "builder_id": "B8aec4ef4",
@@ -21527,6 +21373,33 @@
 "was": {
 "attached": "owner cleanup",
 "why": "HubSpot Engaged"
+}
+},
+{
+"id": "pi_raleigh:987975",
+"builder": "Mangum Design-Build",
+"builder_id": "B94693bc7",
+"project": "800 STRADELLA RD RALEIGH 27614",
+"county": "Wake",
+"metro": "Raleigh",
+"window": "Plan approved: AD&C loan now",
+"order": 3,
+"date": "2026-10-06",
+"lots": 13,
+"stage": "Worked",
+"pattern": "in Ben's Rough",
+"owner": "the rep",
+"next": "joins the builder's record (rough)",
+"gates": {},
+"web_presence": {
+"value": "unknown",
+"source": "no data"
+},
+"unlock": null,
+"unlock_row": null,
+"was": {
+"attached": "rough",
+"why": "in Ben's Rough"
 }
 },
 {

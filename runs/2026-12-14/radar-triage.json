@@ -1,7 +1,15 @@
 {
- "pulled": "2026-12-14",
+ "pulled": "2026-12-15T00:14:09Z",
  "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
  "docs": [
+  {
+   "id": "pi:10009651",
+   "decision": "Approve",
+   "builder": "W & W Builders (Craig Weinstock)",
+   "project": "Riverside Terrace Sec 6",
+   "at": "2026-12-14T17:48:41.404Z",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
   {
    "id": "pi:10020720",
    "decision": "Approve",
