@@ -35,3 +35,6 @@ runs/*/raw/company-match/*.jsonl*
 runs/*/raw/lead-hubspot/*.jsonl*
 runs/*/raw/dedupe/*.jsonl*
 runs/*/raw/pulls-queue.json
+
+# Source Repoint (2026-12-15): raw get_values parts of the Signal Explorer Projects tab; consolidated.csv is the committed copy
+data/sheet-*/raw/consolidated/

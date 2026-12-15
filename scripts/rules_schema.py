@@ -3,6 +3,7 @@
 
   rules/prioritization.json  against  schemas/prioritization.schema.json
   rules/team.json            against  schemas/team.schema.json
+  data/source-map.json       against  schemas/source-map.schema.json  (Source Repoint, Lead Ledger chunk 3)
 
 Step 3 of the systems plan (Ryan, 2026-12-09: "start step 3, lean rules file with schema"). scripts/check_run.py runs this
 as the "schema" check: any type, required-key or range violation fails the run.
@@ -18,7 +19,8 @@ import argparse, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAIRS = [(os.path.join(ROOT, "rules", "prioritization.json"), os.path.join(ROOT, "schemas", "prioritization.schema.json")),
-         (os.path.join(ROOT, "rules", "team.json"), os.path.join(ROOT, "schemas", "team.schema.json"))]
+         (os.path.join(ROOT, "rules", "team.json"), os.path.join(ROOT, "schemas", "team.schema.json")),
+         (os.path.join(ROOT, "data", "source-map.json"), os.path.join(ROOT, "schemas", "source-map.schema.json"))]
 TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
 
 
@@ -126,7 +128,7 @@ def main():
     if ap.parse_args().test:
         return self_test()
     bad = check()
-    print("\n".join(bad) or "rules schema: rules/prioritization.json and rules/team.json are valid")
+    print("\n".join(bad) or "rules schema: " + ", ".join(os.path.relpath(d, ROOT) for d, _ in PAIRS) + " are valid")
     return 1 if bad else 0
 
 

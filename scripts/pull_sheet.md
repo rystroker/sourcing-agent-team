@@ -40,3 +40,22 @@ Connector: Google Sheets, prefix `mcp__d03c7b6b-c34a-4a5f-8dcc-7cd7c54f7d9c__`, 
 
 A 2,929-row range in one tool result is large and the writer has to re-emit it; 500-row
 parts keep each write small enough to be exact and let one bad part be re-pulled alone.
+
+## The Signal Explorer Projects tab ("consolidated projects list", gid 582686848)
+
+Source Repoint plan, chunk 1 (Ryan approved 2026-12-15). Tested in the cloud 2026-12-15: 21 calls, all succeeded; the stitched
+copy matched the Mac export on all 634 rows (only number format and trailing spaces differed).
+
+1. The tab is 653 rows x 112 columns. Pull it in a subagent in 100-row chunks of three column sets. The sets skip the
+   contact phone and email columns (CK, CL, CO, CP) and the site outline (DH), so those never reach disk:
+   set a = `A..CJ`, set b = `CM..CN`, set c = `CQ..DG`; e.g. `'consolidated projects list'!A1:CJ100`, `A101:CJ200`, ...
+   Row 1 (the header) is in each set's first chunk. Check the header first (`A1:DH1`): if the columns moved, stop and
+   update this list and `data/source-map.json`.
+2. Set a chunks exceed the tool's inline limit and come back as a saved tool-results file: write that file's `values`
+   array verbatim. Never copy an inline answer cell by cell (a hand copy changed 89 rows in the test).
+3. Write each chunk's `values` as `data/sheet-<date>/raw/consolidated/<set>-NN.json` (NN = 00, 01, ... in chunk order;
+   git-ignored: the CSV below is the committed copy).
+4. Convert: `python3 -I scripts/import_consolidated.py --date <date> --raw data/sheet-<date>/raw/consolidated`
+   (same dedupe as the export path; it stops if the sets disagree on row count or a phone/email column appears).
+5. Check: `python3 -I scripts/source_map.py --check --date <date>`.
+Cost: about 180k subagent tokens for the whole tab.

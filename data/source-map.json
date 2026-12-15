@@ -1,0 +1,730 @@
+{
+ "version": 1,
+ "about": "Field match from Keenan's tabs to the Signal Explorer Projects tab (the sheet's 'consolidated projects list' tab), used by scripts/ingest_filings.py (Lead Ledger chunk 3), its shadow diff and its tests. Parameters only: the why and Ryan's words are in ryan-principles.md (2026-12-15, Source Repoint plan) and the approved plan. kind: exact = same column, same values; renamed = another column name; derived = computed by the named rule; missing = not on the tab (owner + stopgap). Checked by scripts/source_map.py.",
+ "status": "draft: stage map awaits Keenan's confirmation (needs_keenan rows)",
+ "source": {
+  "sheet_id": "1p0shdxbhwXp3C0J3iBIAMRSGACQuoVLor8Ja3DzmN6o",
+  "tab": "consolidated projects list",
+  "gid": 582686848,
+  "key_columns": [
+   "source_tab",
+   "site_code",
+   "builder",
+   "parcel_apn",
+   "lead_id"
+  ]
+ },
+ "routing": {
+  "projects": {
+   "source_tab": [
+    "Projects & land"
+   ],
+   "replaces": "projects.csv"
+  },
+  "leads": {
+   "source_tab": [
+    "held leads",
+    "just new project leads",
+    "Dallas (new)"
+   ],
+   "replaces": "raw lead tabs (held, just new) and new-leads.csv"
+  },
+  "builders": {
+   "source_tab": [
+    "Projects & land"
+   ],
+   "replaces": "builders.csv"
+  }
+ },
+ "rules": {
+  "copy": "value as is",
+  "date_or_blank": "YYYY-MM-DD if the cell starts with a date, else blank",
+  "number_or_blank": "the number if the cell is a number, else blank",
+  "rollup_unique": "sorted unique non-blank values of the column over the builder's rows",
+  "first_value": "the column's value on the builder's first row",
+  "raw_in_memory": "never on the tab copy; read at run time only",
+  "fallback_tab": "not on the tab; read from the old tab, labeled with its tab"
+ },
+ "targets": {
+  "projects": {
+   "type": {
+    "kind": "exact",
+    "column": "type",
+    "rule": "copy"
+   },
+   "metro": {
+    "kind": "exact",
+    "column": "metro",
+    "rule": "copy"
+   },
+   "county": {
+    "kind": "exact",
+    "column": "county",
+    "rule": "copy"
+   },
+   "project": {
+    "kind": "exact",
+    "column": "project",
+    "rule": "copy"
+   },
+   "builder": {
+    "kind": "exact",
+    "column": "builder",
+    "rule": "copy"
+   },
+   "builder_entity": {
+    "kind": "exact",
+    "column": "builder_entity",
+    "rule": "copy"
+   },
+   "stage": {
+    "kind": "exact",
+    "column": "stage",
+    "rule": "copy"
+   },
+   "entered_stage_on": {
+    "kind": "derived",
+    "column": "entered_stage_on",
+    "rule": "date_or_blank",
+    "note": "date kept; status text such as 'not yet' or 'n/a in county' becomes blank"
+   },
+   "months_in_stage": {
+    "kind": "exact",
+    "column": "months_in_stage",
+    "rule": "copy"
+   },
+   "plat_review_on": {
+    "kind": "derived",
+    "column": "plat_review_on",
+    "rule": "date_or_blank",
+    "note": "date kept; status text such as 'not yet' or 'n/a in county' becomes blank"
+   },
+   "bond_on": {
+    "kind": "derived",
+    "column": "bond_on",
+    "rule": "date_or_blank",
+    "note": "date kept; status text such as 'not yet' or 'n/a in county' becomes blank"
+   },
+   "plat_recorded_on": {
+    "kind": "derived",
+    "column": "plat_recorded_on",
+    "rule": "date_or_blank",
+    "note": "date kept; status text such as 'not yet' or 'n/a in county' becomes blank"
+   },
+   "plat_source": {
+    "kind": "exact",
+    "column": "plat_source",
+    "rule": "copy"
+   },
+   "first_lot_deed_on": {
+    "kind": "derived",
+    "column": "first_lot_deed_on",
+    "rule": "date_or_blank",
+    "note": "date kept; status text such as 'not yet' or 'n/a in county' becomes blank"
+   },
+   "size_band": {
+    "kind": "exact",
+    "column": "size_band",
+    "rule": "copy"
+   },
+   "in_10_75_band": {
+    "kind": "exact",
+    "column": "in_10_75_band",
+    "rule": "copy"
+   },
+   "acres": {
+    "kind": "exact",
+    "column": "acres",
+    "rule": "copy"
+   },
+   "lots": {
+    "kind": "derived",
+    "column": "lots",
+    "rule": "number_or_blank",
+    "note": "'not on record' and 'n/a (raw land)' become blank, as on Projects & land"
+   },
+   "homes_permitted": {
+    "kind": "exact",
+    "column": "homes_permitted",
+    "rule": "copy"
+   },
+   "homes_sold": {
+    "kind": "exact",
+    "column": "homes_sold",
+    "rule": "copy"
+   },
+   "style": {
+    "kind": "exact",
+    "column": "style",
+    "rule": "copy"
+   },
+   "site_code": {
+    "kind": "exact",
+    "column": "site_code",
+    "rule": "copy"
+   },
+   "parcel_apn": {
+    "kind": "exact",
+    "column": "parcel_apn",
+    "rule": "copy"
+   },
+   "address": {
+    "kind": "exact",
+    "column": "address",
+    "rule": "copy"
+   },
+   "lat": {
+    "kind": "exact",
+    "column": "lat",
+    "rule": "copy"
+   },
+   "lon": {
+    "kind": "exact",
+    "column": "lon",
+    "rule": "copy"
+   },
+   "land_use": {
+    "kind": "exact",
+    "column": "land_use",
+    "rule": "copy"
+   },
+   "tract_of_site": {
+    "kind": "exact",
+    "column": "tract_of_site",
+    "rule": "copy"
+   },
+   "note": {
+    "kind": "exact",
+    "column": "note",
+    "rule": "copy"
+   },
+   "builder_projects_in_list": {
+    "kind": "exact",
+    "column": "builder_projects_in_list",
+    "rule": "copy"
+   },
+   "builder_projects_10_75": {
+    "kind": "exact",
+    "column": "builder_projects_10_75",
+    "rule": "copy"
+   }
+  },
+  "leads": {
+   "county": {
+    "kind": "exact",
+    "column": "county",
+    "rule": "copy"
+   },
+   "jurisdiction": {
+    "kind": "exact",
+    "column": "jurisdiction",
+    "rule": "copy"
+   },
+   "project": {
+    "kind": "exact",
+    "column": "project",
+    "rule": "copy"
+   },
+   "builder": {
+    "kind": "exact",
+    "column": "builder",
+    "rule": "copy"
+   },
+   "builder_confidence": {
+    "kind": "exact",
+    "column": "builder_confidence",
+    "rule": "copy"
+   },
+   "builder_basis": {
+    "kind": "exact",
+    "column": "builder_basis",
+    "rule": "copy"
+   },
+   "stage": {
+    "kind": "exact",
+    "column": "stage",
+    "rule": "copy"
+   },
+   "signal_date": {
+    "kind": "exact",
+    "column": "signal_date",
+    "rule": "copy"
+   },
+   "signal_date_basis": {
+    "kind": "exact",
+    "column": "signal_date_basis",
+    "rule": "copy"
+   },
+   "first_filed": {
+    "kind": "exact",
+    "column": "first_filed",
+    "rule": "copy"
+   },
+   "builder_land_date": {
+    "kind": "exact",
+    "column": "builder_land_date",
+    "rule": "copy",
+    "note": "lead tabs carry the same status text today; kept as is"
+   },
+   "lots": {
+    "kind": "exact",
+    "column": "lots",
+    "rule": "copy"
+   },
+   "new_to_our_list": {
+    "kind": "exact",
+    "column": "new_to_our_list",
+    "rule": "copy"
+   },
+   "target_fit": {
+    "kind": "exact",
+    "column": "target_fit",
+    "rule": "copy"
+   },
+   "contact_1_name": {
+    "kind": "exact",
+    "column": "contact_1_name",
+    "rule": "copy"
+   },
+   "contact_1_title": {
+    "kind": "exact",
+    "column": "contact_1_title",
+    "rule": "copy"
+   },
+   "contact_1_phones": {
+    "kind": "missing",
+    "column": null,
+    "rule": "raw_in_memory",
+    "owner": "Source Repoint thread",
+    "stopgap": "read from the raw lead tab in memory at run time; never written to git (phones and emails live in HubSpot)"
+   },
+   "contact_1_emails": {
+    "kind": "missing",
+    "column": null,
+    "rule": "raw_in_memory",
+    "owner": "Source Repoint thread",
+    "stopgap": "read from the raw lead tab in memory at run time; never written to git (phones and emails live in HubSpot)"
+   },
+   "contact_2_name": {
+    "kind": "exact",
+    "column": "contact_2_name",
+    "rule": "copy"
+   },
+   "contact_2_title": {
+    "kind": "exact",
+    "column": "contact_2_title",
+    "rule": "copy"
+   },
+   "contact_2_phones": {
+    "kind": "missing",
+    "column": null,
+    "rule": "raw_in_memory",
+    "owner": "Source Repoint thread",
+    "stopgap": "read from the raw lead tab in memory at run time; never written to git (phones and emails live in HubSpot)"
+   },
+   "contact_2_emails": {
+    "kind": "missing",
+    "column": null,
+    "rule": "raw_in_memory",
+    "owner": "Source Repoint thread",
+    "stopgap": "read from the raw lead tab in memory at run time; never written to git (phones and emails live in HubSpot)"
+   },
+   "source": {
+    "kind": "exact",
+    "column": "source",
+    "rule": "copy"
+   },
+   "elementix_url": {
+    "kind": "exact",
+    "column": "elementix_url",
+    "rule": "copy"
+   },
+   "plan_filed_on": {
+    "kind": "exact",
+    "column": "plan_filed_on",
+    "rule": "copy",
+    "note": "lead tabs carry the same status text today; kept as is"
+   },
+   "plan_approved_on": {
+    "kind": "exact",
+    "column": "plan_approved_on",
+    "rule": "copy",
+    "note": "lead tabs carry the same status text today; kept as is"
+   },
+   "plan_approved_basis": {
+    "kind": "renamed",
+    "column": "plan_approved_source",
+    "rule": "copy"
+   },
+   "plat_review_on": {
+    "kind": "exact",
+    "column": "plat_review_on",
+    "rule": "copy",
+    "note": "lead tabs carry the same status text today; kept as is"
+   },
+   "plat_recorded_on": {
+    "kind": "exact",
+    "column": "plat_recorded_on",
+    "rule": "copy",
+    "note": "lead tabs carry the same status text today; kept as is"
+   },
+   "call_window": {
+    "kind": "exact",
+    "column": "call_window",
+    "rule": "copy"
+   },
+   "in_hubspot": {
+    "kind": "exact",
+    "column": "in_hubspot",
+    "rule": "copy"
+   },
+   "data_loaded_on": {
+    "kind": "exact",
+    "column": "data_loaded_on",
+    "rule": "copy",
+    "note": "lead tabs carry the same status text today; kept as is"
+   },
+   "lead_id": {
+    "kind": "exact",
+    "column": "lead_id",
+    "rule": "copy"
+   },
+   "call_sheet": {
+    "kind": "exact",
+    "column": "call_sheet",
+    "rule": "copy"
+   },
+   "lead_grade": {
+    "kind": "exact",
+    "column": "lead_grade",
+    "rule": "copy"
+   },
+   "lead_grade_reason": {
+    "kind": "exact",
+    "column": "lead_grade_reason",
+    "rule": "copy"
+   },
+   "site_address": {
+    "kind": "renamed",
+    "column": "address",
+    "rule": "copy"
+   },
+   "plat_pdf_owner": {
+    "kind": "exact",
+    "column": "plat_pdf_owner",
+    "rule": "copy"
+   }
+  },
+  "builders": {
+   "builder": {
+    "kind": "exact",
+    "column": "builder",
+    "rule": "copy"
+   },
+   "builder_type": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "metros": {
+    "kind": "derived",
+    "column": "metro",
+    "rule": "rollup_unique",
+    "note": "sorted unique values over the builder's rows, joined like the Builders tab; only builders on the Projects tab"
+   },
+   "counties": {
+    "kind": "derived",
+    "column": "county",
+    "rule": "rollup_unique",
+    "note": "sorted unique values over the builder's rows, joined like the Builders tab; only builders on the Projects tab"
+   },
+   "projects_10_75": {
+    "kind": "derived",
+    "column": "builder_projects_10_75",
+    "rule": "first_value",
+    "note": "same number on every row of the builder"
+   },
+   "active_10_75": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_2_4": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_5_9": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_76_plus": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_no_lot_count": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_in_list": {
+    "kind": "derived",
+    "column": "builder_projects_in_list",
+    "rule": "first_value",
+    "note": "same number on every row of the builder"
+   },
+   "projects_land": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_lots_planned_platted": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_building": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_stalled": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_sold_out": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_built_out_inactive": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "homes_land": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "homes_lots_planned_platted": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "homes_building": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "homes_stalled": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "homes_inventory_total": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "pct_land": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "pct_lots_planned_platted": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "pct_building": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "pct_stalled": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "projects_all": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "lots_all": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "first_year": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "last_year": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   },
+   "excluded": {
+    "kind": "missing",
+    "column": null,
+    "rule": "fallback_tab",
+    "owner": "Keenan",
+    "stopgap": "keep reading the Builders tab (needs every project the builder ever built: sold out, built out); ask Keenan for the roll-ups on the Projects tab"
+   }
+  }
+ },
+ "steps": [
+  "No project yet",
+  "Plan in review",
+  "Plan approved",
+  "Plat in review",
+  "Platted",
+  "Building",
+  "Stalled",
+  "Already built"
+ ],
+ "stage_map": {
+  "Land, not yet subdivided": {
+   "step": "No project yet",
+   "needs_keenan": false
+  },
+  "Plan filed": {
+   "step": "Plan in review",
+   "needs_keenan": false
+  },
+  "On hearing agenda (plan filed)": {
+   "step": "Plan in review",
+   "needs_keenan": false
+  },
+  "Upcoming hearing (plan filed)": {
+   "step": "Plan in review",
+   "needs_keenan": false
+  },
+  "Sketch plan Review": {
+   "step": "Plan in review",
+   "needs_keenan": true,
+   "note": "sketch plan precedes the subdivision plan; confirm it counts as a plan step"
+  },
+  "Administrative Review": {
+   "step": "Plan in review",
+   "needs_keenan": true,
+   "note": "Harrisburg project map entry; confirm the step"
+  },
+  "PSA in review": {
+   "step": "Plan in review",
+   "needs_keenan": true,
+   "note": "confirm PSA = preliminary subdivision approval"
+  },
+  "Plan approved": {
+   "step": "Plan approved",
+   "needs_keenan": false
+  },
+  "PSA approved": {
+   "step": "Plan approved",
+   "needs_keenan": true,
+   "note": "confirm PSA = preliminary subdivision approval"
+  },
+  "Site work / approval implied": {
+   "step": "Plan approved",
+   "needs_keenan": true,
+   "note": "a grading, stormwater or utility permit implies approval; confirm"
+  },
+  "Preliminary plat approved; construction plans in town review": {
+   "step": "Plan approved",
+   "needs_keenan": false
+  },
+  "Plat in review": {
+   "step": "Plat in review",
+   "needs_keenan": false
+  },
+  "On hearing agenda (plat in review)": {
+   "step": "Plat in review",
+   "needs_keenan": false
+  },
+  "Plat recorded": {
+   "step": "Platted",
+   "needs_keenan": false
+  },
+  "PSA approved; plat recorded": {
+   "step": "Platted",
+   "needs_keenan": false
+  },
+  "Lots planned or platted, no homes started": {
+   "step": "Platted",
+   "needs_keenan": true,
+   "note": "on type 'Project (plan filed)' this is a plan with a lot count, not a plat: step = Plan approved; confirm"
+  },
+  "Building homes": {
+   "step": "Building",
+   "needs_keenan": false
+  },
+  "Stalled": {
+   "step": "Stalled",
+   "needs_keenan": false
+  },
+  "Sold out": {
+   "step": "Already built",
+   "needs_keenan": false
+  },
+  "Built out (inactive 3+ yrs)": {
+   "step": "Already built",
+   "needs_keenan": false
+  }
+ }
+}

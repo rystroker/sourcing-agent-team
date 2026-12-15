@@ -1,0 +1,33 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "data/source-map.json: Keenan's tabs -> Signal Explorer Projects tab field match",
+ "type": "object",
+ "required": ["version", "about", "status", "source", "routing", "rules", "targets", "steps", "stage_map"],
+ "additionalProperties": false,
+ "properties": {
+  "version": {"type": "integer", "minimum": 1},
+  "about": {"type": "string", "minLength": 10},
+  "status": {"type": "string"},
+  "source": {"type": "object", "required": ["sheet_id", "tab", "gid", "key_columns"],
+   "properties": {"sheet_id": {"type": "string", "minLength": 10}, "tab": {"type": "string"}, "gid": {"type": "integer"},
+    "key_columns": {"type": "array", "items": {"type": "string"}, "minItems": 1}}},
+  "routing": {"type": "object", "required": ["projects", "leads", "builders"],
+   "additionalProperties": {"type": "object", "required": ["source_tab", "replaces"],
+    "properties": {"source_tab": {"type": "array", "items": {"type": "string"}, "minItems": 1}, "replaces": {"type": "string"}}}},
+  "rules": {"type": "object", "additionalProperties": {"type": "string"}},
+  "targets": {"type": "object", "required": ["projects", "leads", "builders"],
+   "additionalProperties": {"type": "object", "additionalProperties": {"$ref": "#/$defs/field"}}},
+  "steps": {"type": "array", "items": {"type": "string"}, "minItems": 2, "uniqueItems": true},
+  "stage_map": {"type": "object", "additionalProperties": {"type": "object", "required": ["step", "needs_keenan"],
+   "additionalProperties": false,
+   "properties": {"step": {"type": "string"}, "needs_keenan": {"type": "boolean"}, "note": {"type": "string"}}}}
+ },
+ "$defs": {
+  "field": {"type": "object", "required": ["kind", "column", "rule"],
+   "properties": {
+    "kind": {"enum": ["exact", "renamed", "derived", "missing"]},
+    "column": {"type": ["string", "null"]},
+    "rule": {"enum": ["copy", "date_or_blank", "number_or_blank", "rollup_unique", "first_value", "raw_in_memory", "fallback_tab"]},
+    "note": {"type": "string"}, "owner": {"type": "string"}, "stopgap": {"type": "string"}}}
+ }
+}
