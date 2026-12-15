@@ -1,7 +1,7 @@
 {
  "date": "2026-12-15",
  "since": "2026-12-01",
- "rough_state": "runs/2026-12-14/rough-state.json",
+ "rough_state": "runs/2026-12-15/rough-state.json",
  "builders": {
   "Impression Homes": [
    "62356610688",
@@ -117,16 +117,8 @@
   "Ascot Homes": [
    "33759721627"
   ],
-  "WEAVER HOMES": [
-   "61859839855",
-   "56012774916",
-   "57101861239"
-  ],
   "Kinger Homes": [
    "20360324871"
-  ],
-  "DURHAM BUILDING CO LLC": [
-   "61846616928"
   ],
   "BUILD RALEIGH, LLC": [
    "61846616676"
@@ -136,9 +128,6 @@
   ],
   "Caruso Homes": [
    "21136298077"
-  ],
-  "Baker Residential": [
-   "60502219407"
   ],
   "RiverWILD": [
    "62362749024",
@@ -173,6 +162,17 @@
   "Rock Service Station, LLC": [],
   "Exeter Building Company": [
    "62356547696"
+  ],
+  "WEAVER HOMES": [
+   "61859839855",
+   "56012774916",
+   "57101861239"
+  ],
+  "DURHAM BUILDING CO LLC": [
+   "61846616928"
+  ],
+  "Baker Residential": [
+   "60502219407"
   ],
   "DIO Custom Homes": [],
   "Northway Homes": [
