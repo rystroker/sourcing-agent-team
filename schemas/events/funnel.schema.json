@@ -1,19 +1,52 @@
 {
  "$id": "funnel-event-v1",
- "about": "One row of data/events/funnel.csv. Stage and outcome lists come from rules/lifecycle.json; scripts/events.py applies this file (stdlib, a subset of JSON Schema: required, pattern, enum_from, max_length). v1 accepts the date-only ts the log has today; event_time / recorded_time (UTC ISO-8601) arrive with the chunk-2 migration.",
- "version": 1,
- "required": ["ts", "builder_id", "project_id", "stage", "actor"],
+ "about": "One row of data/events/funnel.csv. Stage and outcome lists come from rules/lifecycle.json; scripts/events.py applies this file (stdlib, a subset of JSON Schema: required, pattern, enum_from, max_length). v2 (Lead Ledger chunk 2, 2026-12-15): every row carries schema_version; rows written from v2 on also need event_time (when it happened: a full UTC time, or the date where only the date is known) and recorded_time (when the row entered the log, full UTC). Rows migrated from v1 are schema_version 1: their recorded_time is the commit time of the line (git blame), and order checks on them are reported as legacy, never enforced.",
+ "version": 2,
+ "required": [
+  "ts",
+  "builder_id",
+  "project_id",
+  "stage",
+  "actor"
+ ],
  "fields": {
-  "ts":           {"pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z)?$"},
-  "event_time":   {"pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$", "required_from_version": 2},
-  "recorded_time":{"pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$", "required_from_version": 2},
-  "builder_id":   {"pattern": "^(B[0-9a-f]{8}|rep:[a-z]+)$"},
-  "project_id":   {"pattern": "^(B[0-9a-f]{8}|rep:[a-z]+)(\\|.+)?$"},
-  "stage":        {"enum_from": "lifecycle.stages"},
-  "outcome":      {"enum_from": "lifecycle.stages[stage].outcomes"},
-  "reason":       {"max_length": 200},
-  "actor":        {"enum_from": "lifecycle.actors"},
-  "rep":          {"pattern": "^(|ben|mike)$"},
-  "detail":       {"json": true}
+  "ts": {
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z)?$"
+  },
+  "event_time": {
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z)?$",
+   "required_from_version": 2
+  },
+  "recorded_time": {
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+   "required_from_version": 2
+  },
+  "builder_id": {
+   "pattern": "^(B[0-9a-f]{8}|rep:[a-z]+)$"
+  },
+  "project_id": {
+   "pattern": "^(B[0-9a-f]{8}|rep:[a-z]+)(\\|.+)?$"
+  },
+  "stage": {
+   "enum_from": "lifecycle.stages"
+  },
+  "outcome": {
+   "enum_from": "lifecycle.stages[stage].outcomes"
+  },
+  "reason": {
+   "max_length": 200
+  },
+  "actor": {
+   "enum_from": "lifecycle.actors"
+  },
+  "rep": {
+   "pattern": "^(|ben|mike)$"
+  },
+  "detail": {
+   "json": true
+  },
+  "schema_version": {
+   "pattern": "^[12]$"
+  }
  }
 }
