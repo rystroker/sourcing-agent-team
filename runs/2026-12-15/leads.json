@@ -5,16 +5,16 @@
 "stages": {
 "Worked": 103,
 "Not a fit": 157,
-"Checking": 57,
-"Waiting on Keenan": 89,
-"Ready": 5,
-"Pool": 5,
-"Needs contact": 3
+"Checking": 80,
+"Waiting on Keenan": 76,
+"Ready": 3,
+"Pool": 0,
+"Needs contact": 0
 },
 "web_presence": {
 "yes": 140,
-"no": 20,
-"unknown": 259
+"no": 21,
+"unknown": 258
 },
 "leads": [
 {
@@ -29,9 +29,9 @@
 "date": "2026-10-01",
 "lots": 42,
 "stage": "Checking",
-"pattern": "web presence not checked yet",
-"owner": "Claude",
-"next": "web lookup on the next release run, then the loan check",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -144,10 +144,10 @@
 "order": 1,
 "date": "2026-08-20",
 "lots": 22,
-"stage": "Needs contact",
-"pattern": "lookup found only a flagged email (2026-12-14)",
-"owner": "Ryan",
-"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
+"stage": "Checking",
+"pattern": "web presence not checked yet",
+"owner": "Claude",
+"next": "web lookup on the next release run, then the loan check",
 "gates": {
 "timely": {
 "result": "pass",
@@ -203,10 +203,10 @@
 "order": 1,
 "date": "2026-08-06",
 "lots": 7,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -234,8 +234,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -319,10 +319,10 @@
 "order": 3,
 "date": "2026-07-27",
 "lots": 48,
-"stage": "Ready",
-"pattern": "rule passes",
-"owner": "Claude (load)",
-"next": "loads to the Pool on the next load",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -376,10 +376,10 @@
 "order": 3,
 "date": "2026-07-15",
 "lots": 56,
-"stage": "Ready",
-"pattern": "rule passes",
-"owner": "Claude (load)",
-"next": "loads to the Pool on the next load",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -492,10 +492,10 @@
 "order": 4,
 "date": "2026-12-03",
 "lots": 5,
-"stage": "Pool",
-"pattern": "loan NO ADDRESS",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -551,10 +551,10 @@
 "order": 5,
 "date": "2026-11-12",
 "lots": 20,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1084,18 +1084,18 @@
 "order": 1,
 "date": "2026-09-28",
 "lots": 5,
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan)",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "in the window, 42 days to typical first permit"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "pass",
@@ -1386,7 +1386,7 @@
 },
 "homebuilder": {
 "result": "unknown",
-"why": "no facts yet"
+"why": "builder not confirmed"
 },
 "project": {
 "result": "pass",
@@ -1493,18 +1493,18 @@
 "order": 1,
 "date": "2026-09-03",
 "lots": 5,
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan)",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "in the window, 17 days to typical first permit"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "pass",
@@ -1728,9 +1728,9 @@
 "date": "2026-08-13",
 "lots": 14,
 "stage": "Checking",
-"pattern": "no facts yet",
-"owner": "Claude",
-"next": "gather facts (morning run)",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2021,10 +2021,10 @@
 "order": 2,
 "date": "2026-11-19",
 "lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan)",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2032,7 +2032,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "pass",
@@ -2198,18 +2198,18 @@
 "order": 2,
 "date": "2026-10-14",
 "lots": 31,
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan)",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "plat in review 2026-10-14 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-07: in the window, 82 days to typical first permit"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "pass",
@@ -2797,7 +2797,7 @@
 },
 "homebuilder": {
 "result": "unknown",
-"why": "no facts yet"
+"why": "builder not confirmed"
 },
 "project": {
 "result": "unknown",
@@ -3318,10 +3318,10 @@
 "order": 3,
 "date": "2026-10-19",
 "lots": 5,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3436,10 +3436,10 @@
 "order": 3,
 "date": "2026-10-09",
 "lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"stage": "Checking",
+"pattern": "LOTS_UNKNOWN",
+"owner": "Claude",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3447,7 +3447,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -3909,10 +3909,10 @@
 "order": 3,
 "date": "2026-09-04",
 "lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"stage": "Checking",
+"pattern": "LOTS_UNKNOWN",
+"owner": "Claude",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3920,7 +3920,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -4156,7 +4156,7 @@
 },
 "homebuilder": {
 "result": "unknown",
-"why": "no facts yet"
+"why": "builder not confirmed"
 },
 "project": {
 "result": "unknown",
@@ -4205,10 +4205,10 @@
 "order": 3,
 "date": "2026-08-19",
 "lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"stage": "Checking",
+"pattern": "LOAN_UNCLEAR",
+"owner": "Claude",
+"next": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4216,7 +4216,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -4324,10 +4324,10 @@
 "order": 3,
 "date": "2026-08-11",
 "lots": 18,
-"stage": "Needs contact",
-"pattern": "lookup found only a flagged email (2026-12-14)",
-"owner": "Ryan",
-"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
+"stage": "Checking",
+"pattern": "web presence not checked yet",
+"owner": "Claude",
+"next": "web lookup on the next release run, then the loan check",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4919,18 +4919,18 @@
 "order": 3,
 "date": "2026-07-01",
 "lots": 19,
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan)",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "plan approved 2026-07-01 (167 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "pass",
@@ -5095,10 +5095,10 @@
 "order": 3,
 "date": "2026-06-22",
 "lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"stage": "Checking",
+"pattern": "LOTS_UNKNOWN",
+"owner": "Claude",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5106,7 +5106,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -5507,10 +5507,10 @@
 "order": 4,
 "date": "2026-12-03",
 "lots": 10,
-"stage": "Needs contact",
-"pattern": "lookup found no phone or email (2026-12-14)",
-"owner": "Ryan",
-"next": "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit",
+"stage": "Checking",
+"pattern": "web presence not checked yet",
+"owner": "Claude",
+"next": "web lookup on the next release run, then the loan check",
 "gates": {
 "timely": {
 "result": "pass",
@@ -6866,18 +6866,18 @@
 "order": 4,
 "date": "2026-10-05",
 "lots": 33,
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan)",
+"stage": "Checking",
+"pattern": "no facts yet",
+"owner": "Claude",
+"next": "gather facts (morning run)",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "in the window, 72 days to typical approval"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "no facts yet"
+"result": "fail",
+"why": "a land developer"
 },
 "project": {
 "result": "pass",
@@ -7938,7 +7938,7 @@
 },
 "homebuilder": {
 "result": "unknown",
-"why": "no facts yet"
+"why": "builder not confirmed"
 },
 "project": {
 "result": "unknown",
@@ -7998,7 +7998,7 @@
 },
 "homebuilder": {
 "result": "unknown",
-"why": "no facts yet"
+"why": "builder not confirmed"
 },
 "project": {
 "result": "unknown",
@@ -8402,18 +8402,18 @@
 "order": 4,
 "date": "2026-08-04",
 "lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"stage": "Checking",
+"pattern": "LOTS_UNKNOWN",
+"owner": "Claude",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "in the window, 10 days to typical approval"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -8639,10 +8639,10 @@
 "order": 4,
 "date": "2026-07-21",
 "lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"stage": "Checking",
+"pattern": "LOTS_UNKNOWN",
+"owner": "Claude",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -8650,7 +8650,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -8710,7 +8710,7 @@
 },
 "homebuilder": {
 "result": "unknown",
-"why": "no facts yet"
+"why": "builder not confirmed"
 },
 "project": {
 "result": "pass",
@@ -8994,10 +8994,10 @@
 "order": 4,
 "date": "2026-06-30",
 "lots": 19,
-"stage": "Pool",
-"pattern": "loan CLEAR",
-"owner": "REPS (allocation)",
-"next": "dealt from the Pool to a Rough",
+"stage": "Checking",
+"pattern": "Needs review: web presence",
+"owner": "Ryan",
+"next": "review the web lookup: release it anyway, or Not a fit",
 "gates": {
 "timely": {
 "result": "pass",
@@ -9053,10 +9053,10 @@
 "order": 4,
 "date": "2026-06-29",
 "lots": "",
-"stage": "Waiting on Keenan",
-"pattern": "BUILDER_UNCONFIRMED",
-"owner": "Keenan",
-"next": "Name the builder on this filing (Keenan); Read the lot count from the plat or agenda (Claude)",
+"stage": "Checking",
+"pattern": "LOTS_UNKNOWN",
+"owner": "Claude",
+"next": "Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -9064,7 +9064,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -9798,8 +9798,8 @@
 }
 },
 "web_presence": {
-"value": "unknown",
-"source": "contact email: domain not the builder's"
+"value": "no",
+"source": "contact email"
 },
 "unlock": null,
 "unlock_row": null,
@@ -10967,7 +10967,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "pass",
@@ -11325,7 +11325,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -11564,7 +11564,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "homebuilder (Verify facts)"
 },
 "project": {
 "result": "unknown",
@@ -19988,8 +19988,8 @@
 "next": "joins the builder's record (rough)",
 "gates": {},
 "web_presence": {
-"value": "no",
-"source": "contact email"
+"value": "unknown",
+"source": "contact email: domain not the builder's"
 },
 "unlock": null,
 "unlock_row": null,

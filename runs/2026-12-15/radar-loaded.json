@@ -9,9 +9,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"web": "wait",
+"web": "hold",
 "where": "Radar",
-"why": "web presence not checked yet: looked up on the next release run, then the loan check"
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi:10020720",
@@ -35,15 +35,43 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "pi:10022365",
+"builder": "Adeo Homes LLC",
+"project": "Braeswood Park Estate",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"site_code": "NL-B8F7951C",
+"builder_on_board": "Adeo Homes",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
+},
+{
 "id": "pi:10023688",
 "builder": "Famori family (Videlle Builders)",
 "project": "Ambrose Court",
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"web": "pass",
-"where": "Needs email",
-"why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact"
+"web": "wait",
+"where": "Radar",
+"why": "web presence not checked yet: looked up on the next release run, then the loan check"
 },
 {
 "id": "pi:10024355",
@@ -78,16 +106,9 @@
 "loan": "NO ADDRESS",
 "lender": "",
 "checked_on": "2026-12-14",
-"web": "pass",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check NO ADDRESS",
-"site_code": "NL-23D5FDA8",
-"builder_on_board": "R & A Custom Builders",
-"hubspot": {
-"company_id": "62640651126",
-"lead_id": "614810970531",
-"missing": []
-}
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi:10025501",
@@ -96,16 +117,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"web": "pass",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
-"site_code": "NL-D2C734EC",
-"builder_on_board": "MX4 Real Estate & Investments Group / MX4 Construction",
-"hubspot": {
-"company_id": "62356546316",
-"lead_id": "614810281562",
-"missing": []
-}
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi:10025658",
@@ -135,16 +149,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-10",
-"web": "pass",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
-"site_code": "NL-98FD9A0F",
-"builder_on_board": "LEMA Properties",
-"hubspot": {
-"company_id": "62509833093",
-"lead_id": "614298653482",
-"missing": []
-}
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi:10083168",
@@ -153,9 +160,20 @@
 "loan": "CLEAR",
 "lender": "no loan on the site or for the entity since Jan 2025",
 "checked_on": "2026-12-09",
+"web": "wait",
+"where": "Radar",
+"why": "web presence not checked yet: looked up on the next release run, then the loan check"
+},
+{
+"id": "pi:10314658",
+"builder": "Risewell Homes",
+"project": "The Canopies Sec 6",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
 "web": "pass",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup"
+"where": "Radar",
+"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
 },
 {
 "id": "pi:10314669",
@@ -167,24 +185,6 @@
 "web": "pass",
 "where": "Radar",
 "why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
-},
-{
-"id": "pi:11529258",
-"builder": "Giddens Homes",
-"project": "Scofield Farms Phase 2",
-"loan": "CLEAR",
-"lender": "",
-"checked_on": "2026-12-09",
-"web": "pass",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
-"site_code": "NL-4DF1C0C8",
-"builder_on_board": "Giddens Homes",
-"hubspot": {
-"company_id": "62640898333",
-"lead_id": "614810846603",
-"missing": []
-}
 },
 {
 "id": "pi:1649959",
@@ -229,24 +229,6 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
-"id": "pi:1650484",
-"builder": "Veer Homes",
-"project": "Aria Townes (Sardis Road)",
-"loan": "CLEAR",
-"lender": "",
-"checked_on": "2026-12-11",
-"web": "pass",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
-"site_code": "NL-62122EC3",
-"builder_on_board": "Veer Homes",
-"hubspot": {
-"company_id": "61770317589",
-"lead_id": "614810343734",
-"missing": []
-}
-},
-{
 "id": "pi:1674727",
 "builder": "Impression Homes",
 "project": "The Reserve At Smith Circle",
@@ -254,8 +236,18 @@
 "lender": "",
 "checked_on": "2026-12-14",
 "web": "pass",
-"where": "Needs contact",
-"why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup"
+"where": "Allocation",
+"why": "approved and loan check CLEAR",
+"site_code": "NL-E8A694FD",
+"builder_on_board": "Impression Homes",
+"hubspot": {
+"company_id": "62356610688",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:1675468",
@@ -273,10 +265,11 @@
 "company_id": "62247134311",
 "lead_id": "",
 "missing": [
+"contact",
 "lead"
 ]
 },
-"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+"hubspot_flag": "builder already worked; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it"
 },
 {
 "id": "pi:1675738",
@@ -327,26 +320,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-10",
-"web": "pass",
-"where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
-"site_code": "NL-E914BCFD",
-"builder_on_board": "LKI Realty",
-"hubspot": {
-"company_id": "",
-"lead_id": "",
-"missing": [
-"company",
-"contact",
-"lead"
-]
-},
-"fix": "Strategist",
-"hubspot_missing": [
-"company",
-"contact",
-"lead"
-]
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi:2712501",
@@ -418,24 +394,9 @@
 "loan": "CLEAR",
 "lender": "no loan for the entity since Jun 2025",
 "checked_on": "2026-12-09",
-"web": "pass",
-"where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: the paid contact sits only in a file on Ryan's Mac: run the HubSpot sync there",
-"site_code": "NL-E71BEE78",
-"builder_on_board": "Phil Stone Homes",
-"hubspot": {
-"company_id": "62356578854",
-"lead_id": "",
-"missing": [
-"contact",
-"lead"
-]
-},
-"fix": "Strategist (Mac)",
-"hubspot_missing": [
-"contact",
-"lead"
-]
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi_raleigh:10699066",
@@ -444,24 +405,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"web": "pass",
-"where": "Needs HubSpot",
-"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
-"site_code": "NL-FB7D191F",
-"builder_on_board": "Tiara Homes",
-"hubspot": {
-"company_id": "62356547695",
-"lead_id": "",
-"missing": [
-"contact",
-"lead"
-]
-},
-"fix": "Strategist",
-"hubspot_missing": [
-"contact",
-"lead"
-]
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi_raleigh:11271190",
@@ -470,16 +416,20 @@
 "loan": "CLEAR",
 "lender": "no loan on the site; Lamco's only loan since 2025 is United Community Bank in Montgomery County, superseded",
 "checked_on": "2026-12-09",
-"web": "pass",
-"where": "Allocation",
-"why": "approved and loan check CLEAR",
-"site_code": "NL-794DFB0E",
-"builder_on_board": "LAMCO CUSTOM BUILDERS",
-"hubspot": {
-"company_id": "62356545638",
-"lead_id": "614811023627",
-"missing": []
-}
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
+"id": "pi_raleigh:11517041",
+"builder": "Bridgeport Homes",
+"project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
+"loan": "UNCLEAR",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi_raleigh:11517480",
@@ -509,9 +459,9 @@
 "loan": "CLEAR",
 "lender": "no loan on record for the entity since Jun 2024",
 "checked_on": "2026-12-09",
-"web": "pass",
-"where": "Needs email",
-"why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact"
+"web": "wait",
+"where": "Radar",
+"why": "web presence not checked yet: looked up on the next release run, then the loan check"
 },
 {
 "id": "pi_raleigh:1408175",
@@ -533,6 +483,34 @@
 ]
 },
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
+},
+{
+"id": "pi_raleigh:1454113",
+"builder": "Marquis Homes / Snyder Hankins Custom Homes",
+"project": "Averette Reserve Subdivision",
+"loan": "NO DATA",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check NO DATA; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
+"site_code": "NL-22B19152",
+"builder_on_board": "Marquis Homes / Snyder Hankins Custom Homes",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
 },
 {
 "id": "pi_raleigh:14880695",
@@ -716,16 +694,9 @@
 "loan": "CLEAR",
 "lender": "land acquisition loan only: Anchor Loans $420K on 1013 Gardner St (purchase, open past 2026-07-01 maturity); no construction loan",
 "checked_on": "2026-12-09",
-"web": "pass",
-"where": "Allocation",
-"why": "approved and loan check CLEAR",
-"site_code": "NL-684165C2",
-"builder_on_board": "CLEAR CONSTRUCTION GROUP",
-"hubspot": {
-"company_id": "62356544839",
-"lead_id": "614811023628",
-"missing": []
-}
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
 },
 {
 "id": "pi_raleigh:504993",
@@ -791,6 +762,17 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "pi_raleigh:508144",
+"builder": "Marquis Homes & Co",
+"project": "Clemons Falls Subdivision",
+"loan": "NO DATA",
+"lender": "",
+"checked_on": "2026-12-10",
+"web": "hold",
+"where": "Radar",
+"why": "Needs review: web presence (web lookup: no website found): no loan check until you release it"
+},
+{
 "id": "pi_raleigh:6699335",
 "builder": "SHAIL CONSTRUCTION LLC",
 "project": "Cottages at Wellington",
@@ -812,6 +794,42 @@
 "hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
+"id": "pi:11529258",
+"builder": "Giddens Homes",
+"project": "Scofield Farms Phase 2",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-09",
+"web": "pass",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept)",
+"site_code": "NL-4DF1C0C8",
+"builder_on_board": "Giddens Homes",
+"hubspot": {
+"company_id": "62640898333",
+"lead_id": "614810846603",
+"missing": []
+}
+},
+{
+"id": "pi:1650484",
+"builder": "Veer Homes",
+"project": "Aria Townes (Sardis Road)",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-11",
+"web": "pass",
+"where": "Allocation",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept)",
+"site_code": "NL-62122EC3",
+"builder_on_board": "Veer Homes",
+"hubspot": {
+"company_id": "61770317589",
+"lead_id": "614810343734",
+"missing": []
+}
+},
+{
 "id": "pi_raleigh:987975",
 "builder": "Mangum Design-Build",
 "project": "800 STRADELLA RD RALEIGH 27614",
@@ -820,7 +838,7 @@
 "checked_on": "2026-12-09",
 "web": "pass",
 "where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
+"why": "approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept)",
 "site_code": "NL-0A998F1F",
 "builder_on_board": "Mangum Design-Build",
 "hubspot": {
