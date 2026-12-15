@@ -1,14 +1,14 @@
 {
  "reps": {
   "status": "pass",
-  "message": "reps: live page is v197 as published by Signal Radar optimization (2026-12-15T15:59:07Z)",
-  "live_sha256": "9460444892aaa988b87d46d79b39d048e982afbafc1b6ccd289ea3b4aceb1000",
-  "checked_utc": "2026-12-15T16:24:23Z"
+  "message": "reps: live page is v198 as published by SCOREBOARD-8.5 (2026-12-15T16:24:44Z)",
+  "live_sha256": "2213e3dea196e5faf48ea6cd9b0454e0dcdeb167f0aee8bee3bb5366ae1343e7",
+  "checked_utc": "2026-12-15T16:32:01Z"
  },
  "gtm": {
   "status": "pass",
-  "message": "gtm: live page is v145 as published by Signal Radar optimization (2026-12-15T15:59:07Z)",
-  "live_sha256": "5620ba4d356967d391d89f1a7755fd40efeac8cb7228703fbfe3859ab0299a3e",
-  "checked_utc": "2026-12-15T16:24:24Z"
+  "message": "gtm: live page is v146 as published by SCOREBOARD-8.5 (2026-12-15T16:24:45Z)",
+  "live_sha256": "9acb8df8796ad26f2e2214ff255b9a68a943ef15aeae0a6be3eb1b1e27a51468",
+  "checked_utc": "2026-12-15T16:32:01Z"
  }
 }
