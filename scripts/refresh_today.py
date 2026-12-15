@@ -67,9 +67,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--date", required=True)
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--ack", default="", help="publish anyway with due fixes listed; the reason goes into launch/build.json")
+    ap.add_argument("--ack", default="", help="publish anyway with due fixes listed; the reason goes into launch/build.json. "
+                    "Needs --ryan-yes (D-021 override; Ryan, 2026-12-15)")
+    ap.add_argument("--ryan-yes", default="", help="Ryan's exact words approving this override (required with --ack); "
+                    "recorded in launch/build.json. Without his words, fire the \"Data refresh\" run instead "
+                    "(.claude/skills/daily/data-refresh.md)")
     ap.add_argument("--no-sync-check", action="store_true", help="tests only: skip the origin/main check")
     a = ap.parse_args()
+    # Ryan, 2026-12-15 (data freshness): an override is Ryan's call, not the thread's. Threads self-granted --ack on
+    # 2026-12-11, -14 and -15 and published 5-hour-old pulls; an --ack now needs his exact words.
+    if a.ack and not a.ryan_yes.strip():
+        print("REFUSED: --ack needs --ryan-yes \"<Ryan's exact words>\". A thread may not grant its own override (D-021). "
+              "For a full refresh, fire the \"Data refresh\" run (.claude/skills/daily/data-refresh.md); nothing built.")
+        return 2
     if not a.dry_run and not a.no_sync_check:
         why = behind_main()
         if why:
@@ -167,20 +177,21 @@ def main():
         _todo.insert(0, "Live apps: Artifact read both apps, then python3 -I scripts/publish_ledger.py --check --app gtm|reps "
                         f"--live <saved read file> --date {a.date} (catches an outside publish; reference/app-threads.md step 6a)")
     # Ryan, 2026-12-11 ("didn't we already discuss this problem?"): a printed list was skipped all afternoon. A due fix
-    # now blocks the build; the only way past it is --ack "<reason>", recorded in launch/build.json for the GTM page.
+    # now blocks the build; the only way past it is --ack "<reason>" --ryan-yes "<his words>", recorded in launch/build.json for the GTM page.
     if _todo:
         print("\nBEFORE YOU PUBLISH (D-021: run these, then rebuild):\n  - " + "\n  - ".join(_todo))
         if not a.ack:
-            print("\nNOT READY TO PUBLISH: D-021 fixes are due (above). Run them and rebuild, or rerun with --ack \"<reason>\".")
+            print("\nNOT READY TO PUBLISH: D-021 fixes are due (above). Run them and rebuild, or fire the \"Data refresh\" run "
+                  "(.claude/skills/daily/data-refresh.md). Only Ryan can override: --ack \"<reason>\" --ryan-yes \"<his words>\".")
             return 1
         try:
             _bp = os.path.join(ROOT, "runs", a.date, "launch", "build.json")
             _b = json.load(open(_bp, encoding="utf-8"))
-            _b["d021_ack"] = {"reason": a.ack, "due": _todo}
+            _b["d021_ack"] = {"reason": a.ack, "ryan_yes": a.ryan_yes.strip(), "due": _todo}
             json.dump(_b, open(_bp, "w", encoding="utf-8"), indent=1)
         except (OSError, ValueError):
             pass
-        print(f"\nPUBLISHING WITH DUE FIXES, acknowledged: {a.ack}")
+        print(f"\nPUBLISHING WITH DUE FIXES, acknowledged: {a.ack} (Ryan: \"{a.ryan_yes.strip()}\")")
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     print(f"\nREADY TO PUBLISH: runs/{a.date}/launch/app.html and gtm-app.html (build record: launch/build.json), built on {head}. "
           "Publish now, then record each publish (scripts/publish_ledger.py --record --app gtm|reps --file <published html> "

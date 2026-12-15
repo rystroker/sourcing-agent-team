@@ -44,7 +44,8 @@ republished the live page, and never reached git. Rules:
 | Newer live version not on main | Do not publish over it. Message its thread (send_message) to push first, then rebuild |
 | Generated files conflict on merge (`runs/<d>/launch/*`, call sheets) | Take main's copy, then rebuild; never hand-merge generated files |
 | `ryan-principles.md` conflicts | Keep both entries (union) |
-| Need to rerun `rough.py` mid-day | Don't: it replays from yesterday and drops same-day `rough_remove` changes. If unavoidable, re-apply them |
+| Need to rerun `rough.py` mid-day | Safe since 2026-12-14: `rough.py` carries same-day `rough_remove` events from the funnel log and `load_picks.py --released-only --apply` re-applies picks loaded today. Run the whole Rough block (rough.py, load_picks, funnel.py --sync), then rebuild |
+| `refresh_today.py` says NOT READY | Fire the on-demand **Data refresh** run (`.claude/skills/daily/data-refresh.md`, `reference/data-refresh-task.json`), or run its steps. Never grant your own override: `--ack` needs `--ryan-yes "<Ryan's exact words>"`, and check_run fails a build without them (Ryan, 2026-12-15) |
 | Unpushed work in your thread | Push it before another thread publishes; say so in your reply to Ryan |
 
 Threads (Ryan, 2026-12-09, "A": split by concept): **LEADS** (the triage thread: Radar → triage → Verify → Allocation Pool → contacts → HubSpot creates) and **REPS** ("Agent Architecture v1.4": Rough → Loop → call sheets → Scoreboard → HubSpot pulls). They hand off at the Allocation Pool. See `reference/handoff-leads-2026-12-09.md`.

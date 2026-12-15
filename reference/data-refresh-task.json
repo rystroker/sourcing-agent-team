@@ -1,0 +1,9 @@
+{
+ "trigger_id": "(created on Ryan's yes, after this runbook is on main)",
+ "name": "Data refresh",
+ "created": "2026-12-15",
+ "why": "Ryan, 2026-12-15 (Data Freshness thread): one button for the full HubSpot refresh, so no thread self-grants a D-021 --ack",
+ "fires": "on demand only (no schedule); fresh session per fire; a thread fires it with \"Data refresh — fired by <thread>: <why>\"",
+ "runbook": ".claude/skills/daily/data-refresh.md",
+ "connectors": "none stored at create (the API refuses the parameter); Ryan adds HubSpot on the routine page"
+}
