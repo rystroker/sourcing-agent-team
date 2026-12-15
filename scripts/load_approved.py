@@ -16,6 +16,10 @@ Rules
   Approve + LOAN IN PLACE           -> stays on the Radar with its result. Never loaded.
   A rule approval needs triage to pass first: a lead our checks hold is never rule-approved (Ryan, 2026-12-09, the 6 gates).
   Approve + no result yet           -> stays on the Radar, "loan check queued".
+  Every check passed, HubSpot short -> "Needs HubSpot" on the Radar (D-034, Ryan 2026-12-15): a lead enters the Pool only when
+                                       HubSpot holds its company, a contact and its Lead (hubspot_sync.readiness). Its Keenan
+                                       contacts go to runs/<d>/hubspot-pending.csv so the release run can create them. A builder
+                                       Ryan already released keeps its place (past the Pool) and its gap is flagged.
 Writes runs/<d>/radar-loaded.json (one line per approved lead: where it is and why), which the Radar shows.
 The only door for a lead onto the project list (Ryan, 2026-12-11: "leads should NOT make It to the call list without
 first going through the signal radar door"). Idempotent: run it right after scripts/new_leads.py --emit every morning
@@ -244,8 +248,10 @@ def main():
     # a lead Ryan approved whose builder is now worked (in a Rough, owner cleanup) is attached at intake, not triaged
     # (scripts/lead_triage.py); it still loads, so its project joins the builder's card (2026-12-09 regression fix)
     ap_ = os.path.join(os.path.dirname(lp), "lead-attached.json")
+    attached = set()   # its builder is already worked (a Rough, owner cleanup): past the Pool, like a released builder
     if os.path.exists(ap_):
         for r in json.load(open(ap_, encoding="utf-8")).get("rows", []):
+            attached.add(r["id"])
             if "order" in r:   # full rows only (files written from 2026-12-09 on)
                 rows.setdefault(r["id"], r)
     snap = a.snap or lt["snap"]
@@ -353,6 +359,35 @@ def main():
         x = next((r for r, lead, t, res in load if t["id"] == line["id"]), None)
         if x:
             line["builder_on_board"] = x["builder"]
+    # the Pool's HubSpot gate (D-034): company + contact + Lead, read from the ledger, board pull and registry
+    pending = []
+    if (LT.F.RULES["intake"].get("hubspot_gate") or {}).get("on"):
+        import hubspot_sync as HS, release_creates as RC
+        lj = newest("runs/*/leads.json", a.date)
+        bid = {l["id"]: l.get("builder_id", "") for l in (json.load(open(lj, encoding="utf-8")).get("leads", []) if lj else [])}
+        rel = {RC.key_of(b) for b, p_ in RC.picks(a.date).items() if b and p_.get("released_at") and p_.get("pick") in ("Ben", "Mike")}
+        by_id = {l["id"]: l for l in report}
+        keep = []
+        for r, lead, t, res in load:
+            b_id = bid.get(t["id"]) or t.get("builder_id", "")
+            hr = HS.readiness(r["builder"], f"AO-{b_id}-{r['site_code']}", a.date, lead_id=t["id"])
+            line = by_id[t["id"]]
+            line["hubspot"] = {k: hr[k] for k in ("company_id", "lead_id", "missing")}
+            if not hr["missing"] or RC.key_of(r["builder"]) in rel or t["id"] in attached:
+                if hr["missing"]:
+                    line["hubspot_flag"] = f"{'released' if t['id'] not in attached else 'builder already worked'}; HubSpot is missing its {', '.join(hr['missing'])}: {hr['why']}"
+                keep.append((r, lead, t, res))
+                continue
+            line.update(where="Needs HubSpot", fix=hr["fix"], hubspot_missing=hr["missing"],
+                        why=f"approved, loan check {res['result']}; HubSpot is missing its {', '.join(hr['missing'])}: {hr['why']}")
+            pending.append({"id": t["id"], "builder": r["builder"], "site_code": r["site_code"], "project": r["project"],
+                            **{k: lead.get(k, "") for k in CONTACT_COLS[3:]}})
+        load = keep
+    if not a.dry_run:
+        # Keenan's contacts for leads waiting at the gate (the same fields new-leads-contacts.csv carries for loaded leads)
+        with open(os.path.join(rd, "hubspot-pending.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=["id", "builder", "site_code", "project"] + CONTACT_COLS[3:], extrasaction="ignore")
+            w.writeheader(); w.writerows(pending)
     # a lead the Verify rule approved earlier that it no longer approves (e.g. the timing gate, Ryan 2026-12-09 "a") and
     # Ryan never approved comes off the board and goes back to the Radar, held, with the rule's reason
     withdrawn = {}
@@ -429,11 +464,12 @@ def main():
     os.makedirs(rd, exist_ok=True)
     json.dump({"date": a.date, "triage": os.path.relpath(tp, ROOT), "rows": report},
               open(os.path.join(rd, "radar-loaded.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    n = {k: sum(1 for r in report if r["where"] == k) for k in ("Allocation", "Radar", "Needs contact", "Needs email")}
-    print(f"{len(report)} approved: {n['Allocation']} to Allocation, {n['Radar']} stay on the Radar, {n['Needs contact']} need a contact, {n['Needs email']} need an email"
+    n = {k: sum(1 for r in report if r["where"] == k) for k in ("Allocation", "Radar", "Needs contact", "Needs email", "Needs HubSpot")}
+    print(f"{len(report)} approved: {n['Allocation']} to Allocation, {n['Radar']} stay on the Radar, {n['Needs contact']} need a contact, "
+          f"{n['Needs email']} need an email, {n['Needs HubSpot']} need HubSpot records"
           + (" (dry run: nothing loaded)" if a.dry_run else "") + f"; runs/{a.date}/radar-loaded.json")
     for r in report:
-        print(f"  {r['where']:<10} {r['builder'][:34]:<34} {r['why']}")
+        print(f"  {r['where']:<13} {r['builder'][:34]:<34} {r['why']}" + (f"  [{r['fix']}]" if r.get("fix") else ""))
 
 
 if __name__ == "__main__":

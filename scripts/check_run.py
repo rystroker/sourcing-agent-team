@@ -795,6 +795,13 @@ def check_touch_on_other_record(run, root):
     return bad
 
 
+POOL_HOME = {"loaded": None}   # None = runs/<d>/radar-loaded.json (the self-test points it at a plant)
+
+
+def _RULES():
+    return json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+
+
 def check_pool_in_hubspot(run, root):
     """Ryan, 2026-12-10 ("a system that adds companies when leads are identified ... a company without yet allocating to a
     rep"): every builder on the Allocation list (Call List, project in its call window) has a HubSpot company, or a
@@ -816,6 +823,16 @@ def check_pool_in_hubspot(run, root):
         if led.get("status") == "failed" and led.get("note"):
             continue   # held with a reason Ryan sees (possible duplicate)
         bad.append(f"{b} is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it")
+    # D-034 (Ryan, 2026-12-15): a Radar lead in the Pool has its company, a contact and its Lead in HubSpot; no escape. A lead
+    # whose builder Ryan already released is past the Pool (the loader flags its gap instead)
+    rl = POOL_HOME["loaded"] or os.path.join(run, "radar-loaded.json")
+    if os.path.exists(rl) and (_RULES()["intake"].get("hubspot_gate") or {}).get("on"):
+        for x in json.load(open(rl, encoding="utf-8")).get("rows", []):
+            h = x.get("hubspot")
+            if x.get("where") == "Allocation" and not x.get("hubspot_flag") and (h is None or h.get("missing")):
+                bad.append(f"{x.get('builder_on_board') or x.get('builder')} ({x.get('id')}) is in the Pool without its HubSpot "
+                           + (", ".join(h["missing"]) if h else "check (loaded before the D-034 gate)")
+                           + ": rerun scripts/load_approved.py; it waits in 'Needs HubSpot' until the release run creates them")
     return bad
 
 
@@ -1202,7 +1219,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("standards", "Standards: events use the lifecycle's stages; field ownership current", check_standards),
           ("loop", "The Loop: one definition, one function", check_loop_single_source),
           ("touches", "Every logged touch reaches its Rough card", check_touch_on_other_record),
-          ("pool_hubspot", "Every Allocation builder has a HubSpot company", check_pool_in_hubspot),
+          ("pool_hubspot", "Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-034)", check_pool_in_hubspot),
           ("not_theirs", "Not theirs: no excluded project on any card or board", check_not_theirs),
           ("lead_door", "Leads: the Signal Radar is the only door to the Call List", check_lead_door),
           ("decisions", "Decisions register: valid, and its view is generated", check_decisions),
@@ -1471,8 +1488,15 @@ def self_test():
     with open(_stl, "w", encoding="utf-8") as _f:
         _f.write("ts,builder_id,project_id,stage,outcome,actor\n" + os.path.basename(tmp) + ",B00000000,B00000000,teleport,,script\n")
     STD_HOME["log"] = _stl
+    _rl0 = os.path.join(tmp, "radar-loaded.json")   # plant: a Radar lead in the Pool whose HubSpot Lead is missing (D-034)
+    _rl = json.load(open(_rl0, encoding="utf-8")) if os.path.exists(_rl0) else {"rows": []}
+    _rl["rows"].append({"id": "planted:pool", "builder": "Planted Pool Builder", "where": "Allocation", "site_code": "NL-PLANTED",
+                        "hubspot": {"company_id": "1", "lead_id": "", "missing": ["lead"]}})
+    POOL_HOME["loaded"] = os.path.join(tmp, "planted-radar-loaded.json")
+    json.dump(_rl, open(POOL_HOME["loaded"], "w", encoding="utf-8"))
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     STD_HOME["log"] = None
+    POOL_HOME["loaded"] = None
     RS_HOME["from"] = "2026-12-15"
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
         print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1

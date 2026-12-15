@@ -128,6 +128,15 @@ def pool_rows(cl):
     return {b: r for b, r in cl.items() if (r.get("call_window") or "") == "in window" and not F.is_held(b, held)}
 
 
+def pending_rows(date):
+    """{builder: {site_code}} for leads waiting at the Pool's HubSpot gate (D-034): newest radar-loaded.json, 'Needs HubSpot'.
+    They get their company, contacts and Lead the same way a Pool builder does, so they can enter the Pool."""
+    c = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "radar-loaded.json")) if x.split(os.sep)[-2] <= date)
+    rows = json.load(open(c[-1], encoding="utf-8")).get("rows", []) if c else []
+    return {(r.get("builder_on_board") or r["builder"]): {"site_code": r.get("site_code", ""), "call_window": "in window"}
+            for r in rows if r.get("where") == "Needs HubSpot"}
+
+
 def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, owners=None, bids=None, pool=None, loaded=None):
     """-> list of op dicts (status ready / blocked / held, with why). Pure given its inputs (the self-test passes them)."""
     L = RC.ledger() if L is None else L
@@ -148,7 +157,7 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
     ops, by_builder = [], {}
     for c in paid:
         by_builder.setdefault(RC.key_of(c["builder"]), {"builder": c["builder"], "contacts": [], "lead": c["lead"]})["contacts"].append(c)
-    pool = pool_rows(cl) if pool is None else pool
+    pool = {**pool_rows(cl), **pending_rows(date)} if pool is None else pool
     _reg = REG.Registry() if os.path.exists(REG.REG) else None
     _rid = lambda b: (_reg.resolve(b) if _reg else "") or ""
     for b, r in pool.items():   # one trigger: a builder on the Allocation list needs a HubSpot company, rep or not
@@ -202,6 +211,9 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
         rep = (rel[1]["pick"].lower() if rel else "")
         owner = owners.get(rep, "") if rel else ""
         dup = held_dupes().get(b) if not cid else None
+        _lc = L.get(k) or {}
+        if not cid and not dup and _lc.get("status") == "failed" and _fix(_lc.get("note"))[1].startswith("Ryan"):
+            dup = re.sub(r"^possible duplicate:\s*", "", _lc.get("note", ""))   # a live duplicate search already found it (JS / Envision): Ryan links or creates
         if dup:   # scripts/dedupe.py holds a "same builder?" pair: no create until a person settles it
             ops.append({"op": "create_company", "key": k, "builder": b, "status": "held", "why": "possible duplicate: " + dup})
             continue
@@ -242,6 +254,12 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
                         "owner_id": owner, "rep": rep})
     loaded = loaded_projects(date) if loaded is None else loaded
     ops += lead_ops(loaded, L, lambda b_: company_of(b_, RC.key_of(b_), L, cl_ids, look, bids), released, owners)
+    # D-034: a Lead is associated to its primary contact, so it waits while that builder's contact is still to be written
+    # (the release runbook plans again after the contact creates)
+    con_due = {o["builder"] for o in ops if o["op"] in ("create_company", "create_contact") and o["status"] == "ready"}
+    for o in ops:
+        if o["op"] == "create_lead" and o["status"] == "ready" and not o.get("contact_id") and o["builder"] in con_due:
+            o.update(status="blocked", why="after its contact is created: plan again once the contact creates are read back")
     return ops
 
 
@@ -255,7 +273,8 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 
 def loaded_projects(date):
     """[{signal_id, id, builder, builder_id, project, site_code, kind, filed, label}] for every Radar lead loaded to the
-    Allocation Pool (newest runs/<d>/radar-loaded.json on or before date), with its stage facts from lead-triage.json."""
+    Allocation Pool or waiting at its HubSpot gate (D-034; newest runs/<d>/radar-loaded.json on or before date), with its
+    stage facts from lead-triage.json."""
     def newest(name):
         c = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", name)) if x.split(os.sep)[-2] <= date)
         return json.load(open(c[-1], encoding="utf-8")) if c else {}
@@ -263,7 +282,7 @@ def loaded_projects(date):
     bid = {l["id"]: l.get("builder_id", "") for l in newest("leads.json").get("leads", [])}
     out = []
     for r in newest("radar-loaded.json").get("rows", []):
-        if r.get("where") != "Allocation" or not r.get("site_code"):
+        if r.get("where") not in ("Allocation", "Needs HubSpot") or not r.get("site_code"):
             continue
         t, b_id = tri.get(r["id"], {}), bid.get(r["id"]) or (tri.get(r["id"]) or {}).get("builder_id", "")
         if not b_id:
@@ -317,6 +336,78 @@ def lead_ops(loaded, L, cid_of, released, owners):
             ops.append({"op": "set_lead_owner", "key": k + "|owner", "builder": p["builder"], "status": "ready", "why": "",
                         "company_id": led.get("company_id", ""), "lead_id": led["lead_id"], "owner_id": owner, "rep": rel[1]["pick"].lower()})
     return ops
+
+
+# ---------------------------------------------------------------- the Pool's HubSpot gate (D-034)
+# Ryan, 2026-12-15: "before any qualified leads are released fully to the allocated pool, there needs to be a HubSpot check.
+# The check is that the company, contact and lead has been established in HubSpot" ("A. Agents create all").
+GATE = F.RULES["intake"].get("hubspot_gate") or {}
+_CTX = {}
+
+
+def _ctx(date):
+    if date not in _CTX:
+        look = {}
+        for r in REG.load_lookup():
+            look.setdefault(r["builder"], []).append(r)
+        lids = {}   # {signal_id: Lead id} from every row of the key: a later owner change keeps the id only in its note (LEMA)
+        for r in RC.rd(RC.LEDGER):
+            m = r.get("lead_id") or (re.search(r"\bLead (\d{9,})", r.get("note") or "") or [None, ""])[1]
+            if m and r["key"].startswith("AO-") and r.get("status") in DONE + ("failed",):
+                lids[r["key"]] = m
+        _CTX[date] = {"paid_here": {c["lead"] for c in paid_contacts(date)}, "lookups": F.lookups(date), "L": RC.ledger(), "look": look, "bids": board_ids(date), "board": board_contacts(date), "dupes": held_dupes(),
+                      "lids": lids}
+    return _CTX[date]
+
+
+def _fix(note):
+    """(why, who fixes it) for a failed or held HubSpot write, from its ledger note."""
+    n = (note or "").strip()
+    if re.search(r"duplicate|same builder|unclear company match", n, re.I):
+        return n, "Ryan: link or new"
+    if re.search(r"record creator|requires? an? .*owner|owner is required|hubspot_owner_id is required", n, re.I):
+        return n, "Ron item 17"
+    return n or "HubSpot write failed", "Strategist"
+
+
+def readiness(builder, signal_id, date, ctx=None, lead_id=""):
+    """-> {company_id, contact_ids, lead_id, missing: [company|contact|lead], why, fix}. Ids from our ledger, the board pull
+    and the registry only (no connector call); a record HubSpot holds that none of these know reads as missing, and the
+    next release run's live duplicate search links it instead of writing it twice."""
+    c = ctx or _ctx(date)
+    L, k = c["L"], RC.key_of(builder)
+    need = GATE.get("requires") or ["company", "contact", "lead"]
+    cid = company_of(builder, k, L, {}, c["look"], c["bids"])
+    cons = sorted({x for r in L.values() if cid and r.get("company_id") == cid and r.get("status") in DONE
+                   for x in (r.get("contact_ids") or "").split(",") if x.strip()})
+    has_con = bool(cons) or bool(cid and c["board"].get(cid))
+    led = L.get(signal_id) or {}
+    lid = (led.get("lead_id", "") if led.get("status") in DONE else "") or c.get("lids", {}).get(signal_id, "")
+    miss = [m for m, ok in (("company", cid), ("contact", has_con), ("lead", lid)) if m in need and not ok]
+    why, fix = "", ""
+    if "company" in miss:
+        led_c = L.get(k) or {}
+        if c["dupes"].get(builder):
+            why, fix = "possible duplicate: " + c["dupes"][builder], "Ryan: link or new"
+        elif led_c.get("status") == "failed":
+            why, fix = _fix(led_c.get("note"))
+        else:
+            why, fix = "no HubSpot company yet: the release run creates it", "Strategist"
+    elif "contact" in miss:
+        bad = [r for kk, r in L.items() if kk.startswith("c:") and r.get("status") == "failed"
+               and RC.key_of(r.get("builder", "")) == k]
+        lk = c.get("lookups", {}).get(lead_id) or {}
+        if bad:
+            why, fix = _fix(bad[-1].get("note"))
+        elif lk.get("status") == "found" and lead_id not in c.get("paid_here", set()):
+            # the contact was paid for, but its file is git-ignored and sits on another machine (Cross Custom, Phil Stone)
+            why, fix = "the paid contact sits only in a file on Ryan's Mac: run the HubSpot sync there", "Strategist (Mac)"
+        else:
+            why, fix = "no contact on the HubSpot company yet: the release run creates it", "Strategist"
+    elif "lead" in miss:
+        why, fix = (_fix(led.get("note")) if led.get("status") == "failed" else
+                    ("no HubSpot Lead for this project yet: the release run creates it", "Strategist"))
+    return {"company_id": cid, "contact_ids": ",".join(cons), "lead_id": lid, "missing": miss, "why": why, "fix": fix}
 
 
 def _held(k, b, c):
@@ -404,6 +495,20 @@ def self_test():
     L6 = {**L4, "AO-B1-NL-1": {"status": "owner_set", "company_id": "900", "lead_id": "", "owner_id": ""}}
     ok += [not [o for o in plan_ops("2026-12-14", L=L6, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp[:1])
                 if o["op"] == "create_lead"]]
+    # D-034: the Pool's gate reads company, contact and Lead; a Lead id kept only in a note counts; a duplicate goes to Ryan
+    cx = {"L": {"n:gate builder": {"status": "verified", "company_id": "700", "contact_ids": "71"}}, "look": {}, "bids": {},
+          "board": {}, "dupes": {}, "lids": {"AO-B7-NL-7": "614"}, "lookups": {}, "paid_here": set()}
+    _ko = RC.key_of
+    RC.key_of = lambda b: "n:gate builder"
+    try:
+        r1 = readiness("Gate Builder", "AO-B7-NL-7", "2026-12-15", ctx=cx)
+        r2 = readiness("Gate Builder", "AO-B7-NL-8", "2026-12-15", ctx=cx)
+        cx["L"] = {"n:gate builder": {"status": "failed", "note": "possible duplicate: Some Homes 1 (owner Ben)"}}
+        r3 = readiness("Gate Builder", "AO-B7-NL-7", "2026-12-15", ctx=cx)
+    finally:
+        RC.key_of = _ko
+    ok += [r1["missing"] == [] and r1["lead_id"] == "614", r2["missing"] == ["lead"] and r2["fix"] == "Strategist",
+           r3["missing"][0] == "company" and r3["fix"] == "Ryan: link or new", _fix("hubspot_owner_id is required by this portal")[1] == "Ron item 17"]
     print("hubspot_sync self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 

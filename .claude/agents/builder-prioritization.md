@@ -68,7 +68,8 @@ self-check. Run every script with `python3 -I`.
    (or the Verify rule approved, when triage did not hold it) whose loan check is done (`runs/*/lead-loan-checks*.csv`, else
    `data/verify/facts.csv`) as NL- project rows, with a "keep" row on `decisions-loan.csv` and Keenan's contacts. CLEAR,
    UNCLEAR, ENTITY MATCH, LOAN INTEL, NO ADDRESS and NO DATA load to the Pool in their board groups (Ryan, 2026-12-07,
-   "A: 3 groups"); LOAN IN PLACE and not-yet-checked leads stay on the Radar. The Strategist saves
+   "A: 3 groups"); LOAN IN PLACE and not-yet-checked leads stay on the Radar. Last gate (D-034, Ryan 2026-12-15): a lead
+   whose company, contact or Lead is not yet in HubSpot waits in the Radar's Needs HubSpot group, not the Pool. The Strategist saves
    `runs/<today>/radar-triage.json` and runs the queued loan checks first (daily SKILL, "Radar approvals").
    **Web presence (gate 2; Ryan, 2026-12-11, D-020).** After the board is built, work `runs/<today>/web-lookup-queue.csv`
    as daily SKILL step 1a6 says: web search, three answers (site, homebuilder, legit), recorded only through

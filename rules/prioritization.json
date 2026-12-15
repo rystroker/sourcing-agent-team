@@ -873,6 +873,14 @@
    },
    "never_verified_on_one_source": true
   },
+  "hubspot_gate": {
+   "on": true,
+   "requires": [
+    "company",
+    "contact",
+    "lead"
+   ]
+  },
   "web_presence": {
    "gate_from": "2026-12-14",
    "before_approval": true,
@@ -1109,7 +1117,6 @@
  "checks": {
   "flag": [
    "touches",
-   "pool_hubspot",
    "hubspot_link",
    "dates",
    "county"
