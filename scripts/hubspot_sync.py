@@ -129,7 +129,7 @@ def pool_rows(cl):
 
 
 def pending_rows(date):
-    """{builder: {site_code}} for leads waiting at the Pool's HubSpot gate (D-034): newest radar-loaded.json, 'Needs HubSpot'.
+    """{builder: {site_code}} for leads waiting at the Pool's HubSpot gate (D-035): newest radar-loaded.json, 'Needs HubSpot'.
     They get their company, contacts and Lead the same way a Pool builder does, so they can enter the Pool."""
     c = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", "radar-loaded.json")) if x.split(os.sep)[-2] <= date)
     rows = json.load(open(c[-1], encoding="utf-8")).get("rows", []) if c else []
@@ -254,7 +254,7 @@ def plan_ops(date, L=None, cl=None, look=None, pk=None, board=None, paid=None, o
                         "owner_id": owner, "rep": rep})
     loaded = loaded_projects(date) if loaded is None else loaded
     ops += lead_ops(loaded, L, lambda b_: company_of(b_, RC.key_of(b_), L, cl_ids, look, bids), released, owners)
-    # D-034: a Lead is associated to its primary contact, so it waits while that builder's contact is still to be written
+    # D-035: a Lead is associated to its primary contact, so it waits while that builder's contact is still to be written
     # (the release runbook plans again after the contact creates)
     con_due = {o["builder"] for o in ops if o["op"] in ("create_company", "create_contact") and o["status"] == "ready"}
     for o in ops:
@@ -273,7 +273,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 
 def loaded_projects(date):
     """[{signal_id, id, builder, builder_id, project, site_code, kind, filed, label}] for every Radar lead loaded to the
-    Allocation Pool or waiting at its HubSpot gate (D-034; newest runs/<d>/radar-loaded.json on or before date), with its
+    Allocation Pool or waiting at its HubSpot gate (D-035; newest runs/<d>/radar-loaded.json on or before date), with its
     stage facts from lead-triage.json."""
     def newest(name):
         c = sorted(x for x in glob.glob(os.path.join(ROOT, "runs", "*", name)) if x.split(os.sep)[-2] <= date)
@@ -338,7 +338,7 @@ def lead_ops(loaded, L, cid_of, released, owners):
     return ops
 
 
-# ---------------------------------------------------------------- the Pool's HubSpot gate (D-034)
+# ---------------------------------------------------------------- the Pool's HubSpot gate (D-035)
 # Ryan, 2026-12-15: "before any qualified leads are released fully to the allocated pool, there needs to be a HubSpot check.
 # The check is that the company, contact and lead has been established in HubSpot" ("A. Agents create all").
 GATE = F.RULES["intake"].get("hubspot_gate") or {}
@@ -495,7 +495,7 @@ def self_test():
     L6 = {**L4, "AO-B1-NL-1": {"status": "owner_set", "company_id": "900", "lead_id": "", "owner_id": ""}}
     ok += [not [o for o in plan_ops("2026-12-14", L=L6, cl={}, look=look, pk={}, board=board, paid=[], owners={}, bids={}, loaded=lp[:1])
                 if o["op"] == "create_lead"]]
-    # D-034: the Pool's gate reads company, contact and Lead; a Lead id kept only in a note counts; a duplicate goes to Ryan
+    # D-035: the Pool's gate reads company, contact and Lead; a Lead id kept only in a note counts; a duplicate goes to Ryan
     cx = {"L": {"n:gate builder": {"status": "verified", "company_id": "700", "contact_ids": "71"}}, "look": {}, "bids": {},
           "board": {}, "dupes": {}, "lids": {"AO-B7-NL-7": "614"}, "lookups": {}, "paid_here": set()}
     _ko = RC.key_of

@@ -122,7 +122,7 @@ return Kit.chip("Not checked","neutral")+`<small>${why0.indexOf("personal email"
 /* Ryan, 2026-12-07 ("A"): leads that reached Allocation leave the working list for a collapsed "Sent to Allocation" group */
 /* Ryan, 2026-12-14: "add a 'Needs Email' to these groups and put them there": approved leads waiting on a contact are their
    own views (Needs contact, Needs email), never pinned above the suggestions */
-/* Ryan, 2026-12-15 (D-034): "before any qualified leads are released fully to the allocated pool, there needs to be a HubSpot
+/* Ryan, 2026-12-15 (D-035): "before any qualified leads are released fully to the allocated pool, there needs to be a HubSpot
    check": a lead whose company, contact or Lead is not yet in HubSpot waits in its own view, Needs HubSpot */
 const WAIT=["Needs contact","Needs email","Needs HubSpot"];
 const OFF=r=>r.placed==="Allocation"||WAIT.includes(r.placed);
@@ -191,7 +191,7 @@ const ov=w[0]==="hold"&&D[r.id]==="Approve"&&!OV[r.id]?`<button type="button" cl
 return (P.length?`<div style="display:inline-flex;flex-wrap:nowrap;gap:4px">${P.join("")}</div>`:"")+ov+placeHtml(r)}
 /* Ryan, 2026-12-14: "add a first column for each section called Opportunity Status", then "a": where the lead is on the
    Radar. New (no call yet) · Approved (waiting for Release) · Released (the release run has it) · Needs email / Needs contact
-   (approved, waiting on a contact) · Needs HubSpot (D-034: company, contact or Lead not yet in HubSpot) · On Allocation · Held · Not a fit */
+   (approved, waiting on a contact) · Needs HubSpot (D-035: company, contact or Lead not yet in HubSpot) · On Allocation · Held · Not a fit */
 function osOf(r){if(r.placed==="Allocation")return ["On Allocation","ok"];if(r.placed==="Needs email")return ["Needs email","warn"];
 if(r.placed==="Needs contact")return ["Needs contact","warn"];if(r.placed==="Needs HubSpot")return ["Needs HubSpot","warn"];const d=D[r.id]||"";if(d==="Approve")return RES[r.id]?["Released","ok"]:Q[r.id]?["Release queued","ok"]:["Approved","ok"];
 if(d==="Hold")return ["Held","neutral"];if(d==="Out")return ["Not a fit","bad"];return ["New","neutral"]}

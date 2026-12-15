@@ -16,7 +16,7 @@ Rules
   Approve + LOAN IN PLACE           -> stays on the Radar with its result. Never loaded.
   A rule approval needs triage to pass first: a lead our checks hold is never rule-approved (Ryan, 2026-12-09, the 6 gates).
   Approve + no result yet           -> stays on the Radar, "loan check queued".
-  Every check passed, HubSpot short -> "Needs HubSpot" on the Radar (D-034, Ryan 2026-12-15): a lead enters the Pool only when
+  Every check passed, HubSpot short -> "Needs HubSpot" on the Radar (D-035, Ryan 2026-12-15): a lead enters the Pool only when
                                        HubSpot holds its company, a contact and its Lead (hubspot_sync.readiness). Its Keenan
                                        contacts go to runs/<d>/hubspot-pending.csv so the release run can create them. A builder
                                        Ryan already released keeps its place (past the Pool) and its gap is flagged.
@@ -359,7 +359,7 @@ def main():
         x = next((r for r, lead, t, res in load if t["id"] == line["id"]), None)
         if x:
             line["builder_on_board"] = x["builder"]
-    # the Pool's HubSpot gate (D-034): company + contact + Lead, read from the ledger, board pull and registry
+    # the Pool's HubSpot gate (D-035): company + contact + Lead, read from the ledger, board pull and registry
     pending = []
     if (LT.F.RULES["intake"].get("hubspot_gate") or {}).get("on"):
         import hubspot_sync as HS, release_creates as RC

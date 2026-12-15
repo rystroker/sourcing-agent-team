@@ -167,6 +167,15 @@ def main():
     engaged = {m["builder"]: t for t, ms in (RK.my_projects(run, today) or {}).items() for m in ms}
     lp = os.path.join(run, "launch", "picks-lifecycle.json")
     life = json.load(open(lp, encoding="utf-8")).get("builders", {}) if os.path.exists(lp) else {}
+    # 2026-12-14: picks-lifecycle.json was written once (2026-12-07) and never again, so the Disqualified guard below passed
+    # silently (Raleigh Custom Homes loaded). Fall back to the day's HubSpot company match (decisions-hubspot.csv, a daily pull).
+    dh = os.path.join(run, "decisions-hubspot.csv")
+    if os.path.exists(dh):
+        for r in csv.DictReader(open(dh, encoding="utf-8")):
+            if r.get("builder") and r.get("lifecyclestage") and r.get("builder") not in life:
+                life[r["builder"]] = [r["lifecyclestage"], r.get("lifecycle_label", "")]
+    elif not life:
+        print(f"WARNING: no HubSpot lifecycle for the picks ({lp} and {dh} missing): the Disqualified guard cannot run")
     LATE = {"salesqualifiedlead": "Engaged", "opportunity": "Pipeline", "customer": "Customer"}
     skipped = []
     for b in list(picks):
@@ -191,9 +200,9 @@ def main():
                 plan.append(f"close   {b}: loaded earlier today, engaged ({why}); moves to My Engaged Builders")
             del picks[b]
         elif picks[b] in TAG and lc == "164524984":
-            # Ryan, 2026-12-09 (Raleigh Custom Homes): "take it off If It's disqualified"
-            skipped.append((b, picks[b], "HubSpot Disqualified")); problems.append(f"{b}: picked for {picks[b]}, not added: HubSpot company is Disqualified")
-            del picks[b]
+            # Ryan, 2026-12-14 (replaces 2026-12-09 "take it off If It's disqualified"): "If It's disqualified, let It pass
+            # through, but notify the rep In the project details". It loads; the call sheet card carries the notice.
+            problems.append(f"{b}: picked for {picks[b]}, loaded: HubSpot company is Disqualified (the rep sees a notice on the card)")
 
     def remove(tag, s, why):
         rep = st["reps"][tag]
@@ -245,7 +254,7 @@ def main():
                 where[b] = (tag, slot)
     print("\n".join(plan) or "no change: the picks match the Rough")
     for p in problems:
-        print("NOT LOADED: " + p)
+        print(("NOTE: " if ", loaded:" in p else "NOT LOADED: ") + p)
     if a.apply and plan:
         st.setdefault("flags", []).append(f"board picks loaded on Ryan's word ({a.date}): {len(plan)} change(s)")
         json.dump(st, open(os.path.join(run, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)

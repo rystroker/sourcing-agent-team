@@ -106,6 +106,7 @@ const lifeTag=lifeNow&&HOT.has(lifeNow)?Kit.chip("HubSpot: "+(LIFE[lifeNow]||lif
 const LB=typeof loopBar==="function"?loopBar(r,STATUS+relChip(r)+lifeTag):`<div class="loopbar">${relChip(r)+since+STATUS}</div>`;
 document.getElementById("file").innerHTML=`${LB}${BH.html}
 ${BH.chart.replace(/<svg/,'<div class="tcwrap"><svg').replace(/<\/svg>/,"</svg></div>")}
+${lifeNow==="164524984"?`<div class="k-hl" role="note"><div>HubSpot marks this builder <b>Disqualified</b>. Ryan released it to you anyway: read the HubSpot notes for the reason before you call.</div></div>`:""}
 <h3 class="k-sec">The builder</h3>
 <div class="row"><div>Their other projects</div><div>${oth}</div></div>
 <div class="row"><div>How they fund today</div><div>${funding(r)}</div></div>

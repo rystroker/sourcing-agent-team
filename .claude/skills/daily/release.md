@@ -2,7 +2,7 @@
 
 Ryan, 2026-12-14 (D-029): "Release button launches the run, morning run as backstop"; "the contact check should only be
 triggered once new leads are approved to go to the Allocation Pool"; "the web presence check should happen before the loan
-check" (D-030). Expert panel, 2026-12-14: a lock, pushes before writes. Ryan, 2026-12-15 (D-034, supersedes D-029): "before
+check" (D-030). Expert panel, 2026-12-14: a lock, pushes before writes. Ryan, 2026-12-15 (D-035, supersedes D-029): "before
 any qualified leads are released fully to the allocated pool, there needs to be a HubSpot check": the Pool waits on HubSpot.
 
 The button saves a doc in Ryan's private app db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S), collection
@@ -12,7 +12,7 @@ doc still `requested`, or `running` for more than 60 minutes. Call sheets do not
 morning run. This run never publishes either app (D-014): the Radar reads each doc's result lines live.
 
 Order for each released lead:  ① web presence → ② loan check → ③ paid contact → ④ HubSpot → ⑤ Allocation Pool.
-④ gates ⑤ (D-034): a lead enters the Pool only when HubSpot holds its company, a contact and its Lead (read back). Until
+④ gates ⑤ (D-035): a lead enters the Pool only when HubSpot holds its company, a contact and its Lead (read back). Until
 then it waits on the Radar in **Needs HubSpot**, with what is missing and who fixes it (Strategist, Ron item 17, or Ryan for
 a possible duplicate). A builder Ryan already released keeps its place; its gap is flagged.
 
