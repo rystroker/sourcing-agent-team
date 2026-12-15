@@ -30,6 +30,8 @@ Stdlib only."""
 import argparse, csv, glob, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+import pii as PII  # noqa: E402  contact values: tokens in the repo, full copy private (2026-12-15)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import lead_triage as LT  # noqa: E402
 
@@ -419,7 +421,7 @@ def main():
         for name, key in (("decisions-loan.csv", lambda r: r["key"].split("|")[0]), ("new-leads-contacts.csv", lambda r: r.get("site_code", ""))):
             fp_ = os.path.join(rd, name)
             if os.path.exists(fp_):
-                rr = list(csv.DictReader(open(fp_, newline="", encoding="utf-8")))
+                rr = list(csv.DictReader(open(PII.full_path(fp_), newline="", encoding="utf-8")))
                 keep = [r for r in rr if key(r) not in withdrawn]
                 if rr:
                     with open(fp_, "w", newline="", encoding="utf-8") as f:
@@ -450,7 +452,7 @@ def main():
             w = csv.DictWriter(f, fieldnames=(list(dec[0].keys()) + [c for c in LOAN_COLS if c not in dec[0]]) if dec else LOAN_COLS, extrasaction="ignore"); w.writeheader(); w.writerows(dec)
         # Keenan's contacts for the loaded leads (the board and call sheets read the newest new-leads-contacts.csv)
         cp = os.path.join(rd, "new-leads-contacts.csv")
-        con = list(csv.DictReader(open(cp, newline="", encoding="utf-8"))) if os.path.exists(cp) else []
+        con = list(csv.DictReader(open(PII.full_path(cp), newline="", encoding="utf-8"))) if os.path.exists(cp) else []
         con = [r for r in con if r.get("site_code") not in codes]
         # Keenan's contacts only. A contact we paid Elementix for lives in HubSpot (Ryan, 2026-12-10: "c"; scripts/hubspot_sync.py
         # writes it the day it is paid for) and reaches the cards through the HubSpot board pull; it is never copied here

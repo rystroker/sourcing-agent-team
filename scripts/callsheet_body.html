@@ -73,7 +73,7 @@ return [tab,src,r.fund?`<div style="margin-top:3px">${e(r.fund)}</div>`:""].filt
 function file(){const r=D[cur],c=r.contacts;
 const tel=p=>{const m=String(p).match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)return "";let d=m[0].replace(/[^\d+]/g,"");if(!d.startsWith("+"))d=(d.length===10?"+1":"+")+d;return d};
 const ph=p=>{if(!p)return "<span>no phone</span>";const h=tel(p);return h?`<a class="ph call" href="tel:${e(h)}">${e(p)}</a>`:`<span>${e(p)}</span>`};
-const who=Kit.who(c);
+const who=Kit.who(c,{hsid:r.hsid,hs:r.hs,redraw:()=>file()});
 const KIND={call:"Call",email:"Email",meeting:"Meeting"};
 const hrow=h=>`<tr class="${conn(h)?"reply":""}"><td>${e(sd(h.date))}</td><td>${h.direction==="in"?"<b>← ":""}${KIND[h.kind]||e(h.kind)}${h.direction==="in"?"</b>":""}</td><td>${e(lname(h.who))}</td><td>${e(h.what)}</td><td>${e(h.outcome)}</td></tr>`;
 const auto=h=>/^(automatic reply|auto(matic)?[- ]?reply|out of (the )?office|undeliverable|accepted:|declined:|tentative(ly accepted)?:|invitation:|updated invitation|canceled( event)?:|cancelled( event)?:|new event:)/i.test((h.what||"").trim());

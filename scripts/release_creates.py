@@ -27,6 +27,8 @@ Stdlib only; no connector call. The agent runs the HubSpot calls (runbook: .clau
 import argparse, csv, datetime, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+import pii as PII  # noqa: E402  contact values: tokens in the repo, full copy private (2026-12-15)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import registry as REG  # noqa: E402
 import team as TM  # noqa: E402
@@ -132,7 +134,7 @@ def contacts_for(builder, site_code):
     """Keenan's contacts for a loaded lead (new-leads-contacts.csv) or one waiting at the Pool's HubSpot gate
     (hubspot-pending.csv, D-035)."""
     out = []
-    for r in rd(os.path.join(ROOT, "runs", DATE, "new-leads-contacts.csv")) + rd(os.path.join(ROOT, "runs", DATE, "hubspot-pending.csv")):
+    for r in rd(PII.full_path(os.path.join(ROOT, "runs", DATE, "new-leads-contacts.csv"))) + rd(PII.full_path(os.path.join(ROOT, "runs", DATE, "hubspot-pending.csv"))):
         if r.get("site_code") == site_code or r.get("builder") == builder:
             src = "Elementix" if "Elementix" in (r.get("builder_basis") or "") else "Keenan's lead tab"
             for n in "12":

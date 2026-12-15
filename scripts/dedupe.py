@@ -44,6 +44,9 @@ GENERIC = {"homes", "home", "builders", "builder", "building", "construction", "
 def hkey(v):
     """An email (lower case) or a phone (last 10 digits) -> a 16-hex hash; '' when it is neither."""
     v = (v or "").strip().lower()
+    t = re.search(r"\[email:[a-z0-9.-]*:([0-9a-f]{16})\]|\[phone:([0-9a-f]{16})\]", v)
+    if t:   # a redaction token (lib/pii.py, 2026-12-15): it carries this same hash, never the value
+        return t.group(1) or t.group(2)
     if "@" in v:
         v = re.sub(r"\s*\(.*$", "", v).strip()
     else:

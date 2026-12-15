@@ -13,6 +13,7 @@ Order (each step reads only what the steps before it wrote, and the newest pull 
   3. make_callsheets_from_picks.py --date --out runs/<today>/call-sheets
   4. scoreboard_page.py, flow_page.py --date   (the Scoreboard and Flow tabs; make_app reads them)
      data_health.py --date
+  4a. lib/pii.py --redact-run             phones and emails become tokens in the run's kept files (Kit.who reads them live)
   5. make_app.py --date                   both apps, plus launch/build.json (the build record check_run compares)
   6. check_run.py --date --baseline <the live build's findings>, check_picks.py --date: check_run blocks only on a
      blocking check with a finding the live build did not have; flags never block (rules "checks"; Ryan, 2026-12-10).
@@ -39,6 +40,8 @@ def steps(date):
             ("build", ["data_health.py", "--date", date]),
             ("build", ["decisions.py", "--render", "--date", date]),   # the decisions register: view + rules in force
             ("build", ["projects_funnel.py", "--date", date]),   # one funnel (shadow), read by the GTM tab
+            # contact values out of every kept file and page before the apps embed them; pages read them live (2026-12-15)
+            ("build", [os.path.join("..", "lib", "pii.py"), "--redact-run", date]),
             ("build", ["make_app.py", "--date", date]),
             # the live build's findings (launch/build-checks.json as last published) are the baseline: no regression
             ("check", ["check_run.py", "--date", date, "--baseline", os.path.join(run, "launch", "build-checks.live.json")]),

@@ -648,8 +648,10 @@ el.className="rsum meter";el.innerHTML=`<div class="rs-row" role="img" aria-labe
   const wrap=document.createElement("div");wrap.className="ltl-wrap";wrap.appendChild(key);ml.appendChild(wrap);hr.appendChild(rc)}   /* Ryan, 2026-12-09: "remove the visual in the main header bar"; the six icons live in each Project Status bar */
  if(hr&&(el.parentNode!==hr||hr.lastElementChild!==el))hr.appendChild(el)}
 el.querySelectorAll(".chipg").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("g-"+a.dataset.g);if(t)t.scrollIntoView({block:"nearest",behavior:"smooth"})})}
-function callNow(r){const okp=x=>/\d{3}\D*\d{4}/.test(String(x.phone||""));const k=(r.contacts||[]).find(okp)||(r.contacts||[])[0];if(!k)return '<span class="callnow">No contact on record</span>';
-return `<span class="callnow">Call <b>${e(k.name||"")}</b>${k.title?` <small>${e(k.title)}</small>`:""}${okp(k)?` <a class="ph call" href="tel:${e(String(k.phone).replace(/[^0-9+]/g,""))}">${e(k.phone)}</a>`:(k.email?` <a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:"")}</span>`}
+function callNow(r){Kit.liveCon(r.hsid,()=>draw());const C=Kit.liveFill(r.contacts||[],r.hsid);   /* values live from HubSpot (Ryan, 2026-12-15, contact-info "A") */
+const okp=x=>!Kit.isTok(x.phone)&&/\d{3}\D*\d{4}/.test(String(x.phone||""));const k=C.find(okp)||C[0];if(!k)return '<span class="callnow">No contact on record</span>';
+if(!okp(k)&&Kit.isTok(k.phone))return `<span class="callnow">Call <b>${e(k.name||"")}</b>${k.title?` <small>${e(k.title)}</small>`:""} <span class="k-muted">${Kit.CLIVE[r.hsid]===null?"reading the phone from HubSpot…":"phone in HubSpot"}</span></span>`;
+return `<span class="callnow">Call <b>${e(k.name||"")}</b>${k.title?` <small>${e(k.title)}</small>`:""}${okp(k)?` <a class="ph call" href="tel:${e(String(k.phone).replace(/[^0-9+]/g,""))}">${e(k.phone)}</a>`:(k.email&&!Kit.isTok(k.email)?` <a class="mail" href="mailto:${e(k.email)}">${e(k.email)}</a>`:"")}</span>`}
 let showMine=false;
 function mine(){const el=document.getElementById("mine");if(!el)return;const R=S.reps[rep],M=R.mine||[];
 if(!R.mine_pulled){el.innerHTML=`<summary>My Engaged Builders <span class="k-muted">not pulled from HubSpot for this run</span></summary>`;return}

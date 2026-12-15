@@ -675,6 +675,9 @@ _WEB_CACHE = {}
 
 def _dom(v):
     """The bare domain of an email or a HubSpot domain field, lower case ("" when none)."""
+    t = re.search(r"\[email:([a-z0-9.-]+):[0-9a-f]{16}\]", (v or "").lower())
+    if t:   # a redaction token (lib/pii.py, 2026-12-15) keeps the domain
+        return re.sub(r"^www\.", "", t.group(1))
     v = re.sub(r"\(.*?\)", " ", (v or "").strip().lower()).strip()
     v = v.split("@")[-1] if "@" in v else re.sub(r"^[a-z]+://", "", v)
     v = re.sub(r"^www\.", "", v.split("/")[0]).strip(" .;,<>")
