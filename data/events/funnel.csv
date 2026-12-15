@@ -5926,3 +5926,4 @@ ts,builder_id,project_id,stage,outcome,reason,rep,actor,rule_version,source_ref,
 2026-12-15,B163e1565,B163e1565|pi:1650484,placed,Allocation,approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept),,script,,runs/2026-12-15/radar-loaded.json,,Veer Homes,,,2026-12-15,2026-12-15T22:25:29Z,2
 2026-12-15,B94693bc7,B94693bc7|pi_raleigh:987975,placed,Allocation,approved by the Verify rule and loan check CLEAR (no verdict today: builder now worked or filing moved; kept),,script,,runs/2026-12-15/radar-loaded.json,,Mangum Design-Build,,,2026-12-15,2026-12-15T22:25:29Z,2
 2026-12-15,B4d40a271,B4d40a271|NL-96CACF97,check_answered,"Yes, lined up",,mike,rep,,runs/2026-12-15/rough-state.json,,Kinger Homes,,,2026-12-15,2026-12-15T22:25:29Z,2
+2026-12-15,Babe56c25,Babe56c25,touch,email out,,ben,Ben Conte,,runs/2026-12-15/builder-history.csv,123692325028,Hopper Communities,,,2026-12-15,2026-12-15T22:44:01Z,2

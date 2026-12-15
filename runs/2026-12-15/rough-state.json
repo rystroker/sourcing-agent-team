@@ -37,7 +37,7 @@
   "mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "f6e6d76502d00748fc9138b43526345a64304f37c5ed965e7817e7a4aa3aeb55",
+  "builder-history.csv": "813604361f9f20ae84556fe5fc53b3496c2d30a84cdac7045a8b6a2b7d317fc2",
   "launch/engage-checks.json": "5fa843a089cc84a73a0cf9d22f909665558468854219e8a0eecfa54fc1f0d549",
   "rough-activity-hubspot.csv": "71f96589f28c91bdaca24af492984fc8f18481a42659562bfb593a61ae939cee"
  },
@@ -2231,8 +2231,8 @@
      "calls_without_disposition": 0,
      "circles": [
       [
-       "o",
-       "Day 1: call 2026-12-15 · Email 1 due 2026-12-15",
+       "g",
+       "Day 1: call 2026-12-15 + Email 1 2026-12-15",
        "call+email"
       ],
       [
@@ -2263,7 +2263,7 @@
      ],
      "company_id": "20360293642",
      "day": 1,
-     "emails": 0,
+     "emails": 1,
      "entered": "2026-12-01",
      "filed": "2026-09-30",
      "flag": "12 qualifying plats on the sheet",
@@ -2275,12 +2275,12 @@
      "loop_summary": {
       "days_late": 0,
       "finished": false,
-      "group": "today",
+      "group": "later",
       "live_steps": 6,
-      "next_due": "2026-12-15",
-      "next_label": "Day 1 Email 1",
+      "next_due": "2026-12-21",
+      "next_label": "Day 5 follow-up call",
       "overdue": 0,
-      "steps_done": 1,
+      "steps_done": 2,
       "window_closed": false
      },
      "lots": "20",
@@ -2305,12 +2305,12 @@
        "circle": 1,
        "day": 1,
        "days_late": 0,
-       "done": null,
+       "done": "2026-12-15",
        "due": "2026-12-15",
        "kind": "email",
        "label": "Day 1 Email 1",
        "live": true,
-       "status": "due",
+       "status": "done on time",
        "step": 2
       },
       {
@@ -2380,9 +2380,9 @@
      "site_code": "P-37119-00420",
      "slot": 5,
      "status": "filled",
-     "steps_done": 1,
+     "steps_done": 2,
      "texts": 0,
-     "touches": 3,
+     "touches": 4,
      "type": "plan filed",
      "why": "plan filed 2026-09-30 (62 days ago), 20 lots"
     },
@@ -7040,7 +7040,7 @@
     {
      "arm": "control",
      "builder": "Giddens Homes",
-     "calls": 0,
+     "calls": 1,
      "calls_without_disposition": 0,
      "circles": [
       [
@@ -7049,8 +7049,8 @@
        "touch"
       ],
       [
-       "o",
-       "Attempt 2: your own cadence",
+       "g",
+       "Attempt 2 logged",
        "touch"
       ],
       [
@@ -7093,7 +7093,7 @@
       "next_due": "",
       "next_label": "Your own cadence",
       "overdue": 0,
-      "steps_done": 1,
+      "steps_done": 2,
       "window_closed": false
      },
      "lots": "35",
@@ -7194,9 +7194,9 @@
      "site_code": "NL-4DF1C0C8",
      "slot": 16,
      "status": "filled",
-     "steps_done": 1,
+     "steps_done": 2,
      "texts": 0,
-     "touches": 1,
+     "touches": 2,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     },
