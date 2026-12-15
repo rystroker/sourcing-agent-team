@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-15T18:08:50Z",
+ "_pulled_at": "2026-12-15T18:41:21Z",
  "_date": "2026-12-15",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -4645,10 +4645,17 @@
   "hubspot_company_id": "62356610688",
   "hubspot_company_name": "Impression Homes",
   "owner": "Ben Conte",
-  "last_outreach": "",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Stephen Terpak",
+    "title": "Owner",
+    "phone": "[phone:daacfd602c13ee74]",
+    "email": "[email:gmail.com:db6d44c458d43e42]"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
@@ -4656,10 +4663,17 @@
   "hubspot_company_id": "62356610688",
   "hubspot_company_name": "Impression Homes (Charlotte NC)",
   "owner": "Ben Conte",
-  "last_outreach": "",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
-  "contacts": [],
-  "contacts_with_phone": 0,
+  "contacts": [
+   {
+    "name": "Stephen Terpak",
+    "title": "Owner",
+    "phone": "[phone:daacfd602c13ee74]",
+    "email": "[email:gmail.com:db6d44c458d43e42]"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 0,
   "note": ""
  },
