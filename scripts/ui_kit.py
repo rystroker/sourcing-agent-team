@@ -26,7 +26,7 @@ unscoped, so a module's own CSS holds layout only. A page opened on its own carr
 import datetime as _dt, html as _html, re, sys
 
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700'
-         '&family=Space+Grotesk:wght@500;600;700&display=swap">')
+         '&family=Space+Grotesk:wght@500;600;700&family=Press+Start+2P&display=swap">')   # Press Start 2P: the Scoreboard's arcade band (Ryan, 2026-12-15)
 CSS_START, CSS_END = "/*KIT-CSS-START*/", "/*KIT-CSS-END*/"
 JS_START, JS_END = "/*KIT-JS-START*/", "/*KIT-JS-END*/"
 
