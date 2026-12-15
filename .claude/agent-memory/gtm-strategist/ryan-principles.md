@@ -2233,3 +2233,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Asked (raised by the Lead Verify Triage thread): when Claude's research shows a homebuilder from deeds and mortgages (Nuway 1,228 deeds, Vale 298, Elk Ridge 29/18, Wayfare 23/25), should "no website found" become a flag instead of a hold?
 - Quote: "b" (keep the hold).
 - Became: no rule change. A recorded web lookup with site=no holds gate 2 whatever the deed record shows; the deed evidence stays in the facts row so Ryan can "Release anyway" on the Radar. The Verify Triage thread records the 20 lookups as found.
+
+## 2026-12-15: A lead problem never blocks the publish (D-039, main trunk)
+- Context: 3 Data refreshes stopped today (3:16, 3:37, 4:12 PM ET) on Radar web lookups the refresh has no step for; Mike's Kinger check never reached the GTM app, and my 4:14 PM fire was skipped and lost.
+- Quotes: "we must stop this from happeneing. what's teh solve?"; "are you sure? what would the systems engineer think?"; "now the systems engineers mentor walks in and points out two misses"; "a".
+- Became (D-039, trial to 2026-12-22): (1) a lead problem holds the lead, not the app (reference/publish-blockers.json, level lead); (2) the web check runs at approval (Signal Radar thread); (3) every stop alerts Ryan with step, reason, owner; (4) a blocking check must name the runbook step that clears it (check_run "blockers"); (5) a refresh request during a run is queued and served, never dropped. Measure: refreshes published vs fired per day (3 of 8 on 2026-12-15).
