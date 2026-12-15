@@ -1951,6 +1951,9 @@
       "promote_approve": {
        "type": "boolean"
       },
+      "promote_needs_web": {
+       "type": "boolean"
+      },
       "auto_decide": {
        "type": "object",
        "required": [

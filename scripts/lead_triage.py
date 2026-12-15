@@ -273,6 +273,11 @@ def main():
     for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "lead-contacts-elementix.csv"))):
         if p_.split(os.sep)[-2] <= a.date:
             EXC.update({x["id"]: x for x in csv.DictReader(open(p_, encoding="utf-8"))})
+    WEB = P["intake"]["web_presence"]
+    WEB_OV = set()   # leads Ryan released after a web review (triage doc override "web"), newest saved Radar calls
+    _rt = sorted(p_ for p_ in glob.glob(os.path.join(ROOT, "runs", "*", "radar-triage.json")) if p_.split(os.sep)[-2] <= a.date)
+    if _rt:
+        WEB_OV = {d_.get("id") for d_ in json.load(open(_rt[-1], encoding="utf-8")).get("docs", []) if d_.get("override") == "web"}
     for r in out:
         x = placed.get(r["id"], {})
         v_ = vv.get(r["id"], {})
@@ -283,6 +288,14 @@ def main():
         # rule passes moves to Suggest approve (rules intake.verify.promote_approve)
         if r["suggest"] == "Verify" and r["verify"] == "Approve" and P["intake"]["verify"].get("promote_approve"):
             r["suggest"] = "Approve"
+            # Ryan, 2026-12-15 ("the W & W builders project - that didn't pass the web check - why was it offered to be
+            # approved?"): a lead is suggested for approval only once its web check passes (or Ryan released it after a
+            # web review); not checked yet or held stays in Verify first with the reason
+            if P["intake"]["verify"].get("promote_needs_web"):
+                wg_ = F.web_gate(r.get("builder", ""), r.get("hubspot_id") or None, a.date)
+                if wg_[0] != "pass" and r["id"] not in WEB_OV:
+                    r["suggest"] = "Verify"
+                    r["web_wait"] = (WEB["hold_label"] + ": " + wg_[1]) if wg_[0] == "hold" else "web check pending: looked up before approval"
         if r["suggest"] == "Verify" and r["verify"] == "Reconsider" and P["intake"]["verify"].get("auto_decide", {}).get("reconsider_to_hold"):
             r["suggest"] = "Hold"   # Ryan, 2026-12-09 ("A. Rule decides"): the rule's Reconsider holds it, codes shown on the row
         # Ryan, 2026-12-14: "just show checkbox for phone number and/or email - show an icon for each if passed" (one

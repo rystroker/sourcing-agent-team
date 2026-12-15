@@ -812,6 +812,7 @@
    "version": "2026-12-08.2-draft",
    "min_lots_from": "lot_band.min",
    "promote_approve": true,
+   "promote_needs_web": true,
    "auto_decide": {
     "approve": true,
     "reconsider_to_hold": true
