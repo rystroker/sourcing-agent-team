@@ -698,7 +698,7 @@ h1{font-size:22px}
 .heads{background:var(--warm-soft);color:var(--fg);border-radius:6px;padding:8px 10px;margin:4px 0 8px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 small{color:var(--muted)}
-.item.trow span.ck,.trow .ck{text-align:center;font:700 15px/1 var(--k-f-body);overflow:visible}.item.trow span.ck.y{color:var(--k-ok)}.item.trow span.ck.n{color:var(--k-bad)}
+.item.trow span.ck,.trow .ck{text-align:center;font:700 15px/1 var(--k-f-body);overflow:visible}.item.trow span.ck.y{color:#2E8B5E}.item.trow span.ck.n{color:var(--k-bad)}
 .thead .ct{text-align:center}
 .al-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
 .al-sub span{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85}
@@ -749,6 +749,18 @@ list();file();
 TEMPLATE = TEMPLATE.replace('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">\n<style>',
                             UI.FONTS + "\n" + UI.style() + "\n<script>" + UI.script() + "</script>\n<style>", 1)
 DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call Sheet</title>", "<title>The Rough Allocation Board</title>") + r"""<style>
+/* 4-color palette, the same as the Call Sheets (Ryan, 2026-12-15: "a" on the Allocation mock). Blue = act/navigate · Red = late or owes
+   an answer (pastel, #C0392B words) · Green = done · Grey = everything else. */
+.rs-num{display:flex!important;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}.rs-num .rs-n{font:500 15px var(--k-f-body);color:var(--k-text-2)}
+.rs-num .rs-n b{font:700 26px/1.1 var(--k-f-num);color:var(--k-text)}.rs-num .rs-sub{font:600 12.5px var(--k-f-body);color:var(--k-text-2);min-height:1.3em}.rs-num .rs-lt{color:#C0392B}
+@media (prefers-color-scheme:dark){.rs-num .rs-lt{color:var(--k-bad)}}
+.k-chip[data-tone=ok],.k-chip[data-tone=warn]{background:var(--k-neutral-soft);color:var(--k-neutral)}.k-chip[data-tone=ok]::before,.k-chip[data-tone=warn]::before{display:none}
+.k-sb1{background:#8A91A0}.k-sb2{background:#7A8191}.k-sb3{background:#6A7182}.k-sb4{background:#5E6575}.k-sb5{background:#3B4150}
+.k-hl{border-left-color:var(--k-border);color:var(--k-text)}.k-hl .k-hlbig .k-hlu{background:var(--k-neutral);color:var(--k-surface)}
+.k-map .k-st{fill:var(--k-border)}.k-map .k-co{fill:var(--k-border-2)}.k-map .k-xr{stroke:var(--k-text)}.k-map .k-city circle{fill:var(--k-surface);stroke:var(--k-text-2)}
+.tcw-plan,.tcw-plat,.tcwrap{--k-tc-plan:var(--k-border-2);--k-tc-plat:var(--k-border-2);--k-tc-plan-ink:var(--k-text-2);--k-tc-plat-ink:var(--k-text-2)}.tcw-plan,.tcw-plat{border-color:var(--k-border-2)}
+svg rect[style*="12B76A"]{fill:var(--k-action-soft)!important}.tcwrap svg rect[fill^="#F"],.tcwrap svg rect[fill^="#E"]{fill:var(--k-neutral-soft)!important}.tcwrap svg text{fill:var(--k-text-2)!important}
+.item.trow span.ck.n,.trow .ck.n{color:#C0392B}
 .blt{margin:2px 0 0;padding-left:18px}.blt li{margin:1px 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
 .tally{font:500 13px var(--k-f-body);color:var(--k-text-2)}.tally b{font:600 15px var(--k-f-num);color:var(--k-text)}.tally small{font:400 12px var(--k-f-body)}
@@ -902,7 +914,9 @@ const late=Math.min(inR,D.filter(r=>r.kept===w&&(!P[key(r)]||P[key(r)]===w)&&!is
 const dots=Array.from({length:CAP},(_,i)=>`<i class="rs-d${i<late?" late":i<inR?" in":i<inR+add?" add":i<inR+add+lk?" lock":i<inR+add+lk+sug?" sug":""}"></i>`).join("");
 /* Ryan, 2026-12-10: the Call Sheets meter, one per rep (Ben, Mike), no text beside it; the counts stay on hover */
 const tip=`${w}: ${inR} in the Rough${late?` (${late} late)`:""}, ${add} just allocated, ${lk} waiting on a check, ${open} open${sug?` (${sug} suggested, not yet picked)`:""}, ${eng} engaged this week`;
-return `<div class="rs-big" role="img" aria-label="${tip}" title="${tip}">${Kit.rep(w)}<span class="rs-dots">${dots}</span></div>`}
+/* 4-color palette (Ryan, 2026-12-15, "a" on the Allocation mock): the dots become numbers, as on the Call Sheets; red only for late */
+const sub=[late?`<b class="rs-lt">${late} late</b>`:"",sug?`${sug} suggested`:"",lk?`${lk} waiting on a check`:""].filter(Boolean).join(" · ");
+return `<div class="rs-big rs-num" role="img" aria-label="${tip}" title="${tip}">${Kit.rep(w)}<span class="rs-n"><b>${used}</b> of ${CAP}</span><span class="rs-sub">${sub}</span></div>`}
 function bar(){document.getElementById("bar").innerHTML=`<div class="rs">${strip("Ben")}${strip("Mike")}</div>`;   /* the refill pause is on the GTM Strategist tab (Ryan, 2026-12-06) */
 const c2=document.getElementById("clear2");if(c2){c2.textContent=armed?"Click again to clear":"Clear all choices";c2.onclick=clearAll}
 
