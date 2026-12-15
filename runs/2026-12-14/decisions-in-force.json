@@ -249,6 +249,10 @@
   {
    "id": "D-033",
    "line": "Pressing Release on the GTM app's Allocation tab starts the on-demand 'Pick release' run: fresh HubSpot pull, Rough rebuilt, released picks loaded (re-applying earlier same-day loads), refresh_today READY, publish ledger check, then both apps republished and recorded; about 20 minutes. Any failed step publishes nothing and marks the release blocked; the 6:02 am run is the backstop. Amends D-014 for pick releases only. (D-033)"
+  },
+  {
+   "id": "D-034",
+   "line": "A released pick whose HubSpot company is Disqualified still loads into the rep's Rough; the call sheet shows the rep a notice in the project details (read the HubSpot notes for the reason before calling). The automatic refill still skips Disqualified builders. (D-034)"
   }
  ]
 }

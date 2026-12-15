@@ -200,9 +200,9 @@ def main():
                 plan.append(f"close   {b}: loaded earlier today, engaged ({why}); moves to My Engaged Builders")
             del picks[b]
         elif picks[b] in TAG and lc == "164524984":
-            # Ryan, 2026-12-09 (Raleigh Custom Homes): "take it off If It's disqualified"
-            skipped.append((b, picks[b], "HubSpot Disqualified")); problems.append(f"{b}: picked for {picks[b]}, not added: HubSpot company is Disqualified")
-            del picks[b]
+            # Ryan, 2026-12-14 (replaces 2026-12-09 "take it off If It's disqualified"): "If It's disqualified, let It pass
+            # through, but notify the rep In the project details". It loads; the call sheet card carries the notice.
+            problems.append(f"{b}: picked for {picks[b]}, loaded: HubSpot company is Disqualified (the rep sees a notice on the card)")
 
     def remove(tag, s, why):
         rep = st["reps"][tag]
@@ -254,7 +254,7 @@ def main():
                 where[b] = (tag, slot)
     print("\n".join(plan) or "no change: the picks match the Rough")
     for p in problems:
-        print("NOT LOADED: " + p)
+        print(("NOTE: " if ", loaded:" in p else "NOT LOADED: ") + p)
     if a.apply and plan:
         st.setdefault("flags", []).append(f"board picks loaded on Ryan's word ({a.date}): {len(plan)} change(s)")
         json.dump(st, open(os.path.join(run, "rough-state.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False, sort_keys=True)

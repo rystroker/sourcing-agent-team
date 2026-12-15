@@ -413,6 +413,11 @@ RK = importlib.util.module_from_spec(_spk); _spk.loader.exec_module(RK)
 _RUN_DIR = os.path.join(ROOT, "runs", RUN_DATE.isoformat())
 _lp = os.path.join(_RUN_DIR, "rough-lifecycle.csv")   # HubSpot lifecycle of the Rough companies (scripts/rough.py reads it too)
 LIFE = {row["company_id"]: row["lifecyclestage"] for row in csv.DictReader(open(_lp, encoding="utf-8"))} if os.path.exists(_lp) else {}
+_dh = os.path.join(_RUN_DIR, "decisions-hubspot.csv")   # the day's HubSpot company match also carries the lifecycle (2026-12-14)
+if os.path.exists(_dh):
+    for _row in csv.DictReader(open(_dh, encoding="utf-8")):
+        if _row.get("hubspot_company_id") and _row.get("lifecyclestage"):
+            LIFE.setdefault(_row["hubspot_company_id"], _row["lifecyclestage"])
 _MR_ID, _MR_NAME, _MR_KEY = RK.master(_RUN_DIR)
 SLOTS = {(k, sl["builder"]): sl for k in REPS for sl in ((_st.get("reps", {}).get(k, {}) or {}).get("slots") or [])
          if sl.get("status") in ("filled", "locked") and sl.get("builder")} if _states else {}
