@@ -44,8 +44,33 @@ def game(D, date):
         last = dict(deal_counts(deals, owner[tag], p0, p1), engaged=(R["prev"].get("engaged") or 0))
         reps.append({"tag": tag, "name": short, "now": now, "last": last, "score": pts(now), "last_score": pts(last)})
     reps.sort(key=lambda r: (-r["score"], -r["last_score"]))
+    # Ryan, 2026-12-15: "each week Is a "level" - so each week should have a winner (looking back at the prior 3 weeks as
+    # well)". Levels 1 to 4 are the weeks of this round; the 3 weeks before it show who won them, on the same rules.
+    today = dt.date.fromisoformat(date)
+    weeks = []
+    for i, (kind, src) in enumerate([("past", b) for b in G["reps"][SP.REPS[0][0]]["before"]] +
+                                    [("level", w) for w in G["reps"][SP.REPS[0][0]]["weeks"]]):
+        mon, sun = src["week"]
+        row = {"kind": kind, "level": i - 2 if kind == "level" else None, "week": [mon, sun],
+               "status": "future" if dt.date.fromisoformat(mon) > today else "live" if dt.date.fromisoformat(mon) <= today <= dt.date.fromisoformat(sun) else "done",
+               "reps": []}
+        for tag, _n, short in SP.REPS:
+            R = G["reps"][tag]
+            w = (R["before"] if kind == "past" else R["weeks"])[i if kind == "past" else i - 3]
+            eng = w.get("engaged") if kind == "past" else (len(w.get("engaged") or []) if not w.get("future") else 0)
+            c = dict(deal_counts(deals, owner[tag], mon, sun), engaged=eng or 0)
+            row["reps"].append({"tag": tag, "name": short, "counts": c, "score": pts(c), "engaged_tracked": eng is not None})
+        if row["status"] != "future":
+            top = max(r["score"] for r in row["reps"])
+            ws = [r["name"] for r in row["reps"] if r["score"] == top]
+            row["winner"] = None if top == 0 else ws[0] if len(ws) == 1 else "tie"
+        weeks.append(row)
+    cur = next((w for w in weeks if w["status"] == "live"), None)
+    won = {short: sum(1 for w in weeks if w["kind"] == "level" and w["status"] == "done" and w.get("winner") == short) for _t, _n, short in SP.REPS}
     return {"points": PT, "labels": LABELS, "round": G["window_no"], "window": [w0, w1], "last_window": [p0, p1],
-            "days_left": (dt.date.fromisoformat(w1) - dt.date.fromisoformat(date)).days + 1, "reps": reps}
+            "days_left": (dt.date.fromisoformat(w1) - dt.date.fromisoformat(date)).days + 1, "reps": reps,
+            "weeks": weeks, "level": cur, "level_days_left": (dt.date.fromisoformat(cur["week"][1]) - today).days + 1 if cur else None,
+            "levels_won": won}
 
 
 def main():

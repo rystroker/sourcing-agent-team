@@ -344,10 +344,15 @@ def picks_snapshot(run):
     return json.dumps(rows, ensure_ascii=False).replace("<", "\\u003c")
 
 
+# Ryan, 2026-12-15: "you never moved the Flow tab off of the Sourcing App": the reps' app leaves Flow out; the GTM app
+# (make_gtm_app.py, which reads MODULES) keeps it.
+REPS_MODULES = [m for m in MODULES if m[0] != "flow"]
+
+
 def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
     links, css, mods, js = [UI.FONTS], [kit_css(), SHELL_CSS, NAV_CSS], [], []
-    for mid, label, rel in MODULES:
+    for mid, label, rel in REPS_MODULES:
         src = open(os.path.join(run, rel), encoding="utf-8").read()
         if mid == "allocation":   # Lead Ledger plan chunk 4 (Ryan, 2026-12-14): a read-only mirror of the GTM app's picks
             src = src.replace("/*RO*/false", "true").replace("/*SNAP*/null", picks_snapshot(run))
@@ -357,8 +362,8 @@ def build(date, out_dir=None):
         if mid == "call-sheets":
             sec = sec[:sec.rfind("</section>")] + rules_footer(run) + "</section>"
         css.append(c); mods.append(sec); js.append(j)
-    ids = [m[0] for m in MODULES]
-    nav = "".join(nav_link(m, l) for m, l, _ in MODULES)
+    ids = [m[0] for m in REPS_MODULES]
+    nav = "".join(nav_link(m, l) for m, l, _ in REPS_MODULES)
     # a first visit opens on Call Sheets, the rep's job (Ryan, 2026-12-05: "Keep" the four shared tabs, reps open on
     # Call Sheets); a link with #tab or the tab last opened in this browser still wins
     boot = ('{let h=location.hash.slice(1),s="";try{s=localStorage.getItem("app-module")||""}catch(_){}'
