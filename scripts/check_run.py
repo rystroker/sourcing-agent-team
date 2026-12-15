@@ -610,6 +610,9 @@ def check_contacts_out_of_git(run, root):
     return bad
 
 
+PII_HOME = {"extra": None}   # self-test only: one planted file scanned as if tracked
+
+
 def check_pii_tracked(run, root):
     """Ryan, 2026-12-15 (contact-info plan, "The problem is how often this prevents pushes or commits"): one detector
     (lib/pii.py). No tracked code, rule, doc or ledger holds a phone or email value. Run folders and sheet snapshots join
@@ -618,6 +621,8 @@ def check_pii_tracked(run, root):
     sys.path.insert(0, os.path.join(ROOT, "lib"))
     import pii
     files = [f for f in tracked(".") if not f.startswith(("runs/", "data/sheet-"))]
+    if PII_HOME["extra"]:
+        files.append(PII_HOME["extra"])
     hits = pii.tracked_findings(root=ROOT, files=files)
     return [f"{f}: {len(h)} contact value(s), first on line {h[0][0]} ({h[0][1]}); keep a HubSpot id or a status, "
             f"or use a fictional fixture (555-01xx, name@x.test)" for f, h in sorted(hits.items())]
@@ -1551,7 +1556,10 @@ def self_test():
                         "hubspot": {"company_id": "1", "lead_id": "", "missing": ["lead"]}})
     POOL_HOME["loaded"] = os.path.join(tmp, "planted-radar-loaded.json")
     json.dump(_rl, open(POOL_HOME["loaded"], "w", encoding="utf-8"))
+    PII_HOME["extra"] = os.path.join(tmp, "planted-pii.md")   # plant: a tracked file with a (non-fiction-range) phone
+    open(PII_HOME["extra"], "w").write("call 713-482-" + "0198\n")   # split so this file holds no value
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    PII_HOME["extra"] = None
     STD_HOME["log"] = None
     if os.path.basename(tmp) >= "2026-12-15" and not any("missing the v2 columns" in x for x in after.get("standards", [])):
         print("FAIL standards: an old-format event log (no v2 columns) was not caught"); return 1
