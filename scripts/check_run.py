@@ -1230,6 +1230,23 @@ def check_health_time(run, root):
     return [] if shown == oldest else [f"Data health: the app ages HubSpot from {shown} ET, but the oldest pull listed is {oldest} ET"]
 
 
+def check_ingest_counts(run, root):
+    """Filing registry (Lead Ledger chunk 3; Source Repoint chunk 2, Ryan 2026-12-15 "go chunk 2"): every snapshot's
+    filings get one verdict each, so received = new + repeat + updated + probable_duplicate + rejected. Reads the shadow
+    run's ingest-counts.csv (runs/<d>/dryruns/repoint*/) and, once live, the registry's own."""
+    bad = []
+    for p in sorted(glob.glob(os.path.join(run, "dryruns", "repoint*", "ingest-counts.csv"))) + \
+            sorted(glob.glob(os.path.join(root, "data", "registry", "ingest-counts.csv"))):
+        for r in rd(p):
+            try:
+                got = int(r["received"]); parts = sum(int(r[k]) for k in ("new", "repeat", "updated", "probable_duplicate", "rejected"))
+            except (KeyError, ValueError):
+                bad.append(f"{os.path.relpath(p, run)}: {r.get('date', '?')} has a missing or non-number count"); continue
+            if got != parts:
+                bad.append(f"{os.path.relpath(p, run)}: {r['date']} received {got} but the verdicts add to {parts}")
+    return bad
+
+
 CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engaged_effort),
           ("hubspot_link", "HubSpot link: every Rough builder has its company", check_hubspot_link),
           ("call_list", "Builder Prioritization: Call List", check_call_list),
@@ -1273,7 +1290,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time),
           ("old_run_write", "No script writes into an earlier run's folder", check_no_old_run_writes),
           ("run_status", "Morning run: run-status says whether the apps were published", check_run_status_publish),
-          ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes)]
+          ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes),
+          ("ingest_counts", "Filing registry: every filing gets one verdict (received = the sum)", check_ingest_counts)]
 
 
 def run_checks(run, root, only=None):
@@ -1544,6 +1562,9 @@ def self_test():
     json.dump(_rl, open(POOL_HOME["loaded"], "w", encoding="utf-8"))
     PII_HOME["extra"] = os.path.join(tmp, "planted-pii.md")   # plant: a tracked file with a (non-fiction-range) phone
     open(PII_HOME["extra"], "w").write("call 713-482-" + "0198\n")   # split so this file holds no value
+    os.makedirs(os.path.join(tmp, "dryruns", "repoint"), exist_ok=True)   # plant: a snapshot whose verdicts do not add up
+    with open(os.path.join(tmp, "dryruns", "repoint", "ingest-counts.csv"), "w") as _f:
+        _f.write("date,mode,received,new,repeat,updated,probable_duplicate,rejected\n2026-12-15,registry,10,1,1,1,1,1\n")
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     PII_HOME["extra"] = None
     STD_HOME["log"] = None

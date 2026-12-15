@@ -38,3 +38,8 @@ runs/*/raw/pulls-queue.json
 
 # Source Repoint (2026-12-15): raw get_values parts of the Signal Explorer Projects tab; consolidated.csv is the committed copy
 data/sheet-*/raw/consolidated/
+# Source Repoint shadow runs: the registry, events and emitted files are rebuilt from the tracked snapshots by
+# scripts/ingest_filings.py; only the report, counts, pairs and crosswalk are kept
+runs/*/dryruns/repoint*/emit/
+runs/*/dryruns/repoint*/registry/
+runs/*/dryruns/repoint*/ingested-events.csv
