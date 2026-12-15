@@ -27,6 +27,6 @@ In the window · 36 days left: an AD&C loan typically closes at plan approval, a
 - Contacts: Elementix contact unlock, 2026-12-07 (Ryan: option B, one batch)
 
 **Who to call**
-- Stephen Terpak, Managing Member, Impression Homes LLC (NC SOS), 9803228775, 1steveterpak@gmail.com
+- Stephen Terpak, Managing Member, Impression Homes LLC (NC SOS), 9803228775, [email:gmail.com:db6d44c458d43e42]
 
 _Rep: Ben Conte._

@@ -33,7 +33,7 @@ In the window · 12 days left: first permits typically start around Dec 22, and 
 - Jason Gaddis: VP, Gaddis Bros Property Holdings.
 
 **Who to call**
-- Jason Gaddis, President/CEO, TruForge Homes, 704-438-7090, jgaddis@truforgehomes.com
-- Frank Gaddis, President, Gaddis Bros Property Holdings (co-founder TruForge), 980-500-9408, office@gaddisbros.com (risky)
+- Jason Gaddis, President/CEO, TruForge Homes, [phone:f96fe2ce2b8c5087], [email:truforgehomes.com:73ada4094da93ed9]
+- Frank Gaddis, President, Gaddis Bros Property Holdings (co-founder TruForge), [phone:9c2db99307c94c32], [email:gaddisbros.com:71979dd610d17347] (risky)
 
 _Rep: Ben Conte._

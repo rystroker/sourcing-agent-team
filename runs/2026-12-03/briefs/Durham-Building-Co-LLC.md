@@ -43,7 +43,7 @@ Why now: after the plat, construction financing typically arrives with the first
 **Their other projects:** None on record.
 
 **Who to call**
-- Eric Hedden, Founder and owner, (919) 830-5569, eric@durhambuildingco.com
-- Main line (unverified), Cortera listing, (919) 328-0189
+- Eric Hedden, Founder and owner, [phone:e4fdcd9b244a793d], [email:durhambuildingco.com:e8443925db7efbd0]
+- Main line (unverified), Cortera listing, [phone:6309b192dd164b19]
 
 _Rep: Mike Lipman._

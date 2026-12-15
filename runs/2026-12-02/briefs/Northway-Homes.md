@@ -54,7 +54,7 @@ Why now: after the plat, construction financing typically arrives with the first
 - Jenkins Heights: 6 lots · Platted, no homes started · no date · call window no date on record
 
 **Who to call**
-- Cyrus Mojdehi, President, (858) 354-1479, cyrus@northwayhomes.com
-- Danny Hirschberg, Real Estate Agent, 2034519988, dh@wickendenpartners.com
+- Cyrus Mojdehi, President, [phone:aad801333e519a91], [email:northwayhomes.com:6cd31bfcc20b7827]
+- Danny Hirschberg, Real Estate Agent, 2034519988, [email:wickendenpartners.com:dc0e044bc7a59d6e]
 
 _Rep: Mike Lipman._

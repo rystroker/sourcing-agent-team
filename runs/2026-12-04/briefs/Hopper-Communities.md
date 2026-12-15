@@ -63,6 +63,6 @@ Why now: an AD&C loan typically closes at plan approval, around Feb 2027.
 - The pricing is not on record: it sits with Gavin's team.
 
 **Who to call**
-- Marcus Hughes, Vice President, +1 704-737-7933, mhughes@hoppercommunities.com
+- Marcus Hughes, Vice President, [phone:4cfb1de261a3bcaa], [email:hoppercommunities.com:65cc109ea8b76809]
 
 _Rep: Ben Conte._

@@ -13,7 +13,7 @@ For the Friday 2026-12-11 batch, 3 pm ET: one line per change (builder, what, wh
 | 2 | Builder Deal Pipeline | Make a reason required before a deal moves to HOLD. URGENT | NovaCasa_BellaBrooke_RDU (68837055927, Ben), December's only Project, reads HOLD with no reason visible (checked; last modified 2026-12-08). Rollback: make it optional | To do |
 | 3 | Company properties | Create callback date, call outcome, cadence arm (or name existing ones). URGENT | Callbacks and the split-test arm can't be measured; the properties are absent (Scoreboard, 2026-12-09) | To do |
 | 4 | Companies setting | Turn on auto-create and associate companies with contacts; run it on existing contacts | Emails count toward a Loop only when the contact is linked to the company | To do |
-| 5 | Scott Communities (31385767760) | Link contact ammon@scottcommunities.com | Ben's live thread shows no company; the company exists, owner Ben (checked) | To do (checked) |
+| 5 | Scott Communities (31385767760) | Link contact [email:scottcommunities.com:861cc7c9a4ed3d5b] | Ben's live thread shows no company; the company exists, owner Ben (checked) | To do (checked) |
 | 6 | Email and call logging | Make "Associated company" required on hand-logged emails and calls, if HubSpot allows | Unlinked activity never reaches the Loop status | To do |
 | 7 | CEO mailbox | A mailbox or property that tells the Day 3 CEO reply apart from a rep email | Ascot Homes' Day 3 reply reads 4 business days late; HubSpot can't credit Ryan's send | To do |
 | 8 | Massengill Design-Build (30631757861) | Rename "Massengill Deisgn and Build" to "Massengill Design-Build" | Still misspelled (checked); the typo breaks the match | To do (checked) |

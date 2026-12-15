@@ -32,6 +32,6 @@ In the window · plan approved Jun 8
 - Contacts: Elementix contact unlock, 2026-12-08 (Ryan: automatic lookups, up to 10 a day) David Schenck: AR Homes franchise owner.
 
 **Who to call**
-- David Schenck, Manager, Monterey Bay Construction Charlotte LLC (NC SOS), 3362097665, dschenck@arhomes.com
+- David Schenck, Manager, Monterey Bay Construction Charlotte LLC (NC SOS), 3362097665, [email:arhomes.com:616b4c62e0ab0e0b]
 
 _Rep: Mike Lipman._

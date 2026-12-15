@@ -3,7 +3,7 @@
 [Peachtree Residential](https://app.hubspot.com/contacts/20687613/company/36239636764) · South Shores, Gaston
 
 **KNOW THEM**
-- **Who:** David Borreson, CEO, +1 404-379-7157 [HubSpot contact]
+- **Who:** David Borreson, CEO, [phone:3b42f57fad65feba] [HubSpot contact]
 - **Last time:** never reached. Our 2026-06-23 email has no reply; the only reply is automatic (2025-07-14): the CFO's address no longer exists [HubSpot email]
 - **We owe them:** nothing open
 

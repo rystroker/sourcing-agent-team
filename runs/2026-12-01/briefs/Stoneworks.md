@@ -3,7 +3,7 @@ Stoneworks  ·  Walthall Manors, Houston/Harris
 Flag: Elementix entity not found.
 
 KNOW THEM
-Who: Eyal Alhadeff, President & Partner, 713 8200 451 [HubSpot]; alt David Blake, VP, 832-859-8102
+Who: Eyal Alhadeff, President & Partner, 713 8200 451 [HubSpot]; alt David Blake, VP, [phone:1c164d22ea86bce9]
 The builder: customer, 2 closed-won deals [HubSpot]
 Last time: 2026-11-16 meeting with Eyal; 11-05 tour and dinner; Werner closed 10-15 [HubSpot]
 We owe them: Curtin deal still open; check it and the 11-06 dinner note first [HubSpot]

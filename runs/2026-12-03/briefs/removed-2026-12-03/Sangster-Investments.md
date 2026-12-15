@@ -30,6 +30,6 @@ Why now: construction financing typically arrives with the first permits.
 - Pine Circle Townhomes (902 Pine Circle Dr NW): 22 lots · Plan in review · Filed Sep 2025 · call window in review over 12 months (filed Sep 2025)
 
 **Who to call**
-- Doobay (John) Sangster, Manager, Sangster Investments LLC (developer/GC), 704-299-6867, jsangster37@gmail.com
+- Doobay (John) Sangster, Manager, Sangster Investments LLC (developer/GC), [phone:36c9c339e72bcd3f], [email:gmail.com:5db4bb51e4d412a7]
 
 _Rep: Ben Conte._

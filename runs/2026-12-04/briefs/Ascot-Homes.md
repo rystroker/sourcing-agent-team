@@ -34,7 +34,7 @@ Why now: first permits typically start around Nov 19, and financing arrives with
 **Know this:** The only phone is COO James Hindmarsh; Managing Owner Colin Webster has none.
 
 **Who to call**
-- James Hindmarsh, Chief Operating Officer, +1 210-995-0154, james@ascotgrp.com
-- Colin Webster, Managing Owner, not on record, colin@ascotgrp.com
+- James Hindmarsh, Chief Operating Officer, [phone:34a306088f26553f], [email:ascotgrp.com:ba9c9e62112274be]
+- Colin Webster, Managing Owner, not on record, [email:ascotgrp.com:2af4737e660cc1a2]
 
 _Rep: Mike Lipman._

@@ -2,7 +2,7 @@
 
 ```
 Builder:            GFO Home  (HubSpot company 42424830531)
-Contact chosen:     Glenn Gehan, Principal, principal approach, no phone, gg@gfohome.com; company +1 469-949-4735  [HubSpot contact 185467373059; unverified]
+Contact chosen:     Glenn Gehan, Principal, principal approach, no phone, [email:gfohome.com:6fff8e2bb359d2a9]; company [phone:441306a38f5d1f48]  [HubSpot contact 185467373059; unverified]
 Project:            Lariat Secs, Austin/Williamson, site S-48491-00134
 Type and stage:     plat recorded, Lots planned or platted no homes started, entered 2026-09-29  [source: Keenan's sheet]
 Lots and permits:   11 lots, 0 permitted  [source: sheet]

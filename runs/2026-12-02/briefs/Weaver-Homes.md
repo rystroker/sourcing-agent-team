@@ -38,7 +38,7 @@ Why now: after the plat, construction financing typically arrives with the first
 - Land 2020, INC: 6 lots · Plan approved (bonding / platting lots) · Filed Jan 2026 · call window plan approved (bonding / platting lots); construction window opens at the plat
 
 **Who to call**
-- Frank Weaver, Chairman, Weaver Homes / Weaver Companies, (910) 988-8800, efw@weavercompanies.com
-- Main line, weaver-homes.com, Fayetteville office, 910-630-2100, info@weaver-homes.com
+- Frank Weaver, Chairman, Weaver Homes / Weaver Companies, [phone:8d51a608d87cd764], [email:weavercompanies.com:48d109346081f215]
+- Main line, weaver-homes.com, Fayetteville office, [phone:2ae354e87f46aa2f], [email:weaver-homes.com:60bf4f94595810c6]
 
 _Rep: Mike Lipman._

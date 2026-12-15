@@ -25,6 +25,6 @@ In the window · plan approved Dec 2025
 **Know this:** New lead from Keenan's new project leads tab. How the builder was confirmed: Owner Level Up Contracting LLC and PSA applicant Level Up Capital LLC share principal Brad Barringer (licensed GC).
 
 **Who to call**
-- Brad Barringer, Managing Member, Level Up Capital / Level Up Contracting, 704-200-8648, bradbarringer1@gmail.com
+- Brad Barringer, Managing Member, Level Up Capital / Level Up Contracting, [phone:64903453bb6bdfbd], [email:gmail.com:01f1ea3a1b4e47f5]
 
 _Rep: Ben Conte._

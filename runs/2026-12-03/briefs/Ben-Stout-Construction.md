@@ -46,7 +46,7 @@ Why now: after the plat, construction financing typically arrives with the first
 - Julia Atkinson S/D: 5 lots · Platted · no date · call window no date on record
 
 **Who to call**
-- Ben Stout, Owner, +19104764502, ben@benstoutconstruction.com
-- Brad Haley, not on record, not on record, brad@benstoutconstruction.com
+- Ben Stout, Owner, +19104764502, [email:benstoutconstruction.com:216bcf6ded88a5ee]
+- Brad Haley, not on record, not on record, [email:benstoutconstruction.com:9aea17c91c559e94]
 
 _Rep: Ben Conte._

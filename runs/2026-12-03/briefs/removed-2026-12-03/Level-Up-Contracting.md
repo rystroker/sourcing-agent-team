@@ -27,6 +27,6 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 **Their other projects:** None on record.
 
 **Who to call**
-- Brad Barringer, Managing Member, Level Up Capital / Level Up Contracting, 704-200-8648, bradbarringer1@gmail.com
+- Brad Barringer, Managing Member, Level Up Capital / Level Up Contracting, [phone:64903453bb6bdfbd], [email:gmail.com:01f1ea3a1b4e47f5]
 
 _Rep: Mike Lipman._

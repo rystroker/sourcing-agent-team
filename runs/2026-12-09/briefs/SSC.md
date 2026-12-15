@@ -28,6 +28,6 @@ Opens in 59 days: an AD&C loan typically closes at plan approval around May 2027
 - Scott Stancil: CEO Stancil Painting & Services / Stancil Plumbing.
 
 **Who to call**
-- Scott Stancil, Manager, SSC LLC, 704-791-3982, sstancil@stancilpainting.com (risky)
+- Scott Stancil, Manager, SSC LLC, [phone:3d1970c1499f6ba2], [email:stancilpainting.com:2d287e7b5d457a23] (risky)
 
 _Rep: Mike Lipman._

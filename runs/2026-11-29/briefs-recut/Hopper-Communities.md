@@ -3,7 +3,7 @@
 [Hopper Communities](https://app.hubspot.com/contacts/20687613/company/20360293642) · Sam Newell PCO Concept Plan, Mecklenburg
 
 **KNOW THEM**
-- **Who:** Marcus Hughes, VP of Finance, +1 704-737-7933 [HubSpot contact]
+- **Who:** Marcus Hughes, VP of Finance, [phone:4cfb1de261a3bcaa] [HubSpot contact]
 - **Last time:** 2025-08-12, Marcus emailed asking rate and fees, non-recourse, for townhome and A&D loans [HubSpot email]
 - **We owe them:** that pricing; no answer on record [HubSpot note 2026-11-04]
 

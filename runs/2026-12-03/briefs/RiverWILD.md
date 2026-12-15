@@ -52,6 +52,6 @@ Why now: construction financing typically arrives with the first permits.
 - Riverwood Ranch Phases 2A,2B And 2D: 10 lots · Platted · no date · call window no date on record
 
 **Who to call**
-- Zach Stewart, President, +1 919-291-1736, zach@staywild.com
+- Zach Stewart, President, [phone:07ee44db2afd2ac0], [email:staywild.com:6386e7981272ace7]
 
 _Rep: Mike Lipman._

@@ -59,10 +59,10 @@ Why now: first permits typically start around Apr 22, and financing arrives with
 **Know this:** Nothing on record.
 
 **Who to call**
-- Chad Little, VP of Sales and Marketing, +1 704-201-4668, clittle@niblockhomes.com
-- Marc Niblock, Owner, +1 704-451-8415, mjrniblock@niblockhomes.com
-- Thomas Niblock, Project Manager, +1 980-521-0237, tniblock@niblockhomes.com
-- Gary Embler, Chief Financial Officer, no phone, gembler@niblockhomes.com
-- Karen Bumgarner, Vice President Operations and Marketing, no phone, kbumgarner@niblockhomes.com
+- Chad Little, VP of Sales and Marketing, [phone:59bf48438eee0a6d], [email:niblockhomes.com:e2b5d58666c72845]
+- Marc Niblock, Owner, [phone:5502ad3afc6a55db], [email:niblockhomes.com:bbd929c9cc643c62]
+- Thomas Niblock, Project Manager, [phone:acfef9a20457663e], [email:niblockhomes.com:055fbaec09141246]
+- Gary Embler, Chief Financial Officer, no phone, [email:niblockhomes.com:160049040d251b13]
+- Karen Bumgarner, Vice President Operations and Marketing, no phone, [email:niblockhomes.com:18d93bddc921323a]
 
 _Rep: Ben Conte._

@@ -27,6 +27,6 @@ In the window · 1 day left: first permits typically start around Dec 11, and th
 - Contacts: Elementix contact enrichment, SOS officer of PHIL STONE HOMES INC, 2026-12-09
 
 **Who to call**
-- Phillip Stone, President (SOS), +1 919-422-6849 (mobile)
+- Phillip Stone, President (SOS), [phone:786279d68fc9df44] (mobile)
 
 _Rep: Mike Lipman._

@@ -68,7 +68,7 @@ branch and push it plainly.
 1. Publish `runs/<today>/launch/app.html` to the Sourcing app URL and `gtm-app.html` to the GTM app URL, in one response
    (omit `capabilities`).
 2. `python3 -I scripts/publish_ledger.py --record --app reps|gtm --file … --version vN --artifact-version … --thread "Data refresh"`.
-3. `git add -A data runs/<today>`; `git ls-files -ci --exclude-standard` must print nothing. Commit
+3. `git add -A data runs/<today>`, then `python3 -I lib/pii.py --clean-staged` (any phone or email becomes a token; never a blocked commit); `git ls-files -ci --exclude-standard` must print nothing. Commit
    "Data refresh: full HubSpot refresh (GTM vN / Reps vM)"; push to main (retry 4 times; on a non-fast-forward,
    `git pull --no-rebase origin main`, then push).
 

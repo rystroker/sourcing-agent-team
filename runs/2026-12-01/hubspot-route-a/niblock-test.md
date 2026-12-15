@@ -10,7 +10,7 @@ Niblock Homes · Cordera, Charlotte / Cabarrus
 Check first: listings show Cordera homes selling, so homes may already be started [web].
 
 KNOW THEM
-Who: Marc Niblock, Owner, 704-451-8415, mjrniblock@niblockhomes.com [HubSpot]. Also Gary Embler, CFO, gembler@niblockhomes.com.
+Who: Marc Niblock, Owner, [phone:5502ad3afc6a55db], [email:niblockhomes.com:bbd929c9cc643c62] [HubSpot]. Also Gary Embler, CFO, [email:niblockhomes.com:160049040d251b13].
 The builder: 13 plats on the sheet [Keenan's sheet].
 Last time: latest touch 2026-06-17, content not on record [HubSpot].
 We owe them: nothing open.
@@ -34,11 +34,11 @@ Prepared for Ben, 2026-12-01. Facts from Keenan's sheet, HubSpot and Elementix a
 
 | # | Type | Due (9:00 am Eastern) | Task title | Task notes |
 |---|---|---|---|---|
-| 1 | Call | 2026-12-01 | Call 1 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, Owner, 704-451-8415. Why now: 25 platted lots at Cordera in Concord, plat recorded Dec 2025, no building permits identified. Opener: "I noticed Cordera's plat recorded in Concord." Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). The brief is the note on the company. |
-| 2 | Email | 2026-12-03 | Email 2 of 6 · Marc Niblock · Niblock Homes | Send Email 1 from your Loop templates to mjrniblock@niblockhomes.com. Mention the Cordera plat. If Marc has replied, close this task. |
-| 3 | Call | 2026-12-08 | Call 3 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, 704-451-8415. Why now: Cordera plat recorded Dec 2025, 25 lots. Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). If Marc has replied, close this task. |
+| 1 | Call | 2026-12-01 | Call 1 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, Owner, [phone:5502ad3afc6a55db]. Why now: 25 platted lots at Cordera in Concord, plat recorded Dec 2025, no building permits identified. Opener: "I noticed Cordera's plat recorded in Concord." Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). The brief is the note on the company. |
+| 2 | Email | 2026-12-03 | Email 2 of 6 · Marc Niblock · Niblock Homes | Send Email 1 from your Loop templates to [email:niblockhomes.com:bbd929c9cc643c62]. Mention the Cordera plat. If Marc has replied, close this task. |
+| 3 | Call | 2026-12-08 | Call 3 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, [phone:5502ad3afc6a55db]. Why now: Cordera plat recorded Dec 2025, 25 lots. Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). If Marc has replied, close this task. |
 | 4 | Email | 2026-12-10 | Email 4 of 6 · Marc Niblock · Niblock Homes | Send Email 2 from your Loop templates. Mention the Cordera plat. If Marc has replied, close this task. |
-| 5 | Call | 2026-12-15 | Call 5 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, 704-451-8415. Why now: Cordera plat recorded Dec 2025, 25 lots. Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). If Marc has replied, close this task. |
+| 5 | Call | 2026-12-15 | Call 5 of 6 · Marc Niblock · Niblock Homes | Call Marc Niblock, [phone:5502ad3afc6a55db]. Why now: Cordera plat recorded Dec 2025, 25 lots. Log the call in HubSpot with its outcome (Connected, Left voicemail or No answer). If Marc has replied, close this task. |
 | 6 | Email | 2026-12-18 | Email 6 of 6 · Marc Niblock · Niblock Homes | Send Email 3 from your Loop templates. Mention the Cordera plat. After this step the Loop is finished for this builder. If Marc has replied, close this task. |
 
 Each task: status Not started, owner Ben Conte, associated with Niblock Homes and Marc Niblock. When the builder replies or engages, the remaining tasks are no longer needed (the agents do not delete or edit tasks; the rep closes them).

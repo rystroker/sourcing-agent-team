@@ -53,10 +53,10 @@ Why now: construction financing typically arrives with the first permits.
 - The Peninsula At Cattail Ph 2: 6 lots · Platted, no homes started · no date · call window no date on record
 
 **Who to call**
-- Matt Riley, Owner/Partner, +19192394747 ext 104, matt.riley@newhomeinc.com
-- Dallas Poulk, Operations, +1 919-457-8668, dpoulk@newhomeinc.com
-- Debra Nagle, New Home Sales Specialist, +1 850-393-9043, dnagle@newhomeinc.com
-- Kala Dunn, Sales Consultant, +1 919-649-4565, kdunn@newhomeinc.com
-- Brian Raimundo, Community Sales Manager, no phone, braimundo@newhomeinc.com
+- Matt Riley, Owner/Partner, +19192394747 ext 104, [email:newhomeinc.com:55b45454c5918b86]
+- Dallas Poulk, Operations, [phone:46ee65b92235b046], [email:newhomeinc.com:7117d11ac287552a]
+- Debra Nagle, New Home Sales Specialist, [phone:deafd963f1e2b1fb], [email:newhomeinc.com:5024b38df4b6a53a]
+- Kala Dunn, Sales Consultant, [phone:3fcee872bb63cd3f], [email:newhomeinc.com:b77cadf38bb01276]
+- Brian Raimundo, Community Sales Manager, no phone, [email:newhomeinc.com:6a4faa50dd701ae8]
 
 _Rep: Ben Conte._

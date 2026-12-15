@@ -39,7 +39,7 @@ In the window: the plan is approved (bonding), so the construction loan comes ne
 **Know this:** Every phone on record is the company main line.
 
 **Who to call**
-- Katie Bullivant, Company Owner, +1 713-961-3877, katieb@intown-homes.com
-- Steve Cook, Construction Manager, +1 713-961-3877, stevec@intownhomes.com
+- Katie Bullivant, Company Owner, [phone:3a899c9b1a06b621], [email:intown-homes.com:d9992f229e686476]
+- Steve Cook, Construction Manager, [phone:3a899c9b1a06b621], [email:intownhomes.com:20dbb1911232f658]
 
 _Rep: Mike Lipman._

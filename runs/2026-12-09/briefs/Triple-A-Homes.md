@@ -38,8 +38,8 @@ In the window · no permit on record yet: first permits were due around Aug 11, 
 **Know this:** Matched 2026-11-30 by name and town (Apex NC).
 
 **Who to call**
-- Dan Morse, President, +19198009951, dan@tripleahomes.org
-- Gerry Felton, Vice President, 919-455-0641, gerry@tripleahomes.org
-- Laura Peters, Permitting Manager, +1 910-748-6105, laura@tripleahomes.org
+- Dan Morse, President, +19198009951, [email:tripleahomes.org:fadf003b0b9e6e8e]
+- Gerry Felton, Vice President, [phone:542e5616d666738c], [email:tripleahomes.org:2f071878adc91f6d]
+- Laura Peters, Permitting Manager, [phone:0b502f4a22cc2966], [email:tripleahomes.org:2b66843c26169144]
 
 _Rep: Ben Conte._

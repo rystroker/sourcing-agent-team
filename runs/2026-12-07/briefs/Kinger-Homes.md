@@ -28,7 +28,7 @@ In the window · 66 days left: an AD&C loan typically closes at plan approval, a
 - Contacts: Elementix contact unlock, 2026-12-07 (Ryan: option B, one batch)
 
 **Who to call**
-- Dhanesh Kumar, Manager, Kinger Homes LLC (NC SOS), 6316629068, dhanesh@kingerhomes.com
-- Veeral Kinger, Member, Kinger Homes LLC (NC SOS), 6318709344, poonamveeral@gmail.com
+- Dhanesh Kumar, Manager, Kinger Homes LLC (NC SOS), 6316629068, [email:kingerhomes.com:c0113d96ae2ad01b]
+- Veeral Kinger, Member, Kinger Homes LLC (NC SOS), 6318709344, [email:gmail.com:9870293867f3f365]
 
 _Rep: Mike Lipman._

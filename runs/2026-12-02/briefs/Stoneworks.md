@@ -45,7 +45,7 @@ Why now: after the plat, construction financing typically arrives with the first
 **Their other projects:** None on record.
 
 **Who to call**
-- Eyal Alhadeff, President & Partner, 713 8200 451, eyala@stoneworksgroup.com
-- David Blake, VP, +1 832-859-8102, davidb@stoneworksgroup.com
+- Eyal Alhadeff, President & Partner, 713 8200 451, [email:stoneworksgroup.com:91c3838fa0ea5d87]
+- David Blake, VP, [phone:1c164d22ea86bce9], [email:stoneworksgroup.com:d059407d4374218c]
 
 _Rep: Ben Conte._

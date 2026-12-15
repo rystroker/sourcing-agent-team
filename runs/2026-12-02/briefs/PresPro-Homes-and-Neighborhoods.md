@@ -48,8 +48,8 @@ Probably too late: over half the lots already have a permit or sale, so most of 
 - N. Scruggs Street & W. Walnut Avenue: 9 lots · Platted, no homes started · no date · call window no date on record
 
 **Who to call**
-- John Lambert, Chief Revenue Officer, +16263162050, john.lambert@prespro.com
-- Joshua Lamica, Operations Manager, +1 980-622-5150, joshua@prespro.com
-- Kristy Bostic, title not on record, no phone, kristy@prespro.com
+- John Lambert, Chief Revenue Officer, +16263162050, [email:prespro.com:a976a805a22c44ea]
+- Joshua Lamica, Operations Manager, [phone:6772baf4143685a0], [email:prespro.com:ff4928c41d06b0a0]
+- Kristy Bostic, title not on record, no phone, [email:prespro.com:ad8549e6e18e51ed]
 
 _Rep: Mike Lipman._

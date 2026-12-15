@@ -32,6 +32,6 @@ Why now: an AD&C loan typically closes at plan approval, around May 10.
 - Marchant (Dan) Miller: mobile and email from public records 2026-12-01.
 
 **Who to call**
-- Marchant (Dan) Miller, Principal, (336) 740-4401, dan@buildraleigh.com
+- Marchant (Dan) Miller, Principal, [phone:b5b29211a46b94d2], [email:buildraleigh.com:17b669a66cd1f9df]
 
 _Rep: Mike Lipman._
