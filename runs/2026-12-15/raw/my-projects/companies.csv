@@ -54,7 +54,8 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 39089794081,Better Path Homes,404745642,customer,,2026-01-15,2026-06-22,2,Better Path Homes
 39089794103,Concept Eight,404745642,salesqualifiedlead,2026-12-10,2026-12-10,2026-12-10,0,Concept 8 Llc
 39089855536,"Sangster Investments, LLC",404745642,salesqualifiedlead,2026-12-10,2026-12-11,2026-12-10,0,Sangster Investments
-39089917510,Roots,81820750,customer,,2025-09-17,2026-12-10,7,Roots
+39089917359,Skyline Homes,404745642,salesqualifiedlead,2026-12-15,2026-12-15,2026-12-15,0,Skyline Home Builders
+39089917510,Roots,81820750,customer,,2025-09-17,2026-12-15,7,Roots
 39099211024,Widewaters,404745642,salesqualifiedlead,2026-06-15,2025-09-15,2026-02-24,1,Widewaters
 39300039832,Churchill Real Estate,81820750,customer,,2025-10-06,2026-10-07,2,Churchill Real Estate
 39300105487,Sight Development,404745642,opportunity,2025-09-24,2025-10-16,2026-04-14,1,Sight Development
@@ -64,7 +65,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 41413477293,Your Business,404745642,salesqualifiedlead,2026-11-30,,2026-11-30,0,Your Business
 42043669030,Havenn Homes,404745642,opportunity,,,2026-11-19,1,Havenn Homes
 44395542278,JK Equities,81820750,opportunity,,,2026-03-23,1,JK Equities
-45228462596,Bridgetower,404745642,opportunity,2025-11-03,2024-08-30,2026-12-04,2,Bridgetower
+45228462596,Bridgetower,404745642,opportunity,2025-11-03,2024-08-30,2026-12-15,2,Bridgetower
 49868859932,Broadtail Homes,404745642,salesqualifiedlead,2026-07-28,,,1,Broadtail Homes
 50113555871,HDI,81820750,opportunity,,2026-03-30,2026-12-10,2,HDI
 50526864518,Opencasa,81820750,opportunity,2026-07-23,2026-03-19,2026-08-25,2,Opencasa
@@ -84,7 +85,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 56848781414,Centennial Homes,404745642,salesqualifiedlead,2026-12-02,,2026-12-01,0,Centennial Homes
 56950213490,Harding Homes,81820750,opportunity,,,2026-06-29,1,Harding Homes
 57026417563,GEM Venture Partners,81820750,salesqualifiedlead,2026-11-12,,2026-12-08,0,GEM Venture Partners
-57101812655,Sylvan Road,81820750,customer,,,2026-12-14,2,Sylvan Road
+57101812655,Sylvan Road,81820750,customer,,,2026-12-15,2,Sylvan Road
 57671301769,Ari Klein,81820750,customer,2026-08-20,,2026-09-02,1,Ari Klein
 57724690734,Stiles Development,404745642,opportunity,2026-08-25,,,1,Stiles Development
 58470910489,ISOLA COMMUNITIES,404745642,opportunity,2024-07-10,2024-12-04,2026-08-31,1,ISOLA COMMUNITIES

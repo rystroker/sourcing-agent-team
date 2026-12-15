@@ -1,8 +1,12 @@
 builder,company_id,date,kind,direction,who,what,outcome,id
 WEAVER HOMES,61859839855,2026-12-09,email,out,Michael Lipman,Reconnecting / Carolinas Construction,,123062369974
 WEAVER HOMES,61859839855,2026-12-09,call,out,Michael Lipman,Call with Frank Weaver,Left voicemail,123064990004
-Veer Homes,61770317589,2026-11-30,email,out,Ben Conte,Northline Row,,122257810766
+Veer Homes,61770317589,2026-12-15,email,out,Ben Conte,Re: Northline Row,,123629929800
+Veer Homes,61770317589,2026-12-15,call,out,Ben Conte,Call with Parmeet Singh,Left voicemail,123678654845
 Veer Homes,61770317589,2026-11-30,email,out,Ben Conte,Northline Row,,122232772488
+Veer Homes,61770317589,2026-11-30,email,out,Ben Conte,Northline Row,,122257810766
+TruForge Homes,62139887013,2026-12-15,email,out,Ben Conte,"Re: 141 Wilkinson Ct SE Concord, NC 28025",,123618409122
+TruForge Homes,62139887013,2026-12-15,call,out,Ben Conte,Call with Jason Gaddis,Left voicemail,123677314144
 TruForge Homes,62139887013,2026-12-07,email,out,Ben Conte,"141 Wilkinson Ct SE Concord, NC 28025",,122981923473
 TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122980021870
 TruForge Homes,62139887013,2026-12-07,call,out,Ben Conte,Call with Jason Gaddis,No answer,122979857475
@@ -235,9 +239,15 @@ Speight Built,62356545637,2026-12-14,call,out,Michael Lipman,Call with Ryan Spei
 Sangster Investments,39089855536,2025-01-16,call,out,Audley Clarke,Call with John Sangster,Left voicemail,69282549126
 Sangster Investments,39089855536,2024-04-17,call,out,Michael MacNeil,"Call with Sangster, Doobay",No answer,51179803033
 Sangster Investments,39089855536,2024-04-10,call,out,Michael MacNeil,"Call with Sangster, Doobay",Connected,50729581741
+SKYLINE HOME BUILDERS,39089917359,2026-12-15,email,out,Ben Conte,Re: 64 units in Independence Heights,,123569219982
+SKYLINE HOME BUILDERS,39089917359,2026-12-15,call,out,Ben Conte,Call with Mustafa Erkoc,Connected,123678273034
+SKYLINE HOME BUILDERS,39089917359,2026-12-15,call,out,Ben Conte,Call: Connected (app mxou5xof8k4u),Connected,123678102108
 SKYLINE HOME BUILDERS,39089917359,2026-11-23,email,out,Ben Conte,64 units in Independence Heights,,121848783992
 SHAIL CONSTRUCTION,62356544840,2026-12-14,email,out,Michael Lipman,Reconnecting / Raleigh Construction,,123444080166
 SHAIL CONSTRUCTION,62356544840,2026-12-14,call,out,Michael Lipman,Call with Manoj Jain,Busy,123485813384
+Robuck Homes,28686608824,2026-12-15,email,out,Ben Conte,Catching Up,,123609563747
+Robuck Homes,28686608824,2026-12-15,email,in,Ben Conte,Re: Catching Up,,123618464579
+Robuck Homes,28686608824,2026-12-15,call,out,Ben Conte,Call with Corey Lemoine,Left voicemail,123678217831
 Robuck Homes,28686608824,2026-06-10,email,out,Gavin OHara,Fwd: RHT/TBM | Project Pipeline - Vertical and Horizontal,,110879961627
 Robuck Homes,28686608824,2026-06-10,email,out,Christopher Hubler,Fwd: RHT/TBM | Project Pipeline - Vertical and Horizontal,,110864334004
 Robuck Homes,28686608824,2026-06-09,email,out,Christopher Hubler,Re: RHT/TBM | Project Pipeline - Vertical and Horizontal,,110849369469
@@ -388,14 +398,14 @@ RiverWILD,31952098156,2024-03-07,call,out,Audley Clarke,Call with Reid Smith,Lef
 Raleigh Custom Homes,17254262139,2024-10-24,call,out,Audley Clarke,Call with RALEIGH CUSTOM HOMES INC,No answer,63185097093
 Raleigh Custom Homes,17254262139,2024-06-05,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Left voicemail,53956030508
 Raleigh Custom Homes,17254262139,2024-01-19,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Left live message,45951792038
-Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Number not in service,41728209023
-Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Wrong number,41728172557
-Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Number not in service,41728908172
 Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Wrong number,41728907148
-Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Left voicemail,41727131165
-Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Left voicemail,41727142982
 Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Wrong number,41727137385
+Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Number not in service,41728908172
+Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Wrong number,41728172557
+Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Number not in service,41728209023
+Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Left voicemail,41727131165
 Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Number not in service,41727126037
+Raleigh Custom Homes,17254262139,2023-10-25,call,out,Audley Clarke,Call with TIMOTHY THOMPSON,Left voicemail,41727142982
 PresPro Homes & Neighborhoods,21134433689,2026-12-01,email,out,Michael Lipman,Re: Charlotte Construction,,122346569040
 PresPro Homes & Neighborhoods,21134433689,2026-09-23,email,out,Michael Lipman,Re: Charlotte Construction,,117304473379
 PresPro Homes & Neighborhoods,21134433689,2026-06-09,email,out,Michael Lipman,Charlotte,,110818620742
@@ -772,9 +782,11 @@ NEW HOME INC LLC,19238114686,2025-08-11,email,out,Ben Conte,Builder-Focused Lend
 NEW HOME INC LLC,19238114686,2025-08-06,email,out,Ben Conte,Builder-Focused Lending Backed by Institutional Capital,,85243184928
 NEW HOME INC LLC,19238114686,2025-02-25,call,out,Ben Conte,Call with Debra Nagle,Connected,73712855812
 Massengill Design-Build,30631757861,2026-12-03,email,out,Michael Lipman,Reconnecting / Wake County Construction,,122548418398
+Kinger Homes,20360324871,2026-12-15,email,out,Michael Lipman,Re: Alderwood Tega Cay,,123633688640
+Kinger Homes,20360324871,2026-12-15,email,in,Michael Lipman,Alderwood Tega Cay,,123594037368
+Kinger Homes,20360324871,2026-12-14,email,in,Michael Lipman,Re: Reconnecting / Charlotte Construction,,123494987703
 Kinger Homes,20360324871,2026-12-14,email,out,Michael Lipman,Re: Reconnecting / Charlotte Construction,,123596121408
 Kinger Homes,20360324871,2026-12-14,email,out,Michael Lipman,Re: Reconnecting / Charlotte Construction,,123523266452
-Kinger Homes,20360324871,2026-12-14,email,in,Michael Lipman,Re: Reconnecting / Charlotte Construction,,123494987703
 Kinger Homes,20360324871,2026-12-14,call,in,Michael Lipman,Call with Dhanesh Kinger,Connected,123566045078
 Kinger Homes,20360324871,2026-12-14,call,out,Michael Lipman,Call with Dhanesh Kinger,Left voicemail,123493683012
 Kinger Homes,20360324871,2026-12-09,email,out,Michael Lipman,Reconnecting / Charlotte Construction,,123069277855
@@ -881,6 +893,8 @@ DURHAM BUILDING CO LLC,61846616928,2026-12-01,email,out,Michael Lipman,Reconnect
 DESIGNER CONSTRUCTION,61846618006,2026-12-07,email,in,Ben Conte,Re: Avenue One | Axhoj | Factory Visit – Wed 12/16,,122929860120
 DESIGNER CONSTRUCTION,61846618006,2026-12-04,email,out,Ben Conte,Avenue One | Axhoj | Factory Visit – Wed 12/16,,122757466246
 DESIGNER CONSTRUCTION,61846618006,2026-12-04,call,out,Ben Conte,Call with Kris Axhoj,Connected,122726364549
+Cross Custom Homes,31664329076,2026-12-15,email,out,Ben Conte,"41 Lots @ 32526 Hunt Rd Houston, TX",,123640718690
+Cross Custom Homes,31664329076,2026-12-15,call,out,Ben Conte,Call with Logan Cross,Left voicemail,123678568213
 Cross Custom Homes,31664329076,2025-09-24,email,out,Ben Conte,Connect in Dallas Next Week,,89578976602
 Cross Custom Homes,31664329076,2025-09-24,call,out,Ben Conte,Call with Cross Custom Homes,Left voicemail,89579957614
 Cross Custom Homes,31664329076,2025-08-20,email,out,Ben Conte,Re: Builder-Focused Lending Backed by Institutional Capital,,86780970891

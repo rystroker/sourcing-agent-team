@@ -574,6 +574,7 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 table.k-stack thead{display:none}table.k-stack tr{border:1px solid var(--k-border);border-radius:var(--k-r-md);padding:8px 10px;margin:0 0 8px}
 table.k-stack td,table.k-stack th{border:0;padding:3px 0!important}table.k-stack td[data-l]::before{content:attr(data-l)": ";color:var(--k-text-2);font-size:12px;font-weight:600}
 table.k-stack td:empty{display:none}}
+.tp-wk{display:inline-flex;align-items:flex-end;gap:3px;vertical-align:bottom}.tp-d{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:14px;height:52px}.tp-d.tp-mon{margin-left:9px}.tp-d i{display:block;width:10px;background:#0059B2;border-radius:2px 2px 0 0}.tp-d b{font:600 10px/1 var(--k-f-body);color:var(--k-text-2);margin-top:3px}.tp-d .tp-v{font:600 9px/1 var(--k-f-num);color:var(--k-text-2);margin-bottom:2px;min-height:9px}.tp-tot{display:block;margin-top:2px}
 .tp-sp{display:inline-flex;align-items:flex-end;gap:2px;height:18px;vertical-align:middle}.tp-sp i{display:block;width:5px;background:var(--k-neutral);border-radius:1px}
 .st-t td,.st-t th{padding:6px 10px}.fc-l{font-size:13.5px;margin:6px 0}
 .fn-g{font-size:11.5px;color:var(--k-text-2)}.fn-g.ok{color:var(--k-ok)}.fn-g.bad{color:var(--k-warn)}#s-top .tp-call{font-size:16px;margin:0 0 6px}#s-top .tp-l{margin:6px 0 0;font-size:13.5px}
@@ -817,8 +818,9 @@ const ld=(D.reps[S[0]].last_working_day||{}).date,ldl=ld?new Date(ld+"T12:00:00"
 const LD=D.loop_due||{},nx=(DL.open||[]).filter(d=>!d.next_step),C=D.calendar;
 const lp=r=>{const L=(LD[r]||{}).last||{};return L.due?L.done/L.due:null};
 const rank=false&&S.length>1&&lp(S[0])!=null&&lp(S[1])!=null&&lp(S[0])!==lp(S[1])?Object.fromEntries([...S].sort((a,b)=>lp(b)-lp(a)).map((r,i)=>[r,i+1])):null;
-const spark=r=>{if(!C)return "";const v=C.days.map(d=>{const x=(C.reps[r]||{})[d]||{};return (x.calls||0)+(x.emails||0)}),m=Math.max(1,...v);
-return `<span class="tp-sp" title="calls + emails, ${e(gdt(C.days[0]))} to ${e(gdt(C.days[C.days.length-1]))}">${v.map(x=>`<i style="height:${Math.max(2,Math.round(18*x/m))}px"></i>`).join("")}</span> <small class="k-muted">${v.reduce((a,b)=>a+b,0)}</small>`};
+/* Ryan, 2026-12-15: "the touches bar graph should show each day of the week for a rolling past two weeks": one labeled bar per working day, two weeks side by side */
+const spark=r=>{if(!C)return "";const X=C.days.map(d=>(C.reps[r]||{})[d]||{}),v=X.map(x=>(x.calls||0)+(x.emails||0)),m=Math.max(1,...v),wd=d=>new Date(d+"T12:00:00");
+return `<span class="tp-wk">${C.days.map((d,i)=>{const t=wd(d),hol=d in (C.holidays||{});return `<span class="tp-d${i&&t.getDay()===1?" tp-mon":""}" title="${e(t.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"}))}: ${X[i].calls||0} calls, ${X[i].emails||0} emails${hol?" (holiday)":""}"><small class="tp-v">${v[i]||""}</small><i style="height:${v[i]?Math.max(3,Math.round(26*v[i]/m)):1}px"></i><b>${"SMTWTFS"[t.getDay()]}</b></span>`}).join("")}</span><small class="k-muted tp-tot">${v.reduce((a,b)=>a+b,0)} total</small>`};
 /* Ryan, 2026-12-15: "Change "TODAY" to "this Week"": Monday to today, the week's numbers */
 const rows=S.map(r=>{const x=(D.reps[r].periods||{}).week_to_date||{},L=(LD[r]||{}).week||{},T=(LD[r]||{}).today||{},mn=nx.filter(d=>d.rep===r).length;
 const tone=!L.due?"neutral":L.done>=L.due?"ok":L.done>0?"warn":"bad";
@@ -839,7 +841,7 @@ const verdict=true?`<p class="tp-l"><b>Round goal:</b> ${G.goals.engaged} new bu
 :`<p class="tp-l"><b>Verdict: not reachable at today's pace.</b> About ${fE} engaged by ${e(gdt(G.window[1]))} (goal ${gE}) and ${fS} submissions (goal ${gS}). The reps start ${did.toFixed(1)} builders a week; the goal needs ${need}.</p>
 <p class="tp-l"><b>Fix:</b> keep both Roughs full. ${cap} slots × one builder per 2-week Loop = about <b>${capWk} starts a week</b>, enough for the ${need} needed; <b>${empty} slots are empty today</b>. Submissions: most must come from <a href="#rel">existing relationships</a>${top5.length?`; quiet ones with deals: ${top5.map(x=>`${e(x.company)} (${e(D.reps[x.rep].short)}, ${x.deals})`).join(", ")}`:""}.</p>${maths}`;
 el.innerHTML=`<p class="tp-call"><b>This week</b> <span class="k-muted" style="font-weight:400;font-size:13px">${e(gdt(G.week_mon||G.window[0]))} to today</span></p>${ck.length?`<p class="tp-call"><b>Ryan today</b></p><ul class="tp-ck">${ck.map(x=>`<li>☐ ${x}</li>`).join("")}</ul>`:""}
-<div class="k-tw"><table class="k-table tp-t k-stack"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps this week<small style="display:block;font-weight:400">done of due so far</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches, 10 days</th><th>To do</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="k-tw"><table class="k-table tp-t k-stack"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps this week<small style="display:block;font-weight:400">done of due so far</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches by day, last 2 weeks<small style="display:block;font-weight:400">calls + emails</small></th><th>To do</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${verdict}`}
 /* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
    score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json. Build 3: forecast chip per rep, a

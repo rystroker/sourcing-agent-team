@@ -11,7 +11,7 @@ Worker's own word. Every check is a rule Ryan already set; none adds a rule.
 Exit 1 when any check has a finding. A check whose input file is missing reports "not produced", which is a finding
 for the Workers that ran. Stdlib only; reads the run folder, writes only checks.md.
 """
-import argparse, csv, glob, importlib.util, json, os, re, shutil, sys, tempfile
+import argparse, csv, glob, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = ("ranked", "next up", "needs a person")
@@ -115,7 +115,8 @@ def check_scoreboard(run, root):
         if att is None:
             bad.append("scoreboard page has no Needs attention items (D.attention)")
         else:
-            kinds = {"late_loop", "logging_gap", "hold_no_reason", "data_check", "not_tracked", "decision"}
+            kinds = {"late_loop", "logging_gap", "hold_no_reason", "data_check", "not_tracked", "decision",
+                     "stuck_deal", "no_next_step", "unlinked_deals"}   # the Scoreboard deal items (2026-12-14)
             for it in att:
                 miss = [k for k in ("owner", "action", "source") if not str(it.get(k) or "").strip()]
                 if it.get("kind") not in kinds or miss:
@@ -886,6 +887,30 @@ def check_run_status_publish(run, root):
     return []
 
 
+ACK_HOME = {"from": "2026-12-15"}   # the first run the rule applies to (the self-test sets it earlier for its plant)
+
+
+def check_ack_ryan_yes(run, root):
+    """Ryan, 2026-12-15 (data freshness: threads passed --ack with their own reason and published 5-hour-old pulls on
+    2026-12-11, -14 and -15): a build that publishes past due D-021 fixes carries Ryan's exact words. A d021_ack in
+    launch/build.json with no ryan_yes, or one that only repeats the thread's reason, fails."""
+    day = os.path.basename(run.rstrip(os.sep))
+    p = os.path.join(run, "launch", "build.json")
+    if not os.path.exists(p) or not re.match(r"\d{4}-\d{2}-\d{2}$", day) or day < ACK_HOME["from"]:
+        return []
+    try:
+        ack = json.load(open(p, encoding="utf-8")).get("d021_ack")
+    except (OSError, ValueError):
+        return []
+    if not ack:
+        return []
+    yes = str(ack.get("ryan_yes") or "").strip()
+    if not yes or yes == str(ack.get("reason") or "").strip():
+        return [f"launch/build.json: published past due D-021 fixes with no Ryan quote (reason: {str(ack.get('reason', ''))[:100]!r}). "
+                "Fire the \"Data refresh\" run, or get Ryan's words for --ryan-yes"]
+    return []
+
+
 def check_loop_single_source(run, root):
     """Ryan, 2026-12-10 ("simple architecture ... data organization and systems scaling"): the Loop has one definition
     (rules/prioritization.json "loop") and one function (scripts/loop.py). No other script may carry Loop days, step
@@ -1243,7 +1268,8 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("pool_link", "Pool: every card in HubSpot shows its company link", check_pool_card_link),
           ("health_time", "Data health: the age shown matches the oldest pull listed", check_health_time),
           ("old_run_write", "No script writes into an earlier run's folder", check_no_old_run_writes),
-          ("run_status", "Morning run: run-status says whether the apps were published", check_run_status_publish)]
+          ("run_status", "Morning run: run-status says whether the apps were published", check_run_status_publish),
+          ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes)]
 
 
 def run_checks(run, root, only=None):
@@ -1487,6 +1513,11 @@ def self_test():
     _pgp = os.path.join(tmp, "call-sheets", "planted.html")   # plant: a call sheet on RiverWILD's merged-away record
     os.makedirs(os.path.dirname(_pgp), exist_ok=True)
     open(_pgp, "w", encoding="utf-8").write('<script>const D=[{"builder":"Planted","hubspot_company_id":"31952098156"}]</script>')
+    ACK_HOME["from"] = "0000-00-00"   # plant: a build published past due fixes on a thread's own reason
+    _bj = os.path.join(tmp, "launch", "build.json")
+    _bjd = json.load(open(_bj, encoding="utf-8")) if os.path.exists(_bj) else {}
+    _bjd["d021_ack"] = {"reason": "presentation only (planted)", "due": ["HubSpot: refresh"]}
+    json.dump(_bjd, open(_bj, "w", encoding="utf-8"))
     RS_HOME["from"] = "0000-00-00"   # plant: a run-status with no publish line
     CONTACT_LEDGER_FROM["from"] = "0000-00-00"   # the fixture run may predate the ledger (2026-12-14): its planted lookup must still be caught
     open(os.path.join(tmp, "run-status.md"), "w", encoding="utf-8").write("# Run status\n\nThis was a cloud run.\n")
@@ -1512,6 +1543,12 @@ def self_test():
         print("FAIL standards: an old-format event log (no v2 columns) was not caught"); return 1
     POOL_HOME["loaded"] = None
     RS_HOME["from"] = "2026-12-15"
+    ACK_HOME["from"] = "2026-12-15"
+    _rt = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "scripts", "refresh_today.py"), "--date", os.path.basename(tmp),
+                          "--ack", "planted: a thread's own reason", "--no-sync-check"], cwd=ROOT, capture_output=True, text=True)
+    if _rt.returncode != 2 or "REFUSED" not in _rt.stdout:   # plant: an --ack with no --ryan-yes must stop before any build
+        print("FAIL refresh_today: an --ack with no --ryan-yes was not refused"); return 1
+    print("  Overrides: refresh_today refused an --ack with no --ryan-yes")
     if not any(x.startswith(os.path.join("call-sheets", "planted.html")) for x in after["card_link"]):
         print("FAIL card_link: a call sheet on a merged-away id was not caught"); return 1
     tracked = _tr

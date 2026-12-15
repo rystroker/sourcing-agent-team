@@ -53,9 +53,55 @@ def unattended(env, ceiling, transcript):
     return False
 
 
+def publish_gate(ti, spec, now=None):
+    """Ryan, 2026-12-15 (data freshness): (block, reason) for an Artifact call aimed at one of the two apps. Threads
+    published past refresh_today's NOT READY nine times in 13 days; this is the floor under it, whoever publishes."""
+    import hashlib
+    if (ti.get("action") or "publish") != "publish" or ti.get("asset"):
+        return False, ""
+    url, fp = str(ti.get("url") or ""), str(ti.get("file_path") or "")
+    to_app = any(u in url for u in spec.get("app_urls", []))
+    m = re.search(r"runs[/\\](\d{4}-\d{2}-\d{2})[/\\]launch[/\\]([^/\\]+)$", fp)
+    app_file = bool(m) and m.group(2) in spec.get("app_files", [])
+    if not to_app and not app_file:
+        return False, ""
+    why = spec.get("rule", "")
+    if not app_file:
+        return True, f"Publish refused: an app is published only from runs/<d>/launch/app.html or gtm-app.html. {why}"
+    if ti.get("edits"):
+        return True, f"Publish refused: never edit a built app in the publish call (one build); change the source and rebuild. {why}"
+    run = os.path.dirname(os.path.dirname(fp if os.path.isabs(fp) else os.path.join(ROOT, fp)))
+    try:
+        b = json.load(open(os.path.join(run, "launch", "build.json"), encoding="utf-8"))
+        h = (json.load(open(os.path.join(run, "data-health.json"), encoding="utf-8")).get("sources") or {}).get("hubspot") or {}
+        body = open(os.path.join(run, "launch", m.group(2)), "rb").read()
+    except (OSError, ValueError) as e:
+        return True, f"Publish refused: no build record or data health for this run ({type(e).__name__}). Run scripts/refresh_today.py. {why}"
+    if (b.get("outputs") or {}).get(m.group(2)) != hashlib.sha256(body).hexdigest():
+        return True, f"Publish refused: {m.group(2)} is not the file make_app.py built (hash differs from launch/build.json). Rebuild. {why}"
+    ack = b.get("d021_ack") or {}
+    if ack and str(ack.get("ryan_yes") or "").strip() and str(ack.get("ryan_yes")).strip() != str(ack.get("reason") or "").strip():
+        return False, ""   # Ryan's own words, recorded by refresh_today --ryan-yes
+    if ack:
+        return True, f"Publish refused: this build passed NOT READY with no Ryan quote (d021_ack). {why}"
+    try:
+        at = datetime.datetime.fromisoformat(str(h.get("at")).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return True, f"Publish refused: HubSpot has no pull time today ({h.get('headline', 'not on record')}). Fire the Data refresh run. {why}"
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    age = (now - at).total_seconds() / 3600
+    if h.get("status") == "fail" or age > float(spec.get("max_age_hours", 2)):
+        return True, (f"Publish refused: the oldest HubSpot pull is {age:.1f} h old (limit {spec.get('max_age_hours', 2)} h; "
+                      f"{h.get('headline', '')}). Fire the \"Data refresh\" run instead. {why}")
+    return False, ""
+
+
 def decide(event, env, g):
     """(block, reason) for one PreToolUse event."""
     name = event.get("tool_name") or ""
+    pg = g.get("publish_gate") or {}
+    if pg and name == pg.get("tool"):
+        return publish_gate(event.get("tool_input") or {}, pg)
     server, tool = split_mcp(name)
     if tool:
         for system, spec in g.get("blocked", {}).items():
@@ -146,7 +192,7 @@ def check():
     want = expected_denies(g)
     missing = sorted(want - deny)
     extra = sorted(d for d in deny - want if d.startswith("mcp__"))
-    hooked = any("tool_guard.py" in h.get("command", "") and all(t in m.get("matcher", "") for t in ("mcp__", "Agent"))
+    hooked = any("tool_guard.py" in h.get("command", "") and all(t in m.get("matcher", "") for t in ("mcp__", "Agent", "Artifact"))
                  for m in (s.get("hooks") or {}).get("PreToolUse", []) for h in m.get("hooks", []))
     ok = not missing and not extra and hooked
     print(f"guardrails {g.get('version')}: {len(want)} exact denies expected, {len(deny)} in settings.json; "
@@ -235,7 +281,33 @@ def test():
         res = [decide({"tool_name": "mcp__Elementrix__submit_contact_enrichment", "tool_input": {"x": i}}, attended, g2)[0] for i in range(n_ + 1)]
         if res != [False] * n_ + [True]:
             fails.append(f"cap: got {res}")
-    print(f"tool_guard self-test: {len(cases) + 7 - len(fails)} of {len(cases) + 7} passed")
+    # publish gate (Ryan, 2026-12-15): a planted run folder; fresh build passes, each stale or edited case is refused
+    with tempfile.TemporaryDirectory() as d:
+        import hashlib
+        run = os.path.join(d, "runs", "2026-12-15"); os.makedirs(os.path.join(run, "launch"))
+        app = os.path.join(run, "launch", "app.html"); open(app, "w").write("<p>built</p>")
+        sha_ = hashlib.sha256(open(app, "rb").read()).hexdigest()
+        pg = g["publish_gate"]; now = datetime.datetime(2026, 12, 15, 16, 0, tzinfo=datetime.timezone.utc)   # 11:00 AM ET
+        def plant(at, ack=None, status="ok", sha=sha_):
+            json.dump({"outputs": {"app.html": sha}, **({"d021_ack": ack} if ack else {})}, open(os.path.join(run, "launch", "build.json"), "w"))
+            json.dump({"sources": {"hubspot": {"status": status, "at": at, "headline": "x"}}}, open(os.path.join(run, "data-health.json"), "w"))
+        pub = {"file_path": app, "url": "https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz"}
+        for label, setup, ti, want in [
+            ("fresh 90 min", ("2026-12-15T14:30:00Z",), pub, False),
+            ("5:45 AM pull at 11:00", ("2026-12-15T10:45:00Z",), pub, True),
+            ("thread's own ack", ("2026-12-15T10:45:00Z", {"reason": "layout only"}), pub, True),
+            ("Ryan's words", ("2026-12-15T10:45:00Z", {"reason": "layout only", "ryan_yes": "yes publish it"}), pub, False),
+            ("hand-edited", ("2026-12-15T14:30:00Z", None, "ok", "0" * 64), pub, True),
+            ("edits in the call", ("2026-12-15T14:30:00Z",), {**pub, "edits": [{"old_str": "a", "new_str": "b"}]}, True),
+            ("other file to the app URL", ("2026-12-15T14:30:00Z",), {"file_path": os.path.join(d, "x.html"), "url": pub["url"]}, True),
+            ("another artifact", ("2026-12-15T10:45:00Z",), {"file_path": os.path.join(d, "x.html")}, False),
+            ("a read", ("2026-12-15T10:45:00Z",), {"action": "read", "url": pub["url"]}, False),
+        ]:
+            plant(*setup)
+            got = publish_gate(ti, pg, now)[0]
+            if got != want:
+                fails.append(f"publish gate, {label}: blocked={got}, expected {want}")
+    print(f"tool_guard self-test: {len(cases) + 16 - len(fails)} of {len(cases) + 16} passed")
     for f in fails:
         print("  FAIL", f)
     return 1 if fails else 0

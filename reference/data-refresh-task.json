@@ -1,0 +1,9 @@
+{
+ "trigger_id": "trig_01AbJ6UQjejX8V39C2uUwanK",
+ "name": "Data refresh",
+ "created": "2026-12-15",
+ "why": "D-036: Ryan, 2026-12-15, \"B\" (every 2 hours on weekdays) after \"within 2 hours Is fine, publish it. The last HubSpot refresh time should always be as of the last HubSpot refresh\"",
+ "fires": "weekdays 7:37, 9:37, 11:37 am, 1:37, 3:37, 5:37 pm ET (CRON_TZ=America/New_York 37 7-17/2 * * 1-5); fresh session per fire; also on demand (fire_trigger with \"Data refresh — fired by <thread>: <why>\")",
+ "runbook": ".claude/skills/daily/data-refresh.md",
+ "connectors": "none stored at create (the org refuses the parameter); HubSpot must be added at https://claude.ai/code/routines/trig_01AbJ6UQjejX8V39C2uUwanK"
+}

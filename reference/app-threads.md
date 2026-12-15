@@ -16,14 +16,16 @@ One protocol, for every thread:
 1 sync   git fetch && git merge origin/main         (never build on a stale checkout)
 2 change code on a branch; Ryan's yes before it goes to main
 3 merge  your change to main and push it BEFORE you publish
-4 pull   HubSpot pull queue (scripts/pull_queue.py) if the last pull is over 1 hour old
+4 pull   oldest HubSpot pull over 2 hours old (D-036)? fire the "Data refresh" run (fire_trigger, reference/data-refresh-task.json)
+         and let it publish; it also runs on a schedule. Inside 2 hours, a layout change rebuilds on the same pulls
 5 build  python3 -I scripts/refresh_today.py --date <d>   (refuses to build when behind origin/main)
 5a fix   run every fix the build prints under "BEFORE YOU PUBLISH" (e.g. due Elementix re-checks, runs/<d>/loan-refresh-queue.csv),
          then rebuild (Ryan, 2026-12-11, D-021: the thread that rebuilds runs the due checks; a Fix line is never left as text)
 6 check  READY TO PUBLISH (check_run + check_picks pass); read the picks db before and after
 6a live  Artifact read both apps; python3 -I scripts/publish_ledger.py --check --app gtm|reps --live <saved read file>
          BLOCK = an outside publish is live: port it into code, never publish over it (refresh_today refuses without it)
-7 publish both apps in one response, from runs/<d>/launch/
+7 publish both apps in one response, from runs/<d>/launch/ (tool_guard refuses an app publish with a pull over 2 h old,
+         a hand-edited build, or an override without Ryan's words: D-036)
 7a record python3 -I scripts/publish_ledger.py --record --app gtm|reps --file <published html> --version vN --thread <name>
 8 push   commit runs/<d>/launch/* and data/publish-ledger.csv to main at once, message "republished (vN / vM)"
 ```
@@ -44,7 +46,8 @@ republished the live page, and never reached git. Rules:
 | Newer live version not on main | Do not publish over it. Message its thread (send_message) to push first, then rebuild |
 | Generated files conflict on merge (`runs/<d>/launch/*`, call sheets) | Take main's copy, then rebuild; never hand-merge generated files |
 | `ryan-principles.md` conflicts | Keep both entries (union) |
-| Need to rerun `rough.py` mid-day | Don't: it replays from yesterday and drops same-day `rough_remove` changes. If unavoidable, re-apply them |
+| Need to rerun `rough.py` mid-day | Safe since 2026-12-14: `rough.py` carries same-day `rough_remove` events from the funnel log and `load_picks.py --released-only --apply` re-applies picks loaded today. Run the whole Rough block (rough.py, load_picks, funnel.py --sync), then rebuild |
+| `refresh_today.py` says NOT READY | Fire the on-demand **Data refresh** run (`.claude/skills/daily/data-refresh.md`, `reference/data-refresh-task.json`), or run its steps. Never grant your own override: `--ack` needs `--ryan-yes "<Ryan's exact words>"`, and check_run fails a build without them (Ryan, 2026-12-15) |
 | Unpushed work in your thread | Push it before another thread publishes; say so in your reply to Ryan |
 
 Threads (Ryan, 2026-12-09, "A": split by concept): **LEADS** (the triage thread: Radar → triage → Verify → Allocation Pool → contacts → HubSpot creates) and **REPS** ("Agent Architecture v1.4": Rough → Loop → call sheets → Scoreboard → HubSpot pulls). They hand off at the Allocation Pool. See `reference/handoff-leads-2026-12-09.md`.
