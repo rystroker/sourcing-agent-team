@@ -7,7 +7,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Engaged: the prospect made an effort | pass | 0 |
 | HubSpot link: every Rough builder has its company | FAIL | 3 |
 | Builder Prioritization: Call List | pass | 0 |
-| Scoreboard | pass | 0 |
+| Scoreboard | FAIL | 3 |
 | Outreach Prep: briefs | pass | 0 |
 | The Rough | pass | 0 |
 | Strategist: Ron's list | pass | 0 |
@@ -53,6 +53,12 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - ben: Mangum Design-Build has no HubSpot company; run scripts/pull_company_match.py and rough.py
 - ben: Veer Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
 - mike: Giddens Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
+
+## Scoreboard
+
+- Needs attention item 'Deals stuck in a stage': kind 'stuck_deal', missing []
+- Needs attention item 'Open deals with no next step': kind 'no_next_step', missing []
+- Needs attention item 'Deals with no company link': kind 'unlinked_deals', missing []
 
 ## Priority dates: every Priority project dated
 
