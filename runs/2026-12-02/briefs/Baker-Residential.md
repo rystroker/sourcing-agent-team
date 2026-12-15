@@ -42,7 +42,7 @@ No exact plat or permit date on record, so there is no time chart for this build
 - Atwater Station: 92 lots · Platted, no homes started · no date · call window no date on record
 
 **Who to call**
-- Christopher Baker, President, +1 631-374-8747, cbaker@bakerresidential.com
-- Richard Rowlands, Chief Financial Officer, +1 585-475-2471, rrowlands@bakerresidential.com
+- Christopher Baker, President, [phone:039abff9874151de], [email:bakerresidential.com:dd70f18ccf692e34]
+- Richard Rowlands, Chief Financial Officer, [phone:87f8136bf500ae2b], [email:bakerresidential.com:7934efd2f9a0e6a3]
 
 _Rep: Mike Lipman._

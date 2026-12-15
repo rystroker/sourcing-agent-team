@@ -53,7 +53,7 @@ Why now: construction financing typically arrives with the first permits.
 - Stonewood Ii: 7 lots · Platted · no date · call window no date on record
 
 **Who to call**
-- Mitchell Gordon, Principal / CFO, +1 407-963-6105 (mobile +1 407-267-4616), mgordon@carusohomes.com
-- Robert Brennan, Division President, +19196028501, rbrennan@carusohomes.com
+- Mitchell Gordon, Principal / CFO, [phone:8bb1a120a0fbff98] (mobile [phone:6595d94ef0dcb4c9]), [email:carusohomes.com:2aa3c7f33a557853]
+- Robert Brennan, Division President, +19196028501, [email:carusohomes.com:ed1cf1f093241786]
 
 _Rep: Mike Lipman._

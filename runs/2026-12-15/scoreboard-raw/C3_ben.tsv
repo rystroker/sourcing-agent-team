@@ -1,6 +1,6 @@
 # query: C3 ben [pulled 2026-12-14 mid-day refresh]
-# footer: Showing 3 of 1357 total results. [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: re-pulled live]
+# footer: Showing 3 of 1358 total results. [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: re-pulled live] [2026-12-15 13:4x ET refresh: re-pulled live]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
-TruForge Homes	123677314144	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
-Robuck Homes	123678217831	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 Veer Development	123678654845	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+Robuck Homes	123678217831	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
+Impression Homes (Charlotte NC)	123685274752	2026-12-15	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0

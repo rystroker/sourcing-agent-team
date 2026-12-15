@@ -339,6 +339,32 @@
    "days_in_stage": 4,
    "stuck": false,
    "stuck_over": 28
+  },
+  {
+   "deal_id": "69881774736",
+   "deal": "Kinger_Alderwood_CLT",
+   "stage_id": "1158225588",
+   "stage": "New Submission",
+   "owner_id": "81820750",
+   "amount": null,
+   "requested_loan_amount": 24532040.0,
+   "units": 54.0,
+   "lots": 54.0,
+   "next_step": null,
+   "close_date": "2027-03-15",
+   "lost_reason": null,
+   "lost_note": null,
+   "former_stage": "New Submission",
+   "entered_stage": "2026-12-15",
+   "created": "2026-12-15",
+   "submitted": "2026-12-15",
+   "capital_review": null,
+   "loi": null,
+   "lost": null,
+   "hold": null,
+   "days_in_stage": 0,
+   "stuck": false,
+   "stuck_over": 18
   }
  ],
  "cohort": [
@@ -2289,8 +2315,8 @@
   {
    "deal_id": "66467765297",
    "deal": "NewPeak_1203WildGinger_JAC",
-   "stage_id": "1319909427",
-   "stage": "Funded - Active",
+   "stage_id": "1158225593",
+   "stage": "Funded - Closed",
    "owner_id": "404745642",
    "amount": 29983.75,
    "requested_loan_amount": 2998375.0,
@@ -2301,14 +2327,14 @@
    "lost_reason": null,
    "lost_note": null,
    "former_stage": "Clear to Close",
-   "entered_stage": "2026-12-02",
+   "entered_stage": "2026-12-15",
    "created": "2026-10-21",
    "submitted": "2026-10-21",
    "capital_review": "2026-10-26",
    "loi": "2026-11-04",
    "lost": null,
    "hold": null,
-   "days_in_stage": 13
+   "days_in_stage": 0
   },
   {
    "deal_id": "66642474796",
@@ -2645,19 +2671,43 @@
    "lost": null,
    "hold": null,
    "days_in_stage": 4
+  },
+  {
+   "deal_id": "69881774736",
+   "deal": "Kinger_Alderwood_CLT",
+   "stage_id": "1158225588",
+   "stage": "New Submission",
+   "owner_id": "81820750",
+   "amount": null,
+   "requested_loan_amount": 24532040.0,
+   "units": 54.0,
+   "lots": 54.0,
+   "next_step": null,
+   "close_date": "2027-03-15",
+   "lost_reason": null,
+   "lost_note": null,
+   "former_stage": "New Submission",
+   "entered_stage": "2026-12-15",
+   "created": "2026-12-15",
+   "submitted": "2026-12-15",
+   "capital_review": null,
+   "loi": null,
+   "lost": null,
+   "hold": null,
+   "days_in_stage": 0
   }
  ],
  "funnel": {
   "since": "2026-01-01",
   "all": {
-   "submitted": 96,
+   "submitted": 97,
    "capital_review": 51,
    "loi": 29,
    "loi_without_capital_review_date": 6,
    "lost": 61,
    "hold": 12,
    "lost_with_reason": 60,
-   "still_new_submission": 3,
+   "still_new_submission": 4,
    "median_days_sub_to_cr": 0,
    "median_days_cr_to_loi": 2,
    "median_days_sub_to_loi": 6
@@ -2716,14 +2766,14 @@
     "median_days_sub_to_loi": 7
    },
    "81820750": {
-    "submitted": 23,
+    "submitted": 24,
     "capital_review": 9,
     "loi": 6,
     "loi_without_capital_review_date": 3,
     "lost": 15,
     "hold": 3,
     "lost_with_reason": 14,
-    "still_new_submission": 2,
+    "still_new_submission": 3,
     "median_days_sub_to_cr": 0,
     "median_days_cr_to_loi": 0,
     "median_days_sub_to_loi": 5
@@ -2749,9 +2799,9 @@
  },
  "late_stage_days": 45,
  "counts": {
-  "open": 13,
-  "submitted_cohort": 96
+  "open": 14,
+  "submitted_cohort": 97
  },
  "truncated": false,
- "pulled_at": "2026-12-15T17:02:32Z"
+ "pulled_at": "2026-12-15T18:41:21Z"
 }

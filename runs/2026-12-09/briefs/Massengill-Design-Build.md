@@ -36,6 +36,6 @@ In the window · no permit on record yet: first permits were due around Sep 17, 
 - His phone is the company main line: a direct line is still needed.
 
 **Who to call**
-- Blake Massengill, President (builder's website), (919) 460-7880, info@massengilldesignbuild.com
+- Blake Massengill, President (builder's website), [phone:258d531e49a731cb], [email:massengilldesignbuild.com:6d103fcad70059f9]
 
 _Rep: Mike Lipman._

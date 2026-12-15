@@ -2,7 +2,7 @@
 
 ```
 Builder:            GARMAN HOMES LLC  (HubSpot company 19100250774, Garman Homes, Durham NC)
-Contact chosen:     Alaina Money-Garman, Founder & CEO, principal approach, +1 919-622-6855; then Jake Kaplan, CFO, jake@garmanhomes.com  [HubSpot contacts 54827256832, 183102014464; unverified]
+Contact chosen:     Alaina Money-Garman, Founder & CEO, principal approach, [phone:3b2cb60495f38cb4]; then Jake Kaplan, CFO, [email:garmanhomes.com:9c517c62cef0bcbd]  [HubSpot contacts 54827256832, 183102014464; unverified]
 Project:            Tupelo Junction South Ph3, Raleigh/Orange, site S-37135-00029
 Type and stage:     plat recorded, Lots planned or platted no homes started, entered 2026-07-21  [source: Keenan's sheet]
 Lots and permits:   30 lots, 0 permitted  [source: sheet]

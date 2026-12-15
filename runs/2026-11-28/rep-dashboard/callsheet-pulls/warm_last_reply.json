@@ -369,7 +369,7 @@
    "source": "HubSpot email 83274859953",
    "most_recent_real": null,
    "most_recent_real_reason": "not on record: no other inbound email, meeting or connected call on the company in HubSpot",
-   "note_for_call": "Only an auto-reply is on record, and it says shinton@peachtreeres.com is dead; the call sheet still lists that email. Treat as not yet engaged."
+   "note_for_call": "Only an auto-reply is on record, and it says [email:peachtreeres.com:784dd44d38163f75] is dead; the call sheet still lists that email. Treat as not yet engaged."
   }
  },
  "Riverway Homes": {

@@ -315,10 +315,32 @@ function bh(r,o){o=o||{};const sc=splitChart(r.chart);
 ${r.hl4&&hlx(r)?"":`<div class="k-bh-sub">${e(r.project)} · ${e(r.lots)} lots · ${e(r.market)}</div>`}${chips?`<div class="k-bh-chips">${chips}</div>`:""}${hl}</header>`,chart:why}}
 function datesIn(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))if(/\b\d{4}-\d{2}-\d{2}\b/.test(n.nodeValue))n.nodeValue=dates(n.nodeValue)}
 function tel(p){const m=String(p||"").match(/\+?\(?\d[\d\s().-]{6,}\d/);if(!m)return "";let d=m[0].replace(/[^\d+]/g,"");if(!d.startsWith("+"))d=(d.length===10?"+1":"+")+d;return d}
-/* Who to call: name, title, tap-to-call, email. o.primary=false keeps Call secondary where another action leads (Allocation's pick) */
+/* Contact values live in HubSpot only (Ryan, 2026-12-15, contact-info plan "A"): a page carries a token
+   ([phone:<hash>] / [email:<domain>:<hash>], lib/pii.py), never the value. Kit.who reads the company's contacts live, as
+   the viewer, through the page's mcp capability, and fills phone and email by contact name. No mcp or no answer: the
+   rep sees "in HubSpot" with the company link. */
+const isTok=v=>/\[(email|phone):/.test(String(v||""));
+const CLIVE={};let MCPK;
+async function liveCon(hsid,redraw){if(!/^\d+$/.test(String(hsid||""))||CLIVE[hsid]!==undefined)return;CLIVE[hsid]=null;
+ try{if(MCPK===undefined)MCPK=await(window.claude&&window.claude.use?window.claude.use("mcp"):null)}catch(_){MCPK=null}
+ if(!MCPK){CLIVE[hsid]=[];if(typeof redraw==="function")redraw();return}
+ try{const p=(await MCPK.callTool("HubSpot","search_crm_objects",{objectType:"CONTACT",filterGroups:[{associatedWith:[{objectType:"companies",operator:"EQUAL",objectIdValues:[Number(hsid)]}]}],
+  properties:["firstname","lastname","jobtitle","phone","mobilephone","email"],limit:20,chatInsights:{userIntent:"Show the rep the phone and email of the builder contacts they are about to call",satisfaction:"NEUTRAL"}},{cache:{staleTime:300000,gcTime:600000}})).payload;
+  CLIVE[hsid]=(p&&Array.isArray(p.results)?p.results:[]).map(x=>{const q=x.properties||{};return {id:String(x.id),name:String(x.displayName||[q.firstname,q.lastname].filter(Boolean).join(" ")||""),title:q.jobtitle||"",phone:q.phone||q.mobilephone||"",email:q.email||""}})}
+ catch(_){CLIVE[hsid]=[]}
+ if(typeof redraw==="function")redraw()}
+function liveFill(c,hsid){const L=CLIVE[hsid];if(!L||!L.length)return c;const nm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
+ const used=new Set();const out=c.map(k=>{const h=L.find(x=>!used.has(x.id)&&nm(x.name)&&nm(x.name)===nm(k.name));if(!h)return k;used.add(h.id);
+  return Object.assign({},k,{phone:(!k.phone||isTok(k.phone))&&h.phone?h.phone:k.phone,email:(!k.email||isTok(k.email))&&h.email?h.email:k.email})});
+ return out.concat(L.filter(x=>!used.has(x.id)&&(x.phone||x.email)))}
+/* Who to call: name, title, tap-to-call, email. o.primary=false keeps Call secondary where another action leads (Allocation's pick).
+   o.hsid + o.redraw: read the values live (above); o.hs: the company's HubSpot link for the "in HubSpot" fallback */
 function who(c,o){o=o||{};let first=o.primary!==false;
- const person=k=>{const h=k.phone?tel(k.phone):"";const p=h&&first;if(p)first=false;
-  return `<div class="k-wp"><div><b>${e(k.name)}</b>${k.title?` <span class="k-wt">${e(k.title)}</span>`:""}</div><div class="k-wa">${h?`<a class="k-btn${p?" k-primary":""} ph" href="tel:${e(h)}">Call ${e(k.phone)}</a>`:`<span class="k-muted" style="font-size:13px">No phone on record</span>`}${k.email?`<a class="k-btn" href="mailto:${e(k.email)}">Email</a>`:""}</div>${k.email?`<div class="k-wm k-muted">${e(k.email)}${k.email_note?` <span class="k-chip" data-tone="warn">${e(k.email_note)}</span>`:""}</div>`:""}</div>`};
+ if(o.hsid){liveCon(o.hsid,o.redraw);c=liveFill(c||[],o.hsid)}
+ const wait=o.hsid&&CLIVE[o.hsid]===null;
+ const inHs=w=>wait?`<span class="k-muted" style="font-size:13px">Reading ${w} from HubSpot…</span>`:o.hs?`<a class="k-btn" href="${e(o.hs)}" target="_blank" rel="noopener">${w==="phone"?"Phone":"Email"} in HubSpot ↗</a>`:`<span class="k-muted" style="font-size:13px">${w==="phone"?"Phone":"Email"} in HubSpot</span>`;
+ const person=k=>{const tp=isTok(k.phone),te=isTok(k.email);const h=k.phone&&!tp?tel(k.phone):"";const p=h&&first;if(p)first=false;
+  return `<div class="k-wp"><div><b>${e(k.name)}</b>${k.title?` <span class="k-wt">${e(k.title)}</span>`:""}</div><div class="k-wa">${h?`<a class="k-btn${p?" k-primary":""} ph" href="tel:${e(h)}">Call ${e(k.phone)}</a>`:tp?inHs("phone"):`<span class="k-muted" style="font-size:13px">No phone on record</span>`}${k.email&&!te?`<a class="k-btn" href="mailto:${e(k.email)}">Email</a>`:te&&!tp?inHs("email"):""}</div>${k.email&&!te?`<div class="k-wm k-muted">${e(k.email)}${k.email_note?` <span class="k-chip" data-tone="warn">${e(k.email_note)}</span>`:""}</div>`:te&&k.email_note?`<div class="k-wm k-muted"><span class="k-chip" data-tone="warn">${e(k.email_note)}</span></div>`:""}</div>`};
  return `<section class="k-who" aria-label="Who to call"><h3 class="k-sec">Who to call</h3>${c&&c.length?c.slice(0,2).map(person).join("")+(c.length>2?`<details><summary class="k-link" style="cursor:pointer;font-size:13px">${c.length-2} more contact${c.length===3?"":"s"}</summary><div class="k-who">${c.slice(2).map(person).join("")}</div></details>`:""):`<p class="k-muted" style="margin:0">${e(o.empty||"No contact on record. Finding one is the first step.")}</p>`}</section>`}
 /* the first 3 rows of a table or list, and a button for the rest */
 function top3(html,n){if(!(n>3))return html;return `<div class="k-cut">${html}</div><button type="button" class="k-btn k-sm k-showall" data-n="${n}">Show all ${n}</button>`}
@@ -329,7 +351,7 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 function bizLate(due,now){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(due||""));if(!m)return 0;const d=new Date(+m[1],+m[2]-1,+m[3]),t=now||Date.now();let n=0;
  for(let i=0;i<400;i++){do{d.setDate(d.getDate()+1)}while(d.getDay()===0||d.getDay()===6);d.setHours(12,0,0,0);if(t>d.getTime())n++;else break}return n}   /* business-day noons passed since the due day */
 function lateDue(due,now){return bizLate(due,now)>0}
-return {stageBar,bizLate,top3,map,lateDue,mapLinks,hlx,who,tel,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
+return {stageBar,bizLate,top3,map,lateDue,mapLinks,hlx,who,tel,isTok,liveCon,liveFill,CLIVE,datesIn,MO,e,date,stamp,dates,chip,rep,tile,card,btn,bh,windowTone,splitChart}})();
 """
 
 

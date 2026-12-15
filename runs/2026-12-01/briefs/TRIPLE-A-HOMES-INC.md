@@ -3,7 +3,7 @@ TRIPLE A HOMES INC  ·  Summit Terrace, Raleigh/Chatham
 Flag: developer on county file is another company.
 
 KNOW THEM
-Who: Dan Morse, President, 919-800-9951 [HubSpot]; alt Gerry Felton, VP, 919-455-0641
+Who: Dan Morse, President, [phone:2bebc77c7ffeba40] [HubSpot]; alt Gerry Felton, VP, [phone:542e5616d666738c]
 The builder: not on record
 Last time: 2024-11-22 voicemail to Gerry, no reply; latest touch 2026-06-23 [HubSpot]
 We owe them: Gerry Felton asked about a project in 2024; no answer on record

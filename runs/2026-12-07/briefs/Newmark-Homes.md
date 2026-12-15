@@ -42,7 +42,7 @@ In the window · 11 days left: first permits typically start around Dec 18, and 
 - Treat this as a first conversation.
 
 **Who to call**
-- Jeff Dye, President, +1 281-960-8284, jdye@newmarkhomes.com
-- Stephanie Lampe, Director of Land at Newmark Homes, +1 713-253-6760, slampe@newmarkhomes.com
+- Jeff Dye, President, [phone:274eaab9432e2123], [email:newmarkhomes.com:86c7139869ccb8ad]
+- Stephanie Lampe, Director of Land at Newmark Homes, [phone:eb6cd227cd1850a6], [email:newmarkhomes.com:6c60302d2528bc96]
 
 _Rep: Mike Lipman._

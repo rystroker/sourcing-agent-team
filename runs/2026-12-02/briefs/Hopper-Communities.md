@@ -67,6 +67,6 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 - Fergus Crossing: 5 lots · Platted, no homes started · no date · call window no date on record
 
 **Who to call**
-- Marcus Hughes, Vice President, +1 704-737-7933, mhughes@hoppercommunities.com
+- Marcus Hughes, Vice President, [phone:4cfb1de261a3bcaa], [email:hoppercommunities.com:65cc109ea8b76809]
 
 _Rep: Ben Conte._

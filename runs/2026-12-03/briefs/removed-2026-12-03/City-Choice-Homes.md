@@ -51,8 +51,8 @@ Why now: after the plat, construction financing typically arrives with the first
 - Park At Pinemont Annex East: 25 lots · Platted, no homes started · Plat recorded Jul 2023 · call window plat 40 months old, nothing started
 
 **Who to call**
-- Johan Rask, VP, +1 713-376-6310, jrask@citychoicegroup.com
-- Jonathan Wasserberg, President, no phone, jw@citychoicegroup.com
-- George Chebib, Division Vice President of Construction, +12108358865, gc@citychoicegroup.com
+- Johan Rask, VP, [phone:c3a5c681422caeb6], [email:citychoicegroup.com:c68dc121d06600c0]
+- Jonathan Wasserberg, President, no phone, [email:citychoicegroup.com:f21500032005ea7e]
+- George Chebib, Division Vice President of Construction, +12108358865, [email:citychoicegroup.com:1dd343ceaddceea3]
 
 _Rep: Ben Conte._

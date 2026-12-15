@@ -36,6 +36,6 @@ Why now: after the plat, construction financing typically arrives with the first
 **Their other projects:** None on record.
 
 **Who to call**
-- Sarah Gardner, Creative Manager, +1 910-745-7627, sarah@precisioncustomhomesnc.com
+- Sarah Gardner, Creative Manager, [phone:f5a8dd2a30032598], [email:precisioncustomhomesnc.com:498425d8e9891a96]
 
 _Rep: Ben Conte._

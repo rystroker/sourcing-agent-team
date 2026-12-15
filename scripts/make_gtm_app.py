@@ -817,7 +817,7 @@ GTM_BTN_CSS = """
 
 def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
-    mods_def = [(m, l, open(os.path.join(run, r), encoding="utf-8").read()) for m, l, r in A.MODULES]
+    mods_def = [(m, l, A.read_module(run, r)) for m, l, r in A.MODULES]
     # Ryan, 2026-12-14 (Lead Ledger plan chunk 4): the GTM app is where picks are made and released, in its own db "picks"
     # (it was db=null here since 2026-12-04, so picks stayed in the browser). Engagement-check answers stay in the Sourcing
     # app's db, so only that reader is switched off here.

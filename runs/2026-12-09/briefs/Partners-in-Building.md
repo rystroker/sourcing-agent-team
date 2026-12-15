@@ -35,10 +35,10 @@ In the window · 4 days left: an AD&C loan typically closes at plan approval, ar
 **Know this:** Nothing on record.
 
 **Who to call**
-- Ivan Ordaz, CEO, no phone, ivan.ordaz@partnersinbuilding.com
-- Jim Lemming, CEO, no phone, jim.lemming@partnersinbuilding.com
-- Paul Womack, Vice President Marketing, no phone, paul.womack@partnersinbuilding.com
-- Steve Cone, DFW Division Land Manager, no phone, steve.cone@partnersinbuilding.com
-- Barbara Jeter, Luxury Realtor & Consultant, no phone, barbaraann.jeter@partnersinbuilding.com
+- Ivan Ordaz, CEO, no phone, [email:partnersinbuilding.com:42d96d1c63a205f7]
+- Jim Lemming, CEO, no phone, [email:partnersinbuilding.com:b1f246383dfa1637]
+- Paul Womack, Vice President Marketing, no phone, [email:partnersinbuilding.com:f01e96c33cda1c28]
+- Steve Cone, DFW Division Land Manager, no phone, [email:partnersinbuilding.com:e20c43f6e3fc8f63]
+- Barbara Jeter, Luxury Realtor & Consultant, no phone, [email:partnersinbuilding.com:921e4b8b68f74edb]
 
 _Rep: Ben Conte._

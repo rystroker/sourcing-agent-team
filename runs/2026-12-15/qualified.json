@@ -15644,8 +15644,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },

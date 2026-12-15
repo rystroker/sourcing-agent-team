@@ -30,6 +30,6 @@ In the window · 35 days left: plan approval typically comes, around Jan 2027.
 - Contacts: Elementix contact unlock, 2026-12-07 (Ryan: option B, one batch)
 
 **Who to call**
-- Stephen Terpak, Managing Member, Impression Homes LLC (NC SOS), 9803228775, 1steveterpak@gmail.com
+- Stephen Terpak, Managing Member, Impression Homes LLC (NC SOS), 9803228775, [email:gmail.com:db6d44c458d43e42]
 
 _Rep: Ben Conte._

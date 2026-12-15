@@ -168,7 +168,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "mcp__.*|Agent|Task|Workflow|Artifact",
+        "matcher": "mcp__.*|Agent|Task|Workflow|Artifact|Bash",
         "hooks": [
           {
             "type": "command",
@@ -187,6 +187,17 @@
             "timeout": 90,
             "async": true,
             "statusMessage": "Syncing changes to GitHub"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git config core.hooksPath .githooks 2>/dev/null; exit 0",
+            "timeout": 10
           }
         ]
       }

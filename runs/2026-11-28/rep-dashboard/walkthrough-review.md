@@ -194,7 +194,7 @@ Build kept in `runs/2026-11-28/rep-dashboard/build/` (`build.py`, `script.js`, `
 Data: `callsheet-pulls/warm_last_reply.json`. Build: `build/build.py` (round-4 block). Playwright 1440x900 and 390x844, no page errors, no overflow.
 - Why warm on all 17 Warm cards: last real reply (date, who and title, gist in italics, HubSpot source); where the sheet's last-contact record has no notes, the card says so (Stoneworks, JSJ, Clarity, Brookline).
 - Top flag from the note for the call: Riverway, Hopper, ICG, Caruso, Stoneworks, Copper, Brookline, JSJ. Garman, McKee, RiverWILD, McKinley, DSLD say plainly "Past talks were about home sales, not lending" (Garman: they said not interested); MTY says its talks were about equity in MTY, not lending (that is what the reply says).
-- Classica and Peachtree: "Not confirmed warm: only an automatic reply". shinton@peachtreeres.com removed from Peachtree's card (shows "Email not on record"), noted in the source line.
+- Classica and Peachtree: "Not confirmed warm: only an automatic reply". [email:peachtreeres.com:784dd44d38163f75] removed from Peachtree's card (shows "Email not on record"), noted in the source line.
 - Open: the Copper "about $29M, two luxury condo projects" line comes from the coordinator's message; it is not in the saved HubSpot pulls, so the card says "per the Strategist's note" and needs a HubSpot source.
 
 ## Review, round 3 (independent)

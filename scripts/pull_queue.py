@@ -152,6 +152,18 @@ def results(paths):
     return out
 
 
+def _dataset(body):
+    """The lines of a "Dataset TSV" block (header first), or [] when the body has no rows."""
+    if "Dataset TSV:\n" not in body or "the dataset is empty" in body:
+        return []
+    lines = []
+    for ln in body.split("Dataset TSV:\n", 1)[1].split("\n"):
+        if not ln.strip() or re.match(r"Showing \d+ of \d+", ln):
+            break
+        lines.append(ln)
+    return lines
+
+
 def render(text, fmt, sql):
     """A raw query_crm_data result -> the file its pull's --build reads, or None if it is not a readable result."""
     try:
@@ -164,8 +176,19 @@ def render(text, fmt, sql):
         return text
     if fmt == "records_jsonl":   # each record's "content" string, one per line (no records: an empty file)
         recs = [r["content"] for r in res if isinstance(r, dict) and isinstance(r.get("content"), str)]
-        if any("Dataset TSV:" in c for c in recs):
-            return None
+        if any("Dataset TSV:" in c or "the dataset is empty" in c for c in recs):
+            # Data refresh, 2026-12-15 (first scheduled run stopped here): the connector answers some queries as a
+            # "Dataset TSV" table instead of one record per row. Same rows, other shape: write each row as the record
+            # line the builds read ({"properties": {internal_name: value}}; header cells are "Label [internal_name]").
+            body = "".join(recs)
+            shown = re.search(r"Showing (\d+) of (\d+)", body)
+            if shown and int(shown.group(1)) < int(shown.group(2)):
+                return None   # a cut-off table: rows would be lost, so the harvest reports it instead of saving
+            lines = _dataset(body)
+            if not lines:
+                return ""
+            cols = [(re.search(r"\[([^\]]+)\]\s*$", h) or re.match(r"(.*)", h)).group(1).strip() for h in lines[0].split("\t")]
+            return "".join(json.dumps({"properties": dict(zip(cols, ln.split("\t")))}, ensure_ascii=False) + "\n" for ln in lines[1:])
         return "".join(c + "\n" for c in recs)
     body = "".join(r.get("content", "") for r in res if isinstance(r, dict) and isinstance(r.get("content"), str))
     m = None
@@ -277,6 +300,13 @@ def self_test():
         assert st["a/q3"] == "todo" and st["a/q1"] == "done"
         assert render(json.dumps({"results": [{"content": "{\"a\":1}"}, {"content": "{\"b\":2}"}]}), "records_jsonl", "S") == "{\"a\":1}\n{\"b\":2}\n"
         assert render(json.dumps({"results": []}), "records_jsonl", "S") == ""
+        # the same two rows as records and as a Dataset TSV give the same lines (Data refresh, 2026-12-15)
+        _r = render(json.dumps({"results": [{"content": json.dumps({"properties": {"hs_object_id": "1", "name": "A Homes"}})},
+                                            {"content": json.dumps({"properties": {"hs_object_id": "2", "name": "B Homes"}})}]}), "records_jsonl", "S")
+        _t = render(json.dumps({"results": [{"content": "Dataset fetched.\n\nDataset TSV:\nRecord ID [hs_object_id]\tCompany name [name]\n1\tA Homes\n2\tB Homes\n\nShowing 2 of 2 total results.\n"}]}), "records_jsonl", "S")
+        assert _t == _r, (_t, _r)
+        assert render(json.dumps({"results": [{"content": "Dataset fetched. However, the dataset is empty."}]}), "records_jsonl", "S") == ""
+        assert render(json.dumps({"results": [{"content": "Dataset TSV:\nA [a]\n1\n\nShowing 1 of 9 total results.\n"}]}), "records_jsonl", "S") is None
         registry = lambda path=None: [{"id": "c", "raw": "raw/c", "format": "records_jsonl", "needs": [], "after": ""}]
         os.makedirs(os.path.join(run, "c")); json.dump({"queries": {"r": "SELECT r FROM COMPANY"}}, open(os.path.join(run, "c", "plan.json"), "w"))
         assert items_for(registry()[0], "2026-01-02", d)[0]["save"].endswith("raw/c/r.jsonl")
@@ -285,7 +315,7 @@ def self_test():
     finally:
         registry = real
         shutil.rmtree(d, ignore_errors=True)
-    print("pull_queue self-test: 12 passed")
+    print("pull_queue self-test: 15 passed")
     return 0
 
 

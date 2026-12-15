@@ -588,9 +588,6 @@ def check_rough_log_parity(run, root):
     return bad
 
 
-CONTACTS_CUTOVER = "2026-12-10"   # Ryan, 2026-12-10: paid contacts live in HubSpot; from this day no contact file is tracked
-
-
 def tracked(pattern):
     """Paths git tracks under ROOT that match a glob (git ls-files)."""
     import subprocess
@@ -598,16 +595,23 @@ def tracked(pattern):
     return [x for x in r.stdout.split("\n") if x]
 
 
-def check_contacts_out_of_git(run, root):
-    """Ryan, 2026-12-10 ("c"; "we've already paid for that contact Info, then It should be stored In HubSpot"): the repo
-    holds keys only. A lead-contacts-elementix.csv or a hubspot-creates.json (the write payload) dated on or after the
-    cutover must never be tracked (.gitignore)."""
-    bad = []
-    for p in tracked("runs/*/lead-contacts-elementix.csv") + tracked("runs/*/hubspot-creates.json"):
-        d = p.split("/")[1]
-        if d >= CONTACTS_CUTOVER:
-            bad.append(f"{p}: tracked; paid contacts live in HubSpot (git rm --cached it; .gitignore covers it)")
-    return bad
+PII_HOME = {"extra": None}   # self-test only: one planted file scanned as if tracked
+
+
+def check_pii_tracked(run, root):
+    """Ryan, 2026-12-15 (contact-info plan, "The problem is how often this prevents pushes or commits"): one detector
+    (lib/pii.py). No tracked file holds a phone or email value: values live in HubSpot, the repo keeps tokens
+    ([phone:<hash>] / [email:<domain>:<hash>]). Replaces contacts_git (paid-contact files only, 2026-12-10). The build
+    (refresh_today --redact-run) and the commit step (pii.py --clean-staged) keep this at 0; a finding names the file and
+    a count, never the value."""
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    import pii
+    files = tracked(".")
+    if PII_HOME["extra"]:
+        files.append(PII_HOME["extra"])
+    hits = pii.tracked_findings(root=ROOT, files=files)
+    return [f"{f}: {len(h)} contact value(s), first on line {h[0][0]} ({h[0][1]}); keep a HubSpot id or a status, "
+            f"or use a fictional fixture (555-01xx, name@x.test)" for f, h in sorted(hits.items())]
 
 
 def check_release_stale(run, root):
@@ -1250,7 +1254,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("build", "One build: published apps match a fresh build", check_one_build),
           ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
           ("web", "Leads: every lead has its website fact", check_web_presence),
-          ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
+          ("pii_tracked", "Contacts: no tracked file holds a phone or email (lib/pii.py); values live in HubSpot", check_pii_tracked),
           ("release_stale", "Releases: no Release press left waiting past a run", check_release_stale),
           ("contact_record", "Contacts: every lookup is in the tracked contact ledger", check_contact_record),
           ("standards", "Standards: events use the lifecycle's stages; field ownership current", check_standards),
@@ -1386,7 +1390,8 @@ def self_test():
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "ok"}}}, open(_hp, "w"))
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import make_app as _MA   # both apps built from this run (lock step) by the one build, base case
-    _MA.build_all(os.path.basename(tmp), os.path.join(tmp, "launch"))
+    _MA.STUB_MISSING = True   # for this whole test process: a fresh checkout lacks the git-ignored call-sheet page, so every
+    _MA.build_all(os.path.basename(tmp), os.path.join(tmp, "launch"))   # build here (base, plant, one-build) uses a placeholder
     json.dump([], open(os.path.join(tmp, "gtm-decisions.json"), "w"))
     json.dump({"rows": []}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # base: an empty triage list
     _lh = os.path.join(tmp, "lead-hubspot.json")   # base: a lead pull that matches its schema
@@ -1537,7 +1542,10 @@ def self_test():
                         "hubspot": {"company_id": "1", "lead_id": "", "missing": ["lead"]}})
     POOL_HOME["loaded"] = os.path.join(tmp, "planted-radar-loaded.json")
     json.dump(_rl, open(POOL_HOME["loaded"], "w", encoding="utf-8"))
+    PII_HOME["extra"] = os.path.join(tmp, "planted-pii.md")   # plant: a tracked file with a (non-fiction-range) phone
+    open(PII_HOME["extra"], "w").write("call 713-482-" + "0198\n")   # split so this file holds no value
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
+    PII_HOME["extra"] = None
     STD_HOME["log"] = None
     if os.path.basename(tmp) >= "2026-12-15" and not any("missing the v2 columns" in x for x in after.get("standards", [])):
         print("FAIL standards: an old-format event log (no v2 columns) was not caught"); return 1

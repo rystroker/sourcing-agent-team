@@ -28,6 +28,6 @@ Opens in 17 days: an AD&C loan typically closes at plan approval around Mar 2027
 - Note: The plat owner, Pace Land Development LLC, is the land-holding affiliate.
 
 **Who to call**
-- James Pace, Managing Member, 9102451078, james.michael.pace@gmail.com
+- James Pace, Managing Member, 9102451078, [email:gmail.com:bea847afe63a96dd]
 
 _Rep: Mike Lipman._

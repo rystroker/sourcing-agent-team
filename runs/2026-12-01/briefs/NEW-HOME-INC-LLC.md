@@ -3,7 +3,7 @@ NEW HOME INC LLC  ·  Milton West, Raleigh/Harnett
 Flag: DQ in HubSpot, confirm the status.
 
 KNOW THEM
-Who: Matt Riley, Owner/Partner, 919-239-4747 ext 104 [HubSpot]
+Who: Matt Riley, Owner/Partner, [phone:e4afe644fa2e7cfe] ext 104 [HubSpot]
 The builder: 174 homes last year, all in communities [HubSpot 2025-02-25]
 Last time: 2025-02-25, Monica: only Lillington might fit; she would pass our info on. Calls to Matt 2025-08-21, no reply [HubSpot]
 We owe them: nothing open

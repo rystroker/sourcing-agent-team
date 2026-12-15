@@ -31,6 +31,6 @@ In the window: the plan is approved (bonding), so the construction loan comes ne
 **Know this:** Only an imported Drive-link note is on record in HubSpot.
 
 **Who to call**
-- Sarah Gardner, Creative Manager, +1 910-745-7627, sarah@precisioncustomhomesnc.com
+- Sarah Gardner, Creative Manager, [phone:f5a8dd2a30032598], [email:precisioncustomhomesnc.com:498425d8e9891a96]
 
 _Rep: Ben Conte._

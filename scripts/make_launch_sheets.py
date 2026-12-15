@@ -945,7 +945,7 @@ document.getElementById("list").innerHTML=`<div class="al-sub"><em class="np">Ne
 const cinfo=r=>{const p=r.contacts.some(k=>k.phone),m=r.contacts.some(k=>k.email);return p&&m?"YES":p?"YES, no email":m?"YES, no phone":"NO"};
 const CT={"phone":"phone","email only":"email","no contact on record":"none","not in HubSpot":"no HubSpot","not matched":"unmatched"};
 function file(){const r=D[cur],c=r.contacts,p=P[key(r)];
-const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone?`<span class="ph">${e(k.phone)}</span>`:"<span>no phone</span>"}${k.email?`<small>${e(k.email)}</small>`:""}</div>`).join(""):(r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":"No contact on record. Finding one is the first step.");
+const ppl=c.length?c.map(k=>`<div><b>${e(k.name)}</b><span>${e(k.title)}</span>${k.phone&&!Kit.isTok(k.phone)?`<span class="ph">${e(k.phone)}</span>`:k.phone?"<span>phone in HubSpot</span>":"<span>no phone</span>"}${k.email&&!Kit.isTok(k.email)?`<small>${e(k.email)}</small>`:""}</div>`).join(""):(r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":"No contact on record. Finding one is the first step.");
 const last=r.hist?(r.spoke?`${e(mon(r.spoke.date))}${r.spoke.who?" · "+e(r.spoke.who):""}: ${e(r.spoke.gist)}`:"The builder has never replied."):((r.contact_tag==="not in HubSpot"?"Not in HubSpot: no history.":r.contact_tag==="not matched"?"Not matched to HubSpot yet.":"No history read yet. Check HubSpot.")+(r.last_outreach?` Last outreach on record: ${e(mon(r.last_outreach))}.`:""));
 const att=r.attempt?`${e(mon(r.attempt.date))}, ${e(r.attempt.kind)} by ${e(r.attempt.who)}: ${e(r.attempt.gist)}`:"None on record.";
 const know=[r.heads,r.note].filter(Boolean).join(" ");
@@ -963,7 +963,7 @@ ${r.hist&&(r.spoke||r.attempt)?`<div class="row"><div>History</div><div><div>Las
 <div class="row"><div>Know this</div><div>${know?e(know):"Nothing on record."}</div></div>
 <details class="k-more"><summary>More: what a submission needs</summary>
 <div class="row"><div>To submit, still get</div><div>${e(r.must.join(" · "))}</div></div></details>
-<div class="k-whoend">${Kit.who(c,{primary:false,empty:r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":""})}</div>`}
+<div class="k-whoend">${Kit.who(c,{primary:false,hsid:r.hsid||r.company_id,hs:r.hs,redraw:()=>file(),empty:r.contact_tag==="not matched"?"Not matched to HubSpot yet.":r.contact_tag==="not in HubSpot"?"Not in HubSpot. Ron adds the company; finding a contact is the first step.":""})}</div>`}
 // Ryan 2026-11-30: "for copy that is longer than two sentences, always use bullet points"
 function bul(){document.querySelectorAll("#file .tcnote,#file .tccap,#file .row>div:last-child").forEach(el=>{if(el.querySelector("div,ul,a,button"))return;
 const parts=el.innerHTML.split(/(?<=[.!?])\s+(?=[A-Z<])/).map(x=>x.trim()).filter(Boolean);if(parts.length<3)return;

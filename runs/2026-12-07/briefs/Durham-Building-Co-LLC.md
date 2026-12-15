@@ -38,7 +38,7 @@ In the window: the plan is approved (bonding), so the construction loan comes ne
 - Eric Hedden: mobile and email from public records 2026-12-01.
 
 **Who to call**
-- Eric Hedden, Founder and owner, (919) 830-5569, eric@durhambuildingco.com
-- Main line (unverified), Cortera listing, (919) 328-0189
+- Eric Hedden, Founder and owner, [phone:e4fdcd9b244a793d], [email:durhambuildingco.com:e8443925db7efbd0]
+- Main line (unverified), Cortera listing, [phone:6309b192dd164b19]
 
 _Rep: Mike Lipman._

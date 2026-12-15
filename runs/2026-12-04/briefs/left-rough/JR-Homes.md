@@ -46,7 +46,7 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 - Lakefront Woods: 14 lots · Platted · no date · call window no date on record
 
 **Who to call**
-- John Ray, Owner and President, JR Homes (Watkinsville, GA), (678) 618-2082, jlrayclemson@gmail.com
-- Main line (unverified), BuildZoom, (770) 725-0806
+- John Ray, Owner and President, JR Homes (Watkinsville, GA), [phone:3d89b3fe83e4cebb], [email:gmail.com:dfb785b86054e521]
+- Main line (unverified), BuildZoom, [phone:17be64b828cebea3]
 
 _Rep: Ben Conte._

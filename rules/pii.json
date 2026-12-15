@@ -1,0 +1,7 @@
+{
+  "version": "2026-12-15.1",
+  "allowed_email_domains": ["avenueone.com", "aveone.com", "anthropic.com", "example.com", "example.org", "users.noreply.github.com"],
+  "allowed_email_locals": ["noreply", "no-reply"],
+  "phone_fields": ["phone", "mobilephone", "mobile", "cell", "tel", "phone_number", "hs_calculated_phone_number"],
+  "never_scan": ["lib/pii.py", "rules/pii.json"]
+}

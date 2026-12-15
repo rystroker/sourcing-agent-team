@@ -7,7 +7,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Engaged: the prospect made an effort | pass | 0 |
 | HubSpot link: every Rough builder has its company | pass | 0 |
 | Builder Prioritization: Call List | pass | 0 |
-| Scoreboard | FAIL | 2 |
+| Scoreboard | pass | 0 |
 | Outreach Prep: briefs | pass | 0 |
 | The Rough | pass | 0 |
 | Strategist: Ron's list | pass | 0 |
@@ -47,11 +47,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Data health: the age shown matches the oldest pull listed | pass | 0 |
 | No script writes into an earlier run's folder | pass | 0 |
 | Morning run: run-status says whether the apps were published | pass | 0 |
-
-## Scoreboard
-
-- Needs attention item 'Deals stuck in a stage': kind 'stuck_deal', missing []
-- Needs attention item 'Open deals with no next step': kind 'no_next_step', missing []
+| Overrides: a build past due fixes carries Ryan's words | pass | 0 |
 
 ## Priority dates: every Priority project dated
 

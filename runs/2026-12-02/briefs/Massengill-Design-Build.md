@@ -37,6 +37,6 @@ Why now: construction financing typically arrives with the first permits.
 - Hilltop Bluffs: 9 lots · Platted, no homes started · no date · call window no date on record
 
 **Who to call**
-- Blake Massengill, President (builder's website), (919) 460-7880, info@massengilldesignbuild.com
+- Blake Massengill, President (builder's website), [phone:258d531e49a731cb], [email:massengilldesignbuild.com:6d103fcad70059f9]
 
 _Rep: Mike Lipman._

@@ -198,8 +198,8 @@ def self_test():
     assert stage_of({"suggest": "Approve"}, {}, {"where": "Allocation", "loan": "CLEAR"})[0] == "Pool"
     assert stage_of({"suggest": "Approve"}, {}, {"where": "Needs contact", "why": "bad contact info"})[1] == "bad contact info"
     assert contact_of({"phone": True}, None, "2026-12-09") == "phone"
-    assert contact_of({}, {"contact_1_emails": "a@b.com (risky)"}, "1900-01-01") == "bad"
-    assert contact_of({}, {"contact_1_emails": "a@b.com (deliverable)"}, "1900-01-01") == "email"
+    assert contact_of({}, {"contact_1_emails": "a@b.test (risky)"}, "1900-01-01") == "bad"
+    assert contact_of({}, {"contact_1_emails": "a@b.test (deliverable)"}, "1900-01-01") == "email"
     assert F.web_presence("Nonexistent Builder Zzq", None, "1900-01-01") == ("unknown", "no data")
     print("leads self-test: 10 passed")
     return 0

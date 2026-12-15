@@ -353,11 +353,23 @@ def picks_snapshot(run):
 REPS_MODULES = [m for m in MODULES if m[0] != "flow"]
 
 
+# check_run.py --test only: a module page git does not keep (call-sheets/*.html hold contacts and are git-ignored) is
+# absent in a fresh checkout; the self-test builds with a placeholder instead of crashing. Never set by a real build.
+STUB_MISSING = False
+
+
+def read_module(run, rel):
+    p = os.path.join(run, rel)
+    if STUB_MISSING and not os.path.exists(p):
+        return "<!doctype html><html><head><title>stub</title></head><body><main><p>module not in this checkout</p></main></body></html>"
+    return open(p, encoding="utf-8").read()
+
+
 def build(date, out_dir=None):
     run = os.path.join(ROOT, "runs", date)
     links, css, mods, js = [UI.FONTS], [kit_css(), SHELL_CSS, NAV_CSS], [], []
     for mid, label, rel in REPS_MODULES:
-        src = open(os.path.join(run, rel), encoding="utf-8").read()
+        src = read_module(run, rel)
         if mid == "allocation":   # Lead Ledger plan chunk 4 (Ryan, 2026-12-14): a read-only mirror of the GTM app's picks
             src = src.replace("/*RO*/false", "true").replace("/*SNAP*/null", picks_snapshot(run))
         c, sec, j, lg = module(mid, label, src, links)

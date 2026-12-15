@@ -30,7 +30,7 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 **Their other projects:** None on record.
 
 **Who to call**
-- David Murza, President, DIO Custom Homes, 7049054603, davidmurza0@gmail.com
-- Oleg Davidov, Principal, DIO Custom Homes / Davidov Builders, 4258794961, sbhfloors@gmail.com
+- David Murza, President, DIO Custom Homes, 7049054603, [email:gmail.com:28d44048c5ed4ae1]
+- Oleg Davidov, Principal, DIO Custom Homes / Davidov Builders, 4258794961, [email:gmail.com:c81b2f430bf0de35]
 
 _Rep: Mike Lipman._

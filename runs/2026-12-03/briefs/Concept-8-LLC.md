@@ -42,8 +42,8 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 **Their other projects:** None on record.
 
 **Who to call**
-- Shawn Donovan, President, no phone, shawn@concepteight.com
-- Amanda Chmielnicki, CFO, no phone, amanda@concepteight.com
-- James Brock, National Operations Manager, +1 978-621-3510, brock@concepteight.com
+- Shawn Donovan, President, no phone, [email:concepteight.com:e0db87b9224b4354]
+- Amanda Chmielnicki, CFO, no phone, [email:concepteight.com:19a63efe5c35841d]
+- James Brock, National Operations Manager, [phone:73050aa01d268c5a], [email:concepteight.com:5f5c1052535f89ce]
 
 _Rep: Ben Conte._

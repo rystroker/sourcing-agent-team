@@ -27,6 +27,6 @@ In the window · 92 days left: first permits typically start around Mar 2027, an
 - CMC Enterprises: https://app.elementix.com/entity/b1aeee83-b825-5415-88c0-c5885bc59601
 
 **Who to call**
-- Sandy Leonard, Managing Member, 2818146761 / 2819323155, sandy@bryanleonard.com / sandy.leonard@hp.com
+- Sandy Leonard, Managing Member, 2818146761 / 2819323155, [email:bryanleonard.com:190cd73aac0bafd6] / [email:hp.com:ad41bdfbca887e92]
 
 _Rep: Mike Lipman._

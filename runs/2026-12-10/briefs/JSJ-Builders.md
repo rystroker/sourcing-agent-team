@@ -32,7 +32,7 @@ In the window · plan approved Sep 30
 **Know this:** Your 2026-09-17 call is not logged: add what you remember in HubSpot first. The 2025 need (takedowns, bank covenants) is the last stated need on record.
 
 **Who to call**
-- Kevin Shortridge, COO, 910-438-0796, kevinshortridge@gmail.com
-- Jay Johnson, President, +19102631071, jjohnsonjsj@gmail.com
+- Kevin Shortridge, COO, [phone:199666b31c450d52], [email:gmail.com:dad45084ccba0cea]
+- Jay Johnson, President, +19102631071, [email:gmail.com:59250187d0608fd4]
 
 _Rep: Ben Conte._

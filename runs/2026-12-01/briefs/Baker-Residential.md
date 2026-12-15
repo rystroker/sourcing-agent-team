@@ -3,7 +3,7 @@ Baker Residential  ·  Parc At Bradley Farm, Raleigh/Wake
 Flag: townhomes; no mortgage data for Wake County.
 
 KNOW THEM
-Who: Christopher Baker, President, 631-374-8747 [HubSpot]
+Who: Christopher Baker, President, [phone:039abff9874151de] [HubSpot]
 The builder: townhome builder [web]
 Last time: 2025-09-25 he called us: 3rd Coast Bank vertical, frustrated by covenants, two Raleigh projects, wants takeout and DSCR/perm [HubSpot]
 We owe them: a takeout and DSCR/perm answer; none on record
