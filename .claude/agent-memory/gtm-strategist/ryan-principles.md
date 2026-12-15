@@ -2180,3 +2180,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-15: HubSpot gate before the Allocation Pool (Radar thread)
 - Quotes: "Why is JS in the Allocation Pool if there is not contact details?"; "ah, so before any qualified leads are released fully to the allocated pool, there needs to be a HubSpot check. The check is that the company, contact and lead has been established in HubSpot"; "A. Agents create all".
 - Became: D-035 (supersedes D-029: the Pool now waits on HubSpot). Ground rule 2 widened: company + contact + Lead, owner blank, for every lead headed to the Pool, Keenan's contact included. New Radar group "Needs HubSpot" (what is missing, who fixes it); check_run pool_hubspot blocks a publish.
+
+## 2026-12-15: Allocation Pool opens on "To be allocated" (Radar thread)
+- Quote: "the Allocation Pool should default to collapsing the Allocated group. and it should be showing me (0) To Be Allocated".
+- Became: a fixed "To be allocated (N)" header (N = builders with no pick yet, shown at 0; picked rows waiting for Release are counted in its note); the Allocated group no longer opens on its own when nothing is left to allocate; the blue bar's "to allocate" uses the same count.
