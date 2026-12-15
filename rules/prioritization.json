@@ -1072,7 +1072,8 @@
     "web:",
     "waits until gates 1-5 pass",
     "Needs HubSpot"
-   ]
+   ],
+   "radar": "engine"
   },
   "builder_evidence": {
    "min_signals": 2,
