@@ -33,7 +33,9 @@ def deal_counts(deals, owner, a, b):
 def game(D, date):
     """The head-to-head for one run date: points per rep this round and last round, from HubSpot counts."""
     G = D["goal"]
-    deals = SP.jl(os.path.join(SP.ROOT, "runs", date, "scoreboard-deals.json"))
+    import glob as _g   # the newest deal pull on or before the date, as the page's deal list reads it
+    fs = sorted(f for f in _g.glob(os.path.join(SP.ROOT, "runs", "*", "scoreboard-deals.json")) if f.split(os.sep)[-2] <= date)
+    deals = SP.jl(fs[-1]) if fs else None
     PT = SP.jl(os.path.join(SP.ROOT, "rules", "weekly-goals.json"))["points"]
     w0, w1 = G["window"]
     p0 = (dt.date.fromisoformat(w0) - dt.timedelta(days=28)).isoformat()
