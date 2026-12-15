@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-15T10:45:29Z",
+ "_pulled_at": "2026-12-15T14:20:49Z",
  "_date": "2026-12-15",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -10546,6 +10546,30 @@
    }
   ],
   "contacts_with_phone": 0,
+  "contacts_with_email_only": 1,
+  "note": ""
+ },
+ "Weaver Homes": {
+  "hubspot_company_id": "61859839855",
+  "hubspot_company_name": "Weaver Homes",
+  "owner": "Michael Lipman",
+  "last_outreach": "2026-12-09",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Frank Weaver",
+    "title": "Chairman",
+    "phone": "(910) 988-8800",
+    "email": "efw@weavercompanies.com"
+   },
+   {
+    "name": "Neal Mcleod",
+    "title": "Chief Financial Officer",
+    "phone": "",
+    "email": "nmcleod@weavercompanies.com"
+   }
+  ],
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 1,
   "note": ""
  },

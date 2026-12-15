@@ -31,7 +31,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Contacts: paid contacts in HubSpot, never tracked in git | pass | 0 |
 | Releases: no Release press left waiting past a run | pass | 0 |
 | Contacts: every lookup is in the tracked contact ledger | pass | 0 |
-| Standards: events use the lifecycle's stages; field ownership current | FAIL | 8 |
+| Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
 | Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
@@ -57,20 +57,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
-## Standards: events use the lifecycle's stages; field ownership current
-
-- event Marbella Homes LLC: placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)
-- event LKI Realty (Troy Knight): placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)
-- event Phil Stone Homes: placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)
-- event Tiara Homes: placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)
-- event JS Development / Envision Homes group (Raleigh): placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)
-- event WEAVER HOMES: left_rough: outcome='other' (add it to rules/lifecycle.json or fix the writer)
-- event DURHAM BUILDING CO LLC: left_rough: outcome='other' (add it to rules/lifecycle.json or fix the writer)
-- event Baker Residential: left_rough: outcome='other' (add it to rules/lifecycle.json or fix the writer)
-
 ## Publish gate
 
 Rule: no_regression; flags never block (county, dates, hubspot_link, touches).
 
-- BLOCKS: scoreboard: 2 new finding(s), e.g. Needs attention item 'Deals stuck in a stage': kind 'stuck_deal', missing []
-- BLOCKS: standards: 8 new finding(s), e.g. event Marbella Homes LLC: placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)
+- Nothing blocks the publish.

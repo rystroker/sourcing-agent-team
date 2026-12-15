@@ -1,7 +1,7 @@
 {
  "version": 1,
  "about": "One lifecycle for a lead (builder + site), from filing to Deal. Every event in data/events/funnel.csv names one of these stages; scripts/events.py checks stage, outcome and order against this file. Parameters only: the why and Ryan's words are in ryan-principles.md (2026-12-14, Lead Ledger plan) and rules/prioritization-log.csv.",
- "enforce_from": null,
+ "enforce_from": "2026-12-15",
  "phases": [
   "intake",
   "decision",
@@ -86,7 +86,8 @@
     "Allocation",
     "Radar",
     "Needs contact",
-    "Needs email"
+    "Needs email",
+    "Needs HubSpot"
    ]
   },
   "hs_company": {
@@ -193,7 +194,8 @@
     "removed",
     "disqualified",
     "callback",
-    "finished"
+    "finished",
+    "window_closed"
    ]
   },
   "submitted": {
@@ -280,7 +282,8 @@
    "Ryan",
    "Ben Conte",
    "Michael Lipman",
-   "rep"
+   "rep",
+   "builder"
   ],
   "systems": [
    "script",

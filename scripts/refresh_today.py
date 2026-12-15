@@ -22,7 +22,8 @@ import argparse, json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (script, raw folder whose plan.json marks a pull planned today)
 PULLS = [("pull_company_match.py", "company-match"), ("pull_lead_hubspot.py", "lead-hubspot"), ("pull_rough_activity.py", "rough-activity"),
-         ("pull_board_hubspot.py", "board-hubspot"), ("pull_my_projects.py", "my-projects"), ("pull_history.py", "history")]
+         ("pull_board_hubspot.py", "board-hubspot"), ("pull_my_projects.py", "my-projects"), ("pull_history.py", "history"),
+         ("pull_scoreboard_deals.py", "scoreboard-deals")]   # the Scoreboard's deals and game points (2026-12-15)
 
 
 def steps(date):

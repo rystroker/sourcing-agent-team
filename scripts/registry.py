@@ -131,6 +131,11 @@ def observations(date=None):
         for name, x in json.load(open(p, encoding="utf-8")).items():
             if isinstance(x, dict) and x.get("hubspot_company_id"):
                 obs.append((name, str(x["hubspot_company_id"]), "hubspot:board"))
+    dp = _newest("data/hubspot/builder-deals-*.csv", date)   # Builder Deal Pipeline companies (Lead Ledger chunk 2: deal events key by id)
+    if dp:
+        for r in csv.DictReader(open(dp, encoding="utf-8")):
+            if r.get("company_id") and r.get("company_name"):
+                obs.append((r["company_name"], str(r["company_id"]), "hubspot:deals"))
     for r in load_lookup():   # what HubSpot says (daily lookup): a match ties the name to that company
         if r.get("verdict") in ("match", "chosen") and r.get("company_id"):
             obs.append((r["builder"], r["company_id"], "hubspot:lookup"))

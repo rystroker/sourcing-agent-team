@@ -27,9 +27,12 @@ def schema(path=SCHEMA):
     return json.load(open(path, encoding="utf-8"))
 
 
-def validate(e, life=None, sch=None, version=1):
-    """-> [(kind, message)] for one event dict; [] when it meets the contract."""
+def validate(e, life=None, sch=None, version=None):
+    """-> [(kind, message)] for one event dict; [] when it meets the contract. The version is the row's schema_version
+    (1 when absent) unless given."""
     life, sch = life or lifecycle(), sch or schema()
+    if version is None:
+        version = int(e.get("schema_version") or 1) if str(e.get("schema_version") or "1").isdigit() else 1
     errs = []
     for f in sch["required"]:
         if not (e.get(f) or "").strip():
@@ -74,7 +77,9 @@ def order_errors(events, life=None):
         st, pid, bid = e.get("stage", ""), e.get("project_id", ""), e.get("builder_id", "")
         need = req.get(st)
         if need and not (set(need) & (seen[pid] | seen[bid])):
-            out.append(("illegal_order", f"{st} for {e.get('builder') or bid} on {e.get('ts')} with none of {need} before it"))
+            legacy = str(e.get("schema_version") or "1") == "1"   # v1 rows are history: reported, never enforced (chunk 2)
+            out.append(("legacy_order" if legacy else "illegal_order",
+                        f"{st} for {e.get('builder') or bid} on {e.get('ts')} with none of {need} before it"))
         seen[pid].add(st)
         seen[bid].add(st)
     return out
@@ -111,7 +116,10 @@ def selftest():
         ("bad timestamp fails", "bad_ts" in {k for k, _ in validate(dict(good, ts="12/14/2026"), life, sch)}),
         ("v2 needs event_time", "missing_event_time" in {k for k, _ in validate(good, life, sch, version=2)}),
         ("free outcome stage passes", validate(dict(good, stage="deal", outcome="Any deal name"), life, sch) == []),
-        ("released before picked is illegal", bool(order_errors([dict(good, stage="released", outcome="Mike")], life))),
+        ("released before picked is illegal", ("illegal_order" in {k for k, _ in order_errors([dict(good, stage="released", outcome="Mike", schema_version="2")], life)})),
+        ("a v1 row out of order is legacy, not illegal", {k for k, _ in order_errors([dict(good, stage="released", outcome="Mike")], life)} == {"legacy_order"}),
+        ("a v2 row needs recorded_time", "missing_recorded_time" in {k for k, _ in validate(dict(good, schema_version="2", event_time="2026-12-14"), life, sch)}),
+        ("a v2 row with both times passes", validate(dict(good, schema_version="2", event_time="2026-12-14", recorded_time="2026-12-15T00:30:00Z"), life, sch) == []),
         ("picked then released is legal", not order_errors([dict(good, stage="picked", outcome="Mike"),
                                                             dict(good, stage="released", outcome="Mike", ts="2026-12-15")], life)),
         ("every stage in funnel.ORDER is in the lifecycle", set(_funnel_order()) <= set(life["stages"])),
@@ -145,7 +153,7 @@ def main():
     if a.test:
         return selftest()
     r = report()
-    print(f"{r['events']} events; {r['rows_with_errors']} rows break the v1 contract (enforced from: {r['enforce_from'] or 'not yet, report only'})")
+    print(f"{r['events']} events; {r['rows_with_errors']} rows break the contract (enforced from: {r['enforce_from'] or 'not yet, report only'})")
     for k, n in r["kinds"].items():
         print(f"  {k:18} {n:5}  e.g. {r['examples'][k]}")
     return 0

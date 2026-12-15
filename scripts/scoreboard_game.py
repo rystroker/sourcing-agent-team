@@ -10,8 +10,11 @@ import argparse, datetime as dt, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scoreboard_page as SP   # noqa: E402
 
-LABELS = [("engaged", "New builder engaged"), ("submissions", "Project submission"), ("capital_review", "Capital Review"),
+# Ryan, 2026-12-15: "Remove Capital Review and LOI as a counted stage for points - this is a top of funnel focus".
+ALL_LABELS = [("engaged", "New builder engaged"), ("submissions", "Project submission"), ("capital_review", "Capital Review"),
           ("loi", "Deal (LOI issued)")]
+LABELS = [(k, l) for k, l in ALL_LABELS
+          if k in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules", "weekly-goals.json"), encoding="utf-8"))["points"]]
 
 
 def deal_counts(deals, owner, a, b):
@@ -20,9 +23,9 @@ def deal_counts(deals, owner, a, b):
     if the deal went Lost/Dead or HOLD without reaching Capital Review."""
     xs = [x for x in (deals or {}).get("cohort", []) if x.get("owner_id") == owner]
     subs = [x for x in xs if x.get("submitted") and a <= x["submitted"] <= b]
-    banked = [x for x in subs if x.get("capital_review")]
+    # a submission scores when it enters New Submission; it drops if the deal went Lost/Dead or HOLD before Capital Review
     dropped = [x for x in subs if not x.get("capital_review") and x.get("stage") in ("Lost/Dead", "HOLD")]
-    return {"submissions": len(banked), "pending": len(subs) - len(banked) - len(dropped), "dropped": len(dropped),
+    return {"submissions": len(subs) - len(dropped), "pending": 0, "dropped": len(dropped),
             "capital_review": sum(1 for x in xs if x.get("capital_review") and a <= x["capital_review"] <= b),
             "loi": sum(1 for x in xs if x.get("loi") and a <= x["loi"] <= b)}
 
@@ -30,7 +33,9 @@ def deal_counts(deals, owner, a, b):
 def game(D, date):
     """The head-to-head for one run date: points per rep this round and last round, from HubSpot counts."""
     G = D["goal"]
-    deals = SP.jl(os.path.join(SP.ROOT, "runs", date, "scoreboard-deals.json"))
+    import glob as _g   # the newest deal pull on or before the date, as the page's deal list reads it
+    fs = sorted(f for f in _g.glob(os.path.join(SP.ROOT, "runs", "*", "scoreboard-deals.json")) if f.split(os.sep)[-2] <= date)
+    deals = SP.jl(fs[-1]) if fs else None
     PT = SP.jl(os.path.join(SP.ROOT, "rules", "weekly-goals.json"))["points"]
     w0, w1 = G["window"]
     p0 = (dt.date.fromisoformat(w0) - dt.timedelta(days=28)).isoformat()
