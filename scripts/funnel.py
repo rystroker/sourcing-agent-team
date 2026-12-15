@@ -172,21 +172,44 @@ def gate_sig(g):
     return " ".join(f"{k}{GATE_MARK.get((v or {}).get('result'), '?')}" for k, v in (g or {}).items())
 
 
+def _engine(day_dir):
+    """{lead id: gates.json row} from the gate engine's run that day (scripts/gates.py), or {} before it ran."""
+    p = os.path.join(day_dir, "gates.json")
+    if not os.path.exists(p):
+        return {}, ""
+    g = json.load(open(p, encoding="utf-8"))
+    return {r["id"]: r for r in g.get("rows", [])}, g.get("rules_hash", "")
+
+
 def qualified(date=None):
-    """One event per lead per change (leads plan): a lead's first appearance, and each day its stage or gates differ."""
+    """One event per lead per change (leads plan): a lead's first appearance, and each day its stage or gates differ.
+    The gate engine rides on the same event (Ryan, 2026-12-15: gates "integrated with the project ledger"): when
+    runs/<d>/gates.json exists, rule_version is its rules hash and detail carries {"engine": step, sig, evidence}. An event
+    also fires when only the engine's result changed. An event carrying the engine's result has event_id ending ":e<sig
+    hash>", so a replay adds nothing and an event logged before the engine ran keeps its plain id. outcome stays the lead's stage until cutover."""
+    import hashlib
     out, last = [], {}
     for p in _runs("leads.json", date):
         d, rel = _day(p), os.path.relpath(p, ROOT)
+        E, rh = _engine(os.path.dirname(p))
         for x in json.load(open(p, encoding="utf-8")).get("leads", []):
+            en = E.get(x["id"])
             sig = (x.get("stage"), gate_sig(x.get("gates")))
-            if last.get(x["id"]) == sig:
+            esig = (en or {}).get("sig", "")
+            prev = last.get(x["id"])
+            if prev and prev[:2] == sig and (not esig or prev[2] == esig):
                 continue
-            last[x["id"]] = sig
+            last[x["id"]] = (sig[0], sig[1], esig or (prev[2] if prev else ""))
             e = _ev(d, x.get("builder"), None, x["id"], "qualified", sig[0], sig[1], actor="script", src=rel, project=x.get("project"))
             if x.get("builder_id"):   # already the registry key (lead_triage resolves it)
                 e["builder_id"], e["project_id"] = x["builder_id"], f"{x['builder_id']}|{x['id']}"
-            e["event_id"] = f"qualified:{x['id']}:{d}"
-            e["detail"] = json.dumps({"pattern": x.get("pattern", "")})
+            det = {"pattern": x.get("pattern", "")}
+            if en:
+                det["engine"] = {"step": en.get("step", ""), "sig": esig, "evidence": en.get("evidence", {})}
+                e["rule_version"] = rh
+            # an event carrying the engine's result has its own id: a plain one logged before the engine ran stays as it was
+            e["event_id"] = f"qualified:{x['id']}:{d}" + (":e" + hashlib.md5(esig.encode()).hexdigest()[:8] if esig else "")
+            e["detail"] = json.dumps(det)
             out.append(e)
     return out
 
@@ -313,9 +336,26 @@ def self_test():
         ROOT = keep
     assert [(e["ts"], e["outcome"]) for e in qe] == [("2026-12-09", "Checking"), ("2026-12-11", "Pool")], "one event per change"
     assert qe[1]["reason"] == "homebuilder+ reachable?"
+    # the gate engine rides on the event (2026-12-15): rule_version + detail.engine; an engine-only change fires; replay is idempotent
+    json.dump({"rules_hash": "abc123def456", "rows": [{"id": "L1", "step": "Pool", "sig": "timely+ approval+", "evidence": {}}]},
+              open(os.path.join(q, "2026-12-11", "gates.json"), "w"))
+    os.makedirs(os.path.join(q, "2026-12-12")); json.dump({"leads": [{"id": "L1", "builder": "B1", "stage": "Pool", "gates": G("pass"), "pattern": "loan CLEAR"}]},
+                                                       open(os.path.join(q, "2026-12-12", "leads.json"), "w"))
+    json.dump({"rules_hash": "abc123def456", "rows": [{"id": "L1", "step": "Needs HubSpot", "sig": "timely+ hubspot?", "evidence": {"hubspot": "x"}}]},
+              open(os.path.join(q, "2026-12-12", "gates.json"), "w"))
+    keep, ROOT = ROOT, os.path.dirname(q)
+    try:
+        qe2 = qualified()
+    finally:
+        ROOT = keep
+    eng = [e for e in qe2 if e["rule_version"]]
+    assert [(e["ts"], json.loads(e["detail"])["engine"]["step"]) for e in eng] == [("2026-12-11", "Pool"), ("2026-12-12", "Needs HubSpot")], eng
+    assert all(":e" in e["event_id"] for e in eng) and qe2[0]["event_id"] == "qualified:L1:2026-12-09"
+    p2 = os.path.join(tempfile.mkdtemp(), "f.csv")
+    assert len(sync(path=p2, events=qe2)) == 3 and len(sync(path=p2, events=qe2)) == 0, "a second replay adds 0 rows"
     pr = precision(qe)
     assert list(pr.values()) == [{"pooled": 1, "dealt": 0, "engaged": 0, "submitted": 0}]
-    print("funnel self-test: 6 passed")
+    print("funnel self-test: 9 passed")
 
 
 def main():
