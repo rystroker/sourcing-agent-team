@@ -579,7 +579,8 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-game .g-h,#s-game .g-r,#s-game .g-v,#s-game .g-pt,#s-game td,#s-game small,#s-game .g-wd,#s-game .g-ws,#s-game .g-li,#s-game .g-lr,#s-game .g-ft{color:var(--k-text-2)}
 #s-game td.n,#s-game .g-lr b,#s-game .g-li em{color:var(--k-text)}
 #s-game .g-p,#s-game .g-w{background:var(--k-surface);border-color:var(--k-border)}#s-game .g-p.lead{border-color:var(--k-text)}
-#s-game .g-w.past{background:var(--k-surface)}#s-game .g-w.live{border-color:var(--k-text)}
+#s-game .g-w.past{background:var(--k-surface)}#s-game .g-w.live{border-color:#004080;box-shadow:0 0 0 1px #004080}   /* Ryan, 2026-12-15: "you don't need to force the yellow ... just use a blue or dark blue": this week's level in Avenue One Dark Blue */
+@media (prefers-color-scheme:dark){#s-game .g-w.live{border-color:#80C0FF;box-shadow:0 0 0 1px #80C0FF}}
 #s-game td,#s-game .g-lg{border-color:var(--k-border)}#s-game .g-li b{background:var(--k-surface);color:var(--k-text);border:1px solid var(--k-border)}
 .dn{color:var(--k-text-2)}.at-tile.t-bad{border-left-color:var(--k-bad)}.at-tile.t-bad b{color:var(--k-bad)}.at-tile.t-warn{border-left-color:var(--k-border-2)}
 .tp-d i{background:#8A91A0!important}.at-bar i.c{background:#8A91A0}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
