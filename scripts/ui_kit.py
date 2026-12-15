@@ -152,6 +152,7 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-btn:hover{border-color:var(--k-action);background:var(--k-action-soft)}
 .k-btn.k-primary,.k-btn[aria-pressed=true]{background:var(--k-action);border-color:var(--k-action);color:#fff}
 .k-btn.k-primary:hover{background:var(--k-action-hover);border-color:var(--k-action-hover)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k-btn.k-primary,:root:not([data-theme="light"]) .k-btn[aria-pressed=true]{color:#111317}}:root[data-theme="dark"] .k-btn.k-primary,:root[data-theme="dark"] .k-btn[aria-pressed=true]{color:#111317}   /* dark text on the light dark-mode blue (UX gate, 2026-12-15: white was 2.2:1) */
 .k-btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
 .k-btn.k-sm{min-height:30px;padding:0 10px;font-size:var(--k-fs-xs)}
 @media (pointer:coarse){.k-btn{min-height:44px}}

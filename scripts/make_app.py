@@ -331,7 +331,7 @@ def rules_footer(run):
     if not xs:
         return ""
     li = "".join("<li>" + _h.escape(x["line"]) + "</li>" for x in xs)
-    return ('<details class="rif" style="margin:24px 0 8px;font:400 13px var(--k-f-body);color:#475467">'
+    return ('<details class="rif" style="margin:24px 0 8px;font:400 13px var(--k-f-body);color:var(--k-text-2)">'
             '<summary style="cursor:pointer;font-weight:600">Rules in force (' + str(len(xs)) + ')</summary>'
             '<ul style="margin:8px 0 0 18px;padding:0">' + li + '</ul></details>')
 
