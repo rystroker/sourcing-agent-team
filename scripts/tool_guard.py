@@ -252,6 +252,9 @@ def test():
         ("Bash", attended, True, {"command": "cd x && git add --force runs/"}),
         ("Bash", attended, True, {"command": "git -C /repo add -Af ."}),
         ("Bash", attended, False, {"command": "git add -A && git commit -m 'fix -f flag'"}),
+        ("Bash", attended, False, {"command": "cat >> notes.md <<'X'\ntool_guard blocks `git add -f`; never force\nX"}),   # text, not a command
+        ("Bash", attended, False, {"command": "echo \"never git add -f\""}),
+        ("Bash", attended, True, {"command": "ls && git add -f runs/x"}),
         ("Bash", attended, False, {"command": "git add runs/2026-12-15/scoreboard.md"}),
         ("Bash", attended, False, {"command": "rm -f x; git add y"}),
     ]
