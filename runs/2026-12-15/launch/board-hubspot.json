@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-15T14:20:49Z",
+ "_pulled_at": "2026-12-15T16:23:56Z",
  "_date": "2026-12-15",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -2031,7 +2031,7 @@
    {
     "name": "Logan Cross",
     "title": "Founder",
-    "phone": "",
+    "phone": "+18176941896",
     "email": "logan@crosscustomhomes.com"
    },
    {
@@ -2041,8 +2041,8 @@
     "email": "michael@crosscustomhomes.com"
    }
   ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 2,
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "D R HOTON TEXAS LTD": {
@@ -8644,12 +8644,12 @@
    {
     "name": "Mustafa Erkoc",
     "title": "Manager",
-    "phone": "",
+    "phone": "+18325768615",
     "email": "emre.erkoc@skylinehomes.net"
    }
   ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 1,
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "SR Homes": {
@@ -10223,12 +10223,12 @@
    {
     "name": "Parmeet Singh",
     "title": "Partner",
-    "phone": "",
+    "phone": "+16462297823",
     "email": "parmeet@veerdevelopment.com"
    }
   ],
-  "contacts_with_phone": 1,
-  "contacts_with_email_only": 2,
+  "contacts_with_phone": 2,
+  "contacts_with_email_only": 1,
   "note": ""
  },
  "Veranda Homes": {
