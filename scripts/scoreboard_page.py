@@ -581,7 +581,10 @@ details.src summary{cursor:pointer;font-weight:600}details.src{font-size:13px;co
 #s-game .g-p,#s-game .g-w{background:var(--k-surface);border-color:var(--k-border)}#s-game .g-p.lead{border-color:var(--k-text)}
 #s-game .g-w.past{background:var(--k-surface)}#s-game .g-w.live{border-color:#004080;box-shadow:0 0 0 1px #004080}   /* Ryan, 2026-12-15: "you don't need to force the yellow ... just use a blue or dark blue": this week's level in Avenue One Dark Blue */
 @media (prefers-color-scheme:dark){#s-game .g-w.live{border-color:#80C0FF;box-shadow:0 0 0 1px #80C0FF}}
-#s-game td,#s-game .g-lg{border-color:var(--k-border)}#s-game .g-li b{background:var(--k-surface);color:var(--k-text);border:1px solid var(--k-border)}
+#s-game td,#s-game .g-lg{border-color:var(--k-border)}
+/* Avenue One Yellow = a win, its only meaning on rep surfaces (Ryan, 2026-12-15: "a"): the Project submission key, and a badge when a rep has one */
+#s-game .g-win{display:inline-block;background:#FFE666;color:#111317;border:1px solid #E0C200;border-radius:999px;padding:0 7px;font-weight:700;font-size:12px;margin-left:6px}
+#s-game .g-li b.g-winb{background:#FFE666;color:#111317;border-color:#E0C200}#s-game .g-li b{background:var(--k-surface);color:var(--k-text);border:1px solid var(--k-border)}
 .dn{color:var(--k-text-2)}.at-tile.t-bad{border-left-color:var(--k-bad)}.at-tile.t-bad b{color:var(--k-bad)}.at-tile.t-warn{border-left-color:var(--k-border-2)}
 .tp-d i{background:#8A91A0!important}.at-bar i.c{background:#8A91A0}.tp-ck{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.tp-ck li{margin:3px 0}.tp-t td,.tp-t th{padding:6px 10px;vertical-align:middle}
 @media(max-width:600px){table.k-stack,table.k-stack tbody,table.k-stack tr,table.k-stack td,table.k-stack th{display:block;width:auto;text-align:left}
@@ -946,7 +949,7 @@ const L=Gm.level,P=Gm.points,wd=d=>gdt(d);
 const R=L?[...L.reps].sort((a,b)=>b.score-a.score):[],lead=R.length?R[0].score-R[1].score:0;
 const pend=c=>(c.pending?` <small>· ${c.pending} pending</small>`:"")+(c.dropped?` <small>· ${c.dropped} dropped</small>`:"");
 const card=(r,i)=>`<div class="g-p${i===0&&lead>0?" lead":""}"><div class="g-nm">${e(r.name)}</div><div class="g-sc">${r.score}</div><div class="g-pt">points this level</div>
-<table>${Gm.labels.map(([k,l])=>`<tr><td>${e(l)}${k==="submissions"?pend(r.counts):""}</td><td class="n">${r.counts[k]}</td><td class="x">× ${P[k]}</td></tr>`).join("")}</table>
+<table>${Gm.labels.map(([k,l])=>`<tr><td>${e(l)}${k==="submissions"?pend(r.counts):""}${k==="submissions"&&r.counts[k]>0?' <span class="g-win">★ win</span>':""}</td><td class="n">${r.counts[k]}</td><td class="x">× ${P[k]}</td></tr>`).join("")}</table>
 <div class="g-lr">Levels won this round: <b>${Gm.levels_won[r.name]||0}</b></div></div>`;
 const tile=w=>{const nm=w.kind==="level"?`Level ${w.level}`:"Before",win=w.winner,sc=w.reps.map(x=>`${e(x.name)} ${x.score}`).join(" · ");
 return `<div class="g-w ${w.status}${w.kind==="past"?" past":""}"><div class="g-wl">${nm}</div><div class="g-wd">${wd(w.week[0])} to ${wd(w.week[1])}</div>
@@ -960,7 +963,7 @@ el.innerHTML=`<div class="g-h">${L?`Level ${L.level} of 4 · ${wd(L.week[0])} to
 <div class="g-st">${!L?"":lead>0?`${e(R[0].name)} leads Level ${L.level} by ${lead}`:`Level ${L.level} tied at ${R[0].score}`}</div>
 ${L?`<div class="g-vs">${card(R[0],0)}<div class="g-v">VS</div>${card(R[1],1)}</div>`:""}
 <div class="g-strip">${Gm.weeks.map(tile).join("")}</div>
-<div class="g-lg" aria-label="How points work">${lg.map(([v,t,d])=>`<div class="g-li"><b>${e(v)}</b><span><em>${e(t)}</em> ${e(d)}</span></div>`).join("")}</div>
+<div class="g-lg" aria-label="How points work">${lg.map(([v,t,d])=>`<div class="g-li"><b${t==="Project submission"?' class="g-winb"':""}>${e(v)}</b><span><em>${e(t)}</em> ${e(d)}</span></div>`).join("")}</div>
 <div class="g-ft">Every count from HubSpot. Before Dec 1 the Rough did not exist, so those weeks have no engaged builders on record.</div>`}
 /* phone: the calendar keeps the last 5 working days (UX Lead gate, 2026-12-15) */
 function calPhone(){document.querySelectorAll(".cl tr").forEach(tr=>{[...tr.children].filter(c=>c.matches(".cl-c,.cl-e0,.cl-e1,.cl-dh")).slice(0,5).forEach(c=>c.classList.add("cl-old"))})}
