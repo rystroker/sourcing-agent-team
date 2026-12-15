@@ -28,3 +28,5 @@ Update: 2026-12-14 second afternoon refresh (14:47-14:55 ET, build 14:51; reques
 Update: 2026-12-14 third refresh (17:07-17:10 ET, build 17:10; requested mid-day re-run, not committed). Tails from 2026-12-08 re-pulled; cadence-arms.csv/rough-state.json were rewritten by another thread at 17:05 ET (29 ids) but the 51-id ARM list still covers them.
 
 Update: 2026-12-15 mid-day refresh (11:30 ET build; requested full refresh before app republish; not committed). Tails from 2026-12-10; Ben B1/B4 pulled in full (footers moved 85 to 86, 14 to 18).
+
+Update: 2026-12-15 17:2x ET refresh (build 17:27; requested re-run, not committed). Tails from 2026-12-12 re-pulled; ARM tails from 12-14. B1/B4 LIMIT 1 footers (89/81/20/9) differ from the id+name grouping totals (88/78/20/8): use full re-pulls to compare, they matched the files. cadence-arms.csv/rough-state.json rewritten 17:25 ET; ARM id list (56) still covers them.
