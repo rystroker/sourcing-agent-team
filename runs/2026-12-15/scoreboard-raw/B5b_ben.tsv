@@ -1,0 +1,40 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-01-01' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 37 of 37 total results.
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+Unassigned	2026-02-18T15:39:06.176Z	Unassigned
+mandrake capital partners, llc	2026-02-18T15:48:14.457Z	9127659193
+lgi homes	2026-02-17T20:16:18.892Z	17682205445
+dsld homes	2026-01-08T19:54:54.964Z	18925512234
+ole south	2026-03-11T14:41:54.413Z	19100055160
+olympia & wright homes	2026-01-15T18:57:49.767Z	20564796596
+tricor homes	2026-03-30T17:00:14.458Z	21136581747
+ashlar homes	2026-02-17T16:59:58.233Z	22556228175
+grandview custom homes	2026-03-04T18:14:18.776Z	22834150974
+crosspointe homes	2026-02-17T16:38:48.344Z	22840992538
+harpeth valley homes	2026-03-04T15:33:28.604Z	25107117655
+hearthside homes	2026-02-17T16:49:10.257Z	25182842446
+smith douglas homes	2026-03-09T17:43:11.562Z	29281365779
+rocklyn homes	2026-01-15T20:38:36.151Z	29281366343
+benjamin stout construction	2026-02-24T15:39:58.948Z	29284564405
+woodward homes	2026-03-06T19:50:33.518Z	30145784688
+cotter properties and development, llc	2026-07-08T13:28:21.535Z	30306322500
+on top building company	2026-09-01T14:23:52.554Z	30629169545
+mmg real estate advisors	2026-03-12T15:24:50.706Z	31213872452
+davis homes	2026-02-09T19:34:25.226Z	31374687509
+oak and willow builders	2026-02-18T16:22:53.083Z	31413599824
+royalcrest builders	2026-02-17T16:36:43.077Z	32412036748
+third lake development	2026-04-07T18:55:14.785Z	34939675561
+holland homes	2026-05-05T14:53:49.795Z	35132683325
+contempo properties inc	2026-03-30T21:09:45.764Z	35446959882
+nilson homes	2026-07-20T19:49:14.590Z	35658760770
+peachtree building group	2026-05-27T15:29:56.936Z	35658908757
+kerley family homes	2026-07-20T12:49:37.600Z	36283905572
+valor communities	2026-03-26T15:12:55.652Z	38702401863
+better path homes	2026-01-06T15:58:29.461Z	39089794081
+slx development	2026-04-17T15:54:12.558Z	40592104965
+new peak construction	2026-03-30T15:51:30.860Z	50631438935
+kdm development	2026-04-16T19:29:12.308Z	50795994908
+value build homes	2026-04-14T13:47:21.043Z	53392422028
+lnd homes	2026-06-11T15:03:36.460Z	54150679342
+direct residential communities	2026-07-20T12:55:47.192Z	54511323965
+american land partners	2026-02-10T16:35:03.293Z	56463170597

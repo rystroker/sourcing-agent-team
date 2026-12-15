@@ -1,0 +1,12 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-09-28' AND hs_timestamp < '2026-10-05' GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 9 of 9 total results.
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+anchor loans	2026-09-28T20:14:01Z	17682212985
+i fund cities	2026-09-28T22:04:19Z	27098610571
+southern impression homes	2026-09-30T15:29:42Z	35907423085
+banner residential	2026-09-30T15:29:42Z	38656436226
+redbud group	2026-10-01T14:40:55Z	49894508097
+new peak construction	2026-09-30T14:48:59Z	50631438935
+landmark 24 homes	2026-09-28T18:45:08Z	54596537861
+Unassigned	2026-09-30T15:29:42Z	56608405396
+avenue one	2026-09-28T18:45:08Z	60370376830

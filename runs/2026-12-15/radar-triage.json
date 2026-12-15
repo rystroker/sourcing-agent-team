@@ -1,0 +1,246 @@
+{
+ "pulled": "2026-12-15T10:35:19Z",
+ "source": "https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S triage",
+ "docs": [
+  {
+   "at": "2026-12-14T17:48:41.404Z",
+   "builder": "W & W Builders (Craig Weinstock)",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:10009651",
+   "project": "Riverside Terrace Sec 6"
+  },
+  {
+   "at": "2026-12-07T11:23:05.015Z",
+   "builder": "Riverway Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:10020720",
+   "project": "Estates at Knoll Street replat no 1"
+  },
+  {
+   "at": "2026-12-09T11:05:17.821Z",
+   "builder": "SKYLINE HOME BUILDERS LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:10025658",
+   "project": "Cullen Living"
+  },
+  {
+   "at": "2026-12-09T11:05:43.804Z",
+   "builder": "AISLA LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:10083168",
+   "project": "Aisla Villas"
+  },
+  {
+   "at": "2026-12-07T11:23:20.278Z",
+   "builder": "Kinger Development Group (Kinger Homes)",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:1649959",
+   "project": "Towns at Hayden Way"
+  },
+  {
+   "at": "2026-12-07T11:23:23.975Z",
+   "builder": "Four Corners of Charlotte",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:1650362",
+   "project": "Hirva Rose"
+  },
+  {
+   "at": "2026-12-07T11:23:30.257Z",
+   "builder": "Impression Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:1674727",
+   "project": "The Reserve At Smith Circle"
+  },
+  {
+   "at": "2026-12-07T11:23:17.576Z",
+   "builder": "South Creek Construction (Bluestream Partners)",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:1675468",
+   "project": "Bailey's Forest Ph 1 Map 1"
+  },
+  {
+   "at": "2026-12-07T11:23:28.476Z",
+   "builder": "Kinger Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:1675738",
+   "project": "Dan Hood Subdivision"
+  },
+  {
+   "at": "2026-12-07T11:23:25.176Z",
+   "builder": "Arthur Rutenberg Homes franchise (Monterey Bay Construction)",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:1676257",
+   "project": "Ferguson Farms Farmhouse Cluster - Future Lot 9"
+  },
+  {
+   "at": "2026-12-07T11:23:19.694Z",
+   "builder": "Northway Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:2712501",
+   "project": "Blacksmith Simple EC plan"
+  },
+  {
+   "at": "2026-12-07T11:23:29.663Z",
+   "builder": "Partners in Building",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:6591897",
+   "project": "Deer Run Estates"
+  },
+  {
+   "at": "2026-12-07T11:23:22.548Z",
+   "builder": "Cross Custom Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi:6724566",
+   "project": "FULSHEAR ROSE ESTATES"
+  },
+  {
+   "at": "2026-12-09T11:05:15.824Z",
+   "builder": "Phil Stone Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:10639132",
+   "project": "GOVERNORS CLUB STONEBROOK"
+  },
+  {
+   "at": "2026-12-09T11:05:50.303Z",
+   "builder": "LAMCO CUSTOM BUILDERS LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:11271190",
+   "project": "Bella Brook Place"
+  },
+  {
+   "at": "2026-12-07T11:23:09.799Z",
+   "builder": "TL Hardin Group",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:11517480",
+   "project": "TL Hardin"
+  },
+  {
+   "at": "2026-12-09T11:05:31.688Z",
+   "builder": "Hayden Marshburn Custom Homes LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:1408173",
+   "project": "3636 BAILEY MEADOWS DR"
+  },
+  {
+   "at": "2026-12-09T11:05:30.904Z",
+   "builder": "Speight Built, Llc",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:1408175",
+   "project": "6812 BRIXLEY CIR RALEIGH 27614"
+  },
+  {
+   "at": "2026-12-07T11:23:27.924Z",
+   "builder": "Robuck Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:14880695",
+   "project": "Summerdale II"
+  },
+  {
+   "at": "2026-12-07T11:23:30.977Z",
+   "builder": "Family Building Company",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:19399255",
+   "project": "Subdivision - Regulated SUB26-0062"
+  },
+  {
+   "at": "2026-12-07T11:23:23.274Z",
+   "builder": "Scott Lee Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:2502283",
+   "project": "Big Pine 2"
+  },
+  {
+   "at": "2026-12-07T11:23:24.558Z",
+   "builder": "NEW HOME INC LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:2502308",
+   "project": "Fish Hawk Ranch- Phase 3, Lots 81-88"
+  },
+  {
+   "at": "2026-12-07T11:23:21.879Z",
+   "builder": "RiverWILD",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:2574254",
+   "project": "Country Store Meadows Subdivision"
+  },
+  {
+   "at": "2026-12-07T11:23:16.144Z",
+   "builder": "JSJ Builders",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:2574292",
+   "project": "Earp Farm East Subdivision ( Lots # 1 thru 13 )"
+  },
+  {
+   "at": "2026-12-09T11:05:48.988Z",
+   "builder": "SHAIL CONSTRUCTION LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:484236",
+   "project": "DSLC - Carolina Pines Multi-Family"
+  },
+  {
+   "at": "2026-12-09T11:05:30.058Z",
+   "builder": "CLEAR CONSTRUCTION GROUP LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:484350",
+   "project": "DSLC - 1013 GARDNER STREET"
+  },
+  {
+   "at": "2026-12-07T11:23:27.348Z",
+   "builder": "Caruso Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:504993",
+   "project": "Green Drive Development"
+  },
+  {
+   "at": "2026-12-07T11:23:14.665Z",
+   "builder": "Raleigh Custom Homes Inc.",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:508130",
+   "project": "2101 RESERVE LN RALEIGH 27606"
+  },
+  {
+   "at": "2026-12-09T11:05:28.805Z",
+   "builder": "Exeter Building Company",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:508137",
+   "project": "ROSEWOOD ESTATES"
+  },
+  {
+   "at": "2026-12-09T11:05:45.304Z",
+   "builder": "SHAIL CONSTRUCTION LLC",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "decision": "Approve",
+   "id": "pi_raleigh:6699335",
+   "project": "Cottages at Wellington"
+  }
+ ]
+}

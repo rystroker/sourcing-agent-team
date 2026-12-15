@@ -1,0 +1,16 @@
+# query: SELECT COMPANY.hs_object_id, COMPANY.name, MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-09-28' GROUP BY COMPANY.hs_object_id, COMPANY.name
+# footer: Showing 13 of 13 total results.
+Company name [name]	(Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]
+Unassigned	2025-08-28T13:30:00Z	Unassigned
+bridgenorth homes	2026-03-13T20:07:36.642Z	19400164942
+moda homes	2025-09-22T16:06:36.112Z	20622669075
+trilogy investment group	2026-02-09T21:30:00Z	21136524448
+historymaker homes	2026-07-20T17:39:55.379Z	22746587043
+flintrock builders	2025-09-24T17:17:25.445Z	31379989834
+trivik builders	2025-09-24T17:44:00.929Z	35592628756
+west point builders	2025-09-22T20:29:20.137Z	38842182154
+churchill real estate	2025-10-06T18:24:16.651Z	39300039832
+madison realty capital	2026-02-23T21:34:59.422Z	44999342352
+manuel builders	2026-07-20T17:56:13.441Z	48255940121
+hdi	2026-03-30T21:17:20.458Z	50113555871
+opencasa	2026-02-24T18:08:43.514Z	50526864518
