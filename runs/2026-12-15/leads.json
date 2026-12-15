@@ -108,8 +108,8 @@
 "why": "loan check loan intel"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "reachable": {
 "result": "pass",
@@ -282,7 +282,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner SUSANA SALAZAR not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -398,7 +398,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 7235 THERMAL FDP, Mecklenburg County, NC"
 },
 "reachable": {
 "result": "pass",
@@ -632,7 +632,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner CUDA INVESTMENTS LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -691,7 +691,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -808,8 +808,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner D & L BUILDING SERVICES LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -928,7 +928,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner JUAN SANCHEZ & MENCIA SANTODOMINGO not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -987,7 +987,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 17 TATER LN LILLINGTON, NC 27546"
 },
 "reachable": {
 "result": "unknown",
@@ -1045,8 +1045,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner EPIC CONSTRUCTION SERVICES LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -1105,8 +1105,8 @@
 "why": "loan check not checked"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner BRIDGEPORT HOMES LLC is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -1162,8 +1162,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -1221,8 +1221,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CHAPTER INVESTMENTS HTX V LLC is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -1279,7 +1279,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -1337,8 +1337,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner MESA VIEYRA ENTERPRISE LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -1396,8 +1396,8 @@
 "why": "loan check no address"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "fail",
+"why": "parcel owner POYTHRESS CONSTRUCTION CO INC is another builder"
 },
 "reachable": {
 "result": "unknown",
@@ -1455,8 +1455,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner AV PROPERTIES JOINT VENTURE LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -1515,7 +1515,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -1571,8 +1571,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner PARKER KEATON PROPERTIES LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -1630,8 +1630,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner BLUE ORCHID DEVELOPMENT LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -1690,7 +1690,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -1866,8 +1866,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -2043,7 +2043,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner MARCIO FERREIRA not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -2161,7 +2161,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner THOMAS LALICATA not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -2277,7 +2277,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner HOLLISTER HOUSTON INVESTMENTS LP not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -2395,7 +2395,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner DANIEL MILHOLLAND not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -2454,7 +2454,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner GAURAV JOLLY & ANUPREET JOLLY not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -2492,9 +2492,9 @@
 "date": "2026-08-12",
 "lots": "",
 "stage": "Checking",
-"pattern": "no facts yet",
+"pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "gather facts (morning run)",
+"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -2514,7 +2514,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -2574,7 +2574,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner JARED BAIR & SARAH BAIR not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -2633,7 +2633,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner PATRICK DREWS & AMY DREWS not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -2690,7 +2690,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner INTOWNHOMES LTD not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -2748,8 +2748,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner HOMES BY DICKERSON INC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -2868,7 +2868,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner MAYA ENTERPRISES GROUP LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -2926,8 +2926,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner MEBANE DEVELOPMENT I LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -2985,8 +2985,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CAPITAL PROPERTIES OF RALEIGH IV LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -3044,8 +3044,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner MODERN REAL ESTATE HOLDINGS LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -3224,7 +3224,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 5800 CHENOA DR, Wake County, NC"
 },
 "reachable": {
 "result": "unknown",
@@ -3283,7 +3283,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 3328 A S ALSTON AVE, Durham County, NC"
 },
 "reachable": {
 "result": "pass",
@@ -3398,8 +3398,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CR 1306 & 0 LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -3518,7 +3518,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner RCF I LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -3577,7 +3577,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner DEAN BYRNE & SUSAN BYRNE not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -3635,8 +3635,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner KENNETH INVESTMENT LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -3673,9 +3673,9 @@
 "date": "2026-09-25",
 "lots": 27,
 "stage": "Checking",
-"pattern": "no facts yet",
+"pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "gather facts (morning run)",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -3754,7 +3754,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 9426 Brief Rd, Mecklenburg County, NC"
 },
 "reachable": {
 "result": "pass",
@@ -3813,7 +3813,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner MECLAND LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -3871,8 +3871,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner C L HARRIS GROUP INC is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -4107,7 +4107,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner JOESPH KOEHLER not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -4227,7 +4227,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner PINE ROCK SOUTH LTD not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -4286,8 +4286,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "fail",
+"why": "parcel owner NORTH & BROADWAY TOWNHOMES OWNERS ASSN INC bought on 2026-08-24, after the filing (2026-08-18), not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -4345,8 +4345,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "pass",
-"why": "parcel owner HAYDEN MARSHBURN CUSTOM HOMES LLC is the builder (registry)"
+"result": "unknown",
+"why": "no exact parcel: 3604 BAILEY MEADOWS DR, Wake County, NC"
 },
 "reachable": {
 "result": "unknown",
@@ -4405,7 +4405,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 1012 W MURRAY AVE, Durham County, NC"
 },
 "reachable": {
 "result": "unknown",
@@ -4465,7 +4465,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -4585,7 +4585,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 3720 RANDOLPH RD, Durham County, NC"
 },
 "reachable": {
 "result": "pass",
@@ -4643,8 +4643,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "fail",
+"why": "parcel owner DRP MULTISTATE D 2 LLC bought on 2026-09-29, after the filing (2026-07-20), not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -4763,7 +4763,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner MAMDOUH KAHEEL not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -4822,7 +4822,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner MHC MAGNOLIA VILLAGE LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -4998,7 +4998,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 2634 KIRK RD, Durham County, NC"
 },
 "reachable": {
 "result": "unknown",
@@ -5176,7 +5176,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -5213,9 +5213,9 @@
 "date": "2026-06-16",
 "lots": "",
 "stage": "Checking",
-"pattern": "no facts yet",
+"pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "gather facts (morning run)",
+"next": "Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -5235,7 +5235,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner JASON ROBERT BERG REVOCABLE TRUST & KAYLEE MARIE SCHATZ REVOCABLE TRUST not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -5295,7 +5295,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 2000 CRADOCK WAY, Durham County, NC"
 },
 "reachable": {
 "result": "unknown",
@@ -5353,8 +5353,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner AC HOMES I LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -5645,7 +5645,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner ESTATE OF BARBARA BOBO ARNOLD DECEASED not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -5704,7 +5704,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -5762,8 +5762,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner AFMC HOLDING INC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -5822,7 +5822,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner PETER BAHAM not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -5881,7 +5881,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -5940,7 +5940,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -5998,8 +5998,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -6057,8 +6057,8 @@
 "why": "loan check loan intel"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CANNON OFFICE OWNER LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -6117,7 +6117,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner AERIC OAK LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -6175,8 +6175,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner LARSA PROPERTIES LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -6235,7 +6235,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -6355,7 +6355,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner FORSYTH COUNTY not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -6415,7 +6415,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner CCCRE HOLDINGS LLC not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -6474,7 +6474,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner CAROLINA FOREST PRODUCTS INC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -6651,7 +6651,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner KELLY DODSON not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -6709,8 +6709,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner RAYNA PROPERTIES LLC is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -6769,7 +6769,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -7006,8 +7006,8 @@
 "why": "no mortgage records (Wake County)"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner DEVELOPMENT PARTNERS LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -7124,8 +7124,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner CARMEL CROSSINGS LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -7184,7 +7184,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner BROOKLYN PARTNERS LLC not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -7302,7 +7302,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner KANCHO PARASHAR LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -7361,8 +7361,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner TEPHRA DEVELOPMENT LLC; HABITAT IMPROVEMENT LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -7399,9 +7399,9 @@
 "date": "2026-09-18",
 "lots": 65,
 "stage": "Checking",
-"pattern": "no facts yet",
+"pattern": "BUILDER_UNCONFIRMED",
 "owner": "Claude",
-"next": "gather facts (morning run)",
+"next": "Confirm the builder builds homes (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
@@ -7421,7 +7421,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -7480,7 +7480,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner SEMHAR WOLDESLASSIE not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -7537,7 +7537,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner TARA HELLER not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -7654,8 +7654,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner NORMAN MERRITT INVESTMENTS LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -7715,7 +7715,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -7773,8 +7773,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner REAL ESTATE PROPERTIES HOLDING LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -7833,7 +7833,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner SCOTT ADAMS not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -7891,8 +7891,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner HERSHEY WELLINGFORD INVESTMENTS LLC is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -7949,7 +7949,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 218 KENTMERE LN, York County, SC"
 },
 "reachable": {
 "result": "unknown",
@@ -8009,7 +8009,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner ETOWAH LANDING INC not tied to the builder"
 },
 "reachable": {
 "result": "pass",
@@ -8068,7 +8068,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -8127,7 +8127,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 7015 LITCHFORD RD, Wake County, NC"
 },
 "reachable": {
 "result": "unknown",
@@ -8246,7 +8246,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner INDU GROCERY LLC not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -8424,7 +8424,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
 },
 "reachable": {
 "result": "pass",
@@ -8541,8 +8541,8 @@
 "why": "no mortgage records (Wake County)"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner JAKS DEVELOPMENT GROUP LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -8602,7 +8602,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -8838,8 +8838,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "Keenan's plat: owner matches the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -8898,7 +8898,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "parcel owner not on record not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -8956,8 +8956,8 @@
 "why": "no mortgage records (Wake County)"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner WHITE OAK ESTATES LLC is the builder (registry)"
 },
 "reachable": {
 "result": "unknown",
@@ -9074,8 +9074,8 @@
 "why": "loan check CLEAR"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "fail",
+"why": "parcel owner BRYAN SUMMERS bought on 2026-07-01, after the filing (2026-06-29), not tied to the builder"
 },
 "reachable": {
 "result": "unknown",
@@ -9135,7 +9135,7 @@
 },
 "theirs": {
 "result": "unknown",
-"why": "address check not run yet"
+"why": "no exact parcel: 1889 KEENER PL, York County, SC"
 },
 "reachable": {
 "result": "unknown",
@@ -9194,8 +9194,8 @@
 "why": "loan check not checked"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner DURR CONSTRUCTION CO LLC is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -9253,8 +9253,8 @@
 "why": "loan check unclear"
 },
 "theirs": {
-"result": "unknown",
-"why": "address check not run yet"
+"result": "pass",
+"why": "parcel owner UJENZI PARTNERS LLC is the builder (registry)"
 },
 "reachable": {
 "result": "pass",
@@ -9835,8 +9835,8 @@
 "why": "200 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: no evidence yet"
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "fail",
@@ -10850,8 +10850,8 @@
 "why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
-"result": "pass",
-"why": "24 lots"
+"result": "unknown",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "pass",
@@ -12166,8 +12166,8 @@
 "why": "already building: 3 of 3 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: no evidence yet"
+"result": "pass",
+"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -13902,8 +13902,8 @@
 "why": "builder not on record"
 },
 "project": {
-"result": "pass",
-"why": "8 lots"
+"result": "unknown",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "pass",
@@ -16550,8 +16550,8 @@
 "why": "builder not on record"
 },
 "project": {
-"result": "pass",
-"why": "12 lots"
+"result": "unknown",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "unknown",
@@ -17453,8 +17453,8 @@
 "why": "builder not on record"
 },
 "project": {
-"result": "pass",
-"why": "15 lots"
+"result": "unknown",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "pass",
@@ -17753,8 +17753,8 @@
 "why": "builder not on record"
 },
 "project": {
-"result": "pass",
-"why": "10 lots"
+"result": "unknown",
+"why": "product or stage to confirm"
 },
 "not_financed": {
 "result": "pass",
@@ -18291,8 +18291,8 @@
 "why": "Plat recorded, past the window"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: no evidence yet"
+"result": "fail",
+"why": "a land developer"
 },
 "project": {
 "result": "pass",
