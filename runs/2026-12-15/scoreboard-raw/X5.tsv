@@ -1,5 +1,5 @@
-# query: X5 [pulled 2026-12-15 15:5x ET refresh]
-# footer: none [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: re-pulled live] [2026-12-15 13:4x ET refresh: re-pulled live]
+# query: X5 [pulled 2026-12-15 refresh]
+# footer: none [2026-12-15 refresh: re-read live]
 Company owner [hubspot_owner_id]	(Count) Companies [count]
 Ben Conte (404745642)	18
 Michael Lipman (81820750)	14

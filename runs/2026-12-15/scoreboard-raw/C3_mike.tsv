@@ -1,5 +1,5 @@
-# query: C3 mike [pulled 2026-12-15 15:5x ET refresh]
-# footer: Showing 3 of 47 total results. [2026-12-15 morning run 05:5x ET: re-pulled live] [2026-12-15 mid-day refresh 11:3x ET: re-pulled live] [2026-12-15 13:4x ET refresh: re-pulled live]
+# query: C3 mike [pulled 2026-12-15 refresh]
+# footer: none [2026-12-15 refresh: re-read live]
 Company name [name]	Record ID [hs_object_id]	Activity date [hs_timestamp]	Call direction [hs_call_direction]	Call outcome [hs_call_disposition]
 Flintrock Builders	123489744001	2026-12-14	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0
 KINGER DEVELOPMENT & INVESTMENTS LLC	123493683012	2026-12-14	Outbound (OUTBOUND)	b2cf5968-551e-4856-9783-52b3da59a7d0

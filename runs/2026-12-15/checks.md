@@ -48,6 +48,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | No script writes into an earlier run's folder | pass | 0 |
 | Morning run: run-status says whether the apps were published | pass | 0 |
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
+| Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
 
 ## Priority dates: every Priority project dated
 
