@@ -235,10 +235,6 @@
    "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-030)"
   },
   {
-   "id": "D-031",
-   "line": "The HubSpot health badge judges the build, not the clock: fail when a pull is missing or the build is from an earlier ET day; warn when the oldest pull is more than 1 h older than the build (a mid-day rebuild refreshes every pull, Scoreboard included); the page shows 'Data as of <time> ET' (rules/data_health.json max_gap_to_build_hours) (D-031)"
-  },
-  {
    "id": "D-032",
    "line": "Ground rule 3 gains a third use of mortgage data: (c) learning. Loan recording dates and kinds found by any check are kept in the findings ledger (data/events/findings.csv) to learn timing (filing to loan, blind spots, check yield) and to calibrate the call window and p_financed. Never a ranking input by amount, never a comparable in an opener; lender names only when Elementix types the lender as a company, otherwise its id (D-032)"
   },
@@ -253,6 +249,10 @@
   {
    "id": "D-035",
    "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank), then the Allocation Pool. A lead enters the Pool only when HubSpot holds all three (read back). Agents create the missing ones for every lead headed to the Pool, whether its contact was paid for in Elementix or came from Keenan's tab (widens ground rule 2). Until then the lead waits on the Signal Radar in 'Needs HubSpot' with what is missing and who fixes it; a possible duplicate waits there for Ryan's link-or-new call (D-035)"
+  },
+  {
+   "id": "D-036",
+   "line": "The HubSpot badge shows the last full refresh ('Last refresh <time> ET', its oldest pull) and judges its age against the clock: green up to 2 h, yellow over 2 h, red when a pull is missing today or the build is from an earlier ET day. The apps publish only while the oldest pull is at most 2 h old (refresh_today NOT READY; tool_guard refuses the Artifact publish); otherwise any thread fires the 'Data refresh' run, which also runs on a schedule. --ack needs --ryan-yes with Ryan's exact words. A mid-day Rough rebuild is safe (same-day removals and loads carry). rules/data_health.json max_age_hours (D-036)"
   }
  ]
 }
