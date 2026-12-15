@@ -4,13 +4,13 @@
 "mode": "shadow",
 "leads": 316,
 "steps": {
-"held: homebuilder": 121,
+"held: homebuilder": 124,
 "held: timely": 70,
-"waiting on homebuilder, theirs": 47,
-"your approval": 25,
-"held: project": 14,
+"waiting on homebuilder, theirs": 48,
+"your approval": 24,
+"held: project": 12,
 "waiting on homebuilder, not_financed, theirs": 11,
-"Needs HubSpot": 10,
+"Needs HubSpot": 9,
 "waiting on homebuilder, project, theirs": 9,
 "waiting on homebuilder, project, not_financed, theirs": 5,
 "waiting on project, not_financed, theirs": 2,
@@ -23,9 +23,9 @@
 "held": 70
 },
 "homebuilder": {
-"held": 125,
-"pass": 66,
-"flag": 125
+"held": 132,
+"pass": 68,
+"flag": 116
 },
 "project": {
 "pass": 193,
@@ -50,13 +50,13 @@
 "pass": 1
 },
 "approval": {
-"pass": 21,
-"n/a": 270,
-"wait": 25
+"pass": 20,
+"n/a": 272,
+"wait": 24
 },
 "hubspot": {
-"flag": 21,
-"n/a": 295
+"flag": 20,
+"n/a": 296
 },
 "owner_set": {
 "n/a": 316
@@ -66,9 +66,10 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 36
+"suggest: today yes -> engine no": 1,
+"suggest: today no -> engine yes": 35
 },
-"unexplained": 0,
+"unexplained": 1,
 "rows": [
 {
 "id": "pi:10009651",
@@ -191,14 +192,13 @@
 "id": "pi:10023688",
 "builder": "Famori family (Videlle Builders LLC)",
 "project": "Ambrose Court",
-"step": "Needs HubSpot",
-"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup? approval+ hubspot? owner_set- enrolled-",
+"step": "waiting on homebuilder, theirs",
+"sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup? approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "no exact parcel: near 13825 AMBROSE ST, HOUSTON, TX 77045",
 "contact_on_file": "none on file (HubSpot checked first)",
-"paid_lookup": "lookup done: bad_email",
-"hubspot": "Needs HubSpot: not read back yet"
+"paid_lookup": "lookup done: bad_email"
 },
 "gates": {
 "timely": {
@@ -207,7 +207,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -230,12 +230,12 @@
 "why": "lookup done: bad_email"
 },
 "approval": {
-"result": "pass",
-"why": "approved"
+"result": "n/a",
+"why": "not reachable yet"
 },
 "hubspot": {
-"result": "flag",
-"why": "Needs HubSpot: not read back yet"
+"result": "n/a",
+"why": "runs after approval"
 },
 "owner_set": {
 "result": "n/a",
@@ -4329,7 +4329,7 @@
 "step": "Needs HubSpot",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed: no evidence yet",
+"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email",
 "hubspot": "Needs HubSpot: not read back yet"
@@ -4341,7 +4341,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed: no evidence yet"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -6663,10 +6663,10 @@
 "id": "pi:1650778",
 "builder": "Carolinas Properties (Mukesh Guntaka)",
 "project": "Rayna Springs - RTAP",
-"step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet"
@@ -6677,8 +6677,8 @@
 "why": "opens 2026-12-18"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "flag",
@@ -6698,11 +6698,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "contact already on file"
+"why": "held at homebuilder"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "n/a",
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -9753,10 +9753,10 @@
 "id": "xbfbfbbfb15",
 "builder": "Red Dirt Properties of NC (owner-builder)",
 "project": "1026 Tennessee St lots",
-"step": "held: project",
-"sig": "timely+ homebuilder? projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "timely+ homebuilderx projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed: no evidence yet",
+"homebuilder": "web: web lookup: no website found",
 "project": "4 lots, under 5",
 "theirs": "address check not run yet"
 },
@@ -9766,8 +9766,8 @@
 "why": "200 days past typical first permit, no permit on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed: no evidence yet"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "held",
@@ -9787,11 +9787,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at project"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at project"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -9928,10 +9928,10 @@
 "builder": "Red Dirt Properties of NC (owner-builder)",
 "project": "Kathryn Dr SE Townhomes (832 & 836 Kathryn Dr)",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "plat 17 months old, nothing started",
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "project": "product or stage to confirm",
 "theirs": "address check not run yet"
 },
@@ -9941,8 +9941,8 @@
 "why": "plat 17 months old, nothing started"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "flag",
@@ -11875,10 +11875,10 @@
 "builder": "BP Acquisition Co LLC (Devin Solow)",
 "project": "2600 Duke Homestead",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx project+ not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet"
 },
@@ -11888,8 +11888,8 @@
 "why": "already building: 2 of 2 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "pass",
@@ -12051,10 +12051,10 @@
 "builder": "BP Acquisition Co LLC (Devin Solow)",
 "project": "2938 Ch Rd PL Revisions",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx project+ not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 3 of 3 lots permitted or sold (Keenan's tab)",
-"homebuilder": "builder not confirmed: no evidence yet",
+"homebuilder": "web: web lookup: no website found",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet"
 },
@@ -12064,8 +12064,8 @@
 "why": "already building: 3 of 3 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed: no evidence yet"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "pass",
@@ -12815,10 +12815,10 @@
 "id": "pi:12744454",
 "builder": "Innovent Capital LLC (Vibhu Sharma)",
 "project": "Amenities on Trailmobile",
-"step": "held: project",
-"sig": "timely+ homebuilder? projectx not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "held: homebuilder",
+"sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "project": "not a home-building project (project name)",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet",
@@ -12830,8 +12830,8 @@
 "why": "opens 2027-02-08"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "held",
@@ -12851,11 +12851,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "held at project"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "held at project"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -13109,10 +13109,9 @@
 "builder": "David Patterson Homes",
 "project": "Fireside Farms",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 61 of 61 lots permitted or sold (Keenan's tab)",
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
 "project": "lot count not on record",
 "not_financed": "loan check not checked",
 "theirs": "address check not run yet"
@@ -13123,8 +13122,8 @@
 "why": "already building: 61 of 61 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -15993,10 +15992,9 @@
 "builder": "David Patterson Homes",
 "project": "Kelly Mill Reserve",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 22 of 22 lots permitted or sold (Keenan's tab)",
-"homebuilder": "builder not confirmed: Builders tab: regional builder, 137 homes on record",
 "project": "lot count not on record",
 "theirs": "address check not run yet"
 },
@@ -16006,8 +16004,8 @@
 "why": "already building: 22 of 22 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed: Builders tab: regional builder, 137 homes on record"
+"result": "pass",
+"why": "web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -18285,10 +18283,10 @@
 "builder": "Ceballos Construction LLC",
 "project": "Reserve at Mayle",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "web: web lookup: no website found",
 "project": "lot count not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -18299,8 +18297,8 @@
 "why": "Plat recorded, past the window"
 },
 "homebuilder": {
-"result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"result": "held",
+"why": "web: web lookup: no website found"
 },
 "project": {
 "result": "flag",

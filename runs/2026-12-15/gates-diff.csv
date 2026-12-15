@@ -1,4 +1,5 @@
 id,builder,project,what,gate,today,engine,engine_reason,explained
+pi:10023688,Famori family (Videlle Builders LLC),Ambrose Court,suggest,homebuilder,yes,no,"waiting on homebuilder, theirs",no
 pi_raleigh:11517041,Bridgeport Homes,ATLANTIS HOMEBUYERS LLC (MIN/A),suggest,approval,no,yes,passes every gate before approval,yes
 pi:10023629,Chapter Investments HTX V LLC (plat owner),Chapter at Bland replat no 1,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10022365,Adeo Homes LLC,Braeswood Park Estate,suggest,approval,no,yes,passes every gate before approval,yes
@@ -22,7 +23,6 @@ x80e4cc841e,PINNACLE HOMES USA LLC (owner is the builder),Providence Road Subdiv
 pi:10083168,AISLA LLC,Aisla Villas,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:484340,"ENVISION HOMES, LLC",DSLC - ENCLAVE AT DREWRY HILLS,suggest,approval,no,yes,passes every gate before approval,yes
 pi:1449728,David Patterson Homes; Hoff Homes,Shady Shores,suggest,approval,no,yes,passes every gate before approval,yes
-pi:1650778,Carolinas Properties (Mukesh Guntaka),Rayna Springs - RTAP,suggest,approval,no,yes,passes every gate before approval,yes
 pi_raleigh:484345,Waypoint Builders (Andrew Thompson),DSLC - BROOKLYN TOWNES,suggest,approval,no,yes,passes every gate before approval,yes
 pi:10010412,Alexandra McCauley (Alexandra Megan Homes / Del Vega Investments),Laverne Heights,suggest,approval,no,yes,passes every gate before approval,yes
 pi:1454240,SR Homes,Mckinley Crossing At Lanier,suggest,approval,no,yes,passes every gate before approval,yes
