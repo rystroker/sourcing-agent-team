@@ -247,6 +247,7 @@ def main():
     tp = newest("runs/*/radar-triage.json", a.date)
     vps = [p_ for p_ in sorted(glob.glob(os.path.join(ROOT, "runs", "*", "verify", "verdicts.csv"))) if p_.split(os.sep)[-3] <= a.date]
     rows = {r["id"]: r for r in lt["rows"]}
+    held_by_checks = {r["id"] for r in lt["rows"] if r.get("suggest") == "Hold"}   # was only defined in approved_calls (NameError)
     # a lead Ryan approved whose builder is now worked (in a Rough, owner cleanup) is attached at intake, not triaged
     # (scripts/lead_triage.py); it still loads, so its project joins the builder's card (2026-12-09 regression fix)
     ap_ = os.path.join(os.path.dirname(lp), "lead-attached.json")
@@ -402,6 +403,12 @@ def main():
         for x in json.load(open(prev, encoding="utf-8"))["rows"]:
             if (x.get("where") == "Allocation" and x.get("site_code") and now_where.get(x["id"]) not in (None, "Allocation")):
                 withdrawn[x["site_code"]] = x   # left the Pool this load (e.g. bad contact info): off the board too
+                continue
+            if (x.get("where") == "Allocation" and str(x.get("why", "")).startswith("approved by the Verify rule")
+                    and (x["id"] in attached or x["id"] not in rows) and x["id"] not in now_where):
+                # its builder is now worked (attached at intake: no triage, so no verdict) or its filing left Keenan's lead
+                # tab (2026-12-15: Giddens, Veer, Mangum). No verdict today is not a withdrawal: it stays in the Pool as it was
+                report.append({**x, "why": str(x.get("why", "")) + " (no verdict today: builder now worked or filing moved; kept)"})
                 continue
             if (x.get("where") == "Allocation" and str(x.get("why", "")).startswith("approved by the Verify rule")
                     and x["id"] not in {i for i, c in calls.items() if c.get("decision") == "Approve"} and x.get("site_code")):
