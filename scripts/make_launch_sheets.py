@@ -916,7 +916,7 @@ const sh=(k,l,c)=>`<button type="button" class="sortb${c?" "+c:""}" data-s="${k}
 /* Ryan, 2026-12-15: "the Allocation Pool should default to collapsing the Allocated group. and it should be showing me (0)
    To Be Allocated": one fixed header counts what is left to allocate, shown even at 0; Allocated stays shut until opened */
 const toAlloc=()=>D.filter(r=>callable(r)&&eb(r)!==AL&&!P[key(r)]).length;   /* no pick yet */
-const pendAlloc=()=>D.filter(r=>callable(r)&&eb(r)!==AL&&P[key(r)]).length;   /* picked, waiting for Release */
+const pendAlloc=()=>pending().length;   /* picked, waiting for Release: the number the Release button acts on (UX Lead) */
 const NONE_LEFT="Nothing left to allocate. Every builder is allocated or passed.";
 function list(){let h="",b=0;const nTo=toAlloc(),nP=pendAlloc();h+=`<div class="band">To be allocated (${nTo})</div>`+(nTo?"":`<div class="k-muted" style="padding:10px 12px;font-size:13px">${nP?`Every builder has a pick. ${nP} wait${nP===1?"s":""} for Release.`:NONE_LEFT}</div>`);order().forEach(i=>{const r=D[i];if(eb(r)!==b){b=eb(r);const n=D.filter(x=>eb(x)===b).length;
 h+=`<button class="bandbtn${b>4&&b!==AL?" late":""}" data-band="${b}" aria-expanded="${open[b]}"><span>${b===AL?"Allocated":e(BANDS[b])} (${n})</span><span>${open[b]?"Hide":"Show"}</span></button>`}
