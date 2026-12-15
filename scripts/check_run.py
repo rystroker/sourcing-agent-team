@@ -1386,7 +1386,8 @@ def self_test():
     json.dump({"sources": {"hubspot": {"label": "HubSpot", "kind": "refresh", "status": "ok"}}}, open(_hp, "w"))
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
     import make_app as _MA   # both apps built from this run (lock step) by the one build, base case
-    _MA.build_all(os.path.basename(tmp), os.path.join(tmp, "launch"))
+    _MA.STUB_MISSING = True   # for this whole test process: a fresh checkout lacks the git-ignored call-sheet page, so every
+    _MA.build_all(os.path.basename(tmp), os.path.join(tmp, "launch"))   # build here (base, plant, one-build) uses a placeholder
     json.dump([], open(os.path.join(tmp, "gtm-decisions.json"), "w"))
     json.dump({"rows": []}, open(os.path.join(tmp, "lead-triage.json"), "w"))   # base: an empty triage list
     _lh = os.path.join(tmp, "lead-hubspot.json")   # base: a lead pull that matches its schema
