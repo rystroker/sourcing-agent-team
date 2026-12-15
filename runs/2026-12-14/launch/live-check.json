@@ -1,14 +1,14 @@
 {
  "gtm": {
-  "status": "block",
-  "message": "gtm: OUTSIDE PUBLISH FOUND. The live page is not v140 (published by MAIN TRUNK THREAD 2026-12-15T00:06:59Z). Someone changed it outside git (e.g. the chat on the app page). Port it: read live, diff, move the change into code. Or get Ryan's yes to overwrite. Do not publish over it.",
+  "status": "pass",
+  "message": "gtm: live page is v141 as published by SCOREBOARD-8.5 (2026-12-15T00:14:13Z)",
   "live_sha256": "b9fb5c1330b75cecfc15b10e77a1416c827fb946c0c1069082ef050c23cd162f",
-  "checked_utc": "2026-12-15T00:14:56Z"
+  "checked_utc": "2026-12-15T00:15:43Z"
  },
  "reps": {
-  "status": "block",
-  "message": "reps: OUTSIDE PUBLISH FOUND. The live page is not v192 (published by MAIN TRUNK THREAD 2026-12-15T00:06:59Z). Someone changed it outside git (e.g. the chat on the app page). Port it: read live, diff, move the change into code. Or get Ryan's yes to overwrite. Do not publish over it.",
+  "status": "pass",
+  "message": "reps: live page is v193 as published by SCOREBOARD-8.5 (2026-12-15T00:14:13Z)",
   "live_sha256": "81e199f7557686ac4a5d6f6de998d9b20a4e23c300feb964f124e4dbe78f47f2",
-  "checked_utc": "2026-12-15T00:14:56Z"
+  "checked_utc": "2026-12-15T00:15:43Z"
  }
 }

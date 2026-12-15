@@ -34,7 +34,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
-| Every Allocation builder has a HubSpot company | FAIL | 1 |
+| Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
 | Decisions register: valid, and its view is generated | pass | 0 |
@@ -64,12 +64,8 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
-## Every Allocation builder has a HubSpot company
-
-- LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
-
 ## Publish gate
 
-Rule: no_regression; flags never block (county, dates, hubspot_link, pool_hubspot, touches).
+Rule: no_regression; flags never block (county, dates, hubspot_link, touches).
 
 - Nothing blocks the publish.

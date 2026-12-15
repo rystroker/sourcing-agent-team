@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "built_at": "2026-12-15T00:12:53Z",
+ "built_at": "2026-12-15T00:15:51Z",
  "built_on_et": "2026-12-14",
  "sources": {
   "hubspot": {
@@ -30,10 +30,10 @@
   },
   "sheet": {
    "status": "ok",
-   "headline": "Since yesterday: 6 new projects, 0 projects newly dated, 0 new leads",
+   "headline": "Since yesterday: 5 new projects, 0 projects newly dated, 0 new leads",
    "detail": [
     "Pulled today (2026-12-14).",
-    "Since the last pull (2026-12-11): 6 new projects, 0 projects newly dated, 0 new leads.",
+    "Since the last pull (2026-12-11): 5 new projects, 0 projects newly dated, 0 new leads.",
     "Keenan last edited the sheet Dec 11, 5:49 PM ET."
    ],
    "last_edit": "2026-12-11T22:49:54.940Z",
@@ -96,9 +96,9 @@
    "status": "ok",
    "n_due": 0,
    "n_blocking": 0,
-   "headline": "34 of 37 Priority projects checked",
+   "headline": "33 of 36 Priority projects checked",
    "detail": [
-    "9 are in Wake County, which has no mortgage data on record.",
+    "8 are in Wake County, which has no mortgage data on record.",
     "Checks dated Dec 7 to Dec 14."
    ],
    "oldest": "2026-12-07",
