@@ -21,6 +21,8 @@ import argparse, csv, datetime as dt, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import facts as F  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+import pii as PII  # noqa: E402
 
 MIN_LOTS = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["lot_band"]["min"]
 
@@ -115,7 +117,7 @@ def main():
     a = ap.parse_args()
     today = dt.date.fromisoformat(a.date)
     snap = os.path.join(ROOT, "data", f"sheet-{a.date}")
-    vals = json.load(open(os.path.join(snap, "raw", "new-leads-00.json"), encoding="utf-8"))
+    vals = json.load(open(PII.full_path(os.path.join(snap, "raw", "new-leads-00.json")), encoding="utf-8"))   # private full copy when the repo file holds tokens
     head, rows = vals[0], [r + [""] * (len(vals[0]) - len(r)) for r in vals[1:] if any(c.strip() for c in r)]
     with open(os.path.join(snap, "new-leads.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(head); w.writerows(rows)

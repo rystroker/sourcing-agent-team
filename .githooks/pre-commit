@@ -1,0 +1,8 @@
+#!/bin/bash
+# Every commit, in every session (Mac, cloud thread, the 5:30 am routine): a staged phone or email becomes a token
+# (lib/pii.py; the value stays in HubSpot). Never blocks a commit (Ryan, 2026-12-15: "The problem is how often this
+# prevents pushes or commits"). Turned on per checkout by the SessionStart hook in .claude/settings.json.
+cd "$(git rev-parse --show-toplevel)" || exit 0
+out=$(python3 -I lib/pii.py --clean-staged 2>&1) || true
+[ -n "$out" ] && echo "$out" >&2
+exit 0
