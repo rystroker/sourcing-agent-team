@@ -1,17 +1,17 @@
 {
 "date": "2026-12-15",
-"rules_hash": "e46a5bedc518",
+"rules_hash": "4aa9b2c903b6",
 "leads": 316,
 "steps": {
-"held: homebuilder": 98,
+"held: homebuilder": 99,
 "held: timely": 70,
-"waiting on homebuilder, theirs": 49,
-"your approval": 38,
+"waiting on homebuilder, theirs": 48,
+"your approval": 33,
 "waiting on homebuilder, project, theirs": 15,
 "held: project": 15,
-"waiting on homebuilder, not_financed, theirs": 13,
+"Needs HubSpot": 12,
+"waiting on homebuilder, not_financed, theirs": 12,
 "waiting on homebuilder, project, not_financed, theirs": 8,
-"Needs HubSpot": 6,
 "waiting on project, not_financed, theirs": 2,
 "waiting on project, theirs": 2
 },
@@ -22,9 +22,9 @@
 "held": 70
 },
 "homebuilder": {
-"held": 102,
-"pass": 52,
-"flag": 162
+"held": 103,
+"pass": 65,
+"flag": 148
 },
 "project": {
 "pass": 193,
@@ -49,14 +49,14 @@
 "pass": 1
 },
 "approval": {
-"pass": 15,
-"n/a": 263,
-"wait": 38
+"pass": 21,
+"n/a": 262,
+"wait": 33
 },
 "hubspot": {
-"flag": 10,
+"flag": 16,
 "pass": 5,
-"n/a": 301
+"n/a": 295
 },
 "owner_set": {
 "n/a": 316
@@ -67,7 +67,7 @@
 },
 "diffs": {
 "pool: today yes -> engine no": 5,
-"suggest: today no -> engine yes": 43
+"suggest: today no -> engine yes": 44
 },
 "rows": [
 {
@@ -134,7 +134,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -290,7 +290,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -446,7 +446,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -602,7 +602,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -654,7 +654,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -706,7 +706,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -810,7 +810,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -862,7 +862,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -914,7 +914,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -966,7 +966,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -1010,7 +1010,7 @@
 "id": "pi_raleigh:11517041",
 "builder": "Bridgeport Homes",
 "project": "ATLANTIS HOMEBUYERS LLC (MIN/A)",
-"step": "your approval",
+"step": "Needs HubSpot",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1018,7 +1018,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -1041,12 +1041,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -1070,7 +1070,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -1122,7 +1122,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1174,7 +1174,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1226,7 +1226,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -1278,7 +1278,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1330,7 +1330,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1374,15 +1374,15 @@
 "id": "pi:10022365",
 "builder": "Adeo Homes LLC",
 "project": "Braeswood Park Estate",
-"step": "your approval",
+"step": "Needs HubSpot",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "in the window, 17 days to typical first permit"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -1405,12 +1405,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -1434,7 +1434,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1486,7 +1486,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1538,7 +1538,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1642,7 +1642,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1694,7 +1694,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1746,7 +1746,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -1798,7 +1798,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1842,7 +1842,7 @@
 "id": "pi:10314658",
 "builder": "Risewell Homes",
 "project": "The Canopies Sec 6",
-"step": "your approval",
+"step": "Needs HubSpot",
 "gates": {
 "timely": {
 "result": "pass",
@@ -1850,7 +1850,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -1873,12 +1873,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -1902,7 +1902,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1954,7 +1954,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1998,15 +1998,15 @@
 "id": "pi_raleigh:1454113",
 "builder": "Marquis Homes / Snyder Hankins Custom Homes",
 "project": "Averette Reserve Subdivision",
-"step": "your approval",
+"step": "Needs HubSpot",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "plat in review 2026-10-14 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-07: in the window, 82 days to typical first permit"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -2029,12 +2029,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -2058,7 +2058,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -2110,7 +2110,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2162,7 +2162,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2214,7 +2214,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: web: web lookup"
 },
 "project": {
 "result": "pass",
@@ -2318,7 +2318,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: contact email · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -2370,7 +2370,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2422,7 +2422,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2474,7 +2474,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -2526,7 +2526,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -2578,7 +2578,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2630,7 +2630,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2682,7 +2682,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2734,7 +2734,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -2786,7 +2786,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -2942,7 +2942,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3046,7 +3046,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3098,7 +3098,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -3150,7 +3150,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3202,7 +3202,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3254,7 +3254,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3358,7 +3358,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -3410,7 +3410,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3558,15 +3558,15 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "waiting on homebuilder, not_financed, theirs",
+"step": "Needs HubSpot",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "plan approved 2026-09-02 (104 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: local builder, 2 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -3586,15 +3586,15 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, not_financed, theirs"
+"why": "waits until gates 1-5 pass: not_financed, theirs"
 },
 "approval": {
-"result": "n/a",
-"why": "not reachable yet"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -3618,7 +3618,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -3670,7 +3670,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -3722,7 +3722,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -3878,7 +3878,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -4034,7 +4034,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -4190,7 +4190,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -4294,7 +4294,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -4346,7 +4346,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -4390,7 +4390,7 @@
 "id": "pi_raleigh:508144",
 "builder": "Marquis Homes & Co",
 "project": "Clemons Falls Subdivision",
-"step": "your approval",
+"step": "Needs HubSpot",
 "gates": {
 "timely": {
 "result": "pass",
@@ -4398,7 +4398,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "web not checked yet: checked: no website of its own confirmed"
 },
 "project": {
 "result": "pass",
@@ -4421,12 +4421,12 @@
 "why": "contact already on file"
 },
 "approval": {
-"result": "wait",
-"why": "ready for your approval"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -4450,7 +4450,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -4554,7 +4554,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -4606,7 +4606,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -4710,7 +4710,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -4762,7 +4762,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -4814,7 +4814,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -4866,7 +4866,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -4918,7 +4918,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -4970,7 +4970,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5022,7 +5022,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -5074,7 +5074,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5126,7 +5126,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5178,7 +5178,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -5230,7 +5230,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5282,7 +5282,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5334,7 +5334,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5386,7 +5386,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -5438,7 +5438,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -5490,7 +5490,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5542,7 +5542,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -5594,7 +5594,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -5646,7 +5646,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -5698,7 +5698,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -5750,7 +5750,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5802,7 +5802,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5854,7 +5854,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5906,7 +5906,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -5958,7 +5958,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -6010,7 +6010,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -6062,7 +6062,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6106,15 +6106,15 @@
 "id": "pi:1650324",
 "builder": "Rea Farms Construction",
 "project": "Rea Farms Major Infrastructure",
-"step": "waiting on homebuilder, theirs",
+"step": "held: homebuilder",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "in the window, 72 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "held",
+"why": "a land developer"
 },
 "project": {
 "result": "pass",
@@ -6134,11 +6134,11 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, theirs"
+"why": "held at homebuilder"
 },
 "approval": {
 "result": "n/a",
-"why": "not reachable yet"
+"why": "held at homebuilder"
 },
 "hubspot": {
 "result": "n/a",
@@ -6166,7 +6166,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6218,7 +6218,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -6270,7 +6270,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -6322,7 +6322,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -6374,7 +6374,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6478,7 +6478,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6530,7 +6530,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6634,7 +6634,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -6686,7 +6686,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -6738,7 +6738,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -6790,7 +6790,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6842,7 +6842,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -6894,7 +6894,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -6946,7 +6946,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -6998,7 +6998,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -7050,7 +7050,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -7101,8 +7101,8 @@
 "why": "in the window, 31 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -7154,7 +7154,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7257,8 +7257,8 @@
 "why": "in the window, 19 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 134 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -7414,7 +7414,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7465,8 +7465,8 @@
 "why": "in the window, 10 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -7518,7 +7518,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7570,7 +7570,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -7622,7 +7622,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -7726,7 +7726,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7778,7 +7778,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -7830,7 +7830,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7882,7 +7882,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7934,7 +7934,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -8090,7 +8090,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -8142,7 +8142,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -8246,7 +8246,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -8298,7 +8298,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -8557,8 +8557,8 @@
 "why": "in the window, 3 days to typical first permit"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "web: web lookup; Builders tab: independent builder, 4 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -8714,7 +8714,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "held",
@@ -8766,7 +8766,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -8818,7 +8818,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9130,7 +9130,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "held",
@@ -9182,7 +9182,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -9234,7 +9234,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -9338,7 +9338,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9442,7 +9442,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -9546,7 +9546,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9598,7 +9598,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9650,7 +9650,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9702,7 +9702,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9858,7 +9858,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -10014,7 +10014,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -10066,7 +10066,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10118,7 +10118,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Builders tab: regional builder, 23 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -10170,7 +10170,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "held",
@@ -10222,7 +10222,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -10274,7 +10274,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Builders tab: national builder, 78 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -10326,7 +10326,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: independent builder, 64 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10378,7 +10378,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -10430,7 +10430,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -10482,7 +10482,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "held",
@@ -10690,7 +10690,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10742,7 +10742,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -10794,7 +10794,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: regional builder, 1549 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -10846,7 +10846,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -11158,7 +11158,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "held",
@@ -11210,7 +11210,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -11314,7 +11314,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -11470,7 +11470,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -11522,7 +11522,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup"
 },
 "project": {
 "result": "pass",
@@ -11626,7 +11626,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "flag",
@@ -11730,7 +11730,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: local builder, 10 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -11834,7 +11834,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -11938,7 +11938,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -12042,7 +12042,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: local builder, 10 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -12145,8 +12145,8 @@
 "why": "already building: 51 of 51 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 88 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -12198,7 +12198,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: local builder, 7 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -12302,7 +12302,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -12822,7 +12822,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "flag",
@@ -12925,8 +12925,8 @@
 "why": "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -13186,7 +13186,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -13653,8 +13653,8 @@
 "why": "in the window, 52 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 60 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -13757,8 +13757,8 @@
 "why": "already building: 20 of 20 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -13810,7 +13810,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "flag",
@@ -13862,7 +13862,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup"
 },
 "project": {
 "result": "held",
@@ -14226,7 +14226,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: Builders tab: regional builder, 137 homes on record"
 },
 "project": {
 "result": "flag",
@@ -14278,7 +14278,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -14329,8 +14329,8 @@
 "why": "already building: 5 of 5 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: local builder, 42 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -14434,7 +14434,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -14954,7 +14954,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: Builders tab: regional builder, 90 homes on record"
 },
 "project": {
 "result": "held",
@@ -15265,8 +15265,8 @@
 "why": "already building: 85 of 85 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -15630,7 +15630,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -15682,7 +15682,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Builders tab: local builder, 83 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -15734,7 +15734,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Builders tab: independent builder, 334 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -15786,7 +15786,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: independent builder, 54 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -15838,7 +15838,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -15890,7 +15890,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "held",
@@ -15942,7 +15942,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: independent builder, 121 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -15994,7 +15994,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -16046,7 +16046,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -16098,7 +16098,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -16150,7 +16150,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup"
 },
 "project": {
 "result": "pass",
@@ -16202,7 +16202,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -16306,7 +16306,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -16358,7 +16358,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "pass",
