@@ -1,5 +1,5 @@
 {
- "pulled_at": "2026-12-15T11:05:00Z",
+ "pulled_at": "2026-12-15T18:09:00Z",
  "window_start": "2026-12-01",
  "engaged": [
   {
@@ -121,6 +121,12 @@
    "name": "Exeter Building Company",
    "owner": "81820750",
    "day": "2026-12-14"
+  },
+  {
+   "id": "39089917359",
+   "name": "Skyline Homes",
+   "owner": "404745642",
+   "day": "2026-12-15"
   }
  ],
  "submitted": [
@@ -147,6 +153,12 @@
    "name": "HDI_VCI_KNX",
    "owner": "81820750",
    "day": "2026-12-11"
+  },
+  {
+   "id": "69881774736",
+   "name": "Kinger_Alderwood_CLT",
+   "owner": "81820750",
+   "day": "2026-12-15"
   }
  ],
  "capital_review": [

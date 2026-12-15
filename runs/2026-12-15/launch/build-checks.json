@@ -1,6 +1,7 @@
 {
  "date": "2026-12-15",
  "findings": {
+  "ack_ryan": [],
   "briefs": [],
   "build": [],
   "call_list": [],
@@ -40,10 +41,7 @@
   "rules": [],
   "run_status": [],
   "schema": [],
-  "scoreboard": [
-   "Needs attention item 'Deals stuck in a stage': kind 'stuck_deal', missing []",
-   "Needs attention item 'Open deals with no next step': kind 'no_next_step', missing []"
-  ],
+  "scoreboard": [],
   "standards": [],
   "touches": [],
   "triage": [],

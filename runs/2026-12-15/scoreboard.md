@@ -20,12 +20,12 @@ Projects delivered to the Capital Team this month:  **4** (+0)  | target: not ap
   Capital Review by month (D1): 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 4
 
 ## Engaged → Project submissions
-Engaged builders that became Project submissions this month: **3 of 121 Engaged**  (Project submissions this month: 4 Projects, 3 from a builder that had entered Engaged at some point; 121 = companies at lifecycle Engaged right now, all owners; queries D4, G1)
+Engaged builders that became Project submissions this month: **3 of 120 Engaged**  (Project submissions this month: 4 Projects, 3 from a builder that had entered Engaged at some point; 120 = companies at lifecycle Engaged right now, all owners; queries D4, G1)
   - NovaCasa_BellaBrooke_RDU: owner Ben Conte, submitted 2026-12-01, now HOLD; builder entered Engaged 2026-11-03, 2026-11-06
   - HDI_VCI_KNX: owner Michael Lipman, submitted 2026-12-11, now Capital Review; builder never entered Engaged (HubSpot has no Engaged date)
   - WickendenPartners_Facility_CLT: owner Michael Lipman, submitted 2026-12-11, now New Submission; builder entered Engaged 2025-09-10
   - DalamarHomes_BorrowingBase: owner Ben Conte, submitted 2026-12-11, now New Submission; builder entered Engaged 2026-11-12
-  Engaged right now by owner: Ben Conte 32, Unassigned 25, Ryan Stroker 24, Michael Lipman 16, Gavin OHara 8, Jeremy King 5, Christopher Hubler 4, Kyle Beyer 2, Justin Martina 2, Max Weaver 1, Trevor Barran 1, Jason Savage 1
+  Engaged right now by owner: Ben Conte 31, Unassigned 25, Ryan Stroker 24, Michael Lipman 16, Gavin OHara 8, Jeremy King 5, Christopher Hubler 4, Kyle Beyer 2, Justin Martina 2, Max Weaver 1, Trevor Barran 1, Jason Savage 1
 
 ## New builders per rep (replied or met)             vs volume target
 | Rep | yesterday | this week | this month | target/day | target/month | replies (MTD) | Engaged (MTD) | Project submissions (MTD) |
@@ -87,7 +87,7 @@ Unlogged-activity flags:
 - Michael Lipman: outreach-attempted date set on 185 companies, latest date **2026-08-06** (property is not being kept current; X2, X3); 0 of them have no call, email or meeting logged on the company (X1).
 - Michael Lipman: 14 of 16 Engaged builders have no outreach-attempted date, 13 have no Engaged date, 0 have nothing logged at all (X4, X5, X6). Names: Roofstock, Google, Maymont Homes, Zenodro Homes, Roots Real Estate, Option One, River North Real Estate Partners, Viera Builders, Flint Development, GEM Venture Partners, Merino & Associates, BUILDI, BBE Law, Exeter Building Company
 - Ben Conte: outreach-attempted date set on 294 companies, latest date **2026-11-04** (property is not being kept current; X2, X3); 0 of them have no call, email or meeting logged on the company (X1).
-- Ben Conte: 19 of 32 Engaged builders have no outreach-attempted date, 19 have no Engaged date, 1 have nothing logged at all (X4, X5, X6). Names: Mandrake Capital Partners, LLC, RCM, Precision Custom Homes, MMG Real Estate Advisors, Davis Homes, JR Homes of Alabama LLC, Sangster Investments, LLC, Skyline Homes, Widewaters, Your Business, Broadtail Homes, The Beach Company, Centennial Homes, Equilibrium Advisory Partners, LLC, ARK Homes, (no name), cmllcs.com, Axhoj Enterprises, Level Up Contracting
+- Ben Conte: 19 of 31 Engaged builders have no outreach-attempted date, 19 have no Engaged date, 1 have nothing logged at all (X4, X5, X6). Names: Mandrake Capital Partners, LLC, RCM, Precision Custom Homes, MMG Real Estate Advisors, Davis Homes, JR Homes of Alabama LLC, Sangster Investments, LLC, Skyline Homes, Widewaters, Your Business, Broadtail Homes, The Beach Company, Centennial Homes, Equilibrium Advisory Partners, LLC, ARK Homes, (no name), cmllcs.com, Axhoj Enterprises, Level Up Contracting
 - Overdue 2+ business days, 2026-12-15: Michael Lipman: Ascot Homes: Day 6 Email 2 5 bd late, Day 8 follow-up call 3 bd late
 - Overdue 2+ business days, 2026-12-15: Michael Lipman: BUILD RALEIGH, LLC: Day 5 follow-up call 2 bd late
 - Overdue 2+ business days, 2026-12-15: Michael Lipman: Caruso Homes: Day 8 follow-up call 3 bd late
@@ -181,7 +181,7 @@ Each ID is defined, with its SQL, in `reference/scoreboard-queries.md`; raw resu
 Number to query: Capital Review (D1, D3) · Project submissions (D2, D4, D5) · Deals, LOI Issued (D7, D8) · Engaged now (G1) · Engaged entered (G2, G2d) · emails sent (E1) · replies (E2, C2, M1) · calls (C1, C2, C3) · meetings (M1) · new builders (B1 to B5) · cadence (K1, K2) · callbacks (CB1) · cross-checks (X1 to X7).
 
 ## Check
-Mid-day refresh 2026-12-15 (build 11:30 ET): tails re-pulled live from 2026-12-10 (E/C/M/K), 2026-12-07 (weekly, G2, D5/D6), D1-D8, G1, X1-X7, C3, ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered; 'removed' slots excluded), B1/B4 for Ben in full (86 and 18 rows, footers match; Michael B1 77/B4 8 footers unchanged). Ben's 43 candidate new-builder ids are all covered by V2/V5 (empty). Spot re-checks: Michael emails 12-14: E1 9 = 9 distinct K1 activity ids, Ben calls 12-15 = 6 = K2 rows 6; D2 December 4 = 4 distinct deals in D4. Engagement: RWh/MWf re-pulled to run date+1, EM Ben Dec 27, Michael 28. Layout unchanged; no number estimated. Raw header/footer tags added to every changed file.
+Mid-day refresh 2026-12-15 (build 11:30 ET): tails re-pulled live from 2026-12-10 (E/C/M/K), 2026-12-07 (weekly, G2, D5/D6), D1-D8, G1, X1-X7, C3, ARM-E/C/R/M/D (56 ids, diffed against cadence-arms.csv and rough-state slots: all covered; 'removed' slots excluded), B1/B4 for Ben in full (86 and 18 rows, footers match; Michael B1 77/B4 8 footers unchanged). Ben's 43 candidate new-builder ids are all covered by V2/V5 (empty). Spot re-checks: Michael emails 12-14: E1 9 = 9 distinct K1 activity ids, Ben calls 12-15 = 6 = K2 rows 6; D2 December 4 = 4 distinct deals in D4. Engagement: RWh/MWf re-pulled to run date+1, EM Ben Dec 27, Michael 28. Layout unchanged; no number estimated. Raw header/footer tags added to every changed file. | 13:10 ET refresh: tails from 2026-12-12 re-pulled live for E1/E2/E3/C1/C2/M1/K1/K2 (both reps), D1-D8, G1, G2, G2d, X1-X6, C3 re-read; changes vs 11:30: D2 December 4 to 5, G1 Ben Engaged 32 to 31, Ben sent emails 12-15 7 to 8, Michael incoming emails week 12-14 6 to 11. B1/B4 LIMIT 1 footers unchanged (86/77/18/8) and file rows = footer+1. ARM-* and X7 not re-pulled this refresh (carried from 11:30). Spot re-run: D2 Dec count and Ben's 12-15 sent emails agree with the screen.
 
 ## Trailing 8 weeks
 Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunday; last row is this week to date). Window starts 2026-10-19.
@@ -199,7 +199,7 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-12-07 | 31 | 3 | 34 | 3 | 4 | 3 | 2 | 2 | 2 |
 | 2026-12-14 (to date) | 11 | 5 | 16 | 4 | not logged (Michael) | 0 | 2 | 0 | 0 |
 | **8-week average** | 27.1 | 0.5 | 27.6 | 2.6 | 7.1 | 1.4 | 1.2 | 0.9 | 0.4 |
-(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 6 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 11 (E3); only those on sourcing-flagged companies count as replies.)
 
 **Ben Conte**
 | week of | emails sent | calls out | touches | new builders | replies | meetings | Engaged | Project submissions | Capital Review |
@@ -212,10 +212,10 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-11-23 | 18 | 0 | 18 | 5 | 10 | 0 | 1 | 0 | 1 |
 | 2026-11-30 | 43 | 7 | 50 | 6 | 16 | 1 | 8 | 1 | 1 |
 | 2026-12-07 | 18 | 11 | 29 | 5 | 16 | 6 | 6 | 1 | 1 |
-| 2026-12-14 (to date) | 10 | 6 | 16 | 0 | not logged (Ben) | 5 | 2 | 0 | 0 |
+| 2026-12-14 (to date) | 11 | 6 | 17 | 0 | not logged (Ben) | 5 | 2 | 0 | 0 |
 | **8-week average** | 29.0 | 2.2 | 31.2 | 5.1 | 17.0 | 2.9 | 2.9 | 1.0 | 0.8 |
-(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 19 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 50, 10-12: 65, 10-19: 58, 10-26: 62, 11-02: 133, 11-09: 81, 11-16: 72, 11-23: 25, 11-30: 58, 12-07: 31, 12-14: 20 (E3); only those on sourcing-flagged companies count as replies.)
 
-Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 4 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 4 (D2).
+Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 4 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 5 (D2).
 
-_Generated 2026-12-15T11:31:17-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-15T13:10:15-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
