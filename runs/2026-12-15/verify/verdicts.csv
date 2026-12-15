@@ -84,7 +84,7 @@ pi:1449711,Edward Andrews Homes (eahomes.com),Clear path,,,LOTS_UNKNOWN,Read the
 pi_raleigh:484340,"ENVISION HOMES, LLC",Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),owned by Ben Conte
 pi_raleigh:24292667,Highlands at Highgrove LLC (David Raynor),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:1449728,David Patterson Homes; Hoff Homes,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude),
-pi:1650778,Carolinas Properties (Mukesh Guntaka),Clear path,,,BUILDER_UNCONFIRMED;LOAN_UNCLEAR;LOTS_UNKNOWN,"Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+pi:1650778,Carolinas Properties (Mukesh Guntaka),Clear path,,,LOAN_UNCLEAR;LOTS_UNKNOWN,"Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 pi:10019126,ZC Estates LLC (Daniel Zairick),Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
 pi:1650757,Lanier/Van Sickle Construction Services,Clear path,,,BUILDER_UNCONFIRMED;LOTS_UNKNOWN;PRODUCT_OR_STAGE,Confirm the builder builds homes (Claude); Read the lot count from the plat or agenda (Claude); Confirm for-sale homes and a plan or plat stage (Claude),NO_CONTACT
 pi:1650324,Rea Farms Construction,Reconsider,,,NOT_A_BUILDER,,
@@ -144,24 +144,3 @@ pi:1666569,A. Sydes Construction,Reconsider,,,NOT_A_BUILDER,,not a home-building
 pi:10311572,Kendall Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT;owned by Michael Lipman
 pi_raleigh:507935,TRIPP LOYD BUILDERS LLC,Approve,,,OK,,NO_CONTACT
 pi:1652147,D.R. Horton,Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
-pi_raleigh:24071085,BP Acquisition Co LLC (Devin Solow),Clear path,,,LOAN_UNCLEAR,"Read the loan record: on this project's lots, and what kind (Claude)",
-pi:11499988,3G Construction Group; ARISTIDES GARCIA HOMES; Ashlyn Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:1651984,Barringer Homes,Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
-pi:1651124,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_ADDRESS
-pi:1651123,DreamKey Partners (nonprofit),Reconsider,,,NOT_A_BUILDER,,name matches a not-a-builder pattern
-x030027452b,Deep Roots Group LLC,Reconsider,,,TOO_LATE,,"plan approved 2025-08-04, over 12 months ago; plat not on record"
-x5398d74a5a,DIO Custom Homes (RF Property Holdings LLC),Reconsider,,,TOO_LATE,,"plan approved 2025-03-20, over 12 months ago; plat not on record"
-xcd92766a83,PINNACLE HOMES USA LLC (owner is the builder),Reconsider,,,TOO_LATE,,"plan approved 2023-11-03, over 12 months ago; plat not on record"
-pi:12744454,Innovent Capital LLC (Vibhu Sharma),Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
-pi:1449927,David Patterson Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),
-pi:1449272,EA Homes (Edward Andrews Homes),Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)
-pi_raleigh:24294427,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT;NO_ADDRESS
-pi:4923482,Four South Group,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:1449652,Southwyck Homes,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT;owned by Michael Lipman
-pi_raleigh:502412,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:1651447,,Clear path,,,BUILDER_UNCONFIRMED;PRODUCT_OR_STAGE,Confirm the builder builds homes (Claude); Confirm for-sale homes and a plan or plat stage (Claude),NO_CONTACT;NO_ADDRESS
-pi:1651446,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:1651445,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:1450750,Sharp Residential,Clear path,,,LOTS_UNKNOWN,Read the lot count from the plat or agenda (Claude),NO_CONTACT
-pi:1650743,,Clear path,,,BUILDER_UNCONFIRMED,Confirm the builder builds homes (Claude),NO_CONTACT
-pi:1650734,Legacy Prime Services LLC,Reconsider,,,NOT_A_BUILDER,,not a home-building project (project name)

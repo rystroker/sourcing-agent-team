@@ -4751,7 +4751,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "unknown",
@@ -6688,17 +6688,17 @@
 "date": "2026-10-26",
 "lots": "",
 "stage": "Checking",
-"pattern": "BUILDER_UNCONFIRMED",
+"pattern": "LOAN_UNCLEAR",
 "owner": "Claude",
-"next": "Confirm the builder builds homes (Claude); Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
+"next": "Read the loan record: on this project's lots, and what kind (Claude); Read the lot count from the plat or agenda (Claude)",
 "gates": {
 "timely": {
 "result": "pass",
 "why": "opens 2026-12-18"
 },
 "homebuilder": {
-"result": "unknown",
-"why": "builder not confirmed: lean: only land / A&D loans on record"
+"result": "pass",
+"why": "Verify facts: homebuilder; lean: only land / A&D loans on record · agrees with Keenan"
 },
 "project": {
 "result": "unknown",
@@ -12695,7 +12695,7 @@
 "date": "2025-08-04",
 "lots": 16,
 "stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
+"pattern": "rule: ",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -12752,7 +12752,7 @@
 "date": "2025-03-20",
 "lots": 21,
 "stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
+"pattern": "rule: ",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
@@ -12809,7 +12809,7 @@
 "date": "2023-11-03",
 "lots": 5,
 "stage": "Not a fit",
-"pattern": "rule: TOO_LATE",
+"pattern": "rule: ",
 "owner": "nobody",
 "next": "watch for a new filing",
 "gates": {
