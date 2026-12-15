@@ -153,7 +153,9 @@ def build(date):
     out["engaged_names"] = {tag: engaged_names(st, tag) for tag, _n, _s in REPS}
     out["relationships"] = relationships(date)
     out["loop_due"] = {tag: {"last": loop_due(st, tag, (out["reps"][tag].get("last_working_day") or {}).get("date") or ""),
-                             "today": loop_due(st, tag, date)} for tag, _n, _s in REPS}
+                             "today": loop_due(st, tag, date),
+                             "week": loop_due_range(st, tag, wk, date)} for tag, _n, _s in REPS}
+    out["week_mon"] = wk
     eo = (sb.get("engaged_to_submissions") or {}).get("engaged_now_by_owner") or {}
     out["engaged_owned"] = {tag: eo.get(name) for tag, name, _s in REPS}   # companies at HubSpot's Engaged stage, by owner
     import loop as _LP                                # the Loop's terms from its one definition (audit, 2026-12-14)
@@ -270,6 +272,13 @@ def relationships(date):
     for t in out:
         out[t].sort(key=lambda x: (x["stage"] != "Engaged", -x["deals"], x["last_touch"] or ""))
     return out
+
+
+def loop_due_range(st, tag, a, b):
+    """Loop steps due from day a to day b (Mon to today: the week's quota so far) and how many were done."""
+    ps = [p for s in (((st.get("reps") or {}).get(tag) or {}).get("slots") or []) for p in (s.get("plays") or [])
+          if a <= str(p.get("due") or "") <= b and p.get("status") not in ("control", "not started", "off")]
+    return {"due": len(ps), "done": sum(1 for p in ps if p.get("done"))}
 
 
 def loop_due(st, tag, day):
@@ -622,7 +631,7 @@ try{rep=localStorage.getItem("sb-rep")||rep;per=localStorage.getItem("sb-per")||
 const HASH=(location.hash||"").replace("#","").toLowerCase().split("/"),LOCK=REPS.includes(HASH[0]);if(LOCK)rep=HASH[0];
 /* Build 5 (panel round 4: "one screen" vs "show me every deal"): three views. Today is the short daily screen; Pipeline
    holds every deal, the forecast and the funnels, open; Relationships lists every company the reps own at Engaged or later. */
-const VW={today:"Today",pipeline:"Pipeline",relationships:"Relationships"};let vw=VW[HASH[1]]?HASH[1]:VW[HASH[0]]?HASH[0]:"today";
+const VW={today:"This week",pipeline:"Pipeline",relationships:"Relationships"};let vw=VW[HASH[1]]?HASH[1]:VW[HASH[0]]?HASH[0]:"today";
 const my=d=>MO[+String(d).slice(5,7)-1]+" "+String(d).slice(0,4),pc=(a,b)=>b?Math.round(100*a/b):null;
 const fm=x=>x==null?null:!x?"no size":x>=1e6?"$"+(x/1e6).toFixed(x>=1e7?0:1)+"M":"$"+Math.round(x/1e3)+"K";
 const gdt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
@@ -810,7 +819,8 @@ const lp=r=>{const L=(LD[r]||{}).last||{};return L.due?L.done/L.due:null};
 const rank=false&&S.length>1&&lp(S[0])!=null&&lp(S[1])!=null&&lp(S[0])!==lp(S[1])?Object.fromEntries([...S].sort((a,b)=>lp(b)-lp(a)).map((r,i)=>[r,i+1])):null;
 const spark=r=>{if(!C)return "";const v=C.days.map(d=>{const x=(C.reps[r]||{})[d]||{};return (x.calls||0)+(x.emails||0)}),m=Math.max(1,...v);
 return `<span class="tp-sp" title="calls + emails, ${e(gdt(C.days[0]))} to ${e(gdt(C.days[C.days.length-1]))}">${v.map(x=>`<i style="height:${Math.max(2,Math.round(18*x/m))}px"></i>`).join("")}</span> <small class="k-muted">${v.reduce((a,b)=>a+b,0)}</small>`};
-const rows=S.map(r=>{const x=D.reps[r].last_working_day||{},L=(LD[r]||{}).last||{},T=(LD[r]||{}).today||{},mn=nx.filter(d=>d.rep===r).length;
+/* Ryan, 2026-12-15: "Change "TODAY" to "this Week"": Monday to today, the week's numbers */
+const rows=S.map(r=>{const x=(D.reps[r].periods||{}).week_to_date||{},L=(LD[r]||{}).week||{},T=(LD[r]||{}).today||{},mn=nx.filter(d=>d.rep===r).length;
 const tone=!L.due?"neutral":L.done>=L.due?"ok":L.done>0?"warn":"bad";
 const todo=[late(r)?`<a href="#at-late_loop">${late(r)} late Loop step${late(r)>1?"s":""}</a>`:"",T.due?`${T.due} Loop step${T.due>1?"s":""} due today`:"",open(r)>0?`fill ${open(r)} Rough slot${open(r)>1?"s":""}`:"",mn?`<a href="#at-no_next_step">next step on ${mn} deal${mn>1?"s":""}</a>`:""].filter(Boolean).join(" · ");
 return `<tr>${rank?`<td class="n"><b>#${rank[r]}</b></td>`:""}<th>${Kit.rep(D.reps[r].short)}</th><td class="n">${L.due?Kit.chip(`${L.done} of ${L.due}`,tone):"–"}</td><td class="n">${x.calls_outbound??0}</td><td class="n">${x.emails_sent??0}</td><td class="n">${x.meetings??0}</td><td>${spark(r)}</td><td>${todo||'<span class="empty">nothing due</span>'}</td></tr>`}).join("");
@@ -828,8 +838,8 @@ const maths=`<details class="at-fold"><summary>The maths</summary><ul class="gl-
 const verdict=true?`<p class="tp-l"><b>Round goal:</b> ${G.goals.engaged} new builders engaged each by ${e(gdt(G.window[1]))}.</p>${S.length>1?"":`<p class="tp-l"><b>Next:</b> ${late(S[0])?`do your ${late(S[0])} late Loop step${late(S[0])>1?"s":""}, then `:""}${open(S[0])>0?`fill your ${open(S[0])} open Rough slot${open(S[0])>1?"s":""}: each one is a builder you are not working yet.`:"work today's Loop steps."}</p>`}`
 :`<p class="tp-l"><b>Verdict: not reachable at today's pace.</b> About ${fE} engaged by ${e(gdt(G.window[1]))} (goal ${gE}) and ${fS} submissions (goal ${gS}). The reps start ${did.toFixed(1)} builders a week; the goal needs ${need}.</p>
 <p class="tp-l"><b>Fix:</b> keep both Roughs full. ${cap} slots × one builder per 2-week Loop = about <b>${capWk} starts a week</b>, enough for the ${need} needed; <b>${empty} slots are empty today</b>. Submissions: most must come from <a href="#rel">existing relationships</a>${top5.length?`; quiet ones with deals: ${top5.map(x=>`${e(x.company)} (${e(D.reps[x.rep].short)}, ${x.deals})`).join(", ")}`:""}.</p>${maths}`;
-el.innerHTML=`<p class="tp-call"><b>Today</b></p>${ck.length?`<p class="tp-call"><b>Ryan today</b></p><ul class="tp-ck">${ck.map(x=>`<li>☐ ${x}</li>`).join("")}</ul>`:""}
-<div class="k-tw"><table class="k-table tp-t k-stack"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps ${e(ldl)}<small style="display:block;font-weight:400">done of due: the daily quota</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches, 10 days</th><th>Do today</th></tr></thead><tbody>${rows}</tbody></table></div>
+el.innerHTML=`<p class="tp-call"><b>This week</b> <span class="k-muted" style="font-weight:400;font-size:13px">${e(gdt(G.week_mon||G.window[0]))} to today</span></p>${ck.length?`<p class="tp-call"><b>Ryan today</b></p><ul class="tp-ck">${ck.map(x=>`<li>☐ ${x}</li>`).join("")}</ul>`:""}
+<div class="k-tw"><table class="k-table tp-t k-stack"><thead><tr>${rank?'<th class="n" title="by Loop steps done of due, last working day; manager view only">Rank</th>':""}<th></th><th class="n">Loop steps this week<small style="display:block;font-weight:400">done of due so far</small></th><th class="n">Calls</th><th class="n">Emails</th><th class="n">Meetings</th><th>Touches, 10 days</th><th>To do</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${verdict}`}
 /* Ryan, 2026-12-14: the reps' weekly goal. Headline = new builders engaged over 4 weeks; floor = started this week;
    score = Project submissions over the same 4 weeks. Goals: rules/weekly-goals.json. Build 3: forecast chip per rep, a
@@ -925,9 +935,10 @@ const card=(r,i)=>`<div class="g-p${i===0&&lead>0?" lead":""}"><div class="g-nm"
 const tile=w=>{const nm=w.kind==="level"?`Level ${w.level}`:"Before",win=w.winner,sc=w.reps.map(x=>`${e(x.name)} ${x.score}`).join(" · ");
 return `<div class="g-w ${w.status}${w.kind==="past"?" past":""}"><div class="g-wl">${nm}</div><div class="g-wd">${wd(w.week[0])} to ${wd(w.week[1])}</div>
 <div class="g-ww">${w.status==="future"?"to play":win==null?"no points":win==="tie"?"Tie":(w.status==="live"?"leading: ":"👑 ")+e(win)}</div><div class="g-ws">${w.status==="future"?"":sc}</div></div>`};
+/* Ryan, 2026-12-15: "Remove Capital Review and LOI as a counted stage for points - this is a top of funnel focus" */
 const lg=[["+"+P.engaged,"New builder engaged","a builder from your Rough replies, has a connected call or meets you"],
-["+"+P.submissions,"Project submission","counts once the project reaches Capital Review; pending until then; drops if the deal is lost or put on HOLD first"],
-["+"+P.capital_review,"Capital Review","a project reaches the capital team"],["+"+P.loi,"Deal","a capital partner issues an LOI"],
+["+"+P.submissions,"Project submission","a project you bring enters New Submission; it drops if the deal is lost or put on HOLD before Capital Review"],
+["0","Capital Review and Deals","no points: this game is the top of the funnel"],
 ["0","Calls and emails","they move builders along; they score nothing"],["👑","Each week is a level","most points that week wins it; 4 levels make a round"]];
 el.innerHTML=`<div class="g-h">${L?`Level ${L.level} of 4 · ${wd(L.week[0])} to ${wd(L.week[1])} · ${Gm.level_days_left} day${Gm.level_days_left===1?"":"s"} left`:`Round ${Gm.round}`}</div>
 <div class="g-st">${!L?"":lead>0?`${e(R[0].name)} leads Level ${L.level} by ${lead}`:`Level ${L.level} tied at ${R[0].score}`}</div>
