@@ -95,7 +95,8 @@ def decide(row, facts, today=None, tie=None):
     # builders already worked (in a Rough, on a call sheet, Engaged, Lost, a departed owner, a deal) never reach here:
     # scripts/lead_triage.py attaches their filings to the builder's record at intake (Ryan, 2026-12-08: "a bandaid")
     hs = hard_stop(row)
-    if role == "developer" or hs:
+    bv = verdict_for(row, facts, today.isoformat() if today else None) if row else ("unknown", [], None)
+    if role == "developer" or hs or bv[0] == "not":
         codes.append("NOT_A_BUILDER")
         if hs:
             flags.append(hs)
@@ -107,7 +108,7 @@ def decide(row, facts, today=None, tie=None):
         return "Reconsider", codes, [], flags
     if no_date:
         codes.append("NO_DATE"); fixes.append(fix("NO_DATE"))
-    if role in ("land_entity", "unknown"):
+    if bv[0] != "homebuilder" and role != "homebuilder":   # our own verdict (Ryan, 2026-12-15); Keenan's status is an input
         codes.append("BUILDER_UNCONFIRMED"); fixes.append(fix("BUILDER_UNCONFIRMED"))
     if loan == "UNCLEAR":
         codes.append("LOAN_UNCLEAR"); fixes.append(fix("LOAN_UNCLEAR"))
@@ -127,6 +128,97 @@ def decide(row, facts, today=None, tie=None):
     if owner:
         flags.append(f"owned by {owner}")
     return ("Clear path" if fixes else "Approve"), codes or ["OK"], fixes, flags
+
+
+# ------------------------------------------------------------------ our own builder verdict (Ryan, 2026-12-15)
+# "Use Keenan's confirmed, probable or unclear as an input, but you need to use your own logic to agree or disagree w his
+# status"; "nothing should be waiting on Keenan, everything that we need is in the projects tab of the signal explorer".
+BE = _P["intake"].get("builder_evidence") or {}
+_TAB = {}
+
+
+def _sheet_file(name, date=None):
+    ps = sorted(glob.glob(os.path.join(ROOT, "data", "sheet-*", name)))
+    ps = [x for x in ps if not date or x.split(os.sep)[-2][6:] <= date]
+    return ps[-1] if ps else None
+
+
+def projects_tab(date=None):
+    """{lead id: row} from the Signal Explorer Projects tab (data/sheet-<d>/consolidated.csv, its lead_id column), and
+    {builder name: Builders tab row}. Newest sheet on or before date."""
+    if date not in _TAB:
+        by_lead, by_b = {}, {}
+        p = _sheet_file("consolidated.csv", date)
+        for r in (csv.DictReader(open(p, encoding="utf-8")) if p else []):
+            for i in re.split(r"[;,|]", r.get("lead_id") or ""):
+                if i.strip():
+                    by_lead[i.strip()] = r
+        b = _sheet_file("builders.csv", date)
+        for r in (csv.DictReader(open(b, encoding="utf-8")) if b else []):
+            if RG.norm(r.get("builder") or ""):
+                by_b[RG.norm(r["builder"])] = r
+        _TAB[date] = (by_lead, by_b)
+    return _TAB[date]
+
+
+def _keenan(row, tab):
+    return ((tab or {}).get("builder_confidence") or row.get("builder_confidence") or "").strip().lower()
+
+
+def builder_verdict(row, facts, tab=None, builders_row=None, web=None):
+    """-> (verdict homebuilder / not / unknown, [evidence], agrees with Keenan: True / False / None).
+    Our signals, each independent: Claude's role research (Verify facts), the web lookup, the Builders tab (a builder type
+    and homes on record), Keenan's own status only when it is in intake.builder_evidence.keenan_signal. Keenan's status is
+    an input, never the decider: a hard "not" (the name screen, a land developer) overrides it, and it never passes alone."""
+    facts, tab = facts or {}, tab or {}
+    ev, yes = [], 0
+    role = (facts.get("builder_role") or "").strip().lower()
+    hs = hard_stop(row)
+    if hs.startswith("name matches") or role == "developer":
+        ev.append("not: " + (hs or "a land developer (Verify facts)"))
+        verdict = "not"
+    else:
+        if role == "homebuilder":
+            yes += 1; ev.append("Verify facts: homebuilder")
+        w = web or ("", "")
+        if w[0] == "yes":
+            yes += 1; ev.append("web: " + (w[1] or "a homebuilder site"))
+        elif w[0] == "no" and "not a homebuilder" in (w[1] or ""):
+            ev.append("not: web lookup says not a homebuilder")
+        b = builders_row or {}
+        homes = sum(int(float(b.get(k) or 0)) for k in ("homes_building", "homes_lots_planned_platted", "homes_inventory_total"))
+        if (b.get("builder_type") or "").lower() in BE.get("builders_tab_types", []) and homes >= BE.get("builders_tab_min_homes", 1):
+            yes += 1; ev.append(f"Builders tab: {b['builder_type']} builder, {homes} homes on record")
+        k = _keenan(row, tab)
+        if k in BE.get("keenan_signal", []) and yes:
+            yes += 1; ev.append(f"Keenan: {k}")
+        lt = (tab.get("loan_type") or "").lower()
+        if lt.startswith("land / a&d") and yes < BE.get("min_signals", 2):
+            ev.append("lean: only land / A&D loans on record")
+        # Claude's role research (Verify facts) already weighs deeds, loans and the web: it decides on its own
+        verdict = "not" if any(e.startswith("not:") for e in ev) else \
+            ("homebuilder" if yes >= BE.get("min_signals", 2) or role == "homebuilder" else "unknown")
+    k = _keenan(row, tab)
+    kb = {"confirmed": "homebuilder", "probable": "homebuilder", "unclear": "unknown"}.get(k)
+    real = [e for e in ev if not e.startswith("lean:")]
+    # only a firm verdict of our own can agree or disagree; unknown (no or partial evidence) is neither
+    agree = None if not kb or not real or verdict == "unknown" else (kb == verdict)
+    return verdict, ev or ["no evidence yet"], agree
+
+
+def verdict_for(row, facts, date=None):
+    """builder_verdict with its inputs gathered: the Projects tab row, the Builders tab row, the web lookup."""
+    import facts as F
+    by_lead, by_b = projects_tab(date)
+    tab = by_lead.get(row.get("id") or "") or {}
+    b = row.get("builder") or ""
+    br = by_b.get(RG.norm(b)) or by_b.get(RG.paren(b) or "\0") or {}
+    try:
+        v, why, _h, _u = F.web_status(b, row.get("hubspot_id") or None, date)
+        web = (v, why)
+    except Exception:
+        web = ("", "")
+    return builder_verdict(row, facts, tab, br, web)
 
 
 # ------------------------------------------------------------------ the one engine: the 6 gates (PLAN.md section 11)
@@ -248,14 +340,15 @@ def gates(row, facts, today=None, contact=None, tie=None):
     f1 = has("builder not on record", "may not be a home builder", "held name")
     if f1 or role == "developer" or hard_stop(row).startswith("name matches"):
         out["homebuilder"] = ("fail", (f1 or ["a land developer" if role == "developer" else hard_stop(row)])[0])
-    elif role == "homebuilder":
-        out["homebuilder"] = ("pass", "homebuilder (Verify facts)")
-    elif OF.get("keenan_confirmed_is_homebuilder") and (row.get("builder_confidence") or "").strip().lower() == "confirmed":
-        # Ryan, 2026-12-10 ("a"): Keenan's builder_confidence "confirmed" (his dated basis, not his grade) proves it when
-        # our Verify facts are silent; "probable" and "unclear" stay waiting
-        out["homebuilder"] = ("pass", "Keenan: builder confirmed")
     else:
-        out["homebuilder"] = ("unknown", "builder not confirmed" if role else "no facts yet")
+        bv = verdict_for(row, facts, today.isoformat() if today else None)
+        kn = {True: " · agrees with Keenan", False: " · disagrees with Keenan"}.get(bv[2], "")
+        if bv[0] == "homebuilder" or role == "homebuilder":
+            out["homebuilder"] = ("pass", "; ".join(bv[1]) + kn)
+        elif bv[0] == "not":
+            out["homebuilder"] = ("fail", "; ".join(bv[1]) + kn)
+        else:
+            out["homebuilder"] = ("unknown", "builder not confirmed: " + "; ".join(bv[1]) + kn)
     # 2 a real project: 5+ single-family lots, named, a plan or plat
     f2 = has("under ", "project not named", "not a home-building project")
     if f2 or (lots is not None and lots < RULES["min_lots"]):
@@ -316,9 +409,18 @@ def triage_rows(date=None):
 
 def _test_one_funnel():
     t = dt.date(2026, 12, 10)
-    g = gates({"builder_confidence": "confirmed"}, {}, t)
-    assert g["homebuilder"][0] == ("pass" if OF.get("keenan_confirmed_is_homebuilder") else "unknown")
+    # Ryan, 2026-12-15: Keenan's status is an input; it never passes alone, and our own evidence can agree or disagree
+    assert gates({"builder_confidence": "confirmed"}, {}, t)["homebuilder"][0] == "unknown"
     assert gates({"builder_confidence": "probable"}, {}, t)["homebuilder"][0] == "unknown"
+    v = builder_verdict({"builder": "Acme Homes"}, {"builder_role": "homebuilder"}, {"builder_confidence": "confirmed"}, {}, ("", ""))
+    assert v[0] == "homebuilder" and v[2] is True, v
+    v = builder_verdict({"builder": "Acme Homes"}, {}, {"builder_confidence": "unclear"}, {"builder_type": "regional", "homes_building": "12"}, ("yes", "web lookup"))
+    assert v[0] == "homebuilder" and v[2] is False, "we confirm what Keenan left unclear"
+    v = builder_verdict({"builder": "Acme Homes"}, {"builder_role": "developer"}, {"builder_confidence": "confirmed"}, {}, ("yes", "web lookup"))
+    assert v[0] == "not" and v[2] is False, "a land developer, whatever Keenan says"
+    v = builder_verdict({"builder": "Acme Homes"}, {}, {"builder_confidence": "confirmed"}, {}, ("yes", "web lookup"))
+    assert v[0] == "homebuilder", "Keenan counts as a signal once one of ours agrees"
+    assert builder_verdict({"builder": "Acme Homes"}, {}, {"builder_confidence": "confirmed"}, {}, ("", ""))[0] == "unknown"
     g_est = gates({"order": 1, "date": "2026-10-01", "lots": "20", "date_estimated": "plat book order"}, {}, t)["timely"]
     assert g_est[0] == ("unknown" if OF.get("estimated_date_waits") else "pass"), g_est
     assert OF.get("estimated_date_waits") or "est." in g_est[1], g_est

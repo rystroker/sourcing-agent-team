@@ -3,7 +3,8 @@
 
 runs/<date>/leads.json holds each of Keenan's leads once, with:
   gates     the 6 gates (PLAN.md section 11), each pass / fail / unknown with its reason (scripts/verify_rule.gates)
-  stage     one vocabulary, by who acts next: Worked · Not a fit · Checking · Waiting on Keenan · Ready · Pool · Needs contact
+  stage     one vocabulary, by who acts next: Worked · Not a fit · Checking · Ready · Pool · Needs contact
+            (no "Waiting on Keenan": Ryan, 2026-12-15, "nothing should be waiting on Keenan"; Claude owns every fix)
   pattern   the one reason that puts it there (a blocking check, a rule code, a missing fact)
   owner     who acts next (Claude, Keenan, Ryan, a rep, nobody)
   unlock    its place in line for a paid contact lookup, or null (scripts/unlock_queue.queue, the one home of that rule)
@@ -24,7 +25,7 @@ import facts as F  # noqa: E402
 import verify_rule as VR  # noqa: E402  the engine: the 6 gates
 import unlock_queue as UQ  # noqa: E402  the one home of the unlock rule
 
-STAGES = ["Worked", "Not a fit", "Checking", "Waiting on Keenan", "Ready", "Pool", "Needs contact"]
+STAGES = ["Worked", "Not a fit", "Checking", "Ready", "Pool", "Needs contact"]
 NON_BLOCKING = set(VR._P["intake"]["triage"]["non_blocking_checks"])
 
 
@@ -78,8 +79,6 @@ def stage_of(r, verdict, placed):
     if s == "Approve":
         return "Ready", "rule passes", "Claude (load)", "loads to the Pool on the next load"
     fixes = verdict.get("fixes") or ""
-    if verdict.get("rule") == "Clear path" and "(Keenan)" in fixes:
-        return "Waiting on Keenan", codes[0] if codes else "fix", "Keenan", fixes
     if verdict.get("rule") == "Clear path":
         return "Checking", codes[0] if codes else "fix", "Claude", fixes
     return "Checking", "no facts yet", "Claude", "gather facts (morning run)"
@@ -192,7 +191,7 @@ def views_agree(date, run=None):
 def self_test():
     r = {"id": "a", "suggest": "Hold", "checks": ["3 lots, under 5", "no contact on record"]}
     assert stage_of(r, {}, {})[:2] == ("Not a fit", "3 lots, under 5")
-    assert stage_of({"suggest": "Verify"}, {"rule": "Clear path", "codes": "BUILDER_UNCONFIRMED", "fixes": "Name the builder (Keenan)"}, {})[0] == "Waiting on Keenan"
+    assert stage_of({"suggest": "Verify"}, {"rule": "Clear path", "codes": "BUILDER_UNCONFIRMED", "fixes": "Confirm the builder builds homes (Claude)"}, {})[:3] == ("Checking", "BUILDER_UNCONFIRMED", "Claude")
     assert stage_of({"suggest": "Verify"}, {"rule": "Clear path", "codes": "LOTS_UNKNOWN", "fixes": "Read the lot count (Claude)"}, {})[0] == "Checking"
     assert stage_of({"suggest": "Verify"}, {}, {})[1] == "no facts yet"
     assert stage_of({"suggest": "Approve"}, {}, {"where": "Allocation", "loan": "CLEAR"})[0] == "Pool"

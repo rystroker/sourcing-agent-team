@@ -717,14 +717,14 @@
     "gate": "timely",
     "when": "stage known, no filing date",
     "text": "Date the filing",
-    "owner": "Keenan"
+    "owner": "Claude"
    },
    "BUILDER_UNCONFIRMED": {
     "kind": "fix",
     "gate": "homebuilder",
-    "when": "builder role land_entity or unknown",
-    "text": "Name the builder on this filing",
-    "owner": "Keenan"
+    "when": "our builder verdict unknown (rules intake.builder_evidence)",
+    "text": "Confirm the builder builds homes",
+    "owner": "Claude"
    },
    "LOAN_UNCLEAR": {
     "kind": "fix",
@@ -745,7 +745,7 @@
     "gate": "project",
     "when": "product townhome, or stage not a plan or plat",
     "text": "Confirm for-sale homes and a plan or plat stage",
-    "owner": "Keenan"
+    "owner": "Claude"
    },
    "NO_CONTACT": {
     "kind": "flag",
@@ -787,7 +787,7 @@
     "gate": "theirs",
     "when": "no address, a 'near' address, no house number, or no exact parcel match",
     "text": "Add the APN or a street address",
-    "owner": "Keenan"
+    "owner": "Claude"
    },
    "OWNER_UNTIED": {
     "kind": "fix",
@@ -825,7 +825,7 @@
    },
    "hard_stop_reasons": [],
    "one_funnel": {
-    "keenan_confirmed_is_homebuilder": true,
+    "keenan_confirmed_is_homebuilder": false,
     "timing_cap_months": 24,
     "estimated_date_waits": false,
     "extrapolate_missing_dates": true,
@@ -1073,6 +1073,19 @@
     "waits until gates 1-5 pass",
     "Needs HubSpot"
    ]
+  },
+  "builder_evidence": {
+   "min_signals": 2,
+   "keenan_signal": [
+    "confirmed"
+   ],
+   "builders_tab_types": [
+    "regional",
+    "national",
+    "local",
+    "independent"
+   ],
+   "builders_tab_min_homes": 1
   }
  },
  "geography": {
