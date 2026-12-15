@@ -20,8 +20,9 @@ data is there and the lead misses the metric). An outage or a check not run is a
 The engine is a pure function of its inputs (evaluate); main() only gathers inputs and writes:
     runs/<d>/gates.json             every lead, every gate, the next step
     runs/<d>/gates-diff.csv         each lead where the engine and today's code disagree, with the reason
-    runs/<d>/gate-events-shadow.csv the ledger "qualified" events the engine would write (rule_version = rules hash);
-                                    not appended to data/events/funnel.csv while in shadow
+    The ledger: scripts/funnel.py qualified() reads gates.json and writes each lead's engine result (step, signature,
+    evidence, rule_version = rules hash) on its "qualified" event, whenever it changes. No side file.
+    python3 -I scripts/gates.py --streak   per gate, days in a row with 0 unexplained diffs; ready at cutover_days
 
     python3 -I scripts/gates.py --date 2026-12-15
     python3 -I scripts/gates.py --test
@@ -31,8 +32,10 @@ import argparse, collections, csv, hashlib, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-PRE = ["timely", "homebuilder", "project", "not_financed", "theirs"]          # gates 1-5, free
-ORDER = PRE + ["contact_on_file", "paid_lookup", "approval", "hubspot", "owner_set", "enrolled"]
+_P = json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))
+GE = _P["intake"]["gate_engine"]   # the one home of the order, the outcome map and the cutover rule
+ORDER = [s["id"] for s in GE["steps"]]
+PRE = [s["id"] for s in GE["steps"] if s["when"] == "before_approval" and s["cost"] == "free" and s["id"] != "contact_on_file"]   # gates 1-5
 SYM = {"pass": "+", "flag": "?", "held": "x", "n/a": "-", "wait": "."}
 
 
@@ -44,7 +47,8 @@ def rules_hash():
 
 def _map(result, shadow=False):
     """verify_rule's pass / unknown / fail -> pass / flag / held. A gate in shadow never holds."""
-    return {"pass": "pass", "unknown": "flag", "fail": "flag" if shadow else "held"}.get(result, "flag")
+    m = GE["outcome_map"].get(result, "flag")
+    return "flag" if (shadow and m == "held") else m
 
 
 def evaluate(lead, ctx):
@@ -122,9 +126,35 @@ def diff(lead, out, step, old):
     for k in ("suggest", "lookup", "pool"):
         if new[k] != old[k]:
             why = out["paid_lookup"][1] if k == "lookup" else (step if not new[k] else "passes every gate before approval")
-            rows.append({"id": lead["id"], "builder": lead.get("builder", ""), "project": lead.get("project", ""), "what": k,
-                         "today": "yes" if old[k] else "no", "engine": "yes" if new[k] else "no", "engine_reason": why})
+            r = {"id": lead["id"], "builder": lead.get("builder", ""), "project": lead.get("project", ""), "what": k,
+                 "today": "yes" if old[k] else "no", "engine": "yes" if new[k] else "no", "engine_reason": why,
+                 "gate": next((g for g in ORDER if g in why), {"suggest": "approval", "lookup": "paid_lookup", "pool": "hubspot"}[k])}
+            r["explained"] = "yes" if explained(r) else "no"
+            rows.append(r)
     return rows
+
+
+def explained(r):
+    """A diff the D-038 design intends (rules gate_engine.expected_diffs): counted, never blocking the cutover."""
+    t = f'{r["what"]}: today {r["today"]} -> engine {r["engine"]} {r["engine_reason"]}'
+    return any(x in t for x in GE.get("expected_diffs", []))
+
+
+def streak(paths=None):
+    """{gate: consecutive days, newest first, with 0 unexplained diffs} over every runs/*/gates-diff.csv; and the gates
+    whose streak reached cutover_days ("ready to switch": the next chunk, on Ryan's yes)."""
+    import glob
+    ps = sorted(paths if paths is not None else glob.glob(os.path.join(ROOT, "runs", "*", "gates-diff.csv")), reverse=True)
+    out = {}
+    for g in ORDER:
+        n = 0
+        for p in ps:
+            bad = [r for r in csv.DictReader(open(p, encoding="utf-8")) if r.get("explained") != "yes" and r.get("gate", r.get("what")) == g]
+            if bad or "explained" not in (open(p, encoding="utf-8").readline()):
+                break
+            n += 1
+        out[g] = n
+    return out, [g for g, n in out.items() if n >= GE["cutover_days"]]
 
 
 def run(date, write=True):
@@ -137,7 +167,7 @@ def run(date, write=True):
     lp = os.path.join(ROOT, "runs", date, "radar-loaded.json")   # the release run's D-035 read-back, per approved lead
     RL = {r["id"]: r for r in json.load(open(lp, encoding="utf-8"))["rows"]} if os.path.exists(lp) else {}
     HSM = {i: (r.get("hubspot") or {}).get("missing") for i, r in RL.items() if r.get("hubspot") is not None}
-    rh, res, diffs, events = rules_hash(), [], [], []
+    rh, res, diffs = rules_hash(), [], []
     for x in L:
         if x.get("stage") == "Worked":
             continue   # attached to a worked builder: not a lead through the gates
@@ -148,22 +178,18 @@ def run(date, write=True):
                "hubspot_missing": (HSM.get(x["id"], ["not read back yet"]) if x["id"] in APR else None),
                "owner_set": False, "theirs_holds": VR.AC["fail_holds"]}
         out, step = evaluate(x, ctx)
-        res.append({"id": x["id"], "builder": x.get("builder", ""), "project": x.get("project", ""), "step": step,
+        res.append({"id": x["id"], "builder": x.get("builder", ""), "project": x.get("project", ""), "step": step, "sig": sig(out),
+                    "evidence": {k: v[1] for k, v in out.items() if v[0] in ("held", "flag")},
                     "gates": {k: {"result": v[0], "why": v[1]} for k, v in out.items()}})
         diffs += diff(x, out, step, old_view(x, unlock_ids, RL))
-        pid = f"{x['builder_id']}|{x['id']}" if x.get("builder_id") else x["id"]
-        events.append({"ts": date, "builder_id": x.get("builder_id", ""), "project_id": pid, "stage": "qualified", "outcome": step,
-                       "reason": sig(out), "actor": "gates.py (shadow)", "rule_version": rh, "source_ref": f"runs/{date}/leads.json",
-                       "event_id": f"qualified:{x['id']}:{date}", "builder": x.get("builder", ""), "project": x.get("project", ""),
-                       "detail": json.dumps({"evidence": {k: v[1] for k, v in out.items() if v[0] in ("held", "flag")}})})
-    summary = {"date": date, "rules_hash": rh, "leads": len(res), "steps": dict(collections.Counter(r["step"] for r in res).most_common()),
+    summary = {"date": date, "rules_hash": rh, "mode": GE["mode"], "leads": len(res), "steps": dict(collections.Counter(r["step"] for r in res).most_common()),
                "by_gate": {k: dict(collections.Counter(r["gates"][k]["result"] for r in res)) for k in ORDER},
-               "diffs": dict(collections.Counter(d["what"] + ": today " + d["today"] + " -> engine " + d["engine"] for d in diffs))}
+               "diffs": dict(collections.Counter(d["what"] + ": today " + d["today"] + " -> engine " + d["engine"] for d in diffs)),
+               "unexplained": sum(d["explained"] == "no" for d in diffs)}
     if write:
         d = os.path.join(ROOT, "runs", date)
         json.dump({**summary, "rows": res}, open(os.path.join(d, "gates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-        for name, rows, cols in (("gates-diff.csv", diffs, ["id", "builder", "project", "what", "today", "engine", "engine_reason"]),
-                                 ("gate-events-shadow.csv", events, list(events[0]) if events else ["ts"])):
+        for name, rows, cols in (("gates-diff.csv", diffs, ["id", "builder", "project", "what", "gate", "today", "engine", "engine_reason", "explained"]),):
             with open(os.path.join(d, name), "w", newline="", encoding="utf-8") as f:
                 w = csv.DictWriter(f, fieldnames=cols)
                 w.writeheader(); w.writerows(rows)
@@ -194,20 +220,34 @@ def self_test():
     assert o["hubspot"][0] == "pass" and s == "Pool"
     assert evaluate(P(), C(tried="none_found"))[0]["paid_lookup"][0] == "flag", "never bought twice"
     assert evaluate(P(), C(contact="phone", approved=True, hubspot_missing=[], owner_set=True))[0]["enrolled"][0] == "n/a"
+    assert ORDER[:5] == PRE and ORDER[-1] == "enrolled" and "approval" in ORDER, "order read from rules gate_engine"
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        H = "id,builder,project,what,gate,today,engine,engine_reason,explained\n"
+        for day, body in (("2026-12-13", "a,B,P,pool,approval,yes,no,x,no\n"), ("2026-12-14", ""), ("2026-12-15", "b,B,P,lookup,paid_lookup,no,yes,y,yes\n")):
+            os.makedirs(os.path.join(d, day)); open(os.path.join(d, day, "gates-diff.csv"), "w").write(H + body)
+        st, ready = streak(sorted(__import__("glob").glob(os.path.join(d, "*", "gates-diff.csv"))))
+        assert st["paid_lookup"] == 3 and st["approval"] == 2 and "paid_lookup" in ready and "approval" not in ready, st
     assert len(rules_hash()) == 12
-    print("gates self-test: 14 passed")
+    print("gates self-test: 16 passed")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--streak", action="store_true")
     a = ap.parse_args()
     if a.test:
         return self_test()
+    if a.streak:
+        st, ready = streak()
+        for g, n in st.items():
+            print(f"{g:16} {n} day(s) with 0 unexplained diffs" + ("  READY TO SWITCH (Ryan's yes)" if g in ready else ""))
+        return 0
     s, d = run(a.date)
     print(json.dumps({k: v for k, v in s.items()}, indent=1))
-    print(f"runs/{a.date}/gates.json, gates-diff.csv ({len(d)}), gate-events-shadow.csv")
+    print(f"runs/{a.date}/gates.json, gates-diff.csv ({len(d)}, {sum(x['explained'] == 'no' for x in d)} unexplained)")
 
 
 if __name__ == "__main__":

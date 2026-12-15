@@ -1008,6 +1008,84 @@
     "independent"
    ],
    "builders_tab_min_homes": 1
+  },
+  "gate_engine": {
+   "mode": "shadow",
+   "steps": [
+    {
+     "id": "timely",
+     "when": "before_approval",
+     "cost": "free"
+    },
+    {
+     "id": "homebuilder",
+     "when": "before_approval",
+     "cost": "free"
+    },
+    {
+     "id": "project",
+     "when": "before_approval",
+     "cost": "free"
+    },
+    {
+     "id": "not_financed",
+     "when": "before_approval",
+     "cost": "free"
+    },
+    {
+     "id": "theirs",
+     "when": "before_approval",
+     "cost": "free"
+    },
+    {
+     "id": "contact_on_file",
+     "when": "before_approval",
+     "cost": "free",
+     "path": "HubSpot MCP first, then Keenan's tab"
+    },
+    {
+     "id": "paid_lookup",
+     "when": "before_approval",
+     "cost": "paid",
+     "path": "Elementix",
+     "needs": "gates 1-5 all pass and no contact on file"
+    },
+    {
+     "id": "approval",
+     "when": "approval",
+     "cost": "free"
+    },
+    {
+     "id": "hubspot",
+     "when": "after_approval",
+     "cost": "write",
+     "path": "HubSpot MCP"
+    },
+    {
+     "id": "owner_set",
+     "when": "on_allocation",
+     "cost": "write",
+     "path": "HubSpot MCP"
+    },
+    {
+     "id": "enrolled",
+     "when": "after_owner_set",
+     "cost": "write",
+     "path": "HubSpot API"
+    }
+   ],
+   "outcome_map": {
+    "pass": "pass",
+    "unknown": "flag",
+    "fail": "held"
+   },
+   "cutover_days": 3,
+   "expected_diffs": [
+    "suggest: today no -> engine yes",
+    "web:",
+    "waits until gates 1-5 pass",
+    "Needs HubSpot"
+   ]
   }
  },
  "geography": {
