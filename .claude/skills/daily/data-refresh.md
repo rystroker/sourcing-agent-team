@@ -14,7 +14,9 @@ GTM app: https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S · Sourcing app: http
 
 Hard rules: never contact anyone; HubSpot read-only here (no writes); never change `scripts/` or `rules/`; one writer per
 app (`reference/app-threads.md`); never `git add -f`. **Any failed step stops the run before publishing**: set the lock
-doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT PUBLISHED: <step>: <reason>`.
+doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT PUBLISHED: <step>: <reason>`. After a
+stop, push nothing to main and never push with `-f`; if the Stop hook asks for a commit, commit to this session's own
+branch and push it plainly.
 
 ## 0. Lock
 - `ArtifactData` `list` on the GTM app, collection `data_refreshes`. A doc with `status == "running"` and `started_at`
@@ -34,7 +36,8 @@ doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT
 3. `python3 -I scripts/pull_queue.py --harvest --force --date <today>`; `--plan` again (My Projects' deals query appears once
    its companies are in), run, harvest. Any `PROBLEM` line = stop.
 4. `python3 -I scripts/pull_queue.py --build --date <today>`. Non-zero = stop.
-5. **Spot-check rough-activity:** lines in `runs/<today>/raw/rough-activity/calls.tsv` minus 1 = rows with `kind == call`
+5. **Spot-check rough-activity:** lines in `calls.tsv` under the rough-activity `raw` folder named in `reference/pull-queue.json`
+   (today `runs/<today>/raw/rough-activity/`) minus 1 = rows with `kind == call`
    in `runs/<today>/rough-activity-hubspot.csv` (emails also merge `contact_emails.tsv`, so only calls match one to one).
    A mismatch = stop (a truncated pull). Report the call and email counts in the final line.
 6. Scoreboard calendar: `python3 -I scripts/pull_calendar.py --plan --date <today>`, run its read-only queries, save as
