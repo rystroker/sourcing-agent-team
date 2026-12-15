@@ -1,6 +1,6 @@
 {
 "date": "2026-12-15",
-"rules_hash": "b8224832509f",
+"rules_hash": "99aeb2930d3c",
 "mode": "shadow",
 "leads": 316,
 "steps": {
@@ -10,8 +10,8 @@
 "your approval": 33,
 "waiting on homebuilder, project, theirs": 15,
 "held: project": 15,
-"waiting on homebuilder, not_financed, theirs": 13,
-"Needs HubSpot": 9,
+"waiting on homebuilder, not_financed, theirs": 12,
+"Needs HubSpot": 10,
 "waiting on homebuilder, project, not_financed, theirs": 8,
 "waiting on project, not_financed, theirs": 2,
 "waiting on project, theirs": 2
@@ -24,8 +24,8 @@
 },
 "homebuilder": {
 "held": 105,
-"pass": 55,
-"flag": 156
+"pass": 65,
+"flag": 146
 },
 "project": {
 "pass": 193,
@@ -50,13 +50,13 @@
 "pass": 1
 },
 "approval": {
-"pass": 20,
-"n/a": 263,
+"pass": 21,
+"n/a": 262,
 "wait": 33
 },
 "hubspot": {
-"flag": 20,
-"n/a": 296
+"flag": 21,
+"n/a": 295
 },
 "owner_set": {
 "n/a": 316
@@ -66,7 +66,7 @@
 }
 },
 "diffs": {
-"suggest: today no -> engine yes": 43
+"suggest: today no -> engine yes": 44
 },
 "unexplained": 0,
 "rows": [
@@ -147,7 +147,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -321,7 +321,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -494,7 +494,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -657,7 +657,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -668,7 +668,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -715,7 +715,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -726,7 +726,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -773,7 +773,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: BAPTIST GROVE RD FUQUAY-VARINA, NC 27526 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -785,7 +785,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -891,7 +891,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: CHRISTIAN LIGHT RD FUQUAY-VARINA, NC 27526 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -903,7 +903,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -950,7 +950,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -962,7 +962,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1009,7 +1009,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1020,7 +1020,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1067,7 +1067,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1079,7 +1079,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -1185,7 +1185,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1196,7 +1196,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -1243,7 +1243,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet"
 },
@@ -1254,7 +1254,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1301,7 +1301,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1312,7 +1312,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1359,7 +1359,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "product or stage to confirm",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1371,7 +1371,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -1418,7 +1418,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1430,7 +1430,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1477,7 +1477,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1488,7 +1488,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1545,7 +1545,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -1592,7 +1592,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1603,7 +1603,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1650,7 +1650,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1661,7 +1661,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1708,7 +1708,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1719,7 +1719,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1825,7 +1825,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "no exact parcel: near 503 OUTRIDER CT, LIBERTY HILL, TX 78642",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1836,7 +1836,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -1883,7 +1883,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -1894,7 +1894,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -1941,7 +1941,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "no exact parcel: near 14409 MAELINE ST, HOUSTON, TX 77039",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -1953,7 +1953,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -2000,7 +2000,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "no exact parcel: near 1421 CAYWOOD LN, HOUSTON, TX 77055"
 },
 "gates": {
@@ -2010,7 +2010,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -2067,7 +2067,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -2114,7 +2114,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "no exact parcel: near 17333 W LITTLE YORK RD, HOUSTON, TX 77084",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2125,7 +2125,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2172,7 +2172,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2183,7 +2183,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2240,7 +2240,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -2297,7 +2297,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -2344,7 +2344,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: COUNTY ROAD 330, GRANGER, TX 76530 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -2356,7 +2356,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2403,7 +2403,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2414,7 +2414,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2461,7 +2461,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: web: web lookup",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2472,7 +2472,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: web: web lookup"
 },
 "project": {
 "result": "pass",
@@ -2589,7 +2589,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: contact email · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -2636,7 +2636,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -2646,7 +2646,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2693,7 +2693,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2704,7 +2704,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2763,7 +2763,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -2810,7 +2810,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -2822,7 +2822,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -2869,7 +2869,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2880,7 +2880,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2927,7 +2927,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -2939,7 +2939,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -2986,7 +2986,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -2997,7 +2997,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3044,7 +3044,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -3056,7 +3056,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -3103,7 +3103,7 @@
 "step": "waiting on homebuilder, project, not_financed, theirs",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: near 19255 CYPRESS ROSEHILL RD, CYPRESS, TX 77377",
@@ -3116,7 +3116,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -3280,7 +3280,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -3290,7 +3290,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3394,7 +3394,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -3405,7 +3405,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3464,7 +3464,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -3511,7 +3511,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -3523,7 +3523,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3570,7 +3570,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -3581,7 +3581,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3628,7 +3628,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -3639,7 +3639,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3754,7 +3754,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -3801,7 +3801,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -3812,7 +3812,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -3974,13 +3974,13 @@
 "id": "pi:1674735",
 "builder": "Keystone Custom Homes (Evans Coghill Homes)",
 "project": "Mayes Meadows Ph 2 (Sub-Infra/BMP)",
-"step": "waiting on homebuilder, not_financed, theirs",
-"sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"step": "Needs HubSpot",
+"sig": "timely+ homebuilder+ project+ not_financed? theirs? contact_on_file? paid_lookup- approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: no address on record (see source link)",
-"contact_on_file": "none on file (HubSpot checked first)"
+"contact_on_file": "none on file (HubSpot checked first)",
+"hubspot": "Needs HubSpot: not read back yet"
 },
 "gates": {
 "timely": {
@@ -3988,8 +3988,8 @@
 "why": "plan approved 2026-09-02 (104 days ago); AD&C typically closes at approval; plat not on record"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: local builder, 2 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -4009,15 +4009,15 @@
 },
 "paid_lookup": {
 "result": "n/a",
-"why": "waits until gates 1-5 pass: homebuilder, not_financed, theirs"
+"why": "waits until gates 1-5 pass: not_financed, theirs"
 },
 "approval": {
-"result": "n/a",
-"why": "not reachable yet"
+"result": "pass",
+"why": "approved"
 },
 "hubspot": {
-"result": "n/a",
-"why": "runs after approval"
+"result": "flag",
+"why": "Needs HubSpot: not read back yet"
 },
 "owner_set": {
 "result": "n/a",
@@ -4036,7 +4036,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "not_financed": "loan check unclear",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -4048,7 +4048,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -4105,7 +4105,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -4152,7 +4152,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "theirs": "no exact parcel: near N IH 35, GEORGETOWN, TX 78626 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -4164,7 +4164,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -4329,7 +4329,7 @@
 "step": "Needs HubSpot",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: bad_email",
 "hubspot": "Needs HubSpot: not read back yet"
@@ -4341,7 +4341,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -4506,7 +4506,7 @@
 "step": "waiting on homebuilder, project, not_financed, theirs",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: Mason RD, Richmond, TX 77407 (no house number)",
@@ -4519,7 +4519,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -4684,7 +4684,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "no exact parcel: Madden RD, Richmond, TX 77407 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -4695,7 +4695,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -4800,7 +4800,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
 "theirs": "address check not run yet",
@@ -4813,7 +4813,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -4860,7 +4860,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: near 221 BISHOP BLVD, HUTTO, TX 78634",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -4872,7 +4872,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -4988,7 +4988,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -5105,7 +5105,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -5152,7 +5152,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5163,7 +5163,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5269,7 +5269,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5280,7 +5280,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5327,7 +5327,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5338,7 +5338,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5385,7 +5385,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -5397,7 +5397,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5455,7 +5455,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -5502,7 +5502,7 @@
 "step": "Needs HubSpot",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs+ contact_on_file? paid_lookup? approval+ hubspot? owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "contact_on_file": "none on file (HubSpot checked first)",
 "paid_lookup": "lookup done: none_found",
 "hubspot": "Needs HubSpot: not read back yet"
@@ -5514,7 +5514,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5561,7 +5561,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check loan intel",
 "theirs": "no exact parcel: near 2422 LUCKY ST, HOUSTON, TX 77088"
 },
@@ -5572,7 +5572,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5619,7 +5619,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "not_financed": "loan check loan intel",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -5631,7 +5631,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -5678,7 +5678,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5689,7 +5689,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5736,7 +5736,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5747,7 +5747,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5794,7 +5794,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5805,7 +5805,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -5852,7 +5852,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5863,7 +5863,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5910,7 +5910,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5921,7 +5921,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -5968,7 +5968,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -5979,7 +5979,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -6026,7 +6026,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
 "not_financed": "loan check loan intel",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -6038,7 +6038,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -6085,7 +6085,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6096,7 +6096,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -6143,7 +6143,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6154,7 +6154,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -6201,7 +6201,7 @@
 "step": "waiting on homebuilder, project, not_financed, theirs",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet",
@@ -6214,7 +6214,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -6261,7 +6261,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -6273,7 +6273,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6331,7 +6331,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -6388,7 +6388,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -6435,7 +6435,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6446,7 +6446,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -6493,7 +6493,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "no exact parcel: ANDOVER WAY SPRING LAKE, NC 28390 (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6504,7 +6504,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -6551,7 +6551,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "no exact parcel: near 8114 JAMES FRANKLIN, HOUSTON, TX 77088",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6562,7 +6562,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -6609,7 +6609,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "address check not run yet"
 },
@@ -6620,7 +6620,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6667,7 +6667,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet"
@@ -6679,7 +6679,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -6726,7 +6726,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6737,7 +6737,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -6784,7 +6784,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "no exact parcel: near 6310 PARK SOUTH DR CHARLOTTE, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -6796,7 +6796,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6901,7 +6901,7 @@
 "step": "waiting on homebuilder, project, not_financed, theirs",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "not_financed": "loan check unclear",
 "theirs": "no exact parcel: SIERRA RD, York County, SC (no house number)",
@@ -6914,7 +6914,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -6961,7 +6961,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -6972,7 +6972,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7019,7 +7019,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "no exact parcel: near 5826 HAWKS BEND LN, Wake County, NC",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -7030,7 +7030,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -7077,7 +7077,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -7088,7 +7088,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7135,7 +7135,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "address check not run yet"
 },
@@ -7146,7 +7146,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -7251,7 +7251,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -7263,7 +7263,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -7310,7 +7310,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "product or stage to confirm",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -7322,7 +7322,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -7427,7 +7427,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -7437,7 +7437,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -7494,7 +7494,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -7541,7 +7541,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -7553,7 +7553,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -7600,7 +7600,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -7612,7 +7612,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -7669,7 +7669,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -7716,7 +7716,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -7727,7 +7727,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -7784,7 +7784,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -7831,7 +7831,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "product or stage to confirm",
 "theirs": "address check not run yet"
 },
@@ -7842,7 +7842,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -7889,7 +7889,7 @@
 "step": "waiting on homebuilder, project, not_financed, theirs",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
 "theirs": "address check not run yet",
@@ -7902,7 +7902,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: web: web lookup; lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -7947,9 +7947,8 @@
 "builder": "Rockhaven Homes",
 "project": "Etowah Landing Phase 3",
 "step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
 "project": "lot count not on record",
 "theirs": "address check not run yet"
 },
@@ -7959,8 +7958,8 @@
 "why": "in the window, 31 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -8007,7 +8006,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8018,7 +8017,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -8122,9 +8121,8 @@
 "builder": "JW Collection",
 "project": "Laurel View",
 "step": "your approval",
-"sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ project? not_financed+ theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
 "project": "lot count not on record",
 "theirs": "no exact parcel: MATHIS AIRPORT PKWY, Forsyth County, GA (no house number)"
 },
@@ -8134,8 +8132,8 @@
 "why": "in the window, 19 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 134 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -8300,7 +8298,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "no exact parcel: near 2014 MCDANIEL ST, HOUSTON, TX 77093",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8311,7 +8309,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -8368,7 +8366,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -8415,7 +8413,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "no exact parcel: SAM WILSON RD, Mecklenburg County, NC (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8426,7 +8424,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -8473,7 +8471,7 @@
 "step": "waiting on homebuilder, project, theirs",
 "sig": "timely+ homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8485,7 +8483,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -8532,7 +8530,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8543,7 +8541,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -8649,7 +8647,7 @@
 "step": "waiting on homebuilder, not_financed, theirs",
 "sig": "timely+ homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8661,7 +8659,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -8708,7 +8706,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
 "not_financed": "loan check no address",
 "theirs": "no exact parcel: no address on record (see source link)",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -8720,7 +8718,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -8767,7 +8765,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8778,7 +8776,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -8825,7 +8823,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8836,7 +8834,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -8883,7 +8881,7 @@
 "step": "waiting on homebuilder, theirs",
 "sig": "timely+ homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -8894,7 +8892,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -9058,7 +9056,7 @@
 "step": "waiting on homebuilder, project, not_financed, theirs",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "lot count not on record",
 "not_financed": "loan check loan intel",
 "theirs": "address check not run yet",
@@ -9071,7 +9069,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "flag",
@@ -9118,7 +9116,7 @@
 "step": "your approval",
 "sig": "timely+ homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval. hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "not_financed": "loan check not checked",
 "theirs": "address check not run yet"
@@ -9130,7 +9128,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -9246,7 +9244,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -9293,7 +9291,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "theirs": "no exact parcel: STANCIL FARM RD, Wake County, NC (no house number)",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -9304,7 +9302,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9581,9 +9579,8 @@
 "builder": "Peachland Homes",
 "project": "Tony Brown Custom Homes",
 "step": "held: project",
-"sig": "timely+ homebuilder? projectx not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "builder not confirmed",
 "project": "1 lots, under 5",
 "not_financed": "loan check not checked",
 "theirs": "address check not run yet"
@@ -9594,8 +9591,8 @@
 "why": "in the window, 3 days to typical first permit"
 },
 "homebuilder": {
-"result": "flag",
-"why": "builder not confirmed"
+"result": "pass",
+"why": "web: web lookup; Builders tab: independent builder, 4 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -9760,7 +9757,7 @@
 "step": "held: project",
 "sig": "timely+ homebuilder? projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "4 lots, under 5",
 "theirs": "address check not run yet"
 },
@@ -9771,7 +9768,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "held",
@@ -9829,7 +9826,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -9887,7 +9884,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10233,7 +10230,7 @@
 "step": "held: project",
 "sig": "timely+ homebuilder? projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "project": "2 lots, under 5",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -10245,7 +10242,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "held",
@@ -10293,7 +10290,7 @@
 "sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -10305,7 +10302,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -10365,7 +10362,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -10482,7 +10479,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10600,7 +10597,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -10716,7 +10713,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10774,7 +10771,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10833,7 +10830,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -10890,7 +10887,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -11068,7 +11065,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -11245,7 +11242,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -11303,7 +11300,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -11361,7 +11358,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Builders tab: regional builder, 23 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -11408,7 +11405,7 @@
 "step": "held: project",
 "sig": "timely+ homebuilder? projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: hubspot domain",
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet"
 },
@@ -11419,7 +11416,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "held",
@@ -11477,7 +11474,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -11536,7 +11533,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Builders tab: national builder, 78 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -11594,7 +11591,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: independent builder, 64 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -11641,7 +11638,7 @@
 "step": "held: homebuilder",
 "sig": "timely+ homebuilderx projectx not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder · disagrees with Keenan",
 "project": "not a home-building project (project name)",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
@@ -11654,7 +11651,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -11713,7 +11710,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · disagrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -11761,7 +11758,7 @@
 "sig": "timelyx homebuilder? projectx not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 4 of 4 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "not a home-building project (project name)",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
@@ -11774,7 +11771,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "held",
@@ -12010,7 +12007,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -12058,7 +12055,7 @@
 "sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 3 of 3 lots permitted or sold (Keenan's tab)",
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet"
 },
@@ -12069,7 +12066,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -12127,7 +12124,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: regional builder, 1549 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -12175,7 +12172,7 @@
 "sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -12187,7 +12184,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -12529,7 +12526,7 @@
 "step": "held: project",
 "sig": "timely+ homebuilder? projectx not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "4 lots, under 5",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet"
@@ -12541,7 +12538,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "held",
@@ -12599,7 +12596,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: contact email; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -12716,7 +12713,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 936 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -12892,7 +12889,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -12940,7 +12937,7 @@
 "sig": "timelyx homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 13 of 13 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: web lookup",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -12950,7 +12947,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup"
 },
 "project": {
 "result": "pass",
@@ -13056,7 +13053,7 @@
 "sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 46 of 46 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: hubspot domain",
 "project": "lot count not on record",
 "not_financed": "loan check not run",
 "theirs": "address check not run yet"
@@ -13068,7 +13065,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "flag",
@@ -13188,7 +13185,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: local builder, 10 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -13306,7 +13303,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -13413,7 +13410,7 @@
 "sig": "timelyx homebuilder? project? not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 66 of 67 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -13425,7 +13422,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -13542,7 +13539,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: local builder, 10 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -13645,10 +13642,9 @@
 "builder": "Chesapeake Homes (Raleigh)",
 "project": "Renaissance Park",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project+ not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 51 of 51 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
 "not_financed": "loan check not run",
 "theirs": "address check not run yet"
 },
@@ -13658,8 +13654,8 @@
 "why": "already building: 51 of 51 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 88 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -13716,7 +13712,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: local builder, 7 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -13832,7 +13828,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -14407,7 +14403,7 @@
 "sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 49 of 49 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: hubspot domain",
 "project": "lot count not on record",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet"
@@ -14419,7 +14415,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "flag",
@@ -14523,10 +14519,9 @@
 "builder": "EA Homes (Edward Andrews Homes)",
 "project": "Bridleton North",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
 "project": "lot count not on record",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
@@ -14538,8 +14533,8 @@
 "why": "already building: 19 of 19 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -14823,7 +14818,7 @@
 "sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 22 of 22 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
@@ -14836,7 +14831,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -15349,9 +15344,8 @@
 "builder": "Patrick Malloy Communities",
 "project": "",
 "step": "held: project",
-"sig": "timely+ homebuilder? projectx not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timely+ homebuilder+ projectx not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
 "project": "project not named",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet"
@@ -15362,8 +15356,8 @@
 "why": "in the window, 52 days to typical approval"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: regional builder, 60 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -15467,10 +15461,9 @@
 "builder": "Silver Hill Homes",
 "project": "Chimney Creek",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 20 of 20 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
 "project": "lot count not on record",
 "not_financed": "loan check not run",
 "theirs": "address check not run yet"
@@ -15481,8 +15474,8 @@
 "why": "already building: 20 of 20 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -15530,7 +15523,7 @@
 "sig": "timelyx homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 19 of 19 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: hubspot domain",
 "project": "lot count not on record",
 "theirs": "address check not run yet"
 },
@@ -15541,7 +15534,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "flag",
@@ -15589,7 +15582,7 @@
 "sig": "timelyx homebuilder? projectx not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 2 of 2 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: web lookup",
 "project": "not a home-building project (project name)",
 "not_financed": "loan check not run",
 "theirs": "address check not run yet",
@@ -15602,7 +15595,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup"
 },
 "project": {
 "result": "held",
@@ -16004,7 +15997,7 @@
 "sig": "timelyx homebuilder? project? not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 22 of 22 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: Builders tab: regional builder, 137 homes on record",
 "project": "lot count not on record",
 "theirs": "address check not run yet"
 },
@@ -16015,7 +16008,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: Builders tab: regional builder, 137 homes on record"
 },
 "project": {
 "result": "flag",
@@ -16063,7 +16056,7 @@
 "sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 12 of 12 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "not_financed": "loan check not run",
 "theirs": "address check not run yet"
@@ -16075,7 +16068,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -16120,10 +16113,9 @@
 "builder": "Homes by Christopher LLC",
 "project": "Smiths Bend Lot # 10",
 "step": "held: timely",
-"sig": "timelyx homebuilder? projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ projectx not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 5 of 5 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet"
 },
@@ -16133,8 +16125,8 @@
 "why": "already building: 5 of 5 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: hubspot domain; Builders tab: local builder, 42 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "held",
@@ -16251,7 +16243,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "homebuilder (Verify facts)"
+"why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -16826,7 +16818,7 @@
 "step": "held: project",
 "sig": "timely+ homebuilder? projectx not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: Builders tab: regional builder, 90 homes on record",
 "project": "project not named",
 "not_financed": "loan check not run",
 "theirs": "address check not run yet"
@@ -16838,7 +16830,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: Builders tab: regional builder, 90 homes on record"
 },
 "project": {
 "result": "held",
@@ -17176,10 +17168,9 @@
 "builder": "EA Homes (Edward Andrews Homes)",
 "project": "Somerdale",
 "step": "held: timely",
-"sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
+"sig": "timelyx homebuilder+ project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "already building: 85 of 85 lots permitted or sold (Keenan's tab)",
-"homebuilder": "no facts yet",
 "project": "lot count not on record",
 "not_financed": "loan check not run",
 "theirs": "address check not run yet",
@@ -17191,8 +17182,8 @@
 "why": "already building: 85 of 85 lots permitted or sold (Keenan's tab)"
 },
 "homebuilder": {
-"result": "flag",
-"why": "no facts yet"
+"result": "pass",
+"why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -17601,7 +17592,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -17659,7 +17650,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Builders tab: local builder, 83 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -17717,7 +17708,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: hubspot domain; Builders tab: independent builder, 334 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -17775,7 +17766,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: independent builder, 54 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -17823,7 +17814,7 @@
 "sig": "timelyx homebuilderx project? not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "web: web lookup: not a homebuilder",
+"homebuilder": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan",
 "project": "lot count not on record",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet"
@@ -17835,7 +17826,7 @@
 },
 "homebuilder": {
 "result": "held",
-"why": "web: web lookup: not a homebuilder"
+"why": "not: web lookup says not a homebuilder; lean: only land / A&D loans on record · disagrees with Keenan"
 },
 "project": {
 "result": "flag",
@@ -17883,7 +17874,7 @@
 "sig": "timelyx homebuilder? projectx not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "not a home-building project (project name)",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -17895,7 +17886,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "held",
@@ -17953,7 +17944,7 @@
 },
 "homebuilder": {
 "result": "pass",
-"why": "Keenan: builder confirmed"
+"why": "web: web lookup; Builders tab: independent builder, 121 homes on record; Keenan: confirmed · agrees with Keenan"
 },
 "project": {
 "result": "pass",
@@ -18001,7 +17992,7 @@
 "sig": "timelyx homebuilder? project? not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "project": "lot count not on record",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
@@ -18014,7 +18005,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "flag",
@@ -18062,7 +18053,7 @@
 "sig": "timelyx homebuilder? project+ not_financed+ theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet"
 },
 "gates": {
@@ -18072,7 +18063,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -18120,7 +18111,7 @@
 "sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "builder not confirmed",
+"homebuilder": "builder not confirmed: no evidence yet",
 "not_financed": "loan check no address",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
@@ -18132,7 +18123,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "builder not confirmed"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -18180,7 +18171,7 @@
 "sig": "timelyx homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: web lookup",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -18191,7 +18182,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: web lookup"
 },
 "project": {
 "result": "pass",
@@ -18239,7 +18230,7 @@
 "sig": "timelyx homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "web not checked yet: checked: no website of its own confirmed",
+"homebuilder": "builder not confirmed: lean: only land / A&D loans on record",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -18250,7 +18241,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "web not checked yet: checked: no website of its own confirmed"
+"why": "builder not confirmed: lean: only land / A&D loans on record"
 },
 "project": {
 "result": "pass",
@@ -18358,7 +18349,7 @@
 "sig": "timelyx homebuilder? project+ not_financed+ theirs? contact_on_file? paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: no evidence yet",
 "theirs": "address check not run yet",
 "contact_on_file": "none on file (HubSpot checked first)"
 },
@@ -18369,7 +18360,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: no evidence yet"
 },
 "project": {
 "result": "pass",
@@ -18417,7 +18408,7 @@
 "sig": "timelyx homebuilder? project+ not_financed? theirs? contact_on_file+ paid_lookup- approval- hubspot- owner_set- enrolled-",
 "evidence": {
 "timely": "Plat recorded, past the window",
-"homebuilder": "no facts yet",
+"homebuilder": "builder not confirmed: web: hubspot domain",
 "not_financed": "loan check unclear",
 "theirs": "address check not run yet"
 },
@@ -18428,7 +18419,7 @@
 },
 "homebuilder": {
 "result": "flag",
-"why": "no facts yet"
+"why": "builder not confirmed: web: hubspot domain"
 },
 "project": {
 "result": "pass",

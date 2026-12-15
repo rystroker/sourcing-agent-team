@@ -1,6 +1,6 @@
 {
 "date": "2026-12-15",
-"rules_hash": "b8224832509f",
+"rules_hash": "99aeb2930d3c",
 "gates": {
 "timely": {
 "held": 70,
@@ -81,8 +81,8 @@
 },
 "homebuilder": {
 "held": 105,
-"flag": 156,
-"pass": 55,
+"flag": 146,
+"pass": 65,
 "held_ids": [
 "pi:10009651",
 "pi:10026167",
@@ -258,12 +258,12 @@
 "approval": {
 "held": 0,
 "flag": 0,
-"pass": 20,
+"pass": 21,
 "held_ids": []
 },
 "hubspot": {
 "held": 0,
-"flag": 20,
+"flag": 21,
 "pass": 0,
 "held_ids": []
 },
@@ -280,5 +280,5 @@
 "held_ids": []
 }
 },
-"built_at": "2026-12-15 16:20 ET"
+"built_at": "2026-12-15 16:31 ET"
 }
