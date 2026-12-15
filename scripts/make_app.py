@@ -31,9 +31,9 @@ STAGES = {"explorer": (1, "Signals"), "radar": (2, "Validation"), "allocation": 
           "gtm": (None, "RevOps")}
 NAV_CSS = """
 .appbar nav a.stg{flex-direction:row;gap:7px;line-height:1.1;align-self:stretch;padding:0 12px;font-size:14px}
-.appbar nav a.stg .sn{font:700 11px var(--k-f-num,Inter);min-width:18px;height:18px;border-radius:99px;display:inline-grid;place-items:center;background:rgba(255,255,255,.22);color:inherit}
+.appbar nav a.stg .sn{font:700 12px var(--k-f-num,Inter);min-width:18px;height:18px;border-radius:99px;display:inline-grid;place-items:center;background:rgba(255,255,255,.22);color:inherit}
 .appbar nav a.stg .sl{display:flex;flex-direction:column;align-items:flex-start}
-.appbar nav a.stg small{font:500 11px Inter,system-ui,sans-serif;opacity:.78;letter-spacing:0}
+.appbar nav a.stg small{font:400 12px Inter,system-ui,sans-serif;opacity:.78;letter-spacing:0}
 """
 
 
@@ -91,10 +91,10 @@ def scope_css(css, scope):
 SHELL_CSS = """
 body{background:var(--k-bg);margin:0}
 .appbar{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;min-height:56px;background:var(--k-brand);color:#fff;
- padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font:500 14px/1.2 var(--k-f-body)}
+ padding:0 max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));font:400 14px/1.2 var(--k-f-body)}
 .appbar .logo{height:22px;width:auto;display:block}
 .appbar .brand{font:700 16px var(--k-f-body)}
-.appbar .prod{font:600 15px var(--k-f-body);letter-spacing:.01em;padding-left:16px;border-left:1px solid rgba(255,255,255,.4)}
+.appbar .prod{font:600 16px var(--k-f-body);letter-spacing:.01em;padding-left:16px;border-left:1px solid rgba(255,255,255,.4)}
 .appbar nav{display:flex;align-self:stretch;gap:4px;margin-left:12px}
 .appbar nav a{display:flex;align-items:center;padding:0 14px;color:rgba(255,255,255,.8);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;border-top:3px solid transparent;outline:none;-webkit-tap-highlight-color:transparent;background:none}
 .appbar nav a:hover{color:#fff;background:var(--k-brand-2)}
@@ -107,17 +107,17 @@ body{background:var(--k-bg);margin:0}
 .dhchip:hover{background:rgba(255,255,255,.2)}.dhchip:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .dhi{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:700 13px/1 var(--k-f-body);background:#fff;color:var(--k-ok)}
 .dhchip[data-s=warn] .dhi{color:var(--k-warn)}.dhchip[data-s=fail] .dhi{background:var(--k-bad);color:#fff}
-.dhpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(440px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:var(--k-surface);color:var(--k-text);border:1px solid var(--k-border);border-radius:12px;box-shadow:0 12px 32px rgba(17,19,23,.18);padding:14px 16px;font:400 13.5px/1.45 var(--k-f-body)}
-.dhtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dhtop b{font:600 15px var(--k-f-body)}
-.dhx{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--k-text-2);width:32px;height:32px;border-radius:6px}.dhx:focus-visible{outline:2px solid var(--k-action)}
+.dhpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:min(440px,calc(100vw - 32px));max-height:min(78vh,720px);overflow:auto;background:var(--k-surface);color:var(--k-text);border:1px solid var(--k-border);border-radius:12px;box-shadow:0 12px 32px rgba(17,19,23,.18);padding:14px 16px;font:400 14px/1.45 var(--k-f-body)}
+.dhtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dhtop b{font:600 16px var(--k-f-body)}
+.dhx{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--k-text-2);width:32px;height:32px;border-radius:6px}.dhx:focus-visible{outline:2px solid var(--k-action)}
 .dhr{border-top:1px solid var(--k-border);padding:10px 0}.dhr.dim{opacity:.6}
 .dhh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dhh .dhi{background:var(--k-ok-soft);color:var(--k-ok)}
 .dhr[data-s=warn] .dhh .dhi{background:var(--k-warn-soft);color:var(--k-warn)}.dhr[data-s=fail] .dhh .dhi{background:var(--k-bad);color:#fff}
-.dhs{color:var(--k-text-2)}.dhm{color:var(--k-text-2);font-size:12.5px;margin:2px 0 0 28px}
+.dhs{color:var(--k-text-2)}.dhm{color:var(--k-text-2);font-size:13px;margin:2px 0 0 28px}
 .dhr ul{margin:4px 0 0 28px;padding-left:14px}.dhr li{margin:1px 0}
 .dhfix{margin:6px 0 0 28px;background:var(--k-highlight);border-radius:6px;padding:6px 8px}
-.dhstrip{border-top:1px solid var(--k-border);padding-top:10px;margin-top:2px}.dhsh{font-weight:600;color:var(--k-text-2);font-size:12.5px;margin-bottom:4px}
-.dhstrip table{border-collapse:collapse;font-size:12.5px}.dhstrip td{padding:2px 6px 2px 0}.dhstrip td.dd{color:var(--k-text-2);font-size:11px}
+.dhstrip{border-top:1px solid var(--k-border);padding-top:10px;margin-top:2px}.dhsh{font-weight:600;color:var(--k-text-2);font-size:13px;margin-bottom:4px}
+.dhstrip table{border-collapse:collapse;font-size:13px}.dhstrip td{padding:2px 6px 2px 0}.dhstrip td.dd{color:var(--k-text-2);font-size:12px}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--k-border)}.dot[data-s=ok]{background:var(--k-ok)}.dot[data-s=warn]{background:var(--k-warn-line)}.dot[data-s=fail]{background:var(--k-bad)}
 .dhnote{color:var(--k-text-2);font-size:12px;margin:10px 0 0}
 @media(max-width:700px){.dh{position:static;margin-left:auto;order:2}.appbar nav{order:3}.dhpanel{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);left:16px;right:16px;width:auto;max-height:calc(100vh - 96px)}.dhchip .dht{max-width:9em;overflow:hidden;text-overflow:ellipsis}}
@@ -201,10 +201,10 @@ MODULE_CSS = """
  margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 16px calc(-1*max(16px,env(safe-area-inset-left,0px)));
  padding:16px max(24px,env(safe-area-inset-right,0px)) 14px max(24px,env(safe-area-inset-left,0px))}
 #m-{m} .mh-l{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 320px}
-#m-{m} .mh-l h1{font:600 22px/1.2 var(--k-f-body);letter-spacing:-.01em;color:var(--k-text);margin:0}
-#m-{m} .mh-l p{margin:0;color:var(--muted);font-size:13.5px}
+#m-{m} .mh-l h1{font:600 20px/1.2 var(--k-f-body);letter-spacing:-.01em;color:var(--k-text);margin:0}
+#m-{m} .mh-l p{margin:0;color:var(--muted);font-size:14px}
 #m-{m} .mh-r{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-left:auto}
-#m-{m} .mh-help{flex:1 0 100%;font-size:13.5px;color:var(--muted)}
+#m-{m} .mh-help{flex:1 0 100%;font-size:14px;color:var(--muted)}
 #m-{m} .mh-help summary{cursor:pointer;font-weight:600;color:var(--k-action);width:max-content;list-style:none}
 #m-{m} .mh-help summary::-webkit-details-marker{display:none}
 #m-{m} .mh-help summary::before{content:"ⓘ ";font-weight:400}
@@ -228,7 +228,7 @@ MODULE_CSS = """
 #m-{m} .mh-titlerow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:36px}
 /* Ryan, 2026-12-07: "The header 'Call Sheets' and 'Allocation' ... should be perfectly aligned with the HOW IT WORKS In the
    same position": same title row height on both tabs, and "How it works" leads the second row (the date follows it) */
-#m-{m} .mh-subrow .mh-help{order:-1}#m-{m} .mh-subrow{min-height:20px}#m-{m} .mh-subrow .fresh{margin:0!important}#m-{m} .mh-l .fresh{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center;margin:2px 0 0}
+#m-{m} .mh-subrow .mh-help{order:-1}#m-{m} .mh-subrow{min-height:20px}#m-{m} .mh-subrow .fresh{margin:0!important}#m-{m} .mh-l .fresh{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;margin:2px 0 0}
 """
 
 CS_CSS = """
@@ -237,9 +237,9 @@ CS_CSS = """
 #m-call-sheets .swb span{color:var(--k-text-3)}
 #m-call-sheets .swb[aria-pressed="true"]{background:var(--k-surface);color:var(--k-text);box-shadow:0 0 0 1px var(--k-border),0 1px 2px rgba(17,19,23,.06)}
 #m-call-sheets .swb:focus-visible,#m-call-sheets .mh-r .rfb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#m-call-sheets .mh-r .fresh{margin:0;width:auto;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}   /* Ryan, 2026-12-11: orange "HubSpot Refresh", 20% larger, black text */
-#m-call-sheets .mh-r .rfb{color:#FFFFFF;border:1px solid #0062C4;background:#0062C4;border-radius:var(--k-r-md);min-height:36px;padding:0 12px;font:700 15.6px var(--k-f-body)}#m-call-sheets .mh-r .rfb:hover{background:#004F9E;border-color:#004F9E}
-#m-call-sheets .mh-r .fresh{display:flex;flex-direction:column;align-items:flex-start;gap:3px}#m-call-sheets .mh-r .fresh .rf-msg{font-size:12.5px;color:var(--muted);display:block}#m-call-sheets .mh-r .fresh .rf-msg.old{color:#B54708;font-weight:600}
+#m-call-sheets .mh-r .fresh{margin:0;width:auto;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}   /* Ryan, 2026-12-11: orange "HubSpot Refresh", 20% larger, black text */
+#m-call-sheets .mh-r .rfb{color:#FFFFFF;border:1px solid #0062C4;background:#0062C4;border-radius:var(--k-r-md);min-height:36px;padding:0 12px;font:700 16px var(--k-f-body)}#m-call-sheets .mh-r .rfb:hover{background:#004F9E;border-color:#004F9E}
+#m-call-sheets .mh-r .fresh{display:flex;flex-direction:column;align-items:flex-start;gap:3px}#m-call-sheets .mh-r .fresh .rf-msg{font-size:13px;color:var(--muted);display:block}#m-call-sheets .mh-r .fresh .rf-msg.old{color:#B54708;font-weight:600}
 #m-call-sheets #viewing{order:3}
 #m-call-sheets .mh-subrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}#m-call-sheets .mh-subrow .mh-help{flex:0 1 auto}#m-call-sheets .mh-subrow .mh-help[open]{flex:1 0 100%}
 #m-call-sheets .mhead{align-items:flex-start;padding-top:12px;padding-bottom:12px}#m-call-sheets .swb{background:none;cursor:pointer}#m-call-sheets .sw{display:inline-flex}

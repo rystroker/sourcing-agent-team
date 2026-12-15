@@ -671,7 +671,7 @@ TEMPLATE = r"""<title>__REP__'s Call Sheet</title>
 /* color, type, chips, buttons: scripts/ui_kit.py (the kit block above); this block is layout only */
 body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px}
 h1,h2,h3{text-wrap:balance;margin:0}
-h1{font-size:22px}
+h1{font-size:20px}
 .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:12px}
 .top p{margin:0;color:var(--muted)}
 .goal{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
@@ -698,14 +698,14 @@ h1{font-size:22px}
 .heads{background:var(--warm-soft);color:var(--fg);border-radius:6px;padding:8px 10px;margin:4px 0 8px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 small{color:var(--muted)}
-.item.trow span.ck,.trow .ck{text-align:center;font:700 15px/1 var(--k-f-body);overflow:visible}.item.trow span.ck.y{color:#2E8B5E}.item.trow span.ck.n{color:var(--k-bad)}
+.item.trow span.ck,.trow .ck{text-align:center;font:700 16px/1 var(--k-f-body);overflow:visible}.item.trow span.ck.y{color:#2E8B5E}.item.trow span.ck.n{color:var(--k-bad)}
 .thead .ct{text-align:center}
-.al-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 10.5px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
-.al-sub span{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85}
+.al-sub{position:sticky;top:0;z-index:3;display:flex;gap:8px;background:#0073E6;color:#FFFFFF;font:600 14px/1.2 var(--k-f-body);border-radius:7px 7px 0 0;height:38px;box-sizing:border-box;align-items:center;padding:0 12px}.np{font:700 12px/1 var(--k-f-body);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:#FFFFFF;background:rgba(255,255,255,.2);padding:4px 7px;border-radius:4px}
+.al-sub span{font:400 13px var(--k-f-body);color:#FFFFFF;opacity:.85}
 .loopbar{position:sticky;top:-16px;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;background:#0073E6;color:#FFFFFF;border-radius:7px 7px 0 0;margin:-16px -18px 14px;height:38px;box-sizing:border-box;padding:0 12px}
 .loopbar::-webkit-scrollbar{display:none}.loopbar>*{flex:none}
 .loopbar .lb-l{font:600 14px/1.2 var(--k-f-body);color:#FFFFFF;white-space:nowrap}
-.loopbar .lb-k{font:500 12.5px var(--k-f-body);color:#FFFFFF;opacity:.85;white-space:nowrap;padding-right:4px;border-right:1px solid rgba(255,255,255,.4);margin-right:2px}
+.loopbar .lb-k{font:400 13px var(--k-f-body);color:#FFFFFF;opacity:.85;white-space:nowrap;padding-right:4px;border-right:1px solid rgba(255,255,255,.4);margin-right:2px}
 </style>
 <div class="top"><h1>__REP__ · this week's calls</h1><p><b>Goal:</b> a live project for capital. <b>Find out:</b> where it stands, how they fund it, what's next year. <b>After:</b> log the call and one outcome word.</p></div>
 <div class="ws"><nav class="list" id="list" aria-label="Builders"></nav><article class="file" id="file" aria-live="polite"></article></div>
@@ -751,8 +751,8 @@ TEMPLATE = TEMPLATE.replace('<link rel="stylesheet" href="https://fonts.googleap
 DRAFT = TEMPLATE.split("<div class=\"top\">")[0].replace("<title>__REP__'s Call Sheet</title>", "<title>The Rough Allocation Board</title>") + r"""<style>
 /* 4-color palette, the same as the Call Sheets (Ryan, 2026-12-15: "a" on the Allocation mock). Blue = act/navigate · Red = late or owes
    an answer (pastel, #C0392B words) · Green = done · Grey = everything else. */
-.rs-num{display:flex!important;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}.rs-num .rs-n{font:500 15px var(--k-f-body);color:var(--k-text-2)}
-.rs-num .rs-n b{font:700 26px/1.1 var(--k-f-num);color:var(--k-text)}.rs-num .rs-sub{font:600 12.5px var(--k-f-body);color:var(--k-text-2);min-height:1.3em}.rs-num .rs-lt{color:#C0392B}
+.rs-num{display:flex!important;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}.rs-num .rs-n{font:400 16px var(--k-f-body);color:var(--k-text-2)}
+.rs-num .rs-n b{font:700 28px/1.1 var(--k-f-num);color:var(--k-text)}.rs-num .rs-sub{font:600 13px var(--k-f-body);color:var(--k-text-2);min-height:1.3em}.rs-num .rs-lt{color:#C0392B}
 @media (prefers-color-scheme:dark){.rs-num .rs-lt{color:var(--k-bad)}}
 .k-chip[data-tone=ok],.k-chip[data-tone=warn]{background:var(--k-neutral-soft);color:var(--k-neutral)}.k-chip[data-tone=ok]::before,.k-chip[data-tone=warn]::before{display:none}
 .k-sb1{background:#8A91A0}.k-sb2{background:#7A8191}.k-sb3{background:#6A7182}.k-sb4{background:#5E6575}.k-sb5{background:#3B4150}
@@ -763,7 +763,7 @@ svg rect[style*="12B76A"]{fill:var(--k-action-soft)!important}.tcwrap svg rect[f
 .item.trow span.ck.n,.trow .ck.n{color:#C0392B}
 .blt{margin:2px 0 0;padding-left:18px}.blt li{margin:1px 0}
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:12px}
-.tally{font:500 13px var(--k-f-body);color:var(--k-text-2)}.tally b{font:600 15px var(--k-f-num);color:var(--k-text)}.tally small{font:400 12px var(--k-f-body)}
+.tally{font:400 13px var(--k-f-body);color:var(--k-text-2)}.tally b{font:600 16px var(--k-f-num);color:var(--k-text)}.tally small{font:400 12px var(--k-f-body)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .ws>.file{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow-y:auto}
 @media (max-width:760px){.ws>.file{position:static;max-height:none}}
@@ -773,8 +773,8 @@ svg rect[style*="12B76A"]{fill:var(--k-action-soft)!important}.tcwrap svg rect[f
 .trow{display:grid;grid-template-columns:24px minmax(0,1fr) 30px 96px 30px 58px 50px 104px 64px;gap:6px;align-items:center;padding:4px 10px;font-size:13px;line-height:1.35}
 .trow>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.trow>span:last-child{overflow:visible}
 .item.trow b{display:inline;font-weight:600;overflow-wrap:normal}.item.trow span{font-size:13px}
-.item.trow .ct,.trow .ct{font-size:11px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
-.pq-g{display:inline-flex;gap:4px}.pq{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:6px;border:1px dashed var(--k-border-2,#9AA3AF);color:var(--muted);font:700 11px/1 var(--k-f-body);cursor:pointer;background:var(--panel)}
+.item.trow .ct,.trow .ct{font-size:12px}.trow .chip{margin-left:0}.trow .lt{text-align:right;font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}.item.trow .st{color:var(--fg)}
+.pq-g{display:inline-flex;gap:4px}.pq{display:inline-grid;place-items:center;width:24px;height:22px;border-radius:6px;border:1px dashed var(--k-border-2,#9AA3AF);color:var(--muted);font:700 12px/1 var(--k-f-body);cursor:pointer;background:var(--panel)}
 .pq:hover{border-style:solid;color:var(--fg)}.pq.on{border:1.5px dashed #0073E6;color:#0073E6;background:#E8F2FD}.pq.sug{border:1.5px dashed #98A2B3;color:#475467;background:#FFFFFF}
 .pq.pq-no,.pk.pq-no{background:#D92D20!important;border:1.5px solid #D92D20!important;color:#FFFFFF!important;transition:none}
 .pkst{display:inline-flex;align-items:center;gap:3px}.pkst em{font-style:normal;color:#0073E6;font-size:12px}.pkst.rel .k-rep i{background:#0073E6}
@@ -792,19 +792,19 @@ svg rect[style*="12B76A"]{fill:var(--k-action-soft)!important}.tcwrap svg rect[f
 .bandbtn{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;font:600 13px var(--k-f-body);padding:9px 12px;background:var(--k-surface-2);color:var(--k-text)}
 .bandbtn>span:last-child{color:var(--k-action);font-size:12px}
 .bandbtn.late{color:var(--k-text-2)}.bandbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.tag{display:block;font-size:11.5px;color:var(--muted)}
+.tag{display:block;font-size:12px;color:var(--muted)}
 
 .sortb{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;white-space:nowrap}.thead .sortb{overflow:visible}.sortb:hover{color:var(--fg)}.sortb[aria-pressed="true"]{color:var(--accent)}.sortb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
-.trow .lc .k-chip{font-size:11px;padding:2px 7px}.trow .mo{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}.trow .st{text-align:center}
+.trow .lc .k-chip{font-size:12px;padding:2px 7px}.trow .mo{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}.trow .st{text-align:center}
 /* stage progression in greys (Ryan, 2026-12-03), early to late: plan in review, plan approved, plat in review, platted, building */
 :root{--sg1:#F1F2F4;--sg1t:#4A5163;--sg2:#DADCE1;--sg2t:#343946;--sg3:#B3B8C6;--sg3t:#23262F;--sg4:#6B7285;--sg4t:#FFFFFF;--sg5:#2E323C;--sg5t:#FFFFFF}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg1:#2A2D35;--sg1t:#B3B8C6;--sg2:#3A3E48;--sg2t:#D0D3DC;--sg3:#5A6070;--sg3t:#F3F4F6;--sg4:#A3A9B8;--sg4t:#111317;--sg5:#E3E5EA;--sg5t:#111317}}
 :root[data-theme="dark"]{--sg1:#2A2D35;--sg1t:#B3B8C6;--sg2:#3A3E48;--sg2t:#D0D3DC;--sg3:#5A6070;--sg3t:#F3F4F6;--sg4:#A3A9B8;--sg4t:#111317;--sg5:#E3E5EA;--sg5t:#111317}
-.item.trow .sg,.sg{display:inline-block;width:100%;max-width:96px;box-sizing:border-box;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
+.item.trow .sg,.sg{display:inline-block;width:100%;max-width:96px;box-sizing:border-box;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
 .item.trow .sg1,.sg1{background:var(--sg1);color:var(--sg1t);border-color:transparent}.item.trow .sg2,.sg2{background:var(--sg2);color:var(--sg2t);border-color:transparent}
 .item.trow .sg3,.sg3{background:var(--sg3);color:var(--sg3t);border-color:transparent}.item.trow .sg4,.sg4{background:var(--sg4);color:var(--sg4t);border-color:transparent}
 .item.trow .sg5,.sg5{background:var(--sg5);color:var(--sg5t);border-color:transparent}
-@media (max-width:760px){.trow .lc{display:none}.item.trow span.k-rep{padding:2px;gap:0;font-size:0}.item.trow span.k-rep i{font-size:10px}}
+@media (max-width:760px){.trow .lc{display:none}.item.trow span.k-rep{padding:2px;gap:0;font-size:0}.item.trow span.k-rep i{font-size:12px}}
 /* loan check panel, bottom right (Ryan, 2026-12-03) */
 .rcol{position:sticky;top:8px;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 16px);min-width:0}
 .rcol{gap:0}.rcol>.file{position:static;max-height:none;overflow-y:auto;min-height:60px}.rcol>#file{flex:0 0 var(--top,60%)}.rcol>.loanp{flex:1 1 0}
@@ -815,9 +815,9 @@ details.k-more>summary::-webkit-details-marker{display:none}details.k-more>summa
 .split:hover::after,.split:focus-visible::after,.split.drag::after{background:var(--accent)}.split:focus-visible{outline:none}
 @media (max-width:760px){.split{display:none}.rcol>#file{flex:none}}
 @media (max-width:760px){.rcol{position:static;height:auto}.rcol>.file{overflow:visible}}
-.loanp h3{margin:0 0 8px;font:600 15px var(--k-f-body);color:var(--k-text);display:flex;gap:8px;align-items:center}
+.loanp h3{margin:0 0 8px;font:600 16px var(--k-f-body);color:var(--k-text);display:flex;gap:8px;align-items:center}
 .loanp .lsum{margin:4px 0 8px}.loanp .lset{margin:0 0 8px;padding:6px 8px;border-left:3px solid var(--line);background:var(--bg)}
-.loanp table{width:100%;border-collapse:collapse;font-size:12.5px}.loanp td{border-top:1px solid var(--line);padding:4px 6px;vertical-align:top;overflow-wrap:anywhere}
+.loanp table{width:100%;border-collapse:collapse;font-size:13px}.loanp td{border-top:1px solid var(--line);padding:4px 6px;vertical-align:top;overflow-wrap:anywhere}
 .loanp td:first-child{width:38%;color:var(--muted);font-weight:600}.loanp .nr{color:var(--muted);font-style:italic}.loanp small{color:var(--muted)}
 #out{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box}
 </style>
