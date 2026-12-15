@@ -8,7 +8,7 @@ need"). Every page builder imports this file; a look changes here, once, and eve
 
 What is here, and nowhere else:
   1. Tokens: color, type scale, spacing, radius. Blue only for navigation and actions; green, amber and red only for
-     status; reps get neutral identity chips. Inter for text, Space Grotesk for display numbers.
+     status; reps get neutral identity chips. Inter for text and data, Montserrat (the Avenue One typeface) for titles and display numbers (Ryan, 2026-12-15, "A").
   2. Builder header (name; project · lots · market; headline box; window chip; HubSpot link): Kit.bh() in JS.
   3. Status chip: Kit.chip(label, tone) / chip(); tones ok, warn, bad, neutral.
   4. Rep chip: Kit.rep(name) / rep().
@@ -26,7 +26,7 @@ unscoped, so a module's own CSS holds layout only. A page opened on its own carr
 import datetime as _dt, html as _html, re, sys
 
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700'
-         '&family=Space+Grotesk:wght@500;600;700&display=swap">')
+         '&family=Montserrat:wght@400;600;700&family=Press+Start+2P&display=swap">')   # Press Start 2P: the Scoreboard's arcade band (Ryan, 2026-12-15)
 CSS_START, CSS_END = "/*KIT-CSS-START*/", "/*KIT-CSS-END*/"
 JS_START, JS_END = "/*KIT-JS-START*/", "/*KIT-JS-END*/"
 
@@ -62,7 +62,7 @@ SCALE = {"fs-xs": "12px", "fs-sm": "13px", "fs-md": "14px", "fs-lg": "16px", "fs
          "sp-1": "4px", "sp-2": "8px", "sp-3": "12px", "sp-4": "16px", "sp-5": "24px", "sp-6": "32px",
          "r-sm": "4px", "r-md": "8px", "r-lg": "12px", "r-pill": "999px",
          "f-body": "Inter,system-ui,-apple-system,'Segoe UI',sans-serif",
-         "f-num": "'Space Grotesk',Inter,system-ui,sans-serif"}
+         "f-num": "Montserrat,Inter,system-ui,sans-serif"}
 # The names each page used before the kit, pointed at the tokens, so no page keeps a palette of its own.
 LEGACY = {"bg": "bg", "panel": "surface", "fg": "text", "muted": "text-2", "line": "border", "accent": "action",
           "accent-soft": "action-soft", "warm": "warn-line", "warm-soft": "surface-2", "on-warm": "text", "ink": "text",
@@ -101,14 +101,14 @@ a.k-link:hover{text-decoration:underline}
 .k-chip[data-tone=bad]{background:var(--k-bad-soft);color:var(--k-bad)}
 .k-chip.k-lg{font-size:var(--k-fs-sm);padding:6px 12px}
 /* stage bar: a 96px track, the fill grows by step, the short name sits inside it (white on the blue scale) */
-.k-sb{display:inline-block;width:96px;height:16px;border-radius:4px;background:var(--k-neutral-soft);vertical-align:middle;overflow:hidden}
-.k-sb>i{display:block;height:16px;border-radius:4px;font:700 9px/16px var(--k-f-body);font-style:normal;color:#FFFFFF;padding:0 4px;box-sizing:border-box;white-space:nowrap;letter-spacing:0;text-align:left}
+.k-sb{display:inline-block;width:96px;height:18px;border-radius:4px;background:var(--k-neutral-soft);vertical-align:middle;overflow:hidden}
+.k-sb>i{display:block;height:18px;border-radius:4px;font:700 12px/18px var(--k-f-body);font-style:normal;color:#FFFFFF;padding:0 4px;box-sizing:border-box;white-space:nowrap;letter-spacing:0;text-align:left}
 .k-sb1{background:#4A8FDB}.k-sb2{background:#2F7FD8}.k-sb3{background:#1A6FCC}.k-sb4{background:#0058B3}.k-sb5{background:#003F80}
-.k-sb.k-sb0{background:none;font:400 12px/16px var(--k-f-body);color:var(--k-text-2);text-align:center}
+.k-sb.k-sb0{background:none;font:400 12px/18px var(--k-f-body);color:var(--k-text-2);text-align:center}
 /* 4. rep chip: a neutral identity, the same for every rep */
 .k-rep{display:inline-flex;align-items:center;gap:6px;font:600 var(--k-fs-xs)/1 var(--k-f-body);color:var(--k-text);
  background:var(--k-surface);border:1px solid var(--k-border);border-radius:var(--k-r-pill);padding:2px 9px 2px 2px;white-space:nowrap;vertical-align:middle}
-.k-rep i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--k-neutral);color:var(--k-surface);font:700 10px/1 var(--k-f-body);font-style:normal}
+.k-rep i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--k-neutral);color:var(--k-surface);font:700 12px/1 var(--k-f-body);font-style:normal}
 /* 5. stat tile: a number to read, never a button */
 .k-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--k-sp-3)}
 .k-tile{background:var(--k-surface-2);border-radius:var(--k-r-md);padding:var(--k-sp-3) var(--k-sp-4);min-width:0}
@@ -152,6 +152,7 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-btn:hover{border-color:var(--k-action);background:var(--k-action-soft)}
 .k-btn.k-primary,.k-btn[aria-pressed=true]{background:var(--k-action);border-color:var(--k-action);color:#fff}
 .k-btn.k-primary:hover{background:var(--k-action-hover);border-color:var(--k-action-hover)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k-btn.k-primary,:root:not([data-theme="light"]) .k-btn[aria-pressed=true]{color:#111317}}:root[data-theme="dark"] .k-btn.k-primary,:root[data-theme="dark"] .k-btn[aria-pressed=true]{color:#111317}   /* dark text on the light dark-mode blue (UX gate, 2026-12-15: white was 2.2:1) */
 .k-btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
 .k-btn.k-sm{min-height:30px;padding:0 10px;font-size:var(--k-fs-xs)}
 @media (pointer:coarse){.k-btn{min-height:44px}}
@@ -159,12 +160,12 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-seg{display:inline-flex;border:1px solid var(--k-border);border-radius:var(--k-r-md);background:var(--k-surface-2);padding:2px;gap:2px}
 .k-seg button{font:600 var(--k-fs-sm)/1 var(--k-f-body);color:var(--k-text-2);background:none;border:0;border-radius:6px;padding:0 12px;min-height:30px;cursor:pointer;white-space:nowrap}
 .k-seg button[aria-pressed=true]{background:var(--k-surface);color:var(--k-text);box-shadow:0 0 0 1px var(--k-border),0 1px 2px rgba(17,19,23,.06)}
-.k-seg button span{font-weight:500;color:var(--k-text-3);margin-left:4px;font-variant-numeric:tabular-nums}
+.k-seg button span{font-weight:400;color:var(--k-text-3);margin-left:4px;font-variant-numeric:tabular-nums}
 /* 2. builder header: identical on Allocation and Call Sheets */
 .k-bh{margin:0 0 var(--k-sp-3)}
 .k-bh .k-bh-top{display:flex;align-items:flex-start;gap:8px 12px;flex-wrap:wrap}
 .k-bh h2{font:600 var(--k-fs-xl)/1.25 var(--k-f-body);margin:0;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-.k-bh h2 .k-rank{color:var(--k-text-3);font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}
+.k-bh h2 .k-rank{color:var(--k-text-3);font-weight:400;margin-right:4px;font-variant-numeric:tabular-nums}
 .k-bh .k-bh-sub{color:var(--k-text-2);font-size:var(--k-fs-sm);margin:2px 0 0}
 .k-bh .k-bh-chips{display:flex;flex-wrap:nowrap;gap:6px;margin:var(--k-sp-2) 0 0;overflow-x:auto;scrollbar-width:none}
 .k-bh .k-bh-chips::-webkit-scrollbar{display:none}
@@ -180,11 +181,11 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-hl.k-hlx .k-hlt>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:520px){.k-hl.k-hlx{height:auto;min-height:146px}.k-hl.k-hlx .k-hlt>*{white-space:normal}}
 .k-hl .k-hlbig .k-hlu{flex:none;display:inline-block;vertical-align:middle;padding:3px 10px;border-radius:var(--k-r-pill);background:#0073E6;color:#FFFFFF;font:600 16px/1.2 var(--k-f-body);white-space:nowrap}   /* Ryan, 2026-12-06 ("larger by 25%"): lots as an inverse tag, royal blue with white text */
-.k-hl .k-hlw{color:var(--k-text);font-weight:600;margin-bottom:8px}.k-hl .k-hlp{color:var(--k-text-2);font-weight:500}
+.k-hl .k-hlw{color:var(--k-text);font-weight:600;margin-bottom:8px}.k-hl .k-hlp{color:var(--k-text-2);font-weight:400}
 .k-hl .k-map{flex:none;width:200px;height:auto;max-height:110px}
 .k-hl .k-mapw{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
 .k-hl .k-mapw a{font:600 12px var(--k-f-body);color:var(--k-action);text-decoration:none;white-space:nowrap}
-.k-hl .k-mapw a:hover{text-decoration:underline}.k-hl .k-mapw .k-noaddr{font:500 12px var(--k-f-body);color:var(--k-text-2);white-space:nowrap}.k-hl .k-mapw a.k-mapa{display:block;line-height:0}
+.k-hl .k-mapw a:hover{text-decoration:underline}.k-hl .k-mapw .k-noaddr{font:400 12px var(--k-f-body);color:var(--k-text-2);white-space:nowrap}.k-hl .k-mapw a.k-mapa{display:block;line-height:0}
 .k-map .k-st{fill:#80C0FF;stroke:#FFFFFF;stroke-width:.6}.k-map .k-co{fill:#0073E6;stroke:#FFFFFF;stroke-width:.4}
 .k-map .k-x path{fill:none;stroke-linecap:round}.k-map .k-xh{stroke:#FFFFFF}.k-map .k-xr{stroke:#D92D20}
 .k-map .k-city circle{fill:#FFE666;stroke:#004080}.k-map .k-city text{font-family:Inter,system-ui,sans-serif;font-weight:700;fill:#111317;paint-order:stroke;stroke:#FFFFFF;stroke-linejoin:round}
@@ -192,10 +193,10 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .tcv{margin:0 0 6px;font-size:var(--k-fs-md);line-height:1.45;color:var(--k-text)}.tcv b{font-weight:700}
 /* call window track (Ryan, 2026-12-09, mocks v9/v10): one track per card, plan stage purple, plat stage blue; words on hover only */
 .tcw{border-left:6px solid;padding:2px 0 0 12px;margin:4px 0}.tcw .tcv{display:none}.tcw-plan{border-color:var(--k-tc-plan)}.tcw-plat{border-color:var(--k-tc-plat)}
-.tcstage{display:inline-block;font:800 12px/1 var(--k-f-body);letter-spacing:.06em}.tcw-plan .tcstage{color:var(--k-tc-plan-ink)}.tcw-plat .tcstage{color:var(--k-tc-plat-ink)}
+.tcstage{display:inline-block;font:700 12px/1 var(--k-f-body);letter-spacing:.06em}.tcw-plan .tcstage{color:var(--k-tc-plan-ink)}.tcw-plat .tcstage{color:var(--k-tc-plat-ink)}
 .tcw .tcp-s{display:none}
-@media (max-width:520px){.tcw .tcp-l{display:none}.tcw .tcp-s{display:inline}.tcw .tcp{font-size:22px}.tcw .tcz{font-size:20px}.tcw .tct{font-size:22px}}
-.k-hl small{display:block;color:var(--k-text-2);font-weight:500;margin-top:4px}
+@media (max-width:520px){.tcw .tcp-l{display:none}.tcw .tcp-s{display:inline}.tcw .tcp{font-size:20px}.tcw .tcz{font-size:20px}.tcw .tct{font-size:20px}}
+.k-hl small{display:block;color:var(--k-text-2);font-weight:400;margin-top:4px}
 /* a builder's detail reads as one story (Ryan, 2026-12-06): The project, The builder, Our history, then Who to call */
 .k-sec{font:600 var(--k-fs-md)/1.3 var(--k-f-body);color:var(--k-text);margin:var(--k-sp-5) 0 var(--k-sp-2);padding-top:var(--k-sp-3);border-top:1px solid var(--k-border)}
 .k-sec.k-sec-gap{min-height:1.3em}
@@ -210,6 +211,11 @@ details.k-card>summary .k-cn{font:400 var(--k-fs-sm)/1.3 var(--k-f-body);color:v
 .k-who .k-wp .k-wm{grid-column:1/-1;font-size:var(--k-fs-sm);overflow-wrap:anywhere}
 .k-who .k-wa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:520px){.k-who .k-wp{grid-template-columns:minmax(0,1fr)}.k-who .k-wa{justify-content:stretch}.k-who .k-wa .k-btn{flex:1}}
+
+/* Montserrat, the Avenue One typeface, on titles, card headers and display numbers; Inter stays on data (Ryan, 2026-12-15, "A").
+   !important: module styles set these elements' font shorthand with Inter at a higher specificity; this changes the family only. */
+small{font-size:max(12px,.85em)}   /* nothing under 12 px (Ryan, 2026-12-15, fonts "A"); the browser default for small is 83% */
+h1,h2,h3,.k-bh h2,.k-card>h2,.k-ch h2,.k-hlbig,.k-hln,.k-tv,.al-sub,.loopbar .lb-l,.band,.bandbtn,.mh-l h1,.at-tile b,.rs-n b,.appbar .prod{font-family:Montserrat,Inter,system-ui,sans-serif!important}
 """
 
 
@@ -239,11 +245,11 @@ function stamp(v){const t=new Date(v);if(isNaN(t))return "";const p={};new Intl.
 /* every ISO date inside a sentence, through the same formatter */
 const dates=s=>String(s??"").replace(/\b\d{4}-\d{2}-\d{2}\b/g,x=>date(x));
 const chip=(label,tone,cls)=>`<span class="k-chip${cls?" "+cls:""}"${tone&&tone!=="neutral"?` data-tone="${tone}"`:""}>${e(label)}</span>`;
-/* stage bar (Ryan, 2026-12-08: "use the length of the label to convey a timeline ... Plan (r) or Plan (a), Plat (r) Plat (a)
+/* stage bar, 11px label from 2026-12-15 (Ryan, chunk 1 A: "9px and cryptic"; the fill starts at 52px so "Plan (r)" fits) (Ryan, 2026-12-08: "use the length of the label to convey a timeline ... Plan (r) or Plan (a), Plat (r) Plat (a)
    ... the smaller text is fine bc the bar is intuitive"): length = how far along, short name inside, full name on hover */
 const SB=[null,["Plan (r)","Plan in review"],["Plan (a)","Plan approved"],["Plat (r)","Plat in review"],["Plat (a)","Platted"],["Building","Building"]];
 const stageBar=(rank,name)=>{const s=SB[rank];if(!s)return `<span class="k-sb k-sb0" title="${e(name||"")}">${name==="No live project"?"No live project":"—"}</span>`;
- return `<span class="k-sb" title="${e(s[1])} · step ${rank} of 5"><i class="k-sb${rank}" style="width:${40+(rank-1)*14}px">${e(s[0])}</i></span>`};
+ return `<span class="k-sb" title="${e(s[1])} · step ${rank} of 5"><i class="k-sb${rank}" style="width:${56+(rank-1)*10}px">${e(s[0])}</i></span>`};
 const rep=n=>{const s=String(n||"").trim();return s?`<span class="k-rep"><i aria-hidden="true">${e(s[0].toUpperCase())}</i>${e(s.split(/\s+/)[0])}</span>`:""};
 const tile=(label,value,sub,o)=>`<div class="k-tile${o&&o.sm?" k-sm":""}"><div class="k-tl">${label}</div><div class="k-tv">${value}</div>${sub?`<div class="k-ts">${sub}</div>`:""}${o&&o.meter!=null?`<div class="k-meter" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,o.meter))}%"></i></div>`:""}</div>`;
 const card=(title,body,o)=>{o=o||{};const h=`<div class="k-ch"><h2>${title}</h2>${o.action?`<span class="k-ca">${o.action}</span>`:""}${o.note?`<p class="k-cn">${o.note}</p>`:""}</div>`;

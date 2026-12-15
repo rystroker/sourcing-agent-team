@@ -796,20 +796,20 @@ def gtm_page(date):
 
 
 GTM_BTN_CSS = """
-.appbar .gtmbtn{display:inline-flex;align-items:center;align-self:stretch;min-height:56px;padding:0 14px;border-radius:0;background:#FFF6CC;color:#111317;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
-.appbar .gtmbtn:hover{background:#FFEFA3}.appbar .gtmbtn[aria-current=page]{border-bottom-color:#111317}
+.appbar .gtmbtn{display:inline-flex;align-items:center;align-self:stretch;min-height:56px;padding:0 14px;border-radius:0;background:#E4E7EC;color:#111317;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.appbar .gtmbtn:hover{background:#D5D9E0}.appbar .gtmbtn[aria-current=page]{border-bottom-color:#111317}
 .appbar .gtmbtn:focus-visible{outline:2px solid #111317;outline-offset:-4px}
 .appbar .dh{margin-left:auto}.appbar .dh+.gtmbtn{margin-left:0}
 .appbar .gtmbtn .sl{display:flex;flex-direction:column;line-height:1.1}.appbar .gtmbtn small{font:500 11px Inter,system-ui,sans-serif;opacity:.7}
-.appbar nav a[data-m=explorer]+a[data-m=radar]{box-shadow:inset 1px 0 0 #E8D88A}
+.appbar nav a[data-m=explorer]+a[data-m=radar]{box-shadow:inset 1px 0 0 #C9CED8}
 @media(min-width:701px) and (max-width:1380px){.appbar{column-gap:12px}.appbar .prod{display:none}.appbar nav a.stg,.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer],.appbar .gtmbtn{padding:0 10px}}
 .appbar nav{gap:0}
 @media(min-width:701px) and (max-width:1240px){.appbar{flex-wrap:nowrap}.appbar nav{flex:1 1 auto;overflow-x:auto;scrollbar-width:none}.appbar nav::-webkit-scrollbar{display:none}.appbar nav a{flex:0 0 auto}}
-.appbar nav a[data-m=radar] .sn,.appbar nav a[data-m=explorer] .sn{background:#FFE666}
-/* Ryan, 2026-12-07: the GTM-only tabs share the GTM Strategist button's pale yellow, so every yellow item is GTM-only */
-.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{background:#FFF6CC;color:#111317;border-radius:0;margin:0;align-self:stretch;display:inline-flex;align-items:center;padding:0 14px;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
-.appbar nav a[data-m=radar]:hover,.appbar nav a[data-m=explorer]:hover{background:#FFEFA3}
-.appbar nav a[data-m=radar][aria-current=page],.appbar nav a[data-m=explorer][aria-current=page]{border-bottom-color:#111317;color:#111317!important;background:#FFF6CC!important}
+.appbar nav a[data-m=radar] .sn,.appbar nav a[data-m=explorer] .sn{background:#FFFFFF}
+/* Ryan, 2026-12-07: the GTM-only tabs share one fill, so every such tab is GTM-only. Light grey since 2026-12-15 (Ryan: "for the my private app, change those yellows to light grey"; yellow now means a win) */
+.appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{background:#E4E7EC;color:#111317;border-radius:0;margin:0;align-self:stretch;display:inline-flex;align-items:center;padding:0 14px;border:0;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.appbar nav a[data-m=radar]:hover,.appbar nav a[data-m=explorer]:hover{background:#D5D9E0}
+.appbar nav a[data-m=radar][aria-current=page],.appbar nav a[data-m=explorer][aria-current=page]{border-bottom-color:#111317;color:#111317!important;background:#E4E7EC!important}
 .appbar nav a[data-m=radar],.appbar nav a[data-m=explorer]{color:#111317!important}
 @media(max-width:700px){.appbar .gtmbtn{order:2}.appbar nav{overflow-x:auto;flex-wrap:nowrap}.appbar nav a{flex:0 0 auto}}
 """
