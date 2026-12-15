@@ -287,7 +287,7 @@ def engaged_names(st, tag):
         if not r.startswith("engaged") or "HubSpot lifecycle" in r:
             continue
         c = x.get("check") or {}
-        out.append({"builder": x.get("builder", ""), "date": str(x.get("event_date", ""))[:10], "project": x.get("project") or "",
+        out.append({"builder": x.get("builder", ""), "date": str(x.get("event_date", ""))[:10], "project": "" if (c.get("project_ok") or "") == "Not theirs" else (x.get("project") or ""),   # a project the rep said is not theirs is not named (check_run not_theirs)
                     "lots": x.get("lots") or "", "metro": x.get("metro") or "", "checked": bool(c),
                     "project_ok": c.get("project_ok") or "", "financing": c.get("financing") or ""})
     return sorted(out, key=lambda y: y["date"])
@@ -851,7 +851,7 @@ const pl=G.goals.submissions*S.length,l4=sumK("submissions","P");
 const plan=`<li><b>Pace to plan:</b> ${pl} Project submissions per 4 weeks (${G.goals.submissions} per rep). The 4 weeks before Dec 14 produced <b>${nv(l4)}</b> (${l4==null?"–":Math.round(100*l4/pl)+"%"} of plan)${LOCK?"; team context, not yours alone":""}.</li>`;
 const takes=S.map(r=>{const R=erate(r);if(!R)return "";const need=Math.ceil(G.goals.engaged/R.p),wk=Math.ceil(need/G.weeks_in_window),C=(G.reps[r]||{}).cohort||{};
 return `<li><b>${e(D.reps[r].short)}:</b> ${G.goals.engaged} engaged ÷ ${Math.round(100*R.p)}% engaged rate (${R.e} of ${R.n} builders first attempted since ${my(D.cohort.since)}, the funnel's rate) = ${need} starts in ${G.weeks_in_window} weeks = <b>${wk} a week</b> (floor ${G.goals.started}).${C.entered?` <span class="k-muted">The Rough so far: ${C.engaged} of ${C.entered} engaged.</span>`:""}</li>`}).join("");
-const eng=S.map(r=>{const N=(D.engaged_names||{})[r]||[];return `<li><b>${e(D.reps[r].short)}</b>: ${N.length?N.map(x=>`${e(x.builder)} <small>${e(gd(x.date))} · ${e(x.project)}${x.lots?", "+e(x.lots)+" lots":""}${x.checked?` · Quick check: project ${e(String(x.project_ok).toLowerCase())}, financing ${e(String(x.financing).toLowerCase())}`:" · Quick check not answered"}</small>`).join("; "):'<span class="empty">none yet</span>'}</li>`}).join("");
+const eng=S.map(r=>{const N=(D.engaged_names||{})[r]||[];return `<li><b>${e(D.reps[r].short)}</b>: ${N.length?N.map(x=>`${e(x.builder)} <small>${e(gd(x.date))}${x.project?` · ${e(x.project)}${x.lots?", "+e(x.lots)+" lots":""}`:""}${x.checked?` · Quick check: project ${e(String(x.project_ok).toLowerCase())}, financing ${e(String(x.financing).toLowerCase())}`:" · Quick check not answered"}</small>`).join("; "):'<span class="empty">none yet</span>'}</li>`}).join("");
 const wk=r=>{const R=G.reps[r];
 const past=(R.before||[]).map(w=>`<tr class="gl-p"><td>${e(gd(w.week[0]))} <small>before the goal</small></td><td class="n">${nv(w.started)}</td><td class="n">${w.engaged==null?'<span class="empty" title="The Rough had not started">not tracked</span>':w.engaged}</td><td class="n">${nv(w.submissions)}</td><td class="n">${nv(w.capital_review)}</td></tr>`).join("");
 const rows=R.weeks.map((w,i)=>w.future?`<tr><td>Week ${i+1} <small>${e(gd(w.week[0]))}</small></td><td class="n" colspan="4"><span class="empty">starts ${e(gd(w.week[0]))}</span></td></tr>`:
