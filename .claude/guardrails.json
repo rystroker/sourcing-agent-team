@@ -154,5 +154,18 @@
       "ledger": "data/elementix-unlocks.csv",
       "rule": "Ryan, 2026-12-08: \"yes\" to turning on automatic Elementix contact lookups (up to 10 a day) for Signal Radar leads that reach the loan check with no contact on record; a lead still without a contact goes back to the Signal Radar 'Needs contact' holding group. Each allowed call is written to the ledger; the call after per_day in a US Eastern day is blocked. Ryan, 2026-12-09: \"Buy contacts only leads that have their loan check cleared (except for land deals currently that don't have an address ...) Then Option B\": up to 25 a day, only for leads on scripts/unlock_queue.py (loan CLEAR or NO ADDRESS)."
     }
+  },
+  "publish_gate": {
+    "tool": "Artifact",
+    "app_urls": [
+      "Gb9rgid619LNCDgwhF4g5S",
+      "1MxkQPm8jLbTLzwjgRJqPz"
+    ],
+    "app_files": [
+      "app.html",
+      "gtm-app.html"
+    ],
+    "max_age_hours": 2,
+    "rule": "Ryan, 2026-12-15 (\"within 2 hours Is fine, publish it. The last HubSpot refresh time should always be as of the last HubSpot refresh\"): the two apps are published only from runs/<d>/launch/app.html or gtm-app.html as make_app.py built them (hash in launch/build.json), with the oldest HubSpot pull at most max_age_hours old. Older: fire the \"Data refresh\" run (.claude/skills/daily/data-refresh.md). The only override is a build that carries Ryan's words (d021_ack.ryan_yes)."
   }
 }

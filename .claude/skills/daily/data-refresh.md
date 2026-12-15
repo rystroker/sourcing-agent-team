@@ -1,13 +1,15 @@
-# Data refresh (on demand: any thread fires it instead of overriding D-021)
+# Data refresh (scheduled every 2 hours on weekdays, and on demand: any thread fires it instead of overriding)
 
 Ryan, 2026-12-15 (Data Freshness thread: "create a new thread to attack and solve this data check problem"): the HubSpot
 health badge stayed yellow because threads changed the page mid-day, re-pulled one thing and published past
 `refresh_today.py`'s NOT READY with a self-granted `--ack`. This run does the whole ~20-minute refresh in one go, so no
 thread has a reason to skip it. `--ack` now needs `--ryan-yes "<Ryan's exact words>"`; this run never uses `--ack`.
 
-Fired by the on-demand task "Data refresh" (`reference/data-refresh-task.json`) with text such as
-"Data refresh — fired by <thread>: <why>". A thread that hits NOT READY fires it (`fire_trigger`), then waits for the
-publish message instead of publishing itself.
+D-036 (Ryan, 2026-12-15: "within 2 hours Is fine, publish it. The last HubSpot refresh time should always be as of the
+last HubSpot refresh"): the apps publish only while the oldest HubSpot pull is at most 2 hours old; tool_guard refuses
+any other app publish. The task "Data refresh" (`reference/data-refresh-task.json`) fires on its schedule, or with text
+such as "Data refresh — fired by <thread>: <why>". A thread whose pull is over 2 hours old fires it (`fire_trigger`) and
+waits for the publish message instead of publishing itself.
 GTM app: https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S · Sourcing app: https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz
 
 Hard rules: never contact anyone; HubSpot read-only here (no writes); never change `scripts/` or `rules/`; one writer per
@@ -22,6 +24,7 @@ doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT
 
 ## 1. Set up
 - `git fetch origin main && git checkout -f -B main origin/main`. Today = `TZ=America/New_York date +%F`.
+- Weekend (Saturday or Sunday, ET) on a scheduled fire: end at once. A fire with a thread's text runs any day.
 - `runs/<today>/rough-state.json` missing = the morning run has not run: `blocked` ("waiting for the 6:02 am run"); stop.
 
 ## 2. Full HubSpot refresh (D-021: all or nothing)
@@ -55,8 +58,8 @@ doc `blocked` with the step and its first error line, end with `DATA REFRESH NOT
    line it prints under BEFORE YOU PUBLISH that this runbook covers, rebuild once; still NOT READY = stop.
 2. `Artifact` `read` both apps; `python3 -I scripts/publish_ledger.py --check --app gtm --live <saved file> --date <today>`
    and the same for `--app reps`. BLOCK (an outside publish is live) = stop: never publish over it.
-3. Confirm `runs/<today>/data-health.json` → `sources.hubspot.status == "ok"` and every "pulled <time> ET" in its detail is
-   under 1 hour old. Otherwise stop.
+3. Confirm `runs/<today>/data-health.json` → `sources.hubspot.status == "ok"` and its headline reads "Last refresh <time> ET"
+   with a time from this run. Otherwise stop.
 
 ## 6. Publish, record, push
 1. Publish `runs/<today>/launch/app.html` to the Sourcing app URL and `gtm-app.html` to the GTM app URL, in one response

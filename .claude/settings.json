@@ -168,7 +168,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "mcp__.*|Agent|Task|Workflow",
+        "matcher": "mcp__.*|Agent|Task|Workflow|Artifact",
         "hooks": [
           {
             "type": "command",

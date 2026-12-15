@@ -5,14 +5,14 @@
    "label": "HubSpot",
    "kind": "refresh",
    "owner": "Claude's morning run",
-   "fix": "Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes.",
+   "fix": "Fire the \"Data refresh\" run (it also runs every 2 hours on weekdays). If a pull fails, nothing publishes.",
    "affects": [
     "call-sheets",
     "scoreboard",
     "allocation"
    ],
    "affects_text": "Call Sheets, Scoreboard, contacts on Allocation",
-   "max_gap_to_build_hours": 1,
+   "max_age_hours": 2,
    "stale_after": "previous ET day"
   },
   "sheet": {

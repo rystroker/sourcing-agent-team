@@ -157,11 +157,6 @@
    "pattern": "shared app's db collection `picks`|picks.{0,40}1MxkQPm8jLbTLzwjgRJqPz",
    "allow_if": "retired|GTM app",
    "why": "Lead Ledger chunk 4 (Ryan, 2026-12-14: \"the sourcing app should be a reflection of the GTM Strategy App\"): picks are made, released and stored on the GTM app only; the Sourcing app mirrors them read-only"
-  },
-  {
-   "pattern": "[Nn]ever rerun .?rough\\.py.? mid-?day|rerun .?rough\\.py.? mid-?day \\| Don't",
-   "allow_if": "retired|Safe since 2026-12-14",
-   "why": "Retired 2026-12-15 (data freshness): a mid-day Rough rebuild is safe since 2026-12-14 (rough.py carries same-day rough_remove events; load_picks re-applies picks loaded today). Threads used the old rule to skip the refresh and self-grant --ack"
   }
  ],
  "rules_must_match": [

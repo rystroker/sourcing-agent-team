@@ -61,21 +61,22 @@ def day(s):
         return None
 
 
-def hub_status(missing, oldest, built, R=None):
-    """D-031: fail when a pull is missing today; warn when the oldest pull is more than max_gap_to_build_hours older than
-    the build; else ok. The page adds one live rule: a build from an earlier ET day reads fail."""
+def hub_status(missing, oldest, now, R=None):
+    """Ryan, 2026-12-15 ("within 2 hours Is fine, publish it. The last HubSpot refresh time should always be as of the
+    last HubSpot refresh"; replaces D-031's build gap): fail when a pull is missing today; warn when the oldest pull is
+    more than max_age_hours old at `now`; else ok. The page applies the same age rule live, against the viewer's clock."""
     R = R or RULES["hubspot"]
     if missing or oldest is None:
         return "fail"
-    return "warn" if (built - oldest).total_seconds() / 3600 > R["max_gap_to_build_hours"] else "ok"
+    return "warn" if (now - oldest).total_seconds() / 3600 > R["max_age_hours"] else "ok"
 
 
 def self_test():
     u = dt.timezone.utc
-    b = dt.datetime(2026, 12, 14, 14, 6, tzinfo=u)            # built 9:06 AM ET
-    ok = [hub_status([], dt.datetime(2026, 12, 14, 14, 0, tzinfo=u), b) == "ok",      # pulled 9:00, built 9:06
-          hub_status([], dt.datetime(2026, 12, 14, 10, 40, tzinfo=u), b) == "warn",   # the 5:40 AM Scoreboard in a 9:06 build
-          hub_status(["Scoreboard"], dt.datetime(2026, 12, 14, 14, 0, tzinfo=u), b) == "fail"]
+    n = dt.datetime(2026, 12, 15, 16, 0, tzinfo=u)            # 11:00 AM ET
+    ok = [hub_status([], dt.datetime(2026, 12, 15, 14, 30, tzinfo=u), n) == "ok",      # pulled 9:30, 90 min old
+          hub_status([], dt.datetime(2026, 12, 15, 10, 45, tzinfo=u), n) == "warn",    # the 5:45 AM Scoreboard at 11:00 (Dec 15)
+          hub_status(["Scoreboard"], dt.datetime(2026, 12, 15, 15, 0, tzinfo=u), n) == "fail"]
     print("data_health self-test:", "PASS" if all(ok) else f"FAIL {ok}")
     return 0 if all(ok) else 1
 
@@ -101,10 +102,9 @@ def hubspot(date, run, now):
     # old as its OLDEST pull; a refresh of one pull never reads as fresh while another is from the morning
     timed = [(n, t) for n, t in parts + [("My Projects", mp and mp.get("date") == date and ts(mp.get("pulled_at")))] if t]
     oldest_n, oldest = min(timed, key=lambda x: x[1]) if timed else ("", None)
-    # Ryan, 2026-12-14 ("why is this happening again?", D-031): the pages are a snapshot, so their age always grows; the
-    # meter judges what can go wrong instead: a pull taken more than max_gap_to_build_hours before the build it went into
-    # (a build on partly stale data), a pull missing today, or (on the page) a build from an earlier ET day
-    age_h = (now - oldest).total_seconds() / 3600 if oldest else None   # the gap between the oldest pull and this build
+    # Ryan, 2026-12-15 (replaces D-031): the meter shows the time of the last full refresh (its oldest pull) and judges
+    # its age: over max_age_hours (2) = warn, here at build time and live on the page
+    age_h = (now - oldest).total_seconds() / 3600 if oldest else None
     status = hub_status(missing, oldest, now, R)
     detail = [f"{n}: pulled {et(t)}" if t else f"{n}: not pulled today"
               for n, t in parts]
@@ -123,9 +123,10 @@ def hubspot(date, run, now):
             status = "warn"
     detail.append("Fix: one full HubSpot refresh (every pull, owners and activity): scripts/pull_queue.py --plan --refresh, then the Scoreboard.")
     return {"status": status, "at": oldest.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if oldest else None,
-            "headline": ("Not pulled today: " + ", ".join(missing)) if missing else (f"Data as of {_et(oldest)}" if status == "ok" else
-                         f"{len(und)} undone call(s) still Connected in HubSpot" if und and age_h <= R["max_gap_to_build_hours"] else
-                         f"Oldest pull: {oldest_n}, {_et(oldest)} ({age_h:.0f} h before this build)"),
+            "max_age_hours": R["max_age_hours"],
+            "headline": ("Not pulled today: " + ", ".join(missing)) if missing else
+                        (f"{len(und)} undone call(s) still Connected in HubSpot · last refresh {_et(oldest)}" if und else
+                         f"Last refresh {_et(oldest)}" + ("" if status == "ok" else f" ({oldest_n}, {age_h:.0f} h old)")),
             "detail": detail}
 
 
