@@ -2220,3 +2220,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 ## 2026-12-15: Lead gates filter only; paid lookup last, HubSpot setup after approval (D-038; Signal Radar optimization thread)
 - Quotes: "this is not a priortization gate, this is a filtering gate. the GTM Strategist will be the one to prioritize once a lead is qualified."; "every one of these checks happen prior to the sales manager approving them to go to the Allocation Pool."; "The elementix contact lookup should run after all the other gates have passed, and it's been checked that we don't have the contact info in HubSpot. The HubSpot record setup happens after the Sales Mgr has approved the lead to go to the Allocation Pool".
 - Became (D-038): gates only pass, flag or hold; no urgency queue in a gate. Order: gates 1-5 -> contact on file (HubSpot first) -> Elementix paid lookup only if gates 1-5 pass and HubSpot has none -> sales manager approves -> HubSpot records -> Allocation Pool. Shown on the Lead gates page (v9). The gates engine that enforces it is not built yet.
+
+## 2026-12-15: Rep answers reach the GTM app on the 2-hour refresh (main trunk)
+- Context: Mike's Kinger Quick check (saved 4:11 PM ET) did not show on the GTM app; one app cannot read another app's saved answers live. Options: A Ryan-only live view in the Reps app, B each save fires a refresh (~$5 each), C keep the 2-hour Data refresh.
+- Quote: "c". Became: no build; rep answers show on the GTM app at the next Data refresh (D-036 cadence); fire "Data refresh" by hand when one can't wait.
