@@ -204,7 +204,7 @@ const sig=()=>(typeof EFF==="object"&&EFF?JSON.stringify(EFF).length:0)+"|"+ORDE
 function fresh(){const el=document.getElementById("fresh"),rf=document.getElementById("rf");
 const hm=x=>new Date(x).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 /* Ryan, 2026-12-11: the status line becomes the "HubSpot Refresh" button; the time moves into its tooltip */
-rf.title=live.state==="live"?"HubSpot checked "+hm(live.at)+" (calls, emails, stage); full update every hour at :17":live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+(live.msg?" · "+live.msg:"");
+rf.title=live.state==="live"?"HubSpot checked "+hm(live.at)+" (calls, emails, stage); re-checked every 2 minutes while this page is open; full update with the 6:02 am ET weekday run":live.state==="loading"?"Checking HubSpot…":"HubSpot as of "+BUILT.label+(live.msg?" · "+live.msg:"");
 /* Ryan, 2026-12-11 (noon call): "show last-refreshed time under the HubSpot refresh button"; amber after an hour */
 const old_=live.state==="live"&&Date.now()-live.at>36e5;el.classList.toggle("old",!!old_);
 /* Ryan, 2026-12-11 (Mike saw an older build of RiverWILD): say which build the rep is looking at */
@@ -263,7 +263,7 @@ chatInsights:{userIntent:"Show which builders on a call sheet made an effort (re
 ev=>{if(ev.type!=="data")return;const before=sig();effRows(ev.result&&ev.result.payload).forEach(([id,t])=>{const x=EFF[id]=EFF[id]||{};x[kind]=t;x.t=Math.max(x.t||0,t)});
 effAt=Date.now();if(sig()!==before)draw()},{refetchInterval:600000}))}
 /* Ryan, 2026-12-11: "give the reps the ability to refresh the HubSpot Integration". A click re-checks the cards now and
-   asks for a full HubSpot refresh (db hubspot_refresh), which the hourly Publisher runs at :17 (all pulls or none). */
+   (was: asked the hourly Publisher for a full refresh; retired 2026-12-11, D-014). The full refresh is the 6:02 am run. */
 document.getElementById("rf").onclick=async()=>{const say=t=>{RFMSG=t;fresh();clearTimeout(RFT);RFT=setTimeout(()=>{RFMSG="";fresh()},8000)};
 if(mcpNS){live.state==="live"||(live={state:"loading",at:0,msg:""});mcpNS.invalidate("HubSpot","search_crm_objects").catch(()=>{});mcpNS.invalidate("HubSpot","query_crm_data").catch(()=>{})}
 say(mcpNS?"Re-reading HubSpot now: calls, emails, meetings, stage. Cards move as soon as it answers.":"HubSpot is not available in this view")};
