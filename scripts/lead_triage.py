@@ -290,6 +290,9 @@ def main():
         r["contact"] = F.contact_state(r, a.date, EXC.get(r["id"]), LEDC)
         r["placed"] = x.get("where", "")
         r["placed_why"] = x.get("why", "")
+        # D-035 (Ryan, 2026-12-15): what HubSpot still lacks before the Pool, and who fixes it
+        r["hs_missing"] = x.get("hubspot_missing", []) if r["placed"] == "Needs HubSpot" else []
+        r["placed_fix"] = x.get("fix", "") if r["placed"] == "Needs HubSpot" else ""
         if x.get("loan") and x.get("loan") != "Not run":
             r["loan"] = x["loan"]   # the status code (CLEAR, NO ADDRESS, ENTITY MATCH, LOAN UNCLEAR, LOAN IN PLACE)
         r["parcel_checked_on"] = ""

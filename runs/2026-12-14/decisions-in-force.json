@@ -109,12 +109,12 @@
    "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
   },
   {
-   "id": "D-029",
-   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank at the Pool), then the Allocation Pool; the Pool does not wait on HubSpot (D-029)"
-  },
-  {
    "id": "D-030",
    "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-030)"
+  },
+  {
+   "id": "D-035",
+   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank), then the Allocation Pool. A lead enters the Pool only when HubSpot holds all three (read back). Agents create the missing ones for every lead headed to the Pool, whether its contact was paid for in Elementix or came from Keenan's tab (widens ground rule 2). Until then the lead waits on the Signal Radar in 'Needs HubSpot' with what is missing and who fixes it; a possible duplicate waits there for Ryan's link-or-new call (D-035)"
   }
  ],
  "all": [
@@ -231,10 +231,6 @@
    "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
   },
   {
-   "id": "D-029",
-   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank at the Pool), then the Allocation Pool; the Pool does not wait on HubSpot (D-029)"
-  },
-  {
    "id": "D-030",
    "line": "For approvals from 2026-12-14 (rules intake.web_presence.gate_from), the web presence check runs before the loan check and any paid contact: pass -> loan check; a complete lookup with a 'no' and no company email -> held 'Needs review: web presence' on the Signal Radar (Release anyway after review); not checked -> looked up on the release run, never held on a guess. The Radar shows it in a 'Web presence' column (D-030)"
   },
@@ -253,6 +249,10 @@
   {
    "id": "D-034",
    "line": "A released pick whose HubSpot company is Disqualified still loads into the rep's Rough; the call sheet shows the rep a notice in the project details (read the HubSpot notes for the reason before calling). The automatic refill still skips Disqualified builders. (D-034)"
+  },
+  {
+   "id": "D-035",
+   "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank), then the Allocation Pool. A lead enters the Pool only when HubSpot holds all three (read back). Agents create the missing ones for every lead headed to the Pool, whether its contact was paid for in Elementix or came from Keenan's tab (widens ground rule 2). Until then the lead waits on the Signal Radar in 'Needs HubSpot' with what is missing and who fixes it; a possible duplicate waits there for Ryan's link-or-new call (D-035)"
   }
  ]
 }

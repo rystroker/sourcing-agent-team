@@ -1,14 +1,14 @@
 {
  "gtm": {
   "status": "pass",
-  "message": "gtm: live page is v138 as published by Pick release (2026-12-14T23:53:54Z)",
-  "live_sha256": "1d33e3c7ba958c9bfe6a6f97c35decac642e491e8b00221691dfbf9f015d1f3f",
-  "checked_utc": "2026-12-15T00:01:11Z"
+  "message": "gtm: live page is v141 as published by SCOREBOARD-8.5 (2026-12-15T00:14:13Z)",
+  "live_sha256": "b9fb5c1330b75cecfc15b10e77a1416c827fb946c0c1069082ef050c23cd162f",
+  "checked_utc": "2026-12-15T00:15:43Z"
  },
  "reps": {
   "status": "pass",
-  "message": "reps: live page is v190 as published by Pick release (2026-12-14T23:53:54Z)",
-  "live_sha256": "5f4bac04f2c62740e7d40d23e26cad2589e44ab23b7c51c803ee410e3337f70f",
-  "checked_utc": "2026-12-15T00:01:11Z"
+  "message": "reps: live page is v193 as published by SCOREBOARD-8.5 (2026-12-15T00:14:13Z)",
+  "live_sha256": "81e199f7557686ac4a5d6f6de998d9b20a4e23c300feb964f124e4dbe78f47f2",
+  "checked_utc": "2026-12-15T00:15:43Z"
  }
 }

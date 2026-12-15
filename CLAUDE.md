@@ -83,10 +83,12 @@ Slash commands: `/daily`, `/call-list`, `/contacts`, `/briefs`, `/scoreboard`.
    agent's brief allows; a draft is never sent.
 2. **HubSpot is the record.** Agents may:
    - create company and contact records (with associations) after a duplicate check: for builders on a rep's approved
-     list (owner = the rep), and for every contact we paid Elementix for, assigned or not (owner blank; Ryan, 2026-12-10).
+     list (owner = the rep), for every contact we paid Elementix for, assigned or not (owner blank; Ryan, 2026-12-10), and
+     for every lead headed to the Allocation Pool, Keenan's contact included (owner blank; D-035).
      The release sets the owner of a company this team created with a blank owner. Never delete or merge; no other update.
      The repo holds keys only (`data/hubspot-writes.csv`); phones and emails live in HubSpot, never in git;
-   - create one Lead per released project (Ron's 5 Lead fields, `signal_id` unique), associated to its company and primary
+   - create one Lead per project headed to the Pool (Ron's 5 Lead fields, `signal_id` unique; D-035: no lead enters the Pool
+     until HubSpot holds its company, a contact and this Lead), associated to its company and primary
      contact; create only, never update (except its owner, D-028), delete or merge a Lead (D-001, D-004; Ryan, 2026-12-11: "yes, allow Lead creation");
    - change an existing company's, contact's or Lead's owner only with Ryan's yes, through his access (owner field only; D-028);
    - write each rep's own Loop sequence (steps, messages, enrolling that rep's Loop builders, the Loop company fields:

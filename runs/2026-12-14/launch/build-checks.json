@@ -35,9 +35,7 @@
   "note": [],
   "old_run_write": [],
   "one_row": [],
-  "pool_hubspot": [
-   "LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it"
-  ],
+  "pool_hubspot": [],
   "pool_link": [],
   "pulls": [],
   "release_stale": [],

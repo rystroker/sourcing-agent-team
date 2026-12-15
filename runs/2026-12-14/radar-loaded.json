@@ -9,9 +9,9 @@
 "loan": "CLEAR",
 "lender": "",
 "checked_on": "2026-12-09",
-"web": "pass",
-"where": "Needs email",
-"why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact"
+"web": "wait",
+"where": "Radar",
+"why": "web presence not checked yet: looked up on the next release run, then the loan check"
 },
 {
 "id": "pi:10020720",
@@ -24,7 +24,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-7ADDD948",
-"builder_on_board": "Riverway Homes"
+"builder_on_board": "Riverway Homes",
+"hubspot": {
+"company_id": "36311530405",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:10023688",
@@ -38,6 +46,32 @@
 "why": "approved, loan check CLEAR; phone only: no deliverable email on record (flagged or none); needs a good email before HubSpot can hold the contact"
 },
 {
+"id": "pi:10024355",
+"builder": "Marbella Homes LLC",
+"project": "Winzer Heights",
+"loan": "UNCLEAR",
+"lender": "Prosperity Bank",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Needs HubSpot",
+"why": "approved, loan check UNCLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
+"site_code": "NL-C6C9795D",
+"builder_on_board": "Marbella Homes",
+"hubspot": {
+"company_id": "35140590456",
+"lead_id": "",
+"missing": [
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"contact",
+"lead"
+]
+},
+{
 "id": "pi:10025281",
 "builder": "R & A Custom Builders LLC",
 "project": "Liberty Green",
@@ -48,7 +82,12 @@
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check NO ADDRESS",
 "site_code": "NL-23D5FDA8",
-"builder_on_board": "R & A Custom Builders"
+"builder_on_board": "R & A Custom Builders",
+"hubspot": {
+"company_id": "62640651126",
+"lead_id": "614810970531",
+"missing": []
+}
 },
 {
 "id": "pi:10025501",
@@ -61,7 +100,12 @@
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check CLEAR",
 "site_code": "NL-D2C734EC",
-"builder_on_board": "MX4 Real Estate & Investments Group / MX4 Construction"
+"builder_on_board": "MX4 Real Estate & Investments Group / MX4 Construction",
+"hubspot": {
+"company_id": "62356546316",
+"lead_id": "614810281562",
+"missing": []
+}
 },
 {
 "id": "pi:10025658",
@@ -74,7 +118,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-E4602F0C",
-"builder_on_board": "SKYLINE HOME BUILDERS"
+"builder_on_board": "SKYLINE HOME BUILDERS",
+"hubspot": {
+"company_id": "39089917359",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:10026167",
@@ -87,7 +139,12 @@
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check CLEAR",
 "site_code": "NL-98FD9A0F",
-"builder_on_board": "LEMA Properties"
+"builder_on_board": "LEMA Properties",
+"hubspot": {
+"company_id": "62509833093",
+"lead_id": "614298653482",
+"missing": []
+}
 },
 {
 "id": "pi:10083168",
@@ -101,6 +158,17 @@
 "why": "approved, loan check CLEAR; no phone or email on Keenan's tab, in HubSpot or from the Elementix lookup"
 },
 {
+"id": "pi:10314669",
+"builder": "Gracepoint Homes",
+"project": "Kresston Sec 14",
+"loan": "CLEAR",
+"lender": "",
+"checked_on": "2026-12-14",
+"web": "pass",
+"where": "Radar",
+"why": "loan check CLEAR, but no lots on record (buy box is 5+): not loaded"
+},
+{
 "id": "pi:11529258",
 "builder": "Giddens Homes",
 "project": "Scofield Farms Phase 2",
@@ -111,7 +179,12 @@
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check CLEAR",
 "site_code": "NL-4DF1C0C8",
-"builder_on_board": "Giddens Homes"
+"builder_on_board": "Giddens Homes",
+"hubspot": {
+"company_id": "62640898333",
+"lead_id": "614810846603",
+"missing": []
+}
 },
 {
 "id": "pi:1649959",
@@ -124,7 +197,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-C1E54791",
-"builder_on_board": "Kinger Homes"
+"builder_on_board": "Kinger Homes",
+"hubspot": {
+"company_id": "20360324871",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:1650362",
@@ -137,7 +218,15 @@
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
 "site_code": "NL-B71F8C17",
-"builder_on_board": "Four Corners of Charlotte"
+"builder_on_board": "Four Corners of Charlotte",
+"hubspot": {
+"company_id": "17254256248",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:1650484",
@@ -150,7 +239,12 @@
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check CLEAR",
 "site_code": "NL-62122EC3",
-"builder_on_board": "Veer Homes"
+"builder_on_board": "Veer Homes",
+"hubspot": {
+"company_id": "61770317589",
+"lead_id": "614810343734",
+"missing": []
+}
 },
 {
 "id": "pi:1674727",
@@ -174,7 +268,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-57BBFD28",
-"builder_on_board": "South Creek Construction"
+"builder_on_board": "South Creek Construction",
+"hubspot": {
+"company_id": "62247134311",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:1675738",
@@ -187,7 +289,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-96CACF97",
-"builder_on_board": "Kinger Homes"
+"builder_on_board": "Kinger Homes",
+"hubspot": {
+"company_id": "20360324871",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:1676257",
@@ -200,7 +310,15 @@
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
 "site_code": "NL-BAAB8970",
-"builder_on_board": "Arthur Rutenberg Homes franchise"
+"builder_on_board": "Arthur Rutenberg Homes franchise",
+"hubspot": {
+"company_id": "56005535671",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:2709688",
@@ -210,10 +328,25 @@
 "lender": "",
 "checked_on": "2026-12-10",
 "web": "pass",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: no HubSpot company yet: the release run creates it",
 "site_code": "NL-E914BCFD",
-"builder_on_board": "LKI Realty"
+"builder_on_board": "LKI Realty",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
 },
 {
 "id": "pi:2712501",
@@ -226,7 +359,15 @@
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
 "site_code": "NL-1E1D7BFB",
-"builder_on_board": "Northway Homes"
+"builder_on_board": "Northway Homes",
+"hubspot": {
+"company_id": "29285186464",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:6591897",
@@ -239,7 +380,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-802299C6",
-"builder_on_board": "Partners in Building"
+"builder_on_board": "Partners in Building",
+"hubspot": {
+"company_id": "35134229784",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi:6724566",
@@ -252,7 +401,15 @@
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
 "site_code": "NL-444F8925",
-"builder_on_board": "Cross Custom Homes"
+"builder_on_board": "Cross Custom Homes",
+"hubspot": {
+"company_id": "31664329076",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:10639132",
@@ -262,10 +419,23 @@
 "lender": "no loan for the entity since Jun 2025",
 "checked_on": "2026-12-09",
 "web": "pass",
-"where": "Allocation",
-"why": "approved and loan check CLEAR",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: the paid contact sits only in a file on Ryan's Mac: run the HubSpot sync there",
 "site_code": "NL-E71BEE78",
-"builder_on_board": "Phil Stone Homes"
+"builder_on_board": "Phil Stone Homes",
+"hubspot": {
+"company_id": "62356578854",
+"lead_id": "",
+"missing": [
+"contact",
+"lead"
+]
+},
+"fix": "Strategist (Mac)",
+"hubspot_missing": [
+"contact",
+"lead"
+]
 },
 {
 "id": "pi_raleigh:10699066",
@@ -275,10 +445,23 @@
 "lender": "",
 "checked_on": "2026-12-09",
 "web": "pass",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its contact, lead: no contact on the HubSpot company yet: the release run creates it",
 "site_code": "NL-FB7D191F",
-"builder_on_board": "Tiara Homes"
+"builder_on_board": "Tiara Homes",
+"hubspot": {
+"company_id": "62356547695",
+"lead_id": "",
+"missing": [
+"contact",
+"lead"
+]
+},
+"fix": "Strategist",
+"hubspot_missing": [
+"contact",
+"lead"
+]
 },
 {
 "id": "pi_raleigh:11271190",
@@ -291,7 +474,12 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-794DFB0E",
-"builder_on_board": "LAMCO CUSTOM BUILDERS"
+"builder_on_board": "LAMCO CUSTOM BUILDERS",
+"hubspot": {
+"company_id": "62356545638",
+"lead_id": "614811023627",
+"missing": []
+}
 },
 {
 "id": "pi_raleigh:11517480",
@@ -304,7 +492,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-249226CA",
-"builder_on_board": "TL Hardin Group"
+"builder_on_board": "TL Hardin Group",
+"hubspot": {
+"company_id": "62247136864",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:1408173",
@@ -328,7 +524,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-1A957E00",
-"builder_on_board": "Speight Built"
+"builder_on_board": "Speight Built",
+"hubspot": {
+"company_id": "62356545637",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:14880695",
@@ -341,7 +545,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-14A4808F",
-"builder_on_board": "Robuck Homes"
+"builder_on_board": "Robuck Homes",
+"hubspot": {
+"company_id": "28686608824",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:19399255",
@@ -354,7 +566,15 @@
 "where": "Allocation",
 "why": "approved and loan check NO ADDRESS",
 "site_code": "NL-963E09EF",
-"builder_on_board": "Family Building Company"
+"builder_on_board": "Family Building Company",
+"hubspot": {
+"company_id": "55592634253",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:2502283",
@@ -367,7 +587,15 @@
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
 "site_code": "NL-755C6957",
-"builder_on_board": "Scott Lee Homes"
+"builder_on_board": "Scott Lee Homes",
+"hubspot": {
+"company_id": "56015122979",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:2502308",
@@ -380,7 +608,15 @@
 "where": "Allocation",
 "why": "approved and loan check UNCLEAR",
 "site_code": "NL-7330A68E",
-"builder_on_board": "NEW HOME INC"
+"builder_on_board": "NEW HOME INC",
+"hubspot": {
+"company_id": "19238114686",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:2574254",
@@ -393,7 +629,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-D42617C3",
-"builder_on_board": "RiverWILD"
+"builder_on_board": "RiverWILD",
+"hubspot": {
+"company_id": "62362749024",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:2574292",
@@ -406,7 +650,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-38D55749",
-"builder_on_board": "JSJ Builders"
+"builder_on_board": "JSJ Builders",
+"hubspot": {
+"company_id": "29214346911",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:477677",
@@ -416,10 +668,25 @@
 "lender": "land loans only: Providence Bank $4,507,100 and Metrolina Funding 1 $1,000,000 (JS Development Co LLC), both purchase loans on farm land",
 "checked_on": "2026-12-09",
 "web": "pass",
-"where": "Allocation",
-"why": "approved by the Verify rule and loan check CLEAR",
+"where": "Needs HubSpot",
+"why": "approved, loan check CLEAR; HubSpot is missing its company, contact, lead: possible duplicate: Envision Homes 30377209750 (owner Ben; shares principals per Verify facts); Ryan to decide link vs new company",
 "site_code": "NL-E199417D",
-"builder_on_board": "JS Development / Envision Homes group"
+"builder_on_board": "JS Development / Envision Homes group",
+"hubspot": {
+"company_id": "",
+"lead_id": "",
+"missing": [
+"company",
+"contact",
+"lead"
+]
+},
+"fix": "Ryan: link or new",
+"hubspot_missing": [
+"company",
+"contact",
+"lead"
+]
 },
 {
 "id": "pi_raleigh:484236",
@@ -432,7 +699,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-79FCB5AA",
-"builder_on_board": "SHAIL CONSTRUCTION"
+"builder_on_board": "SHAIL CONSTRUCTION",
+"hubspot": {
+"company_id": "62356544840",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:484350",
@@ -445,7 +720,12 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-684165C2",
-"builder_on_board": "CLEAR CONSTRUCTION GROUP"
+"builder_on_board": "CLEAR CONSTRUCTION GROUP",
+"hubspot": {
+"company_id": "62356544839",
+"lead_id": "614811023628",
+"missing": []
+}
 },
 {
 "id": "pi_raleigh:504993",
@@ -458,7 +738,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-B04F8B64",
-"builder_on_board": "Caruso Homes"
+"builder_on_board": "Caruso Homes",
+"hubspot": {
+"company_id": "21136298077",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:508130",
@@ -471,7 +759,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-58004326",
-"builder_on_board": "Raleigh Custom Homes"
+"builder_on_board": "Raleigh Custom Homes",
+"hubspot": {
+"company_id": "17254262139",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:508137",
@@ -484,7 +780,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-9427132A",
-"builder_on_board": "Exeter Building Company"
+"builder_on_board": "Exeter Building Company",
+"hubspot": {
+"company_id": "62356547696",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:6699335",
@@ -497,7 +801,15 @@
 "where": "Allocation",
 "why": "approved and loan check CLEAR",
 "site_code": "NL-B847A8C4",
-"builder_on_board": "SHAIL CONSTRUCTION"
+"builder_on_board": "SHAIL CONSTRUCTION",
+"hubspot": {
+"company_id": "62356544840",
+"lead_id": "",
+"missing": [
+"lead"
+]
+},
+"hubspot_flag": "builder already worked; HubSpot is missing its lead: no HubSpot Lead for this project yet: the release run creates it"
 },
 {
 "id": "pi_raleigh:987975",
@@ -510,7 +822,12 @@
 "where": "Allocation",
 "why": "approved by the Verify rule and loan check CLEAR",
 "site_code": "NL-0A998F1F",
-"builder_on_board": "Mangum Design-Build"
+"builder_on_board": "Mangum Design-Build",
+"hubspot": {
+"company_id": "62640651127",
+"lead_id": "614810474027",
+"missing": []
+}
 }
 ]
 }

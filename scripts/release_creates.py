@@ -129,8 +129,10 @@ def contact_props(name, title, phones, emails, source):
 
 
 def contacts_for(builder, site_code):
+    """Keenan's contacts for a loaded lead (new-leads-contacts.csv) or one waiting at the Pool's HubSpot gate
+    (hubspot-pending.csv, D-035)."""
     out = []
-    for r in rd(os.path.join(ROOT, "runs", DATE, "new-leads-contacts.csv")):
+    for r in rd(os.path.join(ROOT, "runs", DATE, "new-leads-contacts.csv")) + rd(os.path.join(ROOT, "runs", DATE, "hubspot-pending.csv")):
         if r.get("site_code") == site_code or r.get("builder") == builder:
             src = "Elementix" if "Elementix" in (r.get("builder_basis") or "") else "Keenan's lead tab"
             for n in "12":
