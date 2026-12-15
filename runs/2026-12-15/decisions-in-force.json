@@ -257,6 +257,10 @@
   {
    "id": "D-037",
    "line": "HubSpot is the only store of builder phones and emails. Tracked files hold tokens ([phone:<hash>] / [email:<domain>:<hash>], lib/pii.py); pages read the values live from HubSpot (Kit.who). The build redacts before the apps embed data (refresh_today --redact-run); the commit step redacts staged files (pii.py --clean-staged) instead of blocking; check_run pii_tracked covers every tracked file; tool_guard blocks force-adds. Supersedes contacts_git. Git history is not rewritten (Ryan, 2026-12-15: \"A\") (D-037; trial, review 2026-12-22)"
+  },
+  {
+   "id": "D-038",
+   "line": "Gates filter only (pass, flag or hold); the GTM Strategist prioritizes once a lead is qualified. Order: gates 1-5 (free) -> contact on file (HubSpot first, then Keenan's tab) -> the Elementix paid lookup only when gates 1-5 all pass and HubSpot has no contact -> sales manager approves -> HubSpot records (company, contact, Lead; D-035 door) -> Allocation Pool. Page: Lead gates artifact A8cL7eyaEXS3fhAoLSEfgc. Engine (rules/gates.json, scripts/gates.py) not built yet (D-038)"
   }
  ]
 }
