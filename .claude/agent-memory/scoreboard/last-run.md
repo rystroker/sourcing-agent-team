@@ -28,3 +28,5 @@ Update: 2026-12-14 second afternoon refresh (14:47-14:55 ET, build 14:51; reques
 Update: 2026-12-14 third refresh (17:07-17:10 ET, build 17:10; requested mid-day re-run, not committed). Tails from 2026-12-08 re-pulled; cadence-arms.csv/rough-state.json were rewritten by another thread at 17:05 ET (29 ids) but the 51-id ARM list still covers them.
 
 Update: 2026-12-15 mid-day refresh (11:30 ET build; requested full refresh before app republish; not committed). Tails from 2026-12-10; Ben B1/B4 pulled in full (footers moved 85 to 86, 14 to 18).
+
+Update: 2026-12-15 13:10 ET refresh (requested; not committed). Tails from 2026-12-12 re-pulled; ARM-* and X7 carried from 11:30 run.
