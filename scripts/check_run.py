@@ -1244,6 +1244,9 @@ def check_ingest_counts(run, root):
                 bad.append(f"{os.path.relpath(p, run)}: {r.get('date', '?')} has a missing or non-number count"); continue
             if got != parts:
                 bad.append(f"{os.path.relpath(p, run)}: {r['date']} received {got} but the verdicts add to {parts}")
+    for p in sorted(glob.glob(os.path.join(run, "dryruns", "repoint*", "id-survival.csv"))):   # trunk, 2026-12-15: same filing, same id
+        for r in rd(p):
+            bad.append(f"{os.path.relpath(p, run)}: {r['filing_id']} ({r.get('origin', '')}) is on the Projects tab with no twin on its old tab: its id would churn at cut-over")
     return bad
 
 
@@ -1291,7 +1294,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("old_run_write", "No script writes into an earlier run's folder", check_no_old_run_writes),
           ("run_status", "Morning run: run-status says whether the apps were published", check_run_status_publish),
           ("ack_ryan", "Overrides: a build past due fixes carries Ryan's words", check_ack_ryan_yes),
-          ("ingest_counts", "Filing registry: every filing gets one verdict (received = the sum)", check_ingest_counts)]
+          ("ingest_counts", "Filing registry: one verdict per filing (received = the sum); same filing, same id in both sources", check_ingest_counts)]
 
 
 def run_checks(run, root, only=None):
@@ -1565,6 +1568,8 @@ def self_test():
     os.makedirs(os.path.join(tmp, "dryruns", "repoint"), exist_ok=True)   # plant: a snapshot whose verdicts do not add up
     with open(os.path.join(tmp, "dryruns", "repoint", "ingest-counts.csv"), "w") as _f:
         _f.write("date,mode,received,new,repeat,updated,probable_duplicate,rejected\n2026-12-15,registry,10,1,1,1,1,1\n")
+    with open(os.path.join(tmp, "dryruns", "repoint", "id-survival.csv"), "w") as _f:   # plant: a filing id that would churn
+        _f.write("filing_id,origin,builder,project,lead_id\nF:pi:planted,held leads,Planted,Planted,pi:planted\n")
     after = {k: f for k, _, f in run_checks(tmp, ROOT)}
     PII_HOME["extra"] = None
     STD_HOME["log"] = None

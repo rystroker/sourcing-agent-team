@@ -411,6 +411,10 @@ def write(res, out):
     cw = [{"filing_id": r["filing_id"], "lead_project_id": r["project_id"], "site_project_id": f"{r['builder_id']}|{r['site_code']}"}
           for r in rows if r["kind"] == "lead" and r["site_code"] and r["builder_id"]]
     _write_csv(os.path.join(out, "project-crosswalk.csv"), ["filing_id", "lead_project_id", "site_project_id"], cw)
+    if res["mode"] == "registry":
+        matched, miss = id_survival(res["last"][2])
+        res["survival"] = (matched, miss)
+        _write_csv(os.path.join(out, "id-survival.csv"), ["filing_id", "origin", "builder", "project", "lead_id"], miss)
     return rows, cw
 
 
@@ -419,6 +423,26 @@ def _write_csv(p, cols, rows):
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+
+
+ONLY_ON_TAB = {"Dallas (new)"}   # tabs the Projects tab is the only source for (no old tab to match)
+
+
+def id_survival(groups):
+    """The same filing seen in both sources gets the same filing_id (trunk, 2026-12-15). -> (matched, unmatched rows):
+    a Projects-tab row whose filing_id no old-tab row shares, outside ONLY_ON_TAB, means ids would churn at cut-over."""
+    matched, miss = 0, []
+    for fid, g in groups.items():
+        tabs = {r["_tab"] for r in g["rows"]}
+        for r in g["rows"]:
+            if r["_tab"] != CONS or r.get("_origin") in ONLY_ON_TAB:
+                continue
+            if tabs - {CONS}:
+                matched += 1
+            else:
+                miss.append({"filing_id": fid, "origin": r.get("_origin", ""), "builder": r.get("builder", ""),
+                             "project": r.get("project", ""), "lead_id": r.get("lead_id", "")})
+    return matched, miss
 
 
 def sums_ok(counts):
@@ -486,6 +510,10 @@ def report(res, rows, cw, out, par=None):
     unreg = collections.Counter(r["builder"] for r in rows if r["builder"] and not r["builder_id"] and r["last_seen"] == today.get("date"))
     if unreg:
         lines += ["", f"Builder names not in the registry yet ({len(unreg)}; registry.build() adds them at cut-over): " + "; ".join(sorted(unreg))]
+    if res.get("survival"):
+        matched, miss = res["survival"]
+        lines += ["", f"Same filing, same id in both sources: {matched} Projects-tab rows match an old-tab row; "
+                      f"{len(miss)} do not (listed in id-survival.csv)" + (" (PASS)" if not miss else " (FAIL: ids would churn)")]
     if par is not None:
         lines += ["", "Parity (--mode sheet: emitted files equal the snapshot's): " + ("PASS" if not par else "FAIL: " + "; ".join(par))]
     open(os.path.join(out, "ingest-report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
@@ -524,6 +552,11 @@ def selftest():
     m = {"stage_map": {"Lots planned or platted, no homes started": {"step": "Platted", "needs_keenan": True}}}
     ok.append(("a plan-filed project with a lot count is a plan step", step_of("Lots planned or platted, no homes started", "Project (plan filed)", m) == "Plan approved"))
     ok.append(("an emitted date cell never carries a status word", emit_value("plat_recorded_on", "not yet", "") == ""))
+    g = {"S:a": {"rows": [dict(pl, _raw={}), dict(pl, _tab=CONS, _origin=PL, _raw={})]},
+         "F:pi:7": {"rows": [dict(ld, _tab=CONS, _origin="held leads", lead_id="pi:7")]},
+         "D:x": {"rows": [{"_tab": CONS, "_origin": "Dallas (new)"}]}}
+    mt, ms = id_survival(g)
+    ok.append(("a Projects-tab row with no old-tab twin is caught; Dallas is exempt", mt == 1 and [x["filing_id"] for x in ms] == ["F:pi:7"]))
     ok = [(n, bool(g)) for n, g in ok]
     for name, good in ok:
         print(("PASS " if good else "FAIL ") + name)
@@ -551,7 +584,7 @@ def main():
     emit(res, out)
     par = parity(res, out) if a.mode == "sheet" else None
     print(report(res, rows, cw, out, par))
-    bad = sums_ok(res["counts"]) or (par or [])
+    bad = sums_ok(res["counts"]) or (par or []) or (res.get("survival") or (0, []))[1]
     sys.exit(1 if bad else 0)
 
 

@@ -39,3 +39,5 @@ Lead filings linked to a Projects & land site (crosswalk, no re-key): 78
 Emitted projects.csv vs today's (cells changed, by column): plat_source 238, plat_review_on 173, plat_recorded_on 138, bond_on 31
 
 Builder names not in the registry yet (15; registry.build() adds them at cut-over): Brookson Builders; Cadence Homes; Dream Finders Homes; Lennar; Grand Homes; HAT GROUP LLC; HILLS OF KINGSWOOD 6A LLC; Malibu Homes; ROCKWELL TX LLC; RPM XCONSTRUCTION LLC; Risland Homes; Shaddock Homes; Sumeer Homes; TEXAS4 LAND LLC; TGC Custom Homes; William Ryan Homes Texas, Inc.
+
+Same filing, same id in both sources: 597 Projects-tab rows match an old-tab row; 0 do not (listed in id-survival.csv) (PASS)
