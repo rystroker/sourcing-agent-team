@@ -28,7 +28,14 @@ import facts as F  # noqa: E402  F.bkey: the one builder key
 
 LOG = os.path.join(ROOT, "data", "events", "funnel.csv")
 COLS = ["ts", "builder_id", "project_id", "stage", "outcome", "reason", "rep", "actor", "rule_version", "source_ref", "event_id", "builder", "project",
-        "detail"]   # detail: JSON, only on rough_record and qualified events (scripts/rough_events.py, systems plan step 6)
+        "detail",   # detail: JSON, only on rough_record and qualified events (scripts/rough_events.py, systems plan step 6)
+        "event_time", "recorded_time", "schema_version"]   # Lead Ledger chunk 2 (v2 contract, schemas/events/funnel.schema.json)
+SCHEMA_VERSION = "2"
+
+
+def _now():
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 ORDER = ["triage", "qualified", "triage_decision", "attached", "loan_check", "placed", "rough", "touch", "engaged", "check_due", "left_rough", "check_answered",
          "submitted", "capital_review", "deal", "rough_record"]
 DEAL_STAGE = {"1158225588": "submitted", "1322133851": "capital_review", "1158225589": "deal"}
@@ -49,7 +56,7 @@ def _ev(ts, builder, cid, site, stage, outcome="", reason="", rep="", actor="scr
     bid = F.bkey(builder or "", cid or None)
     return {"ts": ts, "builder_id": bid, "project_id": f"{bid}|{site}" if site else bid, "stage": stage, "outcome": outcome,
             "reason": (reason or "")[:200], "rep": rep, "actor": actor, "rule_version": rule_version, "source_ref": src, "event_id": "",
-            "builder": (builder or "").strip(), "project": (project or "").strip()}
+            "builder": (builder or "").strip(), "project": (project or "").strip(), "event_time": ts}
 
 
 def _site_of(slot):
@@ -136,7 +143,7 @@ def collect(date=None):
     for p in hp[-1:] + _runs("rough-activity-hubspot.csv", date):
         for h in csv.DictReader(open(p, encoding="utf-8")):
             e = _ev(h["date"][:10], h.get("builder"), h.get("company_id"), "", "touch", f'{h.get("kind")} {h.get("direction")}'.strip(),
-                    h.get("outcome") or "", actor=h.get("who") or "", src=rel(p))
+                    h.get("outcome") or "", actor=h.get("who") or ("builder" if h.get("direction") == "in" else ""), src=rel(p))
             if e["builder_id"] not in rough_b or e["ts"] < rough_b[e["builder_id"]][1]:
                 continue   # touches count from the day the builder was dealt to a Rough
             k = h.get("id") or (e["builder_id"], e["ts"], e["outcome"], e["reason"])
@@ -245,7 +252,9 @@ def append(events, path=LOG):
         w = csv.DictWriter(f, fieldnames=COLS)
         if first:
             w.writeheader()
-        w.writerows({c: e.get(c, "") or "" for c in COLS} for e in events)
+        rt = _now()   # v2: every new row says when it was recorded; event_time defaults to ts (a date when only the date is known)
+        w.writerows({c: (e.get(c, "") or "") or {"event_time": e.get("ts", ""), "recorded_time": rt,
+                                                   "schema_version": SCHEMA_VERSION}.get(c, "") for c in COLS} for e in events)
 
 
 def sync(date=None, path=LOG, events=None):

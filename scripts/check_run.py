@@ -667,12 +667,16 @@ def check_standards(run, root):
     bad = [f"lifecycle: funnel stage {s!r} missing from rules/lifecycle.json" for s in EV._funnel_order() if s not in life["stages"]]
     log = STD_HOME["log"] or EV.LOG
     rows = list(csv.DictReader(open(log, encoding="utf-8"))) if os.path.exists(log) else []
+    enforce = life.get("enforce_from") or ""
     for r in rows:
         if (r.get("ts") or "")[:10] != day:
             continue
         for k, m in EV.validate(r, life):
-            if k in ("unknown_stage", "unknown_outcome"):
+            # Lead Ledger chunk 2: from enforce_from, a v2 row (written after the migration) must meet the whole contract
+            if k in ("unknown_stage", "unknown_outcome") or (enforce and day >= enforce and str(r.get("schema_version")) == "2"):
                 bad.append(f"event {r.get('event_id') or r.get('builder')}: {m} (add it to rules/lifecycle.json or fix the writer)")
+    if enforce and day >= enforce:
+        bad += [f"event order: {m}" for k, m in EV.order_errors(rows, life) if k == "illegal_order" and f" on {day}" in m]
     bad += ["field ownership: " + x for x in FO.problems()]
     return bad
 

@@ -1,0 +1,209 @@
+{
+ "migration": "funnel-v2",
+ "date": "2026-12-15",
+ "why": "Lead Ledger chunk 2 (Ryan, 2026-12-14: \"start lead ledger chunk 2\")",
+ "sha256_before": "1143ad4d2d82002f7ffad8884c165409cfc97cacbb3cc9bcd9d90c7fcceb3c62",
+ "sha256_after": "26f8c7ba343826ea2884350ac09d31f65f895b8732482d5c2e11ab6c27979f75",
+ "rows": 5182,
+ "rekeyed": 7,
+ "actor_builder": 7,
+ "recorded_time_missing": 0,
+ "changed_rows": [
+  {
+   "line": 2,
+   "before": {
+    "builder_id": "n:farrell properties",
+    "project_id": "n:farrell properties|deal:63027810440",
+    "actor": "HubSpot"
+   },
+   "after": {
+    "builder_id": "Bd9eaf4ca",
+    "project_id": "Bd9eaf4ca|deal:63027810440",
+    "actor": "HubSpot"
+   },
+   "builder": "Farrell Properties"
+  },
+  {
+   "line": 3,
+   "before": {
+    "builder_id": "n:sylvan road",
+    "project_id": "n:sylvan road|deal:64519460970",
+    "actor": "HubSpot"
+   },
+   "after": {
+    "builder_id": "B27ca1cd3",
+    "project_id": "B27ca1cd3|deal:64519460970",
+    "actor": "HubSpot"
+   },
+   "builder": "Sylvan Road"
+  },
+  {
+   "line": 4,
+   "before": {
+    "builder_id": "n:piedmont residential",
+    "project_id": "n:piedmont residential|deal:65355070586",
+    "actor": "HubSpot"
+   },
+   "after": {
+    "builder_id": "B66cb7459",
+    "project_id": "B66cb7459|deal:65355070586",
+    "actor": "HubSpot"
+   },
+   "builder": "Piedmont Residential"
+  },
+  {
+   "line": 5,
+   "before": {
+    "builder_id": "n:flintrock builders",
+    "project_id": "n:flintrock builders|deal:66642474796",
+    "actor": "HubSpot"
+   },
+   "after": {
+    "builder_id": "Bf77afee9",
+    "project_id": "Bf77afee9|deal:66642474796",
+    "actor": "HubSpot"
+   },
+   "builder": "Flintrock Builders"
+  },
+  {
+   "line": 6,
+   "before": {
+    "builder_id": "n:wd capital group",
+    "project_id": "n:wd capital group|deal:66950161710",
+    "actor": "HubSpot"
+   },
+   "after": {
+    "builder_id": "B53008967",
+    "project_id": "B53008967|deal:66950161710",
+    "actor": "HubSpot"
+   },
+   "builder": "WD Capital Group"
+  },
+  {
+   "line": 8,
+   "before": {
+    "builder_id": "n:banner residential",
+    "project_id": "n:banner residential|deal:67504490333",
+    "actor": "HubSpot"
+   },
+   "after": {
+    "builder_id": "Bd3da31f6",
+    "project_id": "Bd3da31f6|deal:67504490333",
+    "actor": "HubSpot"
+   },
+   "builder": "Banner Residential"
+  },
+  {
+   "line": 9,
+   "before": {
+    "builder_id": "n:executive construction homes",
+    "project_id": "n:executive construction homes|deal:67884746071",
+    "actor": "HubSpot"
+   },
+   "after": {
+    "builder_id": "B0f45ef7a",
+    "project_id": "B0f45ef7a|deal:67884746071",
+    "actor": "HubSpot"
+   },
+   "builder": "Executive Construction Homes"
+  },
+  {
+   "line": 1742,
+   "before": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": ""
+   },
+   "after": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": "builder"
+   },
+   "builder": "Better Path Homes"
+  },
+  {
+   "line": 1743,
+   "before": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": ""
+   },
+   "after": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": "builder"
+   },
+   "builder": "Better Path Homes"
+  },
+  {
+   "line": 1744,
+   "before": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": ""
+   },
+   "after": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": "builder"
+   },
+   "builder": "Better Path Homes"
+  },
+  {
+   "line": 1745,
+   "before": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": ""
+   },
+   "after": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": "builder"
+   },
+   "builder": "Better Path Homes"
+  },
+  {
+   "line": 1746,
+   "before": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": ""
+   },
+   "after": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": "builder"
+   },
+   "builder": "Better Path Homes"
+  },
+  {
+   "line": 4961,
+   "before": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": ""
+   },
+   "after": {
+    "builder_id": "Be2e846d3",
+    "project_id": "Be2e846d3",
+    "actor": "builder"
+   },
+   "builder": "Better Path Homes"
+  },
+  {
+   "line": 4962,
+   "before": {
+    "builder_id": "B87b79b7a",
+    "project_id": "B87b79b7a",
+    "actor": ""
+   },
+   "after": {
+    "builder_id": "B87b79b7a",
+    "project_id": "B87b79b7a",
+    "actor": "builder"
+   },
+   "builder": "Stoneworks"
+  }
+ ]
+}
