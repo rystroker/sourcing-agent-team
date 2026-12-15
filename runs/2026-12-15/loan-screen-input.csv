@@ -1,0 +1,12 @@
+key,tier,builder,builder_entity,metro,county,state,project,site_code,type,entered_date_iso,lots_n,parcel_apn,address,lat,lon
+S-13117-00140|KM Homes,1,KM Homes,KM Homes,Atlanta,Forsyth,GA,Glory Meadows,S-13117-00140,Project (subdivided),2025-11-05,17,,7970 GRAND MEADOW RUN,34.2427797,-83.9952065
+S-13117-00223|Streetman Homes,1,Streetman Homes,Epic Homes,Atlanta,Forsyth,GA,Parc At Post Road,S-13117-00223,Project (subdivided),2025-11-05,13,,5310 WEST PARC PL,34.1980726,-84.2220457
+S-37101-10095|CARROLL CONSTRUCTION HOMES,1,CARROLL CONSTRUCTION HOMES,CARROLL CONSTRUCTION HOMES,Raleigh,Johnston,NC,Graham'S Place Ph 1,S-37101-10095,Project (subdivided),2025-06-11,9,,,35.4972563,-78.1389708
+S-37119-00599|KD RAYNA CHARLOTTE LLC,1,KD RAYNA CHARLOTTE LLC,KD RAYNA CHARLOTTE LLC,Charlotte,Mecklenburg,NC,RAYNA ESTATES TOWNHOMES,S-37119-00599,Project (subdivided),2025-05-27,41,,,35.2885542,-80.8325316
+S-48201-00951|Houston Habitat for Humanity,1,Houston Habitat for Humanity,HOUSTON HABITAT FOR HUMANITY,Houston,Harris,TX,Anderson Homes,S-48201-00951,Project (subdivided),2025-04-07,21,,,29.6063289,-95.4443195
+S-48339-00277|Signorelli Company,1,Signorelli Company,GRANGER PINES DEVELOPMENT CO LLC,Houston,Montgomery,TX,Granger Pines,S-48339-00277,Project (subdivided),2025-02-25,25,,"15514 GRANGER GREEN WAY, CONROE TX 77302",30.2341367,-95.3257816
+S-13117-00225|Ronnie Rock LLC,1,Ronnie Rock LLC,RONNIE ROCK LLC,Atlanta,Forsyth,GA,Timber Rock Manor,S-13117-00225,Project (subdivided),2025-02-18,8,,2255 TIMBER CLIFF LN,34.1305299,-84.1481839
+S-13117-00206|JW Collection,1,JW Collection,JWC MATHIS LLC,Atlanta,Forsyth,GA,Laurel View,S-13117-00206,Project (subdivided),2025-01-28,67,,3415 VERMILLION VIEW,34.0963366,-84.164714
+S-48201-01232|ZOOM HOMES LLC,1,ZOOM HOMES LLC,ZOOM HOMES LLC,Houston,Harris,TX,Tuskegee Estates,S-48201-01232,Project (subdivided),2025-01-27,17,,,29.8492817,-95.4265662
+S-37097-00178|Mcgee Huntley,1,Mcgee Huntley,AG EHC II MULTI STATE 2 LLC,Charlotte,Iredell,NC,Harris Farms Townhomes,S-37097-00178,Project (subdivided),2025-01-17,9,,102 ACTON PL,35.56143,-80.7925296
+S-48201-00673|Contempo Builder,1,Contempo Builder,Rl Del Papa LLC,Houston,Harris,TX,Palmi,S-48201-00673,Project (subdivided),2024-12-23,72,,"14206 LAURENTINA DR, HOUSTON, TX 77047",29.6002194,-95.40795

@@ -2,7 +2,14 @@
  "date": "2026-12-14",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "78d90d57f7b361c9f986b2e85b66f43d34f43a29c5fd66fc67a0c352b4921528",
-  "gtm-app.html": "d375968d315a5f89391bc3983096f97c5ac2fe3b5661715569b6fee5d3419669"
+  "app.html": "473f01b07d66dc5a965efd79b701f58717a835973d3d2e78cbfb2e603dbf695b",
+  "gtm-app.html": "33d6bc7587c69f69b6b548ccc343df2e010826375fc8c7ac190d831f03ce5beb"
+ },
+ "d021_ack": {
+  "reason": "Scoreboard layout and Flow-tab change only; same data as GTM v142 / Reps v194 published 7:20 pm ET; Ryan: adjust the Scoreboard now",
+  "due": [
+   "HubSpot: Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes.",
+   "Web presence (Radar, before approval): look up 1 builder(s): python3 -I scripts/web_lookup.py --lead-queue --date 2026-12-14, then --record each (daily SKILL step 1a6)"
+  ]
  }
 }

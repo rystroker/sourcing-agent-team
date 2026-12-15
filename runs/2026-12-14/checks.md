@@ -7,7 +7,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Engaged: the prospect made an effort | pass | 0 |
 | HubSpot link: every Rough builder has its company | FAIL | 3 |
 | Builder Prioritization: Call List | pass | 0 |
-| Scoreboard | pass | 0 |
+| Scoreboard | FAIL | 3 |
 | Outreach Prep: briefs | pass | 0 |
 | The Rough | pass | 0 |
 | Strategist: Ron's list | pass | 0 |
@@ -34,7 +34,7 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Standards: events use the lifecycle's stages; field ownership current | pass | 0 |
 | The Loop: one definition, one function | pass | 0 |
 | Every logged touch reaches its Rough card | pass | 0 |
-| Every Allocation builder has a HubSpot company | FAIL | 1 |
+| Every Allocation builder has a HubSpot company; a Radar lead also its contact and Lead (D-035) | pass | 0 |
 | Not theirs: no excluded project on any card or board | pass | 0 |
 | Leads: the Signal Radar is the only door to the Call List | pass | 0 |
 | Decisions register: valid, and its view is generated | pass | 0 |
@@ -54,16 +54,18 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 - ben: Veer Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
 - mike: Giddens Homes has no HubSpot company; run scripts/pull_company_match.py and rough.py
 
+## Scoreboard
+
+- Needs attention item 'Deals stuck in a stage': kind 'stuck_deal', missing []
+- Needs attention item 'Open deals with no next step': kind 'no_next_step', missing []
+- Needs attention item 'Deals with no company link': kind 'unlinked_deals', missing []
+
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
 
-## Every Allocation builder has a HubSpot company
-
-- LKI Realty is on the Allocation list with no HubSpot company: run scripts/release_creates.py --plan and create it
-
 ## Publish gate
 
-Rule: no_regression; flags never block (county, dates, hubspot_link, pool_hubspot, touches).
+Rule: no_regression; flags never block (county, dates, hubspot_link, touches).
 
 - Nothing blocks the publish.

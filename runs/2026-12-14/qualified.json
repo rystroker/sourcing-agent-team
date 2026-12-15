@@ -1307,16 +1307,6 @@
     },
     {
      "result": "unknown",
-     "why": "parcel owner BABAFEMI TAIWO not tied to the builder",
-     "n": 1
-    },
-    {
-     "result": "unknown",
-     "why": "no exact parcel: no address on record (see source link)",
-     "n": 1
-    },
-    {
-     "result": "unknown",
      "why": "no exact parcel: Pleasant Hill Church Rd, Chatham County, NC (no house",
      "n": 1
     },
@@ -1344,6 +1334,16 @@
      "result": "fail",
      "why": "parcel owner MANGRUM BUILDING LLC is another builder",
      "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "no exact parcel: no address on record (see source link)",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "parcel owner BABAFEMI TAIWO not tied to the builder",
+     "n": 1
     }
    ]
   },
@@ -1354,13 +1354,8 @@
    "stops": [
     {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged",
-     "n": 3
-    },
-    {
-     "result": "unknown",
      "why": "no contact on record",
-     "n": 1
+     "n": 4
     }
    ]
   }
@@ -1605,7 +1600,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
     }
    }
   },
@@ -1659,7 +1654,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "bad contact info: every email is flagged",
+   "stop_why": "no contact on record",
    "gates": {
     "timely": {
      "result": "pass",
@@ -1683,7 +1678,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
     }
    }
   },
@@ -1758,123 +1753,6 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
-   "id": "pi:11529258",
-   "builder": "Giddens Homes",
-   "builder_id": "Be2dd994e",
-   "project": "Scofield Farms Phase 2",
-   "county": "Williamson",
-   "metro": "Austin",
-   "lots": 35,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner not on record not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plat in review 2026-10-13 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-06: in the window, 82 days to typical first permit"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "35 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner not on record not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
-   "id": "pi_raleigh:987975",
-   "builder": "Mangum Design-Build",
-   "builder_id": "B94693bc7",
-   "project": "800 STRADELLA RD RALEIGH 27614",
-   "county": "Wake",
-   "metro": "Raleigh",
-   "lots": 13,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "parcel owner BABAFEMI TAIWO not tied to the builder",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-10-06 (69 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "13 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner BABAFEMI TAIWO not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
-   "id": "pi:1650484",
-   "builder": "Veer Homes",
-   "builder_id": "B163e1565",
-   "project": "Aria Townes (Sardis Road)",
-   "county": "Mecklenburg",
-   "metro": "Charlotte",
-   "lots": 31,
-   "source": "lead tab",
-   "stop": "Truly theirs",
-   "stop_result": "unknown",
-   "stop_why": "no exact parcel: no address on record (see source link)",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-09-15 (90 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "homebuilder (Verify facts)"
-    },
-    "project": {
-     "result": "pass",
-     "why": "31 lots"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: no address on record (see source link)"
     },
     "reachable": {
      "result": "pass",
@@ -2852,8 +2730,8 @@
      "why": "no exact parcel: 19000 STONE BROOK, Chatham County, NC"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -3872,45 +3750,6 @@
    }
   },
   {
-   "id": "pi:7075450",
-   "builder": "Giddens Homes",
-   "builder_id": "Be2dd994e",
-   "project": "RIVERSTONE PHASE C",
-   "county": "Williamson",
-   "metro": "Austin",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "plan approved 2026-10-19 (56 days ago); AD&C typically closes at approval; plat not on record"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Keenan: builder confirmed"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "address check not run yet"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi_raleigh:484350",
    "builder": "CLEAR CONSTRUCTION GROUP LLC",
    "builder_id": "B9e12e93d",
@@ -4584,7 +4423,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "bad contact info: every email is flagged",
+   "stop_why": "no contact on record",
    "gates": {
     "timely": {
      "result": "pass",
@@ -4608,7 +4447,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
     }
    }
   },
@@ -5364,7 +5203,7 @@
    "source": "lead tab",
    "stop": "Reachable",
    "stop_result": "unknown",
-   "stop_why": "bad contact info: every email is flagged",
+   "stop_why": "no contact on record",
    "gates": {
     "timely": {
      "result": "pass",
@@ -5388,7 +5227,7 @@
     },
     "reachable": {
      "result": "unknown",
-     "why": "bad contact info: every email is flagged"
+     "why": "no contact on record"
     }
    }
   },
@@ -14441,6 +14280,45 @@
    }
   },
   {
+   "id": "pi:7075450",
+   "builder": "Giddens Homes",
+   "builder_id": "Be2dd994e",
+   "project": "RIVERSTONE PHASE C",
+   "county": "Williamson",
+   "metro": "Austin",
+   "lots": "",
+   "source": "lead tab (worked)",
+   "stop": "Real project",
+   "stop_result": "unknown",
+   "stop_why": "lot count not on record",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-10-19 (56 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Keenan: builder confirmed"
+    },
+    "project": {
+     "result": "unknown",
+     "why": "lot count not on record"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "pi:11500627",
    "builder": "Cross Custom Homes",
    "builder_id": "B8eea6d28",
@@ -14979,6 +14857,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:11529258",
+   "builder": "Giddens Homes",
+   "builder_id": "Be2dd994e",
+   "project": "Scofield Farms Phase 2",
+   "county": "Williamson",
+   "metro": "Austin",
+   "lots": 35,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner not on record not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plat in review 2026-10-13 (review date equals the filing date: confirm with Keenan), recording est. 2026-11-06: in the window, 82 days to typical first permit"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "35 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner not on record not tied to the builder"
     },
     "reachable": {
      "result": "pass",
@@ -15722,8 +15639,8 @@
      "why": "address check not run yet"
     },
     "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
+     "result": "unknown",
+     "why": "no contact on record"
     }
    }
   },
@@ -17249,6 +17166,45 @@
    }
   },
   {
+   "id": "pi:1650484",
+   "builder": "Veer Homes",
+   "builder_id": "B163e1565",
+   "project": "Aria Townes (Sardis Road)",
+   "county": "Mecklenburg",
+   "metro": "Charlotte",
+   "lots": 31,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "no exact parcel: no address on record (see source link)",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-09-15 (90 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "31 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: no address on record (see source link)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "pi:1650481",
    "builder": "ResiBuilt (ResiCap affiliate)",
    "builder_id": "B8aec4ef4",
@@ -17631,6 +17587,45 @@
     "theirs": {
      "result": "unknown",
      "why": "address check not run yet"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi_raleigh:987975",
+   "builder": "Mangum Design-Build",
+   "builder_id": "B94693bc7",
+   "project": "800 STRADELLA RD RALEIGH 27614",
+   "county": "Wake",
+   "metro": "Raleigh",
+   "lots": 13,
+   "source": "lead tab (worked)",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner BABAFEMI TAIWO not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "plan approved 2026-10-06 (69 days ago); AD&C typically closes at approval; plat not on record"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "homebuilder (Verify facts)"
+    },
+    "project": {
+     "result": "pass",
+     "why": "13 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner BABAFEMI TAIWO not tied to the builder"
     },
     "reachable": {
      "result": "pass",

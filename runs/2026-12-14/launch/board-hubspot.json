@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-14T23:52:47Z",
+ "_pulled_at": "2026-12-15T00:18:49Z",
  "_date": "2026-12-14",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -1242,9 +1242,9 @@
   "contacts_with_email_only": 0,
   "note": ""
  },
- "CMC Homes": {
+ "CMC Enterprises": {
   "hubspot_company_id": "20622672555",
-  "hubspot_company_name": "CMC Homes",
+  "hubspot_company_name": "CMC Enterprises",
   "owner": "Ben Conte",
   "last_outreach": "2026-12-14",
   "open_or_past_deals": 0,
@@ -8056,24 +8056,6 @@
  "Raleigh Custom Homes": {
   "hubspot_company_id": "17254262139",
   "hubspot_company_name": "Raleigh Custom Homes",
-  "owner": "no owner",
-  "last_outreach": "2024-10-24",
-  "open_or_past_deals": 0,
-  "contacts": [
-   {
-    "name": "Timothy Thompson",
-    "title": "",
-    "phone": "",
-    "email": "timothy.thompson@charter.net"
-   }
-  ],
-  "contacts_with_phone": 0,
-  "contacts_with_email_only": 1,
-  "note": ""
- },
- "Raleigh Custom Homes Inc.": {
-  "hubspot_company_id": "17254262139",
-  "hubspot_company_name": "Raleigh Custom Homes Inc.",
   "owner": "no owner",
   "last_outreach": "2024-10-24",
   "open_or_past_deals": 0,

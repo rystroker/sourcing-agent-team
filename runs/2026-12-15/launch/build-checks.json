@@ -1,0 +1,62 @@
+{
+ "date": "2026-12-15",
+ "findings": {
+  "briefs": [],
+  "build": [],
+  "call_list": [],
+  "card_link": [],
+  "contact_record": [],
+  "contacts_git": [],
+  "county": [],
+  "dates": [
+   "Priority project with no date: Evans Coghill Homes \u00b7 The Childers Subdivision (group 1)"
+  ],
+  "decisions": [],
+  "elementix": [],
+  "engage": [],
+  "engaged_effort": [],
+  "facts": [],
+  "funnel": [],
+  "gtm": [],
+  "health": [],
+  "health_time": [],
+  "held_off": [],
+  "hubspot": [],
+  "hubspot_link": [],
+  "lead_door": [],
+  "leads": [],
+  "loop": [],
+  "meter": [],
+  "not_theirs": [],
+  "note": [],
+  "old_run_write": [],
+  "one_row": [],
+  "pool_hubspot": [],
+  "pool_link": [],
+  "pulls": [],
+  "release_stale": [],
+  "ron": [],
+  "rough": [],
+  "rules": [],
+  "run_status": [],
+  "schema": [],
+  "scoreboard": [
+   "Needs attention item 'Deals stuck in a stage': kind 'stuck_deal', missing []",
+   "Needs attention item 'Open deals with no next step': kind 'no_next_step', missing []"
+  ],
+  "standards": [
+   "event Marbella Homes LLC: placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)",
+   "event LKI Realty (Troy Knight): placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)",
+   "event Phil Stone Homes: placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)",
+   "event Tiara Homes: placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)",
+   "event JS Development / Envision Homes group (Raleigh): placed: outcome='Needs HubSpot' (add it to rules/lifecycle.json or fix the writer)",
+   "event WEAVER HOMES: left_rough: outcome='other' (add it to rules/lifecycle.json or fix the writer)",
+   "event DURHAM BUILDING CO LLC: left_rough: outcome='other' (add it to rules/lifecycle.json or fix the writer)",
+   "event Baker Residential: left_rough: outcome='other' (add it to rules/lifecycle.json or fix the writer)"
+  ],
+  "touches": [],
+  "triage": [],
+  "web": [],
+  "web_hold": []
+ }
+}

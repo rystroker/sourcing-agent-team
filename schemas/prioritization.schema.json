@@ -2140,6 +2140,30 @@
       }
      }
     },
+    "hubspot_gate": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "on",
+      "requires"
+     ],
+     "properties": {
+      "on": {
+       "type": "boolean"
+      },
+      "requires": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "company",
+         "contact",
+         "lead"
+        ]
+       },
+       "minItems": 1
+      }
+     }
+    },
     "web_presence": {
      "type": "object",
      "additionalProperties": false,

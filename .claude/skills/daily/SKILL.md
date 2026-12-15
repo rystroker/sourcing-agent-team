@@ -56,7 +56,9 @@ go on Blocked / flagged.
 that don't clear the loan check, keep them on the radar tab, they don't pass to the allocation tab").** **Backstop first
 (Ryan, 2026-12-14, D-029: "Release button launches the run, morning run as backstop"):** before anything else in this
 section, run `.claude/skills/daily/release.md` for every release doc still `requested`, or `running` for over 60 minutes
-(its lock, order and pushes apply). Before Builder
+(its lock, order and pushes apply). **HubSpot gate (Ryan, 2026-12-15, D-035):** a lead enters the Pool only when HubSpot
+holds its company, a contact and its Lead; `load_approved.py` sends the rest to the Radar's Needs HubSpot group, and the
+release runbook's step 4 creates them (owner blank) and loads again. Ryan's note says how many wait and why. Before Builder
 Prioritization: read the private app's db (https://claude.ai/artifact/Gb9rgid619LNCDgwhF4g5S) with `ArtifactData` `list`,
 collections `triage` and `loan_requests`, and save the triage docs to `runs/<today>/radar-triage.json`
 (`{"pulled","source","docs":[{id, decision, builder, project, at, by, override}]}`). Then
