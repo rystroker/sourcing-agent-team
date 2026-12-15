@@ -115,9 +115,9 @@ def self_test():
         assert [x["id"] for x in q] == ["old", "cap", "new"], [x["id"] for x in q]
     q = queue(three[:1], {}, set(), ["CLEAR"], approved={"new": "2026-12-14"}, gate=lambda r: "hold")
     assert not q, "a lead held by the web check got a paid contact"
-    assert not F.usable_contact({"contact_1_emails": "x@y.com (risky)"}) and F.usable_contact({"contact_1_emails": "x@y.com"})
+    assert not F.usable_contact({"contact_1_emails": "x@y.test (risky)"}) and F.usable_contact({"contact_1_emails": "x@y.test"})
     assert F.usable_contact({"contact_2_phones": "555"}) and not F.usable_contact({})
-    assert not F.usable_contact({"contact_1_phones": "555", "contact_1_emails": "x@y.com (risky)"})   # Ryan, 2026-12-09
+    assert not F.usable_contact({"contact_1_phones": "555", "contact_1_emails": "x@y.test (risky)"})   # Ryan, 2026-12-09
     print("unlock_queue self-test: 3 passed (approved leads only, oldest approval first; no paid lookup twice; one contact definition)")
     return 0
 

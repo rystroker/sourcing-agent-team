@@ -3,7 +3,7 @@
 [Four Corners of Charlotte](https://app.hubspot.com/contacts/20687613/company/17254256248) · LONG CREEK, Mecklenburg
 
 **KNOW THEM**
-- **Who:** Romil Chudgar, title not on record, +1 704-713-2602 [HubSpot contact]
+- **Who:** Romil Chudgar, title not on record, [phone:e8820518712c6a16] [HubSpot contact]
 - **Last time:** 2025-07-29, Ben texted him about a construction loan; a note says they use Kiavi and Anchor [HubSpot call]
 - **We owe them:** nothing open
 

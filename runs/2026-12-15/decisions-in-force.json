@@ -253,6 +253,10 @@
   {
    "id": "D-036",
    "line": "The HubSpot badge shows the last full refresh ('Last refresh <time> ET', its oldest pull) and judges its age against the clock: green up to 2 h, yellow over 2 h, red when a pull is missing today or the build is from an earlier ET day. The apps publish only while the oldest pull is at most 2 h old (refresh_today NOT READY; tool_guard refuses the Artifact publish); otherwise any thread fires the 'Data refresh' run, which also runs on a schedule. --ack needs --ryan-yes with Ryan's exact words. A mid-day Rough rebuild is safe (same-day removals and loads carry). rules/data_health.json max_age_hours (D-036)"
+  },
+  {
+   "id": "D-037",
+   "line": "HubSpot is the only store of builder phones and emails. Tracked files hold tokens ([phone:<hash>] / [email:<domain>:<hash>], lib/pii.py); pages read the values live from HubSpot (Kit.who). The build redacts before the apps embed data (refresh_today --redact-run); the commit step redacts staged files (pii.py --clean-staged) instead of blocking; check_run pii_tracked covers every tracked file; tool_guard blocks force-adds. Supersedes contacts_git (D-037; trial, review 2026-12-22)"
   }
  ]
 }

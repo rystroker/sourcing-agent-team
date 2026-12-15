@@ -37,7 +37,7 @@ In the window · 53 days left: first permits typically start around Jan 2027, an
 - Have the deal structure ready.
 
 **Who to call**
-- John Santasiero, CEO, 713-621-6111, john@riverwayproperties.com
-- Michael Foley, Vice President, (832) 752-6265, mfoley@riverwayproperties.com
+- John Santasiero, CEO, [phone:e90446f914920972], [email:riverwayproperties.com:1c2a441084c21ab5]
+- Michael Foley, Vice President, [phone:f96a49071cde3472], [email:riverwayproperties.com:9ae48d53b8f3c92d]
 
 _Rep: Ben Conte._

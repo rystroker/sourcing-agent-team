@@ -29,6 +29,6 @@ In the window · plan approved Nov 9
 - Contacts: Elementix contact unlock, 2026-12-07 (Ryan: option B, one batch)
 
 **Who to call**
-- Timothy Thompson, President, Raleigh Custom Homes Inc (NC SOS), 9193951529, tim@raleighcustomhomes.net
+- Timothy Thompson, President, Raleigh Custom Homes Inc (NC SOS), 9193951529, [email:raleighcustomhomes.net:fe788ed1079ba106]
 
 _Rep: Mike Lipman._

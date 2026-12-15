@@ -27,6 +27,8 @@ Stdlib only; no connector call. The agent runs the HubSpot calls (runbook: .clau
 import argparse, csv, datetime, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "lib"))
+import pii as PII  # noqa: E402  contact values: tokens in the repo, full copy private (2026-12-15)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import registry as REG  # noqa: E402
 import team as TM  # noqa: E402
@@ -132,7 +134,7 @@ def contacts_for(builder, site_code):
     """Keenan's contacts for a loaded lead (new-leads-contacts.csv) or one waiting at the Pool's HubSpot gate
     (hubspot-pending.csv, D-035)."""
     out = []
-    for r in rd(os.path.join(ROOT, "runs", DATE, "new-leads-contacts.csv")) + rd(os.path.join(ROOT, "runs", DATE, "hubspot-pending.csv")):
+    for r in rd(PII.full_path(os.path.join(ROOT, "runs", DATE, "new-leads-contacts.csv"))) + rd(PII.full_path(os.path.join(ROOT, "runs", DATE, "hubspot-pending.csv"))):
         if r.get("site_code") == site_code or r.get("builder") == builder:
             src = "Elementix" if "Elementix" in (r.get("builder_basis") or "") else "Keenan's lead tab"
             for n in "12":
@@ -257,9 +259,9 @@ def record(date, k, status, cid="", contact_ids="", note="", lead_id=""):
 def self_test():
     rel = {"pick": "Ben", "released_at": "2026-12-07T20:54:26Z"}
     row = {"project": "P", "type": "plan filed", "loan_screened": "yes"}
-    props, note, held = contact_props("Craig Weinstock", "MM", "713-416-3051 (mobile); 713-249-9951 (mobile)",
-                                      "cw@att.net (risky); cw@nov.com (work at NOV, not the builder)", "Elementix")
-    props2, _, held2 = contact_props("Sandra Soto", "Mgr", "832-279-9566 (mobile)", "s@hotmail.com (deliverable)", "Elementix")
+    props, note, held = contact_props("Craig Weinstock", "MM", "713-555-0103 (mobile); 713-555-0104 (mobile)",
+                                      "cw@att.test (risky); cw@nov.test (work at NOV, not the builder)", "Elementix")
+    props2, _, held2 = contact_props("Sandra Soto", "Mgr", "713-555-0105 (mobile)", "s@hotmail.test (deliverable)", "Elementix")
     ok = [gate(row, rel, False, None, None)[0] == "ready",
           "address" in gate({**row, "type": "plat recorded"}, rel, False, None, None)[1],
           gate({**row, "type": "plat recorded"}, rel, False, {"verdict": "pass"}, None)[0] == "ready",
@@ -268,8 +270,8 @@ def self_test():
           "already in HubSpot" in gate(row, rel, True, None, None)[1],
           "ledger" in gate(row, rel, False, None, {"status": "intent"})[1],
           gate(row, rel, False, None, {"status": "failed"})[0] == "ready",
-          "email" not in props and held and props["phone"] == "713-416-3051" and "risky" in note,
-          props2.get("email") == "s@hotmail.com" and not held2,
+          "email" not in props and held and props["phone"] == "713-555-0103" and "risky" in note,
+          props2.get("email") == "s@hotmail.test" and not held2,
           company_name("Famori family", "Famori family (Videlle Builders LLC)") == "Videlle Builders LLC",
           company_name("W & W Builders (Craig Weinstock)") == "W & W Builders",
           company_name("MX4 Real Estate & Investments Group / MX4 Construction") == "MX4 Real Estate & Investments Group",

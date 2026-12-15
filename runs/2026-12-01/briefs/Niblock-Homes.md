@@ -3,7 +3,7 @@ Niblock Homes  ·  Cordera, Charlotte/Cabarrus
 Flag: stage may be stale.
 
 KNOW THEM
-Who: Marc Niblock, Owner, 704-451-8415 [HubSpot]; alt Gary Embler, CFO (email only)
+Who: Marc Niblock, Owner, [phone:5502ad3afc6a55db] [HubSpot]; alt Gary Embler, CFO (email only)
 The builder: 13 plats on the sheet [sheet]
 Last time: latest touch 2026-06-17, content not on record [HubSpot]
 We owe them: nothing open

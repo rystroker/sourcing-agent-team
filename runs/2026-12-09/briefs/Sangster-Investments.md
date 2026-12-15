@@ -30,6 +30,6 @@ In the window · no permit on record yet: first permits were due around Aug 4, a
 - 184 deeds and 71 mortgages in Elementix.
 
 **Who to call**
-- Doobay (John) Sangster, Manager, Sangster Investments LLC (developer/GC), 704-299-6867, jsangster37@gmail.com
+- Doobay (John) Sangster, Manager, Sangster Investments LLC (developer/GC), [phone:36c9c339e72bcd3f], [email:gmail.com:5db4bb51e4d412a7]
 
 _Rep: Ben Conte._

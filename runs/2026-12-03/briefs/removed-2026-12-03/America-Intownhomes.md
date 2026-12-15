@@ -44,7 +44,7 @@ Why now: after the plat, construction financing typically arrives with the first
 - Kolbe Farms: 23 lots · Platted, no homes started · Plat recorded Mar 2016 · call window plat 130 months old, nothing started
 
 **Who to call**
-- Katie Bullivant, Company Owner, +1 713-961-3877, katieb@intown-homes.com
-- Steve Cook, Construction Manager, +1 713-961-3877, stevec@intownhomes.com
+- Katie Bullivant, Company Owner, [phone:3a899c9b1a06b621], [email:intown-homes.com:d9992f229e686476]
+- Steve Cook, Construction Manager, [phone:3a899c9b1a06b621], [email:intownhomes.com:20dbb1911232f658]
 
 _Rep: Mike Lipman._

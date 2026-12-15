@@ -102,6 +102,11 @@ def decide(event, env, g):
     pg = g.get("publish_gate") or {}
     if pg and name == pg.get("tool"):
         return publish_gate(event.get("tool_input") or {}, pg)
+    if name == "Bash":
+        cmd = str((event.get("tool_input") or {}).get("command") or "")
+        for r in g.get("bash_rules") or []:
+            if re.search(r.get("pattern", "$^"), cmd):
+                return True, f"Blocked by the team's guardrails ({r.get('name')}): {r.get('rule', '')}"
     server, tool = split_mcp(name)
     if tool:
         for system, spec in g.get("blocked", {}).items():
@@ -242,6 +247,16 @@ def test():
         ("mcp__HubSpot__manage_crm_objects", attended, False, {"confirmationStatus": "CONFIRMED", "createRequest": {"objects": [{"objectType": "leads", "properties": {"hs_lead_name": "X", "signal_id": "AO-1"}, "associations": [{"targetObjectId": 5, "targetObjectType": "COMPANY"}]}]}}),
         ("mcp__HubSpot__manage_crm_objects", attended, True, {"updateRequest": {"objects": [{"objectType": "leads", "objectId": 5, "properties": {"hs_pipeline_stage": "x"}}]}}),
         ("Bash", unatt, False),
+        # Ryan, 2026-12-15 (contact-info plan): no force-add, any spelling
+        ("Bash", attended, True, {"command": "git add -f runs/2026-12-14"}),
+        ("Bash", attended, True, {"command": "cd x && git add --force runs/"}),
+        ("Bash", attended, True, {"command": "git -C /repo add -Af ."}),
+        ("Bash", attended, False, {"command": "git add -A && git commit -m 'fix -f flag'"}),
+        ("Bash", attended, False, {"command": "cat >> notes.md <<'X'\ntool_guard blocks `git add -f`; never force\nX"}),   # text, not a command
+        ("Bash", attended, False, {"command": "echo \"never git add -f\""}),
+        ("Bash", attended, True, {"command": "ls && git add -f runs/x"}),
+        ("Bash", attended, False, {"command": "git add runs/2026-12-15/scoreboard.md"}),
+        ("Bash", attended, False, {"command": "rm -f x; git add y"}),
     ]
     fails = []
     for case in cases:

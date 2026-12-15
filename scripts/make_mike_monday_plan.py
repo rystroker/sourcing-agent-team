@@ -41,10 +41,10 @@ NOTE = {  # HubSpot checks 2026-11-29 (rough-refill.md and this run)
     "Victory Builders of America": "HubSpot match unsure: Mike-owned 'Victory Builders' 53074102167 (victorybuilt.com, 4 contacts) and 26963481626 (victorybuildersnc.com, 0 contacts) have no contact phone; a third record (29916363872) is Christopher Hubler's",
     "HOMES BY DICKERSON INC": "56009678410 has 0 contacts; the duplicate DICKERSON HOMES LLC (17254208291) is Disqualified, owner Christopher Hubler",
     "Scott Lee Homes": "56015122979 has 0 contacts (company phone only)",
-    "GFO Home": "1 contact, Principal Glenn Gehan, email only; company phone +1 469-949-4735 is on the company record, not a contact",
+    "GFO Home": "1 contact, Principal Glenn Gehan, email only; company phone +1 713-555-0101 is on the company record, not a contact",
     "Accent Homes": "1 contact, President Frank Morin, hotmail address, no phone; company record is in Indiana (219 area code): match to the Charlotte project doubtful",
     "Partners in Building": "8 contacts (2 CEOs, Controller, Land Manager, others), none with a phone or mobile",
-    "Waterford Homes": "1 contact, COO Drew Clough, no phone; company phone +1 770-448-2175 is on the company record only",
+    "Waterford Homes": "1 contact, COO Drew Clough, no phone; company phone +1 713-555-0102 is on the company record only",
 }
 def phone_ok(cid): return bool(cid) and bool(ready.get(SAME.get(cid, cid)))
 

@@ -3,7 +3,7 @@ PRECISION CUSTOM HOMES & RENOVATIONS  ·  Summit Springs, Raleigh/Harnett
 Flag: only contact is not an owner.
 
 KNOW THEM
-Who: Sarah Gardner, Creative Manager, 910-745-7627 [HubSpot]; ask her for the owner
+Who: Sarah Gardner, Creative Manager, [phone:f5a8dd2a30032598] [HubSpot]; ask her for the owner
 The builder: size not on record
 Last time: no call, email or meeting on record [HubSpot]
 We owe them: nothing open

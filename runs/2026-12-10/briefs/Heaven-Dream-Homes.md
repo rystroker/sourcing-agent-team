@@ -26,6 +26,6 @@ Late · 6 days past expected first permit, none on record: first permits were du
 - Punjwani is flagged as attorney/title agent.
 
 **Who to call**
-- Khuram Adam, Signer, 2812502309 / 2812402626 / 4099372549, khurramadam75@gmail.com / info@heavendreamhomes.com / kadam@thinkbeyondconstruction.com
+- Khuram Adam, Signer, 2812502309 / 2812402626 / 4099372549, [email:gmail.com:365d75a49af4b491] / [email:heavendreamhomes.com:1eb0dc538c1bbad0] / [email:thinkbeyondconstruction.com:20e1d59f360e2a93]
 
 _Rep: Mike Lipman._

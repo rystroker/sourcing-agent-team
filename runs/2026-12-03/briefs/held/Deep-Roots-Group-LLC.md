@@ -32,7 +32,7 @@ Why now: an AD&C loan typically closes at plan approval and is negotiated before
 **Their other projects:** None on record.
 
 **Who to call**
-- Christopher Castano, Managing Partner, Deep Roots Group, 9803130302, chris@castanodesignbuild.com
-- Daniel Owen, Owner / Principal, Deep Roots Group, 7045940301, office@deeproots.com
+- Christopher Castano, Managing Partner, Deep Roots Group, 9803130302, [email:castanodesignbuild.com:9cffc77cd5d3274b]
+- Daniel Owen, Owner / Principal, Deep Roots Group, 7045940301, [email:deeproots.com:ad857c09a81d0c08]
 
 _Rep: Mike Lipman._

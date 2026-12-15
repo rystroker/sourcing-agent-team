@@ -2,7 +2,7 @@
 
 ```
 Builder:            Robuck Homes  (HubSpot company 28686608824; FLAG: company is Raleigh NC, project is Harris County TX, entity unconfirmed)
-Contact chosen:     Corey Lemoine, Controller, finance approach, 919-277-1137; then Chip Bishop, General Manager, cbishop@robuckhomes.com  [HubSpot contacts 201830216468, 124228667757; unverified]
+Contact chosen:     Corey Lemoine, Controller, finance approach, [phone:6ca005d7a8cd07a9]; then Chip Bishop, General Manager, [email:robuckhomes.com:d2e8600740402c13]  [HubSpot contacts 201830216468, 124228667757; unverified]
 Project:            Gardenlight City Place Sec 2, Houston/Harris, site P-48201-00253
 Type and stage:     plan filed, Lots planned or platted no homes started, entered 2026-10-05  [source: Keenan's sheet]
 Lots and permits:   51 lots, permits not on record  [source: sheet]

@@ -1,8 +1,8 @@
 bucket,builder,lead_project,priority_score,hubspot_company_id,routing,reason
-Rough,GFO Home,Lariat Secs,0.868,42424830531,owned by Mike in HubSpot,"1 contact, Principal Glenn Gehan, email only; company phone +1 469-949-4735 is on the company record, not a contact"
+Rough,GFO Home,Lariat Secs,0.868,42424830531,owned by Mike in HubSpot,"1 contact, Principal Glenn Gehan, email only; company phone [phone:441306a38f5d1f48] is on the company record, not a contact"
 Rough,Accent Homes,TUCKASEEGEE TOWNS,0.73,42473555539,owned by Mike in HubSpot,"1 contact, President Frank Morin, hotmail address, no phone; company record is in Indiana (219 area code): match to the Charlotte project doubtful"
 Rough,Partners in Building,Legacy,0.606,35134229784,owned by Mike in HubSpot,"8 contacts (2 CEOs, Controller, Land Manager, others), none with a phone or mobile"
-Rough,Waterford Homes,Arden On Lanier,0.269,42470000000,owned by Mike in HubSpot,"1 contact, COO Drew Clough, no phone; company phone +1 770-448-2175 is on the company record only"
+Rough,Waterford Homes,Arden On Lanier,0.269,42470000000,owned by Mike in HubSpot,"1 contact, COO Drew Clough, no phone; company phone [phone:5b24ea82f17ac93e] is on the company record only"
 Rough,Windstone Crossing Inc,Windstone At Weathers Creek,0.788,,"unowned, position 2 (Mike takes even)","possible match 28698614529 Windstone Construction is owned by Ben Conte, 0 contacts: Ben's queue, not Mike's"
 Rough,HOMES BY DICKERSON INC,Parkland Dr,0.681,56009678410,"unowned, position 4 (Mike takes even)","56009678410 has 0 contacts; the duplicate DICKERSON HOMES LLC (17254208291) is Disqualified, owner Christopher Hubler"
 Rough,Sanders Custom Builder,Kresston,0.626,,"unowned, position 6 (Mike takes even)","no HubSpot company (checked by name, domain and contacts in rough-refill.md, 2026-11-29)"

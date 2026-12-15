@@ -439,13 +439,13 @@ def plan(date):
 
 def self_test():
     paid = [{"lead": "L1", "builder": "New Builder", "key": "c:p1", "name": "Ann Lee", "title": "Owner", "phones": "919-555-0101",
-             "emails": "ann@nb.com (deliverable)", "person_id": "p1", "source": "Elementix"},
+             "emails": "ann@nb.test (deliverable)", "person_id": "p1", "source": "Elementix"},
             {"lead": "L2", "builder": "Known Builder", "key": "c:p2", "name": "Bo Ray", "title": "", "phones": "919-555-0102",
-             "emails": "bo@kb.com", "person_id": "p2", "source": "Elementix"},
+             "emails": "bo@kb.test", "person_id": "p2", "source": "Elementix"},
             {"lead": "L3", "builder": "Known Builder", "key": "c:p3", "name": "Cy Day", "title": "", "phones": "919-555-0103",
-             "emails": "cy@kb.com", "person_id": "p3", "source": "Elementix"},
+             "emails": "cy@kb.test", "person_id": "p3", "source": "Elementix"},
             {"lead": "L4", "builder": "Risky Builder", "key": "c:p4", "name": "Di Fox", "title": "", "phones": "919-555-0104",
-             "emails": "di@x.com (risky)", "person_id": "p4", "source": "Elementix"}]
+             "emails": "di@x.test (risky)", "person_id": "p4", "source": "Elementix"}]
     kk = RC.key_of("Known Builder")
     look = {"Known Builder": [{"verdict": "match", "company_id": "900"}]}
     board = {"900": {"9195550103"}}   # Cy Day is already on the company in HubSpot

@@ -29,6 +29,6 @@ In the window · plan approved Sep 15
 - Note: Bluestream/Forestyle is the land side and South Creek is the affiliated builder.
 
 **Who to call**
-- Jacob Palillo, President, 7045077039 / 7043637902 / 7048951982, jpalillo@aol.com
+- Jacob Palillo, President, 7045077039 / 7043637902 / 7048951982, [email:aol.com:d9ff1fc88ba2ee1c]
 
 _Rep: Mike Lipman._

@@ -31,6 +31,6 @@ In the window · plan approved Jul 27
 - Sibling LLCs Germaine Village, Edwards Pond, TyMac Apex. 48-lot first plat.
 
 **Who to call**
-- William Cotton, Chief Executive Officer, 9193678615 / 9199203573, bill@cottoncustomhomes.com / info@cottoncustomhomes.com / billcotton@nc.rr.com
+- William Cotton, Chief Executive Officer, 9193678615 / 9199203573, [email:cottoncustomhomes.com:135f3358a30d8408] / [email:cottoncustomhomes.com:a6ad85df4739b73b] / [email:nc.rr.com:a8cc0d751efbc75d]
 
 _Rep: Mike Lipman._

@@ -18,7 +18,7 @@ Checked read-only in HubSpot on 2026-12-08 where possible; items already done we
 - [ ] **4. Turn on "Automatically create and associate companies with contacts"** (Settings > Objects > Companies),
   and run it on existing contacts. Why: emails only count toward a builder's Loop when the contact is linked to the
   company; some of Ben's work is missing from the call sheets. Rollback: turn the setting off.
-- [ ] **5. Link contact ammon@scottcommunities.com to Scott Communities (31385767760).** Why: Ben's active thread
+- [ ] **5. Link contact [email:scottcommunities.com:861cc7c9a4ed3d5b] to Scott Communities (31385767760).** Why: Ben's active thread
   ("Connect next Tuesday", Dec 3) shows no company. Rollback: remove the association.
 - [ ] **6. Make "Associated company" required when a rep logs an email or call by hand,** if HubSpot allows it.
   Rollback: make it optional again.

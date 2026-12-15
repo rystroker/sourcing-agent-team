@@ -36,6 +36,6 @@ Why now: construction financing typically arrives with the first permits.
 **Their other projects:** None on record.
 
 **Who to call**
-- Kris Axhoj, President and owner, (704) 995-7313, krisaxhoj@gmail.com
+- Kris Axhoj, President and owner, [phone:b7b43efefdf7ad7e], [email:gmail.com:f03a7d2ac7ba999d]
 
 _Rep: Ben Conte._

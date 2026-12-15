@@ -3,7 +3,7 @@
 20 lots planned in Matthews, plan filed Sep 2026. Plan approval unknown. [Keenan's sheet]
 
 KNOW THEM
-Who:            Marcus Hughes, VP Finance, 704-737-7933 [HubSpot]. Alt: Bart Hopper, President, 704-649-3097.
+Who:            Marcus Hughes, VP Finance, [phone:4cfb1de261a3bcaa] [HubSpot]. Alt: Bart Hopper, President, [phone:00f831289ea93909].
 The builder:    Charlotte townhome builder [HubSpot].
 Last time:      2025-08-12 Marcus asked our pricing on townhome lot-plus-vertical and A&D; we answered 8/12 and 8/19, his follow-ups never came. Ben's 2026-05-08 emails: no reply. [HubSpot]
 We owe them:    Nothing open.

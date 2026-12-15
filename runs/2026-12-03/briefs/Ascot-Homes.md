@@ -38,7 +38,7 @@ Why now: construction financing typically arrives with the first permits.
 - Anderson Creek: 5 lots · Building: 2 of 5 started · Plat recorded Jul 2026 · call window open since Jul 2026; 3 of 5 lots with no permit or sale
 
 **Who to call**
-- James Hindmarsh, Chief Operating Officer, +1 210-995-0154, james@ascotgrp.com
-- Colin Webster, Managing Owner, not on record, colin@ascotgrp.com
+- James Hindmarsh, Chief Operating Officer, [phone:34a306088f26553f], [email:ascotgrp.com:ba9c9e62112274be]
+- Colin Webster, Managing Owner, not on record, [email:ascotgrp.com:2af4737e660cc1a2]
 
 _Rep: Mike Lipman._

@@ -186,7 +186,7 @@ def self_test():
     assert c["ao_project_key"] == "" and c["state"] == "TX" and c["loan_check"] == "" and missing == ["pi:998"]
     text = open(out).read()
     assert "555" not in text and "@" not in text and list(csv.reader(open(out)))[0] == COLUMNS
-    assert clean("call 704-555-0100") == "" and clean("a@b.co") == "" and clean("13419 HUNTERSVILLE RD") != ""
+    assert clean("call 704-555-0100") == "" and clean("a@b.test") == "" and clean("13419 HUNTERSVILLE RD") != ""
     assert split_address("BRIGGS RD CAMERON, NC 28326 (no house number)") == ("", "", "")
     print(f"self-test passed: {len(rows)} leads written: {out}")
 
