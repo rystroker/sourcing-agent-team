@@ -167,6 +167,15 @@ def main():
     engaged = {m["builder"]: t for t, ms in (RK.my_projects(run, today) or {}).items() for m in ms}
     lp = os.path.join(run, "launch", "picks-lifecycle.json")
     life = json.load(open(lp, encoding="utf-8")).get("builders", {}) if os.path.exists(lp) else {}
+    # 2026-12-14: picks-lifecycle.json was written once (2026-12-07) and never again, so the Disqualified guard below passed
+    # silently (Raleigh Custom Homes loaded). Fall back to the day's HubSpot company match (decisions-hubspot.csv, a daily pull).
+    dh = os.path.join(run, "decisions-hubspot.csv")
+    if os.path.exists(dh):
+        for r in csv.DictReader(open(dh, encoding="utf-8")):
+            if r.get("builder") and r.get("lifecyclestage") and r.get("builder") not in life:
+                life[r["builder"]] = [r["lifecyclestage"], r.get("lifecycle_label", "")]
+    elif not life:
+        print(f"WARNING: no HubSpot lifecycle for the picks ({lp} and {dh} missing): the Disqualified guard cannot run")
     LATE = {"salesqualifiedlead": "Engaged", "opportunity": "Pipeline", "customer": "Customer"}
     skipped = []
     for b in list(picks):
