@@ -71,7 +71,7 @@ TRIAGE_CSS = """
 #triage .tg-1row>td{padding:1px 8px 1px 0;height:22px;line-height:18px;vertical-align:middle}
 #triage .tg-1row .tg-acts .k-btn,#triage .tg-1row .k-btn.k-sm{min-height:0;height:19px;padding:0 7px;font-size:11px;line-height:17px}
 #triage th.tg-cc,#triage td.tg-cc{text-align:center;padding-left:6px;padding-right:6px}#triage .tg-1row>td.tg-co{white-space:nowrap;min-width:0}
-#triage .tg-co>div{flex-wrap:nowrap!important}#triage .tg-1row .k-chip{padding:1px 6px;font-size:11px;line-height:16px}
+#triage .tg-co>div{flex-wrap:nowrap!important}#triage .tg-1row .k-chip{padding:1px 6px;font-size:12px;line-height:16px}
 #triage .tg-co small{display:inline-block;max-width:170px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;cursor:help}
 #triage th:last-child,#triage .tg-1row>td:last-child{position:sticky;right:0;z-index:1;background:var(--k-surface);box-shadow:-6px 0 6px -6px rgba(0,0,0,.25)}#triage tr.tg-done>td:last-child{opacity:1}#triage tr.tg-done .tg-acts{opacity:.55}
 /* Ryan, 2026-12-14: one look in every view: fixed column widths (Verify, Held, Needs contact, Needs email line up) */
@@ -186,8 +186,9 @@ const SHORT={"lot count not on record":"No lot count","builder not on record":"N
 const shortCk=c=>{const k=String(c).replace(/\s*\(.*$/,"").replace(/:.*$/,"").trim();return SHORT[k.toLowerCase()]||(k.length>20?k.slice(0,18)+"…":k)};
 function otherCk(r){const P=[],l=loanOf(r),w=r.wg||["wait","",""],t=(x,y,tt)=>P.push(`<span title="${e(tt||"")}" style="cursor:help">${Kit.chip(x,y)}</span>`);
 /* Ryan, 2026-12-15 ("align"): what the gate engine says this lead is held at or waiting on, first in the row */
-if(r.gate_why&&r.suggest==="Hold")t("Held: "+String(r.gate_step||"").replace(/^held: /,""),"bad",r.gate_why);
-else if(r.gate_why&&r.suggest==="Verify")t(String(r.gate_why).replace(/^waiting on /,"Waiting: "),"neutral",r.gate_why);
+const GN={timely:"Timely",homebuilder:"Homebuilder",project:"Project",not_financed:"Not financed",theirs:"Owns the land"},gn=s=>String(s).split(/,\s*/).map(k=>GN[k]||k).join(", ");
+if(r.gate_why&&r.suggest==="Hold")t("Held: "+gn(String(r.gate_step||"").replace(/^held: /,"")),"bad",r.gate_why);
+else if(r.gate_why&&r.suggest==="Verify")t("Waiting: "+gn(String(r.gate_why).replace(/^waiting on /,"")),"neutral",r.gate_why);
 if(/address/i.test(l)&&isPlat(r))t("No address","warn","Plat filing with no address or coordinates on record; the loan check can't run until Keenan adds them");
 if(/NO DATA/i.test(l))t("No County Data","neutral","This county has no mortgage records; the loan check can't run");
 (r.checks||[]).filter(c=>!/no contact|address|lot count not on record/i.test(c)).forEach(c=>t(shortCk(c),"warn",c));
