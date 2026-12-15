@@ -2,15 +2,14 @@
  "date": "2026-12-15",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "04583c9803b0f80efa26de9f6c50bfd5a234cb1175a5f17f4bf38a62e6d6a2e8",
-  "gtm-app.html": "cdc4ee9c7328fdb2e7b04067c714e18691e5dde6e887ccc663acaad1f0c292bc"
+  "app.html": "28387c1a1b2fb3a1edf0190c6f06b930c796b12359fad38f7f006b5130678139",
+  "gtm-app.html": "1ec38a6de1e61cf159445f6f9b498a610fbc1c9579afc55f00e2d8f201fae298"
  },
  "d021_ack": {
-  "reason": "Live apps: checked, PASS v144/v196. Rough: never rerun rough.py mid-day (thread rule); Ben's 2 new engagement answers load in tomorrow's 6:02 run. HubSpot: board, company-match, lead-hubspot re-pulled 15:58Z; other pulls from today's 6:02 run. Web: 1 lead, its lookup runs in the release run (D-030). Change is presentation only (Allocation header).",
+  "reason": "Scoreboard chart change only (Ryan, 2026-12-15: touches by day, rolling 2 weeks). Fresh HubSpot pulls run this afternoon; Rough block and web lookup left to the daily run",
   "due": [
    "The Rough is older than today's HubSpot activity (builder-history.csv, launch/engage-checks.json): run the Rough block (ArtifactData list engage_checks and picks to launch/, rough.py, load_picks.py --released-only --apply, funnel.py --sync), then rebuild",
-   "HubSpot: Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes.",
-   "Web presence (Radar, before approval): look up 1 builder(s): python3 -I scripts/web_lookup.py --lead-queue --date 2026-12-15, then --record each (daily SKILL step 1a6)"
+   "HubSpot: Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes."
   ]
  }
 }
