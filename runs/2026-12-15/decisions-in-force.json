@@ -25,6 +25,10 @@
   {
    "id": "D-028",
    "line": "Agents may change the owner field (only) of an existing company, contact or Lead, through Ryan's access and on his yes, logged in data/hubspot-writes.csv; every other field of a Lead stays create-only (.claude/guardrails.json owner_update_types) (D-028)"
+  },
+  {
+   "id": "D-039",
+   "line": "Two HubSpot paths. The MCP (mcp__HubSpot__*) does every record read and write: company, contact and Lead creates, owner set (D-028), SQL pulls. The API (api.hubapi.com, credentials injected by the proxy) is the only path to enroll a contact in a sequence; its token reads contacts, calls, sequences and association labels, not companies, Leads, deals or owners (403, 2026-12-15). tool_guard api_gate (.claude/guardrails.json): API reads pass; the one write allowed is a sequence enrollment, only while rules hubspot.sequences_enabled is true, a lead whose owner is set into that rep's own Loop sequence, logged in data/hubspot-enrollments.csv, 10 a day; every other API write is blocked. The gate engine's last step is 'enrolled', after owner_set (D-039)"
   }
  ],
  "reps": [
@@ -115,6 +119,10 @@
   {
    "id": "D-035",
    "line": "Approving a lead and pressing Release on the Signal Radar launches the release run at once (an on-demand task); the morning run is the backstop. In order: web presence, loan check, paid contact (approved leads only, oldest approval first; each lookup's outcome recorded and never bought twice), HubSpot company + contact + Lead (one per project, owner blank), then the Allocation Pool. A lead enters the Pool only when HubSpot holds all three (read back). Agents create the missing ones for every lead headed to the Pool, whether its contact was paid for in Elementix or came from Keenan's tab (widens ground rule 2). Until then the lead waits on the Signal Radar in 'Needs HubSpot' with what is missing and who fixes it; a possible duplicate waits there for Ryan's link-or-new call (D-035)"
+  },
+  {
+   "id": "D-039",
+   "line": "Two HubSpot paths. The MCP (mcp__HubSpot__*) does every record read and write: company, contact and Lead creates, owner set (D-028), SQL pulls. The API (api.hubapi.com, credentials injected by the proxy) is the only path to enroll a contact in a sequence; its token reads contacts, calls, sequences and association labels, not companies, Leads, deals or owners (403, 2026-12-15). tool_guard api_gate (.claude/guardrails.json): API reads pass; the one write allowed is a sequence enrollment, only while rules hubspot.sequences_enabled is true, a lead whose owner is set into that rep's own Loop sequence, logged in data/hubspot-enrollments.csv, 10 a day; every other API write is blocked. The gate engine's last step is 'enrolled', after owner_set (D-039)"
   }
  ],
  "all": [
@@ -261,6 +269,10 @@
   {
    "id": "D-038",
    "line": "Gates filter only (pass, flag or hold); the GTM Strategist prioritizes once a lead is qualified. Order: gates 1-5 (free) -> contact on file (HubSpot first, then Keenan's tab) -> the Elementix paid lookup only when gates 1-5 all pass and HubSpot has no contact -> sales manager approves -> HubSpot records (company, contact, Lead; D-035 door) -> Allocation Pool. Page: Lead gates artifact A8cL7eyaEXS3fhAoLSEfgc. Engine (rules/gates.json, scripts/gates.py) not built yet (D-038)"
+  },
+  {
+   "id": "D-039",
+   "line": "Two HubSpot paths. The MCP (mcp__HubSpot__*) does every record read and write: company, contact and Lead creates, owner set (D-028), SQL pulls. The API (api.hubapi.com, credentials injected by the proxy) is the only path to enroll a contact in a sequence; its token reads contacts, calls, sequences and association labels, not companies, Leads, deals or owners (403, 2026-12-15). tool_guard api_gate (.claude/guardrails.json): API reads pass; the one write allowed is a sequence enrollment, only while rules hubspot.sequences_enabled is true, a lead whose owner is set into that rep's own Loop sequence, logged in data/hubspot-enrollments.csv, 10 a day; every other API write is blocked. The gate engine's last step is 'enrolled', after owner_set (D-039)"
   }
  ]
 }

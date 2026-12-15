@@ -96,6 +96,48 @@ def publish_gate(ti, spec, now=None):
     return False, ""
 
 
+def _seq_enabled():
+    try:
+        return json.load(open(os.path.join(ROOT, "rules", "prioritization.json"), encoding="utf-8"))["hubspot"].get("sequences_enabled") is True
+    except Exception:
+        return False
+
+
+def api_gate(cmd, spec, env, enabled=None):
+    """'' or the reason a Bash command's HubSpot API call is refused (guardrails api_gate; Ryan, 2026-12-15). Reads pass.
+    The one write allowed is a sequence enrollment, while sequences are switched on, under a daily cap that is logged."""
+    if not spec:
+        return ""
+    on = _seq_enabled() if enabled is None else enabled
+    why = f"Blocked by the team's guardrails (HubSpot API): {spec.get('rule', '')}"
+    script = spec.get("script") or ""
+    if script and os.path.basename(script) in cmd and re.search(spec.get("script_write_args", "$^"), cmd) and not on:
+        return why + " Sequences are switched off (rules hubspot.sequences_enabled)."
+    if not re.search(r"https?://" + re.escape(spec.get("host", "api.hubapi.com")), cmd):
+        return ""   # a URL, not prose that names the host
+    if not any(re.search(m, cmd) for m in spec.get("write_markers", [])):
+        return ""   # a read
+    urls = re.findall(re.escape(spec.get("host", "api.hubapi.com")) + r"(/[^\s'\"?]*)", cmd)
+    ok = urls and all(any(re.fullmatch(a + r"/?", u) for a in spec.get("allowed_write_paths", [])) for u in urls)
+    if not ok:
+        return why + f" Write refused: {', '.join(urls) or 'an API write'}."
+    if not on:
+        return why + " Sequences are switched off (rules hubspot.sequences_enabled)."
+    led = os.path.join(ROOT, spec.get("ledger", "data/hubspot-enrollments.csv"))
+    day = datetime.date.today().isoformat()
+    used = sum(1 for ln in open(led, encoding="utf-8") if ln.startswith(day + ",")) if os.path.exists(led) else 0
+    if used >= int(spec.get("per_day", 0)):
+        return why + f" Daily cap reached: {used} of {spec.get('per_day')} enrollments today."
+    if not env.get("TOOL_GUARD_DRY"):
+        os.makedirs(os.path.dirname(led), exist_ok=True)
+        new = not os.path.exists(led)
+        with open(led, "a", encoding="utf-8") as f:
+            if new:
+                f.write("date,time_utc,path\n")
+            f.write(f"{day},{datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')}Z,{urls[0]}\n")
+    return ""
+
+
 def decide(event, env, g):
     """(block, reason) for one PreToolUse event."""
     name = event.get("tool_name") or ""
@@ -107,6 +149,9 @@ def decide(event, env, g):
         for r in g.get("bash_rules") or []:
             if re.search(r.get("pattern", "$^"), cmd):
                 return True, f"Blocked by the team's guardrails ({r.get('name')}): {r.get('rule', '')}"
+        hit = api_gate(cmd, g.get("api_gate") or {}, env)
+        if hit:
+            return True, hit
     server, tool = split_mcp(name)
     if tool:
         for system, spec in g.get("blocked", {}).items():
@@ -257,6 +302,16 @@ def test():
         ("Bash", attended, True, {"command": "ls && git add -f runs/x"}),
         ("Bash", attended, False, {"command": "git add runs/2026-12-15/scoreboard.md"}),
         ("Bash", attended, False, {"command": "rm -f x; git add y"}),
+        # Ryan, 2026-12-15 (HubSpot API): reads pass; every write but a sequence enrollment is refused; enrollment waits for sequences_enabled
+        ("Bash", attended, False, {"command": "curl -s https://api.hubapi.com/crm/v3/objects/contacts?limit=1"}),
+        ("Bash", attended, True, {"command": "curl -s -X POST https://api.hubapi.com/crm/v3/objects/contacts -d '{}'"}),
+        ("Bash", attended, True, {"command": "curl -X PATCH https://api.hubapi.com/crm/v3/objects/contacts/5 --data '{}'"}),
+        ("Bash", attended, True, {"command": "curl -X DELETE https://api.hubapi.com/crm/v3/objects/contacts/5"}),
+        ("Bash", attended, True, {"command": "python3 -c \"import urllib.request as u; u.urlopen(u.Request('https://api.hubapi.com/crm/v3/objects/companies', data=b'{}', method='POST'))\""}),
+        ("Bash", attended, True, {"command": "curl -X POST https://api.hubapi.com/automation/v4/sequences/enrollments -d '{}'"}),   # sequences off today
+        ("Bash", attended, True, {"command": "python3 -I scripts/hubspot_sequences.py apply --rep ben --state x --out-dir y --apply"}),
+        ("Bash", attended, False, {"command": "python3 -I scripts/hubspot_sequences.py build --rep ben --state x --out-dir y"}),
+        ("Bash", attended, False, {"command": "cat >> notes.md <<'X'\nhubspot_sequences.py apply is refused while off; api.hubapi.com is the API host; data= nothing\nX"}),   # prose
     ]
     fails = []
     for case in cases:

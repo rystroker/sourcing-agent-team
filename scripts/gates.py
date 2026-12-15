@@ -12,7 +12,8 @@ approved the lead to go to the Allocation Pool"; gates filter only, the GTM Stra
     paid_lookup     only when gates 1-5 all pass and nothing is on file
     approval        the sales manager
     hubspot         company + contact + Lead, read back (D-035)                          after approval
-    owner_set       the rep on company, contact and Lead                                  on allocation
+    owner_set       the rep on company, contact and Lead (MCP)                            on allocation
+    enrolled        the rep's own Loop sequence (HubSpot API: the MCP cannot enroll)      after the owner is set
 
 Results: pass · flag (can't be measured yet: missing data, an outage, expired evidence; the lead still moves) · held (the
 data is there and the lead misses the metric). An outage or a check not run is a flag, never a hold (Systems Engineer fix 5).
@@ -31,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
 PRE = ["timely", "homebuilder", "project", "not_financed", "theirs"]          # gates 1-5, free
-ORDER = PRE + ["contact_on_file", "paid_lookup", "approval", "hubspot", "owner_set"]
+ORDER = PRE + ["contact_on_file", "paid_lookup", "approval", "hubspot", "owner_set", "enrolled"]
 SYM = {"pass": "+", "flag": "?", "held": "x", "n/a": "-", "wait": "."}
 
 
@@ -91,6 +92,9 @@ def evaluate(lead, ctx):
     else:
         out["hubspot"] = ("pass", "company, contact and Lead read back")
     out["owner_set"] = ("pass", "owner set") if ctx.get("owner_set") else ("n/a", "on allocation")
+    # the HubSpot API's one write (Ryan, 2026-12-15): the rep's own Loop sequence, once the owner is set and sequences are on
+    out["enrolled"] = ("pass", "in the rep's Loop sequence") if ctx.get("enrolled") else \
+        ("n/a", "after the owner is set" if not ctx.get("owner_set") else "waits for sequences to be switched on")
     nxt = next(((k, out[k]) for k in ORDER if out[k][0] in ("held",)), None) or \
         next(((k, out[k]) for k in ORDER if out[k][0] == "wait"), None) or \
         next(((k, out[k]) for k in ORDER[ORDER.index("hubspot"):] if out[k][0] == "flag"), None)
@@ -189,8 +193,9 @@ def self_test():
     o, s = evaluate(P(), C(contact="phone", approved=True, hubspot_missing=[]))
     assert o["hubspot"][0] == "pass" and s == "Pool"
     assert evaluate(P(), C(tried="none_found"))[0]["paid_lookup"][0] == "flag", "never bought twice"
+    assert evaluate(P(), C(contact="phone", approved=True, hubspot_missing=[], owner_set=True))[0]["enrolled"][0] == "n/a"
     assert len(rules_hash()) == 12
-    print("gates self-test: 13 passed")
+    print("gates self-test: 14 passed")
 
 
 def main():

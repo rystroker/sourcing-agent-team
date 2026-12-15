@@ -273,6 +273,10 @@ sheet at the last run; agents keep the previous run's row keys in project memory
   nobody copies a result by hand. Gmail: `create_draft`, `update_draft`,
   `list_drafts` only. `plugin:small-business:hubspot` fails to connect; use the prefix above.
 - AveOS Pitch is listed only by its cloud name (optional source for Outreach Prep).
+- **HubSpot has two paths (D-039).** The MCP does every record read and write. The API (`api.hubapi.com`, credentials injected
+  by the proxy) is the only way to enroll a contact in a sequence; it cannot read companies, Leads, deals or owners.
+  `tool_guard.py` api_gate: API reads pass, a sequence enrollment is the one allowed write (sequences switched on, 10 a day,
+  logged), every other API write is blocked.
 - **If a prefix stops resolving:** update this table, `known_prefixes` in `.claude/guardrails.json`, the deny list in
   `.claude/settings.json` and the `tools:` lists in `.claude/agents/*.md`, then run
   `python3 -I scripts/tool_guard.py --check`.
