@@ -2,11 +2,11 @@
  "date": "2026-12-14",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "d6b65edbac92efd152003826f7a3b5fa1a18e161d3ac098cf247bd3473156d8c",
-  "gtm-app.html": "e1b6b4f7494d131f2db6ca029a8f3a60eabc1be9eeeb1230b5ba2c45d9e233aa"
+  "app.html": "473f01b07d66dc5a965efd79b701f58717a835973d3d2e78cbfb2e603dbf695b",
+  "gtm-app.html": "33d6bc7587c69f69b6b548ccc343df2e010826375fc8c7ac190d831f03ce5beb"
  },
  "d021_ack": {
-  "reason": "HubSpot: board, company-match and lead-hubspot re-pulled 00:18Z for this change; other pulls from the Scoreboard thread's run 15 min earlier. Web: the 1 lead is the new approval pi:10009651; its lookup runs in the release run (D-030)",
+  "reason": "Scoreboard layout and Flow-tab change only; same data as GTM v142 / Reps v194 published 7:20 pm ET; Ryan: adjust the Scoreboard now",
   "due": [
    "HubSpot: Re-run today's full HubSpot refresh, Scoreboard included, then rebuild. If a pull fails, nothing publishes.",
    "Web presence (Radar, before approval): look up 1 builder(s): python3 -I scripts/web_lookup.py --lead-queue --date 2026-12-14, then --record each (daily SKILL step 1a6)"
