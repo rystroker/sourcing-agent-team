@@ -79,7 +79,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-15",
- "generated_at": "2026-12-15T15:54:59-05:00",
+ "generated_at": "2026-12-15T16:16:54-05:00",
  "previous_run": "2026-12-14",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -1482,7 +1482,7 @@
      "calls_texted": null,
      "meetings": 5,
      "touches": 24,
-     "email_replies": 10,
+     "email_replies": 11,
      "call_replies_connected": null,
      "new_builders": 1,
      "engaged_entered": 2,
@@ -1514,7 +1514,7 @@
      "calls_texted": null,
      "meetings": 11,
      "touches": 91,
-     "email_replies": 27,
+     "email_replies": 28,
      "call_replies_connected": null,
      "new_builders": 10,
      "engaged_entered": 16,
@@ -1710,7 +1710,7 @@
      "calls_texted": null,
      "meetings": 5,
      "touches": 24,
-     "email_replies": 10,
+     "email_replies": 11,
      "call_replies_connected": null,
      "new_builders": 1,
      "replies": null,
@@ -2481,7 +2481,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 22
+    "2026-12-14": 23
    },
    "last_14_days": {
     "window": [
@@ -2499,7 +2499,7 @@
      "Wrong number": 1
     },
     "emails_sent": 56,
-    "email_replies": 27,
+    "email_replies": 28,
     "sources": {
      "calls": "K2",
      "emails_sent": "E1",

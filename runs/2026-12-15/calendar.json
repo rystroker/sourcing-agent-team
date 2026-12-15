@@ -16,7 +16,7 @@
 "source": {
 "effort": "Scoreboard pull (scoreboard-raw C1, E1, E2, M1)",
 "wins": "",
-"wins_pulled_at": "2026-12-15T20:50:31Z"
+"wins_pulled_at": "2026-12-15T21:14:19Z"
 },
 "reps": {
 "ben": {
@@ -30,6 +30,12 @@
 "kind": "engaged",
 "name": "RCM",
 "hubspot_name": "RCM",
+"tracked": false
+},
+{
+"kind": "engaged",
+"name": "Centennial Homes",
+"hubspot_name": "Centennial Homes",
 "tracked": false
 },
 {
@@ -68,12 +74,6 @@
 "kind": "engaged",
 "name": "JR Homes of Alabama LLC",
 "hubspot_name": "JR Homes of Alabama LLC",
-"tracked": false
-},
-{
-"kind": "engaged",
-"name": "Centennial Homes",
-"hubspot_name": "Centennial Homes",
 "tracked": false
 },
 {
@@ -221,13 +221,6 @@
 "emails": 15,
 "replies": 2,
 "meetings": 0,
-"wins": []
-},
-"2026-12-02": {
-"calls": 0,
-"emails": 10,
-"replies": 2,
-"meetings": 2,
 "wins": [
 {
 "kind": "engaged",
@@ -236,6 +229,13 @@
 "tracked": false
 }
 ]
+},
+"2026-12-02": {
+"calls": 0,
+"emails": 10,
+"replies": 2,
+"meetings": 2,
+"wins": []
 },
 "2026-12-03": {
 "calls": 0,
@@ -331,6 +331,12 @@
 "replies": 1,
 "meetings": 0,
 "wins": [
+{
+"kind": "engaged",
+"name": "River North Real Estate Partners",
+"hubspot_name": "River North Real Estate Partners",
+"tracked": false
+},
 {
 "kind": "engaged",
 "name": "Exeter Building Company",

@@ -1,5 +1,5 @@
 # query: SELECT hs_object_id, hs_timestamp, COMPANY.hs_object_id, COMPANY.name FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp >= '2026-11-16'  [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled]
-# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (34 rows); earlier rows carried [4th 2026-12-11 refresh: tail from 2026-12-08 re-pulled, identical] [2026-12-14: tail from 2026-12-07 re-pulled] [2026-12-14 afternoon refresh: tail from 2026-12-08 re-pulled, 41 rows] [2026-12-14 second afternoon refresh 14:55 ET: tail re-pulled] [2026-12-14 third refresh 17:07 ET: re-pulled live] [2026-12-14 fourth refresh 18:16 ET: tail from 2026-12-07 re-pulled live] [2026-12-15 morning run 05:5x ET: tail from 2026-12-14 re-pulled live, 14 rows] [2026-12-15 mid-day refresh 11:3x ET: tail from 2026-12-10 re-pulled live (23 rows)] [2026-12-15 13:1x ET refresh: tail re-pulled live] [2026-12-15 13:4x ET refresh: tail re-pulled live] [2026-12-15 15:5x ET refresh: tail re-pulled live]
+# footer: tail since 2026-12-08 re-pulled 2026-12-11 refresh (34 rows); earlier rows carried [4th 2026-12-11 refresh: tail from 2026-12-08 re-pulled, identical] [2026-12-14: tail from 2026-12-07 re-pulled] [2026-12-14 afternoon refresh: tail from 2026-12-08 re-pulled, 41 rows] [2026-12-14 second afternoon refresh 14:55 ET: tail re-pulled] [2026-12-14 third refresh 17:07 ET: re-pulled live] [2026-12-14 fourth refresh 18:16 ET: tail from 2026-12-07 re-pulled live] [2026-12-15 morning run 05:5x ET: tail from 2026-12-14 re-pulled live, 14 rows] [2026-12-15 mid-day refresh 11:3x ET: tail from 2026-12-10 re-pulled live (23 rows)] [2026-12-15 13:1x ET refresh: tail re-pulled live] [2026-12-15 13:4x ET refresh: tail re-pulled live] [2026-12-15 15:5x ET refresh: tail re-pulled live] [2026-12-15 16:1x ET refresh: tail re-pulled live]
 Company name [name]	Activity [hs_object_id]	Activity date [hs_timestamp]	Company [hs_object_id]
 Unassigned	121993711109	2026-11-24	Unassigned
 Unassigned	122002812544	2026-11-24	Unassigned
@@ -175,11 +175,6 @@ Build Raleigh LLC	122925339685	2026-12-07	61846616676
 Weaver Homes	123062369974	2026-12-09	61859839855
 TL Hardin	123013429624	2026-12-08	62247136864
 RiverWild	123008781103	2026-12-08	62362749024
-Wickenden Partners	123133532991	2026-12-10	30627231373
-Vitale Homes	123136412784	2026-12-10	30630571448
-HDI	123134183066	2026-12-10	50113555871
-Viera Builders	123136674200	2026-12-10	55829198641
-Sylvan Road	123134183066	2026-12-10	57101812655
 Unassigned	123498073010	2026-12-14	Unassigned
 Anchor Loans	123447713069	2026-12-14	17682212985
 Anchor Loans	123613740206	2026-12-15	17682212985
@@ -187,10 +182,15 @@ KINGER DEVELOPMENT & INVESTMENTS LLC	123523266452	2026-12-14	20360324871
 KINGER DEVELOPMENT & INVESTMENTS LLC	123596121408	2026-12-14	20360324871
 KINGER DEVELOPMENT & INVESTMENTS LLC	123633688640	2026-12-15	20360324871
 CMC Homes	123468622670	2026-12-14	20622672555
+Wickenden Partners	123133532991	2026-12-10	30627231373
+Vitale Homes	123136412784	2026-12-10	30630571448
 Flintrock Builders	123267804685	2026-12-11	31379989834
+HDI	123134183066	2026-12-10	50113555871
 Executive Construction Homes	123447713069	2026-12-14	53509263397
 Executive Construction Homes	123604338562	2026-12-14	53509263397
 River North Real Estate Partners	123602850996	2026-12-14	54348801352
+Viera Builders	123136674200	2026-12-10	55829198641
+Sylvan Road	123134183066	2026-12-10	57101812655
 Sylvan Road	123604338562	2026-12-14	57101812655
 Sylvan Road	123613740206	2026-12-15	57101812655
 BUILDI	123604338562	2026-12-14	59298490243

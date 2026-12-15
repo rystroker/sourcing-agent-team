@@ -34,12 +34,11 @@
   "ben: Veer Homes linked to HubSpot company 61770317589 (had none)",
   "mike: Ascot Homes is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)",
-  "mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)",
-  "refill suggests, the Pool decides: mike 1; ben 3 suggested on the Allocation Pool, waiting for Ryan's release"
+  "mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "4cac366fead2f40850626f654cac7042ec9eaffc22bfb21e6e9cef09956fabd3",
-  "launch/engage-checks.json": "52903db1eab7c3714892c52577fe1caa950f8c52f7196ae0450afb1dc3fe0c3c",
+  "builder-history.csv": "f6e6d76502d00748fc9138b43526345a64304f37c5ed965e7817e7a4aa3aeb55",
+  "launch/engage-checks.json": "5fa843a089cc84a73a0cf9d22f909665558468854219e8a0eecfa54fc1f0d549",
   "rough-activity-hubspot.csv": "71f96589f28c91bdaca24af492984fc8f18481a42659562bfb593a61ae939cee"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-15)",
@@ -4078,38 +4077,7 @@
      "why": "rules size 25 (was 15)"
     }
    ],
-   "suggested": [
-    {
-     "builder": "MX4 Real Estate & Investments Group / MX4 Construction",
-     "company_id": "",
-     "key": "NL-D2C734EC|MX4 Real Estate & Investments Group / MX4 Construction",
-     "lots": "20",
-     "pick": "Ben",
-     "project": "Oasis Residences",
-     "rank": 1,
-     "why": "plat recorded 2026-11-12 (33 days ago), 20 lots, no construction loan on record"
-    },
-    {
-     "builder": "LAMCO CUSTOM BUILDERS",
-     "company_id": "",
-     "key": "NL-794DFB0E|LAMCO CUSTOM BUILDERS",
-     "lots": "19",
-     "pick": "Ben",
-     "project": "Bella Brook Place",
-     "rank": 2,
-     "why": "plan filed 2026-06-30 (168 days ago), 19 lots, no construction loan on record"
-    },
-    {
-     "builder": "LEMA Properties",
-     "company_id": "",
-     "key": "NL-98FD9A0F|LEMA Properties",
-     "lots": "7",
-     "pick": "Ben",
-     "project": "Napoleon Gardens",
-     "rank": 3,
-     "why": "plat recorded 2026-08-06 (131 days ago), 7 lots, no construction loan on record"
-    }
-   ]
+   "suggested": []
   },
   "mike": {
    "allowed": 25,
@@ -4217,6 +4185,19 @@
      "builder": "Kinger Homes",
      "calls": 2,
      "calls_without_disposition": 0,
+     "check": {
+      "at": "2026-12-15T21:11:30.082Z",
+      "by": "u_cQuDwvcyg278NcddMe9XLQ",
+      "financing": "Yes, lined up",
+      "loan_check_ours": "CLEAR",
+      "loan_check_result": "we missed a loan",
+      "loan_kind": "Construction (finished lots)",
+      "lots_fix": "",
+      "lots_ok": "Right",
+      "project_ok": "Right",
+      "stage_fix": "Building",
+      "stage_ok": "Fix"
+     },
      "circles": [
       [
        "g",
@@ -5415,19 +5396,10 @@
      "vacated_on": "2026-12-15"
     },
     {
-     "builder": "Kinger Homes",
-     "check": "pending",
-     "company_id": "20360324871",
-     "filed": "2026-09-21",
-     "flag": "builder not on Builders tab; new; call now",
-     "locked_on": "2026-12-14",
-     "lots": "38",
-     "noLoan": true,
-     "project": "Dan Hood Subdivision",
-     "site_code": "NL-96CACF97",
+     "opened_by_check": true,
      "slot": 3,
-     "status": "locked",
-     "type": "plan filed"
+     "status": "open",
+     "vacated_on": "2026-12-15"
     },
     {
      "slot": 4,
@@ -7914,18 +7886,7 @@
      "why": "rules size 25 (was 15)"
     }
    ],
-   "suggested": [
-    {
-     "builder": "CLEAR CONSTRUCTION GROUP",
-     "company_id": "",
-     "key": "NL-684165C2|CLEAR CONSTRUCTION GROUP",
-     "lots": "5",
-     "pick": "Mike",
-     "project": "DSLC - 1013 GARDNER STREET",
-     "rank": 1,
-     "why": "plan filed 2026-10-19 (57 days ago), 5 lots"
-    }
-   ]
+   "suggested": []
   }
  },
  "rules": {
