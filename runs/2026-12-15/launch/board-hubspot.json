@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-15T16:23:56Z",
+ "_pulled_at": "2026-12-15T17:02:32Z",
  "_date": "2026-12-15",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -2025,7 +2025,7 @@
   "hubspot_company_id": "31664329076",
   "hubspot_company_name": "Cross Custom Homes",
   "owner": "Ben Conte",
-  "last_outreach": "2025-09-24",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -8459,7 +8459,7 @@
   "hubspot_company_id": "28686608824",
   "hubspot_company_name": "Robuck Homes",
   "owner": "no owner",
-  "last_outreach": "2026-06-10",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 3,
   "contacts": [
    {
@@ -8638,7 +8638,25 @@
   "hubspot_company_id": "39089917359",
   "hubspot_company_name": "SKYLINE HOME BUILDERS",
   "owner": "Ben Conte",
-  "last_outreach": "2026-11-23",
+  "last_outreach": "2026-12-15",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Mustafa Erkoc",
+    "title": "Manager",
+    "phone": "+18325768615",
+    "email": "emre.erkoc@skylinehomes.net"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "SKYLINE HOME BUILDERS LLC": {
+  "hubspot_company_id": "39089917359",
+  "hubspot_company_name": "SKYLINE HOME BUILDERS LLC",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -9221,6 +9239,24 @@
   ],
   "contacts_with_phone": 5,
   "contacts_with_email_only": 7,
+  "note": ""
+ },
+ "Skyline Home Builders": {
+  "hubspot_company_id": "39089917359",
+  "hubspot_company_name": "Skyline Home Builders",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-12-15",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Mustafa Erkoc",
+    "title": "Manager",
+    "phone": "+18325768615",
+    "email": "emre.erkoc@skylinehomes.net"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
   "note": ""
  },
  "Slate building Group": {
@@ -10068,7 +10104,7 @@
   "hubspot_company_id": "62139887013",
   "hubspot_company_name": "TruForge Homes",
   "owner": "Ben Conte",
-  "last_outreach": "2026-12-07",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -10205,7 +10241,7 @@
   "hubspot_company_id": "61770317589",
   "hubspot_company_name": "Veer Homes",
   "owner": "Ben Conte",
-  "last_outreach": "2026-11-30",
+  "last_outreach": "2026-12-15",
   "open_or_past_deals": 0,
   "contacts": [
    {

@@ -115,7 +115,8 @@ def check_scoreboard(run, root):
         if att is None:
             bad.append("scoreboard page has no Needs attention items (D.attention)")
         else:
-            kinds = {"late_loop", "logging_gap", "hold_no_reason", "data_check", "not_tracked", "decision"}
+            kinds = {"late_loop", "logging_gap", "hold_no_reason", "data_check", "not_tracked", "decision",
+                     "stuck_deal", "no_next_step", "unlinked_deals"}   # the Scoreboard deal items (2026-12-14)
             for it in att:
                 miss = [k for k in ("owner", "action", "source") if not str(it.get(k) or "").strip()]
                 if it.get("kind") not in kinds or miss:

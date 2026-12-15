@@ -121,7 +121,7 @@ def build(date):
             if t_.get("status") in UQ.PL.get("unlock_terminal", []):
                 pat = {"none_found": "lookup found no phone or email", "no_entity": "lookup found no matching entity",
                        "no_officer": "lookup found no officer", "bad_email": "lookup found only a flagged email"}[t_["status"]] + f" ({t_['date']})"
-                own, nxt = "Ryan", "no paid lookup left: ask Keenan or Ron for a contact, or mark Not a fit"
+                own, nxt = "Ryan", "Elementix found none (only Elementix supplies contacts for raw leads; Ryan, 2026-12-15): mark Not a fit or hold"
             elif r["id"] in uq:
                 own, nxt = "Claude", "contact lookup on the next Release run (or the morning run)"
         g = VR.gates(r, f, day, contact_of(r, EX.get(r["id"]), date), VR.tie_inputs(r, f, date))
