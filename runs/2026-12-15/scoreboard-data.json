@@ -66,9 +66,9 @@
   "K2 (Michael Lipman)": "SELECT hs_object_id, hs_timestamp, hs_call_disposition, COMPANY.hs_object_id, COMPANY.name FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp >= '2026-11-16' [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-08 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 re-pulled]",
   "M1 (Ben Conte)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '404745642' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
   "M1 (Michael Lipman)": "SELECT DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome, COUNT(*) FROM MEETING_EVENT WHERE hubspot_owner_id = '81820750' AND hs_timestamp >= '2026-10-05' GROUP BY DATE_TRUNC(hs_timestamp, 'DAY'), hs_meeting_outcome [rows from 2026-12-02 re-pulled 2026-12-03; earlier rows carried from 2026-12-02 file] [rows from 2026-12-02 re-pulled 2026-12-04] [rows from 2026-12-04 re-pulled 2026-12-09] [tail from 2026-12-07 re-pulled 2026-12-10] [tail from 2026-12-07 re-pulled 2026-12-11] [2026-12-11 refresh: tail from 2026-12-08 (E3/C2 week 12-07) re-pulled, identical to earlier]",
-  "V2 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31197305698','31385767760','31441044760','31544989261','31650454351','35134229784','35376042924','36311530405','39089855536','39089917359','39505265202','43251208863','45165131032','45366948725','53545187162','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','58963950500','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','61770317589','61846618006','62139887013','62247088476','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "V2 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '404745642' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31197305698','31385767760','31441044760','31544989261','31650454351','35134229784','35376042924','36311530405','39089855536','39089917359','39505265202','43251208863','45165131032','45366948725','53545187162','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','58963950500','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','61770317589','61846618006','62139887013','62247088476','62356610688','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name",
   "V2 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM EMAIL WHERE hubspot_owner_id = '81820750' AND hs_email_direction = 'EMAIL' AND hs_email_status = 'SENT' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864','20622672555','62356544840','62356547696') GROUP BY COMPANY.hs_object_id, COMPANY.name",
-  "V5 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31197305698','31385767760','31441044760','31544989261','31650454351','35134229784','35376042924','36311530405','39089855536','39089917359','39505265202','43251208863','45165131032','45366948725','53545187162','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','58963950500','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','61770317589','61846618006','62139887013','62247088476','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name",
+  "V5 (Ben Conte)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('17253890422','19797255012','31197305698','31385767760','31441044760','31544989261','31650454351','35134229784','35376042924','36311530405','39089855536','39089917359','39505265202','43251208863','45165131032','45366948725','53545187162','53548401427','53700863348','55519988613','57101812655','57671414032','58534812567','58963950500','59033859900','59044727186','59071986784','60132033704','60135336817','60181316702','60516665646','60587617968','60596078244','60604906241','60949285233','61081585029','61120003642','61126327732','61770317589','61846618006','62139887013','62247088476','62356610688','9150293279') GROUP BY COMPANY.hs_object_id, COMPANY.name",
   "V5 (Michael Lipman)": "SELECT COMPANY.hs_object_id, COMPANY.name, COUNT(*) FROM CALL WHERE hubspot_owner_id = '81820750' AND hs_call_direction = 'OUTBOUND' AND hs_timestamp < '2026-10-05' AND COMPANY.hs_object_id IN ('61846616676','62247136864','20622672555','62356544840','62356547696') GROUP BY COMPANY.hs_object_id, COMPANY.name",
   "X1": "X1 [pulled 2026-12-11 4th refresh]",
   "X2": "X2 [pulled 2026-12-11 4th refresh]",
@@ -79,7 +79,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-15",
- "generated_at": "2026-12-15T13:10:15-05:00",
+ "generated_at": "2026-12-15T13:43:01-05:00",
  "previous_run": "2026-12-14",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -296,10 +296,23 @@
      "2026-11-12"
     ],
     "ever_engaged": true
+   },
+   {
+    "deal": "Kinger_Alderwood_CLT",
+    "stage": "New Submission",
+    "owner": "Michael Lipman",
+    "entered": "2026-12-15",
+    "companies": [
+     "KINGER DEVELOPMENT & INVESTMENTS LLC"
+    ],
+    "company_engaged_dates": [
+     "2026-12-14"
+    ],
+    "ever_engaged": true
    }
   ],
-  "from_builders_ever_engaged": 3,
-  "submissions_total": 4,
+  "from_builders_ever_engaged": 4,
+  "submissions_total": 5,
   "engaged_now_total": 120,
   "engaged_now_by_owner": {
    "Ben Conte": 31,
@@ -320,23 +333,23 @@
   "arms": {
    "loop": {
     "builders": 24,
-    "touches": 41,
-    "emails_sent": 25,
+    "touches": 42,
+    "emails_sent": 26,
     "calls_logged": 16,
     "calls_spoken": 4,
     "replied": 3,
     "met": 0,
     "replied_or_met": 3,
-    "submitted": 0,
+    "submitted": 1,
     "loop_complete": 0,
     "window_open": 24,
     "in_reply_window": 0
    },
    "control": {
     "builders": 27,
-    "touches": 35,
-    "emails_sent": 20,
-    "calls_logged": 15,
+    "touches": 38,
+    "emails_sent": 22,
+    "calls_logged": 16,
     "calls_spoken": 3,
     "replied": 2,
     "met": 0,
@@ -382,18 +395,18 @@
      "replies": null
     },
     "week_to_date": {
-     "emails_sent": 11,
+     "emails_sent": 12,
      "emails_bounced": 0,
      "calls_outbound": 5,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 16,
+     "touches": 17,
      "email_replies": 2,
      "call_replies_connected": null,
      "new_builders": 4,
      "engaged_entered": 2,
-     "submissions": 0,
+     "submissions": 1,
      "capital_review": 0,
      "replies": null
     },
@@ -414,18 +427,18 @@
      "replies": 4
     },
     "month_to_date": {
-     "emails_sent": 74,
+     "emails_sent": 75,
      "emails_bounced": 0,
      "calls_outbound": 9,
      "calls_inbound": 2,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 83,
+     "touches": 84,
      "email_replies": 7,
      "call_replies_connected": null,
      "new_builders": 12,
      "engaged_entered": 5,
-     "submissions": 2,
+     "submissions": 3,
      "capital_review": 2,
      "replies": null
     },
@@ -610,19 +623,19 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-15",
      "partial": true,
-     "emails_sent": 11,
+     "emails_sent": 12,
      "emails_bounced": 0,
      "calls_outbound": 5,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 16,
+     "touches": 17,
      "email_replies": 2,
      "call_replies_connected": null,
      "new_builders": 4,
      "replies": null,
      "engaged_entered": 2,
-     "submissions": 0,
+     "submissions": 1,
      "capital_review": 0
     }
    ],
@@ -1383,7 +1396,7 @@
      "Busy": 1,
      "Number not in service": 1
     },
-    "emails_sent": 59,
+    "emails_sent": 60,
     "email_replies": 5,
     "sources": {
      "calls": "K2",
@@ -1443,16 +1456,16 @@
      "replies": 8
     },
     "week_to_date": {
-     "emails_sent": 11,
+     "emails_sent": 12,
      "emails_bounced": 0,
-     "calls_outbound": 6,
+     "calls_outbound": 7,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 17,
+     "touches": 19,
      "email_replies": 9,
      "call_replies_connected": null,
-     "new_builders": 0,
+     "new_builders": 1,
      "engaged_entered": 2,
      "submissions": 0,
      "capital_review": 0,
@@ -1475,16 +1488,16 @@
      "replies": 16
     },
     "month_to_date": {
-     "emails_sent": 60,
+     "emails_sent": 61,
      "emails_bounced": 0,
-     "calls_outbound": 24,
+     "calls_outbound": 25,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 11,
-     "touches": 84,
+     "touches": 86,
      "email_replies": 26,
      "call_replies_connected": null,
-     "new_builders": 9,
+     "new_builders": 10,
      "engaged_entered": 16,
      "submissions": 2,
      "capital_review": 2,
@@ -1671,16 +1684,16 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-15",
      "partial": true,
-     "emails_sent": 11,
+     "emails_sent": 12,
      "emails_bounced": 0,
-     "calls_outbound": 6,
+     "calls_outbound": 7,
      "calls_inbound": 0,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 17,
+     "touches": 19,
      "email_replies": 9,
      "call_replies_connected": null,
-     "new_builders": 0,
+     "new_builders": 1,
      "replies": null,
      "engaged_entered": 2,
      "submissions": 0,
@@ -1692,10 +1705,10 @@
      "2026-11-30",
      "2026-12-15"
     ],
-    "builders_touched": 57,
+    "builders_touched": 58,
     "meets": 0,
     "calls_short": 7,
-    "touches_short": 50,
+    "touches_short": 51,
     "with_zero_calls": 41,
     "complete": true
    },
@@ -1975,6 +1988,20 @@
      "next_touch_due": "now (4 more touch(es), 3 call(s))",
      "status": "touches short",
      "new_builder_in_window": false
+    },
+    {
+     "builder": "Impression Homes (Charlotte NC)",
+     "company_id": "62356610688",
+     "touches": 2,
+     "calls": 1,
+     "texts_logged_as_calls": 0,
+     "first_in_window": "2026-12-15",
+     "last_touch": "2026-12-15",
+     "next_touch_due": "now (4 more touch(es), 2 call(s))",
+     "status": "touches short",
+     "new_builder_in_window": true,
+     "window_closes": "2027-01-07",
+     "fell_behind_yesterday": false
     },
     {
      "builder": "JR Homes of Alabama LLC",
@@ -2408,7 +2435,9 @@
     }
    ],
    "callbacks": null,
-   "new_builder_names_window": [],
+   "new_builder_names_window": [
+    "impression homes (charlotte nc)"
+   ],
    "last_call_logged": "2026-12-15",
    "incoming_emails_all_companies_by_week": {
     "2026-10-05": 50,
@@ -2421,7 +2450,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 20
+    "2026-12-14": 21
    },
    "last_14_days": {
     "window": [
@@ -2429,16 +2458,16 @@
      "2026-12-15"
     ],
     "days": 14,
-    "calls_outbound": 24,
+    "calls_outbound": 25,
     "calls_connected": 7,
-    "connect_rate_pct": 29,
+    "connect_rate_pct": 28,
     "outcomes": {
-     "Left voicemail": 9,
+     "Left voicemail": 10,
      "No answer": 7,
      "Connected": 7,
      "Wrong number": 1
     },
-    "emails_sent": 54,
+    "emails_sent": 55,
     "email_replies": 26,
     "sources": {
      "calls": "K2",
@@ -2452,7 +2481,7 @@
    ],
    "b_set": {
     "pre_window_companies": 754,
-    "window_companies": 86,
+    "window_companies": 87,
     "pre_complete": true,
     "window_complete": true,
     "pre_sets_short_but_verified_directly": [
@@ -2518,7 +2547,7 @@
    "latest_outreach_attempted_date": "2026-11-04",
    "engaged_total_now": 31,
    "engaged_no_outreach_date": 19,
-   "engaged_no_engaged_date": 19,
+   "engaged_no_engaged_date": 18,
    "engaged_nothing_logged": 1,
    "engaged_no_outreach_date_names": [
     "Mandrake Capital Partners, LLC",
