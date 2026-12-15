@@ -17,6 +17,10 @@ msg() { printf '{"systemMessage":"%s"}\n' "$1"; }
 
 if [ -n "$(git status --porcelain)" ]; then
   git add -A
+  # Ryan, 2026-12-15 (contact-info plan): a file holding a phone or email is held back and logged, never a failed sync
+  q=$(python3 -I lib/pii.py --quarantine 2>/dev/null)
+  [ -n "$q" ] && msg "$q"
+  git diff --cached --quiet && exit 0
   git commit -q -m "Auto-sync from local sessions $(date '+%Y-%m-%d %H:%M')" \
     -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || { msg "Git sync: commit failed; nothing pushed."; exit 0; }
 fi

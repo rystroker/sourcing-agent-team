@@ -610,6 +610,19 @@ def check_contacts_out_of_git(run, root):
     return bad
 
 
+def check_pii_tracked(run, root):
+    """Ryan, 2026-12-15 (contact-info plan, "The problem is how often this prevents pushes or commits"): one detector
+    (lib/pii.py). No tracked code, rule, doc or ledger holds a phone or email value. Run folders and sheet snapshots join
+    this check once their writers drop values (plan chunk 2); until then the git_sync quarantine covers them.
+    Findings name the file and a count, never the value."""
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    import pii
+    files = [f for f in tracked(".") if not f.startswith(("runs/", "data/sheet-"))]
+    hits = pii.tracked_findings(root=ROOT, files=files)
+    return [f"{f}: {len(h)} contact value(s), first on line {h[0][0]} ({h[0][1]}); keep a HubSpot id or a status, "
+            f"or use a fictional fixture (555-01xx, name@x.test)" for f, h in sorted(hits.items())]
+
+
 def check_release_stale(run, root):
     """Ryan, 2026-12-14 (D-029: "Release button launches the run, morning run as backstop"): a Release press never waits
     silently. Fails on a release doc (the GTM app's loan_requests, saved under raw/loan-requests) still "requested" from an
@@ -1251,6 +1264,7 @@ CHECKS = [("engaged_effort", "Engaged: the prospect made an effort", check_engag
           ("leads", "Leads: one file; views agree; no failed gate in the Pool", check_leads),
           ("web", "Leads: every lead has its website fact", check_web_presence),
           ("contacts_git", "Contacts: paid contacts in HubSpot, never tracked in git", check_contacts_out_of_git),
+          ("pii_tracked", "Contacts: no tracked code, rule, doc or ledger holds a phone or email (lib/pii.py)", check_pii_tracked),
           ("release_stale", "Releases: no Release press left waiting past a run", check_release_stale),
           ("contact_record", "Contacts: every lookup is in the tracked contact ledger", check_contact_record),
           ("standards", "Standards: events use the lifecycle's stages; field ownership current", check_standards),

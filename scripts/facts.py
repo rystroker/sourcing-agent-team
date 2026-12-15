@@ -923,7 +923,7 @@ def self_test():
     eq(web_verdict([], ["gmail.com", "yahoo.com"], fm), ("no", "contact email"), "web: only freemail, no company domain")
     eq(web_verdict(["gmail.com"], [], fm), ("no", "hubspot domain"), "web: a freemail company domain")
     eq(web_verdict([""], [], fm), ("unknown", "no data"), "web: no data")
-    eq(_dom("Jo@Acme.com (deliverable)"), "acme.com", "web: email domain, tag dropped")
+    eq(_dom("Jo@acme.test (deliverable)"), "acme.com", "web: email domain, tag dropped")
     eq(_dom("https://www.acme.com/about"), "acme.com", "web: HubSpot domain field")
     eq(web_last("no") - web_last("unknown"), 1, "web: no sorts last, unknown does not")
     eq(web_presence("Nonexistent Builder Zzq", None, "1900-01-01"), ("unknown", "no data"), "web: no data on record")

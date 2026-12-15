@@ -167,5 +167,12 @@
     ],
     "max_age_hours": 2,
     "rule": "Ryan, 2026-12-15 (\"within 2 hours Is fine, publish it. The last HubSpot refresh time should always be as of the last HubSpot refresh\"): the two apps are published only from runs/<d>/launch/app.html or gtm-app.html as make_app.py built them (hash in launch/build.json), with the oldest HubSpot pull at most max_age_hours old. Older: fire the \"Data refresh\" run (.claude/skills/daily/data-refresh.md). The only override is a build that carries Ryan's words (d021_ack.ryan_yes)."
-  }
+  },
+  "bash_rules": [
+    {
+      "name": "no_force_add",
+      "pattern": "\\bgit\\b(?:\\s+-C\\s+\\S+)?\\s+add\\b[^;&|\\n]*?(?:\\s--force\\b|\\s-[A-Za-z]*f[A-Za-z]*\\b)",
+      "rule": "Ryan, 2026-12-15 (contact-info plan): never `git add -f`. Ignored files are ignored because they hold contact values or rebuildable pages (d6180e2 pushed 69 of them). Add the files git already tracks; contact values belong in HubSpot or under lib/pii.py private_path()."
+    }
+  ]
 }
