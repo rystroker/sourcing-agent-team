@@ -69,7 +69,7 @@ STEP_DATE = {"Plan in review": "plan_filed_on", "Plan approved": "plan_approved_
              "Platted": "plat_recorded_on"}
 REG_COLS = ["filing_id", "project_id", "builder_id", "builder", "project", "kind", "origin_tab", "type", "stage", "step",
             "stage_date", "stage_date_basis", "county", "metro", "lots", "site_code", "parcel_apn", "lead_id", "address",
-            "first_seen", "last_seen", "times_seen", "source_ids", "field_sources", "last_verdict"]
+            "first_seen", "last_seen", "times_seen", "source_ids", "field_sources", "conflicts", "last_verdict"]
 
 
 def norm(s):
@@ -193,14 +193,18 @@ def merge(group):
             cur = str(base.get(c, "") or "").strip()
             if (c in DATE_FIELDS or c.endswith("_on")) and not SM.date_or_blank(v):
                 continue   # a status word ("not yet", "n/a in county") never fills or replaces a date cell
+            if c in ("lots", "acres", "homes_permitted", "homes_sold") and not SM.number_or_blank(v):
+                continue   # nor does "not on record" or "n/a (raw land)" fill a number cell
             if c == "source_tab":
                 continue
             if not cur:
                 base[c] = v
                 srcs[c] = r["_tab"] if r["_tab"] != CONS else "Projects tab"
-            elif cur != str(v).strip() and as_of(r) > as_of(own[0]):
-                base[c] = v
-                srcs[c] = (r["_tab"] if r["_tab"] != CONS else "Projects tab") + " (newer)"
+            elif cur != str(v).strip():
+                # Two tabs disagree on the same filing. Shadow run 2026-12-15: the Projects tab's plat_recorded_on is
+                # the latest plat filed anywhere on the site (Bridgeland 2015 -> 2026-11-12 for every builder there),
+                # not this builder's own plat. Keep the old tab's value; list the conflict for Keenan.
+                srcs["!" + c] = f"{cur[:40]} vs Projects tab {str(v).strip()[:40]}"
     return base, srcs
 
 
@@ -399,12 +403,15 @@ def write(res, out):
                      "lots": SM.number_or_blank(f.get("lots", "")), "site_code": f.get("site_code", ""),
                      "parcel_apn": f.get("parcel_apn", ""), "lead_id": f.get("lead_id", ""), "address": f.get("address", ""),
                      "first_seen": s["first_seen"], "last_seen": s["last_seen"], "times_seen": s["times_seen"],
-                     "source_ids": "|".join(s["src_ids"]), "field_sources": ";".join(f"{k}={v}" for k, v in sorted(s["srcs"].items())),
+                     "source_ids": "|".join(s["src_ids"]), "field_sources": ";".join(f"{k}={v}" for k, v in sorted(s["srcs"].items()) if not k.startswith("!")),
+                     "conflicts": ";".join(f"{k[1:]}: {v}" for k, v in sorted(s["srcs"].items()) if k.startswith("!")),
                      "last_verdict": s["verdict"]})
     _write_csv(os.path.join(out, "registry", "filings.csv"), REG_COLS, rows)
     _write_csv(os.path.join(out, "ingest-counts.csv"), ["date", "mode", "received"] + OUTCOMES + ["changed"], res["counts"])
     import funnel as FN
     _write_csv(os.path.join(out, "ingested-events.csv"), FN.COLS, res["events"])
+    _write_csv(os.path.join(out, "conflicts.csv"), ["filing_id", "builder", "project", "conflicts"],
+               [r for r in rows if r["conflicts"] and r["last_seen"] == res["date"]])
     _write_csv(os.path.join(out, "dupe-pairs.csv"), ["filing_a", "filing_b", "place", "builder", "first_seen"], res["pairs"])
     # A lead keeps its project_id (builder|lead id: the Radar and the gates key on it). When the lead also names a site,
     # the crosswalk links it to that site's project_id, so a view can join them; no event is re-keyed.
@@ -495,6 +502,10 @@ def report(res, rows, cw, out, par=None):
     lines += [f"| on the Projects tab | {sum(1 for r in rows if 'Projects tab' in r['source_ids'] and r['last_seen'] == today.get('date'))} |",
               f"| values the Projects tab filled | {sum(1 for r in rows if r['field_sources'])} filings |"]
     filled = collections.Counter(k.split('=')[0] for r in rows for k in r["field_sources"].split(";") if k)
+    conf = collections.Counter(k.split(':')[0] for r in rows for k in r["conflicts"].split(";") if k)
+    if conf:
+        lines += ["", "Conflicts kept at the old tab's value, listed for Keenan in conflicts.csv (filings): "
+                  + ", ".join(f"{k} {v}" for k, v in conf.most_common(10))]
     if filled:
         lines += ["", "Fields the Projects tab filled or updated (filings): " + ", ".join(f"{k} {v}" for k, v in filled.most_common(10))]
     errs = event_errors(res["events"])
@@ -543,10 +554,8 @@ def selftest():
     f, s = merge([a, b])
     ok.append(("the Projects tab fills a blank, and says so", f["plat_recorded_on"] == "2026-07-14" and s.get("plat_recorded_on") == "Projects tab"))
     c = dict(b, stage="Plat recorded", signal_date="2026-07-14")
-    f, s = merge([dict(a, entered_stage_on="2024-01-01"), c])
-    ok.append(("a conflicting value wins only from a newer dated row", f["stage"] == "Plat recorded" and "newer" in s.get("stage", "")))
-    f, s = merge([dict(a, stage="Building homes", entered_stage_on="2026-09-01"), dict(c, signal_date="2025-01-01", plat_recorded_on="")])
-    ok.append(("an older row never overwrites", f["stage"] == "Building homes"))
+    f, s = merge([dict(a, plat_recorded_on="2015-10-01"), dict(c, plat_recorded_on="2026-11-12")])
+    ok.append(("a conflicting value keeps the old tab's and is listed for Keenan", f["plat_recorded_on"] == "2015-10-01" and "!plat_recorded_on" in s))
     ok.append(("received = the sum of verdicts", not sums_ok([{"received": 3, "new": 1, "repeat": 1, "updated": 1, "probable_duplicate": 0, "rejected": 0}])
                and sums_ok([{"received": 4, "new": 1, "repeat": 1, "updated": 1, "probable_duplicate": 0, "rejected": 0}])))
     m = {"stage_map": {"Lots planned or platted, no homes started": {"step": "Platted", "needs_keenan": True}}}
