@@ -2519,7 +2519,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "pass",
@@ -3416,7 +3416,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "pass",
@@ -3494,7 +3494,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "pass",
@@ -3884,7 +3884,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -4196,7 +4196,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -5405,7 +5405,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",
@@ -5834,7 +5834,7 @@
     },
     "not_financed": {
      "result": "unknown",
-     "why": "loan check unclear"
+     "why": "loan check loan intel"
     },
     "theirs": {
      "result": "unknown",

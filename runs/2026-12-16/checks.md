@@ -56,6 +56,6 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 
 ## Publish gate
 
-Rule: no_regression; flags never block (county, dates, hubspot_link, touches).
+Rule: no_regression; flags never block (blockers, briefs, call_list, card_link, contact_record, county, dates, decisions, elementix, engage, engaged_effort, facts, funnel, gtm, health, held_off, hubspot, hubspot_link, lead_door, leads, loop, meter, not_theirs, note, old_run_write, one_row, pool_hubspot, pool_link, release_stale, ron, rough, rules, run_status, schema, scoreboard, standards, touches, triage, web, web_hold).
 
 - Nothing blocks the publish.
