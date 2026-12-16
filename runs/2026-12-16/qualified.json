@@ -1269,17 +1269,22 @@
   {
    "gate": "Real project",
    "in": 160,
-   "kept": 87,
+   "kept": 88,
    "stops": [
     {
      "result": "unknown",
      "why": "lot count not on record",
-     "n": 56
+     "n": 50
     },
     {
      "result": "fail",
      "why": "not a home-building project (project name)",
      "n": 8
+    },
+    {
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)",
+     "n": 4
     },
     {
      "result": "fail",
@@ -1303,6 +1308,11 @@
     },
     {
      "result": "fail",
+     "why": "not a development filing (Forsyth case type ARC)",
+     "n": 1
+    },
+    {
+     "result": "fail",
      "why": "2 lots, under 5",
      "n": 1
     }
@@ -1310,8 +1320,8 @@
   },
   {
    "gate": "Not financed",
-   "in": 87,
-   "kept": 48,
+   "in": 88,
+   "kept": 49,
    "stops": [
     {
      "result": "unknown",
@@ -1342,7 +1352,7 @@
   },
   {
    "gate": "Truly theirs",
-   "in": 48,
+   "in": 49,
    "kept": 5,
    "stops": [
     {
@@ -1393,6 +1403,11 @@
     {
      "result": "unknown",
      "why": "no exact parcel: CREEDMOOR RD, Wake County, NC (no house number)",
+     "n": 1
+    },
+    {
+     "result": "unknown",
+     "why": "parcel owner ETOWAH LANDING INC not tied to the builder",
      "n": 1
     },
     {
@@ -2173,6 +2188,45 @@
     "theirs": {
      "result": "unknown",
      "why": "no exact parcel: no address on record (see source link)"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
+   "id": "pi:1456664",
+   "builder": "Rockhaven Homes",
+   "builder_id": "Ba0d239e9",
+   "project": "Etowah Landing Phase 3",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Truly theirs",
+   "stop_result": "unknown",
+   "stop_why": "parcel owner ETOWAH LANDING INC not tied to the builder",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 30 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
+    },
+    "project": {
+     "result": "pass",
+     "why": "97 lots"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner ETOWAH LANDING INC not tied to the builder"
     },
     "reachable": {
      "result": "pass",
@@ -5457,45 +5511,6 @@
    }
   },
   {
-   "id": "pi:1449711",
-   "builder": "Edward Andrews Homes (eahomes.com)",
-   "builder_id": "Bc5d6002c",
-   "project": "Heirloom",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "opens 2027-01-23"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner FORSYTH COUNTY not tied to the builder"
-    },
-    "reachable": {
-     "result": "unknown",
-     "why": "no contact on record"
-    }
-   }
-  },
-  {
    "id": "pi_raleigh:484340",
    "builder": "ENVISION HOMES, LLC",
    "builder_id": "Bfd7f705c",
@@ -5648,45 +5663,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1449728",
-   "builder": "David Patterson Homes; Hoff Homes",
-   "builder_id": "Be0abcccc",
-   "project": "Shady Shores",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real homebuilder",
-   "stop_result": "unknown",
-   "stop_why": "builder not confirmed: no evidence yet",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "opens 2026-12-22"
-    },
-    "homebuilder": {
-     "result": "unknown",
-     "why": "builder not confirmed: no evidence yet"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner KELLY DODSON not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -6198,45 +6174,6 @@
    }
   },
   {
-   "id": "pi:1454240",
-   "builder": "SR Homes",
-   "builder_id": "Bf200cb86",
-   "project": "Mckinley Crossing At Lanier",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 52 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner TARA HELLER not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi:4934458",
    "builder": "Norman Merritt Investments LLC",
    "builder_id": "B2f9c22e2",
@@ -6276,45 +6213,6 @@
    }
   },
   {
-   "id": "pi:1451197",
-   "builder": "Peachtree Residential",
-   "builder_id": "B307c9b82",
-   "project": "Arden On Lanier",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 46 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
-    }
-   }
-  },
-  {
    "id": "pi:1651436",
    "builder": "Real Estate Properties Holding LLC",
    "builder_id": "B2e916f48",
@@ -6350,45 +6248,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1451101",
-   "builder": "Almont Homes",
-   "builder_id": "B5b485a73",
-   "project": "Sierra Lake",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 37 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner SCOTT ADAMS not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -6467,45 +6326,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1456664",
-   "builder": "Rockhaven Homes",
-   "builder_id": "Ba0d239e9",
-   "project": "Etowah Landing Phase 3",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 30 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "web: hubspot domain; Builders tab: regional builder, 182 homes on record · agrees with Keenan"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "parcel owner ETOWAH LANDING INC not tied to the builder"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a HubSpot contact"
     }
    }
   },
@@ -6740,45 +6560,6 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
-    }
-   }
-  },
-  {
-   "id": "pi:1451165",
-   "builder": "Silver Hill Homes",
-   "builder_id": "Bd87f5304",
-   "project": "Yellowstone Farm",
-   "county": "Forsyth",
-   "metro": "Atlanta",
-   "lots": "",
-   "source": "lead tab",
-   "stop": "Real project",
-   "stop_result": "unknown",
-   "stop_why": "lot count not on record",
-   "gates": {
-    "timely": {
-     "result": "pass",
-     "why": "in the window, 9 days to typical approval"
-    },
-    "homebuilder": {
-     "result": "pass",
-     "why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
-    },
-    "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
-    },
-    "not_financed": {
-     "result": "pass",
-     "why": "loan check CLEAR"
-    },
-    "theirs": {
-     "result": "unknown",
-     "why": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
-    },
-    "reachable": {
-     "result": "pass",
-     "why": "a phone on record"
     }
    }
   },
@@ -10059,6 +9840,45 @@
    }
   },
   {
+   "id": "pi:1449711",
+   "builder": "Edward Andrews Homes (eahomes.com)",
+   "builder_id": "Bc5d6002c",
+   "project": "Heirloom",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "not a development filing (Forsyth case type BLV)",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "opens 2027-01-23"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: web lookup; Keenan: confirmed · agrees with Keenan"
+    },
+    "project": {
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner FORSYTH COUNTY not tied to the builder"
+    },
+    "reachable": {
+     "result": "unknown",
+     "why": "no contact on record"
+    }
+   }
+  },
+  {
    "id": "pi:1449356",
    "builder": "Peachtree Residential; Sharp Residential",
    "builder_id": "B307c9b82",
@@ -10080,8 +9900,8 @@
      "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -10119,8 +9939,8 @@
      "why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -10314,8 +10134,8 @@
      "why": "builder not confirmed: no evidence yet"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "pass",
@@ -10761,6 +10581,45 @@
    }
   },
   {
+   "id": "pi:1449728",
+   "builder": "David Patterson Homes; Hoff Homes",
+   "builder_id": "Be0abcccc",
+   "project": "Shady Shores",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Real homebuilder",
+   "stop_result": "unknown",
+   "stop_why": "builder not confirmed: no evidence yet",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "opens 2026-12-22"
+    },
+    "homebuilder": {
+     "result": "unknown",
+     "why": "builder not confirmed: no evidence yet"
+    },
+    "project": {
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type VA)"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner KELLY DODSON not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
    "id": "pi:1649972",
    "builder": "",
    "builder_id": "",
@@ -10977,8 +10836,8 @@
      "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -11055,8 +10914,8 @@
      "why": "web: web lookup; Builders tab: regional builder, 50 homes on record · agrees with Keenan"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -11133,8 +10992,8 @@
      "why": "Verify facts: homebuilder; Keenan: confirmed · agrees with Keenan"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type VA)"
     },
     "not_financed": {
      "result": "pass",
@@ -11289,8 +11148,8 @@
      "why": "builder not confirmed: no evidence yet"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -11619,6 +11478,45 @@
    }
   },
   {
+   "id": "pi:1454240",
+   "builder": "SR Homes",
+   "builder_id": "Bf200cb86",
+   "project": "Mckinley Crossing At Lanier",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "not a development filing (Forsyth case type BLV)",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 52 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: hubspot domain · agrees with Keenan"
+    },
+    "project": {
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner TARA HELLER not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
+    }
+   }
+  },
+  {
    "id": "pi:1456659",
    "builder": "Patrick Malloy Communities",
    "builder_id": "Bc8a84e33",
@@ -11757,8 +11655,8 @@
      "why": "web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -11771,6 +11669,45 @@
     "reachable": {
      "result": "pass",
      "why": "a phone on record"
+    }
+   }
+  },
+  {
+   "id": "pi:1451197",
+   "builder": "Peachtree Residential",
+   "builder_id": "B307c9b82",
+   "project": "Arden On Lanier",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "not a development filing (Forsyth case type BLV)",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 46 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 116 homes on record · agrees with Keenan"
+    },
+    "project": {
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner WATERFORD HOMES GEORGIA LLC & WHB CONTRACTORS LLC not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -11796,8 +11733,8 @@
      "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "pass",
@@ -11927,6 +11864,45 @@
     "reachable": {
      "result": "unknown",
      "why": "no contact on record"
+    }
+   }
+  },
+  {
+   "id": "pi:1451101",
+   "builder": "Almont Homes",
+   "builder_id": "B5b485a73",
+   "project": "Sierra Lake",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "not a development filing (Forsyth case type ARC)",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 37 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: hubspot domain; Builders tab: regional builder, 320 homes on record · agrees with Keenan"
+    },
+    "project": {
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type ARC)"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "parcel owner SCOTT ADAMS not tied to the builder"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a HubSpot contact"
     }
    }
   },
@@ -12069,8 +12045,8 @@
      "why": "builder not confirmed: no evidence yet"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -12108,8 +12084,8 @@
      "why": "web: web lookup; Builders tab: regional builder, 137 homes on record · agrees with Keenan"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "pass",
@@ -12147,8 +12123,8 @@
      "why": "builder not confirmed: no evidence yet"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -12243,6 +12219,45 @@
    }
   },
   {
+   "id": "pi:1451165",
+   "builder": "Silver Hill Homes",
+   "builder_id": "Bd87f5304",
+   "project": "Yellowstone Farm",
+   "county": "Forsyth",
+   "metro": "Atlanta",
+   "lots": "",
+   "source": "lead tab",
+   "stop": "Real project",
+   "stop_result": "fail",
+   "stop_why": "not a development filing (Forsyth case type BLV)",
+   "gates": {
+    "timely": {
+     "result": "pass",
+     "why": "in the window, 9 days to typical approval"
+    },
+    "homebuilder": {
+     "result": "pass",
+     "why": "Verify facts: homebuilder; web: web lookup; Builders tab: regional builder, 49 homes on record · agrees with Keenan"
+    },
+    "project": {
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
+    },
+    "not_financed": {
+     "result": "pass",
+     "why": "loan check CLEAR"
+    },
+    "theirs": {
+     "result": "unknown",
+     "why": "no exact parcel: 2680 JOSEPH DR, Forsyth County, GA"
+    },
+    "reachable": {
+     "result": "pass",
+     "why": "a phone on record"
+    }
+   }
+  },
+  {
    "id": "pi:1453889",
    "builder": "David Patterson Homes; Rivermont Homes",
    "builder_id": "B97b2ce05",
@@ -12264,8 +12279,8 @@
      "why": "Verify facts: homebuilder; web: web lookup · agrees with Keenan"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "pass",
@@ -12654,8 +12669,8 @@
      "why": "Verify facts: homebuilder; Builders tab: independent builder, 1 homes on record · agrees with Keenan"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -16710,8 +16725,8 @@
      "why": "web: hubspot domain; Builders tab: regional builder, 45 homes on record · agrees with Keenan"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",
@@ -16983,8 +16998,8 @@
      "why": "builder not confirmed: web: hubspot domain"
     },
     "project": {
-     "result": "unknown",
-     "why": "lot count not on record"
+     "result": "fail",
+     "why": "not a development filing (Forsyth case type BLV)"
     },
     "not_financed": {
      "result": "unknown",

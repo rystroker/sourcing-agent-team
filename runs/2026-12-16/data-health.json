@@ -1,19 +1,19 @@
 {
  "date": "2026-12-16",
- "built_at": "2026-12-16T18:45:14Z",
+ "built_at": "2026-12-16T18:49:00Z",
  "built_on_et": "2026-12-16",
  "sources": {
   "hubspot": {
-   "status": "ok",
+   "status": "fail",
    "at": "2026-12-16T18:42:25Z",
    "max_age_hours": 2,
-   "headline": "Last refresh 1:42 PM ET",
+   "headline": "Not pulled today: Call Sheets history",
    "detail": [
     "Allocation and Call Sheets: pulled 1:42 PM ET",
     "Scoreboard: pulled 1:44 PM ET",
     "My Projects: pulled 1:42 PM ET",
     "Scoreboard calendar: pulled today",
-    "Call Sheets history: pulled today",
+    "Call Sheets history: not pulled today",
     "Engagement rate: pulled today",
     "Call Sheets also check a few fields live every 2 minutes while open; engagements, slots and the Loop come from the pulls above.",
     "Fix: one full HubSpot refresh (every pull, owners and activity): scripts/pull_queue.py --plan --refresh, then the Scoreboard."
@@ -27,7 +27,7 @@
     "allocation"
    ],
    "affects_text": "Call Sheets, Scoreboard, contacts on Allocation",
-   "fix": ""
+   "fix": "Fire the \"Data refresh\" run (it also runs every 2 hours on weekdays). If a pull fails, nothing publishes."
   },
   "sheet": {
    "status": "ok",
@@ -177,7 +177,7 @@
   {
    "date": "2026-12-16",
    "status": {
-    "hubspot": "ok",
+    "hubspot": "fail",
     "sheet": "ok",
     "filings": "warn",
     "elementix": "warn"

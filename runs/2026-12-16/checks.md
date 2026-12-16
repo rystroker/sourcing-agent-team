@@ -13,11 +13,11 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Strategist: Ron's list | pass | 0 |
 | Strategist: note and dashboard | pass | 0 |
 | One home per fact: Rough, arms, sheets | pass | 0 |
-| HubSpot fresh: history and board pulled today | pass | 0 |
+| HubSpot fresh: history and board pulled today | FAIL | 1 |
 | Elementix: every Priority project loan-screened | pass | 0 |
 | Priority dates: every Priority project dated | FAIL | 1 |
 | County notes: every fact sourced, under 90 days old | pass | 0 |
-| Data health: our refreshes ran | pass | 0 |
+| Data health: our refreshes ran | FAIL | 1 |
 | Ryan's private app in lock step | pass | 0 |
 | Engagement checks: no slot opens without the rep's answer | pass | 0 |
 | Triage: no lead from a builder already worked | pass | 0 |
@@ -50,9 +50,17 @@ Each Worker's output checked by code (scripts/check_run.py). A finding means the
 | Overrides: a build past due fixes carries Ryan's words | pass | 0 |
 | Publish blockers: each typed, and each blocking one cleared by a Data refresh step | pass | 0 |
 
+## HubSpot fresh: history and board pulled today
+
+- HubSpot history pull incomplete: emails-new, calls-new, meetings-new
+
 ## Priority dates: every Priority project dated
 
 - Priority project with no date: Evans Coghill Homes · The Childers Subdivision (group 1)
+
+## Data health: our refreshes ran
+
+- HubSpot refresh failed: Not pulled today: Call Sheets history
 
 ## Publish gate
 

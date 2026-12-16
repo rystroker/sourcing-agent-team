@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-16T18:42:25Z",
+ "_pulled_at": "2026-12-16T18:54:18Z",
  "_date": "2026-12-16",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -6026,6 +6026,24 @@
     "title": "MANAGER",
     "phone": "[phone:ffd23c407a05b029]",
     "email": "[email:hotmail.com:936d8cc6a55ae349]"
+   }
+  ],
+  "contacts_with_phone": 1,
+  "contacts_with_email_only": 0,
+  "note": ""
+ },
+ "Mangum Design-Build": {
+  "hubspot_company_id": "62640651127",
+  "hubspot_company_name": "Mangum Design-Build",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-12-16",
+  "open_or_past_deals": 0,
+  "contacts": [
+   {
+    "name": "Kevin Mangum",
+    "title": "President",
+    "phone": "[phone:87c6934d07dc3a4b]",
+    "email": "[email:gmail.com:5854da5faca0d8c9]"
    }
   ],
   "contacts_with_phone": 1,
