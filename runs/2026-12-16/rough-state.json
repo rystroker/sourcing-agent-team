@@ -29,15 +29,16 @@
   "mike: callbacks not on record (CB1 pull missing or capped)",
   "ben: callbacks not on record (CB1 pull missing or capped)",
   "rough-lifecycle.csv missing: no lifecycle check today (Engaged or later cannot be seen)",
-  "mike: Ascot Homes is past day 10 with 2 of 6 live Loop steps (still in its slot)",
+  "ben: Mangum Design-Build linked to HubSpot company 62792797277 (was 62640651127)",
+  "mike: Ascot Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)",
   "mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)",
   "mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)"
  ],
  "inputs_sha256": {
-  "builder-history.csv": "e4199569a9e04fccc04c7328007985df425aaa1bdad75b5555e83e8afb58c62a",
+  "builder-history.csv": "1f6be6c5f96f0eca18924654fe438ae88415eb5b02288fcd0d8b8f9ac3b615df",
   "launch/engage-checks.json": "28d2e6ed3b4d765c7854b464047e34aad0a4ad8c56596357163ae8439c728f8f",
-  "rough-activity-hubspot.csv": "959ee66e9744ea71f1677c2e21863478186da8f9b206e3b3dae4ceeac0398f15"
+  "rough-activity-hubspot.csv": "cd78a52888c761b680507b69e1f338523decde0734b939e7f17bd8465d32d7a2"
  },
  "previous_state": "data/events/funnel.csv (the Rough replayed to the end of the day before 2026-12-16)",
  "reps": {
@@ -1280,6 +1281,170 @@
      "touches": 4,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
+    },
+    {
+     "arm": "loop",
+     "builder": "TRIPLE A HOMES INC",
+     "calls": 3,
+     "calls_without_disposition": 0,
+     "circles": [
+      [
+       "g",
+       "Day 1: call 2026-12-04 + Email 1 2026-12-04",
+       "call+email"
+      ],
+      [
+       "x",
+       "Day 3 CEO reply: not live yet",
+       "email"
+      ],
+      [
+       "r",
+       "Day 5 follow-up call: done late 2026-12-16 (due 2026-12-10)",
+       "call"
+      ],
+      [
+       "r",
+       "Day 6 Email 2: done late 2026-12-16 (due 2026-12-11)",
+       "email"
+      ],
+      [
+       "r",
+       "Day 8 follow-up call: done late 2026-12-16 (due 2026-12-15)",
+       "call"
+      ],
+      [
+       "g",
+       "Day 10 Email 3: done 2026-12-16",
+       "email"
+      ]
+     ],
+     "company_id": "25182864790",
+     "day": 9,
+     "emails": 4,
+     "entered": "2026-12-01",
+     "event_date": "2026-12-16",
+     "filed": "2026-04-13",
+     "flag": "",
+     "from_warm_list": false,
+     "key": "S-37037-00068|TRIPLE A HOMES INC",
+     "last_touch": "2026-12-16",
+     "left_on": "2026-12-16",
+     "loop_start": "2026-12-01",
+     "loop_started": "2026-12-04",
+     "loop_summary": {
+      "days_late": 0,
+      "finished": true,
+      "group": "later",
+      "live_steps": 6,
+      "next_due": "",
+      "next_label": "",
+      "overdue": 0,
+      "steps_done": 6,
+      "window_closed": false
+     },
+     "lots": "9",
+     "metro": "Raleigh / Chatham",
+     "noLoan": false,
+     "owner": "Ben Conte",
+     "p_financed": "0.47",
+     "plays": [
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": "2026-12-04",
+       "due": "2026-12-04",
+       "kind": "call",
+       "label": "Day 1 call",
+       "live": true,
+       "status": "done on time",
+       "step": 1
+      },
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": "2026-12-04",
+       "due": "2026-12-04",
+       "kind": "email",
+       "label": "Day 1 Email 1",
+       "live": true,
+       "status": "done on time",
+       "step": 2
+      },
+      {
+       "circle": 2,
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-08",
+       "kind": "email",
+       "label": "Day 3 CEO reply",
+       "live": false,
+       "status": "off",
+       "step": 3
+      },
+      {
+       "circle": 3,
+       "day": 5,
+       "days_late": 4,
+       "done": "2026-12-16",
+       "due": "2026-12-10",
+       "kind": "call",
+       "label": "Day 5 follow-up call",
+       "live": true,
+       "status": "done late",
+       "step": 4
+      },
+      {
+       "circle": 4,
+       "day": 6,
+       "days_late": 3,
+       "done": "2026-12-16",
+       "due": "2026-12-11",
+       "kind": "email",
+       "label": "Day 6 Email 2",
+       "live": true,
+       "status": "done late",
+       "step": 5
+      },
+      {
+       "circle": 5,
+       "day": 8,
+       "days_late": 1,
+       "done": "2026-12-16",
+       "due": "2026-12-15",
+       "kind": "call",
+       "label": "Day 8 follow-up call",
+       "live": true,
+       "status": "done late",
+       "step": 6
+      },
+      {
+       "circle": 6,
+       "day": 10,
+       "days_late": 0,
+       "done": "2026-12-16",
+       "due": "2026-12-17",
+       "kind": "email",
+       "label": "Day 10 Email 3",
+       "live": true,
+       "status": "done on time",
+       "step": 7
+      }
+     ],
+     "project": "Summit Terrace",
+     "reason": "finished its 6 live Loop steps",
+     "refill": false,
+     "seq": 7,
+     "site_code": "S-37037-00068",
+     "slot": 7,
+     "steps_done": 6,
+     "texts": 0,
+     "touches": 7,
+     "type": "plat recorded",
+     "why": "plat recorded 2026-04-13 (232 days ago), 9 lots"
     }
    ],
    "first_alloc": "2026-12-01",
@@ -2548,166 +2713,9 @@
      "why": "Ryan's pick on the allocation board"
     },
     {
-     "arm": "loop",
-     "builder": "TRIPLE A HOMES INC",
-     "calls": 2,
-     "calls_without_disposition": 1,
-     "circles": [
-      [
-       "g",
-       "Day 1: call 2026-12-04 + Email 1 2026-12-04",
-       "call+email"
-      ],
-      [
-       "x",
-       "Day 3 CEO reply: not live yet",
-       "email"
-      ],
-      [
-       "r",
-       "Day 5 follow-up call: missed (due 2026-12-10)",
-       "call"
-      ],
-      [
-       "r",
-       "Day 6 Email 2: missed (due 2026-12-11)",
-       "email"
-      ],
-      [
-       "r",
-       "Day 8 follow-up call: missed (due 2026-12-15)",
-       "call"
-      ],
-      [
-       "o",
-       "Day 10 Email 3: due 2026-12-17",
-       "email"
-      ]
-     ],
-     "company_id": "25182864790",
-     "day": 9,
-     "emails": 2,
-     "entered": "2026-12-01",
-     "filed": "2026-04-13",
-     "flag": "",
-     "from_warm_list": false,
-     "key": "S-37037-00068|TRIPLE A HOMES INC",
-     "last_touch": "2026-12-16",
-     "loop_start": "2026-12-01",
-     "loop_started": "2026-12-04",
-     "loop_summary": {
-      "days_late": 4,
-      "finished": false,
-      "group": "overdue",
-      "live_steps": 6,
-      "next_due": "2026-12-10",
-      "next_label": "Day 5 follow-up call",
-      "overdue": 3,
-      "steps_done": 2,
-      "window_closed": false
-     },
-     "lots": "9",
-     "metro": "Raleigh / Chatham",
-     "noLoan": false,
-     "owner": "Ben Conte",
-     "p_financed": "0.47",
-     "plays": [
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": "2026-12-04",
-       "due": "2026-12-04",
-       "kind": "call",
-       "label": "Day 1 call",
-       "live": true,
-       "status": "done on time",
-       "step": 1
-      },
-      {
-       "circle": 1,
-       "day": 1,
-       "days_late": 0,
-       "done": "2026-12-04",
-       "due": "2026-12-04",
-       "kind": "email",
-       "label": "Day 1 Email 1",
-       "live": true,
-       "status": "done on time",
-       "step": 2
-      },
-      {
-       "circle": 2,
-       "day": 3,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-08",
-       "kind": "email",
-       "label": "Day 3 CEO reply",
-       "live": false,
-       "status": "off",
-       "step": 3
-      },
-      {
-       "circle": 3,
-       "day": 5,
-       "days_late": 4,
-       "done": null,
-       "due": "2026-12-10",
-       "kind": "call",
-       "label": "Day 5 follow-up call",
-       "live": true,
-       "status": "overdue",
-       "step": 4
-      },
-      {
-       "circle": 4,
-       "day": 6,
-       "days_late": 3,
-       "done": null,
-       "due": "2026-12-11",
-       "kind": "email",
-       "label": "Day 6 Email 2",
-       "live": true,
-       "status": "overdue",
-       "step": 5
-      },
-      {
-       "circle": 5,
-       "day": 8,
-       "days_late": 1,
-       "done": null,
-       "due": "2026-12-15",
-       "kind": "call",
-       "label": "Day 8 follow-up call",
-       "live": true,
-       "status": "overdue",
-       "step": 6
-      },
-      {
-       "circle": 6,
-       "day": 10,
-       "days_late": 0,
-       "done": null,
-       "due": "2026-12-17",
-       "kind": "email",
-       "label": "Day 10 Email 3",
-       "live": true,
-       "status": "upcoming",
-       "step": 7
-      }
-     ],
-     "project": "Summit Terrace",
-     "refill": false,
-     "seq": 7,
-     "site_code": "S-37037-00068",
      "slot": 7,
-     "status": "filled",
-     "steps_done": 2,
-     "texts": 0,
-     "touches": 4,
-     "type": "plat recorded",
-     "why": "plat recorded 2026-04-13 (232 days ago), 9 lots"
+     "status": "open",
+     "vacated_on": "2026-12-16"
     },
     {
      "arm": "control",
@@ -3561,7 +3569,7 @@
        "email"
       ]
      ],
-     "company_id": "62640651127",
+     "company_id": "62792797277",
      "day": 0,
      "emails": 0,
      "entered": "2026-12-14",
@@ -3690,17 +3698,17 @@
     {
      "arm": "control",
      "builder": "Raleigh Custom Homes",
-     "calls": 0,
+     "calls": 1,
      "calls_without_disposition": 0,
      "circles": [
       [
-       "o",
-       "Attempt 1: your own cadence",
+       "g",
+       "Attempt 1 logged",
        "touch"
       ],
       [
-       "o",
-       "Attempt 2: your own cadence",
+       "g",
+       "Attempt 2 logged",
        "touch"
       ],
       [
@@ -3725,25 +3733,25 @@
       ]
      ],
      "company_id": "17254262139",
-     "day": 0,
-     "emails": 0,
+     "day": 1,
+     "emails": 1,
      "entered": "2026-12-14",
      "filed": "2026-11-09",
      "flag": "builder not on Builders tab; loan screen not possible (Wake); DQ in HubSpot: confirm the status with the rep",
      "from_warm_list": false,
      "key": "NL-58004326|Raleigh Custom Homes",
-     "last_touch": null,
+     "last_touch": "2026-12-16",
      "loop_start": "2026-12-14",
-     "loop_started": null,
+     "loop_started": "2026-12-16",
      "loop_summary": {
       "days_late": 0,
       "finished": false,
-      "group": "notstarted",
+      "group": "later",
       "live_steps": 7,
       "next_due": "",
       "next_label": "Your own cadence",
       "overdue": 0,
-      "steps_done": 0,
+      "steps_done": 2,
       "window_closed": false
      },
      "lots": "17",
@@ -3844,9 +3852,9 @@
      "site_code": "NL-58004326",
      "slot": 15,
      "status": "filled",
-     "steps_done": 0,
+     "steps_done": 2,
      "texts": 0,
-     "touches": 0,
+     "touches": 2,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     },
@@ -5249,7 +5257,7 @@
       ],
       [
        "r",
-       "Day 6 Email 2: missed (due 2026-12-08)",
+       "Day 6 Email 2: done late 2026-12-16 (due 2026-12-08)",
        "email"
       ],
       [
@@ -5265,24 +5273,24 @@
      ],
      "company_id": "33759721627",
      "day": 12,
-     "emails": 1,
+     "emails": 2,
      "entered": "2026-12-01",
      "filed": "2026-07-22",
      "flag": "loan screen unsure",
      "from_warm_list": false,
      "key": "S-37085-05091|Ascot Homes",
-     "last_touch": "2026-12-09",
+     "last_touch": "2026-12-16",
      "loop_start": "2026-12-01",
      "loop_started": "2026-12-01",
      "loop_summary": {
-      "days_late": 6,
+      "days_late": 4,
       "finished": false,
       "group": "overdue",
       "live_steps": 6,
-      "next_due": "2026-12-08",
-      "next_label": "Day 6 Email 2",
-      "overdue": 3,
-      "steps_done": 2,
+      "next_due": "2026-12-10",
+      "next_label": "Day 8 follow-up call",
+      "overdue": 2,
+      "steps_done": 3,
       "window_closed": false
      },
      "lots": "11",
@@ -5343,12 +5351,12 @@
        "circle": 4,
        "day": 6,
        "days_late": 6,
-       "done": null,
+       "done": "2026-12-16",
        "due": "2026-12-08",
        "kind": "email",
        "label": "Day 6 Email 2",
        "live": true,
-       "status": "overdue",
+       "status": "done late",
        "step": 5
       },
       {
@@ -5382,9 +5390,9 @@
      "site_code": "S-37085-05091",
      "slot": 1,
      "status": "filled",
-     "steps_done": 2,
+     "steps_done": 3,
      "texts": 0,
-     "touches": 2,
+     "touches": 3,
      "type": "plat recorded",
      "why": "plat recorded 2026-07-22 (132 days ago), 11 lots"
     },
@@ -6732,7 +6740,7 @@
       ],
       [
        "r",
-       "Day 6 Email 2: missed (due 2026-12-15)",
+       "Day 6 Email 2: done late 2026-12-16 (due 2026-12-15)",
        "email"
       ],
       [
@@ -6748,13 +6756,13 @@
      ],
      "company_id": "62247134311",
      "day": 7,
-     "emails": 1,
+     "emails": 2,
      "entered": "2026-12-07",
      "filed": "2026-09-15",
      "flag": "builder not on Builders tab; new; call now",
      "from_warm_list": false,
      "key": "NL-57BBFD28|South Creek Construction",
-     "last_touch": "2026-12-08",
+     "last_touch": "2026-12-16",
      "loop_start": "2026-12-07",
      "loop_started": "2026-12-08",
      "loop_summary": {
@@ -6764,8 +6772,8 @@
       "live_steps": 6,
       "next_due": "2026-12-14",
       "next_label": "Day 5 follow-up call",
-      "overdue": 2,
-      "steps_done": 1,
+      "overdue": 1,
+      "steps_done": 2,
       "window_closed": false
      },
      "lots": "72",
@@ -6826,12 +6834,12 @@
        "circle": 4,
        "day": 6,
        "days_late": 1,
-       "done": null,
+       "done": "2026-12-16",
        "due": "2026-12-15",
        "kind": "email",
        "label": "Day 6 Email 2",
        "live": true,
-       "status": "overdue",
+       "status": "done late",
        "step": 5
       },
       {
@@ -6866,9 +6874,9 @@
      "site_code": "NL-57BBFD28",
      "slot": 14,
      "status": "filled",
-     "steps_done": 1,
+     "steps_done": 2,
      "texts": 0,
-     "touches": 1,
+     "touches": 2,
      "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     },
@@ -7972,7 +7980,13 @@
  "today": {
   "ben": {
    "filled": [],
-   "left": []
+   "left": [
+    {
+     "builder": "TRIPLE A HOMES INC",
+     "reason": "finished its 6 live Loop steps",
+     "slot": 7
+    }
+   ]
   },
   "mike": {
    "filled": [],

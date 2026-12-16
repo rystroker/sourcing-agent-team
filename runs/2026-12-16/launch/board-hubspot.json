@@ -1,5 +1,5 @@
 {
- "_pulled_at": "2026-12-16T16:48:19Z",
+ "_pulled_at": "2026-12-16T18:33:31Z",
  "_date": "2026-12-16",
  "A. Sydes Construction": {
   "hubspot_company_id": "61434790416",
@@ -431,7 +431,7 @@
   "hubspot_company_id": "33759721627",
   "hubspot_company_name": "Ascot Homes",
   "owner": "Michael Lipman",
-  "last_outreach": "2026-12-09",
+  "last_outreach": "2026-12-16",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -6036,7 +6036,7 @@
   "hubspot_company_id": "62640651127",
   "hubspot_company_name": "Mangum Design-Build",
   "owner": "no owner",
-  "last_outreach": "",
+  "last_outreach": "2026-12-16",
   "open_or_past_deals": 0,
   "contacts": [
    {
@@ -6975,7 +6975,7 @@
   "hubspot_company_id": "29285186464",
   "hubspot_company_name": "Northway Homes",
   "owner": "Michael Lipman",
-  "last_outreach": "2026-10-17",
+  "last_outreach": "2026-12-16",
   "open_or_past_deals": 4,
   "contacts": [
    {
@@ -8118,18 +8118,24 @@
  "Raleigh Custom Homes": {
   "hubspot_company_id": "17254262139",
   "hubspot_company_name": "Raleigh Custom Homes",
-  "owner": "no owner",
-  "last_outreach": "2024-10-24",
+  "owner": "Ben Conte",
+  "last_outreach": "2026-12-16",
   "open_or_past_deals": 0,
   "contacts": [
    {
-    "name": "Timothy Thompson",
-    "title": "",
+    "name": "Matt Little",
+    "title": "Controller",
     "phone": "",
-    "email": "[email:charter.net:c5e9ce537ac22d78]"
+    "email": "[email:raleighcustomhomes.net:92cde11015153284]"
+   },
+   {
+    "name": "Timothy Thompson",
+    "title": "Founder",
+    "phone": "[phone:cc1936f14a967dd8]",
+    "email": "[email:raleighcustomhomes.net:fe788ed1079ba106]"
    }
   ],
-  "contacts_with_phone": 0,
+  "contacts_with_phone": 1,
   "contacts_with_email_only": 1,
   "note": ""
  },
@@ -9391,7 +9397,7 @@
   "hubspot_company_id": "62247134311",
   "hubspot_company_name": "South Creek Construction",
   "owner": "Michael Lipman",
-  "last_outreach": "",
+  "last_outreach": "2026-12-16",
   "open_or_past_deals": 0,
   "contacts": [
    {

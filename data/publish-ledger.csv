@@ -56,3 +56,7 @@ time_utc,app,version,artifact_version,sha256,commit,thread
 2026-12-16T16:40:43Z,gtm,outside-1024,1797434655-6d4f,805c94cefe2f50faf91ef88ff591a082e7cfb46b00866569aec24101b4112ae9,6032cf81,"outside publish 10:24 ET (Approved label, Signal Radar side; change on main 57501f8; recorded by main trunk so the refresh rebuilds from main)"
 2026-12-16T16:54:38Z,reps,v207,1797440072-1b49,5c579dbb7e61fff6dbf0cd2ad8d5ac1b315761b3c56eaf8703abd4fe5d1924b7,39ffa90,Data refresh
 2026-12-16T16:54:38Z,gtm,v157,1797440074-9887,8e02dd66956fab18a52aae8d7509f97025a98382b34a32905fd4bdeb586840e4,39ffa90,Data refresh
+2026-12-16T18:39:33Z,reps,auto,,ba6e5de90d19561b202091978a87cd8933bd67147868aa8845dc8477b1b94337,64dd759,recorded by the publish hook (scripts/ledger_hook.py)
+2026-12-16T18:39:35Z,gtm,auto,,7addc69d335aa62681deb04f2fa5786277040e7126ba43889933e8f7540ae399,64dd759,recorded by the publish hook (scripts/ledger_hook.py)
+2026-12-16T18:39:39Z,reps,v208,1797446372-71ff,ba6e5de90d19561b202091978a87cd8933bd67147868aa8845dc8477b1b94337,64dd759,Data refresh
+2026-12-16T18:39:39Z,gtm,v158,1797446374-7f4a,7addc69d335aa62681deb04f2fa5786277040e7126ba43889933e8f7540ae399,64dd759,Data refresh
