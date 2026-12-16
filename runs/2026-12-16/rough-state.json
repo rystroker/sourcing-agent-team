@@ -3726,10 +3726,10 @@
      "day": 0,
      "emails": 0,
      "entered": "2026-12-16",
-     "filed": "2017-09-28",
-     "flag": "stale filing",
+     "filed": "not on record",
+     "flag": "builder not on Builders tab; unverified stage; new; call now; loan screen unsure",
      "from_warm_list": false,
-     "key": "S-37025-00085|Pinnacle Homes USA",
+     "key": "NL-B32E8157|PINNACLE HOMES USA",
      "last_touch": null,
      "loop_start": "2026-12-16",
      "loop_started": null,
@@ -3744,11 +3744,11 @@
       "steps_done": 0,
       "window_closed": false
      },
-     "lots": "12",
-     "metro": "Charlotte / Cabarrus",
+     "lots": "39",
+     "metro": "Charlotte / Union",
      "noLoan": false,
      "owner": "Ben Conte",
-     "p_financed": "0.5",
+     "p_financed": "0.6",
      "plays": [
       {
        "circle": 1,
@@ -3835,17 +3835,17 @@
        "step": 7
       }
      ],
-     "project": "Bluffton Park",
-     "project_set_by": "Ryan's pick on the allocation board (2026-12-16)",
+     "project": "Providence Road Subdivision",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-16); corrected to the approved Radar lead (Providence Road) by the main trunk",
      "refill": false,
      "seq": 34,
-     "site_code": "S-37025-00085",
+     "site_code": "NL-B32E8157",
      "slot": 13,
      "status": "filled",
      "steps_done": 0,
      "texts": 0,
      "touches": 0,
-     "type": "plat recorded",
+     "type": "plan filed",
      "why": "Ryan's pick on the allocation board"
     },
     {
@@ -6389,7 +6389,7 @@
        "email"
       ]
      ],
-     "company_id": "56012774916",
+     "company_id": "61859839855",
      "day": 0,
      "emails": 0,
      "entered": "2026-12-16",

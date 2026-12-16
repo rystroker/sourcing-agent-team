@@ -157,8 +157,10 @@ def main():
     cands = {R.norm(c["builder"]): c for c in R.load_candidates(os.path.join(run, "call-list.csv"), None, today)}
     # A pick is Ryan's judgment: a builder the refill's gates would skip (loan screen, contact on record) still loads
     # from its Call List row, with the lead project; held names are still refused below.
-    for r in csv.DictReader(open(os.path.join(run, "call-list.csv"), encoding="utf-8")):
-        cands.setdefault(R.norm(r["builder"]), R.candidate_from_call_list(r))
+    exact = {}   # Ryan, 2026-12-16 (D-040 pilot): the pick names the board row's builder spelling; two rows of one builder
+    for r in csv.DictReader(open(os.path.join(run, "call-list.csv"), encoding="utf-8")):   # (Pinnacle: Bluffton Park,
+        cands.setdefault(R.norm(r["builder"]), R.candidate_from_call_list(r))                # Providence Road) load the row
+        exact.setdefault(r["builder"], R.candidate_from_call_list(r))                       # Ryan picked, not the first one
     plan, problems = [], []
     # CLAUDE.md: "Engaged or later never enters the Rough" (Ryan, 2026-12-07: the 20 released picks). A builder in either
     # rep's My Engaged Builders, or at HubSpot lifecycle Engaged / Pipeline / Customer (launch/picks-lifecycle.json, a
@@ -221,7 +223,7 @@ def main():
             tag = TAG[p]
             if cur and cur[0] == tag:
                 continue
-            c = cands.get(R.norm(b))
+            c = exact.get(b) or cands.get(R.norm(b))
             if not c:
                 problems.append(f"{b}: picked for {p} but not on today's Call List, so it has no project to attach; not added")
                 continue
