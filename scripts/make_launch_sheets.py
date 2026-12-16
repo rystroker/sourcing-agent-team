@@ -1617,6 +1617,21 @@ def main():
                     c["band"], c["group_label"] = 1.5, BANDS[1.5]
             else:
                 c["group_label"] = BANDS[1]
+    # D-047 (Ryan, 2026-12-16: "stop asking me to make a call on individual builders ... Otherwise assume you should not
+    # allow it to progress"): a Priority row that fails a check the loader applies (scripts/pick_gates.py: HubSpot company,
+    # phone or email, loan screen, one slot per company) is not offered for a pick; it waits under "Fails a check".
+    if RUN != "2026-11-30":
+        try:
+            import pick_gates as _PGB
+            _gb = _PGB.Gates(os.path.join(ROOT, "runs", RUN), _rs if "_rs" in dir() else None)
+            BANDS[1.9] = "Fails a check (not offered)"
+            for c in board:
+                if c.get("band") in (1, 1.3, 1.4, 1.5) and not c.get("kept"):
+                    _w = _gb.reason(c.get("sheet_builder") or c.get("builder"), c.get("hubspot_company_id") or "", c.get("flag") or c.get("note") or "")
+                    if _w:
+                        c["band"], c["group_label"], c["gate_fail"] = 1.9, BANDS[1.9], _w
+        except Exception as _e:
+            print(f"note: pick gates not applied on the board ({type(_e).__name__}: {_e})")
     if RUN != "2026-11-30":
         # Ryan, 2026-12-03: "create a third panel in the bottom right corner that address infomation around the loan check.
         # If Unsure, give all the necessary fields that you'd normally check to see if it is "clear" and give a summary of

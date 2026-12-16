@@ -157,8 +157,8 @@ def main():
     cands = {R.norm(c["builder"]): c for c in R.load_candidates(os.path.join(run, "call-list.csv"), None, today)}
     # A pick is Ryan's judgment: a builder the refill's gates would skip (loan screen, contact on record) still loads
     # from its Call List row, with the lead project; held names are still refused below.
-    _ON = R.F.contacts_on_record(os.path.join(run, "phones.csv"))   # the refill's own contact gate (Ryan, 2026-11-29)
-    _LC = R.F.lead_contacts()
+    import pick_gates as _PG
+    _G = _PG.Gates(run, st)
     exact = {}   # Ryan, 2026-12-16 (D-040 pilot): the pick names the board row's builder spelling; two rows of one builder
     for r in csv.DictReader(open(os.path.join(run, "call-list.csv"), encoding="utf-8")):   # (Pinnacle: Bluffton Park,
         cands.setdefault(R.norm(r["builder"]), R.candidate_from_call_list(r))                # Providence Road) load the row
@@ -234,28 +234,12 @@ def main():
                 continue
             # Ryan, 2026-12-16: "stop asking me to make a call on individual builders ... Otherwise assume you should not
             # allow it to progress". A pick that fails a gate is refused here, never brought to him one builder at a time.
-            # the company comes from the registry (merged ids, the team's own creates), never the call list's column alone:
-            # 2026-12-16 the column had no id for Pinnacle and Durham and the PA id for Weaver
+            # D-047 (Ryan, 2026-12-16): one set of checks, shared with the Pool board (scripts/pick_gates.py)
             c = dict(c)
-            try:
-                import registry as _REG
-                c["company_id"] = _REG.best_company(name=b, hubspot_id=c.get("company_id") or None) or c.get("company_id") or ""
-            except Exception:
-                pass
-            _in_rough = {str(x.get("company_id")): (t_, x.get("builder")) for t_, rp in st["reps"].items() for x in rp["slots"]
-                         if x.get("status") == "filled" and x.get("company_id")}
-            if c.get("company_id") and str(c["company_id"]) in _in_rough and _in_rough[str(c["company_id"])][1] != b:
-                problems.append(f"{b}: its HubSpot company {c['company_id']} is already in {_in_rough[str(c['company_id'])][0]}'s Rough "
-                                f"as {_in_rough[str(c['company_id'])][1]}; one slot per builder; not added")
-                continue
-            if not c.get("company_id"):
-                problems.append(f"{b}: no HubSpot company on record (D-035: the Pool needs one); not added")
-                continue
-            if not R.F.reachable(c["company_id"], _ON) and not any(_LC.get(R.F.bkey(b), (False, False))):
-                problems.append(f"{b}: no phone or email on record (HubSpot or the leads tab); not added until the contact check finds one")
-                continue
-            if "not loan-screened" in str(c.get("flag") or ""):
-                problems.append(f"{b}: {c.get('project') or 'its project'} is not loan-screened; not added until the screen runs")
+            c["company_id"] = _G.company(b, c.get("company_id") or "")
+            _why = _G.reason(b, c["company_id"], c.get("flag") or "")
+            if _why:
+                problems.append(f"{b}: {_why}; not added")
                 continue
             if cur:
                 plan.append(f"move    {b} from {cur[0]}'s Rough to {tag}'s")
