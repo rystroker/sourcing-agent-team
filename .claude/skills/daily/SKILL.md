@@ -171,7 +171,9 @@ The Rough and the rep dashboards (after the Scoreboard and the Call List, in thi
    **D-014: this run publishes both apps; there is no other publisher (the hourly Publisher was retired 2026-12-11).
    `run-status.md` and the run's final reply start with `APPS PUBLISHED: Reps vN / GTM vM` or
    `APPS NOT PUBLISHED: <reason>` (Ryan, 2026-12-14: the Dec 14 run published nothing and still reported success);
-   check_run "run_status" fails a run-status without that first line.**
+   check_run "run_status" fails a run-status without that first line. Write the line with
+   `python3 -I scripts/run_status.py --date <today>` (from data/publish-ledger.csv), or `--not-published "<reason>"`;
+   never type it (Ryan, 2026-12-16). The pre-commit hook adds it from the ledger if it is missing.**
    Publish it to the board's URL (https://claude.ai/artifact/1MxkQPm8jLbTLzwjgRJqPz), omitting `capabilities` so the
    stored set (db for picks, user, HubSpot search_crm_objects for live call dates) carries forward. The two pages stay
    the one home for their own logic; never edit app.html by hand (check_run "One build" fails a hand edit).

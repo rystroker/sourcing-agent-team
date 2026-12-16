@@ -265,6 +265,10 @@
   {
    "id": "D-039",
    "line": "A problem with one lead holds that lead, never the publish. Every check refresh_today.py raises is typed in reference/publish-blockers.json: 'lead' items are listed under HELD and the publish goes ahead; 'app' items block and must name the Data refresh runbook step that clears them (check_run 'blockers' fails one that doesn't); 'stop' items need a named person. A Data refresh that finds one running queues the request instead of dropping it and the running refresh serves it; every stop alerts Ryan with the step, reason and owner. The web check moves to approval (Signal Radar thread). (D-039; trial, review 2026-12-22)"
+  },
+  {
+   "id": "D-040",
+   "line": "The Data refresh runs its own short list (refresh_today.py --mode refresh): only bad data (pulls, health_time, health:hubspot), a contact leak (pii_tracked) or overwriting someone's work (build, ack_ryan, outside publish, live check) stops it; every other check is a warning for the morning run (reference/publish-blockers.json refresh_blocks, refresh: true). run-status.md's APPS line is written by scripts/run_status.py from data/publish-ledger.csv, and the pre-commit hook adds it when missing. Each app's data badge reads its own data_refreshes copy live: 'Refresh stopped <time>' with the reason, and today's refreshes published vs started. (D-040; trial, review 2026-12-22)"
   }
  ]
 }

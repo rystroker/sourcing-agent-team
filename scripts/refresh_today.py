@@ -41,7 +41,13 @@ def blocker_level(check_id):
     return (e or {}).get("level", "app")
 
 
-def steps(date):
+def blocker_refresh(check_id):
+    """True when this item may stop a Data refresh (registry refresh: true); unknown ids do (fail safe)."""
+    e = BLOCKERS.get(check_id) or (BLOCKERS.get("health:*") if str(check_id).startswith("health:") else None)
+    return True if e is None else bool(e.get("refresh"))
+
+
+def steps(date, mode="morning"):
     run = os.path.join(ROOT, "runs", date)
     out = []
     for script, raw in PULLS:
@@ -58,7 +64,8 @@ def steps(date):
             ("build", [os.path.join("..", "lib", "pii.py"), "--redact-run", date]),
             ("build", ["make_app.py", "--date", date]),
             # the live build's findings (launch/build-checks.json as last published) are the baseline: no regression
-            ("check", ["check_run.py", "--date", date, "--baseline", os.path.join(run, "launch", "build-checks.live.json")]),
+            ("check", ["check_run.py", "--date", date, "--baseline", os.path.join(run, "launch", "build-checks.live.json")]
+             + (["--refresh"] if mode == "refresh" else [])),   # refresh: only the 3 dangers block (Ryan, 2026-12-16)
             ("check", ["check_picks.py", "--date", date]),
             # check_run adds its flags to data/open-items.csv; PLAN.md section 12 is rendered from it in the same build, so the
             # MVP gate's "open items" never reads a stale table (Ryan, 2026-12-10)
@@ -90,6 +97,9 @@ def main():
                     "recorded in launch/build.json. Without his words, fire the \"Data refresh\" run instead "
                     "(.claude/skills/daily/data-refresh.md)")
     ap.add_argument("--no-sync-check", action="store_true", help="tests only: skip the origin/main check")
+    ap.add_argument("--mode", choices=["morning", "refresh"], default="morning",
+                    help="refresh = the Data refresh's own short list (Ryan, 2026-12-16, 'yes, execute all five changes'): only "
+                         "bad data, a contact leak or overwriting someone's work stops it; every other item is a warning")
     a = ap.parse_args()
     # Ryan, 2026-12-15 (data freshness): an override is Ryan's call, not the thread's. Threads self-granted --ack on
     # 2026-12-11, -14 and -15 and published 5-hour-old pulls; an --ack now needs his exact words.
@@ -107,7 +117,7 @@ def main():
     if not a.dry_run and os.path.exists(live):
         import shutil
         shutil.copyfile(live, live.replace("build-checks.json", "build-checks.live.json"))
-    for kind, cmd in steps(a.date):
+    for kind, cmd in steps(a.date, a.mode):
         line = "python3 -I scripts/" + " ".join(cmd)
         if a.dry_run:
             print(line); continue
@@ -200,6 +210,13 @@ def main():
     # wait at their gate); "app" and "stop" items block. An id missing from the registry blocks (and check_run fails it).
     _held = [(k, m) for k, m in _todo if blocker_level(k) == "lead"]
     _todo = [(k, m) for k, m in _todo if blocker_level(k) != "lead"]
+    if a.mode == "refresh":   # the refresh's own list: an item blocks only when the registry marks it refresh: true
+        _warn = [(k, m) for k, m in _todo if not blocker_refresh(k)]
+        _todo = [(k, m) for k, m in _todo if blocker_refresh(k)]
+        if _warn:
+            print("\nWARNINGS FOR THE MORNING RUN (refresh mode: these do not stop a Data refresh):\n  - "
+                  + "\n  - ".join(f"[{k}] {m}" for k, m in _warn))
+            _held += _warn
     if _held:
         print("\nHELD, NOT BLOCKING (these leads wait at their gate; the publish goes ahead):\n  - "
               + "\n  - ".join(f"[{k}] {m}" for k, m in _held))
