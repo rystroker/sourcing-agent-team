@@ -33,7 +33,8 @@
   "mike: Caruso Homes is past day 10 with 3 of 6 live Loop steps (still in its slot)",
   "mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)",
   "ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)",
-  "board picks loaded on Ryan's word (2026-12-16): 3 change(s)"
+  "board picks loaded on Ryan's word (2026-12-16): 3 change(s)",
+  "board picks loaded on Ryan's word (2026-12-16): 1 change(s)"
  ],
  "inputs_sha256": {
   "builder-history.csv": "a8fd5f3e752d5b299ec137275b570cdba1341ebd7972351fedecf019374b1f24",
@@ -45,7 +46,7 @@
   "ben": {
    "allowed": 25,
    "callbacks": null,
-   "entry_seq": 33,
+   "entry_seq": 34,
    "exited": [
     {
      "arm": "loop",
@@ -3708,9 +3709,167 @@
      "type": "plan filed"
     },
     {
+     "arm": "control",
+     "builder": "PINNACLE HOMES USA",
+     "calls": 0,
+     "calls_without_disposition": 0,
+     "circles": [
+      [
+       "o",
+       "Attempt 1: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 2: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 3: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 4: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 5: your own cadence",
+       "touch"
+      ],
+      [
+       "o",
+       "Attempt 6: your own cadence",
+       "touch"
+      ]
+     ],
+     "company_id": "39090660132",
+     "day": 0,
+     "emails": 0,
+     "entered": "2026-12-16",
+     "filed": "not on record",
+     "flag": "builder not on Builders tab; unverified stage; new; call now; loan screen unsure",
+     "from_warm_list": false,
+     "key": "NL-B32E8157|PINNACLE HOMES USA",
+     "last_touch": null,
+     "loop_start": "2026-12-16",
+     "loop_started": null,
+     "loop_summary": {
+      "days_late": 0,
+      "finished": false,
+      "group": "notstarted",
+      "live_steps": 7,
+      "next_due": "",
+      "next_label": "Your own cadence",
+      "overdue": 0,
+      "steps_done": 0,
+      "window_closed": false
+     },
+     "lots": "39",
+     "metro": "Charlotte / Union",
+     "noLoan": false,
+     "owner": "",
+     "p_financed": "0.6",
+     "plays": [
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-16",
+       "kind": "call",
+       "label": "Day 1 call",
+       "live": true,
+       "status": "control",
+       "step": 1
+      },
+      {
+       "circle": 1,
+       "day": 1,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-16",
+       "kind": "email",
+       "label": "Day 1 Email 1",
+       "live": true,
+       "status": "control",
+       "step": 2
+      },
+      {
+       "circle": 2,
+       "day": 3,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-18",
+       "kind": "email",
+       "label": "Day 3 CEO reply",
+       "live": false,
+       "status": "control",
+       "step": 3
+      },
+      {
+       "circle": 3,
+       "day": 5,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-22",
+       "kind": "call",
+       "label": "Day 5 follow-up call",
+       "live": true,
+       "status": "control",
+       "step": 4
+      },
+      {
+       "circle": 4,
+       "day": 6,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-23",
+       "kind": "email",
+       "label": "Day 6 Email 2",
+       "live": true,
+       "status": "control",
+       "step": 5
+      },
+      {
+       "circle": 5,
+       "day": 8,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-28",
+       "kind": "call",
+       "label": "Day 8 follow-up call",
+       "live": true,
+       "status": "control",
+       "step": 6
+      },
+      {
+       "circle": 6,
+       "day": 10,
+       "days_late": 0,
+       "done": null,
+       "due": "2026-12-30",
+       "kind": "email",
+       "label": "Day 10 Email 3",
+       "live": true,
+       "status": "control",
+       "step": 7
+      }
+     ],
+     "project": "Providence Road Subdivision",
+     "project_set_by": "Ryan's pick on the allocation board (2026-12-16)",
+     "refill": false,
+     "seq": 34,
+     "site_code": "NL-B32E8157",
      "slot": 13,
-     "status": "open",
-     "vacated_on": "2026-12-15"
+     "status": "filled",
+     "steps_done": 0,
+     "texts": 0,
+     "touches": 0,
+     "type": "plan filed",
+     "why": "Ryan's pick on the allocation board"
     },
     {
      "arm": "loop",
@@ -5411,6 +5570,17 @@
      "slot": 21,
      "touches": 0,
      "why": "board pick: cleared"
+    },
+    {
+     "builder": "DURHAM BUILDING CO LLC",
+     "company_id": "61846616928",
+     "slot": null,
+     "entered": "2026-12-16",
+     "touches": 0,
+     "removed_on": "2026-12-16",
+     "by": "main trunk",
+     "quote": "stop asking me to make a call on individual builders ... Otherwise assume you should not allow it to progress",
+     "why": "no phone or email on record (D-047 contact gate)"
     }
    ],
    "slots": [
@@ -5776,7 +5946,7 @@
        "touch"
       ]
      ],
-     "company_id": "56012774916",
+     "company_id": "61859839855",
      "day": 0,
      "emails": 0,
      "entered": "2026-12-16",

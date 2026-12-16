@@ -4,7 +4,7 @@ Approved by Ryan Stroker (2026-12-01). Activity: ok. Only activity dated before 
 
 | Rep | Slots used / allowed | Left today | Filled today (initial / refilled) | Calls logged (15 bd) | Plays on time (15 bd) | Growth check |
 |---|---|---|---|---|---|---|
-| Ben Conte | 15 / 25 | TRIPLE A HOMES INC (finished its 6 live Loop steps) | 1 (1 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
+| Ben Conte | 16 / 25 | TRIPLE A HOMES INC (finished its 6 live Loop steps) | 2 (2 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 | Michael Lipman | 18 / 25 | none | 2 (2 / 0) | not on record | not on record | the Rough stays at 25 (growth retired by Ryan, 2026-12-01); logging shown as hygiene |
 
 Window for the growth check: 2026-11-24 to 2026-12-15. Ceiling 115 (rules daily_cap.hand_ceiling).
@@ -19,10 +19,12 @@ Definitions: a play is on time when its Loop step is done on or before its due b
 - mike: RiverWILD is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - ben: NEW HOME INC LLC is past day 10 with 2 of 6 live Loop steps (still in its slot)
 - board picks loaded on Ryan's word (2026-12-16): 3 change(s)
+- board picks loaded on Ryan's word (2026-12-16): 1 change(s)
 
 ### Ben Conte: refills today
 
 - slot 7: TRIPLE A HOMES INC (loop; Summit Terrace; Raleigh / Chatham)
+- slot 13: PINNACLE HOMES USA (control; Providence Road Subdivision; Charlotte / Union)
 
 ### Michael Lipman: refills today
 
