@@ -2,13 +2,13 @@
  "date": "2026-12-16",
  "built_by": "scripts/make_app.py",
  "outputs": {
-  "app.html": "65009f5c6d6738b30af02ff538adf86deae220fa61050851ec82ccc30c243f8c",
-  "gtm-app.html": "45e0047c57f85566ec0e93ab5058f712a3e607850f5c456485e8457c2e544c2a"
+  "app.html": "b7b75846b54901a3ba7fb5cdd13155b739908a791270cc54385cfe61f360da40",
+  "gtm-app.html": "29d047cbf0ce3fc365368fefd418320ddf52b5353d9d70e2a624614b13dad076"
  },
  "held": [
   {
    "id": "health:elementix",
-   "what": "Elementix: Run the 12 due Elementix re-check(s) before the next publish (any thread that rebuilds; Ryan, 2026-12-11). Nothing is blocked."
+   "what": "Elementix: Run the Elementix loan check for the 1 unchecked Priority project(s) now. Publishing is blocked until they are screened."
   }
  ]
 }
