@@ -2269,3 +2269,8 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Pilot (D-040): Ryan approved and released 5 leads. Pinnacle Homes USA reached the Allocation Pool (HubSpot Lead 615236986120 created and read back). SR Homes, Silver Hill, Habitech and Envision passed web and loan but stopped at the release's buy box: no lot count on record.
 - Quote: "Lots required for Ready".
 - Became (D-043): rules intake.gate_engine.ready_requires = [lot_count]. A lead with no lot count waits in "Waiting on data" (Ready 24 → 7; 33 wait on a lot count); the Verify Triage thread reads the counts, starting with the 4 pilot leads.
+
+## 2026-12-16: Drop Forsyth permit types that are not development filings (D-044; Signal Radar optimization thread)
+- Context: the Lead Verify Triage thread read the county cases behind the pilot leads. SR Homes and Silver Hill were business location verifications for home offices; 4 more Forsyth leads were the same kind (a deck variance, a model elevation). Rockhaven / Etowah Landing Ph 3 is real (97 lots).
+- Quote: "yes, drop those Forsyth permit types and merge".
+- Became (D-044): rules intake.triage.excluded_case_types = {ga_forsyth_plans: [BLV, VA, ARC]}; such a lead is "not a development filing", Not a fit, and fails the project gate. 22 leads dropped, 6 live. Keenan's Forsyth "other plan" bucket is the source.
