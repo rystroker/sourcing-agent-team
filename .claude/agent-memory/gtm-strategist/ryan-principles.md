@@ -2288,3 +2288,7 @@ Became (branch gtm-tidy-2026-12-07, not published): the Friday clean-up card ski
 - Context: SFA Caywood No 2 would have gone to HubSpot without Ryan's click: its research flipped the Verify verdict to Approve, and the 2026-12-09 rule ("A. Rule decides") counted that as his approval. 15 leads were rule-approved, 9 of them heading to HubSpot.
 - Quotes: "there should be no more verify rule, there should only be one coordinated gating process"; "yes, retire the verify rule and merge".
 - Became (D-046): intake.verify.auto_decide and promote_approve off. The gate engine is the only gate; only Ryan's click approves. Facts stay the evidence. 8 leads returned to Ready for his click.
+
+## 2026-12-16: D-040 pilot closed; run the pipeline through the Radar (main trunk relay; Signal Radar optimization thread)
+- Quotes (relayed by the main trunk): "a" (close the test with Pinnacle alone, no replacement leads); "I want to close out the test and run the rest of the pipeline through the Radar".
+- Became: close-out at runs/2026-12-16/d040-closeout.md. Pinnacle reached the Pool and was allocated to Ben; the other 4 led to D-043, D-044, D-045 and D-046. Full engine cutover (waiving the 3 clean days per gate) goes to Ryan as an A/B first.
