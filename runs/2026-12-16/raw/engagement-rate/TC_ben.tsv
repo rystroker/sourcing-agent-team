@@ -1,5 +1,6 @@
 # query: SELECT COMPANY.hs_object_id, COUNT(*), MIN(hs_timestamp) FROM CALL WHERE hubspot_owner_id = '404745642' AND hs_call_direction = 'OUTBOUND' AND COMPANY.company_sub_type = 'Homebuilder' AND hs_timestamp >= '2026-12-16' AND hs_timestamp < '2026-12-17' GROUP BY COMPANY.hs_object_id
-# footer: Showing 2 of 2 total results.
+# footer: Showing 3 of 3 total results.
 (Minimum) Activity date [MIN|hs_timestamp]	Company [hs_object_id]	(Count) Calls [count]
 2026-12-16T15:22:55.212Z	25182864790	2
+2026-12-16T19:27:00.264Z	55592634253	1
 2026-12-16T18:26:57.225Z	62640651127	1

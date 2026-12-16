@@ -37,11 +37,13 @@
   },
   {
    "id": "Baker_Residential",
-   "at": "2026-12-03T18:30:00Z",
+   "at": "2026-12-16T20:13:00.994Z",
    "builder": "Baker Residential",
-   "by": "claude-on-ryan",
-   "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-16T20:18:24Z",
+   "pick": "Mike",
+   "released_at": "2026-12-16T20:13:00.994Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "Ben_Stout_Construction",
@@ -139,11 +141,13 @@
   },
   {
    "id": "DURHAM_BUILDING_CO_LLC",
-   "at": "2026-12-03T18:30:00Z",
+   "at": "2026-12-16T20:13:00.994Z",
    "builder": "DURHAM BUILDING CO LLC",
-   "by": "claude-on-ryan",
-   "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-16T20:18:24Z",
+   "pick": "Mike",
+   "released_at": "2026-12-16T20:13:00.994Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "Evans_Coghill_Homes",
@@ -336,15 +340,13 @@
   },
   {
    "id": "NEW_HOME_INC",
-   "at": "2026-12-11T17:17:44.639Z",
+   "at": "2026-12-16T20:13:00.994Z",
    "builder": "NEW HOME INC",
    "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "loaded_at": "removed 2026-12-11",
-   "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
+   "loaded_at": "2026-12-16T20:18:24Z",
    "pick": "Ben",
-   "released_at": "2026-12-11T17:17:44.639Z",
-   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ",
-   "skip_reason": "Duplicate of NEW HOME INC LLC (same HubSpot company); Ryan: \"A: Remove Fish Hawk\""
+   "released_at": "2026-12-16T20:13:00.994Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "NEW_HOME_INC_LLC",
@@ -412,6 +414,16 @@
    "by": "u_b3GAALhjHGSHLBTiN1sGLg",
    "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
    "pick": ""
+  },
+  {
+   "id": "PINNACLE_HOMES_USA",
+   "at": "2026-12-16T20:13:00.994Z",
+   "builder": "PINNACLE HOMES USA",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-16T20:18:24Z",
+   "pick": "Ben",
+   "released_at": "2026-12-16T20:13:00.994Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "PRECISION_CUSTOM_HOMES___RENOVATIONS",
@@ -552,6 +564,16 @@
    "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
+   "id": "Silver_Hill_Homes",
+   "at": "2026-12-16T20:13:00.994Z",
+   "builder": "Silver Hill Homes",
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-16T20:18:24Z",
+   "pick": "Ben",
+   "released_at": "2026-12-16T20:13:00.994Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
+  },
+  {
    "id": "South_Creek_Construction",
    "at": "2026-12-07T20:54:26.816Z",
    "builder": "South Creek Construction",
@@ -598,11 +620,13 @@
   },
   {
    "id": "TRIPLE_A_HOMES_INC",
-   "at": "2026-12-03T18:30:00Z",
+   "at": "2026-12-16T20:13:00.994Z",
    "builder": "TRIPLE A HOMES INC",
-   "by": "claude-on-ryan",
-   "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Ben"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-16T20:18:24Z",
+   "pick": "Ben",
+   "released_at": "2026-12-16T20:13:00.994Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   },
   {
    "id": "Tiara_Homes",
@@ -636,11 +660,13 @@
   },
   {
    "id": "WEAVER_HOMES",
-   "at": "2026-12-03T18:30:00Z",
+   "at": "2026-12-16T20:13:00.994Z",
    "builder": "WEAVER HOMES",
-   "by": "claude-on-ryan",
-   "migrated_from": "Sourcing app db picks, 2026-12-14 (Lead Ledger chunk 4)",
-   "pick": "Mike"
+   "by": "u_YvXSq53vTVMbwuHC4LVuBQ",
+   "loaded_at": "2026-12-16T20:18:24Z",
+   "pick": "Mike",
+   "released_at": "2026-12-16T20:13:00.994Z",
+   "released_by": "u_YvXSq53vTVMbwuHC4LVuBQ"
   }
  ]
 }
