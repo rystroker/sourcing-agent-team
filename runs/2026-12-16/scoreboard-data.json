@@ -81,7 +81,7 @@
   "X7": "X7 (per rep, name/owner/engaged_date/notes_last_contacted) [pulled 2026-12-11 4th refresh]"
  },
  "run_date": "2026-12-16",
- "generated_at": "2026-12-16T16:06:01-05:00",
+ "generated_at": "2026-12-16T17:44:45-05:00",
  "previous_run": "2026-12-15",
  "timezone_note": "Row-level timestamps are UTC and converted to US Eastern; aggregated HubSpot day buckets use the portal's own day.",
  "periods": {
@@ -315,10 +315,10 @@
   ],
   "from_builders_ever_engaged": 4,
   "submissions_total": 5,
-  "engaged_now_total": 121,
+  "engaged_now_total": 122,
   "engaged_now_by_owner": {
    "Ben Conte": 31,
-   "Unassigned": 25,
+   "Unassigned": 26,
    "Ryan Stroker": 24,
    "Michael Lipman": 17,
    "Gavin OHara": 8,
@@ -401,13 +401,13 @@
      "replies": null
     },
     "week_to_date": {
-     "emails_sent": 23,
+     "emails_sent": 25,
      "emails_bounced": 0,
      "calls_outbound": 7,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 30,
+     "touches": 32,
      "email_replies": 3,
      "call_replies_connected": null,
      "new_builders": 7,
@@ -433,13 +433,13 @@
      "replies": 4
     },
     "month_to_date": {
-     "emails_sent": 86,
+     "emails_sent": 88,
      "emails_bounced": 0,
      "calls_outbound": 11,
      "calls_inbound": 2,
      "calls_texted": null,
      "meetings": 5,
-     "touches": 97,
+     "touches": 99,
      "email_replies": 8,
      "call_replies_connected": null,
      "new_builders": 15,
@@ -629,13 +629,13 @@
      "week_start": "2026-12-14",
      "week_end": "2026-12-16",
      "partial": true,
-     "emails_sent": 23,
+     "emails_sent": 25,
      "emails_bounced": 0,
      "calls_outbound": 7,
      "calls_inbound": 1,
      "calls_texted": null,
      "meetings": 0,
-     "touches": 30,
+     "touches": 32,
      "email_replies": 3,
      "call_replies_connected": null,
      "new_builders": 7,
@@ -1503,7 +1503,7 @@
     "2026-11-23": 45,
     "2026-11-30": 71,
     "2026-12-07": 47,
-    "2026-12-14": 21
+    "2026-12-14": 23
    },
    "last_14_days": {
     "window": [
@@ -1519,7 +1519,7 @@
      "Busy": 1,
      "Number not in service": 1
     },
-    "emails_sent": 61,
+    "emails_sent": 63,
     "email_replies": 4,
     "sources": {
      "calls": "K2",
@@ -1584,7 +1584,7 @@
      "calls_outbound": 16,
      "calls_inbound": 0,
      "calls_texted": null,
-     "meetings": 6,
+     "meetings": 5,
      "touches": 37,
      "email_replies": 13,
      "call_replies_connected": null,
@@ -1616,7 +1616,7 @@
      "calls_outbound": 34,
      "calls_inbound": 0,
      "calls_texted": null,
-     "meetings": 12,
+     "meetings": 11,
      "touches": 104,
      "email_replies": 30,
      "call_replies_connected": null,
@@ -1812,7 +1812,7 @@
      "calls_outbound": 16,
      "calls_inbound": 0,
      "calls_texted": null,
-     "meetings": 6,
+     "meetings": 5,
      "touches": 37,
      "email_replies": 13,
      "call_replies_connected": null,
@@ -2627,7 +2627,7 @@
     "2026-11-23": 25,
     "2026-11-30": 58,
     "2026-12-07": 31,
-    "2026-12-14": 26
+    "2026-12-14": 27
    },
    "last_14_days": {
     "window": [
