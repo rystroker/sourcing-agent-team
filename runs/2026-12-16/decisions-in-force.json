@@ -313,6 +313,14 @@
   {
    "id": "D-051",
    "line": "A lead with no address (no loan check or parcel read possible) passes the loan gate with a NO ADDRESS flag, and the parcel-owner gate reads n/a, as the Allocation board treats NO ADDRESS (Ryan, 2026-12-07); the rep confirms the site on the call (rules intake.gate_engine.no_address: pass_flagged). Keystone moved from Waiting to Ready on 2026-12-16. (D-051)"
+  },
+  {
+   "id": "D-052",
+   "line": "One door: every project that can reach a rep (Radar leads and every call-list project) goes through the gate engine (gates.py); scripts/pool.py writes runs/<d>/pool.json, one row per project with offer yes/no and the gate that holds it. The Pool board offers, rough.py's refill suggests and load_picks.py loads only offer=yes projects, with pool.json's project and company (registry.best_company after a one-time chosen sweep). Call-list projects are approved on the Radar like any lead. A pick older than the builder's newest Radar approval is void. pick_gates.py retired. check_run one_door and one_resolver fail anything that reaches a Rough another way. Cutover in the 2026-12-17 morning run; Rough builders whose Loop has started stay to its end; removals wait if offered builders are fewer than open slots. (D-052; trial, review 2026-12-22)"
+  },
+  {
+   "id": "D-053",
+   "line": "One project file: data/signal-explorer/projects.csv (dated copy runs/<d>/signal-explorer.csv, scripts/signal_explorer.py) combines the Radar leads and the Call List, one row per project (same site code, or same registry builder id and project name), with sources, builder_id, company_id (registry.best_company), the gate engine's verdict and allocated = current / past / none. pool.json is derived from it: only allocated = none can be offered. A never-allocated call-list project joins the Signal Radar's Ready for your approval with an Approve button (id cl:<site_code>|<builder>), and its Release creates its HubSpot Lead like a Radar lead (D-035). A project allocated to a rep now or before is never re-queued; it shows its status only. The Signal Explorer tab shows this file as its one table, filtered by market and status; Keenan's source views sit folded below it. Infill stays held at timely. (D-053; trial, review 2026-12-22)"
   }
  ]
 }

@@ -69,14 +69,14 @@ Fell behind yesterday: none whose 15-business-day window closed yesterday (the e
 - **Ben Conte**: Callbacks: not on record (property not created yet, or CB1 not pulled) (Ben).
 
 **Split test: cadence loop vs control** (approved by Ryan 2026-11-28, dashboard row B2; queries ARM-E, ARM-C, ARM-R, ARM-M, ARM-D)
-Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 52 builders matched to HubSpot, 24 row(s) not in HubSpot and left out.
+Loop arm = 6 touches in 15 business days, 2 to 3 business days apart, at least 3 logged calls. Control arm = what the rep would have done, logged the same way. Arms read from `cadence-arms.csv` (first assigned 2026-11-30); 51 builders matched to HubSpot, 24 row(s) not in HubSpot and left out.
 | Arm | builders | touches | logged calls | replied | met | replied or met | Project submissions |
 |---|---|---|---|---|---|---|---|
-| Loop | 25 | 57 | 23 | 4 | 0 | 4 | 1 |
+| Loop | 24 | 57 | 23 | 4 | 0 | 4 | 1 |
 | Control | 27 | 44 | 19 | 2 | 0 | 2 | 0 |
-Loop adherence: 1 of 25 loop builders have had 6 touches including 3 logged calls inside 15 business days; 25 of them are still inside their 15 business days.
+Loop adherence: 1 of 24 loop builders have had 6 touches including 3 logged calls inside 15 business days; 24 of them are still inside their 15 business days.
 Call exit condition (logged calls connect below 1 in 20): loop calls spoken 5 of 23 logged = 21.7%, above the exit line.
-**Arm difference: too early to compare: loop 25, control 27 builders; needs 120 in each arm.** Counts only; nothing is concluded from them.
+**Arm difference: too early to compare: loop 24, control 27 builders; needs 120 in each arm.** Counts only; nothing is concluded from them.
 
 ## Activity logged
 | Rep | calls yesterday | emails yesterday | meetings yesterday | flag |
@@ -202,7 +202,7 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 | 2026-12-07 | 31 | 3 | 34 | 3 | 4 | 3 | 2 | 1 | 2 |
 | 2026-12-14 (to date) | 25 | 7 | 32 | 7 | not logged (Michael) | 0 | 3 | 2 | 0 |
 | **8-week average** | 27.1 | 0.5 | 27.6 | 2.6 | 7.1 | 1.4 | 1.2 | 0.8 | 0.4 |
-(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 23 (E3); only those on sourcing-flagged companies count as replies.)
+(Incoming emails on all companies, for scale, per week: 10-05: 42, 10-12: 38, 10-19: 48, 10-26: 55, 11-02: 74, 11-09: 78, 11-16: 80, 11-23: 45, 11-30: 71, 12-07: 47, 12-14: 25 (E3); only those on sourcing-flagged companies count as replies.)
 
 **Ben Conte**
 | week of | emails sent | calls out | touches | new builders | replies | meetings | Engaged | Project submissions | Capital Review |
@@ -221,4 +221,4 @@ Baseline for the Strategist. Same definitions, per rep per week (Monday to Sunda
 
 Company-wide, builder pipeline: Capital Review by month 2026-01: 0, 2026-02: 0, 2026-03: 9, 2026-04: 4, 2026-05: 0, 2026-06: 11, 2026-07: 4, 2026-08: 15, 2026-09: 6, 2026-10: 9, 2026-11: 2, 2026-12: 4 (D1); Project submissions by month 2026-01: 10, 2026-02: 9, 2026-03: 17, 2026-04: 0, 2026-05: 0, 2026-06: 6, 2026-07: 10, 2026-08: 19, 2026-09: 8, 2026-10: 8, 2026-11: 5, 2026-12: 5 (D2).
 
-_Generated 2026-12-16T17:44:45-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._
+_Generated 2026-12-16T18:45:21-05:00 from scoreboard-data.json by scripts/scoreboard_render.py. target: not approved (recommended: 8 new builders/day/rep; cadence 6 touches in 15 business days, at least 3 calls; approved by Ryan 2026-11-28, Option A)._

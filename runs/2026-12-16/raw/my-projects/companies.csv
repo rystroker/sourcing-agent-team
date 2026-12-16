@@ -29,7 +29,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 29285186464,Northway Homes,81820750,customer,,2025-05-02,2026-12-16,4,Northway Homes
 29955999753,Sutton Capital LLC,81820750,salesqualifiedlead,2025-09-15,,2026-12-16,1,Sutton Capital LLC
 30627231373,Wickenden Partners,81820750,customer,2025-09-10,,2026-12-16,2,Wickenden Partners
-30629169545,On Top Building Company,404745642,opportunity,,2026-09-01,2026-09-01,2,On Top Building Company
+30629169545,On Top Building Company,404745642,opportunity,,2026-09-01,2026-09-01,2,On Top Building Company LLC
 30635171844,Zenodro Homes,81820750,salesqualifiedlead,2026-12-07,2025-07-10,2026-12-08,0,Zenodro Homes
 31197305698,Precision Custom Homes,404745642,salesqualifiedlead,2026-12-03,2026-12-03,2026-12-03,0,PRECISION CUSTOM HOMES & RENOVATIONS
 31213872452,MMG Real Estate Advisors,404745642,salesqualifiedlead,2026-12-08,2026-03-12,2025-08-27,0,MMG Real Estate Advisors
@@ -54,7 +54,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 39089794081,Better Path Homes,404745642,customer,,2026-01-15,2026-06-22,2,Better Path Homes
 39089794103,Concept Eight,404745642,salesqualifiedlead,2026-12-10,2026-12-10,2026-12-10,0,Concept 8 Llc
 39089855536,"Sangster Investments, LLC",404745642,salesqualifiedlead,2026-12-10,2026-12-11,2026-12-10,0,Sangster Investments
-39089917359,Skyline Homes,404745642,salesqualifiedlead,2026-12-15,2026-12-15,2026-12-15,0,SKYLINE HOME BUILDERS
+39089917359,Skyline Homes,404745642,salesqualifiedlead,2026-12-15,2026-12-15,2026-12-15,0,Skyline Home Builders
 39089917510,Roots,81820750,customer,,2025-09-17,2026-12-15,7,Roots
 39099211024,Widewaters,404745642,salesqualifiedlead,2026-06-15,2025-09-15,2026-02-24,1,Widewaters
 39300039832,Churchill Real Estate,81820750,customer,,2025-10-06,2026-10-07,2,Churchill Real Estate
@@ -79,7 +79,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 55647434501,Celestial Fund,81820750,salesqualifiedlead,2026-12-15,,2026-06-18,0,Celestial Fund
 55829198641,Viera Builders,81820750,salesqualifiedlead,2026-12-10,,2026-12-10,0,Viera Builders
 56204470444,Holiday Builders,404745642,opportunity,2025-09-16,2025-01-08,2026-06-30,1,Holiday Builders
-56243294524,Slate Building Group LLC,404745642,salesqualifiedlead,2026-11-09,2024-12-11,2026-04-28,0,Slate Building Group LLC
+56243294524,Slate Building Group LLC,404745642,salesqualifiedlead,2026-11-09,2024-12-11,2026-04-28,0,Slate building Group
 56468489890,Center Street Lending,404745642,customer,,2024-04-18,2026-12-09,37,Center Street Lending
 56586556180,Farrell Properties,404745642,opportunity,,,2026-11-10,1,Farrell Properties
 56591450449,Flint Development,81820750,salesqualifiedlead,2026-10-09,,2026-10-16,0,Flint Development
@@ -96,7 +96,7 @@ company_id,name,owner_id,lifecyclestage,engaged_date,last_call,last_email,num_de
 59076166691,Merino &amp; Associates,81820750,salesqualifiedlead,2026-11-13,,2026-12-16,0,Merino &amp; Associates
 59298490243,BUILDI,81820750,salesqualifiedlead,2026-11-25,,2026-12-14,0,BUILDI
 60369826838,ARK Homes,404745642,salesqualifiedlead,2026-12-02,2024-03-26,2026-12-03,0,ARK Homes
-60516665646,Nova Casa,404745642,opportunity,2026-11-03,,2026-12-14,1,Nova Casa
+60516665646,Nova Casa,404745642,opportunity,2026-11-03,,2026-12-14,1,NOVA CASA HOMES LLC
 60596078244,,404745642,salesqualifiedlead,2026-11-04,,2026-11-05,0,
 60944228676,BBE Law,81820750,salesqualifiedlead,2026-11-13,,2026-12-16,0,BBE Law
 61126327732,cmllcs.com,404745642,salesqualifiedlead,2026-11-17,,2026-11-19,0,cmllcs.com
